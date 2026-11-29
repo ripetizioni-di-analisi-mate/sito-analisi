@@ -25,7 +25,7 @@ const MAX_TOKEN_STUDENTE = 120000;  // circa 20 domande al giorno
 const MAX_TOKEN_OSPITE = 30000;     // circa 5 domande
 const MAX_TOKEN_GIORNO = 20000000;  // tutto il sito
 const MAX_USCITA = 1200;            // lunghezza massima di una risposta, in token
-const MAX_USCITA_CLAUDE = 4000;     // con Claude: risposta più ragionamento adattivo (impegno medio)
+const MAX_USCITA_CLAUDE = 10000;    // con Claude: risposta più ragionamento adattivo (impegno alto)
 // Messaggi al giorno con Claude per studente (richiesta di Carmine del 18/11/2026): dopo questi Pi risponde ancora,
 // ma con i modelli gratuiti di Cloudflare, fino al limite di messaggi qui sopra.
 const MAX_CLAUDE_STUDENTE = 10;
@@ -191,7 +191,7 @@ export async function rispondiAssistente(req, env, io, aDO, aPagamento, prezzi =
   const tin = Math.round((sistema.length + messaggi.reduce((t, m) => t + m.content.length, 0)) / 4) + (foto ? 1500 : 0);
   const conta = (tout) => aDO(env, '/assistente-token', { giorno, email: chi, tin, tout }).catch(() => {});
 
-  // Prima Claude (Sonnet 5.5, poi Haiku 5.5), se la chiave c'è e il tetto di spesa non è superato.
+  // Prima Claude (Opus 5.5, poi Sonnet 5.5 e Haiku 5.5 in caso di errore), se la chiave c'è e il tetto di spesa non è superato.
   const maxClaude = io ? (Number(env.PI_CLAUDE_MSG_STUDENTE) || MAX_CLAUDE_STUDENTE) : (Number(env.PI_CLAUDE_MSG_OSPITE) || MAX_CLAUDE_OSPITE);
   if (conto.n > maxClaude) await evento('claude-quota-studente');
   else if (await claudeDisponibile(env, aDO)) {

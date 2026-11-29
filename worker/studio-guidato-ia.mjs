@@ -1,15 +1,21 @@
 // Studio guidato · «Pi racconta l'esito» (proposta P1 approvata da Carmine il 15/11/2026).
 // Il motore a regole (worker/studio-guidato.mjs) calcola l'esito; qui un modello lo mette in parole,
 // usando soltanto i dati dell'esito («Pi parla, il test decide»).
-// Modelli, in ordine: Claude Sonnet 5.5 e Claude Haiku 5.5 (API Anthropic, segreto ANTHROPIC_API_KEY,
-// crediti API del piano di Carmine), poi i modelli gratuiti di Workers AI. Se nessuno risponde la pagina
-// mostra la frase di sintesi del motore, come prima.
+// Modelli, in ordine: Claude Opus 5.5 con impegno alto (dal 29/11/2026), poi Sonnet 5.5 e Haiku 5.5 in caso di errore
+// (API Anthropic, segreto ANTHROPIC_API_KEY, crediti API del piano di Carmine), poi i modelli gratuiti di Workers AI.
+// Oltre il tetto di spesa del giorno (15 €, tettiSpesa in worker/pi-claude.mjs) Claude non si usa (usaClaude = false).
+// Se nessuno risponde la pagina mostra la frase di sintesi del motore, come prima.
 // Il racconto si salva nell'esito (rotta /sg-racconto), così rivedere il risultato non costa nulla.
 // Token e chiamate si contano per giorno e modello, senza dati della persona (tabella sg_ia).
 
-export const MODELLI_CLAUDE = ['claude-sonnet-5-5', 'claude-haiku-5-5'];
+import { MODELLI_CLAUDE_SITO, IMPEGNO_CLAUDE } from './pi-claude.mjs';
+
+export const MODELLI_CLAUDE = MODELLI_CLAUDE_SITO;
 const MODELLI_GRATUITI = ['@cf/google/gemma-4-26b-a4b-it', '@cf/openai/gpt-oss-120b'];
 const MAX_TOKEN = 500;
+// Con Claude max_tokens comprende anche il ragionamento (impegno alto), che non si vede: serve margine.
+const MAX_TOKEN_CLAUDE = 6000;
+const MAX_TOKEN_CLAUDE_BLOCCO = 4000;
 
 export const ISTRUZIONI_RACCONTO = `Sei Pi, l'assistente del sito ripetizionidianalisi.com dell'Ing. Carmine Tornincasa, docente di Analisi. Uno studente ha appena finito lo «Studio guidato»: un breve test a scelta multipla che individua le lacune in un capitolo e indica da dove ripartire. Ricevi l'esito del test in JSON, già calcolato dal sito. Scrivi il commento che lo studente legge sopra il percorso di studio.
 
@@ -90,7 +96,7 @@ const senzaRagionamento = (t) => t.replace(/<think>[\s\S]*?<\/think>/g, '').trim
 
 // Risposta in streaming (testo semplice). salva(testo) e conta(modello, tin, tout) vengono chiamate alla fine.
 // fetchFn si può sostituire nelle prove.
-export function raccontaInStreaming(env, esito, { salva, conta, fetchFn = fetch } = {}) {
+export function raccontaInStreaming(env, esito, { salva, conta, usaClaude = true, fetchFn = fetch } = {}) {
   const messaggio = JSON.stringify(datiRacconto(esito));
   const { readable, writable } = new TransformStream();
   const scrivi = writable.getWriter();
@@ -98,14 +104,15 @@ export function raccontaInStreaming(env, esito, { salva, conta, fetchFn = fetch 
   (async () => {
     let fatto = '';
     try {
-      if (env.ANTHROPIC_API_KEY) {
+      if (env.ANTHROPIC_API_KEY && usaClaude) {
         for (const modello of MODELLI_CLAUDE) {
           try {
             const r = await fetchFn('https://api.anthropic.com/v1/messages', {
               method: 'POST',
               headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
               body: JSON.stringify({
-                model: modello, max_tokens: MAX_TOKEN, stream: true,
+                model: modello, max_tokens: MAX_TOKEN_CLAUDE, stream: true,
+                output_config: { effort: IMPEGNO_CLAUDE },
                 system: [{ type: 'text', text: ISTRUZIONI_RACCONTO, cache_control: { type: 'ephemeral' } }],
                 messages: [{ role: 'user', content: `Esito del test:\n${messaggio}` }],
               }),
@@ -153,7 +160,7 @@ Se la frase non riguarda la materia o non si capisce, rispondi {"capitolo":null,
 Usa soltanto slug e indici presenti nell'elenco.`;
 
 // Restituisce { argomento, priorita, frase } oppure { argomento: null, frase } se la frase non si capisce; null se nessun modello risponde.
-export async function capisciBlocco(env, testo, catalogo, { conta, fetchFn = fetch } = {}) {
+export async function capisciBlocco(env, testo, catalogo, { conta, usaClaude = true, fetchFn = fetch } = {}) {
   const elenco = catalogo.map((c) => `${c.slug} (${c.titolo}): ${c.abilita.map((a, i) => `${i} ${a}`).join('; ')}`).join('\n');
   const messaggio = `Capitoli:\n${elenco}\n\nFrase dello studente: «${String(testo).replace(/[«»]/g, '"')}»`;
   const valida = (t) => {
@@ -166,13 +173,13 @@ export async function capisciBlocco(env, testo, catalogo, { conta, fetchFn = fet
     const priorita = [...new Set((Array.isArray(d.abilita) ? d.abilita : []).filter((i) => Number.isInteger(i) && i >= 0 && i < c.abilita.length))].slice(0, 3);
     return { argomento: c.slug, titolo: c.titolo, priorita, frase };
   };
-  if (env.ANTHROPIC_API_KEY) {
+  if (env.ANTHROPIC_API_KEY && usaClaude) {
     for (const modello of MODELLI_CLAUDE) {
       try {
         const r = await fetchFn('https://api.anthropic.com/v1/messages', {
           method: 'POST',
           headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-          body: JSON.stringify({ model: modello, max_tokens: 300, system: ISTRUZIONI_BLOCCO, messages: [{ role: 'user', content: messaggio }] }),
+          body: JSON.stringify({ model: modello, max_tokens: MAX_TOKEN_CLAUDE_BLOCCO, output_config: { effort: IMPEGNO_CLAUDE }, system: ISTRUZIONI_BLOCCO, messages: [{ role: 'user', content: messaggio }] }),
         });
         if (!r.ok) { console.log('sg-capisci', modello, r.status); continue; }
         const d = await r.json();
