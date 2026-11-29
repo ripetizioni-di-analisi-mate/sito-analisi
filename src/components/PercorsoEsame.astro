@@ -2,8 +2,9 @@
 // «Percorso verso l'esame» (anteprima, richieste di Carmine del 28-29/11/2026): una guida personale per l'esame.
 // Nove schermate di domande sullo studente (esame, punto di partenza, tempo), poi le ore che servono, il percorso
 // a tappe con le date e l'accesso completo. Codice in src/scripts/percorso-esame/.
-// Per ora si vede solo con ?anteprima-esame=1 nell'indirizzo: nessun altro visitatore la incontra. Con «1»
-// compare l'invito discreto dopo pochi secondi (apertura «A»); con ?anteprima-esame=apri la guida si apre subito.
+// La vedono gli account GM (richiesta di Carmine del 30/11/2026): riga nella pagina e invito discreto con le
+// regole vere. Per tutti gli altri resta nascosta, salvo ?anteprima-esame=1 nell'indirizzo (invito dopo pochi
+// secondi) o ?anteprima-esame=apri (la guida si apre subito).
 import { url } from '../lib/url';
 interface Props { materia: string; argomento: string }
 const { materia, argomento } = Astro.props;
@@ -18,7 +19,8 @@ const { materia, argomento } = Astro.props;
   const parametri = new URLSearchParams(location.search);
   const avvio = document.querySelector<HTMLElement>('#percorso-esame');
   const anteprima = parametri.get('anteprima-esame');
-  if (avvio && (anteprima === '1' || anteprima === 'apri')) {
+  // Stile e modulo si scaricano solo quando la guida deve comparire.
+  function avvia(opzioni: Record<string, unknown>) {
     const foglio = new Promise<void>((fatto, errore) => {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
@@ -28,13 +30,23 @@ const { materia, argomento } = Astro.props;
       document.head.append(link);
     });
     Promise.all([import('../scripts/percorso-esame/percorso.mjs'), foglio])
-      .then(([modulo]) =>
-        modulo.attivaPercorso(avvio, {
-          anteprima: true,
-          apriSubito: anteprima === 'apri',
-          invito: { subito: 4000 },
-        })
-      )
+      .then(([modulo]) => modulo.attivaPercorso(avvio, opzioni))
       .catch(() => { /* senza catalogo o senza stile il percorso non compare */ });
+  }
+  if (avvio && (anteprima === '1' || anteprima === 'apri')) {
+    avvia({ anteprima: true, apriSubito: anteprima === 'apri', invito: { subito: 4000 } });
+  } else if (avvio) {
+    // Account GM: Base.astro aggiunge la classe gm-anteprima a <html> dopo aver verificato il ruolo con /api/io.
+    const radice = document.documentElement;
+    let partito = false;
+    const osservatore = new MutationObserver(() => seGm());
+    function seGm() {
+      if (partito || !radice.classList.contains('gm-anteprima')) return;
+      partito = true;
+      osservatore.disconnect();
+      avvia({ gm: true, invito: {} });
+    }
+    osservatore.observe(radice, { attributes: true, attributeFilter: ['class'] });
+    seGm();
   }
 </script>
