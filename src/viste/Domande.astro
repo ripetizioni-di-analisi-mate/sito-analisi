@@ -13,6 +13,8 @@ import { catalogoDomande, conteggiDomande } from '../lib/domande';
 import { linkArgomentoUsa, materiaUsa } from '../data/stem-usa/catalog-view';
 import { courseUrl, usStudyPreviewPage } from '../data/stem-usa/catalog.mjs';
 import { url } from '../lib/url';
+import FiltroLivelli from '../components/FiltroLivelli.astro';
+import { livelliSezione, nomiLivelli, type Livello } from '../lib/livelli-esercizi';
 interface Props { lingua: Lingua; materia: string; argomento: string; totale: number; usa?: boolean }
 const { lingua, materia, argomento, totale, usa = false } = Astro.props;
 const en = lingua === 'en';
@@ -52,6 +54,12 @@ const hrefMateria = usa ? url(courseUrl(materia)) : link(lingua, '/' + materia);
 const hrefSblocca = !usa && !m.prezzo ? hrefMateria : usa ? url(courseUrl(materia) + '/sblocca') : link(es ? 'it' : lingua, '/' + materia + '/sblocca') + (es ? '?lingua=it' : '');
 const hrefRitorno = tornaAllaMateria ? hrefMateria : hrefSezione('esercizi');
 const n = Math.min(DOMANDE_SESSIONE, totale);
+// Livelli (29/11/2026, richiesta di Carmine): si sceglie il livello della serie; il Worker pesca solo domande di quel livello.
+// Le domande di un capitolo sono numerate da 1 al totale.
+const livelliDomande = !usa && !ripasso && totale > 0 ? livelliSezione(materia, argomento, 'domande', Array.from({ length: totale }, (_, i) => i + 1)) : null;
+const conteggiLiv = { 1: 0, 2: 0, 3: 0 } as Record<Livello, number>;
+if (livelliDomande) for (const l of Object.values(livelliDomande)) conteggiLiv[l]++;
+const nomiLiv = nomiLivelli(materia, lingua);
 // Nome breve di ogni argomento, per indicare nel ripasso da quale argomento viene la domanda.
 const brevi = Object.fromEntries(m.argomenti.map((a) => [a.slug, a.breve]));
 const comeScelte = en
@@ -169,7 +177,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
   seo={{ titolo: ripasso ? titoloQuiz : titoloQuiz + ' | ' + m.breve, noindex: !pubblica, canonico: canonicoQuiz, senzaInglese, soloQuestaLingua: (materia === 'scienza-delle-costruzioni' || m.eserciziDaFare === false) && senzaInglese }}
 >
   <script is:inline>try { if (sessionStorage.getItem('domande-avvio-subito') === '1') document.documentElement.classList.add('dq-subito'); } catch (e) {}</script>
-  <div class="domande dq" data-materia={materia} data-bocconi-quiz={bocconi || undefined} data-argomento={argomento} data-titolo={arg.titolo} data-lingua={lingua} data-pref={pref} data-testi={JSON.stringify({ ...JS, ...JS2 })} data-ripasso={ripasso ? '1' : ''} data-torna-alla-materia={tornaAllaMateria ? '1' : ''} data-ritorno={hrefRitorno} data-brevi={JSON.stringify(brevi)}
+  <div class="domande dq" data-materia={materia} data-bocconi-quiz={bocconi || undefined} data-argomento={argomento} data-titolo={arg.titolo} data-lingua={lingua} data-pref={pref} data-testi={JSON.stringify({ ...JS, ...JS2 })} data-ripasso={ripasso ? '1' : ''} data-torna-alla-materia={tornaAllaMateria ? '1' : ''} data-ritorno={hrefRitorno} data-brevi={JSON.stringify(brevi)} data-livelli={livelliDomande ? JSON.stringify({ nomi: nomiLiv, conteggi: conteggiLiv, serie: DOMANDE_SESSIONE }) : undefined}
     data-teoria={ripasso || usa ? '' : hrefSezione('teoria')} data-svolti={ripasso ? '' : hrefSezione('esercizi-svolti')} data-accedi={`${pref}/accedi?dopo=${hrefSezione('domande')}`}>
     <h1 class="dq-lettori">{pubblica ? titoloQuiz : arg.titolo}</h1>
     <p class="dq-lettori">{T.sommario}</p>
@@ -189,6 +197,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
           <li class="dq-k-e"><span class="dq-cima"><b>{expMassimi}</b><span class="dq-sim" set:html={SIMBOLI.exp} /></span><span class="dq-et">{P.exp}</span></li>
         </ul>
       )}
+      {livelliDomande && <FiltroLivelli materia={materia} lingua={lingua} conteggi={conteggiLiv} modo="scegli" />}
       <button type="button" class="bottone-primario avvia">{T.inizia}<Fragment set:html={freccia} /></button>
       <div class="dq-note">
     {(anteprimaScienza || anteprimaUsa) && <p class="nota nota-anteprima-scienza" data-usa-preview={anteprimaUsa || undefined}>
@@ -217,6 +226,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
     <section class="scheda-domanda" aria-live="polite" hidden>
       <div class="dq-stato">
         <p class="numero-domanda"></p>
+        <span class="lv-et dq-liv" hidden></span>
         <div class="tempo" hidden>
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="11" r="6.5" /><path d="M10 7.500V11l2.200 1.600M8 2.500h4" /></svg>
           <span class="secondi">{tempoDomanda}</span>
@@ -256,6 +266,9 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
 <style is:global>
   /* Domande a tempo, percorso nuovo: tutto sotto .dq, così duelli e simulazioni non cambiano. */
   .dq { --dq-ocra: #8a5f1f; }
+  .dq-avvio .lvf { justify-content: center; margin: 0.1rem 0 0.2rem; }
+  .dq-stato .dq-liv { margin-left: auto; margin-right: 0.8rem; }
+  .dq-stato .dq-liv[hidden] { display: none; }
   .dq-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   html.sbloccato .nota-anteprima-scienza { display: none; }
   /* In questa pagina: niente «Argomento successivo» né «Segnala un errore» in fondo; al telefono niente «Cerca nel capitolo». */
@@ -565,6 +578,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
     const e = id ? esiti.get(id) : undefined;
     if (e) {
       corrente = domande.get(id)!;
+      mostraLivello((corrente as { livello?: number }).livello);
       testo.innerHTML = corrente.testo;
       mostraScelte(corrente, e);
       mostraEsito(e);
@@ -574,7 +588,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
     }
     scelte.innerHTML = '';
     testo.innerHTML = `<p class="caricamento">${L.caricamento}</p>`;
-    const r = await post('/api/domande/prossima', id ? { materia, argomento, id, lingua } : { materia, argomento, recenti, lingua }).catch(() => null);
+    const r = await post('/api/domande/prossima', id ? { materia, argomento, id, lingua } : { materia, argomento, recenti, lingua, livello: livelloScelto() }).catch(() => null);
     const d0 = r ? await r.json().catch(() => null) : null;
     const d = r && r.ok ? d0 : null;
     // Con una rete lenta e più tocchi di fila conta solo l'ultima domanda chiesta.
@@ -606,6 +620,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
     domande.set(d.id, d);
     collegato = d.collegato;
     termina.hidden = !d.collegato;
+    mostraLivello(d.livello);
     testo.innerHTML = d.testo;
     mostraScelte(d);
     conferma.hidden = false;
@@ -615,6 +630,27 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
     tempo.hidden = false;
     aggiornaTempo();
     timer = window.setInterval(aggiornaTempo, 1000);
+  }
+
+  // Livello della serie (pillole sotto i dati) e livello della domanda accanto al numero.
+  const infoLivelli = radice.dataset.livelli ? JSON.parse(radice.dataset.livelli) as { nomi: string[]; conteggi: Record<string, number>; serie: number } : null;
+  const filtro = radice.querySelector<HTMLElement>('.lvf');
+  const livelloScelto = () => Number(filtro?.dataset.scelto || 0) || undefined;
+  const etLivello = radice.querySelector<HTMLElement>('.dq-liv');
+  function mostraLivello(l?: number) {
+    if (!etLivello) return;
+    etLivello.hidden = !(infoLivelli && l);
+    if (infoLivelli && l) etLivello.innerHTML = `<span class="lv-t" data-l="${l}" aria-hidden="true"><i></i><i></i><i></i></span><span>${infoLivelli.nomi[l - 1]}</span>`;
+  }
+  if (filtro && infoLivelli) {
+    const numeroSerie = radice.querySelector<HTMLElement>('.dq-k-d b');
+    const aggiorna = () => {
+      const l = livelloScelto();
+      const quante = l ? infoLivelli.conteggi[l] : Object.values(infoLivelli.conteggi).reduce((a, b) => a + b, 0);
+      if (numeroSerie) numeroSerie.textContent = String(Math.min(infoLivelli.serie, quante));
+    };
+    filtro.addEventListener('livello', aggiorna);
+    aggiorna();
   }
 
   async function invia() {

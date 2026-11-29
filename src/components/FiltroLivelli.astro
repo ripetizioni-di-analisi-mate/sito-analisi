@@ -1,0 +1,65 @@
+---
+// Pillole Tutti · Base · Intermedio · Avanzato (29/11/2026, versione B scelta da Carmine).
+// Negli esercizi da fare e negli esercizi svolti nascondono gli elementi [data-livello] di un altro livello;
+// nelle domande a tempo scelgono il livello della serie (lo legge lo script della pagina da data-scelto).
+// La scelta vale per tutta la materia e resta nel browser (localStorage livello-<materia>).
+import { nomiLivelli, tacche, type Livello } from '../lib/livelli-esercizi';
+interface Props { materia: string; lingua: string; conteggi: Record<Livello, number>; modo: 'filtra' | 'scegli'; contenitore?: string }
+const { materia, lingua, conteggi, modo, contenitore = '' } = Astro.props;
+const nomi = nomiLivelli(materia, lingua);
+const totale = conteggi[1] + conteggi[2] + conteggi[3];
+const tutti = lingua === 'en' ? 'All' : 'Tutti';
+const etichetta = lingua === 'en' ? 'Difficulty level' : 'Livello di difficoltà';
+---
+<div class="lvf" role="group" aria-label={etichetta} data-materia={materia} data-modo={modo} data-contenitore={contenitore} data-scelto="0">
+  <button type="button" class="on" data-livello="0" aria-pressed="true">{tutti} <small>{totale}</small></button>
+  {([1, 2, 3] as Livello[]).filter((l) => conteggi[l] > 0).map((l) => (
+    <button type="button" data-livello={l} aria-pressed="false"><Fragment set:html={tacche(l)} />{nomi[l - 1]} <small>{conteggi[l]}</small></button>
+  ))}
+</div>
+
+<style is:global>
+  .lv-t { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; flex: none; }
+  .lv-t i { display: block; width: 4px; border-radius: 1.5px; background: var(--riga); }
+  .lv-t i:nth-child(1) { height: 6px; } .lv-t i:nth-child(2) { height: 10px; } .lv-t i:nth-child(3) { height: 14px; }
+  .lv-t[data-l="1"] i:nth-child(-n+1), .lv-t[data-l="2"] i:nth-child(-n+2), .lv-t[data-l="3"] i:nth-child(-n+3) { background: var(--verde); }
+  .lvf { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.2rem 0 0.9rem; font-family: var(--ui); }
+  .lvf button { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.25rem; padding: 0.32rem 0.85rem; border: 1px solid var(--riga); border-radius: 999px; background: #fff; font: 600 0.86rem var(--ui); color: var(--inchiostro-2); cursor: pointer; }
+  .lvf button:hover { border-color: color-mix(in srgb, var(--verde) 45%, var(--riga)); }
+  .lvf button.on { border-color: var(--verde); color: var(--verde); background: color-mix(in srgb, var(--verde) 7%, #fff); }
+  .lvf button:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+  .lvf small { font-weight: 500; font-size: 0.8rem; color: var(--inchiostro-2); }
+  /* Etichetta del livello nelle righe e nelle carte. */
+  .lv-et { display: inline-flex; align-items: center; gap: 0.4rem; flex: none; font: 500 0.8rem var(--ui); color: var(--inchiostro-2); white-space: nowrap; }
+  [data-livello][hidden] { display: none !important; }
+  @media (max-width: 720px) {
+    .lvf { gap: 0.3rem; }
+    .lvf button { padding: 0.28rem 0.6rem; font-size: 0.8rem; gap: 0.3rem; }
+    .lvf small { display: none; }
+    .lv-et > span:not(.lv-t) { display: none; }
+  }
+</style>
+
+<script>
+  for (const f of document.querySelectorAll<HTMLElement>('.lvf')) {
+    const chiave = `livello-${f.dataset.materia}`;
+    const tasti = [...f.querySelectorAll<HTMLButtonElement>('button')];
+    const applica = (l: string) => {
+      if (!tasti.some((t) => t.dataset.livello === l)) l = '0';
+      tasti.forEach((t) => { const on = t.dataset.livello === l; t.classList.toggle('on', on); t.setAttribute('aria-pressed', String(on)); });
+      f.dataset.scelto = l;
+      if (f.dataset.modo === 'filtra') {
+        const radice = (f.dataset.contenitore && document.querySelector(f.dataset.contenitore)) || f.parentElement!;
+        for (const el of radice.querySelectorAll<HTMLElement>('[data-livello]:not(button)')) el.hidden = l !== '0' && el.dataset.livello !== l;
+      }
+      f.dispatchEvent(new CustomEvent('livello', { detail: Number(l), bubbles: true }));
+    };
+    let salvato = '0';
+    try { salvato = localStorage.getItem(chiave) || '0'; } catch { /* niente memoria */ }
+    applica(salvato);
+    tasti.forEach((t) => t.addEventListener('click', () => {
+      applica(t.dataset.livello!);
+      try { localStorage.setItem(chiave, t.dataset.livello!); } catch { /* niente memoria */ }
+    }));
+  }
+</script>

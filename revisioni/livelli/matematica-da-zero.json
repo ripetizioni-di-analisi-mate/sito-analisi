@@ -1,0 +1,1144 @@
+{
+ "matematica-da-zero": {
+  "decimali-e-percentuali": {
+   "dafare": {
+    "1": [
+     1,
+     "addizione e sottrazione di decimali in fila"
+    ],
+    "2": [
+     1,
+     "moltiplicazione diretta fra due decimali"
+    ],
+    "3": [
+     1,
+     "divisione con divisore decimale, si sposta la virgola"
+    ],
+    "4": [
+     1,
+     "arrotondamento ai decimi e ai centesimi"
+    ],
+    "5": [
+     2,
+     "due divisioni e classificazione limitato o periodico"
+    ],
+    "6": [
+     1,
+     "frazione generatrice di un periodico semplice e semplificazione"
+    ],
+    "7": [
+     2,
+     "periodico misto con parte intera, regola con antiperiodo"
+    ],
+    "8": [
+     3,
+     "espressione con periodico e decimale da trasformare in frazioni"
+    ],
+    "9": [
+     2,
+     "proporzione con termine incognito e prodotti fra decimali"
+    ],
+    "10": [
+     1,
+     "percentuale di un numero e decimale in percentuale, due calcoli diretti"
+    ],
+    "11": [
+     1,
+     "rapporto fra parte e totale espresso in percentuale"
+    ],
+    "12": [
+     2,
+     "scala di una carta con conversione da km a cm"
+    ],
+    "13": [
+     2,
+     "problema di proporzionalità inversa"
+    ],
+    "14": [
+     3,
+     "aumento e sconto in successione e variazione complessiva"
+    ]
+   },
+   "svolti": {
+    "1": [
+     1,
+     "operazioni dirette con i decimali, un'espressione finale"
+    ],
+    "2": [
+     1,
+     "confronti e arrotondamenti con un caso di riporto"
+    ],
+    "3": [
+     2,
+     "divisioni con periodo, regola dei denominatori sulla frazione ridotta"
+    ],
+    "4": [
+     2,
+     "frazioni generatrici di periodici misti ed espressione con periodici"
+    ],
+    "5": [
+     2,
+     "proporzioni con decimali e con frazioni"
+    ],
+    "6": [
+     1,
+     "percentuale di un numero, numero in percentuale, problema inverso"
+    ],
+    "7": [
+     2,
+     "problemi di scala e di proporzionalità diretta e inversa"
+    ],
+    "8": [
+     2,
+     "sconti, aumenti, problema inverso, sconti successivi"
+    ]
+   },
+   "note": "Esercizi da fare: solo 2 di livello avanzato (8 e 14); il capitolo ha pochi esercizi a più passaggi in catena. Schede svolte: nessuna di livello avanzato; la scheda 8 contiene un esercizio avanzato (sconti successivi) ma la maggioranza è intermedia. Domande: tutte con il testo proprio; nessun errore trovato nelle risposte controllate."
+  },
+  "disequazioni-primo-grado": {
+   "dafare": {
+    "1": [
+     1,
+     "moltiplicazione di una disuguaglianza per un numero negativo"
+    ],
+    "2": [
+     1,
+     "disequazione intera in due passaggi, coefficiente positivo"
+    ],
+    "3": [
+     2,
+     "prodotti da svolgere, segno meno davanti e coefficiente negativo"
+    ],
+    "4": [
+     3,
+     "due frazioni con mcm, segno meno davanti alla seconda e risultato frazionario"
+    ],
+    "5": [
+     2,
+     "prodotto da svolgere e riconoscimento della disequazione mai verificata"
+    ],
+    "6": [
+     2,
+     "prodotti da svolgere e riconoscimento della disequazione sempre verificata"
+    ],
+    "7": [
+     1,
+     "sistema di due disequazioni dirette e intersezione"
+    ],
+    "8": [
+     2,
+     "sistema con una disequazione a coefficiente negativo"
+    ],
+    "9": [
+     3,
+     "schema dei segni di un prodotto con un fattore a coefficiente negativo"
+    ],
+    "10": [
+     3,
+     "disequazione fratta con condizione di esistenza e denominatore a coefficiente negativo"
+    ],
+    "11": [
+     3,
+     "problema tradotto in un sistema e scelta dei numeri interi"
+    ],
+    "12": [
+     2,
+     "confronto di due tariffe con decimali e scelta del primo intero"
+    ],
+    "13": [
+     2,
+     "problema a parole con una disequazione in due passaggi"
+    ],
+    "14": [
+     2,
+     "problema con il perimetro da scrivere in funzione del lato"
+    ]
+   },
+   "svolti": {
+    "1": [
+     1,
+     "proprietà delle disuguaglianze, verifica delle soluzioni, intervalli"
+    ],
+    "2": [
+     1,
+     "disequazioni intere con trasporto e divisione"
+    ],
+    "3": [
+     2,
+     "prodotti e prodotti notevoli da svolgere prima di risolvere"
+    ],
+    "4": [
+     2,
+     "disequazioni con frazioni e minimo comune multiplo"
+    ],
+    "5": [
+     2,
+     "calcoli che portano a disequazioni sempre o mai verificate"
+    ],
+    "6": [
+     2,
+     "sistemi di due o tre disequazioni e intersezione delle soluzioni"
+    ],
+    "7": [
+     3,
+     "schema dei segni di prodotti e quozienti con condizione di esistenza"
+    ],
+    "8": [
+     2,
+     "problemi a parole tradotti in una disequazione, uno con un sistema"
+    ]
+   },
+   "note": "Una sola scheda svolta di livello 3 (la 7, prodotti e quozienti); nella scheda 4 l'esercizio 3 e nella scheda 8 l'esercizio 4 sono di livello 3, ma la maggioranza della scheda è intermedia. Domande di livello 3 solo 8 su 90, quasi tutte su segno di prodotti e quozienti o su problemi con numeri interi: il capitolo è di base e le domande sono in prevalenza dirette. Nessuna domanda a testo vuoto, nessuna fuori tema, nessun errore trovato."
+  },
+  "divisibilita": {
+   "dafare": {
+    "1": [
+     1,
+     "elenco dei divisori di un numero piccolo"
+    ],
+    "2": [
+     1,
+     "criterio del 4 applicato a tre numeri"
+    ],
+    "3": [
+     2,
+     "tre criteri diversi sullo stesso numero"
+    ],
+    "4": [
+     2,
+     "prove di divisione con la regola di arresto"
+    ],
+    "5": [
+     1,
+     "scomposizione diretta con lo schema in colonna"
+    ],
+    "6": [
+     1,
+     "scomposizione diretta con lo schema in colonna"
+    ],
+    "7": [
+     2,
+     "due scomposizioni e regola del MCD"
+    ],
+    "8": [
+     1,
+     "mcm di due numeri con scomposizioni immediate"
+    ],
+    "9": [
+     3,
+     "MCD e mcm di tre numeri, tre scomposizioni"
+    ],
+    "10": [
+     2,
+     "verifica dei primi tra loro e mcm come prodotto"
+    ],
+    "11": [
+     2,
+     "problema con il MCD e due divisioni"
+    ],
+    "12": [
+     3,
+     "MCD, perimetro e conteggio dei pali"
+    ],
+    "13": [
+     2,
+     "problema a parole con un solo mcm"
+    ],
+    "14": [
+     2,
+     "mcm e due divisioni per le confezioni"
+    ]
+   },
+   "svolti": {
+    "1": [
+     1,
+     "elenchi di multipli e divisori"
+    ],
+    "2": [
+     1,
+     "criteri di divisibilità applicati in modo diretto"
+    ],
+    "3": [
+     2,
+     "prove di primalità con la regola di arresto e crivello"
+    ],
+    "4": [
+     1,
+     "scomposizioni con lo schema in colonna"
+    ],
+    "5": [
+     2,
+     "MCD con scomposizioni, anche di tre numeri"
+    ],
+    "6": [
+     2,
+     "mcm con scomposizioni e prodotto di MCD e mcm"
+    ],
+    "7": [
+     3,
+     "problemi con il MCD e più calcoli successivi"
+    ],
+    "8": [
+     3,
+     "problemi con il mcm, anche con tre numeri e vincoli"
+    ]
+   },
+   "note": "Esercizi da fare di livello 3 solo due (9 e 12): il capitolo ha soprattutto applicazioni dirette; 10 e 14 sono al confine fra 2 e 3. Schede: le 7 e 8 contengono anche esercizi di livello 2 (un solo MCD o mcm con divisioni), ma la maggioranza è a più passaggi. Domande: nessuna con il testo vuoto; nessun errore trovato; livello 3 solo per problemi con MCD o mcm seguiti da più calcoli (pezzi, pali, cubetti, ingranaggi, mattonelle, resto uguale)."
+  },
+  "equazioni-primo-grado": {
+   "dafare": {
+    "1": [
+     1,
+     "regola del trasporto e verifica, due passaggi"
+    ],
+    "2": [
+     2,
+     "due prodotti con segno meno, riduzione e trasporto"
+    ],
+    "3": [
+     3,
+     "due quadrati di binomio, differenza con cambio di segno, poi risoluzione"
+    ],
+    "4": [
+     2,
+     "minimo comune multiplo, prodotti con segno meno, risoluzione"
+    ],
+    "5": [
+     2,
+     "frazioni in entrambi i membri, minimo comune multiplo e trasporto"
+    ],
+    "6": [
+     1,
+     "un prodotto, riduzione a zero per x uguale a zero e classificazione"
+    ],
+    "7": [
+     1,
+     "un prodotto, riduzione e classificazione come impossibile"
+    ],
+    "8": [
+     2,
+     "condizioni di esistenza, prodotto in croce, risoluzione e controllo"
+    ],
+    "9": [
+     2,
+     "condizione di esistenza e soluzione da scartare"
+    ],
+    "10": [
+     2,
+     "formula inversa con coefficiente frazionario e calcolo numerico"
+    ],
+    "11": [
+     1,
+     "numeri consecutivi, equazione diretta in due passaggi"
+    ],
+    "12": [
+     3,
+     "due età legate fra loro, condizione futura, due risposte"
+    ],
+    "13": [
+     1,
+     "prezzo scontato, una divisione"
+    ],
+    "14": [
+     3,
+     "problema di moto con tre richieste: tempo e due distanze"
+    ]
+   },
+   "svolti": {
+    "1": [
+     1,
+     "equazioni intere senza prodotti, trasporto e divisione"
+    ],
+    "2": [
+     2,
+     "prodotti e prodotti notevoli, crescono fino a calcoli in catena"
+    ],
+    "3": [
+     2,
+     "denominatori numerici con minimo comune multiplo e segni"
+    ],
+    "4": [
+     2,
+     "classificazione dopo prodotti o denominatori"
+    ],
+    "5": [
+     2,
+     "equazioni fratte con condizioni di esistenza e soluzioni da scartare"
+    ],
+    "6": [
+     1,
+     "formule inverse in due passaggi con sostituzione"
+    ],
+    "7": [
+     2,
+     "problemi su numeri ed età, traduzione e risoluzione"
+    ],
+    "8": [
+     3,
+     "problemi con prezzi, perimetri e moto, più dati e più richieste"
+    ]
+   },
+   "note": "Una sola scheda svolta di livello 3 (la 8): le schede 2 e 5 hanno l'ultimo esercizio avanzato, ma la maggioranza è intermedia. Domande di livello 3 poche (8 su 90), coerente con un capitolo di Matematica zero. Nessuna domanda con il testo vuoto. Soluzioni degli esercizi da fare controllate: nessun errore trovato."
+  },
+  "frazioni": {
+   "dafare": {
+    "1": [
+     1,
+     "frazione impropria in intero più frazione propria"
+    ],
+    "2": [
+     1,
+     "riduzione ai minimi termini"
+    ],
+    "3": [
+     1,
+     "frazione equivalente con denominatore dato"
+    ],
+    "4": [
+     1,
+     "confronto di due frazioni"
+    ],
+    "5": [
+     2,
+     "ordinamento di quattro frazioni"
+    ],
+    "6": [
+     2,
+     "somma algebrica di tre frazioni"
+    ],
+    "7": [
+     2,
+     "sottrazione di due frazioni da un intero"
+    ],
+    "8": [
+     2,
+     "prodotto e quoziente in catena"
+    ],
+    "9": [
+     3,
+     "espressione con potenza e prodotto"
+    ],
+    "10": [
+     3,
+     "espressione con parentesi annidate e frazioni negative"
+    ],
+    "11": [
+     1,
+     "frazione di un numero e una sottrazione"
+    ],
+    "12": [
+     1,
+     "frazione di un numero e una sottrazione"
+    ],
+    "13": [
+     2,
+     "problema inverso"
+    ],
+    "14": [
+     3,
+     "frazione del resto"
+    ]
+   },
+   "svolti": {
+    "1": [
+     1,
+     "classificazione, intero più frazione propria, frazioni sulla retta"
+    ],
+    "2": [
+     1,
+     "frazioni equivalenti e riduzione ai minimi termini"
+    ],
+    "3": [
+     1,
+     "confronto di due frazioni, una sola richiesta di ordinamento"
+    ],
+    "4": [
+     2,
+     "somme algebriche di tre frazioni, con interi e segni"
+    ],
+    "5": [
+     2,
+     "prodotti e quozienti con semplificazione, potenze e catene"
+    ],
+    "6": [
+     3,
+     "espressioni con parentesi, potenze e più operazioni"
+    ],
+    "7": [
+     2,
+     "frazione di una quantità con il resto e la frazione complementare"
+    ],
+    "8": [
+     2,
+     "problemi inversi, uno con la frazione del resto"
+    ]
+   },
+   "note": "Domande: nessuna con il testo vuoto, tutte hanno il testo proprio. Le domande di livello 3 sono solo 4 (73 frazione del resto; 84, 85, 89 espressioni con tre o più operazioni): il capitolo ha poche domande avanzate. Schede svolte: un solo livello 3 (scheda 6); la scheda 3 ha l'ordinamento di quattro frazioni (intermedio) ma la maggioranza degli esercizi è base. Nelle domande controllate a campione le risposte corrette (25, 29, 37, 42, 53, 65, 69, 73, 77, 79, 80, 81, 84-90) risultano giuste; nessun errore trovato."
+  },
+  "geometria-di-base": {
+   "dafare": {
+    "1": [
+     1,
+     "complementare e supplementare con una sottrazione ciascuno"
+    ],
+    "2": [
+     1,
+     "angoli opposti al vertice e un supplementare"
+    ],
+    "3": [
+     1,
+     "terzo angolo dalla somma e classificazione diretta"
+    ],
+    "4": [
+     2,
+     "somma degli angoli e proprietà dell'isoscele, due passaggi"
+    ],
+    "5": [
+     1,
+     "quarto angolo con la somma degli angoli del quadrilatero"
+    ],
+    "6": [
+     1,
+     "formula dell'area del trapezio applicata direttamente"
+    ],
+    "7": [
+     2,
+     "area del rombo e conversione in metri quadrati"
+    ],
+    "8": [
+     1,
+     "teorema di Pitagora applicato direttamente"
+    ],
+    "9": [
+     2,
+     "teorema di Pitagora inverso per un cateto"
+    ],
+    "10": [
+     2,
+     "due formule del cerchio, con pi greco e approssimato"
+    ],
+    "11": [
+     1,
+     "due equivalenze tra unità di area"
+    ],
+    "12": [
+     2,
+     "perimetro del rettangolo e moltiplicazione per i giri"
+    ],
+    "13": [
+     3,
+     "conversione, piastrelle per lato o rapporto delle aree, più passaggi"
+    ],
+    "14": [
+     2,
+     "volume del parallelepipedo e conversione in litri"
+    ]
+   },
+   "svolti": {
+    "1": [
+     1,
+     "complementari, supplementari e opposti al vertice in modo diretto"
+    ],
+    "2": [
+     1,
+     "somma degli angoli di triangoli e quadrilateri"
+    ],
+    "3": [
+     2,
+     "perimetri e aree con problemi inversi e conversioni"
+    ],
+    "4": [
+     1,
+     "formule delle aree applicate direttamente"
+    ],
+    "5": [
+     2,
+     "Pitagora diretto e inverso, diagonale e altezza dell'isoscele"
+    ],
+    "6": [
+     2,
+     "circonferenza e area con raggio dal diametro o dall'area"
+    ],
+    "7": [
+     3,
+     "problemi pratici a più passaggi con conversioni e arrotondamenti"
+    ],
+    "8": [
+     2,
+     "volumi con conversione in litri, un problema a più passaggi"
+    ]
+   },
+   "note": "Capitolo di base: gli esercizi avanzati sono pochi. Esercizi da fare: un solo esercizio di livello 3 (13, le piastrelle); schede svolte: una sola scheda di livello 3 (7, problemi pratici). Le schede 5, 6 e 8 mescolano esercizi di livello 1, 2 e 3 (Pitagora inverso e altezza dell'isoscele nella 5, piscina con la pompa nella 8): il livello è quello prevalente. Nessuna domanda con il testo vuoto, nessuna fuori tema, nessun errore trovato nei risultati."
+  },
+  "monomi-e-polinomi": {
+   "dafare": {
+    "1": [
+     1,
+     "sostituzione diretta di due valori in un'espressione"
+    ],
+    "2": [
+     1,
+     "scrivere un'espressione di primo grado e calcolarla"
+    ],
+    "3": [
+     1,
+     "riduzione dei termini simili, ordinamento e grado"
+    ],
+    "4": [
+     1,
+     "prodotto di due monomi con coefficienti frazionari"
+    ],
+    "5": [
+     3,
+     "potenza, quoziente di monomi e somma in catena"
+    ],
+    "6": [
+     2,
+     "problema a parole con somma di monomi simili e valore"
+    ],
+    "7": [
+     2,
+     "due prodotti monomio per polinomio e riduzione"
+    ],
+    "8": [
+     2,
+     "prodotto di due binomi e perimetro da un problema"
+    ],
+    "9": [
+     1,
+     "quadrato di un binomio applicato in modo diretto"
+    ],
+    "10": [
+     3,
+     "somma per differenza e quadrato di un binomio sottratti con i segni"
+    ],
+    "11": [
+     2,
+     "quadrato di un trinomio con segni negativi"
+    ],
+    "12": [
+     2,
+     "cubo di una differenza con segni alterni e tripli prodotti"
+    ],
+    "13": [
+     1,
+     "divisione termine per termine per un monomio"
+    ],
+    "14": [
+     3,
+     "problema da tradurre in somma per differenza e confronto di aree"
+    ]
+   },
+   "svolti": {
+    "1": [
+     1,
+     "valori di espressioni per sostituzione"
+    ],
+    "2": [
+     1,
+     "somme, prodotti e potenze di monomi"
+    ],
+    "3": [
+     2,
+     "somme di polinomi e prodotti monomio per polinomio con riduzione"
+    ],
+    "4": [
+     2,
+     "prodotti di polinomi con riduzione dei termini simili"
+    ],
+    "5": [
+     2,
+     "quadrati di binomi e somme per differenze, anche in espressioni"
+    ],
+    "6": [
+     2,
+     "quadrati di trinomi e cubi di binomi con segni"
+    ],
+    "7": [
+     2,
+     "divisioni per un monomio, anche negativo o dentro un'espressione"
+    ],
+    "8": [
+     3,
+     "problemi a più passaggi da tradurre in calcolo letterale"
+    ]
+   },
+   "note": "Schede svolte: un solo livello Avanzato (scheda 8); le schede 5 e 7 crescono da esercizi base a un'espressione avanzata e sono classificate Intermedio. Domande a tempo: quasi tutte di uno o due passaggi, un solo livello Avanzato (73, due prodotti notevoli sottratti). Nessuna domanda con il testo vuoto; nessun errore trovato nei risultati controllati."
+  },
+  "numeri-naturali": {
+   "dafare": {
+    "1": [
+     1,
+     "ordine crescente di quattro numeri di quattro cifre"
+    ],
+    "2": [
+     1,
+     "scrittura con le potenze di 10, una sola regola"
+    ],
+    "3": [
+     1,
+     "una sottrazione con la prova"
+    ],
+    "4": [
+     1,
+     "una divisione con resto in un problema"
+    ],
+    "5": [
+     2,
+     "problema inverso, prodotto più resto"
+    ],
+    "6": [
+     1,
+     "un raggruppamento con la proprietà associativa"
+    ],
+    "7": [
+     2,
+     "riscrittura di 99, distributiva e sottrazione"
+    ],
+    "8": [
+     2,
+     "tre potenze e una somma algebrica"
+    ],
+    "9": [
+     2,
+     "potenza, prodotto, divisione e somma con la precedenza"
+    ],
+    "10": [
+     2,
+     "tonde e quadre, tre passaggi lineari"
+    ],
+    "11": [
+     3,
+     "tonde, quadre e graffe con una potenza"
+    ],
+    "12": [
+     3,
+     "espressione da costruire dal testo con parentesi"
+    ],
+    "13": [
+     2,
+     "problema a parole con tre operazioni in fila"
+    ],
+    "14": [
+     3,
+     "divisione con resto da interpretare e posti liberi"
+    ]
+   },
+   "svolti": {
+    "1": [
+     1,
+     "valore posizionale, ordine e retta dei numeri"
+    ],
+    "2": [
+     1,
+     "addizioni e sottrazioni dirette con la prova"
+    ],
+    "3": [
+     2,
+     "divisioni con resto, dividendo e tutti i numeri con un quoziente dato"
+    ],
+    "4": [
+     2,
+     "calcoli con associativa, distributiva e raccoglimento"
+    ],
+    "5": [
+     1,
+     "calcolo e confronto di potenze"
+    ],
+    "6": [
+     2,
+     "espressioni senza parentesi con potenze e precedenza"
+    ],
+    "7": [
+     3,
+     "espressioni con tonde, quadre e graffe annidate"
+    ],
+    "8": [
+     3,
+     "problemi a più passaggi con interpretazione dei dati"
+    ]
+   },
+   "note": "Capitolo di base: le domande avanzate sono solo 4 (22 scambio di cifre e variazione del numero, 83 tonde quadre e graffe, 86 espressione da costruire dal testo, 87 parentesi eliminabili da valutare in quattro espressioni). Livelli dei file da fare: 5 base, 6 intermedi, 3 avanzati; schede: 3 base, 3 intermedie, 2 avanzate. Nessuna domanda ha il testo vuoto. Risposte corrette ricontrollate a mano su tutte le 90 domande: nessun errore trovato. Le schede 3 e 4 sono a metà fra base e intermedio (primi due esercizi diretti, ultimi due inversi o con raccoglimento)."
+  },
+  "numeri-relativi": {
+   "dafare": {
+    "1": [
+     1,
+     "ordinare sei numeri relativi con la regola del confronto"
+    ],
+    "2": [
+     1,
+     "tre valori assoluti, una somma e l'opposto, con numeri semplici"
+    ],
+    "3": [
+     1,
+     "somma di quattro numeri raggruppando positivi e negativi"
+    ],
+    "4": [
+     1,
+     "tre sottrazioni dirette con l'opposto"
+    ],
+    "5": [
+     2,
+     "togliere le parentesi da cinque termini e poi sommare, attenzione ai segni"
+    ],
+    "6": [
+     2,
+     "segno meno davanti a tre parentesi, poi somma algebrica"
+    ],
+    "7": [
+     1,
+     "prodotto di quattro fattori con il conteggio dei negativi"
+    ],
+    "8": [
+     2,
+     "tre operazioni in sequenza da sinistra a destra con la regola dei segni"
+    ],
+    "9": [
+     2,
+     "quattro potenze con i casi da distinguere tra base negativa e meno davanti"
+    ],
+    "10": [
+     3,
+     "espressione con prodotti, quoziente e sottrazione di un negativo in catena"
+    ],
+    "11": [
+     3,
+     "espressione con potenze e tre livelli di parentesi"
+    ],
+    "12": [
+     2,
+     "problema con tre richieste, ognuna una sola operazione"
+    ],
+    "13": [
+     3,
+     "problema con prodotto per le rate e somma algebrica di più voci"
+    ],
+    "14": [
+     2,
+     "problema a parole con una sola sottrazione di un numero negativo"
+    ]
+   },
+   "svolti": {
+    "1": [
+     1,
+     "valori assoluti, opposti e confronti diretti"
+    ],
+    "2": [
+     1,
+     "addizioni di concordi e discordi, anche raggruppando i termini"
+    ],
+    "3": [
+     2,
+     "sottrazioni e somme algebriche con parentesi, anche annidate"
+    ],
+    "4": [
+     1,
+     "regola dei segni in prodotti e quozienti, eseguiti uno alla volta"
+    ],
+    "5": [
+     2,
+     "potenze con base negativa, confronto con il meno davanti e brevi espressioni"
+    ],
+    "6": [
+     3,
+     "espressioni con le quattro operazioni, potenze e più parentesi"
+    ],
+    "7": [
+     2,
+     "problemi su temperature e quote con due o tre spostamenti"
+    ],
+    "8": [
+     2,
+     "problemi su piani e saldi con più voci, l'ultimo con prodotto e confronto"
+    ]
+   },
+   "note": "Esercizi da fare: 5 Base, 6 Intermedio, 3 Avanzato. Schede svolte: 3 Base, 4 Intermedio, 1 Avanzato (solo la scheda 6, sulle espressioni, e quindi meno di 2 schede avanzate; la scheda 8 ha l'esercizio 3 di livello avanzato ma gli altri due sono intermedi). Domande a tempo: prevalgono le Base, come è naturale per un capitolo di Matematica zero; le Avanzate sono 4 (55 correzione di un addendo sbagliato, 84, 86 e 90 espressioni con potenze e parentesi). Nessuna domanda ha il testo vuoto; nessun errore trovato nelle risposte corrette."
+  },
+  "piano-cartesiano-e-retta": {
+   "dafare": {
+    "1": [
+     1,
+     "lettura del quadrante dal segno delle coordinate"
+    ],
+    "2": [
+     1,
+     "formula della distanza applicata direttamente"
+    ],
+    "3": [
+     2,
+     "problema inverso del punto medio, due equazioni"
+    ],
+    "4": [
+     1,
+     "formula del punto medio applicata direttamente"
+    ],
+    "5": [
+     1,
+     "sostituzioni in una funzione lineare e confronto"
+    ],
+    "6": [
+     1,
+     "isolare y e leggere coefficiente angolare e ordinata all'origine"
+    ],
+    "7": [
+     1,
+     "sostituire x = 0 e y = 0, due equazioni immediate"
+    ],
+    "8": [
+     2,
+     "coefficiente angolare e poi retta per un punto"
+    ],
+    "9": [
+     3,
+     "forma implicita, parallela e retta per un punto in catena"
+    ],
+    "10": [
+     2,
+     "opposto del reciproco e retta per un punto con frazioni"
+    ],
+    "11": [
+     2,
+     "sistema lineare con il metodo di sostituzione"
+    ],
+    "12": [
+     2,
+     "problema a parole: scrivere la retta e calcolare un valore"
+    ],
+    "13": [
+     3,
+     "problema da tradurre in sistema e risolvere, due richieste"
+    ],
+    "14": [
+     3,
+     "problema da tradurre in sistema e risolvere per riduzione"
+    ]
+   },
+   "svolti": {
+    "1": [
+     1,
+     "quadranti, punti sugli assi e distanze sugli assi"
+    ],
+    "2": [
+     2,
+     "distanze e punti medi, anche problema inverso e perimetro"
+    ],
+    "3": [
+     1,
+     "tabelle dei valori e appartenenza di un punto al grafico"
+    ],
+    "4": [
+     1,
+     "forma esplicita, intersezioni con gli assi, appartenenza"
+    ],
+    "5": [
+     2,
+     "coefficiente angolare da due punti e retta per un punto"
+    ],
+    "6": [
+     2,
+     "parallele e perpendicolari per un punto, anche con parametro"
+    ],
+    "7": [
+     3,
+     "sistemi con sostituzione e riduzione, anche impossibili e indeterminati"
+    ],
+    "8": [
+     3,
+     "problemi a parole tradotti in rette e sistemi"
+    ]
+   },
+   "note": "Nessuna domanda con il testo vuoto. Risposte corrette di tutte le 90 domande e soluzioni degli esercizi da fare ricontrollate: nessun errore trovato. Livello avanzato poco numeroso per il carattere del capitolo (Matematica zero): 3 esercizi da fare, 2 schede, 8 domande. Le schede 1, 2 e 6 hanno esercizi di livello misto; la scheda 7 ha due esercizi intermedi e due avanzati (riduzione con moltiplicazione, sistemi impossibili e indeterminati)."
+  },
+  "potenze-e-radici": {
+   "dafare": {
+    "1": [
+     1,
+     "prodotto e quoziente di potenze con la stessa base, regola diretta"
+    ],
+    "2": [
+     1,
+     "potenza di potenza e poi quoziente, due regole dirette"
+    ],
+    "3": [
+     1,
+     "potenza di un prodotto con lo stesso esponente, un passaggio"
+    ],
+    "4": [
+     3,
+     "cambio di base con due numeri primi, potenza di potenza, di un prodotto e quoziente in catena"
+    ],
+    "5": [
+     2,
+     "esponente negativo e zero, poi somma algebrica di frazioni"
+    ],
+    "6": [
+     2,
+     "prodotto in notazione scientifica con riporto del risultato alla forma normale"
+    ],
+    "7": [
+     2,
+     "due numeri in notazione scientifica e ordine di grandezza con il caso dell'arrotondamento"
+    ],
+    "8": [
+     2,
+     "radice quadrata e cubica di frazioni, poi differenza di frazioni"
+    ],
+    "9": [
+     3,
+     "tre radicali da semplificare portando fuori, poi somma di radicali simili"
+    ],
+    "10": [
+     2,
+     "razionalizzazione con semplificazione successiva della frazione"
+    ],
+    "11": [
+     1,
+     "radice di un quadrato perfetto e perimetro, due passaggi immediati"
+    ],
+    "12": [
+     3,
+     "stima della radice per tentativi prima tra interi e poi tra decimali"
+    ],
+    "13": [
+     1,
+     "radice cubica di un cubo perfetto e area delle sei facce"
+    ],
+    "14": [
+     2,
+     "prodotto con una potenza di dieci, forma normale e cambio di unità"
+    ]
+   },
+   "svolti": {
+    "1": [
+     1,
+     "prodotti e quozienti con la stessa base, regole applicate in modo diretto"
+    ],
+    "2": [
+     2,
+     "stesso esponente e cambi di base, due o tre regole nello stesso calcolo"
+    ],
+    "3": [
+     2,
+     "esponenti zero e negativi combinati con somme di frazioni e regole delle potenze"
+    ],
+    "4": [
+     2,
+     "calcoli in notazione scientifica con riporto alla forma normale e ordine di grandezza"
+    ],
+    "5": [
+     1,
+     "radici di quadrati e cubi perfetti, anche con la scomposizione, e stima diretta"
+    ],
+    "6": [
+     3,
+     "semplificazioni di più radicali, prodotti e quozienti, poi somme di radicali simili"
+    ],
+    "7": [
+     2,
+     "razionalizzazioni con semplificazione, l'ultimo esercizio con somma di radicali"
+    ],
+    "8": [
+     3,
+     "problemi a più passaggi con radici, esponenti negativi e notazione scientifica"
+    ]
+   },
+   "note": "Nessuna domanda a testo vuoto: tutte classificate sul proprio testo. Risposte corrette controllate a mente (fra cui 21, 48, 64, 75, 78, 81, 82): nessun errore trovato. Le domande di livello 3 sono solo 5 su 90 (14, 21, 73, 78, 82): il capitolo è di base e la maggior parte delle domande chiede una sola regola. Esercizi da fare: 5 di livello 1, 6 di livello 2, 3 di livello 3. Schede: 2 di livello 1, 4 di livello 2, 2 di livello 3."
+  },
+  "scomposizione": {
+   "dafare": {
+    "1": [
+     1,
+     "raccoglimento totale di un monomio"
+    ],
+    "2": [
+     2,
+     "raccoglimento parziale in due passaggi"
+    ],
+    "3": [
+     1,
+     "differenza di quadrati diretta"
+    ],
+    "4": [
+     1,
+     "riconoscimento diretto del quadrato di binomio"
+    ],
+    "5": [
+     1,
+     "trinomio con somma e prodotto diretto"
+    ],
+    "6": [
+     1,
+     "formula della somma di cubi applicata direttamente"
+    ],
+    "7": [
+     2,
+     "raccoglimento totale seguito da differenza di quadrati"
+    ],
+    "8": [
+     2,
+     "due scomposizioni diverse, poi MCD e mcm"
+    ],
+    "9": [
+     2,
+     "scomposizione di numeratore e denominatore, condizioni e semplificazione"
+    ],
+    "10": [
+     3,
+     "condizioni, denominatore comune, sviluppo del numeratore e raccoglimento"
+    ],
+    "11": [
+     1,
+     "differenza di quadrati con numeri, un solo passaggio"
+    ],
+    "12": [
+     2,
+     "quadrato di binomio, poi lato e perimetro per un valore"
+    ],
+    "13": [
+     2,
+     "scomposizione del trinomio, lato mancante e perimetro"
+    ],
+    "14": [
+     3,
+     "problema tradotto in differenza di frazioni algebriche e valutato"
+    ]
+   },
+   "svolti": {
+    "1": [
+     1,
+     "raccoglimenti totali diretti e parziali semplici"
+    ],
+    "2": [
+     1,
+     "differenze di quadrati e quadrati di binomio riconosciuti direttamente"
+    ],
+    "3": [
+     1,
+     "trinomi con somma e prodotto, quasi tutti diretti"
+    ],
+    "4": [
+     1,
+     "somme e differenze di cubi con la formula diretta"
+    ],
+    "5": [
+     2,
+     "scomposizione di due o tre polinomi, poi MCD e mcm"
+    ],
+    "6": [
+     2,
+     "condizioni di esistenza e semplificazione dopo due scomposizioni"
+    ],
+    "7": [
+     3,
+     "operazioni tra frazioni algebriche con mcm, scomposizioni e semplificazioni"
+    ],
+    "8": [
+     2,
+     "problemi crescenti: area, lato mancante, tempo come frazione algebrica"
+    ]
+   },
+   "note": "Livello 3 negli esercizi da fare: solo 2 esercizi (10 e 14), le altre tracce sono dirette o in due passaggi. Livello 3 nelle schede svolte: solo la scheda 7; la scheda 8 ha un esercizio per livello e la 1 e la 2 hanno due esercizi base e due intermedi (classificate base). Domande un po' laterali rispetto al capitolo: 6 (equazione di primo grado), 33, 35, 73, 74 (valori numerici di polinomi e frazioni). Nessuna domanda con testo vuoto. Nessun errore trovato nelle risposte controllate."
+  }
+ }
+}

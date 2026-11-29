@@ -1428,7 +1428,7 @@ export default {
       return json({ token, domanda }, 200, nessunaCache);
     }
     if (p === '/api/domande/prossima' && POST) {
-      const { materia, argomento, id, viste, recenti, lingua } = await req.json().catch(() => ({}));
+      const { materia, argomento, id, viste, recenti, lingua, livello } = await req.json().catch(() => ({}));
       const l = linguaQuiz(lingua);
       const io = await utenteCollegato(env, req).catch(() => null);
       const usaBloccato = corsoUsaRiservato(materia, io);
@@ -1495,9 +1495,14 @@ export default {
         const viste2 = new Set(Array.isArray(recenti) ? recenti.filter((x) => typeof x === 'string').slice(-300) : []);
         const mescola = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
         const pila = (g) => [...mescola(g.filter((x) => !viste2.has(x.id))), ...mescola(g.filter((x) => viste2.has(x.id)))];
-        const pile = mescola(gruppi).map(pila);
+        // Serie di un solo livello (29/11/2026, livelli di difficoltà: src/data/livelli-esercizi.json); senza domande di quel livello, tutte.
+        const livelloScelto = [1, 2, 3].includes(livello) && !ripasso ? livello : 0;
+        const delLivello = livelloScelto ? gruppi.map((g) => g.filter((x) => x.l === livelloScelto)).filter((g) => g.length) : [];
+        const gruppiSerie = delLivello.length ? delLivello : gruppi;
+        const quante = gruppiSerie.reduce((t, g) => t + g.length, 0);
+        const pile = mescola(gruppiSerie).map(pila);
         ordine = [];
-        while (ordine.length < Math.min(DOMANDE_SESSIONE, elenco.length)) for (const pl of pile) if (pl.length && ordine.length < DOMANDE_SESSIONE) ordine.push(pl.shift().id);
+        while (ordine.length < Math.min(DOMANDE_SESSIONE, quante)) for (const pl of pile) if (pl.length && ordine.length < DOMANDE_SESSIONE) ordine.push(pl.shift().id);
         if (ripasso) ordine = mescola(ordine);
         q = elenco.find((x) => x.id === ordine[0]);
       }
@@ -1510,7 +1515,7 @@ export default {
           : argomentiCompleti[argomento].length;
         lunghezzaSerie = Math.min(DOMANDE_SESSIONE, totaleCompleto);
       }
-      return json({ token, id: q.id, numero: q.n, testo: q.testo, scelte: q.scelte, ordine: ordine || [q.id], lunghezzaSerie, totale: elenco.length, secondi: PUNTI.secondiDomanda, collegato: Boolean(io) },
+      return json({ token, id: q.id, numero: q.n, testo: q.testo, scelte: q.scelte, livello: q.l, ordine: ordine || [q.id], lunghezzaSerie, totale: elenco.length, secondi: PUNTI.secondiDomanda, collegato: Boolean(io) },
         200, { 'cache-control': 'no-store' });
     }
     if (p === '/api/domande/rispondi' && POST) {

@@ -10,6 +10,8 @@ import { vicini, perArgomento, numero, disponibilitaStudio } from '../lib/nav';
 import { risultatoDi } from '../lib/risposte';
 import { chiavePubblica } from '../../worker/valuta.mjs';
 import VerificaRisposta from '../components/VerificaRisposta.astro';
+import FiltroLivelli from '../components/FiltroLivelli.astro';
+import { livelliSezione, nomiLivelli, perLivello, tacche, type Livello } from '../lib/livelli-esercizi';
 interface Props { lingua: Lingua; materia: string; argomento: string }
 const { lingua, materia, argomento } = Astro.props;
 const t = T(lingua);
@@ -22,6 +24,14 @@ const nonTradotta = voci.some((v) => !v.tradotta);
 const haAltra = voci.length > 0 && (await Promise.all(voci.map(({ voce }) =>
   voceL(lingua === 'it' ? 'en' : 'it', 'dafare', voce.id)))).every((v) => v.tradotta);
 const resi = await Promise.all(voci.map(async ({ voce: v }) => ({ v, Content: (await render(v)).Content })));
+// Livelli (29/11/2026, versione B scelta da Carmine): con la classificazione del capitolo gli esercizi vanno dal più semplice
+// al più difficile, con le tacche del livello e le pillole del filtro; il numero mostrato segue il nuovo ordine,
+// mentre indirizzi, chiavi di correzione e progressi restano legati al numero del file.
+const livelli = livelliSezione(materia, argomento, 'dafare', resi.map(({ v }) => numero(v.id)));
+const nomiLiv = nomiLivelli(materia, lingua);
+const inOrdine = livelli ? perLivello(resi, ({ v }) => livelli[numero(v.id)]) : resi;
+const conteggiLiv = { 1: 0, 2: 0, 3: 0 } as Record<Livello, number>;
+if (livelli) for (const l of Object.values(livelli)) conteggiLiv[l]++;
 const { precedente, successivo } = vicini(materia, argomento, 'esercizi', lingua, await disponibilitaStudio(materia, argomento, lingua));
 const base = `/${materia}/${argomento}`;
 // Elenco che si apre (26/11/2026, scelta B di Carmine sulle anteprime): una riga per esercizio con lo stato a destra;
@@ -74,12 +84,13 @@ const I = {
         <p><b><span class="df-fatti">0</span> {L.di} {voci.length}</b> {L.risolti}</p>
         <div class="df-barra" aria-hidden="true">{voci.map(() => <i />)}</div>
       </div>
-      {resi.map(({ v, Content }) => {
-        const n = numero(v.id), simile = simili[v.id];
+      {livelli && <FiltroLivelli materia={materia} lingua={lingua} conteggi={conteggiLiv} modo="filtra" contenitore=".df" />}
+      {inOrdine.map(({ v, Content }, i) => {
+        const n = numero(v.id), simile = simili[v.id], liv = livelli?.[n];
         return (
-          <section class="traccia df-voce" id={`esercizio-${n}`} data-n={n} data-pagina={link(lingua, `${base}/esercizi/${n}`)}>
+          <section class="traccia df-voce" id={`esercizio-${n}`} data-n={n} data-livello={liv} data-pagina={link(lingua, `${base}/esercizi/${n}`)}>
             <details name="df-esercizi">
-              <summary class="df-riga"><span class="df-num">{n}</span><h2>{v.data.titolo}</h2><span class="df-stato"></span><span class="df-frec" set:html={I.giu} /></summary>
+              <summary class="df-riga"><span class="df-num">{livelli ? i + 1 : n}</span><h2>{v.data.titolo}</h2>{liv && <span class="lv-et"><Fragment set:html={tacche(liv)} /><span>{nomiLiv[liv - 1]}</span></span>}<span class="df-stato"></span><span class="df-frec" set:html={I.giu} /></summary>
               <div class="df-corpo">
                 <div class="testo-studio"><Content /></div>
                 <VerificaRisposta id={v.id} tipo={risultati[v.id]?.tipo} primitiva={risultati[v.id]?.primitiva} unita={risultati[v.id]?.u} campi={risultati[v.id]?.tipo === 'multi' ? chiavePubblica(risultati[v.id]) : undefined} lingua={lingua} />
@@ -115,7 +126,7 @@ const I = {
   .df-barra i.ok { background: var(--verde); }
   .df-barra i.vista { background: color-mix(in srgb, var(--c-esempio) 70%, #fff); }
   .df .traccia { margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--riga); scroll-margin-top: 5rem; }
-  .df .traccia:first-of-type { border-top: 1px solid var(--riga); }
+  .df .traccia:first-of-type, .df .lvf + .traccia { border-top: 1px solid var(--riga); }
   .df-riga { display: flex; align-items: center; gap: 0.9rem; padding: 0.8rem 0.2rem; list-style: none; cursor: pointer; color: var(--inchiostro); }
   .df-riga::-webkit-details-marker { display: none; }
   .df-riga h2 { flex: 1; min-width: 0; margin: 0; font: 600 1.08rem/1.3 var(--titoli); color: inherit; }
