@@ -57,6 +57,10 @@
     "14": [
      3,
      "aumento e sconto in successione e variazione complessiva"
+    ],
+    "15": [
+     3,
+     "scala, consumo proporzionale e spesa in catena, tre richieste con prodotti fra decimali"
     ]
    },
    "svolti": {
@@ -91,6 +95,14 @@
     "8": [
      2,
      "sconti, aumenti, problema inverso, sconti successivi"
+    ],
+    "9": [
+     3,
+     "espressioni con decimali e periodici a più operazioni in catena, proporzione con termini periodici"
+    ],
+    "10": [
+     3,
+     "problemi a più richieste: IVA e sconto, rapporto con percentuale inversa, proporzionalità inversa e variazione percentuale"
     ]
    },
    "note": "Esercizi da fare: solo 2 di livello avanzato (8 e 14); il capitolo ha pochi esercizi a più passaggi in catena. Schede svolte: nessuna di livello avanzato; la scheda 8 contiene un esercizio avanzato (sconti successivi) ma la maggioranza è intermedia. Domande: tutte con il testo proprio; nessun errore trovato nelle risposte controllate."
@@ -186,6 +198,10 @@
     "8": [
      2,
      "problemi a parole tradotti in una disequazione, uno con un sistema"
+    ],
+    "9": [
+     3,
+     "sistemi con una disequazione con frazioni, prodotti, schema dei segni o fratta, e intersezione"
     ]
    },
    "note": "Una sola scheda svolta di livello 3 (la 7, prodotti e quozienti); nella scheda 4 l'esercizio 3 e nella scheda 8 l'esercizio 4 sono di livello 3, ma la maggioranza della scheda è intermedia. Domande di livello 3 solo 8 su 90, quasi tutte su segno di prodotti e quozienti o su problemi con numeri interi: il capitolo è di base e le domande sono in prevalenza dirette. Nessuna domanda a testo vuoto, nessuna fuori tema, nessun errore trovato."
@@ -247,6 +263,10 @@
     "14": [
      2,
      "mcm e due divisioni per le confezioni"
+    ],
+    "15": [
+     3,
+     "due criteri, mcm di 4 e 9 e due casi per le cifre"
     ]
    },
    "svolti": {
@@ -376,6 +396,10 @@
     "8": [
      3,
      "problemi con prezzi, perimetri e moto, più dati e più richieste"
+    ],
+    "9": [
+     3,
+     "frazioni con prodotti notevoli, eliminazione del termine di secondo grado e classificazione"
     ]
    },
    "note": "Una sola scheda svolta di livello 3 (la 8): le schede 2 e 5 hanno l'ultimo esercizio avanzato, ma la maggioranza è intermedia. Domande di livello 3 poche (8 su 90), coerente con un capitolo di Matematica zero. Nessuna domanda con il testo vuoto. Soluzioni degli esercizi da fare controllate: nessun errore trovato."
@@ -471,6 +495,10 @@
     "8": [
      2,
      "problemi inversi, uno con la frazione del resto"
+    ],
+    "9": [
+     3,
+     "problemi a più richieste con più regole: frazione di frazione, confronto, problema inverso, lavoro in comune"
     ]
    },
    "note": "Domande: nessuna con il testo vuoto, tutte hanno il testo proprio. Le domande di livello 3 sono solo 4 (73 frazione del resto; 84, 85, 89 espressioni con tre o più operazioni): il capitolo ha poche domande avanzate. Schede svolte: un solo livello 3 (scheda 6); la scheda 3 ha l'ordinamento di quattro frazioni (intermedio) ma la maggioranza degli esercizi è base. Nelle domande controllate a campione le risposte corrette (25, 29, 37, 42, 53, 65, 69, 73, 77, 79, 80, 81, 84-90) risultano giuste; nessun errore trovato."
@@ -532,6 +560,14 @@
     "14": [
      2,
      "volume del parallelepipedo e conversione in litri"
+    ],
+    "15": [
+     3,
+     "lato obliquo con Pitagora, poi perimetro e area del trapezio rettangolo"
+    ],
+    "16": [
+     3,
+     "problema inverso sul cilindro: litri in centimetri cubi, area di base, altezza e litri mancanti"
     ]
    },
    "svolti": {
@@ -566,6 +602,10 @@
     "8": [
      2,
      "volumi con conversione in litri, un problema a più passaggi"
+    ],
+    "9": [
+     3,
+     "problemi inversi su rettangolo e rombo con Pitagora, figura composta con semicerchio"
     ]
    },
    "note": "Capitolo di base: gli esercizi avanzati sono pochi. Esercizi da fare: un solo esercizio di livello 3 (13, le piastrelle); schede svolte: una sola scheda di livello 3 (7, problemi pratici). Le schede 5, 6 e 8 mescolano esercizi di livello 1, 2 e 3 (Pitagora inverso e altezza dell'isoscele nella 5, piscina con la pompa nella 8): il livello è quello prevalente. Nessuna domanda con il testo vuoto, nessuna fuori tema, nessun errore trovato nei risultati."
@@ -661,6 +701,10 @@
     "8": [
      3,
      "problemi a più passaggi da tradurre in calcolo letterale"
+    ],
+    "9": [
+     3,
+     "espressioni con tre o quattro prodotti notevoli o una divisione, semplificate e poi calcolate"
     ]
    },
    "note": "Schede svolte: un solo livello Avanzato (scheda 8); le schede 5 e 7 crescono da esercizi base a un'espressione avanzata e sono classificate Intermedio. Domande a tempo: quasi tutte di uno o due passaggi, un solo livello Avanzato (73, due prodotti notevoli sottratti). Nessuna domanda con il testo vuoto; nessun errore trovato nei risultati controllati."
@@ -851,6 +895,10 @@
     "8": [
      2,
      "problemi su piani e saldi con più voci, l'ultimo con prodotto e confronto"
+    ],
+    "9": [
+     3,
+     "problemi inversi: spostamento complessivo, valore iniziale con la sottrazione dell'opposto, poi confronto o prodotto"
     ]
    },
    "note": "Esercizi da fare: 5 Base, 6 Intermedio, 3 Avanzato. Schede svolte: 3 Base, 4 Intermedio, 1 Avanzato (solo la scheda 6, sulle espressioni, e quindi meno di 2 schede avanzate; la scheda 8 ha l'esercizio 3 di livello avanzato ma gli altri due sono intermedi). Domande a tempo: prevalgono le Base, come è naturale per un capitolo di Matematica zero; le Avanzate sono 4 (55 correzione di un addendo sbagliato, 84, 86 e 90 espressioni con potenze e parentesi). Nessuna domanda ha il testo vuoto; nessun errore trovato nelle risposte corrette."
@@ -1043,7 +1091,7 @@
      "problemi a più passaggi con radici, esponenti negativi e notazione scientifica"
     ]
    },
-   "note": "Nessuna domanda a testo vuoto: tutte classificate sul proprio testo. Risposte corrette controllate a mente (fra cui 21, 48, 64, 75, 78, 81, 82): nessun errore trovato. Le domande di livello 3 sono solo 5 su 90 (14, 21, 73, 78, 82): il capitolo è di base e la maggior parte delle domande chiede una sola regola. Esercizi da fare: 5 di livello 1, 6 di livello 2, 3 di livello 3. Schede: 2 di livello 1, 4 di livello 2, 2 di livello 3."
+   "note": "Nessuna domanda a testo vuoto: tutte classificate sul proprio testo. Risposte corrette controllate a mente (fra cui 21, 48, 64, 75, 78, 81, 82): nessun errore trovato. Le domande di livello 3 sono solo 5 su 90 (14, 21, 73, 78, 82): il capitolo è di base e la maggior parte delle domande chiede una sola regola. Esercizi da fare: 5 di livello 1, 6 di livello 2, 3 di livello 3. Schede: 2 di livello 1, 4 di livello 2, 2 di livello 3. Aggiunte il 29/11/2026 le domande 91-95, tutte di livello 3 (esponente negativo di una frazione con la potenza di un quoziente, riscritta il 29/11 dalla verifica perché la versione con il cambio di base ripeteva la domanda 14; notazione scientifica in due quozienti; quoziente di radicali dopo la semplificazione; radice in notazione scientifica e perimetro in km; perimetro con radicali simili e area del quadrato)."
   },
   "scomposizione": {
    "dafare": {
@@ -1102,6 +1150,10 @@
     "14": [
      3,
      "problema tradotto in differenza di frazioni algebriche e valutato"
+    ],
+    "15": [
+     3,
+     "condizioni anche dal divisore, differenza con denominatore comune, quoziente con differenza di quadrati e semplificazione"
     ]
    },
    "svolti": {
@@ -1136,6 +1188,10 @@
     "8": [
      2,
      "problemi crescenti: area, lato mancante, tempo come frazione algebrica"
+    ],
+    "9": [
+     3,
+     "scomposizioni complete con tre metodi in successione: trinomio, differenze di quadrati e di cubi, raccoglimento parziale"
     ]
    },
    "note": "Livello 3 negli esercizi da fare: solo 2 esercizi (10 e 14), le altre tracce sono dirette o in due passaggi. Livello 3 nelle schede svolte: solo la scheda 7; la scheda 8 ha un esercizio per livello e la 1 e la 2 hanno due esercizi base e due intermedi (classificate base). Domande un po' laterali rispetto al capitolo: 6 (equazione di primo grado), 33, 35, 73, 74 (valori numerici di polinomi e frazioni). Nessuna domanda con testo vuoto. Nessun errore trovato nelle risposte controllate."
