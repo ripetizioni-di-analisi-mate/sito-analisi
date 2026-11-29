@@ -11,6 +11,7 @@ import Base from '../layouts/Base.astro';
 import { argomentoL, materiaL, link, voceL, T, type Lingua } from '../i18n';
 import { vicini, perArgomento, numero, disponibilitaStudio } from '../lib/nav';
 import { schedeLibere } from '../data/schede-libere.mjs';
+import { livelliSezione, perLivello } from '../lib/livelli-esercizi';
 interface Props { lingua: Lingua; materia: string; argomento: string }
 const { lingua, materia, argomento } = Astro.props;
 const t = T(lingua);
@@ -29,6 +30,9 @@ const schede = await Promise.all(voci.map(async ({ voce: e, tradotta }) => {
   const anteprima = await anteprimaScheda(tradotta ? lingua : 'it', e);
   return { numero: n, href: link(lingua, `${base}/esercizi-svolti/${n}`), titolo: e.data.titolo, esercizi: anteprima.esercizi, anteprima, gratis: n <= libere };
 }));
+// Livelli (29/11/2026): con la classificazione del capitolo le schede vanno dalla più semplice alla più difficile, con il filtro.
+const livelli = livelliSezione(materia, argomento, 'svolti', schede.map((s) => s.numero));
+const schedeInOrdine = livelli ? perLivello(schede.map((s) => ({ ...s, livello: livelli[String(s.numero)] })), (s) => s.livello) : schede;
 ---
 <Base
   titolo={`${arg.titolo} · ${t.sezioni['esercizi-svolti']}`}
@@ -45,5 +49,5 @@ const schede = await Promise.all(voci.map(async ({ voce: e, tradotta }) => {
   <p class="sopratitolo ripete">{materiaL(lingua, materia).titolo}</p>
   <h1 class="sg-lettori">{arg.titolo} · {t.sezioni['esercizi-svolti']}</h1>
   {voci.length === 0 && <p class="nota-segnaposto">{t.svoltiInPreparazione}</p>}
-  <GrigliaSchedeSvolte schede={schede} materia={materia} argomento={argomento} accesso={accesso} lingua={lingua} />
+  <GrigliaSchedeSvolte schede={schedeInOrdine} materia={materia} argomento={argomento} accesso={accesso} lingua={lingua} />
 </Base>

@@ -21,7 +21,8 @@ function htmlDi(chiave: string, body: string): Promise<string> {
   return p;
 }
 
-export interface Domanda { id: string; n: number; testo: string; scelte: string[]; corretta: number; spiegazione: string }
+import { livelloDomanda } from './livelli-esercizi';
+export interface Domanda { id: string; n: number; testo: string; scelte: string[]; corretta: number; spiegazione: string; l?: number }
 type Lingua = 'it' | 'en' | 'es' | 'us';
 // Con lingua 'us': i corsi americani scritti sul programma statunitense (src/content-us/).
 const COLLEZIONI = { it: 'domande', en: 'domande_en', es: 'domande_es', us: 'domande_us' } as const;
@@ -55,7 +56,9 @@ export async function domandePer(materia: string, lingua: Lingua = 'it', solo?: 
       if (!t) throw new Error(`Domanda ${lingua}/${e.id}: nessuna traccia con lo stesso numero`);
       testo = senzaSoluzione(t.rendered?.html ?? '');
     }
-    (out[argomento] ??= []).push({ id: `${argomento}/${n}`, n: Number(n), testo, scelte, corretta: e.data.corretta, spiegazione });
+    // l: livello di difficoltà (src/data/livelli-esercizi.json), usato dal Worker per le serie di un solo livello.
+    const l = lingua === 'us' ? undefined : livelloDomanda(materia, argomento, Number(n));
+    (out[argomento] ??= []).push({ id: `${argomento}/${n}`, n: Number(n), testo, scelte, corretta: e.data.corretta, spiegazione, ...(l ? { l } : {}) });
   }
   for (const k of Object.keys(out)) out[k].sort((a, b) => a.n - b.n);
   return out;
