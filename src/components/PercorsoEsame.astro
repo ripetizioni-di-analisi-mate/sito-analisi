@@ -1,0 +1,40 @@
+---
+// «Percorso verso l'esame» (anteprima, richieste di Carmine del 28-29/11/2026): una guida personale per l'esame.
+// Nove schermate di domande sullo studente (esame, punto di partenza, tempo), poi le ore che servono, il percorso
+// a tappe con le date e l'accesso completo. Codice in src/scripts/percorso-esame/.
+// Per ora si vede solo con ?anteprima-esame=1 nell'indirizzo: nessun altro visitatore la incontra. Con «1»
+// compare l'invito discreto dopo pochi secondi (apertura «A»); con ?anteprima-esame=apri la guida si apre subito.
+import { url } from '../lib/url';
+interface Props { materia: string; argomento: string }
+const { materia, argomento } = Astro.props;
+---
+<div class="pe-avvio" id="percorso-esame" hidden data-materia={materia} data-argomento={argomento}
+  data-catalogo={url(`/anteprime/percorso-esame/${materia}.json`)}>
+  <span data-pe-testo></span>
+  <button type="button" data-pe-apri></button>
+</div>
+<script>
+  import stile from '../scripts/percorso-esame/stile.css?url';
+  const parametri = new URLSearchParams(location.search);
+  const avvio = document.querySelector<HTMLElement>('#percorso-esame');
+  const anteprima = parametri.get('anteprima-esame');
+  if (avvio && (anteprima === '1' || anteprima === 'apri')) {
+    const foglio = new Promise<void>((fatto, errore) => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = stile;
+      link.onload = () => fatto();
+      link.onerror = () => errore(new Error('Stile'));
+      document.head.append(link);
+    });
+    Promise.all([import('../scripts/percorso-esame/percorso.mjs'), foglio])
+      .then(([modulo]) =>
+        modulo.attivaPercorso(avvio, {
+          anteprima: true,
+          apriSubito: anteprima === 'apri',
+          invito: { subito: 4000 },
+        })
+      )
+      .catch(() => { /* senza catalogo o senza stile il percorso non compare */ });
+  }
+</script>
