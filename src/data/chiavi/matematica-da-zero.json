@@ -125,6 +125,28 @@
    }
   ]
  },
+ "decimali-e-percentuali/15": {
+  "campi": [
+   {
+    "e": "Lunghezza reale del percorso",
+    "t": "numero",
+    "v": "350",
+    "u": "km"
+   },
+   {
+    "e": "Carburante necessario",
+    "t": "numero",
+    "v": "22{,}4",
+    "u": "L"
+   },
+   {
+    "e": "Spesa per il carburante",
+    "t": "numero",
+    "v": "41{,}44",
+    "u": "euro"
+   }
+  ]
+ },
  "disequazioni-primo-grado/1": {
   "campi": [
    {
@@ -460,6 +482,18 @@
     "e": "Confezioni di panini",
     "t": "numero",
     "v": "4"
+   }
+  ]
+ },
+ "divisibilita/15": {
+  "campi": [
+   {
+    "e": "Numeri divisibili per $36$",
+    "t": "valori",
+    "v": [
+     "3276",
+     "3672"
+    ]
    }
   ]
  },
@@ -956,6 +990,44 @@
     "e": "Capacità dell'acquario",
     "t": "numero",
     "v": "72",
+    "u": "L"
+   }
+  ]
+ },
+ "geometria-di-base/15": {
+  "campi": [
+   {
+    "e": "Lato obliquo",
+    "t": "numero",
+    "v": "10",
+    "u": "m"
+   },
+   {
+    "e": "Lunghezza della recinzione",
+    "t": "numero",
+    "v": "40",
+    "u": "m"
+   },
+   {
+    "e": "Area dell'orto",
+    "t": "numero",
+    "v": "88",
+    "u": "m^2"
+   }
+  ]
+ },
+ "geometria-di-base/16": {
+  "campi": [
+   {
+    "e": "Altezza dell'acqua",
+    "t": "numero",
+    "v": "10",
+    "u": "cm"
+   },
+   {
+    "e": "Litri che si possono ancora aggiungere",
+    "t": "numero",
+    "v": "1{,}57",
     "u": "L"
    }
   ]
@@ -1819,6 +1891,23 @@
     "v": "3",
     "u": "euro",
     "esatto": true
+   }
+  ]
+ },
+ "scomposizione/15": {
+  "campi": [
+   {
+    "e": "Condizioni di esistenza",
+    "t": "intervallo",
+    "v": "(-\\infty, -3) \\cup (-3, 0) \\cup (0, 3) \\cup (3, +\\infty)"
+   },
+   {
+    "e": "Espressione semplificata",
+    "t": "funzione",
+    "var": [
+     "x"
+    ],
+    "v": "\\frac{x}{(x - 3)^2}"
    }
   ]
  }
