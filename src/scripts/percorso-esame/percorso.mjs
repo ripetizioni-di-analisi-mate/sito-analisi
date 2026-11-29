@@ -106,8 +106,11 @@ export async function attivaPercorso(avvio, opzioni = {}) {
   // Offerta a tempo dell'account (quella delle email di 24 ore), se è attiva. Il prezzo non dipende dalle risposte.
   const offerta = offertaServer?.percentuale && offertaServer.scade > Date.now() ? offertaServer : null;
   const scontoAttuale = () => (offerta && offerta.scade > Date.now() ? offerta : null);
-  const possiede = !opzioni.anteprima && Boolean(io?.materie?.includes(materia));
-  const primoAcquisto = opzioni.anteprima || !io?.materie?.length;
+  // In prova (anteprima con il parametro, oppure account GM) la guida si vede come la vede uno studente
+  // senza acquisti, anche se l'account ha già la materia, e non manda conteggi.
+  const inProva = Boolean(opzioni.anteprima || opzioni.gm);
+  const possiede = !inProva && Boolean(io?.materie?.includes(materia));
+  const primoAcquisto = inProva || !io?.materie?.length;
   const tot = totali(catalogo);
   // Tipo di guida (esame, verifica, test, concorso, precorso): decide schermate, parole e conto delle ore.
   const tipo = tipoDi(catalogo);
@@ -693,7 +696,7 @@ export async function attivaPercorso(avvio, opzioni = {}) {
   }
   // Conteggio anonimo dei passaggi, per sapere dove gli studenti si fermano (/api/evento, come il resto del sito).
   function misura(tappa) {
-    if (opzioni.anteprima) return;
+    if (inProva) return;
     try {
       navigator.sendBeacon?.('/api/evento', new Blob([JSON.stringify({ e: `pe-${tappa}`, m: materia })], { type: 'application/json' }));
     } catch {
@@ -867,11 +870,12 @@ export async function attivaPercorso(avvio, opzioni = {}) {
   //             (arrivo su una pagina, fine della scheda); subito davanti a una scheda riservata
   //   Mai       con una finestra aperta, in modalità Concentrazione, mentre si scrive, con l'avviso dei cookie
   //   Quante    dopo «Non ora» tace sette giorni; dopo due rifiuti non torna da solo (resta la riga nella pagina)
-  // In anteprima compare dopo pochi secondi a ogni caricamento, senza ricordare i rifiuti.
+  // In anteprima compare dopo pochi secondi a ogni caricamento, senza ricordare i rifiuti. Per i GM valgono
+  // le regole vere (pagine, minuti, silenzio dopo «Non ora»), anche se l'account ha già la materia.
   let ritiraInvito = null;
   function avviaInvito() {
     const regole = { pagine: 3, secondi: 240, silenzioGiorni: 7, rifiutiMassimi: 2, attesa: 1500, subito: 0, ...opzioni.invito };
-    const destinatario = opzioni.anteprima || (io && !io.materie?.length);
+    const destinatario = inProva || (io && !io.materie?.length);
     if (!destinatario || p.fatto) return;
     const leggi = (magazzino, k) => {
       try {
