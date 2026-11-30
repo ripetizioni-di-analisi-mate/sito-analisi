@@ -1,0 +1,142 @@
+---
+// Pagina «Orientamento» in italiano (richiesta di Carmine del 30/11/2026): lo studente sceglie la materia e la
+// Guida per l'esame si apre nella stessa pagina. Lo Studio guidato resta dentro ogni materia; il vecchio test
+// «Da dove comincio?» resta raggiungibile dal link in fondo. La pagina è servita dal Worker ai soli account GM.
+import Base from '../layouts/Base.astro';
+import { MATERIE, gruppi } from '../data/materie';
+import { url } from '../lib/url';
+import '../styles/orientamento.css';
+import '../styles/orientamento-home.css';
+
+// Le stesse materie che hanno il catalogo della guida (src/pages/anteprime/percorso-esame/[materia].json.ts).
+const conGuida = MATERIE.filter((m) => m.attiva && m.argomenti.length >= 3 && (m.prezzo ?? 0) > 0);
+const aree = gruppi()
+  .map((nome) => ({ nome, materie: conGuida.filter((m) => m.gruppo === nome) }))
+  .filter((a) => a.materie.length);
+const descrizione = 'Scegli la materia e ricevi una guida personale: le ore di studio che ti servono e le tappe fino alla prova.';
+---
+<Base lingua="it" titolo="Orientamento" percorso={[{ titolo: 'Orientamento' }]} senzaInglese
+  descrizione={descrizione} seo={{ titolo: 'Orientamento: la tua guida personale', noindex: true }}>
+  <div class="orientamento ori-home og" data-guida-scelta>
+    <div class="ori-home-testata">
+      <p class="sopratitolo">Orientamento</p>
+      <span class="ori-home-gm">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="2"/><path d="M7 8.5V6a3 3 0 0 1 6 0v2.5M10 12v1.5"/></svg>
+        Anteprima GM
+      </span>
+    </div>
+    <h1>Che cosa stai preparando?</h1>
+    <p class="og-intro">Scegli la materia. Con poche domande sulla tua situazione ti preparo una guida personale: le ore di studio che ti servono e le tappe fino alla prova.</p>
+    <p class="og-errore" role="status" data-guida-errore hidden>La guida non si apre in questo momento. Riprova fra poco.</p>
+    {aree.map((area) => (
+      <section class="og-area" aria-label={area.nome}>
+        <h2>{area.nome}</h2>
+        <ul class="og-lista" role="list">
+          {area.materie.map((m) => (
+            <li style={`--colore-materia: ${m.colore}`}>
+              <button type="button" class="og-materia" data-guida-materia={m.slug}
+                data-catalogo={url(`/anteprime/percorso-esame/${m.slug}.json`)}>
+                <span class="og-nome">{m.titolo}</span>
+                <span class="og-stato" data-guida-stato hidden>Guida pronta</span>
+                <svg class="og-freccia" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="og-piede">Le risposte restano su questo dispositivo. Il test sulle basi resta disponibile: <a href="/orientamento/studio">Da dove comincio?</a></p>
+    <div hidden data-guida-deposito></div>
+  </div>
+  <script>
+    import stile from '../scripts/percorso-esame/stile.css?url';
+    const radice = document.querySelector<HTMLElement>('[data-guida-scelta]');
+    const deposito = radice?.querySelector<HTMLElement>('[data-guida-deposito]');
+    const errore = radice?.querySelector<HTMLElement>('[data-guida-errore]');
+    if (radice && deposito) {
+      // Stile e modulo della guida si scaricano alla prima materia scelta.
+      let guida: Promise<{ attivaPercorso: (avvio: HTMLElement, opzioni: Record<string, unknown>) => Promise<void> }> | null = null;
+      const carica = () => {
+        guida ||= Promise.all([
+          import('../scripts/percorso-esame/percorso.mjs'),
+          new Promise<void>((fatto, fallito) => {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = stile;
+            link.onload = () => fatto();
+            link.onerror = () => fallito(new Error('Stile'));
+            document.head.append(link);
+          }),
+        ]).then(([modulo]) => modulo);
+        guida.catch(() => { guida = null; });
+        return guida;
+      };
+      // «Guida pronta» accanto alle materie per cui la guida è già stata preparata su questo dispositivo.
+      const aggiornaStati = () => {
+        radice.querySelectorAll<HTMLElement>('[data-guida-materia]').forEach((tasto) => {
+          let pronta = false;
+          try {
+            pronta = Boolean(JSON.parse(localStorage.getItem(`percorso-esame:${tasto.dataset.guidaMateria}`) || 'null')?.p?.fatto);
+          } catch { /* senza memoria del browser lo stato non compare */ }
+          const stato = tasto.querySelector<HTMLElement>('[data-guida-stato]');
+          if (stato) stato.hidden = !pronta;
+        });
+      };
+      async function apri(tasto: HTMLElement) {
+        const materia = tasto.dataset.guidaMateria!;
+        const gia = deposito!.querySelector<HTMLElement>(`[data-materia="${materia}"]`);
+        if (gia) return gia.querySelector<HTMLElement>('[data-pe-apri]')?.click();
+        if (tasto.getAttribute('aria-busy') === 'true') return;
+        tasto.setAttribute('aria-busy', 'true');
+        if (errore) errore.hidden = true;
+        const avvio = document.createElement('div');
+        avvio.className = 'pe-avvio';
+        avvio.dataset.materia = materia;
+        avvio.dataset.catalogo = tasto.dataset.catalogo!;
+        avvio.innerHTML = '<span data-pe-testo></span><button type="button" data-pe-apri></button>';
+        deposito!.append(avvio);
+        try {
+          const modulo = await carica();
+          // Gli account GM vedono la guida come uno studente senza acquisti e non mandano conteggi.
+          await modulo.attivaPercorso(avvio, { gm: document.documentElement.classList.contains('gm-anteprima'), apriSubito: true });
+        } catch {
+          avvio.remove();
+          if (errore) errore.hidden = false;
+        } finally {
+          tasto.removeAttribute('aria-busy');
+        }
+      }
+      radice.addEventListener('click', (evento) => {
+        const tasto = (evento.target as HTMLElement).closest<HTMLElement>('[data-guida-materia]');
+        if (tasto) void apri(tasto);
+      });
+      document.addEventListener('close', aggiornaStati, true);
+      aggiornaStati();
+      // /orientamento?materia=analisi-1 apre subito la guida di quella materia.
+      const chiesta = new URLSearchParams(location.search).get('materia');
+      const tasto = chiesta ? [...radice.querySelectorAll<HTMLElement>('[data-guida-materia]')].find((t) => t.dataset.guidaMateria === chiesta) : null;
+      if (tasto) void apri(tasto);
+    }
+  </script>
+</Base>
+<style>
+  .og h1 { margin-bottom: 0.7rem; }
+  .og-intro { font: 400 1.08rem/1.55 var(--ui); color: var(--inchiostro-2); max-width: 52ch; margin: 0 0 2rem; }
+  .og-errore { font: 500 0.95rem/1.4 var(--ui); color: #8a4b1f; margin: -0.8rem 0 1.4rem; }
+  .og-area { margin: 0 0 1.9rem; }
+  .og-area h2 { font: 600 0.92rem/1.3 var(--ui); color: var(--inchiostro-2); margin: 0; padding: 0 0 0.45rem; border-bottom: 1px solid var(--riga); }
+  .og-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.2rem; }
+  .og-materia { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 3rem; padding: 0.6rem 0.35rem; border: 0; border-bottom: 1px solid var(--riga); border-radius: 0; background: none; font: 500 1.03rem/1.3 var(--ui); color: var(--inchiostro); text-align: left; cursor: pointer; }
+  .og-materia::before { content: ''; flex: none; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--colore-materia); }
+  .og-materia:hover { background: color-mix(in srgb, var(--colore-materia) 8%, transparent); }
+  .og-materia:focus-visible { outline: 2px solid var(--azione); outline-offset: -2px; }
+  .og-materia[aria-busy='true'] { opacity: 0.6; cursor: progress; }
+  .og-nome { flex: 1; min-width: 0; }
+  .og-stato { font: 400 0.84rem/1.2 var(--ui); color: var(--azione); white-space: nowrap; }
+  .og-freccia { flex: none; width: 1rem; height: 1rem; color: var(--inchiostro-2); }
+  .og-piede { font: 400 0.88rem/1.5 var(--ui); color: var(--inchiostro-2); margin: 0.4rem 0 0; }
+  @media (max-width: 720px) {
+    .og-lista { grid-template-columns: 1fr; }
+    .og-intro { font-size: 1rem; margin-bottom: 1.5rem; }
+  }
+</style>
