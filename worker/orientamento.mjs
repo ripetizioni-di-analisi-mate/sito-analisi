@@ -45,6 +45,9 @@ export function normalizzaPercorsoOrientamento(percorso) {
 
 // Il chiamante normalizza prima il percorso, incluse le varianti .html e index.
 export function tipoRisorsaOrientamento(percorso) {
+  // La pagina italiana /orientamento apre la Guida per l'esame ed è pubblica dal 30/11/2026 (richiesta di Carmine).
+  // I test (/orientamento/studio, /orientamento/universita) e la pagina inglese restano riservati ai GM.
+  if (percorso === '/orientamento') return null;
   if (/^\/(?:en\/)?orientamento(?:\/|$)/.test(percorso)) return 'pagina';
   return risorsaTestOrientamento(percorso) ? 'script' : null;
 }

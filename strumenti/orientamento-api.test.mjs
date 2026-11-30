@@ -169,7 +169,6 @@ test('pagine e bundle GM negano anche accessi diretti, alias HTML, slash, percen
   const b = banco(t), nonGM = await b.credenziali('nessun-gm@test.invalid', {}, { gm: false });
   const richieste = risorseFittizie(b);
   const pagine = [
-    '/orientamento', '/orientamento/', '/orientamento.html', '/orientamento/index.html',
     '/orientamento/studio', '/orientamento/studio/', '/orientamento/studio.html', '/orientamento/studio/index.html',
     '//orientamento//universita//', '/%6frientamento/%73tudio', '/orientamento%2fstudio',
     '/orientamento/%2e%2e/orientamento/universita', '/%2forientamento/studio',
@@ -213,6 +212,23 @@ test('pagine e bundle GM negano anche accessi diretti, alias HTML, slash, percen
   assert.equal(richieste.length, 0, 'Nessun asset viene richiesto prima di autorizzare il GM.');
 });
 
+// Dal 30/11/2026 la pagina italiana /orientamento apre la Guida per l'esame ed è pubblica; i test restano riservati.
+test('la pagina italiana /orientamento è aperta a ospiti e iscritti senza ruolo GM', async (t) => {
+  const b = banco(t), nonGM = await b.credenziali('guida-aperta@test.invalid', {}, { gm: false });
+  risorseFittizie(b);
+  for (const path of ['/orientamento', '/orientamento/', '/orientamento.html', '/orientamento/index.html', '/orientamento?materia=analisi-1']) {
+    for (const utente of [null, nonGM]) {
+      const r = await b.api(utente, 'GET', undefined, {}, path);
+      assert.equal(r.status, 200, path);
+      assert.equal(await r.text(), 'contenuto-consegnato-da-ASSETS');
+    }
+  }
+  for (const path of ['/orientamento/studio', '/orientamento/universita', '/en/orientamento']) {
+    assert.equal((await b.api(null, 'GET', undefined, {}, path)).status, 302, path);
+    assert.equal((await b.api(nonGM, 'GET', undefined, {}, path)).status, 403, path);
+  }
+});
+
 test('GM attivo riceve pagine e bundle senza cache o validator; common e KaTeX restano pubblici', async (t) => {
   const b = banco(t), io = await b.credenziali('gm-pagine@test.invalid');
   const richieste = risorseFittizie(b);
@@ -221,7 +237,7 @@ test('GM attivo riceve pagine e bundle senza cache o validator; common e KaTeX r
   const sospeso = await b.api(io, 'GET', undefined, {}, '/orientamento/universita');
   assert.equal(sospeso.status, 302); assert.equal(sospeso.headers.get('location'), '/orientamento/studio');
   for (const path of [
-    '/orientamento', '/orientamento/studio', '/en/orientamento', '/en/orientamento.html',
+    '/orientamento/studio', '/en/orientamento', '/en/orientamento.html',
     '/en/orientamento/index.html', '/%65n/%6frientamento', '/en/orientamento/studio',
     bundleRiservato, bundleRiservato + '.map',
   ]) {
@@ -255,7 +271,7 @@ test('pagine e script richiedono anche token non scaduto e dispositivo non revoc
   }
   const io = await b.credenziali('device-gm@test.invalid');
   b.db.prepare('DELETE FROM dispositivi WHERE email = ? AND id = ?').run(io.email, io.d);
-  assert.equal((await b.api(io, 'GET', undefined, {}, '/orientamento')).status, 302);
+  assert.equal((await b.api(io, 'GET', undefined, {}, '/orientamento/studio')).status, 302);
   assert.equal((await b.api(io, 'GET', undefined, {}, '/en/orientamento')).status, 302);
   assert.equal((await b.api(io, 'GET', undefined, {}, bundleRiservato)).status, 401);
   const ruotato = await b.credenziali('nonce-gm@test.invalid');

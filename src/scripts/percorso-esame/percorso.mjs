@@ -19,7 +19,6 @@ import {
   LEZIONI,
   LIVELLI,
   MINUTI_POSSIBILI,
-  MODELLO,
   PROVE,
   SCUOLE,
   SICUREZZA,
@@ -450,24 +449,41 @@ export async function attivaPercorso(avvio, opzioni = {}) {
   }
 
   /* ---------- La tua guida ---------- */
+  // Il risultato dell'analisi (scelte di Carmine del 30/11/2026): le tre cifre, dove sei oggi, dove devi arrivare,
+  // il percorso con le ore. Nessun accenno all'acquisto e nessun lucchetto: il prezzo compare solo dopo «Sì, lo voglio».
+  const simbolo = (d) => `<svg class="pg-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const G = {
+    calendario: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    partenza: '<circle cx="12" cy="10" r="3"/><path d="M12 21c-5-5-7-8-7-11a7 7 0 0 1 14 0c0 3-2 6-7 11Z"/>',
+    bandiera: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    basi: '<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
+    ripasso: '<path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.7L4 15.5M4 20v-4.5h4.5"/>',
+    libro: '<path d="M12 5v15M3 4h4a6 6 0 0 1 5 2 6 6 0 0 1 5-2h4v14h-4a6 6 0 0 0-5 2 6 6 0 0 0-5-2H3Z"/>',
+    lezioni: '<path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v6c4 3 8 3 12 0v-6M22 9v7"/>',
+    tentativi: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+    prova: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    salita: '<path d="m3 20 6-11 4 6 2-3 6 8Z"/>',
+    bersaglio: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    scheda: '<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="m9 13 2 2 4-4"/>',
+    matita: '<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>',
+    cronometro: '<circle cx="12" cy="14" r="7"/><path d="M12 14V10M10 3h4M12 3v4"/>',
+    centro: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z"/>',
+    strada: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',
+  };
   function vistaGuida() {
     const x = dx();
     const P = x.parole;
     const servono = oreTonde(x.minutiNecessari),
       hai = oreTonde(x.minutiDisponibili);
     let titolo,
-      frase,
-      rimedio = '';
+      tasti = '';
     if (!x.giorniDisponibili) {
       titolo = `Ti servono ${servono} ore di studio.`;
-      frase = `Fra oggi e ${P.il} non cade nessuno dei giorni della settimana che hai scelto.`;
-      rimedio = `<div class="pe-aggiusta"><button type="button" data-act="vai" data-fase="tempo">Cambia i giorni</button></div>`;
+      tasti = `<div class="pe-aggiusta"><button type="button" data-act="vai" data-fase="tempo">Cambia i giorni</button></div>`;
     } else if (!x.esame) {
       titolo = `Ti servono ${servono} ore di studio.`;
-      frase = x.finisceIl ? `Studiando ${durata(p.minuti)} per ${plurale(p.giorni.length, 'giorno', 'giorni')} a settimana, il percorso finisce il ${html(dataMese(x.finisceIl))}.` : '';
     } else if (x.basta) {
       titolo = `Ti servono ${servono} ore di studio. Ne hai ${hai}: il tempo basta.`;
-      frase = `Il percorso finisce il ${html(dataMese(x.fineStudio))}${x.giorniDiMargine ? `, con ${plurale(x.giorniDiMargine, 'giorno', 'giorni')} di studio di margine prima ${P.del}` : ''}.`;
     } else {
       const agg = aggiustamenti(catalogo, p, adesso());
       const anche = (nuovi) => (nuovi.length === 1 ? `${nuovi[0] === 0 ? 'la' : 'il'} ${NOMI_GIORNI[nuovi[0]]}` : elenco(nuovi.map((g) => NOMI_GIORNI[g])));
@@ -479,14 +495,10 @@ export async function attivaPercorso(avvio, opzioni = {}) {
         })
         .join('');
       titolo = `Ti servono ${servono} ore di studio. Fino ${P.al} ne hai ${hai}.`;
-      frase = `Con ${plurale(x.giorniDisponibili, 'giorno', 'giorni')} da ${durata(p.minuti)} copri il ${Math.floor(x.copertura * 100)}% del percorso.`;
-      rimedio = bottoni
-        ? `<div class="pe-aggiusta">${bottoni}</div>`
-        : `<p class="pe-rimedio">Anche con ${durata(MINUTI_POSSIBILI.at(-1))} al giorno, tutti i giorni, il tempo non basta.</p>
-           <div class="pe-aggiusta"><button type="button" data-act="vai" data-fase="data">${conCrediti ? 'Scegli un appello più lontano' : 'Cambia la data'}</button></div>`;
+      tasti = `<div class="pe-aggiusta">${bottoni || `<button type="button" data-act="vai" data-fase="data">${conCrediti ? 'Scegli un appello più lontano' : 'Cambia la data'}</button>`}</div>`;
     }
 
-    // Tre cifre: quanto serve, quanto c'è, quando finisce.
+    // Tre cifre: quanto serve, quanto c'è, quando finisce. Sotto, il ritmo scelto in una riga.
     const fine = x.fineStudio || x.finisceIl;
     const cifre = `
       <div class="pe-cifre">
@@ -494,109 +506,99 @@ export async function attivaPercorso(avvio, opzioni = {}) {
         ${x.esame && x.giorniDisponibili ? `<p class="${x.basta ? 'ok' : 'no'}"><b>${hai}</b><span>ore che hai fino ${P.al}</span></p>` : ''}
         ${fine ? `<p><b>${html(dataBreve(fine))}</b><span>${x.basta || !x.esame ? 'fine del percorso' : 'fine del percorso a questo ritmo'}</span></p>` : ''}
       </div>`;
+    const ritmo = !x.giorniDisponibili
+      ? `Fra oggi e ${P.il} non cade nessuno dei giorni della settimana che hai scelto.`
+      : `${simbolo(G.calendario)}${x.esame ? `${plurale(x.giorniDisponibili, 'giorno', 'giorni')} × ${durataBreve(p.minuti)}` : `${plurale(p.giorni.length, 'giorno', 'giorni')} a settimana × ${durataBreve(p.minuti)}`}${
+          x.basta && x.giorniDiMargine ? ` · ${plurale(x.giorniDiMargine, 'giorno', 'giorni')} di margine` : ''
+        }`;
 
-    const argomenti = [x.daStudiare ? `${x.daStudiare} da studiare` : '', x.daConsolidare ? `${x.daConsolidare} da consolidare` : '', x.daRipassare ? `${x.daRipassare} in ripasso` : ''].filter(Boolean).join(', ');
-    const lezioni = { tutte: 'Tutte le lezioni seguite', molte: 'Più della metà delle lezioni seguite', poche: 'Meno della metà delle lezioni seguite', no: 'Nessuna lezione seguita' }[p.lezioni] || '';
-    const tentativi = { prima: 'primo tentativo', una: 'già provato una volta', piu: 'già provato più volte' }[p.tentativi] || '';
-    const diploma = p.diploma === 'scuola' ? 'ancora a scuola' : x.diploma ? `diploma ${minuscola(x.diploma)}` : '';
-    const disciplina = catalogo.disciplina || 'matematica';
-    const partenza = [
-      [
-        'Basi',
-        `<b>${BASI[x.basi]}</b><small>${html(
-          (tipo === 'verifica' ? [x.scuola, x.voto ? `${x.voto} in ${disciplina} nell’ultima pagella` : ''] : [x.scuola, x.voto ? `${x.voto} in matematica` : '', diploma]).filter(Boolean).join(', '),
-        )}</small>`,
-      ],
-      prerequisitiDi(catalogo).length ? ['Prerequisiti', x.prerequisitiDaRipassare.length ? `Da ripassare<small>${html(x.prerequisitiDaRipassare.map(minuscola).join(', '))}</small>` : 'Tutti sicuri'] : null,
-      ['Argomenti', argomenti],
-      chiedeLezioni ? ['Finora', `${lezioni}${chiedeTentativi && tentativi ? `<small>${tentativi}</small>` : ''}`] : chiedeTentativi ? ['Finora', tentativi.charAt(0).toUpperCase() + tentativi.slice(1)] : null,
-    ].filter(Boolean);
-    const quando = x.esame ? html(dataMese(x.esame)) : 'senza una data';
-    const traguardo = { verifica: x.prova, test: catalogo.nome, concorso: 'Concorso', precorso: 'Inizio dei corsi' }[tipo];
-    const righeArgomenti = [
-      'Argomenti',
-      `${x.capitoliEsclusi ? `${x.capitoliNelProgramma} su ${catalogo.capitoli.length}` : `${[1, 8, 11].includes(x.capitoliNelProgramma) ? 'Tutti gli' : 'Tutti i'} ${x.capitoliNelProgramma}${conCrediti ? ' del programma' : ''}`}${
-        x.capitoliEsclusi && conCrediti ? `<small>${plurale(x.capitoliEsclusi, 'argomento escluso', 'argomenti esclusi')} dal tuo programma</small>` : ''
-      }${x.aggiunti.length ? `<small>Aggiunti da te: ${html(x.aggiunti.join(', '))}. Non compaiono fra i titoli di ${html(catalogo.nome)}: nel conto delle ore non ci sono.</small>` : ''}`,
-    ];
-    const arrivo = conCrediti
-      ? [
-          ['Esame', `${html(x.corso)}<small>${x.cfu} CFU${x.cfuDichiarati ? '' : ' (valore usato quando i crediti non sono indicati)'}${x.esame ? `, ${html(dataMese(x.esame))}` : ''}</small>`],
-          ['Prova', `${html(x.prova)}<small>livello ${LIVELLO_PROVA[x.livelloProva]}</small>`],
-          ['Obiettivo', `${html(x.obiettivo)}<small>${html(x.obiettivoVoto)}</small>`],
-          righeArgomenti,
-        ]
-      : [['Traguardo', `${html(traguardo)}<small>${quando}</small>`], tipo === 'precorso' ? null : ['Obiettivo', `${html(x.obiettivo)}<small>${html(x.obiettivoVoto)}</small>`], righeArgomenti].filter(Boolean);
+    // Dove sei oggi: scale con la casella dello studente accesa, conteggi scritti con la barra che si riempie.
+    const pezzo = (ic, testo) => `<li>${simbolo(G[ic])}<span>${testo}</span></li>`;
+    const gradini = (ic, etichetta, voci, qui) => `<li class="pg-quanto"><p>${simbolo(G[ic])}<span>${etichetta}</span></p><span class="pg-scala">${voci.map((v, k) => `<i${k === qui ? ' class="qui"' : ''}>${v}</i>`).join('')}</span></li>`;
+    const quanto = (ic, etichetta, n, su, extra = '') =>
+      `<li class="pg-quanto"><p>${simbolo(G[ic])}<span>${etichetta}</span><b>${n} su ${su}</b></p><span class="pg-carica" aria-hidden="true"><i style="width:${(100 * n) / Math.max(1, su)}%"></i>${extra}</span></li>`;
+    const nPre = prerequisitiDi(catalogo).length,
+      nRip = x.prerequisitiDaRipassare.length;
+    const nArg = x.daStudiare + x.daConsolidare + x.daRipassare;
+    const tentativo = { prima: '1º tentativo', una: '2º tentativo', piu: '3º tentativo o più' }[p.tentativi];
+    const oggi = [
+      gradini('basi', 'Basi', ['da ricostruire', 'con lacune', 'solide'], { deboli: 0, lacune: 1, solide: 2 }[x.basi]),
+      nPre ? quanto('ripasso', 'Prerequisiti sicuri', nPre - nRip, nPre) : '',
+      nArg ? quanto('libro', 'Argomenti che sai già', x.daRipassare, nArg, x.daConsolidare ? `<i class="meta" style="width:${(100 * x.daConsolidare) / nArg}%"></i>` : '') : '',
+      nArg && x.daConsolidare ? `<li class="pg-nota-quanto">più ${x.daConsolidare} da consolidare</li>` : '',
+      chiedeLezioni && p.lezioni ? gradini('lezioni', 'Lezioni seguite', ['nessuna', 'meno di metà', 'più di metà', 'tutte'], { no: 0, poche: 1, molte: 2, tutte: 3 }[p.lezioni]) : '',
+      chiedeTentativi && tentativo ? pezzo('tentativi', tentativo) : '',
+    ].join('');
+
+    // Dove devi arrivare: data, prova, livello, obiettivo, programma.
+    const nomeProva = P.il.replace(/^(l’|il |la |lo )/, '').replace(/^./, (c) => c.toUpperCase());
+    const meta = [
+      pezzo('calendario', x.esame ? `${nomeProva} il ${html(dataMese(x.esame))}` : 'Senza una data'),
+      conCrediti ? pezzo('prova', html(x.prova)) : '',
+      conCrediti ? pezzo('salita', `Prova di livello ${LIVELLO_PROVA[x.livelloProva]}`) : '',
+      tipo === 'precorso' ? '' : pezzo('bersaglio', `Obiettivo: ${html(minuscola(x.obiettivo))}${x.obiettivoVoto ? `, ${html(minuscola(x.obiettivoVoto))}` : ''}`),
+      pezzo('libro', `${plurale(x.capitoliNelProgramma, 'argomento', 'argomenti')} in programma${x.capitoliEsclusi ? ` su ${catalogo.capitoli.length}` : ''}${conCrediti ? ` · ${x.cfu} CFU${x.cfuDichiarati ? '' : ' (non indicati da te)'}` : ''}`),
+    ].join('');
+    const aggiunti = x.aggiunti.length ? `<p class="pg-avviso">Aggiunti da te: ${html(x.aggiunti.join(', '))}. Non compaiono fra i titoli di ${html(catalogo.nome)}, quindi nel conto delle ore non ci sono.</p>` : '';
     const nota = String(p.nota || '').trim();
     const precisazioni = nota ? `<section class="pe-precisazioni"><h3>Hai aggiunto</h3><p>«${html(nota)}»</p></section>` : '';
-    const scheda = (titoloScheda, righe) => `<section><h3>${titoloScheda}</h3><dl>${righe.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>`;
 
-    const NOMI_FASE = { basi: 'Prima di cominciare', programma: conCrediti ? 'Il programma' : 'Gli argomenti', esame: `Prima ${P.del}` };
-    let faseCorrente = '';
-    const righe = x.tappe
+    // Il percorso: una strada da oggi alla prova. Su ogni tappa i simboli con il numero da raggiungere e le ore.
+    const freccia = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const meta1 = (ic, n, cosa) => `<span class="pg-meta" title="${cosa}">${simbolo(G[ic])}<b>${n}</b><span class="pe-solo-lettori"> ${cosa}</span></span>`;
+    const mete = (t) => {
+      if (t.tipo === 'prerequisiti') return `<details class="pg-elenco"><summary>${plurale(t.argomenti.length, 'argomento', 'argomenti')}${freccia}</summary><span>${html(t.argomenti.map((a, k) => (k ? minuscola(a) : a)).join(', '))}</span></details>`;
+      if (t.tipo === 'simulazioni') return `<span class="pg-meta">${simbolo(G.cronometro)}prove a tempo</span>`;
+      if (t.livello === 'so') return t.domande ? meta1('cronometro', t.domande, 'domande a tempo') : '';
+      const paragrafi = catalogo.capitoli.find((c) => c.slug === t.slug)?.teoria?.length || 0;
+      return `${t.livello === 'errori' || !paragrafi ? '' : meta1('libro', paragrafi, 'paragrafi di teoria')}${meta1('scheda', t.schede, 'schede svolte')}${t.dafare ? meta1('matita', t.dafare, 'esercizi da fare') : ''}`;
+    };
+    const conDomande = x.tappe.some((t) => t.livello === 'so' && t.domande);
+    const piuLunga = Math.max(...x.tappe.map((t) => t.minuti));
+    let segnato = false;
+    const nodoProva = (dopo) => `<li class="pg-nodo ${dopo ? 'no' : 'ok'}"><span class="pg-n">${simbolo(G.bandiera)}</span><p><b>${nomeProva}</b>${x.esame ? ` · ${html(dataMese(x.esame))}` : ''}${dopo ? '<small>le tappe sotto restano fuori</small>' : ''}</p></li>`;
+    const strada = x.tappe
       .map((t, i) => {
-        const quando = !t.inizio
-          ? x.esame
-            ? `oltre ${P.il}`
-            : 'oltre sei settimane'
-          : iso(t.inizio) === iso(t.fine)
-            ? html(dataBreve(t.inizio))
-            : `${html(dataBreve(t.inizio))} – ${html(dataBreve(t.fine))}`;
-        const cosa =
-          t.tipo === 'prerequisiti'
-            ? `${html(t.argomenti.map((a, k) => (k ? minuscola(a) : a)).join(', '))}.`
-            : t.tipo === 'simulazioni'
-              ? tipo === 'concorso' || tipo === 'precorso'
-                ? 'Prove complete a tempo.'
-                : `Prove complete a tempo, come ${TIPI[tipo].parole.al}.`
-              : t.livello === 'so'
-                ? 'Domande a tempo per tenerlo allenato.'
-                : t.livello === 'errori'
-                  ? 'Schede svolte ed esercizi da fare sui passaggi che sbagli.'
-                  : `Teoria, ${t.schede} schede svolte, ${t.dafare} esercizi da fare.`;
-        const riservato = t.tipo === 'simulazioni' ? `riservate a chi ha ${html(catalogo.nome)}` : t.riservate && t.livello !== 'so' ? `${plurale(t.riservate, 'scheda riservata', 'schede riservate')} su ${t.schede}` : '';
-        const stato = t.tipo === 'capitolo' ? `${t.stato}<span>hai indicato «${html(t.dichiarato)}»</span>` : t.stato;
-        const testa = t.fase !== faseCorrente ? `<li class="pe-fase">${NOMI_FASE[t.fase]}</li>` : '';
-        faseCorrente = t.fase;
-        return `${testa}<li class="pe-tappa ${t.tipo} ${t.livello || ''}${t.inizio ? '' : ' fuori'}${t.inizio && !t.completa ? ' parziale' : ''}">
-          <time>${quando}</time>
-          <span class="pe-tappa-n">${i + 1}</span>
+        const date = !t.inizio ? '' : iso(t.inizio) === iso(t.fine) ? html(dataBreve(t.inizio)) : `${html(dataBreve(t.inizio))} – ${html(dataBreve(t.fine))}`;
+        const limite = x.esame && !t.inizio && !segnato ? nodoProva(true) : '';
+        if (limite) segnato = true;
+        return `${limite}<li class="pg-tappa ${t.tipo}${t.inizio ? '' : ' fuori'}">
+          <span class="pg-n">${i + 1}</span>
           <div>
-            <p class="pe-tappa-nome">${html(t.nome)}</p>
-            <p class="pe-tappa-stato">${stato}</p>
-            <p class="pe-tappa-cosa">${cosa}${riservato ? ` <span class="pe-tappa-chiusa">${IC.lucchetto}${riservato}</span>` : ''}</p>
+            <p class="pg-nome">${html(t.nome)}</p>
+            <p class="pg-sotto">${mete(t)}</p>
+            <span class="pg-peso" style="--q:${(t.minuti / piuLunga).toFixed(3)}" aria-hidden="true"><i></i></span>
           </div>
-          <b class="pe-tappa-ore">${ore(t.minuti)}</b></li>`;
+          <p class="pg-dx"><b>${ore(t.minuti)}</b>${date ? `<time>${date}</time>` : ''}</p></li>`;
       })
       .join('');
-
-    // Le difficoltà indicate e ciò che la guida mette al centro per ciascuna; quella scritta a mano si riporta.
-    const virgolette = (v) => elenco(v.map((t) => `«${html(minuscola(t))}»`));
-    const insiste = [
-      x.blocchi.length ? `Ti blocchi su ${virgolette(x.blocchi.map((b) => b.testo))}: in ogni tappa la guida mette al centro ${html(elenco(x.blocchi.map((b) => b.insiste)))}.` : '',
-      x.bloccoScritto ? `${x.blocchi.length ? 'Hai scritto anche' : 'Hai scritto che ti blocchi qui'}: «${html(x.bloccoScritto)}».` : '',
-    ]
+    const arrivo = segnato ? '' : x.esame ? nodoProva(false) : `<li class="pg-nodo ok"><span class="pg-n">${simbolo(G.bandiera)}</span><p><b>Fine del percorso</b>${fine ? ` · ${html(dataMese(fine))}` : ''}</p></li>`;
+    // Le difficoltà indicate: che cosa la guida mette al centro; quella scritta a mano si riporta.
+    const centro = [x.blocchi.length ? `Al centro: ${html(elenco(x.blocchi.map((b) => b.insiste)))}` : '', x.bloccoScritto ? `«${html(x.bloccoScritto)}»` : '']
       .filter(Boolean)
-      .map((t) => `<p class="pe-insiste">${t}</p>`)
+      .map((t) => `<p class="pg-centro">${simbolo(G.centro)}${t}</p>`)
       .join('');
 
     return `
       <h2 id="pe-titolo" tabindex="-1">${titolo}</h2>
-      ${frase ? `<p class="pe-sotto pe-esito-frase">${frase}</p>` : ''}
-      ${rimedio}
       ${cifre}
-      <div class="pe-due">${scheda('Punto di partenza', partenza)}${scheda('Punto di arrivo', arrivo)}</div>
-      ${precisazioni}
-      <section class="pe-percorso">
-        <h3>Il percorso in ${x.tappe.length} tappe</h3>
-        ${insiste}
-        <ol class="pe-tappe-lista">${righe}</ol>
+      <div class="pg-ritmo"><p>${ritmo}</p>${tasti}</div>
+      <div class="pg-ponte">
+        <section><h3>${simbolo(G.partenza)}Dove sei oggi</h3><ul>${oggi}</ul></section>
+        <span class="pg-arco" aria-hidden="true"><svg viewBox="0 0 40 16" width="40" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h34M30 2l6 6-6 6"/></svg></span>
+        <section><h3>${simbolo(G.bandiera)}Dove devi arrivare</h3><ul>${meta}</ul></section>
+      </div>
+      ${aggiunti}${precisazioni}
+      <section class="pg-percorso">
+        <h3>${simbolo(G.strada)}Il tuo percorso<small>${x.tappe.length} tappe · ${plurale(servono, 'ora', 'ore')}</small></h3>
+        ${centro}
+        <p class="pg-legenda"><span>${simbolo(G.libro)}paragrafi di teoria</span><span>${simbolo(G.scheda)}schede svolte</span><span>${simbolo(G.matita)}esercizi da fare</span>${conDomande ? `<span>${simbolo(G.cronometro)}domande a tempo</span>` : ''}</p>
+        <ol class="pg-strada">
+          <li class="pg-nodo via"><span class="pg-n">${simbolo(G.partenza)}</span><p><b>Oggi</b></p></li>
+          ${strada}${arrivo}
+        </ol>
       </section>
-      <p class="pe-stima">${
-        conCrediti
-          ? `Stima costruita sulle ${MODELLO.oreCfu} ore di impegno per credito previste per gli esami universitari, corretta con le tue risposte.`
-          : 'Stima costruita sul materiale di ogni argomento (teoria, esercizi svolti, esercizi da fare), corretta con le tue risposte.'
-      }</p>`;
+      ${possiede ? '' : '<p class="pg-vuoi">Vuoi seguire questo percorso?</p>'}`;
   }
 
   /* ---------- Accesso completo ---------- */
@@ -612,12 +614,10 @@ export async function attivaPercorso(avvio, opzioni = {}) {
       tot.domande ? { esame: 'la simulazione d’esame', verifica: 'la simulazione di verifica' }[tipo] || 'le simulazioni a tempo' : '',
       catalogo.studioGuidato ? 'lo Studio guidato' : '',
     ].filter(Boolean);
-    const titolo = sc ? `${html(catalogo.nome)} completa, con il ${sc.percentuale}% di sconto` : `${html(catalogo.nome)} completa`;
-    const n = x.primaRiservata ? x.tappe.indexOf(x.primaRiservata) + 1 : 0;
-    const nellaGuida = x.schedeRiservate ? `La tua guida usa ${plurale(x.schedeRiservate, 'scheda riservata', 'schede riservate')}, a partire dalla tappa ${n}: ${html(x.primaRiservata.nome)}.` : '';
+    const titolo = `Il percorso si segue con ${html(catalogo.nome)} completa${sc ? `, con il ${sc.percentuale}% di sconto` : ''}`;
     return `
       <h2 id="pe-titolo" tabindex="-1">${titolo}</h2>
-      ${nellaGuida ? `<p class="pe-sotto">${nellaGuida}</p>` : ''}
+      <p class="pe-sotto">${plurale(x.tappe.length, 'tappa', 'tappe')}, ${plurale(oreTonde(x.minutiNecessari), 'ora', 'ore')} di studio: teoria, schede svolte ed esercizi di ogni argomento.</p>
       <div class="pe-cassa">
         ${sc ? `<div class="pe-biglietto"><p><b>−${sc.percentuale}%</b></p><p class="pe-scade">Scade tra <b data-conto></b></p></div>` : ''}
         <dl>
@@ -675,7 +675,7 @@ export async function attivaPercorso(avvio, opzioni = {}) {
     let testo = 'Continua',
       nota = '';
     if (fase === 'tempo') testo = 'Prepara la mia guida';
-    if (fase === 'guida') testo = possiede ? 'Chiudi' : `Vedi ${catalogo.nome} completa`;
+    if (fase === 'guida') testo = possiede ? 'Chiudi' : 'Sì, lo voglio';
     if (fase === 'accesso') {
       testo = `Sblocca ${catalogo.nome} · ${euro(prezzo(catalogo, { primoAcquisto, offerta: scontoAttuale() }).totale)}`;
       nota = '<button type="button" class="pe-link pe-resta" data-act="chiudi">Continuo con le schede gratuite</button>';
@@ -684,6 +684,8 @@ export async function attivaPercorso(avvio, opzioni = {}) {
     avanti.disabled = completa[fase] ? !completa[fase]() : false;
     notaPiede.innerHTML = nota;
   }
+  // Schermate già contate in questa pagina: tornando indietro non si contano due volte.
+  const contate = new Set();
   function vai(nuova) {
     fase = nuova;
     if (nuova === 'guida') {
@@ -692,11 +694,15 @@ export async function attivaPercorso(avvio, opzioni = {}) {
       aggiornaAvvio();
     }
     disegna();
-    if (nuova === 'guida' || nuova === 'accesso') misura(nuova);
+    if (!contate.has(nuova)) {
+      contate.add(nuova);
+      misura(nuova === 'guida' || nuova === 'accesso' ? nuova : `f-${nuova}`);
+    }
   }
   // Conteggio anonimo dei passaggi, per sapere dove gli studenti si fermano (/api/evento, come il resto del sito).
   function misura(tappa) {
-    if (inProva) return;
+    // In prova non si conta; neppure quando il ruolo GM arriva dopo l'apertura (la classe la mette Base.astro).
+    if (inProva || document.documentElement.classList.contains('gm-anteprima')) return;
     try {
       navigator.sendBeacon?.('/api/evento', new Blob([JSON.stringify({ e: `pe-${tappa}`, m: materia })], { type: 'application/json' }));
     } catch {
@@ -858,7 +864,10 @@ export async function attivaPercorso(avvio, opzioni = {}) {
     fase = p.fatto ? 'guida' : FASI[0];
     dialogo.showModal();
     disegna();
+    // «aperto» vale anche per la schermata da cui si parte, che quindi non si conta a parte.
+    contate.add(fase);
     misura('aperto');
+    if (opzioni.origine === 'orientamento') misura('da-orientamento');
   }
   apri.addEventListener('click', apriDialogo);
 

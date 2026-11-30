@@ -614,6 +614,7 @@ export class Archivio {
           campagne: perPeriodo(campagne),
           ricaviCampagne: perPeriodo((g) => riepilogoCampagne(this, g)),
           studioGuidato: this.righe(`SELECT giorno, evento, materia, n FROM eventi WHERE (evento LIKE 'sg-%' OR evento = 'ap-clic') AND giorno >= date('now', '-179 days') ORDER BY giorno`),
+          guidaEsame: this.righe(`SELECT giorno, evento, materia, n FROM eventi WHERE evento LIKE 'pe-%' AND giorno >= date('now', '-179 days') ORDER BY giorno`),
           ingressi: this.righe(`SELECT giorno, fonte, n FROM ingressi WHERE giorno >= date('now', '-179 days') ORDER BY giorno`)
             .map((r) => ({ ...r, fonte: fonteStorica(r.fonte, r.giorno) })),
           provenienze: perPeriodo((g) => riepilogoFonti(this, g)),
@@ -1252,7 +1253,10 @@ export default {
       const ua = req.headers.get('user-agent') || '';
       const { e, m } = await req.json().catch(() => ({}));
       const materiaValida = typeof m === 'string' && (e === 'sg-clic' ? materieGuidate().includes(m) : (Object.hasOwn(PREZZI, m) || VIDEOCORSI.some((v) => 'video-' + v.slug === m)));
-      if (ua && !ROBOT.test(ua) && (e === 'fine-anteprima' || e === 'tasto' || e === 'sg-clic' || e === 'ap-clic') && materiaValida) {
+      // Guida per l'esame: «pe-…» (guida aperta, schermate raggiunte, risultato, «Sì, lo voglio», pagamento, invito).
+      const guidaEsame = typeof e === 'string' && Object.hasOwn(PREZZI, m)
+        && /^pe-(aperto|da-orientamento|guida|accesso|acquisto|invito|invito-si|invito-no|f-(corso|data|prova|programma|scuola|basi|studio|capitoli|tempo))$/.test(e);
+      if (ua && !ROBOT.test(ua) && (e === 'fine-anteprima' || e === 'tasto' || e === 'sg-clic' || e === 'ap-clic' || guidaEsame) && materiaValida) {
         ctx.waitUntil(aDO(env, '/evento', { giorno: new Date().toISOString().slice(0, 10), evento: e, materia: m }).catch(() => {}));
       }
       return new Response(null, { status: 204 });
