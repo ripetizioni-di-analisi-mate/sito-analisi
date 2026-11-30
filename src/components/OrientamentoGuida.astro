@@ -20,10 +20,10 @@ const descrizione = 'Scegli la materia e ricevi una guida personale: le ore di s
   <div class="orientamento ori-home og" data-guida-scelta>
     <div class="ori-home-testata">
       <p class="sopratitolo">Orientamento</p>
-      <span class="ori-home-gm">
+      <a class="ori-home-gm og-anteprime" href={url('/orientamento/anteprima/quaderno')}>
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="2"/><path d="M7 8.5V6a3 3 0 0 1 6 0v2.5M10 12v1.5"/></svg>
-        Anteprima GM
-      </span>
+        Confronta le anteprime GM
+      </a>
     </div>
     <h1>Che cosa stai preparando?</h1>
     <p class="og-intro">Scegli la materia. Con poche domande sulla tua situazione ti preparo una guida personale: le ore di studio che ti servono e le tappe fino alla prova.</p>
@@ -120,6 +120,7 @@ const descrizione = 'Scegli la materia e ricevi una guida personale: le ore di s
   </script>
 </Base>
 <style>
+  .og .og-anteprime { min-height: 2.25rem; font-size: .875rem; color: var(--azione); text-underline-offset: .2em; }
   .og h1 { margin-bottom: 0.7rem; }
   .og-intro { font: 400 1.08rem/1.55 var(--ui); color: var(--inchiostro-2); max-width: 52ch; margin: 0 0 2rem; }
   .og-errore { font: 500 0.95rem/1.4 var(--ui); color: #8a4b1f; margin: -0.8rem 0 1.4rem; }

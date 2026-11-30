@@ -1,6 +1,6 @@
 /* Le due anteprime condividono il catalogo e la guida del sito. */
 .pagina:has(.oa) { max-width: 72rem; }
-.oa { --petrolio: var(--azione); --inchiostro: #213a37; --linea: #d5dbd6; --muted: #51625d; color: var(--inchiostro); font: 400 1rem/1.5 var(--ui); }
+.oa { container-type: inline-size; --petrolio: var(--azione); --inchiostro: #213a37; --linea: #d5dbd6; --muted: #51625d; color: var(--inchiostro); font: 400 1rem/1.5 var(--ui); }
 .oa input, .oa select, .oa button { font: inherit; }
 .oa button { cursor: pointer; }
 .oa :is(button, a, input, select):focus-visible { outline: 3px solid #94652b; outline-offset: 3px; }
@@ -18,7 +18,7 @@
 .oa-presentazione { min-width: 0; display: flex; flex-direction: column; align-items: start; justify-content: center; padding: clamp(1.6rem, 4vw, 3.65rem); }
 .oa-occhiello, .oa-carta-etichetta { display: flex; align-items: center; gap: .65rem; color: var(--petrolio); font: 650 .8rem/1.45 var(--ui); letter-spacing: .13em; text-transform: uppercase; }
 .oa-occhiello::before { content: ''; width: 1.65rem; height: 2px; background: currentColor; }
-.oa .oa-copertina h1 { margin: .95rem 0 1rem; font-size: clamp(2.8rem, 5.45vw, 5.15rem); font-weight: 500; line-height: .99; letter-spacing: -.055em; }
+.oa .oa-copertina h1 { margin: .95rem 0 1rem; font-size: clamp(2.65rem, 5.9cqi, 4.6rem); font-weight: 500; line-height: 1.01; letter-spacing: -.05em; }
 .oa h1 em { color: var(--petrolio); font-family: var(--titoli); font-weight: 450; }
 .oa-intro { max-width: 41ch; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.13rem); line-height: 1.48; text-wrap: pretty; }
 .oa-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.25rem; margin-top: 1.55rem; }
@@ -32,7 +32,7 @@
 .oa-quaderno-aperto { position: relative; width: min(84%, 21rem); transform: rotate(-3deg); border-radius: 3px 9px 9px 3px; padding: 1.55rem 1.55rem .85rem 2.12rem; background: linear-gradient(90deg, #e0ddc9 0, #ece9d9 9px, #e6e4d3 14px, #fbf9ed 21px, #f9f7ec 100%); color: #293d35; box-shadow: 2px 3px 0 #c4c3b3, 3px 5px 0 #f0edde, 6px 8px 0 #173c38, 7px 10px 0 #112f2c, 10px 20px 28px #0c2c2b66; }
 .oa-segnalibro { position: absolute; top: 0; right: 1.65rem; width: .7rem; height: 1.65rem; background: #a07f4f; clip-path: polygon(0 0,100% 0,100% 100%,50% 76%,0 100%); }
 .oa-carta-etichetta { color: #667063; font-size: .75rem; letter-spacing: .11em; }
-.oa .oa-quaderno-aperto h2 { margin: .45rem 0 1.05rem; width: min-content; font: 520 clamp(1.8rem, 3vw, 2.55rem)/.99 var(--titoli); letter-spacing: -.045em; }
+.oa .oa-quaderno-aperto h2 { margin: .45rem 0 1.05rem; max-width: 14ch; font: 520 clamp(1.8rem, 3.5cqi, 2.55rem)/1.04 var(--titoli); letter-spacing: -.04em; text-wrap: balance; }
 .oa-quaderno-aperto ul { list-style: none; padding: 0; border-top: 1px solid #ced1c2; }
 .oa-quaderno-aperto li { display: grid; grid-template-columns: max-content 1fr; gap: .8rem; align-items: baseline; margin: 0; padding: .37rem 0; border-bottom: 1px solid #d8d9ca; font-size: .93rem; line-height: 1.22; }
 .oa-quaderno-aperto li small { font: 500 .78rem var(--ui); color: #656e60; }

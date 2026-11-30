@@ -15,16 +15,16 @@ function risposteSalvate(materia) {
 function profiloEsempio(catalogo) {
   const programma = ['limiti', 'derivate', 'integrali'].filter(slug => catalogo.capitoli.some(c => c.slug === slug));
   return {
-    fatto: true, corso: 'ingegneria', esame: iso(aggiungi(new Date(), 42)), cfu: 9,
+    fatto: true, corso: 'ingegneria', esame: iso(aggiungi(new Date(), 56)), cfu: 6,
     prova: 'scritto', obiettivo: 'buono', scuola: 'scientifico', voto: '7', diploma: 'ora',
-    lezioni: 'molte', tentativi: 'prima', blocchi: ['impostare'], giorni: [1, 2, 4, 6], minuti: 120,
+    lezioni: 'molte', tentativi: 'prima', blocchi: ['impostare'], giorni: [1, 2, 4, 6], minuti: 180,
     programma, capitoli: Object.fromEntries(programma.map((slug, i) => [slug, i === 0 ? 'errori' : 'lezione'])),
     prerequisiti: Object.fromEntries(prerequisitiDi(catalogo).map(([slug], i) => [slug, i === 0 ? 'incerto' : 'sicuro'])),
   };
 }
 
 function attivaCalendario(pannello) {
-  if (!pannello) return () => '';
+  if (!pannello) return null;
   const oggi = mezzanotte(new Date());
   const prima = aggiungi(oggi, 2);
   const ultima = aggiungi(oggi, 365);
@@ -32,7 +32,7 @@ function attivaCalendario(pannello) {
   const griglia = pannello.querySelector('.oa-giorni');
   const nota = pannello.querySelector('[data-data-nota]');
   const cancella = pannello.querySelector('[data-cancella-data]');
-  let scelta = '';
+  let scelta = null;
   for (let mese = new Date(prima.getFullYear(), prima.getMonth(), 1); mese <= ultima; mese.setMonth(mese.getMonth() + 1)) {
     const nome = meseItaliano.format(mese);
     selettore.add(new Option(nome[0].toUpperCase() + nome.slice(1), iso(mese)));
@@ -59,6 +59,10 @@ function attivaCalendario(pannello) {
   }
   function seleziona(valore) {
     scelta = valore;
+    if (valore && selettore.value.slice(0, 7) !== valore.slice(0, 7)) {
+      selettore.value = valore.slice(0, 7) + '-01';
+      disegnaMese();
+    }
     griglia.querySelectorAll('button').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.giorno === valore)));
     cancella.hidden = !valore;
     nota.textContent = valore ? `${dataItaliana.format(daIso(valore))} · Mancano ${giorniFra(oggi, daIso(valore))} giorni.` : 'Puoi indicare la data anche più avanti.';
@@ -70,7 +74,7 @@ function attivaCalendario(pannello) {
   });
   cancella.addEventListener('click', () => { seleziona(''); selettore.focus(); });
   disegnaMese();
-  return () => scelta;
+  return { data: () => scelta, seleziona };
 }
 
 function preparaAspetto(dialogo, stile, nome, esempio) {
@@ -118,7 +122,7 @@ export function avviaAnteprima(pagina) {
   const gruppi = [...pagina.querySelectorAll('[data-gruppo]')];
   const vuoto = pagina.querySelector('.oa-vuoto');
   const messaggio = pagina.querySelector('.oa-messaggio');
-  const dataSelezionata = attivaCalendario(pagina.querySelector('.oa-calendario'));
+  const calendario = attivaCalendario(pagina.querySelector('.oa-calendario'));
   let area = '';
   let caricamento = false;
   let durataMessaggio;
@@ -156,7 +160,7 @@ export function avviaAnteprima(pagina) {
 
   async function apriGuida(tasto, materia, esempio) {
     const voce = materie.find(t => t.dataset.scegli === materia);
-    if (!voce || caricamento || document.querySelector('dialog[open]')) return;
+    if (!voce || caricamento || document.querySelector('dialog:modal')) return;
     caricamento = true;
     tasto.setAttribute('aria-busy', 'true');
     messaggio.hidden = true;
@@ -164,16 +168,18 @@ export function avviaAnteprima(pagina) {
     avvio.dataset.materia = materia;
     avvio.dataset.catalogo = voce.dataset.catalogo;
     avvio.innerHTML = '<span data-pe-testo></span><button type="button" data-pe-apri></button>';
-    const data = dataSelezionata();
+    const data = calendario?.data();
     const archivioProva = {
       leggi(catalogo) {
         if (esempio) return { v: 3, p: profiloEsempio(catalogo) };
         const salvato = risposteSalvate(materia);
-        if (!data) return salvato;
+        if (data == null) return salvato;
         return { v: 3, p: { ...salvato?.p, esame: data, senzaData: false } };
       },
       salva(dato) {
-        if (!esempio) localStorage.setItem(prefisso + materia, JSON.stringify(dato));
+        if (esempio) return;
+        if (calendario && (calendario.data() || '') !== dato.p.esame) calendario.seleziona(dato.p.esame);
+        localStorage.setItem(prefisso + materia, JSON.stringify(dato));
       },
     };
     try {

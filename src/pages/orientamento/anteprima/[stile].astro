@@ -53,7 +53,7 @@ const pagina = (stile: string) => url(`/orientamento/anteprima/${stile}`);
           <section class="oa-quaderno-aperto" aria-label={`Dal programma di ${esempio.titolo}`}>
             <span class="oa-segnalibro" aria-hidden="true"></span>
             <p class="oa-carta-etichetta">Dal programma</p>
-            <h2>{esempio.titolo}</h2>
+            <h2>{esempio.titolo.replace(/ (\d+)$/, '\u00a0$1')}</h2>
             <ul>{esempio.argomenti.slice(2, 5).map((a, i) => <li><small>Cap. {i + 3}</small><span>{a.titolo}</span></li>)}</ul>
             <button type="button" class="oa-apri-carta" data-scegli={esempio.slug}>Apri la guida di {esempio.breve}</button>
           </section>

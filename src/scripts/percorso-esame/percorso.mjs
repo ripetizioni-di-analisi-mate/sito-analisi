@@ -855,7 +855,7 @@ export async function attivaPercorso(avvio, opzioni = {}) {
   aggiornaAvvio();
   avvio.hidden = false;
   function apriDialogo() {
-    if (dialogo.open || document.querySelector('dialog[open]')) return;
+    if (dialogo.open || document.querySelector(archivioProva ? 'dialog:modal' : 'dialog[open]')) return;
     ritiraInvito?.();
     fase = p.fatto ? 'guida' : FASI[0];
     dialogo.showModal();
