@@ -1,0 +1,100 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { MATERIE, gruppi } from '../../../data/materie';
+import { url } from '../../../lib/url';
+import '../../../scripts/percorso-esame/stile.css';
+import '../../../styles/anteprima-orientamento.css';
+
+export function getStaticPaths() {
+  return ['quaderno', 'agenda'].map(stile => ({ params: { stile } }));
+}
+const { stile } = Astro.params;
+const agenda = stile === 'agenda';
+const disponibili = MATERIE.filter(m => m.attiva && m.argomenti.length >= 3 && (m.prezzo ?? 0) > 0);
+const aree = gruppi().map(nome => ({
+  nome,
+  materie: disponibili.filter(m => m.gruppo === nome)
+    .sort((a, b) => a.titolo.localeCompare(b.titolo, 'it', { numeric: true })),
+})).filter(area => area.materie.length);
+const esempio = disponibili.find(m => m.slug === 'analisi-1');
+const titolo = agenda ? 'Agenda' : 'Quaderno';
+const pagina = (stile: string) => url(`/orientamento/anteprima/${stile}`);
+---
+<Base lingua="it" titolo={`Orientamento · ${titolo}`}
+  descrizione="Prepara una guida di studio a partire dalla materia, dal programma e dalla data della prova."
+  percorso={[{ titolo: 'Orientamento', href: url('/orientamento') }, { titolo }]}
+  seo={{ noindex: true, soloQuestaLingua: true, senzaInglese: true }}>
+  <div class:list={['oa', `oa-${stile}`]} data-anteprima-orientamento={stile}>
+    <nav class="oa-confronto" aria-label="Confronta le anteprime di orientamento">
+      <span>Anteprime GM</span>
+      <div>{['quaderno', 'agenda'].map(v => <a href={pagina(v)} aria-current={stile === v ? 'page' : undefined}>{v === 'agenda' ? 'Agenda' : 'Quaderno'}</a>)}</div>
+    </nav>
+    <header class="oa-copertina">
+      <div class="oa-presentazione">
+        <p class="oa-occhiello">Orientamento allo studio</p>
+        {agenda ? <h1>Quando hai<br/><em>la prova?</em></h1> : <h1>Prepara la tua<br/><em>prossima prova.</em></h1>}
+        <p class="oa-intro">{agenda
+          ? 'Segna la data e scegli la materia. La guida ti aiuta a distribuire gli argomenti nei giorni in cui puoi studiare.'
+          : 'Scegli la materia e raccontaci a che punto sei. Riceverai una stima delle ore di studio e un programma diviso in tappe.'}</p>
+        <div class="oa-azioni">
+          <a class="oa-primario" href="#materie">Scegli la materia</a>
+          {esempio && <button type="button" class="oa-esempio" data-esempio={esempio.slug}>Vedi un piano di esempio</button>}
+        </div>
+      </div>
+      {agenda ? (
+        <section class="oa-calendario" aria-label="Data della prova">
+          <div class="oa-mese"><label for="oa-mesi">Data della prova</label><select id="oa-mesi" aria-label="Mese della prova"></select></div>
+          <div class="oa-settimana" aria-hidden="true">{['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'].map(d => <span>{d}</span>)}</div>
+          <div class="oa-giorni" role="group" aria-label="Scegli il giorno della prova"></div>
+          <div class="oa-data-stato"><span role="status" data-data-nota>Puoi indicare la data anche più avanti.</span><button type="button" data-cancella-data hidden>Rimuovi</button></div>
+        </section>
+      ) : esempio && (
+        <div class="oa-scrivania">
+          <section class="oa-quaderno-aperto" aria-label={`Dal programma di ${esempio.titolo}`}>
+            <span class="oa-segnalibro" aria-hidden="true"></span>
+            <p class="oa-carta-etichetta">Dal programma</p>
+            <h2>{esempio.titolo.replace(/ (\d+)$/, '\u00a0$1')}</h2>
+            <ul>{esempio.argomenti.slice(2, 5).map((a, i) => <li><small>Cap. {i + 3}</small><span>{a.titolo}</span></li>)}</ul>
+            <button type="button" class="oa-apri-carta" data-scegli={esempio.slug}>Apri la guida di {esempio.breve}</button>
+          </section>
+        </div>
+      )}
+    </header>
+    <section class="oa-catalogo" id="materie" aria-labelledby="oa-materie">
+      <div class="oa-catalogo-testa">
+        <h2 id="oa-materie" tabindex="-1">Quale materia prepari?</h2>
+        <label class="oa-cerca"><span class="oa-lente" aria-hidden="true"></span><span class="oa-solo-lettura">Cerca una materia</span><input type="search" placeholder="Cerca una materia" autocomplete="off" /></label>
+      </div>
+      <div class="oa-catalogo-corpo">
+        <div class="oa-filtri" role="group" aria-label="Filtra per percorso di studi">
+          <button type="button" data-area="" aria-pressed="true">Tutte</button>
+          {aree.map(area => <button type="button" data-area={area.nome} aria-pressed="false">{area.nome}</button>)}
+        </div>
+        <div class="oa-elenco">
+          <p class="oa-solo-lettura" role="status" data-conteggio></p>
+          {aree.map(area => <section class="oa-gruppo" data-gruppo={area.nome} aria-label={area.nome}>
+            <h3>{area.nome}</h3>
+            <ul>{area.materie.map(m => <li>
+              <button type="button" class="oa-materia" data-scegli={m.slug} data-nome={m.titolo} data-breve={m.breve}
+                data-catalogo={url(`/anteprime/percorso-esame/${m.slug}.json`)}>
+                <span class="oa-materia-testo"><strong>{m.titolo}</strong><small>{m.argomenti.length} capitoli</small></span>
+                <span class="oa-pronta" hidden>Guida pronta</span>
+                <span class="oa-materia-azione">Apri guida</span>
+              </button>
+            </li>)}</ul>
+          </section>)}
+          <div class="oa-vuoto" hidden><p>Nessuna materia corrisponde alla ricerca.</p><button type="button" data-ripristina>Mostra tutte le materie</button></div>
+        </div>
+      </div>
+    </section>
+    <aside class="oa-basi"><div><h2>Vuoi verificare le tue basi?</h2><p>Il test per materia ti indica quali argomenti riprendere per primi.</p></div><a href={url('/orientamento/studio')}>Apri il test sulle basi</a></aside>
+    <p class="oa-privacy">Le risposte a questa guida restano su questo dispositivo.</p>
+    <p class="oa-messaggio" role="status" tabindex="-1" hidden></p>
+    <noscript><p>Per provare la guida occorre attivare JavaScript.</p></noscript>
+  </div>
+  <script>
+    import { avviaAnteprima } from '../../../scripts/anteprima-orientamento.mjs';
+    const pagina = document.querySelector('[data-anteprima-orientamento]');
+    if (pagina) avviaAnteprima(pagina);
+  </script>
+</Base>
