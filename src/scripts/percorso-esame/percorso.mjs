@@ -74,6 +74,7 @@ const oreTonde = (minuti) => Math.max(1, Math.round(minuti / 60));
 const ore = (minuti) => plurale(oreTonde(minuti), 'ora', 'ore');
 const durataBreve = (m) => ({ 30: '30 min', 60: '1 ora', 90: '1 ora e mezza' })[m] || `${m / 60} ore`;
 const durata = (m) => ({ 30: '30 minuti', 60: 'un’ora', 90: 'un’ora e mezza' })[m] || `${m / 60} ore`;
+const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const elenco = (v) => (v.length <= 1 ? v.join('') : `${v.slice(0, -1).join(', ')} ${/^e/i.test(v.at(-1)) ? 'ed' : 'e'} ${v.at(-1)}`);
 const minuscola = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 
@@ -476,27 +477,30 @@ export async function attivaPercorso(avvio, opzioni = {}) {
     const servono = oreTonde(x.minutiNecessari),
       hai = oreTonde(x.minutiDisponibili);
     let titolo,
-      tasti = '';
+      rimedi = [];
+    // Rimedi che riportano a una domanda già fatta: da lì «Aggiorna la guida» torna a questa schermata.
+    const torna = (ic, faseDi, testo) => `<button type="button" data-act="rimedio" data-fase="${faseDi}">${simbolo(G[ic])}${testo}</button>`;
+    const altraData = torna('bandiera', 'data', conCrediti ? 'Un appello più lontano' : 'Un’altra data');
     if (!x.giorniDisponibili) {
       titolo = `Ti servono ${servono} ore di studio.`;
-      tasti = `<div class="pe-aggiusta"><button type="button" data-act="vai" data-fase="tempo">Cambia i giorni</button></div>`;
+      rimedi = [torna('calendario', 'tempo', 'Altri giorni della settimana'), x.esame ? altraData : ''];
     } else if (!x.esame) {
       titolo = `Ti servono ${servono} ore di studio.`;
     } else if (x.basta) {
       titolo = `Ti servono ${servono} ore di studio. Ne hai ${hai}: il tempo basta.`;
     } else {
-      const agg = aggiustamenti(catalogo, p, adesso());
       const anche = (nuovi) => (nuovi.length === 1 ? `${nuovi[0] === 0 ? 'la' : 'il'} ${NOMI_GIORNI[nuovi[0]]}` : elenco(nuovi.map((g) => NOMI_GIORNI[g])));
-      const bottoni = agg
-        .map((a) => {
-          const dati = `${a.giorni ? ` data-giorni="${a.giorni.join(',')}"` : ''}${a.minuti ? ` data-minuti="${a.minuti}"` : ''}`;
-          const testo = a.tipo === 'giorni' ? `Studia anche ${anche(a.nuovi)}` : a.tipo === 'minuti' ? `Studia ${durata(a.minuti)} al giorno` : `Studia ${durata(a.minuti)} al giorno, anche ${anche(a.nuovi)}`;
-          return `<button type="button" data-act="aggiusta"${dati}>${testo}</button>`;
-        })
-        .join('');
+      // Sul ritmo: più ore, più giorni, una via di mezzo. Si applicano subito e la guida si ricalcola.
+      const ritmi = aggiustamenti(catalogo, p, adesso()).map((a) => {
+        const dati = `${a.giorni ? ` data-giorni="${a.giorni.join(',')}"` : ''}${a.minuti ? ` data-minuti="${a.minuti}"` : ''}`;
+        const testo = maiuscola(a.tipo === 'giorni' ? `anche ${anche(a.nuovi)}` : a.tipo === 'minuti' ? `${durata(a.minuti)} al giorno` : `${durata(a.minuti)} al giorno, anche ${anche(a.nuovi)}`);
+        return `<button type="button" data-act="aggiusta"${dati}>${simbolo(G[a.tipo === 'giorni' ? 'calendario' : 'cronometro'])}${testo}</button>`;
+      });
       titolo = `Ti servono ${servono} ore di studio. Fino ${P.al} ne hai ${hai}.`;
-      tasti = `<div class="pe-aggiusta">${bottoni || `<button type="button" data-act="vai" data-fase="data">${conCrediti ? 'Scegli un appello più lontano' : 'Cambia la data'}</button>`}</div>`;
+      rimedi = [...ritmi, altraData, delProgramma().length > 1 ? torna('libro', 'programma', 'Meno argomenti') : ''];
     }
+    rimedi = rimedi.filter(Boolean);
+    const tasti = rimedi.length ? `<div class="pg-rimedi"><p>${rimedi.length > 1 ? 'Come rimediare: scegli un modo' : 'Come rimediare'}</p><div class="pe-aggiusta">${rimedi.join('')}</div></div>` : '';
 
     // Tre cifre: quanto serve, quanto c'è, quando finisce. Sotto, il ritmo scelto in una riga.
     const fine = x.fineStudio || x.finisceIl;
@@ -582,7 +586,8 @@ export async function attivaPercorso(avvio, opzioni = {}) {
     return `
       <h2 id="pe-titolo" tabindex="-1">${titolo}</h2>
       ${cifre}
-      <div class="pg-ritmo"><p>${ritmo}</p>${tasti}</div>
+      <div class="pg-ritmo"><p>${ritmo}</p></div>
+      ${tasti}
       <div class="pg-ponte">
         <section><h3>${simbolo(G.partenza)}Dove sei oggi</h3><ul>${oggi}</ul></section>
         <span class="pg-arco" aria-hidden="true"><svg viewBox="0 0 40 16" width="40" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h34M30 2l6 6-6 6"/></svg></span>
@@ -646,6 +651,8 @@ export async function attivaPercorso(avvio, opzioni = {}) {
     tempo: () => p.giorni.length > 0,
   };
   let contoAllaRovescia = 0;
+  // Vero quando una domanda è stata riaperta da un rimedio della guida: avanti e indietro riportano alla guida.
+  let daRimedio = false;
   function disegna() {
     const i = FASI.indexOf(fase);
     sezione.textContent = fase !== 'guida' ? SEZIONI[fase] : conCrediti ? `La tua guida per l’esame di ${catalogo.nome}` : `La tua guida · ${catalogo.nome}`;
@@ -675,6 +682,7 @@ export async function attivaPercorso(avvio, opzioni = {}) {
     let testo = 'Continua',
       nota = '';
     if (fase === 'tempo') testo = 'Prepara la mia guida';
+    if (daRimedio && fase !== 'guida' && fase !== 'accesso') testo = 'Aggiorna la guida';
     if (fase === 'guida') testo = possiede ? 'Chiudi' : 'Sì, lo voglio';
     if (fase === 'accesso') {
       testo = `Sblocca ${catalogo.nome} · ${euro(prezzo(catalogo, { primoAcquisto, offerta: scontoAttuale() }).totale)}`;
@@ -798,6 +806,10 @@ export async function attivaPercorso(avvio, opzioni = {}) {
       return disegna();
     }
     if (a === 'vai') return vai(b.dataset.fase);
+    if (a === 'rimedio') {
+      daRimedio = true;
+      return vai(b.dataset.fase);
+    }
     if (a === 'rimetti') {
       p.programmaScelto = true;
       const scelti = new Set([...p.programma, b.dataset.slug]);
@@ -822,6 +834,10 @@ export async function attivaPercorso(avvio, opzioni = {}) {
       salva();
       aggiornaAvvio();
       return disegna();
+    }
+    if (daRimedio && (a === 'indietro' || a === 'avanti') && fase !== 'guida' && fase !== 'accesso') {
+      daRimedio = false;
+      return vai('guida');
     }
     if (a === 'indietro') return vai(FASI[FASI.indexOf(fase) - 1]);
     if (a !== 'avanti') return;
@@ -862,6 +878,7 @@ export async function attivaPercorso(avvio, opzioni = {}) {
     if (dialogo.open || document.querySelector('dialog[open]')) return;
     ritiraInvito?.();
     fase = p.fatto ? 'guida' : FASI[0];
+    daRimedio = false;
     dialogo.showModal();
     disegna();
     // «aperto» vale anche per la schermata da cui si parte, che quindi non si conta a parte.

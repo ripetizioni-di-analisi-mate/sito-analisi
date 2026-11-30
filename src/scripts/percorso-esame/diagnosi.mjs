@@ -364,29 +364,35 @@ export function diagnosi(catalogo, p, adesso = new Date()) {
   };
 }
 
-// Quando il tempo non basta: la modifica più piccola che lo fa bastare (giorni in più, più ore al giorno,
-// oppure le due cose insieme). Si propone solo ciò che basta davvero.
+// Quando il tempo non basta: i modi di cambiare il ritmo che lo fanno bastare (più ore al giorno, giorni in più,
+// una via di mezzo fra le due). Per ciascun modo la modifica più piccola; si propone solo ciò che basta davvero.
 export function aggiustamenti(catalogo, p, adesso = new Date()) {
   if (diagnosi(catalogo, p, adesso).basta) return [];
   const basta = (modifica) => diagnosi(catalogo, { ...p, ...modifica }, adesso).basta;
   const liberi = [6, 0, 1, 2, 3, 4, 5].filter((g) => !p.giorni.includes(g)); // prima il fine settimana
   const conGiorni = (quanti) => [...p.giorni, ...liberi.slice(0, quanti)].sort((a, b) => a - b);
+  const piuLunghe = MINUTI_POSSIBILI.filter((m) => m > p.minuti);
   const out = [];
-  for (let n = 1; n <= liberi.length; n++) {
-    if (basta({ giorni: conGiorni(n) })) {
-      out.push({ tipo: 'giorni', giorni: conGiorni(n), nuovi: liberi.slice(0, n) });
-      break;
-    }
-  }
-  const piuLunga = MINUTI_POSSIBILI.find((m) => m > p.minuti && basta({ minuti: m }));
+  // Più ore al giorno: la prima durata che basta.
+  const piuLunga = piuLunghe.find((m) => basta({ minuti: m }));
   if (piuLunga) out.push({ tipo: 'minuti', minuti: piuLunga });
-  if (out.length) return out;
-  for (const m of MINUTI_POSSIBILI.filter((x) => x > p.minuti)) {
-    for (let n = 1; n <= liberi.length; n++) {
-      if (basta({ minuti: m, giorni: conGiorni(n) })) return [{ tipo: 'entrambi', minuti: m, giorni: conGiorni(n), nuovi: liberi.slice(0, n) }];
+  // Più giorni a settimana: il minor numero di giorni che basta.
+  let giorniInPiu = 0;
+  for (let n = 1; n <= liberi.length && !giorniInPiu; n++) if (basta({ giorni: conGiorni(n) })) giorniInPiu = n;
+  if (giorniInPiu) out.push({ tipo: 'giorni', giorni: conGiorni(giorniInPiu), nuovi: liberi.slice(0, giorniInPiu) });
+  // Una via di mezzo: meno ore della prima scelta e meno giorni della seconda, insieme.
+  // Se nessuna delle due basta da sola, è l'unico rimedio sul ritmo.
+  const durate = piuLunga ? piuLunghe.filter((m) => m < piuLunga) : piuLunghe;
+  const giorniMax = giorniInPiu ? giorniInPiu - 1 : liberi.length;
+  mezzo: for (const m of durate) {
+    for (let n = 1; n <= giorniMax; n++) {
+      if (basta({ minuti: m, giorni: conGiorni(n) })) {
+        out.push({ tipo: 'entrambi', minuti: m, giorni: conGiorni(n), nuovi: liberi.slice(0, n) });
+        break mezzo;
+      }
     }
   }
-  return [];
+  return out;
 }
 
 export function totali(catalogo) {

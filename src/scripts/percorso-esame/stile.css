@@ -307,7 +307,12 @@ html:has(.pe[open]) { overflow: hidden; }
 .pg-ritmo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1.2rem; margin-top: 0.9rem; }
 .pg-ritmo p { display: flex; align-items: center; gap: 0.45rem; margin: 0; color: var(--pe-ink); font-size: 0.98rem; }
 .pg-ritmo .pg-ic { width: 17px; height: 17px; color: var(--pe-ink3); }
-.pg-ritmo .pe-aggiusta { margin: 0; }
+/* Il tempo non basta: i modi per rimediare, tutti insieme. */
+.pg-rimedi { margin-top: 1rem; padding: 0.85rem 1rem 0.95rem; border: 1px solid var(--pe-riga); border-radius: 14px; background: #fff; }
+.pg-rimedi > p { margin: 0 0 0.6rem; color: var(--pe-ink2); font-weight: 700; font-size: 0.86rem; }
+.pg-rimedi .pe-aggiusta { margin: 0; }
+.pg-rimedi button { display: inline-flex; align-items: center; gap: 0.45rem; text-align: left; }
+.pg-rimedi button .pg-ic { width: 16px; height: 16px; flex: none; color: inherit; }
 
 /* Dove sei oggi → Dove devi arrivare */
 .pg-ponte { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.7rem; align-items: stretch; margin-top: 1.6rem; }
