@@ -124,10 +124,11 @@ export async function attivaPercorso(avvio, opzioni = {}) {
   const tutti = catalogo.capitoli.map((c) => c.slug);
   const suPochi = () => tipo === 'verifica' && SU_POCHI_ARGOMENTI.includes(p.prova);
   const chiave = `percorso-esame:${materia}`;
+  const archivioProva = opzioni.anteprima && opzioni.archivioProva;
 
   const salvato = (() => {
     try {
-      return JSON.parse(localStorage.getItem(chiave) || 'null');
+      return archivioProva ? archivioProva.leggi(catalogo) : JSON.parse(localStorage.getItem(chiave) || 'null');
     } catch {
       return null;
     }
@@ -173,7 +174,8 @@ export async function attivaPercorso(avvio, opzioni = {}) {
   if (p.esame && giorniFra(mezzanotte(adesso()), daIso(p.esame)) < 2) Object.assign(p, { esame: '', fatto: false });
   const salva = () => {
     try {
-      localStorage.setItem(chiave, JSON.stringify({ v: 3, p }));
+      if (archivioProva) archivioProva.salva({ v: 3, p });
+      else localStorage.setItem(chiave, JSON.stringify({ v: 3, p }));
     } catch {
       /* senza memoria la guida vale per questa visita */
     }
