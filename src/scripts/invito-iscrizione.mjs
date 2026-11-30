@@ -1,4 +1,5 @@
 const DURATA = 5 * 60 * 1000;
+const PAUSA = 60 * 60 * 1000;
 const PREFISSO = 'rda:visita:tratto:';
 const SCADUTA = 'rda:visita:scaduta';
 const POSIZIONE = 'rda:visita:ritorno';
@@ -30,12 +31,32 @@ function tempoVisibile(tratti) {
   return totale;
 }
 
-function misuraVisita(allaScadenza) {
+function misuraVisita(allaScadenza, allaRipartenza) {
   const archivio = archivioDisponibile();
   const tratti = new Map();
   const id = Math.random().toString(36).slice(2);
   const ora = () => Math.round(performance.timeOrigin + performance.now());
-  let tratto = '', esaurita = false, sveglia, salvataggio;
+  // `scaduta` è l'istante in cui sono finiti i minuti liberi (0 = minuti ancora disponibili).
+  let tratto = '', scaduta = 0, sveglia, salvataggio;
+
+  // Passata un'ora dalla fine dei minuti liberi, il conteggio riparte da zero.
+  // Il vecchio segno '1' vale come scadenza remota, quindi riparte subito.
+  function aggiornaScadenza() {
+    try {
+      const segno = Number(archivio?.getItem(SCADUTA));
+      if (segno > scaduta) scaduta = segno;
+    } catch {}
+    if (!scaduta || ora() - scaduta < PAUSA) return;
+    scaduta = 0;
+    tratti.clear();
+    try {
+      archivio?.removeItem(SCADUTA);
+      for (const chiave of Object.keys(archivio || {})) {
+        if (chiave.startsWith(PREFISSO)) archivio.removeItem(chiave);
+      }
+    } catch {}
+    allaRipartenza();
+  }
 
   function registra() {
     if (!tratto) return;
@@ -53,31 +74,39 @@ function misuraVisita(allaScadenza) {
     clearTimeout(sveglia);
     if (document.hidden) return;
     try {
-      esaurita ||= archivio?.getItem(SCADUTA) === '1';
-      if (archivio && !esaurita) {
+      if (archivio && !scaduta) {
+        const segno = Number(archivio.getItem(SCADUTA));
+        if (segno > 0) scaduta = segno;
+      }
+      if (archivio && !scaduta) {
         for (const chiave of Object.keys(archivio)) {
           if (chiave.startsWith(PREFISSO)) tratti.set(chiave, Number(archivio.getItem(chiave)));
         }
       }
     } catch {}
     if (tratto) tratti.set(tratto, ora());
-    const residuo = esaurita ? 0 : DURATA - tempoVisibile(tratti);
+    const residuo = scaduta ? 0 : DURATA - tempoVisibile(tratti);
     if (residuo > 0) {
       sveglia = setTimeout(controlla, residuo);
       return;
     }
     ferma();
-    esaurita = true;
-    try {
-      archivio?.setItem(SCADUTA, '1');
-      for (const chiave of tratti.keys()) archivio?.removeItem(chiave);
-    } catch {}
+    if (!scaduta) {
+      scaduta = ora();
+      try {
+        archivio?.setItem(SCADUTA, String(scaduta));
+        for (const chiave of tratti.keys()) archivio?.removeItem(chiave);
+      } catch {}
+    }
     tratti.clear();
     allaScadenza();
+    // Con la pagina aperta e in primo piano, allo scadere dell'ora i minuti ripartono da soli.
+    sveglia = setTimeout(riprendi, Math.max(1000, scaduta + PAUSA - ora()));
   }
   function riprendi() {
     if (document.hidden || tratto) return;
-    if (!esaurita) {
+    aggiornaScadenza();
+    if (!scaduta) {
       tratto = PREFISSO + ora() + ':' + id;
       registra();
       // Conserva anche quasi tutta la lettura se il browser viene terminato senza pagehide.
@@ -144,5 +173,7 @@ export function avviaInvito(dialogo) {
     if (globalThis.navigator && !navigator.webdriver) {
       fetch('/api/fermo-iscrizione/mostrato', { method: 'POST', keepalive: true }).catch(() => {});
     }
+  }, () => {
+    if (dialogo.open) dialogo.close();
   });
 }
