@@ -10,6 +10,7 @@ const ICONE = {
   leghe: '<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 1h8"/>',
   vendite: '<path d="M17.5 6.5A7 7 0 1 0 17.5 17.5"/><path d="M4 10.5h9M4 13.5h9"/>',
   traffico: '<path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/>',
+  guida: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',
   email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
   strumenti: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7V20h3.3l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.4-.6-.6-2.4z"/>',
   aggiorna: '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/>',
@@ -23,7 +24,7 @@ const icona = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" st
 
 export function paginaAdmin(aPagamento, materie, lingua = 'it') {
   const info = materie.map((m) => ({ slug: m.slug, titolo: m.titolo, breve: m.breve, colore: m.colore, prezzo: m.prezzo, argomenti: Object.fromEntries(m.argomenti.map((a) => [a.slug, a.breve])) }));
-  const viste = [['panoramica', 'Panoramica'], ['studenti', 'Studenti'], ['leghe', 'Leghe'], ['vendite', 'Vendite'], ['traffico', 'Traffico'], ['email', 'Email automatiche'], ['strumenti', 'Strumenti']];
+  const viste = [['panoramica', 'Panoramica'], ['studenti', 'Studenti'], ['leghe', 'Leghe'], ['vendite', 'Vendite'], ['traffico', 'Traffico'], ['guida', 'Guida per l’esame'], ['email', 'Email automatiche'], ['strumenti', 'Strumenti']];
   const nav = viste.map(([id, t]) => `<a href="#${id}" data-vista="${id}">${icona(id)}<span>${t}</span></a>`).join('');
   return `<!doctype html><html lang="${lingua === 'en' ? 'en' : 'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1c2625">
@@ -140,6 +141,7 @@ main{padding:1.4rem clamp(16px,3vw,2.2rem) 3rem;min-width:0}
 .passo b{font:600 1.35rem/1.1 var(--num);font-variant-numeric:tabular-nums}
 .passo .perc{text-align:right;color:var(--ink-2);font-size:.82rem}
 .imbuto{gap:1rem}
+.imbuto.lungo{gap:.55rem}.imbuto.lungo .passo{grid-template-columns:minmax(0,13rem) minmax(0,1fr) auto}.imbuto.lungo .passo b{font-size:1.1rem}.imbuto.lungo .passo .fascia{height:.55rem}
 
 /* attività */
 .attivita{list-style:none;margin:0;padding:0;display:grid}
@@ -340,7 +342,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const nf = new Intl.NumberFormat('it-IT');
   const eur = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
-  const VISTE = { panoramica: 'Panoramica', studenti: 'Studenti', leghe: 'Leghe', vendite: 'Vendite', traffico: 'Traffico', email: 'Email automatiche', strumenti: 'Strumenti' };
+  const VISTE = { panoramica: 'Panoramica', studenti: 'Studenti', leghe: 'Leghe', vendite: 'Vendite', traffico: 'Traffico', guida: 'Guida per l’esame', email: 'Email automatiche', strumenti: 'Strumenti' };
   const COL = { acc: 'var(--acc)', avviso: 'var(--avviso)', su: 'var(--su)', ink3: 'var(--ink-3)' };
   const COLORI_FONTI = { Instagram: 'var(--c6)', Google: '#4285f4', 'Diretto o app': '#8b9593', WhatsApp: '#25a35a', Facebook: '#1877f2', TikTok: '#111', Bing: '#00809d',
     [FONTI_CHATGPT.organico]: '#10a37f', [FONTI_CHATGPT.ads]: '#3b5f8f', [FONTI_CHATGPT.incerto]: '#a8762b' };
@@ -461,6 +463,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   }
   function seriePerGiorni(nome, g) {
     // Studio guidato: nome = uno o più eventi separati da «|» (es. 'sg-inizia|sg-inizia-ospite')
+    // Guida per l'esame: eventi «pe-…»
+    if (nome.startsWith('pe-')) { const c = {}; (D.guidaEsame || []).forEach((r) => { if (r.evento === nome) c[r.giorno] = (c[r.giorno] || 0) + r.n; }); return g.map((d) => c[d] || 0); }
     if (nome.startsWith('sg-') || nome === 'ap-clic') { const ev = nome.split('|'); const c = {}; (D.studioGuidato || []).forEach((r) => { if (ev.includes(r.evento)) c[r.giorno] = (c[r.giorno] || 0) + r.n; }); return g.map((d) => c[d] || 0); }
     const conta = (lista, campo) => { const c = {}; lista.forEach((x) => { if (x) { const k = x.slice(0, 10); c[k] = (c[k] || 0) + 1; } }); return g.map((d) => c[d] || 0); };
     switch (nome) {
@@ -605,7 +609,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     $$('.lato a').forEach((a) => a.classList.toggle('attiva', a.dataset.vista === vista));
     $$('.segmenti button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.giorni) === giorni)));
     $('.segmenti').hidden = vista === 'strumenti' || vista === 'leghe' || vista === 'email';
-    ({ panoramica, studenti, leghe, vendite, traffico, email, strumenti })[vista]();
+    ({ panoramica, studenti, leghe, vendite, traffico, guida, email, strumenti })[vista]();
     segnaAggiornato();
   }
 
@@ -718,6 +722,59 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
         righe.map((x) => riga('<i class="punto" style="background:' + ((M[x.m] || {}).colore || 'var(--ink-3)') + '"></i> ' + esc(nomeMateria(x.m)), x)).join('') +
         (righe.length > 1 ? riga('<b>Totale</b>', tot) : '') +
         '</tbody></table></div>' : '<div class="vuoto">Nessun dato nel periodo. Il conteggio parte dal 15 novembre.</div>') + '</section>';
+  }
+  // Guida per l'esame (conteggi anonimi dal 30/11/2026, eventi «pe-…» della tabella eventi): guide aperte, schermate
+  // raggiunte, risultati dell'analisi, «Sì, lo voglio», passaggi al pagamento, inviti mostrati, accettati e rifiutati.
+  // Ogni voce si conta una volta per pagina aperta; gli account GM non vengono contati.
+  function guida() {
+    const g = elencoGiorni(giorni);
+    const conta = (ev) => somma(serie(ev, giorni)), prima = (ev) => somma(serie(ev, giorni, giorni));
+    const k = (titolo, ev, colore, sotto) => kpi(titolo, nf.format(conta(ev)), conta(ev), prima(ev), serie(ev, giorni), colore).replace('</b>', '</b><span class="delta pari">' + sotto + '</span>');
+    const perc = (a, b) => (b ? Math.round((a / b) * 100) + '%' : '—');
+    const aperte = conta('pe-aperto'), risultati = conta('pe-guida'), si = conta('pe-accesso'), paga = conta('pe-acquisto');
+    const invSi = conta('pe-invito-si'), invNo = conta('pe-invito-no');
+    const SCHERMATE = [['corso', 'Corso di laurea'], ['data', 'Data della prova'], ['prova', 'Prova e obiettivo'], ['programma', 'Argomenti del programma'], ['scuola', 'Scuola e voto'], ['basi', 'Prerequisiti'], ['studio', 'Lezioni e difficoltà'], ['capitoli', 'Livello per argomento'], ['tempo', 'Giorni e ore di studio']];
+    const passi = [['Guide aperte', aperte]]
+      .concat(SCHERMATE.map((x) => [x[1], conta('pe-f-' + x[0])]).filter((x) => x[1] > 0))
+      .concat([['Risultato dell’analisi', risultati], ['«Sì, lo voglio»', si], ['Passati al pagamento', paga]]);
+    const max = Math.max(1, aperte);
+    const scala = '<div class="imbuto lungo">' + passi.map((x) => '<div class="passo"><span>' + x[0] + '</span><b>' + nf.format(x[1]) + '</b><span class="perc">' + (aperte ? perc(x[1], aperte) : '') + '</span><div class="fascia"><div style="width:' + Math.max(0.8, Math.min(100, (x[1] / max) * 100)) + '%"></div></div></div>').join('') + '</div>';
+    const da = g[0];
+    const r = {};
+    const COLONNE = { 'pe-aperto': 'aperte', 'pe-guida': 'risultati', 'pe-accesso': 'si', 'pe-acquisto': 'paga', 'pe-invito': 'inviti', 'pe-invito-si': 'invSi' };
+    (D.guidaEsame || []).forEach((x) => {
+      const c = COLONNE[x.evento];
+      if (x.giorno < da || !c) return;
+      (r[x.materia] ??= { m: x.materia, aperte: 0, risultati: 0, si: 0, paga: 0, inviti: 0, invSi: 0 })[c] += x.n;
+    });
+    const righe = Object.values(r).sort((a, b) => b.aperte - a.aperte || b.inviti - a.inviti);
+    const tot = righe.reduce((t, x) => { for (const c in t) t[c] += x[c]; return t; }, { aperte: 0, risultati: 0, si: 0, paga: 0, inviti: 0, invSi: 0 });
+    const cella = (n) => '<td class="destra num">' + nf.format(n) + '</td>';
+    const riga = (nome, x) => '<tr><td>' + nome + '</td>' + cella(x.inviti) + cella(x.invSi) + cella(x.aperte) + cella(x.risultati) + cella(x.si) + cella(x.paga) + '</tr>';
+    const serieG = [{ nome: 'Guide aperte', valori: serie('pe-aperto', giorni), colore: 'var(--c3)', barre: true }, { nome: 'Risultati dell’analisi', valori: serie('pe-guida', giorni), colore: 'var(--c4)', barre: true }];
+    $('#vista').innerHTML =
+      '<div class="kpi-riga">' +
+      k('Guide aperte', 'pe-aperto', 'var(--c3)', nf.format(conta('pe-da-orientamento')) + ' dalla pagina Orientamento') +
+      k('Arrivati al risultato', 'pe-guida', 'var(--c4)', perc(risultati, aperte) + ' delle guide aperte') +
+      k('«Sì, lo voglio»', 'pe-accesso', 'var(--acc)', perc(si, risultati) + ' dei risultati') +
+      k('Passati al pagamento', 'pe-acquisto', 'var(--c5)', perc(paga, si) + ' dei «sì»') +
+      k('Inviti mostrati', 'pe-invito', 'var(--c2)', nf.format(invSi) + ' accettati · ' + nf.format(invNo) + ' «Non ora»') +
+      '</div>' +
+      '<div class="due"><section class="card"><header><h2>Dalla prima domanda al pagamento</h2><span class="nota">schermate raggiunte · % delle guide aperte</span></header><div class="corpo">' + scala + '</div></section>' +
+      '<section class="card"><header><h2>Guide aperte e risultati</h2><span class="nota">al giorno</span></header>' + legenda(serieG) + '<div class="corpo"><div class="grafico" id="g-guida"></div></div></section></div>' +
+      '<section class="card" style="margin-bottom:1rem"><header><h2>Guida per materia</h2><span class="nota">' + giorni + ' giorni · conteggi dal 30 novembre</span></header>' +
+      (righe.length ? '<div class="tabella"><table><thead><tr><th>Materia</th>' +
+        '<th class="destra" title="Inviti comparsi nelle pagine degli esercizi svolti agli iscritti senza acquisti">Inviti</th>' +
+        '<th class="destra" title="Inviti accettati con «Prepara la guida»">Accettati</th>' +
+        '<th class="destra" title="Guide aperte: dall’invito, dalla riga nella pagina o dalla pagina Orientamento">Aperte</th>' +
+        '<th class="destra" title="Studenti arrivati alla schermata con il risultato dell’analisi">Risultati</th>' +
+        '<th class="destra" title="Hanno premuto «Sì, lo voglio» e visto il prezzo">Sì, lo voglio</th>' +
+        '<th class="destra" title="Hanno premuto il tasto che porta alla pagina di acquisto">Al pagamento</th></tr></thead><tbody>' +
+        righe.map((x) => riga('<i class="punto" style="background:' + ((M[x.m] || {}).colore || 'var(--ink-3)') + '"></i> ' + esc(nomeMateria(x.m)), x)).join('') +
+        (righe.length > 1 ? riga('<b>Totale</b>', tot) : '') +
+        '</tbody></table></div>' : '<div class="vuoto">Nessun dato nel periodo. Il conteggio parte dal 30 novembre.</div>') +
+      '<div class="corpo"><p class="nota">Conteggi anonimi: ogni voce si conta una volta per pagina aperta, gli account GM non vengono contati. «Passati al pagamento» indica chi ha premuto il tasto che porta alla pagina di acquisto; gli acquisti conclusi si leggono in Vendite.</p></div></section>';
+    grafico($('#g-guida'), g, serieG, { id: 'gui', titolo: 'Guide aperte e risultati dell’analisi', altezza: 210 });
   }
   function imbuto(vis, isc, pag) {
     const max = Math.max(1, vis, isc, pag);

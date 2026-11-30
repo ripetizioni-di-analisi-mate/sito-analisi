@@ -2,18 +2,21 @@
 // «Percorso verso l'esame» (anteprima, richieste di Carmine del 28-29/11/2026): una guida personale per l'esame.
 // Nove schermate di domande sullo studente (esame, punto di partenza, tempo), poi le ore che servono, il percorso
 // a tappe con le date e l'accesso completo. Codice in src/scripts/percorso-esame/.
-// La vedono gli account GM (richiesta di Carmine del 30/11/2026): riga nella pagina e invito discreto con le
-// regole vere. Per tutti gli altri resta nascosta, salvo ?anteprima-esame=1 nell'indirizzo (invito dopo pochi
-// secondi) o ?anteprima-esame=apri (la guida si apre subito).
+// Aperta a tutti dal 30/11/2026 sera (richiesta di Carmine). La riga «Una guida personale…» è in ogni scheda
+// svolta; il modulo si scarica solo quando serve: subito per chi ha già preparato la guida e per gli iscritti
+// senza acquisti (a loro arriva anche l'invito discreto, con le sue regole), al tocco per tutti gli altri.
+// Gli account GM la vedono come uno studente senza acquisti e non mandano conteggi. ?anteprima-esame=1 mostra
+// l'invito dopo pochi secondi, ?anteprima-esame=apri apre subito la guida.
 import { url } from '../lib/url';
 interface Props { materia: string; argomento: string }
 const { materia, argomento } = Astro.props;
 ---
 <div class="pe-avvio" id="percorso-esame" hidden data-materia={materia} data-argomento={argomento}
   data-catalogo={url(`/anteprime/percorso-esame/${materia}.json`)}>
-  <span data-pe-testo></span>
-  <button type="button" data-pe-apri></button>
+  <span data-pe-testo>Una guida personale per questa materia: ore di studio e tappe sui tuoi argomenti</span>
+  <button type="button" data-pe-apri>Prepara la guida</button>
 </div>
+<span data-orientamento-gm hidden></span>
 <script>
   import stile from '../scripts/percorso-esame/stile.css?url';
   const parametri = new URLSearchParams(location.search);
@@ -36,17 +39,65 @@ const { materia, argomento } = Astro.props;
   if (avvio && (anteprima === '1' || anteprima === 'apri')) {
     avvia({ anteprima: true, apriSubito: anteprima === 'apri', invito: { subito: 4000 } });
   } else if (avvio) {
-    // Account GM: Base.astro aggiunge la classe gm-anteprima a <html> dopo aver verificato il ruolo con /api/io.
     const radice = document.documentElement;
     let partito = false;
+    const parti = (opzioni: Record<string, unknown>) => {
+      if (partito) return;
+      partito = true;
+      avvia(opzioni);
+    };
+    // Il Worker scrive su <html> la classe «collegato» e le materie dell'account (data-materie).
+    const collegato = radice.classList.contains('collegato');
+    const senzaAcquisti = collegato && !(radice.dataset.materie || '').trim();
+    let pronta = false;
+    try {
+      pronta = Boolean(JSON.parse(localStorage.getItem(`percorso-esame:${avvio.dataset.materia}`) || 'null')?.p?.fatto);
+    } catch { /* senza memoria del browser la riga resta quella generica */ }
+    if (pronta) parti({});
+    else if (senzaAcquisti) parti({ invito: {} });
+    else {
+      // Ospiti e iscritti con una materia: la riga è già nella pagina, la guida si scarica al primo tocco.
+      avvio.hidden = false;
+      avvio.querySelector('[data-pe-apri]')?.addEventListener('click', () => parti({ apriSubito: true }), { once: true });
+    }
+    // Account GM: Base.astro aggiunge la classe gm-anteprima a <html> dopo aver verificato il ruolo con /api/io.
     const osservatore = new MutationObserver(() => seGm());
     function seGm() {
-      if (partito || !radice.classList.contains('gm-anteprima')) return;
-      partito = true;
+      if (!radice.classList.contains('gm-anteprima')) return;
       osservatore.disconnect();
-      avvia({ gm: true, invito: {} });
+      parti({ gm: true, invito: {} });
     }
     osservatore.observe(radice, { attributes: true, attributeFilter: ['class'] });
     seGm();
   }
 </script>
+<style is:global>
+  /* La riga è nella pagina prima che il foglio della guida venga scaricato: stesse regole di stile.css. */
+  .pe-avvio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+    padding: 0.65rem 0.75rem 0.65rem 1rem;
+    border: 1px solid var(--riga, #e1dcd2);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--carta-2, #f1eee7) 55%, #fff);
+    color: var(--inchiostro, #23302e);
+    font: 400 0.98rem/1.4 var(--ui, system-ui, sans-serif);
+  }
+  .pe-avvio[hidden] { display: none; }
+  .pe-avvio > span { flex: 1 1 14rem; min-width: 0; }
+  .pe-avvio button {
+    min-height: 2.5rem;
+    padding: 0.4rem 1.05rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accento, #214f50);
+    color: #fff;
+    font: 600 0.95rem/1.2 var(--ui, system-ui, sans-serif);
+    cursor: pointer;
+  }
+  .pe-avvio button:hover { filter: brightness(1.08); }
+</style>

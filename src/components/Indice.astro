@@ -66,7 +66,7 @@ const regoleVideo = VIDEOCORSI.map((v) => `html[data-materie~="${chiaveVideo(v.s
     </div>
   )}
   {lingua === 'it' && (
-    <div class="lezioni-indice" data-orientamento-gm hidden>
+    <div class="lezioni-indice">
       <p class="indice-materia"><span>Orientamento</span></p>
       <ol class="indice-materie"><li style="--colore-materia: var(--accento)">
         <a class="voce-materia" href="/orientamento" aria-current={qui.startsWith('/orientamento') ? 'page' : undefined}>

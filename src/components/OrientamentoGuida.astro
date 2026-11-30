@@ -1,18 +1,31 @@
 ---
 // Pagina «Orientamento» in italiano (richiesta di Carmine del 30/11/2026): lo studente sceglie la materia e la
 // Guida per l'esame si apre nella stessa pagina. Lo Studio guidato resta dentro ogni materia; il vecchio test
-// «Da dove comincio?» resta raggiungibile dal link in fondo. La pagina è servita dal Worker ai soli account GM.
+// «Da dove comincio?» resta raggiungibile dal link in fondo, che vedono solo gli account GM. La pagina è aperta a
+// tutti dal 30/11/2026 sera; arrivando si apre subito la finestra con la scelta della materia.
 import Base from '../layouts/Base.astro';
 import { MATERIE, gruppi } from '../data/materie';
 import { url } from '../lib/url';
 import '../styles/orientamento.css';
 import '../styles/orientamento-home.css';
+import '../scripts/percorso-esame/stile.css';
 
 // Le stesse materie che hanno il catalogo della guida (src/pages/anteprime/percorso-esame/[materia].json.ts).
 const conGuida = MATERIE.filter((m) => m.attiva && m.argomenti.length >= 3 && (m.prezzo ?? 0) > 0);
 const aree = gruppi()
   .map((nome) => ({ nome, materie: conGuida.filter((m) => m.gruppo === nome) }))
   .filter((a) => a.materie.length);
+// Icone delle aree: le stesse dell'indice laterale (PercorsoIndice.astro).
+const ICONE_AREE: Record<string, string> = {
+  universita: '<path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v6c4 3 8 3 12 0v-6M22 9v7"/>',
+  superiori: '<path d="M12 5v15M3 4h4a6 6 0 0 1 5 2 6 6 0 0 1 5-2h4v14h-4a6 6 0 0 0-5 2 6 6 0 0 0-5-2H3Z"/>',
+  concorsi: '<path d="m3 8 9-5 9 5H3ZM5 11v7M10 11v7M14 11v7M19 11v7M3 21h18"/>',
+  semestre: '<path d="M6 3H4v5a5 5 0 0 0 10 0V3h-2M9 13v3a5 5 0 0 0 10 0v-3"/><circle cx="19" cy="10" r="3"/>',
+  test: '<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="m9 13 2 2 4-4"/>',
+};
+const tipoArea = (nome: string) => nome.startsWith('Universit') ? 'universita' : nome.startsWith('Superiori') ? 'superiori'
+  : nome.startsWith('Concorsi') ? 'concorsi' : nome.startsWith('Semestre') ? 'semestre' : 'test';
+const nomeArea = (nome: string) => (tipoArea(nome) === 'test' ? 'Test d’ingresso' : nome);
 const descrizione = 'Scegli la materia e ricevi una guida personale: le ore di studio che ti servono e le tappe fino alla prova.';
 ---
 <Base lingua="it" titolo="Orientamento" percorso={[{ titolo: 'Orientamento' }]} senzaInglese
@@ -20,32 +33,55 @@ const descrizione = 'Scegli la materia e ricevi una guida personale: le ore di s
   <div class="orientamento ori-home og" data-guida-scelta>
     <div class="ori-home-testata">
       <p class="sopratitolo">Orientamento</p>
-      <span class="ori-home-gm">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="2"/><path d="M7 8.5V6a3 3 0 0 1 6 0v2.5M10 12v1.5"/></svg>
-        Anteprima GM
-      </span>
     </div>
     <h1>Che cosa stai preparando?</h1>
-    <p class="og-intro">Scegli la materia. Con poche domande sulla tua situazione ti preparo una guida personale: le ore di studio che ti servono e le tappe fino alla prova.</p>
+    <p class="og-intro">Scegli la materia: ti chiedo qualcosa sulla tua situazione e ti preparo ore di studio e tappe fino alla prova.</p>
     <p class="og-errore" role="status" data-guida-errore hidden>La guida non si apre in questo momento. Riprova fra poco.</p>
-    {aree.map((area) => (
-      <section class="og-area" aria-label={area.nome}>
-        <h2>{area.nome}</h2>
-        <ul class="og-lista" role="list">
-          {area.materie.map((m) => (
-            <li style={`--colore-materia: ${m.colore}`}>
-              <button type="button" class="og-materia" data-guida-materia={m.slug}
-                data-catalogo={url(`/anteprime/percorso-esame/${m.slug}.json`)}>
-                <span class="og-nome">{m.titolo}</span>
-                <span class="og-stato" data-guida-stato hidden>Guida pronta</span>
-                <svg class="og-freccia" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+    <button type="button" class="og-riapri" data-og-apri>Scegli la materia</button>
+    <p class="og-piede">Le risposte restano su questo dispositivo.<span data-orientamento-gm hidden> Il test sulle basi resta disponibile: <a href="/orientamento/studio">Da dove comincio?</a></span></p>
+
+    <dialog class="pe og-dlg" aria-labelledby="og-titolo" data-og-dlg>
+      <header class="pe-testa">
+        <p class="og-occhiello">La tua guida personale</p>
+        <button type="button" class="pe-chiudi" data-og-chiudi aria-label="Chiudi"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+      </header>
+      <div class="pe-corpo og-corpo" tabindex="-1" autofocus>
+        <h2 id="og-titolo">Che cosa stai preparando?</h2>
+        <p class="og-sotto">Scegli la materia: ti chiedo qualcosa sulla tua situazione e ti preparo ore di studio e tappe fino alla prova.</p>
+        <label class="og-cerca">
+          <input type="search" placeholder="Scrivi la materia: Analisi 1, Fisica, TOLC-I…" aria-label="Scrivi la materia" autocomplete="off" data-og-cerca>
+        </label>
+        <div class="og-trovate" data-og-trovate hidden></div>
+        <div data-og-sezione-aree>
+          <p class="og-oppure">oppure scegli l’area</p>
+          <div class="og-aree" role="group" aria-label="Aree">
+            {aree.map((area, i) => (
+              <button type="button" class="og-chip" aria-expanded="false" data-og-area={i}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONE_AREE[tipoArea(area.nome)]} />
+                {nomeArea(area.nome)}
               </button>
-            </li>
+            ))}
+          </div>
+          {aree.map((area, i) => (
+            <section class="og-area" aria-label={nomeArea(area.nome)} data-og-elenco={i} hidden>
+              <h3>{nomeArea(area.nome)}</h3>
+              <ul class="og-lista" role="list">
+                {area.materie.map((m) => (
+                  <li style={`--colore-materia: ${m.colore}`}>
+                    <button type="button" class="og-materia" data-guida-materia={m.slug}
+                      data-catalogo={url(`/anteprime/percorso-esame/${m.slug}.json`)}>
+                      <span class="og-nome">{m.titolo}</span>
+                      <span class="og-stato" data-guida-stato hidden>Guida pronta</span>
+                      <svg class="og-freccia" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
-      </section>
-    ))}
-    <p class="og-piede">Le risposte restano su questo dispositivo. Il test sulle basi resta disponibile: <a href="/orientamento/studio">Da dove comincio?</a></p>
+        </div>
+      </div>
+    </dialog>
     <div hidden data-guida-deposito></div>
   </div>
   <script>
@@ -98,7 +134,7 @@ const descrizione = 'Scegli la materia e ricevi una guida personale: le ore di s
         try {
           const modulo = await carica();
           // Gli account GM vedono la guida come uno studente senza acquisti e non mandano conteggi.
-          await modulo.attivaPercorso(avvio, { gm: document.documentElement.classList.contains('gm-anteprima'), apriSubito: true });
+          await modulo.attivaPercorso(avvio, { gm: document.documentElement.classList.contains('gm-anteprima'), apriSubito: true, origine: 'orientamento' });
         } catch {
           avvio.remove();
           if (errore) errore.hidden = false;
@@ -106,9 +142,51 @@ const descrizione = 'Scegli la materia e ricevi una guida personale: le ore di s
           tasto.removeAttribute('aria-busy');
         }
       }
+      const dlg = radice.querySelector<HTMLDialogElement>('[data-og-dlg]')!;
+      const cerca = dlg.querySelector<HTMLInputElement>('[data-og-cerca]')!;
+      const trovate = dlg.querySelector<HTMLElement>('[data-og-trovate]')!;
+      const sezioneAree = dlg.querySelector<HTMLElement>('[data-og-sezione-aree]')!;
+      const apriScelta = () => { if (!dlg.open) dlg.showModal(); };
       radice.addEventListener('click', (evento) => {
-        const tasto = (evento.target as HTMLElement).closest<HTMLElement>('[data-guida-materia]');
-        if (tasto) void apri(tasto);
+        const bersaglio = evento.target as HTMLElement;
+        if (bersaglio.closest('[data-og-apri]')) return apriScelta();
+        if (bersaglio.closest('[data-og-chiudi]')) return dlg.close();
+        const chip = bersaglio.closest<HTMLElement>('[data-og-area]');
+        if (chip) {
+          const aperta = chip.getAttribute('aria-expanded') === 'true';
+          dlg.querySelectorAll('[data-og-area]').forEach((c) => c.setAttribute('aria-expanded', 'false'));
+          dlg.querySelectorAll<HTMLElement>('[data-og-elenco]').forEach((e) => { e.hidden = aperta || e.dataset.ogElenco !== chip.dataset.ogArea; });
+          if (!aperta) chip.setAttribute('aria-expanded', 'true');
+          return;
+        }
+        const tasto = bersaglio.closest<HTMLElement>('[data-guida-materia]');
+        if (tasto) {
+          // La scelta chiude questa finestra e al suo posto si apre la guida della materia.
+          if (dlg.open) dlg.close();
+          void apri(tasto);
+        }
+      });
+      // Ricerca: le materie che contengono il testo scritto, nello stesso stile dell'elenco.
+      const norma = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const tutte = [...dlg.querySelectorAll<HTMLElement>('.og-lista li')];
+      cerca.addEventListener('input', () => {
+        const q = norma(cerca.value.trim());
+        sezioneAree.hidden = Boolean(q);
+        trovate.hidden = !q;
+        if (!q) return;
+        const scelte = tutte.filter((li) => norma(li.textContent || '').includes(q));
+        trovate.replaceChildren();
+        if (!scelte.length) {
+          const vuoto = document.createElement('p');
+          vuoto.className = 'og-vuoto';
+          vuoto.textContent = 'Nessuna materia con questo nome.';
+          trovate.append(vuoto);
+          return;
+        }
+        // Copia vuota di un elenco della pagina, così conserva lo stile dell'elenco delle aree.
+        const lista = dlg.querySelector('.og-lista')!.cloneNode(false) as HTMLElement;
+        scelte.forEach((li) => lista.append(li.cloneNode(true)));
+        trovate.append(lista);
       });
       document.addEventListener('close', aggiornaStati, true);
       aggiornaStati();
@@ -116,6 +194,8 @@ const descrizione = 'Scegli la materia e ricevi una guida personale: le ore di s
       const chiesta = new URLSearchParams(location.search).get('materia');
       const tasto = chiesta ? [...radice.querySelectorAll<HTMLElement>('[data-guida-materia]')].find((t) => t.dataset.guidaMateria === chiesta) : null;
       if (tasto) void apri(tasto);
+      // Arrivando dall'indice o dalla home la scelta della materia si apre subito, nella finestra sovrapposta.
+      else apriScelta();
     }
   </script>
 </Base>
@@ -134,9 +214,32 @@ const descrizione = 'Scegli la materia e ricevi una guida personale: le ore di s
   .og-nome { flex: 1; min-width: 0; }
   .og-stato { font: 400 0.84rem/1.2 var(--ui); color: var(--azione); white-space: nowrap; }
   .og-freccia { flex: none; width: 1rem; height: 1rem; color: var(--inchiostro-2); }
-  .og-piede { font: 400 0.88rem/1.5 var(--ui); color: var(--inchiostro-2); margin: 0.4rem 0 0; }
+  .og-piede { font: 400 0.88rem/1.5 var(--ui); color: var(--inchiostro-2); margin: 1.4rem 0 0; }
+  .og-riapri { min-height: 2.9rem; padding: 0.55rem 1.4rem; border: 0; border-radius: 999px; background: var(--accento, #214f50); color: #fff; font: 600 0.98rem/1.2 var(--ui); cursor: pointer; }
+  .og-riapri:focus-visible { outline: 2px solid var(--azione); outline-offset: 2px; }
+  .og-dlg .pe-testa { align-items: center; }
+  .og-occhiello { flex: 1; margin: 0; font: 600 0.8rem/1 var(--ui); letter-spacing: 0.05em; text-transform: uppercase; color: var(--accento, #214f50); }
+  .og-corpo { text-align: center; }
+  .og-corpo:focus { outline: 0; }
+  .og-corpo h2 { margin: 0.6rem 0 0.6rem; font: 600 clamp(1.7rem, 4.6vw, 2.35rem)/1.12 var(--titoli); color: var(--inchiostro); }
+  .og-sotto { max-width: 32rem; margin: 0 auto 1.5rem; font: 400 1rem/1.5 var(--ui); color: var(--inchiostro-2); }
+  .og-cerca { display: block; max-width: 34rem; margin: 0 auto; }
+  .og-cerca input { box-sizing: border-box; width: 100%; min-height: 3.2rem; padding: 0 1.1rem; border: 1px solid #d3cdc1; border-radius: 12px; background: #fff; color: var(--inchiostro); font: 400 1.02rem/1.4 var(--ui); }
+  .og-cerca input:focus { outline: 0; border-color: var(--accento, #214f50); box-shadow: 0 0 0 3px rgb(33 79 80 / 12%); }
+  .og-oppure { margin: 1.5rem 0 0.75rem; font: 500 0.9rem/1 var(--ui); color: var(--inchiostro-2); }
+  .og-aree { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+  .og-chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.3rem 1rem 0.3rem 0.85rem; border: 1px solid var(--riga); border-radius: 999px; background: #fff; color: var(--inchiostro); font: 500 0.95rem/1.2 var(--ui); cursor: pointer; }
+  .og-chip svg { width: 1.25rem; height: 1.25rem; flex: none; color: var(--verde); }
+  .og-chip:hover { border-color: #b6c7c2; }
+  .og-chip[aria-expanded='true'] { border-color: var(--accento, #214f50); background: #edf3f1; font-weight: 600; }
+  .og-chip:focus-visible { outline: 2px solid var(--azione); outline-offset: 2px; }
+  .og-corpo .og-area, .og-trovate { margin: 1.6rem 0 0; text-align: left; }
+  .og-corpo .og-area[hidden], .og-trovate[hidden], [data-og-sezione-aree][hidden] { display: none; }
+  .og-corpo .og-area h3 { margin: 0; padding: 0 0 0.45rem; border-bottom: 1px solid var(--riga); font: 600 0.92rem/1.3 var(--ui); color: var(--inchiostro-2); }
+  .og-vuoto { margin: 0; text-align: center; color: var(--inchiostro-2); }
   @media (max-width: 720px) {
     .og-lista { grid-template-columns: 1fr; }
+    .og-corpo h2 { margin-top: 0.2rem; }
     .og-intro { font-size: 1rem; margin-bottom: 1.5rem; }
   }
 </style>
