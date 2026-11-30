@@ -1,0 +1,85 @@
+---
+// Livello della serie nelle domande a tempo (30/11/2026, alternativa C scelta da Carmine):
+// una sola frase, «Domande di livello misto», con la parola del livello che apre il menu delle difficoltà.
+// La scelta resta nel browser (localStorage livello-<materia>, la stessa chiave del filtro degli esercizi)
+// e la legge lo script della pagina da data-scelto (evento «livello»).
+import { nomiLivelli, type Livello } from '../lib/livelli-esercizi';
+interface Props { materia: string; lingua: string; conteggi: Record<Livello, number> }
+const { materia, lingua, conteggi } = Astro.props;
+const en = lingua === 'en';
+const nomi = nomiLivelli(materia, lingua);
+const totale = conteggi[1] + conteggi[2] + conteggi[3];
+const voci = [
+  { l: 0, nome: en ? 'Mixed' : 'Misto', n: totale },
+  ...([1, 2, 3] as Livello[]).filter((l) => conteggi[l] > 0).map((l) => ({ l, nome: nomi[l - 1], n: conteggi[l] })),
+];
+const prima = en ? 'Questions:' : 'Domande di livello';
+const id = `lvm-${Math.random().toString(36).slice(2, 8)}`;
+---
+<div class="lvm" data-materia={materia} data-scelto="0" data-lingua={lingua}>
+  <span>{prima}</span>
+  <button type="button" class="lvm-tasto" aria-haspopup="listbox" aria-expanded="false" aria-controls={id}><span class="lvm-nome">{voci[0].nome.toLowerCase()}</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <ul class="lvm-lista" id={id} role="listbox" aria-label={en ? 'Difficulty level' : 'Livello di difficoltà'} hidden>
+    {voci.map((v) => (
+      <li role="option" tabindex="-1" aria-selected={v.l === 0 ? 'true' : 'false'} data-livello={v.l} data-nome={v.nome}><span>{v.nome}</span><small>{v.n}</small></li>
+    ))}
+  </ul>
+</div>
+
+<style is:global>
+  .lvm { position: relative; display: inline-flex; align-items: baseline; gap: 0.35rem; margin: 0.2rem auto 0.3rem; font: 400 0.97rem var(--ui); color: var(--inchiostro-2); }
+  .lvm-tasto { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0 0.1rem; border: 0; background: none; font: 700 0.97rem var(--ui); color: var(--accento); cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accento) 35%, transparent); text-underline-offset: 3px; }
+  .lvm-tasto:focus-visible { outline: 2px solid var(--accento); outline-offset: 2px; border-radius: 3px; }
+  .lvm-tasto[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .lvm-lista { position: absolute; left: 50%; top: calc(100% + 0.4rem); transform: translateX(-50%); z-index: 20; min-width: 14rem; margin: 0; padding: 0.35rem; list-style: none; background: #fff; border: 1px solid var(--riga); border-radius: 10px; box-shadow: 0 8px 24px rgba(35, 48, 46, 0.1); text-align: left; }
+  .lvm-lista[hidden] { display: none; }
+  .lvm-lista li { display: flex; justify-content: space-between; gap: 1.2rem; padding: 0.5rem 0.65rem; border-radius: 6px; color: var(--inchiostro); cursor: pointer; }
+  .lvm-lista li small { color: var(--inchiostro-2); font-size: 0.85rem; }
+  .lvm-lista li:hover, .lvm-lista li:focus { background: var(--carta-2); outline: none; }
+  .lvm-lista li[aria-selected="true"] { font-weight: 700; background: var(--carta-2); }
+  /* Livello della domanda accanto al numero (stile invariato). */
+  .lv-t { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; flex: none; }
+  .lv-t i { display: block; width: 4px; border-radius: 1.5px; background: var(--riga); }
+  .lv-t i:nth-child(1) { height: 6px; } .lv-t i:nth-child(2) { height: 10px; } .lv-t i:nth-child(3) { height: 14px; }
+  .lv-t[data-l="1"] i:nth-child(-n+1), .lv-t[data-l="2"] i:nth-child(-n+2), .lv-t[data-l="3"] i:nth-child(-n+3) { background: var(--verde); }
+  .lv-et { display: inline-flex; align-items: center; gap: 0.4rem; flex: none; font: 500 0.8rem var(--ui); color: var(--inchiostro-2); white-space: nowrap; }
+  @media (max-width: 720px) { .lv-et > span:not(.lv-t) { display: none; } }
+</style>
+
+<script>
+  for (const m of document.querySelectorAll<HTMLElement>('.lvm')) {
+    const chiave = `livello-${m.dataset.materia}`;
+    const tasto = m.querySelector<HTMLButtonElement>('.lvm-tasto')!;
+    const lista = m.querySelector<HTMLElement>('.lvm-lista')!;
+    const voci = [...lista.querySelectorAll<HTMLElement>('li')];
+    const nome = m.querySelector<HTMLElement>('.lvm-nome')!;
+    const apri = (si: boolean) => {
+      lista.hidden = !si; tasto.setAttribute('aria-expanded', String(si));
+      if (si) (voci.find((v) => v.getAttribute('aria-selected') === 'true') || voci[0]).focus();
+    };
+    const scegli = (l: string) => {
+      const v = voci.find((x) => x.dataset.livello === l) || voci[0];
+      voci.forEach((x) => x.setAttribute('aria-selected', String(x === v)));
+      nome.textContent = (v.dataset.nome || '').toLowerCase();
+      m.dataset.scelto = v.dataset.livello!;
+      m.dispatchEvent(new CustomEvent('livello', { detail: Number(v.dataset.livello), bubbles: true }));
+    };
+    let salvato = '0';
+    try { salvato = localStorage.getItem(chiave) || '0'; } catch { /* niente memoria */ }
+    scegli(salvato);
+    tasto.addEventListener('click', () => apri(lista.hidden));
+    voci.forEach((v, i) => {
+      v.addEventListener('click', () => {
+        scegli(v.dataset.livello!); apri(false); tasto.focus();
+        try { localStorage.setItem(chiave, v.dataset.livello!); } catch { /* niente memoria */ }
+      });
+      v.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); v.click(); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); voci[(i + 1) % voci.length].focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); voci[(i - 1 + voci.length) % voci.length].focus(); }
+        else if (e.key === 'Escape') { apri(false); tasto.focus(); }
+      });
+    });
+    document.addEventListener('click', (e) => { if (!m.contains(e.target as Node)) apri(false); });
+  }
+</script>

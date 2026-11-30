@@ -13,7 +13,7 @@ import { catalogoDomande, conteggiDomande } from '../lib/domande';
 import { linkArgomentoUsa, materiaUsa } from '../data/stem-usa/catalog-view';
 import { courseUrl, usStudyPreviewPage } from '../data/stem-usa/catalog.mjs';
 import { url } from '../lib/url';
-import FiltroLivelli from '../components/FiltroLivelli.astro';
+import MenuLivello from '../components/MenuLivello.astro';
 import { livelliSezione, nomiLivelli, type Livello } from '../lib/livelli-esercizi';
 interface Props { lingua: Lingua; materia: string; argomento: string; totale: number; usa?: boolean }
 const { lingua, materia, argomento, totale, usa = false } = Astro.props;
@@ -197,7 +197,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
           <li class="dq-k-e"><span class="dq-cima"><b>{expMassimi}</b><span class="dq-sim" set:html={SIMBOLI.exp} /></span><span class="dq-et">{P.exp}</span></li>
         </ul>
       )}
-      {livelliDomande && <FiltroLivelli materia={materia} lingua={lingua} conteggi={conteggiLiv} modo="scegli" />}
+      {livelliDomande && <MenuLivello materia={materia} lingua={lingua} conteggi={conteggiLiv} />}
       <button type="button" class="bottone-primario avvia">{T.inizia}<Fragment set:html={freccia} /></button>
       <div class="dq-note">
     {(anteprimaScienza || anteprimaUsa) && <p class="nota nota-anteprima-scienza" data-usa-preview={anteprimaUsa || undefined}>
@@ -266,7 +266,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
 <style is:global>
   /* Domande a tempo, percorso nuovo: tutto sotto .dq, così duelli e simulazioni non cambiano. */
   .dq { --dq-ocra: #8a5f1f; }
-  .dq-avvio .lvf { justify-content: center; margin: 0.1rem 0 0.2rem; }
+  .dq-avvio .lvm { margin: 0.1rem 0 0.2rem; }
   .dq-stato .dq-liv { margin-left: auto; margin-right: 0.8rem; }
   .dq-stato .dq-liv[hidden] { display: none; }
   .dq-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -634,7 +634,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
 
   // Livello della serie (pillole sotto i dati) e livello della domanda accanto al numero.
   const infoLivelli = radice.dataset.livelli ? JSON.parse(radice.dataset.livelli) as { nomi: string[]; conteggi: Record<string, number>; serie: number } : null;
-  const filtro = radice.querySelector<HTMLElement>('.lvf');
+  const filtro = radice.querySelector<HTMLElement>('.lvm');
   const livelloScelto = () => Number(filtro?.dataset.scelto || 0) || undefined;
   const etLivello = radice.querySelector<HTMLElement>('.dq-liv');
   function mostraLivello(l?: number) {
