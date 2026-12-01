@@ -704,7 +704,8 @@ export function confrontaCampo(risposta, c) {
       if (ins.length !== c.v.length) return 'sbagliata';
       const uguale = (p, q) => p === q || (Number.isFinite(p) && Number.isFinite(q) && Math.abs(p - q) <= 1e-7 * Math.max(1, Math.abs(q)));
       return ins.every((x, i) => {
-        const g = c.v[i];
+        // Nel file dei risultati (JSON) −∞ e +∞ diventano null: qui tornano infiniti.
+        const g = { ...c.v[i], a: c.v[i].a ?? -Infinity, b: c.v[i].b ?? Infinity };
         return uguale(x.a, g.a) && uguale(x.b, g.b) && (!Number.isFinite(g.a) || x.ca === g.ca) && (!Number.isFinite(g.b) || x.cb === g.cb);
       }) ? 'giusta' : 'sbagliata';
     }

@@ -12,7 +12,7 @@ if (!materia || !files.length) { console.error('uso: node strumenti/chiavi-contr
 const radice = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 let errori = 0, avvisi = 0, chiavi = 0;
 const norm = (t) => String(t).replace(/\\[dt]?frac/g, '\\frac').replace(/\\(left|right|,|;|!|displaystyle)/g, '').replace(/\{,\}/g, ',').replace(/\s+/g, '');
-const fmt = (x) => (x === Infinity ? '+inf' : x === -Infinity ? '-inf' : String(x));
+const fmt = (x, inf = '+inf') => (x === null ? inf : x === Infinity ? '+inf' : x === -Infinity ? '-inf' : String(x));
 function giuste(k, c) {
   switch (c.t) {
     case 'numero': return daLatex(k.v);
@@ -21,7 +21,7 @@ function giuste(k, c) {
     case 'valori': return k.v.map((x) => daLatex(x)).join('; ');
     case 'matrice': return k.v.map((r) => r.map((x) => daLatex(x)));
     case 'scelta': return String(c.v);
-    case 'intervallo': return c.v.length ? c.v.map((i) => (i.a === i.b ? `{${fmt(i.a)}}` : `${i.ca ? '[' : '('}${fmt(i.a)}; ${fmt(i.b)}${i.cb ? ']' : ')'}`)).join(' U ') : 'vuoto';
+    case 'intervallo': return c.v.length ? c.v.map((i) => (i.a !== null && i.a === i.b ? `{${fmt(i.a)}}` : `${i.ca ? '[' : '('}${fmt(i.a, '-inf')}; ${fmt(i.b)}${i.cb ? ']' : ')'}`)).join(' U ') : 'vuoto';
     default: return '';
   }
 }
@@ -47,7 +47,8 @@ for (const file of files) {
     const testo = fs.readFileSync(md, 'utf8');
     const soluzione = norm(testo.split(/:::soluzione/)[1] || '');
     let ch;
-    try { ch = compilaChiave(k); } catch (e) { console.log(`ERRORE ${dove}: ${e.message}`); errori++; continue; }
+    // Passaggio in JSON come nel file /dati-risposte letto dal Worker (gli infiniti diventano null).
+    try { ch = JSON.parse(JSON.stringify(compilaChiave(k))); } catch (e) { console.log(`ERRORE ${dove}: ${e.message}`); errori++; continue; }
     if (risultatoDaEsercizio(testo)) { console.log(`AVVISO ${dove}: l'esercizio ha già la verifica automatica; la chiave la sostituisce`); avvisi++; }
     if (k.campi.length > 8) { console.log(`AVVISO ${dove}: ${k.campi.length} caselle (al massimo 8 consigliate)`); avvisi++; }
     const r = confrontaMulti(ch.campi.map((c, i) => giuste(k.campi[i], c)), ch);
