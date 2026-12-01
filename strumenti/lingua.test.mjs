@@ -67,19 +67,35 @@ test('i link diretti e le scelte esplicite funzionano in tutte le lingue', async
   assert.equal(await destinazione('/', { cookie: 'lingua=%e' }), '/de');
 });
 
-test('gli studenti in Italia o con l\'italiano fra le lingue restano in italiano', async () => {
-  // Telefono in inglese, studente in Italia (link della bio di Instagram): niente inglese automatico.
-  assert.equal(await destinazione('/', { lingua: 'en-US,en;q=0.9', paese: 'IT' }), null);
-  assert.equal(await destinazione('/analisi-1/limiti/teoria', { lingua: 'en-GB', paese: 'IT' }), null);
-  assert.equal(await destinazione('/analisi-1', { lingua: 'ro-RO,ro;q=0.9', paese: 'IT' }), null);
-  // L'italiano come seconda lingua del browser basta, anche all'estero.
-  assert.equal(await destinazione('/analisi-1', { lingua: 'en-GB,en;q=0.9,it;q=0.8', paese: 'GB' }), null);
-  // All'estero, senza italiano, resta il comportamento di prima.
+test('un dispositivo in lingua straniera riceve la versione tradotta anche in Italia', async () => {
+  // Dal 01/12/2026 il paese non conta: telefono in inglese in Italia → inglese.
+  assert.equal(await destinazione('/', { lingua: 'en-US,en;q=0.9', paese: 'IT' }), '/en');
+  assert.equal(await destinazione('/analisi-1/limiti/teoria', { lingua: 'en-GB', paese: 'IT' }), '/en/analisi-1/limiti/teoria');
+  // Una lingua che il sito non ha (rumeno, cinese) porta all'inglese.
+  assert.equal(await destinazione('/analisi-1', { lingua: 'ro-RO,ro;q=0.9', paese: 'IT' }), '/en/analisi-1');
+  assert.equal(await destinazione('/analisi-1', { lingua: 'zh-CN,zh;q=0.9', paese: 'IT' }), '/en/analisi-1');
+  // Tedesco, spagnolo e francese hanno la loro versione, anche in Italia.
+  assert.equal(await destinazione('/analisi-1', { lingua: 'es-ES,es;q=0.9', paese: 'IT' }), '/es/analisi-1');
+  // Chi apre un link inglese con il telefono in inglese resta sulla pagina inglese.
+  assert.equal(await destinazione('/en/analisi-1', { lingua: 'en-US', paese: 'IT' }), null);
+  // Una pagina che esiste solo in italiano non si sposta.
+  assert.equal(await destinazione('/prenota', { lingua: 'en-US', paese: 'IT' }), null);
+  // Stesso esito senza il paese e all'estero.
+  assert.equal(await destinazione('/analisi-1', { lingua: 'en-US,en;q=0.9', paese: '' }), '/en/analisi-1');
   assert.equal(await destinazione('/analisi-1', { lingua: 'en-US,en;q=0.9', paese: 'US' }), '/en/analisi-1');
-  // La scelta esplicita (cookie) vince anche in Italia.
+});
+
+test('chi ha l\'italiano fra le lingue del dispositivo resta in italiano, ovunque', async () => {
+  assert.equal(await destinazione('/analisi-1', { lingua: 'it-IT,it;q=0.9', paese: 'IT' }), null);
+  assert.equal(await destinazione('/analisi-1', { lingua: 'it-IT,it;q=0.9,en;q=0.8', paese: 'DE' }), null);
+  // L'italiano come seconda lingua basta, in Italia e all'estero.
+  assert.equal(await destinazione('/analisi-1', { lingua: 'en-GB,en;q=0.9,it;q=0.8', paese: 'IT' }), null);
+  assert.equal(await destinazione('/analisi-1', { lingua: 'en-GB,en;q=0.9,it;q=0.8', paese: 'GB' }), null);
+  // Con l'italiano fra le lingue un link inglese riporta alla pagina italiana.
+  assert.equal(await destinazione('/en/analisi-1', { lingua: 'it-IT', paese: 'IT' }), '/analisi-1');
+  // La scelta esplicita (tasto IT/EN, cookie) vince sempre.
   assert.equal(await destinazione('/analisi-1', { lingua: 'it-IT', paese: 'IT', cookie: 'lingua=en' }), '/en/analisi-1');
-  // Chi è in Italia e apre un link inglese con il telefono in inglese torna all'italiano solo se la pagina esiste.
-  assert.equal(await destinazione('/en/analisi-1', { lingua: 'en-US', paese: 'IT' }), '/analisi-1');
+  assert.equal(await destinazione('/en/analisi-1', { lingua: 'en-US', paese: 'IT', cookie: 'lingua=it' }), '/analisi-1');
 });
 
 test('i robot, gli asset e le API non vengono reindirizzati', async () => {

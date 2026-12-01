@@ -45,11 +45,11 @@ export function lingueBrowser(intestazione) {
   }).filter((t) => t && t !== '*');
 }
 
-// Paesi in cui il sito resta in italiano anche con il telefono in un'altra lingua (16/11/2026: molti studenti
-// italiani con il telefono in inglese finivano sulla versione inglese). Il paese lo dà Cloudflare (req.cf.country).
-const PAESI_ITALIANI = new Set(['IT', 'SM', 'VA']);
+// Resta in italiano chi ha l'italiano fra le lingue del dispositivo. Dal 01/12/2026 (scelta di Carmine: «un ragazzo
+// che non è italiano deve avere già il setup inglese») il paese non conta più: un dispositivo in lingua straniera
+// riceve la versione tradotta anche in Italia. Dal 16/11 al 30/11/2026 chi era in Italia restava sempre in italiano.
 export function visitatoreItaliano(req) {
-  return PAESI_ITALIANI.has(String(req.cf?.country || '').toUpperCase()) || lingueBrowser(req.headers.get('accept-language')).includes('it');
+  return lingueBrowser(req.headers.get('accept-language')).includes('it');
 }
 
 export function navigazioneVisitatore(req) {
@@ -76,7 +76,7 @@ export async function versoLaLinguaGiusta(req, env, url) {
   const scelta = leggiCookie(req, 'lingua');
   const browser = linguaBrowser(req.headers.get('accept-language'));
   const sceltaEsplicita = CODICI_LINGUA.includes(scelta);
-  // Senza una scelta esplicita: in Italia, o con l'italiano fra le lingue del browser, resta l'italiano.
+  // Senza una scelta esplicita: con l'italiano fra le lingue del browser resta l'italiano, ovunque si trovi il visitatore.
   const voluta = sceltaEsplicita ? scelta : visitatoreItaliano(req) ? 'it' : CODICI_LINGUA.includes(browser) ? browser : browser ? 'en' : null;
   if (!voluta) return null;
 
