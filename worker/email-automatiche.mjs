@@ -196,7 +196,7 @@ function accoda(ar, ora, prove) {
     GIORNI_STUDIO.forEach((giorni, i) => {
       const finestra = Math.min(2, (GIORNI_STUDIO[i + 1] ?? giorni + 3) - giorni - 1) || 1;
       for (const r of ar.righe(`SELECT u.email, s.materia, s.argomento, ${ultimaAttivita} AS ultima
-        FROM utenti u ${conSessione} WHERE u.hash IS NOT NULL AND COALESCE(u.promemoria, 1) = 1
+        FROM utenti u ${conSessione} WHERE u.hash IS NOT NULL AND u.sospeso IS NULL AND COALESCE(u.promemoria, 1) = 1
         AND u.attivo <= ? AND ${ultimaAttivita} BETWEEN ? AND ?
         AND NOT EXISTS (SELECT 1 FROM email_automatiche f WHERE f.email = u.email AND f.tipo = 'studio'
           AND f.evento = CAST(${ultimaAttivita} AS TEXT) || '/' || ?)

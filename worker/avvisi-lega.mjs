@@ -33,7 +33,8 @@ export function accodaSorpassi(ar, email, prima, dopo) {
   dopo.membri.forEach((m, i) => {
     const da = posizioni.get(m.email), a = i + 1;
     if (m.email === email || !da || a <= da) return;
-    const u = ar.riga('SELECT hash, COALESCE(avvisi_lega, promemoria, 1) AS attivi FROM utenti WHERE email = ?', m.email);
+    // gli account sospesi dalla dashboard non ricevono avvisi (worker/sospensione.mjs)
+    const u = ar.riga('SELECT hash, CASE WHEN sospeso IS NULL THEN COALESCE(avvisi_lega, promemoria, 1) ELSE 0 END AS attivi FROM utenti WHERE email = ?', m.email);
     // Rispetta anche chi aveva già rinunciato alle email per tornare a studiare.
     if (!u?.hash || !u.attivi) return;
     // Un solo avviso a settimana (scelta di Carmine del 26/11/2026): dopo il primo invio i sorpassi non mandano email.
@@ -92,7 +93,7 @@ export async function inviaAvvisoLega(ar, env, firmaToken) {
   ar.sql.exec("UPDATE leghe_avvisi SET stato = 'annullato' WHERE stato IN ('attesa', 'invio') AND (settimana != ? OR COALESCE(iniziato, creato) < ?)", settimanaDi()[0], ora - SCADENZA);
   const r = ar.riga("SELECT * FROM leghe_avvisi WHERE stato IN ('attesa', 'invio') AND prossimo <= ? ORDER BY prossimo, creato LIMIT 1", ora);
   if (!r) return;
-  const u = ar.riga('SELECT nome, lingua, hash, COALESCE(avvisi_lega, promemoria, 1) AS attivi FROM utenti WHERE email = ?', r.email);
+  const u = ar.riga('SELECT nome, lingua, hash, CASE WHEN sospeso IS NULL THEN COALESCE(avvisi_lega, promemoria, 1) ELSE 0 END AS attivi FROM utenti WHERE email = ?', r.email);
   const cl = fotografiaLega(ar, r.email);
   const pos = cl?.membri.findIndex((m) => m.email === r.email) + 1;
   const giaInviato = r.stato === 'attesa' && ar.riga("SELECT 1 AS x FROM leghe_avvisi WHERE email = ? AND settimana = ? AND id != ? AND stato IN ('invio', 'inviato')", r.email, r.settimana, r.id);

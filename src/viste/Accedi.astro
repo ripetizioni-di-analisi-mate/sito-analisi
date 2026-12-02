@@ -297,6 +297,14 @@ const pref = prefisso(lingua);
           if (!r.ok) {
             invia.disabled = false;
             if (d.limite && d.gestione && Array.isArray(d.dispositivi)) { mostraGestione(d); return; }
+            // account sospeso da Carmine (worker/sospensione.mjs): frase e link alla pagina Contatti
+            if (d.sospeso && typeof d.contatti === 'string' && d.contatti.startsWith('/')) {
+              errore((d.errore || js.erroreGenerico) + ' ');
+              const link = document.createElement('a');
+              link.href = d.contatti; link.textContent = d.etichetta || 'Contatti';
+              esito.append(link);
+              return;
+            }
             return errore(d.errore || js.erroreGenerico);
           }
           // conversione per Google Ads (src/data/misurazione.ts)

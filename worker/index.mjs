@@ -32,6 +32,7 @@ import PREZZI from '../src/data/prezzi.json';
 import { schedeLibere } from '../src/data/schede-libere.mjs';
 import { conAccount, SEZIONI_FORMULARIO_LIBERE } from '../src/data/con-account.mjs';
 import { paginaAdmin } from './admin.mjs';
+import { creaColonneSospensione, sospendiAccount, messaggioSospeso, pulisciMotivo } from './sospensione.mjs';
 import { creaTabelleFermi, datiFermi, improntaGiornaliera, registraFermo } from './fermi-iscrizione.mjs';
 import { ROBOT, fonteIngresso, fonteStorica, cookieAttribuzione, fonteIscrizione, riepilogoFonti, cookieCampagna, campagnaIscrizione, riepilogoCampagne } from './provenienza.mjs';
 import { speseMeta } from './meta-ads.mjs';
@@ -191,6 +192,8 @@ export class Archivio {
     try { this.sql.exec('ALTER TABLE utenti ADD COLUMN corso TEXT'); } catch { /* già presente */ }
     try { this.sql.exec('ALTER TABLE utenti ADD COLUMN premium_manuale TEXT'); } catch { /* già presente */ }
     try { this.sql.exec('ALTER TABLE utenti ADD COLUMN gm_manuale TEXT'); } catch { /* già presente */ }
+    // account sospesi da Carmine dalla dashboard (worker/sospensione.mjs)
+    creaColonneSospensione(this.sql);
     // token consumati dall'assistente (entrata e uscita), per il tetto giornaliero
     try { this.sql.exec('ALTER TABLE assistente ADD COLUMN tin INTEGER DEFAULT 0'); } catch { /* già presente */ }
     try { this.sql.exec('ALTER TABLE assistente ADD COLUMN tout INTEGER DEFAULT 0'); } catch { /* già presente */ }
@@ -345,7 +348,7 @@ export class Archivio {
         return Response.json({ ok: true });
 
       case '/utente': // dati per il login
-        return Response.json(this.riga('SELECT email, hash, sale, iterazioni, versione, falliti, bloccato_fino FROM utenti WHERE email = ?', c.email));
+        return Response.json(this.riga('SELECT email, hash, sale, iterazioni, versione, falliti, bloccato_fino, sospeso FROM utenti WHERE email = ?', c.email));
 
       case '/utente-crea': {
         if (this.riga('SELECT email FROM utenti WHERE email = ?', c.email)) return Response.json({ ok: false, esiste: true });
@@ -370,7 +373,7 @@ export class Archivio {
             EXISTS (SELECT 1 FROM promemoria_coda q WHERE q.email = u.email) AS coda,
             (SELECT materia FROM sessioni s WHERE s.email = u.email AND s.materia IS NOT NULL ORDER BY ultimo DESC LIMIT 1) AS materia,
             (SELECT argomento FROM sessioni s WHERE s.email = u.email AND s.materia IS NOT NULL ORDER BY ultimo DESC LIMIT 1) AS argomento
-          FROM utenti u WHERE u.hash IS NOT NULL AND ${c.solo ? 'u.email = ?' : 'COALESCE(u.promemoria, 1) = 1'}
+          FROM utenti u WHERE u.hash IS NOT NULL AND u.sospeso IS NULL AND ${c.solo ? 'u.email = ?' : 'COALESCE(u.promemoria, 1) = 1'}
           ${c.soloCoda ? 'AND EXISTS (SELECT 1 FROM promemoria_coda q WHERE q.email = u.email)' : ''}`, c.giorno, ...(c.solo ? [c.solo] : []));
         const rec = this.riga("SELECT n FROM recuperi WHERE giorno = ? AND chiave = '*sito'", c.giorno);
         const inv = this.riga('SELECT COUNT(*) AS n FROM promemoria WHERE giorno = ?', c.giorno);
@@ -411,8 +414,9 @@ export class Archivio {
         return Response.json({ ok: Boolean(u), versione: u?.versione });
       }
       case '/sessione': { // verifica che la sessione sia ancora valida e restituisce le materie
-        const u = this.riga('SELECT email, versione, creato, nome, premium_manuale, gm_manuale FROM utenti WHERE email = ?', c.email);
-        if (!u || u.versione !== c.versione) return Response.json(null);
+        const u = this.riga('SELECT email, versione, creato, nome, premium_manuale, gm_manuale, sospeso FROM utenti WHERE email = ?', c.email);
+        // un account sospeso dalla dashboard non ha sessioni valide (worker/sospensione.mjs)
+        if (!u || u.versione !== c.versione || u.sospeso) return Response.json(null);
         // il dispositivo deve essere ancora tra quelli registrati (l'uscita o lo scollegamento lo tolgono)
         const d = this.riga('SELECT ultimo_uso, nonce FROM dispositivi WHERE email = ? AND id = ?', c.email, c.dispositivo || '');
         if (!d || (d.nonce || null) !== (c.nonce || null)) return Response.json(null);
@@ -426,8 +430,10 @@ export class Archivio {
         return Response.json({ email: u.email, nome: u.nome || null, creato: u.creato, materie, dispositivi, exp: statoDi(this, u.email).exp, gm: Boolean(u.gm_manuale) });
       }
       case '/dispositivo-registra': { // al massimo MAX dispositivi per account; quelli fermi da 60 giorni si liberano da soli
-        const u = this.riga('SELECT versione FROM utenti WHERE email = ?', c.email);
+        const u = this.riga('SELECT versione, sospeso FROM utenti WHERE email = ?', c.email);
         if (!u || (c.versione !== undefined && u.versione !== c.versione)) return Response.json({ ok: false, scaduto: true });
+        // account sospeso: nessun dispositivo può collegarsi, nemmeno dopo aver reimpostato la password
+        if (u.sospeso) return Response.json({ ok: false, sospeso: true });
         this.sql.exec('DELETE FROM dispositivi WHERE email = ? AND ultimo_uso < ?', c.email, Date.now() - 60 * 86400 * 1000);
         const esistente = this.riga('SELECT nonce FROM dispositivi WHERE email = ? AND id = ?', c.email, c.id);
         if (esistente) {
@@ -565,6 +571,10 @@ export class Archivio {
         return Response.json({ ok: true, gm_manuale: u.gm_manuale });
       }
 
+      // sospensione o riattivazione di un account dalla dashboard (worker/sospensione.mjs)
+      case '/utente-sospendi':
+        return Response.json(sospendiAccount(this, c, ora));
+
       case '/registra-acquisto':
         try {
           this.sql.exec('INSERT INTO acquisti (email, materia, importo, valuta, transazione, creato) VALUES (?, ?, ?, ?, ?, ?)',
@@ -630,7 +640,7 @@ export class Archivio {
                               UNION ALL SELECT 'lezione:' || materia, COUNT(*), SUM(importo) FROM lezioni WHERE stato = 'pagata' GROUP BY materia`),
           // livello e studio di ogni studente (EXP totali in utenti.exp; minuti e risposte dalle tabelle dei livelli)
           // attivita = ultima volta che lo studente ha usato il sito con l'account (pagine, studio, domande), in millisecondi
-          utenti: this.righe(`SELECT u.email, u.nome, u.fonte, u.fonte_conversione, u.corso, u.creato, u.ultimo_accesso, u.premium_manuale, u.gm_manuale, GROUP_CONCAT(a.materia, ', ') AS materie,
+          utenti: this.righe(`SELECT u.email, u.nome, u.fonte, u.fonte_conversione, u.corso, u.creato, u.ultimo_accesso, u.premium_manuale, u.gm_manuale, u.sospeso, u.sospeso_motivo, GROUP_CONCAT(a.materia, ', ') AS materie,
                               MAX(COALESCE(u.attivo, 0), COALESCE((SELECT MAX(ultimo_uso) FROM dispositivi d WHERE d.email = u.email), 0),
                                   COALESCE((SELECT MAX(ultimo) FROM sessioni s WHERE s.email = u.email), 0),
                                   COALESCE((SELECT MAX(ultimo) FROM studio x WHERE x.email = u.email), 0),
@@ -717,6 +727,7 @@ async function entraDaDispositivo(env, req, email, versione, lingua, ctx, esito 
   const h = new Headers({ 'content-type': 'application/json', 'cache-control': 'no-store, private' });
   h.append('set-cookie', cookieDispositivo(id));
   if (!r.ok) {
+    if (r.sospeso) return json(messaggioSospeso(linguaAccount(lingua)), 403, { 'cache-control': 'no-store' });
     if (r.scaduto) return json({ errore: 'Accedi di nuovo.', scaduto: true }, 401, { 'cache-control': 'no-store' });
     if (!stessaOrigineDispositivi(req)) return json({ errore: 'Ricarica la pagina e riprova.' }, 403, { 'cache-control': 'no-store' });
     const gestione = nuovoIdDispositivo();
@@ -1201,6 +1212,9 @@ export default {
       if (!u || typeof password !== 'string') return sbagliato();
       if (u.bloccato_fino > Date.now()) return json({ errore: lingua === 'fr' ? 'Trop de tentatives. Réessaie dans 15 minutes.' : lingua === 'es' ? 'Demasiados intentos. Vuelve a intentarlo en 15 minutos.' : lingua === 'de' ? 'Zu viele Versuche. Versuch es in 15 Minuten erneut.' : 'Troppi tentativi. Riprova tra un quarto d’ora.' }, 429);
       const ok = confrontoCostante(await hashPassword(password, u.sale, u.iterazioni), u.hash);
+      // Account sospeso dalla dashboard: il messaggio compare solo a chi ha scritto la password giusta,
+      // così dal modulo non si scopre lo stato di un account altrui. L'accesso non viene registrato.
+      if (ok && u.sospeso) return json(messaggioSospeso(linguaAccount(lingua)), 403, { 'cache-control': 'no-store' });
       ctx.waitUntil(aDO(env, '/utente-esito-login', { email, ok, lingua }));
       if (!ok) return sbagliato();
       return entraDaDispositivo(env, req, email, u.versione, lingua, ctx);
@@ -1718,7 +1732,8 @@ export default {
       if (!conta.ok) return json({ errore: TESTI_RECUPERO[l][conta.motivo === 'sito' ? 'limiteSito' : 'limiteIndirizzo'] }, 429);
       const u = await aDO(env, '/utente', { email });
       // Stessa risposta che l'account esista o no: dal modulo non si scopre chi è iscritto.
-      if (u?.hash) {
+      // A un account sospeso il link non viene inviato.
+      if (u?.hash && !u.sospeso) {
         const token = await firmaToken(env, { scopo: 'recupero', r: email, v: u.versione, t: Date.now() });
         const indirizzo = `${url.origin}${l === 'it' ? '' : '/' + l}/reimposta-password#t=${token}`;
         const inviata = await inviaEmailRecupero(env, email, indirizzo, l).catch(() => false);
@@ -1736,6 +1751,7 @@ export default {
         return json({ errore: l === 'fr' ? 'Le mot de passe doit contenir entre 8 et 200 caractères.' : l === 'es' ? 'La contraseña debe tener entre 8 y 200 caracteres.' : l === 'de' ? 'Das Passwort muss zwischen 8 und 200 Zeichen lang sein.' : l === 'en' ? 'The password must be at least 8 characters long.' : 'La password deve avere almeno 8 caratteri.' }, 400);
       const u = await aDO(env, '/utente', { email: tok.r });
       if (!u || u.versione !== tok.v) return scaduto(); // link già usato, oppure password cambiata nel frattempo
+      if (u.sospeso) return json(messaggioSospeso(l), 403, { 'cache-control': 'no-store' });
       const sale = nuovoSale();
       const r = await aDO(env, '/utente-password', { email: tok.r, hash: await hashPassword(password, sale), sale, iterazioni: ITERAZIONI_PBKDF2 });
       // Come la password provvisoria della dashboard: si scollegano tutti i dispositivi e si entra da questo.
@@ -1950,6 +1966,16 @@ export default {
       if (p === '/admin/api/scollega' && POST) {
         const email = normalizza((await req.json()).email);
         return json(await aDO(env, '/dispositivo-rimuovi', { email }));
+      }
+      // Sospensione di un account (scheda dello studente): attivo = true sospende, false riattiva.
+      if (p === '/admin/api/sospendi' && POST) {
+        const headers = { 'cache-control': 'private, no-store' };
+        if (req.headers.get('origin') !== url.origin) return json({ errore: 'Origine non valida.' }, 403, headers);
+        const dati = await req.json().catch(() => null);
+        const email = typeof dati?.email === 'string' ? normalizza(dati.email) : '';
+        if (!emailValida(email) || typeof dati?.attivo !== 'boolean') return json({ errore: 'Email o comando non valido.' }, 400, headers);
+        const r = await aDO(env, '/utente-sospendi', { email, attivo: dati.attivo, motivo: pulisciMotivo(dati.motivo) });
+        return json(r, r.ok ? 200 : 404, headers);
       }
       return new Response('non trovato', { status: 404 });
     }

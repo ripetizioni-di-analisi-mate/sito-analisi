@@ -206,6 +206,7 @@ td.destra,th.destra{text-align:right}
 .chip.pagante{background:color-mix(in srgb,var(--su) 15%,transparent);color:var(--su)}
 .chip.manuale{background:color-mix(in srgb,var(--avviso) 16%,transparent);color:var(--avviso)}
 .chip.attesa{background:color-mix(in srgb,var(--giu) 12%,transparent);color:var(--giu)}
+.chip.sospeso{background:var(--giu);color:#fff}
 .chip.fonte-instagram{background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af);color:#fff}
 .chip.corso{background:color-mix(in srgb,#7a5fb0 16%,transparent);color:#7a5fb0}
 .leghe-periodo{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
@@ -803,7 +804,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   function studenti() {
     const conta = (t) => S.studenti.filter((s) => passaFiltro(s, t)).length;
     const fonti = [...new Set(S.studenti.map((s) => s.fonte).filter(Boolean))].sort();
-    const filtri = [['tutti', 'Tutti'], ['pagante', 'Paganti'], ['manuale', 'Attivati a mano'], ['gratis', 'Solo gratis'], ['attesa', 'Da registrare'], ['corso', 'Dai miei corsi']];
+    const filtri = [['tutti', 'Tutti'], ['pagante', 'Paganti'], ['manuale', 'Attivati a mano'], ['gratis', 'Solo gratis'], ['attesa', 'Da registrare'], ['corso', 'Dai miei corsi'], ['sospesi', 'Sospesi']];
     $('#vista').innerHTML = '<section class="card"><div class="strumenti-tab">' +
       '<label class="cerca"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cerca" placeholder="Cerca per nome o email" value="' + esc(stato.cerca) + '" aria-label="Cerca studenti"><kbd>/</kbd></label>' +
       '<select class="scelta" id="sel-fonte" aria-label="Provenienza"><option value="">Tutte le provenienze</option>' + fonti.map((f) => '<option value="' + esc(f) + '"' + (f === stato.fonte ? ' selected' : '') + '>' + esc(nomeFonte(f)) + '</option>').join('') + '</select>' +
@@ -819,7 +820,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     $$('th[data-ordina]').forEach((th) => th.addEventListener('click', () => { const k = th.dataset.ordina; stato.verso = stato.ordina === k ? -stato.verso : (k === 'nome' || k === 'fonte' ? 1 : -1); stato.ordina = k; studenti(); }));
     $('#csv').addEventListener('click', esportaCSV);
   }
-  function passaFiltro(s, t) { return t === 'tutti' || (t === 'corso' ? !!s.corso : s.tipo === t); }
+  function passaFiltro(s, t) { return t === 'tutti' || (t === 'corso' ? !!s.corso : t === 'sospesi' ? !!s.sospeso : s.tipo === t); }
   function filtrati() {
     const q = stato.cerca.trim().toLowerCase();
     const val = { nome: (s) => (s.nome || s.email).toLowerCase(), fonte: (s) => (s.fonte || '~').toLowerCase(), creato: (s) => s.creato || '', ultimo: (s) => s.ultima || 0, spesa: (s) => s.spesa, livello: (s) => (s.registrato ? s.exp || 0 : -1) };
@@ -829,7 +830,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   function chipStato(s) {
     const chip = { pagante: '<span class="chip pagante">Pagante</span>', manuale: '<span class="chip manuale">Attivato a mano</span>', gratis: '<span class="chip">Solo gratis</span>', attesa: '<span class="chip attesa">Da registrare</span>' }[s.tipo];
     const accesso = s.premium_manuale ? (s.tipo === 'pagante' ? chip + ' ' : '') + '<span class="chip manuale">Premium</span>' : chip;
-    return accesso + (s.gm_manuale ? ' <span class="chip" title="Può consultare le altre leghe">GM</span>' : '');
+    return (s.sospeso ? '<span class="chip sospeso" title="Account sospeso: lo studente non può entrare">Sospeso</span> ' : '') +
+      accesso + (s.gm_manuale ? ' <span class="chip" title="Può consultare le altre leghe">GM</span>' : '');
   }
   function righeStudenti() {
     const r = filtrati(), corpo = $('#corpo-studenti');
@@ -880,6 +882,13 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       (s.acquisti.length ? '<section><h3>Pagamenti</h3><div class="elenco-m">' + s.acquisti.map((a) => '<div class="riga-m">' + esc(breveMateria(a.materia)) + '<span class="nota">' + dataOra(a.creato) + '</span><b style="margin-left:auto">' + eur.format(a.importo) + '</b></div>').join('') + '</div></section>' : '') +
       (s.registrato ? '<section><h3>Accesso</h3><div class="azioni"><button type="button" class="bottone" id="c-reset">Genera password provvisoria</button></div><div id="c-esito"></div></section>' : '') +
       (s.registrato ? '<section><h3>Promemoria per studiare</h3><div class="azioni"><button type="button" class="bottone" id="c-promemoria">Invia il promemoria</button></div><div id="c-esito-p"></div></section>' : '') +
+      // sospensione dell'account (worker/sospensione.mjs): in fondo alla scheda, separata dalle altre azioni
+      (s.registrato ? '<section><h3>Sospensione dell’account</h3>' + (s.sospeso
+        ? '<p class="nota">Sospeso dal ' + esc(dataOra(s.sospeso)) + (s.sospeso_motivo ? ' · Motivo: ' + esc(s.sospeso_motivo) : '') + '. Lo studente non può entrare; acquisti e progressi sono salvati.</p>' +
+          '<div class="azioni"><button type="button" class="bottone primario" id="c-sospendi">Riattiva account</button></div>'
+        : '<p class="nota">Lo studente viene scollegato da tutti i dispositivi e non riesce più a entrare, finché non lo riattivi. Acquisti e progressi restano salvati.</p>' +
+          '<div class="campo" style="margin:.6rem 0"><label for="c-motivo">Motivo (facoltativo, lo vedi solo tu)</label><input id="c-motivo" type="text" maxlength="200" autocomplete="off"></div>' +
+          '<div class="azioni"><button type="button" class="bottone pericolo" id="c-sospendi">Sospendi account</button></div>') + '</section>' : '') +
       '</div>';
     if (!ricarica) { const v = $('#velo'); v.hidden = false; requestAnimationFrame(() => { v.classList.add('aperto'); c.classList.add('aperto'); }); c.setAttribute('aria-hidden', 'false'); setTimeout(() => $('.chiudi', c).focus(), 60); }
     $('.chiudi', c).addEventListener('click', chiudiStudente);
@@ -947,6 +956,24 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const pm = $('#c-promemoria', c); if (pm) pm.addEventListener('click', async () => {
       pm.disabled = true; const r = await api('promemoria-prova', { email: s.email }); pm.disabled = false;
       $('#c-esito-p', c).innerHTML = '<div class="risultato" style="margin-top:.7rem">' + (r.errore ? esc(r.errore) : 'Inviato con oggetto «' + esc(r.oggetto) + '».') + '</div>';
+    });
+    const sosp = $('#c-sospendi', c); if (sosp) sosp.addEventListener('click', async () => {
+      const attivo = !s.sospeso;
+      const motivo = attivo ? ($('#c-motivo', c) || {}).value || '' : '';
+      sosp.disabled = true;
+      try {
+        if (!(await conferma(attivo ? 'Sospendere l’account?' : 'Riattivare l’account?',
+          s.email + ' · ' + (attivo ? 'Verrà scollegato da tutti i dispositivi e non potrà più entrare finché non lo riattivi.' : 'Potrà entrare di nuovo con la sua email e la sua password.'),
+          attivo ? 'Sospendi' : 'Riattiva'))) return;
+        const r = await api('sospendi', { email: s.email, attivo, motivo });
+        if (!r.ok || Boolean(r.sospeso) !== attivo) { avviso(r.errore || 'Impossibile aggiornare la sospensione'); return; }
+        avviso(attivo ? 'Account sospeso' : 'Account riattivato');
+        await carica();
+      } catch (e) {
+        if (e.message !== '401') avviso('Impossibile aggiornare la sospensione');
+      } finally {
+        sosp.disabled = false;
+      }
     });
     const rs = $('#c-reset', c); if (rs) rs.addEventListener('click', async () => {
       if (!(await conferma('Generare una password provvisoria?', 'La password attuale smette di funzionare e i dispositivi vengono scollegati.', 'Genera'))) return;
