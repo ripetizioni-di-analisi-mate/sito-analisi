@@ -40,6 +40,7 @@ import { PERIODI_DASHBOARD } from './periodi.mjs';
 import { MATERIE } from '../src/data/materie.ts';
 import { capitoli, abilitaDi, materieGuidate, materieDelleBasi, creaStato, prossima, registra, esito as esitoGuidato, progresso as progressoGuidato, creaTabelleStudioGuidato, archivioStudioGuidato, domandaPubblica, rimandiDomanda } from './studio-guidato.mjs';
 import { raccontaInStreaming, capisciBlocco, creaTabelleIA, archivioIA } from './studio-guidato-ia.mjs';
+import { claudeDisponibile } from './pi-claude.mjs';
 import { VIDEOCORSI, chiaveVideo } from '../src/data/videocorsi.ts';
 import { rispondiAssistente } from './assistente.mjs';
 import { eseguiBanco, paginaProve, provaSubito } from './pi-prove.mjs';
@@ -1388,7 +1389,7 @@ export default {
         if (!materieGuidate().includes(materia)) return json({ errore: 'Materia non disponibile.' }, 404, nessunaCache);
         if (testo.length < 4) return json({ errore: 'Scrivi in una frase che cosa ti blocca.' }, 400, nessunaCache);
         const catalogo = capitoli(materia).map((a) => ({ slug: a, titolo: titoli[materia]?.[a] || a, abilita: abilitaDi(materia, a) }));
-        const r = await capisciBlocco(env, testo, catalogo, { conta: (modello, tin, tout) => aDO(env, '/sg-ia-conta', { modello, tin, tout }) });
+        const r = await capisciBlocco(env, testo, catalogo, { conta: (modello, tin, tout) => aDO(env, '/sg-ia-conta', { modello, tin, tout }), usaClaude: await claudeDisponibile(env, aDO) });
         return json(r || { errore: 'Non sono riuscito a interpretare la frase. Scegli il capitolo dall’elenco.' }, r ? 200 : 503, nessunaCache);
       }
       if (p === '/api/studio-guidato/racconto') {
@@ -1402,6 +1403,7 @@ export default {
         return raccontaInStreaming(env, ultimo, {
           salva: (testo) => aDO(env, '/sg-racconto', { email: io.email, materia, quando: ultimo.quando, testo }),
           conta: (modello, tin, tout) => aDO(env, '/sg-ia-conta', { modello, tin, tout }),
+          usaClaude: await claudeDisponibile(env, aDO),
         });
       }
       let stato;

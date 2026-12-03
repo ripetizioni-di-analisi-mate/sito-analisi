@@ -1,13 +1,13 @@
 // Compatibilità con Claude (richiesta di Carmine del 18/11/2026: «usa Claude, così sono sicuro che stimerà
-// per bene i compiti»). Il confronto e la lettura delle foto usano Claude Sonnet 5.5, poi Claude Haiku 5.5,
-// poi i modelli gratuiti di Workers AI (worker/compatibilita.mjs).
+// per bene i compiti»). Il confronto e la lettura delle foto usano Claude Opus 5.5 con impegno alto (dal 29/11/2026),
+// poi Sonnet 5.5 e Haiku 5.5 in caso di errore, poi i modelli gratuiti di Workers AI (worker/compatibilita.mjs).
 // Chiave: segreto ANTHROPIC_API_KEY del Worker, la stessa di Pi e dello Studio guidato. La spesa finisce nello
 // stesso contatore anonimo (sg_ia, modello con il prefisso «compat:») e rispetta lo stesso tetto di Pi
-// (PI_CLAUDE_USD_GIORNO, PI_CLAUDE_USD_MESE): oltre il tetto si torna ai modelli gratuiti fino al giorno dopo.
+// (15 € al giorno, PI_CLAUDE_USD_MESE al mese): oltre il tetto si torna ai modelli gratuiti fino al giorno dopo.
 // Con COMPATIBILITA_CLAUDE = "0" Claude si spegne per la compatibilità.
-import { costoRighe, entrataEquivalente } from './pi-claude.mjs';
+import { costoRighe, entrataEquivalente, tettiSpesa, MODELLI_CLAUDE_SITO, IMPEGNO_CLAUDE } from './pi-claude.mjs';
 
-export const MODELLI_COMPAT_CLAUDE = ['claude-sonnet-5-5', 'claude-haiku-5-5'];
+export const MODELLI_COMPAT_CLAUDE = MODELLI_CLAUDE_SITO;
 export const eClaude = (modello) => /^claude-/.test(modello);
 
 // Esito dell'ultimo controllo della spesa, valido per un minuto in questa istanza del Worker.
@@ -17,8 +17,7 @@ const stato = { quando: 0, ok: false };
 export async function aggiornaClaude(env, aDO) {
   if (!env.ANTHROPIC_API_KEY || env.COMPATIBILITA_CLAUDE === '0') { stato.ok = false; stato.quando = 0; return false; }
   if (Date.now() - stato.quando < 60000) return stato.ok;
-  const maxGiorno = Number(env.PI_CLAUDE_USD_GIORNO) || 5;
-  const maxMese = Number(env.PI_CLAUDE_USD_MESE) || 150;
+  const { giorno: maxGiorno, mese: maxMese } = tettiSpesa(env);
   try {
     const { giorno = [], mese = [] } = await aDO(env, '/sg-ia-spesa', {});
     stato.ok = costoRighe(giorno) < maxGiorno && costoRighe(mese) < maxMese;
@@ -47,7 +46,7 @@ function richiesta(modello, input, impegno) {
   return {
     model: modello,
     // max_tokens comprende anche il ragionamento, che non si vede: serve margine oltre le righe della risposta.
-    max_tokens: Math.max(Number(input.max_tokens) || 0, 3000) + 1500,
+    max_tokens: Math.max(Number(input.max_tokens) || 0, 3000) + 6000,
     output_config: { effort: impegno },
     ...(sistema ? { system: [{ type: 'text', text: sistema, cache_control: { type: 'ephemeral' } }] } : {}),
     messages: messaggi,
@@ -58,7 +57,7 @@ function richiesta(modello, input, impegno) {
 // già dai modelli di Workers AI («data: {"response": testo}», poi «data: {"finish_reason": "stop"}»); senza,
 // un oggetto { response, usage }. conta(modello, tokenDiEntrataEquivalenti, tokenDiUscita) a fine risposta.
 export async function eseguiClaude(env, modello, input, { conta, fetchFn = fetch } = {}) {
-  const corpo = richiesta(modello, input, env.COMPATIBILITA_CLAUDE_IMPEGNO || 'low');
+  const corpo = richiesta(modello, input, env.COMPATIBILITA_CLAUDE_IMPEGNO || IMPEGNO_CLAUDE);
   const r = await fetchFn('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
