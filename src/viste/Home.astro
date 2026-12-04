@@ -144,7 +144,7 @@ const icona = {
         const griglia = (voci: { m: (typeof MATERIE)[number]; nome: string }[], riga = true) => (
           <ul class="griglia-materie">
             {voci.filter(({ m }) => !riga || m.attiva).map(({ m, nome }) => (
-              <li class:list={{ 'in-preparazione': !m.attiva, 'con-pulsanti': m.attiva && schedeDettagliate, 'best-seller': m.attiva && bestSeller(m.slug) }} style={`--accento: ${m.coloreHome ?? m.colore}`} data-materia={m.slug} data-usa-materia={usa ? m.argomenti.map(a => a.titolo).join(' ') : undefined}>
+              <li class:list={{ 'in-preparazione': !m.attiva, 'con-pulsanti': m.attiva && schedeDettagliate, 'best-seller': m.attiva && bestSeller(m.slug) }} style={`--accento: ${m.colore}`} data-materia={m.slug} data-usa-materia={usa ? m.argomenti.map(a => a.titolo).join(' ') : undefined}>
                 {m.attiva && schedeDettagliate ? (() => {
                   const v = videoDi(m.slug);
                   return (
