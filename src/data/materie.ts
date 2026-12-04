@@ -9,6 +9,7 @@ export interface Materia {
   breve: string;
   descrizione: string;
   colore: string;      // accento della materia (titoli, indice, striscia in testata)
+  coloreHome?: string; // colore più vivace usato solo nelle schede della home (scelta di Carmine del 04/12/2026)
   gruppo: string;      // percorso di studi: la home e l'indice raggruppano per questo
   sottogruppo?: string; // dentro il gruppo, materie raccolte in una voce apribile (per esempio Matematica dal 1° al 5° anno)
   prezzo?: number;     // in euro, da prezzi.json: presente = materia a pagamento
@@ -18,15 +19,17 @@ export interface Materia {
   inArrivo?: string[]; // capitoli annunciati e non ancora scritti: solo titoli, mostrati come «In preparazione» nella pagina della materia
 }
 
-// Un colore deciso e diverso per ogni materia (scelta di Carmine del 04/12/2026, «C · Ogni materia il suo colore»);
-// tutti con contrasto ≥ 4,5 con il testo bianco dei pulsanti.
+// `colore`: colori originari delle materie («A», usati in tutte le pagine), scuriti dove serviva per il testo bianco.
+// `coloreHome`: un colore deciso e diverso per ogni materia («C»), solo nelle schede della home (scelta di Carmine del 04/12/2026).
+// Tutti con contrasto ≥ 4,5 con il testo bianco dei pulsanti.
 const ELENCO: Omit<Materia, 'prezzo'>[] = [
   {
     slug: 'precorso',
     titolo: 'Precorso',
     breve: 'Precorso',
     descrizione: 'La matematica che serve prima di Analisi matematica 1: logica, polinomi, equazioni e disequazioni di ogni tipo, geometria analitica.',
-    colore: '#b45309',
+    colore: '#986b28',
+    coloreHome: '#b45309',
     gruppo: 'Università',
     attiva: true,
     argomenti: [
@@ -47,7 +50,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Analisi matematica 1',
     breve: 'Analisi 1',
     descrizione: 'Limiti, derivate, integrali, serie ed equazioni differenziali: la teoria e gli esercizi per l\'esame.',
-    colore: '#1d4ed8',
+    colore: '#2f6f68',
+    coloreHome: '#1d4ed8',
     gruppo: 'Università',
     attiva: true,
     argomenti: [
@@ -68,7 +72,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Analisi matematica 2',
     breve: 'Analisi 2',
     descrizione: 'Disequazioni grafiche, funzioni di più variabili, integrali multipli, curve e superfici, serie di funzioni, equazioni differenziali e sistemi lineari.',
-    colore: '#7c3aed',
+    colore: '#3a5e90',
+    coloreHome: '#7c3aed',
     gruppo: 'Università',
     attiva: true,
     argomenti: [
@@ -94,7 +99,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Analisi matematica 3',
     breve: 'Analisi 3',
     descrizione: 'Analisi complessa, Cauchy e residui, serie e trasformate di Fourier, Laplace, integrale di Lebesgue, spazi di Hilbert e Banach ed equazioni alle derivate parziali. Moduli per i diversi programmi universitari.',
-    colore: '#4338ca',
+    colore: '#466c82',
+    coloreHome: '#4338ca',
     gruppo: 'Università',
     attiva: true,
     argomenti: [
@@ -116,7 +122,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Algebra lineare e geometria analitica',
     breve: 'Algebra lineare',
     descrizione: 'Numeri complessi, vettori, matrici e sistemi lineari, spazi vettoriali e applicazioni lineari, autovalori e diagonalizzazione, rette, piani, coniche e quadriche.',
-    colore: '#0f766e',
+    colore: '#6b5ba4',
+    coloreHome: '#0f766e',
     gruppo: 'Università',
     attiva: true,
     argomenti: [
@@ -138,7 +145,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Fisica 1',
     breve: 'Fisica 1',
     descrizione: 'Cinematica, dinamica del punto e del corpo rigido, lavoro ed energia, urti, oscillazioni, gravitazione, fluidi e termodinamica.',
-    colore: '#c2410c',
+    colore: '#b0553a',
+    coloreHome: '#c2410c',
     gruppo: 'Università',
     attiva: true,
     argomenti: [
@@ -161,7 +169,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Fisica 2',
     breve: 'Fisica 2',
     descrizione: 'Elettrostatica, condensatori, circuiti, campo magnetico, induzione, corrente alternata, equazioni di Maxwell, onde elettromagnetiche e ottica.',
-    colore: '#be123c',
+    colore: '#8a4a79',
+    coloreHome: '#be123c',
     gruppo: 'Università',
     attiva: true,
     argomenti: [
@@ -184,7 +193,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Statica',
     breve: 'Statica',
     descrizione: 'La Statica dei corsi di Ingegneria: sistemi di forze, geometria delle masse, vincoli e analisi cinematica, reazioni vincolari, travi Gerber, telai, archi e travature reticolari, diagrammi di N, T e M, lavori virtuali e linee di influenza.',
-    colore: '#4d7c0f',
+    colore: '#96584e',
+    coloreHome: '#4d7c0f',
     gruppo: 'Università',
     attiva: true,
     argomenti: [
@@ -206,7 +216,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Meccanica razionale',
     breve: 'Meccanica razionale',
     descrizione: "Meccanica razionale per Ingegneria, Matematica e Fisica: vettori applicati, geometria delle masse, cinematica del punto e del corpo rigido, vincoli e coordinate lagrangiane, statica e lavori virtuali, dinamica del punto, dei sistemi e del rigido, equazioni di Lagrange, stabilità e piccole oscillazioni.",
-    colore: '#a16207',
+    colore: '#7c6457',
+    coloreHome: '#a16207',
     gruppo: 'Università',
     attiva: true,
     argomenti: [
@@ -229,7 +240,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Scienza delle costruzioni',
     breve: 'Scienza delle costruzioni',
     descrizione: 'Scienza delle costruzioni per Ingegneria. Reazioni, diagrammi, tensioni e criteri di resistenza, linea elastica, strutture iperstatiche, metodi energetici, instabilità e lastre piane.',
-    colore: '#a21caf',
+    colore: '#62666b',
+    coloreHome: '#a21caf',
     gruppo: 'Università',
     attiva: true,
     argomenti: [
@@ -252,7 +264,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Idraulica',
     breve: 'Idraulica',
     descrizione: "L'Idraulica dei corsi di Ingegneria: statica dei fluidi e spinte, equazione di continuità, teorema di Bernoulli, equazione globale, perdite di carico, lunghe condotte e pompe, reti, foronomia e stramazzi, correnti a pelo libero, profili di moto permanente e risalto idraulico.",
-    colore: '#0369a1',
+    colore: '#216fb8',
+    coloreHome: '#0369a1',
     gruppo: 'Università',
     attiva: true,
     argomenti: [
@@ -274,7 +287,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Matematica generale',
     breve: 'Matematica generale',
     descrizione: "La matematica dei corsi di Economia: funzioni e modelli economici, limiti, derivate ed elasticità, ottimizzazione, integrali, matematica finanziaria, matrici e sistemi, funzioni di due variabili.",
-    colore: '#15803d',
+    colore: '#5a7a2f',
+    coloreHome: '#15803d',
     gruppo: 'Università',
     attiva: true,
     argomenti: [
@@ -295,7 +309,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Matematica finanziaria',
     breve: 'Matematica finanziaria',
     descrizione: 'Regimi e tassi, equivalenza dei flussi, rendite, ammortamenti, VAN e TIR, obbligazioni, struttura a termine, duration, convexity e immunizzazione. Teoria, esercizi svolti, esercizi con soluzione e quiz.',
-    colore: '#be185d',
+    colore: '#95686c',
+    coloreHome: '#be185d',
     gruppo: 'Università',
     attiva: true,
     argomenti: [
@@ -316,7 +331,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Statistica e probabilità',
     breve: 'Statistica e probabilità',
     descrizione: 'Il corso universitario di statistica e probabilità: dati e indici descrittivi, calcolo delle probabilità, variabili aleatorie, campionamento, stima, intervalli di confidenza, test di ipotesi e regressione. Teoria, esercizi svolti, esercizi con soluzione, quiz e simulazioni.',
-    colore: '#0e7490',
+    colore: '#496c8d',
+    coloreHome: '#0e7490',
     gruppo: 'Università',
     attiva: true,
     argomenti: [
@@ -340,7 +356,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Matematica 1° anno',
     breve: 'Matematica 1° anno',
     descrizione: "Matematica per il primo anno delle superiori: numeri, calcolo letterale, equazioni, geometria e statistica. Teoria, esercizi svolti passo passo e 90 domande per argomento per preparare le verifiche. Il percorso segue i contenuti comuni alla prima, con particolare attenzione al liceo scientifico; frazioni algebriche e disequazioni possono essere distribuite diversamente nel biennio.",
-    colore: '#1d4ed8',
+    colore: '#2f6f68',
+    coloreHome: '#1d4ed8',
     gruppo: 'Superiori',
     attiva: true,
     argomenti: [
@@ -364,7 +381,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Matematica 2° anno',
     breve: 'Matematica 2° anno',
     descrizione: "Matematica del secondo anno delle superiori: sistemi lineari, radicali, retta, equazioni e disequazioni di secondo grado, geometria euclidea, probabilità e statistica. Teoria, schede svolte, esercizi e domande a tempo. Il percorso segue gli argomenti comuni al biennio; ordine e approfondimenti possono variare secondo la classe.",
-    colore: '#7c3aed',
+    colore: '#3a5e90',
+    coloreHome: '#7c3aed',
     gruppo: 'Superiori',
     attiva: true,
     argomenti: [
@@ -388,7 +406,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Matematica 3° anno',
     breve: 'Matematica 3° anno',
     descrizione: "Matematica del terzo anno del liceo scientifico: equazioni e disequazioni, funzioni, piano cartesiano e retta, parabola, circonferenza, ellisse, iperbole, trasformazioni, esponenziali, logaritmi e statistica. Teoria, esercizi svolti passo passo, esercizi da risolvere, quiz e simulazioni di verifiche. La distribuzione degli argomenti tra terzo e quarto anno può variare secondo la classe.",
-    colore: '#0f766e',
+    colore: '#6b5ba4',
+    coloreHome: '#0f766e',
     gruppo: 'Superiori',
     attiva: true,
     argomenti: [
@@ -412,7 +431,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Matematica 4° anno',
     breve: 'Matematica 4° anno',
     descrizione: "Matematica del quarto anno del liceo scientifico: goniometria e trigonometria, esponenziali e logaritmi, numeri complessi, progressioni, calcolo combinatorio, probabilità e geometria solida. Teoria, esercizi svolti passo passo, esercizi da risolvere e domande a tempo. L'ordine degli argomenti può variare secondo il programma della classe.",
-    colore: '#b45309',
+    colore: '#986b28',
+    coloreHome: '#b45309',
     gruppo: 'Superiori',
     attiva: true,
     argomenti: [
@@ -436,7 +456,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Matematica 5° anno',
     breve: 'Matematica 5° anno',
     descrizione: "Il programma di matematica del quinto anno del liceo scientifico, verso la seconda prova di maturità: limiti, derivate, studio di funzione, integrali, equazioni differenziali, geometria nello spazio e probabilità.",
-    colore: '#be185d',
+    colore: '#8a4a79',
+    coloreHome: '#be185d',
     gruppo: 'Superiori',
     attiva: true,
     argomenti: [
@@ -459,7 +480,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Fisica 1° anno',
     breve: 'Fisica 1° anno',
     descrizione: "Il programma del primo anno delle superiori comprende misure, incertezze, grafici, densità, vettori, forze, equilibrio e fluidi. Ogni capitolo offre teoria illustrata, esercizi svolti passo passo, tracce da fare e 90 domande a tempo con spiegazione. Alcuni istituti affrontano i fluidi nel secondo anno.",
-    colore: '#c2410c',
+    colore: '#b0553a',
+    coloreHome: '#c2410c',
     gruppo: 'Superiori',
     attiva: true,
     argomenti: [
@@ -481,7 +503,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Fisica 2° anno',
     breve: 'Fisica 2° anno',
     descrizione: "Fisica per il secondo anno delle superiori: moto, dinamica, lavoro ed energia, temperatura, calore e ottica geometrica. Teoria, esercizi guidati e domande a tempo per le verifiche.",
-    colore: '#be123c',
+    colore: '#995b2f',
+    coloreHome: '#be123c',
     gruppo: 'Superiori',
     attiva: true,
     argomenti: [
@@ -503,7 +526,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Fisica 3° anno',
     breve: 'Fisica 3° anno',
     descrizione: "Meccanica per il terzo anno delle superiori: moti, forze, energia, urti, rotazioni, gravitazione e fluidi. Teoria, esercizi guidati e domande a tempo per le verifiche.",
-    colore: '#4d7c0f',
+    colore: '#79692f',
+    coloreHome: '#4d7c0f',
     gruppo: 'Superiori',
     attiva: true,
     argomenti: [
@@ -527,7 +551,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Fisica 4° anno',
     breve: 'Fisica 4° anno',
     descrizione: "Fisica per il quarto anno del liceo scientifico: termodinamica, oscillazioni e onde, suono e ottica, elettrostatica, condensatori e circuiti in corrente continua. Teoria, esercizi svolti passo passo e domande a tempo.",
-    colore: '#0369a1',
+    colore: '#4e7a5a',
+    coloreHome: '#0369a1',
     gruppo: 'Superiori',
     attiva: true,
     argomenti: [
@@ -551,7 +576,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Fisica 5° anno',
     breve: 'Fisica 5° anno',
     descrizione: "Il programma di fisica del quinto anno del liceo scientifico, verso l'esame di maturità: campo magnetico, induzione elettromagnetica, corrente alternata, equazioni di Maxwell e onde elettromagnetiche, relatività ristretta e fisica quantistica.",
-    colore: '#4338ca',
+    colore: '#5d5e90',
+    coloreHome: '#4338ca',
     gruppo: 'Superiori',
     attiva: true,
     argomenti: [
@@ -573,7 +599,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Matematica per concorsi',
     breve: 'Matematica per concorsi',
     descrizione: "La matematica dei concorsi pubblici, delle Forze armate e dei test di ammissione, spiegata da zero: calcolo, proporzioni e percentuali, problemi, equazioni, statistica, probabilità e geometria, con quiz a risposta multipla.",
-    colore: '#1d4ed8',
+    colore: '#5a6c79',
+    coloreHome: '#1d4ed8',
     gruppo: 'Concorsi',
     attiva: true,
     argomenti: [
@@ -593,7 +620,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Logica per concorsi',
     breve: 'Logica per concorsi',
     descrizione: "La logica dei concorsi pubblici e dei test attitudinali: insiemi e diagrammi di Venn, negazioni e implicazioni, condizioni necessarie e sufficienti, sillogismi, ragionamento numerico, problemi di deduzione, logica verbale e ragionamento figurale.",
-    colore: '#7e22ce',
+    colore: '#6e5b8a',
+    coloreHome: '#7e22ce',
     gruppo: 'Concorsi',
     attiva: true,
     argomenti: [
@@ -613,7 +641,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Matematica zero',
     breve: 'Matematica zero',
     descrizione: "Gratuita. Per chi vuole imparare o ripassare la matematica dalle basi, senza un esame da preparare: numeri, frazioni, percentuali, potenze, calcolo letterale, equazioni, piano cartesiano e geometria.",
-    colore: '#047857',
+    colore: '#a06071',
+    coloreHome: '#047857',
     gruppo: 'Percorso per principianti',
     attiva: true,
     argomenti: [
@@ -636,7 +665,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Fisica zero',
     breve: 'Fisica zero',
     descrizione: "Gratuita. Per chi vuole imparare la fisica dalle basi, senza un esame da preparare: misure, grafici, vettori, moto, forze, energia, fluidi, calore e circuiti elettrici.",
-    colore: '#c2410c',
+    colore: '#866697',
+    coloreHome: '#c2410c',
     gruppo: 'Percorso per principianti',
     attiva: true,
     argomenti: [
@@ -657,7 +687,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Basi di matematica per il semestre filtro',
     breve: 'Basi di matematica',
     descrizione: 'Modulo preparatorio di matematica per il semestre filtro: calcolo, proporzioni, potenze, unità di misura, formule, grafici, logaritmi, trigonometria e vettori, con esercizi svolti e domande a tempo.',
-    colore: '#0e7490',
+    colore: '#2f6f68',
+    coloreHome: '#0e7490',
     gruppo: 'Semestre filtro',
     attiva: true,
     argomenti: [
@@ -677,7 +708,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Test Bocconi',
     breve: 'Test Bocconi',
     descrizione: 'Preparazione al Test online Bocconi standard. Studia matematica, comprensione del testo, ragionamento numerico e pensiero critico. Ogni capitolo comprende lezioni, esempi svolti, esercizi e quiz commentati. In italiano e in inglese.',
-    colore: '#a21caf',
+    colore: '#406965',
+    coloreHome: '#a21caf',
     gruppo: 'TOLC, OFA e test di ingresso',
     attiva: true,
     argomenti: [
@@ -694,7 +726,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'TOLC-I (Ingegneria)',
     breve: 'TOLC-I',
     descrizione: 'Preparazione al TOLC-I per Ingegneria: matematica, logica, fisica, chimica, comprensione verbale e inglese. Teoria illustrata, esercizi svolti con passaggi motivati e 810 quiz a cinque risposte con spiegazione, in italiano e inglese. Simulazioni in italiano con tempi per sezione.',
-    colore: '#1d4ed8',
+    colore: '#4e7a6b',
+    coloreHome: '#1d4ed8',
     gruppo: 'TOLC, OFA e test di ingresso',
     attiva: true,
     argomenti: [
@@ -714,7 +747,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'TOLC-E (Economia)',
     breve: 'TOLC-E',
     descrizione: "La matematica, la logica e la comprensione del testo del TOLC-E, il test CISIA per i corsi di laurea in Economia.",
-    colore: '#15803d',
+    colore: '#8a6c3a',
+    coloreHome: '#15803d',
     gruppo: 'TOLC, OFA e test di ingresso',
     attiva: false,
     argomenti: [],
@@ -724,7 +758,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'TIEC Cattolica (Economia)',
     breve: 'TIEC Cattolica',
     descrizione: "Preparati al TIEC, il test di ammissione dell'Università Cattolica per i corsi di Economia: il programma di matematica della Cattolica diviso in cinque capitoli, poi logica, comprensione del testo e inglese. Quiz a quattro risposte come nel test e simulazione da 48 quesiti in 60 minuti con le soglie di ogni area.",
-    colore: '#b45309',
+    colore: '#aa6418',
+    coloreHome: '#b45309',
     gruppo: 'TOLC, OFA e test di ingresso',
     attiva: true,
     argomenti: [
@@ -743,7 +778,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'TOLC-S (Scienze)',
     breve: 'TOLC-S',
     descrizione: 'Preparazione al TOLC-S per i corsi scientifici: matematica, ragionamento e comprensione, biologia, chimica, fisica, scienze della Terra e inglese. Teoria illustrata, esercizi svolti con passaggi motivati e 1.080 quiz a cinque risposte con spiegazione, in italiano e inglese. Simulazioni in italiano con tempi per sezione.',
-    colore: '#0e7490',
+    colore: '#496c8d',
+    coloreHome: '#0e7490',
     gruppo: 'TOLC, OFA e test di ingresso',
     attiva: true,
     argomenti: [
@@ -766,7 +802,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'TOL del Politecnico di Milano',
     breve: 'TOL Politecnico',
     descrizione: "La matematica, la logica e la fisica del TOL, il test di ingresso ai corsi di Ingegneria del Politecnico di Milano.",
-    colore: '#b91c1c',
+    colore: '#5a6c79',
+    coloreHome: '#b91c1c',
     gruppo: 'TOLC, OFA e test di ingresso',
     attiva: false,
     argomenti: [],
@@ -776,7 +813,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Recupero degli OFA di matematica',
     breve: 'OFA di matematica',
     descrizione: "La matematica di base da ripassare per superare gli obblighi formativi aggiuntivi (OFA) assegnati dopo il test di ingresso.",
-    colore: '#7c3aed',
+    colore: '#986b28',
+    coloreHome: '#7c3aed',
     gruppo: 'TOLC, OFA e test di ingresso',
     attiva: false,
     argomenti: [],
@@ -786,7 +824,8 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     titolo: 'Fisica per il semestre filtro di Medicina',
     breve: 'Fisica semestre filtro',
     descrizione: 'Fisica per Medicina, Odontoiatria e Veterinaria: sette unità basate sul programma MUR 2026/2027, dai metodi di misura alla meccanica, ai fluidi, alle onde, alla termodinamica, all’elettromagnetismo e all’ottica. Teoria illustrata, schede svolte, esercizi con soluzione e 630 quiz spiegati, in italiano e inglese.',
-    colore: '#be123c',
+    colore: '#5d5e90',
+    coloreHome: '#be123c',
     gruppo: 'Semestre filtro',
     attiva: true,
     argomenti: [
