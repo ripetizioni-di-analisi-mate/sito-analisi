@@ -17,6 +17,10 @@
     // Studio guidato: "1" = aperto a tutti gli iscritti (anche gratuiti); altrimenti solo agli account GM
     "STUDIO_GUIDATO_TUTTI": "1",
     "STUDIO_GUIDATO_OSPITI": "1",
+    // Claude (Pi, Studio guidato, compatibilità): oltre questa spesa del giorno, in euro, si passa ai modelli gratuiti.
+    // Il contatore lavora in dollari: CAMBIO_EUR_USD = dollari per 1 euro (circa 1,12 a fine novembre 2026).
+    "PI_CLAUDE_EUR_GIORNO": "15",
+    "CAMBIO_EUR_USD": "1.12",
     // Prezzi storici Paddle per verificare le notifiche sugli acquisti precedenti.
     "PADDLE_PREZZO_TOLC_S": "pri_01m6s97tkf9pkj9tnqg3mcjgpm",
     "PADDLE_PREZZO_TOLC_I": "pri_01m6s94tn7fz7xzj64ntrg4rzb",

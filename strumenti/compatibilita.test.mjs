@@ -926,21 +926,22 @@ test('con la chiave di Anthropic il confronto lo fa Claude, con il catalogo in c
   assert.equal(gratuiti.length, 0);
   assert.equal(richieste.length, 1);
   assert.equal(richieste[0].url, 'https://api.anthropic.com/v1/messages');
-  assert.equal(richieste[0].corpo.model, 'claude-sonnet-5-5');
+  assert.equal(richieste[0].corpo.model, 'claude-opus-5-5');
+  assert.deepEqual(richieste[0].corpo.output_config, { effort: 'high' });
   assert.equal(richieste[0].corpo.stream, true);
   assert.deepEqual(richieste[0].corpo.system[0].cache_control, { type: 'ephemeral' });
   assert.match(richieste[0].corpo.system[0].text, /Catalogo/);
   assert.equal(richieste[0].corpo.messages[0].role, 'user');
   const spesa = chiamate.filter((c) => c.percorso === '/sg-ia-conta');
   assert.equal(spesa.length, 1);
-  assert.equal(spesa[0].dati.modello, 'compat:claude-sonnet-5-5');
+  assert.equal(spesa[0].dati.modello, 'compat:claude-opus-5-5');
   assert.equal(spesa[0].dati.tout, 50);
 });
 
 test('se Claude dà errore si passa al modello successivo, fino ai modelli gratuiti', async () => {
   const { eventi, richieste, gratuiti } = await conClaude(() => new Response('sovraccarico', { status: 529 }), `${riga}FINE_CONFRONTO`);
   assert.equal(eventi.at(-1).fine.compatibilita, 100);
-  assert.deepEqual(richieste.map((r) => r.corpo.model), ['claude-sonnet-5-5', 'claude-haiku-5-5']);
+  assert.deepEqual(richieste.map((r) => r.corpo.model), ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5']);
   assert.equal(gratuiti.length, 1);
 });
 

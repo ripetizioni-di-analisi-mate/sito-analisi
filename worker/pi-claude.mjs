@@ -1,15 +1,22 @@
-// Pi su Claude (richiesta di Carmine del 17/11/2026): il Pi generale del sito risponde con Claude Sonnet 5.5,
-// poi Claude Haiku 5.5, poi i modelli gratuiti di Workers AI (worker/assistente.mjs).
+// Pi su Claude (richiesta di Carmine del 17/11/2026): il Pi generale del sito risponde con Claude.
+// Dal 29/11/2026 (Carmine: «usa Opus ovunque, impegno alto»): Opus 5.5, poi Sonnet 5.5 e Haiku 5.5 solo se il
+// modello precedente dà errore, poi i modelli gratuiti di Workers AI (worker/assistente.mjs).
 // Chiave: segreto ANTHROPIC_API_KEY del Worker (crediti API del piano di Carmine, 200 $ al mese, condivisi con lo Studio guidato).
-// Tetto di spesa: se la spesa di Claude di oggi (Pi e Studio guidato insieme) supera PI_CLAUDE_USD_GIORNO (predefinito 5 $)
-// oppure quella del mese supera PI_CLAUDE_USD_MESE (predefinito 150 $), Pi usa solo i modelli gratuiti fino al giorno dopo.
+// Tetto di spesa (Carmine, 29/11/2026: «appena si arriva a 15 euro in un solo giorno si scende»): se la spesa di Claude
+// di oggi (Pi, Studio guidato e compatibilità insieme) arriva a PI_CLAUDE_EUR_GIORNO (15 €, convertiti in dollari con
+// CAMBIO_EUR_USD) oppure quella del mese supera PI_CLAUDE_USD_MESE (predefinito 150 $), si usano solo i modelli
+// gratuiti fino al giorno dopo.
 // Con PI_CLAUDE = "0" Claude si spegne per Pi.
 // Token e chiamate finiscono nel contatore anonimo sg_ia (modello con il prefisso «pi:»), senza testi né dati della persona.
 
-export const MODELLI_PI_CLAUDE = ['claude-sonnet-5-5', 'claude-haiku-5-5'];
+// Stessi modelli e stesso impegno per Pi, Studio guidato e compatibilità.
+export const MODELLI_CLAUDE_SITO = ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'];
+export const IMPEGNO_CLAUDE = 'high';
+export const MODELLI_PI_CLAUDE = MODELLI_CLAUDE_SITO;
 
 // Dollari per milione di token: entrata, uscita, lettura e scrittura della cache.
 const PREZZI = {
+  'claude-opus-5-5': [4, 20, 0.2, 5],
   'claude-sonnet-5-5': [2, 10, 0.1, 2.5],
   'claude-haiku-5-5': [0.1, 0.5, 0.01, 0.125],
 };
@@ -30,11 +37,17 @@ export function costoRighe(righe = []) {
   return usd;
 }
 
+// Tetti di spesa in dollari (il contatore calcola i costi in dollari, come la Claude Console).
+export function tettiSpesa(env = {}) {
+  const euro = Number(env.PI_CLAUDE_EUR_GIORNO) || 15;
+  const cambio = Number(env.CAMBIO_EUR_USD) || 1.12;
+  return { giorno: euro * cambio, mese: Number(env.PI_CLAUDE_USD_MESE) || 150 };
+}
+
 // true se Pi può usare Claude adesso.
 export async function claudeDisponibile(env, aDO) {
   if (!env.ANTHROPIC_API_KEY || env.PI_CLAUDE === '0') return false;
-  const maxGiorno = Number(env.PI_CLAUDE_USD_GIORNO) || 5;
-  const maxMese = Number(env.PI_CLAUDE_USD_MESE) || 150;
+  const { giorno: maxGiorno, mese: maxMese } = tettiSpesa(env);
   try {
     const { giorno = [], mese = [] } = await aDO(env, '/sg-ia-spesa', {});
     return costoRighe(giorno) < maxGiorno && costoRighe(mese) < maxMese;
@@ -67,7 +80,7 @@ export async function chiediClaude(env, modello, { fisso, variabile, messaggi, m
       model: modello, max_tokens: maxTokens, stream: true,
       // Impegno medio (scelta di Carmine del 17/11/2026). Il ragionamento adattivo resta quello predefinito:
       // non si mostra allo studente, ma conta nei token in uscita, perciò max_tokens è più alto che per i modelli gratuiti.
-      output_config: { effort: env.PI_CLAUDE_IMPEGNO || 'medium' },
+      output_config: { effort: env.PI_CLAUDE_IMPEGNO || IMPEGNO_CLAUDE },
       // Le istruzioni e le informazioni sul sito sono uguali per tutti: si mettono in cache. Il contesto della pagina cambia.
       system: [{ type: 'text', text: fisso, cache_control: { type: 'ephemeral' } }, ...(variabile ? [{ type: 'text', text: variabile }] : [])],
       messages: messaggi,
