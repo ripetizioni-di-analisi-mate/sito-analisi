@@ -76,6 +76,7 @@ const icona = {
   bussola: '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.6"/><path d="m13.4 6.6-2 5-5 2 2-5Z"/></svg>',
   ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.4l2.7 2.6L14 7.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
+import { POST_PDF, copertinaPost } from '../data/post-instagram';
 ---
 <Base titolo={t.nomeSito} descrizione={usa ? 'Mathematics and science for U.S. high school and university courses, with worked examples and practice.' : localizzato ? t.homeDescrizione : SEO(lingua).homeDescr} lingua={lingua} usa={usa} sezione="home" ricercaPrincipale seo={{ titolo: usa ? 'U.S. High School and University STEM Courses · Ripetizioni di Analisi' : localizzato ? `${t.homeTitolo} | ${t.nomeSito}` : SEO(lingua).home, soloQuestaLingua: usa, schema: lingua === 'it' && !usa ? [elencoCorsi(MATERIE.filter((m) => m.attiva), lingua)] : [] }}>
   <div class="home-intro solo-ospiti">
@@ -106,15 +107,38 @@ const icona = {
         tolto il link alle ripetizioni dopo «Videocorsi»; la riga «Con l'iscrizione» si vede solo senza accesso. */}
   {usa ? (
     <ul class="legenda-home"><li><Fragment set:html={icona.teoria} /><span><b>Theory and exercises</b> · worked examples and exam practice.</span></li></ul>
-  ) : lingua === 'it' ? (
+  ) : lingua === 'it' ? (<>
     <ul class="legenda-home-2">
       <li><Fragment set:html={icona.teoria} /><span><b>Teoria ed esercizi</b>: spiegazioni, svolgimenti e soluzioni.</span></li>
       <li><Fragment set:html={icona.videoFilo} /><span><b><a href={url('/videocorsi')}>Videocorsi</a></b> con video e PDF.</span></li>
       <li><Fragment set:html={icona.gratis} /><span><b><a href={url('/gratis')}>Gratis</a></b>: anteprime, quiz, formulari e corsi da zero.</span></li>
       <li class="solo-ospiti"><Fragment set:html={icona.account} /><span><b><a href={url('/accedi?nuovo=1')}>Con l’iscrizione</a></b>: livelli e punti, lega settimanale, Studio guidato e progressi verso l’esame.</span></li>
       <li><Fragment set:html={icona.bussola} /><span><b><a href={url('/orientamento')}>Orientamento</a></b>: la tua guida personale, con le ore di studio e le tappe fino alla prova.</span></li>
+      <li data-var="a" hidden><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg><span><b><a href={url('/post-instagram')}>PDF dei post</a></b>: i caroselli di Instagram (formulari, teoria, compiti svolti) da scaricare con un account gratuito.</span></li>
     </ul>
-  ) : (
+    <section class="pdf-home" data-var="b" hidden>
+      <div class="pdf-home-testa"><h2>PDF dei post di Instagram</h2><a href={url('/post-instagram')}>Tutti i {POST_PDF.length} PDF →</a></div>
+      <ul>
+        {[...POST_PDF].sort((x, y) => y.data.localeCompare(x.data)).slice(0, 5).map((p) => (
+          <li><a href={url(`/post-instagram#${p.slug}`)}><img src={copertinaPost(p.slug)} alt="" width="640" height="800" loading="lazy" /><span>{p.titolo}</span></a></li>
+        ))}
+      </ul>
+      <p>Formulari, teoria e compiti svolti da scaricare con un account gratuito.</p>
+    </section>
+    <style is:inline>
+      .pdf-home { margin: 0.2rem 0 1.6rem; }
+      .pdf-home-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+      .pdf-home-testa h2 { margin: 0; font: 600 0.8rem/1.4 var(--ui); letter-spacing: 0.05em; text-transform: uppercase; color: var(--inchiostro-2); }
+      .pdf-home-testa a { font: 600 0.9rem/1.4 var(--ui); color: var(--azione); text-decoration: none; white-space: nowrap; }
+      .pdf-home ul { list-style: none; margin: 0.6rem 0 0; padding: 0 0 0.3rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(7.6rem, 1fr); gap: 0.8rem; overflow-x: auto; scrollbar-width: none; }
+      .pdf-home li a { display: block; text-decoration: none; color: var(--inchiostro); font: 600 0.84rem/1.3 var(--ui); }
+      .pdf-home img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--riga); border-radius: 6px; background: #fff; margin-bottom: 0.4rem; }
+      .pdf-home p { margin: 0.5rem 0 0; font: 400 0.88rem/1.4 var(--ui); color: var(--inchiostro-2); }
+    </style>
+    <script is:inline>
+      (() => { const v = new URLSearchParams(location.search).get('post') || ''; document.querySelectorAll('[data-var]').forEach((e) => { if (v.includes(e.dataset.var)) e.hidden = false; }); })();
+    </script>
+  </>  ) : (
     <p class="nota-anteprima solo-ospiti"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z"/><circle cx="10" cy="10" r="2.5"/></svg>{t.homeAnteprima}</p>
   )}
   {!usa && lingua !== 'it' && <div class="risorse-home"><GratisHome lingua={lingua} /></div>}
