@@ -1994,6 +1994,21 @@ export default {
       return out;
     }
 
+    // ===== PDF dei post di Instagram (06/12/2026, src/pages/post-instagram.astro): si scaricano con un account, anche gratuito =====
+    const pdfPost = url.pathname.match(/^\/pdf\/post\/([a-z0-9-]+)\.pdf$/);
+    if (pdfPost) {
+      const io = await utenteCollegato(env, req).catch(() => null);
+      if (!io) return new Response(null, { status: 302, headers: { location: `/accedi?nuovo=1&dopo=${encodeURIComponent(`/post-instagram#${pdfPost[1]}`)}`, 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+      const r = await env.ASSETS.fetch(senzaCondizioni(req));
+      if (r.status !== 200) return new Response(null, { status: 302, headers: { location: '/post-instagram', 'cache-control': 'no-store' } });
+      const out = new Response(r.body, r);
+      out.headers.set('content-type', 'application/pdf');
+      out.headers.set('cache-control', 'private, no-store');
+      out.headers.set('x-robots-tag', 'noindex');
+      out.headers.set('content-disposition', `attachment; filename="${pdfPost[1]}.pdf"`);
+      return out;
+    }
+
     // Glossario tolto dal sito (04/11/2026, richiesta di Carmine): i vecchi indirizzi portano alla home.
     if (/^\/(en\/)?glossario\/?$/.test(url.pathname)) {
       return new Response(null, { status: 301, headers: { location: url.pathname.startsWith('/en/') ? '/en/' : '/', 'cache-control': 'no-store' } });

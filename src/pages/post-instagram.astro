@@ -1,0 +1,119 @@
+---
+// PDF dei post di Instagram (richiesta di Carmine del 06/12/2026): ogni carosello pubblicato si scarica in PDF.
+// Il download richiede un account, anche gratuito: lo controlla il Worker su /pdf/post/<slug>.pdf.
+// Solo italiano. Elenco in src/data/post-instagram.ts.
+import Base from '../layouts/Base.astro';
+import { CATEGORIE_POST, POST_PDF, PAGINA_POST, copertinaPost, dataPost, pdfPost } from '../data/post-instagram';
+import { url } from '../lib/url';
+
+const post = [...POST_PDF].sort((a, b) => b.data.localeCompare(a.data));
+const categorie = CATEGORIE_POST.map((c) => ({ nome: c, n: post.filter((p) => p.categoria === c).length })).filter((c) => c.n);
+const pagineTotali = post.reduce((n, p) => n + p.pagine, 0);
+const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
+---
+<Base
+  titolo="PDF dei post di Instagram: formulari, teoria e compiti svolti"
+  descrizione={`I ${post.length} caroselli pubblicati su Instagram da Ripetizioni di Analisi, da scaricare in PDF con un account gratuito: formulari, teoria, esercizi e compiti d'esame svolti di matematica e fisica.`}
+  lingua="it"
+  percorso={[{ titolo: 'Gratis', href: '/gratis' }, { titolo: 'PDF dei post' }]}
+  seo={{ senzaInglese: true }}
+>
+  <p class="sopratitolo">Gratis con un account</p>
+  <h1>PDF dei post di Instagram</h1>
+  <p class="sommario">I caroselli pubblicati su <a href="https://www.instagram.com/ripetizioni_di_analisi_mate/" rel="noopener">Instagram</a>, ciascuno in un PDF da salvare o stampare: {post.length} post, {pagineTotali} pagine.</p>
+
+  <div class="pp-accesso solo-ospiti">
+    <p>Per scaricare i PDF serve un account gratuito.</p>
+    <a class="pp-crea" href={`/accedi?nuovo=1&dopo=${encodeURIComponent(PAGINA_POST)}`}>Crea un account gratuito</a>
+    <a class="pp-accedi" href={`/accedi?dopo=${encodeURIComponent(PAGINA_POST)}`}>Accedi</a>
+  </div>
+
+  <div class="pp-strumenti">
+    <input class="pp-cerca" type="search" placeholder="Cerca un post" aria-label="Cerca un post" data-pp-cerca />
+    <div class="pp-pillole" role="group" aria-label="Filtra per materia">
+      <button type="button" class="pp-pillola" aria-pressed="true" data-pp-cat="">Tutti <span>{post.length}</span></button>
+      {categorie.map((c) => <button type="button" class="pp-pillola" aria-pressed="false" data-pp-cat={c.nome}>{c.nome} <span>{c.n}</span></button>)}
+    </div>
+  </div>
+
+  <ul class="pp-elenco" data-pp-elenco>
+    {post.map((p, i) => (
+      <li class="pp-voce" id={p.slug} data-cat={p.categoria} data-testo={`${p.titolo} ${p.descrizione} ${p.categoria}`.toLowerCase()}>
+        <img class="pp-copertina" src={copertinaPost(p.slug)} alt="" width="640" height="800" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+        <div class="pp-testo">
+          <p class="pp-cat">{p.categoria}</p>
+          <h2>{p.titolo}</h2>
+          <p class="pp-descr">{p.descrizione}</p>
+          <p class="pp-dati">{p.pagine} pagine · {dataPost(p.data)}</p>
+          <a class="pp-scarica solo-collegati" href={pdfPost(p.slug)}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg>Scarica il PDF</a>
+          <a class="pp-scarica solo-ospiti" href={`/accedi?nuovo=1&dopo=${dopo(p.slug)}`}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg>Scarica il PDF</a>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="pp-vuoto" data-pp-vuoto hidden>Nessun post con queste parole.</p>
+  <p class="pp-nota">Sul sito ogni argomento è trattato con la teoria e gli esercizi svolti: <a href={url('/materie')}>tutte le materie</a> · <a href={url('/formulari')}>formulari da leggere online</a>.</p>
+</Base>
+
+<script is:inline>
+  (() => {
+    const voci = [...document.querySelectorAll('.pp-voce')];
+    const pillole = [...document.querySelectorAll('[data-pp-cat]')];
+    const cerca = document.querySelector('[data-pp-cerca]');
+    const vuoto = document.querySelector('[data-pp-vuoto]');
+    if (!voci.length || !cerca) return;
+    let cat = '';
+    const piano = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const testi = voci.map((v) => piano(v.dataset.testo || ''));
+    const applica = () => {
+      const parole = piano(cerca.value).split(/\s+/).filter(Boolean);
+      let visibili = 0;
+      voci.forEach((v, i) => {
+        const ok = (!cat || v.dataset.cat === cat) && parole.every((p) => testi[i].includes(p));
+        v.hidden = !ok;
+        if (ok) visibili++;
+      });
+      vuoto.hidden = visibili > 0;
+    };
+    pillole.forEach((b) => b.addEventListener('click', () => {
+      cat = b.dataset.ppCat || '';
+      pillole.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      applica();
+    }));
+    cerca.addEventListener('input', applica);
+  })();
+</script>
+
+<style>
+  .pp-accesso { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin: 1.1rem 0 0; padding: 0.8rem 1rem; border: 1px solid var(--riga); border-radius: var(--raggio); background: color-mix(in srgb, var(--azione) 6%, transparent); }
+  .pp-accesso p { margin: 0; flex: 1 1 14rem; font: 400 0.98rem/1.4 var(--ui); }
+  .pp-crea { padding: 0.5rem 1.05rem; border-radius: 999px; background: var(--azione); color: #fff; text-decoration: none; font: 600 0.93rem/1.3 var(--ui); }
+  .pp-accedi { font: 600 0.93rem/1.3 var(--ui); color: var(--inchiostro); }
+  :global(html.collegato) .pp-accesso.solo-ospiti { display: none; }
+
+  .pp-strumenti { margin: 1.4rem 0 0.4rem; display: grid; gap: 0.7rem; }
+  .pp-cerca { width: 100%; max-width: 26rem; padding: 0.55rem 0.9rem; border: 1px solid var(--riga); border-radius: 999px; background: var(--carta); color: var(--inchiostro); font: 400 1rem/1.3 var(--ui); }
+  .pp-pillole { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .pp-pillola { padding: 0.32rem 0.8rem; border: 1px solid var(--riga); border-radius: 999px; background: transparent; color: var(--inchiostro-2); font: 600 0.86rem/1.3 var(--ui); cursor: pointer; }
+  .pp-pillola span { font-weight: 400; opacity: 0.75; margin-left: 0.15rem; }
+  .pp-pillola[aria-pressed='true'] { background: var(--azione); border-color: var(--azione); color: #fff; }
+
+  .pp-elenco { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; gap: 0; }
+  @media (min-width: 58rem) { .pp-elenco { grid-template-columns: 1fr 1fr; column-gap: 2.2rem; } }
+  .pp-voce { display: flex; gap: 0.95rem; padding: 1rem 0; border-bottom: 1px solid var(--riga); scroll-margin-top: 5rem; }
+  .pp-voce[hidden] { display: none; }
+  .pp-voce:target { background: color-mix(in srgb, var(--azione) 7%, transparent); box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--azione) 7%, transparent); border-radius: 4px; }
+  .pp-copertina { flex: 0 0 auto; width: 6.4rem; height: 8rem; object-fit: cover; border: 1px solid var(--riga); border-radius: 6px; background: #fff; }
+  .pp-testo { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .pp-cat { margin: 0; font: 600 0.72rem/1.3 var(--ui); letter-spacing: 0.05em; text-transform: uppercase; color: var(--inchiostro-2); }
+  .pp-testo h2 { margin: 0.15rem 0 0; font-size: 1.08rem; line-height: 1.3; }
+  .pp-descr { margin: 0.25rem 0 0; font-size: 0.92rem; line-height: 1.4; color: var(--inchiostro-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .pp-dati { margin: 0.3rem 0 0; font: 400 0.82rem/1.3 var(--ui); color: var(--inchiostro-2); }
+  .pp-scarica { margin-top: auto; display: inline-flex; align-items: center; gap: 0.35rem; padding-top: 0.45rem; font: 600 0.92rem/1.3 var(--ui); color: var(--azione); text-decoration: none; }
+  .pp-scarica:hover { text-decoration: underline; }
+  .pp-scarica svg { width: 1.05rem; height: 1.05rem; }
+  .pp-scarica.solo-collegati { display: none; }
+  :global(html.collegato) .pp-scarica.solo-collegati { display: inline-flex; }
+  :global(html.collegato) .pp-scarica.solo-ospiti { display: none; }
+  .pp-vuoto, .pp-nota { margin-top: 1.2rem; color: var(--inchiostro-2); font-size: 0.95rem; }
+</style>

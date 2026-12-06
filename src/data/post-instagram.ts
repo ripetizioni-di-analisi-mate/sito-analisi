@@ -1,0 +1,87 @@
+// PDF dei post di Instagram (richiesta di Carmine del 06/12/2026): ogni carosello pubblicato si scarica in PDF
+// dalla pagina /post-instagram con un account, anche gratuito (il Worker controlla l'accesso a /pdf/post/<slug>.pdf).
+// File: public/pdf/post/<slug>.pdf (le slide del carosello, una per pagina) e
+// public/post-instagram/copertine/<slug>.webp (la prima slide, larga 640 px).
+// Per aggiungere un post: i due file e una riga qui sotto, in cima (l'elenco è dal più recente).
+// `pagine` è il numero di slide del carosello; `descrizione` riprende la prima frase della caption.
+export const CATEGORIE_POST = ['Liceo', 'Analisi 1', 'Analisi 2', 'Algebra e geometria', 'Fisica', 'Concorsi e test', 'Metodo di studio'] as const;
+export type CategoriaPost = (typeof CATEGORIE_POST)[number];
+
+export interface PostPdf {
+  slug: string;
+  titolo: string;
+  descrizione: string;
+  categoria: CategoriaPost;
+  data: string; // giorno di pubblicazione su Instagram, AAAA-MM-GG
+  pagine: number;
+}
+
+export const POST_PDF: PostPdf[] = [
+  { slug: 'fisica-del-liceo-in-una-pagina', data: '2026-12-05', pagine: 18, categoria: 'Liceo', titolo: 'La Fisica del liceo in una pagina', descrizione: 'Cinque anni di fisica del liceo in una pagina, poi ogni argomento spiegato con un esempio.' },
+  { slug: 'teoria-di-analisi-1', data: '2026-12-04', pagine: 20, categoria: 'Analisi 1', titolo: 'La teoria di Analisi 1', descrizione: 'Dai numeri reali alle equazioni differenziali: ogni teorema con ipotesi e tesi in evidenza, un grafico e un esempio.' },
+  { slug: 'matematica-e-logica-concorsi', data: '2026-12-04', pagine: 20, categoria: 'Concorsi e test', titolo: 'Matematica e logica per i concorsi', descrizione: 'Le formule nella prima pagina, poi ogni argomento spiegato con un quiz svolto.' },
+  { slug: 'dalle-elementari-all-universita', data: '2026-12-03', pagine: 20, categoria: 'Liceo', titolo: 'Dalle elementari all’università', descrizione: 'La matematica dalla prima elementare all’università, un anno per pagina.' },
+  { slug: 'matematica-del-liceo-in-una-pagina', data: '2026-12-01', pagine: 15, categoria: 'Liceo', titolo: 'La matematica del liceo in una pagina', descrizione: 'Cinque anni di matematica del liceo in una pagina, poi ogni argomento spiegato con un esempio.' },
+  { slug: 'compito-analisi-2-30-novembre', data: '2026-11-30', pagine: 20, categoria: 'Analisi 2', titolo: 'Compito di Analisi 2 svolto', descrizione: 'Differenziabilità, estremi vincolati con Lagrange, integrale doppio in coordinate polari, flusso con il teorema della divergenza, serie di Fourier.' },
+  { slug: 'esame-orale-10-cose-da-sapere', data: '2026-11-30', pagine: 12, categoria: 'Metodo di studio', titolo: '10 cose da sapere prima di un esame orale', descrizione: 'Dalle regole dell’appello a come si enuncia un teorema.' },
+  { slug: 'studio-di-funzione-arcotangente-logaritmo', data: '2026-11-29', pagine: 14, categoria: 'Analisi 1', titolo: 'Studio di funzione con arcotangente e logaritmo', descrizione: 'Lo studio completo, dal dominio al grafico; il segno si ricava con il teorema degli zeri.' },
+  { slug: 'compito-analisi-1-28-novembre', data: '2026-11-28', pagine: 20, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto', descrizione: 'Studio di funzione con valore assoluto, equazione in campo complesso, due serie, integrale improprio, problema di Cauchy.' },
+  { slug: 'fisica-1-in-9-mappe', data: '2026-11-27', pagine: 11, categoria: 'Fisica', titolo: 'Fisica 1 in 9 mappe', descrizione: 'Cinematica, dinamica del punto, lavoro ed energia, urti, corpo rigido, oscillazioni, gravitazione, fluidi, termodinamica.' },
+  { slug: 'limiti-parte-3', data: '2026-11-26', pagine: 10, categoria: 'Analisi 1', titolo: 'Limiti, parte 3: 18 esercizi svolti', descrizione: 'Limiti notevoli, cambi di variabile, teorema del confronto, forme indeterminate esponenziali, sviluppi di Taylor, un limite con parametro e uno con integrale.' },
+  { slug: 'analisi-1-16-situazioni-esame', data: '2026-11-25', pagine: 18, categoria: 'Analisi 1', titolo: '16 situazioni dell’esame di Analisi 1', descrizione: 'Per ogni situazione il metodo che si applica e un esempio svolto, dai limiti alle equazioni differenziali.' },
+  { slug: 'test-autovalutazione-analisi-1', data: '2026-11-25', pagine: 10, categoria: 'Analisi 1', titolo: 'Test di autovalutazione di Analisi 1', descrizione: 'Otto esercizi con due risposte ciascuno; ogni errore indica il capitolo da ripassare.' },
+  { slug: 'compito-algebra-e-geometria-24-novembre', data: '2026-11-24', pagine: 20, categoria: 'Algebra e geometria', titolo: 'Compito di Algebra e Geometria svolto', descrizione: 'Sistema lineare con parametro, nucleo e immagine di un’applicazione lineare, diagonalizzazione ortogonale, rette sghembe e una domanda di teoria.' },
+  { slug: 'compito-analisi-1-22-novembre', data: '2026-11-22', pagine: 18, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto', descrizione: 'Studio di funzione con funzione inversa, successione per ricorrenza, due integrali, serie, problema di Cauchy.' },
+  { slug: 'sette-errori-analisi-1', data: '2026-11-20', pagine: 9, categoria: 'Analisi 1', titolo: 'Sette errori all’esame di Analisi 1', descrizione: 'Sette errori frequenti all’esame, ciascuno con lo svolgimento corretto.' },
+  { slug: 'studi-di-funzione-4-esercizi', data: '2026-11-19', pagine: 13, categoria: 'Analisi 1', titolo: 'Studi di funzione: 4 esercizi svolti', descrizione: 'Esponenziale, razionale con asintoto obliquo, logaritmo e valore assoluto, dal dominio al grafico.' },
+  { slug: 'integrali-18-esercizi', data: '2026-11-18', pagine: 16, categoria: 'Analisi 1', titolo: 'Integrali: 18 esercizi svolti', descrizione: 'Immediati, per parti, per sostituzione, funzioni razionali, valori assoluti e integrali generalizzati.' },
+  { slug: 'manuale-fisica-2', data: '2026-11-18', pagine: 20, categoria: 'Fisica', titolo: 'Fisica 2, il manuale', descrizione: 'Leggi con le ipotesi, esempi svolti ed errori tipici, dall’elettrostatica all’ottica.' },
+  { slug: 'compito-fisica-1-17-novembre', data: '2026-11-17', pagine: 9, categoria: 'Fisica', titolo: 'Compito di Fisica 1 svolto', descrizione: 'Molla e tratto scabro, cilindro che rotola senza strisciare, rame in acqua con le variazioni di entropia, teorema dell’energia cinetica.' },
+  { slug: 'formulario-analisi-1', data: '2026-11-16', pagine: 18, categoria: 'Analisi 1', titolo: 'Formulario di Analisi 1', descrizione: '16 capitoli, una pagina ciascuno, con le ipotesi sotto cui vale ogni formula.' },
+  { slug: 'simulazione-tiec-parte-1', data: '2026-11-16', pagine: 20, categoria: 'Concorsi e test', titolo: 'Simulazione TIEC svolta, parte 1', descrizione: 'Logica e matematica del test di ammissione a Economia dell’Università Cattolica.' },
+  { slug: 'limiti-altri-18-esercizi', data: '2026-11-15', pagine: 10, categoria: 'Analisi 1', titolo: 'Limiti: altri 18 esercizi svolti', descrizione: 'Limiti notevoli, razionalizzazioni, gerarchia degli infiniti, forme indeterminate, valori assoluti e sviluppi di Taylor.' },
+  { slug: 'formulario-fisica-2', data: '2026-11-13', pagine: 14, categoria: 'Fisica', titolo: 'Formulario di Fisica 2', descrizione: 'Dalla legge di Coulomb alle equazioni di Maxwell e all’ottica; ogni formula ha le condizioni in cui si applica.' },
+  { slug: 'compito-analisi-1-12-novembre', data: '2026-11-12', pagine: 17, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto', descrizione: 'Studio di funzione, serie con parametro, integrale improprio, limite con parametro, problema di Cauchy.' },
+  { slug: 'compito-fisica-1-11-novembre', data: '2026-11-11', pagine: 12, categoria: 'Fisica', titolo: 'Compito di Fisica 1 svolto', descrizione: 'Piano inclinato con attrito, asta che ruota e urta una pallina, ciclo termodinamico, teorema di Huygens-Steiner.' },
+  { slug: 'manuale-fisica-1', data: '2026-11-11', pagine: 20, categoria: 'Fisica', titolo: 'Fisica 1, il manuale', descrizione: 'Leggi, teoremi con le ipotesi ed esempi svolti, dalla cinematica alla termodinamica.' },
+  { slug: 'equazioni-differenziali-8-esercizi', data: '2026-11-10', pagine: 14, categoria: 'Analisi 1', titolo: 'Equazioni differenziali: 8 esercizi svolti', descrizione: 'Otto esercizi svolti di Analisi 1, uno per ogni tipologia d’esame.' },
+  { slug: 'formulario-fisica-1', data: '2026-11-09', pagine: 14, categoria: 'Fisica', titolo: 'Formulario di Fisica 1', descrizione: 'Dai vettori al secondo principio; ogni formula con le condizioni in cui vale.' },
+  { slug: 'compito-analisi-2-6-novembre', data: '2026-11-06', pagine: 17, categoria: 'Analisi 2', titolo: 'Compito di Analisi 2 svolto', descrizione: 'Dominio e piano tangente, curve e lavoro, integrali di superficie, Gauss-Green, Stokes.' },
+  { slug: 'compito-analisi-1-3-novembre', data: '2026-11-03', pagine: 19, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto', descrizione: 'Studio di funzione, numeri complessi, serie con parametro, integrale improprio, problema di Cauchy, teoria.' },
+  { slug: 'orale-analisi-1-puntata-2', data: '2026-11-01', pagine: 10, categoria: 'Analisi 1', titolo: 'Verso l’orale di Analisi 1, puntata 2', descrizione: 'Principio di induzione, somma di Gauss, somma geometrica, disuguaglianza di Bernoulli, coefficienti binomiali, formula di Stifel e binomio di Newton.' },
+  { slug: 'derivate-61-formule', data: '2026-10-31', pagine: 10, categoria: 'Analisi 1', titolo: '61 formule sulle derivate', descrizione: 'Le formule numerate per famiglia e, negli esempi, come si usano negli esercizi.' },
+  { slug: 'integrazione-per-parti', data: '2026-10-30', pagine: 7, categoria: 'Analisi 1', titolo: 'Integrazione per parti', descrizione: 'Polinomi, arcotangente, l’integrale che ricompare e un integrale definito con l’area.' },
+  { slug: 'limiti-18-esercizi', data: '2026-10-30', pagine: 10, categoria: 'Analisi 1', titolo: 'Limiti: 18 esercizi svolti', descrizione: 'Limiti notevoli, gerarchia degli infiniti, valori assoluti e sviluppi di Taylor.' },
+  { slug: 'integrali-53-formule', data: '2026-10-29', pagine: 10, categoria: 'Analisi 1', titolo: '53 formule sugli integrali', descrizione: 'Le formule numerate per famiglia in una pagina e, negli esempi, come si usano negli esercizi.' },
+  { slug: 'compito-analisi-1-28-ottobre', data: '2026-10-28', pagine: 17, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto', descrizione: 'Studio di funzione, integrale indefinito, equazione nel campo complesso, carattere di due serie.' },
+  { slug: 'analisi-2-in-9-mappe', data: '2026-10-27', pagine: 10, categoria: 'Analisi 2', titolo: 'Analisi 2 in 9 mappe', descrizione: 'Nove mappe per gli esercizi, dai limiti in due variabili alle serie di Fourier.' },
+  { slug: 'formulario-geometria-analitica', data: '2026-10-26', pagine: 10, categoria: 'Algebra e geometria', titolo: 'Formulario di geometria analitica', descrizione: 'Vettori, rette e piani, distanze, coniche e quadriche, con un esempio per ogni argomento.' },
+  { slug: 'studio-di-funzione-a-tratti', data: '2026-10-25', pagine: 10, categoria: 'Analisi 1', titolo: 'Studio di una funzione definita a tratti', descrizione: 'Asintoto obliquo, punto angoloso nell’origine, immagine e numero di soluzioni di f(x) = k al variare di k.' },
+  { slug: 'maturita-2025-e-compito-analisi-1', data: '2026-10-24', pagine: 20, categoria: 'Analisi 1', titolo: 'Maturità scientifica 2025 e compito di Analisi 1', descrizione: 'I testi integrali della maturità scientifica 2025 e di un compito di Analisi 1 di gennaio 2025, svolti passo per passo.' },
+  { slug: 'diagonalizzazione-matrice-3x3', data: '2026-10-23', pagine: 10, categoria: 'Algebra e geometria', titolo: 'Diagonalizzazione di una matrice 3×3', descrizione: 'Dal polinomio caratteristico alle matrici P e D, con il caso delle matrici non diagonalizzabili.' },
+  { slug: 'analisi-1-in-9-mappe', data: '2026-10-23', pagine: 10, categoria: 'Analisi 1', titolo: 'Analisi 1 in 9 mappe', descrizione: 'Numeri complessi, successioni, limiti, continuità e derivabilità, sviluppi di Taylor, studio di funzione, integrali indefiniti, integrali impropri, serie.' },
+  { slug: 'cauchy-de-l-hopital-taylor', data: '2026-10-22', pagine: 10, categoria: 'Analisi 1', titolo: 'Cauchy, de l’Hôpital e Taylor', descrizione: 'Per ogni teorema ipotesi, tesi e che cosa succede quando un’ipotesi non è soddisfatta, con i grafici dei controesempi.' },
+  { slug: 'orale-analisi-1-puntata-1', data: '2026-10-22', pagine: 10, categoria: 'Analisi 1', titolo: 'Verso l’orale di Analisi 1, puntata 1', descrizione: 'I numeri reali: √2 irrazionale, disuguaglianza triangolare, sup e inf, assioma di completezza, Archimede e densità di ℚ, con le dimostrazioni.' },
+  { slug: 'limiti-esercizi-svolti', data: '2026-10-21', pagine: 10, categoria: 'Analisi 1', titolo: 'Limiti: radici, arcotangenti e sviluppi di Taylor', descrizione: 'Esercizi svolti con radici e valore assoluto, arcotangenti all’infinito e sviluppi di Taylor.' },
+  { slug: 'compito-analisi-2-20-ottobre', data: '2026-10-20', pagine: 14, categoria: 'Analisi 2', titolo: 'Compito di Analisi 2 svolto', descrizione: 'Un compito di Analisi 2 svolto dall’inizio alla fine.' },
+  { slug: 'manuale-analisi-2', data: '2026-10-20', pagine: 20, categoria: 'Analisi 2', titolo: 'Analisi 2, il manuale', descrizione: 'Definizioni, teoremi con le ipotesi e formule, dalle funzioni di più variabili alle serie di Fourier.' },
+  { slug: 'equazioni-differenziali', data: '2026-10-19', pagine: 12, categoria: 'Analisi 1', titolo: 'Equazioni differenziali', descrizione: 'Separabili, lineari, a coefficienti costanti, metodo di somiglianza e problema di Cauchy, con esercizi svolti.' },
+  { slug: 'come-si-studia-analisi', data: '2026-10-18', pagine: 10, categoria: 'Metodo di studio', titolo: 'Come si studia Analisi matematica', descrizione: 'Il confronto fra rileggere il testo e provare a riscriverlo a memoria.' },
+  { slug: 'manuale-analisi-1', data: '2026-10-16', pagine: 20, categoria: 'Analisi 1', titolo: 'Analisi 1, il manuale', descrizione: 'Definizioni, teoremi con le ipotesi e formule, dai numeri reali alle equazioni differenziali.' },
+  { slug: 'compito-analisi-1-15-ottobre', data: '2026-10-15', pagine: 17, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto', descrizione: 'Studio di funzione, serie con parametro, integrale improprio, limite con parametro, problema di Cauchy.' },
+  { slug: '10-limiti-in-ordine-di-difficolta', data: '2026-10-15', pagine: 10, categoria: 'Analisi 1', titolo: '10 limiti in ordine di difficoltà', descrizione: 'Dal primo, che si risolve con Ruffini, all’ultimo, con Taylor composto.' },
+  { slug: 'derivate-da-zero-all-esame', data: '2026-10-14', pagine: 10, categoria: 'Analisi 1', titolo: 'Le derivate di Analisi 1, da zero all’esame', descrizione: 'Dalla retta secante alla tangente, punti angolosi e cuspidi, regole di derivazione, monotonia, massimi e minimi, de l’Hôpital e un esercizio con parametri.' },
+  { slug: 'analisi-2-funzioni-di-due-variabili', data: '2026-10-13', pagine: 10, categoria: 'Analisi 2', titolo: 'Analisi 2: 10 esercizi sulle funzioni di due variabili', descrizione: 'Dieci esercizi svolti delle prime settimane del corso, in ordine di difficoltà.' },
+  { slug: '5-teoremi-analisi-1', data: '2026-10-12', pagine: 10, categoria: 'Analisi 1', titolo: 'I 5 teoremi di Analisi 1', descrizione: 'Weierstrass, zeri, Fermat, Rolle e Lagrange spiegati da zero.' },
+  { slug: 'disequazioni-goniometriche', data: '2026-10-09', pagine: 10, categoria: 'Liceo', titolo: '9 disequazioni goniometriche', descrizione: 'Nove disequazioni goniometriche svolte, in ordine di difficoltà.' },
+  { slug: 'compito-analisi-1-8-ottobre', data: '2026-10-08', pagine: 9, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto', descrizione: 'Studio di funzione, serie numerica, integrale definito, limite con Taylor.' },
+];
+
+export const PAGINA_POST = '/post-instagram';
+export const pdfPost = (slug: string) => `/pdf/post/${slug}.pdf`;
+export const copertinaPost = (slug: string) => `/post-instagram/copertine/${slug}.webp`;
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+export const dataPost = (iso: string) => {
+  const [a, m, g] = iso.split('-').map(Number);
+  return `${g} ${MESI[m - 1]} ${a}`;
+};
