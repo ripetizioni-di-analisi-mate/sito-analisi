@@ -1,0 +1,39 @@
+# Importazione una tantum dei PDF dei post di Instagram (06/12/2026): scarica gli archivi preparati
+# fuori dal repository, controlla le impronte e aggiunge i file a questo ramo. Da togliere dopo l'uso.
+name: Importa i PDF dei post
+on:
+  push:
+    branches: ['importa-pdf-post']
+    paths: ['.github/workflows/importa-pdf-post.yml']
+permissions:
+  contents: write
+jobs:
+  importa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Scarica e controlla
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/z/out public/pdf/post public/post-instagram/copertine
+          scarica() {
+            curl -fsSL --retry 3 -o "/tmp/z/$1.zip" "$2"
+            echo "$3  /tmp/z/$1.zip" | sha256sum -c -
+            unzip -o -q "/tmp/z/$1.zip" -d /tmp/z/out
+          }
+          scarica 1 https://backend.composio.dev/api/v3/sl/UtL4AyYtYy 4b097eae6da1b47cf4968205256faad591bb1a698e4405d80635e8012de79081
+          scarica 2 https://backend.composio.dev/api/v3/sl/ZCXhitYFl2 fb47a4be31d0c805ba636724db9a0bd8d2d6f8c8623000621784f254982af890
+          scarica 3 https://backend.composio.dev/api/v3/sl/wx8r9IWfhs 0f5eb99c43d920be486fdb83cfeedf83e5eb4dff8c890cdf1a59d6f38b010b16
+          cp /tmp/z/out/pdf/*.pdf public/pdf/post/
+          cp /tmp/z/out/copertine/*.webp public/post-instagram/copertine/
+          cp /tmp/z/out/elenco.json public/post-instagram/elenco-importato.json
+          ls public/pdf/post | wc -l
+          file public/pdf/post/*.pdf | grep -vc 'PDF document' || true
+      - name: Aggiunge i file al ramo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/pdf/post public/post-instagram
+          git commit -q -m "PDF e copertine dei post di Instagram (58 caroselli dall'8 ottobre al 5 dicembre 2026)"
+          git push
