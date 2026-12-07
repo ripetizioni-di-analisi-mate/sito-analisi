@@ -355,6 +355,8 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
     </div>
   </header>
 
+  <slot name="sotto-testata" />
+
   <div class="corpo">
     <Indice materia={materia} argomento={argomento} sezione={sezione} lingua={lingua} usa={usa} ricercaPrincipale={ricercaPrincipale} />
     <main id="contenuto-principale">

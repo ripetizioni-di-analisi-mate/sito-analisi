@@ -14,6 +14,7 @@ import MaterialiStudente from '../components/MaterialiStudente.astro';
 import GratisHome from '../components/GratisHome.astro';
 import PacchettiHome from '../components/PacchettiHome.astro';
 import PercorsiHome from '../components/PercorsiHome.astro';
+import FasciaFeste from '../components/FasciaFeste.astro';
 import NotaSuperiori from '../components/NotaSuperiori.astro';
 import { getCollection } from 'astro:content';
 import { VIDEOCORSI, chiaveVideo } from '../data/videocorsi';
@@ -77,6 +78,7 @@ const icona = {
 };
 ---
 <Base titolo={t.nomeSito} descrizione={usa ? 'Mathematics and science for U.S. high school and university courses, with worked examples and practice.' : localizzato ? t.homeDescrizione : SEO(lingua).homeDescr} lingua={lingua} usa={usa} sezione="home" ricercaPrincipale seo={{ titolo: usa ? 'U.S. High School and University STEM Courses · Ripetizioni di Analisi' : localizzato ? `${t.homeTitolo} | ${t.nomeSito}` : SEO(lingua).home, soloQuestaLingua: usa, schema: lingua === 'it' && !usa ? [elencoCorsi(MATERIE.filter((m) => m.attiva), lingua)] : [] }}>
+  {!usa && <FasciaFeste slot="sotto-testata" lingua={lingua} />}
   <div class="home-intro solo-ospiti">
     {/* Il titolo resta per i motori di ricerca e gli screen reader. La frase introduttiva sotto la testata è stata tolta il 19/11/2026 (Carmine: non funzionale, copriva solo in parte gli argomenti): a schermo la home parte dalla presentazione. */}
     <h1 class="solo-lettori">{localizzato ? t.homeTitolo : lingua === 'it' ? 'Matematica e fisica: teoria ed esercizi svolti' : usa ? 'U.S. High School and University STEM Courses' : 'Calculus, Linear Algebra and Physics: theory and solved problems'}</h1>
