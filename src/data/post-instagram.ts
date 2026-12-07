@@ -18,6 +18,7 @@ export interface PostPdf {
 }
 
 export const POST_PDF: PostPdf[] = [
+  { slug: 'compito-analisi-1-7-dicembre', data: '2026-12-07', pagine: 19, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto', descrizione: 'Studio di funzione con l’arcoseno, due limiti, due serie, funzione integrale, problema di Cauchy.' },
   { slug: 'basi-per-ingegneria', data: '2026-12-07', pagine: 20, categoria: 'Liceo', titolo: 'Le basi per Ingegneria', descrizione: 'Gli argomenti di matematica delle superiori che servono per iniziare Ingegneria, ognuno con formule, esempi svolti e il punto di Analisi 1 in cui serve.' },
   { slug: 'fisica-del-liceo-in-una-pagina', data: '2026-12-05', pagine: 18, categoria: 'Liceo', titolo: 'La Fisica del liceo in una pagina', descrizione: 'Cinque anni di fisica del liceo in una pagina, poi ogni argomento spiegato con un esempio.' },
   { slug: 'teoria-di-analisi-1', data: '2026-12-04', pagine: 20, categoria: 'Analisi 1', titolo: 'La teoria di Analisi 1', descrizione: 'Dai numeri reali alle equazioni differenziali: ogni teorema con ipotesi e tesi in evidenza, un grafico e un esempio.' },
