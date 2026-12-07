@@ -1,5 +1,6 @@
 // PDF dei post di Instagram (richiesta di Carmine del 06/12/2026): ogni carosello pubblicato si scarica in PDF
-// dalla pagina /post-instagram con un account, anche gratuito (il Worker controlla l'accesso a /pdf/post/<slug>.pdf).
+// dalla pagina /post-instagram con un account (il Worker controlla l'accesso a /pdf/post/<slug>.pdf):
+// gli ultimi 5 post con l'account gratuito, tutti con almeno una materia sbloccata (POST_LIBERI, in fondo).
 // File: public/pdf/post/<slug>.pdf (le slide del carosello, una per pagina) e
 // public/post-instagram/copertine/<slug>.webp (la prima slide, larga 640 px).
 // Per aggiungere un post: i due file e una riga qui sotto, in cima (l'elenco è dal più recente).
@@ -79,6 +80,12 @@ export const POST_PDF: PostPdf[] = [
 ];
 
 export const PAGINA_POST = '/post-instagram';
+// Limite dei PDF scaricabili (07/12/2026, richiesta di Carmine): con il solo account gratuito si scaricano
+// i POST_LIBERI post più recenti; chi ha almeno una materia sbloccata li scarica tutti.
+// L'elenco vale per la pagina e per il Worker (worker/index.mjs, blocco «PDF dei post di Instagram»).
+export const POST_LIBERI = 5;
+const LIBERI = new Set([...POST_PDF].sort((a, b) => b.data.localeCompare(a.data)).slice(0, POST_LIBERI).map((p) => p.slug));
+export const postLibero = (slug: string) => LIBERI.has(slug);
 export const pdfPost = (slug: string) => `/pdf/post/${slug}.pdf`;
 export const copertinaPost = (slug: string) => `/post-instagram/copertine/${slug}.webp`;
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];

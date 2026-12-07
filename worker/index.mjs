@@ -38,6 +38,7 @@ import { ROBOT, fonteIngresso, fonteStorica, cookieAttribuzione, fonteIscrizione
 import { speseMeta } from './meta-ads.mjs';
 import { PERIODI_DASHBOARD } from './periodi.mjs';
 import { MATERIE } from '../src/data/materie.ts';
+import { postLibero } from '../src/data/post-instagram.ts';
 import { capitoli, abilitaDi, materieGuidate, materieDelleBasi, creaStato, prossima, registra, esito as esitoGuidato, progresso as progressoGuidato, creaTabelleStudioGuidato, archivioStudioGuidato, domandaPubblica, rimandiDomanda } from './studio-guidato.mjs';
 import { raccontaInStreaming, capisciBlocco, creaTabelleIA, archivioIA } from './studio-guidato-ia.mjs';
 import { VIDEOCORSI, chiaveVideo } from '../src/data/videocorsi.ts';
@@ -2005,11 +2006,14 @@ export default {
       return out;
     }
 
-    // ===== PDF dei post di Instagram (06/12/2026, src/pages/post-instagram.astro): si scaricano con un account, anche gratuito =====
+    // ===== PDF dei post di Instagram (06/12/2026, src/pages/post-instagram.astro): si scaricano con un account =====
     const pdfPost = url.pathname.match(/^\/pdf\/post\/([a-z0-9-]+)\.pdf$/);
     if (pdfPost) {
       const io = await utenteCollegato(env, req).catch(() => null);
       if (!io) return new Response(null, { status: 302, headers: { location: `/accedi?nuovo=1&dopo=${encodeURIComponent(`/post-instagram#${pdfPost[1]}`)}`, 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+      // Limite del 07/12/2026 (richiesta di Carmine): con il solo account gratuito si scaricano gli ultimi 5 post (POST_LIBERI);
+      // gli altri sono per chi ha almeno una materia sbloccata. Nella pagina la riga del post mostra il lucchetto.
+      if (!postLibero(pdfPost[1]) && !io.materie?.length && !io.gm) return new Response(null, { status: 302, headers: { location: `/post-instagram#${pdfPost[1]}`, 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
       const r = await env.ASSETS.fetch(senzaCondizioni(req));
       if (r.status !== 200) return new Response(null, { status: 302, headers: { location: '/post-instagram', 'cache-control': 'no-store' } });
       const out = new Response(r.body, r);
