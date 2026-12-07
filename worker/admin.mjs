@@ -465,6 +465,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   function seriePerGiorni(nome, g) {
     // Studio guidato: nome = uno o più eventi separati da «|» (es. 'sg-inizia|sg-inizia-ospite')
     // Guida per l'esame: eventi «pe-…»
+    // Download dei PDF: nome = uno o più eventi separati da «|» (es. 'pdf-post|pdf-formulario')
+    if (nome.startsWith('pdf-')) { const ev = nome.split('|'); const c = {}; (D.download || []).forEach((r) => { if (ev.includes(r.evento)) c[r.giorno] = (c[r.giorno] || 0) + r.n; }); return g.map((d) => c[d] || 0); }
     if (nome.startsWith('pe-')) { const c = {}; (D.guidaEsame || []).forEach((r) => { if (r.evento === nome) c[r.giorno] = (c[r.giorno] || 0) + r.n; }); return g.map((d) => c[d] || 0); }
     if (nome.startsWith('sg-') || nome === 'ap-clic') { const ev = nome.split('|'); const c = {}; (D.studioGuidato || []).forEach((r) => { if (ev.includes(r.evento)) c[r.giorno] = (c[r.giorno] || 0) + r.n; }); return g.map((d) => c[d] || 0); }
     const conta = (lista, campo) => { const c = {}; lista.forEach((x) => { if (x) { const k = x.slice(0, 10); c[k] = (c[k] || 0) + 1; } }); return g.map((d) => c[d] || 0); };
@@ -652,6 +654,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const is = serie('iscritti', giorni), isp = serie('iscritti', giorni, giorni);
     const pa = serie('paganti', giorni), pap = serie('paganti', giorni, giorni);
     const inc = serie('incasso', giorni), incp = serie('incasso', giorni, giorni);
+    const dl = serie('pdf-post|pdf-formulario', giorni), dlp = serie('pdf-post|pdf-formulario', giorni, giorni);
     const andamento = andamentoTraffico();
     const [storicoVisitatori, storicoPagine] = andamento.serieG;
     const notaTraffico = andamento.conclusi.length ? 'Giorni conclusi dal ' + breveData(andamento.conclusi[0]) : 'Giorni conclusi';
@@ -662,6 +665,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       kpi('Nuovi iscritti', nf.format(somma(is)), somma(is), somma(isp), is, 'var(--c3)') +
       kpi('Nuovi clienti', nf.format(somma(pa)), somma(pa), somma(pap), pa, 'var(--c4)') +
       kpi('Incasso lordo', eur.format(somma(inc)), somma(inc), somma(incp), inc, 'var(--c5)') +
+      kpi('PDF scaricati', nf.format(somma(dl)), somma(dl), somma(dlp), dl, 'var(--c2)') +
       '</div>' +
       riepilogoFermi() +
       '<div class="due"><section class="card"><header><h2>Visitatori unici</h2><span class="nota">' + notaTraffico + '</span></header>' +
@@ -671,9 +675,33 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       legenda([{ nome: 'Nuovi iscritti', colore: 'var(--c3)' }, { nome: 'Nuovi clienti', colore: 'var(--c4)' }]) + '<div class="corpo"><div class="grafico" id="g-iscritti"></div></div></section>' +
       '<section class="card"><header><h2>Da dove arrivano</h2><span class="nota">ingressi dall\u2019esterno</span></header><div class="corpo">' + barreFonti(6) + '</div></section></div>' +
       studioGuidato() +
+      downloadPdf() +
       '<section class="card"><header><h2>Ultime attività</h2><a class="nota" href="#studenti">tutti gli studenti →</a></header><div class="corpo">' + attivita(10) + '</div></section>';
     graficoTraffico($('#g-andamento'), andamento, { id: 'and', titolo: 'Visitatori unici e pagine viste nei giorni conclusi', altezza: 210 });
     grafico($('#g-iscritti'), g, [{ nome: 'Nuovi iscritti', valori: is, colore: 'var(--c3)', barre: true }, { nome: 'Nuovi clienti', valori: pa, colore: 'var(--c4)', barre: true }], { id: 'isc', titolo: 'Iscrizioni', altezza: 190 });
+  }
+  // Download dei PDF (conteggi anonimi dal 07/12/2026, richiesta di Carmine; eventi «pdf-post» e «pdf-formulario» della
+  // tabella eventi): un download per ogni file scaricato per intero con un account; gli account GM non vengono contati.
+  function downloadPdf() {
+    const da = elencoGiorni(giorni)[0], oggi = oggiISO();
+    const r = {};
+    const voce = (ev, s) => (r[ev + '/' + s] ??= { ev, s, oggi: 0, periodo: 0, sempre: 0 });
+    (D.download || []).forEach((x) => { const v = voce(x.evento, x.materia); if (x.giorno === oggi) v.oggi += x.n; if (x.giorno >= da) v.periodo += x.n; });
+    (D.downloadTotali || []).forEach((x) => { voce(x.evento, x.materia).sempre = x.n; });
+    const righe = Object.values(r).sort((a, b) => b.periodo - a.periodo || b.sempre - a.sempre);
+    const tot = righe.reduce((t, x) => { t.oggi += x.oggi; t.periodo += x.periodo; t.sempre += x.sempre; return t; }, { oggi: 0, periodo: 0, sempre: 0 });
+    // il titolo del post si ricava dallo slug del file: «matematica-del-liceo-in-una-pagina» → «Matematica del liceo in una pagina»
+    const daSlug = (s) => { const t = String(s).replace(/-/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); };
+    const nome = (x) => (x.ev === 'pdf-formulario' ? 'Formulario · ' + (M[x.s] ? breveMateria(x.s) : daSlug(x.s)) : daSlug(x.s));
+    const cella = (n) => '<td class="destra num">' + nf.format(n) + '</td>';
+    const riga = (etichetta, x) => '<tr><td>' + etichetta + '</td>' + cella(x.oggi) + cella(x.periodo) + cella(x.sempre) + '</tr>';
+    return '<section class="card" style="margin-bottom:1rem"><header><h2>Download dei PDF</h2><span class="nota">post di Instagram e formulari · conteggi dal 7 dicembre</span></header>' +
+      (righe.length ? '<div class="tabella"><table><thead><tr><th>PDF</th>' +
+        '<th class="destra">Oggi</th><th class="destra">' + giorni + ' giorni</th><th class="destra" title="Dal 7 dicembre 2026, giorno in cui è partito il conteggio">Da sempre</th></tr></thead><tbody>' +
+        (righe.length > 1 ? riga('<b>Totale</b>', tot) : '') +
+        righe.map((x) => riga(esc(nome(x)), x)).join('') +
+        '</tbody></table></div>' : '<div class="vuoto">Nessun download ancora. Il conteggio parte dal 7 dicembre.</div>') +
+      '<div class="corpo"><p class="nota">Si conta ogni PDF scaricato per intero da un account. Gli account GM non vengono contati.</p></div></section>';
   }
   // Studio guidato (conteggi anonimi dal 15/11/2026): clic sui link del test (una volta al giorno per browser e materia),
   // test iniziati e finiti, divisi fra iscritti e ospiti; per gli ospiti, quanti si iscrivono (o accedono) per vedere il risultato.

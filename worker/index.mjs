@@ -344,7 +344,7 @@ export class Archivio {
         this.sql.exec(`INSERT INTO eventi (giorno, evento, materia, n) VALUES (?, ?, ?, 1)
                        ON CONFLICT(giorno, evento, materia) DO UPDATE SET n = n + 1`, c.giorno, c.evento, c.materia);
         // Studio guidato: il dato deve comparire subito in dashboard, senza aspettare i 3 minuti della copia dei dati
-        if (String(c.evento).startsWith('sg-') || c.evento === 'ap-clic') this.copiaDati = null;
+        if (String(c.evento).startsWith('sg-') || String(c.evento).startsWith('pdf-') || c.evento === 'ap-clic') this.copiaDati = null;
         return Response.json({ ok: true });
 
       case '/utente': // dati per il login
@@ -625,6 +625,9 @@ export class Archivio {
           ricaviCampagne: perPeriodo((g) => riepilogoCampagne(this, g)),
           studioGuidato: this.righe(`SELECT giorno, evento, materia, n FROM eventi WHERE (evento LIKE 'sg-%' OR evento = 'ap-clic') AND giorno >= date('now', '-179 days') ORDER BY giorno`),
           guidaEsame: this.righe(`SELECT giorno, evento, materia, n FROM eventi WHERE evento LIKE 'pe-%' AND giorno >= date('now', '-179 days') ORDER BY giorno`),
+          // download dei PDF (post di Instagram e formulari), contati dal 07/12/2026: per giorno e, a parte, il totale da sempre
+          download: this.righe(`SELECT giorno, evento, materia, n FROM eventi WHERE evento IN ('pdf-post', 'pdf-formulario') AND giorno >= date('now', '-179 days') ORDER BY giorno`),
+          downloadTotali: this.righe(`SELECT evento, materia, SUM(n) AS n FROM eventi WHERE evento IN ('pdf-post', 'pdf-formulario') GROUP BY evento, materia`),
           ingressi: this.righe(`SELECT giorno, fonte, n FROM ingressi WHERE giorno >= date('now', '-179 days') ORDER BY giorno`)
             .map((r) => ({ ...r, fonte: fonteStorica(r.fonte, r.giorno) })),
           provenienze: perPeriodo((g) => riepilogoFonti(this, g)),
@@ -1982,6 +1985,13 @@ export default {
 
     // ===== formulari gratuiti: il PDF si scarica con un account, anche gratuito (src/pages/formulari) =====
     // anche in inglese: /pdf/formulari/en/<materia>.pdf, con la pagina /en/formulari/<materia>
+    // Contatore dei download per la dashboard (07/12/2026, richiesta di Carmine): conteggio anonimo nella tabella eventi,
+    // «pdf-post» per i PDF dei post di Instagram e «pdf-formulario» per i formulari, con lo slug nel campo materia.
+    // Si conta la richiesta dell'intero file: non HEAD né le richieste parziali (Range). Gli account GM non vengono contati.
+    const contaDownload = (evento, slug, io) => {
+      if (req.method !== 'GET' || req.headers.get('range') || io?.gm) return;
+      ctx.waitUntil(aDO(env, '/evento', { giorno: new Date().toISOString().slice(0, 10), evento, materia: slug }).catch(() => {}));
+    };
     const pdfFormulario = url.pathname.match(/^\/pdf\/formulari\/(en\/)?([a-z0-9-]+)\.pdf$/);
     if (pdfFormulario) {
       const io = await utenteCollegato(env, req).catch(() => null);
@@ -1991,6 +2001,7 @@ export default {
       out.headers.set('cache-control', 'private, no-store');
       out.headers.set('x-robots-tag', 'noindex');
       out.headers.set('content-disposition', `attachment; filename="${pdfFormulario[1] ? 'Formula-sheet' : 'Formulario'}-${pdfFormulario[2]}.pdf"`);
+      if (r.status === 200) contaDownload('pdf-formulario', pdfFormulario[2], io);
       return out;
     }
 
@@ -2006,6 +2017,7 @@ export default {
       out.headers.set('cache-control', 'private, no-store');
       out.headers.set('x-robots-tag', 'noindex');
       out.headers.set('content-disposition', `attachment; filename="${pdfPost[1]}.pdf"`);
+      contaDownload('pdf-post', pdfPost[1], io);
       return out;
     }
 
