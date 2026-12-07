@@ -13,9 +13,9 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const temp = mkdtempSync(join(tmpdir(), 'pdf-post-'));
 const entry = join(temp, 'entry.mjs'), bundle = join(temp, 'bundle.mjs');
 writeFileSync(entry, `export { Archivio, default as worker } from ${JSON.stringify(join(root, 'worker/index.mjs'))};
-export { POST_PDF, POST_LIBERI, postLibero } from ${JSON.stringify(join(root, 'src/data/post-instagram.ts'))};`);
+export { POST_PDF, POST_LIBERI, SEMPRE_LIBERI, postLibero } from ${JSON.stringify(join(root, 'src/data/post-instagram.ts'))};`);
 execFileSync(process.execPath, [resolve(root, 'node_modules/rolldown/bin/cli.mjs'), entry, '--file', bundle, '--format', 'esm', '--platform', 'node', '--logLevel', 'silent'], { cwd: root });
-const { Archivio, worker, POST_PDF, POST_LIBERI, postLibero } = await import(pathToFileURL(bundle));
+const { Archivio, worker, POST_PDF, POST_LIBERI, SEMPRE_LIBERI, postLibero } = await import(pathToFileURL(bundle));
 after(() => rmSync(temp, { recursive: true, force: true }));
 
 const origine = 'https://ripetizionidianalisi.com';
@@ -64,12 +64,15 @@ function banco(t) {
 }
 
 const perData = [...POST_PDF].sort((a, b) => b.data.localeCompare(a.data));
-const recente = perData[0].slug, ultimoLibero = perData[POST_LIBERI - 1].slug, primoRiservato = perData[POST_LIBERI].slug, vecchio = perData.at(-1).slug;
+const recente = perData[0].slug, ultimoLibero = perData[POST_LIBERI - 1].slug, vecchio = perData.at(-1).slug;
+const primoRiservato = perData.slice(POST_LIBERI).find((p) => !SEMPRE_LIBERI.includes(p.slug)).slug;
 
-test('i post liberi sono i più recenti', () => {
+test('i post liberi sono i più recenti, più quelli sempre liberi', () => {
   assert.equal(POST_LIBERI, 5);
-  assert.equal(POST_PDF.filter((p) => postLibero(p.slug)).length, POST_LIBERI);
-  assert.ok(postLibero(recente) && postLibero(ultimoLibero));
+  const fuori = SEMPRE_LIBERI.filter((s) => !perData.slice(0, POST_LIBERI).some((p) => p.slug === s));
+  assert.equal(POST_PDF.filter((p) => postLibero(p.slug)).length, POST_LIBERI + fuori.length);
+  assert.ok(SEMPRE_LIBERI.every((s) => POST_PDF.some((p) => p.slug === s)), 'uno slug sempre libero non è nell’elenco');
+  assert.ok(postLibero(recente) && postLibero(ultimoLibero) && postLibero('matematica-del-liceo-in-una-pagina'));
   assert.ok(!postLibero(primoRiservato) && !postLibero(vecchio));
 });
 

@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { materia as trovaMateria } from '../../data/materie';
 import { FORMULARI } from '../../data/formulari';
-import { PAGINA_POST, POST_PDF } from '../../data/post-instagram';
+import { PAGINA_POST, POST_PDF, POST_LIBERI } from '../../data/post-instagram';
 
 const voci = (await getCollection('formulari'))
   .filter((v) => (FORMULARI as readonly string[]).includes(v.id))
@@ -14,7 +14,7 @@ const voci = (await getCollection('formulari'))
   <p class="sopratitolo">Gratis</p>
   <h1>Formulari</h1>
   <p class="sommario">Le formule di ogni materia con le loro condizioni di validità, nell'ordine degli argomenti dell'esame. Le prime sezioni si leggono subito; con un account gratuito si leggono per intero e si scaricano in PDF.</p>
-  <p class="nota-post"><a href={PAGINA_POST}>PDF dei post di Instagram</a>: i formulari e gli altri {POST_PDF.length} caroselli pubblicati su Instagram, da scaricare con un account gratuito.</p>
+  <p class="nota-post"><a href={PAGINA_POST}>PDF dei post di Instagram</a>: i formulari e gli altri {POST_PDF.length} caroselli pubblicati su Instagram; gli ultimi {POST_LIBERI} si scaricano con un account gratuito.</p>
   <ul class="griglia-materie">
     {voci.map((v) => {
       const m = trovaMateria(v.id);

@@ -84,7 +84,11 @@ export const PAGINA_POST = '/post-instagram';
 // i POST_LIBERI post più recenti; chi ha almeno una materia sbloccata li scarica tutti.
 // L'elenco vale per la pagina e per il Worker (worker/index.mjs, blocco «PDF dei post di Instagram»).
 export const POST_LIBERI = 5;
-const LIBERI = new Set([...POST_PDF].sort((a, b) => b.data.localeCompare(a.data)).slice(0, POST_LIBERI).map((p) => p.slug));
+// Post che restano scaricabili con l'account gratuito anche quando escono dagli ultimi POST_LIBERI (scelta di Carmine):
+// «La matematica del liceo in una pagina», perché il 07/12/2026 chi aveva commentato «liceo» ha ricevuto il DM
+// che invita a registrarsi per scaricarlo.
+export const SEMPRE_LIBERI = ['matematica-del-liceo-in-una-pagina'];
+const LIBERI = new Set([...[...POST_PDF].sort((a, b) => b.data.localeCompare(a.data)).slice(0, POST_LIBERI).map((p) => p.slug), ...SEMPRE_LIBERI]);
 export const postLibero = (slug: string) => LIBERI.has(slug);
 export const pdfPost = (slug: string) => `/pdf/post/${slug}.pdf`;
 export const copertinaPost = (slug: string) => `/post-instagram/copertine/${slug}.webp`;
