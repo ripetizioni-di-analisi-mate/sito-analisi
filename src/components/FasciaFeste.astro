@@ -1,7 +1,7 @@
 ---
 // Fascia delle feste sotto la testata della home (07/12/2026, variante «M4 · Bosco di Sierpinski» scelta da Carmine).
-// Per ora è un'anteprima riservata ai GM: resta nascosta finché Base.astro non verifica il ruolo con /api/io
-// (attributo data-orientamento-gm). Dopo il 6 gennaio lo script in fondo la toglie dalla pagina.
+// Dal 07/12/2026 è visibile a tutti (prima era un'anteprima riservata ai GM).
+// Dopo il 6 gennaio lo script in fondo la toglie dalla pagina.
 // Disegni in public/feste: fiocchi a curva di Koch, abeti a triangolo di Sierpinski, colline di neve.
 import type { Lingua } from '../lib/lingue-sito';
 import { url } from '../lib/url';
@@ -83,7 +83,7 @@ const bosco = (elenco: Abete[], colline: number, classe: string) =>
   }));
 const abeti = [...bosco(PC, 130, 'ff-pc'), ...bosco(TEL, 84, 'ff-tel')];
 ---
-<div class="fascia-feste" data-fascia-feste data-orientamento-gm hidden>
+<div class="fascia-feste" data-fascia-feste>
   <div class="ff-neve" aria-hidden="true">
     {fiocchi.map((f) => (
       <div class="ff-f" style={`left:${f.x.toFixed(1)}%;animation-duration:${f.durata.toFixed(1)}s;animation-delay:${f.ritardo.toFixed(1)}s`}>
@@ -108,7 +108,7 @@ const abeti = [...bosco(PC, 130, 'ff-pc'), ...bosco(TEL, 84, 'ff-tel')];
   <p class="ff-scritta"><span>{sopra}</span>{sotto}</p>
 </div>
 <script is:inline>
-  // Dal 7 gennaio 2027 (ora italiana) la fascia non compare più, neppure ai GM.
+  // Dal 7 gennaio 2027 (ora italiana) la fascia non compare più.
   (() => {
     const fascia = document.querySelector('[data-fascia-feste]');
     if (fascia && Date.now() >= Date.UTC(2027, 0, 6, 23, 0)) fascia.remove();
@@ -117,7 +117,6 @@ const abeti = [...bosco(PC, 130, 'ff-pc'), ...bosco(TEL, 84, 'ff-tel')];
 <style is:inline set:html={`@font-face{font-family:'Source Serif 4 Corsivo';font-style:italic;font-weight:200 900;font-display:swap;src:url(${corsivo}) format('woff2-variations')}`}></style>
 <style>
   .fascia-feste { --ff-alta: 350px; --ff-colline: 130px; --ff-scala: 1; position: relative; height: var(--ff-alta); overflow: hidden; background: #eadfce; }
-  .fascia-feste[hidden] { display: none; }
   .ff-neve { position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(#000 0, #000 50%, transparent 82%); mask-image: linear-gradient(#000 0, #000 50%, transparent 82%); }
   .ff-f { position: absolute; top: -90px; animation: ff-cade linear infinite; }
   .ff-o { animation: ff-oscilla ease-in-out infinite alternate; }
