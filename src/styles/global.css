@@ -1757,3 +1757,10 @@ html.con-barra-sconto .bottoni-fissi { bottom: calc(var(--altezza-bs, 0px) + 1re
 /* Disegni SVG incorporati nella pagina (src/plugins/incorpora.mjs): stesso fondo e stesso carattere del sito. */
 .figura-incorporata > svg { font-family: var(--ui); overflow: visible; }
 .figura-incorporata > svg text { font-family: inherit; }
+
+/* Arrivo da «Esercizio svolto simile» (08/12/2026): l'esercizio indicato si accende per un attimo. */
+.testo-studio > h2:target { animation: esercizio-arrivo 2.6s ease-out; border-radius: 6px; }
+@keyframes esercizio-arrivo {
+  0%, 45% { background: color-mix(in srgb, var(--verde) 13%, transparent); box-shadow: 0 0 0 0.45rem color-mix(in srgb, var(--verde) 13%, transparent); }
+  100% { background: transparent; box-shadow: 0 0 0 0.45rem transparent; }
+}

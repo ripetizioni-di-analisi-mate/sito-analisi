@@ -11,6 +11,7 @@ import { risultatoDi } from '../lib/risposte';
 import { chiavePubblica } from '../../worker/valuta.mjs';
 import VerificaRisposta from '../components/VerificaRisposta.astro';
 import FiltroLivelli from '../components/FiltroLivelli.astro';
+import { eserciziDi, tracciaDafare, caratteri, conta, idf, coseno, fattorePunto } from '../lib/esercizio-simile';
 import { livelliSezione, nomiLivelli, perLivello, tacche, type Livello } from '../lib/livelli-esercizi';
 interface Props { lingua: Lingua; materia: string; argomento: string }
 const { lingua, materia, argomento } = Astro.props;
@@ -36,18 +37,27 @@ const { precedente, successivo } = vicini(materia, argomento, 'esercizi', lingua
 const base = `/${materia}/${argomento}`;
 // Elenco che si apre (26/11/2026, scelta B di Carmine sulle anteprime): una riga per esercizio con lo stato a destra;
 // un tocco apre l'esercizio sul posto, con la risposta e gli aiuti in ordine (indizio di Pi, esercizio svolto simile, soluzione).
-// «Esercizio svolto simile»: la scheda svolta dello stesso capitolo che ha più teoria e parole chiave in comune con l'esercizio
-// (due riquadri di teoria, oppure un riquadro e una parola chiave); sotto questa soglia l'aiuto non compare.
+// «Esercizio svolto simile» (08/12/2026, Carmine: portava alla scheda intera): si sceglie il singolo esercizio svolto
+// del capitolo più vicino a quello da fare. Contano la teoria e le parole chiave in comune fra le schede (2 per riquadro
+// di teoria, 3 per parola chiave) e la somiglianza fra le due tracce (src/lib/esercizio-simile.ts); il link porta
+// all'ancora dell'esercizio nella scheda. Senza abbastanza punti in comune l'aiuto non compare.
 const schede = await Promise.all(perArgomento(await getCollection(lingua === 'es' ? 'svolti_es' : 'svolti'), materia, argomento).map((e) => voceL(lingua, 'svolti', e.id)));
 const comuni = (a: string[] = [], b: string[] = []) => a.filter((x) => b.includes(x)).length;
+const candidati = schede.flatMap(({ voce: sc }) => eserciziDi(sc.body ?? '').map((es, k) => ({ sc, es, k, f: conta(caratteri(es.traccia)) })));
+const tracce = Object.fromEntries(voci.map(({ voce: e }) => [e.id, conta(caratteri(tracciaDafare(e.body ?? '')))]));
+const pesi = idf([...candidati.map((c) => c.f), ...Object.values(tracce)]);
 const simili = Object.fromEntries(voci.map(({ voce: e }) => {
-  let scelta: (typeof schede)[number]['voce'] | null = null, punti = 0;
-  for (const { voce: sc } of schede) {
-    const k = 2 * comuni(e.data.teoria, sc.data.teoria) + 3 * comuni(e.data.parole, sc.data.parole);
-    if (k > punti) { punti = k; scelta = sc; }
+  let scelta: (typeof candidati)[number] | null = null, migliore = 0;
+  for (const c of candidati) {
+    const k = 2 * comuni(e.data.teoria, c.sc.data.teoria) + 3 * comuni(e.data.parole, c.sc.data.parole);
+    const sim = coseno(tracce[e.id], c.f, pesi) * fattorePunto(tracce[e.id], c.f);
+    if (k < 2 || (k < 4 && sim < 0.35)) continue;
+    const punti = k + 12 * sim;
+    if (punti > migliore) { migliore = punti; scelta = c; }
   }
-  return [e.id, scelta && punti >= 4 ? { n: numero(scelta.id), titolo: scelta.data.titolo } : null];
+  return [e.id, scelta && { n: numero(scelta.sc.id), titolo: scelta.sc.data.titolo, ancora: scelta.es.slug, esercizio: scelta.es.titolo, solo: eserciziDi(scelta.sc.body ?? '').length === 1 }];
 }));
+const linkSimile = (s: { n: string; ancora: string; solo: boolean }) => link(lingua, `${base}/esercizi-svolti/${s.n}`) + (s.solo ? '' : `#${s.ancora}`);
 const L = lingua === 'en' ? {
   di: 'of', risolti: 'solved', aiuti: 'Help', indizio: 'Hint from Pi', simile: 'Similar worked example', soluzione: 'Solution', segnala: 'Report an error',
   stessoTipo: 'A problem of the same type, worked step by step:', scheda: 'Sheet', risolto: 'Solved', vista: 'Solution seen',
@@ -97,11 +107,11 @@ const I = {
                 <div class="df-aiuti">
                   <span class="df-et">{L.aiuti}</span>
                   <button type="button" class="df-aiuto" data-aiuto="indizio"><Fragment set:html={I.lampada} />{L.indizio}</button>
-                  {simile && <a class="df-aiuto" href={link(lingua, `${base}/esercizi-svolti/${simile.n}`)}><Fragment set:html={I.foglio} />{L.simile}</a>}
+                  {simile && <a class="df-aiuto" href={linkSimile(simile)}><Fragment set:html={I.foglio} />{L.simile}</a>}
                   <button type="button" class="df-aiuto" data-aiuto="soluzione" aria-expanded="false"><Fragment set:html={I.occhio} />{L.soluzione}</button>
                   <button type="button" class="df-segnala">{L.segnala}</button>
                 </div>
-                {simile && <p class="df-simile" hidden><Fragment set:html={I.foglio} /><span>{L.stessoTipo} <a href={link(lingua, `${base}/esercizi-svolti/${simile.n}`)}>{L.scheda} {simile.n} · {simile.titolo}</a></span></p>}
+                {simile && <p class="df-simile" hidden><Fragment set:html={I.foglio} /><span>{L.stessoTipo} <a href={linkSimile(simile)}>{L.scheda} {simile.n}{!simile.solo && ` · ${simile.esercizio}`} · {simile.titolo}</a></span></p>}
               </div>
             </details>
           </section>
