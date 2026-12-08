@@ -18,6 +18,7 @@ export interface PostPdf {
 }
 
 export const POST_PDF: PostPdf[] = [
+  { slug: 'analisi-2-tre-esercizi-disegnati', data: '2026-12-08', pagine: 10, categoria: 'Analisi 2', titolo: 'Tre esercizi d’esame di Analisi 2', descrizione: 'Tre esercizi d’esame di Analisi 2, ognuno con il suo disegno: il baricentro di una torre di raffreddamento, il flusso attraverso un’antenna parabolica e il teorema di Stokes su una cupola.' },
   { slug: 'compito-analisi-1-7-dicembre', data: '2026-12-07', pagine: 19, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto', descrizione: 'Studio di funzione con l’arcoseno, due limiti, due serie, funzione integrale, problema di Cauchy.' },
   { slug: 'basi-per-ingegneria', data: '2026-12-07', pagine: 20, categoria: 'Liceo', titolo: 'Le basi per Ingegneria', descrizione: 'Gli argomenti di matematica delle superiori che servono per iniziare Ingegneria, ognuno con formule, esempi svolti e il punto di Analisi 1 in cui serve.' },
   { slug: 'fisica-del-liceo-in-una-pagina', data: '2026-12-05', pagine: 18, categoria: 'Liceo', titolo: 'La Fisica del liceo in una pagina', descrizione: 'Cinque anni di fisica del liceo in una pagina, poi ogni argomento spiegato con un esempio.' },
