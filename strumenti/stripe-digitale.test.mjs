@@ -416,32 +416,9 @@ test('stesso acquisto con dati di fatturazione cambiati: il pagamento vecchio si
   assert.equal(b.aperte(), 2);
   assert.equal([...b.sessioni.values()][0].status, 'expired');
 });
-test('«Tutti i PDF dei post»: 39 € senza sconti, abilitazione propria, niente acquisto per chi ha già una materia', async (t) => {
-  const b = banco(t),
-    sel = { tipo: 'post' };
-  // lo sconto di benvenuto vale solo per una materia: qui il prezzo resta pieno
-  b.sconto({ id: 'id_locale', tipo: 'benvenuto', percentuale: 10 });
-  const q = await b.call('preventivo', sel);
-  assert.equal(q.status, 200);
-  assert.equal(q.totale, 3900);
-  assert.deepEqual(q.chiavi, ['post-instagram']);
-  assert.deepEqual(q.sconti, []);
-  assert.equal((await b.call('preventivo', { ...sel, lingua: 'en' })).status, 400);
-  assert.equal((await b.call('checkout', acquista(sel, 3900))).status, 200);
-  const s = [...b.sessioni.values()][0];
-  assert.equal(s.amount_total, 3900);
-  Object.assign(s, { status: 'complete', payment_status: 'paid', payment_intent: 'pi_post' });
-  const stato = await b.call('stato?session_id=' + s.id);
-  assert.equal(stato.stato, 'pagato');
-  assert.equal(stato.destinazione, '/post-instagram');
-  assert.deepEqual(b.o.materieDi(b.io.email), ['post-instagram']);
-  assert.equal(b.o.riga('SELECT materia, importo FROM acquisti').materia, 'post-instagram');
-  assert.equal(b.messaggi(), 1);
-  // già comprato: non si compra due volte; una materia si compra ancora
-  assert.equal((await b.call('preventivo', sel)).status, 400);
-  assert.equal((await b.call('preventivo', { tipo: 'materia', slug: 'analisi-1' })).status, 200);
-  // chi ha già una materia scarica tutti i post: per lui il prodotto non è acquistabile
-  const c = banco(t);
-  c.db.prepare('INSERT INTO abilitazioni(email,materia,origine,creato) VALUES (?,?,?,?)').run(c.io.email, 'analisi-1', 'manuale', 'x');
-  assert.equal((await c.call('preventivo', sel)).status, 400);
+test('«Tutti i PDF dei post» non si vende più: i PDF sono gratis con un account', async (t) => {
+  const b = banco(t);
+  const q = await b.call('preventivo', { tipo: 'post' });
+  assert.equal(q.status, 400);
+  assert.equal(b.aperte(), 0);
 });

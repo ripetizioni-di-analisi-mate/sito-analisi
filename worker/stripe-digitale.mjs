@@ -9,7 +9,7 @@ import { componiEmail, inviaEmailResend, SITO_EMAIL } from './email.mjs';
 import { avvisaCarmine, dataItaliana, euro as euroAvviso, linkDashboard } from './avvisi-carmine.mjs';
 import { usaProduct } from '../src/data/stem-usa/pricing.ts';
 import { courseUrl } from '../src/data/stem-usa/catalog.mjs';
-import { CHIAVE_TUTTI_I_POST, PAGINA_POST, PREZZO_TUTTI_I_POST, TITOLO_TUTTI_I_POST } from '../src/data/post-instagram.ts';
+import { CHIAVE_TUTTI_I_POST, PAGINA_POST, POST_GRATIS_PER_TUTTI, PREZZO_TUTTI_I_POST, TITOLO_TUTTI_I_POST } from '../src/data/post-instagram.ts';
 
 const DURATA = 31 * 60;
 const risposta = (d, status = 200) => Response.json(d, { status, headers: { 'cache-control': 'private, no-store' } });
@@ -239,8 +239,9 @@ export async function preventivoDigitale(c, io, h) {
       totale: prezzo,
     };
   } else if (tipo === 'post') {
-    // «Tutti i PDF dei post di Instagram» (08/12/2026, richiesta di Carmine): prezzo fisso, nessuno sconto.
-    // Chi ha già una materia o un videocorso scarica tutti i post: per lui non c'è niente da comprare.
+    // «Tutti i PDF dei post di Instagram»: in vendita solo l'08/12/2026; la sera stessa Carmine ha reso tutti i PDF
+    // gratuiti con un account, quindi non si vende più (l'abilitazione di chi l'avesse comprato resta valida).
+    if (POST_GRATIS_PER_TUTTI) throw new Error('Tutti i PDF dei post si scaricano gratis con un account.');
     if (en) throw new Error('Prodotto non acquistabile.');
     if (io.materie.length) throw new Error('Con il tuo account scarichi già tutti i PDF dei post.');
     const prezzo = Math.round(PREZZO_TUTTI_I_POST * 100);

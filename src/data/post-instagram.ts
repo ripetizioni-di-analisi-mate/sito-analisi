@@ -1,6 +1,6 @@
 // PDF dei post di Instagram (richiesta di Carmine del 06/12/2026): ogni carosello pubblicato si scarica in PDF
 // dalla pagina /post-instagram con un account (il Worker controlla l'accesso a /pdf/post/<slug>.pdf):
-// 5 post a scelta con l'account gratuito, tutti con «Tutti i PDF dei post» o con una materia sbloccata (POST_GRATIS, in fondo).
+// tutti i post, senza limite, con un account anche gratuito (dall'08/12/2026 sera, POST_GRATIS_PER_TUTTI in fondo).
 // File: public/pdf/post/<slug>.pdf (le slide del carosello, una per pagina) e
 // public/post-instagram/copertine/<slug>.webp (la prima slide, larga 640 px).
 // Per aggiungere un post: i due file e una riga qui sotto, in cima (l'elenco è dal più recente).
@@ -82,11 +82,10 @@ export const POST_PDF: PostPdf[] = [
 ];
 
 export const PAGINA_POST = '/post-instagram';
-// Limite dei PDF scaricabili (08/12/2026, richiesta di Carmine; sostituisce «gli ultimi 5» del 07/12): con il solo
-// account gratuito si scaricano POST_GRATIS post a scelta fra tutti (scaricare di nuovo lo stesso post non conta).
-// Oltre il limite servono «Tutti i PDF dei post» (PREZZO_TUTTI_I_POST, abilitazione CHIAVE_TUTTI_I_POST) oppure
-// una materia sbloccata qualsiasi. Il conteggio lo tiene il Worker (worker/pdf-post.mjs).
-export const POST_GRATIS = 5;
+// Dall'08/12/2026 sera (richiesta di Carmine: «lascia tutti gratuiti i PDF») tutti i post si scaricano con un account,
+// anche gratuito, senza limite. Il prodotto «Tutti i PDF dei post» (39 €, in vendita solo l'08/12) non si vende più:
+// le costanti qui sotto restano per l'abilitazione di chi l'avesse comprato (account, dashboard, vendite).
+export const POST_GRATIS_PER_TUTTI = true;
 export const PREZZO_TUTTI_I_POST = 39;
 export const CHIAVE_TUTTI_I_POST = 'post-instagram';
 export const TITOLO_TUTTI_I_POST = 'Tutti i PDF dei post di Instagram';

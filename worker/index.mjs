@@ -38,7 +38,7 @@ import { ROBOT, fonteIngresso, fonteStorica, cookieAttribuzione, fonteIscrizione
 import { speseMeta } from './meta-ads.mjs';
 import { PERIODI_DASHBOARD } from './periodi.mjs';
 import { MATERIE } from '../src/data/materie.ts';
-import { creaTabellePdfPost, archivioPdfPost, statoPdfPost, senzaLimite, postEsiste } from './pdf-post.mjs';
+import { creaTabellePdfPost, statoPdfPost, postEsiste } from './pdf-post.mjs';
 import { capitoli, abilitaDi, materieGuidate, materieDelleBasi, creaStato, prossima, registra, esito as esitoGuidato, progresso as progressoGuidato, creaTabelleStudioGuidato, archivioStudioGuidato, domandaPubblica, rimandiDomanda } from './studio-guidato.mjs';
 import { raccontaInStreaming, capisciBlocco, creaTabelleIA, archivioIA } from './studio-guidato-ia.mjs';
 import { VIDEOCORSI, chiaveVideo } from '../src/data/videocorsi.ts';
@@ -300,7 +300,6 @@ export class Archivio {
     if (pathname.startsWith('/pren-')) { const r = archivioPrenotazioni(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/inv-')) { const r = archivioInviti(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/bv-')) { const r = archivioBenvenuto(this, pathname, c); if (r) return Response.json(r); }
-    if (pathname.startsWith('/post-')) { const r = archivioPdfPost(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/pac-')) return Response.json(archivioPacchetti(this, pathname, c));
     if (pathname.startsWith('/sfi-')) { const r = archivioSfide(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/comp-')) { const r = archivioCompatibilita(this, pathname, c); if (r) return Response.json(r); }
@@ -1110,10 +1109,10 @@ export default {
       // Offerta di 24 ore ai nuovi iscritti anche sui pacchetti di materie (riga con materia '*').
       offertaAcquisto: (io) => (io ? aDO(env, '/promo-offerta', { email: io.email, materia: '*' }) : null) };
     if (p.startsWith('/api/acquisti/')) return gestisciAcquisti(req, env, p, serviziAcquisto);
-    // PDF dei post di Instagram: download rimasti e post già presi, per la pagina /post-instagram
+    // PDF dei post di Instagram: stato per la pagina /post-instagram (con l'account si scarica tutto)
     if (p === '/api/post-pdf' && req.method === 'GET') {
       const io = await utenteCollegato(env, req).catch(() => null);
-      return json(await statoPdfPost(env, io, aDO), 200, { 'cache-control': 'private, no-store' });
+      return json(await statoPdfPost(env, io), 200, { 'cache-control': 'private, no-store' });
     }
     if (p.startsWith('/api/stripe/postvendita/') || p === '/admin/vendite-stripe' || p.startsWith('/admin/vendite-stripe/'))
       return gestisciPostvendita(req, env, p, { aDO, utenteCollegato, leggiCookie, leggiToken, json });
@@ -2019,15 +2018,9 @@ export default {
     if (pdfPost) {
       const io = await utenteCollegato(env, req).catch(() => null);
       if (!io) return new Response(null, { status: 302, headers: { location: `/accedi?nuovo=1&dopo=${encodeURIComponent(`/post-instagram#${pdfPost[1]}`)}`, 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
-      // Limite dell'08/12/2026 (richiesta di Carmine; sostituisce «gli ultimi 5» del 07/12): con il solo account gratuito
-      // si scaricano 5 post a scelta fra tutti, e scaricare di nuovo un post già preso non conta (worker/pdf-post.mjs).
-      // Oltre il limite la pagina propone «Tutti i PDF dei post» oppure una materia.
+      // Dall'08/12/2026 sera (richiesta di Carmine) tutti i post si scaricano gratis con un account, senza limite.
       const altrove = (location) => new Response(null, { status: 302, headers: { location, 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
       if (!postEsiste(pdfPost[1])) return altrove('/post-instagram');
-      if (!senzaLimite(io)) {
-        const esito = await aDO(env, '/post-scarica', { email: io.email, slug: pdfPost[1], prova: req.method !== 'GET' });
-        if (!esito.ok) return altrove(`/post-instagram?limite=1#${pdfPost[1]}`);
-      }
       const r = await env.ASSETS.fetch(senzaCondizioni(req));
       if (r.status !== 200) return new Response(null, { status: 302, headers: { location: '/post-instagram', 'cache-control': 'no-store' } });
       const out = new Response(r.body, r);
