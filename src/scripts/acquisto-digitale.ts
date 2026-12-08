@@ -16,6 +16,7 @@ const slug = params.get('slug') || '';
 const materie = (params.get('materie') || '').split(',').filter(Boolean);
 const selezione = tipo === 'materie' ? { tipo, materie }
   : tipo === 'video' ? { tipo, pacchetto: params.get('pacchetto') }
+  : tipo === 'post' ? { tipo }
   : { tipo, slug };
 const aggiornaIndirizzo = preparaIndirizzo(form.querySelector<HTMLElement>('[data-campi-fattura]')!);
 const formatta = (centesimi: number) => (centesimi / 100).toLocaleString(en ? 'en-IE' : 'it-IT', {style: 'currency', currency: 'EUR'});
@@ -63,6 +64,9 @@ async function preventivo() {
   const elenco = document.getElementById('voci-prodotto')!;
   if (tipo === 'materie') {
     elenco.textContent = materie.map((s) => nomi[s] || s).join(' · ');
+    elenco.hidden = false;
+  } else if (tipo === 'post') {
+    elenco.textContent = 'I PDF di tutti i caroselli pubblicati su Instagram, senza limite di download.';
     elenco.hidden = false;
   }
   const sconto = document.getElementById('sconto-digitale')!;
@@ -147,7 +151,7 @@ async function apri() {
     history.replaceState(null, '', location.pathname + '?' + params);
     stato.textContent = en ? 'The previous payment was not completed. You can review the order below.' : 'Il pagamento precedente non è stato completato. Qui puoi ricontrollare l’ordine.';
   } else stato.textContent = '';
-  if (!['materia','videocorso','materie','video'].includes(tipo || '')) {
+  if (!['materia','videocorso','materie','video','post'].includes(tipo || '')) {
     stato.textContent = en ? 'Choose a subject or course to start your order.' : 'Scegli una materia o un videocorso per iniziare l’acquisto.';
     mostraAzione(en ? 'Browse subjects' : 'Vai alle materie', pref + '/prezzi');
     return;

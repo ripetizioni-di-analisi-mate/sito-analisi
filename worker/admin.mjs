@@ -338,6 +338,8 @@ td.destra,th.destra{text-align:right}
 // Il bundler di Wrangler può inserire chiamate a __name nel sorgente: la pagina ne definisce una versione vuota.
 function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIENZA, PERIODI) {
   const M = Object.fromEntries(MATERIE.map((m) => [m.slug, m]));
+  // «Tutti i PDF dei post di Instagram» (08/12/2026): non è una materia, ma compare in Vendite e negli accessi dello studente
+  M['post-instagram'] ||= { slug: 'post-instagram', titolo: 'Tutti i PDF dei post di Instagram', breve: 'PDF dei post', colore: '#3b5f8f', argomenti: {} };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

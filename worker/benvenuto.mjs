@@ -26,7 +26,8 @@ export function archivioBenvenuto(o, pathname, c) {
     case '/bv-stato': { // sconto ancora da usare: ogni account che non ha mai comprato nulla (dal 21/11/2026)
       const r = o.riga('SELECT sconto_id, usato FROM benvenuto WHERE email = ?', c.email);
       if (r?.usato) return { spetta: false };
-      if (o.riga('SELECT 1 AS x FROM acquisti WHERE email = ? LIMIT 1', c.email)) return { spetta: false };
+      // l'acquisto dei soli PDF dei post (08/12/2026) non è una materia: lo sconto sulla prima materia resta
+      if (o.riga("SELECT 1 AS x FROM acquisti WHERE email = ? AND materia <> 'post-instagram' LIMIT 1", c.email)) return { spetta: false };
       let id = r?.sconto_id;
       if (!id && c.crea) {
         id = 'BENV-' + crypto.randomUUID();

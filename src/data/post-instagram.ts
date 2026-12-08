@@ -1,6 +1,6 @@
 // PDF dei post di Instagram (richiesta di Carmine del 06/12/2026): ogni carosello pubblicato si scarica in PDF
 // dalla pagina /post-instagram con un account (il Worker controlla l'accesso a /pdf/post/<slug>.pdf):
-// gli ultimi 5 post con l'account gratuito, tutti con almeno una materia sbloccata (POST_LIBERI, in fondo).
+// 5 post a scelta con l'account gratuito, tutti con «Tutti i PDF dei post» o con una materia sbloccata (POST_GRATIS, in fondo).
 // File: public/pdf/post/<slug>.pdf (le slide del carosello, una per pagina) e
 // public/post-instagram/copertine/<slug>.webp (la prima slide, larga 640 px).
 // Per aggiungere un post: i due file e una riga qui sotto, in cima (l'elenco è dal più recente).
@@ -81,16 +81,15 @@ export const POST_PDF: PostPdf[] = [
 ];
 
 export const PAGINA_POST = '/post-instagram';
-// Limite dei PDF scaricabili (07/12/2026, richiesta di Carmine): con il solo account gratuito si scaricano
-// i POST_LIBERI post più recenti; chi ha almeno una materia sbloccata li scarica tutti.
-// L'elenco vale per la pagina e per il Worker (worker/index.mjs, blocco «PDF dei post di Instagram»).
-export const POST_LIBERI = 5;
-// Post che restano scaricabili con l'account gratuito anche quando escono dagli ultimi POST_LIBERI (scelta di Carmine):
-// «La matematica del liceo in una pagina», perché il 07/12/2026 chi aveva commentato «liceo» ha ricevuto il DM
-// che invita a registrarsi per scaricarlo.
-export const SEMPRE_LIBERI = ['matematica-del-liceo-in-una-pagina'];
-const LIBERI = new Set([...[...POST_PDF].sort((a, b) => b.data.localeCompare(a.data)).slice(0, POST_LIBERI).map((p) => p.slug), ...SEMPRE_LIBERI]);
-export const postLibero = (slug: string) => LIBERI.has(slug);
+// Limite dei PDF scaricabili (08/12/2026, richiesta di Carmine; sostituisce «gli ultimi 5» del 07/12): con il solo
+// account gratuito si scaricano POST_GRATIS post a scelta fra tutti (scaricare di nuovo lo stesso post non conta).
+// Oltre il limite servono «Tutti i PDF dei post» (PREZZO_TUTTI_I_POST, abilitazione CHIAVE_TUTTI_I_POST) oppure
+// una materia sbloccata qualsiasi. Il conteggio lo tiene il Worker (worker/pdf-post.mjs).
+export const POST_GRATIS = 5;
+export const PREZZO_TUTTI_I_POST = 39;
+export const CHIAVE_TUTTI_I_POST = 'post-instagram';
+export const TITOLO_TUTTI_I_POST = 'Tutti i PDF dei post di Instagram';
+export const ACQUISTO_TUTTI_I_POST = '/acquisto?tipo=post';
 export const pdfPost = (slug: string) => `/pdf/post/${slug}.pdf`;
 export const copertinaPost = (slug: string) => `/post-instagram/copertine/${slug}.webp`;
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];

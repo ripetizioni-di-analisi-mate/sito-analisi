@@ -93,6 +93,8 @@ export function avviaAccount(root) {
     const lista = q('contenuti-account');
     const acquistate = new Set(io.materie || []);
     for (const m of materie.filter((m) => acquistate.has(m.slug))) lista.append(rigaContenuto(m.titolo, m.href || `${pref}/${m.slug}`));
+    // «Tutti i PDF dei post di Instagram» comprati da soli (08/12/2026): la pagina è solo in italiano
+    if (acquistate.has('post-instagram')) lista.append(rigaContenuto('Tutti i PDF dei post di Instagram', '/post-instagram'));
     const haVideo = [...acquistate].some((m) => m.startsWith('video-'));
     q('materie-vuote').hidden = lista.children.length > 0 || haVideo;
     lista.hidden = lista.children.length === 0;

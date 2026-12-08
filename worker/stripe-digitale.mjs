@@ -9,6 +9,7 @@ import { componiEmail, inviaEmailResend, SITO_EMAIL } from './email.mjs';
 import { avvisaCarmine, dataItaliana, euro as euroAvviso, linkDashboard } from './avvisi-carmine.mjs';
 import { usaProduct } from '../src/data/stem-usa/pricing.ts';
 import { courseUrl } from '../src/data/stem-usa/catalog.mjs';
+import { CHIAVE_TUTTI_I_POST, PAGINA_POST, PREZZO_TUTTI_I_POST, TITOLO_TUTTI_I_POST } from '../src/data/post-instagram.ts';
 
 const DURATA = 31 * 60;
 const risposta = (d, status = 200) => Response.json(d, { status, headers: { 'cache-control': 'private, no-store' } });
@@ -37,6 +38,8 @@ export function archivioStripeDigitale(o, p, c) {
       const video = c.ordine.tipo === 'video' || c.ordine.tipo === 'videocorso';
       if (video ? videoSovrapposti(c.ordine.chiavi, posseduti, VIDEOCORSI) : sovrapposti(c.ordine.chiavi, posseduti))
         return { posseduto: true };
+      // «Tutti i PDF dei post»: chi nel frattempo ha sbloccato una materia li scarica già tutti
+      if (c.ordine.tipo === 'post' && posseduti.length) return { posseduto: true };
       const idSconto = c.ordine.sconto?.id;
       if (c.ordine.sconto?.tipo === 'promozione' && !o.riga(
         "SELECT 1 FROM promozioni_email WHERE id=? AND email=? AND materia IN (?,'*') AND percentuale=? AND scade>? AND usato IS NULL",
@@ -235,6 +238,13 @@ export async function preventivoDigitale(c, io, h) {
       importi: [prezzo],
       totale: prezzo,
     };
+  } else if (tipo === 'post') {
+    // «Tutti i PDF dei post di Instagram» (08/12/2026, richiesta di Carmine): prezzo fisso, nessuno sconto.
+    // Chi ha già una materia o un videocorso scarica tutti i post: per lui non c'è niente da comprare.
+    if (en) throw new Error('Prodotto non acquistabile.');
+    if (io.materie.length) throw new Error('Con il tuo account scarichi già tutti i PDF dei post.');
+    const prezzo = Math.round(PREZZO_TUTTI_I_POST * 100);
+    q = { tipo, titolo: TITOLO_TUTTI_I_POST, chiavi: [CHIAVE_TUTTI_I_POST], importi: [prezzo], totale: prezzo };
   } else throw new Error('Scegli un prodotto.');
   const video = tipo === 'video' || tipo === 'videocorso';
   if (video ? videoSovrapposti(q.chiavi, io.materie, h.VIDEOCORSI) : sovrapposti(q.chiavi, io.materie))
@@ -270,8 +280,8 @@ export async function preventivoDigitale(c, io, h) {
   const selezione = { tipo };
   if (tipo === 'materie') selezione.materie = q.chiavi.join(',');
   else if (tipo === 'video') selezione.pacchetto = c.pacchetto;
-  else selezione.slug = c.slug;
-  const prodotti = q.chiavi.map(
+  else if (tipo !== 'post') selezione.slug = c.slug;
+  const prodotti = tipo === 'post' ? [q.titolo] : q.chiavi.map(
     (k) => (video ? h.VIDEOCORSI.find((v) => 'video-' + v.slug === k) : materiaDigitale(k)).titolo,
   );
   return {
@@ -364,7 +374,9 @@ async function confermaOrdine(env, h, r) {
       SITO_EMAIL + pref + '/recesso',
       'Carmine Tornincasa · P. IVA 04779350612 · carminetornincasa98@gmail.com',
     ],
-    pulsante: [en ? 'Open your account' : 'Apri il tuo account', SITO_EMAIL + pref + '/account'],
+    pulsante: q.tipo === 'post'
+      ? ['Scarica i PDF dei post', SITO_EMAIL + PAGINA_POST]
+      : [en ? 'Open your account' : 'Apri il tuo account', SITO_EMAIL + pref + '/account'],
   });
   messaggio.attachments = [allegatoContrattoDigitale(q.lingua, q.versioneCondizioni)];
   const esito = await inviaEmailResend(env, r.email, messaggio, 'conferma-digitale-' + r.id, 'acquisto-digitale');
@@ -505,7 +517,7 @@ export async function gestisciAcquisti(req, env, p, h) {
       stato: ordine.stato,
       titolo: ordine.ordine.titolo,
       totale: ordine.in_centesimi,
-      destinazione: corsoUsa ? courseUrl(corsoUsa.slug) : pref + '/account',
+      destinazione: corsoUsa ? courseUrl(corsoUsa.slug) : ordine.ordine.tipo === 'post' ? PAGINA_POST : pref + '/account',
       riprova: ordine.stato === 'fallito' ? pref + '/acquisto?' + new URLSearchParams(ordine.ordine.selezione) : undefined,
     });
   }

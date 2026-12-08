@@ -8,7 +8,7 @@
 // (le pagine /<materia>/esercizi-svolti-gratuiti restano). Numeri e materie sono calcolati dai dati del sito, niente scritto a mano.
 import Base from '../layouts/Base.astro';
 import { materia as trovaMateria } from '../data/materie';
-import { PAGINA_POST, POST_LIBERI } from '../data/post-instagram';
+import { PAGINA_POST, POST_GRATIS } from '../data/post-instagram';
 import { raccolteSvolti } from '../lib/raccolte-svolti';
 import { url } from '../lib/url';
 
@@ -36,7 +36,7 @@ const subito: Voce[] = [
   { href: '/materie', titolo: 'Anteprime', nota: 'Teoria e prime schede svolte', icona: ICONE.anteprime, tinta: '#b07a1e' },
 ];
 const conAccount: Voce[] = [
-  { href: PAGINA_POST, titolo: 'Materiale Instagram in PDF', nota: `Gli ultimi ${POST_LIBERI} caroselli da scaricare`, icona: ICONE.pdf, tinta: '#3b5f8f' },
+  { href: PAGINA_POST, titolo: 'Materiale Instagram in PDF', nota: `${POST_GRATIS} caroselli a scelta da scaricare`, icona: ICONE.pdf, tinta: '#3b5f8f' },
   { href: '/formulari', titolo: 'Formulari', nota: 'Formule e PDF da stampare', icona: ICONE.formulari, tinta: '#214f50' },
   ...(mz?.attiva ? [{ href: '/matematica-da-zero', titolo: mz.titolo, nota: `${mz.argomenti.length} argomenti dalle basi`, icona: ICONE.matematica, tinta: '#956b41' }] : []),
   ...(fz?.attiva ? [{ href: '/fisica-zero', titolo: fz.titolo, nota: `${fz.argomenti.length} argomenti dalle basi`, icona: ICONE.fisica, tinta: '#6d5a8a' }] : []),

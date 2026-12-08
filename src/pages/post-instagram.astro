@@ -1,10 +1,11 @@
 ---
 // PDF dei post di Instagram (richiesta di Carmine del 06/12/2026): ogni carosello pubblicato si scarica in PDF.
-// Il download richiede un account e lo controlla il Worker su /pdf/post/<slug>.pdf: con l'account gratuito gli ultimi
-// POST_LIBERI post, con almeno una materia sbloccata tutti (limite del 07/12/2026, richiesta di Carmine).
+// Il download richiede un account e lo controlla il Worker su /pdf/post/<slug>.pdf: con l'account gratuito POST_GRATIS
+// post a scelta fra tutti; oltre il limite «Tutti i PDF dei post» (39 €) oppure una materia sbloccata
+// (limite dell'08/12/2026, richiesta di Carmine; conteggio in worker/pdf-post.mjs, stato da /api/post-pdf).
 // Solo italiano. Elenco in src/data/post-instagram.ts.
 import Base from '../layouts/Base.astro';
-import { CATEGORIE_POST, POST_PDF, POST_LIBERI, PAGINA_POST, copertinaPost, dataPost, pdfPost, postLibero } from '../data/post-instagram';
+import { ACQUISTO_TUTTI_I_POST, CATEGORIE_POST, POST_PDF, POST_GRATIS, PAGINA_POST, PREZZO_TUTTI_I_POST, copertinaPost, dataPost, pdfPost } from '../data/post-instagram';
 import { url } from '../lib/url';
 
 const post = [...POST_PDF].sort((a, b) => b.data.localeCompare(a.data));
@@ -14,19 +15,31 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
 ---
 <Base
   titolo="PDF dei post di Instagram: formulari, teoria e compiti svolti"
-  descrizione={`I ${post.length} caroselli pubblicati su Instagram da Ripetizioni di Analisi in PDF: formulari, teoria, esercizi e compiti d'esame svolti. Gli ultimi ${POST_LIBERI} si scaricano con un account gratuito.`}
+  descrizione={`I ${post.length} caroselli pubblicati su Instagram da Ripetizioni di Analisi in PDF: formulari, teoria, esercizi e compiti d'esame svolti. Con un account gratuito se ne scaricano ${POST_GRATIS} a scelta.`}
   lingua="it"
   percorso={[{ titolo: 'Gratis', href: '/gratis' }, { titolo: 'PDF dei post' }]}
   seo={{ senzaInglese: true }}
 >
   <p class="sopratitolo">Gratis con un account</p>
   <h1>PDF dei post di Instagram</h1>
-  <p class="sommario">I caroselli pubblicati su <a href="https://www.instagram.com/ripetizioni_di_analisi_mate/" rel="noopener">Instagram</a>, ciascuno in un PDF da salvare o stampare: {post.length} post, {pagineTotali} pagine. Con l’account gratuito si scaricano gli ultimi {POST_LIBERI} post; con una materia sbloccata si scaricano tutti.</p>
+  <p class="sommario">I caroselli pubblicati su <a href="https://www.instagram.com/ripetizioni_di_analisi_mate/" rel="noopener">Instagram</a>, ciascuno in un PDF da salvare o stampare: {post.length} post, {pagineTotali} pagine. Con l’account gratuito si scaricano {POST_GRATIS} post a scelta; con «Tutti i PDF dei post» o con una materia sbloccata si scaricano tutti.</p>
 
   <div class="pp-accesso solo-ospiti">
-    <p>Con un account gratuito si scaricano i PDF degli ultimi {POST_LIBERI} post.</p>
+    <p>Con un account gratuito si scaricano {POST_GRATIS} PDF a scelta fra tutti i post.</p>
     <a class="pp-crea" href={`/accedi?nuovo=1&dopo=${encodeURIComponent(PAGINA_POST)}`}>Crea un account gratuito</a>
     <a class="pp-accedi" href={`/accedi?dopo=${encodeURIComponent(PAGINA_POST)}`}>Accedi</a>
+  </div>
+
+  <p class="pp-stato" data-pp-stato hidden><span data-pp-conto></span> <a href={ACQUISTO_TUTTI_I_POST}>Sblocca tutti i post · {PREZZO_TUTTI_I_POST} €</a></p>
+
+  <div class="pp-limite" id="sblocca" data-pp-limite hidden>
+    <h2>Hai scaricato i {POST_GRATIS} PDF dell’account gratuito</h2>
+    <p>Per scaricare gli altri post:</p>
+    <div class="pp-scelte">
+      <a class="pp-crea" href={ACQUISTO_TUTTI_I_POST}>Sblocca tutti i post · {PREZZO_TUTTI_I_POST} €</a>
+      <a class="pp-altra" href={url('/prezzi')}>Sblocca una materia a scelta</a>
+    </div>
+    <p class="pp-limite-nota">Con una materia sbloccata si scaricano anche tutti i post. I {POST_GRATIS} PDF già scaricati si possono scaricare di nuovo.</p>
   </div>
 
   <div class="pp-strumenti">
@@ -46,17 +59,9 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
           <h2>{p.titolo}</h2>
           <p class="pp-descr">{p.descrizione}</p>
           <p class="pp-dati">{p.pagine} pagine · {dataPost(p.data)}</p>
-          {postLibero(p.slug) ? (
-            <>
-              <a class="pp-scarica solo-collegati" href={pdfPost(p.slug)}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg>Scarica il PDF</a>
-              <a class="pp-scarica solo-ospiti" href={`/accedi?nuovo=1&dopo=${dopo(p.slug)}`}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg>Scarica il PDF</a>
-            </>
-          ) : (
-            <>
-              <a class="pp-scarica pp-con-materia" href={pdfPost(p.slug)}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg>Scarica il PDF</a>
-              <a class="pp-scarica pp-riservato" href={url('/prezzi')}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="9" width="11" height="7.5" rx="1.6"/><path d="M7 9V6.8a3 3 0 0 1 6 0V9"/></svg>Con una materia sbloccata</a>
-            </>
-          )}
+          <a class="pp-scarica solo-collegati" href={pdfPost(p.slug)} data-pp-slug={p.slug}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg><span>Scarica il PDF</span></a>
+          <a class="pp-scarica pp-riservato" href="#sblocca" data-pp-chiuso hidden><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="9" width="11" height="7.5" rx="1.6"/><path d="M7 9V6.8a3 3 0 0 1 6 0V9"/></svg>Sblocca per scaricare</a>
+          <a class="pp-scarica solo-ospiti" href={`/accedi?nuovo=1&dopo=${dopo(p.slug)}`}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg>Scarica il PDF</a>
         </div>
       </li>
     ))}
@@ -92,6 +97,38 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
     }));
     cerca.addEventListener('input', applica);
   })();
+  // Download con il solo account gratuito: quanti ne restano e quali post sono già stati presi (/api/post-pdf).
+  (() => {
+    if (!document.documentElement.classList.contains('collegato')) return;
+    const stato = document.querySelector('[data-pp-stato]');
+    const conto = document.querySelector('[data-pp-conto]');
+    const limite = document.querySelector('[data-pp-limite]');
+    const righe = [...document.querySelectorAll('[data-pp-slug]')];
+    const arrivo = new URLSearchParams(location.search).has('limite');
+    let primo = true;
+    const mostra = (d) => {
+      if (!d || !d.collegato || d.tutti) { stato.hidden = true; limite.hidden = true; return; }
+      const presi = new Set(d.scaricati || []);
+      const finiti = d.restano <= 0;
+      stato.hidden = finiti;
+      limite.hidden = !finiti;
+      conto.textContent = d.restano === d.limite
+        ? 'Con il tuo account gratuito puoi scaricare ' + d.limite + ' PDF a scelta.'
+        : 'Download gratuiti: ' + presi.size + ' di ' + d.limite + ' usati.';
+      for (const a of righe) {
+        const preso = presi.has(a.dataset.ppSlug);
+        a.querySelector('span').textContent = preso ? 'Scarica di nuovo' : 'Scarica il PDF';
+        a.hidden = finiti && !preso;
+        a.parentElement.querySelector('[data-pp-chiuso]').hidden = !(finiti && !preso);
+      }
+      if (finiti && arrivo && primo) limite.scrollIntoView({ block: 'center' });
+      primo = false;
+    };
+    const leggi = () => fetch('/api/post-pdf', { credentials: 'same-origin', cache: 'no-store' }).then((r) => r.json()).then(mostra).catch(() => {});
+    leggi();
+    // il file arriva come allegato e la pagina resta aperta: dopo il clic si rilegge il conto
+    for (const a of righe) a.addEventListener('click', () => { setTimeout(leggi, 1500); setTimeout(leggi, 5000); });
+  })();
 </script>
 
 <style>
@@ -125,10 +162,17 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
   .pp-scarica.solo-collegati { display: none; }
   :global(html.collegato) .pp-scarica.solo-collegati { display: inline-flex; }
   :global(html.collegato) .pp-scarica.solo-ospiti { display: none; }
-  /* Post oltre gli ultimi POST_LIBERI: il PDF è per chi ha almeno una materia sbloccata (il Worker scrive data-materie su <html>). */
-  .pp-scarica.pp-con-materia { display: none; }
+  .pp-scarica[hidden] { display: none !important; }
   .pp-scarica.pp-riservato { color: var(--inchiostro-2); }
-  :global(html[data-materie]:not([data-materie=''])) .pp-scarica.pp-con-materia, :global(html.gm-anteprima) .pp-scarica.pp-con-materia { display: inline-flex; }
-  :global(html[data-materie]:not([data-materie=''])) .pp-scarica.pp-riservato, :global(html.gm-anteprima) .pp-scarica.pp-riservato { display: none; }
+  /* Download con il solo account gratuito: riga del conto e riquadro mostrato quando i 5 PDF sono finiti. */
+  .pp-stato { margin: 1.1rem 0 0; font: 400 0.95rem/1.45 var(--ui); color: var(--inchiostro-2); }
+  .pp-stato a { color: var(--azione); font-weight: 600; white-space: nowrap; }
+  .pp-limite { margin: 1.1rem 0 0; padding: 1rem 1.1rem 1.05rem; border: 1px solid var(--riga); border-radius: var(--raggio); background: color-mix(in srgb, var(--azione) 6%, transparent); scroll-margin-top: 5rem; }
+  .pp-limite h2 { margin: 0; font: 700 1.08rem/1.3 var(--ui); }
+  .pp-limite p { margin: 0.35rem 0 0; font: 400 0.96rem/1.45 var(--ui); }
+  .pp-scelte { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; margin-top: 0.8rem; }
+  .pp-altra { padding: 0.5rem 1.05rem; border: 1px solid var(--azione); border-radius: 999px; color: var(--azione); text-decoration: none; font: 600 0.93rem/1.3 var(--ui); }
+  .pp-limite .pp-limite-nota { margin-top: 0.75rem; font-size: 0.86rem; color: var(--inchiostro-2); }
+  .pp-stato[hidden], .pp-limite[hidden] { display: none; }
   .pp-vuoto, .pp-nota { margin-top: 1.2rem; color: var(--inchiostro-2); font-size: 0.95rem; }
 </style>
