@@ -23,6 +23,60 @@ const formatta = (centesimi: number) => (centesimi / 100).toLocaleString(en ? 'e
 const messaggioRete = en ? 'Could not connect. Please try again.' : 'Connessione non disponibile. Riprova.';
 let totaleAtteso: number;
 let occupato = false;
+// Codice promozionale (worker/codici-promo.mjs): si può passare anche nel link, ?codice=NATALE20
+let codice = (params.get('codice') || '').trim().toUpperCase();
+const codiceApri = document.querySelector<HTMLButtonElement>('#codice-apri')!;
+const codiceCampo = document.getElementById('codice-campo')!;
+const codiceInput = document.querySelector<HTMLInputElement>('#codice-input')!;
+const codiceApplica = document.querySelector<HTMLButtonElement>('#codice-applica')!;
+const codiceEsito = document.getElementById('codice-esito')!;
+const codiceTogli = document.querySelector<HTMLButtonElement>('#codice-togli')!;
+function apriCodice() {
+  codiceApri.hidden = true;
+  codiceCampo.hidden = false;
+}
+function esitoCodice(c?: { codice: string; stato: string; percentuale?: number }) {
+  codiceEsito.className = 'codice-esito';
+  codiceTogli.hidden = true;
+  if (!codice || !c) { codiceEsito.textContent = ''; return; }
+  const nome = c.codice || codice;
+  const testi: Record<string, string> = en ? {
+    applicato: `Code ${nome} applied: −${c.percentuale}%.`,
+    inferiore: `The code ${nome} gives ${c.percentuale}%: you already have a higher discount, which stays applied.`,
+    scaduto: `The code ${nome} has expired.`,
+    usato: `You have already used the code ${nome}.`,
+    inesistente: `The code ${nome} is not valid.`,
+  } : {
+    applicato: `Codice ${nome} applicato: −${c.percentuale}%.`,
+    inferiore: `Il codice ${nome} dà il ${c.percentuale}%: hai già uno sconto più alto, che resta applicato.`,
+    scaduto: `Il codice ${nome} è scaduto.`,
+    usato: `Hai già usato il codice ${nome}.`,
+    inesistente: `Il codice ${nome} non è valido.`,
+  };
+  codiceEsito.textContent = testi[c.stato] || testi.inesistente;
+  codiceEsito.classList.add(c.stato === 'applicato' ? 'ok' : c.stato === 'inferiore' ? 'info' : 'no');
+  codiceTogli.hidden = false;
+}
+codiceApri.addEventListener('click', () => { apriCodice(); codiceInput.focus(); });
+async function applicaCodice() {
+  const nuovo = codiceInput.value.trim().toUpperCase();
+  if (!nuovo || occupato) return;
+  codice = nuovo;
+  codiceApplica.disabled = true;
+  errore.textContent = '';
+  try { await preventivo(); }
+  catch (err) { errore.textContent = err instanceof TypeError ? messaggioRete : (err as Error).message; }
+  finally { codiceApplica.disabled = false; }
+}
+codiceApplica.addEventListener('click', applicaCodice);
+codiceInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applicaCodice(); } });
+codiceTogli.addEventListener('click', async () => {
+  codice = '';
+  codiceInput.value = '';
+  try { await preventivo(); } catch (err) { errore.textContent = (err as Error).message; }
+  codiceInput.focus();
+});
+if (codice) { codiceInput.value = codice; apriCodice(); }
 
 for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href="/acquisto"],a[href="/en/acquisto"]')) {
   a.search = location.search;
@@ -55,8 +109,9 @@ async function richiedi(rotta: string, dati?: Record<string,unknown>) {
 }
 
 async function preventivo() {
-  const d = await richiedi('preventivo', { ...selezione, lingua: en ? 'en' : 'it' });
+  const d = await richiedi('preventivo', { ...selezione, lingua: en ? 'en' : 'it', ...(codice ? { codice } : {}) });
   if (!d) return;
+  esitoCodice(d.codice);
   if (!Number.isSafeInteger(d.totale) || d.totale <= 0) throw new Error(en ? 'The price is unavailable.' : 'Il prezzo non è disponibile.');
   totaleAtteso = d.totale;
   const titolo = tipo === 'materia' && nomi[slug] ? nomi[slug] : d.titolo;
@@ -77,6 +132,7 @@ async function preventivo() {
     if (s.tipo === 'benvenuto') return (en ? 'Sign-up discount ' : 'Sconto iscrizione ') + quanto
       + (en ? ', thanks to your account' : ', grazie alla tua iscrizione');
     if (s.tipo === 'amico' || s.tipo === 'premio') return (en ? 'Invite a friend ' : 'Invita un amico ') + quanto;
+    if (s.tipo === 'codice') return (en ? 'Promo code ' : 'Codice promozionale ') + quanto;
     return (en ? 'Personal discount ' : 'Sconto riservato ') + quanto;
   });
   if (righe.length && Number.isSafeInteger(d.listino) && d.listino > d.totale)
@@ -194,7 +250,7 @@ form.addEventListener('submit', async (e) => {
   paga.disabled = true;
   errore.textContent = '';
   try {
-    const d = await richiedi('checkout', { ...selezione, lingua: en ? 'en' : 'it', totaleAtteso,
+    const d = await richiedi('checkout', { ...selezione, lingua: en ? 'en' : 'it', totaleAtteso, ...(codice ? { codice } : {}),
       fatturazione: datiIntestatario(f), versioneCondizioni: f.get('versioneCondizioni'), condizioni: f.has('condizioni') });
     if (!d) return;
     if (d.sessione) return mostraStatoSessione(d.sessione);

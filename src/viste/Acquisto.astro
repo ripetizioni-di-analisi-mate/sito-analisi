@@ -28,6 +28,19 @@ const materie = Object.fromEntries(materieL(lingua).filter((m) => m.attiva && m.
         <div class="importo"><span>{en ? 'Total' : 'Totale'}</span><strong id="totale-digitale"></strong></div>
       </section>
 
+      <div class="codice-promo">
+        <button type="button" class="codice-apri" id="codice-apri">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3.5 12.6V5a1.5 1.5 0 0 1 1.5-1.5h7.6l8 8a1.5 1.5 0 0 1 0 2.1l-7.5 7.5a1.5 1.5 0 0 1-2.1 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.5" fill="currentColor"/></svg>
+          <span>{en ? 'Have a promo code?' : 'Hai un codice promozionale?'}</span>
+        </button>
+        <div class="codice-campo" id="codice-campo" hidden>
+          <input id="codice-input" aria-label={en ? 'Promo code' : 'Codice promozionale'}maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder={en ? 'Enter the code' : 'Scrivi il codice'} />
+          <button type="button" class="bottone-secondario" id="codice-applica">{en ? 'Apply' : 'Applica'}</button>
+        </div>
+        <p class="codice-riga"><span id="codice-esito" class="codice-esito" role="status" aria-live="polite"></span>
+          <button type="button" class="codice-togli" id="codice-togli" hidden>{en ? 'Remove' : 'Togli'}</button></p>
+      </div>
+
       <section class="dati" aria-labelledby="dati-fattura">
         <h2 id="dati-fattura">{en ? 'Billing details' : 'Dati per la fattura'}</h2>
         <p>{en ? 'Enter the details of the person receiving the invoice. The study materials will be available in the account used for this purchase.' : 'Inserisci i dati della persona a cui intestare la fattura. Il materiale sarà disponibile nell’account con cui stai acquistando.'}</p>
@@ -59,6 +72,20 @@ const materie = Object.fromEntries(materieL(lingua).filter((m) => m.attiva && m.
   .carrello .sconto { color: var(--azione); font-weight: 600; white-space: pre-line; font-size: .95rem; }
   .importo { text-align: right; flex: none; }
   .importo strong { display: block; font-size: 1.4rem; color: var(--azione); }
+  .codice-promo { margin: .7rem 0 0; font-size: .94rem; }
+  .codice-apri { display: inline-flex; align-items: center; gap: .45rem; padding: .2rem 0; border: 0; background: none; color: var(--inchiostro-2); font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--riga); text-underline-offset: 3px; }
+  .codice-apri:hover { color: var(--azione); }
+  .codice-apri svg { flex: none; color: var(--azione); }
+  .codice-campo { display: flex; gap: .5rem; margin-top: .2rem; }
+  .codice-campo input { flex: 1; min-width: 0; max-width: 16rem; padding: .55rem .75rem; border: 1px solid var(--riga); border-radius: 8px; font: 600 .95rem/1.2 var(--ui); letter-spacing: .04em; text-transform: uppercase; background: #fff; }
+  .codice-campo input::placeholder { text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .codice-campo button { flex: none; }
+  .codice-riga { margin: .35rem 0 0; display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+  .codice-riga:has(.codice-esito:empty) { display: none; }
+  .codice-esito.ok { color: var(--azione); font-weight: 600; }
+  .codice-esito.info { color: var(--inchiostro-2); }
+  .codice-esito.no { color: var(--c-attenzione,#903b23); }
+  .codice-togli { border: 0; background: none; padding: 0; font: inherit; font-size: .88rem; color: var(--inchiostro-2); text-decoration: underline; cursor: pointer; }
   .dati { margin: 1.5rem 0; }
   .dati > p { margin: .45rem 0 1rem; }
   .dati > p.nota { margin-top: .55rem; }

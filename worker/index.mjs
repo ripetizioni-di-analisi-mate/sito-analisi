@@ -55,6 +55,7 @@ import { creaTabellePrenotazioni, archivioPrenotazioni, gestisciPrenotazioni, av
 import { creaTabelleGruppi, archivioGruppi, archivioFileGruppi, gestisciGruppi } from './gruppi.mjs';
 import { creaTabelleInviti, archivioInviti, gestisciInviti, registraInvitato, dopoAcquistoMateria, scontoInvito } from './inviti.mjs';
 import { creaTabelleBenvenuto, archivioBenvenuto, gestisciBenvenuto, scontoBenvenuto } from './benvenuto.mjs';
+import { creaTabelleCodiciPromo, archivioCodiciPromo, gestisciCodiciPromo } from './codici-promo.mjs';
 import { gestisciProvaSemrush } from './prova-semrush.mjs';
 import { creaTabellePacchetti, archivioPacchetti, completaPacchetto } from './pacchetti.mjs';
 import { creaTabelleStripeDigitale, archivioStripeDigitale, gestisciAcquisti, eventoDigitale, recuperaOrdiniDigitali } from './stripe-digitale.mjs';
@@ -235,6 +236,8 @@ export class Archivio {
     creaTabelleBenvenuto(this.sql);
     creaTabellePacchetti(this.sql);
     creaTabelleStripeDigitale(this.sql);
+    // codici promozionali creati in /admin/codici (worker/codici-promo.mjs)
+    creaTabelleCodiciPromo(this.sql);
     // PDF dei post di Instagram presi con il solo account gratuito (worker/pdf-post.mjs)
     creaTabellePdfPost(this.sql);
     creaTabellePostvendita(this.sql);
@@ -299,6 +302,7 @@ export class Archivio {
     if (pathname.startsWith('/gruppi-')) { const r = archivioGruppi(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/pren-')) { const r = archivioPrenotazioni(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/inv-')) { const r = archivioInviti(this, pathname, c); if (r) return Response.json(r); }
+    if (pathname.startsWith('/cp-')) { const r = archivioCodiciPromo(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/bv-')) { const r = archivioBenvenuto(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/pac-')) return Response.json(archivioPacchetti(this, pathname, c));
     if (pathname.startsWith('/sfi-')) { const r = archivioSfide(this, pathname, c); if (r) return Response.json(r); }
@@ -1107,7 +1111,9 @@ export default {
     const serviziAcquisto = { aDO, utenteCollegato, MATERIE, VIDEOCORSI, conMaterieDeiVideo, dopoAcquistoMateria,
       sconto: (io, materia) => scontoPerMateria(env, io, materia, false, req),
       // Offerta di 24 ore ai nuovi iscritti anche sui pacchetti di materie (riga con materia '*').
-      offertaAcquisto: (io) => (io ? aDO(env, '/promo-offerta', { email: io.email, materia: '*' }) : null) };
+      offertaAcquisto: (io) => (io ? aDO(env, '/promo-offerta', { email: io.email, materia: '*' }) : null),
+      // codice promozionale scritto nella pagina di acquisto (worker/codici-promo.mjs)
+      codicePromo: (io, codice) => aDO(env, '/cp-verifica', { codice, email: io ? io.email : '' }) };
     if (p.startsWith('/api/acquisti/')) return gestisciAcquisti(req, env, p, serviziAcquisto);
     // PDF dei post di Instagram: stato per la pagina /post-instagram (con l'account si scarica tutto)
     if (p === '/api/post-pdf' && req.method === 'GET') {
@@ -1150,6 +1156,12 @@ export default {
     // ===== sconto di benvenuto: riga nella pagina Sblocca, elenco per Carmine (worker/benvenuto.mjs) =====
     if (p === '/api/benvenuto' || p === '/admin/benvenuto' || p === '/admin/benvenuto.csv') {
       const r = await gestisciBenvenuto(req, env, ctx, p, { aDO, json, leggiCookie, leggiToken, utenteCollegato });
+      if (r) return r;
+    }
+
+    // ===== codici promozionali: pagina della dashboard (worker/codici-promo.mjs) =====
+    if (p === '/admin/codici') {
+      const r = await gestisciCodiciPromo(req, env, p, { aDO, leggiCookie, leggiToken });
       if (r) return r;
     }
 

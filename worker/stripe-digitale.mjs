@@ -5,6 +5,7 @@ import { VERSIONE_CONDIZIONI } from '../src/data/consenso-digitale.mjs';
 import { allegatoContrattoDigitale } from './contratto-digitale.mjs';
 import { leggiFatturazione } from './fatturazione.mjs';
 import { stripe } from './prenotazioni.mjs';
+import { normalizzaCodice, PREFISSO_CODICE } from './codici-promo.mjs';
 import { componiEmail, inviaEmailResend, SITO_EMAIL } from './email.mjs';
 import { avvisaCarmine, dataItaliana, euro as euroAvviso, linkDashboard } from './avvisi-carmine.mjs';
 import { usaProduct } from '../src/data/stem-usa/pricing.ts';
@@ -44,6 +45,11 @@ export function archivioStripeDigitale(o, p, c) {
       if (c.ordine.sconto?.tipo === 'promozione' && !o.riga(
         "SELECT 1 FROM promozioni_email WHERE id=? AND email=? AND materia IN (?,'*') AND percentuale=? AND scade>? AND usato IS NULL",
         idSconto, c.email, c.ordine.chiavi[0], c.ordine.percentuale, Date.now(),
+      )) return { scontoUsato: true };
+      // codice promozionale disattivato o scaduto mentre lo studente compilava i dati
+      if (c.ordine.sconto?.tipo === 'codice' && !o.riga(
+        'SELECT 1 FROM codici_promo WHERE codice=? AND attivo=1 AND (scade IS NULL OR scade>?)',
+        idSconto.slice(PREFISSO_CODICE.length), Date.now(),
       )) return { scontoUsato: true };
       const usato =
         idSconto &&
@@ -275,8 +281,28 @@ export async function preventivoDigitale(c, io, h) {
     sconti.push({ tipo: sconto.tipo, percentuale: sconto.percentuale, importo: totale - ridotto });
     totale = ridotto;
   } else sconto = null;
-  const percentuale = offerta ? offerta.percentuale : tipo === 'materie' ? q.percentuale || 0 : sconto?.percentuale || 0;
-  const listino = tipo === 'materie' ? q.separato : q.totale;
+  let percentuale = offerta ? offerta.percentuale : tipo === 'materie' ? q.percentuale || 0 : sconto?.percentuale || 0;
+  let listino = tipo === 'materie' ? q.separato : q.totale;
+  // Codice promozionale creato da Carmine (worker/codici-promo.mjs, 09/12/2026): si applica sul prezzo pieno e
+  // prende il posto degli altri sconti solo se fa pagare meno; altrimenti resta lo sconto già presente.
+  let codice = null;
+  if (c.codice && tipo !== 'post' && h.codicePromo) {
+    const v = await h.codicePromo(io, c.codice);
+    if (v?.errore || !(v?.percentuale > 0)) codice = { codice: normalizzaCodice(c.codice), stato: v?.errore || 'inesistente' };
+    else {
+      const pieno = q.separato ?? q.totale;
+      const ridotto = Math.round((pieno * (100 - v.percentuale)) / 100);
+      if (ridotto < totale) {
+        totale = ridotto;
+        listino = pieno;
+        percentuale = v.percentuale;
+        sconti.length = 0;
+        sconti.push({ tipo: 'codice', percentuale: v.percentuale, importo: pieno - ridotto, codice: v.codice });
+        sconto = { id: PREFISSO_CODICE + v.codice, tipo: 'codice' };
+        codice = { codice: v.codice, stato: 'applicato', percentuale: v.percentuale };
+      } else codice = { codice: v.codice, stato: 'inferiore', percentuale: v.percentuale };
+    }
+  }
   const abilitazioni = h.conMaterieDeiVideo(q.chiavi);
   const selezione = { tipo };
   if (tipo === 'materie') selezione.materie = q.chiavi.join(',');
@@ -300,6 +326,7 @@ export async function preventivoDigitale(c, io, h) {
     risorse: lista([...abilitazioni, ...(video ? videoPosseduti(q.chiavi, h.VIDEOCORSI) : [])]),
     lingua: en ? 'en' : 'it',
     selezione,
+    codice,
   };
 }
 
@@ -576,7 +603,7 @@ export async function gestisciAcquisti(req, env, p, h) {
     return errore(e.message, 400);
   }
   if (p.endsWith('/preventivo'))
-    return risposta({ titolo: q.titolo, totale: q.totale, percentuale: q.percentuale, chiavi: q.chiavi, listino: q.listino, sconti: q.sconti });
+    return risposta({ titolo: q.titolo, totale: q.totale, percentuale: q.percentuale, chiavi: q.chiavi, listino: q.listino, sconti: q.sconti, codice: q.codice });
   const anagrafica = leggiFatturazione(c.fatturazione);
   if (anagrafica.errore) return errore(anagrafica.errore, 400);
   if (c.versioneCondizioni !== VERSIONE_CONDIZIONI)
