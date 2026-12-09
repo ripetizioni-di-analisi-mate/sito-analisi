@@ -18,6 +18,7 @@ export interface PostPdf {
 }
 
 export const POST_PDF: PostPdf[] = [
+  { slug: 'goniometria-e-trigonometria', data: '2026-12-09', pagine: 14, categoria: 'Liceo', titolo: 'Goniometria e trigonometria', descrizione: 'Per ogni argomento le formule, un disegno e un esempio svolto, dai radianti ai teoremi sui triangoli.' },
   { slug: '10-domande-orale-analisi-1', data: '2026-12-08', pagine: 8, categoria: 'Analisi 1', titolo: '10 domande da orale di Analisi 1', descrizione: 'Dieci domande a cui si risponde sì o no, ciascuna con la risposta e la spiegazione completa: continuità, monotonia, serie, integrali impropri.' },
   { slug: 'analisi-2-tre-esercizi-disegnati', data: '2026-12-08', pagine: 10, categoria: 'Analisi 2', titolo: 'Tre esercizi d’esame di Analisi 2', descrizione: 'Tre esercizi d’esame di Analisi 2, ognuno con il suo disegno: il baricentro di una torre di raffreddamento, il flusso attraverso un’antenna parabolica e il teorema di Stokes su una cupola.' },
   { slug: 'compito-analisi-1-7-dicembre', data: '2026-12-07', pagine: 19, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto', descrizione: 'Studio di funzione con l’arcoseno, due limiti, due serie, funzione integrale, problema di Cauchy.' },
