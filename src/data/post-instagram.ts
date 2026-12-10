@@ -5,7 +5,7 @@
 // public/post-instagram/copertine/<slug>.webp (la prima slide, larga 640 px).
 // Per aggiungere un post: i due file e una riga qui sotto, in cima (l'elenco è dal più recente).
 // `pagine` è il numero di slide del carosello; `descrizione` riprende la prima frase della caption.
-export const CATEGORIE_POST = ['Liceo', 'Analisi 1', 'Analisi 2', 'Algebra e geometria', 'Fisica', 'Concorsi e test', 'Metodo di studio'] as const;
+export const CATEGORIE_POST = ['Liceo', 'Analisi 1', 'Analisi 2', 'Algebra e geometria', 'Fisica', 'Statistica', 'Concorsi e test', 'Metodo di studio'] as const;
 export type CategoriaPost = (typeof CATEGORIE_POST)[number];
 
 export interface PostPdf {
@@ -18,6 +18,7 @@ export interface PostPdf {
 }
 
 export const POST_PDF: PostPdf[] = [
+  { slug: 'statistica-in-9-mappe', data: '2026-12-10', pagine: 11, categoria: 'Statistica', titolo: 'Statistica in 9 mappe', descrizione: 'Statistica descrittiva, calcolo combinatorio, probabilità, distribuzioni discrete e continue, campionamento, intervalli di confidenza, test di ipotesi, regressione lineare.' },
   { slug: '10-domande-orale-analisi-1', data: '2026-12-08', pagine: 8, categoria: 'Analisi 1', titolo: '10 domande da orale di Analisi 1', descrizione: 'Dieci domande a cui si risponde sì o no, ciascuna con la risposta e la spiegazione completa: continuità, monotonia, serie, integrali impropri.' },
   { slug: 'analisi-2-tre-esercizi-disegnati', data: '2026-12-08', pagine: 10, categoria: 'Analisi 2', titolo: 'Tre esercizi d’esame di Analisi 2', descrizione: 'Tre esercizi d’esame di Analisi 2, ognuno con il suo disegno: il baricentro di una torre di raffreddamento, il flusso attraverso un’antenna parabolica e il teorema di Stokes su una cupola.' },
   { slug: 'compito-analisi-1-7-dicembre', data: '2026-12-07', pagine: 19, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto', descrizione: 'Studio di funzione con l’arcoseno, due limiti, due serie, funzione integrale, problema di Cauchy.' },
