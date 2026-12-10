@@ -380,8 +380,13 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   function coloreDa(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return 'hsl(' + h + ' 38% 46%)'; }
   const nomeMateria = (m) => (M[m] ? M[m].titolo : m);
   const LEZ = 'lezione:';
-  const breveMateria = (m) => (String(m).startsWith(LEZ) ? 'Lezione individuale · ' + breveMateria(m.slice(LEZ.length)) : M[m] ? M[m].breve || M[m].titolo : m);
-  const coloreVendita = (m) => (M[String(m).startsWith(LEZ) ? m.slice(LEZ.length) : m] || {}).colore;
+  // Ordini dell'altro sito, quello dei corsi (.it): D.esterne (worker/entrate-esterne.mjs). Entrano nell'incasso e
+  // nell'elenco dei pagamenti con la materia «esterno:<corso>», ma non nei conti degli studenti e delle campagne.
+  const EST = 'esterno:', SITO_CORSI = 'Sito dei corsi (.it)', COLORE_CORSI = '#8a6d3b';
+  const breveMateria = (m) => (String(m).startsWith(EST) ? m.slice(EST.length) : String(m).startsWith(LEZ) ? 'Lezione individuale · ' + breveMateria(m.slice(LEZ.length)) : M[m] ? M[m].breve || M[m].titolo : m);
+  const coloreVendita = (m) => (String(m).startsWith(EST) ? COLORE_CORSI : (M[String(m).startsWith(LEZ) ? m.slice(LEZ.length) : m] || {}).colore);
+  const esterne = () => (D.esterne || []).map((x) => ({ esterno: true, email: '', materia: EST + (x.prodotto || 'Ordine'), importo: x.importo, creato: x.creato, ordine: x.ordine, metodo: x.metodo, link: x.link }));
+  const tutteLeVendite = () => D.acquisti.concat(esterne()).sort((a, b) => String(b.creato).localeCompare(String(a.creato)));
   function nomeSezione(s) {
     if (s === 'home') return 'Home'; if (s === 'en') return 'Home inglese';
     const [m, a] = s.split('/');
@@ -478,8 +483,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       case 'verificati': return g.map((d) => (S.verificati[d] || {}).n || 0);
       case 'iscritti': return conta(D.utenti.map((u) => u.creato));
       case 'paganti': return conta(Object.values(S.primoAcquisto));
-      case 'vendite': return conta(D.acquisti.map((a) => a.creato));
-      case 'incasso': { const c = {}; D.acquisti.forEach((a) => { const k = a.creato.slice(0, 10); c[k] = (c[k] || 0) + (Number(a.importo) || 0); }); return g.map((d) => Math.round((c[d] || 0) * 100) / 100); }
+      case 'vendite': return conta(tutteLeVendite().map((a) => a.creato));
+      case 'incasso': { const c = {}; tutteLeVendite().forEach((a) => { const k = a.creato.slice(0, 10); c[k] = (c[k] || 0) + (Number(a.importo) || 0); }); return g.map((d) => Math.round((c[d] || 0) * 100) / 100); }
       case 'ingressi': { const c = {}; D.ingressi.forEach((r) => { c[r.giorno] = (c[r.giorno] || 0) + r.n; }); return g.map((d) => c[d] || 0); }
     }
     return g.map(() => 0);
@@ -825,10 +830,11 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const ev = [];
     S.studenti.filter((u) => u.registrato).forEach((u) => ev.push({ t: u.creato, tipo: 'iscrizione', s: '+', txt: '<b>' + esc(u.nome || u.email) + '</b> si è iscritto' + (u.fonte ? ' <span class="nota">da ' + esc(nomeFonte(u.fonte)) + '</span>' : '') + (u.corso ? ' <span class="chip corso">' + esc(u.corso) + '</span>' : ''), email: u.email }));
     D.acquisti.forEach((a) => ev.push({ t: a.creato, tipo: 'pagamento', s: '€', txt: '<b>' + esc(a.email) + '</b> ha comprato ' + esc(breveMateria(a.materia)) + ' · ' + eur.format(a.importo), email: a.email }));
+    esterne().forEach((a) => ev.push({ t: a.creato, tipo: 'pagamento', s: '€', txt: '<b>' + SITO_CORSI + '</b>: ' + esc(breveMateria(a.materia)) + ' · ' + eur.format(a.importo) + ' <span class="nota">ordine ' + esc(a.ordine) + (a.metodo ? ' · ' + esc(a.metodo) : '') + '</span>', email: '' }));
     D.abilitazioni.filter((a) => a.origine === 'manuale').forEach((a) => ev.push({ t: a.creato, tipo: 'manuale', s: '✓', txt: 'Attivata ' + esc(breveMateria(a.materia)) + ' a <b>' + esc(a.email) + '</b>', email: a.email }));
     ev.sort((a, b) => String(b.t).localeCompare(String(a.t)));
     if (!ev.length) return '<div class="vuoto"><b>Ancora nessuna attività</b>Iscrizioni e pagamenti compariranno qui.</div>';
-    return '<ul class="attivita">' + ev.slice(0, lim).map((e) => '<li data-email="' + esc(e.email) + '" style="cursor:pointer"><span class="bollo ' + e.tipo + '">' + e.s + '</span><span class="testo">' + e.txt + '</span><time>' + fa(e.t) + '</time></li>').join('') + '</ul>';
+    return '<ul class="attivita">' + ev.slice(0, lim).map((e) => '<li' + (e.email ? ' data-email="' + esc(e.email) + '" style="cursor:pointer"' : '') + '><span class="bollo ' + e.tipo + '">' + e.s + '</span><span class="testo">' + e.txt + '</span><time>' + fa(e.t) + '</time></li>').join('') + '</ul>';
   }
 
   function studenti() {
@@ -1070,21 +1076,24 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
 
   function vendite() {
     const g = elencoGiorni(giorni), inc = serie('incasso', giorni), incp = serie('incasso', giorni, giorni), ve = serie('vendite', giorni), vep = serie('vendite', giorni, giorni);
-    const inizio = g[0]; const nel = D.acquisti.filter((a) => a.creato.slice(0, 10) >= inizio);
+    const tutte = tutteLeVendite(), est = esterne();
+    const inizio = g[0]; const nel = tutte.filter((a) => a.creato.slice(0, 10) >= inizio);
     const perM = {}; nel.forEach((a) => { const x = perM[a.materia] ||= { n: 0, e: 0 }; x.n++; x.e += Number(a.importo) || 0; });
-    const medio = nel.length ? somma(nel.map((a) => Number(a.importo) || 0)) / nel.length : 0;
+    const delSito = nel.filter((a) => !a.esterno); // lo scontrino medio riguarda solo le vendite di questo sito
+    const medio = delSito.length ? somma(delSito.map((a) => Number(a.importo) || 0)) / delSito.length : 0;
     $('#vista').innerHTML = '<div class="kpi-riga">' +
       kpi('Incasso lordo', eur.format(somma(inc)), somma(inc), somma(incp), inc, 'var(--c5)') +
       kpi('Vendite', nf.format(somma(ve)), somma(ve), somma(vep), ve, 'var(--c4)') +
-      '<div class="card kpi"><span class="etichetta">Scontrino medio</span><b>' + (nel.length ? eur.format(medio) : '—') + '</b><span class="delta pari">' + giorni + ' giorni</span></div>' +
-      '<div class="card kpi"><span class="etichetta">Incasso da sempre</span><b>' + eur.format(somma(D.totali.map((t) => t.incasso || 0))) + '</b><span class="delta pari">' + nf.format(somma(D.totali.map((t) => t.vendite))) + ' vendite in tutto</span></div></div>' +
+      '<div class="card kpi"><span class="etichetta">Scontrino medio</span><b>' + (delSito.length ? eur.format(medio) : '—') + '</b><span class="delta pari">' + giorni + ' giorni</span></div>' +
+      '<div class="card kpi"><span class="etichetta">Incasso da sempre</span><b>' + eur.format(somma(D.totali.map((t) => t.incasso || 0)) + somma(est.map((a) => Number(a.importo) || 0))) + '</b><span class="delta pari">' + nf.format(somma(D.totali.map((t) => t.vendite)) + est.length) + ' vendite in tutto</span></div></div>' +
       '<div class="due"><section class="card"><header><h2>Incasso giornaliero</h2><span class="nota">importi lordi prima dei rimborsi e delle commissioni</span></header><div class="corpo"><div class="grafico" id="g-incasso"></div></div></section>' +
       '<section class="card"><header><h2>Per materia</h2><span class="nota">' + giorni + ' giorni</span></header><div class="corpo">' +
       barre(A_PAGAMENTO.map((m) => ({ nome: breveMateria(m), valore: Math.round(((perM[m] || {}).e || 0) * 100) / 100, colore: M[m].colore, extra: '' }))
-        .concat([{ nome: 'Lezioni individuali', valore: Math.round(somma(nel.filter((a) => String(a.materia).startsWith(LEZ)).map((a) => Number(a.importo) || 0)) * 100) / 100, colore: 'var(--c4)', extra: '' }]).filter((r) => r.valore > 0).sort((a, b) => b.valore - a.valore), { formato: (x) => eur.format(x), vuoto: 'Nessuna vendita nel periodo' }) +
+        .concat([{ nome: 'Lezioni individuali', valore: Math.round(somma(nel.filter((a) => String(a.materia).startsWith(LEZ)).map((a) => Number(a.importo) || 0)) * 100) / 100, colore: 'var(--c4)', extra: '' },
+          { nome: SITO_CORSI, valore: Math.round(somma(nel.filter((a) => a.esterno).map((a) => Number(a.importo) || 0)) * 100) / 100, colore: COLORE_CORSI, extra: '' }]).filter((r) => r.valore > 0).sort((a, b) => b.valore - a.valore), { formato: (x) => eur.format(x), vuoto: 'Nessuna vendita nel periodo' }) +
       '<p class="nota" style="margin:1rem 0 .3rem">Prezzi attuali</p><div class="scelte">' + A_PAGAMENTO.map((m) => '<span class="chip"><i class="punto" style="background:' + M[m].colore + '"></i>' + esc(breveMateria(m)) + ' · ' + (M[m].prezzo ? eur.format(M[m].prezzo) : '—') + '</span>').join('') + '</div></div></section></div>' +
-      '<section class="card"><header><h2>Pagamenti</h2><a class="bottone" href="/admin/vendite-stripe">Fatture e rimborsi Stripe</a><span class="nota">' + nf.format(D.acquisti.length) + ' in tutto</span></header><div class="tabella"><table><thead><tr><th>Data</th><th>Studente</th><th>Materia</th><th class="destra">Importo</th><th class="solo-largo">Transazione</th></tr></thead><tbody>' +
-      (D.acquisti.length ? D.acquisti.map((a) => '<tr class="cliccabile" data-email="' + esc(a.email) + '"><td>' + dataOra(a.creato) + '</td><td>' + esc(a.email) + '</td><td><i class="punto" style="background:' + coloreVendita(a.materia) + ';margin-right:.4rem"></i>' + esc(breveMateria(a.materia)) + '</td><td class="destra cifra"><b>' + eur.format(a.importo) + '</b></td><td class="nota solo-largo">' + (String(a.transazione).startsWith('pi_') ? 'Stripe · ' : String(a.transazione).startsWith('txn_') ? 'Paddle · ' : '') + esc(a.transazione) + '</td></tr>').join('') :
+      '<section class="card"><header><h2>Pagamenti</h2><a class="bottone" href="/admin/vendite-stripe">Fatture e rimborsi Stripe</a><a class="bottone" href="/admin/entrate">Entrate del sito dei corsi (.it)</a><span class="nota">' + nf.format(tutte.length) + ' in tutto</span></header><div class="tabella"><table><thead><tr><th>Data</th><th>Studente</th><th>Materia</th><th class="destra">Importo</th><th class="solo-largo">Transazione</th></tr></thead><tbody>' +
+      (tutte.length ? tutte.map((a) => (a.esterno ? '<tr><td>' + dataOra(a.creato) + '</td><td><span class="chip">' + SITO_CORSI + '</span></td><td>' : '<tr class="cliccabile" data-email="' + esc(a.email) + '"><td>' + dataOra(a.creato) + '</td><td>' + esc(a.email) + '</td><td>') + '<i class="punto" style="background:' + coloreVendita(a.materia) + ';margin-right:.4rem"></i>' + esc(breveMateria(a.materia)) + '</td><td class="destra cifra"><b>' + eur.format(a.importo) + '</b></td><td class="nota solo-largo">' + (a.esterno ? 'Ordine ' + esc(a.ordine) + (a.metodo ? ' · ' + esc(a.metodo) : '') : (String(a.transazione).startsWith('pi_') ? 'Stripe · ' : String(a.transazione).startsWith('txn_') ? 'Paddle · ' : '') + esc(a.transazione)) + '</td></tr>').join('') :
         '<tr><td colspan="5"><div class="vuoto"><b>Nessun pagamento ancora</b>Le vendite compaiono dopo la conferma del pagamento.</div></td></tr>') + '</tbody></table></div></section>';
     grafico($('#g-incasso'), g, [{ nome: 'Incasso', valori: inc, colore: 'var(--c5)', formato: (x) => eur.format(x) }], { id: 'inc', euro: true, titolo: 'Incasso giornaliero' });
   }

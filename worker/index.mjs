@@ -56,6 +56,7 @@ import { creaTabelleGruppi, archivioGruppi, archivioFileGruppi, gestisciGruppi }
 import { creaTabelleInviti, archivioInviti, gestisciInviti, registraInvitato, dopoAcquistoMateria, scontoInvito } from './inviti.mjs';
 import { creaTabelleBenvenuto, archivioBenvenuto, gestisciBenvenuto, scontoBenvenuto } from './benvenuto.mjs';
 import { creaTabelleCodiciPromo, archivioCodiciPromo, gestisciCodiciPromo } from './codici-promo.mjs';
+import { creaTabelleEntrateEsterne, archivioEntrateEsterne, datiEntrateEsterne, gestisciEntrateEsterne, riceviEmailOrdini } from './entrate-esterne.mjs';
 import { gestisciProvaSemrush } from './prova-semrush.mjs';
 import { creaTabellePacchetti, archivioPacchetti, completaPacchetto } from './pacchetti.mjs';
 import { creaTabelleStripeDigitale, archivioStripeDigitale, gestisciAcquisti, eventoDigitale, recuperaOrdiniDigitali } from './stripe-digitale.mjs';
@@ -238,6 +239,8 @@ export class Archivio {
     creaTabelleStripeDigitale(this.sql);
     // codici promozionali creati in /admin/codici (worker/codici-promo.mjs)
     creaTabelleCodiciPromo(this.sql);
+    // ordini dell'altro sito, quello dei corsi (.it), contati nell'incasso della dashboard (worker/entrate-esterne.mjs)
+    creaTabelleEntrateEsterne(this.sql);
     // PDF dei post di Instagram presi con il solo account gratuito (worker/pdf-post.mjs)
     creaTabellePdfPost(this.sql);
     creaTabellePostvendita(this.sql);
@@ -303,6 +306,7 @@ export class Archivio {
     if (pathname.startsWith('/pren-')) { const r = archivioPrenotazioni(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/inv-')) { const r = archivioInviti(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/cp-')) { const r = archivioCodiciPromo(this, pathname, c); if (r) return Response.json(r); }
+    if (pathname.startsWith('/ee-')) { const r = archivioEntrateEsterne(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/bv-')) { const r = archivioBenvenuto(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/pac-')) return Response.json(archivioPacchetti(this, pathname, c));
     if (pathname.startsWith('/sfi-')) { const r = archivioSfide(this, pathname, c); if (r) return Response.json(r); }
@@ -648,6 +652,8 @@ export class Archivio {
                                 FROM lezioni WHERE stato = 'pagata') ORDER BY creato DESC LIMIT 500`),
           totali: this.righe(`SELECT materia, COUNT(*) AS vendite, SUM(importo) AS incasso FROM acquisti GROUP BY materia
                               UNION ALL SELECT 'lezione:' || materia, COUNT(*), SUM(importo) FROM lezioni WHERE stato = 'pagata' GROUP BY materia`),
+          // ordini dell'altro sito, quello dei corsi (.it): a parte, perché non sono acquisti di studenti di questo sito
+          esterne: datiEntrateEsterne(this),
           // livello e studio di ogni studente (EXP totali in utenti.exp; minuti e risposte dalle tabelle dei livelli)
           // attivita = ultima volta che lo studente ha usato il sito con l'account (pagine, studio, domande), in millisecondi
           utenti: this.righe(`SELECT u.email, u.nome, u.fonte, u.fonte_conversione, u.corso, u.creato, u.ultimo_accesso, u.premium_manuale, u.gm_manuale, u.sospeso, u.sospeso_motivo, GROUP_CONCAT(a.materia, ', ') AS materie,
@@ -1020,6 +1026,16 @@ async function scontoPerMateria(env, io, m, soloOfferta = false, req) {
 
 // ---------- worker ----------
 export default {
+  // Posta in arrivo (Cloudflare Email Routing): le email «Hai ricevuto un nuovo ordine» del sito dei corsi,
+  // inoltrate da Gmail, diventano righe delle entrate in dashboard (worker/entrate-esterne.mjs).
+  async email(message, env, ctx) {
+    try {
+      const r = await riceviEmailOrdini(message, env, aDO);
+      console.log('entrate esterne', JSON.stringify(r));
+    } catch (e) {
+      console.error('entrate esterne: email non letta', String(e?.message || e));
+    }
+  },
   // Cron di Cloudflare (wrangler.jsonc → triggers): ogni mattina il banco di prova di Pi.
   // Alle 16:30 UTC (17:30 in Italia d'inverno) i promemoria per tornare a studiare (worker/promemoria.mjs).
   async scheduled(evento, env, ctx) {
@@ -1100,6 +1116,12 @@ export default {
 
     // Conto alla rovescia dell'offerta di 24 ore dentro le email (worker/timer-email.mjs).
     if (p === '/email/timer.gif' && (req.method === 'GET' || req.method === 'HEAD')) return rispostaTimer(url);
+
+    // Entrate dell'altro sito, quello dei corsi (.it): pagina della dashboard (worker/entrate-esterne.mjs)
+    if (p === '/admin/entrate') {
+      const r = await gestisciEntrateEsterne(req, env, p, { aDO, leggiCookie, leggiToken });
+      if (r) return r;
+    }
 
     const versoCatalogo = versoCatalogoStudio(req, url);
     if (versoCatalogo) return versoCatalogo;
