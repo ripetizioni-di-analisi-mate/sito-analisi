@@ -18,6 +18,7 @@ export interface PostPdf {
 }
 
 export const POST_PDF: PostPdf[] = [
+  { slug: 'come-gestire-ansia-da-esame', data: '2026-12-10', pagine: 9, categoria: 'Metodo di studio', titolo: 'Come gestire l’ansia da esame', descrizione: 'Sei cose da fare prima di un esame o di una verifica, dal mese prima fino al banco, ciascuna con lo studio da cui viene.' },
   { slug: 'goniometria-e-trigonometria', data: '2026-12-09', pagine: 14, categoria: 'Liceo', titolo: 'Goniometria e trigonometria', descrizione: 'Per ogni argomento le formule, un disegno e un esempio svolto, dai radianti ai teoremi sui triangoli.' },
   { slug: '10-domande-orale-analisi-1', data: '2026-12-08', pagine: 8, categoria: 'Analisi 1', titolo: '10 domande da orale di Analisi 1', descrizione: 'Dieci domande a cui si risponde sì o no, ciascuna con la risposta e la spiegazione completa: continuità, monotonia, serie, integrali impropri.' },
   { slug: 'analisi-2-tre-esercizi-disegnati', data: '2026-12-08', pagine: 10, categoria: 'Analisi 2', titolo: 'Tre esercizi d’esame di Analisi 2', descrizione: 'Tre esercizi d’esame di Analisi 2, ognuno con il suo disegno: il baricentro di una torre di raffreddamento, il flusso attraverso un’antenna parabolica e il teorema di Stokes su una cupola.' },
