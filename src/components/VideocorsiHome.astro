@@ -1,0 +1,68 @@
+---
+// Videocorsi in vista nella home, sotto la ricerca (11/12/2026, versione B «elenco a righe» scelta da Carmine fra tre):
+// per ora visibile solo agli account GM (data-orientamento-gm, verificato in Base.astro con /api/io);
+// un riquadro con i cinque videocorsi, uno per riga, con lezioni, ore, materie del sito incluse e prezzo.
+import { MATERIE } from '../data/materie';
+import { VIDEOCORSI, oreTotali, prezzoSeparato } from '../data/videocorsi';
+const nome = (s: string) => MATERIE.find((m) => m.slug === s)?.breve ?? s;
+const breveTitolo = (v: (typeof VIDEOCORSI)[number]) => v.titolo.replace(/^Videocorso di /, '');
+const play = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2" fill="currentColor"/><path d="M8.2 6.4v7.2l5.6-3.6z" fill="#fff"/></svg>';
+---
+  <section class="vh vh-b" aria-labelledby="vh-b-titolo" data-orientamento-gm hidden>
+    <div class="vh-b-testa">
+      <h2 id="vh-b-titolo"><span class="vh-b-icona" set:html={play} /><span>Videocorsi di Carmine<small>video e PDF di ogni lezione</small></span></h2>
+      <a href="/videocorsi">Come funzionano</a>
+    </div>
+    <ul class="vh-b-righe">
+      {VIDEOCORSI.slice().sort((a, b) => Number(!!a.pacchettoDi) - Number(!!b.pacchettoDi)).map((v) => (
+        <li style={`--vc: ${v.colore}`} data-video={v.slug}>
+          <a href={`/videocorsi/${v.slug}`}>
+            <span class="vh-b-nome">{breveTitolo(v)}{v.pacchettoDi && <em>insieme</em>}</span>
+            <span class="vh-b-dati">{v.lezioni} lezioni · circa {oreTotali(v)} ore</span>
+            <span class="vh-b-incl">{v.sblocca.map((s) => <span>{nome(s)}</span>)}</span>
+            <span class="vh-b-prezzo">{v.prezzo} €{v.pacchettoDi && <small>invece di {prezzoSeparato(v)} €</small>}</span>
+            <span class="vh-b-freccia" aria-hidden="true">›</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="vh-b-nota">Con ogni videocorso le materie indicate si sbloccano sul sito.</p>
+  </section>
+
+<style>
+  .vh { margin: 1.4rem 0 1.6rem; font-family: var(--ui); }
+  .vh[hidden] { display: none; }
+  .vh h2 { margin: 0; }
+  .vh a { text-decoration: none; color: inherit; }
+
+  /* B · elenco a righe */
+  .vh-b { border: 1px solid var(--riga); border-radius: 10px; background: white; overflow: hidden; }
+  .vh-b-testa { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; border-bottom: 1px solid var(--riga); background: var(--carta); }
+  .vh-b h2 { display: flex; align-items: center; gap: 0.5rem; font-family: var(--titoli); font-size: 1.2rem; font-weight: 600; }
+  .vh-b h2 small { font-family: var(--ui); font-size: 0.82rem; font-weight: 400; color: var(--inchiostro-2); margin-left: 0.3rem; }
+  .vh-b-icona { display: inline-grid; width: 1.3rem; height: 1.3rem; color: var(--accento); }
+  .vh-b-icona :global(svg) { width: 100%; height: 100%; }
+  .vh-b-testa > a { font-size: 0.88rem; color: var(--accento); text-decoration: underline; text-underline-offset: 2px; }
+  .vh-b-righe { list-style: none; margin: 0; padding: 0; }
+  .vh-b-righe li + li { border-top: 1px solid var(--riga); }
+  .vh-b-righe a { display: grid; grid-template-columns: 13.5rem 1fr auto auto 1rem; align-items: center; gap: 0.9rem; padding: 0.7rem 1rem 0.7rem 0.85rem; border-left: 3px solid var(--vc); }
+  .vh-b-righe a:hover { background: var(--carta); }
+  .vh-b-nome { font-family: var(--titoli); font-size: 1.06rem; font-weight: 600; color: var(--inchiostro); }
+  .vh-b-nome em { font-style: normal; font-family: var(--ui); font-size: 0.72rem; font-weight: 700; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 99px; background: var(--bronzo-fondo); color: var(--bronzo); vertical-align: 0.12rem; }
+  .vh-b-dati { font-size: 0.86rem; color: var(--inchiostro-2); }
+  .vh-b-incl { display: flex; gap: 0.25rem; flex-wrap: wrap; justify-content: flex-end; }
+  .vh-b-incl span { font-size: 0.74rem; font-weight: 600; padding: 0.06rem 0.45rem; border-radius: 99px; color: var(--vc); background: color-mix(in srgb, var(--vc) 10%, white); }
+  .vh-b-prezzo { font-weight: 700; font-size: 1.05rem; text-align: right; min-width: 4.2rem; }
+  .vh-b-prezzo small { display: block; font-size: 0.72rem; font-weight: 600; color: #2e7d4f; }
+  .vh-b-freccia { color: var(--inchiostro-2); font-size: 1.3rem; }
+  .vh-b-nota { margin: 0; padding: 0.55rem 1rem; border-top: 1px solid var(--riga); font-size: 0.84rem; color: var(--inchiostro-2); background: var(--carta); }
+  @media (max-width: 40rem) {
+    .vh-b-testa { align-items: flex-start; gap: 0.8rem; }
+    .vh-b h2 small { display: block; margin: 0.1rem 0 0; }
+    .vh-b-testa > a { white-space: nowrap; margin-top: 0.25rem; }
+    .vh-b-righe a { grid-template-columns: 1fr auto 1rem; grid-template-areas: 'n p f' 'd p f' 'i i i'; gap: 0.15rem 0.6rem; }
+    .vh-b-nome { grid-area: n; } .vh-b-dati { grid-area: d; } .vh-b-prezzo { grid-area: p; } .vh-b-freccia { grid-area: f; }
+    .vh-b-incl { grid-area: i; justify-content: flex-start; margin-top: 0.3rem; }
+  }
+
+</style>

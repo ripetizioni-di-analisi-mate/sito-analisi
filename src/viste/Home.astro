@@ -13,6 +13,7 @@ import SpazioStudente from '../components/SpazioStudente.astro';
 import MaterialiStudente from '../components/MaterialiStudente.astro';
 import GratisHome from '../components/GratisHome.astro';
 import PacchettiHome from '../components/PacchettiHome.astro';
+import VideocorsiHome from '../components/VideocorsiHome.astro';
 import PercorsiHome from '../components/PercorsiHome.astro';
 import FasciaFeste from '../components/FasciaFeste.astro';
 import NotaSuperiori from '../components/NotaSuperiori.astro';
@@ -119,6 +120,8 @@ const icona = {
     <p class="nota-anteprima solo-ospiti"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z"/><circle cx="10" cy="10" r="2.5"/></svg>{t.homeAnteprima}</p>
   )}
   {!usa && lingua !== 'it' && <div class="risorse-home"><GratisHome lingua={lingua} /></div>}
+  {/* 11/12/2026, scelta di Carmine (versione B): i videocorsi tutti in vista sotto la ricerca; per ora anteprima solo per gli account GM. */}
+  {lingua === 'it' && !usa && <VideocorsiHome />}
   {lingua === 'it' && <div class="solo-ospiti"><PacchettiHome /></div>}
   <PercorsiHome lingua={lingua} gruppi={gruppi} />
   {usa && <p class="esito-ricerca-usa" role="status" data-esito-usa hidden></p>}
