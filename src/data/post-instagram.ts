@@ -18,6 +18,7 @@ export interface PostPdf {
 }
 
 export const POST_PDF: PostPdf[] = [
+  { slug: 'esercitazione-esame-scritto-analisi-1', data: '2026-12-11', pagine: 19, categoria: 'Analisi 1', titolo: 'Esercitazione per l’esame scritto di Analisi 1', descrizione: '32 esercizi su limiti, derivate, integrali e serie, dal più semplice al più difficile, tutti svolti.' },
   { slug: 'come-gestire-ansia-da-esame', data: '2026-12-10', pagine: 9, categoria: 'Metodo di studio', titolo: 'Come gestire l’ansia da esame', descrizione: 'Sei cose da fare prima di un esame o di una verifica, dal mese prima fino al banco, ciascuna con lo studio da cui viene.' },
   { slug: 'statistica-in-9-mappe', data: '2026-12-10', pagine: 11, categoria: 'Statistica', titolo: 'Statistica in 9 mappe', descrizione: 'Statistica descrittiva, calcolo combinatorio, probabilità, distribuzioni discrete e continue, campionamento, intervalli di confidenza, test di ipotesi, regressione lineare.' },
   { slug: 'goniometria-e-trigonometria', data: '2026-12-09', pagine: 14, categoria: 'Liceo', titolo: 'Goniometria e trigonometria', descrizione: 'Per ogni argomento le formule, un disegno e un esempio svolto, dai radianti ai teoremi sui triangoli.' },
