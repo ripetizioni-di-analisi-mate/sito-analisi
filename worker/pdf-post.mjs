@@ -1,18 +1,214 @@
-// PDF dei post di Instagram. Dall'08/12/2026 sera (richiesta di Carmine: «lascia tutti gratuiti i PDF») ogni account,
-// anche gratuito, scarica tutti i post senza limite; serve solo l'iscrizione. Il limite di 5 post a scelta e lo sblocco
-// «Tutti i PDF dei post» a 39 € (stessa giornata) sono stati tolti. La tabella post_scaricati resta con i dati già
-// raccolti ma non viene più scritta.
-import { POST_PDF } from '../src/data/post-instagram.ts';
+// PDF dei post di Instagram.
+//
+// Collegamento con Instagram (12/12/2026, richiesta di Carmine: i commenti sotto i post erano calati perché il PDF
+// si prendeva direttamente dal sito; «il sito deve sapere da solo se chi scarica mi segue e ha commentato»).
+// Per scaricare il PDF di un post servono, oltre all'account del sito, due requisiti:
+//   1. seguire la pagina Instagram;  2. aver commentato sotto quel post.
+// Lo studente collega una volta sola il suo profilo: il sito gli mostra un codice (RDA-XXXXX), lui lo manda in DM
+// alla pagina e il sito, trovato il messaggio, lega l'account al profilo. Da lì in poi a ogni download il sito
+// controlla su Instagram il follow (ogni volta) e il commento (una volta per post, poi resta registrato).
+// Il passaggio dal DM è necessario: Instagram dice se una persona segue la pagina solo dopo che quella persona ha
+// scritto alla pagina, ed è anche la prova che il profilo è suo. Accesso a Instagram: worker/instagram.mjs.
+//
+// Interruttore PDF_POST_INSTAGRAM in wrangler.jsonc: "0" spento (tutti i PDF con il solo account, come dall'08/12),
+// "gm" attivo solo per gli account GM (prova), "1" attivo per tutti. Con "1" scaricano senza requisiti gli account GM
+// e chi aveva comprato «Tutti i PDF dei post». Se Instagram non è configurato vale sempre "0".
+// Chi ha già il commento registrato non resta bloccato se Instagram non risponde.
+//
+// Storia: 08/12 mattina limite di 5 post a scelta, 08/12 sera tutti gratis con l'account. La tabella post_scaricati
+// resta con i dati di allora e non viene più scritta.
+import { POST_PDF, CHIAVE_TUTTI_I_POST } from '../src/data/post-instagram.ts';
+import { instagramConfigurato, chiamaInstagram, nuovoCodiceCollegamento, scriviCodice, cercaCodiceNeiDm, seguePagina, haCommentato, elencoPost, PAGINA_INSTAGRAM } from './instagram.mjs';
 
-const SLUG = new Set(POST_PDF.map((p) => p.slug));
-export const postEsiste = (slug) => SLUG.has(slug);
+const PER_SLUG = new Map(POST_PDF.map((p) => [p.slug, p]));
+export const postEsiste = (slug) => PER_SLUG.has(slug);
+// Controlli su Instagram ammessi in un giorno per account (collegamento e download insieme).
+export const CONTROLLI_AL_GIORNO = 80;
+const DURATA_CODICE = 24 * 3600 * 1000;
+const DURATA_PASS = 3 * 60 * 1000;
 
 export function creaTabellePdfPost(sql) {
   sql.exec(`CREATE TABLE IF NOT EXISTS post_scaricati (
     email TEXT NOT NULL, slug TEXT NOT NULL, creato TEXT NOT NULL, PRIMARY KEY (email, slug));`);
+  // profilo Instagram collegato all'account del sito: un profilo vale per un solo account
+  sql.exec(`CREATE TABLE IF NOT EXISTS ig_collegamenti (
+    email TEXT PRIMARY KEY, igsid TEXT NOT NULL UNIQUE, username TEXT NOT NULL, creato TEXT NOT NULL);`);
+  // codice da mandare in DM per collegare il profilo
+  sql.exec(`CREATE TABLE IF NOT EXISTS ig_codici (
+    email TEXT PRIMARY KEY, codice TEXT NOT NULL UNIQUE, creato INTEGER NOT NULL);`);
+  // post per cui il commento dello studente è già stato trovato
+  sql.exec(`CREATE TABLE IF NOT EXISTS post_sbloccati (
+    email TEXT NOT NULL, slug TEXT NOT NULL, creato TEXT NOT NULL, PRIMARY KEY (email, slug));`);
+  sql.exec(`CREATE TABLE IF NOT EXISTS ig_controlli (
+    email TEXT NOT NULL, giorno TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (email, giorno));`);
+  // codice breve del post → numero del post per le chiamate a Instagram
+  sql.exec(`CREATE TABLE IF NOT EXISTS ig_media (shortcode TEXT PRIMARY KEY, media_id TEXT NOT NULL);`);
 }
 
-// Stato per la pagina /post-instagram: con l'account si scarica tutto.
-export async function statoPdfPost(env, io) {
-  return io ? { collegato: true, tutti: true } : { collegato: false };
+const oggi = () => new Date().toISOString().slice(0, 10);
+
+// ---------- archivio (Durable Object) ----------
+export function archivioPdfPost(o, p, c) {
+  switch (p) {
+    case '/pdfpost-stato': { // { email } → { collegamento: { igsid, username } | null, sbloccati: [slug] }
+      const collegamento = o.riga('SELECT igsid, username FROM ig_collegamenti WHERE email = ?', c.email);
+      return { collegamento, sbloccati: o.righe('SELECT slug FROM post_sbloccati WHERE email = ? ORDER BY creato', c.email).map((r) => r.slug) };
+    }
+    case '/pdfpost-codice': { // { email, codice } → codice in corso (quello proposto diventa il nuovo se serve)
+      const r = o.riga('SELECT codice, creato FROM ig_codici WHERE email = ?', c.email);
+      if (r && Date.now() - r.creato < DURATA_CODICE) return r;
+      const creato = Date.now();
+      o.sql.exec('DELETE FROM ig_codici WHERE email = ? OR creato < ?', c.email, creato - 7 * DURATA_CODICE);
+      if (o.riga('SELECT 1 AS x FROM ig_codici WHERE codice = ?', c.codice)) return { errore: 'doppio' };
+      o.sql.exec('INSERT INTO ig_codici (email, codice, creato) VALUES (?, ?, ?)', c.email, c.codice, creato);
+      return { codice: c.codice, creato };
+    }
+    case '/pdfpost-collega': { // { email, igsid, username }
+      const altro = o.riga('SELECT email FROM ig_collegamenti WHERE igsid = ?', c.igsid);
+      if (altro && altro.email !== c.email) return { errore: 'altro' };
+      o.sql.exec(`INSERT INTO ig_collegamenti (email, igsid, username, creato) VALUES (?, ?, ?, ?)
+                  ON CONFLICT(email) DO UPDATE SET igsid = excluded.igsid, username = excluded.username, creato = excluded.creato`,
+        c.email, c.igsid, c.username, new Date().toISOString());
+      o.sql.exec('DELETE FROM ig_codici WHERE email = ?', c.email);
+      return { ok: true };
+    }
+    case '/pdfpost-scollega': // { email }: i commenti registrati erano del profilo di prima
+      o.sql.exec('DELETE FROM ig_collegamenti WHERE email = ?', c.email);
+      o.sql.exec('DELETE FROM post_sbloccati WHERE email = ?', c.email);
+      return { ok: true };
+    case '/pdfpost-nome': // { email, username }: il profilo ha cambiato nome
+      o.sql.exec('UPDATE ig_collegamenti SET username = ? WHERE email = ?', c.username, c.email);
+      return { ok: true };
+    case '/pdfpost-sblocca': // { email, slug }: commento trovato
+      if (!postEsiste(c.slug)) return { errore: 'post' };
+      o.sql.exec('INSERT OR IGNORE INTO post_sbloccati (email, slug, creato) VALUES (?, ?, ?)', c.email, c.slug, new Date().toISOString());
+      return { ok: true };
+    case '/pdfpost-conta': { // { email } → { n }: un controllo in più oggi
+      o.sql.exec(`INSERT INTO ig_controlli (email, giorno, n) VALUES (?, ?, 1)
+                  ON CONFLICT(email, giorno) DO UPDATE SET n = n + 1`, c.email, oggi());
+      o.sql.exec("DELETE FROM ig_controlli WHERE giorno < date('now', '-7 days')");
+      return { n: o.riga('SELECT n FROM ig_controlli WHERE email = ? AND giorno = ?', c.email, oggi()).n };
+    }
+    case '/pdfpost-media': // { shortcode } → { media_id } o { media_id: null }
+      return { media_id: o.riga('SELECT media_id FROM ig_media WHERE shortcode = ?', c.shortcode)?.media_id ?? null };
+    case '/pdfpost-media-salva': // { righe: [[shortcode, media_id], …] }
+      for (const [s, m] of c.righe || []) o.sql.exec('INSERT INTO ig_media (shortcode, media_id) VALUES (?, ?) ON CONFLICT(shortcode) DO UPDATE SET media_id = excluded.media_id', s, m);
+      return { ok: true };
+    case '/pdfpost-numeri': // per la pagina di prova della dashboard
+      return {
+        collegati: o.riga('SELECT count(*) AS n FROM ig_collegamenti').n,
+        sbloccati: o.riga('SELECT count(*) AS n FROM post_sbloccati').n,
+      };
+    default:
+      return null;
+  }
+}
+
+// ---------- Worker ----------
+// h = { archivio(percorso, dati), firma(dati), leggi(token) }
+const interruttore = (env) => (instagramConfigurato(env) ? String(env.PDF_POST_INSTAGRAM || '0') : '0');
+// 'instagram' = servono follow e commento; 'libero' = basta l'account
+export function modoPdfPost(env, io) {
+  const m = interruttore(env);
+  return m === '1' || (m === 'gm' && io?.gm) ? 'instagram' : 'libero';
+}
+const senzaRequisiti = (env, io) =>
+  modoPdfPost(env, io) === 'libero' || Boolean(io?.materie?.includes(CHIAVE_TUTTI_I_POST)) || Boolean(io?.gm && interruttore(env) === '1');
+
+// Stato per la pagina /post-instagram.
+export async function statoPdfPost(env, io, h) {
+  if (!io) return { collegato: false, modo: modoPdfPost(env, null) };
+  if (senzaRequisiti(env, io)) return { collegato: true, modo: modoPdfPost(env, io), tutti: true };
+  const s = await h.archivio('/pdfpost-stato', { email: io.email });
+  const stato = { collegato: true, modo: 'instagram', tutti: false, pagina: PAGINA_INSTAGRAM, sbloccati: s.sbloccati };
+  if (s.collegamento) return { ...stato, instagram: s.collegamento.username };
+  let c = await h.archivio('/pdfpost-codice', { email: io.email, codice: nuovoCodiceCollegamento() });
+  if (c.errore) c = await h.archivio('/pdfpost-codice', { email: io.email, codice: nuovoCodiceCollegamento() });
+  return { ...stato, instagram: null, codice: c.codice ? scriviCodice(c.codice) : null };
+}
+
+async function entroIlLimite(io, h) {
+  return (await h.archivio('/pdfpost-conta', { email: io.email })).n <= CONTROLLI_AL_GIORNO;
+}
+
+// «Ho inviato il codice»: cerca il DM e collega il profilo. { ok, instagram } oppure { errore }.
+export async function collegaInstagram(env, io, h) {
+  if (senzaRequisiti(env, io)) return { errore: 'spento' };
+  const s = await h.archivio('/pdfpost-stato', { email: io.email });
+  if (s.collegamento) return { ok: true, instagram: s.collegamento.username };
+  if (!(await entroIlLimite(io, h))) return { errore: 'troppi' };
+  const c = await h.archivio('/pdfpost-codice', { email: io.email, codice: nuovoCodiceCollegamento() });
+  if (!c.codice) return { errore: 'riprova' };
+  let trovato;
+  try { trovato = await cercaCodiceNeiDm(env, c.codice, c.creato); }
+  catch (e) { console.log('pdf-post collega', e.message); return { errore: 'instagram' }; }
+  if (!trovato) return { errore: 'non-trovato' };
+  const r = await h.archivio('/pdfpost-collega', { email: io.email, igsid: trovato.igsid, username: trovato.username });
+  if (r.errore) return { errore: r.errore };
+  return { ok: true, instagram: trovato.username };
+}
+
+async function numeroDelPost(env, shortcode, h) {
+  const { media_id } = await h.archivio('/pdfpost-media', { shortcode });
+  if (media_id) return media_id;
+  const righe = await elencoPost(env);
+  if (righe.length) await h.archivio('/pdfpost-media-salva', { righe });
+  return righe.find(([s]) => s === shortcode)?.[1] ?? null;
+}
+
+// I requisiti per scaricare il PDF di un post. { ok: true } oppure { ok: false, manca: [...] } con
+// 'collegamento', 'segui', 'commento'; oppure { ok: false, errore: 'instagram' | 'troppi' | 'post' }.
+export async function verificaPost(env, io, slug, h) {
+  const post = PER_SLUG.get(slug);
+  if (!post) return { ok: false, errore: 'post' };
+  if (senzaRequisiti(env, io)) return { ok: true };
+  const s = await h.archivio('/pdfpost-stato', { email: io.email });
+  if (!s.collegamento) return { ok: false, manca: ['collegamento'] };
+  const { igsid, username } = s.collegamento;
+  const registrato = s.sbloccati.includes(slug);
+  if (!(await entroIlLimite(io, h))) return { ok: false, errore: 'troppi' };
+  let segue, commento = registrato;
+  try {
+    const profilo = await seguePagina(env, igsid);
+    segue = profilo.segue;
+    if (profilo.username && profilo.username !== username) await h.archivio('/pdfpost-nome', { email: io.email, username: profilo.username });
+    if (!commento) {
+      const numero = await numeroDelPost(env, post.ig, h);
+      if (!numero) return { ok: false, errore: 'instagram' };
+      commento = await haCommentato(env, numero, igsid, profilo.username || username);
+      if (commento) await h.archivio('/pdfpost-sblocca', { email: io.email, slug });
+    }
+  } catch (e) {
+    console.log('pdf-post verifica', e.message);
+    // Instagram non risponde: chi aveva già il commento registrato scarica lo stesso
+    return registrato ? { ok: true } : { ok: false, errore: 'instagram' };
+  }
+  const manca = [...(segue ? [] : ['segui']), ...(commento ? [] : ['commento'])];
+  return manca.length ? { ok: false, manca } : { ok: true };
+}
+
+// Lasciapassare di pochi minuti: la pagina controlla i requisiti e poi apre il PDF senza un secondo controllo.
+export const lasciapassare = (io, slug, h) => h.firma({ scopo: 'pdf-post', email: io.email, slug, fino: Date.now() + DURATA_PASS });
+export async function lasciapassareValido(io, slug, token, h) {
+  if (!token) return false;
+  const d = await Promise.resolve(h.leggi(token)).catch(() => null);
+  return Boolean(d && d.scopo === 'pdf-post' && d.email === io.email && d.slug === slug && d.fino > Date.now());
+}
+
+// Pagina di prova per Carmine: /admin/instagram (dice se il sito riesce a parlare con Instagram).
+export async function provaInstagram(env, h) {
+  const riga = (nome, valore) => `<tr><th style="text-align:left;padding:.3rem 1rem .3rem 0">${nome}</th><td>${valore}</td></tr>`;
+  let esito = 'non configurato: manca la chiave (COMPOSIO_API_KEY) nelle impostazioni di Cloudflare';
+  if (instagramConfigurato(env)) {
+    try {
+      const io = await chiamaInstagram(env, '/me', { fields: 'username' });
+      esito = `funziona, profilo letto: @${String(io.username || '').replace(/[^\w.]/g, '')}`;
+    } catch (e) { esito = `la chiave c'è ma Instagram non risponde: ${String(e.message).replace(/[<>&]/g, '')}`; }
+  }
+  const n = await h.archivio('/pdfpost-numeri', {});
+  const stato = { 0: 'spento (i PDF si scaricano con il solo account)', gm: 'attivo solo per gli account GM (prova)', 1: 'attivo per tutti' }[interruttore(env)] || interruttore(env);
+  return new Response(`<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Collegamento con Instagram</title>
+<body style="font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem"><h1 style="font-size:1.4rem">Collegamento con Instagram</h1>
+<table>${riga('Accesso a Instagram', esito)}${riga('PDF dei post', stato)}${riga('Profili collegati', n.collegati)}${riga('Commenti registrati', n.sbloccati)}</table>
+<p><a href="/admin">Torna alla dashboard</a></p></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 }

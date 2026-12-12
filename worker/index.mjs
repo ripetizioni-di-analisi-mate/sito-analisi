@@ -38,7 +38,7 @@ import { ROBOT, fonteIngresso, fonteStorica, cookieAttribuzione, fonteIscrizione
 import { speseMeta } from './meta-ads.mjs';
 import { PERIODI_DASHBOARD } from './periodi.mjs';
 import { MATERIE } from '../src/data/materie.ts';
-import { creaTabellePdfPost, statoPdfPost, postEsiste } from './pdf-post.mjs';
+import { creaTabellePdfPost, archivioPdfPost, statoPdfPost, collegaInstagram, verificaPost, lasciapassare, lasciapassareValido, provaInstagram, postEsiste } from './pdf-post.mjs';
 import { capitoli, abilitaDi, materieGuidate, materieDelleBasi, creaStato, prossima, registra, esito as esitoGuidato, progresso as progressoGuidato, creaTabelleStudioGuidato, archivioStudioGuidato, domandaPubblica, rimandiDomanda } from './studio-guidato.mjs';
 import { raccontaInStreaming, capisciBlocco, creaTabelleIA, archivioIA } from './studio-guidato-ia.mjs';
 import { VIDEOCORSI, chiaveVideo } from '../src/data/videocorsi.ts';
@@ -126,6 +126,12 @@ function leggiCookie(req, nome) {
   const m = (req.headers.get('cookie') || '').match(new RegExp(`(?:^|;\\s*)${nome}=([^;]+)`));
   return m ? decodeURIComponent(m[1]) : null;
 }
+// Servizi passati a worker/pdf-post.mjs (PDF dei post di Instagram): archivio e firma del lasciapassare.
+const serviziPdfPost = (env) => ({
+  archivio: (percorso, dati) => aDO(env, percorso, dati),
+  firma: (dati) => firmaToken(env, dati),
+  leggi: (token) => leggiToken(env, token),
+});
 
 // ---------- password ----------
 async function hashPassword(password, saleB64, iterazioni = ITERAZIONI_PBKDF2) {
@@ -306,6 +312,7 @@ export class Archivio {
     if (pathname.startsWith('/pren-')) { const r = archivioPrenotazioni(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/inv-')) { const r = archivioInviti(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/cp-')) { const r = archivioCodiciPromo(this, pathname, c); if (r) return Response.json(r); }
+    if (pathname.startsWith('/pdfpost-')) { const r = archivioPdfPost(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/ee-')) { const r = archivioEntrateEsterne(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/bv-')) { const r = archivioBenvenuto(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/pac-')) return Response.json(archivioPacchetti(this, pathname, c));
@@ -1123,6 +1130,14 @@ export default {
       if (r) return r;
     }
 
+    // Prova del collegamento con Instagram per i PDF dei post (worker/pdf-post.mjs): solo dalla dashboard
+    if (p === '/admin/instagram') {
+      const ma = leggiCookie(req, 'admin');
+      const sess = ma ? await leggiToken(env, ma) : null;
+      if (!sess?.admin) return Response.redirect(`${url.origin}/admin`, 302);
+      return provaInstagram(env, serviziPdfPost(env));
+    }
+
     const versoCatalogo = versoCatalogoStudio(req, url);
     if (versoCatalogo) return versoCatalogo;
 
@@ -1137,10 +1152,24 @@ export default {
       // codice promozionale scritto nella pagina di acquisto (worker/codici-promo.mjs)
       codicePromo: (io, codice) => aDO(env, '/cp-verifica', { codice, email: io ? io.email : '' }) };
     if (p.startsWith('/api/acquisti/')) return gestisciAcquisti(req, env, p, serviziAcquisto);
-    // PDF dei post di Instagram: stato per la pagina /post-instagram (con l'account si scarica tutto)
-    if (p === '/api/post-pdf' && req.method === 'GET') {
+    // PDF dei post di Instagram (worker/pdf-post.mjs): stato per la pagina /post-instagram e, dal 12/12/2026,
+    // collegamento del profilo Instagram e controllo dei requisiti (follow e commento sotto il post).
+    if (p === '/api/post-pdf' || p.startsWith('/api/post-pdf/')) {
+      const senzaCopia = { 'cache-control': 'private, no-store' };
+      const servizi = serviziPdfPost(env);
       const io = await utenteCollegato(env, req).catch(() => null);
-      return json(await statoPdfPost(env, io), 200, { 'cache-control': 'private, no-store' });
+      if (p === '/api/post-pdf' && req.method === 'GET') return json(await statoPdfPost(env, io, servizi), 200, senzaCopia);
+      if (req.method !== 'POST') return json({ errore: 'Metodo non consentito.' }, 405, senzaCopia);
+      if (!io) return json({ errore: 'accedi' }, 401, senzaCopia);
+      if (p === '/api/post-pdf/collega') return json(await collegaInstagram(env, io, servizi), 200, senzaCopia);
+      if (p === '/api/post-pdf/scollega') return json(await aDO(env, '/pdfpost-scollega', { email: io.email }), 200, senzaCopia);
+      if (p === '/api/post-pdf/verifica') {
+        const corpo = await req.json().catch(() => ({}));
+        const slug = String(corpo.slug || '');
+        const esito = await verificaPost(env, io, slug, servizi);
+        return json(esito.ok ? { ok: true, pass: await lasciapassare(io, slug, servizi) } : esito, 200, senzaCopia);
+      }
+      return json({ errore: 'Non trovato.' }, 404, senzaCopia);
     }
     if (p.startsWith('/api/stripe/postvendita/') || p === '/admin/vendite-stripe' || p.startsWith('/admin/vendite-stripe/'))
       return gestisciPostvendita(req, env, p, { aDO, utenteCollegato, leggiCookie, leggiToken, json });
@@ -2052,9 +2081,17 @@ export default {
     if (pdfPost) {
       const io = await utenteCollegato(env, req).catch(() => null);
       if (!io) return new Response(null, { status: 302, headers: { location: `/accedi?nuovo=1&dopo=${encodeURIComponent(`/post-instagram#${pdfPost[1]}`)}`, 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
-      // Dall'08/12/2026 sera (richiesta di Carmine) tutti i post si scaricano gratis con un account, senza limite.
+      // Dal 12/12/2026 (richiesta di Carmine), con PDF_POST_INSTAGRAM attivo, il PDF si rilascia a chi segue la pagina
+      // Instagram e ha commentato sotto il post (worker/pdf-post.mjs). La pagina fa il controllo e apre il PDF con un
+      // lasciapassare di pochi minuti; chi arriva qui senza, viene controllato adesso e, se manca qualcosa, torna
+      // alla pagina, che gli dice che cosa manca.
       const altrove = (location) => new Response(null, { status: 302, headers: { location, 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
       if (!postEsiste(pdfPost[1])) return altrove('/post-instagram');
+      const servizi = serviziPdfPost(env);
+      if (!(await lasciapassareValido(io, pdfPost[1], url.searchParams.get('pass'), servizi))) {
+        const esito = await verificaPost(env, io, pdfPost[1], servizi);
+        if (!esito.ok) return altrove(`/post-instagram?post=${pdfPost[1]}&manca=${(esito.manca || [esito.errore || 'instagram']).join('.')}#${pdfPost[1]}`);
+      }
       const r = await env.ASSETS.fetch(senzaCondizioni(req));
       if (r.status !== 200) return new Response(null, { status: 302, headers: { location: '/post-instagram', 'cache-control': 'no-store' } });
       const out = new Response(r.body, r);

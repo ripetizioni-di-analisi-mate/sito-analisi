@@ -1,5 +1,7 @@
 // PDF dei post di Instagram: dall'08/12/2026 sera tutti gratis con un account, senza limite; gli ospiti vanno
-// all'iscrizione. Worker vero, SQLite in memoria, come strumenti/sospensione.test.mjs.
+// all'iscrizione. Dal 12/12/2026, con il collegamento con Instagram attivo (PDF_POST_INSTAGRAM), servono il follow
+// della pagina e un commento sotto il post: qui Instagram è finto (env.INSTAGRAM_PROVA).
+// Worker vero, SQLite in memoria, come strumenti/sospensione.test.mjs.
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
@@ -22,7 +24,7 @@ const origine = 'https://ripetizionidianalisi.com';
 const pwAdmin = 'solo-test-dashboard';
 const indirizzo = 'studente@test.invalid';
 
-function banco(t) {
+function banco(t, extra = {}) {
   const db = new DatabaseSync(':memory:');
   t.after(() => db.close());
   let alarm = null;
@@ -43,6 +45,7 @@ function banco(t) {
   const env = {
     CHIAVE_ACCESSO: 'test-only-pdf-post', VENDITA: '1', ADMIN_PASSWORD: pwAdmin,
     ASSETS: { fetch: async () => new Response('%PDF-finto', { status: 200, headers: { 'content-type': 'application/pdf' } }) },
+    ...extra,
   };
   const ar = new Archivio({ storage }, env);
   env.ARCHIVIO = { idFromName: () => 'test', get: () => ({ fetch: (url, init) => ar.fetch(new Request(url, init)) }) };
@@ -76,14 +79,14 @@ test('ospite: sempre all’iscrizione', async (t) => {
   const r = await scarica(b, new Map(), perData[0].slug);
   assert.equal(r.status, 302);
   assert.match(r.headers.get('location'), /^\/accedi\?nuovo=1/);
-  assert.deepEqual(await stato(b, new Map()), { collegato: false });
+  assert.deepEqual(await stato(b, new Map()), { collegato: false, modo: 'libero' });
 });
 
 test('account gratuito: scarica tutti i post, senza limite', async (t) => {
   const b = banco(t);
   const studente = new Map();
   assert.equal((await b.api(studente, '/api/registrati', { email: indirizzo, password: 'solo-test-pdf-post', nome: 'Studente' })).status, 200);
-  assert.deepEqual(await stato(b, studente), { collegato: true, tutti: true });
+  assert.deepEqual(await stato(b, studente), { collegato: true, modo: 'libero', tutti: true });
   for (const p of perData) {
     const r = await scarica(b, studente, p.slug);
     assert.equal(r.status, 200, p.slug);
@@ -92,4 +95,136 @@ test('account gratuito: scarica tutti i post, senza limite', async (t) => {
   assert.equal(b.db.prepare('SELECT COUNT(*) AS n FROM post_scaricati').get().n, 0);
   assert.equal(b.db.prepare("SELECT COALESCE(SUM(n), 0) AS n FROM eventi WHERE evento = 'pdf-post'").get().n, perData.length);
   assert.equal((await scarica(b, studente, 'post-che-non-esiste')).status, 302);
+});
+
+// ---------- collegamento con Instagram ----------
+// Instagram finto: messaggi in DM, chi segue la pagina, commenti sotto i post.
+function instagramFinto() {
+  const ig = { dm: [], seguono: new Set(), commenti: {}, giu: false, chiamate: 0 };
+  const numero = (shortcode) => 'm-' + shortcode;
+  ig.numero = numero;
+  ig.risponde = async (percorso, parametri) => {
+    ig.chiamate++;
+    if (ig.giu) throw new Error('instagram 500: finto guasto');
+    if (percorso === '/me') return { username: 'ripetizioni_di_analisi_mate' };
+    if (percorso === '/me/media') return { data: POST_PDF.map((p) => ({ id: numero(p.ig), shortcode: p.ig })) };
+    if (percorso === '/me/conversations') {
+      return { data: ig.dm.map((m, i) => ({ id: 'c' + i, updated_time: new Date().toISOString(),
+        messages: { data: [{ message: m.testo, from: { id: m.id, username: m.username }, created_time: new Date().toISOString() },
+          { message: 'Ciao!', from: { id: '1', username: 'ripetizioni_di_analisi_mate' }, created_time: new Date().toISOString() }] } })) };
+    }
+    const commenti = percorso.match(/^\/(m-[\w-]+)\/comments$/);
+    if (commenti) return { data: (ig.commenti[commenti[1]] || []).map((c, i) => ({ id: 'k' + i, from: c, timestamp: new Date().toISOString() })) };
+    const profilo = percorso.match(/^\/(\d+)$/);
+    if (profilo) return { username: 'utente' + profilo[1], is_user_follow_business: ig.seguono.has(profilo[1]) };
+    throw new Error('instagram 404: ' + percorso);
+  };
+  return ig;
+}
+const conInstagram = (t, modo = '1') => {
+  const ig = instagramFinto();
+  return { ig, b: banco(t, { PDF_POST_INSTAGRAM: modo, INSTAGRAM_PROVA: ig.risponde }) };
+};
+const iscrivi = async (b, email) => {
+  const cookies = new Map();
+  assert.equal((await b.api(cookies, '/api/registrati', { email, password: 'solo-test-pdf-post', nome: 'Studente' })).status, 200);
+  return cookies;
+};
+const chiama = async (b, cookies, p, corpo = {}) => (await b.api(cookies, p, corpo)).json();
+
+test('Instagram spento o non configurato: i PDF restano liberi', async (t) => {
+  const b = banco(t, { PDF_POST_INSTAGRAM: '1' }); // interruttore acceso, ma senza chiave
+  const studente = await iscrivi(b, indirizzo);
+  assert.equal((await stato(b, studente)).modo, 'libero');
+  assert.equal((await scarica(b, studente, perData[0].slug)).status, 200);
+});
+
+test('Instagram attivo: collegamento con il codice in DM, poi follow e commento', async (t) => {
+  const { ig, b } = conInstagram(t);
+  const post = perData[0], altro = perData[1];
+  const studente = await iscrivi(b, indirizzo);
+
+  // senza profilo collegato: la pagina riceve il codice da mandare in DM, il PDF non parte
+  let s = await stato(b, studente);
+  assert.equal(s.modo, 'instagram');
+  assert.equal(s.instagram, null);
+  assert.match(s.codice, /^RDA-[A-HJ-NP-Z2-9]{5}$/);
+  assert.equal((await stato(b, studente)).codice, s.codice, 'il codice resta lo stesso');
+  let r = await scarica(b, studente, post.slug);
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get('location'), `/post-instagram?post=${post.slug}&manca=collegamento#${post.slug}`);
+  assert.deepEqual(await chiama(b, studente, '/api/post-pdf/verifica', { slug: post.slug }), { ok: false, manca: ['collegamento'] });
+
+  // il codice non è ancora arrivato in DM
+  assert.deepEqual(await chiama(b, studente, '/api/post-pdf/collega'), { errore: 'non-trovato' });
+  // arriva (scritto in minuscolo e con uno spazio): il profilo si collega
+  ig.dm.push({ id: '4585', username: 'mario.rossi', testo: 'ciao! ' + s.codice.toLowerCase().replace('-', ' ') });
+  assert.deepEqual(await chiama(b, studente, '/api/post-pdf/collega'), { ok: true, instagram: 'mario.rossi' });
+  s = await stato(b, studente);
+  assert.equal(s.instagram, 'mario.rossi');
+  assert.equal(s.codice, undefined);
+
+  // non segue e non ha commentato
+  assert.deepEqual(await chiama(b, studente, '/api/post-pdf/verifica', { slug: post.slug }), { ok: false, manca: ['segui', 'commento'] });
+  r = await scarica(b, studente, post.slug);
+  assert.equal(r.headers.get('location'), `/post-instagram?post=${post.slug}&manca=segui.commento#${post.slug}`);
+  // segue, ma non ha commentato
+  ig.seguono.add('4585');
+  assert.deepEqual(await chiama(b, studente, '/api/post-pdf/verifica', { slug: post.slug }), { ok: false, manca: ['commento'] });
+  // il commento di un altro non vale
+  ig.commenti[ig.numero(post.ig)] = [{ id: '999', username: 'un.altro' }];
+  assert.deepEqual(await chiama(b, studente, '/api/post-pdf/verifica', { slug: post.slug }), { ok: false, manca: ['commento'] });
+  // commenta: il PDF parte, con il lasciapassare e anche dal link diretto
+  ig.commenti[ig.numero(post.ig)].unshift({ id: '4585', username: 'mario.rossi' });
+  const v = await chiama(b, studente, '/api/post-pdf/verifica', { slug: post.slug });
+  assert.equal(v.ok, true);
+  const prima = ig.chiamate;
+  r = await b.api(studente, `/pdf/post/${post.slug}.pdf?pass=${encodeURIComponent(v.pass)}`);
+  assert.equal(r.status, 200);
+  assert.equal(ig.chiamate, prima, 'con il lasciapassare Instagram non viene richiamato');
+  assert.equal((await scarica(b, studente, post.slug)).status, 200);
+  assert.deepEqual((await stato(b, studente)).sbloccati, [post.slug]);
+  // il lasciapassare vale solo per quel post
+  r = await b.api(studente, `/pdf/post/${altro.slug}.pdf?pass=${encodeURIComponent(v.pass)}`);
+  assert.equal(r.headers.get('location'), `/post-instagram?post=${altro.slug}&manca=commento#${altro.slug}`);
+
+  // smette di seguire: bloccato di nuovo, anche se il commento è registrato
+  ig.seguono.delete('4585');
+  r = await scarica(b, studente, post.slug);
+  assert.equal(r.headers.get('location'), `/post-instagram?post=${post.slug}&manca=segui#${post.slug}`);
+  ig.seguono.add('4585');
+
+  // Instagram non risponde: chi ha il commento registrato scarica, gli altri post aspettano
+  ig.giu = true;
+  assert.equal((await scarica(b, studente, post.slug)).status, 200);
+  r = await scarica(b, studente, altro.slug);
+  assert.equal(r.headers.get('location'), `/post-instagram?post=${altro.slug}&manca=instagram#${altro.slug}`);
+  ig.giu = false;
+
+  // lo stesso profilo non si collega a un secondo account
+  const secondo = await iscrivi(b, 'secondo@test.invalid');
+  const s2 = await stato(b, secondo);
+  ig.dm.push({ id: '4585', username: 'mario.rossi', testo: s2.codice });
+  assert.deepEqual(await chiama(b, secondo, '/api/post-pdf/collega'), { errore: 'altro' });
+
+  // «Cambia profilo»: si riparte dal codice e i commenti registrati si azzerano
+  assert.deepEqual(await chiama(b, studente, '/api/post-pdf/scollega'), { ok: true });
+  s = await stato(b, studente);
+  assert.equal(s.instagram, null);
+  assert.deepEqual(s.sbloccati, []);
+});
+
+test('ospite con Instagram attivo: prima l’iscrizione', async (t) => {
+  const { b } = conInstagram(t);
+  const r = await scarica(b, new Map(), perData[0].slug);
+  assert.match(r.headers.get('location'), /^\/accedi\?nuovo=1/);
+  assert.deepEqual(await stato(b, new Map()), { collegato: false, modo: 'instagram' });
+  assert.equal((await b.api(new Map(), '/api/post-pdf/verifica', { slug: perData[0].slug })).status, 401);
+});
+
+test('prova per i soli GM: per gli altri account non cambia nulla', async (t) => {
+  const { b } = conInstagram(t, 'gm');
+  const studente = await iscrivi(b, indirizzo);
+  assert.deepEqual(await stato(b, studente), { collegato: true, modo: 'libero', tutti: true });
+  assert.equal((await scarica(b, studente, perData[0].slug)).status, 200);
 });

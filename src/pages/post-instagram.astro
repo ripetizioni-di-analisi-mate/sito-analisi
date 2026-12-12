@@ -2,9 +2,14 @@
 // PDF dei post di Instagram (richiesta di Carmine del 06/12/2026): ogni carosello pubblicato si scarica in PDF.
 // Il download richiede un account e lo controlla il Worker su /pdf/post/<slug>.pdf. Dall'08/12/2026 sera (richiesta
 // di Carmine) con l'account, anche gratuito, si scaricano tutti i post senza limite.
+// Dal 12/12/2026 (richiesta di Carmine), quando il collegamento con Instagram è attivo (PDF_POST_INSTAGRAM in
+// wrangler.jsonc, worker/pdf-post.mjs), per scaricare un PDF servono due requisiti: seguire la pagina Instagram e
+// aver commentato sotto quel post. Lo studente collega una volta il suo profilo (codice da mandare in DM) e poi il
+// sito controlla da solo a ogni download. La pagina nasce nella versione «libera» e passa a quella con Instagram
+// solo se GET /api/post-pdf risponde modo = 'instagram' (classe html.pp-instagram).
 // Solo italiano. Elenco in src/data/post-instagram.ts.
 import Base from '../layouts/Base.astro';
-import { CATEGORIE_POST, POST_PDF, PAGINA_POST, copertinaPost, dataPost, pdfPost } from '../data/post-instagram';
+import { CATEGORIE_POST, POST_PDF, PAGINA_POST, PROFILO_INSTAGRAM, copertinaPost, dataPost, linkInstagram, pdfPost } from '../data/post-instagram';
 import { url } from '../lib/url';
 
 const post = [...POST_PDF].sort((a, b) => b.data.localeCompare(a.data));
@@ -21,10 +26,25 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
 >
   <p class="sopratitolo">Gratis con un account</p>
   <h1>PDF dei post di Instagram</h1>
-  <p class="sommario">I caroselli pubblicati su <a href="https://www.instagram.com/ripetizioni_di_analisi_mate/" rel="noopener">Instagram</a>, ciascuno in un PDF da salvare o stampare: {post.length} post, {pagineTotali} pagine. Con l’account gratuito si scaricano tutti.</p>
+  <p class="sommario">I caroselli pubblicati su <a href="https://www.instagram.com/ripetizioni_di_analisi_mate/" rel="noopener">Instagram</a>, ciascuno in un PDF da salvare o stampare: {post.length} post, {pagineTotali} pagine. <span class="pp-solo-libero">Con l’account gratuito si scaricano tutti.</span><span class="pp-solo-ig">Per scaricare un PDF: segui la pagina Instagram e commenta sotto il suo post.</span></p>
+
+  <section class="pp-ig" data-pp-collega hidden>
+    <h2>Collega il tuo Instagram</h2>
+    <p class="pp-ig-nota">Si fa una volta sola. Poi il sito riconosce da solo se segui la pagina e se hai commentato il post.</p>
+    <ol class="pp-passi">
+      <li><span>Segui <a href={`https://www.instagram.com/${PROFILO_INSTAGRAM}/`} target="_blank" rel="noopener">@{PROFILO_INSTAGRAM}</a>.</span></li>
+      <li>
+        <span>Manda questo codice in DM alla pagina:</span>
+        <span class="pp-codice-riga"><strong class="pp-codice" data-pp-codice>RDA-·····</strong><button type="button" class="pp-tasto-2" data-pp-copia>Copia</button><a class="pp-tasto-2" href={`https://ig.me/m/${PROFILO_INSTAGRAM}`} target="_blank" rel="noopener">Apri la chat</a></span>
+      </li>
+      <li><button type="button" class="pp-tasto" data-pp-fatto>Ho inviato il codice</button></li>
+    </ol>
+    <p class="pp-esito" data-pp-esito role="status" hidden></p>
+  </section>
+  <p class="pp-ig-ok" data-pp-collegato hidden><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg><span>Instagram collegato: <b data-pp-utente></b></span><button type="button" data-pp-scollega>Cambia profilo</button></p>
 
   <div class="pp-accesso solo-ospiti">
-    <p>Con un account gratuito si scaricano tutti i PDF dei post.</p>
+    <p><span class="pp-solo-libero">Con un account gratuito si scaricano tutti i PDF dei post.</span><span class="pp-solo-ig">Per scaricare i PDF serve un account gratuito, da collegare al tuo profilo Instagram.</span></p>
     <a class="pp-crea" href={`/accedi?nuovo=1&dopo=${encodeURIComponent(PAGINA_POST)}`}>Crea un account gratuito</a>
     <a class="pp-accedi" href={`/accedi?dopo=${encodeURIComponent(PAGINA_POST)}`}>Accedi</a>
   </div>
@@ -39,7 +59,7 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
 
   <ul class="pp-elenco" data-pp-elenco>
     {post.map((p, i) => (
-      <li class="pp-voce" id={p.slug} data-cat={p.categoria} data-testo={`${p.titolo} ${p.descrizione} ${p.categoria}`.toLowerCase()}>
+      <li class="pp-voce" id={p.slug} data-ig={linkInstagram(p)} data-cat={p.categoria} data-testo={`${p.titolo} ${p.descrizione} ${p.categoria}`.toLowerCase()}>
         <img class="pp-copertina" src={copertinaPost(p.slug)} alt="" width="640" height="800" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
         <div class="pp-testo">
           <p class="pp-cat">{p.categoria}</p>
@@ -47,6 +67,7 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
           <p class="pp-descr">{p.descrizione}</p>
           <p class="pp-dati">{p.pagine} pagine · {dataPost(p.data)}</p>
           <a class="pp-scarica solo-collegati" href={pdfPost(p.slug)}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg><span>Scarica il PDF</span></a>
+          <div class="pp-manca" data-pp-manca hidden></div>
           <a class="pp-scarica solo-ospiti" href={`/accedi?nuovo=1&dopo=${dopo(p.slug)}`}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg>Scarica il PDF</a>
         </div>
       </li>
@@ -83,6 +104,140 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
     }));
     cerca.addEventListener('input', applica);
   })();
+
+  // Collegamento con Instagram (worker/pdf-post.mjs): attivo solo se il sito risponde modo = 'instagram'.
+  (() => {
+    const radice = document.documentElement;
+    const collega = document.querySelector('[data-pp-collega]');
+    const collegato = document.querySelector('[data-pp-collegato]');
+    if (!collega || !collegato) return;
+    const esito = collega.querySelector('[data-pp-esito]');
+    const fatto = collega.querySelector('[data-pp-fatto]');
+    const PROFILO = 'https://www.instagram.com/ripetizioni_di_analisi_mate/';
+    let stato = null;
+    let inAttesa = ''; // post da scaricare appena il profilo è collegato
+    const chiedi = async (percorso, corpo) => {
+      const r = await fetch(percorso, corpo === undefined ? { credentials: 'same-origin' } : { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
+      return r.json();
+    };
+    const dici = (testo, tipo) => { esito.textContent = testo; esito.dataset.tipo = tipo || ''; esito.hidden = !testo; };
+    const mostra = () => {
+      const serve = stato && stato.modo === 'instagram' && stato.collegato && !stato.tutti;
+      radice.classList.toggle('pp-instagram', Boolean(stato && stato.modo === 'instagram' && !stato.tutti));
+      collega.hidden = !(serve && !stato.instagram);
+      collegato.hidden = !(serve && stato.instagram);
+      if (serve && stato.instagram) collegato.querySelector('[data-pp-utente]').textContent = '@' + stato.instagram;
+      if (serve && !stato.instagram) collega.querySelector('[data-pp-codice]').textContent = stato.codice || '';
+    };
+    const leggi = async () => { try { stato = await chiedi('/api/post-pdf'); } catch { stato = null; } mostra(); };
+
+    const TESTI = {
+      segui: ['Segui la pagina Instagram', 'Apri il profilo'],
+      commento: ['Commenta sotto il post', 'Apri il post'],
+    };
+    const pannello = (voce, manca, errore) => {
+      const p = voce.querySelector('[data-pp-manca]');
+      p.replaceChildren();
+      if (!manca && !errore) { p.hidden = true; return; }
+      const titolo = document.createElement('p');
+      titolo.className = 'pp-manca-titolo';
+      if (errore) {
+        titolo.textContent = errore === 'troppi' ? 'Troppi controlli per oggi. Riprova domani.' : 'Instagram non risponde in questo momento. Riprova fra poco.';
+        p.append(titolo);
+      } else {
+        titolo.textContent = 'Per scaricare questo PDF:';
+        const elenco = document.createElement('ul');
+        for (const chiave of ['segui', 'commento']) {
+          const li = document.createElement('li');
+          const ok = !manca.includes(chiave);
+          li.className = ok ? 'pp-fatto' : 'pp-da-fare';
+          const nome = document.createElement('span');
+          nome.textContent = TESTI[chiave][0];
+          li.append(nome);
+          if (!ok) {
+            const a = document.createElement('a');
+            a.href = chiave === 'segui' ? PROFILO : voce.dataset.ig;
+            a.target = '_blank'; a.rel = 'noopener'; a.textContent = TESTI[chiave][1];
+            li.append(a);
+          }
+          elenco.append(li);
+        }
+        p.append(titolo, elenco);
+      }
+      const riprova = document.createElement('button');
+      riprova.type = 'button'; riprova.className = 'pp-tasto'; riprova.textContent = errore ? 'Riprova' : 'Fatto, scarica il PDF';
+      riprova.addEventListener('click', () => scarica(voce, riprova));
+      p.append(riprova);
+      p.hidden = false;
+    };
+    const versoCollegamento = (voce) => {
+      inAttesa = voce.id;
+      dici('Collega prima il tuo profilo Instagram: dopo, il PDF parte da solo.', '');
+      collega.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    };
+    async function scarica(voce, tasto) {
+      if (tasto) tasto.disabled = true;
+      try {
+        const r = await chiedi('/api/post-pdf/verifica', { slug: voce.id });
+        if (r.ok) { pannello(voce); location.href = '/pdf/post/' + voce.id + '.pdf?pass=' + encodeURIComponent(r.pass); return; }
+        if (r.errore === 'accedi') { location.href = '/accedi?nuovo=1&dopo=' + encodeURIComponent('/post-instagram#' + voce.id); return; }
+        if (r.manca && r.manca.includes('collegamento')) { await leggi(); versoCollegamento(voce); return; }
+        pannello(voce, r.manca, r.errore);
+      } catch { pannello(voce, null, 'instagram'); }
+      finally { if (tasto) tasto.disabled = false; }
+    }
+    document.querySelector('[data-pp-elenco]').addEventListener('click', (e) => {
+      const link = e.target.closest('a.pp-scarica.solo-collegati');
+      if (!link || !radice.classList.contains('pp-instagram')) return;
+      e.preventDefault();
+      scarica(link.closest('.pp-voce'), null);
+    });
+
+    collega.querySelector('[data-pp-copia]').addEventListener('click', async (e) => {
+      try { await navigator.clipboard.writeText(stato.codice || ''); e.currentTarget.textContent = 'Copiato'; } catch {}
+    });
+    fatto.addEventListener('click', async () => {
+      fatto.disabled = true;
+      dici('Cerco il tuo messaggio…', '');
+      try {
+        const r = await chiedi('/api/post-pdf/collega', {});
+        if (r.ok) {
+          await leggi();
+          const voce = inAttesa && document.getElementById(inAttesa);
+          inAttesa = '';
+          if (voce) scarica(voce, null);
+        } else {
+          dici({
+            'non-trovato': 'Il messaggio con il codice non è ancora arrivato. Controlla di averlo inviato alla pagina e riprova fra qualche secondo.',
+            altro: 'Questo profilo Instagram è già collegato a un altro account del sito.',
+            troppi: 'Troppi tentativi per oggi. Riprova domani.',
+          }[r.errore] || 'Instagram non risponde in questo momento. Riprova fra poco.', 'errore');
+        }
+      } catch { dici('Il sito non risponde in questo momento. Riprova fra poco.', 'errore'); }
+      finally { fatto.disabled = false; }
+    });
+    collegato.querySelector('[data-pp-scollega]').addEventListener('click', async () => {
+      try { await chiedi('/api/post-pdf/scollega', {}); } catch {}
+      document.querySelectorAll('[data-pp-manca]').forEach((p) => { p.hidden = true; });
+      leggi();
+    });
+
+    (async () => {
+      await leggi();
+      // arrivo da un link diretto al PDF senza i requisiti: /post-instagram?post=<slug>&manca=segui.commento
+      const qui = new URL(location.href);
+      const slug = qui.searchParams.get('post');
+      if (!slug) return;
+      const manca = (qui.searchParams.get('manca') || '').split('.').filter(Boolean);
+      qui.searchParams.delete('post'); qui.searchParams.delete('manca');
+      history.replaceState(null, '', qui.pathname + qui.search + qui.hash);
+      const voce = document.getElementById(slug);
+      if (!voce || !stato || stato.modo !== 'instagram' || stato.tutti) return;
+      if (manca.includes('collegamento')) versoCollegamento(voce);
+      else if (manca.some((m) => m === 'segui' || m === 'commento')) pannello(voce, manca);
+      else pannello(voce, null, manca[0] || 'instagram');
+    })();
+  })();
 </script>
 
 <style>
@@ -91,6 +246,40 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
   .pp-crea { padding: 0.5rem 1.05rem; border-radius: 999px; background: var(--azione); color: #fff; text-decoration: none; font: 600 0.93rem/1.3 var(--ui); }
   .pp-accedi { font: 600 0.93rem/1.3 var(--ui); color: var(--inchiostro); }
   :global(html.collegato) .pp-accesso.solo-ospiti { display: none; }
+
+  .pp-solo-ig { display: none; }
+  :global(html.pp-instagram) .pp-solo-ig { display: inline; }
+  :global(html.pp-instagram) .pp-solo-libero { display: none; }
+  .pp-ig { margin: 1.1rem 0 0; padding: 0.9rem 1rem 1rem; border: 1px solid var(--riga); border-radius: var(--raggio); background: color-mix(in srgb, var(--azione) 6%, transparent); }
+  .pp-ig[hidden], .pp-ig-ok[hidden] { display: none; }
+  .pp-ig h2 { margin: 0; font: 700 1.08rem/1.3 var(--ui); }
+  .pp-ig-nota { margin: 0.25rem 0 0; font: 400 0.92rem/1.4 var(--ui); color: var(--inchiostro-2); }
+  .pp-passi { margin: 0.8rem 0 0; padding: 0; list-style: none; counter-reset: passo; display: grid; gap: 0.7rem; }
+  .pp-passi li { counter-increment: passo; display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.5rem; row-gap: 0.4rem; align-items: start; font: 400 0.98rem/1.4 var(--ui); }
+  .pp-passi li::before { content: counter(passo); grid-row: 1 / span 2; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--azione); color: #fff; font: 700 0.85rem/1.6rem var(--ui); text-align: center; }
+  .pp-passi li > * { grid-column: 2; }
+  .pp-codice-riga { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .pp-codice { padding: 0.3rem 0.7rem; border: 1px dashed var(--azione); border-radius: 8px; background: var(--carta); font: 700 1.15rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; }
+  .pp-tasto { justify-self: start; padding: 0.5rem 1.05rem; border: 0; border-radius: 999px; background: var(--azione); color: #fff; font: 600 0.93rem/1.3 var(--ui); cursor: pointer; }
+  .pp-tasto:disabled { opacity: 0.6; cursor: default; }
+  .pp-tasto-2 { padding: 0.35rem 0.8rem; border: 1px solid var(--riga); border-radius: 999px; background: var(--carta); color: var(--inchiostro); font: 600 0.86rem/1.3 var(--ui); text-decoration: none; cursor: pointer; }
+  .pp-esito { margin: 0.7rem 0 0; font: 400 0.93rem/1.4 var(--ui); }
+  .pp-esito[data-tipo='errore'] { color: #a33a2a; }
+  .pp-ig-ok { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin: 1rem 0 0; font: 400 0.93rem/1.4 var(--ui); color: var(--inchiostro-2); }
+  .pp-ig-ok svg { width: 1.05rem; height: 1.05rem; color: var(--azione); }
+  .pp-ig-ok b { color: var(--inchiostro); }
+  .pp-ig-ok button { padding: 0; border: 0; background: none; color: var(--inchiostro-2); font: inherit; text-decoration: underline; cursor: pointer; }
+  .pp-manca { margin-top: 0.55rem; padding: 0.6rem 0.75rem 0.7rem; border: 1px solid var(--riga); border-radius: 8px; background: var(--carta); font: 400 0.9rem/1.4 var(--ui); align-self: stretch; }
+  .pp-manca[hidden] { display: none; }
+  .pp-manca :global(.pp-manca-titolo) { margin: 0; font-weight: 600; }
+  .pp-manca :global(ul) { list-style: none; margin: 0.4rem 0 0.6rem; padding: 0; display: grid; gap: 0.35rem; }
+  .pp-manca :global(li) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; }
+  .pp-manca :global(li)::before { content: '○'; color: #a33a2a; font-weight: 700; }
+  .pp-manca :global(li.pp-fatto)::before { content: '✓'; color: var(--azione); }
+  .pp-manca :global(li.pp-fatto) { color: var(--inchiostro-2); }
+  .pp-manca :global(li a) { font-weight: 600; color: var(--azione); }
+  .pp-manca :global(.pp-tasto) { padding: 0.4rem 0.9rem; border: 0; border-radius: 999px; background: var(--azione); color: #fff; font: 600 0.88rem/1.3 var(--ui); cursor: pointer; }
+  .pp-manca :global(.pp-tasto:disabled) { opacity: 0.6; cursor: default; }
 
   .pp-strumenti { margin: 1.4rem 0 0.4rem; display: grid; gap: 0.7rem; }
   .pp-cerca { width: 100%; max-width: 26rem; padding: 0.55rem 0.9rem; border: 1px solid var(--riga); border-radius: 999px; background: var(--carta); color: var(--inchiostro); font: 400 1rem/1.3 var(--ui); }
