@@ -134,6 +134,7 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
     const TESTI = {
       segui: ['Segui la pagina Instagram', 'Apri il profilo'],
       commento: ['Commenta sotto il post', 'Apri il post'],
+      sito: ['Iscriviti al sito'],
     };
     const pannello = (voce, manca, errore) => {
       const p = voce.querySelector('[data-pp-manca]');
@@ -147,9 +148,10 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
       } else {
         titolo.textContent = 'Per scaricare questo PDF:';
         const elenco = document.createElement('ul');
-        for (const chiave of ['segui', 'commento']) {
+        // «Iscriviti al sito» è sempre fatto: il riquadro compare solo a chi ha già l'account.
+        for (const chiave of ['segui', 'commento', 'sito']) {
           const li = document.createElement('li');
-          const ok = !manca.includes(chiave);
+          const ok = chiave === 'sito' || !manca.includes(chiave);
           li.className = ok ? 'pp-fatto' : 'pp-da-fare';
           const nome = document.createElement('span');
           nome.textContent = TESTI[chiave][0];
