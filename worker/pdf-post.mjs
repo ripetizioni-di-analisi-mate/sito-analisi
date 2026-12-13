@@ -14,6 +14,9 @@
 // "gm" attivo solo per gli account GM (prova), "1" attivo per tutti. Con "1" scaricano senza requisiti gli account GM
 // e chi aveva comprato «Tutti i PDF dei post». Se Instagram non è configurato vale sempre "0".
 // Chi ha già il commento registrato non resta bloccato se Instagram non risponde.
+// Dal 13/12/2026 (richiesta di Carmine: «chi ha comprato una materia deve poter scaricare tutti i PDF senza
+// commentare, senza niente») chi ha almeno una materia o un videocorso nell'account scarica tutti i PDF senza
+// collegare Instagram: la pagina riceve tutti = true e acquisto = true.
 //
 // Storia: 08/12 mattina limite di 5 post a scelta, 08/12 sera tutti gratis con l'account. La tabella post_scaricati
 // resta con i dati di allora e non viene più scritta.
@@ -112,13 +115,18 @@ export function modoPdfPost(env, io) {
   const m = interruttore(env);
   return m === '1' || (m === 'gm' && io?.gm) ? 'instagram' : 'libero';
 }
+// Almeno una materia o un videocorso nell'account (comprati, o attivati da Carmine dalla dashboard).
+export const haUnAcquisto = (io) => Boolean(io?.materie?.some((m) => m !== CHIAVE_TUTTI_I_POST));
 const senzaRequisiti = (env, io) =>
-  modoPdfPost(env, io) === 'libero' || Boolean(io?.materie?.includes(CHIAVE_TUTTI_I_POST)) || Boolean(io?.gm && interruttore(env) === '1');
+  modoPdfPost(env, io) === 'libero' || Boolean(io?.materie?.includes(CHIAVE_TUTTI_I_POST)) || haUnAcquisto(io) || Boolean(io?.gm && interruttore(env) === '1');
 
 // Stato per la pagina /post-instagram.
 export async function statoPdfPost(env, io, h) {
   if (!io) return { collegato: false, modo: modoPdfPost(env, null) };
-  if (senzaRequisiti(env, io)) return { collegato: true, modo: modoPdfPost(env, io), tutti: true };
+  if (senzaRequisiti(env, io)) {
+    const modo = modoPdfPost(env, io);
+    return { collegato: true, modo, tutti: true, ...(modo === 'instagram' && haUnAcquisto(io) ? { acquisto: true } : {}) };
+  }
   const s = await h.archivio('/pdfpost-stato', { email: io.email });
   const stato = { collegato: true, modo: 'instagram', tutti: false, pagina: PAGINA_INSTAGRAM, sbloccati: s.sbloccati };
   if (s.collegamento) return { ...stato, instagram: s.collegamento.username };

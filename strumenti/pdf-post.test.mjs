@@ -228,3 +228,31 @@ test('prova per i soli GM: per gli altri account non cambia nulla', async (t) =>
   assert.deepEqual(await stato(b, studente), { collegato: true, modo: 'libero', tutti: true });
   assert.equal((await scarica(b, studente, perData[0].slug)).status, 200);
 });
+
+// 13/12/2026 (richiesta di Carmine): chi ha comprato una materia scarica tutti i PDF senza follow né commento.
+test('Instagram attivo: chi ha una materia nell’account scarica tutto senza requisiti', async (t) => {
+  const { ig, b } = conInstagram(t);
+  const studente = await iscrivi(b, indirizzo);
+  // senza acquisti servono il collegamento, il follow e il commento
+  assert.equal((await stato(b, studente)).tutti, false);
+  assert.equal((await scarica(b, studente, perData[0].slug)).status, 302);
+  // con una materia nell'account: nessun requisito, nessuna chiamata a Instagram
+  b.db.prepare('INSERT INTO abilitazioni (email, materia, origine, creato) VALUES (?, ?, ?, ?)').run(indirizzo, 'analisi-1', 'stripe:prova', new Date().toISOString());
+  assert.deepEqual(await stato(b, studente), { collegato: true, modo: 'instagram', tutti: true, acquisto: true });
+  const prima = ig.chiamate;
+  for (const p of perData) assert.equal((await scarica(b, studente, p.slug)).status, 200, p.slug);
+  assert.deepEqual(await chiama(b, studente, '/api/post-pdf/verifica', { slug: perData[0].slug }).then((v) => v.ok), true);
+  assert.equal(ig.chiamate, prima, 'Instagram non viene chiamato');
+  // un altro account senza acquisti resta con i requisiti
+  const altro = await iscrivi(b, 'secondo@test.invalid');
+  assert.equal((await stato(b, altro)).tutti, false);
+  assert.equal((await scarica(b, altro, perData[0].slug)).status, 302);
+});
+
+test('Instagram attivo: vale anche per chi ha solo un videocorso', async (t) => {
+  const { b } = conInstagram(t);
+  const studente = await iscrivi(b, indirizzo);
+  b.db.prepare('INSERT INTO abilitazioni (email, materia, origine, creato) VALUES (?, ?, ?, ?)').run(indirizzo, 'video-analisi-1', 'manuale', new Date().toISOString());
+  assert.equal((await stato(b, studente)).acquisto, true);
+  assert.equal((await scarica(b, studente, perData[0].slug)).status, 200);
+});

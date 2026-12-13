@@ -26,7 +26,7 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
 >
   <p class="sopratitolo">Gratis con un account</p>
   <h1>PDF dei post di Instagram</h1>
-  <p class="sommario">I caroselli pubblicati su <a href="https://www.instagram.com/ripetizioni_di_analisi_mate/" rel="noopener">Instagram</a>, ciascuno in un PDF da salvare o stampare: {post.length} post, {pagineTotali} pagine. <span class="pp-solo-libero">Con l’account gratuito si scaricano tutti.</span><span class="pp-solo-ig">Per scaricare un PDF: segui la pagina Instagram e commenta sotto il suo post.</span></p>
+  <p class="sommario">I caroselli pubblicati su <a href="https://www.instagram.com/ripetizioni_di_analisi_mate/" rel="noopener">Instagram</a>, ciascuno in un PDF da salvare o stampare: {post.length} post, {pagineTotali} pagine. <span class="pp-solo-libero" data-pp-libero>Con l’account gratuito si scaricano tutti.</span><span class="pp-solo-ig">Per scaricare un PDF: segui la pagina Instagram e commenta sotto il suo post.</span></p>
 
   <section class="pp-ig" data-pp-collega hidden>
     <h2>Collega il tuo Instagram</h2>
@@ -124,6 +124,9 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
     const mostra = () => {
       const serve = stato && stato.modo === 'instagram' && stato.collegato && !stato.tutti;
       radice.classList.toggle('pp-instagram', Boolean(stato && stato.modo === 'instagram' && !stato.tutti));
+      // chi ha una materia nell'account scarica tutto senza follow né commento (13/12/2026)
+      const libero = document.querySelector('[data-pp-libero]');
+      if (libero && stato && stato.acquisto) libero.textContent = 'Hai una materia nel tuo account: scarichi tutti i PDF direttamente.';
       collega.hidden = !(serve && !stato.instagram);
       collegato.hidden = !(serve && stato.instagram);
       if (serve && stato.instagram) collegato.querySelector('[data-pp-utente]').textContent = '@' + stato.instagram;
