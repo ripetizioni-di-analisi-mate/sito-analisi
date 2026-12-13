@@ -20,7 +20,7 @@
     // PDF dei post e Instagram (worker/pdf-post.mjs): "0" = i PDF si scaricano con il solo account; "gm" = follow e
     // commento richiesti solo agli account GM (prova); "1" = richiesti a tutti. Serve il segreto COMPOSIO_API_KEY nel
     // pannello Cloudflare (worker/instagram.mjs); senza, vale "0". COMPOSIO_IG_ACCOUNT = collegamento Instagram su Composio.
-    "PDF_POST_INSTAGRAM": "gm",
+    "PDF_POST_INSTAGRAM": "1",
     "COMPOSIO_IG_ACCOUNT": "ca_XZYUfWIllUAf",
     // Prezzi storici Paddle per verificare le notifiche sugli acquisti precedenti.
     "PADDLE_PREZZO_TOLC_S": "pri_01m6s97tkf9pkj9tnqg3mcjgpm",
