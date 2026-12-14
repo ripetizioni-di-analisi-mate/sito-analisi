@@ -2,7 +2,7 @@
 // Programma di un videocorso: le pagine dell'indice che Carmine dà agli iscritti (PDF «Indice …» di Drive),
 // come immagini senza link, una per volta, con le frecce per passare alla pagina successiva.
 // Immagini in public/videocorsi/programma/<slug>-<n>.webp (larghezza e altezza qui sotto).
-// Per ora visibile solo agli account GM (data-orientamento-gm, verificato in Base.astro con /api/io).
+// Visibile a tutti dal 14/12/2026 (prima era un'anteprima per i soli account GM).
 const PAGINE: Record<string, number[][]> = {
   'analisi-1': [[789, 1010], [789, 1088], [789, 1068], [789, 525]],
   'analisi-2': [[789, 1093], [789, 1086]],
@@ -16,7 +16,7 @@ const pagine = PAGINE[slug] || [];
 const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg>';
 ---
 {pagine.length > 0 && (
-  <section class="pv" id="programma" aria-labelledby="pv-titolo" data-orientamento-gm hidden>
+  <section class="pv" id="programma" aria-labelledby="pv-titolo">
     <h2 id="pv-titolo">Programma del videocorso</h2>
     <p class="pv-intro">{lezioni} lezioni. Per ogni lezione sono indicati gli argomenti trattati.</p>
     <div class="pv-pagine" data-pv data-pagina="1">
