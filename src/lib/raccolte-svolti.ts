@@ -4,16 +4,19 @@ import { schedeLibere } from '../data/schede-libere.mjs';
 import { originale } from './canonici';
 import { conAccount } from '../data/con-account.mjs';
 
-type LinguaRaccolta = 'it' | 'en';
+type LinguaRaccolta = 'it' | 'en' | 'es';
 interface Scheda { numero: number; titolo: string; percorso: string; teoria: string[] }
 interface Capitolo { slug: string; titolo: string; schede: Scheda[] }
 
 const cache = new Map<LinguaRaccolta, Promise<Map<string, Capitolo[]>>>();
 
 async function raccogli(lingua: LinguaRaccolta) {
-  // Anche le pagine numerate inglesi sono generate a partire dagli ID italiani.
-  const [italiane, inglesi] = await Promise.all([getCollection('svolti'), lingua === 'en' ? getCollection('svolti_en') : []]);
-  const traduzioni = new Map(inglesi.map((s) => [s.id, s.data.titolo]));
+  // Le pagine numerate tradotte conservano gli ID italiani e le stesse regole di accesso.
+  const [italiane, tradotte] = await Promise.all([
+    getCollection('svolti'),
+    lingua === 'es' ? getCollection('svolti_es') : lingua === 'en' ? getCollection('svolti_en') : [],
+  ]);
+  const traduzioni = new Map(tradotte.map((s) => [s.id, s.data.titolo]));
   const perCapitolo = new Map<string, Scheda[]>();
   const materie = materieL(lingua).filter((m) => m.attiva);
   const catalogo = new Map(materie.map((m) => [m.slug, m]));

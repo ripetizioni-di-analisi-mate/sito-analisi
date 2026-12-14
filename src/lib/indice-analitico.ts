@@ -11,7 +11,7 @@ export interface ArgomentoIndice { argomento: string; voci: VoceIndice[] }
 const BLOCCO = /^:{3,4}(definizione|teorema|proposizione)\{#([\w-]+)[^}]*?titolo="([^"]+)"/;
 
 export async function indiceAnalitico(lingua: Lingua, materia: string, argomenti: string[]): Promise<ArgomentoIndice[]> {
-  const teoria = await getCollection(lingua === 'en' ? 'teoria_en' : 'teoria');
+  const teoria = await getCollection(lingua === 'es' ? 'teoria_es' : lingua === 'en' ? 'teoria_en' : 'teoria');
   const perId = new Map(teoria.map((v) => [v.id, v]));
   return argomenti
     .map((a) => {

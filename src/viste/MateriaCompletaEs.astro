@@ -1,0 +1,156 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProgrammaMateria from '../components/ProgrammaMateria.astro';
+import type { Materia } from '../data/materie';
+import { MATERIALI_ES } from '../data/materiali-es.mjs';
+import { RIPASSO, RIPASSO_OGGI } from '../data/livelli';
+import { link, T } from '../i18n';
+import { indiceAnalitico } from '../lib/indice-analitico';
+import { nomiAllenamento } from '../lib/allenamento.mjs';
+import { risultatoDi } from '../lib/risposte';
+import { assoluto } from '../lib/seo';
+
+interface Props { m: Materia }
+const { m } = Astro.props;
+const materia = m.slug;
+const url = (ruta: string) => link('es', ruta);
+const [teoria, dafare, indice] = await Promise.all([
+  getCollection('teoria_es'), getCollection('dafare'),
+  indiceAnalitico('es', materia, m.argomenti.map((a) => a.slug)),
+]);
+const argomenti = m.argomenti.map(({ slug, titolo }) => {
+  const id = `${materia}/${slug}`;
+  const r = MATERIALI_ES[id as keyof typeof MATERIALI_ES];
+  const cap = teoria.find((x) => x.id === id);
+  if (!r || !cap) throw new Error(`Capitolo spagnolo mancante: ${id}`);
+  const verificabili = dafare.filter((v) => v.id.startsWith(id + '/') && risultatoDi(v)).length;
+  return { slug, titolo, pronto: true, riassunto: cap.data.sommario, svolti: r.svolti.length, dafare: r.esercizi.length, verificabili, domande: r.quiz };
+});
+const nTeoremi = indice.reduce((n, a) => n + a.voci.filter((v) => v.tipo !== 'definizione').length, 0);
+const nDefinizioni = indice.reduce((n, a) => n + a.voci.filter((v) => v.tipo === 'definizione').length, 0);
+const titoli = nomiAllenamento(m, 'es');
+const corso = url('/' + materia);
+const incluso = ['Teoría de todos los temas', 'Ejercicios resueltos paso a paso', 'Ejercicios para practicar con verificación de respuestas', 'Preguntas cronometradas', titoli.ripasso, titoli.simulazione, 'Estudio guiado'];
+---
+<Base titolo={m.titolo} descrizione={m.descrizione} lingua="es" materia={materia} seo={{ titolo: `${m.titolo} | ${T('es').nomeSito}`, schema: [{
+  '@type': 'Course', '@id': `${assoluto(corso)}#corso`, name: m.titolo, description: m.descrizione, inLanguage: 'es', url: assoluto(corso),
+  syllabusSections: argomenti.map((a) => ({ '@type': 'Syllabus', name: a.titolo, url: assoluto(url(`/${materia}/${a.slug}/teoria`)) })),
+}] }}>
+  <p class="sopratitolo">{m.gruppo}</p>
+  <h1>{m.titolo}</h1>
+  <p class="sommario">{m.descrizione}</p>
+  <ProgrammaMateria materia={materia} titolo={m.titolo} prezzo={m.prezzo} lingua="es" studioGuidato={true}
+    anteprima={url(`/${materia}/${argomenti[0].slug}/teoria`)} sblocca={link('it', `/${materia}/sblocca`) + '?lingua=it'}
+    incluso={incluso} argomenti={argomenti}
+    ripasso={{ titolo: titoli.ripasso, domande: argomenti.reduce((n, a) => n + a.domande, 0), href: url(`/${materia}/${RIPASSO}/domande`),
+      simulazione: { href: url(`/${materia}/simulazione`), titolo: titoli.simulazione }, oggi: url(`/${materia}/${RIPASSO_OGGI}/domande`) }}
+    teoremi={{ href: url(`/${materia}/teoremi`), teoremi: nTeoremi, definizioni: nDefinizioni }} />
+  <nav class="materiales" aria-label="Material complementario">
+    <a href={url(`/formulari/${materia}`)}>Formulario de {m.titolo}</a>
+    <a href={url(`/${materia}/esercizi-svolti-gratuiti`)}>Ejercicios resueltos gratuitos</a>
+  </nav>
+  <div class="esame-materia solo-collegati" data-materia={materia} data-titolo={m.titolo} hidden>
+    <div class="esame-icona" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="28" height="25" rx="4"/><path d="M6 17h28M13 5v7M27 5v7"/></svg>
+    </div>
+    <div class="esame-corpo">
+      <strong class="esame-titolo">{'Fecha del examen'}</strong>
+      <span class="esame-testo" hidden></span>
+      <div class="esame-modulo" hidden>
+        <select class="esame-g" aria-label={'Día'}></select>
+        <select class="esame-m" aria-label={'Mes'}></select>
+        <select class="esame-a" aria-label={'Año'}></select>
+        <span class="esame-azioni"><button type="button" class="esame-salva">{'Guardar'}</button>
+        <button type="button" class="esame-annulla" hidden>{'Cancelar'}</button>
+        <button type="button" class="esame-togli" hidden>{'Eliminar fecha'}</button></span>
+        <span class="esame-errore" hidden>{'Esta fecha no existe.'}</span>
+      </div>
+    </div>
+    <button type="button" class="esame-apri">{'Añadir'}</button>
+    <button type="button" class="esame-modifica" hidden>{'Cambiar'}</button>
+  </div>
+</Base>
+
+<script is:inline>
+  // Con l'account: progressi di ogni argomento (teoria aperta, schede viste, esercizi verificati, domande indovinate) e data dell'esame.
+  (() => {
+    if (!document.documentElement.classList.contains('collegato')) return;
+    const box = document.querySelector('.esame-materia');
+    if (!box) return;
+    const materia = box.dataset.materia;
+    const $ = (c) => box.querySelector(c);
+    const testo = $('.esame-testo'), titolo = $('.esame-titolo'), modulo = $('.esame-modulo');
+    const selG = $('.esame-g'), selM = $('.esame-m'), selA = $('.esame-a'), errore = $('.esame-errore');
+    const apri = $('.esame-apri'), modifica = $('.esame-modifica'), annulla = $('.esame-annulla'), togli = $('.esame-togli'), salva = $('.esame-salva');
+    const lingua = 'es-ES';
+    const oggi = new Date();
+    const opzione = (sel, v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.append(o); };
+    for (let g = 1; g <= 31; g++) opzione(selG, g, g);
+    for (let m = 0; m < 12; m++) opzione(selM, m + 1, new Date(2026, m, 15).toLocaleDateString(lingua, { month: 'long' }));
+    for (let a = oggi.getFullYear(); a <= oggi.getFullYear() + 2; a++) opzione(selA, a, a);
+    let attuale = null;
+    const metti = (data) => {
+      const d = data ? new Date(data + 'T12:00:00') : new Date(oggi.getTime() + 30 * 86400000);
+      if (!data && !attuale) { selG.value = d.getDate(); selM.value = d.getMonth() + 1; selA.value = d.getFullYear(); return; }
+      if (![...selA.options].some((o) => Number(o.value) === d.getFullYear())) opzione(selA, d.getFullYear(), d.getFullYear());
+      selG.value = d.getDate(); selM.value = d.getMonth() + 1; selA.value = d.getFullYear();
+    };
+    const apriModulo = () => {
+      modulo.hidden = false; apri.hidden = true; modifica.hidden = true; errore.hidden = true;
+      annulla.hidden = false; togli.hidden = !attuale; metti(attuale); selG.focus();
+    };
+    const mostraEsame = (data) => {
+      attuale = data || null;
+      box.hidden = false; modulo.hidden = true; errore.hidden = true;
+      box.classList.toggle('con-data', Boolean(data));
+      apri.hidden = Boolean(data); modifica.hidden = !data;
+      if (!data) { titolo.textContent = 'Fecha del examen'; testo.textContent = ''; testo.hidden = true; return; }
+      const d = new Date(data + 'T12:00:00');
+      const giorni = Math.round((d - new Date(new Date().setHours(12, 0, 0, 0))) / 86400000);
+      const quando = d.toLocaleDateString(lingua, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const frase = giorni > 1 ? (`Faltan ${giorni} días para el examen`)
+        : giorni === 1 ? ('El examen es mañana')
+        : giorni === 0 ? ('El examen es hoy')
+        : ('El examen ya ha pasado');
+      // Nella riga dei link della pagina nuova (ProgrammaMateria.astro) frase e data compaiono in forma breve.
+      const fraseBreve = giorni > 1 ? (`Examen en ${giorni} días`) : frase;
+      const dataBreve = d.toLocaleDateString(lingua, { day: 'numeric', month: 'short' });
+      const coppia = (lunga, breve) => ['esame-lunga', 'esame-breve'].map((classe, i) => {
+        const el = document.createElement('span'); el.className = classe; el.textContent = i ? breve : lunga; return el;
+      });
+      titolo.replaceChildren(...coppia(frase, fraseBreve));
+      testo.replaceChildren(...coppia(quando, dataBreve)); testo.hidden = false;
+    };
+    const invia = async (data) => {
+      salva.disabled = togli.disabled = true;
+      const r = await fetch('/api/esame', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ materia, data }) }).catch(() => null);
+      salva.disabled = togli.disabled = false;
+      if (r && r.ok) mostraEsame(data);
+    };
+    salva.addEventListener('click', () => {
+      const g = Number(selG.value), m = Number(selM.value), a = Number(selA.value);
+      const d = new Date(a, m - 1, g);
+      const ieri = new Date(); ieri.setHours(0, 0, 0, 0);
+      if (d.getDate() !== g) { errore.textContent = 'Esta fecha no existe.'; errore.hidden = false; return; }
+      if (d < ieri) { errore.textContent = 'Esta fecha ya ha pasado.'; errore.hidden = false; return; }
+      invia(`${a}-${String(m).padStart(2, '0')}-${String(g).padStart(2, '0')}`);
+    });
+    togli.addEventListener('click', () => invia(null));
+    apri.addEventListener('click', apriModulo);
+    modifica.addEventListener('click', apriModulo);
+    // Nella riga dei link, al computer, «Cambia» non c'è: la data si cambia toccando la scritta.
+    for (const el of [titolo, testo]) el.addEventListener('click', () => {
+      if (attuale && modulo.hidden && box.closest('.pm-esame') && getComputedStyle(modifica).display === 'none') apriModulo();
+    });
+    annulla.addEventListener('click', () => mostraEsame(attuale));
+    for (const s of [selG, selM, selA]) s.addEventListener('change', () => { errore.hidden = true; });
+    fetch(`/api/progressi?materia=${encodeURIComponent(materia)}`).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!d) return;
+      mostraEsame(d.esame);
+    }).catch(() => {});
+  })();
+</script>
+<style>
+  .materiales { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; font: 600 1rem/1.5 var(--ui); margin: 1.25rem 0; }
+</style>

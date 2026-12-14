@@ -1,0 +1,3245 @@
+{
+  "abilita": {
+    "analisi-1/insiemi": [
+      "Operaciones con conjuntos e intervalos",
+      "Supremo e ínfimo",
+      "Inducción y sumatorios",
+      "Factoriales y binomio de Newton",
+      "Dominio de una función",
+      "Propiedades de las funciones",
+      "Exponenciales, logaritmos y trigonometría",
+      "Valor absoluto y parte entera"
+    ],
+    "analisi-1/numeri-complessi": [
+      "Operaciones en forma algebraica",
+      "Conjugado y módulo",
+      "Forma trigonométrica y exponencial",
+      "Potencias y raíces n-ésimas",
+      "Ecuaciones en el cuerpo de los números complejos",
+      "Lugares geométricos en el plano de Gauss",
+      "Polinomios con coeficientes reales"
+    ],
+    "analisi-1/successioni": [
+      "Definición de límite y acotación",
+      "Formas indeterminadas y álgebra de los límites",
+      "Comparación y teorema del encaje",
+      "Monotonía y sucesiones definidas por recurrencia",
+      "Límites con el número e",
+      "Sucesiones geométricas y jerarquía de los infinitos",
+      "Subsucesiones y teorema de Bolzano-Weierstrass",
+      "Criterio secuencial del límite y límites notables"
+    ],
+    "analisi-1/limiti": [
+      "Formas 0/0 por factorización",
+      "Límites en el infinito y jerarquías",
+      "Formas infinito menos infinito con raíces",
+      "Límites notables",
+      "Comparación asintótica y fórmula de Taylor",
+      "Definición de límite y continuidad",
+      "Asíntotas",
+      "Teoremas sobre funciones continuas"
+    ],
+    "analisi-1/derivate": [
+      "Derivabilidad y derivadas laterales",
+      "Reglas de derivación",
+      "Recta tangente",
+      "Teoremas, monotonía y extremos",
+      "Polinomios de Taylor",
+      "Límites mediante la regla de L'Hôpital y la fórmula de Taylor"
+    ],
+    "analisi-1/studio-di-funzione": [
+      "Dominio, signo y simetrías",
+      "Asíntotas y límites en los extremos",
+      "Monotonía",
+      "Máximos y mínimos relativos",
+      "Máximos y mínimos absolutos e imagen",
+      "Concavidad y puntos de inflexión",
+      "Número de soluciones de una ecuación",
+      "Continuidad y derivabilidad"
+    ],
+    "analisi-1/integrali": [
+      "Integrales inmediatas y casi inmediatas",
+      "Integración por partes",
+      "Integración por sustitución",
+      "Fracciones racionales",
+      "Integrales definidas y áreas",
+      "Función integral",
+      "Propiedades y teoremas de la integral"
+    ],
+    "analisi-1/integrali-impropri": [
+      "Integrales en intervalos no acotados",
+      "Integrales de funciones no acotadas",
+      "Integrales de referencia y comparación asintótica",
+      "Comparación y convergencia absoluta",
+      "Convergencia en función de un parámetro",
+      "Varios puntos críticos"
+    ],
+    "analisi-1/serie": [
+      "Series geométricas",
+      "Series telescópicas",
+      "Definición y condición necesaria",
+      "Comparación y comparación asintótica",
+      "Criterios del cociente y de la raíz",
+      "Series alternadas",
+      "Series de potencias"
+    ],
+    "analisi-1/equazioni-differenziali": [
+      "Ecuaciones de variables separables",
+      "Problema de Cauchy y existencia de soluciones",
+      "Ecuaciones lineales de primer orden",
+      "Ecuaciones de Bernoulli",
+      "Ecuaciones homogéneas de segundo orden",
+      "Solución particular mediante el método de los coeficientes indeterminados"
+    ]
+  },
+  "rimandi": {
+    "analisi-1/insiemi": [
+      {
+        "t": [
+          {
+            "id": "operaciones-con-conjuntos",
+            "titolo": "Operaciones con conjuntos"
+          },
+          {
+            "id": "intervalos",
+            "titolo": "Intervalos"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Operaciones con conjuntos dados"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "supremo-e-ínfimo",
+            "titolo": "Supremo e ínfimo"
+          },
+          {
+            "id": "cotas-superiores-e-inferiores-máximo-y-mínimo",
+            "titolo": "Cotas superiores e inferiores, máximo y mínimo"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Supremo e ínfimo de conjuntos numéricos"
+          },
+          {
+            "n": 3,
+            "titolo": "Comprobación del supremo y del ínfimo mediante la caracterización con épsilon"
+          }
+        ],
+        "b": [
+          "precorso/logica#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-principio-de-inducción",
+            "titolo": "El principio de inducción"
+          },
+          {
+            "id": "la-suma-de-los-primeros-n-naturales",
+            "titolo": "La suma de los primeros n naturales"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Demostraciones por inducción de fórmulas para sumas"
+          },
+          {
+            "n": 6,
+            "titolo": "Demostraciones de desigualdades por inducción"
+          }
+        ],
+        "b": [
+          "precorso/logica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "los-coeficientes-binomiales",
+            "titolo": "Los coeficientes binomiales"
+          },
+          {
+            "id": "el-binomio-de-newton",
+            "titolo": "El binomio de Newton"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Cálculos con coeficientes binomiales y el binomio de Newton"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "dominio-natural",
+            "titolo": "Dominio natural"
+          }
+        ],
+        "s": [
+          {
+            "n": 9,
+            "titolo": "Dominios de funciones compuestas"
+          }
+        ],
+        "b": [
+          "precorso/irrazionali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "inyectividad-función-inversa-y-composición",
+            "titolo": "Inyectividad, función inversa y composición"
+          },
+          {
+            "id": "simetría-periodicidad-monotonía-y-acotación",
+            "titolo": "Simetría, periodicidad, monotonía y acotación"
+          }
+        ],
+        "s": [
+          {
+            "n": 10,
+            "titolo": "Inyectividad y funciones inversas"
+          },
+          {
+            "n": 11,
+            "titolo": "Paridad y simetrías"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "exponencial-y-logaritmo",
+            "titolo": "Exponencial y logaritmo"
+          },
+          {
+            "id": "funciones-trigonométricas-y-sus-inversas",
+            "titolo": "Funciones trigonométricas y sus inversas"
+          }
+        ],
+        "s": [
+          {
+            "n": 13,
+            "titolo": "Inecuaciones exponenciales"
+          },
+          {
+            "n": 14,
+            "titolo": "Inecuaciones logarítmicas"
+          }
+        ],
+        "b": [
+          "precorso/logaritmiche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-e-inecuaciones-elementales",
+            "titolo": "Ecuaciones e inecuaciones elementales"
+          }
+        ],
+        "s": [],
+        "b": [
+          "precorso/valore-assoluto#4"
+        ]
+      }
+    ],
+    "analisi-1/numeri-complessi": [
+      {
+        "t": [
+          {
+            "id": "operaciones",
+            "titolo": "Operaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Operaciones y cocientes en forma algebraica"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "conjugado",
+            "titolo": "Conjugado"
+          },
+          {
+            "id": "plano-de-gauss",
+            "titolo": "Plano de Gauss"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Ecuaciones con conjugado y módulo"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "forma-trigonométrica",
+            "titolo": "Forma trigonométrica"
+          },
+          {
+            "id": "forma-exponencial",
+            "titolo": "Forma exponencial"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Formas trigonométrica y exponencial en los distintos cuadrantes"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "raíces-n-ésimas",
+            "titolo": "Raíces n-ésimas"
+          },
+          {
+            "id": "forma-trigonométrica",
+            "titolo": "Forma trigonométrica"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Potencias mediante la fórmula de De Moivre"
+          },
+          {
+            "n": 4,
+            "titolo": "Raíces n-ésimas"
+          }
+        ],
+        "b": [
+          "analisi-1/numeri-complessi#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-en-el-cuerpo-de-los-números-complejos",
+            "titolo": "Ecuaciones en el cuerpo de los números complejos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Ecuaciones de segundo grado con discriminante negativo"
+          },
+          {
+            "n": 6,
+            "titolo": "Ecuaciones de la forma z^n = w"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "plano-de-gauss",
+            "titolo": "Plano de Gauss"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Lugares geométricos con módulos y factorizaciones de polinomios reales"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teorema-fundamental-del-álgebra",
+            "titolo": "Teorema fundamental del álgebra"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Lugares geométricos con módulos y factorizaciones de polinomios reales"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#6"
+        ]
+      }
+    ],
+    "analisi-1/successioni": [
+      {
+        "t": [
+          {
+            "id": "sucesiones-y-límite",
+            "titolo": "Sucesiones y límite"
+          },
+          {
+            "id": "unicidad-del-límite-y-sucesiones-acotadas",
+            "titolo": "Unicidad del límite y sucesiones acotadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Comprobaciones del límite mediante la definición"
+          }
+        ],
+        "b": [
+          "precorso/logica#4",
+          "analisi-1/insiemi#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "operaciones-con-límites-y-formas-indeterminadas",
+            "titolo": "Operaciones con límites y formas indeterminadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Límites de cocientes de polinomios y de raíces"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#3",
+          "precorso/polinomi#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teoremas-de-comparación",
+            "titolo": "Teoremas de comparación"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Límites mediante el teorema del encaje"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#2",
+          "precorso/valore-assoluto#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sucesiones-monótonas",
+            "titolo": "Sucesiones monótonas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Sucesiones monótonas y sucesiones definidas por recurrencia"
+          }
+        ],
+        "b": [
+          "analisi-1/insiemi#2",
+          "analisi-1/insiemi#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-número-e",
+            "titolo": "El número e"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Límites con el número de Neper"
+          }
+        ],
+        "b": [
+          "precorso/esponenziali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "límites-notables",
+            "titolo": "Límites notables"
+          },
+          {
+            "id": "criterio-del-cociente-y-jerarquía-de-los-infinitos",
+            "titolo": "Criterio del cociente y jerarquía de los infinitos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Comparación de infinitos y criterio del cociente"
+          }
+        ],
+        "b": [
+          "precorso/esponenziali#1",
+          "analisi-1/insiemi#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "subsucesiones-y-teorema-de-bolzano-weierstrass",
+            "titolo": "Subsucesiones y teorema de Bolzano-Weierstrass"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Subsucesiones y límites que no existen"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "límites-de-sucesiones-y-límites-de-funciones",
+            "titolo": "Límites de sucesiones y límites de funciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Límites notables aplicados a las sucesiones"
+          }
+        ],
+        "b": [
+          "analisi-1/insiemi#6",
+          "precorso/logaritmiche#1"
+        ]
+      }
+    ],
+    "analisi-1/limiti": [
+      {
+        "t": [
+          {
+            "id": "operaciones-con-límites-y-formas-indeterminadas",
+            "titolo": "Operaciones con límites y formas indeterminadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Límites de cocientes de polinomios en un punto"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "operaciones-con-límites-y-formas-indeterminadas",
+            "titolo": "Operaciones con límites y formas indeterminadas"
+          },
+          {
+            "id": "infinitésimos-infinitos-y-símbolos-de-landau",
+            "titolo": "Infinitésimos, infinitos y símbolos de Landau"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Límites en el infinito de cocientes de polinomios"
+          },
+          {
+            "n": 9,
+            "titolo": "Límites mediante la jerarquía de los infinitos"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "operaciones-con-límites-y-formas-indeterminadas",
+            "titolo": "Operaciones con límites y formas indeterminadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Formas infinito menos infinito con raíces"
+          },
+          {
+            "n": 2,
+            "titolo": "Límites por racionalización"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "límites-notables",
+            "titolo": "Límites notables"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Límites notables trigonométricos"
+          },
+          {
+            "n": 6,
+            "titolo": "Formas 1 elevado a infinito"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "infinitésimos-infinitos-y-símbolos-de-landau",
+            "titolo": "Infinitésimos, infinitos y símbolos de Landau"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Límites con funciones asintóticamente equivalentes"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "definición-de-límite",
+            "titolo": "Definición de límite"
+          },
+          {
+            "id": "funciones-continuas",
+            "titolo": "Funciones continuas"
+          }
+        ],
+        "s": [
+          {
+            "n": 10,
+            "titolo": "Continuidad de funciones definidas a trozos con un parámetro"
+          }
+        ],
+        "b": [
+          "precorso/valore-assoluto#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "asíntotas",
+            "titolo": "Asíntotas"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Determinación de las asíntotas"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teoremas-sobre-funciones-continuas",
+            "titolo": "Teoremas sobre funciones continuas"
+          }
+        ],
+        "s": [],
+        "b": []
+      }
+    ],
+    "analisi-1/derivate": [
+      {
+        "t": [
+          {
+            "id": "derivabilidad-y-continuidad",
+            "titolo": "Derivabilidad y continuidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Derivabilidad de funciones definidas a trozos y con valor absoluto"
+          },
+          {
+            "n": 1,
+            "titolo": "Derivadas mediante la definición"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reglas-de-derivación",
+            "titolo": "Reglas de derivación"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Derivadas de funciones compuestas"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-derivada",
+            "titolo": "La derivada"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Rectas tangentes"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "máximos-mínimos-y-teoremas-del-valor-medio",
+            "titolo": "Máximos, mínimos y teoremas del valor medio"
+          },
+          {
+            "id": "consecuencias-del-teorema-de-lagrange",
+            "titolo": "Consecuencias del teorema de Lagrange"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Aplicaciones del teorema de Lagrange y monotonía"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-fórmula-de-taylor",
+            "titolo": "La fórmula de Taylor"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Desarrollos de Taylor de funciones compuestas y estimaciones con el resto de Lagrange"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-regla-de-lhôpital",
+            "titolo": "La regla de L'Hôpital"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Límites mediante la regla de L'Hôpital"
+          },
+          {
+            "n": 7,
+            "titolo": "Límites mediante la fórmula de Taylor"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#3"
+        ]
+      }
+    ],
+    "analisi-1/studio-di-funzione": [
+      {
+        "t": [
+          {
+            "id": "el-esquema-del-estudio",
+            "titolo": "El esquema del estudio"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Estudios de funciones racionales"
+          }
+        ],
+        "b": [
+          "analisi-1/insiemi#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-esquema-del-estudio",
+            "titolo": "El esquema del estudio"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Estudios de funciones racionales"
+          },
+          {
+            "n": 3,
+            "titolo": "Estudios de funciones con exponencial"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "monotonía-y-puntos-estacionarios",
+            "titolo": "Monotonía y puntos estacionarios"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Estudios de funciones con exponencial"
+          },
+          {
+            "n": 4,
+            "titolo": "Estudios de funciones con logaritmo"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "máximos-y-mínimos-relativos",
+            "titolo": "Máximos y mínimos relativos"
+          },
+          {
+            "id": "criterios-para-determinar-la-naturaleza-de-los-puntos-estacionarios",
+            "titolo": "Criterios para determinar la naturaleza de los puntos estacionarios"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Estudios de funciones racionales"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "máximos-y-mínimos-absolutos",
+            "titolo": "Máximos y mínimos absolutos"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Estudios de funciones trigonométricas en un período"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "funciones-convexas-y-cóncavas",
+            "titolo": "Funciones convexas y cóncavas"
+          },
+          {
+            "id": "puntos-de-inflexión",
+            "titolo": "Puntos de inflexión"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Estudios de funciones con arcotangente"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tabla-de-signos-y-gráfica-cualitativa",
+            "titolo": "Tabla de signos y gráfica cualitativa"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-1/limiti#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-esquema-del-estudio",
+            "titolo": "El esquema del estudio"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Estudios de funciones con un punto anguloso o una cúspide"
+          },
+          {
+            "n": 2,
+            "titolo": "Estudios de funciones con valor absoluto"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#0"
+        ]
+      }
+    ],
+    "analisi-1/integrali": [
+      {
+        "t": [
+          {
+            "id": "la-tabla-de-integrales-elementales",
+            "titolo": "La tabla de integrales elementales"
+          },
+          {
+            "id": "primitivas-e-integral-indefinida",
+            "titolo": "Primitivas e integral indefinida"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Integrales inmediatas y casi inmediatas"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "integración-por-partes",
+            "titolo": "Integración por partes"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Integraciones por partes"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "integración-por-sustitución",
+            "titolo": "Integración por sustitución"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Integraciones por sustitución"
+          },
+          {
+            "n": 5,
+            "titolo": "Integrales definidas con cambio de límites de integración"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "integrales-de-funciones-racionales",
+            "titolo": "Integrales de funciones racionales"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Integrales de funciones racionales"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-integral-definida-en-el-sentido-de-riemann",
+            "titolo": "La integral definida en el sentido de Riemann"
+          },
+          {
+            "id": "áreas-entre-curvas",
+            "titolo": "Áreas entre curvas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Áreas entre curvas"
+          },
+          {
+            "n": 8,
+            "titolo": "Integrales con valor absoluto"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "función-integral-y-teorema-fundamental-del-cálculo",
+            "titolo": "Función integral y teorema fundamental del cálculo"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Derivadas de funciones integrales con límites de integración variables"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "propiedades-de-la-integral-y-teorema-del-valor-medio",
+            "titolo": "Propiedades de la integral y teorema del valor medio"
+          }
+        ],
+        "s": [],
+        "b": []
+      }
+    ],
+    "analisi-1/integrali-impropri": [
+      {
+        "t": [
+          {
+            "id": "integral-en-un-intervalo-no-acotado",
+            "titolo": "Integral en un intervalo no acotado"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Cálculo explícito de integrales en intervalos no acotados"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "integral-de-una-función-no-acotada",
+            "titolo": "Integral de una función no acotada"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Cálculo explícito de integrales de funciones no acotadas"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "integrales-de-referencia",
+            "titolo": "Integrales de referencia"
+          },
+          {
+            "id": "comparación-asintótica",
+            "titolo": "Comparación asintótica"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Integrales por comparación asintótica en el infinito"
+          },
+          {
+            "n": 4,
+            "titolo": "Integrales por comparación asintótica en un punto finito"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "criterio-de-comparación",
+            "titolo": "Criterio de comparación"
+          },
+          {
+            "id": "convergencia-absoluta",
+            "titolo": "Convergencia absoluta"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Integrales con integrando oscilante y convergencia absoluta"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "orden-de-infinitésimo-y-de-infinito-del-integrando",
+            "titolo": "Orden de infinitésimo y de infinito del integrando"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Integrales con parámetro en intervalos no acotados"
+          },
+          {
+            "n": 6,
+            "titolo": "Integrales con parámetro y función no acotada"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali-impropri#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "varios-puntos-críticos",
+            "titolo": "Varios puntos críticos"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Integrales con dos puntos críticos"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali-impropri#2"
+        ]
+      }
+    ],
+    "analisi-1/serie": [
+      {
+        "t": [
+          {
+            "id": "series-de-referencia",
+            "titolo": "Series de referencia"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Sumas de series geométricas"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "series-sumas-parciales-y-carácter",
+            "titolo": "Series, sumas parciales y carácter"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Sumas de series telescópicas"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "series-sumas-parciales-y-carácter",
+            "titolo": "Series, sumas parciales y carácter"
+          },
+          {
+            "id": "la-condición-necesaria",
+            "titolo": "La condición necesaria"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-1/limiti#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "series-de-términos-no-negativos",
+            "titolo": "Series de términos no negativos"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Series por comparación asintótica"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "series-de-términos-no-negativos",
+            "titolo": "Series de términos no negativos"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Series por el criterio del cociente"
+          },
+          {
+            "n": 5,
+            "titolo": "Series por el criterio de la raíz"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "series-de-signo-variable",
+            "titolo": "Series de signo variable"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Series alternadas"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "series-de-potencias",
+            "titolo": "Series de potencias"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Series de potencias"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#4"
+        ]
+      }
+    ],
+    "analisi-1/equazioni-differenziali": [
+      {
+        "t": [
+          {
+            "id": "ecuaciones-de-variables-separables",
+            "titolo": "Ecuaciones de variables separables"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Ecuaciones de variables separables"
+          },
+          {
+            "n": 2,
+            "titolo": "Problemas de Cauchy para ecuaciones de variables separables"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-diferenciales-y-problema-de-cauchy",
+            "titolo": "Ecuaciones diferenciales y problema de Cauchy"
+          },
+          {
+            "id": "existencia-y-unicidad-local",
+            "titolo": "Existencia y unicidad local"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Problemas de Cauchy para ecuaciones de variables separables"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-lineales-de-primer-orden",
+            "titolo": "Ecuaciones lineales de primer orden"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Ecuaciones lineales de primer orden"
+          },
+          {
+            "n": 4,
+            "titolo": "Problemas de Cauchy para ecuaciones lineales de primer orden"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-de-bernoulli",
+            "titolo": "Ecuaciones de Bernoulli"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Ecuaciones de Bernoulli"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-homogéneas-de-segundo-orden-con-coeficientes-constantes",
+            "titolo": "Ecuaciones homogéneas de segundo orden con coeficientes constantes"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Ecuaciones homogéneas de segundo orden con coeficientes constantes"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-no-homogéneas-y-método-de-los-coeficientes-indeterminados",
+            "titolo": "Ecuaciones no homogéneas y método de los coeficientes indeterminados"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Ecuaciones no homogéneas mediante el método de los coeficientes indeterminados"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#4"
+        ]
+      }
+    ]
+  },
+  "errori": {
+    "analisi-1/derivate": [
+      {
+        "id": "continuita-basta-per-derivabilita",
+        "nome": "Considerar que una función es derivable en un punto solo porque es continua en él",
+        "fatto": "La continuidad en un punto es una condición necesaria pero no suficiente para la derivabilidad, que requiere además que las derivadas laterales sean finitas e iguales.",
+        "abilita": 0
+      },
+      {
+        "id": "classificazione-punti-non-derivabili",
+        "nome": "Confundir punto anguloso, cúspide y punto de inflexión con tangente vertical al clasificar un punto de no derivabilidad",
+        "fatto": "En un punto anguloso las derivadas laterales son finitas y distintas, en una cúspide son infinitas de signos opuestos y en un punto de inflexión con tangente vertical son infinitas del mismo signo.",
+        "abilita": 0
+      },
+      {
+        "id": "limite-derivata-senza-continuita",
+        "nome": "Aplicar el teorema del límite de la derivada en un punto de discontinuidad de la función",
+        "fatto": "El teorema del límite de la derivada solo se aplica si la función es continua en el punto. Una función discontinua en un punto no es derivable en él.",
+        "abilita": 0
+      },
+      {
+        "id": "valore-assoluto-sempre-angoloso",
+        "nome": "Creer que una función que contiene $|x|$ siempre tiene un punto anguloso donde se anula el argumento",
+        "fatto": "Un valor absoluto multiplicado por un factor que se anula en el mismo punto, como en $|x|\\sin x$ o $|x|^3$, puede dar lugar a una función derivable en ese punto.",
+        "abilita": 0
+      },
+      {
+        "id": "laterali-solo-valore-assoluto",
+        "nome": "Calcular las derivadas laterales únicamente del factor que contiene el valor absoluto, omitiendo el otro factor del producto",
+        "fatto": "Las derivadas laterales de $|x - x_0|\\,g(x)$ en $x_0$ valen $-g(x_0)$ y $g(x_0)$, ya que el cociente incremental también contiene el factor $g$.",
+        "abilita": 0
+      },
+      {
+        "id": "segno-valore-assoluto-laterale",
+        "nome": "Equivocarse en el signo de $|x - x_0|$ a la izquierda o a la derecha de $x_0$ al calcular las derivadas laterales",
+        "fatto": "El valor absoluto $|x - x_0|$ vale $x - x_0$ a la derecha de $x_0$ y $-(x - x_0)$ a la izquierda, por lo que la derivada por la izquierda de $|x - x_0|\\,g(x)$ en $x_0$ es $-g(x_0)$ y la derivada por la derecha es $g(x_0)$.",
+        "abilita": 0
+      },
+      {
+        "id": "regola-potenza-sbagliata",
+        "nome": "Aplicar mal la regla de derivación de la potencia, omitiendo el exponente como factor o calculando una primitiva",
+        "fatto": "La derivada de $x^n$ es $n\\,x^{n-1}$, mientras que $\\dfrac{x^{n+1}}{n+1}$ es una de sus primitivas.",
+        "abilita": 1
+      },
+      {
+        "id": "quoziente-numeratore-sbagliato",
+        "nome": "Invertir el orden de los dos productos o sumarlos en el numerador de la regla del cociente",
+        "fatto": "La derivada de $\\dfrac{N}{D}$ es $\\dfrac{N'D - ND'}{D^2}$, por lo que en el numerador se resta el producto $ND'$ del producto $N'D$.",
+        "abilita": 1
+      },
+      {
+        "id": "quoziente-denominatore-non-al-quadrato",
+        "nome": "Dejar el denominador elevado a la primera potencia en la derivada de un cociente",
+        "fatto": "En la derivada de $\\dfrac{N}{D}$ el denominador es $D^2$.",
+        "abilita": 1
+      },
+      {
+        "id": "quoziente-solo-numeratore",
+        "nome": "Derivar un cociente derivando solo el numerador y dejando inalterado el denominador",
+        "fatto": "La derivada de $\\dfrac{N}{D}$ es $\\dfrac{N'D - ND'}{D^2}$, que contiene también la derivada del denominador.",
+        "abilita": 1
+      },
+      {
+        "id": "catena-senza-derivata-interna",
+        "nome": "Olvidar el factor correspondiente a la derivada de la función interior en la derivada de una función compuesta",
+        "fatto": "La derivada de $f(g(x))$ es $f'(g(x)) \\cdot g'(x)$.",
+        "abilita": 1
+      },
+      {
+        "id": "esterna-calcolata-fuori-argomento",
+        "nome": "Calcular la derivada de la función exterior en un punto distinto del argumento $g(x)$",
+        "fatto": "En la derivada de $f(g(x))$, la derivada de la función exterior se calcula en $g(x)$ y luego se multiplica por $g'(x)$. Por ejemplo, la derivada de $\\arcsin(2x)$ es $\\dfrac{2}{\\sqrt{1 - (2x)^2}}$.",
+        "abilita": 1
+      },
+      {
+        "id": "catena-esterna-non-derivata",
+        "nome": "Multiplicar la función compuesta por la derivada de la función interior sin derivar la función exterior",
+        "fatto": "La derivada de $f(g(x))$ es $f'(g(x)) \\cdot g'(x)$. Por ejemplo, la derivada de $\\ln g(x)$ es $\\dfrac{g'(x)}{g(x)}$.",
+        "abilita": 1
+      },
+      {
+        "id": "segno-derivata-seno-coseno",
+        "nome": "Equivocarse en el signo de la derivada del seno o del coseno",
+        "fatto": "La derivada de $\\sin x$ es $\\cos x$ y la derivada de $\\cos x$ es $-\\sin x$.",
+        "abilita": 1
+      },
+      {
+        "id": "potenza-esponente-variabile",
+        "nome": "Derivar $x^x$ con la regla de la potencia o con la de la exponencial de base constante",
+        "fatto": "Las reglas $(x^{\\alpha})' = \\alpha x^{\\alpha - 1}$ y $(a^x)' = a^x \\ln a$ son válidas con exponente o base constante, respectivamente. Para derivar $x^x$ se escribe como $e^{x \\ln x}$.",
+        "abilita": 1
+      },
+      {
+        "id": "arcoseno-arcotangente-scambiate",
+        "nome": "Confundir la derivada del arcoseno con la del arcotangente",
+        "fatto": "La derivada de $\\arcsin t$ es $\\dfrac{1}{\\sqrt{1 - t^2}}$, mientras que la derivada de $\\arctan t$ es $\\dfrac{1}{1 + t^2}$.",
+        "abilita": 1
+      },
+      {
+        "id": "prodotto-un-solo-fattore",
+        "nome": "Derivar un producto derivando un solo factor y dejando inalterado el otro",
+        "fatto": "La derivada de $f\\,g$ es $f'g + f\\,g'$, por lo que cada factor aparece derivado en uno de los dos sumandos.",
+        "abilita": 1
+      },
+      {
+        "id": "inversa-senza-reciproco",
+        "nome": "Dar como derivada de la función inversa la derivada de $f$ en lugar de su recíproco",
+        "fatto": "La derivada de la función inversa es $(f^{-1})'(y_0) = \\dfrac{1}{f'(x_0)}$, con $f(x_0) = y_0$.",
+        "abilita": 1
+      },
+      {
+        "id": "inversa-derivata-in-y0",
+        "nome": "Calcular la derivada de $f$ en el punto $y_0$ en lugar de en $x_0 = f^{-1}(y_0)$",
+        "fatto": "En la fórmula $(f^{-1})'(y_0) = \\dfrac{1}{f'(x_0)}$ la derivada de $f$ se calcula en el punto $x_0$ tal que $f(x_0) = y_0$.",
+        "abilita": 1
+      },
+      {
+        "id": "tangente-formula-incompleta",
+        "nome": "Omitir $f(x_0)$ o $x_0$ en la ecuación de la recta tangente",
+        "fatto": "La recta tangente a la gráfica de $f$ en el punto de abscisa $x_0$ tiene por ecuación $y = f(x_0) + f'(x_0)\\,(x - x_0)$.",
+        "abilita": 2
+      },
+      {
+        "id": "ordinata-tangenza-sbagliata",
+        "nome": "Usar como ordenada del punto de tangencia un valor distinto de $f(x_0)$",
+        "fatto": "El punto de tangencia pertenece a la gráfica de $f$, por lo que su ordenada es $f(x_0)$. La tangente horizontal en $x_0$ tiene por ecuación $y = f(x_0)$.",
+        "abilita": 2
+      },
+      {
+        "id": "lagrange-c-senza-equazione",
+        "nome": "Elegir el punto de la conclusión del teorema de Lagrange sin resolver la ecuación $f'(c) = \\dfrac{f(b) - f(a)}{b - a}$",
+        "fatto": "El punto $c$ del teorema de Lagrange es una solución en $(a, b)$ de la ecuación $f'(c) = \\dfrac{f(b) - f(a)}{b - a}$. En general no coincide con la pendiente ni con el punto medio.",
+        "abilita": 3
+      },
+      {
+        "id": "tesi-in-un-estremo",
+        "nome": "Indicar un extremo del intervalo como punto de la conclusión del teorema de Rolle o de Lagrange",
+        "fatto": "Los teoremas de Rolle y de Lagrange garantizan la existencia de un punto $c$ interior al intervalo, es decir, $c \\in (a, b)$.",
+        "abilita": 3
+      },
+      {
+        "id": "stazionario-sempre-estremo",
+        "nome": "Clasificar como extremo local todo punto estacionario sin estudiar el signo de la derivada",
+        "fatto": "Un punto estacionario es un máximo o un mínimo local solo si la derivada cambia de signo al pasar por él. Por ejemplo, $x^3$ tiene derivada nula en $0$ y no tiene extremos.",
+        "abilita": 3
+      },
+      {
+        "id": "estremi-solo-stazionari",
+        "nome": "Buscar el máximo y el mínimo absolutos en un intervalo cerrado solo entre los puntos estacionarios",
+        "fatto": "En un intervalo cerrado $[a, b]$ los candidatos a máximo y mínimo absolutos son los puntos estacionarios interiores, los puntos de no derivabilidad y los extremos $a$ y $b$.",
+        "abilita": 3
+      },
+      {
+        "id": "ipotesi-teorema-non-verificate",
+        "nome": "Aplicar el teorema de Rolle o el de la derivada nula sin comprobar todas sus hipótesis",
+        "fatto": "El teorema de Rolle requiere que $f$ sea continua en $[a, b]$, derivable en $(a, b)$ y que $f(a) = f(b)$. El teorema de la derivada nula requiere que el dominio sea un intervalo.",
+        "abilita": 3
+      },
+      {
+        "id": "taylor-senza-fattoriale",
+        "nome": "Olvidar el factorial $n!$ en el denominador de un término o del resto de la fórmula de Taylor",
+        "fatto": "El término de grado $n$ del polinomio de Taylor es $\\dfrac{f^{(n)}(x_0)}{n!}(x - x_0)^n$. Por ejemplo, $e^{kx} = 1 + kx + \\dfrac{k^2 x^2}{2} + o(x^2)$.",
+        "abilita": 4
+      },
+      {
+        "id": "coefficiente-non-elevato",
+        "nome": "Sustituir $kx$ en un desarrollo de Maclaurin sin elevar a la potencia correspondiente el coeficiente $k$",
+        "fatto": "Al sustituir $t = kx$ en el desarrollo, el término $t^n$ se convierte en $k^n x^n$. Por ejemplo, $e^{kx} = 1 + kx + \\dfrac{k^2 x^2}{2} + o(x^2)$.",
+        "abilita": 4
+      },
+      {
+        "id": "segni-seno-coseno",
+        "nome": "Equivocarse en la alternancia de signos en los desarrollos de Maclaurin del seno o del coseno",
+        "fatto": "Cuando $x \\to 0$, se tiene $\\sin x = x - \\dfrac{x^3}{6} + \\dfrac{x^5}{120} + o(x^6)$ y $\\cos x = 1 - \\dfrac{x^2}{2} + \\dfrac{x^4}{24} + o(x^5)$.",
+        "abilita": 4
+      },
+      {
+        "id": "sviluppo-logaritmo-errato",
+        "nome": "Usar coeficientes o signos incorrectos en el desarrollo de Maclaurin de $\\ln(1 + t)$",
+        "fatto": "Cuando $t \\to 0$, se tiene $\\ln(1 + t) = t - \\dfrac{t^2}{2} + \\dfrac{t^3}{3} + o(t^3)$. En general el coeficiente de $t^n$ es $\\dfrac{(-1)^{n+1}}{n}$, sin factoriales.",
+        "abilita": 4
+      },
+      {
+        "id": "coefficiente-scambiato-con-derivata",
+        "nome": "Confundir el coeficiente de $x^n$ en el desarrollo con la derivada $n$-ésima en $0$",
+        "fatto": "El coeficiente de $x^n$ en el polinomio de Maclaurin es $\\dfrac{f^{(n)}(0)}{n!}$, por lo que $f^{(n)}(0)$ es $n!$ veces ese coeficiente.",
+        "abilita": 4
+      },
+      {
+        "id": "resto-derivata-nel-centro",
+        "nome": "Calcular en el centro del desarrollo la derivada que aparece en el resto de Lagrange",
+        "fatto": "En el resto de Lagrange la derivada se calcula en un punto $c$ comprendido entre $x_0$ y $x$. Para acotar superiormente el error se toma el máximo de la derivada en el intervalo.",
+        "abilita": 4
+      },
+      {
+        "id": "resto-ordine-sbagliato",
+        "nome": "Usar en el resto de Lagrange de orden $n$ el factorial o la potencia de orden $n$",
+        "fatto": "El resto de Lagrange de orden $n$ es $\\dfrac{f^{(n+1)}(c)}{(n+1)!}(x - x_0)^{n+1}$.",
+        "abilita": 4
+      },
+      {
+        "id": "lhopital-senza-forma-indeterminata",
+        "nome": "Aplicar la regla de L'Hôpital a un límite que no presenta una forma indeterminada",
+        "fatto": "La regla de L'Hôpital solo se aplica a los límites de la forma $\\dfrac{0}{0}$ o $\\dfrac{\\infty}{\\infty}$.",
+        "abilita": 5
+      },
+      {
+        "id": "sviluppo-ordine-insufficiente",
+        "nome": "Truncar un desarrollo de Maclaurin en un orden inferior al necesario",
+        "fatto": "En un límite calculado mediante desarrollos, cada desarrollo debe llegar al menos hasta el primer término que no se cancela y hasta el orden del denominador.",
+        "abilita": 5
+      },
+      {
+        "id": "esponente-senza-esponenziale",
+        "nome": "Dar como resultado el límite del exponente tras escribir $f^g = e^{g \\ln f}$",
+        "fatto": "Si $g(x) \\ln f(x) \\to L$, entonces, por la continuidad de la exponencial, $f(x)^{g(x)} = e^{g(x) \\ln f(x)} \\to e^{L}$.",
+        "abilita": 5
+      },
+      {
+        "id": "forma-uno-infinito-uguale-uno",
+        "nome": "Asignar el valor $1$ a un límite que presenta la forma indeterminada $1^{\\infty}$",
+        "fatto": "La forma $1^{\\infty}$ es indeterminada, por lo que el límite se calcula escribiendo la potencia como $e^{g \\ln f}$.",
+        "abilita": 5
+      }
+    ],
+    "analisi-1/insiemi": [
+      {
+        "id": "differenza-scambiata",
+        "nome": "Calcular la diferencia $B \\setminus A$ en lugar de la diferencia $A \\setminus B$",
+        "fatto": "La diferencia $A \\setminus B$ está formada por los elementos de $A$ que no pertenecen a $B$ y, en general, es distinta de $B \\setminus A$.",
+        "abilita": 0
+      },
+      {
+        "id": "differenza-come-intersezione",
+        "nome": "Confundir la diferencia $A \\setminus B$ con la intersección $A \\cap B$ de los dos conjuntos",
+        "fatto": "La diferencia $A \\setminus B$ contiene los elementos de $A$ que no pertenecen a $B$, mientras que la intersección contiene los elementos comunes a los dos conjuntos.",
+        "abilita": 0
+      },
+      {
+        "id": "differenza-estremi",
+        "nome": "Determinar incorrectamente si el extremo común está incluido o excluido en la diferencia de dos intervalos",
+        "fatto": "Un extremo pertenece a $A \\setminus B$ si y solo si pertenece a $A$ y no pertenece a $B$.",
+        "abilita": 0
+      },
+      {
+        "id": "disuguaglianza-stretta-non-stretta",
+        "nome": "Confundir una desigualdad estricta con una no estricta al incluir o excluir los puntos de igualdad",
+        "fatto": "Los puntos en los que los dos miembros son iguales satisfacen una desigualdad no estricta y quedan excluidos del conjunto de soluciones de una desigualdad estricta.",
+        "abilita": 0
+      },
+      {
+        "id": "prodotto-cartesiano-ordine",
+        "nome": "Pasar por alto el orden de las coordenadas en los pares de un producto cartesiano",
+        "fatto": "El par $(a, b)$ pertenece a $A \\times B$ si y solo si $a \\in A$ y $b \\in B$, por lo que, en general, $A \\times B \\neq B \\times A$.",
+        "abilita": 0
+      },
+      {
+        "id": "appartenenza-inclusione",
+        "nome": "Confundir el símbolo de pertenencia $\\in$ con el de inclusión $\\subseteq$",
+        "fatto": "El símbolo $\\in$ relaciona un elemento con un conjunto, mientras que el símbolo $\\subseteq$ relaciona dos conjuntos.",
+        "abilita": 0
+      },
+      {
+        "id": "primo-termine-come-estremo",
+        "nome": "Tomar como extremo el valor del término con $n = 1$ sin estudiar cómo varían los términos",
+        "fatto": "El término con $n = 1$ es el máximo o el mínimo del conjunto solo si así lo determina la variación de los términos. Para hallar el extremo se estudia cómo varían todos los términos.",
+        "abilita": 1
+      },
+      {
+        "id": "estremo-come-massimo",
+        "nome": "Tomar el supremo o el ínfimo como máximo o mínimo sin comprobar que pertenece al conjunto",
+        "fatto": "El supremo de un conjunto es su máximo si y solo si pertenece al conjunto, y lo mismo ocurre con el ínfimo y el mínimo.",
+        "abilita": 1
+      },
+      {
+        "id": "sup-senza-massimo",
+        "nome": "Confundir la inexistencia del máximo con la del supremo",
+        "fatto": "Un conjunto puede tener supremo sin tener máximo. Por ejemplo, $\\{x \\in \\mathbb{Q} : x < 1\\}$ tiene como supremo $1$, que no pertenece al conjunto.",
+        "abilita": 1
+      },
+      {
+        "id": "termine-successivo-sbagliato",
+        "nome": "Añadir a la suma hasta $n$ el término de índice $n$ en lugar del de índice $n + 1$",
+        "fatto": "La suma hasta $n + 1$ es la suma hasta $n$ más el término de índice $n + 1$.",
+        "abilita": 2
+      },
+      {
+        "id": "denominatore-comune",
+        "nome": "Sumar fracciones reduciéndolas a común denominador sin multiplicar el numerador por el factor que falta",
+        "fatto": "Se cumple $\\dfrac{a}{4} + b = \\dfrac{a + 4b}{4}$.",
+        "abilita": 2
+      },
+      {
+        "id": "sviluppo-cubo-binomio",
+        "nome": "Desarrollar el cubo de un binomio omitiendo el término independiente o los coeficientes $3$",
+        "fatto": "Se cumple $(a + b)^3 = a^3 + 3a^2 b + 3ab^2 + b^3$.",
+        "abilita": 2
+      },
+      {
+        "id": "slittamento-indice",
+        "nome": "Suponer que dos sumas con índices desplazados se cancelan por completo y pasar por alto el término inicial",
+        "fatto": "Al multiplicar $\\displaystyle\\sum_{t=0}^{n} b^t$ por $b$ se obtienen las potencias desde $b^1$ hasta $b^{n+1}$, por lo que en la diferencia con $\\displaystyle\\sum_{t=0}^{n+1} b^t$ queda el término $b^0 = 1$.",
+        "abilita": 2
+      },
+      {
+        "id": "newton-potenza-coefficiente",
+        "nome": "No elevar a la potencia correspondiente el coeficiente de $x$ en un término del binomio de Newton",
+        "fatto": "En el desarrollo de $(ax + 1)^N$, el término en $x^k$ es $\\dbinom{N}{k} a^k x^k$, por lo que el coeficiente contiene $a^k$.",
+        "abilita": 3
+      },
+      {
+        "id": "newton-coefficiente-binomiale",
+        "nome": "Omitir el coeficiente binomial en un término del desarrollo del binomio de Newton",
+        "fatto": "En el desarrollo de $(a + b)^N$, el término general es $\\dbinom{N}{k} a^{N-k} b^k$.",
+        "abilita": 3
+      },
+      {
+        "id": "dominio-estremi-esclusi",
+        "nome": "Excluir del dominio los puntos en los que la condición de existencia se cumple con igualdad",
+        "fatto": "La raíz cuadrada también está definida donde el radicando vale $0$, y el arcoseno también está definido en $-1$ y en $1$.",
+        "abilita": 4
+      },
+      {
+        "id": "dominio-denominatore",
+        "nome": "Omitir la condición de que un denominador no se anule al determinar el dominio",
+        "fatto": "Una fracción solo está definida en los puntos en los que el denominador es distinto de $0$.",
+        "abilita": 4
+      },
+      {
+        "id": "segno-trinomio-scambiato",
+        "nome": "Confundir el intervalo entre las raíces con los intervalos exteriores al estudiar el signo de un trinomio de segundo grado",
+        "fatto": "Un trinomio de segundo grado con coeficiente principal positivo y dos raíces distintas es negativo entre las raíces y positivo fuera de ellas.",
+        "abilita": 4
+      },
+      {
+        "id": "dominio-logaritmo-argomento-nullo",
+        "nome": "Incluir en el dominio del logaritmo los puntos en los que se anula el argumento",
+        "fatto": "El logaritmo solo está definido para argumentos estrictamente positivos.",
+        "abilita": 4
+      },
+      {
+        "id": "valore-assoluto-centro",
+        "nome": "Resolver $|x - c| \\leq r$ como si fuera $|x| \\leq r$, sin tener en cuenta el centro $c$",
+        "fatto": "La inecuación $|x - c| \\leq r$, con $r \\geq 0$, equivale a $c - r \\leq x \\leq c + r$.",
+        "abilita": 4
+      },
+      {
+        "id": "dominio-composta-funzione-esterna",
+        "nome": "Tomar como dominio de la función compuesta el dominio de la función exterior",
+        "fatto": "El dominio de $f \\circ g$ es el conjunto de los valores de $x$ del dominio de $g$ para los que $g(x)$ pertenece al dominio de $f$.",
+        "abilita": 4
+      },
+      {
+        "id": "immagine-estremo-assunto",
+        "nome": "Incluir o excluir un extremo de la imagen sin comprobar si la función toma ese valor",
+        "fatto": "Un extremo de la imagen pertenece a ella si y solo si existe un punto en el que la función toma ese valor.",
+        "abilita": 5
+      },
+      {
+        "id": "punto-di-minimo-valore-minimo",
+        "nome": "Confundir el punto en el que la función alcanza el mínimo con el valor mínimo",
+        "fatto": "La imagen está formada por los valores $f(x)$ y el mínimo de $|x - c| + m$ es el valor $m$, que se alcanza en el punto $x = c$.",
+        "abilita": 5
+      },
+      {
+        "id": "pari-dispari",
+        "nome": "Confundir la condición de función par con la de función impar",
+        "fatto": "Una función es par si $f(-x) = f(x)$ e impar si $f(-x) = -f(x)$ para todo $x$ del dominio.",
+        "abilita": 5
+      },
+      {
+        "id": "periodo-funzione-di-partenza",
+        "nome": "Atribuir al cuadrado o al valor absoluto de una función el período de la función original",
+        "fatto": "Al elevar al cuadrado o tomar el valor absoluto se igualan los valores $g(x)$ y $-g(x)$, por lo que el período mínimo de $\\sin^2 x$ y de $|\\cos(kx)|$ es la mitad del de $\\sin x$ y de $\\cos(kx)$, respectivamente.",
+        "abilita": 5
+      },
+      {
+        "id": "verso-base-minore-di-uno",
+        "nome": "Mantener el sentido de la inecuación cuando la base de la exponencial o del logaritmo está comprendida entre $0$ y $1$",
+        "fatto": "Para $0 < a < 1$, las funciones $a^x$ y $\\log_a x$ son estrictamente decrecientes, por lo que al comparar los exponentes o los argumentos se invierte el sentido de la desigualdad.",
+        "abilita": 6
+      },
+      {
+        "id": "potenza-esponente-negativo",
+        "nome": "Confundir $a^{-k}$ con $a^{k}$ al calcular potencias y logaritmos",
+        "fatto": "Se cumple $a^{-k} = \\dfrac{1}{a^k}$. Por ejemplo, $\\left( \\dfrac{1}{3} \\right)^{-2} = 9$ y $\\log_2 \\dfrac{1}{4} = -2$.",
+        "abilita": 6
+      },
+      {
+        "id": "condizioni-esistenza-logaritmo",
+        "nome": "Pasar por alto las condiciones de existencia de los logaritmos al resolver una inecuación",
+        "fatto": "Una inecuación con logaritmos solo tiene sentido donde los argumentos de todos los logaritmos son positivos, por lo que sus soluciones pertenecen a ese conjunto.",
+        "abilita": 6
+      },
+      {
+        "id": "sostituzione-senza-ritorno",
+        "nome": "Dar como soluciones los valores de la incógnita auxiliar sin volver a la variable original",
+        "fatto": "Tras la sustitución $u = 2^x$, las soluciones en la variable $x$ se obtienen expresando como condiciones sobre $x$ las condiciones halladas para $u$.",
+        "abilita": 6
+      },
+      {
+        "id": "una-soluzione-per-periodo",
+        "nome": "Contar una sola solución de $\\sin t = \\dfrac{1}{2}$ en cada período en lugar de dos",
+        "fatto": "En cada intervalo de longitud $2\\pi$, la ecuación $\\sin t = \\dfrac{1}{2}$ tiene dos soluciones, correspondientes a $\\dfrac{\\pi}{6}$ y a $\\dfrac{5\\pi}{6}$.",
+        "abilita": 6
+      },
+      {
+        "id": "radice-quadrato-senza-modulo",
+        "nome": "Simplificar $\\sqrt{a^2}$ como $a$ en lugar de $|a|$",
+        "fatto": "Para todo $a$ real se cumple $\\sqrt{a^2} = |a|$.",
+        "abilita": 7
+      },
+      {
+        "id": "parte-intera-come-identita",
+        "nome": "Tratar la parte entera $\\lfloor t \\rfloor$ como si fuera $t$ y obtener un solo punto en lugar de un intervalo",
+        "fatto": "La ecuación $\\lfloor t \\rfloor = m$, con $m$ entero, equivale a $m \\leq t < m + 1$.",
+        "abilita": 7
+      },
+      {
+        "id": "parte-intera-coefficiente",
+        "nome": "Obtener el intervalo para $kx$ sin dividir los extremos por el coeficiente $k$",
+        "fatto": "De $m \\leq kx < m + 1$, con $k > 0$, se obtiene $\\dfrac{m}{k} \\leq x < \\dfrac{m + 1}{k}$.",
+        "abilita": 7
+      },
+      {
+        "id": "parte-intera-estremi",
+        "nome": "Intercambiar el extremo incluido y el excluido en la condición $m \\leq t < m + 1$",
+        "fatto": "La ecuación $\\lfloor t \\rfloor = m$ equivale a $m \\leq t < m + 1$, con el extremo izquierdo incluido y el derecho excluido.",
+        "abilita": 7
+      },
+      {
+        "id": "valore-assoluto-un-caso",
+        "nome": "Considerar un solo caso en la ecuación con valor absoluto y omitir la solución simétrica",
+        "fatto": "Para $r > 0$, la ecuación $|x - c| = r$ tiene las dos soluciones $x = c - r$ y $x = c + r$.",
+        "abilita": 7
+      }
+    ],
+    "analisi-1/integrali-impropri": [
+      {
+        "id": "segno-sbagliato",
+        "nome": "Equivocarse en el signo del resultado al intercambiar los límites de integración o cambiar el signo de la primitiva",
+        "fatto": "La integral de una función de signo constante tiene el mismo signo que la función y vale $F(b) - F(a)$, donde se resta el valor en el límite inferior.",
+        "abilita": 0
+      },
+      {
+        "id": "primitiva-potenza-senza-divisione",
+        "nome": "Olvidar dividir por el nuevo exponente en la primitiva de una potencia",
+        "fatto": "Una primitiva de $x^{\\beta}$ con $\\beta \\neq -1$ es $\\dfrac{x^{\\beta + 1}}{\\beta + 1}$.",
+        "abilita": 0
+      },
+      {
+        "id": "moltiplica-invece-di-dividere",
+        "nome": "Multiplicar por la constante en lugar de dividir por ella al calcular la primitiva",
+        "fatto": "Una primitiva de $x^{\\beta}$ es $\\dfrac{x^{\\beta + 1}}{\\beta + 1}$ y una primitiva de $e^{kx}$ es $\\dfrac{e^{kx}}{k}$. En ambas primitivas la constante aparece en el denominador.",
+        "abilita": 0
+      },
+      {
+        "id": "esponente-negativo-ignorato",
+        "nome": "Integrar $x^{a}$ en lugar de $\\dfrac{1}{x^{a}}$, sin tener en cuenta el signo del exponente",
+        "fatto": "La función $\\dfrac{1}{x^{a}}$ es la potencia $x^{-a}$, con exponente negativo.",
+        "abilita": 1
+      },
+      {
+        "id": "derivata-interna-trascurata",
+        "nome": "Omitir el factor constante que compensa la derivada de la función interior en la primitiva de una función compuesta",
+        "fatto": "Una primitiva de $f'(x)\\,g(f(x))$ es $G(f(x))$. Por ejemplo, una primitiva de $g(kx)$, con $k \\neq 0$, es $\\dfrac{G(kx)}{k}$.",
+        "abilita": 0
+      },
+      {
+        "id": "estremo-inferiore-dimenticato",
+        "nome": "Olvidar el valor de la primitiva en el límite inferior de integración",
+        "fatto": "La integral en $[a, +\\infty)$ vale $\\displaystyle\\lim_{t \\to +\\infty} F(t) - F(a)$.",
+        "abilita": 0
+      },
+      {
+        "id": "parti-integrale-residuo",
+        "nome": "Olvidar la integral que queda en la fórmula de integración por partes",
+        "fatto": "La fórmula de integración por partes es $\\displaystyle\\int_a^b f\\,g' = \\big[f\\,g\\big]_a^b - \\int_a^b f'\\,g$.",
+        "abilita": 0
+      },
+      {
+        "id": "gaussiana-confusa",
+        "nome": "Confundir la integral de la gaussiana $e^{-x^{2}}$ con la integral de $x\\,e^{-x^{2}}$",
+        "fatto": "En $[0, +\\infty)$ la integral de $e^{-x^{2}}$ vale $\\dfrac{\\sqrt{\\pi}}{2}$, mientras que la de $x\\,e^{-x^{2}}$ vale $\\dfrac{1}{2}$.",
+        "abilita": 0
+      },
+      {
+        "id": "simmetria-pari-fattore-due",
+        "nome": "Equivocarse con el factor $2$ al pasar de la semirrecta a la recta completa o viceversa para una función par",
+        "fatto": "Si $f$ es par y la integral converge, se tiene $\\displaystyle\\int_{-\\infty}^{+\\infty} f(x)\\,dx = 2 \\int_0^{+\\infty} f(x)\\,dx$.",
+        "abilita": 5
+      },
+      {
+        "id": "confronto-verso-sbagliato",
+        "nome": "Extraer una conclusión del criterio de comparación cuando el sentido de la desigualdad no permite obtener información",
+        "fatto": "El criterio de comparación permite deducir la convergencia mediante una cota superior con integral convergente y la divergencia mediante una cota inferior con integral divergente.",
+        "abilita": 3
+      },
+      {
+        "id": "campione-condizione-invertita",
+        "nome": "Intercambiar las condiciones de convergencia de la integral de referencia en un punto finito y en el infinito",
+        "fatto": "La integral $\\displaystyle\\int_1^{+\\infty} \\dfrac{dx}{x^{\\alpha}}$ converge si y solo si $\\alpha > 1$, mientras que $\\displaystyle\\int_0^{1} \\dfrac{dx}{x^{\\alpha}}$ converge si y solo si $\\alpha < 1$.",
+        "abilita": 2
+      },
+      {
+        "id": "campione-alfa-uno",
+        "nome": "Incluir el caso $\\alpha = 1$ entre aquellos en los que la integral de referencia converge",
+        "fatto": "Con $\\alpha = 1$ la integral de referencia diverge tanto en $[1, +\\infty)$ como en $(0, 1]$.",
+        "abilita": 2
+      },
+      {
+        "id": "intervallo-illimitato-diverge",
+        "nome": "Considerar divergente toda integral en un intervalo no acotado",
+        "fatto": "Una integral en un intervalo no acotado puede converger, como ocurre con $\\displaystyle\\int_1^{+\\infty} \\dfrac{dx}{x^{2}} = 1$.",
+        "abilita": 0
+      },
+      {
+        "id": "intervallo-limitato-converge",
+        "nome": "Considerar convergente toda integral en un intervalo acotado, sin tener en cuenta los puntos en los que el integrando no está acotado",
+        "fatto": "En un intervalo acotado la integral de una función no acotada cerca de un punto puede divergir, como ocurre con $\\displaystyle\\int_0^{1} \\dfrac{dx}{x}$.",
+        "abilita": 1
+      },
+      {
+        "id": "illimitata-diverge",
+        "nome": "Considerar divergente toda integral de una función no acotada cerca de un punto",
+        "fatto": "La integral de una función no acotada puede converger, como ocurre con $\\displaystyle\\int_0^{1} \\dfrac{dx}{\\sqrt{x}} = 2$.",
+        "abilita": 1
+      },
+      {
+        "id": "infinitesima-implica-convergenza",
+        "nome": "Considerar convergente la integral porque el integrando tiende a $0$ en el infinito",
+        "fatto": "Una función infinitésima cuando $x \\to +\\infty$ puede tener una integral impropia divergente. Por ejemplo, $\\dfrac{1}{x}$ tiende a $0$ y $\\displaystyle\\int_1^{+\\infty} \\dfrac{dx}{x}$ diverge.",
+        "abilita": 0
+      },
+      {
+        "id": "limite-integranda-carattere",
+        "nome": "Deducir el carácter de la integral de la existencia del límite del integrando",
+        "fatto": "El carácter de $\\displaystyle\\int_a^{+\\infty} f(x)\\,dx$ depende del límite de $\\displaystyle\\int_a^{t} f(x)\\,dx$ cuando $t \\to +\\infty$, que puede existir y ser finito aunque $f$ no tenga límite.",
+        "abilita": 3
+      },
+      {
+        "id": "convergenza-assoluta-ignorata",
+        "nome": "Creer que un integrando de signo variable impide determinar el carácter de la integral, sin tener en cuenta la convergencia absoluta",
+        "fatto": "Si $\\displaystyle\\int |f(x)|\\,dx$ converge, entonces también converge $\\displaystyle\\int f(x)\\,dx$.",
+        "abilita": 3
+      },
+      {
+        "id": "fattore-isolato",
+        "nome": "Deducir el carácter de la integral del comportamiento de un solo factor del integrando",
+        "fatto": "El carácter de la integral depende del comportamiento de todo el integrando, es decir, del producto o del cociente de sus factores.",
+        "abilita": 3
+      },
+      {
+        "id": "equivalenza-fuori-dal-punto",
+        "nome": "Usar una equivalencia asintótica en un punto distinto de aquel en el que es válida",
+        "fatto": "La equivalencia $\\arctan x \\sim x$ es válida cuando $x \\to 0$, mientras que cuando $x \\to +\\infty$ se tiene $\\arctan x \\to \\dfrac{\\pi}{2}$.",
+        "abilita": 2
+      },
+      {
+        "id": "logaritmo-trascurato",
+        "nome": "Omitir un factor logarítmico en la comparación asintótica con una potencia",
+        "fatto": "El cociente entre $\\dfrac{\\ln x}{x^{2}}$ y $\\dfrac{1}{x^{2}}$ tiende a $+\\infty$, por lo que las dos funciones no son asintóticamente equivalentes.",
+        "abilita": 3
+      },
+      {
+        "id": "limite-notevole-ordine-sbagliato",
+        "nome": "Atribuir un orden incorrecto a un infinitésimo notable, como $1 - \\cos y$ o $y - \\sin y$",
+        "fatto": "Cuando $y \\to 0$, se tiene $1 - \\cos y \\sim \\dfrac{y^{2}}{2}$, $\\sin y \\sim y$, $y - \\sin y \\sim \\dfrac{y^{3}}{6}$ y $y - \\ln(1 + y) \\sim \\dfrac{y^{2}}{2}$.",
+        "abilita": 2
+      },
+      {
+        "id": "parametro-fattore-trascurato",
+        "nome": "Aplicar la condición de la integral de referencia solo al factor que contiene el parámetro, omitiendo los demás factores",
+        "fatto": "El orden del integrando es la suma de los órdenes de todos sus factores, incluidos los que no contienen el parámetro.",
+        "abilita": 4
+      },
+      {
+        "id": "dispari-valore-principale",
+        "nome": "Deducir que la integral vale $0$ porque el integrando es impar, sin comprobar la convergencia de las dos partes",
+        "fatto": "La integral en $(-\\infty, +\\infty)$ converge solo si convergen por separado las integrales en $(-\\infty, 0]$ y en $[0, +\\infty)$.",
+        "abilita": 5
+      },
+      {
+        "id": "un-solo-punto-critico",
+        "nome": "Estudiar solo uno de los puntos críticos cuando la integral tiene más de uno",
+        "fatto": "Una integral con varios puntos críticos converge si y solo si converge cerca de cada uno de ellos.",
+        "abilita": 5
+      }
+    ],
+    "analisi-1/integrali": [
+      {
+        "id": "potenza-senza-dividere",
+        "nome": "Olvidar dividir por $\\alpha+1$ en la primitiva de $[f(x)]^{\\alpha} f'(x)$",
+        "fatto": "Una primitiva de $[f(x)]^{\\alpha} f'(x)$, con $\\alpha \\neq -1$, es $\\dfrac{[f(x)]^{\\alpha+1}}{\\alpha+1}$.",
+        "abilita": 0
+      },
+      {
+        "id": "costante-derivata-interna",
+        "nome": "Omitir total o parcialmente el factor constante que permite reconstruir la derivada de la función interior",
+        "fatto": "Una integral se reduce a la forma $\\displaystyle\\int g(f(x))\\, f'(x)\\, dx$ cuando la derivada $f'(x)$ aparece completa, incluidas las constantes, y la constante introducida se compensa con su recíproco fuera de la integral.",
+        "abilita": 0
+      },
+      {
+        "id": "costante-compensazione-invertita",
+        "nome": "Multiplicar por la constante de compensación en lugar de dividir por ella",
+        "fatto": "Si el integrando contiene $\\dfrac{1}{k} f'(x)$, la integral es igual a $\\dfrac{1}{k}$ por la integral en la que aparece $f'(x)$ completa.",
+        "abilita": 0
+      },
+      {
+        "id": "logaritmo-senza-derivata",
+        "nome": "Aplicar la fórmula del logaritmo con un numerador distinto de la derivada del denominador",
+        "fatto": "La fórmula $\\displaystyle\\int \\dfrac{f'(x)}{f(x)}\\, dx = \\ln|f(x)| + c$ solo es válida si el numerador es la derivada del denominador, salvo una constante multiplicativa.",
+        "abilita": 0
+      },
+      {
+        "id": "arctan-coefficiente",
+        "nome": "Omitir el factor $\\dfrac{1}{a}$ en la primitiva de $\\dfrac{1}{x^2+a^2}$",
+        "fatto": "Una primitiva de $\\dfrac{1}{x^2+a^2}$ es $\\dfrac{1}{a}\\arctan\\dfrac{x}{a}$.",
+        "abilita": 0
+      },
+      {
+        "id": "arctan-argomento",
+        "nome": "Escribir $\\arctan x$ en lugar de $\\arctan\\dfrac{x}{a}$ en la primitiva de $\\dfrac{1}{x^2+a^2}$",
+        "fatto": "Una primitiva de $\\dfrac{1}{x^2+a^2}$ es $\\dfrac{1}{a}\\arctan\\dfrac{x}{a}$, con el argumento dividido por $a$.",
+        "abilita": 0
+      },
+      {
+        "id": "primitiva-segno",
+        "nome": "Equivocarse en el signo de la derivada o de la primitiva de una función elemental",
+        "fatto": "Se tiene $\\dfrac{d}{dx}\\cos x = -\\sin x$, por lo que una primitiva de $\\sin x$ es $-\\cos x$. Además, una primitiva de $e^{-x}$ es $-e^{-x}$ y una primitiva de $\\dfrac{1}{(x-a)^2}$ es $-\\dfrac{1}{x-a}$.",
+        "abilita": 0
+      },
+      {
+        "id": "parti-segno",
+        "nome": "Sumar en lugar de restar la integral restante en la fórmula de integración por partes",
+        "fatto": "La fórmula de integración por partes es $\\displaystyle\\int f(x) g'(x)\\, dx = f(x) g(x) - \\int f'(x) g(x)\\, dx$.",
+        "abilita": 1
+      },
+      {
+        "id": "parti-residuo-dimenticato",
+        "nome": "Omitir la integral restante en la fórmula de integración por partes",
+        "fatto": "En la fórmula de integración por partes se resta del término $f(x) g(x)$ la integral $\\displaystyle\\int f'(x) g(x)\\, dx$, que forma parte del resultado.",
+        "abilita": 1
+      },
+      {
+        "id": "prodotto-fattori",
+        "nome": "Integrar un producto multiplicando las primitivas de cada uno de los factores",
+        "fatto": "La integral de un producto es distinta del producto de las integrales. Para un producto de funciones se usa la integración por partes.",
+        "abilita": 1
+      },
+      {
+        "id": "sostituzione-differenziale",
+        "nome": "Omitir total o parcialmente el factor constante del diferencial tras la sustitución",
+        "fatto": "Con la sustitución $t = \\varphi(x)$ se tiene $dt = \\varphi'(x)\\, dx$ y el factor constante de $\\varphi'(x)$ se conserva en la integral transformada.",
+        "abilita": 2
+      },
+      {
+        "id": "sostituzione-estremi",
+        "nome": "Dejar inalterados los límites de integración tras una sustitución en una integral definida",
+        "fatto": "Con la sustitución $t = \\varphi(x)$ la integral en $[a, b]$ se convierte en una integral en $[\\varphi(a), \\varphi(b)]$.",
+        "abilita": 2
+      },
+      {
+        "id": "divisione-polinomi",
+        "nome": "Equivocarse en el cociente o en el resto al dividir el numerador por el denominador",
+        "fatto": "Si $N(x) = D(x) Q(x) + R(x)$, entonces $\\dfrac{N(x)}{D(x)} = Q(x) + \\dfrac{R(x)}{D(x)}$, y la igualdad se comprueba multiplicando.",
+        "abilita": 3
+      },
+      {
+        "id": "fratti-coefficienti-scambiati",
+        "nome": "Intercambiar los coeficientes de las dos fracciones simples asociadas a las raíces del denominador",
+        "fatto": "El coeficiente $A$ de $\\dfrac{A}{x-x_1}$ se obtiene haciendo $x = x_1$ en la identidad entre los numeradores.",
+        "abilita": 3
+      },
+      {
+        "id": "completamento-quadrato-segno",
+        "nome": "Equivocarse en el signo del desplazamiento al completar el cuadrado",
+        "fatto": "Se tiene $x^2 + 2px + q = (x + p)^2 + q - p^2$.",
+        "abilita": 3
+      },
+      {
+        "id": "estremo-inferiore-dimenticato",
+        "nome": "Omitir el valor de la primitiva en el límite inferior de integración",
+        "fatto": "Por la fórmula fundamental del cálculo, $\\displaystyle\\int_a^b f(x)\\, dx = F(b) - F(a)$, y en general $F(a) \\neq 0$.",
+        "abilita": 4
+      },
+      {
+        "id": "estremi-invertiti",
+        "nome": "Calcular la integral definida como $F(a) - F(b)$ en lugar de $F(b) - F(a)$",
+        "fatto": "Por la fórmula fundamental del cálculo, $\\displaystyle\\int_a^b f(x)\\, dx = F(b) - F(a)$.",
+        "abilita": 4
+      },
+      {
+        "id": "valore-assoluto-ignorato",
+        "nome": "Integrar el argumento del valor absoluto sin dividir el intervalo donde cambia de signo",
+        "fatto": "Se tiene $|g(x)| = -g(x)$ donde $g(x) < 0$, por lo que el intervalo se divide en los puntos en los que $g$ cambia de signo.",
+        "abilita": 4
+      },
+      {
+        "id": "area-con-segno",
+        "nome": "Calcular un área como integral de una función que cambia de signo en el intervalo",
+        "fatto": "El área comprendida entre la gráfica y el eje $x$ es $\\displaystyle\\int_a^b |f(x)|\\, dx$, mientras que $\\displaystyle\\int_a^b f(x)\\, dx$ cuenta con signo negativo las partes situadas por debajo del eje.",
+        "abilita": 4
+      },
+      {
+        "id": "bisezione-fattore-meta",
+        "nome": "Olvidar el factor $\\dfrac{1}{2}$ en las fórmulas de $\\sin^2 t$ y de $\\cos^2 t$",
+        "fatto": "Se tiene $\\sin^2 t = \\dfrac{1 - \\cos 2t}{2}$ y $\\cos^2 t = \\dfrac{1 + \\cos 2t}{2}$.",
+        "abilita": 4
+      },
+      {
+        "id": "estremi-variabili-somma",
+        "nome": "Sumar en lugar de restar la contribución del límite inferior en la derivada de la función integral",
+        "fatto": "Si $F(x) = \\displaystyle\\int_{a(x)}^{b(x)} f(t)\\, dt$, entonces $F'(x) = f(b(x))\\, b'(x) - f(a(x))\\, a'(x)$.",
+        "abilita": 5
+      },
+      {
+        "id": "estremi-variabili-senza-derivata",
+        "nome": "Olvidar las derivadas de los límites de integración al derivar una función integral con límites variables",
+        "fatto": "Si $F(x) = \\displaystyle\\int_{a(x)}^{b(x)} f(t)\\, dt$, entonces $F'(x) = f(b(x))\\, b'(x) - f(a(x))\\, a'(x)$.",
+        "abilita": 5
+      },
+      {
+        "id": "integrale-derivabilita-integranda",
+        "nome": "Atribuir a la función integral los puntos de no derivabilidad del integrando",
+        "fatto": "Si $f$ es continua, la función $F(x) = \\displaystyle\\int_a^x f(t)\\, dt$ es derivable en todo punto con $F'(x) = f(x)$, incluso donde $f$ no es derivable.",
+        "abilita": 5
+      },
+      {
+        "id": "stazionario-come-estremo",
+        "nome": "Considerar punto de extremo relativo todo punto en el que se anula la derivada",
+        "fatto": "Un punto en el que se anula $F'$ es un punto de extremo relativo solo si $F'$ cambia de signo al pasar por él.",
+        "abilita": 5
+      },
+      {
+        "id": "costante-uguale-valore",
+        "nome": "Igualar la constante de integración al valor dado de la primitiva",
+        "fatto": "La constante $c$ se obtiene imponiendo $F(x_0) = y_0$, y en general $c \\neq y_0$.",
+        "abilita": 6
+      },
+      {
+        "id": "primitive-uguali",
+        "nome": "Considerar iguales dos primitivas de la misma función en un intervalo",
+        "fatto": "Dos primitivas de la misma función en un intervalo difieren en una constante.",
+        "abilita": 6
+      },
+      {
+        "id": "costante-unica-dominio-sconnesso",
+        "nome": "Usar una sola constante de integración en un dominio formado por intervalos disjuntos",
+        "fatto": "En cada intervalo del dominio la primitiva tiene su propia constante, independiente de las demás.",
+        "abilita": 6
+      },
+      {
+        "id": "somma-superiore-inferiore",
+        "nome": "Confundir la suma inferior con la suma superior",
+        "fatto": "La suma inferior utiliza el ínfimo de $f$ en cada intervalo de la partición y la suma superior, el supremo.",
+        "abilita": 6
+      },
+      {
+        "id": "riemann-funzione-illimitata",
+        "nome": "Considerar integrable en el sentido de Riemann una función no acotada",
+        "fatto": "La definición de integral de Riemann en $[a, b]$ requiere una función acotada.",
+        "abilita": 6
+      },
+      {
+        "id": "media-senza-dividere",
+        "nome": "Olvidar dividir por la longitud del intervalo al calcular el valor medio",
+        "fatto": "El valor medio de $f$ en $[a, b]$ es $\\dfrac{1}{b-a}\\displaystyle\\int_a^b f(x)\\, dx$.",
+        "abilita": 6
+      },
+      {
+        "id": "media-valore-punto",
+        "nome": "Confundir el valor medio $f(c)$ con el punto $c$ del teorema del valor medio",
+        "fatto": "El teorema del valor medio para integrales garantiza la existencia de un punto $c$ en el que $f(c)$ es igual al valor medio. El punto $c$ se obtiene resolviendo esta ecuación.",
+        "abilita": 6
+      },
+      {
+        "id": "decrescente-minimo-a-sinistra",
+        "nome": "Situar el mínimo en el extremo izquierdo incluso para una función decreciente",
+        "fatto": "Una función decreciente en $[a, b]$ tiene el máximo en $a$ y el mínimo en $b$.",
+        "abilita": 6
+      }
+    ],
+    "analisi-1/limiti": [
+      {
+        "id": "zero-su-zero-valore-fisso",
+        "nome": "Asignar el valor $0$ o $1$ a un límite que presenta la forma indeterminada $\\dfrac{0}{0}$",
+        "fatto": "La forma $\\dfrac{0}{0}$ es indeterminada, por lo que el valor del límite solo se obtiene tras eliminar el factor que se anula en el punto.",
+        "abilita": 0
+      },
+      {
+        "id": "valore-assoluto-sciolto-male",
+        "nome": "Eliminar el valor absoluto sin estudiar el signo del argumento a la derecha y a la izquierda del punto",
+        "fatto": "Se tiene $|x-x_0|=x-x_0$ para $x>x_0$ y $|x-x_0|=-(x-x_0)$ para $x<x_0$, por lo que los dos límites laterales se calculan por separado.",
+        "abilita": 0
+      },
+      {
+        "id": "rapporto-invertito",
+        "nome": "Invertir el numerador y el denominador en el cociente final entre los coeficientes de los términos dominantes",
+        "fatto": "El límite es el cociente entre el coeficiente del término dominante del numerador y el del término dominante del denominador, en este orden.",
+        "abilita": 1
+      },
+      {
+        "id": "rapporto-coefficienti-gradi-diversi",
+        "nome": "Calcular el límite como cociente de los coeficientes principales incluso cuando el numerador y el denominador tienen grados distintos",
+        "fatto": "El cociente de los coeficientes principales da el límite solo si los grados coinciden. Si el grado del numerador es mayor, el límite es infinito.",
+        "abilita": 1
+      },
+      {
+        "id": "gerarchia-infiniti-invertita",
+        "nome": "Invertir la jerarquía de los infinitos entre logaritmos, potencias y exponenciales",
+        "fatto": "Cuando $x\\to+\\infty$, la exponencial $e^x$ domina a cualquier potencia de $x$ y cualquier potencia $x^a$ con $a>0$ domina a $|\\ln x|$. Cuando $x\\to 0^+$, se tiene $x^a\\ln x\\to 0$.",
+        "abilita": 1
+      },
+      {
+        "id": "radice-ennesima-distribuita-sulla-somma",
+        "nome": "Distribuir la raíz $n$-ésima sobre la suma como si se tratara de un producto",
+        "fatto": "La raíz $n$-ésima se distribuye sobre el producto. En la suma se extrae como factor común la potencia de mayor base y de este modo se obtiene $\\sqrt[n]{a^n+b^n}\\to\\max(a,b)$.",
+        "abilita": 1
+      },
+      {
+        "id": "zero-per-infinito-nullo",
+        "nome": "Considerar nulo un límite que presenta la forma indeterminada $0\\cdot\\infty$",
+        "fatto": "La forma $0\\cdot\\infty$ es indeterminada, ya que el resultado depende de la velocidad con la que los dos factores tienden a $0$ y a $\\infty$.",
+        "abilita": 1
+      },
+      {
+        "id": "infinito-meno-infinito-nullo",
+        "nome": "Considerar nulo un límite que presenta la forma indeterminada $+\\infty-\\infty$",
+        "fatto": "La forma $+\\infty-\\infty$ es indeterminada. Al racionalizar, la diferencia de raíces se convierte en un cociente cuyo límite se calcula.",
+        "abilita": 2
+      },
+      {
+        "id": "radice-senza-fattore-un-mezzo",
+        "nome": "Olvidar el factor $\\dfrac{1}{2}$ al calcular una diferencia de raíces cuadradas",
+        "fatto": "Cuando $t\\to0$, se tiene $\\sqrt{1+t}-1\\sim\\dfrac{t}{2}$. Tras racionalizar, el factor $\\dfrac{1}{2}$ procede de la suma de las dos raíces, que vale aproximadamente el doble de cada una de ellas.",
+        "abilita": 2
+      },
+      {
+        "id": "radice-del-quadrato-senza-modulo",
+        "nome": "Escribir $\\sqrt{x^2}=x$ incluso para $x<0$, omitiendo el valor absoluto",
+        "fatto": "Se tiene $\\sqrt{x^2}=|x|$, que cuando $x\\to-\\infty$ vale $-x$.",
+        "abilita": 2
+      },
+      {
+        "id": "limite-notevole-coefficiente-trascurato",
+        "nome": "Aplicar un límite notable sin tener en cuenta el coeficiente que multiplica a la variable",
+        "fatto": "Los límites notables dependen de los coeficientes de la variable. Por ejemplo, $\\dfrac{\\sin kx}{x}\\to k$, $\\dfrac{\\ln(1+kx)}{x}\\to k$ y $\\left(1+\\dfrac{a}{x}\\right)^{bx}\\to e^{ab}$.",
+        "abilita": 3
+      },
+      {
+        "id": "coseno-senza-fattore-un-mezzo",
+        "nome": "Usar $1-\\cos t\\sim t^2$ olvidando el factor $\\dfrac{1}{2}$",
+        "fatto": "Cuando $t\\to0$, se tiene $1-\\cos t\\sim\\dfrac{t^2}{2}$.",
+        "abilita": 3
+      },
+      {
+        "id": "uno-alla-infinito-uguale-a-uno",
+        "nome": "Asignar el valor $1$ a un límite que presenta la forma indeterminada $1^{\\infty}$",
+        "fatto": "La forma $1^{\\infty}$ es indeterminada y el límite puede ser distinto de $1$. Por ejemplo, $\\left(1+\\dfrac{a}{x}\\right)^{bx}\\to e^{ab}$.",
+        "abilita": 3
+      },
+      {
+        "id": "costante-additiva-esponente",
+        "nome": "Incluir en el resultado la constante aditiva del exponente en el límite notable del número $e$",
+        "fatto": "El factor $\\left(1+\\dfrac{a}{x}\\right)^{c}$ con $c$ constante tiende a $1$, por lo que $\\left(1+\\dfrac{a}{x}\\right)^{bx+c}\\to e^{ab}$.",
+        "abilita": 3
+      },
+      {
+        "id": "potenza-senza-coefficiente",
+        "nome": "Elevar a una potencia la variable pero no su coeficiente, escribiendo $(kx)^n$ como $kx^n$",
+        "fatto": "Se tiene $(kx)^n=k^nx^n$, por ejemplo, $(2x)^3=8x^3$.",
+        "abilita": 4
+      },
+      {
+        "id": "equivalenti-asintotici-in-differenza",
+        "nome": "Sustituir por equivalentes asintóticos los términos de una diferencia cuyas partes principales se cancelan",
+        "fatto": "La sustitución por equivalentes asintóticos se efectúa en productos y cocientes. Si en una diferencia se cancelan las partes principales, el límite se calcula con desarrollos de Taylor de orden superior.",
+        "abilita": 4
+      },
+      {
+        "id": "parte-principale-ordine-sbagliato",
+        "nome": "Buscar la parte principal en el segundo orden cuando los términos de primer grado no se cancelan",
+        "fatto": "La parte principal de una suma de infinitésimos es el término de menor grado con coeficiente no nulo.",
+        "abilita": 4
+      },
+      {
+        "id": "taylor-coefficiente-omesso",
+        "nome": "Omitir el denominador del término de segundo grado en el desarrollo de Taylor",
+        "fatto": "Los desarrollos son $e^t=1+t+\\dfrac{t^2}{2}+o(t^2)$ y $\\ln(1+t)=t-\\dfrac{t^2}{2}+o(t^2)$.",
+        "abilita": 4
+      },
+      {
+        "id": "taylor-segno-sbagliato",
+        "nome": "Equivocarse en el signo del término de grado superior en el desarrollo de Taylor",
+        "fatto": "Los desarrollos son $\\ln(1+t)=t-\\dfrac{t^2}{2}+o(t^2)$ y $\\sin t=t-\\dfrac{t^3}{6}+o(t^3)$.",
+        "abilita": 4
+      },
+      {
+        "id": "o-piccolo-confuso-con-asintotico",
+        "nome": "Confundir la relación $f=o(g)$ con la relación $f\\sim g$",
+        "fatto": "Se tiene $f=o(g)$ cuando $\\dfrac{f}{g}\\to0$ y $f\\sim g$ cuando $\\dfrac{f}{g}\\to1$.",
+        "abilita": 4
+      },
+      {
+        "id": "segno-limite-laterale",
+        "nome": "Equivocarse en el signo de un límite lateral infinito por no estudiar el signo del denominador",
+        "fatto": "El signo de un límite infinito cuando $x\\to x_0^{\\pm}$ es el signo de la función en un entorno por la derecha o por la izquierda de $x_0$.",
+        "abilita": 5
+      },
+      {
+        "id": "salto-confuso-con-seconda-specie",
+        "nome": "Confundir una discontinuidad de salto con una discontinuidad de segunda especie",
+        "fatto": "Hay un salto cuando los límites laterales son finitos y distintos. Hay una discontinuidad de segunda especie cuando al menos un límite lateral es infinito o no existe.",
+        "abilita": 5
+      },
+      {
+        "id": "accumulazione-confusa-con-appartenenza",
+        "nome": "Confundir los puntos de acumulación de un conjunto con los puntos que pertenecen a él",
+        "fatto": "Un punto de acumulación puede no pertenecer al conjunto, como $0$ en el caso del conjunto $\\left\\{\\dfrac{1}{n} : n \\geq 1\\right\\}$. Un punto aislado pertenece al conjunto y tiene un entorno que no contiene otros puntos del conjunto.",
+        "abilita": 5
+      },
+      {
+        "id": "delta-senza-dividere-per-coefficiente",
+        "nome": "Obtener $\\delta$ sin dividir $\\varepsilon$ por el coeficiente de $|x-x_0|$",
+        "fatto": "De $|f(x)-\\ell|=k|x-x_0|<\\varepsilon$ se obtiene $|x-x_0|<\\dfrac{\\varepsilon}{k}$, por lo que $\\delta=\\dfrac{\\varepsilon}{k}$.",
+        "abilita": 5
+      },
+      {
+        "id": "asintoto-obliquo-senza-termine-noto",
+        "nome": "Tomar como asíntota oblicua la recta $y=mx$ sin calcular el término independiente",
+        "fatto": "La asíntota oblicua es $y=mx+q$ con $m=\\displaystyle\\lim\\dfrac{f(x)}{x}$ y $q=\\displaystyle\\lim\\,(f(x)-mx)$, y $q$ en general es distinto de cero.",
+        "abilita": 6
+      },
+      {
+        "id": "segno-termine-noto-asintoto",
+        "nome": "Equivocarse en el signo del término independiente de la asíntota oblicua de una función racional",
+        "fatto": "Para $f(x)=\\dfrac{ax^2+c}{x-x_0}$ la división de polinomios da la asíntota $y=ax+ax_0$.",
+        "abilita": 6
+      },
+      {
+        "id": "asintoto-obliquo-senza-verificare-q",
+        "nome": "Concluir que existe la asíntota oblicua tras obtener un valor finito de $m$, sin comprobar $q$",
+        "fatto": "La asíntota oblicua solo existe si los dos límites $m=\\displaystyle\\lim\\dfrac{f(x)}{x}$ y $q=\\displaystyle\\lim\\,(f(x)-mx)$ son finitos.",
+        "abilita": 6
+      },
+      {
+        "id": "teoremi-funzioni-continue-confusi",
+        "nome": "Atribuir una conclusión al teorema equivocado entre los de conservación del signo, Bolzano y Weierstrass",
+        "fatto": "El teorema de conservación del signo da el signo en un entorno, el teorema de Bolzano garantiza la existencia de un cero y el teorema de Weierstrass, la existencia de máximo y mínimo.",
+        "abilita": 7
+      },
+      {
+        "id": "continuita-trascurata",
+        "nome": "Aplicar un teorema sobre funciones continuas en un intervalo que contiene un punto de discontinuidad",
+        "fatto": "Los teoremas de Bolzano y de Weierstrass requieren que la función sea continua en todos los puntos del intervalo cerrado y acotado.",
+        "abilita": 7
+      },
+      {
+        "id": "weierstrass-intervallo-non-chiuso-limitato",
+        "nome": "Aplicar el teorema de Weierstrass a un intervalo que no es cerrado y acotado",
+        "fatto": "El teorema de Weierstrass requiere un intervalo cerrado y acotado.",
+        "abilita": 7
+      },
+      {
+        "id": "zeri-senza-segni-opposti",
+        "nome": "Aplicar el teorema de Bolzano sin comprobar que los valores en los extremos tienen signos opuestos",
+        "fatto": "El teorema de Bolzano requiere que $f(a)$ y $f(b)$ tengan signos opuestos.",
+        "abilita": 7
+      },
+      {
+        "id": "immagine-solo-estremi",
+        "nome": "Calcular la imagen de un intervalo usando solo los valores de la función en los extremos",
+        "fatto": "La imagen de un intervalo cerrado por una función continua es el intervalo comprendido entre el mínimo y el máximo, que pueden alcanzarse en el interior.",
+        "abilita": 7
+      },
+      {
+        "id": "permanenza-segno-limite-nullo",
+        "nome": "Aplicar el teorema de conservación del signo a una función con límite nulo en el punto",
+        "fatto": "El teorema de conservación del signo requiere un límite distinto de cero y asigna a la función el signo de ese límite.",
+        "abilita": 7
+      }
+    ],
+    "analisi-1/numeri-complessi": [
+      {
+        "id": "i-quadro-uguale-uno",
+        "nome": "Sustituir $i^2$ por $1$ en lugar de por $-1$ al efectuar los cálculos",
+        "fatto": "La unidad imaginaria satisface $i^2 = -1$.",
+        "abilita": 0
+      },
+      {
+        "id": "doppio-prodotto",
+        "nome": "Omitir el doble producto o su factor $2$ al desarrollar el cuadrado de un binomio",
+        "fatto": "Para cualesquiera $a, b \\in \\mathbb{C}$ se tiene $(a + b)^2 = a^2 + 2ab + b^2$.",
+        "abilita": 0
+      },
+      {
+        "id": "quoziente-componente-per-componente",
+        "nome": "Calcular el cociente o el inverso de números complejos dividiendo por separado la parte real y la parte imaginaria",
+        "fatto": "El cociente $\\dfrac{z}{w}$ se calcula multiplicando el numerador y el denominador por $\\bar{w}$, ya que $w\\bar{w} = |w|^2$ es un número real.",
+        "abilita": 0
+      },
+      {
+        "id": "scambiare-parte-reale-immaginaria",
+        "nome": "Intercambiar la parte real y la parte imaginaria de un número complejo",
+        "fatto": "En el número $a + ib$ con $a, b$ reales, la parte real es $a$ y la parte imaginaria es $b$, es decir, la abscisa y la ordenada del punto $(a, b)$, respectivamente.",
+        "abilita": 0
+      },
+      {
+        "id": "b-e-ib",
+        "nome": "Confundir la parte imaginaria $b$ con el término imaginario $ib$",
+        "fatto": "La parte imaginaria de $a + ib$ es el número real $b$, por lo que $z - \\bar{z} = 2i\\operatorname{Im}(z)$.",
+        "abilita": 0
+      },
+      {
+        "id": "condizione-reale-su-parte-reale",
+        "nome": "Anular la parte real en lugar de la parte imaginaria para obtener un número real",
+        "fatto": "Un número complejo es real si y solo si su parte imaginaria es nula.",
+        "abilita": 0
+      },
+      {
+        "id": "ordinamento-in-c",
+        "nome": "Comparar dos números complejos no reales mediante las relaciones de orden «menor que» y «mayor que»",
+        "fatto": "En $\\mathbb{C}$ no existe un orden compatible con las operaciones, por lo que las desigualdades se escriben entre cantidades reales como la parte real o el módulo.",
+        "abilita": 1
+      },
+      {
+        "id": "modulo-e-quadrato",
+        "nome": "Confundir el módulo de un número complejo con el cuadrado del módulo",
+        "fatto": "El módulo de $a + ib$ es $\\sqrt{a^2 + b^2}$, mientras que $z\\bar{z} = |z|^2 = a^2 + b^2$.",
+        "abilita": 1
+      },
+      {
+        "id": "coniugato-e-opposto",
+        "nome": "Confundir el conjugado, el opuesto y el opuesto del conjugado de un número complejo",
+        "fatto": "En el plano de Gauss, $\\bar{z}$ es el simétrico de $z$ respecto del eje real, $-z$ lo es respecto del origen y $-\\bar{z}$ respecto del eje imaginario.",
+        "abilita": 1
+      },
+      {
+        "id": "coniugato-come-z",
+        "nome": "Tratar $\\bar{z}$ como si fuera $z$ en una ecuación que contiene el conjugado",
+        "fatto": "Con $z = x + iy$ se tiene $\\bar{z} = x - iy$, por lo que una ecuación en $z$ y $\\bar{z}$ se resuelve separando la parte real y la parte imaginaria.",
+        "abilita": 4
+      },
+      {
+        "id": "argomento-quadrante-sbagliato",
+        "nome": "Calcular el argumento con el arcotangente sin tener en cuenta el cuadrante en el que se encuentra el punto",
+        "fatto": "El arcotangente de $\\dfrac{b}{a}$ es el argumento de $a + ib$ solo para $a > 0$. Para $a < 0$ se suma o se resta $\\pi$.",
+        "abilita": 2
+      },
+      {
+        "id": "arcotangente-rapporto-invertito",
+        "nome": "Calcular el argumento con el arcotangente de $\\dfrac{a}{b}$ en lugar del de $\\dfrac{b}{a}$",
+        "fatto": "Para $a > 0$ el argumento principal de $a + ib$ es $\\arctan\\dfrac{b}{a}$.",
+        "abilita": 2
+      },
+      {
+        "id": "scambiare-coseno-seno",
+        "nome": "Intercambiar el coseno y el seno al pasar de la forma trigonométrica a la forma algebraica",
+        "fatto": "El número $\\rho(\\cos\\theta + i\\sin\\theta)$ tiene parte real $\\rho\\cos\\theta$ y parte imaginaria $\\rho\\sin\\theta$.",
+        "abilita": 2
+      },
+      {
+        "id": "parita-seno",
+        "nome": "Tratar el seno como una función par al calcular con argumentos negativos",
+        "fatto": "El coseno es una función par y el seno es una función impar, es decir, $\\cos(-\\theta) = \\cos\\theta$ y $\\sin(-\\theta) = -\\sin\\theta$.",
+        "abilita": 2
+      },
+      {
+        "id": "moduli-sommati",
+        "nome": "Sumar o restar los módulos en el producto o en el cociente en forma exponencial",
+        "fatto": "En el producto de dos números complejos los módulos se multiplican y en el cociente se dividen.",
+        "abilita": 2
+      },
+      {
+        "id": "argomenti-sottratti-prodotto",
+        "nome": "Restar los argumentos en el producto de dos números complejos en lugar de sumarlos",
+        "fatto": "Un argumento del producto $zw$ es la suma de un argumento de $z$ y un argumento de $w$.",
+        "abilita": 2
+      },
+      {
+        "id": "rotazione-verso",
+        "nome": "Asociar a la multiplicación por $i$ una rotación de un ángulo recto en sentido horario",
+        "fatto": "La multiplicación por $i$ hace girar cada punto un ángulo de $\\dfrac{\\pi}{2}$ en sentido antihorario alrededor del origen.",
+        "abilita": 2
+      },
+      {
+        "id": "radice-del-modulo-sbagliata",
+        "nome": "Usar como módulo de las raíces $n$-ésimas una raíz del módulo de índice distinto de $n$",
+        "fatto": "Las raíces $n$-ésimas de $w \\neq 0$ tienen todas módulo $\\sqrt[n]{|w|}$.",
+        "abilita": 3
+      },
+      {
+        "id": "argomento-pi-reale-positivo",
+        "nome": "Considerar real positivo un número real negativo, es decir, un número de argumento $\\pi$",
+        "fatto": "Un número complejo no nulo es real positivo si y solo si uno de sus argumentos es un múltiplo entero de $2\\pi$.",
+        "abilita": 3
+      },
+      {
+        "id": "potenza-pari-negativa",
+        "nome": "Atribuir soluciones reales a la ecuación $x^n = w$ con $n$ par y $w$ real negativo",
+        "fatto": "Para $n$ par, la potencia $x^n$ de un número real es no negativa, por lo que todas las soluciones de la ecuación $x^n = w$ con $w < 0$ tienen parte imaginaria distinta de $0$.",
+        "abilita": 3
+      },
+      {
+        "id": "complesse-contate-come-reali",
+        "nome": "Confundir el número de soluciones complejas de $z^n = w$ con el número de soluciones reales",
+        "fatto": "Para $w \\neq 0$ la ecuación $z^n = w$ tiene exactamente $n$ soluciones en $\\mathbb{C}$, que en general no son reales.",
+        "abilita": 3
+      },
+      {
+        "id": "solo-radici-reali",
+        "nome": "Considerar solo las soluciones reales de una ecuación que se debe resolver en el cuerpo de los números complejos",
+        "fatto": "En $\\mathbb{C}$ una ecuación polinómica de grado $n$ tiene $n$ soluciones contadas con su multiplicidad, que pueden ser no reales.",
+        "abilita": 4
+      },
+      {
+        "id": "radice-di-negativo-senza-i",
+        "nome": "Extraer la raíz cuadrada de un número negativo olvidando la unidad imaginaria",
+        "fatto": "Para $a > 0$ las soluciones de la ecuación $z^2 = -a$ son $\\pm i\\sqrt{a}$.",
+        "abilita": 4
+      },
+      {
+        "id": "segno-b-formula-risolutiva",
+        "nome": "Usar $b$ en lugar de $-b$ en la fórmula de resolución de la ecuación de segundo grado",
+        "fatto": "Las soluciones de la ecuación $az^2 + bz + c = 0$ son $\\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$.",
+        "abilita": 4
+      },
+      {
+        "id": "divisione-parziale-per-2a",
+        "nome": "Dividir por $2a$ solo la parte real en la fórmula de resolución de la ecuación de segundo grado",
+        "fatto": "En la fórmula de resolución se divide todo el numerador $-b \\pm i\\sqrt{-\\Delta}$ por $2a$.",
+        "abilita": 4
+      },
+      {
+        "id": "centro-con-segno-sbagliato",
+        "nome": "Equivocarse en el signo de las coordenadas del centro en un lugar geométrico del tipo $|z - z_0| = r$",
+        "fatto": "El módulo $|z - z_0|$ es la distancia de $z$ a $z_0$, por lo que $|z + z_0|$ es la distancia de $z$ a $-z_0$.",
+        "abilita": 5
+      },
+      {
+        "id": "raggio-non-diviso",
+        "nome": "Dividir por el coeficiente de $z$ solo el centro y no el radio en $|az - w| = r$",
+        "fatto": "Para $a > 0$ la ecuación $|az - w| = r$ equivale a $\\left|z - \\dfrac{w}{a}\\right| = \\dfrac{r}{a}$.",
+        "abilita": 5
+      },
+      {
+        "id": "radice-senza-doppio-segno",
+        "nome": "Deducir $x = y$ de la igualdad $x^2 = y^2$ olvidando la solución $x = -y$",
+        "fatto": "La igualdad $x^2 = y^2$ equivale a $x = y$ o bien $x = -y$.",
+        "abilita": 5
+      },
+      {
+        "id": "verso-disequazione",
+        "nome": "Cambiar de signo ambos miembros de una inecuación sin invertir su sentido",
+        "fatto": "Al multiplicar ambos miembros de una inecuación por un número negativo se invierte el sentido de la inecuación.",
+        "abilita": 5
+      },
+      {
+        "id": "fattore-radice-segno",
+        "nome": "Escribir $z + z_0$ en lugar de $z - z_0$ como factor correspondiente a la raíz $z_0$",
+        "fatto": "Por el teorema de Ruffini, $z_0$ es raíz del polinomio $p$ si y solo si $p$ es divisible por $z - z_0$.",
+        "abilita": 6
+      },
+      {
+        "id": "coniugata-dimenticata",
+        "nome": "Ignorar que las raíces no reales de un polinomio con coeficientes reales aparecen en pares conjugados",
+        "fatto": "Si un polinomio con coeficientes reales tiene la raíz $z_0$, también tiene la raíz $\\bar{z}_0$ con la misma multiplicidad.",
+        "abilita": 6
+      },
+      {
+        "id": "viete-segno",
+        "nome": "Olvidar el signo menos en la relación entre la suma de las raíces y el coeficiente de $z^{n-1}$",
+        "fatto": "En un polinomio mónico de grado $n$ el coeficiente de $z^{n-1}$ es el opuesto de la suma de las raíces.",
+        "abilita": 6
+      }
+    ],
+    "analisi-1/serie": [
+      {
+        "id": "geom-indice-iniziale",
+        "nome": "Calcular la suma de una serie geométrica sin tener en cuenta el índice inicial",
+        "fatto": "La suma de una serie geométrica convergente es su primer término dividido por $1-q$ y el primer término depende del índice inicial.",
+        "abilita": 0
+      },
+      {
+        "id": "geom-segno-ragione",
+        "nome": "Escribir $1+q$ en lugar de $1-q$ en el denominador de la suma de una serie geométrica",
+        "fatto": "La suma de la serie geométrica $\\displaystyle\\sum_{n=0}^{\\infty} q^n$ con $|q|<1$ vale $\\dfrac{1}{1-q}$, incluso cuando la razón $q$ es negativa.",
+        "abilita": 0
+      },
+      {
+        "id": "geom-estremi",
+        "nome": "Considerar convergente la serie geométrica para los valores en los que la razón tiene valor absoluto igual a $1$",
+        "fatto": "La serie geométrica de razón $q$ converge si y solo si $|q|<1$. Para $q=1$ diverge a $+\\infty$ y para $q=-1$ es oscilante.",
+        "abilita": 0
+      },
+      {
+        "id": "potenza-di-somma",
+        "nome": "Tratar la potencia o la raíz de una suma como una suma de potencias o de raíces",
+        "fatto": "En general $(a+b)^n$ es distinto de $a^n+b^n$ y $\\sqrt[n]{a+b}$ es distinto de $\\sqrt[n]{a}+\\sqrt[n]{b}$.",
+        "abilita": 4
+      },
+      {
+        "id": "telescopica-coefficiente",
+        "nome": "Olvidar el coeficiente de la descomposición en fracciones simples al sumar una serie telescópica",
+        "fatto": "El coeficiente que aparece en la descomposición en fracciones simples multiplica a cada suma parcial y, por tanto, también a la suma de la serie.",
+        "abilita": 1
+      },
+      {
+        "id": "telescopica-un-solo-termine",
+        "nome": "Conservar un solo término en una serie telescópica en la que se cancelan términos separados por más de una posición",
+        "fatto": "Si el término general es $c_n - c_{n+k}$ con $c_n \\to 0$, en las sumas parciales quedan los primeros $k$ términos $c_1,\\dots,c_k$ y la suma es $c_1+\\dots+c_k$.",
+        "abilita": 1
+      },
+      {
+        "id": "telescopica-termine-in-piu",
+        "nome": "Contar un término de más entre los que quedan en las sumas parciales de una serie telescópica",
+        "fatto": "Si el término general es $c_n - c_{n+k}$ con $c_n \\to 0$, la suma es $c_1+\\dots+c_k$, con exactamente $k$ términos.",
+        "abilita": 1
+      },
+      {
+        "id": "telescopica-segno",
+        "nome": "Invertir el orden de la resta en el término de una serie telescópica y obtener la suma con el signo opuesto",
+        "fatto": "Para la serie de término $b_n - b_{n+1}$ con $b_n$ convergente a $L$, la suma vale $b_1 - L$.",
+        "abilita": 1
+      },
+      {
+        "id": "segno-termine-generale",
+        "nome": "Equivocarse en el signo del término general y, por tanto, en el sentido de la divergencia",
+        "fatto": "Una serie de términos positivos converge o diverge a $+\\infty$. Una serie de términos negativos converge o diverge a $-\\infty$.",
+        "abilita": 1
+      },
+      {
+        "id": "segno-costante-carattere",
+        "nome": "Considerar oscilante o condicionalmente convergente una serie de términos de signo constante",
+        "fatto": "Una serie de términos de signo constante converge o diverge, y si los términos son no negativos, la convergencia es también absoluta.",
+        "abilita": 2
+      },
+      {
+        "id": "condizione-necessaria-sufficiente",
+        "nome": "Deducir la convergencia de la serie del hecho de que el término general tiende a $0$",
+        "fatto": "La condición $a_n \\to 0$ es necesaria pero no suficiente para la convergencia de la serie. Por ejemplo, la serie armónica tiene término general infinitesimal y diverge.",
+        "abilita": 2
+      },
+      {
+        "id": "condizione-necessaria-termine-infinitesimo",
+        "nome": "Usar la condición necesaria para descartar la convergencia de una serie con término general infinitesimal",
+        "fatto": "Si $a_n \\to 0$, se cumple la condición necesaria y el carácter de la serie se estudia con otros criterios. Si $a_n$ tiene límite distinto de $0$ o carece de límite, la serie no converge.",
+        "abilita": 2
+      },
+      {
+        "id": "non-converge-quindi-diverge",
+        "nome": "Deducir la divergencia de una serie de signo variable del hecho de que el término general no es infinitesimal",
+        "fatto": "Si el término general no tiende a $0$, la serie diverge o es oscilante, y en una serie de términos de signo variable ambos casos son posibles.",
+        "abilita": 5
+      },
+      {
+        "id": "confronto-maggiorante-divergente",
+        "nome": "Deducir la convergencia de una cota superior dada por el término de una serie divergente",
+        "fatto": "En el criterio de comparación la convergencia se deduce de una cota superior dada por una serie convergente y la divergencia, de una cota inferior dada por una serie divergente.",
+        "abilita": 3
+      },
+      {
+        "id": "armonica-esponente-uno",
+        "nome": "Considerar convergente la serie armónica generalizada con exponente igual a $1$",
+        "fatto": "La serie $\\displaystyle\\sum_{n=1}^{\\infty} \\dfrac{1}{n^{\\alpha}}$ converge si y solo si $\\alpha > 1$. Para $\\alpha = 1$ es la serie armónica, que diverge.",
+        "abilita": 3
+      },
+      {
+        "id": "criterio-limite-uno",
+        "nome": "Extraer una conclusión del criterio del cociente o de la raíz cuando el límite vale $1$",
+        "fatto": "Si el límite del cociente o de la raíz vale $1$, el criterio no da información sobre el carácter de la serie.",
+        "abilita": 4
+      },
+      {
+        "id": "limite-forma-1-infinito",
+        "nome": "Considerar igual a $1$ el límite de una potencia que presenta la forma indeterminada $1^{\\infty}$",
+        "fatto": "El límite de $\\left(1+\\dfrac{x}{n}\\right)^{n}$ vale $e^{x}$, por lo que una potencia de la forma $1^{\\infty}$ puede tender a un valor distinto de $1$.",
+        "abilita": 4
+      },
+      {
+        "id": "leibniz-assoluta",
+        "nome": "Deducir la convergencia absoluta del criterio de Leibniz",
+        "fatto": "El criterio de Leibniz garantiza la convergencia de la serie alternada. La convergencia absoluta depende de la serie de los valores absolutos.",
+        "abilita": 5
+      },
+      {
+        "id": "moduli-divergenti",
+        "nome": "Concluir que una serie diverge porque diverge la serie de los valores absolutos",
+        "fatto": "Si la serie de los valores absolutos diverge, la serie dada no converge absolutamente, pero puede converger condicionalmente.",
+        "abilita": 5
+      },
+      {
+        "id": "leibniz-senza-ipotesi",
+        "nome": "Aplicar el criterio de Leibniz sin comprobar que $b_n$ es decreciente e infinitesimal",
+        "fatto": "El criterio de Leibniz se aplica a la serie $\\displaystyle\\sum (-1)^n b_n$ cuando $b_n$ es no negativa, decreciente e infinitesimal.",
+        "abilita": 5
+      },
+      {
+        "id": "leibniz-stima-indice",
+        "nome": "Estimar el error del criterio de Leibniz con $b_N$ en lugar de con $b_{N+1}$",
+        "fatto": "Bajo las hipótesis del criterio de Leibniz, el error cometido al detenerse en la suma parcial $s_N$ satisface $|s - s_N| \\leq b_{N+1}$, donde la cota es el valor absoluto del primer término omitido.",
+        "abilita": 5
+      },
+      {
+        "id": "raggio-reciproco",
+        "nome": "Tomar como radio de convergencia el límite de la raíz de los coeficientes en lugar de su recíproco",
+        "fatto": "Si $\\sqrt[n]{|c_n|}$ o $\\dfrac{|c_{n+1}|}{|c_n|}$ tiende a $\\ell$, el radio de convergencia es $R = \\dfrac{1}{\\ell}$, con $R = 0$ para $\\ell = +\\infty$ y $R = +\\infty$ para $\\ell = 0$.",
+        "abilita": 6
+      },
+      {
+        "id": "potenze-estremi-esclusi",
+        "nome": "Excluir los extremos del intervalo de convergencia de una serie de potencias sin estudiarlos",
+        "fatto": "El comportamiento de la serie en los extremos del intervalo de convergencia se estudia sustituyendo en la serie los valores de los extremos, y en esos puntos la serie también puede converger.",
+        "abilita": 6
+      },
+      {
+        "id": "potenze-estremi-inclusi",
+        "nome": "Incluir los extremos del intervalo de convergencia de una serie de potencias sin estudiarlos",
+        "fatto": "El comportamiento de la serie en los extremos del intervalo de convergencia se estudia sustituyendo en la serie los valores de los extremos, y en esos puntos la serie también puede divergir o ser oscilante.",
+        "abilita": 6
+      },
+      {
+        "id": "serie-logaritmo-segni",
+        "nome": "Equivocarse en los signos del desarrollo en serie de $\\ln(1+x)$ o de $\\ln(1-x)$",
+        "fatto": "Para $|x|<1$ se cumplen $\\ln(1+x) = \\displaystyle\\sum_{n=1}^{\\infty} \\dfrac{(-1)^{n+1}x^n}{n}$ y $\\ln(1-x) = -\\displaystyle\\sum_{n=1}^{\\infty} \\dfrac{x^n}{n}$.",
+        "abilita": 6
+      }
+    ],
+    "analisi-1/studio-di-funzione": [
+      {
+        "id": "quota-asintoto-segno",
+        "nome": "Equivocarse en el signo de la ordenada en el origen $q$ al calcular la asíntota oblicua",
+        "fatto": "La ordenada en el origen de la asíntota oblicua es $q = \\displaystyle\\lim_{x \\to \\pm\\infty} \\bigl(f(x) - mx\\bigr)$ y su signo es el de este límite.",
+        "abilita": 1
+      },
+      {
+        "id": "asintoto-senza-quota",
+        "nome": "Tomar como asíntota oblicua la recta $y = mx$ sin calcular la ordenada en el origen $q$",
+        "fatto": "La asíntota oblicua es la recta $y = mx + q$, con $q = \\displaystyle\\lim_{x \\to \\pm\\infty} \\bigl(f(x) - mx\\bigr)$, que en general es distinto de cero.",
+        "abilita": 1
+      },
+      {
+        "id": "obliquo-con-quota-infinita",
+        "nome": "Afirmar que existe una asíntota oblicua tras obtener un valor finito de $m$, sin comprobar que $q$ también sea finito",
+        "fatto": "La asíntota oblicua solo existe si son finitos los dos límites que dan $m$ y $q$, con $m \\neq 0$.",
+        "abilita": 1
+      },
+      {
+        "id": "asintoto-ogni-zero-denominatore",
+        "nome": "Considerar asíntota vertical todo punto en el que se anula el denominador",
+        "fatto": "La recta $x = x_0$ es asíntota vertical solo si al menos uno de los límites de $f$ cuando $x \\to x_0^{\\pm}$ es infinito.",
+        "abilita": 1
+      },
+      {
+        "id": "limite-un-solo-infinito",
+        "nome": "Asignar a $x \\to -\\infty$ el mismo límite calculado para $x \\to +\\infty$",
+        "fatto": "Los límites cuando $x \\to +\\infty$ y cuando $x \\to -\\infty$ se calculan por separado y pueden ser distintos.",
+        "abilita": 1
+      },
+      {
+        "id": "limiti-infiniti-scambiati",
+        "nome": "Intercambiar los límites cuando $x \\to +\\infty$ y cuando $x \\to -\\infty$",
+        "fatto": "Cuando $x \\to +\\infty$ se tiene $e^{x} \\to +\\infty$ y $|x - a| = x - a$, mientras que cuando $x \\to -\\infty$ se tiene $e^{x} \\to 0$ y $|x - a| = a - x$.",
+        "abilita": 1
+      },
+      {
+        "id": "limite-rapporto-coefficienti-direttivi",
+        "nome": "Tomar el cociente de los coeficientes principales como límite en el infinito incluso cuando los grados son distintos",
+        "fatto": "El límite en el infinito de una función racional es el cociente de los coeficientes principales solo si el numerador y el denominador tienen el mismo grado. Si el numerador tiene menor grado, el límite es $0$.",
+        "abilita": 1
+      },
+      {
+        "id": "zero-fattore-segno-opposto",
+        "nome": "Equivocarse en el signo al hallar el cero de un factor de primer grado",
+        "fatto": "El factor $x - a$ se anula para $x = a$ y el factor $x + a$ se anula para $x = -a$.",
+        "abilita": 0
+      },
+      {
+        "id": "omettere-condizione-esistenza",
+        "nome": "Omitir una de las condiciones de existencia al determinar el dominio de la función",
+        "fatto": "El dominio es el conjunto de puntos que satisfacen simultáneamente todas las condiciones de existencia y todo estudio posterior se realiza dentro de él.",
+        "abilita": 0
+      },
+      {
+        "id": "radicando-positivo-stretto",
+        "nome": "Exigir que el radicando de una raíz cuadrada sea estrictamente positivo en lugar de mayor o igual que cero",
+        "fatto": "La raíz cuadrada está definida para un radicando mayor o igual que cero, por lo que los puntos en los que se anula el radicando pertenecen al dominio.",
+        "abilita": 0
+      },
+      {
+        "id": "segno-solo-numeratore",
+        "nome": "Estudiar el signo de un cociente teniendo en cuenta solo el signo del numerador",
+        "fatto": "El signo de un cociente depende del signo del numerador y del denominador, y el cociente es positivo donde ambos tienen el mismo signo.",
+        "abilita": 0
+      },
+      {
+        "id": "segno-quoziente-invertito",
+        "nome": "Confundir el conjunto en el que la función es positiva con aquel en el que es negativa",
+        "fatto": "Un cociente es positivo donde el numerador y el denominador tienen el mismo signo y es negativo donde tienen signos opuestos.",
+        "abilita": 0
+      },
+      {
+        "id": "positivita-include-zero",
+        "nome": "Incluir en el conjunto de positividad los puntos en los que se anula la función",
+        "fatto": "La inecuación $f(x) > 0$ es estricta, por lo que los puntos en los que $f(x) = 0$ no pertenecen al conjunto de positividad.",
+        "abilita": 0
+      },
+      {
+        "id": "crescenza-decrescenza-scambiate",
+        "nome": "Confundir los intervalos en los que la función crece con aquellos en los que decrece",
+        "fatto": "Por el criterio de monotonía, una función crece donde la derivada es positiva y decrece donde la derivada es negativa.",
+        "abilita": 2
+      },
+      {
+        "id": "estremo-monotonia-escluso",
+        "nome": "Excluir del intervalo de monotonía o de convexidad el extremo en el que se anula la derivada",
+        "fatto": "Los intervalos de monotonía y de convexidad de una función continua incluyen los extremos en los que se anula la primera o la segunda derivada.",
+        "abilita": 2
+      },
+      {
+        "id": "monotonia-su-unione",
+        "nome": "Extender la monotonía a todo el dominio cuando este es una unión de intervalos disjuntos",
+        "fatto": "El criterio de monotonía se aplica en un intervalo, por lo que en una unión de intervalos disjuntos da la monotonía en cada intervalo por separado.",
+        "abilita": 2
+      },
+      {
+        "id": "derivata-elementare-segno",
+        "nome": "Equivocarse en el signo de la derivada de una función elemental como $\\cos x$ o $\\dfrac{1}{x}$",
+        "fatto": "Las derivadas de $\\cos x$ y de $\\dfrac{1}{x}$ son $-\\sin x$ y $-\\dfrac{1}{x^2}$, respectivamente.",
+        "abilita": 2
+      },
+      {
+        "id": "derivata-interna-errata",
+        "nome": "Equivocarse en el factor correspondiente a la derivada de la función interior al derivar una función compuesta",
+        "fatto": "La derivada de $e^{g(x)}$ es $g'(x)\\,e^{g(x)}$, con el factor $g'(x)$ completo, incluidos su signo y su coeficiente.",
+        "abilita": 3
+      },
+      {
+        "id": "massimo-minimo-scambiati",
+        "nome": "Confundir los puntos de máximo relativo con los de mínimo relativo",
+        "fatto": "Un punto estacionario en el que la derivada pasa de positiva a negativa es un punto de máximo relativo. Si pasa de negativa a positiva, es un punto de mínimo relativo.",
+        "abilita": 3
+      },
+      {
+        "id": "estremi-da-derivata-seconda",
+        "nome": "Buscar los puntos de máximo y mínimo relativos entre los ceros de la segunda derivada",
+        "fatto": "Los candidatos a puntos interiores de máximo y mínimo relativos son los ceros de la primera derivada. Los ceros de la segunda derivada son los candidatos a puntos de inflexión.",
+        "abilita": 3
+      },
+      {
+        "id": "stazionario-sempre-estremo",
+        "nome": "Considerar punto de máximo o mínimo todo punto en el que se anula la primera derivada",
+        "fatto": "Un punto estacionario es un punto de máximo o mínimo relativo solo si la primera derivada cambia de signo en él.",
+        "abilita": 3
+      },
+      {
+        "id": "punto-valore-confusi",
+        "nome": "Confundir el punto de máximo o mínimo con el valor que toma la función en él",
+        "fatto": "El punto de máximo es la abscisa $x_0$ y el valor máximo es la ordenada $f(x_0)$.",
+        "abilita": 3
+      },
+      {
+        "id": "punti-fuori-dominio",
+        "nome": "Incluir entre los puntos estacionarios un punto que no pertenece al dominio",
+        "fatto": "Los puntos estacionarios son los puntos del dominio en los que se anula la derivada. Los ceros del denominador quedan excluidos del dominio.",
+        "abilita": 3
+      },
+      {
+        "id": "weierstrass-come-necessario",
+        "nome": "Descartar la existencia de máximo o mínimo absoluto porque no se puede aplicar el teorema de Weierstrass",
+        "fatto": "El teorema de Weierstrass da una condición suficiente para la existencia de máximo y mínimo absolutos. Una función puede tenerlos incluso en un dominio no acotado. Por ejemplo, $\\sin x$ tiene máximo $1$ y mínimo $-1$ en $\\mathbb{R}$.",
+        "abilita": 4
+      },
+      {
+        "id": "trascurare-estremi-intervallo",
+        "nome": "Omitir los extremos del intervalo entre los candidatos a máximo y mínimo absolutos",
+        "fatto": "En un intervalo cerrado y acotado los candidatos a extremos absolutos son los puntos estacionarios interiores, los puntos de no derivabilidad y los extremos del intervalo.",
+        "abilita": 4
+      },
+      {
+        "id": "asintoto-valore-assunto",
+        "nome": "Dar por supuesto que la función toma el valor de una asíntota horizontal",
+        "fatto": "El valor $\\ell$ al que tiende $f$ en el infinito pertenece a la imagen solo si existe un punto en el que $f$ vale $\\ell$.",
+        "abilita": 4
+      },
+      {
+        "id": "estremo-assunto-escluso",
+        "nome": "Excluir de la imagen el valor mínimo o máximo que toma la función",
+        "fatto": "Si la función toma el valor $f(x_0)$, este pertenece a la imagen, que por tanto es cerrada en ese extremo.",
+        "abilita": 4
+      },
+      {
+        "id": "vertice-senza-4a",
+        "nome": "Calcular la ordenada del vértice de la parábola como $-\\Delta$ en lugar de $-\\dfrac{\\Delta}{4a}$",
+        "fatto": "El vértice de la parábola $y = at^2 + bt + c$ tiene ordenada $-\\dfrac{\\Delta}{4a}$.",
+        "abilita": 4
+      },
+      {
+        "id": "radice-non-estratta",
+        "nome": "Resolver la ecuación $x^2 = c$ escribiendo $x = \\pm c$, sin extraer la raíz cuadrada",
+        "fatto": "Para $c > 0$ las soluciones de $x^2 = c$ son $x = \\pm\\sqrt{c}$.",
+        "abilita": 4
+      },
+      {
+        "id": "valore-massimo-esponente",
+        "nome": "Tomar como valor máximo de $e^{g(x)}$ el valor máximo del exponente $g(x)$",
+        "fatto": "Puesto que la exponencial es creciente, el máximo de $e^{g(x)}$ es $e^{M}$, donde $M$ es el máximo de $g$. En particular, $e^{0} = 1$.",
+        "abilita": 4
+      },
+      {
+        "id": "convessita-concavita-scambiate",
+        "nome": "Confundir los intervalos de convexidad con los de concavidad",
+        "fatto": "Una función es convexa donde la segunda derivada es mayor o igual que cero y cóncava donde es menor o igual que cero.",
+        "abilita": 5
+      },
+      {
+        "id": "convessita-da-derivata-prima",
+        "nome": "Estudiar el signo de la primera derivada para determinar la convexidad",
+        "fatto": "La convexidad y la concavidad se deducen del signo de la segunda derivada. El signo de la primera derivada da la monotonía.",
+        "abilita": 5
+      },
+      {
+        "id": "flessi-zeri-derivata-prima",
+        "nome": "Buscar los puntos de inflexión entre los ceros de la primera derivada",
+        "fatto": "Los candidatos a puntos de inflexión son los ceros de la segunda derivada y los puntos en los que esta no existe.",
+        "abilita": 5
+      },
+      {
+        "id": "flesso-da-derivata-seconda-nulla",
+        "nome": "Concluir que un punto es de inflexión porque se anula en él la segunda derivada",
+        "fatto": "Que se anule la segunda derivada es condición necesaria pero no suficiente para que haya un punto de inflexión. Un punto en el que se anula la segunda derivada es de inflexión cuando la segunda derivada cambia de signo al pasar por él.",
+        "abilita": 5
+      },
+      {
+        "id": "flesso-punto-angoloso",
+        "nome": "Considerar punto de inflexión un punto anguloso en el que cambia la concavidad",
+        "fatto": "Para que haya un punto de inflexión, la gráfica debe tener recta tangente en el punto, y en un punto anguloso no existe la recta tangente.",
+        "abilita": 5
+      },
+      {
+        "id": "flesso-tangente-orizzontale",
+        "nome": "Atribuir pendiente nula a la recta tangente en todo punto de inflexión",
+        "fatto": "La pendiente de la tangente en el punto de inflexión $x_0$ es $f'(x_0)$, que en general es distinta de cero.",
+        "abilita": 5
+      },
+      {
+        "id": "concava-sopra-tangente",
+        "nome": "Situar la gráfica de una función cóncava por encima de sus rectas tangentes",
+        "fatto": "La gráfica de una función cóncava queda por debajo de cada una de sus rectas tangentes.",
+        "abilita": 5
+      },
+      {
+        "id": "traslazione-trascurata",
+        "nome": "Omitir la traslación $x - a$ en la inecuación que determina el signo de la segunda derivada",
+        "fatto": "La inecuación $b - (x - a)^2 \\geq 0$ tiene por conjunto de soluciones $a - \\sqrt{b} \\leq x \\leq a + \\sqrt{b}$, intervalo centrado en $a$.",
+        "abilita": 5
+      },
+      {
+        "id": "vertice-incluso-due-soluzioni",
+        "nome": "Incluir el valor extremo de la función entre los valores para los que hay dos soluciones distintas",
+        "fatto": "Para el valor máximo o mínimo, la recta $y = k$ es tangente a la gráfica y la corta en un solo punto.",
+        "abilita": 6
+      },
+      {
+        "id": "zero-su-zero-nullo",
+        "nome": "Asignar el valor $0$ a la forma indeterminada $\\dfrac{0}{0}$",
+        "fatto": "La forma $\\dfrac{0}{0}$ es indeterminada y el valor de la extensión continua es el límite de la función en el punto.",
+        "abilita": 7
+      },
+      {
+        "id": "valore-assoluto-trascurato",
+        "nome": "Omitir el valor absoluto al calcular las derivadas por la izquierda y por la derecha",
+        "fatto": "Se tiene $|x - a| = a - x$ para $x < a$ y $|x - a| = x - a$ para $x > a$, por lo que las derivadas laterales de $|x - a|$ en $a$ son $-1$ y $1$.",
+        "abilita": 7
+      }
+    ],
+    "analisi-1/equazioni-differenziali": [
+      {
+        "id": "segno-separazione",
+        "nome": "Cambiar el signo de uno de los dos miembros al separar las variables",
+        "fatto": "Al separar las variables en $y' = g(x)\\,h(y)$ se obtiene $\\displaystyle\\int \\dfrac{dy}{h(y)} = \\int g(x)\\,dx$, con el mismo signo de $g$ en el segundo miembro.",
+        "abilita": 0
+      },
+      {
+        "id": "esponente-senza-primitiva",
+        "nome": "Escribir en el exponente el coeficiente $a(x)$ en lugar de una de sus primitivas",
+        "fatto": "Las soluciones de $y' = a(x)\\,y$ son las funciones $y = C e^{A(x)}$, donde $A$ es una primitiva de $a$.",
+        "abilita": 0
+      },
+      {
+        "id": "costante-additiva",
+        "nome": "Sumar una constante arbitraria a una solución como si el resultado siguiera siendo una solución",
+        "fatto": "Para $y' = a(x)\\,y$ la constante de integración aparece como factor, $y = C e^{A(x)}$, y al sumar una constante a una solución, en general esta deja de satisfacer la ecuación.",
+        "abilita": 0
+      },
+      {
+        "id": "integra-senza-y",
+        "nome": "Integrar solo la función de $x$, omitiendo el factor $y$ en el segundo miembro",
+        "fatto": "Puesto que en $y' = g(x)\\,y$ el segundo miembro depende de $y$, la solución se obtiene separando las variables y es $y = C e^{G(x)}$, con $G$ primitiva de $g$.",
+        "abilita": 0
+      },
+      {
+        "id": "radice-negativa",
+        "nome": "Elegir la raíz negativa cuando el dato inicial es positivo",
+        "fatto": "De $y^2 = \\varphi(x)$ se obtiene $y = \\sqrt{\\varphi(x)}$ si $y(x_0) > 0$ y $y = -\\sqrt{\\varphi(x)}$ si $y(x_0) < 0$.",
+        "abilita": 0
+      },
+      {
+        "id": "zeri-segno-cambiato",
+        "nome": "Obtener los ceros de los factores $(y - a)$ con el signo cambiado",
+        "fatto": "Las soluciones constantes de $y' = g(x)\\,h(y)$ corresponden a los ceros de $h$ y el factor $y - a$ se anula para $y = a$.",
+        "abilita": 0
+      },
+      {
+        "id": "zero-sempre-soluzione",
+        "nome": "Creer que la función nula es siempre una solución constante de la ecuación",
+        "fatto": "La función constante $y \\equiv \\bar{y}$ es solución de $y' = g(x)\\,h(y)$, con $g$ no idénticamente nula, si y solo si $h(\\bar{y}) = 0$.",
+        "abilita": 0
+      },
+      {
+        "id": "ipotesi-esistenza-unicita",
+        "nome": "Atribuir al teorema de existencia y unicidad local hipótesis distintas de las de su enunciado",
+        "fatto": "El teorema de existencia y unicidad local solo requiere que $f$ y $\\dfrac{\\partial f}{\\partial y}$ sean continuas en un rectángulo abierto que contenga $(x_0, y_0)$.",
+        "abilita": 1
+      },
+      {
+        "id": "esplosione-ignorata",
+        "nome": "Considerar que la solución está definida en todo $\\mathbb{R}$ porque el segundo miembro es regular en todas partes",
+        "fatto": "La regularidad del segundo miembro en todo el plano solo garantiza la existencia local y la solución puede divergir en un punto finito.",
+        "abilita": 1
+      },
+      {
+        "id": "intervallo-chiuso",
+        "nome": "Incluir en el intervalo maximal un extremo en el que la solución no satisface la ecuación",
+        "fatto": "En los extremos finitos del intervalo maximal la solución diverge o sale de la región en la que está definido el segundo miembro, por lo que el intervalo maximal es abierto.",
+        "abilita": 1
+      },
+      {
+        "id": "intervallo-non-connesso",
+        "nome": "Indicar como intervalo maximal una unión de intervalos disjuntos",
+        "fatto": "La solución de un problema de Cauchy está definida en un intervalo y el intervalo maximal es el intervalo más amplio que contiene $x_0$ y en el que existe la solución.",
+        "abilita": 1
+      },
+      {
+        "id": "intervallo-senza-x0",
+        "nome": "Elegir como intervalo maximal un intervalo que no contiene el punto inicial $x_0$",
+        "fatto": "El intervalo maximal de existencia contiene siempre el punto $x_0$ en el que se da la condición inicial.",
+        "abilita": 1
+      },
+      {
+        "id": "segno-esponente-lineare",
+        "nome": "Escribir $e^{A(x)}$ en lugar de $e^{-A(x)}$ en la solución general de la ecuación homogénea asociada",
+        "fatto": "La solución general de $y' + a(x)\\,y = 0$ es $y = C e^{-A(x)}$, donde $A$ es una primitiva de $a$.",
+        "abilita": 2
+      },
+      {
+        "id": "termine-noto-come-particolare",
+        "nome": "Tomar el término independiente como solución particular sin determinar su coeficiente",
+        "fatto": "La solución particular se obtiene sustituyendo en la ecuación una solución propuesta con coeficientes desconocidos y determinando esos coeficientes. Para $y' + a y = b$ es la constante $\\dfrac{b}{a}$.",
+        "abilita": 2
+      },
+      {
+        "id": "soluzione-costante-prodotto",
+        "nome": "Calcular la solución constante multiplicando el término independiente por el coeficiente de $y$",
+        "fatto": "La solución constante de $y' + a y = b$, con $a \\neq 0$, es $y = \\dfrac{b}{a}$, porque para ella $y' = 0$ y, por tanto, $a y = b$.",
+        "abilita": 2
+      },
+      {
+        "id": "omogenea-al-posto-completa",
+        "nome": "Resolver solo la ecuación homogénea asociada, omitiendo la solución particular",
+        "fatto": "La solución general de la ecuación completa es la suma de una solución particular y de la solución general de la homogénea asociada.",
+        "abilita": 2
+      },
+      {
+        "id": "limite-uguale-dato-iniziale",
+        "nome": "Confundir el límite de la solución cuando $x \\to +\\infty$ con el dato inicial $y(0)$",
+        "fatto": "Para $y' + a y = b$ con $a > 0$ toda solución tiende a $\\dfrac{b}{a}$ cuando $x \\to +\\infty$, cualquiera que sea el dato inicial.",
+        "abilita": 2
+      },
+      {
+        "id": "moltiplica-invece-dividere-fattore",
+        "nome": "Multiplicar por el factor integrante en lugar de dividir por él al despejar la solución",
+        "fatto": "De $\\mu(x)\\,y = F(x) + C$ se obtiene $y = \\dfrac{F(x) + C}{\\mu(x)}$.",
+        "abilita": 2
+      },
+      {
+        "id": "struttura-integrale-generale",
+        "nome": "Colocar la constante arbitraria en un lugar incorrecto en la solución general de una ecuación lineal",
+        "fatto": "La solución general de $y' + a(x)\\,y = b(x)$ es $y_p + C e^{-A(x)}$, donde la constante multiplica solo a la solución de la homogénea asociada.",
+        "abilita": 2
+      },
+      {
+        "id": "bernoulli-senza-fattore",
+        "nome": "Escribir la ecuación lineal en $z$ con los coeficientes originales, sin el factor $1 - \\alpha$",
+        "fatto": "Con la sustitución $z = y^{1 - \\alpha}$ la ecuación $y' + a(x)\\,y = b(x)\\,y^{\\alpha}$ se convierte en $z' + (1 - \\alpha)\\,a(x)\\,z = (1 - \\alpha)\\,b(x)$.",
+        "abilita": 3
+      },
+      {
+        "id": "bernoulli-segno",
+        "nome": "Equivocarse en el signo del coeficiente de $z$ o del término independiente en la ecuación lineal obtenida mediante la sustitución",
+        "fatto": "Con la sustitución $z = y^{1 - \\alpha}$ la ecuación $y' + a(x)\\,y = b(x)\\,y^{\\alpha}$ se convierte en $z' + (1 - \\alpha)\\,a(x)\\,z = (1 - \\alpha)\\,b(x)$, con el factor $1 - \\alpha$ en ambos términos.",
+        "abilita": 3
+      },
+      {
+        "id": "bernoulli-dimentica-ritorno",
+        "nome": "Dar como solución la función $z$ sin volver a la función $y$",
+        "fatto": "La solución de la ecuación de Bernoulli se obtiene a partir de la solución $z$ de la ecuación lineal despejando $y$ en la relación $z = y^{1 - \\alpha}$.",
+        "abilita": 3
+      },
+      {
+        "id": "segno-radici",
+        "nome": "Tomar las raíces de la ecuación característica con el signo cambiado",
+        "fatto": "Las raíces de $r^2 + p r + q = 0$ son $\\dfrac{-p \\pm \\sqrt{p^2 - 4q}}{2}$ y el factor $r - a$ se anula para $r = a$.",
+        "abilita": 4
+      },
+      {
+        "id": "coefficienti-come-radici",
+        "nome": "Tomar los coeficientes de la ecuación como raíces de la ecuación característica",
+        "fatto": "Las raíces características de $y'' + p y' + q y = 0$ son las soluciones de $r^2 + p r + q = 0$, es decir, dos números cuya suma es $-p$ y cuyo producto es $q$.",
+        "abilita": 4
+      },
+      {
+        "id": "radici-complesse-senza-dividere",
+        "nome": "Olvidar dividir por $2$ la parte real o la parte imaginaria de las raíces complejas",
+        "fatto": "Si $\\Delta = p^2 - 4q < 0$, las raíces de $r^2 + p r + q = 0$ son $-\\dfrac{p}{2} \\pm i\\,\\dfrac{\\sqrt{-\\Delta}}{2}$.",
+        "abilita": 4
+      },
+      {
+        "id": "radici-reali-scambiate-immaginarie",
+        "nome": "Confundir las raíces reales $\\pm k$ de $r^2 - k^2 = 0$ con las raíces $\\pm i k$",
+        "fatto": "La ecuación $r^2 - k^2 = 0$ tiene las raíces reales $\\pm k$, a las que corresponden $e^{kx}$ y $e^{-kx}$, mientras que el seno y el coseno aparecen para $r^2 + k^2 = 0$.",
+        "abilita": 4
+      },
+      {
+        "id": "radice-doppia-senza-x",
+        "nome": "Asociar a la raíz doble solo la solución $e^{rx}$, sin la solución $x e^{rx}$",
+        "fatto": "Si $r$ es raíz doble de la ecuación característica, la solución general es $(C_1 + C_2 x)\\,e^{rx}$.",
+        "abilita": 4
+      },
+      {
+        "id": "derivata-incompleta-condizioni",
+        "nome": "Imponer la condición sobre $y'(0)$ derivando de forma incompleta la solución general",
+        "fatto": "Para $y = (C_1 + C_2 x)\\,e^{rx}$ se tiene $y'(0) = r C_1 + C_2$ y para $y = C_1\\cos(\\omega x) + C_2\\sin(\\omega x)$ se tiene $y'(0) = \\omega\\,C_2$.",
+        "abilita": 4
+      },
+      {
+        "id": "scambio-seno-coseno-costanti",
+        "nome": "Intercambiar los coeficientes del seno y del coseno al imponer las condiciones iniciales",
+        "fatto": "Para $y = C_1\\cos(\\omega x) + C_2\\sin(\\omega x)$ se tiene $y(0) = C_1$ y $y'(0) = \\omega\\,C_2$, por lo que el dato $y(0)$ es el coeficiente del coseno.",
+        "abilita": 4
+      },
+      {
+        "id": "radice-nulla",
+        "nome": "Asociar a la raíz característica $0$ una función distinta de la constante u omitir dicha raíz",
+        "fatto": "A la raíz característica $r = 0$ le corresponde la solución $e^{0 \\cdot x} = 1$, es decir, la función constante.",
+        "abilita": 4
+      },
+      {
+        "id": "risonanza-potenza-x",
+        "nome": "Equivocarse en la potencia de $x$ que multiplica a la solución propuesta en la regla de resonancia",
+        "fatto": "Si el número asociado al término independiente es raíz de la ecuación característica con multiplicidad $m$, la solución propuesta se multiplica por $x^m$. Si no es raíz, la solución propuesta permanece inalterada.",
+        "abilita": 5
+      },
+      {
+        "id": "risonanza-fattore-2k",
+        "nome": "Dividir por $k$ en lugar de por $2k$ en el coeficiente de la solución particular en caso de resonancia",
+        "fatto": "Para $y'' + k^2 y = A\\cos(kx)$ una solución particular es $\\dfrac{A}{2k}\\,x\\sin(kx)$ y para $y'' - k^2 y = A e^{kx}$ es $\\dfrac{A}{2k}\\,x e^{kx}$.",
+        "abilita": 5
+      },
+      {
+        "id": "risonanza-seno-coseno",
+        "nome": "Buscar la solución particular solo con la función trigonométrica que aparece en el término independiente",
+        "fatto": "Para un término independiente $A\\cos(\\omega x)$ o $A\\sin(\\omega x)$, la solución propuesta contiene tanto $\\cos(\\omega x)$ como $\\sin(\\omega x)$, multiplicados por $x$ en caso de resonancia.",
+        "abilita": 5
+      },
+      {
+        "id": "tentativo-polinomio-incompleto",
+        "nome": "Proponer solo el monomio de mayor grado en lugar de un polinomio completo",
+        "fatto": "Para un término independiente polinómico de grado $n$ la solución propuesta es un polinomio completo de grado $n$, multiplicado por $x^m$ si $0$ es raíz de multiplicidad $m$.",
+        "abilita": 5
+      }
+    ]
+  }
+}

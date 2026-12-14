@@ -1,0 +1,14 @@
+---
+import Simulazione from '../../../viste/Simulazione.astro';
+import { catalogoDomande } from '../../../lib/domande';
+import { MATERIE } from '../../../data/materie';
+import { MATERIE_ES_COMPLETE } from '../../../data/materiali-es.mjs';
+
+export async function getStaticPaths() {
+  const domande = await catalogoDomande('es');
+  return MATERIE.filter((m) => m.attiva && MATERIE_ES_COMPLETE.includes(m.slug) && domande[m.slug] && m.eserciziDaFare !== false)
+    .map((m) => ({ params: { materia: m.slug } }));
+}
+const materia = Astro.params.materia!;
+---
+<Simulazione lingua="es" materia={materia} />

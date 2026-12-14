@@ -1,4 +1,5 @@
-import { PERCORSI_STUDIO_ES } from '../data/materiali-es.mjs';
+import { MATERIE_ES_COMPLETE, PERCORSI_STUDIO_ES } from '../data/materiali-es.mjs';
+import { RIPASSO, RIPASSO_OGGI } from '../data/livelli';
 import { MATERIE } from '../data/materie';
 import { MATERIE_DE, ARGOMENTI_DE, GRUPPI_DE, SOTTOGRUPPI_DE } from '../data/materie-de';
 import { MATERIE_ES, ARGOMENTI_ES, GRUPPI_ES, SOTTOGRUPPI_ES } from '../data/materie-es';
@@ -11,6 +12,7 @@ export type LinguaCatalogo = (typeof LINGUE_CATALOGO)[number];
 export const LINGUE: { codice: Lingua; nome: string }[] = [
   { codice: 'it', nome: 'Italiano' },
   { codice: 'en', nome: 'English' },
+  { codice: 'es', nome: 'Español' },
 ];
 
 export const LOCALE = { it: 'it_IT', en: 'en_US', de: 'de_DE', es: 'es_ES', fr: 'fr_FR' };
@@ -44,7 +46,20 @@ const pagine = Object.fromEntries(LINGUE_CATALOGO.map((lingua) => [lingua, new S
   ...MATERIE.filter((m) => m.attiva && Object.hasOwn(CATALOGHI_LOCALIZZATI[lingua].materie, m.slug)).map((m) => `/${m.slug}`),
 ])])) as Record<LinguaCatalogo, Set<string>>;
 
-export const paginaLocalizzata = (lingua: LinguaCatalogo, path: string) => pagine[lingua].has(path);
+for (const path of ['/formulari', '/teoremi', '/definizioni']) pagine.es.add(path);
+for (const m of MATERIE_ES_COMPLETE) {
+  if (!pagine.es.has('/' + m)) continue;
+  for (const path of [
+    `/studio-guidato/${m}`, `/formulari/${m}`, `/formulari/${m}/stampa`,
+    `/${m}/teoremi`, `/${m}/simulazione`, `/${m}/esercizi-svolti-gratuiti`,
+    `/${m}/${RIPASSO}/domande`, `/${m}/${RIPASSO_OGGI}/domande`,
+  ]) pagine.es.add(path);
+}
+export function paginaLocalizzata(lingua: LinguaCatalogo, path: string) {
+  if (pagine[lingua].has(path)) return true;
+  const voce = lingua === 'es' && path.match(/^\/([a-z0-9-]+)\/([a-z0-9-]+)\/teoria\/[a-z0-9-]+$/);
+  return Boolean(voce && MATERIE_ES_COMPLETE.includes(voce[1]) && pagine.es.has(`/${voce[1]}/${voce[2]}/teoria`));
+}
 export const lingueLocalizzate = (path: string) => LINGUE_CATALOGO.filter((lingua) => paginaLocalizzata(lingua, path));
 
 // Una pagina priva di traduzione porta all'argomento o al corso corrispondente nel catalogo.

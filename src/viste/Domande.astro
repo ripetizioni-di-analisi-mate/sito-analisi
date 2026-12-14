@@ -39,7 +39,7 @@ const notaAnteprima = personale
   : ripasso
     ? (en ? `Try ${m.argomenti.length} sample questions, one per topic.` : `Puoi provare ${m.argomenti.length} domande gratuite, una per argomento.`)
     : (en ? 'The first question is available in the free preview.' : 'Puoi rispondere gratis alla prima domanda della serie.');
-const arg = personale ? { slug: RIPASSO_OGGI, titolo: en ? 'Today’s review' : 'Il tuo ripasso di oggi', breve: en ? 'Today’s review' : 'Ripasso di oggi' }
+const arg = personale ? { slug: RIPASSO_OGGI, titolo: es ? 'Repaso de hoy' : en ? 'Today’s review' : 'Il tuo ripasso di oggi', breve: es ? 'Repaso de hoy' : en ? 'Today’s review' : 'Ripasso di oggi' }
   : ripasso ? { slug: RIPASSO, titolo: nomiProve.ripasso, breve: nomiProve.ripasso }
   : usa ? m.argomenti.find(a => a.slug === argomento)! : argomentoL(lingua, materia, argomento);
 if (semestreFiltro && ripasso && !personale) {
@@ -66,8 +66,8 @@ const comeScelte = en
   ? (totale > n ? `${n} multiple-choice questions chosen at random among the ${totale} ${ripasso ? `of all the topics of ${m.titolo}` : 'of this topic'}` : `${totale} multiple-choice questions ${ripasso ? `on all the topics of ${m.titolo}` : 'on this topic'}, in random order`)
   : (totale > n ? `${n} domande a risposta multipla scelte a caso tra le ${totale} ${ripasso ? `di tutti gli argomenti di ${m.titolo}` : 'di questo argomento'}` : `${totale} domande a risposta multipla ${ripasso ? `su tutti gli argomenti di ${m.titolo}` : 'su questo argomento'}, in ordine casuale`);
 const T = es ? {
-  titolo: 'Preguntas cronometradas', descr: `Preguntas de opción múltiple sobre ${arg.titolo}. Tienes dos minutos por pregunta.`,
-  termina: 'Terminar la sesión', sommario: `La sesión incluye ${n} preguntas de opción múltiple en orden aleatorio. Tienes dos minutos para responder a cada una y verás la explicación después.`,
+  titolo: personale ? 'Repaso espaciado' : ripasso ? 'Preguntas de repaso' : 'Preguntas cronometradas', descr: ripasso ? `Preguntas de repaso de todos los temas de ${m.titolo}, con dos minutos por pregunta y la explicación de cada respuesta.` : `Preguntas de opción múltiple sobre ${arg.titolo}. Tienes dos minutos por pregunta.`,
+  termina: 'Terminar la sesión', sommario: personale ? `Las preguntas de ${m.titolo} que hayas fallado volverán a aparecer al día siguiente. Si aciertas en la fecha prevista, la pregunta se aplazará primero tres días y luego siete. Tras tres aciertos, dejará de aparecer en el repaso.` : `La sesión incluye ${n} preguntas de opción múltiple elegidas al azar entre las ${totale} de ${ripasso ? 'todos los temas de ' + m.titolo : 'este tema'}. Tienes dos minutos para responder a cada una y verás la explicación después.`,
   ospite: 'Puedes responder sin cuenta. Si creas una cuenta gratuita, se guardarán tus puntos y tus avances.', accedi: 'Crear una cuenta o iniciar sesión',
   caricamento: 'Cargando la pregunta…', risposte: 'Respuestas', conferma: 'Confirmar respuesta', prossima: 'Siguiente pregunta', svolti: 'Ejercicios resueltos de este tema', nuovaSerie: 'Nueva serie de preguntas',
   navigazione: 'Preguntas', precedente: '← Anterior', successiva: 'Siguiente →',

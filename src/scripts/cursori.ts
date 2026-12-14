@@ -5,7 +5,7 @@
 import { disegnaSvg } from '../plugins/grafico-svg.mjs';
 import { TIPI } from '../plugins/cursori-tipi.mjs';
 
-interface Dati { tipo: keyof typeof TIPI; p: Record<string, any>; en: boolean }
+interface Dati { tipo: keyof typeof TIPI; p: Record<string, any>; en: boolean; es?: boolean; titolo?: string }
 
 function attiva(fig: HTMLElement) {
   let dati: Dati;
@@ -21,8 +21,12 @@ function attiva(fig: HTMLElement) {
     attesa = 0;
     const v = Number(input.value);
     const svg = fig.querySelector('svg');
-    if (svg) svg.outerHTML = disegnaSvg(T.figura(dati.p, v), id);
-    const val = T.valori(dati.p, v, dati.en);
+    if (svg) {
+      const figura = T.figura(dati.p, v);
+      if (dati.es) figura.titolo = dati.titolo || 'Figura en el plano cartesiano';
+      svg.outerHTML = disegnaSvg(figura, id);
+    }
+    const val = T.valori(dati.p, v, dati.en, dati.es);
     numeri.forEach((n) => { const t = val[n.dataset.valore || '']; if (t !== undefined) n.textContent = t; });
     input.setAttribute('aria-valuetext', val.testo);
   };

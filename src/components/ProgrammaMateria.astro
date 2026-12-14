@@ -28,14 +28,25 @@ interface Props {
   ripasso?: { titolo: string; domande: number; href: string; simulazione?: { href: string; titolo: string }; oggi: string };
   teoremi?: { href: string; teoremi: number; definizioni: number };
   inArrivo?: string[];
-  lingua?: 'it' | 'en';
+  lingua?: 'it' | 'en' | 'es';
   /** Lingua delle pagine delle domande a tempo (alcune materie inglesi le hanno solo in italiano). */
-  linguaDomande?: 'it' | 'en';
+  linguaDomande?: 'it' | 'en' | 'es';
 }
 const { materia, titolo, argomenti, prezzo, anteprima, sblocca, compatibilita, studioGuidato, incluso, ripasso, teoremi, inArrivo = [], lingua = 'it', linguaDomande = lingua } = Astro.props;
 const en = lingua === 'en';
 // Testi della pagina nelle due lingue (16/11/2026: la versione E vale anche in inglese).
-const L = en ? {
+const es = lingua === 'es';
+const L = es ? {
+  sg: 'Estudio guiado', sgInfo: 'Cómo funciona el estudio guiado', sgInfoBreve: 'Cómo funciona', sgFrase: 'El nivel de las preguntas se adapta a tus respuestas.',
+  sgInizia: 'Empezar la prueba', sgPrep: 'En preparación', passi: [['Responde a las preguntas', 'Preguntas'], ['Identifica tus dificultades y sus causas', 'Dificultades'], ['Sigue el plan de estudio', 'Plan']],
+  apTitolo: 'Vista previa gratuita', apTesto: 'Puedes consultar el inicio de la teoría y las tres primeras fichas de ejercicios resueltos de cada tema sin crear una cuenta.',
+  apInizia: 'Ver la vista previa', sblocca: 'Desbloquear todo', copre: '¿Cubre tu examen?', attivo: 'Acceso completo activo',
+  programma: 'Temario', teoria: 'Teoría', svolti: ['Ejercicios resueltos', 'Resueltos'], dafare: ['Ejercicios para practicar', 'Práctica'], domande: ['Preguntas cronometradas', 'Preguntas'],
+  prep: 'En preparación', ripassoN: (n: number) => `${n} preguntas de repaso de todo el temario.`, ripassoV: 'Preguntas de repaso', oggi: 'Repaso de hoy',
+  indice: 'Índice de teoremas y definiciones', indiceN: (t: number, d: number) => `${t} teoremas y ${d} definiciones`,
+  accesso: 'Acceso completo', chiudi: 'Cerrar', totale: 'Total', paga: 'Ir al pago (en italiano)', compatDlg: '¿Quieres comprobar la compatibilidad antes de comprar?', provaDlg: 'Prueba primero la vista previa gratuita',
+  dataEsame: 'Fecha del examen',
+} : en ? {
   sg: 'Guided study', sgInfo: 'How Guided study works', sgInfoBreve: 'How it works', sgFrase: 'The level of the questions adapts to your answers. The test is in Italian.',
   sgInizia: 'Start the test', sgPrep: 'Coming soon', passi: [['Answer the questions', 'Questions'], ['Find your gaps and their cause', 'Gaps'], ['Follow the path', 'Path']],
   apTitolo: 'Free preview', apTesto: 'For each topic, read the beginning of the theory and the first 3 sheets of worked examples for free, no account needed.',
@@ -76,10 +87,10 @@ const I = {
   spunta: ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 2.2),
   chiudi: ic('<path d="M6 6l12 12M18 6 6 18"/>'),
 };
-const pre = en ? '/en' : '';
+const pre = es ? '/es' : en ? '/en' : '';
 const href = (slug: string, sezione: string) => `${sezione === 'domande' && linguaDomande === 'it' ? '' : pre}/${materia}/${slug}/${sezione}`;
 ---
-<div class:list={['pm', { 'pm-en': en }]} data-programma-materia={materia} data-lingua={lingua}>
+<div class:list={['pm', { 'pm-en': en, 'pm-es': es }]} data-programma-materia={materia} data-lingua={lingua}>
   {/* Versione E (16/11/2026, scelta di Carmine): l'anteprima gratuita è l'azione principale e raccoglie anche
       «Sblocca tutto» e «Copre il tuo esame?». Chi ha la materia vede al suo posto «Accesso completo attivo». */}
   {prezzo && (
@@ -92,7 +103,7 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
           <a class="pm-ap-btn" href={anteprima} data-ap={materia}>{L.apInizia}<span set:html={I.freccia} /></a>
           <span class="pm-ap-sec">
             <a class="pm-sblocca" href={sblocca} data-pm-apri><span set:html={I.lucchetto} /><span class="pm-sblocca-t">{L.sblocca} · {prezzo} €</span></a>
-            {compatibilita && <a class="pm-ap-compat" href={compatibilita}><span set:html={I.foglio} /><span class="pm-lungo">{L.copre}</span><span class="pm-corto">{en ? 'Covers your exam?' : 'Copre l’esame?'}</span></a>}
+            {compatibilita && <a class="pm-ap-compat" href={compatibilita}><span set:html={I.foglio} /><span class="pm-lungo">{L.copre}</span><span class="pm-corto">{es ? '¿Cubre el examen?' : en ? 'Covers your exam?' : 'Copre l’esame?'}</span></a>}
           </span>
         </div>
       </section>
@@ -106,7 +117,7 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
     <button type="button" class="pm-info" aria-expanded="false" aria-controls="pm-sg-info" aria-label={L.sgInfo} title={L.sgInfoBreve} data-pm-info set:html={I.info}></button>
     <p>{L.sgFrase}</p>
     {studioGuidato
-      ? <a class="pm-btn" href={`/studio-guidato/${materia}`}>{L.sgInizia}<span set:html={I.freccia} /></a>
+      ? <a class="pm-btn" href={`${es ? '/es' : ''}/studio-guidato/${materia}`}>{L.sgInizia}<span set:html={I.freccia} /></a>
       : <span class="pm-btn pm-btn-off">{L.sgPrep}</span>}
     <ol class="pm-sg2" id="pm-sg-info" hidden>
       <li><span set:html={I.matita} /><span class="pm-lungo">{L.passi[0][0]}</span><span class="pm-corto">{L.passi[0][1]}</span></li>
@@ -123,7 +134,7 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
   </div>
   <ol class="pm-perc">
     {argomenti.map((a, i) => (
-      <li data-arg={a.pronto ? a.slug : undefined} data-schede={a.svolti} data-verificabili={a.verificabili} data-domande={a.domande} class:list={{ 'pm-prep': !a.pronto }}>
+      <li id={es ? a.slug : undefined} data-arg={a.pronto ? a.slug : undefined} data-schede={a.svolti} data-verificabili={a.verificabili} data-domande={a.domande} class:list={{ 'pm-prep': !a.pronto }}>
         <span class="pm-num">{String(i + 1).padStart(2, '0')}</span>
         <div class="pm-cp">
           <h3>{a.pronto ? <a href={href(a.slug, 'teoria')}>{a.titolo}<span set:html={I.avanti} /></a> : a.titolo}</h3>
@@ -363,6 +374,7 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
     .pm-ap-az { grid-column: 1 / -1; gap: .2rem 1rem; }
     .pm-ap-btn { width: 100%; justify-content: center; }
     .pm-ap-sec { font-size: .84rem; }
+    .pm-es .pm-esame .esame-apri::after { content: 'Fecha del examen'; }
     .pm-en .pm-esame .esame-apri::after { content: 'Exam date'; }
   }
   @media (prefers-reduced-motion: reduce) { .pm-oro { animation: none; } .pm-barra i { transition: none; } }
@@ -372,6 +384,7 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
   for (const box of document.querySelectorAll<HTMLElement>('[data-programma-materia]')) {
     const materia = box.dataset.programmaMateria!;
     const en = box.dataset.lingua === 'en';
+    const es = box.dataset.lingua === 'es';
     // «Sblocca tutto» apre il riquadro dell'accesso completo; senza <dialog> il link porta alla pagina Sblocca.
     const dlg = box.querySelector<HTMLDialogElement>('.pm-dlg');
     if (dlg && typeof dlg.showModal === 'function') {
@@ -405,7 +418,7 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
           const teoria = li.querySelector<HTMLElement>('[data-voce="teoria"]');
           if (teoria) {
             teoria.querySelector<HTMLElement>('.pm-barra i')!.style.width = p.teoria ? '100%' : '0%';
-            teoria.querySelector<HTMLElement>('.pm-vc')!.textContent = p.teoria ? (en ? 'Read' : 'Letta') : (en ? 'Not read yet' : 'Da leggere');
+            teoria.querySelector<HTMLElement>('.pm-vc')!.textContent = p.teoria ? (es ? 'Leída' : en ? 'Read' : 'Letta') : (es ? 'Pendiente' : en ? 'Not read yet' : 'Da leggere');
           }
           for (const voce of ['schede', 'esercizi', 'domande'] as const) {
             if (!tot[voce]) continue;
@@ -416,12 +429,12 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
             if (!el) continue;
             el.querySelector<HTMLElement>('.pm-barra i')!.style.width = `${Math.round(quota * 100)}%`;
             // Negli esercizi da fare conta la verifica automatica, presente solo in una parte delle tracce: il numero resta il totale.
-            if (voce === 'esercizi') el.title = en ? `${fatti} of ${tot[voce]} checked with answer verification` : `${fatti} verificati su ${tot[voce]} con la verifica della risposta`;
-            else el.querySelector<HTMLElement>('.pm-vc')!.textContent = en ? `${fatti} of ${tot[voce]}` : `${fatti} su ${tot[voce]}`;
+            if (voce === 'esercizi') el.title = es ? `${fatti} de ${tot[voce]} ejercicios con respuesta verificada` : en ? `${fatti} of ${tot[voce]} checked with answer verification` : `${fatti} verificati su ${tot[voce]} con la verifica della risposta`;
+            else el.querySelector<HTMLElement>('.pm-vc')!.textContent = es ? `${fatti} de ${tot[voce]}` : en ? `${fatti} of ${tot[voce]}` : `${fatti} su ${tot[voce]}`;
           }
           const media = Math.round((quote.reduce((a, b) => a + b, 0) / quote.length) * 100);
           const stato = li.querySelector<HTMLElement>('.pm-stato')!;
-          stato.textContent = media >= 100 ? (en ? 'Completed' : 'Completato') : media > 0 ? `${media}%` : (en ? 'Not started' : 'Da iniziare');
+          stato.textContent = media >= 100 ? (es ? 'Completado' : en ? 'Completed' : 'Completato') : media > 0 ? `${media}%` : (es ? 'Sin empezar' : en ? 'Not started' : 'Da iniziare');
           stato.classList.toggle('pm-zero', media === 0);
           stato.hidden = false;
         });

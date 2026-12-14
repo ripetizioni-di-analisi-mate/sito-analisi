@@ -301,8 +301,38 @@ export const ALIAS_EN: Record<string, string[]> = {
   'criterio dell\'hessiana': ['Sylvester criterion', 'Hessian test'],
 };
 
+export const ALIAS_ES: Record<string, string[]> = {
+  'teorema di fermat': ['Teorema de Fermat sobre los puntos estacionarios', 'Condición necesaria para los extremos relativos'],
+  'teorema di rolle': ['Teorema de Rolle para funciones derivables'],
+  'teorema di lagrange': ['Teorema del valor medio', 'Teorema de Lagrange', 'Teorema de los incrementos finitos'],
+  'teorema di cauchy': ['Teorema del valor medio de Cauchy', 'Teorema generalizado de los incrementos finitos'],
+  'teorema di de l\'hôpital': ['Teorema de L\'Hôpital', 'Teorema de L\'Hospital', 'Regla de L\'Hospital'],
+  'formula di taylor con resto di peano': ['Desarrollo de Taylor', 'Polinomio de Taylor con resto de Peano', 'Fórmula de Maclaurin'],
+  'formula di taylor con resto di lagrange': ['Desarrollo de Taylor con resto de Lagrange', 'Resto de Lagrange'],
+  'equazione di bernoulli': ['Ecuación diferencial de Bernoulli'],
+  'principio di induzione': ['Inducción matemática', 'Principio de inducción matemática'],
+  'disuguaglianza di bernoulli': ['Desigualdad de Jakob Bernoulli'],
+  'formula del binomio di newton': ['Binomio de Newton', 'Teorema del binomio'],
+  'criterio del confronto': ['Prueba de comparación'],
+  'criterio del confronto asintotico': ['Criterio de comparación por el límite', 'Prueba de comparación asintótica'],
+  'teorema della media integrale': ['Teorema del valor medio del cálculo integral', 'Teorema de la media integral'],
+  'teorema fondamentale del calcolo': ['Teorema fundamental del cálculo integral', 'Teorema de Torricelli-Barrow'],
+  'formula fondamentale del calcolo': ['Fórmula fundamental del cálculo integral', 'Fórmula de Newton-Leibniz'],
+  'teorema del confronto': ['Teorema de los dos policías', 'Teorema del sándwich', 'Teorema del encaje'],
+  'metodo di bisezione': ['Método de dicotomía'],
+  'teorema di weierstrass': ['Teorema de los valores extremos', 'Teorema de existencia del máximo y del mínimo'],
+  'teorema dei valori intermedi': ['Teorema de Bolzano', 'Teorema de Darboux para funciones continuas', 'Teorema de existencia de ceros'],
+  'formula di de moivre': ['Fórmula de De Moivre para las potencias de números complejos'],
+  'criterio del rapporto': ['Criterio de d\'Alembert', 'Prueba del cociente'],
+  'criterio della radice': ['Criterio de Cauchy para series', 'Prueba de la raíz'],
+  'criterio di leibniz': ['Criterio para series alternadas', 'Teorema de Leibniz sobre series alternadas'],
+  'criterio della derivata prima': ['Prueba de la primera derivada', 'Estudio del signo de la primera derivada'],
+  'criterio della derivata seconda': ['Prueba de la segunda derivada'],
+  'metodo di newton': ['Método de las tangentes', 'Método de Newton-Raphson'],
+};
+
 // Nomi alternativi di una voce, nella lingua richiesta (chiave: titolo in minuscolo).
-export function aliasDi(titolo: string, lingua: 'it' | 'en'): string[] {
+export function aliasDi(titolo: string, lingua: 'it' | 'en' | 'es'): string[] {
   const k = titolo.toLowerCase().trim();
-  return (lingua === 'en' ? ALIAS_EN : ALIAS)[k] ?? [];
+  return (lingua === 'es' ? ALIAS_ES : lingua === 'en' ? ALIAS_EN : ALIAS)[k] ?? [];
 }

@@ -6,10 +6,11 @@ import Base from '../layouts/Base.astro';
 import { link, type Lingua } from '../i18n';
 import { assoluto } from '../lib/seo';
 import { vociGlobali, iniziale, etichettaVoce, type VoceGlobale } from '../lib/voci-globali';
-import { ALIAS, ALIAS_EN } from '../data/alias-teoremi';
+import { ALIAS, ALIAS_EN, ALIAS_ES } from '../data/alias-teoremi';
 interface Props { lingua: Lingua; tipo: 'teoremi' | 'definizioni' }
 const { lingua, tipo } = Astro.props;
 const en = lingua === 'en';
+const es = lingua === 'es';
 const tutte = await vociGlobali(lingua);
 const voci = tutte.filter((v) => (tipo === 'definizioni') === (v.tipo === 'definizione'));
 // una riga per titolo (stessa chiave italiana), con le materie in cui compare
@@ -19,20 +20,32 @@ for (const v of voci) {
   r.voci.push(v);
   righe.set(v.chiave, r);
 }
-const alias = en ? ALIAS_EN : ALIAS;
+const alias = es ? ALIAS_ES : en ? ALIAS_EN : ALIAS;
+const titoliEs = es ? new Set([...righe.values()].map((r) => r.titolo.toLowerCase())) : undefined;
 type Riga = { titolo: string; voci: VoceGlobale[]; rimando?: string };
 const elenco: Riga[] = [...righe.values()];
 if (tipo === 'teoremi') for (const [k, nomi] of Object.entries(alias)) {
   const r = righe.get(k);
   if (!r) continue;
-  for (const n of nomi) if (!righe.has(n.toLowerCase())) elenco.push({ titolo: n, voci: r.voci, rimando: r.titolo });
+  for (const n of nomi) if (!(titoliEs ?? righe).has(n.toLowerCase())) elenco.push({ titolo: n, voci: r.voci, rimando: r.titolo });
 }
-const confronta = new Intl.Collator(en ? 'en' : 'it').compare;
+const confronta = new Intl.Collator(es ? 'es' : en ? 'en' : 'it').compare;
 elenco.sort((a, b) => confronta(a.titolo, b.titolo));
 const lettere = new Map<string, Riga[]>();
 for (const r of elenco) { const l = iniziale(r.titolo); lettere.set(l, [...(lettere.get(l) ?? []), r]); }
 const nMaterie = new Set(voci.map((v) => v.materia)).size;
-const t = en ? {
+const ambito = nMaterie === 1 ? 'una asignatura' : `${nMaterie} asignaturas`;
+const t = es ? {
+  titolo: tipo === 'teoremi' ? 'Todos los teoremas' : 'Todas las definiciones',
+  seo: tipo === 'teoremi' ? `Teoremas, enunciados, demostraciones y ejercicios | ${ambito}` : `Todas las definiciones de matemáticas y física | ${ambito}`,
+  descr: tipo === 'teoremi'
+    ? `${righe.size} teoremas y proposiciones de ${ambito} en orden alfabético. Cada entrada tiene su propia página con el enunciado, la demostración y los ejercicios en los que se aplica.`
+    : `${righe.size} definiciones de ${ambito} en orden alfabético. Cada una tiene su propia página con los ejercicios en los que se utiliza.`,
+  sopra: 'Índice', sommario: tipo === 'teoremi'
+    ? `${righe.size} teoremas y proposiciones de ${ambito} en orden alfabético. Los nombres alternativos remiten a la página del teorema. Si un resultado aparece en varias asignaturas, se indican todas.`
+    : `${righe.size} definiciones de ${ambito} en orden alfabético. Si una definición aparece en varias asignaturas, se indican todas.`,
+  vedi: 'véase', altro: tipo === 'teoremi' ? 'Todas las definiciones' : 'Todos los teoremas', percorso: tipo === 'teoremi' ? 'Teoremas' : 'Definiciones',
+} : en ? {
   titolo: tipo === 'teoremi' ? 'All the theorems' : 'All the definitions',
   seo: tipo === 'teoremi' ? `All the theorems: statements, proofs and exercises | ${nMaterie} subjects` : `All the definitions: mathematics and physics | ${nMaterie} subjects`,
   descr: tipo === 'teoremi'

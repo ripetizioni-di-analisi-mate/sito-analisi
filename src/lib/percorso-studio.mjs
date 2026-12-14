@@ -1,6 +1,6 @@
 import { nomiAllenamento } from './allenamento.mjs';
 import { LINGUE_CATALOGO } from '../data/codici-lingua.mjs';
-import { MATERIALI_ES } from '../data/materiali-es.mjs';
+import { MATERIE_ES_COMPLETE, MATERIALI_ES } from '../data/materiali-es.mjs';
 
 // Le quattro sezioni dello stesso argomento rimangono raggiungibili anche
 // nelle singole schede, senza confonderle con il capitolo successivo.
@@ -43,10 +43,11 @@ export function destinazioneSessione(sessione, catalogo, lingua = 'it') {
   if (!a) return { href: localizzato ? `/${lingua}${base}` : base, domande: null, titolo: m.titolo, materia: m.titolo };
   const ripasso = a === 'prove-d-esame' || a === 'ripasso-di-oggi';
   if (ripasso) {
-    if (localizzato || !m.domande.length) return null;
-    const href = `${base}/${a}/domande`;
+    const es = lingua === 'es' && MATERIE_ES_COMPLETE.includes(sessione.materia);
+    if ((localizzato && !es) || !m.domande.length) return null;
+    const href = `${es ? '/es' : ''}${base}/${a}/domande`;
     const titolo = a === 'ripasso-di-oggi'
-      ? (lingua === 'en' ? 'Today’s review' : 'Ripasso di oggi') : m.ripasso;
+      ? (es ? 'Repaso de hoy' : lingua === 'en' ? 'Today’s review' : 'Ripasso di oggi') : m.ripasso;
     return { href, domande: href, titolo, materia: m.titolo };
   }
   if (!m.argomenti.includes(a)) return null;

@@ -358,6 +358,8 @@ for (L of LINGUE) for (const materia of [...A_PAGAMENTO, ...MATERIE_CON_ACCOUNT]
 // --- formulari (24/11/2026, «porta socchiusa»): agli ospiti le prime sezioni, poi l'invito all'account gratuito ---
 let formulari = 0;
 const TESTI_FORMULARIO = {
+  '/es': { fine: 'Fin de la vista previa gratuita', titolo: (n) => `El formulario continúa con ${n} secciones más`,
+    testo: 'Con una cuenta gratuita puedes leer el formulario completo y descargar el PDF.', tasto: 'Crear una cuenta gratuita', gia: '¿Ya tienes una cuenta?', accedi: 'Iniciar sesión' },
   '': { fine: 'Fine dell’anteprima gratuita', titolo: (n) => `Il formulario continua con altre ${n} sezioni`,
     testo: 'Con un account gratuito si legge tutto il formulario e si scarica il PDF.', tasto: 'Crea un account gratuito', gia: 'Hai già un account?', accedi: 'Accedi' },
   '/en': { fine: 'End of the free preview', titolo: (n) => `The formula sheet continues with ${n} more sections`,

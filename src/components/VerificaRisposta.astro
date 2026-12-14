@@ -1,6 +1,7 @@
 ---
 // La verifica del Worker è disponibile solo per i risultati che il sito riconosce.
 import { type Lingua } from '../i18n';
+import { ETICHETTE_ESERCIZI_ANALISI_1_ES } from '../data/etichette-esercizi-analisi-1-es';
 import { ETICHETTE_ESERCIZI_ANALISI_STATISTICA_FINANZIARIA_EN } from '../data/etichette-esercizi-analisi-statistica-finanziaria-en';
 import { ETICHETTE_ESERCIZI_INGEGNERIA_EN } from '../data/etichette-esercizi-ingegneria-en';
 import { ETICHETTE_ESERCIZI_BIENNIO_EN } from '../data/etichette-esercizi-biennio-en';
@@ -31,8 +32,9 @@ const etichettePerMateria: Record<string, Readonly<Record<string, string>>> = {
   'fisica-superiori-1': ETICHETTE_ESERCIZI_FISICA_PRIMO_ANNO_EN,
   'fisica-superiori-2': ETICHETTE_ESERCIZI_FISICA_SECONDO_ANNO_EN,
 };
-const etichetteInglesi = etichettePerMateria[id.split('/', 1)[0]];
-const testoCasella = (testo: string) => en ? etichetteInglesi?.[testo] ?? testo : testo;
+const materia = id.split('/', 1)[0];
+const etichette = en ? etichettePerMateria[materia] : es && materia === 'analisi-1' ? ETICHETTE_ESERCIZI_ANALISI_1_ES : undefined;
+const testoCasella = (testo: string) => etichette?.[testo] ?? testo;
 const campo = `verifica-${id.replace(/[^a-z0-9]+/gi, '-')}`;
 const esempio = tipo === 'numero'
   ? (en ? 'e.g. 3/2, e^6, sqrt(2), pi/4, -inf' : es ? 'p. ej., 3/2, e^6, sqrt(2), pi/4, -inf' : 'per esempio 3/2, e^6, sqrt(2), pi/4, -inf')
@@ -217,8 +219,8 @@ const tasti = [
 <script>
   import katex from 'katex';
   import { leggi, latex, senzaUnitaScritta, leggiInsieme, dividiValori } from '../../worker/valuta.mjs';
-  const inglese = document.documentElement.lang === 'en';
-  const T = document.documentElement.lang === 'es' ? {
+  const lingua = document.documentElement.lang === 'es' ? 'es' : document.documentElement.lang === 'en' ? 'en' : 'it';
+  const T = lingua === 'es' ? {
     leggo: 'Interpretado como', illeggibile: 'No se ha podido interpretar la respuesta. Prueba con 3/2, sqrt(2), e^6, pi/4, inf o x^2 + ln|x|.',
     giusta: 'Respuesta correcta.', sbagliata: 'El resultado es distinto. Puedes intentarlo de nuevo o pedir una pista a Pi debajo del ejercicio.',
     vicina: 'El valor se aproxima al resultado. Escribe el valor exacto con fracciones, raíces, π o e.',
@@ -230,7 +232,7 @@ const tasti = [
     'forma-prodotto': 'El valor es correcto, pero el resultado debe escribirse como producto de factores.', 'forma-sviluppata': 'El valor es correcto, pero el resultado debe escribirse sin paréntesis, como suma de términos.', 'forma-razionale': 'El valor es correcto, pero el denominador no debe contener raíces.',
     parziale: 'Resultados correctos: {g} de {n}. Revisa las casillas marcadas.', vuote: 'Completa todas las casillas antes de enviar.', illeggibiliMulti: 'Algunas casillas no se pueden interpretar: revisa las marcadas con ?.', vicinaMulti: 'Un valor se aproxima al resultado: escribe el valor exacto.',
     noScelta: 'No es la respuesta correcta. Puedes intentarlo de nuevo o pedir una pista a Pi debajo del ejercicio.', noSceltaBreve: 'No es la respuesta correcta. Inténtalo de nuevo.',
-  } : inglese ? {
+  } : lingua === 'en' ? {
     leggo: 'Read as', illeggibile: 'The answer cannot be read. Examples: 3/2, sqrt(2), e^6, pi/4, inf, x^2 + ln|x|.',
     giusta: 'Correct answer.', sbagliata: 'The result is different. You can try again or ask Pi for a hint below the exercise.', vicina: 'The value approximates the result; the check accepts the exact value, written with fractions, roots, π or e.',
     riprova: 'The result is different. Check your work and try again.', rete: 'Network error: please try again.', exp: 'XP',
@@ -274,7 +276,7 @@ const tasti = [
       tasti.forEach((t) => { t.setAttribute('aria-pressed', String(t === tasto)); t.disabled = true; });
       const r = await fetch('/api/verifica', {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ id: f.dataset.id, risposta: lettera, lingua: inglese ? 'en' : 'it' }),
+        body: JSON.stringify({ id: f.dataset.id, risposta: lettera, lingua }),
       }).catch(() => null);
       tasti.forEach((t) => { t.disabled = false; });
       const d = r ? await r.json().catch(() => null) : null;
@@ -379,7 +381,7 @@ const tasti = [
       bottone.disabled = true;
       const r = await fetch('/api/verifica', {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ id: f.dataset.id, risposta: risposte, lingua: inglese ? 'en' : 'it' }),
+        body: JSON.stringify({ id: f.dataset.id, risposta: risposte, lingua }),
       }).catch(() => null);
       bottone.disabled = false;
       const d = r ? await r.json().catch(() => null) : null;
@@ -477,7 +479,7 @@ const tasti = [
       bottone.disabled = true;
       const r = await fetch('/api/verifica', {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ id: f.dataset.id, risposta, lingua: inglese ? 'en' : 'it' }),
+        body: JSON.stringify({ id: f.dataset.id, risposta, lingua }),
       }).catch(() => null);
       bottone.disabled = false;
       const d = r ? await r.json().catch(() => null) : null;

@@ -18,8 +18,9 @@ const t = T(lingua);
 const arg = argomentoL(lingua, materia, argomento);
 const esercizi = perArgomento(await getCollection(lingua === 'es' ? 'dafare_es' : 'dafare'), materia, argomento);
 const voci = await Promise.all(esercizi.map((e) => voceL(lingua, 'dafare', e.id)));
-// Esercizi con la verifica della risposta (il risultato si ricava dalla soluzione, uguale nelle traduzioni).
-const risultati = Object.fromEntries(esercizi.map((e) => [e.id, risultatoDi(e)]));
+// Come nella pagina singola, le chiavi e i risultati automatici si ricavano sempre dall'originale.
+const originali = lingua === 'es' ? perArgomento(await getCollection('dafare'), materia, argomento) : esercizi;
+const risultati = Object.fromEntries(originali.map((e) => [e.id, risultatoDi(e)]));
 const nonTradotta = voci.some((v) => !v.tradotta);
 const haAltra = voci.length > 0 && (await Promise.all(voci.map(({ voce }) =>
   voceL(lingua === 'it' ? 'en' : 'it', 'dafare', voce.id)))).every((v) => v.tradotta);

@@ -1,5 +1,6 @@
 // Domande a tempo: dai file Markdown (src/content/domande, in inglese src/content-en/domande) ai dati che il
 // Worker usa per proporre le domande e correggere le risposte. Le pagine del sito non mostrano mai la risposta corretta.
+import { MATERIE_ES_COMPLETE } from '../data/materiali-es.mjs';
 import type { LinguaCatalogo } from './lingue-sito';
 import { getCollection } from 'astro:content';
 import { processoreMarkdown, percorsoFinto } from './resa';
@@ -139,6 +140,7 @@ async function calcolaCatalogo(lingua: Lingua): Promise<Record<string, string[]>
   const c: Record<string, Set<string>> = {};
   for (const e of await getCollection(COLLEZIONI[lingua] as 'domande')) {
     const [m, a] = e.id.split('/');
+    if (lingua === 'es' && !MATERIE_ES_COMPLETE.includes(m)) continue;
     (c[m] ??= new Set()).add(a);
   }
   return Object.fromEntries(Object.entries(c).map(([m, s]) => [m, [...s]]));

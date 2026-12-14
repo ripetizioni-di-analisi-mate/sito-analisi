@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { materiaL } from '../../../i18n';
+import { FORMULARI_ES } from '../../../data/formulari';
+
+const voci = (await getCollection('formulari_es'))
+  .filter((v) => FORMULARI_ES.includes(v.id))
+  .sort((a, b) => FORMULARI_ES.indexOf(a.id) - FORMULARI_ES.indexOf(b.id));
+---
+<Base titolo="Formularios de cálculo gratuitos en PDF" descrizione="Formularios de cálculo con las condiciones de validez de cada fórmula. Con una cuenta gratuita puedes leerlos completos y descargar los PDF." lingua="es" percorso={[{ titolo: 'Formularios' }]}>
+  <p class="sopratitolo">Gratis</p>
+  <h1>Formularios</h1>
+  <p class="sommario">Las fórmulas de cada asignatura con sus condiciones de validez, en el orden de los temas del examen. Las primeras secciones son de acceso libre. Con una cuenta gratuita puedes leer los formularios completos y descargar los PDF.</p>
+  <ul class="griglia-materie">
+    {voci.map((v) => {
+      const m = materiaL('es', v.id);
+      return (
+        <li style={`--accento: ${m.colore}`}>
+          <a href={`/es/formulari/${v.id}`}>
+            <h3>{v.data.titolo}</h3>
+            <p>{v.data.sommario}</p>
+            <span class="conteggio">Gratis · PDF con una cuenta</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</Base>
