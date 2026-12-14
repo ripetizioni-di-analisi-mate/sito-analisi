@@ -1,4 +1,5 @@
 import { componiEmail, inviaEmailResend } from './email.mjs';
+import { materieProprie } from './demo.mjs';
 // «Invita un amico»: 15% di sconto a entrambi, solo sulle materie del sito (regole in src/data/inviti.ts).
 //  - Ogni studente ha un codice personale e il link /invito/<CODICE>. Chi lo apre riceve il cookie «invito»
 //    (30 giorni) e arriva alla pagina /invito, che spiega lo sconto.
@@ -93,7 +94,7 @@ export function archivioInviti(o, pathname, c) {
 }
 
 export async function scontoInvito(env, aDO, io, materia) {
-  if (!io || !invitiAttivi(env) || !MATERIE_SCONTO.includes(materia) || io.materie.includes(materia)) return null;
+  if (!io || !invitiAttivi(env) || !MATERIE_SCONTO.includes(materia) || materieProprie(io).includes(materia)) return null;
   const s = await aDO(env, '/inv-sconto', { email: io.email });
   return s.id ? { id: s.id, tipo: s.tipo, percentuale: SCONTO_INVITO } : null;
 }

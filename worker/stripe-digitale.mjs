@@ -1,5 +1,6 @@
 // Acquisti una tantum. Il browser sceglie i prodotti; listino, sconti e accessi sono decisi dal server.
 import { riepilogoMaterie, riepilogoVideo, videoPosseduti, videoSovrapposti } from '../src/data/pacchetti.mjs';
+import { materieProprie } from './demo.mjs';
 import { VIDEOCORSI } from '../src/data/videocorsi.ts';
 import { VERSIONE_CONDIZIONI } from '../src/data/consenso-digitale.mjs';
 import { allegatoContrattoDigitale } from './contratto-digitale.mjs';
@@ -526,8 +527,10 @@ export async function gestisciAcquisti(req, env, p, h) {
     return errore('Richiesta non consentita.', 403);
   if (env.VENDITA === '0' || !env.STRIPE_SECRET_KEY || !env.STRIPE_WEBHOOK_SECRET)
     return errore('Pagamento temporaneamente non disponibile.', 503);
-  const io = await h.utenteCollegato(env, req);
-  if (!io) return errore('Accedi al tuo account per continuare.', 401);
+  const collegato = await h.utenteCollegato(env, req);
+  if (!collegato) return errore('Accedi al tuo account per continuare.', 401);
+  // Una materia aperta solo in demo (worker/demo.mjs) si può comprare: per gli acquisti contano le materie possedute.
+  const io = { ...collegato, materie: materieProprie(collegato) };
   if (p === '/api/acquisti/stato' && req.method === 'GET') {
     const sessione = url.searchParams.get('session_id') || '';
     if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessione)) return errore('Sessione non valida.', 400);

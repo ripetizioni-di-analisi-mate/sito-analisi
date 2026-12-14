@@ -151,6 +151,7 @@ main{padding:1.4rem clamp(16px,3vw,2.2rem) 3rem;min-width:0}
 .bollo.iscrizione{background:var(--acc-tenue);color:var(--acc)}
 .bollo.pagamento{background:color-mix(in srgb,var(--su) 16%,transparent);color:var(--su)}
 .bollo.manuale{background:color-mix(in srgb,var(--avviso) 16%,transparent);color:var(--avviso)}
+.bollo.demo{background:color-mix(in srgb,#3a5e90 14%,transparent);color:#3a5e90}
 .attivita .testo{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .attivita time{color:var(--ink-3);font-size:.8rem;white-space:nowrap}
 
@@ -209,6 +210,8 @@ td.destra,th.destra{text-align:right}
 .chip.sospeso{background:var(--giu);color:#fff}
 .chip.fonte-instagram{background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af);color:#fff}
 .chip.corso{background:color-mix(in srgb,#7a5fb0 16%,transparent);color:#7a5fb0}
+.chip.demo{background:color-mix(in srgb,#3a5e90 14%,transparent);color:#3a5e90}
+.chip.demo svg{width:.85rem;height:.85rem}
 .leghe-periodo{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
 .leghe-periodo label,.leghe-gruppo label{display:flex;gap:.55rem;align-items:center;font-size:.88rem;font-weight:600}
 .leghe-gruppo{display:flex;align-items:center;gap:.5rem 1.2rem;flex-wrap:wrap;padding:.65rem 1.2rem .85rem}
@@ -450,6 +453,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const ab = {}; D.abilitazioni.forEach((a) => { (ab[a.email] ||= []).push(a); });
     const acq = {}; D.acquisti.forEach((a) => { (acq[a.email] ||= []).push(a); });
     const disp = {}; (D.dispositivi || []).forEach((d) => { (disp[d.email] ||= []).push(d); });
+    // demo di 24 ore (worker/demo.mjs): contano solo per le materie che lo studente non ha già
+    const dm = {}; (D.demo || []).forEach((d) => { (dm[d.email] ||= []).push(d); });
     const registrati = new Set(D.utenti.map((u) => u.email));
     const studenti = D.utenti.map((u) => {
       const abil = ab[u.email] || [], acquisti = acq[u.email] || [];
@@ -457,7 +462,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       const manuale = u.premium_manuale || abil.some((a) => a.origine === 'manuale');
       const tipo = acquisti.length ? 'pagante' : manuale ? 'manuale' : 'gratis';
       const ultima = Math.max(Number(u.attivita) || 0, u.ultimo_accesso ? Date.parse(u.ultimo_accesso) || 0 : 0) || null;
-      return { ...u, ultima, abil, acquisti, spesa, tipo, dispositivi: disp[u.email] || [], registrato: true };
+      const demo = (dm[u.email] || []).filter((d) => !abil.some((a) => a.materia === d.materia));
+      return { ...u, ultima, abil, acquisti, spesa, tipo, demo, dispositivi: disp[u.email] || [], registrato: true };
     });
     const attesa = [...new Set(D.abilitazioni.filter((a) => !registrati.has(a.email)).map((a) => a.email))]
       .map((e) => ({ email: e, nome: '', fonte: '', creato: (ab[e][0] || {}).creato, ultimo_accesso: null, ultima: null, abil: ab[e], acquisti: acq[e] || [], spesa: 0, tipo: 'attesa', dispositivi: [], registrato: false }));
@@ -832,6 +838,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     D.acquisti.forEach((a) => ev.push({ t: a.creato, tipo: 'pagamento', s: '€', txt: '<b>' + esc(a.email) + '</b> ha comprato ' + esc(breveMateria(a.materia)) + ' · ' + eur.format(a.importo), email: a.email }));
     esterne().forEach((a) => ev.push({ t: a.creato, tipo: 'pagamento', s: '€', txt: '<b>' + SITO_CORSI + '</b>: ' + esc(breveMateria(a.materia)) + ' · ' + eur.format(a.importo) + ' <span class="nota">ordine ' + esc(a.ordine) + (a.metodo ? ' · ' + esc(a.metodo) : '') + '</span>', email: '' }));
     D.abilitazioni.filter((a) => a.origine === 'manuale').forEach((a) => ev.push({ t: a.creato, tipo: 'manuale', s: '✓', txt: 'Attivata ' + esc(breveMateria(a.materia)) + ' a <b>' + esc(a.email) + '</b>', email: a.email }));
+    (D.demo || []).forEach((d) => ev.push({ t: d.creato, tipo: 'demo', s: '◷', txt: 'Demo di 24 ore di ' + esc(breveMateria(d.materia)) + ' a <b>' + esc(d.email) + '</b>', email: d.email }));
     ev.sort((a, b) => String(b.t).localeCompare(String(a.t)));
     if (!ev.length) return '<div class="vuoto"><b>Ancora nessuna attività</b>Iscrizioni e pagamenti compariranno qui.</div>';
     return '<ul class="attivita">' + ev.slice(0, lim).map((e) => '<li' + (e.email ? ' data-email="' + esc(e.email) + '" style="cursor:pointer"' : '') + '><span class="bollo ' + e.tipo + '">' + e.s + '</span><span class="testo">' + e.txt + '</span><time>' + fa(e.t) + '</time></li>').join('') + '</ul>';
@@ -863,11 +870,19 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     return S.studenti.filter((s) => passaFiltro(s, stato.filtro) && (!stato.fonte || s.fonte === stato.fonte) && (!q || (s.email + ' ' + (s.nome || '')).toLowerCase().includes(q)))
       .sort((a, b) => { const x = val[stato.ordina](a), y = val[stato.ordina](b); return (x > y ? 1 : x < y ? -1 : 0) * stato.verso; });
   }
+  // Demo di 24 ore: prove in corso di uno studente e tempo che resta.
+  const OROLOGIO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+  function demoAttive(s) { const ora = Date.now(); return (s.demo || []).filter((d) => d.scade > ora); }
+  function restano(scade) {
+    const min = Math.max(1, Math.ceil((scade - Date.now()) / 60000)), h = Math.floor(min / 60), m = min % 60;
+    return (min === 1 ? 'resta ' : 'restano ') + (h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min');
+  }
   function chipStato(s) {
     const chip = { pagante: '<span class="chip pagante">Pagante</span>', manuale: '<span class="chip manuale">Attivato a mano</span>', gratis: '<span class="chip">Solo gratis</span>', attesa: '<span class="chip attesa">Da registrare</span>' }[s.tipo];
     const accesso = s.premium_manuale ? (s.tipo === 'pagante' ? chip + ' ' : '') + '<span class="chip manuale">Premium</span>' : chip;
     return (s.sospeso ? '<span class="chip sospeso" title="Account sospeso: lo studente non può entrare">Sospeso</span> ' : '') +
-      accesso + (s.gm_manuale ? ' <span class="chip" title="Può consultare le altre leghe">GM</span>' : '');
+      accesso + (demoAttive(s).length ? ' <span class="chip demo" title="Ha una materia in demo di 24 ore">In demo</span>' : '') +
+      (s.gm_manuale ? ' <span class="chip" title="Può consultare le altre leghe">GM</span>' : '');
   }
   function righeStudenti() {
     const r = filtrati(), corpo = $('#corpo-studenti');
@@ -901,6 +916,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     stato.aperto = email;
     const c = $('#cassetto'), sbloccate = new Set(s.abil.map((a) => a.materia));
     const daAttivare = A_PAGAMENTO.filter((m) => !sbloccate.has(m));
+    const inDemo = s.premium_manuale ? [] : demoAttive(s), demoFinite = (s.demo || []).filter((d) => d.scade <= Date.now());
+    const righeDemo = inDemo.map((d) => '<div class="riga-m"><i class="punto" style="background:' + (M[d.materia] || {}).colore + '"></i>' + esc(nomeMateria(d.materia)) + '<span class="chip demo">' + OROLOGIO + 'demo · ' + restano(d.scade) + '</span><button type="button" data-termina="' + esc(d.materia) + '">Termina</button></div>').join('');
     c.innerHTML = '<header><span class="avatar" style="background:' + coloreDa(s.email) + '">' + esc(iniziali(s)) + '</span><div><h2>' + esc(s.nome || s.email.split('@')[0]) + '</h2><p>' + esc(s.email) + '</p><div style="margin-top:.35rem">' + chipStato(s) + '</div></div><button class="chiudi" type="button" aria-label="Chiudi">×</button></header>' +
       '<div class="dentro">' +
       (s.corso ? '<section class="corso-dichiarato"><h3>È già un tuo studente</h3><p><b>' + esc(s.corso) + '</b></p><p class="nota">Lo ha indicato all\u2019iscrizione. Se è corretto, attiva qui sotto le materie da sbloccare gratis.</p></section>' : '') +
@@ -912,8 +929,11 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       (s.registrato ? '<section><h3>Accesso GM</h3><p class="nota">Consente di consultare le altre leghe dall’account.</p>' +
         (s.gm_manuale ? '<p class="nota">Attivo dal ' + esc(dataOra(s.gm_manuale)) + '</p>' : '') +
         '<div class="azioni"><button type="button" class="bottone ' + (s.gm_manuale ? 'pericolo' : 'primario') + '" id="c-gm">' + (s.gm_manuale ? 'Revoca GM' : 'Attiva GM') + '</button></div></section>' : '') +
-      '<section><h3>' + (s.premium_manuale ? 'Accessi individuali' : 'Materie sbloccate') + '</h3>' + (s.abil.length ? '<div class="elenco-m">' + s.abil.map((a) => '<div class="riga-m"><i class="punto" style="background:' + (M[a.materia] || {}).colore + '"></i>' + esc(nomeMateria(a.materia)) + '<span class="chip ' + (a.origine === 'manuale' ? 'manuale' : 'pagante') + '">' + (a.origine === 'manuale' ? 'a mano' : 'acquisto') + '</span><button type="button" data-revoca="' + esc(a.materia) + '">Revoca</button></div>').join('') + '</div>' : '<p class="nota" style="margin:0">' + (s.premium_manuale ? 'Nessun accesso individuale.' : 'Nessuna materia sbloccata.') + '</p>') + '</section>' +
-      (daAttivare.length ? '<section><h3>Attiva altre materie</h3><div class="scelte">' + daAttivare.map((m) => '<label class="scelta-m" style="--c:' + M[m].colore + '"><input type="checkbox" value="' + m + '"><i class="punto"></i>' + esc(breveMateria(m)) + '</label>').join('') + '</div><div class="azioni" style="margin-top:.7rem"><button type="button" class="bottone primario" id="c-attiva">Attiva le materie scelte</button></div></section>' : '') +
+      '<section><h3>' + (s.premium_manuale ? 'Accessi individuali' : 'Materie sbloccate') + '</h3>' + (s.abil.length || righeDemo ? '<div class="elenco-m">' + s.abil.map((a) => '<div class="riga-m"><i class="punto" style="background:' + (M[a.materia] || {}).colore + '"></i>' + esc(nomeMateria(a.materia)) + '<span class="chip ' + (a.origine === 'manuale' ? 'manuale' : 'pagante') + '">' + (a.origine === 'manuale' ? 'a mano' : 'acquisto') + '</span><button type="button" data-revoca="' + esc(a.materia) + '">Revoca</button></div>').join('') + righeDemo + '</div>' : '<p class="nota" style="margin:0">' + (s.premium_manuale ? 'Nessun accesso individuale.' : 'Nessuna materia sbloccata.') + '</p>') + '</section>' +
+      (daAttivare.length ? '<section><h3>Attiva altre materie</h3><div class="scelte">' + daAttivare.map((m) => '<label class="scelta-m" style="--c:' + M[m].colore + '"><input type="checkbox" value="' + m + '"><i class="punto"></i>' + esc(breveMateria(m)) + '</label>').join('') + '</div><div class="azioni" style="margin-top:.7rem"><button type="button" class="bottone primario" id="c-attiva">Attiva le materie scelte</button>' +
+        (s.registrato && !s.premium_manuale ? '<button type="button" class="bottone" id="c-demo">' + OROLOGIO + 'Demo di 24 ore</button>' : '') + '</div>' +
+        (s.registrato && !s.premium_manuale ? '<p class="nota" style="margin:.5rem 0 0">La demo apre le materie scelte per 24 ore, poi si richiudono da sole.</p>' : '') +
+        (demoFinite.length ? '<p class="nota" style="margin:.35rem 0 0">Demo già fatte: ' + demoFinite.map((d) => esc(breveMateria(d.materia)) + ' (finita il ' + dataOra(d.scade) + ')').join(', ') + '</p>' : '') + '</section>' : '') +
       '<section><h3>Dispositivi (al massimo 3)</h3>' + (s.dispositivi.length ? '<div class="elenco-m">' + s.dispositivi.map((d) => '<div class="riga-m">' + esc(d.nome) + '<span class="nota" style="margin-left:auto">usato ' + fa(d.ultimo_uso) + '</span></div>').join('') + '</div><div class="azioni" style="margin-top:.6rem"><button type="button" class="bottone pericolo" id="c-scollega">Scollega tutti</button></div>' : '<p class="nota" style="margin:0">Nessun dispositivo collegato.</p>') + '</section>' +
       (s.acquisti.length ? '<section><h3>Pagamenti</h3><div class="elenco-m">' + s.acquisti.map((a) => '<div class="riga-m">' + esc(breveMateria(a.materia)) + '<span class="nota">' + dataOra(a.creato) + '</span><b style="margin-left:auto">' + eur.format(a.importo) + '</b></div>').join('') + '</div></section>' : '') +
       (s.registrato ? '<section><h3>Accesso</h3><div class="azioni"><button type="button" class="bottone" id="c-reset">Genera password provvisoria</button></div><div id="c-esito"></div></section>' : '') +
@@ -985,6 +1005,18 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       const r = await api('abilita', { email: s.email, materie }); if (r.errore) { avviso(r.errore); return; }
       avviso('Attivate: ' + materie.map(breveMateria).join(', ')); carica(true);
     });
+    // demo di 24 ore: la materia si apre subito e si richiude da sola (worker/demo.mjs)
+    const dmo = $('#c-demo', c); if (dmo) dmo.addEventListener('click', async () => {
+      const materie = $$('.scelta-m input:checked', c).map((i) => i.value); if (!materie.length) { avviso('Scegli almeno una materia'); return; }
+      dmo.disabled = true; const r = await api('demo', { email: s.email, materie }).finally(() => { dmo.disabled = false; });
+      if (r.errore) { avviso(r.errore); return; }
+      avviso('Demo di 24 ore avviata: ' + r.avviate.map(breveMateria).join(', ') + (r.avviate.length < materie.length ? ' · le altre scelte non hanno la demo o sono già sue' : '')); carica(true);
+    });
+    $$('[data-termina]', c).forEach((b) => b.addEventListener('click', async () => {
+      const m = b.dataset.termina;
+      if (!(await conferma('Terminare la demo di ' + nomeMateria(m) + '?', s.email + ' · La materia torna subito in anteprima.', 'Termina'))) return;
+      await api('demo-termina', { email: s.email, materia: m }); avviso('Demo di ' + breveMateria(m) + ' terminata'); carica(true);
+    }));
     const sc = $('#c-scollega', c); if (sc) sc.addEventListener('click', async () => {
       if (!(await conferma('Scollegare tutti i dispositivi?', 'Lo studente dovrà accedere di nuovo con email e password.', 'Scollega'))) return;
       await api('scollega', { email: s.email }); avviso('Dispositivi scollegati'); carica(true);

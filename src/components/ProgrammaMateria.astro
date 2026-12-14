@@ -40,7 +40,7 @@ const L = es ? {
   sg: 'Estudio guiado', sgInfo: 'Cómo funciona el estudio guiado', sgInfoBreve: 'Cómo funciona', sgFrase: 'El nivel de las preguntas se adapta a tus respuestas.',
   sgInizia: 'Empezar la prueba', sgPrep: 'En preparación', passi: [['Responde a las preguntas', 'Preguntas'], ['Identifica tus dificultades y sus causas', 'Dificultades'], ['Sigue el plan de estudio', 'Plan']],
   apTitolo: 'Vista previa gratuita', apTesto: 'Puedes consultar el inicio de la teoría y las tres primeras fichas de ejercicios resueltos de cada tema sin crear una cuenta.',
-  apInizia: 'Ver la vista previa', sblocca: 'Desbloquear todo', copre: '¿Cubre tu examen?', attivo: 'Acceso completo activo',
+  apInizia: 'Ver la vista previa', sblocca: 'Desbloquear todo', copre: '¿Cubre tu examen?', attivo: 'Acceso completo activo', demo: 'Prueba gratuita',
   programma: 'Temario', teoria: 'Teoría', svolti: ['Ejercicios resueltos', 'Resueltos'], dafare: ['Ejercicios para practicar', 'Práctica'], domande: ['Preguntas cronometradas', 'Preguntas'],
   prep: 'En preparación', ripassoN: (n: number) => `${n} preguntas de repaso de todo el temario.`, ripassoV: 'Preguntas de repaso', oggi: 'Repaso de hoy',
   indice: 'Índice de teoremas y definiciones', indiceN: (t: number, d: number) => `${t} teoremas y ${d} definiciones`,
@@ -50,7 +50,7 @@ const L = es ? {
   sg: 'Guided study', sgInfo: 'How Guided study works', sgInfoBreve: 'How it works', sgFrase: 'The level of the questions adapts to your answers. The test is in Italian.',
   sgInizia: 'Start the test', sgPrep: 'Coming soon', passi: [['Answer the questions', 'Questions'], ['Find your gaps and their cause', 'Gaps'], ['Follow the path', 'Path']],
   apTitolo: 'Free preview', apTesto: 'For each topic, read the beginning of the theory and the first 3 sheets of worked examples for free, no account needed.',
-  apInizia: 'Start with the preview', sblocca: 'Unlock everything', copre: 'Does it cover your exam?', attivo: 'Full access active',
+  apInizia: 'Start with the preview', sblocca: 'Unlock everything', copre: 'Does it cover your exam?', attivo: 'Full access active', demo: 'Free trial',
   programma: 'Syllabus', teoria: 'Theory', svolti: ['Worked examples', 'Worked'], dafare: ['Exercises', 'Exercises'], domande: ['Timed questions', 'Questions'],
   prep: 'Coming soon', ripassoN: (n: number) => `${n} review questions on the whole syllabus.`, ripassoV: 'Review questions', oggi: 'Today’s review',
   indice: 'Index of theorems and definitions', indiceN: (t: number, d: number) => `${t} theorems and ${d} definitions`,
@@ -60,7 +60,7 @@ const L = es ? {
   sg: 'Studio guidato', sgInfo: 'Come funziona lo Studio guidato', sgInfoBreve: 'Come funziona', sgFrase: 'Il livello delle domande si adatta alle tue risposte.',
   sgInizia: 'Inizia il test', sgPrep: 'In preparazione', passi: [['Rispondi alle domande', 'Domande'], ['Trovi le tue lacune e la loro causa', 'Lacune'], ['Segui il percorso', 'Percorso']],
   apTitolo: 'Anteprima gratuita', apTesto: 'Di ogni capitolo leggi gratis l’inizio della teoria e le prime 3 schede di esercizi svolti, senza creare l’account.',
-  apInizia: 'Inizia con l’anteprima', sblocca: 'Sblocca tutto', copre: 'Copre il tuo esame?', attivo: 'Accesso completo attivo',
+  apInizia: 'Inizia con l’anteprima', sblocca: 'Sblocca tutto', copre: 'Copre il tuo esame?', attivo: 'Accesso completo attivo', demo: 'Prova gratuita',
   programma: 'Programma', teoria: 'Teoria', svolti: ['Esercizi svolti', 'Svolti'], dafare: ['Esercizi da fare', 'Da fare'], domande: ['Domande a tempo', 'Domande'],
   prep: 'In preparazione', ripassoN: (n: number) => `${n} domande di ripasso su tutto il programma.`, ripassoV: 'Domande di ripasso', oggi: 'Il tuo ripasso di oggi',
   indice: 'Indice di teoremi e definizioni', indiceN: (t: number, d: number) => `${t} teoremi e ${d} definizioni`,
@@ -108,6 +108,15 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
         </div>
       </section>
       <span class="stato-sbloccata"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.5" fill="currentColor"/><path d="M6 10.4l2.7 2.6L14 7.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{L.attivo}</span>
+      {/* Demo di 24 ore avviata da Carmine in dashboard (worker/demo.mjs): al posto di «Accesso completo attivo»
+          la fascia con il tempo che resta e il link per sbloccare la materia. La mostra il CSS qui sotto, a partire
+          da data-demo-m su <html>; il tempo lo scrive lo script in fondo al componente. */}
+      <p class="pm-demo" data-pm-demo={materia}>
+        <span class="pm-demo-ic" set:html={I.domande} />
+        <span class="pm-demo-t"><strong>{L.demo}</strong><span data-pm-demo-tempo></span></span>
+        <a class="pm-sblocca" href={sblocca}><span set:html={I.lucchetto} /><span class="pm-sblocca-t">{L.sblocca} · {prezzo} €</span></a>
+      </p>
+      <style is:inline set:html={`html[data-demo-m~="${materia}"] .pm-acc .stato-sbloccata{display:none!important}html[data-demo-m~="${materia}"] .pm-acc .pm-demo{display:flex}`}></style>
     </div>
   )}
 
@@ -240,6 +249,13 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
   .pm-ap-compat:hover { color: var(--azione); text-decoration: underline; text-underline-offset: 3px; }
   .pm-acc .stato-sbloccata { display: none; align-items: center; gap: .4rem; padding: .25rem .75rem .25rem .3rem; border-radius: 999px; background: color-mix(in srgb, var(--verde) 12%, transparent); color: var(--verde); font-size: .88rem; font-weight: 600; }
   .pm-acc .stato-sbloccata svg { width: 1.1rem; height: 1.1rem; }
+  /* Demo di 24 ore: fascia sottile con il tempo che resta, nello stesso velo dell'anteprima gratuita. */
+  .pm-demo { display: none; flex-wrap: wrap; align-items: center; gap: .1rem .7rem; margin: 0; padding: .3rem 1.1rem .3rem .95rem; background: var(--pm-velo); border: 1px solid var(--pm-filo); border-radius: 12px; font-size: .95rem; color: var(--inchiostro); }
+  .pm-demo-ic { display: inline-flex; color: #41706b; font-size: 1.25rem; }
+  .pm-demo-ic svg { stroke-width: 1.5; }
+  .pm-demo-t { flex: 1 1 auto; min-height: 2.2rem; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 .35rem; }
+  .pm-demo-t strong { font-weight: 700; }
+  .pm-demo .pm-sblocca { display: inline-flex; font-size: .92rem; min-height: 2.4rem; }
 
   .pm-az { display: flex; align-items: center; justify-content: space-between; gap: .3rem .9rem; margin: .5rem 0 0; font-size: .9rem; }
   .pm-link { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; flex: 1 1 0; min-width: 0; }
@@ -385,6 +401,23 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
     const materia = box.dataset.programmaMateria!;
     const en = box.dataset.lingua === 'en';
     const es = box.dataset.lingua === 'es';
+    // Demo di 24 ore (worker/demo.mjs): il Worker scrive su <html> le scadenze delle prove in corso.
+    const fascia = box.querySelector<HTMLElement>('[data-pm-demo-tempo]');
+    let prove: Record<string, number> = {};
+    try { prove = JSON.parse(document.documentElement.dataset.demo || '{}'); } catch { /* attributo non valido */ }
+    const scade = Number(prove[materia]) || 0;
+    if (fascia && scade) {
+      const scrivi = () => {
+        const min = Math.ceil((scade - Date.now()) / 60000);
+        // a prova scaduta la pagina si ricarica: la materia torna in anteprima e compare l'avviso
+        if (min <= 0) { location.reload(); return; }
+        const h = Math.floor(min / 60), m = min % 60;
+        const tempo = h ? `${h} h${m ? ` ${m} min` : ''}` : `${m} min`;
+        fascia.textContent = es ? `· ${min === 1 ? 'queda' : 'quedan'} ${tempo}` : en ? `· ${tempo} left` : `· ${min === 1 ? 'resta' : 'restano'} ${tempo}`;
+      };
+      scrivi();
+      setInterval(scrivi, 30000);
+    }
     // «Sblocca tutto» apre il riquadro dell'accesso completo; senza <dialog> il link porta alla pagina Sblocca.
     const dlg = box.querySelector<HTMLDialogElement>('.pm-dlg');
     if (dlg && typeof dlg.showModal === 'function') {

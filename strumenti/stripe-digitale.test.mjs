@@ -422,3 +422,17 @@ test('«Tutti i PDF dei post» non si vende più: i PDF sono gratis con un accou
   assert.equal(q.status, 400);
   assert.equal(b.aperte(), 0);
 });
+test('una materia aperta solo in demo si può comprare; una materia posseduta no', async (t) => {
+  // demo di 24 ore (worker/demo.mjs): nella sessione la materia è fra le materie aperte, ma non è un acquisto
+  const b = banco(t),
+    sel = { tipo: 'materia', slug: 'analisi-2' };
+  const sessione = { email: b.io.email, materie: ['analisi-2'], demo: [{ materia: 'analisi-2', scade: Date.now() + 3600000 }] };
+  b.h.utenteCollegato = async () => sessione;
+  const q = await b.call('preventivo', sel);
+  assert.equal(q.status, 200);
+  assert.equal(q.totale, 5500);
+  delete sessione.demo;
+  const gia = await b.call('preventivo', sel);
+  assert.equal(gia.status, 400);
+  assert.match(gia.errore, /Hai già accesso/);
+});

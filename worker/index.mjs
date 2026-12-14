@@ -57,6 +57,7 @@ import { creaTabelleGruppi, archivioGruppi, archivioFileGruppi, gestisciGruppi }
 import { creaTabelleInviti, archivioInviti, gestisciInviti, registraInvitato, dopoAcquistoMateria, scontoInvito } from './inviti.mjs';
 import { creaTabelleBenvenuto, archivioBenvenuto, gestisciBenvenuto, scontoBenvenuto } from './benvenuto.mjs';
 import { creaTabelleCodiciPromo, archivioCodiciPromo, gestisciCodiciPromo } from './codici-promo.mjs';
+import { creaTabelleDemo, archivioDemo, demoDi, datiDemo, materieProprie, attributiDemo } from './demo.mjs';
 import { creaTabelleEntrateEsterne, archivioEntrateEsterne, datiEntrateEsterne, gestisciEntrateEsterne, riceviEmailOrdini } from './entrate-esterne.mjs';
 import { gestisciProvaSemrush } from './prova-semrush.mjs';
 import { creaTabellePacchetti, archivioPacchetti, completaPacchetto } from './pacchetti.mjs';
@@ -246,6 +247,8 @@ export class Archivio {
     creaTabelleStripeDigitale(this.sql);
     // codici promozionali creati in /admin/codici (worker/codici-promo.mjs)
     creaTabelleCodiciPromo(this.sql);
+    // demo di 24 ore di una materia, avviate dalla scheda dello studente in dashboard (worker/demo.mjs)
+    creaTabelleDemo(this.sql);
     // ordini dell'altro sito, quello dei corsi (.it), contati nell'incasso della dashboard (worker/entrate-esterne.mjs)
     creaTabelleEntrateEsterne(this.sql);
     // PDF dei post di Instagram presi con il solo account gratuito (worker/pdf-post.mjs)
@@ -313,6 +316,7 @@ export class Archivio {
     if (pathname.startsWith('/pren-')) { const r = archivioPrenotazioni(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/inv-')) { const r = archivioInviti(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/cp-')) { const r = archivioCodiciPromo(this, pathname, c); if (r) return Response.json(r); }
+    if (pathname.startsWith('/demo-')) { const r = archivioDemo(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/pdfpost-')) { const r = archivioPdfPost(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/ee-')) { const r = archivioEntrateEsterne(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/bv-')) { const r = archivioBenvenuto(this, pathname, c); if (r) return Response.json(r); }
@@ -445,8 +449,13 @@ export class Archivio {
         }
         const dispositivi = this.dispositiviDi(u.email).map((x) => ({ ...x, questo: x.id === c.dispositivo }));
         const individuali = this.materieDi(u.email);
-        const materie = u.premium_manuale ? [...new Set([...individuali, ...MATERIE_PREMIUM])] : individuali;
-        return Response.json({ email: u.email, nome: u.nome || null, creato: u.creato, materie, dispositivi, exp: statoDi(this, u.email).exp, gm: Boolean(u.gm_manuale) });
+        const proprie = u.premium_manuale ? [...new Set([...individuali, ...MATERIE_PREMIUM])] : individuali;
+        // Demo di 24 ore (worker/demo.mjs): la materia in prova è aperta come le altre, ma resta distinta in `demo`
+        // perché non è un acquisto; `demoFinite` = prove scadute di cui lo studente non ha ancora visto l'avviso.
+        const prove = demoDi(this, u.email, proprie);
+        const materie = prove.attive.length ? [...proprie, ...prove.attive.map((d) => d.materia)] : proprie;
+        return Response.json({ email: u.email, nome: u.nome || null, creato: u.creato, materie, dispositivi, exp: statoDi(this, u.email).exp, gm: Boolean(u.gm_manuale),
+          ...(prove.attive.length ? { demo: prove.attive } : {}), ...(prove.finite.length ? { demoFinite: prove.finite } : {}) });
       }
       case '/dispositivo-registra': { // al massimo MAX dispositivi per account; quelli fermi da 60 giorni si liberano da soli
         const u = this.riga('SELECT versione, sospeso FROM utenti WHERE email = ?', c.email);
@@ -684,6 +693,8 @@ export class Archivio {
           stemmi: Array.from({ length: 10 }, (_, i) => stemmaSVG(i + 1, { perc: 100, id: 'adm' })),
           ranghi: RANGHI.map((r) => r.it),
           abilitazioni: this.righe('SELECT * FROM abilitazioni ORDER BY creato DESC LIMIT 1000'),
+          // demo di 24 ore in corso o scadute da poco (worker/demo.mjs)
+          demo: datiDemo(this),
           dispositivi: this.righe('SELECT email, nome, creato, ultimo_uso FROM dispositivi ORDER BY ultimo_uso DESC LIMIT 2000'),
           assistente: this.righe(`SELECT giorno, SUM(n) AS messaggi, COUNT(*) AS studenti, SUM(COALESCE(tin, 0)) AS token_entrata, SUM(COALESCE(tout, 0)) AS token_uscita FROM assistente
                                   WHERE giorno >= date('now', '-89 days') GROUP BY giorno ORDER BY giorno`),
@@ -1020,7 +1031,7 @@ async function verificaPaddle(req, corpo, segreto) {
 }
 
 async function scontoPerMateria(env, io, m, soloOfferta = false, req) {
-  if (!io || !Object.hasOwn(PREZZI, m) || io.materie.includes(m)) return null;
+  if (!io || !Object.hasOwn(PREZZI, m) || materieProprie(io).includes(m)) return null; // una materia in demo non è ancora sua
   let codice = null;
   try { codice = codicePromozione(req ? leggiCookie(req, 'offerta-' + m) : null); } catch { /* cookie non valido */ }
   const promo = await aDO(env, '/promo-offerta', { email: io.email, materia: m, codice });
@@ -1306,7 +1317,17 @@ export default {
     if (p === '/api/io') {
       const io = await utenteCollegato(env, req);
       if (!io) return json({ errore: 'non collegato' }, 401);
-      return json({ ...io, livello: livelloDa(io.exp || 0) }, 200, { 'cache-control': 'no-store, private' });
+      // Alle pagine `materie` dice che cosa l'account possiede (acquisto, pacchetti, «già sbloccata»):
+      // le materie aperte solo in demo stanno a parte, in `demo`, con la scadenza.
+      return json({ ...io, materie: materieProprie(io), livello: livelloDa(io.exp || 0) }, 200, { 'cache-control': 'no-store, private' });
+    }
+    // Lo studente ha visto l'avviso «Prova terminata» di una demo scaduta: non compare più.
+    if (p === '/api/demo/vista' && POST) {
+      const io = await utenteCollegato(env, req);
+      if (!io) return json({ errore: 'non collegato' }, 401);
+      const { materia } = await req.json().catch(() => ({}));
+      if (typeof materia !== 'string' || !A_PAGAMENTO.includes(materia)) return json({ errore: 'Materia non valida.' }, 400);
+      return json(await aDO(env, '/demo-avvisato', { email: io.email, materia }), 200, { 'cache-control': 'no-store, private' });
     }
 
     // ===== percorso d'acquisto: conteggi anonimi (fine dell'anteprima, tasto di acquisto premuto) =====
@@ -1968,6 +1989,20 @@ export default {
         const { email, materia } = await req.json();
         return json(await aDO(env, '/revoca', { email: normalizza(email), materia }));
       }
+      // Demo di 24 ore dalla scheda dello studente (worker/demo.mjs): solo le materie del sito, non i videocorsi.
+      if (p === '/admin/api/demo' && POST) {
+        const { email: e, materie } = await req.json().catch(() => ({}));
+        const email = normalizza(e);
+        const valide = (Array.isArray(materie) ? materie : []).filter((m) => A_PAGAMENTO.includes(m));
+        if (!emailValida(email)) return json({ errore: 'Email non valida.' }, 400);
+        if (!valide.length) return json({ errore: 'La demo vale per le materie del sito: scegline almeno una (i videocorsi non hanno la demo).' }, 400);
+        return json(await aDO(env, '/demo-avvia', { email, materie: valide }));
+      }
+      if (p === '/admin/api/demo-termina' && POST) {
+        const { email, materia } = await req.json().catch(() => ({}));
+        if (typeof materia !== 'string') return json({ errore: 'Materia non valida.' }, 400);
+        return json(await aDO(env, '/demo-termina', { email: normalizza(email), materia }));
+      }
       if (p === '/admin/api/premium' && POST) {
         const headers = { 'cache-control': 'private, no-store' };
         if (!env.ADMIN_PASSWORD || !env.CHIAVE_ACCESSO) return json({ errore: 'Accesso amministrativo non configurato.' }, 503, headers);
@@ -2329,6 +2364,8 @@ export default {
           const classi = [(e.getAttribute('class') || ''), io ? 'collegato' : '', sbloccataQui && !(info && conAccount(info.materia)) ? 'sbloccato' : '', io.gm ? 'sfondo-prova' : ''].filter(Boolean).join(' ').trim();
           e.setAttribute('class', classi);
           e.setAttribute('data-materie', io.materie.join(' '));
+          // demo di 24 ore: scadenze delle prove in corso e prove terminate da segnalare (src/components/DemoMateria.astro)
+          for (const [nome, valore] of Object.entries(attributiDemo(io, MATERIE, PREZZI))) e.setAttribute(nome, valore);
         },
       }).transform(risposta);
     }

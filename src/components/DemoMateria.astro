@@ -1,0 +1,29 @@
+---
+// Demo di 24 ore di una materia (worker/demo.mjs, richiesta di Carmine del 14/12/2026).
+// In ogni pagina c'è solo questo controllo, che non fa nulla per chi non ha una demo:
+//  - demo in corso (data-demo-m su <html>): l'etichetta «Sbloccata» della materia diventa «In prova»;
+//  - demo scaduta (data-demo-finite): si scarica il codice dell'avviso «Prova terminata».
+// La fascia con il tempo che resta è nella pagina della materia (ProgrammaMateria.astro).
+---
+<script>
+  const radice = document.documentElement;
+  const inProva = (radice.dataset.demoM || '').split(' ').filter(Boolean);
+  if (inProva.length) {
+    const testo = radice.lang === 'en' ? 'Free trial' : 'In prova';
+    for (const m of inProva) {
+      document.querySelectorAll(`[data-materia="${CSS.escape(m)}"] .stato-sbloccata`).forEach((el) => {
+        const ultimo = el.lastChild;
+        if (ultimo && ultimo.nodeType === Node.TEXT_NODE && ultimo.textContent?.trim()) ultimo.textContent = testo;
+      });
+    }
+    // etichetta della materia sopra il percorso («Analisi 2 | Sbloccata»), nelle pagine della materia in prova
+    document.querySelectorAll<HTMLAnchorElement>('.materia-corrente').forEach((a) => {
+      const slug = (a.getAttribute('href') || '').split('/').filter(Boolean).pop() || '';
+      const dicitura = a.querySelector('.dicitura-sbloccata');
+      if (dicitura && inProva.includes(slug)) dicitura.textContent = testo;
+    });
+  }
+  if (radice.dataset.demoFinite) {
+    import('../scripts/demo-terminata.ts').then((m) => m.avvia()).catch(() => {});
+  }
+</script>

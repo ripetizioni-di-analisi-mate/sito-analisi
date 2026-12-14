@@ -21,6 +21,7 @@
 // Storia: 08/12 mattina limite di 5 post a scelta, 08/12 sera tutti gratis con l'account. La tabella post_scaricati
 // resta con i dati di allora e non viene più scritta.
 import { POST_PDF, CHIAVE_TUTTI_I_POST } from '../src/data/post-instagram.ts';
+import { materieProprie } from './demo.mjs';
 import { instagramConfigurato, chiamaInstagram, nuovoCodiceCollegamento, scriviCodice, cercaCodiceNeiDm, seguePagina, haCommentato, elencoPost, PAGINA_INSTAGRAM } from './instagram.mjs';
 
 const PER_SLUG = new Map(POST_PDF.map((p) => [p.slug, p]));
@@ -116,7 +117,8 @@ export function modoPdfPost(env, io) {
   return m === '1' || (m === 'gm' && io?.gm) ? 'instagram' : 'libero';
 }
 // Almeno una materia o un videocorso nell'account (comprati, o attivati da Carmine dalla dashboard).
-export const haUnAcquisto = (io) => Boolean(io?.materie?.some((m) => m !== CHIAVE_TUTTI_I_POST));
+// Una materia aperta solo in demo (worker/demo.mjs) non è un acquisto.
+export const haUnAcquisto = (io) => Boolean(materieProprie(io).some((m) => m !== CHIAVE_TUTTI_I_POST));
 const senzaRequisiti = (env, io) =>
   modoPdfPost(env, io) === 'libero' || Boolean(io?.materie?.includes(CHIAVE_TUTTI_I_POST)) || haUnAcquisto(io) || Boolean(io?.gm && interruttore(env) === '1');
 
