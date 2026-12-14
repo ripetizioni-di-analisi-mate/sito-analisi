@@ -21,6 +21,7 @@ export interface PostPdf {
 }
 
 export const POST_PDF: PostPdf[] = [
+  { slug: 'esercitazione-2-esame-scritto-analisi-1', data: '2026-12-14', ig: 'Dg7cxY_IY6Z', pagine: 47, categoria: 'Analisi 1', titolo: 'Esercitazione n. 2 per l’esame scritto di Analisi 1', descrizione: '64 esercizi su numeri complessi, successioni, derivabilità, integrali, Taylor, integrali impropri, serie di potenze ed equazioni differenziali, dal più semplice al più difficile, tutti svolti.' },
   { slug: 'simulazione-orale-analisi-1', data: '2026-12-13', ig: 'Dg5n0yOnQmo', pagine: 10, categoria: 'Analisi 1', titolo: 'Simulazione dell’orale di Analisi 1', descrizione: 'Nove domande del professore con le controdomande: per ciascuna la risposta completa, che cosa valuta il professore e che cosa fare quando non si ricorda.' },
   { slug: 'matematica-generale-in-una-pagina', data: '2026-12-13', ig: 'Dg4342xIUoF', pagine: 13, categoria: 'Analisi 1', titolo: 'Matematica generale in una pagina', descrizione: 'Matematica generale in una pagina, poi per ogni argomento le formule e l’esercizio tipico in cui si usano.' },
   { slug: 'esercitazione-esame-scritto-analisi-1', data: '2026-12-11', ig: 'Dg0ks85GYRB', pagine: 19, categoria: 'Analisi 1', titolo: 'Esercitazione per l’esame scritto di Analisi 1', descrizione: '32 esercizi su limiti, derivate, integrali e serie, dal più semplice al più difficile, tutti svolti.' },
