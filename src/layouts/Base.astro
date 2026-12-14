@@ -310,6 +310,12 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
         </a>
         {!localizzato && (
           <>
+            {/* Lega della settimana con un'icona accanto al riquadro del livello (versione L2 scelta da Carmine il 14/12/2026); nel pannello restano le due pillole. */}
+            {!en && (
+              <a class="lega-testata" href="/lega" aria-label="Lega della settimana" title="Lega della settimana">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3h7.6v3.8a3.8 3.8 0 0 1-7.6 0V3Z"/><path d="M6.2 4.4H3.6v.9a2.6 2.6 0 0 0 2.7 2.6M13.8 4.4h2.6v.9a2.6 2.6 0 0 1-2.7 2.6"/><path d="M10 10.6v3.2M7.6 13.8h4.8M6.6 17h6.8"/></svg>
+              </a>
+            )}
             <button class="bottone-livello" type="button" aria-label={en ? 'Level' : 'Livello'} aria-expanded="false" aria-controls="pannello-livello">
               <span class="stemma-testata" aria-hidden="true"></span>
               <span class="righe-livello">
@@ -538,6 +544,7 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
       if (!bl || !pl) return;
       const r = rangoDi(st.livello);
       bl.setAttribute('style', stileRango(r));
+      document.querySelector('.lega-testata')?.setAttribute('style', stileRango(r));
       const box = bl.querySelector<HTMLElement>('.stemma-testata')!;
       const svg = box.querySelector('svg');
       const g = gradoDi(st.livello), rango = nomeRango(st.livello, inglese ? 'en' : 'it');

@@ -2303,6 +2303,9 @@ export default {
           e.setAttribute('aria-label', en ? `${nome}, level ${st.livello}, ${st.fascia}, ${st.exp} XP: open the level panel` : `${nome}, livello ${st.livello}, ${st.fascia}, ${st.exp} EXP: apri il riquadro del livello`);
           e.setAttribute('data-stato', JSON.stringify({ l: st.livello, f: st.fascia, r: st.frase, x: st.exp, b: st.base, p: st.prossimo, m: st.mancano, c: st.perc }));
         },
+      }).on('.lega-testata', {
+        // Coppa della lega accanto al riquadro del livello (14/12/2026): stessi colori del rango.
+        element(e) { e.setAttribute('style', stileRango(rangoDi(st.livello))); },
       }).on('.bottone-livello .numero-livello', {
         element(e) { e.setInnerContent(String(st.livello)); },
       }).on('html', {

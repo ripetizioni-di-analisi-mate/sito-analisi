@@ -36,7 +36,7 @@
   --apertura-lato: 0.32rem;
   --apertura-tratto: 1px;
   --apertura-opacita: 0.65;
-  --altezza-testata: calc(3.25rem + 4px);
+  --altezza-testata: 3.25rem;
   color-scheme: light;
 }
 
@@ -105,7 +105,8 @@ hr { border: 0; border-top: 1px solid var(--riga); margin: 2rem 0; }
 .testata {
   position: sticky; top: 0; z-index: 20;
   background: color-mix(in srgb, var(--carta) 92%, white);
-  border-bottom: 1px solid var(--riga);
+  /* Nessuna linea sotto la testata: un'ombra leggera (versione B scelta da Carmine il 14/12/2026; prima filo grigio e striscia petrolio di 3 px). */
+  box-shadow: 0 1px 0 rgb(35 48 46 / 5%), 0 8px 20px -10px rgb(35 48 46 / 22%);
   backdrop-filter: blur(6px);
 }
 .testata-interna {
@@ -123,8 +124,6 @@ hr { border: 0; border-top: 1px solid var(--riga); margin: 2rem 0; }
 .marchio span { overflow: hidden; text-overflow: ellipsis; }
 .materia-corrente { font-family: var(--ui); font-size: 0.85rem; font-weight: 600; color: var(--accento); text-decoration: none; padding: 0.2rem 0.55rem; border: 1px solid color-mix(in srgb, var(--accento) 40%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--accento) 8%, transparent); white-space: nowrap; }
 .contesto-materia { margin-bottom: 1rem; }
-/* La striscia comune resta petrolio anche passando rapidamente fra materie. */
-.testata::after { content: ''; display: block; height: 3px; background: var(--azione); }
 .bottone-indice, .bottone-cerca, .bottone-account, .bottone-lingua {
   display: inline-flex; align-items: center; gap: 0.4rem;
   font: inherit; font-size: 0.95rem; color: var(--inchiostro);
@@ -1120,6 +1119,11 @@ html.collegato .legenda-home-2 li.solo-ospiti { display: none; }
 /* ---------- Livelli e punti esperienza ---------- */
 .account-testata { position: relative; display: flex; align-items: stretch; flex: none; }
 .bottone-livello { display: none; }
+/* Coppa della lega accanto al riquadro del livello (versione L2 scelta da Carmine il 14/12/2026): stesso bordo e stessi colori del rango. */
+.lega-testata { display: none; }
+html.collegato .lega-testata { flex: none; align-self: center; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; box-sizing: border-box; margin-right: 0.5rem; color: var(--rango-testo, var(--verde)); background: #fffdf8; border: 1.5px solid var(--rango-bordo, var(--verde)); border-radius: 11px; box-shadow: 0 1px 4px rgb(34 48 47 / 8%); }
+html.collegato .lega-testata:hover, html.collegato .lega-testata:focus-visible { background: #fff; box-shadow: 0 2px 10px rgb(34 48 47 / 14%); }
+.lega-testata svg { width: 1.35rem; height: 1.35rem; }
 /* Studente collegato: un solo riquadro chiaro con lo stemma del rango (bronzo … diamante) che si riempie,
    nome, titolo, livello ed EXP, e una barra sottile sul fondo (approvato da Carmine il 31/10 sera). */
 html.collegato .account-testata .bottone-account { display: none; }
@@ -1136,6 +1140,7 @@ html.collegato .bottone-livello:hover, html.collegato .bottone-livello[aria-expa
 /* Al telefono: solo lo stemma e il numero del livello, in un pezzo stretto come gli altri bottoni. */
 @media (max-width: 30rem) {
   html.collegato .bottone-livello { height: 2.4rem; padding: 0 0.5rem 0 0; gap: 0; border-radius: 10px; }
+  html.collegato .lega-testata { margin-right: 0.4rem; border-radius: 10px; }
   .stemma-testata { width: 2.2rem; height: 2.1rem; }
   .righe-livello { gap: 0; }
   .nome-utente, .fascia-con-punto, .exp-con-punto { display: none; }
@@ -1302,7 +1307,7 @@ html.collegato .bottone-livello:hover, html.collegato .bottone-livello[aria-expa
 .fascia-stemma svg { width: 100%; height: 100%; overflow: visible; }
 .fasce strong { font-family: var(--ui); }
 .fasce span { font-family: var(--ui); font-size: 0.85rem; color: var(--inchiostro-2); }
-@media print { .bottone-livello, .pannello-livello, .avviso-premio { display: none !important; } }
+@media print { .bottone-livello, .lega-testata, .pannello-livello, .avviso-premio { display: none !important; } }
 /* Riquadro alla fine dell'anteprima gratuita: teoria e schede svolte bloccate (scripts/vetrine.mjs) */
 .velo-blocco.fine-anteprima { text-align: left; padding: 1.2rem 1.1rem; }
 .fine-anteprima .velo-sopra { margin: 0 0 0.3rem; font-size: 0.78rem; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 700; color: var(--accento); }
