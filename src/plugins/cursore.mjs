@@ -21,11 +21,11 @@ export function cursore(a = {}) {
   const tipo = String(a.tipo || '');
   const T = TIPI[tipo];
   if (!T) throw new Error(`::cursore: tipo sconosciuto «${tipo}» (tipi: ${Object.keys(TIPI).join(', ')})`);
-  const en = Boolean(a.inglese);
+  const en = Boolean(a.inglese), es = Boolean(a.spagnolo);
   const p = parametri(tipo, a);
   const v = p.valore;
-  const val = T.valori(p, v, en);
-  const testi = T.testi(p, en);
+  const val = T.valori(p, v, en, es);
+  const testi = T.testi(p, en, es);
   const id = `cursore${++contatore}`;
   const legenda = T.legenda(p, en);
   // il primo valore restituito da valori() è quello del cursore
@@ -37,7 +37,7 @@ export function cursore(a = {}) {
     `<input type="range" id="${id}" min="${p.min}" max="${p.max}" step="${p.passo}" value="${v}" aria-label="${esc(nomeSemplice)}" aria-valuetext="${esc(val.testo)}" aria-describedby="${id}-valori" hidden></div>` +
     `<p class="cursore-valori" id="${id}-valori">${testi.righe.map((r) => `<span>${riga(r, val)}</span>`).join('')}</p>` +
     `</div>`;
-  const dati = esc(JSON.stringify({ tipo, p, en }));
+  const dati = esc(JSON.stringify({ tipo, p, en, ...(es ? { es, titolo: a.titolo } : {}) }));
   return grafico({ ...T.figura(p, v), ...(legenda ? { legenda } : {}), titolo: a.titolo, inglese: en },
     { classe: 'cursore', attributi: ` data-cursore="${dati}"`, sotto });
 }

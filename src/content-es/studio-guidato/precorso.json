@@ -1,0 +1,2099 @@
+{
+  "abilita": {
+    "precorso/equazioni-polinomiali": [
+      "Ecuaciones de primer grado",
+      "Ecuaciones de segundo grado",
+      "Ecuaciones de grado superior",
+      "Inecuaciones lineales y sistemas",
+      "Inecuaciones de segundo grado",
+      "Signo de productos y potencias",
+      "Ecuaciones e inecuaciones racionales"
+    ],
+    "precorso/esponenziali": [
+      "Propiedades de las potencias",
+      "Función exponencial y gráfica",
+      "Ecuaciones con la misma base",
+      "Ecuaciones resueltas mediante logaritmos",
+      "Ecuaciones por sustitución",
+      "Inecuaciones exponenciales",
+      "Inecuaciones por sustitución"
+    ],
+    "precorso/geometria-analitica": [
+      "Distancia y punto medio",
+      "Ecuación de la recta",
+      "Rectas paralelas y perpendiculares",
+      "Distancia de un punto a una recta",
+      "Parábola",
+      "Circunferencia",
+      "Elipse",
+      "Hipérbola"
+    ],
+    "precorso/goniometriche": [
+      "Valores y ángulos asociados",
+      "Identidades y fórmulas",
+      "Período, dominio y valores que toma la función",
+      "Ecuaciones elementales",
+      "Ecuaciones con fórmulas y factorización",
+      "Ecuaciones de segundo grado",
+      "Ecuaciones homogéneas y lineales",
+      "Inecuaciones trigonométricas"
+    ],
+    "precorso/irrazionali": [
+      "Condiciones de existencia",
+      "Raíz de un cuadrado y valor absoluto",
+      "Ecuaciones del tipo √A = B",
+      "Ecuaciones con dos raíces",
+      "Inecuaciones del tipo √A < B",
+      "Inecuaciones del tipo √A > B",
+      "Signo de la raíz",
+      "Raíces cúbicas"
+    ],
+    "precorso/logaritmiche": [
+      "Cálculo de logaritmos",
+      "Propiedades y cambio de base",
+      "Dominio y gráfica del logaritmo",
+      "Ecuaciones mediante la definición",
+      "Ecuaciones mediante las propiedades",
+      "Ecuaciones por sustitución",
+      "Inecuaciones logarítmicas"
+    ],
+    "precorso/logica": [
+      "Proposiciones y conectores",
+      "Negaciones y equivalencias lógicas",
+      "Implicación y contrarrecíproca",
+      "Condiciones necesarias y suficientes",
+      "Cuantificadores y su negación",
+      "Demostraciones y contraejemplos"
+    ],
+    "precorso/polinomi": [
+      "Productos notables",
+      "Grado y principio de identidad",
+      "División de polinomios",
+      "Teoremas del resto y de Ruffini",
+      "Factorización mediante productos notables",
+      "Extracción de factores comunes y trinomios",
+      "Raíces racionales y multiplicidad"
+    ],
+    "precorso/potenze-e-radici": [
+      "Propiedades de las potencias",
+      "Potencias de exponente racional",
+      "Simplificación de radicales",
+      "Racionalización",
+      "Comparación de potencias y raíces",
+      "Raíces de cuadrados y condiciones de existencia"
+    ],
+    "precorso/valore-assoluto": [
+      "Definición y propiedades del valor absoluto",
+      "Ecuaciones con valor absoluto igual a un número",
+      "Ecuaciones con valor absoluto y variable",
+      "Ecuaciones con dos valores absolutos iguales",
+      "Inecuaciones con valor absoluto y número",
+      "Inecuaciones con valor absoluto y variable",
+      "Sumas de valores absolutos"
+    ]
+  },
+  "rimandi": {
+    "precorso/logica": [
+      {
+        "t": [
+          {
+            "id": "proposizioni",
+            "titolo": "Proposiciones"
+          },
+          {
+            "id": "connettivi-logici",
+            "titolo": "Conectores lógicos"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "connettivi-logici",
+            "titolo": "Conectores lógicos"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Negaciones de proposiciones con cuantificadores"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "implicazione",
+            "titolo": "Implicación"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Contrarrecíprocas y recíprocas de implicaciones"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "condizione-necessaria-e-sufficiente",
+            "titolo": "Condición necesaria y suficiente"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Condiciones necesarias y suficientes"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "quantificatori",
+            "titolo": "Cuantificadores"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Negaciones de proposiciones con cuantificadores"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "tecniche-di-dimostrazione",
+            "titolo": "Técnicas de demostración"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Demostraciones por reducción al absurdo"
+          }
+        ],
+        "b": []
+      }
+    ],
+    "precorso/potenze-e-radici": [
+      {
+        "t": [
+          {
+            "id": "proprietà-delle-potenze",
+            "titolo": "Propiedades de las potencias"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Simplificaciones mediante las propiedades de las potencias"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "potenze-a-esponente-razionale-e-reale",
+            "titolo": "Potencias de exponente racional y real"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Simplificaciones mediante las propiedades de las potencias"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "radici-n-esime",
+            "titolo": "Raíces n-ésimas"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Simplificaciones y condiciones de existencia con raíces"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "razionalizzazione",
+            "titolo": "Racionalización"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Racionalizaciones"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "confronto-tra-potenze-e-tra-radici",
+            "titolo": "Comparación de potencias y de raíces"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Comparación y ordenación de potencias y raíces"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "radici-n-esime",
+            "titolo": "Raíces n-ésimas"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Simplificaciones y condiciones de existencia con raíces"
+          }
+        ],
+        "b": []
+      }
+    ],
+    "precorso/polinomi": [
+      {
+        "t": [
+          {
+            "id": "prodotti-notevoli",
+            "titolo": "Productos notables"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Productos notables y extracción de factores comunes"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "polinomi-e-grado",
+            "titolo": "Polinomios y grado"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "divisione-tra-polinomi",
+            "titolo": "División de polinomios"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Divisiones de polinomios mediante el algoritmo de la división"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "teorema-del-resto-e-teorema-di-ruffini",
+            "titolo": "Teorema del resto y teorema de Ruffini"
+          },
+          {
+            "id": "la-regola-di-ruffini",
+            "titolo": "La regla de Ruffini"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Regla de Ruffini y teorema del resto"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "strategia-di-fattorizzazione",
+            "titolo": "Estrategia de factorización"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Productos notables y extracción de factores comunes"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "strategia-di-fattorizzazione",
+            "titolo": "Estrategia de factorización"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Factorizaciones por agrupación de términos y mediante el trinomio especial"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "radici-razionali",
+            "titolo": "Raíces racionales"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Factorizaciones completas de polinomios de tercer y cuarto grado"
+          }
+        ],
+        "b": []
+      }
+    ],
+    "precorso/equazioni-polinomiali": [
+      {
+        "t": [
+          {
+            "id": "equazioni-di-primo-grado",
+            "titolo": "Ecuaciones de primer grado"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "equazioni-di-secondo-grado",
+            "titolo": "Ecuaciones de segundo grado"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Ecuaciones de segundo grado"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "equazioni-di-grado-superiore",
+            "titolo": "Ecuaciones de grado superior"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Ecuaciones de grado superior"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "disequazioni-di-primo-grado",
+            "titolo": "Inecuaciones de primer grado"
+          },
+          {
+            "id": "sistemi-di-disequazioni",
+            "titolo": "Sistemas de inecuaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Sistemas de inecuaciones"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "disequazioni-di-secondo-grado",
+            "titolo": "Inecuaciones de segundo grado"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Inecuaciones de segundo grado"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "disequazioni-di-grado-superiore",
+            "titolo": "Inecuaciones de grado superior"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Inecuaciones de grado superior mediante la tabla de signos"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "equazioni-fratte",
+            "titolo": "Ecuaciones racionales"
+          },
+          {
+            "id": "disequazioni-fratte",
+            "titolo": "Inecuaciones racionales"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Ecuaciones e inecuaciones racionales"
+          },
+          {
+            "n": 5,
+            "titolo": "Inecuaciones racionales"
+          }
+        ],
+        "b": []
+      }
+    ],
+    "precorso/valore-assoluto": [
+      {
+        "t": [
+          {
+            "id": "definizione-e-significato-geometrico",
+            "titolo": "Definición e interpretación geométrica"
+          },
+          {
+            "id": "proprietà",
+            "titolo": "Propiedades"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "lequazione-a--k",
+            "titolo": "La ecuación |A| = k"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Ecuaciones de la forma |A| = k y |A| = |B|"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "lequazione-a--b-1",
+            "titolo": "La ecuación |A| = B"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Ecuaciones de la forma |A| = B"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "lequazione-a--b",
+            "titolo": "La ecuación |A| = |B|"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Ecuaciones de la forma |A| = k y |A| = |B|"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "le-disequazioni-a--k-e-a--k",
+            "titolo": "Las inecuaciones |A| < k y |A| ≤ k"
+          },
+          {
+            "id": "le-disequazioni-a--k-e-a--k-1",
+            "titolo": "Las inecuaciones |A| > k y |A| ≥ k"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Inecuaciones de la forma |A| < k y |A| ≤ k"
+          },
+          {
+            "n": 4,
+            "titolo": "Inecuaciones de la forma |A| > k y con una expresión en el segundo miembro"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "disequazioni-con-espressione-al-secondo-membro",
+            "titolo": "Inecuaciones con una expresión en el segundo miembro"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Inecuaciones de la forma |A| > k y con una expresión en el segundo miembro"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "due-valori-assoluti-lo-studio-per-zone",
+            "titolo": "Estudio por intervalos de dos valores absolutos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Ecuaciones e inecuaciones con dos valores absolutos"
+          }
+        ],
+        "b": []
+      }
+    ],
+    "precorso/irrazionali": [
+      {
+        "t": [
+          {
+            "id": "condizioni-di-esistenza",
+            "titolo": "Condiciones de existencia"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "condizioni-di-esistenza",
+            "titolo": "Condiciones de existencia"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "lequazione-a--b",
+            "titolo": "La ecuación √A = B"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Ecuaciones de la forma √A = B"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "lequazione-con-due-radici",
+            "titolo": "La ecuación con dos raíces"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Ecuaciones con dos raíces"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "la-disequazione-a--b",
+            "titolo": "La inecuación √A < B"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Inecuaciones de la forma √A < B"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "la-disequazione-a--b-1",
+            "titolo": "La inecuación √A > B"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Inecuaciones de la forma √A > B"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "condizioni-di-esistenza",
+            "titolo": "Condiciones de existencia"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "radici-di-indice-dispari",
+            "titolo": "Raíces de índice impar"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Ecuaciones e inecuaciones con raíces cúbicas y de distintos índices"
+          }
+        ],
+        "b": []
+      }
+    ],
+    "precorso/esponenziali": [
+      {
+        "t": [
+          {
+            "id": "le-regole-delle-potenze",
+            "titolo": "Las reglas de las potencias"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "la-funzione-esponenziale",
+            "titolo": "La función exponencial"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "equazioni-con-la-stessa-base",
+            "titolo": "Ecuaciones con la misma base"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Ecuaciones exponenciales con la misma base"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "equazioni-risolte-con-il-logaritmo",
+            "titolo": "Ecuaciones resueltas mediante el logaritmo"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Ecuaciones exponenciales resueltas mediante el logaritmo"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "equazioni-con-sostituzione",
+            "titolo": "Ecuaciones por sustitución"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Ecuaciones exponenciales por sustitución"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "disequazioni-esponenziali",
+            "titolo": "Inecuaciones exponenciales"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Inecuaciones exponenciales con base mayor que 1 y con base menor que 1"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "disequazioni-con-sostituzione",
+            "titolo": "Inecuaciones por sustitución"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Inecuaciones exponenciales por sustitución"
+          }
+        ],
+        "b": []
+      }
+    ],
+    "precorso/logaritmiche": [
+      {
+        "t": [
+          {
+            "id": "il-logaritmo",
+            "titolo": "El logaritmo"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "le-proprietà-dei-logaritmi",
+            "titolo": "Las propiedades de los logaritmos"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "la-funzione-logaritmica",
+            "titolo": "La función logarítmica"
+          },
+          {
+            "id": "condizioni-di-esistenza",
+            "titolo": "Condiciones de existencia"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "equazioni-logaritmiche",
+            "titolo": "Ecuaciones logarítmicas"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Ecuaciones con el logaritmo igual a un número"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "equazioni-logaritmiche",
+            "titolo": "Ecuaciones logarítmicas"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Ecuaciones mediante las propiedades de los logaritmos y por sustitución"
+          },
+          {
+            "n": 1,
+            "titolo": "Ecuaciones con un logaritmo en cada miembro"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "equazioni-con-sostituzione",
+            "titolo": "Ecuaciones por sustitución"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Ecuaciones mediante las propiedades de los logaritmos y por sustitución"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "disequazioni-logaritmiche",
+            "titolo": "Inecuaciones logarítmicas"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Inecuaciones logarítmicas con base mayor que 1"
+          },
+          {
+            "n": 5,
+            "titolo": "Inecuaciones logarítmicas con base entre 0 y 1"
+          }
+        ],
+        "b": []
+      }
+    ],
+    "precorso/goniometriche": [
+      {
+        "t": [
+          {
+            "id": "la-circonferenza-goniometrica",
+            "titolo": "La circunferencia trigonométrica"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "le-identità",
+            "titolo": "Las identidades"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "i-grafici-di-seno-e-coseno",
+            "titolo": "Las gráficas del seno y del coseno"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "equazioni-elementari",
+            "titolo": "Ecuaciones elementales"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Ecuaciones trigonométricas elementales"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "equazioni-riconducibili-a-elementari",
+            "titolo": "Ecuaciones reducibles a ecuaciones elementales"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Ecuaciones reducibles a ecuaciones elementales"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "equazioni-di-secondo-grado-in-seno-o-coseno",
+            "titolo": "Ecuaciones de segundo grado en el seno o el coseno"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Ecuaciones de segundo grado en el seno o el coseno"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "equazioni-omogenee-e-lineari",
+            "titolo": "Ecuaciones homogéneas y lineales"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Ecuaciones homogéneas y lineales"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "disequazioni-elementari",
+            "titolo": "Inecuaciones elementales"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Inecuaciones trigonométricas elementales"
+          }
+        ],
+        "b": []
+      }
+    ],
+    "precorso/geometria-analitica": [
+      {
+        "t": [
+          {
+            "id": "il-piano-cartesiano",
+            "titolo": "El plano cartesiano"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "la-retta",
+            "titolo": "La recta"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Rectas que pasan por dos puntos, rectas paralelas y perpendiculares"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "la-retta",
+            "titolo": "La recta"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Rectas que pasan por dos puntos, rectas paralelas y perpendiculares"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "la-retta",
+            "titolo": "La recta"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "la-parabola",
+            "titolo": "La parábola"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Parábolas con vértice, intersecciones y gráfica"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "la-circonferenza",
+            "titolo": "La circunferencia"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Circunferencias y procedimiento para completar cuadrados"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "lellisse",
+            "titolo": "La elipse"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Elipses e hipérbolas en forma canónica"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "liperbole",
+            "titolo": "La hipérbola"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Elipses e hipérbolas en forma canónica"
+          }
+        ],
+        "b": []
+      }
+    ]
+  },
+  "errori": {
+    "precorso/equazioni-polinomiali": [
+      {
+        "id": "prodotto-non-distribuito",
+        "nome": "Multiplicar por un factor solo el primer término del binomio que lo sigue",
+        "fatto": "En el producto $a\\,(b + c)$ el factor $a$ multiplica a cada término, es decir, $a\\,(b + c) = ab + ac$.",
+        "abilita": 0
+      },
+      {
+        "id": "trasporto-senza-cambio-segno",
+        "nome": "Pasar un término de un miembro al otro sin cambiarle el signo",
+        "fatto": "Por el primer principio de equivalencia, un término cambia de signo al pasar de un miembro al otro.",
+        "abilita": 0
+      },
+      {
+        "id": "identita-impossibile",
+        "nome": "Confundir una identidad con una contradicción cuando se cancelan los términos en $x$",
+        "fatto": "Cuando se cancelan los términos en $x$, la ecuación o la inecuación se cumple para todo $x$ si la relación numérica que queda es verdadera y para ningún $x$ si es falsa.",
+        "abilita": 0
+      },
+      {
+        "id": "denominatore-formula",
+        "nome": "Usar en la fórmula de resolución un denominador distinto de $2a$",
+        "fatto": "Las soluciones de $ax^2 + bx + c = 0$ son $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$, con denominador $2a$.",
+        "abilita": 1
+      },
+      {
+        "id": "segno-di-b",
+        "nome": "Equivocarse en el signo de $b$ en la fórmula de resolución o en la suma de las raíces",
+        "fatto": "Las raíces de $ax^2 + bx + c = 0$ suman $-\\dfrac{b}{a}$ y se obtienen mediante $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$.",
+        "abilita": 1
+      },
+      {
+        "id": "segno-4ac",
+        "nome": "Equivocarse en el signo del término $-4ac$ al calcular el discriminante",
+        "fatto": "El discriminante es $\\Delta = b^2 - 4ac$ y el término $-4ac$ es positivo cuando $a$ y $c$ tienen signos opuestos.",
+        "abilita": 1
+      },
+      {
+        "id": "somma-prodotto-senza-a",
+        "nome": "Olvidar dividir por $a$ en las relaciones de suma y producto de las raíces",
+        "fatto": "La suma de las raíces es $-\\dfrac{b}{a}$ y el producto es $\\dfrac{c}{a}$.",
+        "abilita": 1
+      },
+      {
+        "id": "somma-prodotto-senza-delta",
+        "nome": "Deducir el signo de las raíces de su suma y su producto sin comprobar el discriminante",
+        "fatto": "Las relaciones de suma y producto describen raíces reales solo cuando $\\Delta \\geq 0$.",
+        "abilita": 1
+      },
+      {
+        "id": "radice-solo-positiva",
+        "nome": "Obtener de la ecuación $x^2 = a$, con $a > 0$, solo la solución positiva",
+        "fatto": "Para $a > 0$ la ecuación $x^2 = a$ tiene las dos soluciones $x = \\sqrt{a}$ y $x = -\\sqrt{a}$.",
+        "abilita": 1
+      },
+      {
+        "id": "annullamento-secondo-membro-non-nullo",
+        "nome": "Aplicar la propiedad del producto nulo cuando el segundo miembro es distinto de cero",
+        "fatto": "La propiedad del producto nulo se aplica a una ecuación de la forma $A \\cdot B = 0$, con segundo miembro nulo.",
+        "abilita": 1
+      },
+      {
+        "id": "soluzione-zero-persa",
+        "nome": "Omitir la solución $x = 0$ que proporciona el factor $x$ o una de sus potencias",
+        "fatto": "Por la propiedad del producto nulo, el factor $x$ se anula para $x = 0$, que es, por tanto, una solución.",
+        "abilita": 2
+      },
+      {
+        "id": "zero-fattore-segno",
+        "nome": "Obtener con el signo cambiado el cero de un factor de primer grado",
+        "fatto": "El factor $x - a$ se anula para $x = a$ y el factor $mx + q$ para $x = -\\dfrac{q}{m}$.",
+        "abilita": 2
+      },
+      {
+        "id": "quadrato-senza-radice",
+        "nome": "Olvidar extraer la raíz cuadrada al despejar $x$ en $x^2 = a$",
+        "fatto": "De $x^2 = a$, con $a \\geq 0$, se deduce $x = \\pm\\sqrt{a}$. En las ecuaciones bicuadradas los valores de $t = x^2$ aún no son las soluciones en $x$.",
+        "abilita": 2
+      },
+      {
+        "id": "quadrato-uguale-negativo",
+        "nome": "Atribuir soluciones reales a la ecuación $x^2 = a$ con $a < 0$",
+        "fatto": "El cuadrado de un número real es mayor o igual que cero, por lo que la ecuación $x^2 = a$ con $a < 0$ no tiene soluciones en $\\mathbb{R}$.",
+        "abilita": 2
+      },
+      {
+        "id": "verso-non-invertito",
+        "nome": "Multiplicar o dividir una inecuación por un número negativo sin invertir el sentido",
+        "fatto": "Al multiplicar o dividir ambos miembros de una inecuación por un número negativo se invierte el sentido.",
+        "abilita": 3
+      },
+      {
+        "id": "estremi-esclusi-verso-largo",
+        "nome": "Excluir del conjunto de soluciones los ceros de la expresión en una inecuación con $\\leq$ o $\\geq$",
+        "fatto": "Los signos $\\leq$ y $\\geq$ incluyen los valores que anulan la expresión, siempre que pertenezcan al dominio.",
+        "abilita": 3
+      },
+      {
+        "id": "estremi-inclusi-verso-stretto",
+        "nome": "Incluir entre las soluciones los extremos excluidos por una inecuación con $<$ o $>$",
+        "fatto": "Los signos $<$ y $>$ excluyen los valores para los que los dos miembros son iguales.",
+        "abilita": 3
+      },
+      {
+        "id": "unione-invece-intersezione",
+        "nome": "Tomar la unión en lugar de la intersección de los conjuntos de soluciones de las inecuaciones de un sistema",
+        "fatto": "Las soluciones de un sistema de inecuaciones son los valores que satisfacen todas las inecuaciones, es decir, la intersección de los conjuntos de soluciones.",
+        "abilita": 3
+      },
+      {
+        "id": "intervalli-segno-opposto",
+        "nome": "Elegir los intervalos en los que la expresión tiene el signo opuesto al requerido",
+        "fatto": "Las soluciones de una inecuación son los intervalos en los que la expresión tiene el signo indicado por el sentido de la desigualdad, es decir, positivo para $>$ y $\\geq$, negativo para $<$ y $\\leq$.",
+        "abilita": 4
+      },
+      {
+        "id": "divisione-per-x-disequazione",
+        "nome": "Dividir ambos miembros de una inecuación por $x$ sin conocer su signo",
+        "fatto": "Al dividir una inecuación por $x$ se conserva el sentido para $x > 0$ y se invierte para $x < 0$, por lo que los dos casos dan conjuntos distintos.",
+        "abilita": 4
+      },
+      {
+        "id": "zero-potenza-pari",
+        "nome": "Determinar incorrectamente si el cero de un factor elevado a una potencia par pertenece al conjunto de soluciones",
+        "fatto": "El factor $(x - a)^2$ es positivo para $x \\neq a$ y nulo para $x = a$, por lo que $x = a$ satisface las desigualdades con $\\leq$ y $\\geq$ y no las que tienen $<$ y $>$.",
+        "abilita": 5
+      },
+      {
+        "id": "molteplicita-pari-dispari",
+        "nome": "Creer que un polinomio cambia de signo también en las raíces de multiplicidad par",
+        "fatto": "Un polinomio cambia de signo en las raíces de multiplicidad impar y conserva el signo en las de multiplicidad par.",
+        "abilita": 5
+      }
+    ],
+    "precorso/esponenziali": [
+      {
+        "id": "potenza-di-potenza-sommando",
+        "nome": "Calcular la potencia de una potencia sumando los exponentes en lugar de multiplicarlos",
+        "fatto": "El exponente de una potencia de otra potencia es el producto de los exponentes, es decir, $\\left(a^{m}\\right)^{n} = a^{m n}$.",
+        "abilita": 0
+      },
+      {
+        "id": "reciproco-esponente-positivo",
+        "nome": "Escribir el recíproco $\\dfrac{1}{a^{n}}$ como $a^{n}$, omitiendo el signo menos del exponente",
+        "fatto": "El recíproco de una potencia tiene el exponente opuesto, es decir, $\\dfrac{1}{a^{n}} = a^{-n}$. Por ejemplo, $\\dfrac{1}{4} = 2^{-2}$.",
+        "abilita": 0
+      },
+      {
+        "id": "radice-come-potenza",
+        "nome": "Escribir la raíz $n$-ésima como potencia de exponente $n$ en lugar de $\\dfrac{1}{n}$",
+        "fatto": "La raíz $n$-ésima de $a^{m}$ es la potencia de exponente $\\dfrac{m}{n}$, es decir, $\\sqrt[n]{a^{m}} = a^{\\frac{m}{n}}$.",
+        "abilita": 0
+      },
+      {
+        "id": "coefficiente-nella-base",
+        "nome": "Incluir el coeficiente en la base, escribiendo $k \\cdot a^{x}$ como $(k a)^{x}$",
+        "fatto": "En el producto $k \\cdot a^{x}$ el exponente afecta solo a la base $a$, por lo que $7 \\cdot 3^{x}$ es distinto de $21^{x}$.",
+        "abilita": 0
+      },
+      {
+        "id": "esponente-confrontato-col-numero",
+        "nome": "Comparar el exponente directamente con el segundo miembro, sin escribir este como potencia de la base",
+        "fatto": "Los exponentes se comparan después de escribir ambos miembros como potencias de la misma base. Por ejemplo, de $3^{x} = 81 = 3^{4}$ se deduce $x = 4$.",
+        "abilita": 5
+      },
+      {
+        "id": "monotonia-base-minore-crescente",
+        "nome": "Considerar creciente una función exponencial de base comprendida entre $0$ y $1$",
+        "fatto": "La función $a^{x}$ es estrictamente decreciente para $0 < a < 1$ y estrictamente creciente para $a > 1$.",
+        "abilita": 1
+      },
+      {
+        "id": "esponenziale-puo-annullarsi",
+        "nome": "Creer que la función exponencial puede tomar el valor $0$",
+        "fatto": "Para toda base $a > 0$ se tiene $a^{x} > 0$ para todo $x$ real, por lo que el conjunto de valores de $a^{x}$ es $(0, +\\infty)$, con $0$ excluido.",
+        "abilita": 1
+      },
+      {
+        "id": "immagine-senza-traslazione",
+        "nome": "Dar como conjunto de valores de $a^{x} + c$ el intervalo $(0, +\\infty)$, sin la traslación de $c$",
+        "fatto": "Si $a^{x}$ toma todos y solo los valores de $(0, +\\infty)$, entonces $a^{x} + c$ toma todos y solo los valores de $(c, +\\infty)$.",
+        "abilita": 1
+      },
+      {
+        "id": "positivita-estesa-alla-differenza",
+        "nome": "Considerar siempre positiva la función $a^{x} - c$ porque $a^{x}$ es positiva",
+        "fatto": "La función $a^{x}$ es positiva para todo $x$, mientras que para $c > 0$ la función $a^{x} - c$ se anula en $x = \\log_a c$ y también toma valores negativos.",
+        "abilita": 1
+      }
+    ],
+    "precorso/geometria-analitica": [
+      {
+        "id": "segno-coordinata-negativa",
+        "nome": "Restar una coordenada negativa sin cambiarle el signo en las fórmulas de geometría analítica",
+        "fatto": "Restar un número negativo equivale a sumar su opuesto, por ejemplo, $4 - (-2) = 6$.",
+        "abilita": 0
+      },
+      {
+        "id": "distanza-somma-differenze",
+        "nome": "Sumar las diferencias de las coordenadas en lugar de aplicar el teorema de Pitágoras",
+        "fatto": "La distancia entre dos puntos es $\\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$, hipotenusa del triángulo rectángulo cuyos catetos son las diferencias de las coordenadas.",
+        "abilita": 0
+      },
+      {
+        "id": "distanza-senza-radice",
+        "nome": "Olvidar la raíz cuadrada en la fórmula de la distancia entre dos puntos",
+        "fatto": "La distancia entre dos puntos es la raíz cuadrada de $(x_2 - x_1)^2 + (y_2 - y_1)^2$.",
+        "abilita": 0
+      },
+      {
+        "id": "punto-medio-semidifferenza",
+        "nome": "Calcular el punto medio con las semidiferencias de las coordenadas en lugar de con las semisumas",
+        "fatto": "Las coordenadas del punto medio son las semisumas $\\dfrac{x_1 + x_2}{2}$ y $\\dfrac{y_1 + y_2}{2}$.",
+        "abilita": 0
+      },
+      {
+        "id": "coefficiente-angolare-invertito",
+        "nome": "Calcular la pendiente como cociente entre la variación de $x$ y la de $y$",
+        "fatto": "La pendiente de la recta que pasa por dos puntos es $m = \\dfrac{y_2 - y_1}{x_2 - x_1}$.",
+        "abilita": 1
+      },
+      {
+        "id": "differenze-ordine-diverso",
+        "nome": "Restar las coordenadas en distinto orden en el numerador y en el denominador de la pendiente",
+        "fatto": "En la pendiente $\\dfrac{y_2 - y_1}{x_2 - x_1}$ las dos diferencias se calculan restando las coordenadas del mismo punto.",
+        "abilita": 1
+      },
+      {
+        "id": "implicita-segno",
+        "nome": "Calcular la pendiente de la recta $ax + by + c = 0$ como $\\dfrac{a}{b}$, sin el signo menos",
+        "fatto": "La recta $ax + by + c = 0$ con $b \\neq 0$ tiene pendiente $m = -\\dfrac{a}{b}$.",
+        "abilita": 1
+      },
+      {
+        "id": "implicita-coefficiente-di-x",
+        "nome": "Tomar como pendiente el coeficiente de $x$ en la ecuación en forma implícita",
+        "fatto": "La pendiente coincide con el coeficiente de $x$ cuando la ecuación se escribe en la forma explícita $y = mx + q$.",
+        "abilita": 1
+      },
+      {
+        "id": "perpendicolare-solo-reciproco",
+        "nome": "Tomar el recíproco de la pendiente sin cambiarle el signo para obtener una perpendicular",
+        "fatto": "Dos rectas no verticales son perpendiculares si y solo si $m_1 m_2 = -1$, es decir, $m_2 = -\\dfrac{1}{m_1}$.",
+        "abilita": 2
+      },
+      {
+        "id": "perpendicolare-solo-opposto",
+        "nome": "Cambiar el signo de la pendiente sin tomar su recíproco para obtener una perpendicular",
+        "fatto": "Dos rectas no verticales son perpendiculares si y solo si $m_1 m_2 = -1$, es decir, $m_2 = -\\dfrac{1}{m_1}$.",
+        "abilita": 2
+      },
+      {
+        "id": "distanza-retta-senza-denominatore",
+        "nome": "Calcular la distancia de un punto a una recta sin dividir por $\\sqrt{a^2 + b^2}$",
+        "fatto": "La distancia de $P(x_0, y_0)$ a la recta $ax + by + c = 0$ es $\\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$.",
+        "abilita": 3
+      },
+      {
+        "id": "radici-segno-opposto",
+        "nome": "Usar $b$ en lugar de $-b$ en la fórmula de resolución, obteniendo raíces de signo opuesto",
+        "fatto": "Las soluciones de $ax^2 + bx + c = 0$ son $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$.",
+        "abilita": 4
+      },
+      {
+        "id": "disequazione-verso",
+        "nome": "Cambiar de signo ambos miembros de una inecuación sin invertir su sentido",
+        "fatto": "Al multiplicar ambos miembros de una inecuación por un número negativo se invierte el sentido de la desigualdad.",
+        "abilita": 4
+      },
+      {
+        "id": "centro-segni-scambiati",
+        "nome": "Equivocarse en el signo de las coordenadas del centro al pasar de la ecuación al centro o viceversa",
+        "fatto": "En la ecuación de una cónica trasladada aparecen $(x - x_0)$ y $(y - y_0)$, por lo que a $(x + 1)^2$ le corresponde la abscisa del centro $x_0 = -1$.",
+        "abilita": 5
+      },
+      {
+        "id": "raggio-non-al-quadrato",
+        "nome": "Escribir en el segundo miembro de la ecuación de la circunferencia el radio en lugar de su cuadrado",
+        "fatto": "En la ecuación canónica $(x - x_0)^2 + (y - y_0)^2 = r^2$ el segundo miembro es el cuadrado del radio.",
+        "abilita": 5
+      },
+      {
+        "id": "raggio-senza-radice",
+        "nome": "Tomar como radio el segundo miembro de la ecuación canónica, es decir, el cuadrado del radio",
+        "fatto": "El radio es la raíz cuadrada positiva del segundo miembro de $(x - x_0)^2 + (y - y_0)^2 = r^2$.",
+        "abilita": 5
+      },
+      {
+        "id": "raggio-segno-termine-noto",
+        "nome": "Equivocarse en el signo del término independiente en la relación entre el radio, el centro y el término independiente",
+        "fatto": "Para la circunferencia $x^2 + y^2 - 2x_0 x - 2y_0 y + c = 0$ se cumple $r^2 = x_0^2 + y_0^2 - c$.",
+        "abilita": 5
+      },
+      {
+        "id": "diametro-come-raggio",
+        "nome": "Tomar como radio de la circunferencia la longitud del diámetro",
+        "fatto": "El radio de una circunferencia es la mitad del diámetro.",
+        "abilita": 5
+      }
+    ],
+    "precorso/goniometriche": [
+      {
+        "id": "valori-notevoli-scambiati",
+        "nome": "Confundir los valores notables del seno, del coseno o de la tangente de los ángulos $\\dfrac{\\pi}{6}$ y $\\dfrac{\\pi}{3}$",
+        "fatto": "Se tiene $\\sin\\dfrac{\\pi}{6} = \\cos\\dfrac{\\pi}{3} = \\dfrac{1}{2}$, $\\sin\\dfrac{\\pi}{3} = \\cos\\dfrac{\\pi}{6} = \\dfrac{\\sqrt{3}}{2}$, $\\tan\\dfrac{\\pi}{6} = \\dfrac{\\sqrt{3}}{3}$ y $\\tan\\dfrac{\\pi}{3} = \\sqrt{3}$.",
+        "abilita": 0
+      },
+      {
+        "id": "segno-quadrante",
+        "nome": "Elegir el signo de una función trigonométrica sin tener en cuenta el cuadrante del ángulo",
+        "fatto": "Los signos del seno y del coseno son los de la ordenada y la abscisa del punto de la circunferencia trigonométrica, respectivamente, por lo que dependen del cuadrante del ángulo.",
+        "abilita": 0
+      },
+      {
+        "id": "seno-coseno-scambiati",
+        "nome": "Intercambiar el seno y el coseno, es decir, la ordenada y la abscisa del punto de la circunferencia trigonométrica",
+        "fatto": "El coseno de un ángulo es la abscisa y el seno es la ordenada del punto correspondiente de la circunferencia trigonométrica.",
+        "abilita": 0
+      },
+      {
+        "id": "segno-angoli-associati",
+        "nome": "Equivocarse en el signo en las fórmulas de los ángulos asociados, por ejemplo, escribir $\\sin(\\pi + x) = \\sin x$",
+        "fatto": "De las simetrías de la circunferencia trigonométrica se deducen $\\sin(\\pi + x) = -\\sin x$, $\\sin(\\pi - x) = \\sin x$, $\\cos\\left(\\dfrac{\\pi}{2} - x\\right) = \\sin x$ y $\\cos(-x) = \\cos x$.",
+        "abilita": 0
+      },
+      {
+        "id": "somma-al-posto-dei-quadrati",
+        "nome": "Usar la relación $\\sin x + \\cos x = 1$ en lugar de la identidad fundamental",
+        "fatto": "Para todo ángulo se cumple la identidad fundamental $\\sin^2 x + \\cos^2 x = 1$, que se refiere a los cuadrados del seno y del coseno.",
+        "abilita": 1
+      },
+      {
+        "id": "duplicazione-senza-fattore-2",
+        "nome": "Olvidar el factor $2$ en una fórmula del ángulo doble",
+        "fatto": "Las fórmulas del ángulo doble son $\\sin 2x = 2\\sin x\\cos x$ y $\\cos 2x = 2\\cos^2 x - 1$.",
+        "abilita": 1
+      },
+      {
+        "id": "duplicazione-coseno-segno",
+        "nome": "Escribir la fórmula del coseno del ángulo doble como $1 - 2\\cos^2 x$ en lugar de $2\\cos^2 x - 1$",
+        "fatto": "La fórmula del coseno del ángulo doble se escribe $\\cos 2x = 2\\cos^2 x - 1 = 1 - 2\\sin^2 x$.",
+        "abilita": 1
+      },
+      {
+        "id": "periodo-pi-seno-coseno",
+        "nome": "Atribuir al seno y al coseno el período $\\pi$ en lugar de $2\\pi$",
+        "fatto": "El seno y el coseno tienen período mínimo $2\\pi$ y la función $\\sin(kx + \\varphi)$ tiene período $\\dfrac{2\\pi}{|k|}$.",
+        "abilita": 2
+      },
+      {
+        "id": "periodo-moltiplicato",
+        "nome": "Multiplicar el período de la función elemental por el coeficiente de $x$ en lugar de dividirlo por él",
+        "fatto": "El período de $\\sin(kx + \\varphi)$ es $\\dfrac{2\\pi}{|k|}$ y el período de $\\tan(kx + \\varphi)$ es $\\dfrac{\\pi}{|k|}$.",
+        "abilita": 2
+      },
+      {
+        "id": "periodo-dall-ampiezza",
+        "nome": "Calcular el período de $A\\sin(kx + \\varphi)$ dividiendo $2\\pi$ por la amplitud $A$ en lugar de por $k$",
+        "fatto": "El período de $A\\sin(kx + \\varphi)$ es $\\dfrac{2\\pi}{|k|}$ y no depende de la amplitud $A$.",
+        "abilita": 2
+      },
+      {
+        "id": "ignorare-argomento",
+        "nome": "Tratar una función de argumento $kx + \\varphi$ como si el argumento fuera $x$",
+        "fatto": "El período, el dominio y los ceros de $f(kx + \\varphi)$ se obtienen a partir de los de $f$ imponiendo las condiciones sobre el argumento $kx + \\varphi$ y despejando luego $x$.",
+        "abilita": 2
+      },
+      {
+        "id": "valore-fuori-intervallo",
+        "nome": "Resolver $\\sin x = k$ con $|k| > 1$ como si la ecuación tuviera soluciones",
+        "fatto": "El seno y el coseno solo toman valores comprendidos entre $-1$ y $1$, por lo que $\\sin x = k$ y $\\cos x = k$ no tienen soluciones si $|k| > 1$.",
+        "abilita": 2
+      },
+      {
+        "id": "seno-angoli-opposti",
+        "nome": "Resolver una ecuación en el seno con los ángulos opuestos $\\pm\\alpha$, como si fuera una ecuación en el coseno",
+        "fatto": "La ecuación $\\sin x = \\sin\\alpha$ tiene las soluciones $x = \\alpha + 2n\\pi$ y $x = \\pi - \\alpha + 2n\\pi$, con $n \\in \\mathbb{Z}$.",
+        "abilita": 3
+      },
+      {
+        "id": "una-sola-soluzione-nel-periodo",
+        "nome": "Hallar una sola solución de la ecuación elemental en un período, olvidando el ángulo simétrico",
+        "fatto": "Para $-1 < k < 1$ las ecuaciones $\\sin x = k$ y $\\cos x = k$ tienen dos soluciones en cada intervalo de longitud $2\\pi$, correspondientes a dos puntos simétricos de la circunferencia trigonométrica.",
+        "abilita": 3
+      },
+      {
+        "id": "periodo-non-diviso",
+        "nome": "Dejar inalterado el término $2n\\pi$ al despejar $x$, sin dividirlo por el coeficiente de $x$",
+        "fatto": "De $kx = \\alpha + 2n\\pi$ se deduce $x = \\dfrac{\\alpha}{k} + \\dfrac{2n\\pi}{k}$, con $n \\in \\mathbb{Z}$.",
+        "abilita": 3
+      }
+    ],
+    "precorso/irrazionali": [
+      {
+        "id": "ce-estremi-esclusi",
+        "nome": "Excluir del dominio los valores para los que se anula el radicando",
+        "fatto": "La raíz cuadrada también está definida donde el radicando vale $0$ y en esos puntos vale $0$.",
+        "abilita": 0
+      },
+      {
+        "id": "segno-intervalli-scambiati",
+        "nome": "Confundir los intervalos interiores y exteriores al estudiar el signo de un producto o de un cociente",
+        "fatto": "Un producto o un cociente de dos factores es positivo donde los factores tienen el mismo signo y negativo donde tienen signos opuestos.",
+        "abilita": 0
+      },
+      {
+        "id": "zeri-segno-cambiato",
+        "nome": "Obtener los ceros de los factores de primer grado con el signo cambiado",
+        "fatto": "El factor $x + a$ se anula en $x = -a$ y el factor $a - x$ se anula en $x = a$.",
+        "abilita": 0
+      },
+      {
+        "id": "ce-una-radice",
+        "nome": "Imponer la condición de existencia de una sola de las raíces presentes en la expresión",
+        "fatto": "Una expresión con varias raíces cuadradas está definida donde todos los radicandos son simultáneamente no negativos.",
+        "abilita": 0
+      },
+      {
+        "id": "ce-denominatore",
+        "nome": "Incluir en el dominio los valores que anulan el denominador",
+        "fatto": "Un cociente solo está definido donde el denominador es distinto de $0$.",
+        "abilita": 0
+      },
+      {
+        "id": "quadrato-solo-positivo",
+        "nome": "Resolver una ecuación o una inecuación del tipo $x^2 \\geq k$ conservando solo los valores positivos",
+        "fatto": "Para $k > 0$ la ecuación $x^2 = k$ tiene las dos soluciones $x = \\pm\\sqrt{k}$, y $x^2 \\geq k$ se cumple para $x \\leq -\\sqrt{k}$ o bien $x \\geq \\sqrt{k}$.",
+        "abilita": 4
+      }
+    ],
+    "precorso/logaritmiche": [
+      {
+        "id": "log-reciproco-esponente",
+        "nome": "Confundir el logaritmo del recíproco de una potencia con el recíproco del exponente",
+        "fatto": "El logaritmo de $a^{-n}$ en base $a$ vale $-n$, porque el logaritmo es el exponente al que hay que elevar la base.",
+        "abilita": 0
+      },
+      {
+        "id": "argomento-come-valore",
+        "nome": "Dar como valor del logaritmo su argumento en lugar del exponente",
+        "fatto": "El número $\\log_a b$ es el exponente al que hay que elevar $a$ para obtener $b$, por ejemplo, $\\log_6 36 = 2$.",
+        "abilita": 0
+      },
+      {
+        "id": "cambio-base-invertito",
+        "nome": "Invertir el numerador y el denominador en la fórmula del cambio de base",
+        "fatto": "La fórmula del cambio de base es $\\log_a b = \\dfrac{\\log_c b}{\\log_c a}$, con el logaritmo de la base en el denominador.",
+        "abilita": 1
+      },
+      {
+        "id": "log-somma-come-log-somma",
+        "nome": "Transformar la suma de dos logaritmos en el logaritmo de la suma de los argumentos",
+        "fatto": "La suma de dos logaritmos en la misma base es el logaritmo del producto de los argumentos, es decir, $\\log_a b + \\log_a c = \\log_a (bc)$.",
+        "abilita": 1
+      },
+      {
+        "id": "somma-log-come-prodotto",
+        "nome": "Sustituir la suma de dos logaritmos por el producto de sus valores",
+        "fatto": "La suma $\\log_a b + \\log_a c$ es igual a $\\log_a (bc)$, mientras que el producto $\\log_a b \\cdot \\log_a c$ es un número distinto.",
+        "abilita": 1
+      },
+      {
+        "id": "potenza-pari-senza-segno",
+        "nome": "Aplicar la propiedad de la potencia a un exponente par sin tener en cuenta el signo de la base",
+        "fatto": "Para un exponente par se cumple $\\log_a \\bigl(f(x)^{2}\\bigr) = 2 \\log_a |f(x)|$ y la expresión $2 \\log_a f(x)$ requiere $f(x) > 0$.",
+        "abilita": 1
+      }
+    ],
+    "precorso/logica": [
+      {
+        "id": "de-morgan-senza-scambio",
+        "nome": "Negar una conjunción o una disyunción sin intercambiar $\\land$ y $\\lor$",
+        "fatto": "Por las leyes de De Morgan, $\\lnot(p \\land q)$ equivale a $\\lnot p \\lor \\lnot q$ y $\\lnot(p \\lor q)$ equivale a $\\lnot p \\land \\lnot q$.",
+        "abilita": 1
+      },
+      {
+        "id": "negare-relazione-errata",
+        "nome": "Negar una desigualdad o una igualdad escribiendo una relación incorrecta, por ejemplo, negar $\\geq$ con $\\leq$",
+        "fatto": "La negación de $a \\geq b$ es $a < b$, la negación de $a > b$ es $a \\leq b$ y la negación de $a = b$ es $a \\neq b$.",
+        "abilita": 1
+      },
+      {
+        "id": "negazione-implicazione-come-implicazione",
+        "nome": "Negar una implicación escribiendo una implicación con la conclusión negada",
+        "fatto": "La negación de $A \\Rightarrow B$ es la conjunción $A \\land \\lnot B$.",
+        "abilita": 1
+      },
+      {
+        "id": "implicazione-ipotesi-tesi-false",
+        "nome": "Considerar falsa una implicación en la que tanto la hipótesis como la conclusión son falsas",
+        "fatto": "Una implicación es falsa solo cuando la hipótesis es verdadera y la conclusión es falsa. Si la hipótesis es falsa, la implicación siempre es verdadera.",
+        "abilita": 2
+      },
+      {
+        "id": "contronominale-come-inversa",
+        "nome": "Confundir la contrarrecíproca de una implicación con su recíproca",
+        "fatto": "La contrarrecíproca de $A \\Rightarrow B$ es $\\lnot B \\Rightarrow \\lnot A$ y es equivalente a la implicación, mientras que la recíproca $B \\Rightarrow A$ en general no lo es.",
+        "abilita": 2
+      },
+      {
+        "id": "contronominale-come-contraria",
+        "nome": "Escribir como contrarrecíproca la implicación $\\lnot A \\Rightarrow \\lnot B$ negando la hipótesis y la conclusión sin intercambiarlas",
+        "fatto": "La contrarrecíproca de $A \\Rightarrow B$ es $\\lnot B \\Rightarrow \\lnot A$, que se obtiene negando la hipótesis y la conclusión e intercambiando sus posiciones.",
+        "abilita": 2
+      },
+      {
+        "id": "trascurare-valori-negativi",
+        "nome": "Omitir los valores negativos de $x$ al pasar de una condición sobre $x^2$ a una condición sobre $x$",
+        "fatto": "El número $x^2$ toma el mismo valor en $x$ y en $-x$, por lo que una condición sobre $x^2$ también se cumple para valores negativos de $x$.",
+        "abilita": 2
+      },
+      {
+        "id": "quantificatore-non-scambiato",
+        "nome": "Negar una proposición cuantificada negando el predicado sin intercambiar $\\forall$ y $\\exists$",
+        "fatto": "La negación de $\\forall x : p(x)$ es $\\exists x : \\lnot p(x)$ y la negación de $\\exists x : p(x)$ es $\\forall x : \\lnot p(x)$.",
+        "abilita": 4
+      },
+      {
+        "id": "predicato-non-negato",
+        "nome": "Negar una proposición cuantificada intercambiando $\\forall$ y $\\exists$ sin negar el predicado",
+        "fatto": "Al negar una proposición cuantificada se intercambian $\\forall$ y $\\exists$ y se niega también el predicado.",
+        "abilita": 4
+      },
+      {
+        "id": "negare-restrizione-dominio",
+        "nome": "Negar también la restricción sobre el conjunto en el que varía la variable cuantificada",
+        "fatto": "La negación de «todo $n > a$ tiene la propiedad $p$» es «existe un $n > a$ que no tiene la propiedad $p$». La negación deja inalterado el conjunto en el que varía $n$.",
+        "abilita": 4
+      },
+      {
+        "id": "ordine-quantificatori",
+        "nome": "Intercambiar el orden de los cuantificadores $\\forall$ y $\\exists$ como si el significado siguiera siendo el mismo",
+        "fatto": "En $\\forall x \\ \\exists y$ el valor de $y$ puede depender de $x$, mientras que $\\exists y \\ \\forall x$ requiere un mismo $y$ válido para todo $x$.",
+        "abilita": 4
+      },
+      {
+        "id": "giudicare-da-un-valore",
+        "nome": "Evaluar una proposición cuantificada comprobando un solo valor de la variable",
+        "fatto": "Una proposición universal se demuestra mediante un razonamiento válido para todos los valores y se refuta con un contraejemplo. Una proposición existencial se demuestra con un ejemplo y se refuta demostrando su negación, que es una proposición universal.",
+        "abilita": 4
+      },
+      {
+        "id": "trascurare-zero",
+        "nome": "Omitir el valor $x = 0$ al comprobar una proposición universal sobre los números reales",
+        "fatto": "Una proposición universal sobre los números reales es verdadera solo si se cumple también para $x = 0$.",
+        "abilita": 4
+      },
+      {
+        "id": "ignorare-insieme-variabile",
+        "nome": "Ignorar el conjunto en el que varía la variable cuantificada",
+        "fatto": "La proposición $\\exists x \\in A : p(x)$ es verdadera solo si existe un elemento de $A$ que satisface $p(x)$.",
+        "abilita": 4
+      }
+    ],
+    "precorso/potenze-e-radici": [
+      {
+        "id": "segno-esponente-negativo",
+        "nome": "Perder el signo menos de un exponente negativo en la suma o en la diferencia de exponentes",
+        "fatto": "En el producto y en el cociente de potencias de la misma base, los exponentes se suman y se restan cada uno con su signo, por lo que $a^{m}\\cdot a^{-n} = a^{m-n}$ y $\\dfrac{a^{m}}{a^{-n}} = a^{m+n}$.",
+        "abilita": 0
+      },
+      {
+        "id": "esponenti-moltiplicati-o-divisi",
+        "nome": "Multiplicar o dividir los exponentes en el producto o en el cociente de potencias de la misma base",
+        "fatto": "En el producto de potencias de la misma base los exponentes se suman y en el cociente se restan, es decir, $a^m \\cdot a^n = a^{m+n}$ y $\\dfrac{a^m}{a^n} = a^{m-n}$.",
+        "abilita": 0
+      },
+      {
+        "id": "potenza-di-potenza-sommata",
+        "nome": "Sumar los exponentes en la potencia de una potencia en lugar de multiplicarlos",
+        "fatto": "En la potencia de una potencia los exponentes se multiplican, es decir, $\\left(a^m\\right)^n = a^{mn}$.",
+        "abilita": 0
+      },
+      {
+        "id": "cambio-base-senza-esponente",
+        "nome": "Reescribir una potencia con una base distinta sin multiplicar el exponente por el de la nueva base",
+        "fatto": "Si $a = c^k$, entonces $a^n = \\left(c^k\\right)^n = c^{kn}$, por lo que también cambia el exponente.",
+        "abilita": 0
+      },
+      {
+        "id": "proprieta-su-somme",
+        "nome": "Aplicar a sumas y diferencias de potencias las propiedades válidas para productos y cocientes",
+        "fatto": "Las propiedades de las potencias se refieren a productos y cocientes. Una suma como $a^m + a^n$ o una potencia como $(a+b)^n$ no se simplifican sumando o distribuyendo los exponentes.",
+        "abilita": 0
+      },
+      {
+        "id": "esponente-negativo-come-positivo",
+        "nome": "Tratar un exponente negativo como positivo, sin tomar el recíproco de la potencia",
+        "fatto": "Para $a \\neq 0$ la potencia de exponente negativo es el recíproco de la potencia de exponente opuesto, es decir, $a^{-n} = \\dfrac{1}{a^n}$.",
+        "abilita": 0
+      },
+      {
+        "id": "esponente-negativo-come-segno",
+        "nome": "Atribuir signo negativo a una potencia porque su exponente es negativo",
+        "fatto": "El exponente negativo indica el recíproco, $a^{-n} = \\dfrac{1}{a^n}$, por lo que $a^{-n}$ tiene el mismo signo que $a^n$. En particular, para $a > 0$ toda potencia de $a$ es positiva.",
+        "abilita": 0
+      },
+      {
+        "id": "meno-davanti-potenza",
+        "nome": "Leer $-a^n$ como $(-a)^n$, aplicando el exponente también al signo menos",
+        "fatto": "En la expresión $-a^n$ la potenciación precede al cambio de signo, por lo que $-a^n = -\\left(a^n\\right)$.",
+        "abilita": 0
+      },
+      {
+        "id": "segno-potenza-base-negativa",
+        "nome": "Equivocarse en el signo de una potencia de base negativa por no tener en cuenta la paridad del exponente",
+        "fatto": "Una potencia de base negativa es positiva si el exponente es par y negativa si el exponente es impar.",
+        "abilita": 0
+      },
+      {
+        "id": "coefficiente-non-elevato",
+        "nome": "Elevar a una potencia las letras de un monomio sin elevar de la misma forma el coeficiente numérico",
+        "fatto": "La potencia de un producto es el producto de las potencias de todos los factores, incluido el coeficiente, es decir, $(k\\,a^m)^n = k^n a^{mn}$.",
+        "abilita": 0
+      },
+      {
+        "id": "esponente-razionale-senza-numeratore",
+        "nome": "Calcular la potencia $a^{\\frac{m}{n}}$ como raíz $n$-ésima de $a$, omitiendo el exponente $m$",
+        "fatto": "Para $a > 0$ se cumple $a^{\\frac{m}{n}} = \\sqrt[n]{a^m} = \\left(\\sqrt[n]{a}\\right)^m$, por lo que una vez extraída la raíz se eleva a la potencia $m$.",
+        "abilita": 1
+      },
+      {
+        "id": "indice-esponente-scambiati",
+        "nome": "Intercambiar el índice de la raíz y el exponente del radicando al escribirla como potencia",
+        "fatto": "En la expresión $\\sqrt[n]{a^m} = a^{\\frac{m}{n}}$ el numerador es el exponente del radicando y el denominador es el índice de la raíz.",
+        "abilita": 1
+      },
+      {
+        "id": "esponente-come-fattore",
+        "nome": "Multiplicar la base por el exponente en lugar de elevarla a la potencia correspondiente",
+        "fatto": "La potencia $a^{x}$ con $x$ natural es el producto de $x$ factores iguales a $a$ y, con exponente racional, se expresa mediante raíces y recíprocos. Por ejemplo, $16^{-\\frac{3}{4}} = \\dfrac{1}{\\left(\\sqrt[4]{16}\\right)^{3}} = \\dfrac{1}{8}$.",
+        "abilita": 1
+      },
+      {
+        "id": "radice-della-somma",
+        "nome": "Escribir la suma algebraica de raíces como raíz de la suma algebraica de los radicandos",
+        "fatto": "La raíz de una suma es en general distinta de la suma de las raíces. Solo se suman radicales semejantes, sumando sus coeficientes.",
+        "abilita": 2
+      },
+      {
+        "id": "indici-sommati",
+        "nome": "Sumar los índices en la raíz de una raíz o en el producto de raíces de índices distintos",
+        "fatto": "En la raíz de una raíz los índices se multiplican, $\\sqrt[m]{\\sqrt[n]{a}} = \\sqrt[mn]{a}$, y las raíces de índices distintos se multiplican después de reducirlas al mismo índice.",
+        "abilita": 2
+      },
+      {
+        "id": "fattore-dentro-fuori-radice",
+        "nome": "Introducir o extraer un factor del radical sin elevarlo a una potencia o extraer su raíz",
+        "fatto": "Para $k, a \\geq 0$ se cumple $k\\sqrt[n]{a} = \\sqrt[n]{k^n a}$, por lo que un factor $k$ se introduce en el radical como $k^n$ y un factor $k^n$ del radicando se extrae como $k$.",
+        "abilita": 2
+      },
+      {
+        "id": "indice-pari-dispari",
+        "nome": "Confundir las raíces de índice par y de índice impar en lo que respecta al signo del radicando",
+        "fatto": "La raíz de índice impar existe para todo radicando real y tiene su mismo signo. La raíz de índice par existe solo para radicandos mayores o iguales que cero.",
+        "abilita": 2
+      },
+      {
+        "id": "radice-pari-doppio-segno",
+        "nome": "Atribuir a la raíz de índice par de un número positivo también el valor negativo",
+        "fatto": "Para $a \\geq 0$ y $n$ par, el símbolo $\\sqrt[n]{a}$ indica el único número mayor o igual que cero cuya potencia $n$-ésima es $a$.",
+        "abilita": 2
+      },
+      {
+        "id": "razionalizzare-come-quadrata",
+        "nome": "Racionalizar una raíz de índice mayor que dos multiplicando por la propia raíz",
+        "fatto": "Para racionalizar $\\sqrt[n]{a^m}$ con $m < n$ se multiplica por $\\sqrt[n]{a^{n-m}}$, que completa la potencia $n$-ésima dentro del radical.",
+        "abilita": 3
+      },
+      {
+        "id": "coniugato-numeratore",
+        "nome": "Multiplicar el numerador por el binomio inicial en lugar de por su conjugado",
+        "fatto": "Al racionalizar se multiplican el numerador y el denominador por el mismo factor, el binomio conjugado del denominador.",
+        "abilita": 3
+      },
+      {
+        "id": "differenza-quadrati-somma",
+        "nome": "Calcular el producto de un binomio por su conjugado como suma de los cuadrados",
+        "fatto": "El producto de una suma por la diferencia de los mismos términos es la diferencia de los cuadrados. Por ejemplo, $\\left(\\sqrt{a}+b\\right)\\left(\\sqrt{a}-b\\right) = a - b^2$.",
+        "abilita": 3
+      },
+      {
+        "id": "differenza-quadrati-ordine",
+        "nome": "Restar los cuadrados en orden inverso en el producto de un binomio por su conjugado",
+        "fatto": "El producto $(p+q)(p-q)$ es igual a $p^2 - q^2$, donde se resta el cuadrado del término que cambia de signo.",
+        "abilita": 3
+      },
+      {
+        "id": "semplificare-dentro-fuori-radice",
+        "nome": "Simplificar un número situado fuera del radical con el radicando",
+        "fatto": "Un número situado fuera del radical se simplifica con otro número situado fuera del radical. Por ejemplo, al racionalizar se obtiene $\\dfrac{5}{\\sqrt{10}} = \\dfrac{5\\sqrt{10}}{10}$, y al simplificar $5$ con $10$ se obtiene $\\dfrac{\\sqrt{10}}{2}$.",
+        "abilita": 3
+      },
+      {
+        "id": "estremo-escluso",
+        "nome": "Excluir un valor para el que se anula el radicando de una raíz de índice par",
+        "fatto": "La raíz de índice par existe si el radicando es mayor o igual que cero, por lo que se incluyen los valores que anulan el radicando.",
+        "abilita": 5
+      },
+      {
+        "id": "denominatore-nullo",
+        "nome": "Omitir la condición de que el denominador sea distinto de cero",
+        "fatto": "Una fracción solo está definida donde el denominador es distinto de cero, por lo que una raíz en el denominador requiere un radicando estrictamente positivo.",
+        "abilita": 5
+      },
+      {
+        "id": "radice-quadrato-senza-modulo",
+        "nome": "Simplificar la raíz cuadrada de un cuadrado sin usar el valor absoluto",
+        "fatto": "Para todo $a$ real se cumple $\\sqrt{a^2} = |a|$, que siempre es mayor o igual que cero.",
+        "abilita": 5
+      }
+    ],
+    "precorso/valore-assoluto": [
+      {
+        "id": "segno-zero-argomento",
+        "nome": "Tomar el cero del argumento con el signo equivocado, como si $|x+a|$ se anulara en $x=a$",
+        "fatto": "El argumento $x+a$ se anula en $x=-a$, por lo que $|x+a|$ es la distancia de $x$ al punto $-a$.",
+        "abilita": 0
+      },
+      {
+        "id": "modulo-sempre-positivo",
+        "nome": "Creer que el valor absoluto es siempre estrictamente positivo, olvidando que puede anularse",
+        "fatto": "Se tiene $|A|=0$ si y solo si $A=0$, por lo que $|A(x)|=0$ tiene por soluciones los ceros de $A(x)$.",
+        "abilita": 0
+      },
+      {
+        "id": "modulo-tolto-senza-segno",
+        "nome": "Eliminar el valor absoluto dejando inalterada la expresión, sin estudiar su signo",
+        "fatto": "Se tiene $|A|=A$ solo si $A\\geq 0$. Si $A<0$, se tiene $|A|=-A$, que es positivo.",
+        "abilita": 0
+      },
+      {
+        "id": "modulo-additivo",
+        "nome": "Creer que el valor absoluto de una suma es siempre la suma de los valores absolutos",
+        "fatto": "Se cumple $|a+b|\\leq|a|+|b|$, con igualdad si y solo si $ab \\geq 0$.",
+        "abilita": 0
+      },
+      {
+        "id": "interno-esterno-scambiati",
+        "nome": "Confundir las soluciones de $|A(x)|<c$, interiores al intervalo, con las de $|A(x)|>c$, exteriores",
+        "fatto": "La inecuación $|A(x)|<c$ equivale a $-c<A(x)<c$, mientras que $|A(x)|>c$ equivale a $A(x)<-c \\vee A(x)>c$.",
+        "abilita": 4
+      },
+      {
+        "id": "estremi-inclusi-stretta",
+        "nome": "Incluir entre las soluciones de una inecuación estricta los valores para los que se cumple la igualdad",
+        "fatto": "En una inecuación estricta los valores para los que los dos miembros son iguales no son soluciones.",
+        "abilita": 4
+      },
+      {
+        "id": "estremi-esclusi-larga",
+        "nome": "Excluir de las soluciones de una inecuación no estricta los valores para los que se cumple la igualdad",
+        "fatto": "En una inecuación no estricta los valores para los que los dos miembros son iguales son soluciones.",
+        "abilita": 4
+      },
+      {
+        "id": "una-sola-condizione-disequazione",
+        "nome": "Resolver solo una de las dos desigualdades en las que se descompone la inecuación con valor absoluto",
+        "fatto": "La inecuación $|A|\\leq c$ equivale al sistema formado por $A\\geq -c$ y $A\\leq c$, mientras que $|A|\\geq c$ equivale a $A\\leq -c \\vee A\\geq c$. Cada una de las dos desigualdades contribuye al conjunto de soluciones.",
+        "abilita": 4
+      },
+      {
+        "id": "radice-solo-positiva",
+        "nome": "Considerar solo la raíz positiva al resolver una desigualdad del tipo $x^2<a$ o $x^2>a$",
+        "fatto": "Para $a>0$ se tiene $x^2<a$ si y solo si $-\\sqrt{a}<x<\\sqrt{a}$, y $x^2>a$ si y solo si $x<-\\sqrt{a} \\vee x>\\sqrt{a}$.",
+        "abilita": 4
+      },
+      {
+        "id": "ignorare-costante-argomento",
+        "nome": "Omitir la constante del argumento, resolviendo $|x+a|<c$ como si fuera $|x|<c$",
+        "fatto": "El valor $|x+a|$ es la distancia de $x$ a $-a$, por lo que las soluciones de $|x+a|<c$ son $-a-c<x<-a+c$.",
+        "abilita": 4
+      },
+      {
+        "id": "maggiore-di-negativo-impossibile",
+        "nome": "Considerar que una inecuación con valor absoluto y segundo miembro negativo no tiene soluciones",
+        "fatto": "Puesto que $|A(x)|\\geq 0$, la inecuación $|A(x)|\\geq c$ con $c<0$ se cumple en todo el dominio de $A$.",
+        "abilita": 4
+      },
+      {
+        "id": "soluzione-fuori-intervallo",
+        "nome": "Aceptar un valor hallado en un intervalo aunque no pertenezca a ese intervalo",
+        "fatto": "El valor hallado en un intervalo es solución solo si pertenece al intervalo, ya que solo en él es válida la expresión sin valores absolutos utilizada.",
+        "abilita": 6
+      }
+    ],
+    "precorso/polinomi": [
+      {
+        "id": "potenza-binomio-senza-termini-misti",
+        "nome": "Elevar un binomio a una potencia elevando solo sus dos términos, sin los términos mixtos",
+        "fatto": "El desarrollo de $(A+B)^2$ contiene el doble producto $2AB$ y el desarrollo de $(A+B)^3$ contiene los términos $3A^2B$ y $3AB^2$.",
+        "abilita": 0
+      },
+      {
+        "id": "cubo-potenze-termini-centrali",
+        "nome": "Equivocarse en las potencias de $B$ en los términos centrales del desarrollo del cubo de un binomio",
+        "fatto": "Los términos centrales del desarrollo de $(A+B)^3$ son $3A^2B$ y $3AB^2$.",
+        "abilita": 0
+      },
+      {
+        "id": "potenza-monomio-senza-coefficiente",
+        "nome": "Elevar a una potencia solo la parte literal de un monomio, dejando inalterado el coeficiente",
+        "fatto": "Al elevar un monomio a una potencia se elevan tanto el coeficiente como la parte literal, por ejemplo, $(3x)^2 = 9x^2$.",
+        "abilita": 0
+      },
+      {
+        "id": "prodotto-al-posto-del-doppio-prodotto",
+        "nome": "Escribir el producto $AB$ en lugar del doble producto $2AB$ en el cuadrado de un binomio",
+        "fatto": "El cuadrado de un binomio es $(A+B)^2 = A^2 + 2AB + B^2$, con el doble producto $2AB$.",
+        "abilita": 0
+      },
+      {
+        "id": "segni-potenza-differenza",
+        "nome": "Equivocarse en los signos en el desarrollo del cuadrado o del cubo de una diferencia",
+        "fatto": "Se cumplen las fórmulas $(A-B)^2 = A^2 - 2AB + B^2$ y $(A-B)^3 = A^3 - 3A^2B + 3AB^2 - B^3$.",
+        "abilita": 0
+      },
+      {
+        "id": "quadrato-con-termine-negativo",
+        "nome": "Identificar como cuadrado de un binomio un trinomio en el que un término cuadrático es negativo",
+        "fatto": "En el cuadrado del binomio $A^2 \\pm 2AB + B^2$ los términos $A^2$ y $B^2$ son ambos positivos.",
+        "abilita": 0
+      },
+      {
+        "id": "resto-grado-non-minore",
+        "nome": "Detener la división con un resto de grado igual o superior al del divisor",
+        "fatto": "En la división $A(x) = B(x)\\,Q(x) + R(x)$ el resto es nulo o tiene grado inferior al de $B$.",
+        "abilita": 2
+      },
+      {
+        "id": "quoziente-grado-dividendo",
+        "nome": "Asignar al cociente de la regla de Ruffini el mismo grado que al dividendo",
+        "fatto": "En la división por $x - c$ el grado del cociente es igual al grado del dividendo menos $1$.",
+        "abilita": 2
+      },
+      {
+        "id": "prodotto-sommato-nella-divisione",
+        "nome": "Sumar en lugar de restar el producto del divisor en un paso de la división",
+        "fatto": "En cada paso de la división se resta del resto parcial el producto del divisor por el nuevo término del cociente.",
+        "abilita": 2
+      },
+      {
+        "id": "ruffini-divisore-non-monico",
+        "nome": "Aplicar la regla de Ruffini al divisor $ax + b$ sin dividir el cociente por $a$",
+        "fatto": "Puesto que $ax + b = a\\left(x + \\dfrac{b}{a}\\right)$, el cociente de la división por $ax + b$ es el cociente de la división por $x + \\dfrac{b}{a}$ dividido por $a$.",
+        "abilita": 2
+      },
+      {
+        "id": "ruffini-senza-zeri",
+        "nome": "Omitir en la regla de Ruffini los coeficientes nulos de los grados que faltan en el dividendo",
+        "fatto": "En la regla de Ruffini cada grado del dividendo, desde el máximo hasta el término independiente, ocupa una columna, con coeficiente $0$ si falta el término.",
+        "abilita": 2
+      },
+      {
+        "id": "radice-divisore-segno",
+        "nome": "Tomar con el signo equivocado el número en el que se anula el divisor de primer grado",
+        "fatto": "El divisor $x - c$ se anula en $x = c$ y el divisor $x + a$ se anula en $x = -a$.",
+        "abilita": 3
+      },
+      {
+        "id": "segno-potenza-negativa",
+        "nome": "Equivocarse en el signo de una potencia de un número negativo al calcular $P(c)$",
+        "fatto": "Una potencia de base negativa es positiva si el exponente es par y negativa si el exponente es impar.",
+        "abilita": 3
+      },
+      {
+        "id": "differenza-quadrati-come-quadrato",
+        "nome": "Escribir una diferencia de cuadrados como cuadrado de la diferencia de las bases",
+        "fatto": "Se cumple $A^2 - B^2 = (A - B)(A + B)$, mientras que $(A - B)^2 = A^2 - 2AB + B^2$.",
+        "abilita": 4
+      },
+      {
+        "id": "segni-somma-differenza-cubi",
+        "nome": "Intercambiar los signos en las fórmulas de la suma y la diferencia de cubos",
+        "fatto": "Se cumplen las fórmulas $A^3 + B^3 = (A + B)\\left(A^2 - AB + B^2\\right)$ y $A^3 - B^3 = (A - B)\\left(A^2 + AB + B^2\\right)$.",
+        "abilita": 4
+      },
+      {
+        "id": "raccoglimento-termine-uno",
+        "nome": "Omitir el término $1$ que queda al extraer como factor común un monomio igual a uno de los términos",
+        "fatto": "Un término igual al factor extraído se convierte en $1$ en el factor restante.",
+        "abilita": 5
+      },
+      {
+        "id": "raccoglimento-parziale-segno",
+        "nome": "Equivocarse en el signo del factor extraído del segundo grupo en una factorización por agrupación de términos",
+        "fatto": "En la factorización por agrupación de términos, el factor extraído de un grupo conserva su signo, por ejemplo, $-3x + 2 = -(3x - 2)$.",
+        "abilita": 5
+      },
+      {
+        "id": "fattore-comune-eliminato",
+        "nome": "Eliminar el factor común en lugar de conservarlo como factor en la factorización",
+        "fatto": "Al extraer el factor común de todos los términos se escribe el polinomio como producto del factor común por otro polinomio, y el factor común se conserva en la factorización.",
+        "abilita": 5
+      },
+      {
+        "id": "trinomio-speciale-somma-prodotto",
+        "nome": "Elegir dos números para el trinomio especial sin comprobar tanto la suma como el producto, incluidos los signos",
+        "fatto": "Se cumple $x^2 + sx + p = (x + a)(x + b)$ cuando $a + b = s$ y $a \\cdot b = p$, incluidos los signos.",
+        "abilita": 5
+      },
+      {
+        "id": "scomposizione-incompleta",
+        "nome": "Considerar completa una factorización que aún contiene un factor que se puede descomponer",
+        "fatto": "Una factorización es completa cuando cada factor tiene grado $1$ o es de segundo grado sin raíces reales.",
+        "abilita": 5
+      },
+      {
+        "id": "sostituzione-non-ripristinata",
+        "nome": "Dejar $x$ en lugar de $x^2$ tras factorizar el trinomio en la variable auxiliar $t$",
+        "fatto": "Tras la sustitución $t = x^2$ cada factor $t - a$ vuelve a convertirse en $x^2 - a$.",
+        "abilita": 5
+      },
+      {
+        "id": "viete-segno-somma",
+        "nome": "Usar $b$ en lugar de $-b$ como suma de las raíces de $x^2 + bx + c$",
+        "fatto": "Las raíces de $x^2 + bx + c$ tienen suma $-b$ y producto $c$.",
+        "abilita": 5
+      },
+      {
+        "id": "segno-fattore-radice",
+        "nome": "Asociar a la raíz $c$ el factor $x + c$ en lugar del factor $x - c$",
+        "fatto": "El número $c$ es una raíz de $P$ si y solo si $x - c$ divide a $P$.",
+        "abilita": 6
+      },
+      {
+        "id": "coefficiente-direttore-dimenticato",
+        "nome": "Escribir la factorización solo con los factores correspondientes a las raíces, olvidando el coeficiente principal",
+        "fatto": "Un polinomio de grado $n$ con coeficiente principal $a$ y raíces $x_1, \\dots, x_n$ se factoriza como $a\\,(x - x_1) \\cdots (x - x_n)$.",
+        "abilita": 6
+      },
+      {
+        "id": "molteplicita-prima-divisione",
+        "nome": "Detenerse en la primera división por $x - c$ sin comprobar si $c$ anula el cociente",
+        "fatto": "La multiplicidad de la raíz $c$ es el exponente con el que aparece el factor $x - c$ en la factorización del polinomio.",
+        "abilita": 6
+      },
+      {
+        "id": "molteplicita-parita-grafico",
+        "nome": "Equivocarse en la relación entre la paridad de la multiplicidad de una raíz y el comportamiento de la gráfica",
+        "fatto": "La gráfica cruza el eje $x$ en las raíces de multiplicidad impar y lo toca sin cruzarlo en las de multiplicidad par.",
+        "abilita": 6
+      },
+      {
+        "id": "candidati-razionali-errati",
+        "nome": "Construir los candidatos a raíces racionales sin tomar los numeradores del término independiente y los denominadores del coeficiente principal",
+        "fatto": "Si la fracción irreducible $\\dfrac{p}{q}$ es una raíz, $p$ divide al término independiente y $q$ divide al coeficiente principal.",
+        "abilita": 6
+      },
+      {
+        "id": "razionali-scambiate-per-reali",
+        "nome": "Deducir la ausencia de raíces reales de un polinomio de la ausencia de raíces racionales",
+        "fatto": "Un polinomio sin raíces racionales puede tener raíces reales irracionales y todo polinomio de grado impar tiene al menos una raíz real.",
+        "abilita": 6
+      }
+    ]
+  }
+}

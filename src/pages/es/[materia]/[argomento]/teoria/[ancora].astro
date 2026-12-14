@@ -1,0 +1,18 @@
+---
+import Voce from '../../../../../viste/Voce.astro';
+import { MATERIE } from '../../../../../data/materie';
+import { MATERIE_ES_COMPLETE } from '../../../../../data/materiali-es.mjs';
+import { tutteLeVoci } from '../../../../../lib/voci-teoria';
+
+export async function getStaticPaths() {
+  const attive = new Set(MATERIE.filter((m) => m.attiva && MATERIE_ES_COMPLETE.includes(m.slug)).map((m) => m.slug));
+  const voci = await tutteLeVoci('es');
+  return [...voci].flatMap(([id, elenco]) => {
+    const [materia, argomento] = id.split('/');
+    if (!attive.has(materia)) return [];
+    return elenco.map((v) => ({ params: { materia, argomento, ancora: v.ancora }, props: { voci: elenco } }));
+  });
+}
+const { materia, argomento, ancora } = Astro.params;
+---
+<Voce lingua="es" materia={materia!} argomento={argomento!} ancora={ancora!} voci={Astro.props.voci} />

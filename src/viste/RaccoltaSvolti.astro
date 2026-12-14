@@ -4,15 +4,18 @@ import { link, materiaL } from '../i18n';
 import { raccolteSvolti } from '../lib/raccolte-svolti';
 import { assoluto } from '../lib/seo';
 
-interface Props { materia: string; lingua: 'it' | 'en' }
+interface Props { materia: string; lingua: 'it' | 'en' | 'es' }
 const { materia, lingua } = Astro.props;
 const en = lingua === 'en';
+const es = lingua === 'es';
 const m = materiaL(lingua, materia);
 const capitoli = (await raccolteSvolti(lingua)).get(materia)!;
 const bilingue = en || (await raccolteSvolti('en')).has(materia);
 const schede = capitoli.flatMap((c) => c.schede);
-const titolo = en ? m.titolo + ' · Free worked examples' : 'Esercizi svolti gratuiti di ' + m.titolo;
-const descrizione = en
+const titolo = es ? 'Ejercicios resueltos gratuitos de ' + m.titolo : en ? m.titolo + ' · Free worked examples' : 'Esercizi svolti gratuiti di ' + m.titolo;
+const descrizione = es
+  ? `${schede.length} fichas gratuitas de ${m.titolo} organizadas por temas. Cada ficha incluye los enunciados y las soluciones completas, que puedes consultar sin crear una cuenta.`
+  : en
   ? `${schede.length} free worksheets for ${m.titolo}, grouped by topic. Read the problems and follow the worked solutions without signing in.`
   : `${schede.length} schede gratuite di ${m.titolo} divise per argomento. Ogni scheda contiene le tracce e lo svolgimento completo, consultabili senza account.`;
 const schema = {
@@ -21,11 +24,11 @@ const schema = {
 };
 ---
 <Base lingua={lingua} materia={materia} titolo={titolo} descrizione={descrizione}
-  percorso={[{ titolo: en ? 'Free worked examples' : 'Esercizi svolti gratuiti' }]}
+  percorso={[{ titolo: es ? 'Ejercicios resueltos gratuitos' : en ? 'Free worked examples' : 'Esercizi svolti gratuiti' }]}
   seo={{ titolo, soloQuestaLingua: !bilingue, schema: [schema] }}>
   <h1>{titolo}</h1>
   <p class="sommario">{descrizione}</p>
-  <nav class="indice-analitico-salti" aria-label={en ? 'Jump to a topic' : 'Vai a un argomento'}>
+  <nav class="indice-analitico-salti" aria-label={es ? 'Ir a un tema' : en ? 'Jump to a topic' : 'Vai a un argomento'}>
     {capitoli.map((c) => <a href={'#' + c.slug}>{c.titolo}</a>)}
   </nav>
   {capitoli.map((c) => (
@@ -36,5 +39,5 @@ const schema = {
       </ul>
     </section>
   ))}
-  <p><a href={link(lingua, '/' + materia)}>{en ? 'Full course outline' : 'Programma completo di ' + m.titolo}</a></p>
+  <p><a href={link(lingua, '/' + materia)}>{es ? 'Temario completo de ' + m.titolo : en ? 'Full course outline' : 'Programma completo di ' + m.titolo}</a></p>
 </Base>

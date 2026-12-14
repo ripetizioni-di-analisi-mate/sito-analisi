@@ -1,0 +1,53 @@
+import CALCULO from '../src/content-es/studio-guidato/analisi-1.json' with { type: 'json' };
+import BASES from '../src/content-es/studio-guidato/precorso.json' with { type: 'json' };
+import { MATERIE_ES_COMPLETE } from '../src/data/materiali-es.mjs';
+import { ARGOMENTI_ES, MATERIE_ES } from '../src/data/materie-es.ts';
+
+export const DATI_ES = {
+  abilita: { ...CALCULO.abilita, ...BASES.abilita },
+  errori: { ...CALCULO.errori, ...BASES.errori },
+  rimandi: { ...CALCULO.rimandi, ...BASES.rimandi },
+};
+export const guidatoEs = (materia) => MATERIE_ES_COMPLETE.includes(materia);
+export const titoliEs = { nomi: {} };
+for (const ma of Object.keys(DATI_ES.abilita)) {
+  const [m, a] = ma.split('/');
+  (titoliEs[m] ??= {})[a] = ARGOMENTI_ES[ma] ?? ARGOMENTI_ES[a] ?? a;
+  titoliEs.nomi[m] = MATERIE_ES[m][0];
+}
+
+export function sintesiEs(stato, cap, lacune, ricorrente) {
+  const primo = lacune[0];
+  const n = lacune.length;
+  let testo;
+  if (!stato.n) testo = 'La prueba no contiene respuestas.';
+  else if (stato.modo === 'ricontrollo') {
+    testo = n ? `De los ${stato.u.length} puntos evaluados, ${n === 1 ? 'queda uno' : 'quedan ' + n} por repasar. El primero es «${primo.nome}».`
+      : 'Has superado las dificultades de la última prueba. El siguiente paso es estudiar otro tema o hacer el simulacro de examen.';
+  } else if (!stato.a) testo = 'Has respondido correctamente en todos los temas. El siguiente paso es el simulacro de examen.';
+  else if (!n) testo = `No se han detectado dificultades en «${cap}».`;
+  else {
+    testo = primo.per.length
+      ? `Conviene empezar por «${primo.nome}» (${primo.m !== stato.m ? primo.materia + ', ' : ''}${primo.capitolo}), ya que es la base de «${primo.per[0]}».`
+      : `En «${cap}», conviene empezar por «${primo.nome}».`;
+    if (n > 1) testo += ` Hay ${n === 2 ? 'otro punto' : 'otros ' + (n - 1) + ' puntos'} que ${lacune.some((l) => l.stato === 'lacuna') ? 'repasar' : 'consolidar'}.`;
+  }
+  const convinta = lacune.find((l) => l.convinzione);
+  if (convinta && stato.modo !== 'ricontrollo') testo += ` En «${convinta.nome}» has dado una respuesta incorrecta pese a tener la certeza de que era correcta.`;
+  if (ricorrente && !ricorrente.nome.includes('$')) testo += ` El error que se repite en tus respuestas es «${ricorrente.nome}».`;
+  return testo;
+}
+
+export function motivoEs(stato, q, titoli, nome) {
+  if (stato.modo === 'cerca') return stato.n
+    ? `No has tenido dificultades en el tema anterior. Ahora, una pregunta sobre «${titoli[stato.m][q.id.split('/')[0]]}».`
+    : 'Una pregunta por tema, en orden, hasta encontrar el primero que necesites repasar.';
+  const u = stato.u[stato.i];
+  if (!u) return null;
+  if (u.tipo === 'ric') return `Volvemos a evaluar «${nome(u.k)}», uno de los puntos que debías repasar tras la prueba anterior.`;
+  if (u.tipo === 'base') return `Esta pregunta evalúa «${nome(u.k)}», que necesitas para «${nome(u.padre)}».`;
+  if (u.r.length && u.dubbio) return `Respondiste al azar a la pregunta sobre «${nome(u.k)}». Por tanto, otra pregunta del mismo nivel permitirá comprobar tu respuesta.`;
+  if (u.r.length) return `Tu respuesta sobre «${nome(u.k)}» no era correcta, por lo que esta pregunta es más sencilla.`;
+  const unidades = stato.u.filter((x) => x.tipo === 'ab');
+  return `Habilidad ${Math.min(unidades.filter((x) => x.r.length).length + 1, unidades.length)} de ${unidades.length} · «${nome(u.k)}»`;
+}

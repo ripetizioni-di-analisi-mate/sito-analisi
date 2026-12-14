@@ -1,4 +1,6 @@
 ---
+import MateriaCompletaEs from '../../viste/MateriaCompletaEs.astro';
+import { MATERIE_ES_COMPLETE } from '../../data/materiali-es.mjs';
 import MateriaLocalizzata from '../../viste/MateriaLocalizzata.astro';
 import { materieL } from '../../i18n';
 import { paginaLocalizzata } from '../../lib/lingue-sito';
@@ -9,4 +11,4 @@ export function getStaticPaths() {
 }
 const { m } = Astro.props;
 ---
-<MateriaLocalizzata lingua="es" m={m} />
+{MATERIE_ES_COMPLETE.includes(m.slug) ? <MateriaCompletaEs m={m} /> : <MateriaLocalizzata lingua="es" m={m} />}

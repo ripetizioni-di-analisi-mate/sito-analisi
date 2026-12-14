@@ -1,9 +1,13 @@
 import { BOCCONI } from '../data/bocconi.mjs';
+import { MATERIE_ES_COMPLETE } from '../data/materiali-es.mjs';
 
 // Nomi comuni a indice, pagine, ricerca e anteprime dei link.
 // Il gruppo italiano e quello tradotto identificano lo stesso percorso scolastico.
 export function nomiAllenamento(materia, lingua = 'it') {
   const en = lingua === 'en';
+  if (lingua === 'es' && MATERIE_ES_COMPLETE.includes(materia?.slug)) {
+    return { ripasso: 'Práctica de examen', simulazione: 'Simulacro de examen' };
+  }
   if (materia?.slug === BOCCONI.slug) {
     return en
       ? { ripasso: 'Bocconi practice', simulazione: 'Full mock tests', diagnostico: 'Free diagnostic' }

@@ -14,6 +14,7 @@
 // Il ricontrollo propone una domanda per ciascuna lacuna dell'ultimo test.
 // Lo stato viaggia firmato fra browser e Worker; l'esito finale si salva nell'archivio.
 import { STUDIO_GUIDATO, MATERIA_BASI, REGOLE_SG, RIMANDI } from '../src/data/studio-guidato.mjs';
+import { DATI_ES, guidatoEs, motivoEs, sintesiEs } from './studio-guidato-es.mjs';
 import CLASSI from '../src/data/studio-guidato-livelli.json' with { type: 'json' };
 import TITOLI_RIMANDI from '../src/data/studio-guidato-rimandi.json' with { type: 'json' };
 // Errori tipici delle risposte sbagliate (P3, 15/11/2026): catalogo per capitolo e diagnosi di ogni risposta.
@@ -41,18 +42,18 @@ export function banca(materia) {
 // Chiave di un'abilità: «materia/argomento#indice».
 const chiave = (m, a, i) => `${m}/${a}#${i}`;
 const parti = (k) => { const [ma, i] = k.split('#'); const [m, a] = ma.split('/'); return { m, a, i: Number(i), ma }; };
-export const abilitaDi = (m, a) => CLASSI.abilita?.[`${m}/${a}`] || [];
-export const nomeAbilita = (k) => { const p = parti(k); return CLASSI.abilita?.[p.ma]?.[p.i] ?? null; };
+export const abilitaDi = (m, a, lingua = 'it') => (lingua === 'es' ? DATI_ES : CLASSI).abilita?.[`${m}/${a}`] || [];
+export const nomeAbilita = (k, lingua = 'it') => { const p = parti(k); return abilitaDi(p.m, p.a, lingua)[p.i] ?? null; };
 // Abilità, paragrafo di teoria e scheda svolta collegati a una domanda a tempo: la pagina delle domande li mostra
 // dopo una risposta sbagliata («Da ripassare») e nel risultato della serie. null se la domanda non è classificata.
-export function rimandiDomanda(materia, id) {
+export function rimandiDomanda(materia, id, lingua = 'it') {
   const classe = CLASSI.domande?.[materia]?.[id];
   if (!classe) return null;
   const [argomento] = String(id).split('/');
   const i = classe[1];
-  const abilita = CLASSI.abilita?.[`${materia}/${argomento}`]?.[i];
+  const abilita = abilitaDi(materia, argomento, lingua)[i];
   if (!abilita) return null;
-  const r = TITOLI_RIMANDI[`${materia}/${argomento}`]?.[i] || {};
+  const r = (lingua === 'es' ? DATI_ES.rimandi : TITOLI_RIMANDI)[`${materia}/${argomento}`]?.[i] || {};
   return { k: `${argomento}#${i}`, argomento, abilita, t: (r.t || []).slice(0, 1), s: (r.s || []).slice(0, 1) };
 }
 const basiDi = (k) => { const p = parti(k); return (RIMANDI[p.ma]?.[p.i] || '||').split('|')[2].split(',').filter(Boolean); };
@@ -142,9 +143,9 @@ function erroreDi(m, id, scelta) {
   const e = ERRORI.errori?.[`${m}/${a}`]?.find((x) => x.id === k);
   return e ? `${m}/${a}:${k}` : null;
 }
-const datiErrore = (chiaveErrore) => {
+const datiErrore = (chiaveErrore, lingua) => {
   const [ma, k] = chiaveErrore.split(':');
-  return ERRORI.errori?.[ma]?.find((x) => x.id === k) || null;
+  return (lingua === 'es' ? DATI_ES : ERRORI).errori?.[ma]?.find((x) => x.id === k) || null;
 };
 
 // Registra la risposta alla domanda corrente (ok = true/false; «Non lo so» vale false).
@@ -200,31 +201,36 @@ export function registra(stato, ok, scelta = null, sicuro = null) {
 }
 
 // Errori tipici diagnosticati nelle risposte sbagliate di un gruppo di unità, con quante volte compaiono.
-function erroriDi(unita) {
+function erroriDi(unita, lingua) {
   const conta = new Map();
   for (const u of unita) for (const r of u.r) if (!r[2] && r[3]) conta.set(r[3], (conta.get(r[3]) || 0) + 1);
-  return [...conta].map(([k, volte]) => { const e = datiErrore(k); return e ? { k, nome: e.nome, fatto: e.fatto, nomeHtml: e.nomeHtml, fattoHtml: e.fattoHtml, volte } : null; })
+  return [...conta].map(([k, volte]) => { const e = datiErrore(k, lingua); return e ? { k, nome: e.nome, fatto: e.fatto, nomeHtml: e.nomeHtml, fattoHtml: e.fattoHtml, volte } : null; })
     .filter(Boolean).sort((a, b) => b.volte - a.volte);
 }
 
 // Rimandi di un'abilità: paragrafo della teoria, scheda svolta, domande a tempo del capitolo.
-function rimandi(k) {
+function rimandi(k, lingua) {
   const p = parti(k);
-  const r = TITOLI_RIMANDI[p.ma]?.[p.i] || { t: [], s: [] };
+  const es = lingua === 'es';
+  const base = `${es && guidatoEs(p.m) ? '/es' : ''}/${p.m}/${p.a}`;
+  // I prerequisiti rimandano al corso d'origine fino alla sua pubblicazione in spagnolo.
+  const nota = es && !guidatoEs(p.m) ? ' (en italiano)' : '';
+  const r = (es ? DATI_ES.rimandi : TITOLI_RIMANDI)[p.ma]?.[p.i] || { t: [], s: [] };
   return {
-    teoria: r.t.map((x) => ({ href: `/${p.m}/${p.a}/teoria#${x.id}`, titolo: x.titolo })),
-    schede: r.s.map((x) => ({ href: `/${p.m}/${p.a}/esercizi-svolti/${x.n}`, titolo: x.titolo })),
-    domande: `/${p.m}/${p.a}/domande`,
+    teoria: r.t.map((x) => ({ href: `${base}/teoria#${x.id}`, titolo: x.titolo + nota })),
+    schede: r.s.map((x) => ({ href: `${base}/esercizi-svolti/${x.n}`, titolo: x.titolo + nota })),
+    domande: `${base}/domande`,
   };
 }
 
 // Esito del test: stato di ogni abilità e lacune in ordine di studio (prima le basi, poi il capitolo).
 export function esito(stato, titoli) {
+  const lingua = stato.lingua ?? 'it';
   const tit = (m, a) => titoli?.[m]?.[a] || a;
   const nomeMateria = (m) => titoli?.nomi?.[m] || (m === MATERIA_BASI ? 'Precorso' : titoli?.nomeMateria || m);
   const voce = (u, statoVoce) => {
     const p = parti(u.k);
-    return { k: u.k, m: p.m, a: p.a, nome: nomeAbilita(u.k), capitolo: tit(p.m, p.a), materia: nomeMateria(p.m), stato: statoVoce };
+    return { k: u.k, m: p.m, a: p.a, nome: nomeAbilita(u.k, lingua), capitolo: tit(p.m, p.a), materia: nomeMateria(p.m), stato: statoVoce };
   };
   // Le abilità con una risposta sbagliata data con sicurezza vengono prima, a parità di gruppo.
   const chiuse = stato.u.filter((u) => u.r.length).sort((x, y) => Boolean(y.conv) - Boolean(x.conv));
@@ -234,8 +240,8 @@ export function esito(stato, titoli) {
   const aggiungi = (u, tipo) => {
     if (lacune.some((l) => l.k === u.k)) return;
     // «per»: le abilità del capitolo che dipendono da questa e sono risultate lacune.
-    const per = stato.u.filter((x) => x.st === 'lacuna' && x.k !== u.k && basiDi(x.k).includes(u.k)).map((x) => nomeAbilita(x.k));
-    lacune.push({ ...voce(u, statoDi(u)), tipo, per, sbagliate: u.r.filter((r) => !r[2]).length, chieste: u.r.length, errori: erroriDi([u]), convinzione: Boolean(u.conv), indovinate: u.r.filter((r) => r[2] && r[4] === 0).length, ...rimandi(u.k) });
+    const per = stato.u.filter((x) => x.st === 'lacuna' && x.k !== u.k && basiDi(x.k).includes(u.k)).map((x) => nomeAbilita(x.k, lingua));
+    lacune.push({ ...voce(u, statoDi(u)), tipo, per, sbagliate: u.r.filter((r) => !r[2]).length, chieste: u.r.length, errori: erroriDi([u], lingua), convinzione: Boolean(u.conv), indovinate: u.r.filter((r) => r[2] && r[4] === 0).length, ...rimandi(u.k, lingua) });
   };
   // 1. Basi sbagliate (fuori dal capitolo). 2. Abilità del capitolo che sono base di altre lacune.
   // 3. Le altre lacune nell'ordine del programma. 4. Le abilità incerte.
@@ -248,28 +254,32 @@ export function esito(stato, titoli) {
   const cap = stato.a ? tit(stato.m, stato.a) : null;
   const min = (t) => `«${t}»`;
   // Errore ricorrente: lo stesso errore tipico in almeno due risposte sbagliate del test.
-  const tutti = erroriDi(chiuse);
+  const tutti = erroriDi(chiuse, lingua);
   const ricorrente = tutti.find((x) => x.volte >= 2) || null;
   const gravi = lacune.filter((l) => l.stato === 'lacuna');
   let sintesi;
-  if (!stato.n) sintesi = 'Il test non contiene risposte.';
-  else if (stato.modo === 'ricontrollo') {
-    sintesi = lacune.length ? `Restano da riprendere ${lacune.length === 1 ? 'un punto' : `${lacune.length} punti`} su ${stato.u.length}. Il primo è ${min(lacune[0].nome)}.`
-      : 'Le lacune dell’ultimo test non risultano più. Il passo successivo è un altro capitolo oppure la simulazione d’esame.';
-  } else if (!stato.a) sintesi = 'Le risposte sono corrette in tutti i capitoli. Il passo successivo è la simulazione d’esame.';
-  else if (!lacune.length) sintesi = `In ${min(cap)} non sono emerse lacune.`;
+  if (lingua === 'es') sintesi = sintesiEs(stato, cap, lacune, ricorrente);
   else {
-    const primo = lacune[0];
-    sintesi = primo.per.length
-      ? `Il punto da cui ripartire è ${min(primo.nome)} (${primo.m !== stato.m ? `${primo.materia}, ${primo.capitolo}` : primo.capitolo}), perché è la base di ${min(primo.per[0])}.`
-      : `Il punto da cui ripartire in ${min(cap)} è ${min(primo.nome)}.`;
-    const altri = lacune.length - 1;
-    if (altri) sintesi += ` ${altri === 1 ? 'C’è un altro punto' : `Ci sono altri ${altri} punti`} da riprendere${gravi.length ? '' : ', tutti da consolidare'}.`;
+    if (!stato.n) sintesi = 'Il test non contiene risposte.';
+    else if (stato.modo === 'ricontrollo') {
+      sintesi = lacune.length ? `Restano da riprendere ${lacune.length === 1 ? 'un punto' : `${lacune.length} punti`} su ${stato.u.length}. Il primo è ${min(lacune[0].nome)}.`
+        : 'Le lacune dell’ultimo test non risultano più. Il passo successivo è un altro capitolo oppure la simulazione d’esame.';
+    } else if (!stato.a) sintesi = 'Le risposte sono corrette in tutti i capitoli. Il passo successivo è la simulazione d’esame.';
+    else if (!lacune.length) sintesi = `In ${min(cap)} non sono emerse lacune.`;
+    else {
+      const primo = lacune[0];
+      sintesi = primo.per.length
+        ? `Il punto da cui ripartire è ${min(primo.nome)} (${primo.m !== stato.m ? `${primo.materia}, ${primo.capitolo}` : primo.capitolo}), perché è la base di ${min(primo.per[0])}.`
+        : `Il punto da cui ripartire in ${min(cap)} è ${min(primo.nome)}.`;
+      const altri = lacune.length - 1;
+      if (altri) sintesi += ` ${altri === 1 ? 'C’è un altro punto' : `Ci sono altri ${altri} punti`} da riprendere${gravi.length ? '' : ', tutti da consolidare'}.`;
+    }
+    const convinta = lacune.find((l) => l.convinzione);
+    if (convinta && stato.modo !== 'ricontrollo') sintesi += ` In «${convinta.nome}» hai sbagliato una risposta data con sicurezza.`;
+    if (ricorrente && !ricorrente.nome.includes('$')) sintesi += ` L’errore che ricorre nelle risposte è «${ricorrente.nome[0].toLowerCase()}${ricorrente.nome.slice(1)}».`;
   }
-  const convinta = lacune.find((l) => l.convinzione);
-  if (convinta && stato.modo !== 'ricontrollo') sintesi += ` In «${convinta.nome}» hai sbagliato una risposta data con sicurezza.`;
-  if (ricorrente && !ricorrente.nome.includes('$')) sintesi += ` L’errore che ricorre nelle risposte è «${ricorrente.nome[0].toLowerCase()}${ricorrente.nome.slice(1)}».`;
   return {
+    ...(lingua === 'es' ? { lingua } : {}),
     v: VERSIONE_SG, materia: stato.m, modo: stato.modo, capitolo: stato.a, titoloCapitolo: cap, quando: Date.now(), domande: stato.n,
     sintesi, abilita, lacune, cerca: stato.cerca, errori: tutti, ricorrente,
     viste: stato.usate,
@@ -313,6 +323,7 @@ export function archivioStudioGuidato(ar, pathname, c) {
 
 // Perché il test propone questa domanda (riga sopra la domanda, P «più dinamico» del 15/11/2026).
 function motivo(stato, q, titoli) {
+  if (stato.lingua === 'es') return motivoEs(stato, q, titoli, (k) => nomeAbilita(k, 'es'));
   const nome = (k) => `«${nomeAbilita(k)}»`;
   if (stato.modo === 'cerca') {
     const a = capitoli(stato.m)[stato.c];
@@ -340,6 +351,6 @@ export function domandaPubblica(q, dati, titoli, stato) {
     // base: domanda di un'altra materia (Precorso, oppure Analisi 1 per Analisi 2).
     argomento: titoli?.[q.m]?.[argomento] || argomento, base: q.m !== stato.m, materiaBase: q.m !== stato.m ? (titoli?.nomi?.[q.m] || q.m) : null,
     fase: stato.modo === 'cerca' ? 'cerca' : stato.modo === 'ricontrollo' ? 'ricontrollo' : stato.u[stato.i]?.tipo === 'base' ? 'base' : 'capitolo',
-    abilita: nomeAbilita(q.k), motivo: motivo(stato, q, titoli),
+    abilita: nomeAbilita(q.k, stato.lingua), motivo: motivo(stato, q, titoli),
   };
 }

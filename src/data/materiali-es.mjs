@@ -1,6 +1,22 @@
-// Per ogni capitolo, le risorse pubblicate con il proprio indirizzo spagnolo.
+// Soli corsi pubblicati con tutte le sezioni in spagnolo.
+export const MATERIE_ES_COMPLETE = ['analisi-1'];
+
+const numeri = (n) => Array.from({ length: n }, (_, i) => i + 1);
+const capitolo = (svolti, esercizi, quiz) => ({
+  svolti: numeri(svolti), esercizi: numeri(esercizi), domande: quiz > 0, quiz,
+});
+
 export const MATERIALI_ES = {
-  'analisi-1/insiemi': { svolti: [1, 2, 3], esercizi: [1, 2, 3, 4, 5, 6, 7, 8], domande: true },
+  'analisi-1/derivate': capitolo(8, 14, 90),
+  'analisi-1/equazioni-differenziali': capitolo(8, 14, 90),
+  'analisi-1/insiemi': capitolo(16, 34, 90),
+  'analisi-1/integrali-impropri': capitolo(8, 14, 90),
+  'analisi-1/integrali': capitolo(8, 14, 90),
+  'analisi-1/limiti': capitolo(10, 14, 90),
+  'analisi-1/numeri-complessi': capitolo(8, 14, 90),
+  'analisi-1/serie': capitolo(8, 14, 90),
+  'analisi-1/studio-di-funzione': capitolo(8, 14, 90),
+  'analisi-1/successioni': capitolo(8, 14, 90),
 };
 
 export const PERCORSI_STUDIO_ES = Object.entries(MATERIALI_ES).flatMap(([capitolo, risorse]) => [

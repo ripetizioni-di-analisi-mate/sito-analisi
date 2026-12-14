@@ -16,6 +16,7 @@ import { url } from '../lib/url';
 interface Props { lingua: Lingua; materia: string; usa?: boolean }
 const { lingua, materia, usa = false } = Astro.props;
 const en = lingua === 'en';
+const es = lingua === 'es';
 const m = usa ? materiaUsa(materia)! : materiaL(lingua, materia);
 const semestreFiltro = materia.endsWith('-semestre-filtro');
 const senzaInglese = !en && semestreFiltro && !(await catalogoDomande('en'))[materia];
@@ -36,10 +37,21 @@ const argomenti = datiArgomenti.filter(a => a.n > 0).map(a => ({ ...a, href: usa
   ? linkArgomentoUsa(materia, a.slug, 'esercizi') : link(lingua, `/${materia}/${a.slug}/esercizi`),
 }));
 // Gli esercizi selezionabili devono esistere anche nella lingua della simulazione.
-const tradotte = en && !usa ? new Set((await getCollection('dafare_en', (v) => v.id.startsWith(materia + '/'))).map((v) => v.id)) : undefined;
+const tradotte = (en || es) && !usa ? new Set((await getCollection(es ? 'dafare_es' : 'dafare_en', (v) => v.id.startsWith(materia + '/'))).map((v) => v.id)) : undefined;
 const pronta = !usa && argomenti.length > 0 && (!tradotte || dafare.filter((v) => v.id.startsWith(materia + '/')).every((v) => tradotte.has(v.id)));
 const hrefMateria = (section: string) => usa ? url(courseUrl(materia) + '/' + section) : link(lingua, `/${materia}/${section}`);
-const T = en ? {
+const hrefSblocca = es ? link('it', `/${materia}/sblocca`) + '?lingua=it' : hrefMateria('sblocca');
+const T = es ? {
+  titolo: nomiProve.simulazione, sopra: nomiProve.ripasso,
+  sommario: `Examen con tiempo limitado y ejercicios de distintos temas de ${m.titolo}, elegidos al azar entre los ejercicios para practicar. Al entregar el examen, se muestran las soluciones si has desbloqueado la asignatura. Evalúa cada ejercicio como correcto, parcialmente correcto o incorrecto. La puntuación se expresa sobre 30.`,
+  quanti: 'Ejercicios', durata: 'Duración', minuti: 'minutos', argomenti: 'Temas', tutti: 'todos', nessuno: 'ninguno', inizia: 'Iniciar el simulacro',
+  consegna: 'Entregar el examen', rimasto: 'Tiempo restante', scaduto: 'Se ha agotado el tiempo. El examen se ha entregado automáticamente.', punti: 'puntos',
+  esercizio: 'Ejercicio', valuta: '¿Cómo te ha salido?', giusto: 'Correcto', parziale: 'Parcialmente correcto', sbagliato: 'Incorrecto',
+  risultato: 'Puntuación', tempo: 'Tiempo empleado', nuova: 'Nuevo simulacro', soluzione: 'Solución', riservata: 'El acceso completo a la asignatura incluye la solución.', sblocca: 'Desbloquear',
+  caricamento: 'Preparando el examen…', errore: 'No se han podido cargar los ejercicios. Vuelve a cargar la página.', storico: 'Simulacros anteriores', vota: 'Evalúa cada ejercicio para ver la puntuación.', conferma: '¿Quieres entregar el examen ahora?',
+  originale: 'Abrir el ejercicio en la asignatura',
+  confronto: 'Tu puntuación supera la del § de los simulacros de esta asignatura evaluados en el sitio (# simulacros).',
+} : en ? {
   titolo: nomiProve.simulazione, sopra: nomiProve.ripasso,
   sommario: `This timed exam draws practice exercises at random from several topics in ${m.titolo}. After you submit, you can mark each answer as correct, partially correct, or incorrect to get a score out of 30. Full course access includes the worked solutions.`,
   quanti: 'Exercises', durata: 'Time', minuti: 'minutes', argomenti: 'Topics', tutti: 'all', nessuno: 'none', inizia: 'Start the simulation',
@@ -76,7 +88,7 @@ if (semestreFiltro) {
 ---
 <Base titolo={`${T.titolo}`} descrizione={T.sommario} percorso={[{ titolo: T.sopra }, { titolo: T.titolo }]}
   materia={materia} sezione="simulazione" lingua={lingua} usa={usa} seo={{ titolo: T.titolo + ' · ' + m.titolo, noindex: !pronta, senzaInglese }}>
-  <div class="simulazione" data-materia={materia} data-sblocca={hrefMateria('sblocca')} data-testi={JSON.stringify(T)} data-argomenti={JSON.stringify(argomenti)}>
+  <div class="simulazione" data-materia={materia} data-sblocca={hrefSblocca} data-testi={JSON.stringify(T)} data-argomenti={JSON.stringify(argomenti)}>
     <p class="sopratitolo">{T.sopra}</p>
     <h1>{T.titolo}</h1>
     <p class="sommario">{T.sommario}</p>
@@ -119,8 +131,8 @@ if (semestreFiltro) {
   </div>
   <slot />
   {pronta && <details>
-    <summary>{en ? 'Practice by topic before the mock exam' : 'Esercizi per preparare la simulazione'}</summary>
-    <ul>{argomenti.map((a) => <li><a href={a.href}>{a.titolo}</a> · {a.n} {en ? 'exercises' : 'esercizi'}</li>)}</ul>
+    <summary>{es ? 'Ejercicios para preparar el simulacro' : en ? 'Practice by topic before the mock exam' : 'Esercizi per preparare la simulazione'}</summary>
+    <ul>{argomenti.map((a) => <li><a href={a.href}>{a.titolo}</a> · {a.n} {es ? 'ejercicios' : en ? 'exercises' : 'esercizi'}</li>)}</ul>
   </details>}
 </Base>
 
@@ -130,6 +142,7 @@ if (semestreFiltro) {
   const argomenti: { slug: string; titolo: string; breve: string; n: number; href: string }[] = JSON.parse(radice.dataset.argomenti!);
   const { materia, sblocca } = radice.dataset as { materia: string; sblocca: string };
   const en = document.documentElement.lang === 'en';
+  const es = document.documentElement.lang === 'es';
   const form = radice.querySelector<HTMLFormElement>('.sim-impostazioni')!;
   const compito = radice.querySelector<HTMLElement>('.sim-compito')!;
   const elenco = radice.querySelector<HTMLOListElement>('.sim-esercizi')!;
@@ -137,7 +150,7 @@ if (semestreFiltro) {
   const consegnaB = radice.querySelector<HTMLButtonElement>('.sim-consegna')!;
   const esitoEl = radice.querySelector<HTMLElement>('.sim-esito')!;
   const CHIAVE = `simulazioni-${materia}`;
-  const num = (x: number) => x.toLocaleString(en ? 'en-US' : 'it-IT', { maximumFractionDigits: 1 });
+  const num = (x: number) => x.toLocaleString(es ? 'es-ES' : en ? 'en-US' : 'it-IT', { maximumFractionDigits: 1 });
   const mescola = <X,>(a: X[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
   // Simulazioni già fatte (solo in questo browser).
@@ -148,7 +161,7 @@ if (semestreFiltro) {
     const box = radice.querySelector<HTMLElement>('.sim-storico')!;
     box.hidden = false;
     box.querySelector('ol')!.innerHTML = storico.slice(-5).reverse().map((v) =>
-      `<li>${new Date(v.quando).toLocaleDateString(en ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'short' })} · <strong>${num(v.voto)}/30</strong> · ${v.n} ${en ? 'exercises' : 'esercizi'} · ${v.minuti} min</li>`).join('');
+      `<li>${new Date(v.quando).toLocaleDateString(es ? 'es-ES' : en ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'short' })} · <strong>${num(v.voto)}/30</strong> · ${v.n} ${es ? 'ejercicios' : en ? 'exercises' : 'esercizi'} · ${v.minuti} min</li>`).join('');
   }
 
   form.querySelector('[data-tutti]')!.addEventListener('click', () => form.querySelectorAll<HTMLInputElement>('input[name=arg]').forEach((x) => { x.checked = true; }));
@@ -281,7 +294,7 @@ if (semestreFiltro) {
         const d = r && r.ok ? await r.json().catch(() => null) : null;
         const c = radice.querySelector<HTMLElement>('.sim-confronto')!;
         if (d?.percentile === undefined) { c.hidden = true; return; }
-        c.innerHTML = T.confronto.replace('§', `<strong>${d.percentile}%</strong>`).replace('#', d.confronto.toLocaleString(en ? 'en-US' : 'it-IT'));
+        c.innerHTML = T.confronto.replace('§', `<strong>${d.percentile}${es ? '&nbsp;' : ''}%</strong>`).replace('#', d.confronto.toLocaleString(es ? 'es-ES' : en ? 'en-US' : 'it-IT'));
         c.hidden = false;
       }, 600);
     };

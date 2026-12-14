@@ -118,7 +118,7 @@ export default function remarkBlocchi() {
       }
       if (node.type === 'leafDirective' && (node.name === 'grafico' || node.name === 'venn' || node.name === 'cursore' || node.name === 'simboli' || node.name === 'figura' || node.name === 'struttura' || node.name === 'schema')) {
         node.type = 'html';
-        const attr = { ...(node.attributes || {}), inglese: E === EN };
+        const attr = { ...(node.attributes || {}), inglese: E === EN, spagnolo: E === ES };
         if (node.name === 'grafico' && traduciAssi && attr.nomi) {
           attr.nomi = String(attr.nomi).split(',').map((nome) => ASSI_ANALISI_STATISTICA_FINANZIARIA_EN.get(nome.trim()) ?? nome).join(',');
         }

@@ -18,6 +18,7 @@ import { aliasDi } from '../data/alias-teoremi';
 interface Props { lingua: Lingua; materia: string; argomento: string; ancora: string; voci?: VoceTeoria[] }
 const { lingua, materia, argomento, ancora } = Astro.props;
 const en = lingua === 'en';
+const es = lingua === 'es';
 const t = T(lingua);
 const m = materiaL(lingua, materia);
 const arg = argomentoL(lingua, materia, argomento);
@@ -29,14 +30,16 @@ if (!voce) throw new Error(`Voce ${ancora} non trovata in ${id} (${lingua})`);
 const prima = voci[k - 1], dopo = voci[k + 1];
 const haAltra = ((await tutteLeVoci(en ? 'it' : 'en')).get(id) ?? []).some((v) => v.ancora === ancora);
 // titolo italiano: chiave dei nomi alternativi e del confronto fra materie
-const titoloIt = (en ? (await tutteLeVoci('it')).get(id)?.find((v) => v.ancora === ancora)?.titolo : voce.titolo) ?? voce.titolo;
-const alias = aliasDi(titoloIt, lingua);
+const titoloIt = (en || es ? (await tutteLeVoci('it')).get(id)?.find((v) => v.ancora === ancora)?.titolo : voce.titolo) ?? voce.titolo;
+const alias = aliasDi(titoloIt, es ? 'es' : en ? 'en' : 'it');
 // la stessa voce (stesso titolo e tipo) nelle altre materie
 const chiave = titoloIt.toLowerCase().trim();
 const gruppoVoce = (await vociGlobali(lingua)).filter((g) => g.chiave === chiave && g.tipo === voce.tipo);
 const altreMaterie = gruppoVoce.filter((g) => g.materia !== materia || g.argomento !== argomento);
 const base = `/${materia}/${argomento}`;
-const ETICHETTA = en
+const ETICHETTA = es
+  ? { definizione: 'Definición', teorema: 'Teorema', proposizione: 'Proposición' }
+  : en
   ? { definizione: 'Definition', teorema: 'Theorem', proposizione: 'Proposition' }
   : { definizione: 'Definizione', teorema: 'Teorema', proposizione: 'Proposizione' };
 const etichetta = ETICHETTA[voce.tipo];
@@ -45,8 +48,8 @@ const conDimostrazione = Boolean(voce.dimostrazione);
 const aPagamento = Boolean(m.prezzo) || conAccount(materia);
 
 // esercizi che usano questa voce (frontmatter `teoria` delle schede e delle tracce)
-const svolti = perArgomento(await getCollection('svolti'), materia, argomento).filter((e) => e.data.teoria.includes(ancora));
-const dafare = perArgomento(await getCollection('dafare'), materia, argomento).filter((e) => e.data.teoria.includes(ancora));
+const svolti = perArgomento(await getCollection(es ? 'svolti_es' : 'svolti'), materia, argomento).filter((e) => e.data.teoria.includes(ancora));
+const dafare = perArgomento(await getCollection(es ? 'dafare_es' : 'dafare'), materia, argomento).filter((e) => e.data.teoria.includes(ancora));
 const titoli = async (c: 'svolti' | 'dafare', e: { id: string }) => (await voceL(lingua, c, e.id)).voce.data.titolo as string;
 const svoltiT = await Promise.all(svolti.map(async (e) => ({ n: numero(e.id), titolo: await titoli('svolti', e) })));
 const dafareT = await Promise.all(dafare.map(async (e) => ({ n: numero(e.id), titolo: await titoli('dafare', e) })));
@@ -61,7 +64,18 @@ const descrizioneSeo = SEO(lingua).voceDescr(voce.titolo, voce.tipo, conDimostra
 const sopratitolo = `${etichetta} · ${arg.breve}`;
 // nella pagina singola il numero progressivo del capitolo non serve
 const riquadro = (conDimostrazione ? `${voce.enunciato.slice(0, -6)}${voce.dimostrazione}</div>` : voce.enunciato).replace(/<span class="numero-blocco">[^<]*<\/span>\s*/, '');
-const testi = en ? {
+const testi = es ? {
+  leggi: `Leer en el capítulo ${arg.titolo}`, paragrafo: 'Apartado',
+  usata: (tipo: string) => tipo === 'Definición' ? 'Ejercicios en los que se usa esta definición' : `Ejercicios en los que se aplica ${tipo === 'Teorema' ? 'este teorema' : 'esta proposición'}`,
+  svolti: t.sezioni['esercizi-svolti'], dafare: t.sezioni.esercizi,
+  vicine: 'Entradas contiguas', precedente: 'Anterior', successiva: 'Siguiente', alias: 'Otros nombres',
+  altre: (tipo: string) => tipo === 'Definición' ? 'La misma definición en otros capítulos' : 'El mismo resultado en otros capítulos',
+  tuttiIlSito: voce.tipo === 'definizione' ? 'Todas las definiciones del sitio' : 'Todos los teoremas del sitio',
+  tutte: `Todos los teoremas y definiciones de ${m.titolo}`,
+  sommario: (tipo: string, dim: boolean) => dim
+    ? `Enunciado con sus hipótesis, demostración y ejercicios en los que se aplica. Del capítulo «${arg.titolo}» de ${m.titolo}.`
+    : `${tipo} del capítulo «${arg.titolo}» de ${m.titolo}, con los ejercicios en los que se utiliza.`,
+} : en ? {
   leggi: `Read it in the chapter ${arg.titolo}`, paragrafo: 'Section',
   usata: (tipo: string) => `Exercises where this ${tipo.toLowerCase()} is used`,
   svolti: 'Worked examples', dafare: 'Practice exercises',

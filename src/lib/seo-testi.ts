@@ -225,5 +225,17 @@ const ES: typeof IT = {
   dafare: (s, m) => `${s} · Ejercicio | ${m}`,
   dafareDescr: (s, a, m, traccia) => traccia || `${s}. Ejercicio sobre ${a} en ${m}.`,
   livelloDi: () => 'Universidad',
+  teoremi: (m, b) => scegli(`Teoremas y definiciones de ${m} | Ripetizioni di Analisi`, `Teoremas y definiciones de ${b}`),
+  teoremiDescr: (m, nd, nt, primi) => conNomi(`${nt} teoremas y ${nd} definiciones de ${m} con enunciados, demostraciones y ejercicios`, primi),
+  voce: (v, tipo, dim, b, a, ripetuta = false) => {
+    const cosa = tipo === 'definizione' ? 'definición' : dim ? 'enunciado y demostración' : 'enunciado';
+    return ripetuta
+      ? scegli(`${v} · ${cosa} | ${a} · ${b}`, `${v} | ${a} · ${b}`, `${v} | ${a}`)
+      : scegli(`${v} · ${cosa} | ${a} · ${b}`, `${v} · ${cosa} | ${b}`, `${v} | ${b}`);
+  },
+  voceDescr: (v, tipo, dim, a, m, testo, alias = []) => {
+    const testa = `${v}${alias.length ? ` (${alias[0]})` : ''} · ${m}, ${a}${dim ? ', con demostración y ejercicios' : ''}. `;
+    return taglia(testa + (testo.length >= 60 ? testo : tipo === 'definizione' ? 'Definición y ejercicios en los que se usa.' : 'Enunciado y ejercicios en los que se aplica.'));
+  },
 };
 export const SEO = (l: Lingua) => l === 'es' ? ES : l === 'en' ? EN : IT;

@@ -8,8 +8,8 @@ interface Props { materia: string; lingua: string; conteggi: Record<Livello, num
 const { materia, lingua, conteggi, modo, contenitore = '' } = Astro.props;
 const nomi = nomiLivelli(materia, lingua);
 const totale = conteggi[1] + conteggi[2] + conteggi[3];
-const tutti = lingua === 'en' ? 'All' : 'Tutti';
-const etichetta = lingua === 'en' ? 'Difficulty level' : 'Livello di difficoltà';
+const tutti = lingua === 'es' ? 'Todos' : lingua === 'en' ? 'All' : 'Tutti';
+const etichetta = lingua === 'es' ? 'Nivel de dificultad' : lingua === 'en' ? 'Difficulty level' : 'Livello di difficoltà';
 ---
 <div class="lvf" role="group" aria-label={etichetta} data-materia={materia} data-modo={modo} data-contenitore={contenitore} data-scelto="0">
   <button type="button" class="on" data-livello="0" aria-pressed="true">{tutti} <small>{totale}</small></button>

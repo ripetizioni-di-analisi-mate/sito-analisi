@@ -91,6 +91,10 @@ const senzaRagionamento = (t) => t.replace(/<think>[\s\S]*?<\/think>/g, '').trim
 // Risposta in streaming (testo semplice). salva(testo) e conta(modello, tin, tout) vengono chiamate alla fine.
 // fetchFn si può sostituire nelle prove.
 export function raccontaInStreaming(env, esito, { salva, conta, fetchFn = fetch } = {}) {
+  const istruzioni = esito.lingua === 'es'
+    ? ISTRUZIONI_RACCONTO.replace('Italiano matematico', 'Spagnolo matematico') +
+      '\nEscribe el comentario exclusivamente en español, con la terminología matemática de un manual universitario. Usa «Estudio guiado» y «simulacro de examen».'
+    : ISTRUZIONI_RACCONTO;
   const messaggio = JSON.stringify(datiRacconto(esito));
   const { readable, writable } = new TransformStream();
   const scrivi = writable.getWriter();
@@ -106,7 +110,7 @@ export function raccontaInStreaming(env, esito, { salva, conta, fetchFn = fetch 
               headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
               body: JSON.stringify({
                 model: modello, max_tokens: MAX_TOKEN, stream: true,
-                system: [{ type: 'text', text: ISTRUZIONI_RACCONTO, cache_control: { type: 'ephemeral' } }],
+                system: [{ type: 'text', text: istruzioni, cache_control: { type: 'ephemeral' } }],
                 messages: [{ role: 'user', content: `Esito del test:\n${messaggio}` }],
               }),
             });
@@ -124,7 +128,7 @@ export function raccontaInStreaming(env, esito, { salva, conta, fetchFn = fetch 
       if (!fatto && env.AI) {
         for (const modello of MODELLI_GRATUITI) {
           try {
-            const param = { messages: [{ role: 'system', content: ISTRUZIONI_RACCONTO }, { role: 'user', content: `Esito del test:\n${messaggio}` }], max_tokens: MAX_TOKEN };
+            const param = { messages: [{ role: 'system', content: istruzioni }, { role: 'user', content: `Esito del test:\n${messaggio}` }], max_tokens: MAX_TOKEN };
             const r = await env.AI.run(modello, /gemma/.test(modello) ? { ...param, chat_template_kwargs: { enable_thinking: false } } : param)
               .catch(() => env.AI.run(modello, param));
             const t = pulisci(senzaRagionamento(testoAI(r))).trim();
@@ -153,7 +157,11 @@ Se la frase non riguarda la materia o non si capisce, rispondi {"capitolo":null,
 Usa soltanto slug e indici presenti nell'elenco.`;
 
 // Restituisce { argomento, priorita, frase } oppure { argomento: null, frase } se la frase non si capisce; null se nessun modello risponde.
-export async function capisciBlocco(env, testo, catalogo, { conta, fetchFn = fetch } = {}) {
+export async function capisciBlocco(env, testo, catalogo, { conta, fetchFn = fetch, lingua = 'it' } = {}) {
+  const istruzioni = lingua === 'es'
+    ? ISTRUZIONI_BLOCCO.replace('in italiano matematico corretto', 'in spagnolo matematico corretto') +
+      '\nRedacta el campo «frase» exclusivamente en español. Conserva las claves del JSON y los identificadores de los temas.'
+    : ISTRUZIONI_BLOCCO;
   const elenco = catalogo.map((c) => `${c.slug} (${c.titolo}): ${c.abilita.map((a, i) => `${i} ${a}`).join('; ')}`).join('\n');
   const messaggio = `Capitoli:\n${elenco}\n\nFrase dello studente: «${String(testo).replace(/[«»]/g, '"')}»`;
   const valida = (t) => {
@@ -172,7 +180,7 @@ export async function capisciBlocco(env, testo, catalogo, { conta, fetchFn = fet
         const r = await fetchFn('https://api.anthropic.com/v1/messages', {
           method: 'POST',
           headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-          body: JSON.stringify({ model: modello, max_tokens: 300, system: ISTRUZIONI_BLOCCO, messages: [{ role: 'user', content: messaggio }] }),
+          body: JSON.stringify({ model: modello, max_tokens: 300, system: istruzioni, messages: [{ role: 'user', content: messaggio }] }),
         });
         if (!r.ok) { console.log('sg-capisci', modello, r.status); continue; }
         const d = await r.json();
@@ -185,7 +193,7 @@ export async function capisciBlocco(env, testo, catalogo, { conta, fetchFn = fet
   if (env.AI) {
     for (const modello of MODELLI_GRATUITI) {
       try {
-        const param = { messages: [{ role: 'system', content: ISTRUZIONI_BLOCCO }, { role: 'user', content: messaggio }], max_tokens: 300 };
+        const param = { messages: [{ role: 'system', content: istruzioni }, { role: 'user', content: messaggio }], max_tokens: 300 };
         const r = await env.AI.run(modello, /gemma/.test(modello) ? { ...param, chat_template_kwargs: { enable_thinking: false } } : param).catch(() => env.AI.run(modello, param));
         const t = senzaRagionamento(testoAI(r));
         await conta?.(corto(modello), Math.ceil((ISTRUZIONI_BLOCCO.length + messaggio.length) / 4), Math.ceil(t.length / 4));
