@@ -1,0 +1,102 @@
+---
+// Programma di un videocorso: le pagine dell'indice che Carmine dà agli iscritti (PDF «Indice …» di Drive),
+// come immagini senza link, una per volta, con le frecce per passare alla pagina successiva.
+// Immagini in public/videocorsi/programma/<slug>-<n>.webp (larghezza e altezza qui sotto).
+// Per ora visibile solo agli account GM (data-orientamento-gm, verificato in Base.astro con /api/io).
+const PAGINE: Record<string, number[][]> = {
+  'analisi-1': [[789, 1208], [789, 1088], [789, 1068], [789, 525]],
+  'analisi-2': [[789, 1182], [789, 1086]],
+  'analisi-1-e-2': [[789, 1166], [789, 1174], [789, 1067], [789, 525], [789, 1180], [789, 1086]],
+  'matematica-generale': [[789, 1182], [789, 1113], [789, 1086], [789, 677]],
+  algebra: [[789, 1013]],
+};
+interface Props { slug: string; lezioni: number }
+const { slug, lezioni } = Astro.props;
+const pagine = PAGINE[slug] || [];
+const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg>';
+---
+{pagine.length > 0 && (
+  <section class="pv" id="programma" aria-labelledby="pv-titolo" data-orientamento-gm hidden>
+    <h2 id="pv-titolo">Programma del videocorso</h2>
+    <p class="pv-intro">{lezioni} lezioni. Per ogni lezione sono indicati gli argomenti trattati.</p>
+    <div class="pv-pagine" data-pv data-pagina="1">
+      <div class="pv-foglio">
+        {pagine.map(([w, h], i) => (
+          <img src={`/videocorsi/programma/${slug}-${i + 1}.webp`} width={w} height={h} loading="lazy" decoding="async"
+            alt={`Programma del videocorso, pagina ${i + 1} di ${pagine.length}`} hidden={i > 0} data-pv-img />
+        ))}
+        {pagine.length > 1 && <button type="button" class="pv-freccia pv-avanti" data-pv-va="1" aria-label="Pagina successiva"><Fragment set:html={freccia} /></button>}
+      </div>
+      {pagine.length > 1 && (
+        <div class="pv-barra">
+          <button type="button" class="pv-passo pv-indietro" data-pv-va="-1" aria-label="Pagina precedente" disabled><Fragment set:html={freccia} /></button>
+          <p class="pv-conto" aria-live="polite">Pagina <span data-pv-n>1</span> di {pagine.length}</p>
+          <button type="button" class="pv-passo pv-dopo" data-pv-va="1" aria-label="Pagina successiva"><Fragment set:html={freccia} /></button>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<script is:inline>
+  document.querySelectorAll('[data-pv]').forEach((box) => {
+    const img = [...box.querySelectorAll('[data-pv-img]')];
+    if (img.length < 2) return;
+    const n = box.querySelector('[data-pv-n]');
+    const indietro = box.querySelector('.pv-indietro');
+    const avanti = box.querySelector('.pv-avanti');
+    const dopo = box.querySelector('.pv-dopo');
+    let i = 0;
+    const mostra = (k) => {
+      i = Math.max(0, Math.min(img.length - 1, k));
+      img.forEach((el, j) => { el.hidden = j !== i; });
+      // La pagina dopo si scarica subito, così il passaggio è immediato.
+      if (img[i + 1]) img[i + 1].loading = 'eager';
+      indietro.disabled = i === 0;
+      avanti.hidden = dopo.disabled = i === img.length - 1;
+      n.textContent = String(i + 1);
+    };
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-pv-va]');
+      if (b) mostra(i + Number(b.dataset.pvVa));
+      else if (e.target.closest('[data-pv-img]') && i < img.length - 1) mostra(i + 1);
+    });
+    // Al telefono si può anche scorrere con il dito, a destra e a sinistra.
+    let x0 = null, y0 = 0;
+    box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) mostra(i + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    mostra(0);
+  });
+</script>
+
+<style>
+  .pv { margin: 2.2rem 0 1.8rem; scroll-margin-top: 5rem; }
+  .pv h2 { margin: 0 0 0.25rem; }
+  .pv-intro { margin: 0 0 1rem; font-family: var(--ui); font-size: 0.95rem; color: var(--inchiostro-2); }
+  .pv-foglio { position: relative; }
+  .pv-foglio img { display: block; width: 100%; height: auto; border: 1px solid var(--riga); border-radius: 8px; background: white; }
+  .pv-foglio img[hidden] { display: none; }
+  .pv-foglio img:not(:last-of-type) { cursor: pointer; }
+  /* Freccia grande sul bordo destro, sopra la colonna dei link: sempre alla stessa altezza, anche quando la pagina è corta */
+  .pv-freccia { position: absolute; top: 6.5rem; width: 2.9rem; height: 2.9rem; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--azione); color: white; cursor: pointer; box-shadow: 0 2px 10px rgba(34, 48, 47, 0.28); }
+  .pv-freccia[hidden] { display: none; }
+  .pv-freccia :global(svg) { width: 1.3rem; height: 1.3rem; display: block; }
+  .pv-avanti { right: -0.6rem; }
+  .pv-freccia:hover { filter: brightness(1.12); }
+  /* Sotto la pagina: indietro, conto delle pagine, avanti */
+  .pv-barra { display: flex; align-items: center; justify-content: center; gap: 0.9rem; margin: 0.6rem 0 0; }
+  .pv-conto { margin: 0; font-family: var(--ui); font-size: 0.9rem; color: var(--inchiostro-2); min-width: 7.2rem; text-align: center; }
+  .pv-passo { width: 2.2rem; height: 2.2rem; padding: 0; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--azione) 35%, white); border-radius: 50%; background: white; color: var(--azione); cursor: pointer; }
+  .pv-passo :global(svg) { width: 1rem; height: 1rem; display: block; }
+  .pv-passo:disabled { opacity: 0.3; cursor: default; }
+  .pv-indietro :global(svg) { transform: rotate(180deg); }
+  @media (max-width: 720px) {
+    .pv-freccia { width: 2.6rem; height: 2.6rem; top: 5rem; }
+    .pv-avanti { right: -0.45rem; }
+  }
+</style>
