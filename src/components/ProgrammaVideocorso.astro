@@ -1,6 +1,6 @@
 ---
 // Programma di un videocorso: le pagine dell'indice che Carmine dà agli iscritti (PDF «Indice …» di Drive),
-// come immagini senza link, una per volta, con le frecce per passare alla pagina successiva.
+// come immagini senza link, una per volta, con le frecce sotto la pagina per passare alla successiva.
 // Immagini in public/videocorsi/programma/<slug>-<n>.webp (larghezza e altezza qui sotto).
 // Visibile a tutti dal 14/12/2026 (prima era un'anteprima per i soli account GM).
 const PAGINE: Record<string, number[][]> = {
@@ -25,7 +25,6 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
           <img src={`/videocorsi/programma/${slug}-${i + 1}.webp`} width={w} height={h} loading="lazy" decoding="async"
             alt={`Programma del videocorso, pagina ${i + 1} di ${pagine.length}`} hidden={i > 0} data-pv-img />
         ))}
-        {pagine.length > 1 && <button type="button" class="pv-freccia pv-avanti" data-pv-va="1" aria-label="Pagina successiva"><Fragment set:html={freccia} /></button>}
       </div>
       {pagine.length > 1 && (
         <div class="pv-barra">
@@ -44,7 +43,6 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
     if (img.length < 2) return;
     const n = box.querySelector('[data-pv-n]');
     const indietro = box.querySelector('.pv-indietro');
-    const avanti = box.querySelector('.pv-avanti');
     const dopo = box.querySelector('.pv-dopo');
     let i = 0;
     const mostra = (k) => {
@@ -53,7 +51,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
       // La pagina dopo si scarica subito, così il passaggio è immediato.
       if (img[i + 1]) img[i + 1].loading = 'eager';
       indietro.disabled = i === 0;
-      avanti.hidden = dopo.disabled = i === img.length - 1;
+      dopo.disabled = i === img.length - 1;
       n.textContent = String(i + 1);
     };
     box.addEventListener('click', (e) => {
@@ -82,12 +80,6 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
   .pv-foglio img { display: block; width: 100%; height: auto; border: 1px solid var(--riga); border-radius: 8px; background: white; }
   .pv-foglio img[hidden] { display: none; }
   .pv-foglio img:not(:last-of-type) { cursor: pointer; }
-  /* Freccia grande sul bordo destro, sopra la colonna dei link, a metà altezza della pagina */
-  .pv-freccia { position: absolute; top: 50%; transform: translateY(-50%); width: 2.9rem; height: 2.9rem; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--azione); color: white; cursor: pointer; box-shadow: 0 2px 10px rgba(34, 48, 47, 0.28); }
-  .pv-freccia[hidden] { display: none; }
-  .pv-freccia :global(svg) { width: 1.3rem; height: 1.3rem; display: block; }
-  .pv-avanti { right: -0.6rem; }
-  .pv-freccia:hover { filter: brightness(1.12); }
   /* Sotto la pagina: indietro, conto delle pagine, avanti */
   .pv-barra { display: flex; align-items: center; justify-content: center; gap: 0.9rem; margin: 0.6rem 0 0; }
   .pv-conto { margin: 0; font-family: var(--ui); font-size: 0.9rem; color: var(--inchiostro-2); min-width: 7.2rem; text-align: center; }
@@ -95,8 +87,4 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
   .pv-passo :global(svg) { width: 1rem; height: 1rem; display: block; }
   .pv-passo:disabled { opacity: 0.3; cursor: default; }
   .pv-indietro :global(svg) { transform: rotate(180deg); }
-  @media (max-width: 720px) {
-    .pv-freccia { width: 2.6rem; height: 2.6rem; }
-    .pv-avanti { right: -0.45rem; }
-  }
 </style>
