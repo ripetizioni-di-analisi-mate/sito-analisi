@@ -4,11 +4,11 @@
 // Immagini in public/videocorsi/programma/<slug>-<n>.webp (larghezza e altezza qui sotto).
 // Per ora visibile solo agli account GM (data-orientamento-gm, verificato in Base.astro con /api/io).
 const PAGINE: Record<string, number[][]> = {
-  'analisi-1': [[789, 1208], [789, 1088], [789, 1068], [789, 525]],
-  'analisi-2': [[789, 1182], [789, 1086]],
-  'analisi-1-e-2': [[789, 1166], [789, 1174], [789, 1067], [789, 525], [789, 1180], [789, 1086]],
-  'matematica-generale': [[789, 1182], [789, 1113], [789, 1086], [789, 677]],
-  algebra: [[789, 1013]],
+  'analisi-1': [[789, 1010], [789, 1088], [789, 1068], [789, 525]],
+  'analisi-2': [[789, 1093], [789, 1086]],
+  'analisi-1-e-2': [[789, 965], [789, 1174], [789, 1067], [789, 525], [789, 1180], [789, 1086]],
+  'matematica-generale': [[789, 963], [789, 1113], [789, 1086], [789, 677]],
+  algebra: [[789, 794]],
 };
 interface Props { slug: string; lezioni: number }
 const { slug, lezioni } = Astro.props;
@@ -82,8 +82,8 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
   .pv-foglio img { display: block; width: 100%; height: auto; border: 1px solid var(--riga); border-radius: 8px; background: white; }
   .pv-foglio img[hidden] { display: none; }
   .pv-foglio img:not(:last-of-type) { cursor: pointer; }
-  /* Freccia grande sul bordo destro, sopra la colonna dei link: sempre alla stessa altezza, anche quando la pagina è corta */
-  .pv-freccia { position: absolute; top: 6.5rem; width: 2.9rem; height: 2.9rem; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--azione); color: white; cursor: pointer; box-shadow: 0 2px 10px rgba(34, 48, 47, 0.28); }
+  /* Freccia grande sul bordo destro, sopra la colonna dei link, a metà altezza della pagina */
+  .pv-freccia { position: absolute; top: 50%; transform: translateY(-50%); width: 2.9rem; height: 2.9rem; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--azione); color: white; cursor: pointer; box-shadow: 0 2px 10px rgba(34, 48, 47, 0.28); }
   .pv-freccia[hidden] { display: none; }
   .pv-freccia :global(svg) { width: 1.3rem; height: 1.3rem; display: block; }
   .pv-avanti { right: -0.6rem; }
@@ -96,7 +96,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
   .pv-passo:disabled { opacity: 0.3; cursor: default; }
   .pv-indietro :global(svg) { transform: rotate(180deg); }
   @media (max-width: 720px) {
-    .pv-freccia { width: 2.6rem; height: 2.6rem; top: 5rem; }
+    .pv-freccia { width: 2.6rem; height: 2.6rem; }
     .pv-avanti { right: -0.45rem; }
   }
 </style>
