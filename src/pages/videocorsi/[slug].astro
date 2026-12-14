@@ -2,6 +2,7 @@
 // Pagina di un videocorso, con l'acquisto tramite Stripe (solo in italiano).
 import Base from '../../layouts/Base.astro';
 import Presentazione from '../../components/Presentazione.astro';
+import ProgrammaVideocorso from '../../components/ProgrammaVideocorso.astro';
 import { MATERIE } from '../../data/materie';
 import { VIDEOCORSI, MINUTI_LEZIONE, chiaveVideo, oreTotali, prezzoSeparato, valoreMateriale, type Videocorso } from '../../data/videocorsi';
 import { SITO } from '../../lib/seo';
@@ -21,6 +22,9 @@ const nomiOppure = sblocca.map((m) => m.breve).join(', ').replace(/, ([^,]*)$/, 
 const pacchetto = (v.pacchettoDi || []).map((s) => VIDEOCORSI.find((c) => c.slug === s)!).filter(Boolean);
 const chiave = chiaveVideo(v.slug);
 const altri = VIDEOCORSI.filter((x) => x.slug !== v.slug);
+// ANTEPRIMA: dimensioni delle pagine dell'indice (variante A).
+const PAGINE: Record<string, number[][]> = {'analisi-1': [[789, 1208], [789, 1088], [789, 1068], [789, 525]], 'analisi-2': [[789, 1182], [789, 1086]], 'analisi-1-e-2': [[789, 1166], [789, 1174], [789, 1067], [789, 525], [789, 1180], [789, 1086]], 'matematica-generale': [[789, 1182], [789, 1113], [789, 1086], [789, 677]], 'algebra': [[789, 1013]]};
+const pagine = (PAGINE[v.slug] || []).map(([w, h]) => ({ w, h }));
 const schema = [{
   '@type': 'Course', name: v.titolo, description: v.sommario, url: `${SITO}/videocorsi/${v.slug}`, inLanguage: 'it',
   provider: { '@type': 'Person', name: 'Carmine Tornincasa' },
@@ -59,10 +63,23 @@ const schema = [{
     )}
     {materiale > 0 && <p class="risparmio-video">Con la teoria e gli esercizi del sito in omaggio</p>}
     <div id="azione"><p class="esito-modulo">Un momento…</p></div>
+    <p class="vedi-programma" data-pv-link hidden><a href="#programma"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7.5 5.5h9M7.5 10h9M7.5 14.5h9"/><circle cx="3.8" cy="5.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="3.8" cy="10" r="0.9" fill="currentColor" stroke="none"/><circle cx="3.8" cy="14.5" r="0.9" fill="currentColor" stroke="none"/></svg>Vuoi vedere gli argomenti prima dell’acquisto? Guarda il programma</a></p>
     <p class="metodi-pagamento">Paghi una volta sola tramite Stripe con uno dei metodi disponibili al momento del pagamento.</p>
     {sblocca.length > 0 && <p class="credito">Hai già acquistato {nomiOppure}? Prima di pagare il videocorso, scrivi a Carmine su <a href={`https://wa.me/393885680393?text=${encodeURIComponent(`Ciao Carmine, ho già comprato una materia del sito e vorrei lo sconto sul ${v.titolo}`)}`} target="_blank" rel="noopener">WhatsApp</a>. Carmine verifica quanto hai già pagato, ti invia un link Stripe personale per il prezzo concordato e attiva il videocorso dopo il pagamento. Il pulsante di acquisto su questa pagina applica il prezzo di listino.</p>}
     <p class="nota-termini">Con l'acquisto accetti i <a href="/termini">termini d'uso</a>: l'accesso ai video e alle materie è personale e il materiale non può essere condiviso né diffuso.</p>
   </div>
+
+  {(['A', 'B', 'C'] as const).map((x) => <div data-pv-var={x} hidden style={`--accento: ${v.colore}`}><ProgrammaVideocorso slug={v.slug} variante={x} pagine={pagine} /></div>)}
+  <script is:inline>
+    (() => {
+      const x = new URLSearchParams(location.search).get('programma');
+      const d = x && document.querySelector(`[data-pv-var="${x}"]`);
+      if (!d) return;
+      d.hidden = false;
+      const l = document.querySelector('[data-pv-link]');
+      l.hidden = false; l.querySelector('a').href = '#programma-' + x;
+    })();
+  </script>
 
   <h2>Che cosa contiene</h2>
   <ul class="cosa-include">
@@ -144,6 +161,9 @@ const schema = [{
   .conto-pacchetto td { padding: 0.32rem 0; border-bottom: 1px dashed var(--riga); vertical-align: top; }
   .conto-pacchetto td:last-child { text-align: right; white-space: nowrap; padding-left: 0.6rem; }
   .conto-pacchetto tr.totale td { font-weight: 700; color: #2e7d4f; border-bottom: 0; }
+  .vedi-programma { margin: 0.85rem 0 0; font-family: var(--ui); font-size: 0.93rem; }
+  .vedi-programma a { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--azione); text-underline-offset: 3px; }
+  .vedi-programma svg { width: 1.05rem; height: 1.05rem; flex: none; }
   .credito { font-family: var(--ui); font-size: 0.88rem; color: var(--inchiostro-2); background: var(--carta-2); border-radius: var(--raggio); padding: 0.55rem 0.7rem; margin: 0.9rem 0 0; text-align: left; }
   .passi-video { font-family: var(--ui); padding-left: 1.3rem; }
   .passi-video li { margin: 0.45rem 0; }

@@ -1,0 +1,144 @@
+---
+// Programma di un videocorso, lezione per lezione (dati in src/data/videocorsi-indice.ts).
+// Varianti in prova: A = pagine dell'indice come immagini; B = blocchi che si aprono; C = elenco completo.
+import katex from 'katex';
+import { PROGRAMMI, lezioniProgramma } from '../data/videocorsi-indice';
+interface Props { slug: string; variante: 'A' | 'B' | 'C'; pagine?: { w: number; h: number }[] }
+const { slug, variante, pagine = [] } = Astro.props;
+const parti = PROGRAMMI[slug] || [];
+const totale = lezioniProgramma(slug);
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rendi = (s: string) => s.split(/(\$[^$]+\$)/).map((p) =>
+  p.startsWith('$') && p.endsWith('$') && p.length > 2
+    ? katex.renderToString(p.slice(1, -1), { throwOnError: false, strict: false })
+    : esc(p)).join('');
+// Una lezione: prima riga, poi i punti dell'elenco e le eventuali righe di chiusura.
+const lezione = (testo: string) => {
+  const [prima, ...altre] = testo.split('\n');
+  const punti = altre.map((r) => {
+    const m = r.match(/^(•|\d+\))\s*(.*)$/);
+    return m ? { segno: m[1] === '•' ? '' : m[1], testo: m[2] } : { segno: null as string | null, testo: r };
+  });
+  return { prima, punti };
+};
+// Numerazione continua delle lezioni lungo tutte le parti.
+let n = 0;
+const struttura = parti.map((p) => ({
+  titolo: p.titolo,
+  blocchi: p.blocchi.map((b) => {
+    const da = n + 1;
+    const lezioni = b.lezioni.map((t) => ({ numero: ++n, ...lezione(t) }));
+    return { titolo: b.titolo, da, a: n, lezioni };
+  }),
+}));
+const VISIBILI = 6;
+---
+{parti.length > 0 && (
+  <section class:list={['pv', `pv-${variante}`]} id={`programma-${variante}`} aria-labelledby={`pv-titolo-${variante}`}>
+    <h2 id={`pv-titolo-${variante}`}>Programma del videocorso</h2>
+    <p class="pv-intro">{totale} lezioni. Per ogni lezione sono indicati gli argomenti trattati.</p>
+
+    {variante === 'A' && (
+      <div class="pv-pagine" data-pv-pagine>
+        {pagine.map((p, i) => (
+          <img src={`/videocorsi/programma/${slug}-${i + 1}.webp`} width={p.w} height={p.h} loading="lazy" decoding="async"
+            alt={`Programma del videocorso, pagina ${i + 1} di ${pagine.length}`} class:list={{ 'pv-dopo': i > 0 }} />
+        ))}
+        {pagine.length > 1 && <button type="button" class="pv-tutte" data-pv-tutte>Mostra tutte le {pagine.length} pagine</button>}
+      </div>
+    )}
+
+    {variante === 'B' && struttura.map((p) => (
+      <div class="pv-parte">
+        {p.titolo && <h3>{p.titolo}</h3>}
+        {p.blocchi.map((b) => (
+          <details class="pv-blocco" open={b.da === 1}>
+            <summary>
+              <span class="pv-freccia" aria-hidden="true"></span>
+              <span class="pv-bt">{b.titolo}</span>
+              <span class="pv-bn">{b.da === b.a ? `Lezione ${b.da}` : `Lezioni ${b.da}–${b.a}`}</span>
+            </summary>
+            <ol class="pv-lezioni">
+              {b.lezioni.map((l) => (
+                <li>
+                  <span class="pv-num">{l.numero}</span>
+                  <div class="pv-testo">
+                    <p set:html={rendi(l.prima)} />
+                    {l.punti.map((x) => <p class:list={{ 'pv-punto': x.segno !== null }}>{x.segno !== null && <span class="pv-segno">{x.segno || '•'}</span>}<span set:html={rendi(x.testo)} /></p>)}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </details>
+        ))}
+      </div>
+    ))}
+
+    {variante === 'C' && (
+      <div class="pv-elenco" data-pv-elenco>
+        {struttura.map((p) => (
+          <div class="pv-parte">
+            {p.titolo && <h3 class:list={{ 'pv-dopo': p.blocchi[0].da > VISIBILI }}>{p.titolo}</h3>}
+            <ol class="pv-lezioni">
+              {p.blocchi.flatMap((b) => b.lezioni).map((l) => (
+                <li class:list={{ 'pv-dopo': l.numero > VISIBILI }}>
+                  <span class="pv-num">{l.numero}</span>
+                  <div class="pv-testo">
+                    <p set:html={rendi(l.prima)} />
+                    {l.punti.map((x) => <p class:list={{ 'pv-punto': x.segno !== null }}>{x.segno !== null && <span class="pv-segno">{x.segno || '•'}</span>}<span set:html={rendi(x.testo)} /></p>)}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+        {totale > VISIBILI && <button type="button" class="pv-tutte" data-pv-tutte>Mostra tutte le {totale} lezioni</button>}
+      </div>
+    )}
+  </section>
+)}
+
+<script is:inline>
+  document.querySelectorAll('[data-pv-tutte]').forEach((b) => b.addEventListener('click', () => {
+    b.parentElement.classList.add('pv-aperto');
+    b.remove();
+  }));
+</script>
+
+<style>
+  .pv { margin: 2.2rem 0 1.8rem; scroll-margin-top: 5rem; }
+  .pv h2 { margin: 0 0 0.25rem; }
+  .pv-intro { margin: 0 0 1rem; font-family: var(--ui); font-size: 0.95rem; color: var(--inchiostro-2); }
+  .pv h3 { margin: 1.4rem 0 0.55rem; font-family: var(--ui); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accento); }
+
+  /* Lezioni: numero a sinistra, testo a destra */
+  .pv-lezioni { list-style: none; margin: 0; padding: 0; }
+  .pv-lezioni li { display: grid; grid-template-columns: 2.1rem 1fr; gap: 0.2rem 0.7rem; padding: 0.62rem 0; border-top: 1px solid var(--riga); }
+  .pv-num { font-family: var(--ui); font-weight: 700; font-size: 0.95rem; color: var(--accento); text-align: right; font-variant-numeric: tabular-nums; padding-top: 0.08rem; }
+  .pv-testo p { margin: 0; font-size: 0.98rem; line-height: 1.5; }
+  .pv-testo p + p { margin-top: 0.22rem; }
+  .pv-punto { display: grid; grid-template-columns: 1.35rem 1fr; }
+  .pv-segno { color: var(--inchiostro-2); }
+  .pv-testo :global(.katex) { font-size: 1.02em; }
+
+  /* B: blocchi che si aprono */
+  .pv-blocco { border: 1px solid var(--riga); border-radius: 10px; background: white; margin: 0 0 0.5rem; }
+  .pv-blocco summary { list-style: none; display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 0.95rem; cursor: pointer; font-family: var(--ui); }
+  .pv-blocco summary::-webkit-details-marker { display: none; }
+  .pv-freccia { flex: none; width: 0.45rem; height: 0.45rem; border-right: 2px solid var(--accento); border-bottom: 2px solid var(--accento); transform: rotate(-45deg); transition: transform .15s; margin-right: 0.15rem; }
+  .pv-blocco[open] .pv-freccia { transform: rotate(45deg); }
+  .pv-bt { font-weight: 600; color: var(--inchiostro); flex: 1; min-width: 0; }
+  .pv-bn { flex: none; font-size: 0.85rem; color: var(--inchiostro-2); white-space: nowrap; }
+  .pv-blocco .pv-lezioni { padding: 0 0.95rem 0.3rem; }
+
+  /* C: elenco completo, con le prime lezioni in vista */
+  .pv-elenco .pv-lezioni li:first-child { border-top: 0; }
+  .pv-elenco .pv-parte + .pv-parte .pv-lezioni li:first-child { border-top: 1px solid var(--riga); }
+  .pv-elenco:not(.pv-aperto) .pv-dopo, .pv-pagine:not(.pv-aperto) .pv-dopo { display: none; }
+  .pv-tutte { display: block; width: 100%; margin: 0.4rem 0 0; padding: 0.65rem 1rem; font: 600 0.95rem var(--ui); color: var(--accento); background: color-mix(in srgb, var(--accento) 6%, white); border: 1px solid color-mix(in srgb, var(--accento) 25%, white); border-radius: 999px; cursor: pointer; }
+  .pv-tutte:hover { background: color-mix(in srgb, var(--accento) 11%, white); }
+
+  /* A: pagine dell'indice */
+  .pv-pagine img { display: block; width: 100%; height: auto; border: 1px solid var(--riga); border-radius: 8px; background: white; margin: 0 0 0.6rem; }
+</style>
