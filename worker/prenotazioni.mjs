@@ -279,6 +279,26 @@ async function creaEvento(env, aDO, l, linkGestione) {
   return { evento: ev.id || null, meet: ev.hangoutLink || ev.conferenceData?.entryPoints?.find((e) => e.entryPointType === 'video')?.uri || null };
 }
 
+// Stanza di Google Meet fissa per un corso di Aula (worker/aula.mjs): un evento di un'ora oggi, senza invitati,
+// il cui link resta valido per tutte le lezioni del corso.
+export async function stanzaMeet(env, aDO, titolo, id) {
+  const ora = Date.now();
+  const ev = await google(env, aDO, 'POST', `/calendars/${calendario(env)}/events?conferenceDataVersion=1&sendUpdates=none`, {
+    summary: `Aula · ${titolo} (stanza fissa)`,
+    description: 'Stanza di Google Meet fissa del corso, creata dalla piattaforma Aula. Gli studenti entrano dal link «Entra in lezione».',
+    start: { dateTime: isoRoma(ora), timeZone: LEZIONI.fusoOrario }, end: { dateTime: isoRoma(ora + ORA_MS), timeZone: LEZIONI.fusoOrario },
+    conferenceData: { createRequest: { requestId: `aula-${id}`, conferenceSolutionKey: { type: 'hangoutsMeet' } } },
+    reminders: { useDefault: false, overrides: [] }, transparency: 'transparent',
+  });
+  let link = ev.hangoutLink || ev.conferenceData?.entryPoints?.find((e) => e.entryPointType === 'video')?.uri || null;
+  if (!link && ev.id) {
+    await new Promise((r) => setTimeout(r, 1500));
+    const ev2 = await google(env, aDO, 'GET', `/calendars/${calendario(env)}/events/${encodeURIComponent(ev.id)}`).catch(() => ({}));
+    link = ev2.hangoutLink || null;
+  }
+  return link;
+}
+
 // ---------- Stripe ----------
 function campiStripe(oggetto, prefisso = '', fuori = new URLSearchParams()) {
   for (const [k, v] of Object.entries(oggetto)) {

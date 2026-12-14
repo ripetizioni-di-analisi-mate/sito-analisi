@@ -54,6 +54,7 @@ import { esercizioRisolto, quizSbagliato, ripassoOggi, registraVista, progressi,
 import { inviaCodaPromemoria, provaPromemoria, inviaATutti, statoPromemoria, PAGINA_DISATTIVATO } from './promemoria.mjs';
 import { creaTabellePrenotazioni, archivioPrenotazioni, gestisciPrenotazioni, avvisiLezioni } from './prenotazioni.mjs';
 import { creaTabelleGruppi, archivioGruppi, archivioFileGruppi, gestisciGruppi } from './gruppi.mjs';
+import { creaTabelleAula, archivioAula, gestisciAula, manutenzioneAula } from './aula.mjs';
 import { creaTabelleInviti, archivioInviti, gestisciInviti, registraInvitato, dopoAcquistoMateria, scontoInvito } from './inviti.mjs';
 import { creaTabelleBenvenuto, archivioBenvenuto, gestisciBenvenuto, scontoBenvenuto } from './benvenuto.mjs';
 import { creaTabelleCodiciPromo, archivioCodiciPromo, gestisciCodiciPromo } from './codici-promo.mjs';
@@ -239,6 +240,8 @@ export class Archivio {
     creaTabelleFermi(this.sql);
     // iscrizioni ai corsi di gruppo e tracce d'esame (worker/gruppi.mjs)
     creaTabelleGruppi(this.sql);
+    // Aula: corsi dal vivo, lezioni contate da sole, pagamenti con bonifico (worker/aula.mjs)
+    creaTabelleAula(this.sql);
     // «Invita un amico»: codici personali, invitati e sconti del 15% (worker/inviti.mjs)
     creaTabelleInviti(this.sql);
     // sconto di benvenuto: account creati dalla barra in basso, 10% sulla prima materia (worker/benvenuto.mjs)
@@ -313,6 +316,7 @@ export class Archivio {
       if (r) return Response.json(r);
     }
     if (pathname.startsWith('/gruppi-')) { const r = archivioGruppi(this, pathname, c); if (r) return Response.json(r); }
+    if (pathname.startsWith('/aula-')) { const r = archivioAula(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/pren-')) { const r = archivioPrenotazioni(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/inv-')) { const r = archivioInviti(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/cp-')) { const r = archivioCodiciPromo(this, pathname, c); if (r) return Response.json(r); }
@@ -1066,6 +1070,7 @@ export default {
       ctx.waitUntil(recuperaOrdiniDigitali(env, { aDO, dopoAcquistoMateria }).catch(() => console.error('acquisti digitali: recupero rinviato')));
       ctx.waitUntil(sincronizzaPostvendita(env, aDO).catch(() => console.error('postvendita: sincronizzazione rinviata')));
       ctx.waitUntil(eseguiInvii(env, false).catch(() => console.log('email automatiche: errore nel ciclo orario')));
+      ctx.waitUntil(manutenzioneAula(env, aDO).catch((e) => console.log('aula: manutenzione', String(e?.message || e))));
       return;
     }
     // A ogni cron (mattina e pomeriggio): pagine nuove o cambiate segnalate ai motori con IndexNow.
@@ -1197,6 +1202,12 @@ export default {
     // ===== corsi di gruppo: iscrizioni, tracce d'esame, elenco per Carmine (worker/gruppi.mjs) =====
     if (p.startsWith('/api/gruppi/') || p === '/admin/gruppi' || p === '/admin/gruppi.csv' || p.startsWith('/admin/gruppi/')) {
       const r = await gestisciGruppi(req, env, ctx, p, { aDO, archivio, firmaToken, leggiToken, json, leggiCookie, emailValida, normalizza });
+      if (r) return r;
+    }
+
+    // ===== Aula: pannello /admin/aula, pagine degli studenti /aula, SMS della banca (worker/aula.mjs) =====
+    if (p === '/aula' || p.startsWith('/aula/') || p.startsWith('/api/aula/') || p === '/admin/aula' || p.startsWith('/admin/aula/')) {
+      const r = await gestisciAula(req, env, ctx, p, { aDO, firmaToken, leggiToken, json, leggiCookie, emailValida, normalizza });
       if (r) return r;
     }
 
