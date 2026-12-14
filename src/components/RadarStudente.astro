@@ -3,8 +3,10 @@
 // versione C con le due linguette; sugli schermi larghi nello spazio vuoto a destra dello spazio personale, su
 // portatili e telefoni sotto «Continua da qui», sempre aperto; materia a scelta dal menu, solo fra quelle in cui
 // lo studente ha già studiato qualcosa).
+// Stesso giorno, dopo aver visto che un account senza studio non mostrava nulla: il grafico compare a tutti gli
+// iscritti e nel menu ci sono tutte le materie, prima quelle dello studente; quelle da sbloccare hanno il lucchetto.
 // La build scrive i totali di ogni materia (stessi numeri della pagina della materia), /api/abilita ciò che ha fatto
-// lo studente; i conti sono in src/lib/abilita.mjs. Senza attività il riquadro non compare.
+// lo studente; i conti sono in src/lib/abilita.mjs. Senza attività il grafico è vuoto.
 import { getCollection } from 'astro:content';
 import { materieL, type Lingua } from '../i18n';
 import { risultatoDi } from '../lib/risposte';
@@ -29,7 +31,7 @@ const totali = materieL(lingua).filter((m) => m.attiva).map((m) => {
   const quiz = m.eserciziDaFare === false;
   const linguaDomande = quiz || !en ? 'it' : 'en';
   return {
-    s: m.slug, t: m.titolo, c: m.colore, pd: linguaDomande === 'it' ? '' : pref,
+    s: m.slug, t: m.titolo, c: m.colore, g: m.gruppo, p: m.prezzo ? 1 : 0, pd: linguaDomande === 'it' ? '' : pref,
     a: m.argomenti.map((a) => {
       const k = `${m.slug}/${a.slug}`;
       return { s: a.slug, b: a.breve, t: teorie.has(k) ? 1 : 0, sv: nSvolti.get(k) || 0, ve: quiz ? 0 : nVerificabili.get(k) || 0, d: nDomande[linguaDomande].get(k) || 0 };
@@ -57,6 +59,7 @@ const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
   /* Su portatili e telefoni: sotto «Continua da qui», a tutta larghezza. */
   html.collegato .spazio-studente { position: relative; }
   .radar-studente { margin: 1.7rem 0 0; font-family: var(--ui); color: var(--inchiostro); }
+  @media (max-width: 720px) { .radar-studente { margin-top: 1.3rem; } .rs-grafico svg { margin: 0.2rem auto 0; } }
   .radar-studente[hidden] { display: none; }
   /* Sugli schermi larghi: nello spazio vuoto a destra della colonna, accanto allo spazio personale. */
   @media (min-width: 1760px) {
@@ -73,11 +76,18 @@ const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
   .rs-materia > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .rs-materia.con-menu { cursor: pointer; }
   .rs-materia.con-menu::after { content: ''; flex: none; width: 0.38rem; height: 0.38rem; margin-bottom: 0.2rem; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); }
-  .rs-menu { position: absolute; z-index: 5; top: calc(100% - 0.1rem); right: 0; min-width: 13.5rem; max-width: min(20rem, 86vw); max-height: 17rem; overflow: auto; margin: 0; padding: 0.3rem; list-style: none; background: #fff; border: 1px solid var(--riga); border-radius: 10px; box-shadow: 0 10px 28px rgba(35, 48, 46, 0.12); font: 400 0.88rem var(--ui); color: var(--inchiostro); }
+  .rs-menu { position: absolute; z-index: 5; top: calc(100% - 0.1rem); right: 0; min-width: 15rem; max-width: min(20rem, 86vw); max-height: 19rem; overflow: auto; margin: 0; padding: 0.3rem; list-style: none; background: #fff; border: 1px solid var(--riga); border-radius: 10px; box-shadow: 0 10px 28px rgba(35, 48, 46, 0.12); font: 400 0.88rem var(--ui); color: var(--inchiostro); }
   .rs-menu[hidden] { display: none; }
   .rs-menu li { display: flex; align-items: center; gap: 0.55rem; margin: 0; padding: 0.5rem 0.6rem; border: 0; border-radius: 7px; cursor: pointer; }
   .rs-menu li::before { content: ''; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--materia, var(--accento)); }
   .rs-menu li:hover { background: color-mix(in srgb, var(--accento) 5%, transparent); }
+  .rs-menu li.rs-gruppo { padding: 0.55rem 0.6rem 0.2rem; font: 700 0.66rem var(--ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--inchiostro-2); cursor: default; }
+  .rs-menu li.rs-gruppo::before { content: none; }
+  .rs-menu li.rs-gruppo:hover { background: none; }
+  .rs-menu li > span { flex: 1; min-width: 0; }
+  .rs-lucchetto { flex: none; width: 0.85rem; height: 0.85rem; color: var(--inchiostro-2); }
+  .rs-materia .rs-lucchetto { margin-right: -0.1rem; }
+  .rs-piede .rs-lucchetto { vertical-align: -0.1em; margin-right: 0.35rem; }
   .rs-menu li[aria-selected='true'] { background: color-mix(in srgb, var(--accento) 8%, transparent); font-weight: 600; }
   .rs-grafico svg { display: block; width: 100%; max-width: 25rem; height: auto; margin: 0.5rem auto 0.2rem; overflow: visible; }
   .rs-anello { fill: none; stroke: color-mix(in srgb, var(--inchiostro-2) 26%, transparent); stroke-width: 1; }
@@ -96,7 +106,7 @@ const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
   @media (prefers-reduced-motion: reduce) { .rs-area, .rs-punto { animation: none; } }
 </style>
 <script>
-  import { calcolaAbilita, calcolaArgomenti, daAllenare, prossimoArgomento, materieStudiate, vertice } from '../lib/abilita.mjs';
+  import { calcolaAbilita, calcolaArgomenti, daAllenare, prossimoArgomento, menuMaterie, vertice } from '../lib/abilita.mjs';
 
   type Voce = { chiave: string; valore: number; nome?: string };
   const T = {
@@ -105,15 +115,18 @@ const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
       // Nome del link accanto a «Da allenare»: la sezione solo quando non ripete il nome dell'abilità.
       sezioni: { teoria: 'Apri', 'esercizi-svolti': 'Apri', esercizi: 'Apri', domande: 'Domande a tempo', '': 'Studia' },
       allenare: 'Da allenare', massimo: 'Tutte le abilità sono al massimo.', prossimo: 'Prossimo argomento', completo: 'Tutti gli argomenti sono completati.', studia: 'Studia',
+      tue: 'Le tue materie', bloccata: 'Materia da sbloccare', sblocca: 'Sblocca', cominciare: 'Per cominciare',
       grafico: (m: string) => `Grafico di ${m}`,
     },
     en: {
       abilita: { teoria: 'Theory', svolti: 'Worked examples', dafare: 'Exercises', velocita: 'Speed', precisione: 'Accuracy', costanza: 'Consistency' },
       sezioni: { teoria: 'Open', 'esercizi-svolti': 'Open', esercizi: 'Open', domande: 'Timed questions', '': 'Study' },
       allenare: 'To practise', massimo: 'Every skill is at its maximum.', prossimo: 'Next topic', completo: 'Every topic is completed.', studia: 'Study',
+      tue: 'Your courses', bloccata: 'Course to unlock', sblocca: 'Unlock', cominciare: 'To get started',
       grafico: (m: string) => `Chart for ${m}`,
     },
   };
+  const LUCCHETTO = '<svg class="rs-lucchetto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const ricorda = (chiave: string, valore?: string) => {
     try { if (valore === undefined) return localStorage.getItem(chiave); localStorage.setItem(chiave, valore); } catch { /* memoria del browser non disponibile */ }
@@ -132,18 +145,23 @@ const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
     return [parole.slice(0, meglio).join(' '), parole.slice(meglio).join(' ')];
   }
 
+  // Al telefono il grafico è più piccolo (14/12/2026, Carmine: «un po' meno invadente sul cellulare»).
+  const piccolo = () => matchMedia('(max-width: 720px)').matches;
   function disegna(voci: Voce[], nomi: (v: Voce) => string, argomenti: boolean, titolo: string) {
     const n = voci.length;
-    const cx = 184, cy = argomenti ? 158 : 150, R = argomenti ? 92 : 104, alto = argomenti ? 316 : 300;
+    const mini = piccolo();
+    const cx = 184;
+    const [cy, R, alto] = mini ? (argomenti ? [118, 70, 236] : [100, 66, 200]) : (argomenti ? [158, 92, 316] : [150, 104, 300]);
     const p = (i: number, r: number) => vertice(i, n, r, cx, cy).map((x: number) => x.toFixed(1));
     const poligono = (f: (v: Voce) => number) => voci.map((v, i) => p(i, R * f(v)).join(',')).join(' ');
     const pieno = (v: Voce) => Math.max(v.valore, 0.03);
-    const debole = argomenti ? -1 : voci.reduce((m, v, i) => (v.valore < voci[m].valore ? i : m), 0);
+    const debole = argomenti || voci.every((v) => v.valore === 0) ? -1 : voci.reduce((m, v, i) => (v.valore < voci[m].valore ? i : m), 0);
     let s = '';
     for (const f of [1, 0.75, 0.5, 0.25]) s += `<polygon class="rs-anello" points="${poligono(() => f)}"/>`;
     voci.forEach((_, i) => { const [x, y] = p(i, R); s += `<line class="rs-raggio" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`; });
-    s += `<polygon class="rs-area" style="--rs-cy:${cy}px" points="${poligono(pieno)}"/>`;
-    voci.forEach((v, i) => {
+    const vuoto = voci.every((v) => v.valore === 0);
+    if (!vuoto) s += `<polygon class="rs-area" style="--rs-cy:${cy}px" points="${poligono(pieno)}"/>`;
+    if (!vuoto) voci.forEach((v, i) => {
       const [x, y] = p(i, R * pieno(v));
       s += `<circle class="rs-punto" cx="${x}" cy="${y}" r="3.2"><title>${esc(nomi(v))}: ${Math.round(v.valore * 100)}%</title></circle>`;
     });
@@ -171,48 +189,63 @@ const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
     const pref = en ? '/en' : '';
     let catalogo: any[] = [];
     try { catalogo = JSON.parse(box.querySelector('[data-rs-totali]')!.textContent || '[]'); } catch { return; }
-    const risposta = await fetch('/api/abilita', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    const materie = materieStudiate(catalogo, risposta);
-    if (!materie.length) return;
+    const risposta = (await fetch('/api/abilita', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)) || { materie: {} };
+    if (!catalogo.length) return;
+    // Materie dell'account: le scrive il Worker su <html data-materie>, come per le spunte «Sbloccata» della home.
+    const account = (document.documentElement.dataset.materie || '').split(/\s+/).filter(Boolean);
+    const menuDati = menuMaterie(catalogo, risposta, account);
 
     const q = <E extends HTMLElement>(s: string) => box.querySelector<E>(s)!;
     const bottone = q<HTMLButtonElement>('[data-rs-materia]');
     const menu = q<HTMLUListElement>('[data-rs-menu]');
     const schede = [...box.querySelectorAll<HTMLButtonElement>('[data-rs-scheda]')];
-    let materia = materie.find((m: any) => m.s === ricorda('abilita-materia')) || materie[0];
+    // Si apre sulla materia scelta l'ultima volta, poi sull'ultima studiata o sulla prima dell'account; un account nuovo parte da Analisi 1.
+    let materia = catalogo.find((m: any) => m.s === ricorda('abilita-materia')) || menuDati.tue[0] || catalogo.find((m: any) => m.s === 'analisi-1') || catalogo[0];
     let scheda = ricorda('abilita-scheda') === 'argomenti' ? 'argomenti' : 'abilita';
 
     function mostra() {
       const fatti = risposta.materie[materia.s];
       const argomenti = scheda === 'argomenti';
+      const bloccata = menuDati.bloccata(materia);
       schede.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.rsScheda === scheda)));
-      bottone.innerHTML = `<span>${esc(materia.t)}</span>`;
-      menu.querySelectorAll('li').forEach((li) => li.setAttribute('aria-selected', String(li.dataset.rsVoce === materia.s)));
+      bottone.innerHTML = `${bloccata ? LUCCHETTO : ''}<span>${esc(materia.t)}</span>`;
+      menu.querySelectorAll('li[data-rs-voce]').forEach((li) => li.setAttribute('aria-selected', String((li as HTMLElement).dataset.rsVoce === materia.s)));
       const voci: Voce[] = argomenti ? calcolaArgomenti(materia, fatti) : calcolaAbilita(materia, fatti);
       const nomi = (v: Voce) => (argomenti ? v.nome! : (t.abilita as Record<string, string>)[v.chiave]);
       q('[data-rs-grafico]').innerHTML = voci.length >= 3 ? disegna(voci, nomi, argomenti, t.grafico(materia.t)) : '';
       const piede = q('[data-rs-piede]');
-      if (argomenti) {
-        const prossimo = prossimoArgomento(materia, fatti, pref);
+      const freccia = '<span aria-hidden="true">→</span>';
+      const prossimo = prossimoArgomento(materia, fatti, pref);
+      if (bloccata) {
+        piede.innerHTML = `<span>${LUCCHETTO}${t.bloccata}</span><a href="${esc(`${pref}/${materia.s}/sblocca`)}">${t.sblocca} ${freccia}</a>`;
+      } else if (!menuDati.studiata(materia)) {
+        piede.innerHTML = prossimo ? `<span>${t.cominciare}: ${esc(prossimo.nome)}</span><a href="${esc(prossimo.href)}">${t.studia} ${freccia}</a>` : '';
+      } else if (argomenti) {
         piede.innerHTML = prossimo
-          ? `<span>${t.prossimo}: ${esc(prossimo.nome)}</span><a href="${esc(prossimo.href)}">${t.studia} <span aria-hidden="true">→</span></a>`
+          ? `<span>${t.prossimo}: ${esc(prossimo.nome)}</span><a href="${esc(prossimo.href)}">${t.studia} ${freccia}</a>`
           : `<span>${t.completo}</span>`;
       } else {
         const debole = daAllenare(materia, fatti, pref);
         piede.innerHTML = debole
-          ? `<span>${t.allenare}: ${(t.abilita as Record<string, string>)[debole.chiave]}</span><a href="${esc(debole.href)}">${(t.sezioni as Record<string, string>)[debole.sezione]} <span aria-hidden="true">→</span></a>`
+          ? `<span>${t.allenare}: ${(t.abilita as Record<string, string>)[debole.chiave]}</span><a href="${esc(debole.href)}">${(t.sezioni as Record<string, string>)[debole.sezione]} ${freccia}</a>`
           : `<span>${t.massimo}</span>`;
       }
     }
 
-    // Menu delle materie: solo se lo studente ne ha studiata più di una.
+    // Menu delle materie: prima quelle dello studente, poi le altre per area; il lucchetto segna quelle da sbloccare.
     const chiudi = () => { menu.hidden = true; bottone.setAttribute('aria-expanded', 'false'); };
-    if (materie.length > 1) {
+    const voce = (m: any) => `<li role="option" tabindex="0" data-rs-voce="${esc(m.s)}" style="--materia: ${esc(m.c || '')}"><span>${esc(m.t)}</span>${menuDati.bloccata(m) ? LUCCHETTO : ''}</li>`;
+    const gruppo = (nome: string, materie: any[]) => (materie.length ? `<li class="rs-gruppo" role="presentation">${esc(nome)}</li>${materie.map(voce).join('')}` : '');
+    if (catalogo.length > 1) {
       bottone.classList.add('con-menu');
-      menu.innerHTML = materie.map((m: any) => `<li role="option" tabindex="0" data-rs-voce="${esc(m.s)}" style="--materia: ${esc(m.c || '')}">${esc(m.t)}</li>`).join('');
-      bottone.addEventListener('click', () => { menu.hidden = !menu.hidden; bottone.setAttribute('aria-expanded', String(!menu.hidden)); });
+      menu.innerHTML = gruppo(t.tue, menuDati.tue) + menuDati.gruppi.map((g: any) => gruppo(g.nome, g.materie)).join('');
+      bottone.addEventListener('click', () => {
+        menu.hidden = !menu.hidden;
+        bottone.setAttribute('aria-expanded', String(!menu.hidden));
+        if (!menu.hidden) menu.querySelector<HTMLElement>('li[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+      });
       const scegli = (li: HTMLElement | null) => {
-        const scelta = materie.find((m: any) => m.s === li?.dataset.rsVoce);
+        const scelta = catalogo.find((m: any) => m.s === li?.dataset.rsVoce);
         if (!scelta) return;
         materia = scelta;
         ricorda('abilita-materia', materia.s);
@@ -228,6 +261,7 @@ const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
       bottone.disabled = true;
     }
     schede.forEach((b) => b.addEventListener('click', () => { scheda = b.dataset.rsScheda!; ricorda('abilita-scheda', scheda); mostra(); }));
+    matchMedia('(max-width: 720px)').addEventListener('change', mostra);
     mostra();
     box.hidden = false;
   })();

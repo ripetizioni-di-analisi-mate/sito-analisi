@@ -72,8 +72,36 @@ export function prossimoArgomento(totali, fatti, pref = '') {
 /** Materie da mettere nel menu: quelle del catalogo in cui lo studente ha studiato qualcosa, dalla più recente. */
 export function materieStudiate(catalogo, risposta) {
   const fatti = risposta?.materie || {};
-  const attiva = (f) => Boolean(f && (f.risposte > 0 || Object.values(f.argomenti || {}).some((a) => a.teoria || a.schede > 0 || a.esercizi > 0 || a.domande > 0)));
-  return catalogo.filter((t) => attiva(fatti[t.s])).sort((x, y) => (fatti[y.s].ultimo || 0) - (fatti[x.s].ultimo || 0));
+  return catalogo.filter((t) => haAttivita(fatti[t.s])).sort((x, y) => (fatti[y.s].ultimo || 0) - (fatti[x.s].ultimo || 0));
+}
+
+/** Vero se nella materia lo studente ha fatto qualcosa. */
+export function haAttivita(fatti) {
+  return Boolean(fatti && (fatti.risposte > 0 || Object.values(fatti.argomenti || {}).some((a) => a.teoria || a.schede > 0 || a.esercizi > 0 || a.domande > 0)));
+}
+
+/**
+ * Menu delle materie per tutti (14/12/2026): prima «le tue» (quelle studiate, dalla più recente, poi quelle
+ * dell'account), poi le altre divise per area. Una materia a pagamento (p: 1) che non è nell'account è bloccata.
+ */
+export function menuMaterie(catalogo, risposta, account = []) {
+  const fatti = risposta?.materie || {};
+  const mie = new Set(account);
+  const bloccata = (t) => Boolean(t.p) && !mie.has(t.s);
+  const studiate = materieStudiate(catalogo, risposta);
+  const viste = new Set(studiate.map((t) => t.s));
+  const tue = [...studiate, ...catalogo.filter((t) => !viste.has(t.s) && t.p && mie.has(t.s))];
+  const prese = new Set(tue.map((t) => t.s));
+  const gruppi = [];
+  for (const t of catalogo) {
+    if (prese.has(t.s)) continue;
+    let g = gruppi.find((x) => x.nome === t.g);
+    if (!g) gruppi.push((g = { nome: t.g, materie: [] }));
+    g.materie.push(t);
+  }
+  // Materia aperta all'inizio: l'ultima studiata, poi la prima dell'account, poi la prima del catalogo.
+  const iniziale = tue[0] || catalogo[0] || null;
+  return { tue, gruppi, bloccata, iniziale, studiata: (t) => haAttivita(fatti[t.s]) };
 }
 
 /** Punti del poligono regolare con n vertici, primo in alto, in senso orario. */

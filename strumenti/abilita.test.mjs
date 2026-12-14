@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { calcolaAbilita, calcolaArgomenti, daAllenare, prossimoArgomento, materieStudiate, GIORNI_PIENI } from '../src/lib/abilita.mjs';
+import { calcolaAbilita, calcolaArgomenti, daAllenare, prossimoArgomento, materieStudiate, menuMaterie, GIORNI_PIENI } from '../src/lib/abilita.mjs';
 
 // L'archivio importa dati in TypeScript e JSON: come negli altri test, si prepara un pacchetto con rolldown.
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -83,6 +83,26 @@ test('nel menu entrano solo le materie studiate, dalla più recente', () => {
   } };
   assert.deepEqual(materieStudiate(catalogo, risposta).map((m) => m.s), ['fisica-1', 'analisi-1']);
   assert.deepEqual(materieStudiate(catalogo, {}), []);
+});
+
+test('il menu per tutti mette prima le materie dello studente e segna quelle bloccate', () => {
+  const catalogo = [
+    { s: 'precorso', t: 'Precorso', g: 'Università', p: 1, a: [] },
+    { s: 'analisi-1', t: 'Analisi matematica 1', g: 'Università', p: 1, a: [] },
+    { s: 'fisica-1', t: 'Fisica 1', g: 'Università', p: 1, a: [] },
+    { s: 'matematica-da-zero', t: 'Matematica zero', g: 'Percorso per principianti', p: 0, a: [] },
+  ];
+  const risposta = { materie: { 'fisica-1': { ...FATTI, ultimo: 5 } } };
+  const m = menuMaterie(catalogo, risposta, ['analisi-1']);
+  assert.deepEqual(m.tue.map((t) => t.s), ['fisica-1', 'analisi-1']); // studiata, poi quella dell'account
+  assert.deepEqual(m.gruppi.map((g) => [g.nome, g.materie.map((t) => t.s)]), [['Università', ['precorso']], ['Percorso per principianti', ['matematica-da-zero']]]);
+  assert.equal(m.iniziale.s, 'fisica-1');
+  assert.deepEqual(catalogo.map((t) => m.bloccata(t)), [true, false, true, false]); // gratuita con l'account: mai bloccata
+  // Account nuovo: nessuna materia «tua», si parte dalla prima del catalogo e tutto il catalogo è nel menu.
+  const nuovo = menuMaterie(catalogo, { materie: {} }, []);
+  assert.deepEqual(nuovo.tue, []);
+  assert.equal(nuovo.iniziale.s, 'precorso');
+  assert.equal(nuovo.gruppi.flatMap((g) => g.materie).length, 4);
 });
 
 test('l’archivio riassume per materia ciò che ha fatto lo studente', () => {
