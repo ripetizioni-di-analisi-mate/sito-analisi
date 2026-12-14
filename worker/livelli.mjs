@@ -338,6 +338,51 @@ export function progressi(ar, c) {
   } : undefined;
   return { argomenti: out, esame: e?.data || null, ...(dettaglio ? { dettaglio } : {}) };
 }
+// Grafico «Abilità e argomenti» in home (src/components/RadarStudente.astro): per ogni materia in cui lo studente
+// ha studiato qualcosa, gli stessi conteggi per argomento di progressi() e in più le risposte alle domande a tempo
+// (date, corrette, corrette entro il tempo veloce), i giorni di studio delle ultime due settimane e l'ultima attività.
+// I totali di ogni materia (schede, esercizi verificabili, domande) li conosce la pagina: qui solo ciò che ha fatto lo studente.
+export const GIORNI_COSTANZA = 14;
+export function abilita(ar, c) {
+  const { email } = c;
+  const materie = {};
+  const m = (slug) => (materie[slug] ??= { argomenti: {}, risposte: 0, corrette: 0, veloci: 0, giorni: 0, ultimo: 0 });
+  const voce = (slug, a) => (m(slug).argomenti[a] ??= { teoria: false, schede: 0, esercizi: 0, domande: 0 });
+  const oggi = giornoRoma();
+  const da = spostaGiorno(oggi, -(GIORNI_COSTANZA - 1));
+  const giorni = {};
+  const attivita = (slug, quando) => {
+    if (!slug || !quando) return;
+    const r = m(slug);
+    if (quando > r.ultimo) r.ultimo = quando;
+    const g = giornoRoma(quando);
+    if (g >= da && g <= oggi) (giorni[slug] ??= new Set()).add(g);
+  };
+  for (const r of ar.righe('SELECT materia, argomento, tipo, quando FROM viste WHERE email = ?', email)) {
+    if (!r.materia || !r.argomento) continue;
+    if (r.tipo === 'teoria') voce(r.materia, r.argomento).teoria = true;
+    else if (r.tipo === 'esercizi-svolti') voce(r.materia, r.argomento).schede += 1;
+    attivita(r.materia, r.quando);
+  }
+  for (const r of ar.righe('SELECT materia, argomento, quando FROM esercizi WHERE email = ?', email)) {
+    if (!r.materia || !r.argomento) continue;
+    voce(r.materia, r.argomento).esercizi += 1;
+    attivita(r.materia, r.quando);
+  }
+  for (const r of ar.righe('SELECT materia, argomento, COUNT(DISTINCT domanda) AS k FROM risposte WHERE email = ? AND corretta = 1 GROUP BY materia, argomento', email)) {
+    if (r.materia && r.argomento) voce(r.materia, r.argomento).domande = r.k;
+  }
+  for (const r of ar.righe('SELECT materia, COUNT(*) AS n, COALESCE(SUM(corretta), 0) AS ok, COALESCE(SUM(veloce), 0) AS veloci, MAX(quando) AS ultimo FROM risposte WHERE email = ? GROUP BY materia', email)) {
+    if (!r.materia) continue;
+    Object.assign(m(r.materia), { risposte: r.n, corrette: r.ok, veloci: r.veloci });
+    if (r.ultimo > m(r.materia).ultimo) m(r.materia).ultimo = r.ultimo;
+  }
+  for (const r of ar.righe('SELECT materia, giorno FROM risposte WHERE email = ? AND giorno BETWEEN ? AND ? GROUP BY materia, giorno', email, da, oggi)) {
+    if (r.materia) (giorni[r.materia] ??= new Set()).add(r.giorno);
+  }
+  for (const [slug, g] of Object.entries(giorni)) m(slug).giorni = g.size;
+  return { materie, giorniCostanza: GIORNI_COSTANZA };
+}
 export function salvaEsame(ar, c) {
   if (c.data) ar.sql.exec(`INSERT INTO esami (email, materia, data) VALUES (?, ?, ?) ON CONFLICT(email, materia) DO UPDATE SET data = excluded.data`, c.email, c.materia, c.data);
   else ar.sql.exec('DELETE FROM esami WHERE email = ? AND materia = ?', c.email, c.materia);

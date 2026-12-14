@@ -1,0 +1,234 @@
+---
+// Grafico «Abilità e argomenti» nello spazio personale della home (14/12/2026, scelte di Carmine sulle anteprime:
+// versione C con le due linguette; sugli schermi larghi nello spazio vuoto a destra dello spazio personale, su
+// portatili e telefoni sotto «Continua da qui», sempre aperto; materia a scelta dal menu, solo fra quelle in cui
+// lo studente ha già studiato qualcosa).
+// La build scrive i totali di ogni materia (stessi numeri della pagina della materia), /api/abilita ciò che ha fatto
+// lo studente; i conti sono in src/lib/abilita.mjs. Senza attività il riquadro non compare.
+import { getCollection } from 'astro:content';
+import { materieL, type Lingua } from '../i18n';
+import { risultatoDi } from '../lib/risposte';
+interface Props { lingua: Lingua }
+const { lingua } = Astro.props;
+const en = lingua === 'en';
+const pref = en ? '/en' : '';
+const [teoria, svolti, dafare, domandeIt, domandeEn] = await Promise.all([
+  getCollection('teoria'), getCollection('svolti'), getCollection('dafare'), getCollection('domande'), en ? getCollection('domande_en') : Promise.resolve([]),
+]);
+const conta = (lista: { id: string }[]) => {
+  const n = new Map<string, number>();
+  for (const v of lista) { const k = v.id.split('/').slice(0, 2).join('/'); n.set(k, (n.get(k) || 0) + 1); }
+  return n;
+};
+const teorie = new Set(teoria.map((v) => v.id));
+const nSvolti = conta(svolti);
+const nVerificabili = conta(dafare.filter((v) => risultatoDi(v)));
+const nDomande = { it: conta(domandeIt), en: conta(domandeEn) };
+const totali = materieL(lingua).filter((m) => m.attiva).map((m) => {
+  // Come nella pagina della materia: le materie a soli quiz non hanno esercizi da fare e hanno le domande in italiano.
+  const quiz = m.eserciziDaFare === false;
+  const linguaDomande = quiz || !en ? 'it' : 'en';
+  return {
+    s: m.slug, t: m.titolo, c: m.colore, pd: linguaDomande === 'it' ? '' : pref,
+    a: m.argomenti.map((a) => {
+      const k = `${m.slug}/${a.slug}`;
+      return { s: a.slug, b: a.breve, t: teorie.has(k) ? 1 : 0, sv: nSvolti.get(k) || 0, ve: quiz ? 0 : nVerificabili.get(k) || 0, d: nDomande[linguaDomande].get(k) || 0 };
+    }),
+  };
+});
+const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
+---
+<aside class="radar-studente" data-radar-studente data-lingua={en ? 'en' : 'it'} aria-label={en ? 'Skills and topics' : 'Abilità e argomenti'} hidden>
+  <div class="rs-testa">
+    <div class="rs-schede" role="tablist">
+      <button type="button" role="tab" data-rs-scheda="abilita" aria-selected="true">{en ? 'Skills' : 'Abilità'}</button>
+      <button type="button" role="tab" data-rs-scheda="argomenti" aria-selected="false">{en ? 'Topics' : 'Argomenti'}</button>
+    </div>
+    <div class="rs-scelta">
+      <button type="button" class="rs-materia" data-rs-materia aria-haspopup="listbox" aria-expanded="false"></button>
+      <ul class="rs-menu" data-rs-menu role="listbox" hidden></ul>
+    </div>
+  </div>
+  <div class="rs-grafico" data-rs-grafico></div>
+  <p class="rs-piede" data-rs-piede></p>
+  <script type="application/json" data-rs-totali set:html={dati}></script>
+</aside>
+<style is:global>
+  /* Su portatili e telefoni: sotto «Continua da qui», a tutta larghezza. */
+  html.collegato .spazio-studente { position: relative; }
+  .radar-studente { margin: 1.7rem 0 0; font-family: var(--ui); color: var(--inchiostro); }
+  .radar-studente[hidden] { display: none; }
+  /* Sugli schermi larghi: nello spazio vuoto a destra della colonna, accanto allo spazio personale. */
+  @media (min-width: 1760px) {
+    .radar-studente { position: absolute; left: calc(100% + 2.6rem); top: 0.35rem; width: min(23rem, calc(50vw - 34.5rem)); margin: 0; }
+  }
+  .rs-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--riga); }
+  .rs-schede { display: flex; gap: 1.1rem; }
+  .rs-schede button { appearance: none; border: 0; background: none; margin: 0 0 -1px; padding: 0 0 0.55rem; border-bottom: 2px solid transparent; font: 600 0.72rem var(--ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--inchiostro-2); cursor: pointer; }
+  .rs-schede button:hover { color: var(--inchiostro); }
+  .rs-schede button[aria-selected='true'] { color: var(--accento); font-weight: 700; border-bottom-color: var(--accento); }
+  .rs-schede button:focus-visible, .rs-materia:focus-visible, .rs-menu li:focus-visible, .rs-piede a:focus-visible { outline: 2px solid var(--accento); outline-offset: 3px; border-radius: 2px; }
+  .rs-scelta { position: relative; min-width: 0; padding-bottom: 0.55rem; }
+  .rs-materia { appearance: none; border: 0; background: none; margin: 0; padding: 0; max-width: 100%; display: inline-flex; align-items: center; gap: 0.4rem; font: 600 0.8rem var(--ui); color: var(--inchiostro); text-align: right; }
+  .rs-materia > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rs-materia.con-menu { cursor: pointer; }
+  .rs-materia.con-menu::after { content: ''; flex: none; width: 0.38rem; height: 0.38rem; margin-bottom: 0.2rem; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); }
+  .rs-menu { position: absolute; z-index: 5; top: calc(100% - 0.1rem); right: 0; min-width: 13.5rem; max-width: min(20rem, 86vw); max-height: 17rem; overflow: auto; margin: 0; padding: 0.3rem; list-style: none; background: #fff; border: 1px solid var(--riga); border-radius: 10px; box-shadow: 0 10px 28px rgba(35, 48, 46, 0.12); font: 400 0.88rem var(--ui); color: var(--inchiostro); }
+  .rs-menu[hidden] { display: none; }
+  .rs-menu li { display: flex; align-items: center; gap: 0.55rem; margin: 0; padding: 0.5rem 0.6rem; border: 0; border-radius: 7px; cursor: pointer; }
+  .rs-menu li::before { content: ''; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--materia, var(--accento)); }
+  .rs-menu li:hover { background: color-mix(in srgb, var(--accento) 5%, transparent); }
+  .rs-menu li[aria-selected='true'] { background: color-mix(in srgb, var(--accento) 8%, transparent); font-weight: 600; }
+  .rs-grafico svg { display: block; width: 100%; max-width: 25rem; height: auto; margin: 0.5rem auto 0.2rem; overflow: visible; }
+  .rs-anello { fill: none; stroke: color-mix(in srgb, var(--inchiostro-2) 26%, transparent); stroke-width: 1; }
+  .rs-raggio { stroke: color-mix(in srgb, var(--inchiostro-2) 20%, transparent); stroke-width: 1; }
+  .rs-area { fill: color-mix(in srgb, var(--accento) 16%, transparent); stroke: var(--accento); stroke-width: 2; stroke-linejoin: round; transform-box: view-box; transform-origin: 184px var(--rs-cy, 150px); animation: rs-cresce 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .rs-punto { fill: var(--carta); stroke: var(--accento); stroke-width: 2; animation: rs-compare 0.3s 0.4s ease-out both; }
+  .rs-voce { font: 600 0.8rem var(--ui); fill: var(--inchiostro); }
+  .rs-voce.piccola { font-size: 0.74rem; }
+  .rs-voce.minima { font-size: 0.68rem; }
+  .rs-voce.debole { fill: var(--bronzo); }
+  .rs-piede { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0; padding-top: 0.6rem; border-top: 1px solid var(--riga); font-size: 0.86rem; color: var(--inchiostro-2); }
+  .rs-piede a { font-weight: 600; color: var(--azione); text-decoration: none; white-space: nowrap; }
+  .rs-piede a:hover { text-decoration: underline; }
+  @keyframes rs-cresce { from { transform: scale(0.2); opacity: 0; } }
+  @keyframes rs-compare { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .rs-area, .rs-punto { animation: none; } }
+</style>
+<script>
+  import { calcolaAbilita, calcolaArgomenti, daAllenare, prossimoArgomento, materieStudiate, vertice } from '../lib/abilita.mjs';
+
+  type Voce = { chiave: string; valore: number; nome?: string };
+  const T = {
+    it: {
+      abilita: { teoria: 'Teoria', svolti: 'Esercizi svolti', dafare: 'Esercizi da fare', velocita: 'Velocità', precisione: 'Precisione', costanza: 'Costanza' },
+      // Nome del link accanto a «Da allenare»: la sezione solo quando non ripete il nome dell'abilità.
+      sezioni: { teoria: 'Apri', 'esercizi-svolti': 'Apri', esercizi: 'Apri', domande: 'Domande a tempo', '': 'Studia' },
+      allenare: 'Da allenare', massimo: 'Tutte le abilità sono al massimo.', prossimo: 'Prossimo argomento', completo: 'Tutti gli argomenti sono completati.', studia: 'Studia',
+      grafico: (m: string) => `Grafico di ${m}`,
+    },
+    en: {
+      abilita: { teoria: 'Theory', svolti: 'Worked examples', dafare: 'Exercises', velocita: 'Speed', precisione: 'Accuracy', costanza: 'Consistency' },
+      sezioni: { teoria: 'Open', 'esercizi-svolti': 'Open', esercizi: 'Open', domande: 'Timed questions', '': 'Study' },
+      allenare: 'To practise', massimo: 'Every skill is at its maximum.', prossimo: 'Next topic', completo: 'Every topic is completed.', studia: 'Study',
+      grafico: (m: string) => `Chart for ${m}`,
+    },
+  };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const ricorda = (chiave: string, valore?: string) => {
+    try { if (valore === undefined) return localStorage.getItem(chiave); localStorage.setItem(chiave, valore); } catch { /* memoria del browser non disponibile */ }
+    return null;
+  };
+
+  // Nome di un vertice su una o due righe: sui lati le parole si dividono a metà, così non escono dal riquadro.
+  function righe(nome: string, spezza: boolean) {
+    const parole = nome.split(' ');
+    if (!spezza || parole.length < 2 || nome.length <= 11) return [nome];
+    let meglio = 1, scarto = Infinity;
+    for (let i = 1; i < parole.length; i++) {
+      const d = Math.abs(parole.slice(0, i).join(' ').length - parole.slice(i).join(' ').length);
+      if (d < scarto) { scarto = d; meglio = i; }
+    }
+    return [parole.slice(0, meglio).join(' '), parole.slice(meglio).join(' ')];
+  }
+
+  function disegna(voci: Voce[], nomi: (v: Voce) => string, argomenti: boolean, titolo: string) {
+    const n = voci.length;
+    const cx = 184, cy = argomenti ? 158 : 150, R = argomenti ? 92 : 104, alto = argomenti ? 316 : 300;
+    const p = (i: number, r: number) => vertice(i, n, r, cx, cy).map((x: number) => x.toFixed(1));
+    const poligono = (f: (v: Voce) => number) => voci.map((v, i) => p(i, R * f(v)).join(',')).join(' ');
+    const pieno = (v: Voce) => Math.max(v.valore, 0.03);
+    const debole = argomenti ? -1 : voci.reduce((m, v, i) => (v.valore < voci[m].valore ? i : m), 0);
+    let s = '';
+    for (const f of [1, 0.75, 0.5, 0.25]) s += `<polygon class="rs-anello" points="${poligono(() => f)}"/>`;
+    voci.forEach((_, i) => { const [x, y] = p(i, R); s += `<line class="rs-raggio" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`; });
+    s += `<polygon class="rs-area" style="--rs-cy:${cy}px" points="${poligono(pieno)}"/>`;
+    voci.forEach((v, i) => {
+      const [x, y] = p(i, R * pieno(v));
+      s += `<circle class="rs-punto" cx="${x}" cy="${y}" r="3.2"><title>${esc(nomi(v))}: ${Math.round(v.valore * 100)}%</title></circle>`;
+    });
+    const classe = argomenti ? (n > 10 ? ' minima' : ' piccola') : '';
+    const passo = argomenti ? (n > 10 ? 11.5 : 12.5) : 13;
+    voci.forEach((v, i) => {
+      const angolo = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+      const c = Math.cos(angolo), sn = Math.sin(angolo);
+      const ancora = Math.abs(c) < 0.15 ? 'middle' : c > 0 ? 'start' : 'end';
+      const r = righe(nomi(v), argomenti);
+      const [x, y] = vertice(i, n, R + 13, cx, cy);
+      // In alto il testo sta sopra il vertice, in basso sotto, sui lati centrato sulla sua altezza.
+      const primo = sn < -0.8 ? y - 2 - (r.length - 1) * passo : sn > 0.8 ? y + 11 : y + 4 - ((r.length - 1) * passo) / 2;
+      s += `<text class="rs-voce${classe}${i === debole && v.valore < 1 ? ' debole' : ''}" text-anchor="${ancora}">${r.map((t, k) => `<tspan x="${x.toFixed(1)}" y="${(primo + k * passo).toFixed(1)}">${esc(t)}</tspan>`).join('')}</text>`;
+    });
+    const descrizione = voci.map((v) => `${nomi(v)} ${Math.round(v.valore * 100)}%`).join(', ');
+    return `<svg viewBox="0 0 368 ${alto}" role="img" aria-label="${esc(`${titolo}: ${descrizione}`)}">${s}</svg>`;
+  }
+
+  (async () => {
+    const box = document.querySelector<HTMLElement>('[data-radar-studente]');
+    if (!box || !document.documentElement.classList.contains('collegato')) return;
+    const en = box.dataset.lingua === 'en';
+    const t = en ? T.en : T.it;
+    const pref = en ? '/en' : '';
+    let catalogo: any[] = [];
+    try { catalogo = JSON.parse(box.querySelector('[data-rs-totali]')!.textContent || '[]'); } catch { return; }
+    const risposta = await fetch('/api/abilita', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const materie = materieStudiate(catalogo, risposta);
+    if (!materie.length) return;
+
+    const q = <E extends HTMLElement>(s: string) => box.querySelector<E>(s)!;
+    const bottone = q<HTMLButtonElement>('[data-rs-materia]');
+    const menu = q<HTMLUListElement>('[data-rs-menu]');
+    const schede = [...box.querySelectorAll<HTMLButtonElement>('[data-rs-scheda]')];
+    let materia = materie.find((m: any) => m.s === ricorda('abilita-materia')) || materie[0];
+    let scheda = ricorda('abilita-scheda') === 'argomenti' ? 'argomenti' : 'abilita';
+
+    function mostra() {
+      const fatti = risposta.materie[materia.s];
+      const argomenti = scheda === 'argomenti';
+      schede.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.rsScheda === scheda)));
+      bottone.innerHTML = `<span>${esc(materia.t)}</span>`;
+      menu.querySelectorAll('li').forEach((li) => li.setAttribute('aria-selected', String(li.dataset.rsVoce === materia.s)));
+      const voci: Voce[] = argomenti ? calcolaArgomenti(materia, fatti) : calcolaAbilita(materia, fatti);
+      const nomi = (v: Voce) => (argomenti ? v.nome! : (t.abilita as Record<string, string>)[v.chiave]);
+      q('[data-rs-grafico]').innerHTML = voci.length >= 3 ? disegna(voci, nomi, argomenti, t.grafico(materia.t)) : '';
+      const piede = q('[data-rs-piede]');
+      if (argomenti) {
+        const prossimo = prossimoArgomento(materia, fatti, pref);
+        piede.innerHTML = prossimo
+          ? `<span>${t.prossimo}: ${esc(prossimo.nome)}</span><a href="${esc(prossimo.href)}">${t.studia} <span aria-hidden="true">→</span></a>`
+          : `<span>${t.completo}</span>`;
+      } else {
+        const debole = daAllenare(materia, fatti, pref);
+        piede.innerHTML = debole
+          ? `<span>${t.allenare}: ${(t.abilita as Record<string, string>)[debole.chiave]}</span><a href="${esc(debole.href)}">${(t.sezioni as Record<string, string>)[debole.sezione]} <span aria-hidden="true">→</span></a>`
+          : `<span>${t.massimo}</span>`;
+      }
+    }
+
+    // Menu delle materie: solo se lo studente ne ha studiata più di una.
+    const chiudi = () => { menu.hidden = true; bottone.setAttribute('aria-expanded', 'false'); };
+    if (materie.length > 1) {
+      bottone.classList.add('con-menu');
+      menu.innerHTML = materie.map((m: any) => `<li role="option" tabindex="0" data-rs-voce="${esc(m.s)}" style="--materia: ${esc(m.c || '')}">${esc(m.t)}</li>`).join('');
+      bottone.addEventListener('click', () => { menu.hidden = !menu.hidden; bottone.setAttribute('aria-expanded', String(!menu.hidden)); });
+      const scegli = (li: HTMLElement | null) => {
+        const scelta = materie.find((m: any) => m.s === li?.dataset.rsVoce);
+        if (!scelta) return;
+        materia = scelta;
+        ricorda('abilita-materia', materia.s);
+        chiudi();
+        mostra();
+        bottone.focus();
+      };
+      menu.addEventListener('click', (e) => scegli((e.target as HTMLElement).closest('li')));
+      menu.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scegli((e.target as HTMLElement).closest('li')); } });
+      document.addEventListener('click', (e) => { if (!menu.hidden && !(e.target as HTMLElement).closest('.rs-scelta')) chiudi(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { chiudi(); bottone.focus(); } });
+    } else {
+      bottone.disabled = true;
+    }
+    schede.forEach((b) => b.addEventListener('click', () => { scheda = b.dataset.rsScheda!; ricorda('abilita-scheda', scheda); mostra(); }));
+    mostra();
+    box.hidden = false;
+  })();
+</script>

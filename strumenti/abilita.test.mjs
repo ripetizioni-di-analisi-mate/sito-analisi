@@ -1,0 +1,120 @@
+// Grafico «Abilità e argomenti»: conti della pagina (src/lib/abilita.mjs) e dati dell'archivio (worker/livelli.mjs).
+import test, { after } from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { calcolaAbilita, calcolaArgomenti, daAllenare, prossimoArgomento, materieStudiate, GIORNI_PIENI } from '../src/lib/abilita.mjs';
+
+// L'archivio importa dati in TypeScript e JSON: come negli altri test, si prepara un pacchetto con rolldown.
+const root = fileURLToPath(new URL('../', import.meta.url));
+const temp = mkdtempSync(join(tmpdir(), 'abilita-'));
+const entry = join(temp, 'entry.mjs'), bundle = join(temp, 'bundle.mjs');
+writeFileSync(entry, `export { creaTabelleLivelli, abilita, giornoRoma } from ${JSON.stringify(join(root, 'worker/livelli.mjs'))};`);
+execFileSync(process.execPath, [resolve(root, 'node_modules/rolldown/bin/cli.mjs'), entry, '--file', bundle, '--format', 'esm', '--platform', 'node', '--logLevel', 'silent'], { cwd: root });
+const { creaTabelleLivelli, abilita, giornoRoma } = await import(pathToFileURL(bundle));
+after(() => rmSync(temp, { recursive: true, force: true }));
+
+const MATERIA = {
+  s: 'analisi-1', t: 'Analisi matematica 1', c: '#2f6f68',
+  a: [
+    { s: 'limiti', b: 'Limiti', t: 1, sv: 10, ve: 4, d: 90 },
+    { s: 'derivate', b: 'Derivate', t: 1, sv: 10, ve: 6, d: 90 },
+    { s: 'serie', b: 'Serie', t: 0, sv: 0, ve: 0, d: 0 },
+  ],
+};
+const FATTI = {
+  argomenti: { limiti: { teoria: true, schede: 5, esercizi: 4, domande: 45 }, derivate: { teoria: false, schede: 0, esercizi: 1, domande: 0 } },
+  risposte: 60, corrette: 45, veloci: 9, giorni: 5, ultimo: 10,
+};
+const valore = (voci, chiave) => voci.find((v) => v.chiave === chiave).valore;
+
+test('le sei abilità si calcolano sui totali della materia', () => {
+  const voci = calcolaAbilita(MATERIA, FATTI);
+  assert.deepEqual(voci.map((v) => v.chiave), ['teoria', 'svolti', 'dafare', 'velocita', 'precisione', 'costanza']);
+  assert.equal(valore(voci, 'teoria'), 0.5); // un capitolo letto su due con la teoria
+  assert.equal(valore(voci, 'svolti'), 0.25); // 5 schede su 20
+  assert.equal(valore(voci, 'dafare'), 0.5); // 5 esercizi su 10
+  assert.equal(valore(voci, 'velocita'), 0.2); // 9 veloci su 45 corrette
+  assert.equal(valore(voci, 'precisione'), 0.75); // 45 corrette su 60 risposte
+  assert.equal(valore(voci, 'costanza'), 5 / GIORNI_PIENI);
+});
+
+test('i conteggi oltre il totale non superano il massimo', () => {
+  const tanti = { ...FATTI, giorni: 14, argomenti: { limiti: { teoria: true, schede: 99, esercizi: 99, domande: 999 }, derivate: { teoria: true, schede: 99, esercizi: 99, domande: 999 } } };
+  for (const v of calcolaAbilita(MATERIA, tanti)) assert.ok(v.valore <= 1, v.chiave);
+  for (const v of calcolaArgomenti(MATERIA, tanti)) assert.equal(v.valore, 1);
+  assert.equal(prossimoArgomento(MATERIA, tanti), null);
+});
+
+test('una materia senza esercizi da fare né domande ha meno abilità', () => {
+  const soloTeoria = { s: 'x', t: 'X', a: [{ s: 'a', b: 'A', t: 1, sv: 3, ve: 0, d: 0 }] };
+  assert.deepEqual(calcolaAbilita(soloTeoria, undefined).map((v) => v.chiave), ['teoria', 'svolti', 'costanza']);
+});
+
+test('gli argomenti hanno la stessa media della pagina della materia', () => {
+  const voci = calcolaArgomenti(MATERIA, FATTI);
+  assert.deepEqual(voci.map((v) => v.chiave), ['limiti', 'derivate']); // il capitolo senza teoria resta fuori
+  assert.equal(valore(voci, 'limiti'), (1 + 0.5 + 1 + 0.5) / 4);
+  assert.equal(valore(voci, 'derivate'), (0 + 0 + 1 / 6 + 0) / 4);
+});
+
+test('abilità da allenare e prossimo argomento portano a una pagina vera', () => {
+  assert.deepEqual(daAllenare(MATERIA, FATTI), { chiave: 'velocita', sezione: 'domande', href: '/analisi-1/limiti/domande' });
+  assert.deepEqual(daAllenare(MATERIA, { ...FATTI, veloci: 45 }, '/en'), { chiave: 'svolti', sezione: 'esercizi-svolti', href: '/en/analisi-1/limiti/esercizi-svolti' });
+  assert.equal(daAllenare({ ...MATERIA, pd: '' }, FATTI, '/en').href, '/analisi-1/limiti/domande');
+  // Tutti i capitoli cominciati: il più indietro.
+  assert.deepEqual(prossimoArgomento(MATERIA, FATTI), { chiave: 'derivate', nome: 'Derivate', href: '/analisi-1/derivate/teoria' });
+  // Un capitolo mai aperto viene prima di uno più indietro.
+  const altro = { ...MATERIA, a: [...MATERIA.a, { s: 'integrali', b: 'Integrali', t: 1, sv: 8, ve: 2, d: 90 }] };
+  assert.equal(prossimoArgomento(altro, FATTI).chiave, 'integrali');
+});
+
+test('nel menu entrano solo le materie studiate, dalla più recente', () => {
+  const catalogo = [MATERIA, { s: 'fisica-1', t: 'Fisica 1', a: [] }, { s: 'analisi-2', t: 'Analisi matematica 2', a: [] }];
+  const risposta = { materie: {
+    'analisi-1': FATTI,
+    'fisica-1': { argomenti: { cinematica: { teoria: true, schede: 0, esercizi: 0, domande: 0 } }, risposte: 0, corrette: 0, veloci: 0, giorni: 1, ultimo: 20 },
+    'analisi-2': { argomenti: {}, risposte: 0, corrette: 0, veloci: 0, giorni: 0, ultimo: 0 },
+    'materia-tolta': FATTI,
+  } };
+  assert.deepEqual(materieStudiate(catalogo, risposta).map((m) => m.s), ['fisica-1', 'analisi-1']);
+  assert.deepEqual(materieStudiate(catalogo, {}), []);
+});
+
+test('l’archivio riassume per materia ciò che ha fatto lo studente', () => {
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec: (testo, ...valori) => (valori.length ? db.prepare(testo).run(...valori) : db.exec(testo)) };
+  creaTabelleLivelli(sql);
+  const ar = { sql, righe: (testo, ...valori) => db.prepare(testo).all(...valori), riga: (testo, ...valori) => db.prepare(testo).get(...valori) };
+  const io = 'studente@test.invalid';
+  const ora = Date.now();
+  const giorno = 86400000;
+  const vista = (email, materia, argomento, tipo, n, quando) => sql.exec('INSERT INTO viste (email, materia, argomento, tipo, n, quando) VALUES (?, ?, ?, ?, ?, ?)', email, materia, argomento, tipo, n, quando);
+  const risposta = (email, domanda, materia, argomento, quando, corretta, veloce) => sql.exec(
+    'INSERT INTO risposte (email, domanda, materia, argomento, giorno, quando, corretta, veloce, punti, token, valida) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)',
+    email, domanda, materia, argomento, giornoRoma(quando), quando, corretta, veloce, corretta ? 10 : 0, `${email}-${domanda}-${quando}`);
+  vista(io, 'analisi-1', 'limiti', 'teoria', 0, ora - 3 * giorno);
+  vista(io, 'analisi-1', 'limiti', 'esercizi-svolti', 1, ora - 3 * giorno);
+  vista(io, 'analisi-1', 'limiti', 'esercizi-svolti', 2, ora - 2 * giorno);
+  vista(io, 'fisica-1', 'cinematica', 'teoria', 0, ora - 40 * giorno); // fuori dalle due settimane della costanza
+  sql.exec('INSERT INTO esercizi (email, id, materia, argomento, quando) VALUES (?, ?, ?, ?, ?)', io, 'analisi-1/limiti/4', 'analisi-1', 'limiti', ora - giorno);
+  risposta(io, 'analisi-1/limiti/1', 'analisi-1', 'limiti', ora - giorno, 1, 1);
+  risposta(io, 'analisi-1/limiti/1', 'analisi-1', 'limiti', ora, 1, 0); // la stessa domanda indovinata due volte conta una volta nel capitolo
+  risposta(io, 'analisi-1/limiti/2', 'analisi-1', 'limiti', ora, 0, 0);
+  vista('altro@test.invalid', 'analisi-2', 'curve', 'teoria', 0, ora);
+
+  const { materie, giorniCostanza } = abilita(ar, { email: io });
+  assert.equal(giorniCostanza, 14);
+  assert.deepEqual(Object.keys(materie).sort(), ['analisi-1', 'fisica-1']);
+  assert.deepEqual(materie['analisi-1'].argomenti, { limiti: { teoria: true, schede: 2, esercizi: 1, domande: 1 } });
+  assert.deepEqual([materie['analisi-1'].risposte, materie['analisi-1'].corrette, materie['analisi-1'].veloci], [3, 2, 1]);
+  assert.equal(materie['analisi-1'].giorni, 4); // tre giorni fa, due giorni fa, ieri, oggi
+  assert.equal(materie['analisi-1'].ultimo, ora);
+  assert.equal(materie['fisica-1'].giorni, 0);
+  assert.equal(materie['fisica-1'].argomenti.cinematica.teoria, true);
+  db.close();
+});

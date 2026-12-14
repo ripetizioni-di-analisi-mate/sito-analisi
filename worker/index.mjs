@@ -49,7 +49,7 @@ import { creaTabelleLivelli, battito, risposta, riepilogo, percorso, statoDi } f
 import { livelloDa, PUNTI, DOMANDE_SESSIONE, RIPASSO, RIPASSO_OGGI } from '../src/data/livelli.ts';
 import { nomeDallEmail } from './nomi.mjs';
 import { confronta, confrontaMulti } from './valuta.mjs';
-import { esercizioRisolto, quizSbagliato, ripassoOggi, registraVista, progressi, salvaEsame } from './livelli.mjs';
+import { esercizioRisolto, quizSbagliato, ripassoOggi, registraVista, progressi, abilita, salvaEsame } from './livelli.mjs';
 import { inviaCodaPromemoria, provaPromemoria, inviaATutti, statoPromemoria, PAGINA_DISATTIVATO } from './promemoria.mjs';
 import { creaTabellePrenotazioni, archivioPrenotazioni, gestisciPrenotazioni, avvisiLezioni } from './prenotazioni.mjs';
 import { creaTabelleGruppi, archivioGruppi, archivioFileGruppi, gestisciGruppi } from './gruppi.mjs';
@@ -487,6 +487,7 @@ export class Archivio {
       case '/liv-ripasso': return Response.json(ripassoOggi(this, c));
       case '/liv-vista': return Response.json(registraVista(this, c));
       case '/liv-progressi': return Response.json(progressi(this, c));
+      case '/liv-abilita': return Response.json(abilita(this, c));
       case '/liv-esame': return Response.json(salvaEsame(this, c));
       case '/verifiche-conta': { // tentativi di verifica: al massimo 300 al giorno per persona
         const k = '*verifica:' + c.chi;
@@ -1717,6 +1718,11 @@ export default {
       // (stato delle righe negli elenchi di Esercizi svolti ed Esercizi da fare).
       const argomento = (url.searchParams.get('argomento') || '').slice(0, 80);
       return json(await aDO(env, '/liv-progressi', { email: io.email, materia, ...(/^[a-z0-9-]+$/.test(argomento) ? { argomento } : {}) }), 200, { 'cache-control': 'no-store' });
+    }
+    if (p === '/api/abilita') { // grafico «Abilità e argomenti» in home: ciò che lo studente ha fatto in ogni materia studiata
+      const io = await utenteCollegato(env, req).catch(() => null);
+      if (!io) return json({ errore: 'non collegato' }, 401);
+      return json(await aDO(env, '/liv-abilita', { email: io.email }), 200, { 'cache-control': 'no-store' });
     }
     if (p === '/api/esame' && POST) { // data dell'esame di una materia (vuota = tolta)
       const io = await utenteCollegato(env, req).catch(() => null);

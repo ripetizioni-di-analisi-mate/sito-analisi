@@ -6,6 +6,7 @@
 // Il Worker scrive nella pagina nome, stemma, titolo, frase, EXP e barra (worker/spazio.mjs, nessuno sfarfallio);
 // la scheda «Continua da qui» e l'esame li completa /api/percorso. La testata non viene toccata.
 import { link, type Lingua } from '../i18n';
+import RadarStudente from './RadarStudente.astro';
 interface Props { lingua: Lingua }
 const { lingua } = Astro.props;
 const en = lingua === 'en';
@@ -33,6 +34,7 @@ const en = lingua === 'en';
     </span>
     <span class="ss-c-tasto" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></span>
   </a>
+  <RadarStudente lingua={lingua} />
 </section>
 <script>
   import { caricaPercorsoStudio, leggiCatalogoStudio, prossimaAttivita, ultimaSessioneStudio } from '../lib/percorso-studio.mjs';
