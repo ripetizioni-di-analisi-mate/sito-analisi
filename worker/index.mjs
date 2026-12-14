@@ -2308,7 +2308,8 @@ export default {
       }).on('html', {
         element(e) {
           // le materie gratuite con account non sono «sbloccate»: niente spunta né protezioni delle materie acquistate
-          const classi = [(e.getAttribute('class') || ''), io ? 'collegato' : '', sbloccataQui && !(info && conAccount(info.materia)) ? 'sbloccato' : ''].join(' ').trim();
+          // «sfondo-prova»: sfondo bianco in prova, solo per gli account GM (src/components/SfondoProva.astro).
+          const classi = [(e.getAttribute('class') || ''), io ? 'collegato' : '', sbloccataQui && !(info && conAccount(info.materia)) ? 'sbloccato' : '', io.gm ? 'sfondo-prova' : ''].filter(Boolean).join(' ').trim();
           e.setAttribute('class', classi);
           e.setAttribute('data-materie', io.materie.join(' '));
         },

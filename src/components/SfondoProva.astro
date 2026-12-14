@@ -1,0 +1,21 @@
+---
+// Sfondo bianco in prova per i soli account GM. Il Worker mette la classe «sfondo-prova» su <html>
+// (worker/index.mjs, dove scrive «collegato»); senza la classe lo script non fa nulla.
+// Sta in cima a <body>: a quel punto i fogli di stile di <head> sono già letti, quindi i colori
+// cambiano prima che la pagina venga disegnata.
+import { SFONDO_PROVA } from '../data/sfondo-prova.mjs';
+const codice = `(function(){var H=document.documentElement;if(!H.classList.contains('sfondo-prova'))return;
+var M=${JSON.stringify(SFONDO_PROVA)},visti=[];
+function cambia(t){return t.replace(/rgb(a?)\\((\\d+), (\\d+), (\\d+)/g,function(x,a,r,g,b){var n=M[r+','+g+','+b];return n?'rgb'+a+'('+n.split(',').join(', '):x})
+.replace(/#([0-9a-f]{6})(?![0-9a-z_-])/gi,function(x,h){var n=M[parseInt(h.slice(0,2),16)+','+parseInt(h.slice(2,4),16)+','+parseInt(h.slice(4,6),16)];return n?'rgb('+n+')':x})}
+function regole(rs){for(var i=0;i<rs.length;i++){var r=rs[i];if(r.style){var t=r.style.cssText;if(t.indexOf('rgb')>=0||t.indexOf('#')>=0){var n=cambia(t);if(n!==t)r.style.cssText=n}}if(r.cssRules&&r.cssRules.length)regole(r.cssRules)}}
+function tutti(){for(var i=0;i<document.styleSheets.length;i++){var s=document.styleSheets[i];if(visti.indexOf(s)>=0)continue;var rs;try{rs=s.cssRules}catch(e){continue}if(!rs)continue;visti.push(s);regole(rs)}}
+tutti();
+var st=document.createElement('style');st.textContent='.ff-colline{content:url(/feste/colline-bianca.svg)}';document.head.appendChild(st);visti.push(st.sheet);
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#ffffff');
+document.addEventListener('DOMContentLoaded',function(){tutti();var c=document.querySelectorAll('img.ff-colline');for(var i=0;i<c.length;i++)c[i].src='/feste/colline-bianca.svg'});
+addEventListener('load',tutti);
+new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j];if(n.nodeName==='LINK')n.addEventListener('load',tutti);else if(n.nodeName==='STYLE')tutti()}}).observe(document.head,{childList:true});
+})();`;
+---
+<script is:inline set:html={codice}></script>

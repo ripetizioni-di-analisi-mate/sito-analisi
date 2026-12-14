@@ -10,6 +10,7 @@ import fontIndiceBold from '@fontsource/source-sans-3/files/source-sans-3-latin-
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import Indice from '../components/Indice.astro';
+import SfondoProva from '../components/SfondoProva.astro';
 import StudyCountry from '../components/StudyCountry.astro';
 import { CATALOGO_PREDEFINITO, CATALOGO_USA_PUBBLICO, PARAMETRO_CATALOGO } from '../data/cataloghi-studio.mjs';
 import { linkArgomentoUsa, materieUsa, materiaUsa } from '../data/stem-usa/catalog-view';
@@ -294,6 +295,7 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
   </script>
 </head>
 <body>
+  <SfondoProva />
   <header class="testata">
     <div class="testata-interna">
       <a class="marchio" href={homeCurriculum}>
