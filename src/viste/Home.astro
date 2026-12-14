@@ -120,8 +120,6 @@ const icona = {
     <p class="nota-anteprima solo-ospiti"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z"/><circle cx="10" cy="10" r="2.5"/></svg>{t.homeAnteprima}</p>
   )}
   {!usa && lingua !== 'it' && <div class="risorse-home"><GratisHome lingua={lingua} /></div>}
-  {/* 11/12/2026, scelta di Carmine (versione B): i videocorsi tutti in vista sotto la ricerca; per ora anteprima solo per gli account GM. */}
-  {lingua === 'it' && !usa && <VideocorsiHome />}
   {lingua === 'it' && <div class="solo-ospiti"><PacchettiHome /></div>}
   <PercorsiHome lingua={lingua} gruppi={gruppi} />
   {usa && <p class="esito-ricerca-usa" role="status" data-esito-usa hidden></p>}
@@ -198,6 +196,8 @@ const icona = {
     </details>
   ))}
   {usa && <p data-usa-vuoto hidden>No courses match your search.</p>}
+  {/* Videocorsi in vista (versione B dell'11/12/2026), per ora solo per gli account GM. Dal 14/12/2026, richiesta di Carmine: in fondo alla home, come ultima cosa. */}
+  {lingua === 'it' && !usa && <VideocorsiHome />}
 </Base>
 <style>
   [data-catalogo-usa][hidden], [data-catalogo-usa] [hidden], .esito-ricerca-usa[hidden] { display: none !important; }

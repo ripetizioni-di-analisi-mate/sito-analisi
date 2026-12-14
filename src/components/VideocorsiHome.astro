@@ -1,5 +1,5 @@
 ---
-// Videocorsi in vista nella home, sotto la ricerca (11/12/2026, versione B «elenco a righe» scelta da Carmine fra tre):
+// Videocorsi in vista nella home (11/12/2026, versione B «elenco a righe» scelta da Carmine fra tre; dal 14/12/2026 in fondo alla pagina, dopo le aree):
 // per ora visibile solo agli account GM (data-orientamento-gm, verificato in Base.astro con /api/io);
 // un riquadro con i cinque videocorsi, uno per riga, con lezioni, ore, materie del sito incluse e prezzo.
 import { MATERIE } from '../data/materie';
@@ -30,7 +30,7 @@ const play = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10
   </section>
 
 <style>
-  .vh { margin: 1.4rem 0 1.6rem; font-family: var(--ui); }
+  .vh { margin: 2.2rem 0 1rem; font-family: var(--ui); }
   .vh[hidden] { display: none; }
   .vh h2 { margin: 0; }
   .vh a { text-decoration: none; color: inherit; }
