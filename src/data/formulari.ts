@@ -5,5 +5,5 @@
 // PDF in public/pdf/formulari/en/<materia>.pdf (stesse regole di accesso).
 export const FORMULARI = ['precorso', 'analisi-1', 'analisi-2', 'fisica-1'] as const;
 // In spagnolo si rendono visibili soltanto le materie con pagina e PDF pronti.
-export const FORMULARI_ES: readonly string[] = ['analisi-1', 'fisica-1'];
+export const FORMULARI_ES: readonly string[] = ['analisi-1', 'analisi-2', 'fisica-1'];
 export const pdfFormulario = (materia: string, lingua: 'it' | 'en' | 'es' = 'it') => `/pdf/formulari/${lingua === 'it' ? '' : lingua + '/'}${materia}.pdf`;

@@ -153,7 +153,9 @@ const LINGUE = [
   },
   { pref: '/es', sblocca: 'Acceso completo (compra en italiano)',
     breve: NOMI_ES, nomi: NOMI_ES,
-    argomenti: Object.fromEntries(Object.keys(MATERIE_ES).map((slug) => [slug, ARGOMENTI_ES])),
+    argomenti: Object.fromEntries(Object.keys(MATERIE_ES).map((slug) => [slug, {
+      ...ARGOMENTI_ES, ...Object.fromEntries(Object.entries(ARGOMENTI_ES).filter(([id]) => id.startsWith(slug + '/')).map(([id, titulo]) => [id.split('/')[1], titulo])),
+    }])),
     fine: 'Fin de la vista previa gratuita',
     titolo: (n) => n === 1 ? 'Queda un apartado de teoría' : `Quedan ${n} apartados de teoría`,
     resto: () => 'El acceso completo incluye la teoría de este tema y las soluciones de los ejercicios.',

@@ -1,5 +1,5 @@
 // Soli corsi pubblicati con tutte le sezioni in spagnolo.
-export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-3', 'fisica-1', 'fisica-2'];
+export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-2', 'analisi-3', 'fisica-1', 'fisica-2', 'matematica-superiori-1', 'matematica-superiori-2'];
 
 const numeri = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const capitolo = (svolti, esercizi, quiz) => ({
@@ -52,6 +52,43 @@ export const MATERIALI_ES = {
   'analisi-1/serie': capitolo(8, 14, 90),
   'analisi-1/studio-di-funzione': capitolo(8, 14, 90),
   'analisi-1/successioni': capitolo(8, 14, 90),
+  'analisi-2/disequazioni-grafiche': capitolo(13, 20, 90),
+  'analisi-2/funzioni-di-piu-variabili': capitolo(8, 14, 90),
+  'analisi-2/calcolo-differenziale': capitolo(7, 14, 90),
+  'analisi-2/funzioni-implicite': capitolo(5, 12, 90),
+  'analisi-2/massimi-e-minimi': capitolo(7, 13, 90),
+  'analisi-2/curve-e-integrali-di-linea': capitolo(7, 13, 90),
+  'analisi-2/campi-vettoriali': capitolo(7, 14, 90),
+  'analisi-2/integrali-doppi-e-tripli': capitolo(8, 14, 90),
+  'analisi-2/superfici-e-flussi': capitolo(8, 13, 90),
+  'analisi-2/successioni-e-serie-di-funzioni': capitolo(7, 14, 90),
+  'analisi-2/serie-di-potenze': capitolo(8, 14, 90),
+  'analisi-2/serie-di-fourier': capitolo(6, 12, 90),
+  'analisi-2/equazioni-differenziali': capitolo(10, 18, 94),
+  'matematica-superiori-1/numeri-e-operazioni': capitolo(8, 14, 90),
+  'matematica-superiori-1/potenze-proporzioni-percentuali': capitolo(8, 14, 90),
+  'matematica-superiori-1/insiemi-e-logica': capitolo(8, 14, 90),
+  'matematica-superiori-1/monomi-e-polinomi': capitolo(8, 14, 90),
+  'matematica-superiori-1/prodotti-notevoli': capitolo(8, 14, 90),
+  'matematica-superiori-1/scomposizioni': capitolo(8, 14, 90),
+  'matematica-superiori-1/frazioni-algebriche': capitolo(8, 14, 90),
+  'matematica-superiori-1/equazioni-primo-grado': capitolo(8, 14, 90),
+  'matematica-superiori-1/disequazioni-primo-grado': capitolo(8, 14, 90),
+  'matematica-superiori-1/geometria-piano-triangoli': capitolo(8, 14, 90),
+  'matematica-superiori-1/parallele-e-quadrilateri': capitolo(8, 14, 90),
+  'matematica-superiori-1/dati-e-statistica': capitolo(8, 14, 90),
+  'matematica-superiori-2/sistemi-lineari': capitolo(8, 14, 90),
+  'matematica-superiori-2/radicali': capitolo(8, 14, 90),
+  'matematica-superiori-2/piano-cartesiano-e-retta': capitolo(8, 14, 90),
+  'matematica-superiori-2/equazioni-secondo-grado': capitolo(8, 14, 90),
+  'matematica-superiori-2/equazioni-e-sistemi-non-lineari': capitolo(8, 14, 90),
+  'matematica-superiori-2/disequazioni-secondo-grado': capitolo(8, 14, 90),
+  'matematica-superiori-2/circonferenza-e-poligoni': capitolo(8, 14, 90),
+  'matematica-superiori-2/equivalenza-e-aree': capitolo(8, 14, 90),
+  'matematica-superiori-2/pitagora-e-teoremi-di-euclide': capitolo(8, 14, 90),
+  'matematica-superiori-2/similitudine-e-talete': capitolo(8, 14, 90),
+  'matematica-superiori-2/probabilita': capitolo(8, 14, 90),
+  'matematica-superiori-2/statistica': capitolo(8, 14, 90),
 };
 
 export const PERCORSI_STUDIO_ES = Object.entries(MATERIALI_ES).flatMap(([capitolo, risorse]) => [

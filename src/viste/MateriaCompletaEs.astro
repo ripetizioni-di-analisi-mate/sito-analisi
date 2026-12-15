@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import NotaAnalisi3 from '../components/NotaAnalisi3.astro';
 import { FORMULARI_ES } from '../data/formulari';
+import { STUDIO_GUIDATO } from '../data/studio-guidato.mjs';
 import Base from '../layouts/Base.astro';
 import ProgrammaMateria from '../components/ProgrammaMateria.astro';
 import type { Materia } from '../data/materie';
@@ -33,7 +34,8 @@ const nTeoremi = indice.reduce((n, a) => n + a.voci.filter((v) => v.tipo !== 'de
 const nDefinizioni = indice.reduce((n, a) => n + a.voci.filter((v) => v.tipo === 'definizione').length, 0);
 const titoli = nomiAllenamento(m, 'es');
 const corso = url('/' + materia);
-const incluso = ['Teoría de todos los temas', 'Ejercicios resueltos paso a paso', 'Ejercicios para practicar con verificación de respuestas', 'Preguntas cronometradas', titoli.ripasso, titoli.simulazione, 'Estudio guiado'];
+const guidata = Object.hasOwn(STUDIO_GUIDATO, materia);
+const incluso = ['Teoría de todos los temas', 'Ejercicios resueltos paso a paso', 'Ejercicios para practicar con verificación de respuestas', 'Preguntas cronometradas', titoli.ripasso, titoli.simulazione, ...(guidata ? ['Estudio guiado'] : [])];
 ---
 <Base titolo={m.titolo} descrizione={m.descrizione} lingua="es" materia={materia} seo={{ titolo: `${m.titolo} | ${T('es').nomeSito}`, schema: [{
   '@type': 'Course', '@id': `${assoluto(corso)}#corso`, name: m.titolo, description: m.descrizione, inLanguage: 'es', url: assoluto(corso),
@@ -43,9 +45,10 @@ const incluso = ['Teoría de todos los temas', 'Ejercicios resueltos paso a paso
   <h1>{m.titolo}</h1>
   <p class="sommario">{m.descrizione}</p>
   {materia === 'analisi-3' && <NotaAnalisi3 lingua="es" />}
-  <ProgrammaMateria materia={materia} titolo={m.titolo} prezzo={m.prezzo} lingua="es" studioGuidato={true}
+  <ProgrammaMateria materia={materia} titolo={m.titolo} prezzo={m.prezzo} lingua="es" studioGuidato={guidata}
     anteprima={url(`/${materia}/${argomenti[0].slug}/teoria`)} sblocca={link('it', `/${materia}/sblocca`) + '?lingua=it'}
     incluso={incluso} argomenti={argomenti}
+    inArrivo={materia === 'analisi-2' ? ['Espacios métricos y teorema del punto fijo de Banach', 'Teorema de Cauchy sobre existencia, unicidad y dependencia continua'] : []}
     ripasso={{ titolo: titoli.ripasso, domande: argomenti.reduce((n, a) => n + a.domande, 0), href: url(`/${materia}/${RIPASSO}/domande`),
       simulazione: { href: url(`/${materia}/simulazione`), titolo: titoli.simulazione }, oggi: url(`/${materia}/${RIPASSO_OGGI}/domande`) }}
     teoremi={{ href: url(`/${materia}/teoremi`), teoremi: nTeoremi, definizioni: nDefinizioni }} />

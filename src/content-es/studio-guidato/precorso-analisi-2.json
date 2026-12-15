@@ -1,0 +1,268 @@
+{
+  "errori": {
+    "precorso/equazioni-polinomiali": [
+      {
+        "id": "zeri-denominatore-accettati",
+        "nome": "Aceptar entre las soluciones valores que anulan un denominador",
+        "fatto": "Los valores que anulan un denominador quedan excluidos del dominio y, por tanto, no son soluciones.",
+        "abilita": 6
+      },
+      {
+        "id": "denominatore-eliminato-disequazione",
+        "nome": "Eliminar el denominador de una inecuación racional sin conocer su signo",
+        "fatto": "Al multiplicar una inecuación por un denominador se conserva el sentido solo donde el denominador es positivo, por lo que una inecuación racional se resuelve estudiando el signo del cociente.",
+        "abilita": 6
+      }
+    ],
+    "precorso/esponenziali": [
+      {
+        "id": "potenza-come-prodotto",
+        "nome": "Tratar la potencia $a^{x}$ como el producto $a \\cdot x$ y dividir el segundo miembro por la base",
+        "fatto": "En la potencia $a^{x}$ el exponente indica cuántas veces aparece la base como factor, por lo que $2^{5} = 32$ mientras que $2 \\cdot 5 = 10$.",
+        "abilita": 2
+      },
+      {
+        "id": "moltiplicazione-parziale",
+        "nome": "Multiplicar o dividir por un número solo uno de los términos de una suma",
+        "fatto": "Al multiplicar o dividir una suma por un número, cada término de la suma se multiplica o se divide por ese número, por ejemplo, $3(x - 1) = 3x - 3$.",
+        "abilita": 2
+      },
+      {
+        "id": "log-base-argomento-scambiati",
+        "nome": "Intercambiar la base y el argumento del logaritmo en la solución de $a^{x} = b$",
+        "fatto": "La solución de $a^{x} = b$, con $b > 0$, es $x = \\log_a b$. La base del logaritmo es la base de la potencia y el argumento es el segundo miembro.",
+        "abilita": 3
+      },
+      {
+        "id": "verso-rovesciato-base-maggiore",
+        "nome": "Invertir el sentido al pasar a los exponentes con una base mayor que $1$",
+        "fatto": "Con base $a > 1$ la función exponencial es creciente, por lo que $a^{f(x)} > a^{g(x)}$ equivale a $f(x) > g(x)$ con el mismo sentido.",
+        "abilita": 5
+      },
+      {
+        "id": "verso-mantenuto-base-minore",
+        "nome": "Conservar el sentido al pasar a los exponentes con una base comprendida entre $0$ y $1$",
+        "fatto": "Con base $0 < a < 1$ la función exponencial es decreciente, por lo que $a^{f(x)} > a^{g(x)}$ equivale a $f(x) < g(x)$, con el sentido invertido.",
+        "abilita": 5
+      },
+      {
+        "id": "estremo-incluso-escluso",
+        "nome": "Incluir o excluir el extremo sin tener en cuenta si la desigualdad es estricta o no estricta",
+        "fatto": "En una desigualdad no estricta, el extremo en el que se cumple la igualdad pertenece al conjunto de soluciones. En una desigualdad estricta no pertenece a él.",
+        "abilita": 5
+      },
+      {
+        "id": "negativo-senza-cambio-verso",
+        "nome": "Multiplicar o dividir una inecuación por un número negativo sin cambiar su sentido",
+        "fatto": "Al multiplicar o dividir ambos miembros de una inecuación por un número negativo se invierte el sentido. Por ejemplo, de $-x \\leq -3$ se deduce $x \\geq 3$.",
+        "abilita": 5
+      },
+      {
+        "id": "segno-trinomio-scambiato",
+        "nome": "Confundir el intervalo entre las raíces con los intervalos exteriores al estudiar el signo de un trinomio",
+        "fatto": "Un trinomio de segundo grado con coeficiente principal positivo y dos raíces distintas es negativo entre las raíces y positivo fuera de ellas.",
+        "abilita": 6
+      }
+    ],
+    "precorso/geometria-analitica": [
+      {
+        "id": "punto-medio-senza-dividere",
+        "nome": "Sumar las coordenadas de los extremos sin dividir por $2$ al calcular el punto medio",
+        "fatto": "Las coordenadas del punto medio son las semisumas $\\dfrac{x_1 + x_2}{2}$ y $\\dfrac{y_1 + y_2}{2}$.",
+        "abilita": 0
+      },
+      {
+        "id": "punto-medio-al-posto-estremo",
+        "nome": "Calcular el punto medio entre un extremo y el punto medio en lugar de hallar el otro extremo",
+        "fatto": "Si $M$ es el punto medio de $AB$, el extremo $B$ tiene coordenadas $x_B = 2x_M - x_A$ y $y_B = 2y_M - y_A$.",
+        "abilita": 0
+      },
+      {
+        "id": "vertice-segno-ascissa",
+        "nome": "Calcular la abscisa del vértice de la parábola como $\\dfrac{b}{2a}$, sin el signo menos",
+        "fatto": "El vértice de la parábola $y = ax^2 + bx + c$ tiene abscisa $x_V = -\\dfrac{b}{2a}$.",
+        "abilita": 4
+      },
+      {
+        "id": "ordinata-vertice-senza-meno",
+        "nome": "Calcular la ordenada del vértice de la parábola como $\\dfrac{\\Delta}{4a}$, sin el signo menos",
+        "fatto": "La ordenada del vértice es $y_V = -\\dfrac{\\Delta}{4a}$, igual al valor de $ax^2 + bx + c$ en $x_V$.",
+        "abilita": 4
+      },
+      {
+        "id": "concavita-segno-a",
+        "nome": "Asociar la concavidad hacia arriba a un coeficiente $a$ negativo o viceversa",
+        "fatto": "La parábola $y = ax^2 + bx + c$ tiene la concavidad hacia arriba si $a > 0$ y hacia abajo si $a < 0$.",
+        "abilita": 4
+      },
+      {
+        "id": "formula-risolutiva-denominatore",
+        "nome": "Usar en la fórmula de resolución de la ecuación de segundo grado un denominador distinto de $2a$",
+        "fatto": "Las soluciones de $ax^2 + bx + c = 0$ son $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$.",
+        "abilita": 4
+      },
+      {
+        "id": "ellisse-c-somma",
+        "nome": "Sumar los cuadrados en lugar de restarlos en la relación entre $a$, $b$ y $c$ de la elipse",
+        "fatto": "En la elipse con los focos en el eje $x$ se cumple $c^2 = a^2 - b^2$, donde $a$ es el semieje mayor.",
+        "abilita": 6
+      },
+      {
+        "id": "ellisse-fuochi-asse-sbagliato",
+        "nome": "Situar los focos de la elipse en el eje que contiene el semieje menor",
+        "fatto": "Los focos de la elipse están en el eje que contiene el semieje mayor.",
+        "abilita": 6
+      },
+      {
+        "id": "ellisse-quadrati-lunghezze",
+        "nome": "Confundir los cuadrados $a^2$, $b^2$, $c^2$ de la elipse con las longitudes $a$, $b$, $c$",
+        "fatto": "En la forma canónica $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$ los denominadores son los cuadrados de los semiejes.",
+        "abilita": 6
+      },
+      {
+        "id": "asse-semiasse",
+        "nome": "Confundir el eje mayor de la elipse con el semieje mayor",
+        "fatto": "El eje mayor de la elipse mide $2a$, el doble del semieje mayor $a$.",
+        "abilita": 6
+      },
+      {
+        "id": "asse-minore-al-posto-maggiore",
+        "nome": "Confundir el eje mayor de la elipse con el eje menor",
+        "fatto": "El eje mayor corresponde al mayor denominador de la forma canónica y mide el doble de su raíz cuadrada.",
+        "abilita": 6
+      },
+      {
+        "id": "asintoti-rapporto-invertito",
+        "nome": "Escribir las asíntotas de la hipérbola con el cociente $\\dfrac{a}{b}$ en lugar de $\\dfrac{b}{a}$",
+        "fatto": "Las asíntotas de la hipérbola $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ son las rectas $y = \\pm\\dfrac{b}{a}x$.",
+        "abilita": 7
+      },
+      {
+        "id": "iperbole-quadrati-lunghezze",
+        "nome": "Confundir los cuadrados de los semiejes de la hipérbola con los propios semiejes",
+        "fatto": "En la forma canónica $\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$ los denominadores son los cuadrados de los semiejes.",
+        "abilita": 7
+      },
+      {
+        "id": "iperbole-c-differenza",
+        "nome": "Calcular la semidistancia focal de la hipérbola con $c^2 = a^2 - b^2$, como en la elipse",
+        "fatto": "En la hipérbola se cumple $c^2 = a^2 + b^2$.",
+        "abilita": 7
+      },
+      {
+        "id": "iperbole-asse-sbagliato",
+        "nome": "Situar los vértices y los focos de la hipérbola en el eje de la variable equivocada",
+        "fatto": "Los vértices y los focos de la hipérbola están en el eje de la variable cuyo término tiene el mismo signo que el segundo miembro de la forma canónica.",
+        "abilita": 7
+      },
+      {
+        "id": "tipo-conica-segno",
+        "nome": "Clasificar la cónica sin tener en cuenta que los coeficientes de $x^2$ y $y^2$ tienen signos opuestos",
+        "fatto": "Si los coeficientes de $x^2$ y $y^2$ tienen signos opuestos, la ecuación representa una hipérbola, salvo en los casos degenerados.",
+        "abilita": 7
+      }
+    ],
+    "precorso/irrazionali": [
+      {
+        "id": "radice-quadrato-x",
+        "nome": "Escribir $\\sqrt{a^2} = a$ sin el valor absoluto",
+        "fatto": "Para todo número real $a$ se tiene $\\sqrt{a^2} = |a|$.",
+        "abilita": 1
+      },
+      {
+        "id": "radice-negativa",
+        "nome": "Atribuir a la raíz cuadrada también valores negativos",
+        "fatto": "Para $a \\geq 0$ la raíz cuadrada $\\sqrt{a}$ es el único número $b \\geq 0$ tal que $b^2 = a$.",
+        "abilita": 1
+      },
+      {
+        "id": "assoluto-un-caso",
+        "nome": "Considerar un solo caso en la ecuación $|A| = k$ con $k$ positivo",
+        "fatto": "Para $k > 0$ la ecuación $|A| = k$ equivale a $A = k$ o bien $A = -k$.",
+        "abilita": 1
+      },
+      {
+        "id": "assoluto-centro-opposto",
+        "nome": "Interpretar $|x - a|$ como la distancia de $x$ a $-a$ en lugar de a $a$",
+        "fatto": "El número $|x - a|$ es la distancia de $x$ a $a$.",
+        "abilita": 1
+      },
+      {
+        "id": "eq-senza-condizione-b",
+        "nome": "Aceptar las soluciones de la ecuación elevada al cuadrado sin comprobar la condición $B \\geq 0$",
+        "fatto": "La ecuación $\\sqrt{A} = B$ equivale al sistema formado por $B \\geq 0$ y $A = B^2$.",
+        "abilita": 2
+      }
+    ],
+    "precorso/logica": [
+      {
+        "id": "scambiare-necessaria-sufficiente",
+        "nome": "Confundir la condición necesaria con la condición suficiente",
+        "fatto": "Si se cumple $A \\Rightarrow B$, la condición $A$ es suficiente para $B$ y la condición $B$ es necesaria para $A$.",
+        "abilita": 3
+      },
+      {
+        "id": "solo-se-come-se",
+        "nome": "Interpretar «$A$ solo si $B$» como «si $B$, entonces $A$»",
+        "fatto": "La frase «$A$ solo si $B$» significa $A \\Rightarrow B$, es decir, $B$ es una condición necesaria para $A$.",
+        "abilita": 3
+      },
+      {
+        "id": "necessaria-sufficiente-senza-inversa",
+        "nome": "Considerar necesaria y suficiente una condición para la que se cumple solo una de las dos implicaciones",
+        "fatto": "Una condición es necesaria y suficiente solo cuando se cumplen tanto la implicación como su recíproca.",
+        "abilita": 3
+      },
+      {
+        "id": "assurdo-nega-ipotesi",
+        "nome": "Negar la hipótesis en lugar de la conclusión al plantear una demostración por reducción al absurdo",
+        "fatto": "Una demostración por reducción al absurdo de $A \\Rightarrow B$ parte de la hipótesis $A$ y de la negación de la conclusión $\\lnot B$.",
+        "abilita": 5
+      },
+      {
+        "id": "assurdo-assume-tesi",
+        "nome": "Suponer la conclusión en lugar de su negación en una demostración por reducción al absurdo",
+        "fatto": "Una demostración por reducción al absurdo parte de la negación de la conclusión y deduce de ella una contradicción.",
+        "abilita": 5
+      },
+      {
+        "id": "uguaglianza-come-controesempio",
+        "nome": "Proponer como contraejemplo de una desigualdad no estricta un valor para el que se cumple la igualdad",
+        "fatto": "Una desigualdad no estricta $a \\geq b$ se cumple también cuando $a = b$.",
+        "abilita": 5
+      },
+      {
+        "id": "omettere-doppio-prodotto",
+        "nome": "Omitir el doble producto al desarrollar el cuadrado de un binomio",
+        "fatto": "El cuadrado de un binomio vale $(a+b)^2 = a^2 + 2ab + b^2$.",
+        "abilita": 5
+      }
+    ],
+    "precorso/valore-assoluto": [
+      {
+        "id": "zeri-come-soluzioni",
+        "nome": "Tomar como soluciones los valores que anulan los argumentos de los valores absolutos",
+        "fatto": "Los valores que anulan los argumentos dividen la recta en intervalos y son soluciones solo si satisfacen la ecuación.",
+        "abilita": 3
+      },
+      {
+        "id": "somma-solo-alcuni-intervalli",
+        "nome": "Estudiar una suma de valores absolutos solo en algunos de los intervalos determinados por los ceros",
+        "fatto": "Los ceros de los argumentos dividen la recta en intervalos. El conjunto de soluciones es la unión de los conjuntos de soluciones hallados en cada intervalo.",
+        "abilita": 6
+      },
+      {
+        "id": "identita-solo-estremi",
+        "nome": "Tomar solo los extremos del intervalo en el que la ecuación se reduce a una identidad",
+        "fatto": "Si en un intervalo la ecuación se reduce a una igualdad verdadera, cada punto de ese intervalo es solución.",
+        "abilita": 6
+      },
+      {
+        "id": "zeri-esclusi-dagli-intervalli",
+        "nome": "Excluir del estudio los puntos en los que se anulan los argumentos, dejando abiertos los intervalos",
+        "fatto": "Los intervalos en los que se estudia una suma de valores absolutos cubren toda la recta, incluidos los puntos en los que se anulan los argumentos.",
+        "abilita": 6
+      }
+    ]
+  }
+}

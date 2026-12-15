@@ -1,0 +1,1917 @@
+{
+  "abilita": {
+    "analisi-2/disequazioni-grafiche": [
+      "Símbolos, frontera y punto de prueba",
+      "Semiplanos y franjas",
+      "Regiones delimitadas por parábolas",
+      "Discos, coronas circulares y elipses",
+      "Regiones delimitadas por hipérbolas",
+      "Reconocimiento de la curva a partir de la inecuación",
+      "Sistemas, productos y cocientes",
+      "Dominios normales, frontera y vértices"
+    ],
+    "analisi-2/funzioni-di-piu-variabili": [
+      "Distancia y conjuntos del plano",
+      "Dominio natural",
+      "Curvas de nivel e imagen",
+      "Restricciones e inexistencia del límite",
+      "Límites mediante acotaciones y coordenadas polares",
+      "Límites notables en dos variables",
+      "Continuidad y extensión",
+      "Weierstrass y extremos absolutos"
+    ],
+    "analisi-2/calcolo-differenziale": [
+      "Derivadas parciales y gradiente",
+      "Diferenciabilidad",
+      "Plano tangente y diferencial",
+      "Derivadas direccionales",
+      "Regla de la cadena",
+      "Derivadas de segundo orden y matriz hessiana",
+      "Taylor de segundo orden"
+    ],
+    "analisi-2/funzioni-implicite": [
+      "Aplicabilidad del teorema de Dini",
+      "Derivada de la función implícita",
+      "Segunda derivada y estudio local",
+      "Recta tangente a una curva de nivel",
+      "Derivadas de z = g(x, y)",
+      "Superficies de nivel y plano tangente",
+      "Sistemas y matriz jacobiana"
+    ],
+    "analisi-2/massimi-e-minimi": [
+      "Extremos libres y puntos críticos",
+      "Clasificación mediante la matriz hessiana",
+      "Hessiana degenerada y estudio del signo",
+      "Extremos absolutos en un compacto",
+      "Multiplicadores de Lagrange",
+      "Restricciones en tres variables",
+      "Problemas geométricos de optimización"
+    ],
+    "analisi-2/curve-e-integrali-di-linea": [
+      "Traza y regularidad",
+      "Vector tangente y recta tangente",
+      "Longitud de una curva",
+      "Abscisa curvilínea",
+      "Integrales de línea de primera especie",
+      "Masa y centro de masas de un hilo",
+      "Integrales de línea de segunda especie",
+      "Orientación y signo de las integrales"
+    ],
+    "analisi-2/campi-vettoriali": [
+      "Cálculo directo del trabajo",
+      "Potencial y trabajo de un campo conservativo",
+      "Campos irrotacionales y rotacional",
+      "Dominios simplemente conexos",
+      "Construcción del potencial",
+      "Teorema de Green",
+      "Áreas mediante la fórmula de Green"
+    ],
+    "analisi-2/integrali-doppi-e-tripli": [
+      "Integrales dobles sobre rectángulos",
+      "Dominios normales y cambio del orden de integración",
+      "Propiedades y simetrías",
+      "Coordenadas polares",
+      "Cambio de variables y jacobiano",
+      "Integrales triples por segmentos y por secciones",
+      "Coordenadas cilíndricas y esféricas",
+      "Áreas, volúmenes, masas y centros de masas"
+    ],
+    "analisi-2/superfici-e-flussi": [
+      "Superficies paramétricas y vector normal",
+      "Plano tangente",
+      "Área de una superficie",
+      "Integrales de superficie de campos escalares",
+      "Flujo a través de una superficie",
+      "Divergencia y rotacional",
+      "Teorema de la divergencia",
+      "Teorema de Stokes"
+    ],
+    "analisi-2/successioni-e-serie-di-funzioni": [
+      "Límite puntual",
+      "Criterio del supremo",
+      "Conjuntos de convergencia uniforme",
+      "Límites de integrales",
+      "Derivación de sucesiones y series",
+      "Convergencia puntual de series",
+      "Convergencia normal"
+    ],
+    "analisi-2/serie-di-potenze": [
+      "Radio de convergencia",
+      "Series lacunarias",
+      "Comportamiento en los extremos",
+      "Derivación e integración término a término",
+      "Series de Taylor y derivadas en el centro",
+      "Desarrollos de Maclaurin",
+      "Sumas de series y límites"
+    ],
+    "analisi-2/serie-di-fourier": [
+      "Polinomios trigonométricos",
+      "Ortogonalidad del sistema trigonométrico",
+      "Cálculo de los coeficientes de Fourier",
+      "Funciones pares e impares",
+      "Suma de la serie en un punto",
+      "Convergencia uniforme e hipótesis",
+      "Identidad de Parseval",
+      "Período y período 2L"
+    ]
+  },
+  "rimandi": {
+    "analisi-2/disequazioni-grafiche": [
+      {
+        "t": [
+          {
+            "titolo": "Inecuaciones en dos variables",
+            "id": "inecuaciones-en-dos-variables"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Semiplanos y franjas"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#3",
+          "precorso/geometria-analitica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Rectas y semiplanos",
+            "id": "rectas-y-semiplanos"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Semiplanos y franjas"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1",
+          "precorso/valore-assoluto#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Parábolas",
+            "id": "parábolas"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Parábolas de eje vertical"
+          },
+          {
+            "n": 3,
+            "titolo": "Parábolas de eje horizontal"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#4",
+          "precorso/equazioni-polinomiali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Circunferencias",
+            "id": "circunferencias"
+          },
+          {
+            "titolo": "Elipses",
+            "id": "elipses"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Círculos, regiones exteriores y coronas"
+          },
+          {
+            "n": 5,
+            "titolo": "Elipses con el centro en el origen y fuera del origen"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#5",
+          "precorso/geometria-analitica#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Hipérbolas",
+            "id": "hipérbolas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Hipérbolas con las ramas a la derecha y a la izquierda o hacia arriba y hacia abajo"
+          },
+          {
+            "n": 7,
+            "titolo": "Hipérbolas referidas a sus asíntotas"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#7",
+          "precorso/equazioni-polinomiali#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Identificación de la cónica y procedimiento",
+            "id": "identificación-de-la-cónica-y-procedimiento"
+          },
+          {
+            "titolo": "Curvas que no son cónicas",
+            "id": "curvas-que-no-son-cónicas"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Cónicas en forma general"
+          },
+          {
+            "n": 9,
+            "titolo": "Inecuaciones con logaritmos, exponenciales y raíces"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#0",
+          "precorso/esponenziali#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Sistemas, productos y cocientes",
+            "id": "sistemas-productos-y-cocientes"
+          }
+        ],
+        "s": [
+          {
+            "n": 10,
+            "titolo": "Sistemas de inecuaciones"
+          },
+          {
+            "n": 11,
+            "titolo": "Productos, cocientes y valores absolutos"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#5",
+          "precorso/valore-assoluto#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Dominios normales para las integrales dobles",
+            "id": "dominios-normales-para-las-integrales-dobles"
+          },
+          {
+            "titolo": "Interior, frontera y vértices para el estudio de máximos y mínimos",
+            "id": "interior-frontera-y-vértices-para-el-estudio-de-máximos-y-mínimos"
+          }
+        ],
+        "s": [
+          {
+            "n": 12,
+            "titolo": "Dominios normales respecto del eje x y del eje y"
+          },
+          {
+            "n": 13,
+            "titolo": "Interior, frontera y vértices de un conjunto"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#4",
+          "precorso/geometria-analitica#5"
+        ]
+      }
+    ],
+    "analisi-2/funzioni-di-piu-variabili": [
+      {
+        "t": [
+          {
+            "titolo": "El espacio ℝⁿ",
+            "id": "el-espacio-ℝⁿ"
+          },
+          {
+            "titolo": "Puntos y conjuntos del plano",
+            "id": "puntos-y-conjuntos-del-plano"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Representación gráfica de regiones planas y de sus fronteras"
+          },
+          {
+            "n": 1,
+            "titolo": "Dominios de funciones de dos variables"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#0",
+          "analisi-2/disequazioni-grafiche#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Funciones de dos o más variables",
+            "id": "funciones-de-dos-o-más-variables"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Dominios de funciones de dos variables"
+          }
+        ],
+        "b": [
+          "analisi-1/insiemi#4",
+          "analisi-2/disequazioni-grafiche#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Curvas y superficies de nivel",
+            "id": "curvas-y-superficies-de-nivel"
+          },
+          {
+            "titolo": "Funciones de dos o más variables",
+            "id": "funciones-de-dos-o-más-variables"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Curvas de nivel"
+          }
+        ],
+        "b": [
+          "analisi-2/disequazioni-grafiche#5",
+          "precorso/geometria-analitica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Límites en dos variables",
+            "id": "límites-en-dos-variables"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Inexistencia de límites mediante restricciones"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#0",
+          "precorso/logica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Cálculo de límites mediante comparación y coordenadas polares",
+            "id": "cálculo-de-límites-mediante-comparación-y-coordenadas-polares"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Límites mediante cotas superiores"
+          },
+          {
+            "n": 4,
+            "titolo": "Límites mediante coordenadas polares"
+          }
+        ],
+        "b": [
+          "precorso/valore-assoluto#0",
+          "precorso/goniometriche#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Cálculo de límites mediante comparación y coordenadas polares",
+            "id": "cálculo-de-límites-mediante-comparación-y-coordenadas-polares"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Límites mediante coordenadas polares"
+          },
+          {
+            "n": 7,
+            "titolo": "Prolongaciones por continuidad"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#3",
+          "analisi-1/limiti#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Continuidad",
+            "id": "continuidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Estudio de la continuidad de funciones definidas a trozos"
+          },
+          {
+            "n": 7,
+            "titolo": "Prolongaciones por continuidad"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#5",
+          "analisi-1/studio-di-funzione#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "El teorema de Weierstrass",
+            "id": "el-teorema-de-weierstrass"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-1/limiti#7",
+          "analisi-1/studio-di-funzione#4"
+        ]
+      }
+    ],
+    "analisi-2/calcolo-differenziale": [
+      {
+        "t": [
+          {
+            "titolo": "Derivadas parciales y gradiente",
+            "id": "derivadas-parciales-y-gradiente"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Cálculo de las derivadas parciales y del gradiente"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Diferenciabilidad",
+            "id": "diferenciabilidad"
+          },
+          {
+            "titolo": "El teorema de la diferencial total",
+            "id": "el-teorema-de-la-diferencial-total"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Estudio de la diferenciabilidad mediante la definición"
+          }
+        ],
+        "b": [
+          "analisi-2/funzioni-di-piu-variabili#4",
+          "analisi-2/funzioni-di-piu-variabili#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Plano tangente",
+            "id": "plano-tangente"
+          },
+          {
+            "titolo": "Diferenciabilidad",
+            "id": "diferenciabilidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Plano tangente a la gráfica"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Derivadas direccionales y fórmula del gradiente",
+            "id": "derivadas-direccionales-y-fórmula-del-gradiente"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Derivadas direccionales y dirección de máximo crecimiento"
+          }
+        ],
+        "b": [
+          "analisi-2/funzioni-di-piu-variabili#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Regla de la cadena",
+            "id": "regla-de-la-cadena"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Regla de la cadena"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Derivadas segundas y matriz hessiana",
+            "id": "derivadas-segundas-y-matriz-hessiana"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Derivadas segundas y matriz hessiana"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Fórmula de Taylor de segundo orden",
+            "id": "fórmula-de-taylor-de-segundo-orden"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Polinomio de Taylor de segundo orden"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#4"
+        ]
+      }
+    ],
+    "analisi-2/funzioni-implicite": [
+      {
+        "t": [
+          {
+            "titolo": "El teorema de Dini",
+            "id": "el-teorema-de-dini"
+          },
+          {
+            "titolo": "El problema",
+            "id": "el-problema"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Puntos singulares y aplicabilidad del teorema de Dini"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "precorso/logica#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "El teorema de Dini",
+            "id": "el-teorema-de-dini"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Primeras derivadas de funciones implícitas"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Derivadas sucesivas de la función implícita",
+            "id": "derivadas-sucesivas-de-la-función-implícita"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Segundas derivadas y estudio local de la función implícita"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#4",
+          "analisi-1/studio-di-funzione#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Recta tangente a una curva de nivel",
+            "id": "recta-tangente-a-una-curva-de-nivel"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Rectas tangentes a curvas definidas implícitamente"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "precorso/geometria-analitica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "El teorema de Dini en tres variables",
+            "id": "el-teorema-de-dini-en-tres-variables"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Superficies de nivel y planos tangentes"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "El teorema de Dini en tres variables",
+            "id": "el-teorema-de-dini-en-tres-variables"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Superficies de nivel y planos tangentes"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Sistemas de ecuaciones y matriz jacobiana",
+            "id": "sistemas-de-ecuaciones-y-matriz-jacobiana"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-2/calcolo-differenziale#4"
+        ]
+      }
+    ],
+    "analisi-2/massimi-e-minimi": [
+      {
+        "t": [
+          {
+            "titolo": "Máximos y mínimos libres",
+            "id": "máximos-y-mínimos-libres"
+          },
+          {
+            "titolo": "Puntos críticos y teorema de Fermat",
+            "id": "puntos-críticos-y-teorema-de-fermat"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Clasificación de los puntos críticos mediante la matriz hessiana"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "analisi-1/studio-di-funzione#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "La matriz hessiana y la clasificación de los puntos críticos",
+            "id": "la-matriz-hessiana-y-la-clasificación-de-los-puntos-críticos"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Clasificación de los puntos críticos mediante la matriz hessiana"
+          },
+          {
+            "n": 2,
+            "titolo": "Puntos críticos de funciones con exponenciales y logaritmos"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Estudio directo del signo en el caso degenerado",
+            "id": "estudio-directo-del-signo-en-el-caso-degenerado"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Puntos críticos con hessiana degenerada y estudio directo del signo"
+          }
+        ],
+        "b": [
+          "analisi-2/funzioni-di-piu-variabili#3",
+          "precorso/equazioni-polinomiali#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Extremos absolutos en conjuntos compactos",
+            "id": "extremos-absolutos-en-conjuntos-compactos"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Extremos absolutos en rectángulos y triángulos"
+          },
+          {
+            "n": 5,
+            "titolo": "Extremos absolutos en circunferencias y discos"
+          }
+        ],
+        "b": [
+          "analisi-2/funzioni-di-piu-variabili#7",
+          "analisi-2/disequazioni-grafiche#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Extremos condicionados y multiplicadores de Lagrange",
+            "id": "extremos-condicionados-y-multiplicadores-de-lagrange"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Multiplicadores de Lagrange con una restricción"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "analisi-2/disequazioni-grafiche#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Dos restricciones en tres variables",
+            "id": "dos-restricciones-en-tres-variables"
+          },
+          {
+            "titolo": "Extremos condicionados y multiplicadores de Lagrange",
+            "id": "extremos-condicionados-y-multiplicadores-de-lagrange"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Multiplicadores de Lagrange con una restricción"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Problemas geométricos de optimización",
+            "id": "problemas-geométricos-de-optimización"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Problemas geométricos de optimización"
+          }
+        ],
+        "b": [
+          "analisi-1/studio-di-funzione#4",
+          "precorso/geometria-analitica#0"
+        ]
+      }
+    ],
+    "analisi-2/curve-e-integrali-di-linea": [
+      {
+        "t": [
+          {
+            "titolo": "Curvas paramétricas",
+            "id": "curvas-paramétricas"
+          },
+          {
+            "titolo": "Curvas regulares y vector tangente",
+            "id": "curvas-regulares-y-vector-tangente"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Curvas regulares y vector tangente"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1",
+          "precorso/geometria-analitica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Curvas regulares y vector tangente",
+            "id": "curvas-regulares-y-vector-tangente"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Rectas tangentes a curvas paramétricas"
+          },
+          {
+            "n": 1,
+            "titolo": "Curvas regulares y vector tangente"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1",
+          "precorso/geometria-analitica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Longitud de una curva",
+            "id": "longitud-de-una-curva"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Longitudes de curvas"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0",
+          "precorso/goniometriche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Abscisa curvilínea",
+            "id": "abscisa-curvilínea"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-1/integrali#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Integrales de línea de primera especie",
+            "id": "integrales-de-línea-de-primera-especie"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Integrales de línea de primera especie"
+          },
+          {
+            "n": 7,
+            "titolo": "Integrales sobre curvas regulares a trozos"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0",
+          "analisi-1/integrali#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Integrales de línea de primera especie",
+            "id": "integrales-de-línea-de-primera-especie"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Centros de masas de curvas homogéneas"
+          }
+        ],
+        "b": [
+          "analisi-2/curve-e-integrali-di-linea#4",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Integrales de línea de segunda especie",
+            "id": "integrales-de-línea-de-segunda-especie"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Trabajo de un campo a lo largo de una curva"
+          },
+          {
+            "n": 7,
+            "titolo": "Integrales sobre curvas regulares a trozos"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0",
+          "precorso/goniometriche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Orientación y signo de las integrales",
+            "id": "orientación-y-signo-de-las-integrales"
+          },
+          {
+            "titolo": "Curvas equivalentes y orientación",
+            "id": "curvas-equivalentes-y-orientación"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Trabajo de un campo a lo largo de una curva"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#6"
+        ]
+      }
+    ],
+    "analisi-2/campi-vettoriali": [
+      {
+        "t": [
+          {
+            "titolo": "Trabajo y circulación",
+            "id": "trabajo-y-circulación"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Cálculo directo del trabajo de campos no conservativos"
+          }
+        ],
+        "b": [
+          "analisi-2/curve-e-integrali-di-linea#6",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Campos conservativos y potencial",
+            "id": "campos-conservativos-y-potencial"
+          },
+          {
+            "titolo": "Independencia del camino",
+            "id": "independencia-del-camino"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Cálculo del trabajo de campos conservativos mediante el potencial"
+          },
+          {
+            "n": 7,
+            "titolo": "Potenciales y trabajo de campos en el espacio"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Campos irrotacionales",
+            "id": "campos-irrotacionales"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Identificación de campos conservativos y construcción del potencial"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "precorso/logica#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Dominios simplemente conexos",
+            "id": "dominios-simplemente-conexos"
+          },
+          {
+            "titolo": "Campos irrotacionales",
+            "id": "campos-irrotacionales"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Campos irrotacionales en dominios no simplemente conexos"
+          }
+        ],
+        "b": [
+          "precorso/logica#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Construcción del potencial",
+            "id": "construcción-del-potencial"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Identificación de campos conservativos y construcción del potencial"
+          },
+          {
+            "n": 7,
+            "titolo": "Potenciales y trabajo de campos en el espacio"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0",
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "El teorema de Green",
+            "id": "el-teorema-de-green"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Circulaciones mediante el teorema de Green"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#1",
+          "analisi-2/curve-e-integrali-di-linea#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Áreas mediante la fórmula de Green",
+            "id": "áreas-mediante-la-fórmula-de-green"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Áreas mediante la fórmula de Green"
+          }
+        ],
+        "b": [
+          "analisi-2/curve-e-integrali-di-linea#7",
+          "precorso/goniometriche#1"
+        ]
+      }
+    ],
+    "analisi-2/integrali-doppi-e-tripli": [
+      {
+        "t": [
+          {
+            "titolo": "La integral doble sobre rectángulos",
+            "id": "la-integral-doble-sobre-rectángulos"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Integrales dobles sobre rectángulos"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Dominios normales y fórmulas de reducción",
+            "id": "dominios-normales-y-fórmulas-de-reducción"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Integrales dobles sobre dominios normales"
+          },
+          {
+            "n": 3,
+            "titolo": "Cambio del orden de integración"
+          }
+        ],
+        "b": [
+          "analisi-2/disequazioni-grafiche#7",
+          "precorso/geometria-analitica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Propiedades de la integral doble",
+            "id": "propiedades-de-la-integral-doble"
+          },
+          {
+            "titolo": "Simetrías",
+            "id": "simetrías"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-1/insiemi#5",
+          "analisi-1/integrali#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Cambio de variables",
+            "id": "cambio-de-variables"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Integrales dobles en coordenadas polares"
+          }
+        ],
+        "b": [
+          "analisi-2/disequazioni-grafiche#3",
+          "analisi-2/funzioni-di-piu-variabili#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Cambio de variables",
+            "id": "cambio-de-variables"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Cambios de variable mediante el jacobiano"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "precorso/geometria-analitica#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Integrales triples",
+            "id": "integrales-triples"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Integrales triples por segmentos y por secciones"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#1",
+          "precorso/geometria-analitica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Coordenadas cilíndricas y esféricas",
+            "id": "coordenadas-cilíndricas-y-esféricas"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Integrales triples en coordenadas cilíndricas y esféricas"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#1",
+          "analisi-1/integrali#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Aplicaciones al cálculo de áreas, volúmenes, masas y centros de masas",
+            "id": "aplicaciones-al-cálculo-de-áreas-volúmenes-masas-y-centros-de-masas"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Volúmenes, masas y centros de masas"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4"
+        ]
+      }
+    ],
+    "analisi-2/superfici-e-flussi": [
+      {
+        "t": [
+          {
+            "titolo": "Superficies paramétricas",
+            "id": "superficies-paramétricas"
+          },
+          {
+            "titolo": "Vector normal y plano tangente",
+            "id": "vector-normal-y-plano-tangente"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vector normal y plano tangente a superficies paramétricas"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "analisi-2/curve-e-integrali-di-linea#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Vector normal y plano tangente",
+            "id": "vector-normal-y-plano-tangente"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vector normal y plano tangente a superficies paramétricas"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#2",
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Área de una superficie",
+            "id": "área-de-una-superficie"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Áreas de superficies cartesianas"
+          },
+          {
+            "n": 3,
+            "titolo": "Áreas de superficies de revolución y de porciones de esfera y de cilindro"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#3",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Integrales de superficie de funciones escalares",
+            "id": "integrales-de-superficie-de-funciones-escalares"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Integrales de superficie de funciones escalares"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#3",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Superficies orientadas y flujo",
+            "id": "superficies-orientadas-y-flujo"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Cálculo directo de flujos"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Divergencia y rotacional",
+            "id": "divergencia-y-rotacional"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Divergencia y rotacional de un campo vectorial"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "El teorema de la divergencia",
+            "id": "el-teorema-de-la-divergencia"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Flujos mediante el teorema de la divergencia"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "El teorema de Stokes",
+            "id": "el-teorema-de-stokes"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Circulaciones mediante el teorema de Stokes"
+          }
+        ],
+        "b": [
+          "analisi-2/curve-e-integrali-di-linea#6",
+          "analisi-2/campi-vettoriali#5"
+        ]
+      }
+    ],
+    "analisi-2/successioni-e-serie-di-funzioni": [
+      {
+        "t": [
+          {
+            "titolo": "Sucesiones de funciones y convergencia puntual",
+            "id": "sucesiones-de-funciones-y-convergencia-puntual"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Convergencia puntual de sucesiones de funciones"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#3",
+          "analisi-1/limiti#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Convergencia uniforme",
+            "id": "convergencia-uniforme"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Convergencia uniforme mediante el criterio del supremo"
+          }
+        ],
+        "b": [
+          "analisi-1/studio-di-funzione#4",
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Convergencia uniforme",
+            "id": "convergencia-uniforme"
+          },
+          {
+            "titolo": "Continuidad del límite uniforme",
+            "id": "continuidad-del-límite-uniforme"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Convergencia uniforme en subintervalos"
+          }
+        ],
+        "b": [
+          "analisi-1/insiemi#1",
+          "analisi-1/limiti#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Paso al límite bajo el signo integral",
+            "id": "paso-al-límite-bajo-el-signo-integral"
+          },
+          {
+            "titolo": "Continuidad, integración y derivación término a término",
+            "id": "continuidad-integración-y-derivación-término-a-término"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Límites de integrales mediante la convergencia uniforme"
+          },
+          {
+            "n": 7,
+            "titolo": "Continuidad y derivabilidad de la suma de una serie"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Derivación de sucesiones de funciones",
+            "id": "derivación-de-sucesiones-de-funciones"
+          },
+          {
+            "titolo": "Continuidad, integración y derivación término a término",
+            "id": "continuidad-integración-y-derivación-término-a-término"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Continuidad y derivabilidad de la suma de una serie"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Series de funciones",
+            "id": "series-de-funciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Series de funciones con convergencia normal en compactos"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#4",
+          "analisi-1/serie#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Series de funciones",
+            "id": "series-de-funciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Convergencia puntual y normal de series de funciones"
+          },
+          {
+            "n": 6,
+            "titolo": "Series de funciones con convergencia normal en compactos"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#3",
+          "analisi-1/studio-di-funzione#4"
+        ]
+      }
+    ],
+    "analisi-2/serie-di-potenze": [
+      {
+        "t": [
+          {
+            "titolo": "Series de potencias y radio de convergencia",
+            "id": "series-de-potencias-y-radio-de-convergencia"
+          },
+          {
+            "titolo": "Cálculo del radio",
+            "id": "cálculo-del-radio"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Radio y conjunto de convergencia mediante el criterio del cociente"
+          },
+          {
+            "n": 2,
+            "titolo": "Radio y conjunto de convergencia mediante el criterio de la raíz"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#4",
+          "analisi-1/limiti#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Cálculo del radio",
+            "id": "cálculo-del-radio"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Series de potencias lacunarias"
+          }
+        ],
+        "b": [
+          "precorso/irrazionali#1",
+          "analisi-1/serie#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Comportamiento en los extremos",
+            "id": "comportamiento-en-los-extremos"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Estudio completo del comportamiento en los extremos"
+          },
+          {
+            "n": 1,
+            "titolo": "Radio y conjunto de convergencia mediante el criterio del cociente"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#5",
+          "analisi-1/serie#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Derivación e integración término a término",
+            "id": "derivación-e-integración-término-a-término"
+          },
+          {
+            "titolo": "Convergencia normal y continuidad de la suma",
+            "id": "convergencia-normal-y-continuidad-de-la-suma"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Desarrollos por derivación e integración término a término"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#0",
+          "analisi-2/successioni-e-serie-di-funzioni#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Series de Taylor",
+            "id": "series-de-taylor"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Series de Taylor centradas en un punto distinto del origen"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#4",
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Desarrollos notables de Maclaurin",
+            "id": "desarrollos-notables-de-maclaurin"
+          },
+          {
+            "titolo": "Nuevos desarrollos a partir de los conocidos",
+            "id": "nuevos-desarrollos-a-partir-de-los-conocidos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Desarrollos de Maclaurin por sustitución y manipulación algebraica"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#4",
+          "analisi-1/serie#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Aplicaciones",
+            "id": "aplicaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Sumas de series numéricas mediante desarrollos notables"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#0",
+          "analisi-1/limiti#4"
+        ]
+      }
+    ],
+    "analisi-2/serie-di-fourier": [
+      {
+        "t": [
+          {
+            "titolo": "Funciones periódicas y polinomios trigonométricos",
+            "id": "funciones-periódicas-y-polinomios-trigonométricos"
+          },
+          {
+            "titolo": "Coeficientes y serie de Fourier",
+            "id": "coeficientes-y-serie-de-fourier"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Series de Fourier de funciones pares"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Ortogonalidad del sistema trigonométrico",
+            "id": "ortogonalidad-del-sistema-trigonométrico"
+          }
+        ],
+        "s": [],
+        "b": [
+          "precorso/goniometriche#1",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Coeficientes y serie de Fourier",
+            "id": "coeficientes-y-serie-de-fourier"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Series de Fourier de ondas cuadradas y funciones escalonadas"
+          },
+          {
+            "n": 3,
+            "titolo": "Series de Fourier de polinomios en [−π, π)"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#1",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Funciones pares e impares",
+            "id": "funciones-pares-e-impares"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Series de Fourier de funciones pares"
+          },
+          {
+            "n": 1,
+            "titolo": "Series de Fourier de ondas cuadradas y funciones escalonadas"
+          }
+        ],
+        "b": [
+          "analisi-1/insiemi#5",
+          "analisi-1/integrali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Convergencia puntual",
+            "id": "convergencia-puntual"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Estudio de la convergencia y valor en los puntos de salto"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Convergencia uniforme",
+            "id": "convergencia-uniforme"
+          },
+          {
+            "titolo": "Convergencia puntual",
+            "id": "convergencia-puntual"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Series de Fourier de polinomios en [−π, π)"
+          }
+        ],
+        "b": [
+          "analisi-2/successioni-e-serie-di-funzioni#6",
+          "analisi-1/studio-di-funzione#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "La identidad de Parseval",
+            "id": "la-identidad-de-parseval"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Aplicaciones de la identidad de Parseval"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Período arbitrario",
+            "id": "período-arbitrario"
+          },
+          {
+            "titolo": "Funciones periódicas y polinomios trigonométricos",
+            "id": "funciones-periódicas-y-polinomios-trigonométricos"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Series de Fourier de período arbitrario"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#2",
+          "analisi-1/integrali#2"
+        ]
+      }
+    ]
+  },
+  "errori": {}
+}

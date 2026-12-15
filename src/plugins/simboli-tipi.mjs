@@ -5,24 +5,25 @@
 // sin, des: i due membri in sintassi dei grafici; texSin, texDes: gli stessi in LaTeX; riq: xmin, xmax, ymin, ymax;
 // meno, piu: la regione in cui il primo membro è minore o maggiore del secondo.
 export const CURVE = [
-  { id: 'retta', it: 'Retta', en: 'Line', sin: 'y', des: 'x+1', texSin: 'y', texDes: 'x + 1', riq: [-4, 4, -4, 4],
-    meno: { it: 'i punti sotto la retta', en: 'the points below the line' }, piu: { it: 'i punti sopra la retta', en: 'the points above the line' } },
-  { id: 'parabola-verticale', it: 'Parabola y = x²', en: 'Parabola y = x²', sin: 'y', des: 'x^2', texSin: 'y', texDes: 'x^2', riq: [-4, 4, -2, 6],
-    meno: { it: 'i punti sotto la parabola', en: 'the points below the parabola' }, piu: { it: 'i punti sopra la parabola', en: 'the points above the parabola' } },
-  { id: 'parabola-orizzontale', it: 'Parabola x = y²', en: 'Parabola x = y²', sin: 'x', des: 'y^2', texSin: 'x', texDes: 'y^2', riq: [-2, 6, -4, 4],
-    meno: { it: 'i punti a sinistra della parabola', en: 'the points to the left of the parabola' }, piu: { it: 'i punti a destra della parabola', en: 'the points to the right of the parabola' } },
-  { id: 'circonferenza', it: 'Circonferenza', en: 'Circle', sin: 'x^2+y^2', des: '4', texSin: 'x^2 + y^2', texDes: '4', riq: [-4, 4, -4, 4],
-    meno: { it: 'i punti interni alla circonferenza', en: 'the points inside the circle' }, piu: { it: 'i punti esterni alla circonferenza', en: 'the points outside the circle' } },
-  { id: 'ellisse', it: 'Ellisse', en: 'Ellipse', sin: '(x-1)^2/4+y^2', des: '1', texSin: '\\dfrac{(x-1)^2}{4} + y^2', texDes: '1', riq: [-3, 5, -4, 4],
-    meno: { it: "i punti interni all'ellisse", en: 'the points inside the ellipse' }, piu: { it: "i punti esterni all'ellisse", en: 'the points outside the ellipse' } },
-  { id: 'iperbole', it: 'Iperbole', en: 'Hyperbola', sin: 'x^2-y^2', des: '1', texSin: 'x^2 - y^2', texDes: '1', riq: [-4, 4, -4, 4], segmenti: '-4,-4,4,4;-4,4,4,-4',
-    meno: { it: 'la regione tra i due rami', en: 'the region between the two branches' }, piu: { it: 'le due regioni interne ai rami', en: 'the two regions inside the branches' } },
-  { id: 'iperbole-equilatera', it: 'Iperbole xy = 1', en: 'Hyperbola xy = 1', sin: 'x*y', des: '1', texSin: 'xy', texDes: '1', riq: [-4, 4, -4, 4],
-    meno: { it: 'la regione tra i due rami', en: 'the region between the two branches' }, piu: { it: 'le due regioni oltre i rami', en: 'the two regions beyond the branches' } },
+  { id: 'retta', it: 'Retta', en: 'Line', es: 'Recta', sin: 'y', des: 'x+1', texSin: 'y', texDes: 'x + 1', riq: [-4, 4, -4, 4],
+    meno: { it: 'i punti sotto la retta', en: 'the points below the line', es: 'los puntos por debajo de la recta' }, piu: { it: 'i punti sopra la retta', en: 'the points above the line', es: 'los puntos por encima de la recta' } },
+  { id: 'parabola-verticale', it: 'Parabola y = x²', en: 'Parabola y = x²', es: 'Parábola y = x²', sin: 'y', des: 'x^2', texSin: 'y', texDes: 'x^2', riq: [-4, 4, -2, 6],
+    meno: { it: 'i punti sotto la parabola', en: 'the points below the parabola', es: 'los puntos por debajo de la parábola' }, piu: { it: 'i punti sopra la parabola', en: 'the points above the parabola', es: 'los puntos por encima de la parábola' } },
+  { id: 'parabola-orizzontale', it: 'Parabola x = y²', en: 'Parabola x = y²', es: 'Parábola x = y²', sin: 'x', des: 'y^2', texSin: 'x', texDes: 'y^2', riq: [-2, 6, -4, 4],
+    meno: { it: 'i punti a sinistra della parabola', en: 'the points to the left of the parabola', es: 'los puntos a la izquierda de la parábola' }, piu: { it: 'i punti a destra della parabola', en: 'the points to the right of the parabola', es: 'los puntos a la derecha de la parábola' } },
+  { id: 'circonferenza', it: 'Circonferenza', en: 'Circle', es: 'Circunferencia', sin: 'x^2+y^2', des: '4', texSin: 'x^2 + y^2', texDes: '4', riq: [-4, 4, -4, 4],
+    meno: { it: 'i punti interni alla circonferenza', en: 'the points inside the circle', es: 'los puntos interiores a la circunferencia' }, piu: { it: 'i punti esterni alla circonferenza', en: 'the points outside the circle', es: 'los puntos exteriores a la circunferencia' } },
+  { id: 'ellisse', it: 'Ellisse', en: 'Ellipse', es: 'Elipse', sin: '(x-1)^2/4+y^2', des: '1', texSin: '\\dfrac{(x-1)^2}{4} + y^2', texDes: '1', riq: [-3, 5, -4, 4],
+    meno: { it: "i punti interni all'ellisse", en: 'the points inside the ellipse', es: 'los puntos interiores a la elipse' }, piu: { it: "i punti esterni all'ellisse", en: 'the points outside the ellipse', es: 'los puntos exteriores a la elipse' } },
+  { id: 'iperbole', it: 'Iperbole', en: 'Hyperbola', es: 'Hipérbola', sin: 'x^2-y^2', des: '1', texSin: 'x^2 - y^2', texDes: '1', riq: [-4, 4, -4, 4], segmenti: '-4,-4,4,4;-4,4,4,-4',
+    meno: { it: 'la regione tra i due rami', en: 'the region between the two branches', es: 'la región entre las dos ramas' }, piu: { it: 'le due regioni interne ai rami', en: 'the two regions inside the branches', es: 'las dos regiones interiores a las ramas' } },
+  { id: 'iperbole-equilatera', it: 'Iperbole xy = 1', en: 'Hyperbola xy = 1', es: 'Hipérbola xy = 1', sin: 'x*y', des: '1', texSin: 'xy', texDes: '1', riq: [-4, 4, -4, 4],
+    meno: { it: 'la regione tra i due rami', en: 'the region between the two branches', es: 'la región entre las dos ramas' }, piu: { it: 'le due regioni oltre i rami', en: 'the two regions beyond the branches', es: 'las dos regiones situadas más allá de las ramas' } },
 ];
 export const SIMBOLI = ['<', '<=', '=', '>=', '>', '!='];
 export const TEX_SIMBOLO = { '<': '<', '<=': '\\le', '=': '=', '>=': '\\ge', '>': '>', '!=': '\\ne' };
 export const NOME_SIMBOLO = {
+  es: { '<': 'menor que', '<=': 'menor o igual que', '=': 'igual a', '>=': 'mayor o igual que', '>': 'mayor que', '!=': 'distinto de' },
   it: { '<': 'minore', '<=': 'minore o uguale', '=': 'uguale', '>=': 'maggiore o uguale', '>': 'maggiore', '!=': 'diverso' },
   en: { '<': 'less than', '<=': 'less than or equal to', '=': 'equal to', '>=': 'greater than or equal to', '>': 'greater than', '!=': 'not equal to' },
 };
@@ -36,8 +37,16 @@ export function figuraSimboli(k, simbolo) {
 }
 
 // Le due righe di lettura sotto la figura.
-export function lettureSimboli(k, simbolo, en) {
+export function lettureSimboli(k, simbolo, en, es = false) {
   const c = CURVE[k], l = en ? 'en' : 'it';
+  if (es) {
+    const incluida = 'La frontera está incluida y se representa con una línea continua.';
+    const excluida = 'La frontera queda excluida y se representa con una línea discontinua.';
+    if (simbolo === '=') return { regione: 'Las soluciones son únicamente los puntos de la curva.', frontiera: 'La curva se representa con una línea continua.' };
+    if (simbolo === '!=') return { regione: 'Las soluciones son todos los puntos del plano salvo los de la curva.', frontiera: excluida };
+    const zona = (simbolo[0] === '<' ? c.meno : c.piu).es;
+    return { regione: 'Soluciones: ' + zona + '.', frontiera: simbolo.includes('=') ? incluida : excluida };
+  }
   const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   if (simbolo === '=') return en
     ? { regione: 'Solutions: only the points of the curve.', frontiera: 'The curve is drawn as a solid line.' }

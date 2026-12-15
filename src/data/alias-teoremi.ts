@@ -302,6 +302,20 @@ export const ALIAS_EN: Record<string, string[]> = {
 };
 
 export const ALIAS_ES: Record<string, string[]> = {
+  'teorema di schwarz': ['Teorema de Schwarz sobre derivadas mixtas', 'Teorema de Clairaut', 'Simetría de las derivadas segundas'],
+  'teorema del differenziale totale': ['Condición suficiente de diferenciabilidad'],
+  'teorema dei moltiplicatori di lagrange': ['Multiplicadores de Lagrange', 'Método de los multiplicadores de Lagrange', 'Extremos condicionados'],
+  'teorema di dini (due variabili)': ['Teorema de la función implícita', 'Teorema de las funciones implícitas'],
+  'teorema di dini (tre variabili)': ['Teorema de la función implícita en tres variables'],
+  'il teorema di dini per i sistemi': ['Teorema de las funciones implícitas para sistemas'],
+  'teorema della divergenza (gauss)': ['Teorema de Gauss', 'Teorema de Gauss-Green en el espacio', 'Teorema de Ostrogradski'],
+  'teorema di green': ['Fórmula de Green', 'Teorema de Gauss-Green en el plano'],
+  'teorema di stokes (del rotore)': ['Teorema de Stokes', 'Teorema del rotacional'],
+  'teorema di riduzione (fubini) sui rettangoli': ['Teorema de Fubini', 'Fórmulas de reducción para integrales dobles'],
+  'regola della catena': ['Derivada de la función compuesta de varias variables', 'Regla de la cadena'],
+  'formula del gradiente': ['Derivada direccional y gradiente'],
+  'teorema di weierstrass in più variabili': ['Teorema de los valores extremos en varias variables'],
+  'teorema di fermat in più variabili': ['Condición necesaria para los extremos libres', 'Puntos estacionarios en varias variables'],
   // Fisica 2
   'legge di coulomb': ['Fuerza de Coulomb', 'Ley de las cargas eléctricas'],
   'legge di gauss': ['Teorema de Gauss para el campo eléctrico', 'Ley del flujo eléctrico'],
