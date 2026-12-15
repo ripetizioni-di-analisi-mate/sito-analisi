@@ -1,12 +1,7 @@
 ---
-// Grafico «Abilità e argomenti» nello spazio personale della home (14/12/2026, scelte di Carmine sulle anteprime:
-// versione C con le due linguette; sugli schermi larghi nello spazio vuoto a destra dello spazio personale, su
-// portatili e telefoni sotto «Continua da qui», sempre aperto; materia a scelta dal menu, solo fra quelle in cui
-// lo studente ha già studiato qualcosa).
-// Stesso giorno, dopo aver visto che un account senza studio non mostrava nulla: il grafico compare a tutti gli
-// iscritti e nel menu ci sono tutte le materie, prima quelle dello studente; quelle da sbloccare hanno il lucchetto.
-// La build scrive i totali di ogni materia (stessi numeri della pagina della materia), /api/abilita ciò che ha fatto
-// lo studente; i conti sono in src/lib/abilita.mjs. Senza attività il grafico è vuoto.
+// Spazio personale della home. Le quote vengono calcolate da abilita.mjs a partire dai
+// totali delle raccolte Astro e dalle attività dello studente restituite da /api/abilita.
+import { PUNTI } from '../data/livelli';
 import { getCollection } from 'astro:content';
 import { materieL, type Lingua } from '../i18n';
 import { risultatoDi } from '../lib/risposte';
@@ -24,6 +19,7 @@ const conta = (lista: { id: string }[]) => {
 };
 const teorie = new Set(teoria.map((v) => v.id));
 const nSvolti = conta(svolti);
+const primeSchede = new Set(svolti.filter((v) => v.id.endsWith('/1')).map((v) => v.id.slice(0, -2)));
 const nVerificabili = conta(dafare.filter((v) => risultatoDi(v)));
 const nDomande = { it: conta(domandeIt), en: conta(domandeEn) };
 const totali = materieL(lingua).filter((m) => m.attiva).map((m) => {
@@ -31,238 +27,276 @@ const totali = materieL(lingua).filter((m) => m.attiva).map((m) => {
   const quiz = m.eserciziDaFare === false;
   const linguaDomande = quiz || !en ? 'it' : 'en';
   return {
-    s: m.slug, t: m.titolo, c: m.colore, g: m.gruppo, p: m.prezzo ? 1 : 0, pd: linguaDomande === 'it' ? '' : pref,
+    s: m.slug, t: m.titolo, breve: m.breve, c: m.colore, g: m.gruppo, p: m.prezzo ? 1 : 0, pd: linguaDomande === 'it' ? '' : pref,
     a: m.argomenti.map((a) => {
       const k = `${m.slug}/${a.slug}`;
-      return { s: a.slug, b: a.breve, t: teorie.has(k) ? 1 : 0, sv: nSvolti.get(k) || 0, ve: quiz ? 0 : nVerificabili.get(k) || 0, d: nDomande[linguaDomande].get(k) || 0 };
+      return { s: a.slug, b: a.breve, t: teorie.has(k) ? 1 : 0, prima: primeSchede.has(k), sv: nSvolti.get(k) || 0, ve: quiz ? 0 : nVerificabili.get(k) || 0, d: nDomande[linguaDomande].get(k) || 0 };
     }),
   };
 });
 const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
 ---
-<aside class="radar-studente" data-radar-studente data-lingua={en ? 'en' : 'it'} aria-label={en ? 'Skills and topics' : 'Abilità e argomenti'} hidden>
+<aside class="radar-studente" data-radar-studente data-vista="carta" data-lingua={en ? 'en' : 'it'} data-secondi={PUNTI.secondiVeloce} aria-label={en ? 'Skills and topics' : 'Abilità e argomenti'} hidden>
   <div class="rs-testa">
-    <div class="rs-schede" role="tablist">
-      <button type="button" role="tab" data-rs-scheda="abilita" aria-selected="true">{en ? 'Skills' : 'Abilità'}</button>
-      <button type="button" role="tab" data-rs-scheda="argomenti" aria-selected="false">{en ? 'Topics' : 'Argomenti'}</button>
+    <div class="rs-schede" role="tablist" aria-label={en ? 'Progress by' : 'Progressi per'}>
+      <button type="button" role="tab" data-rs-scheda="abilita" id="rs-abilita" aria-controls="rs-pannello" aria-selected="true">{en ? 'Skills' : 'Abilità'}</button>
+      <button type="button" role="tab" data-rs-scheda="argomenti" id="rs-argomenti" aria-controls="rs-pannello" aria-selected="false">{en ? 'Topics' : 'Argomenti'}</button>
     </div>
     <div class="rs-scelta">
-      <button type="button" class="rs-materia" data-rs-materia aria-haspopup="listbox" aria-expanded="false"></button>
-      <ul class="rs-menu" data-rs-menu role="listbox" hidden></ul>
+      <button type="button" class="rs-materia" data-rs-materia aria-haspopup="listbox" aria-controls="rs-menu" aria-expanded="false"></button>
+      <ul class="rs-menu" id="rs-menu" data-rs-menu role="listbox" aria-label={en ? 'Courses' : 'Materie'} hidden></ul>
     </div>
   </div>
-  <div class="rs-grafico" data-rs-grafico></div>
-  <p class="rs-piede" data-rs-piede></p>
+  <div class="rs-contenuto" id="rs-pannello" role="tabpanel" aria-labelledby="rs-abilita" tabindex="0"></div>
   <script type="application/json" data-rs-totali set:html={dati}></script>
 </aside>
 <style is:global>
-  /* Su portatili e telefoni: sotto «Continua da qui», a tutta larghezza. */
-  html.collegato .spazio-studente { position: relative; }
-  .radar-studente { margin: 1.7rem 0 0; font-family: var(--ui); color: var(--inchiostro); }
-  @media (max-width: 720px) { .radar-studente { margin-top: 1.3rem; } .rs-grafico svg { margin: 0.2rem auto 0; } }
-  .radar-studente[hidden] { display: none; }
-  /* Sugli schermi larghi: nello spazio vuoto a destra della colonna, accanto allo spazio personale. */
-  @media (min-width: 1760px) {
-    .radar-studente { position: absolute; left: calc(100% + 2.6rem); top: 0.35rem; width: min(23rem, calc(50vw - 34.5rem)); margin: 0; }
+  html.collegato .spazio-studente { position:relative }
+  .radar-studente { container:progressi / inline-size; font:400 1rem/1.35 var(--ui); color:var(--inchiostro); max-width:23.75rem; margin:1.55rem auto 0; min-width:0 }
+  @media (min-width:1760px) {
+    .radar-studente { position:absolute; left:calc(100% + 2.6rem); top:.35rem; width:min(23rem,calc(50vw - 34.5rem)); margin:0 }
   }
-  .rs-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--riga); }
-  .rs-schede { display: flex; gap: 1.1rem; }
-  .rs-schede button { appearance: none; border: 0; background: none; margin: 0 0 -1px; padding: 0 0 0.55rem; border-bottom: 2px solid transparent; font: 600 0.72rem var(--ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--inchiostro-2); cursor: pointer; }
-  .rs-schede button:hover { color: var(--inchiostro); }
-  .rs-schede button[aria-selected='true'] { color: var(--accento); font-weight: 700; border-bottom-color: var(--accento); }
-  .rs-schede button:focus-visible, .rs-materia:focus-visible, .rs-menu li:focus-visible, .rs-piede a:focus-visible { outline: 2px solid var(--accento); outline-offset: 3px; border-radius: 2px; }
-  .rs-scelta { position: relative; min-width: 0; padding-bottom: 0.55rem; }
-  .rs-materia { appearance: none; border: 0; background: none; margin: 0; padding: 0; max-width: 100%; display: inline-flex; align-items: center; gap: 0.4rem; font: 600 0.8rem var(--ui); color: var(--inchiostro); text-align: right; }
-  .rs-materia > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .rs-materia.con-menu { cursor: pointer; }
-  .rs-materia.con-menu::after { content: ''; flex: none; width: 0.38rem; height: 0.38rem; margin-bottom: 0.2rem; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); }
-  .rs-menu { position: absolute; z-index: 5; top: calc(100% - 0.1rem); right: 0; min-width: 15rem; max-width: min(20rem, 86vw); max-height: 19rem; overflow: auto; margin: 0; padding: 0.3rem; list-style: none; background: #fff; border: 1px solid var(--riga); border-radius: 10px; box-shadow: 0 10px 28px rgba(35, 48, 46, 0.12); font: 400 0.88rem var(--ui); color: var(--inchiostro); }
-  .rs-menu[hidden] { display: none; }
-  .rs-menu li { display: flex; align-items: center; gap: 0.55rem; margin: 0; padding: 0.5rem 0.6rem; border: 0; border-radius: 7px; cursor: pointer; }
-  .rs-menu li::before { content: ''; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--materia, var(--accento)); }
-  .rs-menu li:hover { background: color-mix(in srgb, var(--accento) 5%, transparent); }
-  .rs-menu li.rs-gruppo { padding: 0.55rem 0.6rem 0.2rem; font: 700 0.66rem var(--ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--inchiostro-2); cursor: default; }
-  .rs-menu li.rs-gruppo::before { content: none; }
-  .rs-menu li.rs-gruppo:hover { background: none; }
-  .rs-menu li > span { flex: 1; min-width: 0; }
-  .rs-lucchetto { flex: none; width: 0.85rem; height: 0.85rem; color: var(--inchiostro-2); }
-  .rs-materia .rs-lucchetto { margin-right: -0.1rem; }
-  .rs-piede .rs-lucchetto { vertical-align: -0.1em; margin-right: 0.35rem; }
-  .rs-menu li[aria-selected='true'] { background: color-mix(in srgb, var(--accento) 8%, transparent); font-weight: 600; }
-  .rs-grafico svg { display: block; width: 100%; max-width: 25rem; height: auto; margin: 0.5rem auto 0.2rem; overflow: visible; }
-  .rs-anello { fill: none; stroke: color-mix(in srgb, var(--inchiostro-2) 26%, transparent); stroke-width: 1; }
-  .rs-raggio { stroke: color-mix(in srgb, var(--inchiostro-2) 20%, transparent); stroke-width: 1; }
-  .rs-area { fill: color-mix(in srgb, var(--accento) 16%, transparent); stroke: var(--accento); stroke-width: 2; stroke-linejoin: round; transform-box: view-box; transform-origin: 184px var(--rs-cy, 150px); animation: rs-cresce 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  .rs-punto { fill: var(--carta); stroke: var(--accento); stroke-width: 2; animation: rs-compare 0.3s 0.4s ease-out both; }
-  .rs-voce { font: 600 0.8rem var(--ui); fill: var(--inchiostro); }
-  .rs-voce.piccola { font-size: 0.74rem; }
-  .rs-voce.minima { font-size: 0.68rem; }
-  .rs-voce.debole { fill: var(--bronzo); }
-  .rs-piede { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0; padding-top: 0.6rem; border-top: 1px solid var(--riga); font-size: 0.86rem; color: var(--inchiostro-2); }
-  .rs-piede a { font-weight: 600; color: var(--azione); text-decoration: none; white-space: nowrap; }
-  .rs-piede a:hover { text-decoration: underline; }
-  @keyframes rs-cresce { from { transform: scale(0.2); opacity: 0; } }
-  @keyframes rs-compare { from { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .rs-area, .rs-punto { animation: none; } }
+  .radar-studente [hidden],.radar-studente[hidden] {display:none!important}
+  .radar-studente :where(button) { appearance:none; padding:0; border:0; border-radius:0; font:inherit; color:inherit; background:none; cursor:pointer; font-variant-numeric:tabular-nums }
+  .radar-studente button:disabled { cursor:default; opacity:1 }
+  .radar-studente :is(button,a,summary):focus-visible { outline:2px solid var(--rs-petrolio); outline-offset:3px; border-radius:4px }
+  .radar-studente .rs-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap }
+  .rs-icona {width:1.16rem;height:1.16rem;flex-shrink:0;display:inline-block;vertical-align:middle}
+  .rs-testa { align-items:center; border-bottom:1px solid var(--rs-riga); position:relative; z-index:4 }
+  .rs-schede { display:flex; align-self:stretch }
+  .rs-schede button { display:flex; align-items:center; position:relative; font-weight:600 }
+  .rs-schede button[aria-selected=true] {font-weight:700}
+  .rs-schede button[aria-selected=true]::after { content:""; position:absolute; inset:auto 0 -1px; height:2.5px; background:currentColor; border-radius:2px }
+  .rs-scelta {margin-left:auto;max-width:100%;min-width:0}
+  .rs-scelta .rs-materia { max-width:100%; display:flex; align-items:center; gap:.3rem; font-weight:600; text-align:right; min-width:0 }
+  .rs-materia .rs-icona { width:1rem; height:1rem; stroke-width:2 }
+  .rs-menu { position:absolute; z-index:3; top:calc(100% + .4rem); right:0; width:min(20rem,100%); max-height:min(22rem,55vh); overflow:auto; margin:0; padding:.38rem; background:#fff; border:1px solid var(--riga); border-radius:11px; box-shadow:0 12px 32px rgb(35 48 46 / .14); font:400 .94rem var(--ui); color:var(--inchiostro); list-style:none; overscroll-behavior:contain }
+  .rs-menu li { display:flex; align-items:center; gap:.6rem; padding:.65rem; margin:0; border:0; border-radius:7px; cursor:pointer }
+  .rs-menu li[role=option]::before { content:''; flex-shrink:0; border-radius:50%; width:.54rem; height:.54rem; background:var(--materia,var(--rs-petrolio)) }
+  .rs-menu li[role=option]:is(:focus,:hover) { background:#f6f5f1; outline:0 }
+  .rs-menu li[role=option]:focus-visible {box-shadow:inset 0 0 0 2px var(--rs-petrolio)}
+  .rs-menu li.rs-gruppo {color:var(--inchiostro-2);font-size:.84rem;font-weight:600;padding:.5rem .65rem .25rem;cursor:default}
+  .rs-menu li > span { flex:1; min-width:0;overflow-wrap:anywhere }
+  .rs-menu li[aria-selected=true] { background:#edf3f1; color:var(--rs-petrolio); font-weight:600 }
+  .rs-menu li .rs-icona { width:1rem;height:1rem }
+  .radar-studente {
+    --hx-bg:#fffdf8; --hx-edge:#e4ddce; --hx-ink:#172f35; --hx-mute:#5c6767; --rs-riga:#e6dfd2;
+    --rs-petrolio:#165658; --hx-mark:#a56930; --hx-markbg:#f4efe5; --hx-button:#164f52; --hx-text:#fffef6;
+    --hx-gutter:clamp(.875rem,5.25cqi,1.35rem);
+    background:var(--hx-bg); color:var(--hx-ink); border-radius:1.13rem;
+    box-shadow:inset 0 0 0 1px var(--hx-edge),0 6px 22px -12px #25342b22;
+  }
+  .radar-studente .rs-testa {
+    margin:0 var(--hx-gutter); min-height:3.375rem; gap:.3rem .6rem; padding:.38rem 0;
+    display:grid; grid-template-columns:max-content minmax(0,1fr)
+  }
+  .radar-studente .rs-materia {color:var(--hx-ink); padding:.3rem 0; min-height:2.55rem;font-size:1rem}
+  .radar-studente .rs-materia span {overflow:hidden;white-space:nowrap; text-overflow:ellipsis;min-width:0}
+  .radar-studente .rs-materia:hover {color:var(--rs-petrolio)}
+  .radar-studente .rs-schede { gap:1.3rem }
+  .radar-studente .rs-schede button {min-height:2.55rem; padding:0; color:var(--hx-mute); font-size:1.06rem}
+  .radar-studente .rs-schede button[aria-selected=true]::after {bottom:calc(-.38rem - 1px)}
+  .radar-studente .rs-schede button:is([aria-selected=true],:hover){color:var(--rs-petrolio)}
+  .rs-contenuto:focus-visible {outline:1.5px solid var(--rs-petrolio);outline-offset:2px;border-radius:.8rem}
+  .hx-grafico {font-family:var(--ui);display:block; width:94.74%; height:auto; max-width:24rem; margin:.64rem auto; overflow:visible;user-select:none;touch-action:manipulation}
+  .hx-grafico .hx-num {font-family:var(--titoli);font-variant-numeric:lining-nums tabular-nums}
+  .hx-click[data-rs-indice]{cursor:pointer;outline:none}
+  .hx-click[data-rs-indice]:focus-visible .hx-hover {stroke:var(--rs-petrolio);stroke-width:1.8}
+  @media (hover:hover) {
+    .hx-click[data-rs-indice]:hover rect.hx-hover{fill-opacity:.08}
+    .hx-click[data-rs-indice]:hover circle.hx-hover{stroke:var(--rs-petrolio);stroke-width:1.2}
+  }
+  .hx-piede {display:flex;align-items:center;gap:.68rem;border-top:1px solid var(--rs-riga);margin-inline:var(--hx-gutter);min-height:4.7rem;padding:.89rem 0}
+  .hx-piede .hx-segno,.hx-piede .hx-chiudi {flex:none;background:var(--hx-markbg);color:var(--hx-mark);display:grid;place-items:center;width:2.38rem;height:2.38rem;border-radius:50%}
+  .hx-piede .hx-chiudi:hover {box-shadow:inset 0 0 0 1px}
+  .hx-piede svg {display:block;width:1.38rem;height:1.38rem}
+  .hx-sintesi {display:flex;flex-direction:column;flex:1;min-width:0;gap:.05rem;overflow-wrap:anywhere;line-height:1.18}
+  .hx-sintesi span {color:var(--hx-mute);font-size:.9rem;line-height:1.24}
+  .hx-sintesi strong {font:600 1.15rem/1.18 var(--titoli);letter-spacing:-.012em}
+  .hx-sintesi strong + span {margin-top:.18rem}
+  .hx-piede .hx-apri {flex:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:2.5rem;min-width:5.06rem;padding:.5rem .85rem;font:700 1rem/1.22 var(--ui);background:var(--hx-button);color:var(--hx-text);text-decoration:none;border-radius:.5rem;touch-action:manipulation}
+  .hx-piede .hx-apri:hover {filter:brightness(1.09);box-shadow:0 2px 6px #0001}
+  .hx-legenda {margin-inline:var(--hx-gutter);max-height:14rem;overflow:auto;overscroll-behavior:contain}
+  .hx-legenda:not(:empty) {padding:.35rem 0 .72rem;border-top:1px solid var(--rs-riga)}
+  .hx-legenda .hx-voce {display:grid; text-align:left;align-items:center;grid-template-columns:1.55rem 1fr auto;width:100%; min-height:2.75rem;gap:.63rem;padding:.4rem;border-radius:.5rem;font:600 .94rem/1.16 var(--ui);overflow-wrap:anywhere}
+  .hx-legenda .hx-voce:is([aria-pressed=true],:enabled:hover){background:var(--hx-markbg)}
+  .hx-legenda .hx-voce:focus-visible{outline-offset:-2px}
+  .hx-legenda .hx-voce span {text-align:center;font-size:.83rem;color:var(--rs-petrolio);border:1px solid var(--rs-riga);border-radius:50%;line-height:1.38rem}
+  .hx-legenda .hx-voce b {color:var(--rs-petrolio)}
+  .rs-errore { padding:1rem; text-align:center }
+  .rs-errore button {display:block;color:var(--rs-petrolio);margin:.35rem auto 0;min-height:2.75rem;text-decoration:underline}
+  @container progressi (max-width:21rem) {
+    .radar-studente .rs-schede {gap:.8rem}
+    .radar-studente .rs-schede button,.radar-studente .rs-materia {font-size:.94rem}
+    .hx-piede {gap:.5rem;min-height:4.25rem}
+    .hx-piede .hx-segno,.hx-piede .hx-chiudi {width:2rem;height:2rem}
+    .hx-piede .hx-apri {min-width:3.8rem;padding:.5rem .8rem;font-size:.93rem}
+    .radar-studente .hx-sintesi strong {font-size:1.04rem}
+    .hx-grafico {width:97%}
+  }
+  @container progressi (max-width:17.2rem) {
+    .radar-studente .rs-testa {display:flex;justify-content:center;flex-wrap:wrap}
+    .rs-testa .rs-scelta {margin:auto}
+    .hx-piede .hx-segno {display:none}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .hx-hover {transition:fill-opacity .15s}
+    .hx-apri {transition:filter .15s,box-shadow .15s}
+  }
 </style>
 <script>
-  import { calcolaAbilita, calcolaArgomenti, daAllenare, prossimoArgomento, menuMaterie, vertice } from '../lib/abilita.mjs';
+  import { menuMaterie } from '../lib/abilita.mjs';
+  import { carta, esc, icona, testi } from '../lib/radar-carta.mjs';
 
-  type Voce = { chiave: string; valore: number; nome?: string };
-  const T = {
-    it: {
-      abilita: { teoria: 'Teoria', svolti: 'Esercizi svolti', dafare: 'Esercizi da fare', velocita: 'Velocità', precisione: 'Precisione', costanza: 'Costanza' },
-      // Nome del link accanto a «Da allenare»: la sezione solo quando non ripete il nome dell'abilità.
-      sezioni: { teoria: 'Apri', 'esercizi-svolti': 'Apri', esercizi: 'Apri', domande: 'Domande a tempo', '': 'Studia' },
-      allenare: 'Da allenare', massimo: 'Tutte le abilità sono al massimo.', prossimo: 'Prossimo argomento', completo: 'Tutti gli argomenti sono completati.', studia: 'Studia',
-      tue: 'Le tue materie', bloccata: 'Materia da sbloccare', sblocca: 'Sblocca', cominciare: 'Per cominciare',
-      grafico: (m: string) => `Grafico di ${m}`,
-    },
-    en: {
-      abilita: { teoria: 'Theory', svolti: 'Worked examples', dafare: 'Exercises', velocita: 'Speed', precisione: 'Accuracy', costanza: 'Consistency' },
-      sezioni: { teoria: 'Open', 'esercizi-svolti': 'Open', esercizi: 'Open', domande: 'Timed questions', '': 'Study' },
-      allenare: 'To practise', massimo: 'Every skill is at its maximum.', prossimo: 'Next topic', completo: 'Every topic is completed.', studia: 'Study',
-      tue: 'Your courses', bloccata: 'Course to unlock', sblocca: 'Unlock', cominciare: 'To get started',
-      grafico: (m: string) => `Chart for ${m}`,
-    },
-  };
-  const LUCCHETTO = '<svg class="rs-lucchetto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-  const ricorda = (chiave: string, valore?: string) => {
-    try { if (valore === undefined) return localStorage.getItem(chiave); localStorage.setItem(chiave, valore); } catch { /* memoria del browser non disponibile */ }
+  function ricorda(chiave: string, valore?: string) {
+    try {
+      if (valore === undefined) return localStorage.getItem(chiave);
+      localStorage.setItem(chiave, valore);
+    } catch { /* Il grafico funziona anche se la memoria del browser è disattivata. */ }
     return null;
-  };
-
-  // Nome di un vertice su una o due righe: sui lati le parole si dividono a metà, così non escono dal riquadro.
-  function righe(nome: string, spezza: boolean) {
-    const parole = nome.split(' ');
-    if (!spezza || parole.length < 2 || nome.length <= 11) return [nome];
-    let meglio = 1, scarto = Infinity;
-    for (let i = 1; i < parole.length; i++) {
-      const d = Math.abs(parole.slice(0, i).join(' ').length - parole.slice(i).join(' ').length);
-      if (d < scarto) { scarto = d; meglio = i; }
-    }
-    return [parole.slice(0, meglio).join(' '), parole.slice(meglio).join(' ')];
   }
 
-  // Al telefono il grafico è più piccolo (14/12/2026, Carmine: «un po' meno invadente sul cellulare»).
-  const piccolo = () => matchMedia('(max-width: 720px)').matches;
-  function disegna(voci: Voce[], nomi: (v: Voce) => string, argomenti: boolean, titolo: string) {
-    const n = voci.length;
-    const mini = piccolo();
-    const cx = 184;
-    const [cy, R, alto] = mini ? (argomenti ? [118, 70, 236] : [100, 66, 200]) : (argomenti ? [158, 92, 316] : [150, 104, 300]);
-    const p = (i: number, r: number) => vertice(i, n, r, cx, cy).map((x: number) => x.toFixed(1));
-    const poligono = (f: (v: Voce) => number) => voci.map((v, i) => p(i, R * f(v)).join(',')).join(' ');
-    const pieno = (v: Voce) => Math.max(v.valore, 0.03);
-    const debole = argomenti || voci.every((v) => v.valore === 0) ? -1 : voci.reduce((m, v, i) => (v.valore < voci[m].valore ? i : m), 0);
-    let s = '';
-    for (const f of [1, 0.75, 0.5, 0.25]) s += `<polygon class="rs-anello" points="${poligono(() => f)}"/>`;
-    voci.forEach((_, i) => { const [x, y] = p(i, R); s += `<line class="rs-raggio" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`; });
-    const vuoto = voci.every((v) => v.valore === 0);
-    if (!vuoto) s += `<polygon class="rs-area" style="--rs-cy:${cy}px" points="${poligono(pieno)}"/>`;
-    if (!vuoto) voci.forEach((v, i) => {
-      const [x, y] = p(i, R * pieno(v));
-      s += `<circle class="rs-punto" cx="${x}" cy="${y}" r="3.2"><title>${esc(nomi(v))}: ${Math.round(v.valore * 100)}%</title></circle>`;
-    });
-    const classe = argomenti ? (n > 10 ? ' minima' : ' piccola') : '';
-    const passo = argomenti ? (n > 10 ? 11.5 : 12.5) : 13;
-    voci.forEach((v, i) => {
-      const angolo = -Math.PI / 2 + (i * 2 * Math.PI) / n;
-      const c = Math.cos(angolo), sn = Math.sin(angolo);
-      const ancora = Math.abs(c) < 0.15 ? 'middle' : c > 0 ? 'start' : 'end';
-      const r = righe(nomi(v), argomenti);
-      const [x, y] = vertice(i, n, R + 13, cx, cy);
-      // In alto il testo sta sopra il vertice, in basso sotto, sui lati centrato sulla sua altezza.
-      const primo = sn < -0.8 ? y - 2 - (r.length - 1) * passo : sn > 0.8 ? y + 11 : y + 4 - ((r.length - 1) * passo) / 2;
-      s += `<text class="rs-voce${classe}${i === debole && v.valore < 1 ? ' debole' : ''}" text-anchor="${ancora}">${r.map((t, k) => `<tspan x="${x.toFixed(1)}" y="${(primo + k * passo).toFixed(1)}">${esc(t)}</tspan>`).join('')}</text>`;
-    });
-    const descrizione = voci.map((v) => `${nomi(v)} ${Math.round(v.valore * 100)}%`).join(', ');
-    return `<svg viewBox="0 0 368 ${alto}" role="img" aria-label="${esc(`${titolo}: ${descrizione}`)}">${s}</svg>`;
-  }
-
-  (async () => {
-    const box = document.querySelector<HTMLElement>('[data-radar-studente]');
-    if (!box || !document.documentElement.classList.contains('collegato')) return;
-    const en = box.dataset.lingua === 'en';
-    const t = en ? T.en : T.it;
-    const pref = en ? '/en' : '';
-    let catalogo: any[] = [];
-    try { catalogo = JSON.parse(box.querySelector('[data-rs-totali]')!.textContent || '[]'); } catch { return; }
-    const risposta = (await fetch('/api/abilita', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)) || { materie: {} };
-    if (!catalogo.length) return;
-    // Materie dell'account: le scrive il Worker su <html data-materie>, come per le spunte «Sbloccata» della home.
-    const account = (document.documentElement.dataset.materie || '').split(/\s+/).filter(Boolean);
-    const menuDati = menuMaterie(catalogo, risposta, account);
-
+  async function avvia(box: HTMLElement) {
     const q = <E extends HTMLElement>(s: string) => box.querySelector<E>(s)!;
+    const lingua = box.dataset.lingua === 'en' ? 'en' : 'it';
+    const t = testi[lingua];
+    const pannello = q('#rs-pannello');
+    const testa = q('.rs-testa');
+    const catalogo = JSON.parse(q('[data-rs-totali]').textContent || '[]');
+    if (!catalogo.length) return;
+    const risposta = await fetch('/api/abilita', { credentials: 'same-origin' })
+      .then((r) => r.ok ? r.json() : null).catch(() => null);
+    if (!risposta?.materie) {
+      testa.hidden = true;
+      pannello.innerHTML = `<div class="rs-errore" role="status">${t.errore}<button type="button">${t.riprova}</button></div>`;
+      q<HTMLButtonElement>('.rs-errore button').onclick = (evento) => {
+        (evento.currentTarget as HTMLButtonElement).disabled = true;
+        avvia(box);
+      };
+      box.hidden = false;
+      return;
+    }
+    testa.hidden = false;
+    const account = (document.documentElement.dataset.materie || '').split(/\s+/).filter(Boolean);
+    const elenco = menuMaterie(catalogo, risposta, account);
     const bottone = q<HTMLButtonElement>('[data-rs-materia]');
-    const menu = q<HTMLUListElement>('[data-rs-menu]');
-    const schede = [...box.querySelectorAll<HTMLButtonElement>('[data-rs-scheda]')];
-    // Si apre sulla materia scelta l'ultima volta, poi sull'ultima studiata o sulla prima dell'account; un account nuovo parte da Analisi 1.
-    let materia = catalogo.find((m: any) => m.s === ricorda('abilita-materia')) || menuDati.tue[0] || catalogo.find((m: any) => m.s === 'analisi-1') || catalogo[0];
+    const menu = q('[data-rs-menu]');
+    const schede = Array.from(box.querySelectorAll<HTMLButtonElement>('[data-rs-scheda]'));
+    const salvata = ricorda('abilita-materia');
+    let materia = catalogo.find((m: any) => m.s === salvata) || elenco.tue[0] || catalogo.find((m: any) => m.s === 'analisi-1') || catalogo[0];
     let scheda = ricorda('abilita-scheda') === 'argomenti' ? 'argomenti' : 'abilita';
+    let scelta = '';
 
+    const voce = (m: any) => `<li role="option" tabindex="-1" data-rs-voce="${esc(m.s)}" style="--materia:${esc(m.c || '')}"><span>${esc(m.t)}</span>${elenco.bloccata(m) ? icona('lucchetto') + '<span class="rs-sr">' + t.bloccata + '</span>' : ''}</li>`;
+    const gruppo = (nome: string, materie: any[]) => materie.length ? `<li class="rs-gruppo" role="presentation">${esc(nome)}</li>${materie.map(voce).join('')}` : '';
+    menu.innerHTML = gruppo(t.tue, elenco.tue) + elenco.gruppi.map((g: any) => gruppo(g.nome, g.materie)).join('');
+    const opzioni = Array.from(menu.querySelectorAll<HTMLElement>('[role=option]'));
+
+    function disegna() {
+      pannello.innerHTML = carta({
+        materia, fatti: risposta.materie[materia.s], lingua, scheda, scelta,
+        bloccata: elenco.bloccata(materia), giorni: risposta.giorniCostanza || 14, secondi: Number(box.dataset.secondi),
+      });
+    }
     function mostra() {
-      const fatti = risposta.materie[materia.s];
-      const argomenti = scheda === 'argomenti';
-      const bloccata = menuDati.bloccata(materia);
-      schede.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.rsScheda === scheda)));
-      bottone.innerHTML = `${bloccata ? LUCCHETTO : ''}<span>${esc(materia.t)}</span>`;
-      menu.querySelectorAll('li[data-rs-voce]').forEach((li) => li.setAttribute('aria-selected', String((li as HTMLElement).dataset.rsVoce === materia.s)));
-      const voci: Voce[] = argomenti ? calcolaArgomenti(materia, fatti) : calcolaAbilita(materia, fatti);
-      const nomi = (v: Voce) => (argomenti ? v.nome! : (t.abilita as Record<string, string>)[v.chiave]);
-      q('[data-rs-grafico]').innerHTML = voci.length >= 3 ? disegna(voci, nomi, argomenti, t.grafico(materia.t)) : '';
-      const piede = q('[data-rs-piede]');
-      const freccia = '<span aria-hidden="true">→</span>';
-      const prossimo = prossimoArgomento(materia, fatti, pref);
-      if (bloccata) {
-        piede.innerHTML = `<span>${LUCCHETTO}${t.bloccata}</span><a href="${esc(`${pref}/${materia.s}/sblocca`)}">${t.sblocca} ${freccia}</a>`;
-      } else if (!menuDati.studiata(materia)) {
-        piede.innerHTML = prossimo ? `<span>${t.cominciare}: ${esc(prossimo.nome)}</span><a href="${esc(prossimo.href)}">${t.studia} ${freccia}</a>` : '';
-      } else if (argomenti) {
-        piede.innerHTML = prossimo
-          ? `<span>${t.prossimo}: ${esc(prossimo.nome)}</span><a href="${esc(prossimo.href)}">${t.studia} ${freccia}</a>`
-          : `<span>${t.completo}</span>`;
-      } else {
-        const debole = daAllenare(materia, fatti, pref);
-        piede.innerHTML = debole
-          ? `<span>${t.allenare}: ${(t.abilita as Record<string, string>)[debole.chiave]}</span><a href="${esc(debole.href)}">${(t.sezioni as Record<string, string>)[debole.sezione]} ${freccia}</a>`
-          : `<span>${t.massimo}</span>`;
+      scelta = '';
+      schede.forEach((b) => {
+        const attiva = b.dataset.rsScheda === scheda;
+        b.setAttribute('aria-selected', String(attiva));
+        b.tabIndex = attiva ? 0 : -1;
+      });
+      const bloccata = elenco.bloccata(materia);
+      bottone.disabled = catalogo.length === 1;
+      bottone.innerHTML = `${bloccata ? icona('lucchetto') : ''}<span>${esc(materia.breve || materia.t)}</span>${bottone.disabled ? '' : icona('menu')}`;
+      bottone.title = materia.t;
+      bottone.setAttribute('aria-label', [t.menu, materia.t, bloccata ? t.bloccata : ''].filter(Boolean).join(', '));
+      opzioni.forEach((li) => li.setAttribute('aria-selected', String(li.dataset.rsVoce === materia.s)));
+      pannello.setAttribute('aria-labelledby', 'rs-' + scheda);
+      disegna();
+    }
+
+    function apriMenu(apri: boolean) {
+      menu.hidden = !apri;
+      bottone.setAttribute('aria-expanded', String(apri));
+      if (apri) {
+        const corrente = menu.querySelector<HTMLElement>('[aria-selected=true]');
+        corrente?.focus({ preventScroll: true });
+        corrente?.scrollIntoView({ block: 'nearest' });
       }
     }
-
-    // Menu delle materie: prima quelle dello studente, poi le altre per area; il lucchetto segna quelle da sbloccare.
-    const chiudi = () => { menu.hidden = true; bottone.setAttribute('aria-expanded', 'false'); };
-    const voce = (m: any) => `<li role="option" tabindex="0" data-rs-voce="${esc(m.s)}" style="--materia: ${esc(m.c || '')}"><span>${esc(m.t)}</span>${menuDati.bloccata(m) ? LUCCHETTO : ''}</li>`;
-    const gruppo = (nome: string, materie: any[]) => (materie.length ? `<li class="rs-gruppo" role="presentation">${esc(nome)}</li>${materie.map(voce).join('')}` : '');
-    if (catalogo.length > 1) {
-      bottone.classList.add('con-menu');
-      menu.innerHTML = gruppo(t.tue, menuDati.tue) + menuDati.gruppi.map((g: any) => gruppo(g.nome, g.materie)).join('');
-      bottone.addEventListener('click', () => {
-        menu.hidden = !menu.hidden;
-        bottone.setAttribute('aria-expanded', String(!menu.hidden));
-        if (!menu.hidden) menu.querySelector<HTMLElement>('li[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
-      });
-      const scegli = (li: HTMLElement | null) => {
-        const scelta = catalogo.find((m: any) => m.s === li?.dataset.rsVoce);
-        if (!scelta) return;
-        materia = scelta;
-        ricorda('abilita-materia', materia.s);
-        chiudi();
-        mostra();
-        bottone.focus();
-      };
-      menu.addEventListener('click', (e) => scegli((e.target as HTMLElement).closest('li')));
-      menu.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scegli((e.target as HTMLElement).closest('li')); } });
-      document.addEventListener('click', (e) => { if (!menu.hidden && !(e.target as HTMLElement).closest('.rs-scelta')) chiudi(); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { chiudi(); bottone.focus(); } });
-    } else {
-      bottone.disabled = true;
+    function cambiaMateria(elemento: Element) {
+      const slug = elemento.closest<HTMLElement>('[data-rs-voce]')?.dataset.rsVoce;
+      const nuova = catalogo.find((m: any) => m.s === slug);
+      if (!nuova) return;
+      materia = nuova;
+      ricorda('abilita-materia', materia.s);
+      apriMenu(false);
+      mostra();
+      bottone.focus({ preventScroll: true });
     }
-    schede.forEach((b) => b.addEventListener('click', () => { scheda = b.dataset.rsScheda!; ricorda('abilita-scheda', scheda); mostra(); }));
-    matchMedia('(max-width: 720px)').addEventListener('change', mostra);
+    bottone.addEventListener('click', () => apriMenu(menu.hidden));
+    bottone.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); apriMenu(true); }
+    });
+    menu.addEventListener('click', (e) => cambiaMateria(e.target as Element));
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cambiaMateria(e.target as Element); return; }
+      if (e.key === 'Escape') { e.preventDefault(); apriMenu(false); bottone.focus(); return; }
+      const i = opzioni.indexOf(document.activeElement as HTMLElement);
+      const n = opzioni.length;
+      const tasti: Record<string, number> = { ArrowDown: (i + 1) % n, ArrowUp: (i + n - 1) % n, Home: 0, End: n - 1 };
+      if (opzioni[tasti[e.key]]) { e.preventDefault(); opzioni[tasti[e.key]].focus(); }
+    });
+    const sceltaMateria = q('.rs-scelta');
+    sceltaMateria.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !sceltaMateria.contains(e.relatedTarget as Node)) apriMenu(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.hidden && !sceltaMateria.contains(e.target as Node)) apriMenu(false);
+    });
+    schede.forEach((b, i) => {
+      b.addEventListener('click', () => {
+        if (scheda === b.dataset.rsScheda) return;
+        scheda = b.dataset.rsScheda!;
+        ricorda('abilita-scheda', scheda);
+        mostra();
+      });
+      b.addEventListener('keydown', (e) => {
+        const tasti: Record<string, number> = { ArrowRight: 1 - i, ArrowLeft: 1 - i, Home: 0, End: 1 };
+        const destinazione = schede[tasti[e.key]];
+        if (destinazione) { e.preventDefault(); destinazione.focus(); destinazione.click(); }
+      });
+    });
+
+    // Anche i settori SVG devono essere attivabili con Invio e Spazio.
+    pannello.addEventListener('keydown', (e) => {
+      const settore = (e.target as Element).closest('g[data-rs-indice]');
+      if (settore && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        settore.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      }
+      if (e.key === 'Escape' && scelta) q<HTMLButtonElement>('.hx-chiudi').click();
+    });
+    pannello.addEventListener('click', (e) => {
+      const voce = (e.target as Element).closest<HTMLElement | SVGElement>('[data-rs-indice]');
+      if (!voce || elenco.bloccata(materia)) return;
+      const precedente = scelta;
+      scelta = scelta === voce.dataset.rsIndice ? '' : voce.dataset.rsIndice || '';
+      const lista = voce.classList.contains('hx-voce');
+      const scroll = pannello.querySelector('.hx-legenda')?.scrollTop || 0;
+      disegna();
+      const legenda = pannello.querySelector('.hx-legenda');
+      if (legenda) legenda.scrollTop = scroll;
+      const selettore = (lista ? 'button' : 'g') + '[data-rs-indice="' + CSS.escape(scelta || precedente) + '"]';
+      (pannello.querySelector<HTMLElement | SVGElement>(selettore) || pannello).focus({ preventScroll: true });
+      const piede = q('.hx-piede');
+      const r = piede.getBoundingClientRect();
+      if (r.top < 56 || r.bottom > window.innerHeight) piede.scrollIntoView({ block: 'center' });
+    });
     mostra();
     box.hidden = false;
-  })();
+  }
+
+  const radar = document.querySelector<HTMLElement>('[data-radar-studente]');
+  if (radar && document.documentElement.classList.contains('collegato')) avvia(radar);
 </script>

@@ -9,6 +9,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { calcolaAbilita, calcolaArgomenti, daAllenare, prossimoArgomento, materieStudiate, menuMaterie, GIORNI_PIENI } from '../src/lib/abilita.mjs';
 
+import { carta, modelloCarta } from '../src/lib/radar-carta.mjs';
+
 // L'archivio importa dati in TypeScript e JSON: come negli altri test, si prepara un pacchetto con rolldown.
 const root = fileURLToPath(new URL('../', import.meta.url));
 const temp = mkdtempSync(join(tmpdir(), 'abilita-'));
@@ -137,4 +139,40 @@ test('l’archivio riassume per materia ciò che ha fatto lo studente', () => {
   assert.equal(materie['fisica-1'].giorni, 0);
   assert.equal(materie['fisica-1'].argomenti.cinematica.teoria, true);
   db.close();
+});
+
+const opzioni = { lingua: 'it', scheda: 'abilita', materia: MATERIA, fatti: FATTI, giorni: 14, secondi: 60 };
+
+test('Carta mostra le sei percentuali e distingue un dato assente da uno zero', () => {
+  const pannello = carta(opzioni);
+  assert.equal((pannello.match(/class="hx-num"/g) || []).length, 6);
+  assert.match(pannello, /aria-label="Velocità 20%"/);
+  assert.match(pannello, /aria-label="Precisione 75%"/);
+  const senza = modelloCarta({ ...opzioni, fatti: undefined });
+  assert.equal(valore(senza.voci, 'velocita'), null);
+  assert.equal(valore(senza.voci, 'precisione'), null);
+  const prova = modelloCarta({ ...opzioni, fatti: { ...FATTI, corrette: 0, veloci: 0 } });
+  assert.equal(valore(prova.voci, 'precisione'), 0);
+  assert.equal(valore(prova.voci, 'velocita'), null);
+});
+
+test('Carta apre una prima scheda esistente e rispetta lingua, quiz e accesso', () => {
+  const materia = { ...MATERIA, a: MATERIA.a.map((a) => ({ ...a, prima: true })), pd: '' };
+  const fatti = { ...FATTI, argomenti: { ...FATTI.argomenti, derivate: { ...FATTI.argomenti.derivate, teoria: true } } };
+  const corso = { ...opzioni, materia, fatti, lingua: 'en', scelta: 'svolti' };
+  const attivo = modelloCarta(corso);
+  assert.equal(attivo.href, '/en/analisi-1/derivate/esercizi-svolti/1');
+  assert.match(attivo.dettaglio, /5 of 20 worked example sheets/);
+  assert.equal(modelloCarta({ ...corso, scelta: 'precisione' }).href, '/analisi-1/limiti/domande');
+  assert.equal(modelloCarta({ ...corso, bloccata: true }).href, '/en/analisi-1/sblocca');
+  assert.doesNotMatch(carta({ ...corso, bloccata: true }), /role="button"/);
+  assert.equal(modelloCarta({ ...corso, scheda: 'argomenti', scelta: 'limiti' }).href, '/en/analisi-1/limiti/teoria');
+});
+
+test('Carta mantiene la legenda per materie ridotte e protegge le etichette', () => {
+  const materia = { ...MATERIA, t: 'A & B', a: MATERIA.a.map((a) => ({ ...a, ve: 0, d: 0 })) };
+  const ridotta = carta({ ...opzioni, materia });
+  assert.match(ridotta, /A &amp; B/);
+  assert.equal((ridotta.match(/class="hx-voce"/g) || []).length, 3);
+  assert.doesNotMatch(ridotta, /NaN|undefined|Infinity/);
 });
