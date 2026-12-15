@@ -19,7 +19,7 @@
     "STUDIO_GUIDATO_OSPITI": "1",
     // Aula (worker/aula.mjs): "1" = fattura su Fatture in Cloud a ogni pagamento; AULA_FIC_INVIO "1" = invio automatico allo SdI.
     // Segreti su Cloudflare: FIC_TOKEN (token personale di Fatture in Cloud) e AULA_IBAN.
-    "AULA_FIC": "0",
+    "AULA_FIC": "1",
     "AULA_FIC_INVIO": "0",
     // PDF dei post e Instagram (worker/pdf-post.mjs): "0" = i PDF si scaricano con il solo account; "gm" = follow e
     // commento richiesti solo agli account GM (prova); "1" = richiesti a tutti. Serve il segreto COMPOSIO_API_KEY nel
