@@ -1,0 +1,24 @@
+{
+  "errori": {
+    "precorso/equazioni-polinomiali": [
+      {
+        "id": "meno-davanti-frazione",
+        "nome": "Cambiar el signo solo del primer término del numerador de una fracción precedida de un signo menos",
+        "fatto": "El signo menos delante de una fracción cambia el signo de todos los términos de su numerador.",
+        "abilita": 0
+      },
+      {
+        "id": "mcm-solo-frazioni",
+        "nome": "Multiplicar por el mínimo común múltiplo solo los términos con denominador",
+        "fatto": "Por el segundo principio de equivalencia, se multiplican por el mismo número todos los términos de ambos miembros.",
+        "abilita": 0
+      },
+      {
+        "id": "segno-quoziente-coefficiente",
+        "nome": "Perder el signo del coeficiente de $x$ al dividir por él",
+        "fatto": "El cociente de dos números de signos opuestos es negativo, por lo que de $-3x = 28$ se deduce $x = -\\dfrac{28}{3}$.",
+        "abilita": 0
+      }
+    ]
+  }
+}
