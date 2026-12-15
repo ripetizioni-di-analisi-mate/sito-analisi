@@ -20,8 +20,8 @@ export const visibili = (d) => (d.iscrizioni || []).filter((i) => i.stato === 'a
 
 function stato(i) {
   const q = i.quadro, c = i.corso, attivo = i.stato === 'attivo';
-  const deve = q.daPagare > 0 && q.colore !== 'verde';
-  if (deve) return { colore: q.colore === 'rosso' ? 'rosso' : 'giallo', etichetta: `${q.colore === 'rosso' ? 'In ritardo' : 'Da pagare'} · ${euro(q.daPagare)}` };
+  const deve = q.colore === 'giallo' || q.colore === 'rosso' || q.arretrate?.daPagare > 0;
+  if (deve) return { colore: q.colore === 'rosso' ? 'rosso' : 'giallo', etichetta: `${q.colore === 'rosso' ? 'In ritardo' : 'Da pagare'} · ${euro(importo(q))}` };
   if (!attivo) return { colore: 'uscito', etichetta: 'Corso lasciato' };
   if (c.tipo === 'individuale' && q.credito) return { colore: 'verde', etichetta: `Credito: ${lezioni(q.credito)}` };
   return { colore: 'verde', etichetta: 'In regola' };
@@ -33,15 +33,20 @@ function tacche(i, colore) {
   return `<div class="cdv-tacche ${colore}" role="img" aria-label="${piene} di ${c.ogni}">${Array.from({ length: c.ogni }, (_, k) => `<span${k < piene ? ' class="piena"' : ''}></span>`).join('')}</div>`;
 }
 // Che cosa c'è da pagare: lezioni del corso e lezioni precedenti all'iscrizione sbloccate.
+const scaduto = (q) => q.colore === 'giallo' || q.colore === 'rosso';
+// Importo da mostrare: con lezioni scadute tutto il dovuto; altrimenti solo le lezioni precedenti chieste.
+const importo = (q) => scaduto(q) ? q.daPagare : (q.arretrate?.daPagare || 0);
 function voci(q) {
   const v = [];
-  if (q.nonPagate) v.push(`${lezioni(q.nonPagate)} da ${euro(q.prezzo)}`);
-  if (q.arretrate?.daPagare) v.push(`lezioni precedenti sbloccate: ${euro(q.arretrate.daPagare)}`);
+  if (q.nonPagate && scaduto(q)) v.push(`${lezioni(q.nonPagate)} da ${euro(q.prezzo)}`);
+  const att = q.arretrate?.daPagare || 0;
+  if (att) { const n = Math.round(att / (q.arretrate.prezzo || 12)); v.push(`${n} ${n === 1 ? 'lezione precedente' : 'lezioni precedenti'} da sbloccare`); }
   return v.join(' e ') || 'saldo';
 }
 function nota(i, s) {
   const c = i.corso, q = i.quadro;
-  if (s.colore === 'giallo' || s.colore === 'rosso') { const t = voci(q); return `${t[0].toUpperCase() + t.slice(1)}. IBAN e causale sono nella pagina del corso.`; }
+  if ((s.colore === 'giallo' || s.colore === 'rosso') && scaduto(q)) { const t = voci(q); return `${t[0].toUpperCase() + t.slice(1)}. IBAN e causale sono nella pagina del corso.`; }
+  if (s.colore === 'giallo') return `${voci(q)[0].toUpperCase() + voci(q).slice(1)}: si aprono quando arriva il bonifico. IBAN e causale sono nella pagina del corso.`;
   if (c.tipo === 'individuale') return q.credito ? `A ogni lezione il credito scende di 1.` : `${euro(q.prezzo)} a lezione. Si possono pagare anche più lezioni insieme.`;
   return q.verso ? `Sei a ${lezioni(q.verso)} su ${c.ogni}. Il pagamento arriva dopo la ${c.ogni}ª.` : 'Nessuna lezione da pagare.';
 }
@@ -95,9 +100,9 @@ function coordinate(d, i) {
 function scheda(d, i) {
   const c = i.corso, q = i.quadro, s = stato(i);
   if (s.colore === 'giallo' || s.colore === 'rosso') {
-    return `<div class="cdv-scheda ${s.colore}"><div class="cdv-scheda-testa"><b>${s.colore === 'rosso' ? 'In ritardo' : 'Da pagare'}</b><strong>${euro(q.daPagare)}</strong></div>
+    return `<div class="cdv-scheda ${s.colore}"><div class="cdv-scheda-testa"><b>${s.colore === 'rosso' ? 'In ritardo' : 'Da pagare'}</b><strong>${euro(importo(q))}</strong></div>
       <p class="cdv-nota">${(() => { const t = voci(q); return t[0].toUpperCase() + t.slice(1); })()}, con bonifico.</p>${coordinate(d, i)}
-      <p class="cdv-nota">Quando il bonifico arriva questa scheda torna verde da sola.</p></div>`;
+      <p class="cdv-nota">${q.arretrate?.daPagare ? 'Le lezioni precedenti si aprono quando arriva il bonifico. ' : ''}Quando il bonifico arriva questa scheda torna verde da sola.</p></div>`;
   }
   if (i.stato !== 'attivo') return `<div class="cdv-scheda"><div class="cdv-scheda-testa"><b>Corso lasciato il ${esc(data(i.al))}</b><span>saldato</span></div></div>`;
   if (c.tipo === 'individuale') {
@@ -106,7 +111,7 @@ function scheda(d, i) {
       <details><summary>IBAN e causale</summary>${coordinate(d, i)}</details></div>`;
   }
   const pagate = Math.min(q.fatte, Math.floor((Math.max(0, q.pagato - (q.arretrate?.importo || 0)) + 0.005) / q.prezzo));
-  const arr = q.arretrate?.daPagare ? ` Le lezioni precedenti sbloccate (${euro(q.arretrate.daPagare)}) si aggiungono al prossimo pagamento.` : '';
+  const arr = '';
   return `<div class="cdv-scheda"><div class="cdv-scheda-testa"><b>In regola</b><span>${lezioni(q.fatte)} ${q.fatte === 1 ? 'fatta' : 'fatte'} · ${pagate} ${pagate === 1 ? 'pagata' : 'pagate'}</span></div>
     ${tacche(i, 'verde')}<p class="cdv-nota">${esc(nota(i, s))}${q.verso ? ` Sono ${euro(c.ogni * q.prezzo)} per ${c.ogni} lezioni.` : ''}${esc(arr)}</p>
     ${q.verso || arr ? `<details><summary>Vuoi pagare in anticipo?</summary>${coordinate(d, i)}</details>` : ''}</div>`;
@@ -119,57 +124,76 @@ function registro(i) {
     <td class="cdv-c">${l.pdf ? `<a class="cdv-tasto" href="${esc(l.pdf)}" target="_blank" rel="noopener" aria-label="PDF della lezione ${l.n ?? ''}">${PDF}</a>` : '<span class="cdv-arrivo">in arrivo</span>'}</td></tr>`).join('');
   return `<table class="cdv-registro"><thead><tr><th scope="col">N°</th><th scope="col">Che cosa abbiamo fatto</th><th scope="col" class="cdv-c">Video</th><th scope="col" class="cdv-c">PDF</th></tr></thead><tbody>${righe}</tbody></table>`;
 }
-// Lezioni svolte prima dell'iscrizione (solo gruppi): lo studente le sblocca una per volta o tutte insieme, oppure continua da dove è.
+// Lezioni svolte prima dell'iscrizione (solo gruppi): lo studente sceglie quali sbloccare (una, alcune o tutte)
+// oppure continua da dove è. Le lezioni scelte si aprono quando arriva il bonifico; l'importo compare solo nella scheda del pagamento.
 const chiaveContinua = (i) => 'cdv-precedenti-' + i.corso.id;
 function precedenti(i) {
   const p = i.precedenti || [];
   if (!p.length || i.stato !== 'attivo') return '';
+  const libere = p.filter((l) => !l.richiesta), chieste = p.filter((l) => l.richiesta);
   let chiuso = false;
-  try { chiuso = localStorage.getItem(chiaveContinua(i)) === String(p.length); } catch { /* niente */ }
-  const prezzo = i.prezzoArretrata;
-  const righe = p.map((l) => `<li><span class="cdv-pn">${l.n ?? ''}</span><span class="cdv-pt">${l.contenuto ? esc(l.contenuto) : 'Lezione'}<small>${esc(data(l.giorno))}</small></span>
-    <button type="button" data-sblocca="${esc(l.id)}" data-n="${l.n ?? ''}">Sblocca · ${euro(prezzo)}</button></li>`).join('');
+  try { chiuso = !chieste.length && localStorage.getItem(chiaveContinua(i)) === String(p.length); } catch { /* niente */ }
+  const righe = p.map((l) => `<li${l.richiesta ? ' class="chiesta"' : ''}><label>
+    ${l.richiesta ? '<span class="cdv-attesa-b">In attesa del bonifico</span>' : `<input type="checkbox" value="${esc(l.id)}">`}
+    <span class="cdv-pn">${l.n ?? ''}</span><span class="cdv-pt">${l.contenuto ? esc(l.contenuto) : 'Lezione'}<small>${esc(data(l.giorno))}</small></span></label></li>`).join('');
   return `<section class="cdv-prec"${chiuso ? ' data-chiuso' : ''}>
-    <div class="cdv-prec-testa"><b>Lezioni prima della tua iscrizione</b><span>${lezioni(p.length)} · ${euro(prezzo)} l'una</span></div>
+    <div class="cdv-prec-testa"><b>Lezioni prima della tua iscrizione</b><span>${lezioni(p.length)}</span></div>
     <button type="button" class="cdv-prec-mostra" data-mostra>Mostra</button>
     <div class="cdv-prec-corpo">
-      <p class="cdv-nota">Il corso era già iniziato quando ti sei iscritto. Puoi sbloccare le lezioni precedenti, con video e PDF, oppure continuare da dove sei. Quello che sblocchi si aggiunge al prossimo pagamento.</p>
-      <div class="cdv-prec-scelte">${p.length > 1 ? `<button type="button" class="pieno" data-sblocca-tutte>Sblocca tutte · ${p.length} × ${euro(prezzo)} = ${euro(p.length * prezzo)}</button>` : ''}<button type="button" data-continua>Continua da dove sei</button></div>
+      <p class="cdv-nota">${libere.length ? `Il corso era già iniziato quando ti sei iscritto. Scegli le lezioni da sbloccare, ${euro(i.prezzoArretrata)} l'una, oppure continua da dove sei. Le lezioni scelte si aprono, con video e PDF, quando arriva il bonifico.` : 'Le lezioni scelte si aprono, con video e PDF, quando arriva il bonifico. IBAN e causale sono nella scheda in alto.'}</p>
+      ${libere.length > 1 ? '<button type="button" class="cdv-prec-tutte" data-tutte>Seleziona tutte</button>' : ''}
       <ul class="cdv-prec-lista">${righe}</ul>
+      <div class="cdv-prec-scelte">${libere.length ? '<button type="button" class="pieno" data-sblocca disabled>Scegli le lezioni</button>' : ''}
+        ${chieste.length ? '<button type="button" data-ritira>Annulla la richiesta</button>' : '<button type="button" data-continua>Continua da dove sei</button>'}</div>
     </div>
   </section>`;
 }
 function attivaPrecedenti(contenitore, i, dopo) {
   const box = contenitore.querySelector('.cdv-prec');
   if (!box) return;
-  const p = i.precedenti, prezzo = i.prezzoArretrata;
-  box.querySelector('[data-continua]').addEventListener('click', () => {
-    try { localStorage.setItem(chiaveContinua(i), String(p.length)); } catch { /* niente */ }
+  const prezzo = i.prezzoArretrata;
+  const caselle = [...box.querySelectorAll('input[type="checkbox"]')];
+  const tasto = box.querySelector('[data-sblocca]');
+  const scelte = () => caselle.filter((c) => c.checked);
+  const aggiorna = () => {
+    const n = scelte().length;
+    if (tasto) { tasto.disabled = !n; tasto.textContent = n ? `Sblocca ${lezioni(n)} · ${euro(n * prezzo)}` : 'Scegli le lezioni'; }
+    const t = box.querySelector('[data-tutte]');
+    if (t) t.textContent = n === caselle.length ? 'Togli la selezione' : 'Seleziona tutte';
+  };
+  caselle.forEach((c) => c.addEventListener('change', aggiorna));
+  box.querySelector('[data-tutte]')?.addEventListener('click', () => { const tutte = scelte().length < caselle.length; caselle.forEach((c) => { c.checked = tutte; }); aggiorna(); });
+  box.querySelector('[data-continua]')?.addEventListener('click', () => {
+    try { localStorage.setItem(chiaveContinua(i), String(i.precedenti.length)); } catch { /* niente */ }
     box.setAttribute('data-chiuso', '');
   });
   box.querySelector('[data-mostra]').addEventListener('click', () => {
     try { localStorage.removeItem(chiaveContinua(i)); } catch { /* niente */ }
     box.removeAttribute('data-chiuso');
   });
-  const chiedi = (dopoDi, testo, corpo) => {
+  const chiedi = (testo, si, percorso, corpo) => {
     box.querySelector('.cdv-conferma')?.remove();
     const c = document.createElement('div');
     c.className = 'cdv-conferma';
-    c.innerHTML = `<p>${testo}</p><div><button type="button" class="ok">Sì, sblocca</button><button type="button">Annulla</button></div><p class="cdv-errore" role="alert"></p>`;
-    dopoDi.after(c);
-    const [si, no] = c.querySelectorAll('button');
+    c.innerHTML = `<p>${testo}</p><div><button type="button" class="ok">${si}</button><button type="button">Indietro</button></div><p class="cdv-errore" role="alert"></p>`;
+    box.querySelector('.cdv-prec-scelte').after(c);
+    const [ok, no] = c.querySelectorAll('button');
     no.addEventListener('click', () => c.remove());
-    si.addEventListener('click', async () => {
-      si.disabled = true;
-      const r = await fetch('/api/aula/sblocca', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ corso: i.corso.id, ...corpo }) }).catch(() => null);
-      if (!r?.ok) { si.disabled = false; c.querySelector('.cdv-errore').textContent = 'Non riuscito. Riprova fra poco.'; return; }
+    ok.addEventListener('click', async () => {
+      ok.disabled = true;
+      const r = await fetch(percorso, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ corso: i.corso.id, ...corpo }) }).catch(() => null);
+      if (!r?.ok) { ok.disabled = false; c.querySelector('.cdv-errore').textContent = 'Non riuscito. Riprova fra poco.'; return; }
       dopo();
+      scrollTo({ top: 0, behavior: 'smooth' });
     });
   };
-  box.querySelector('[data-sblocca-tutte]')?.addEventListener('click', () => chiedi(box.querySelector('.cdv-prec-scelte'),
-    `Sblocchi ${lezioni(p.length)}: ${euro(p.length * prezzo)} si aggiungono al prossimo pagamento.`, { tutte: true }));
-  box.querySelectorAll('[data-sblocca]').forEach((b) => b.addEventListener('click', () => chiedi(b.closest('li'),
-    `Sblocchi la lezione ${b.dataset.n}: ${euro(prezzo)} si aggiungono al prossimo pagamento.`, { lezioni: [b.dataset.sblocca] })));
+  tasto?.addEventListener('click', () => {
+    const n = scelte().length;
+    chiedi(`Sblocchi ${lezioni(n)}. Dopo la conferma trovi IBAN e causale nella scheda in alto: le lezioni si aprono quando arriva il bonifico.`, 'Conferma',
+      '/api/aula/sblocca', { lezioni: scelte().map((c) => c.value) });
+  });
+  box.querySelector('[data-ritira]')?.addEventListener('click', () => chiedi('Annulli la richiesta delle lezioni in attesa del bonifico?', 'Sì, annulla', '/api/aula/sblocca-annulla', {}));
+  aggiorna();
 }
 
 function rigaGoogle(d) {

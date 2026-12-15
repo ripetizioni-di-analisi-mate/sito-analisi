@@ -158,24 +158,39 @@ test('lezioni precedenti all\'iscrizione (12 € l\'una) e lezione del giorno di
   assert.deepEqual(d.lezioni.map((l) => l.n), [6, 5]); assert.equal(d.quadro.dovuto, 30);
   const L = (n) => o.riga('SELECT id FROM aula_lezioni WHERE corso = ? ORDER BY giorno LIMIT 1 OFFSET ?', 'g', n - 1).id;
   assert.equal(call('/aula-video-clic', { lezione: L(2), studente: dora }).ok, false);
-  // una lezione, poi tutte
+  // una lezione chiesta: resta chiusa finché non arriva il pagamento
   assert.equal(call('/aula-sblocca', { corso: 'g', studente: dora, lezioni: [L(2)] }).sbloccate, 1);
   d = call('/aula-studente', { id: dora, oggi: '2026-12-12' }).iscrizioni[0];
-  assert.deepEqual(d.precedenti.map((l) => l.n), [4, 3, 1]); assert.deepEqual(d.lezioni.map((l) => l.n), [6, 5, 2]);
-  assert.ok(d.lezioni.find((l) => l.n === 2).sbloccata);
-  assert.equal(d.quadro.dovuto, 42); assert.deepEqual(d.quadro.arretrate, { n: 1, importo: 12, daPagare: 12 });
-  assert.equal(d.quadro.fatte, 2, 'le lezioni sbloccate non contano per il blocco di 6');
+  assert.deepEqual(d.lezioni.map((l) => l.n), [6, 5], 'chiesta ma non pagata: ancora chiusa');
+  assert.ok(d.precedenti.find((l) => l.n === 2).richiesta);
+  assert.deepEqual(d.quadro.arretrate, { n: 0, importo: 0, pagate: [], richieste: 1, daPagare: 12, prezzo: 12 });
+  assert.equal(d.quadro.dovuto, 30, 'le richieste non pagate non fanno parte del debito delle lezioni');
+  assert.equal(d.quadro.colore, 'verde');
   o.sql.exec("UPDATE aula_lezioni SET video = 'VV' WHERE id = ?", L(2));
-  assert.equal(call('/aula-video-clic', { lezione: L(2), studente: dora }).ok, true, 'video di una lezione sbloccata');
+  assert.equal(call('/aula-video-clic', { lezione: L(2), studente: dora }).ok, false);
+  // ritira la richiesta, poi chiede tutte
+  call('/aula-sblocca-annulla', { corso: 'g', studente: dora });
+  assert.equal(call('/aula-studente', { id: dora, oggi: '2026-12-12' }).iscrizioni[0].quadro.arretrate.richieste, 0);
   call('/aula-sblocca', { corso: 'g', studente: dora, tutte: true });
   call('/aula-sblocca', { corso: 'g', studente: dora, tutte: true }); // la seconda volta non aggiunge nulla
   d = call('/aula-studente', { id: dora, oggi: '2026-12-12' }).iscrizioni[0];
-  assert.equal(d.precedenti.length, 0); assert.equal(d.lezioni.length, 6);
-  assert.equal(d.quadro.dovuto, 78); assert.equal(d.quadro.arretrate.n, 4);
-  // un pagamento copre prima le lezioni sbloccate
+  assert.equal(d.quadro.arretrate.daPagare, 48); assert.equal(d.lezioni.length, 2);
+  // il bonifico di 48 € apre le quattro lezioni (le lezioni del blocco in corso non sono ancora scadute)
   call('/aula-paga', { corso: 'g', studente: dora, importo: 48, data: '2026-12-12' });
   d = call('/aula-studente', { id: dora, oggi: '2026-12-12' }).iscrizioni[0];
+  assert.equal(d.precedenti.length, 0); assert.equal(d.lezioni.length, 6);
+  assert.ok(d.lezioni.find((l) => l.n === 2).sbloccata);
   assert.equal(d.quadro.arretrate.daPagare, 0); assert.equal(d.quadro.nonPagate, 2); assert.equal(d.quadro.dovuto, 30);
+  assert.equal(call('/aula-video-clic', { lezione: L(2), studente: dora }).ok, true, 'video di una lezione pagata');
+  // un pagamento parziale apre solo le lezioni che copre, nell'ordine
+  const eva = isc('eva', '2026-12-11');
+  call('/aula-sblocca', { corso: 'g', studente: eva, tutte: true });
+  call('/aula-paga', { corso: 'g', studente: eva, importo: 30, data: '2026-12-12' });
+  const e = call('/aula-studente', { id: eva, oggi: '2026-12-12' }).iscrizioni[0];
+  assert.equal(e.quadro.arretrate.n, 2); assert.equal(e.quadro.arretrate.daPagare, 36);
+  // chi lascia non paga le richieste non pagate
+  call('/aula-esci', { corso: 'g', studente: eva, giorno: '2026-12-13' });
+  assert.equal(call('/aula-studente', { id: eva, oggi: '2026-12-13' }).iscrizioni[0].quadro.arretrate.richieste, 2);
   // Anna non ha lezioni precedenti; un individuale non le avrebbe; chi è iscritto dall'inizio non può sbloccare nulla
   assert.equal(call('/aula-studente', { id: anna, oggi: '2026-12-12' }).iscrizioni[0].precedenti.length, 0);
   assert.equal(call('/aula-sblocca', { corso: 'g', studente: anna, tutte: true }).sbloccate, 0);
