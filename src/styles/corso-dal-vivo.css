@@ -29,6 +29,29 @@
 .cdv-conferma button { min-height: 2.75rem; padding: 0 0.95rem; border-radius: var(--raggio); border: 1px solid var(--riga); background: white; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--inchiostro); cursor: pointer; }
 .cdv-conferma button.si { border-color: var(--c-attenzione); color: var(--c-attenzione); }
 
+.cdv-conferma button.ok { border-color: var(--azione); background: var(--azione); color: white; }
+
+/* Lezioni prima dell'iscrizione (gruppi): sblocco a pagamento, una per volta o tutte */
+.cdv-prec { margin: 0 0 1.2rem; padding: 0.85rem 1rem 0.5rem; border: 1px solid var(--riga); border-radius: 10px; background: white; }
+.cdv-prec-testa { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.2rem 0.8rem; }
+.cdv-prec-testa b { font-size: 1rem; }
+.cdv-prec-testa span { font-size: 0.86rem; color: var(--inchiostro-2); }
+.cdv-prec-mostra { display: none; }
+.cdv-prec[data-chiuso] { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding-bottom: 0.85rem; }
+.cdv-prec[data-chiuso] .cdv-prec-corpo { display: none; }
+.cdv-prec[data-chiuso] .cdv-prec-mostra { display: inline-flex; }
+.cdv-prec-mostra, .cdv-prec-scelte button, .cdv-prec-lista button { align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 0.95rem; border: 1px solid var(--riga); border-radius: 8px; background: white; font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--inchiostro); cursor: pointer; }
+.cdv-prec-scelte { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.75rem 0 0.3rem; }
+.cdv-prec-scelte button { display: inline-flex; }
+.cdv-prec-scelte button.pieno { border-color: var(--azione); background: var(--azione); color: white; }
+.cdv-prec-lista { list-style: none; margin: 0.4rem 0 0; padding: 0; }
+.cdv-prec-lista li { display: flex; align-items: center; gap: 0.7rem; margin: 0; padding: 0.55rem 0; border-top: 1px solid var(--riga); }
+.cdv-prec-lista .cdv-pn { width: 2rem; flex: none; font-family: var(--titoli); font-size: 1.1rem; font-weight: 700; color: var(--inchiostro-2); }
+.cdv-prec-lista .cdv-pt { flex: 1; min-width: 0; font-size: 0.94rem; line-height: 1.3; }
+.cdv-prec-lista .cdv-pt small { display: block; margin-top: 0.15rem; font-size: 0.8rem; color: var(--inchiostro-2); }
+.cdv-prec-lista button { flex: none; display: inline-flex; font-size: 0.84rem; color: var(--accento); }
+.cdv-prec .cdv-conferma { margin: 0.2rem 0 0.6rem; }
+
 /* Pagina del corso */
 .cdv-pagina { font-family: var(--ui); }
 .cdv-pagina .cdv-indietro { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.9rem; color: var(--inchiostro-2); text-decoration: none; }
