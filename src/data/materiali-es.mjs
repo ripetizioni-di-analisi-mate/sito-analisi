@@ -1,5 +1,5 @@
 // Soli corsi pubblicati con tutte le sezioni in spagnolo.
-export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-2', 'analisi-3', 'fisica-1', 'fisica-2', 'matematica-superiori-1', 'matematica-superiori-2', 'matematica-superiori-3', 'fisica-superiori-1', 'fisica-superiori-2', 'fisica-superiori-3', 'fisica-superiori-4', 'fisica-superiori-5'];
+export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-2', 'analisi-3', 'fisica-1', 'fisica-2', 'matematica-superiori-1', 'matematica-superiori-2', 'matematica-superiori-3', 'fisica-superiori-1', 'fisica-superiori-2', 'fisica-superiori-3', 'fisica-superiori-4', 'fisica-superiori-5', 'matematica-superiori-4', 'matematica-superiori-5'];
 
 const numeri = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const capitolo = (svolti, esercizi, quiz) => ({
@@ -156,6 +156,29 @@ export const MATERIALI_ES = {
   'fisica-superiori-5/relativita-dinamica-energia': capitolo(8, 14, 90),
   'fisica-superiori-5/crisi-fisica-classica': capitolo(8, 14, 90),
   'fisica-superiori-5/atomo-e-onde-di-materia': capitolo(8, 14, 90),
+  'matematica-superiori-4/funzioni-goniometriche': capitolo(8, 14, 90),
+  'matematica-superiori-4/formule-goniometriche': capitolo(8, 14, 90),
+  'matematica-superiori-4/equazioni-goniometriche': capitolo(8, 14, 90),
+  'matematica-superiori-4/disequazioni-goniometriche': capitolo(8, 14, 90),
+  'matematica-superiori-4/trigonometria': capitolo(8, 14, 90),
+  'matematica-superiori-4/esponenziali': capitolo(8, 14, 90),
+  'matematica-superiori-4/logaritmi': capitolo(8, 14, 90),
+  'matematica-superiori-4/numeri-complessi': capitolo(8, 14, 90),
+  'matematica-superiori-4/successioni-e-progressioni': capitolo(8, 14, 90),
+  'matematica-superiori-4/calcolo-combinatorio': capitolo(8, 14, 90),
+  'matematica-superiori-4/probabilita': capitolo(8, 14, 90),
+  'matematica-superiori-4/geometria-solida': capitolo(8, 14, 90),
+  'matematica-superiori-5/funzioni': capitolo(8, 14, 90),
+  'matematica-superiori-5/limiti': capitolo(8, 14, 90),
+  'matematica-superiori-5/continuita-e-asintoti': capitolo(8, 14, 90),
+  'matematica-superiori-5/derivate': capitolo(8, 14, 90),
+  'matematica-superiori-5/teoremi-calcolo-differenziale': capitolo(8, 14, 90),
+  'matematica-superiori-5/studio-di-funzione': capitolo(8, 14, 90),
+  'matematica-superiori-5/integrali-indefiniti': capitolo(8, 14, 90),
+  'matematica-superiori-5/integrali-definiti': capitolo(8, 14, 90),
+  'matematica-superiori-5/equazioni-differenziali': capitolo(8, 14, 90),
+  'matematica-superiori-5/geometria-spazio': capitolo(8, 14, 90),
+  'matematica-superiori-5/probabilita-e-distribuzioni': capitolo(8, 14, 90),
 };
 
 export const PERCORSI_STUDIO_ES = Object.entries(MATERIALI_ES).flatMap(([capitolo, risorse]) => [

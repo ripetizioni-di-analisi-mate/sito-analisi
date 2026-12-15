@@ -9,6 +9,8 @@ import { ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_2_ES } from '../data/etichette-
 import { ETICHETTE_ESERCIZI_ANALISI_2_ES } from '../data/etichette-esercizi-analisi-2-es';
 import { ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_3_ES } from '../data/etichette-esercizi-matematica-superiori-3-es';
 import { ETICHETTE_ESERCIZI_FISICA_SUPERIORI_ES } from '../data/etichette-esercizi-fisica-superiori-es';
+import { ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_4_ES } from '../data/etichette-esercizi-matematica-superiori-4-es';
+import { ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_5_ES } from '../data/etichette-esercizi-matematica-superiori-5-es';
 import { ETICHETTE_ESERCIZI_ANALISI_1_ES } from '../data/etichette-esercizi-analisi-1-es';
 import { ETICHETTE_ESERCIZI_ANALISI_STATISTICA_FINANZIARIA_EN } from '../data/etichette-esercizi-analisi-statistica-finanziaria-en';
 import { ETICHETTE_ESERCIZI_INGEGNERIA_EN } from '../data/etichette-esercizi-ingegneria-en';
@@ -46,6 +48,8 @@ const etichette: Readonly<Record<string, string>> | undefined = en ? etichettePe
   : es && materia === 'matematica-superiori-1' ? ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_1_ES
   : es && materia === 'matematica-superiori-3' ? ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_3_ES
   : es && /^fisica-superiori-[1-5]$/.test(materia) ? ETICHETTE_ESERCIZI_FISICA_SUPERIORI_ES
+  : es && materia === 'matematica-superiori-4' ? ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_4_ES
+  : es && materia === 'matematica-superiori-5' ? ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_5_ES
   : es && materia === 'fisica-2' ? ETICHETTE_ESERCIZI_FISICA_2_ES
   : es && materia === 'fisica-1' ? ETICHETTE_ESERCIZI_FISICA_1_ES
   : es && materia === 'analisi-3' ? ETICHETTE_ESERCIZI_ANALISI_3_ES
