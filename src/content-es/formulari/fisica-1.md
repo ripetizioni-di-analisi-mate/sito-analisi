@@ -1,7 +1,7 @@
 ---
 titolo: "Formulario de Física I"
 sommario: "Fórmulas de Física I con sus condiciones de validez para la cinemática y el movimiento de proyectiles, las leyes de Newton, el trabajo y la energía, las oscilaciones, los choques, el sólido rígido, la gravitación, los fluidos y la primera y la segunda ley de la termodinámica."
-descrizione: "Formulario de Física I en PDF con el movimiento de proyectiles, las leyes de Newton, la energía, los choques, el momento de inercia, la ecuación de Bernoulli, el gas ideal, el ciclo de Carnot y la entropía."
+descrizione: "Formulario de Física I en PDF. Tiro parabólico, leyes de Newton, energía, choques, momento de inercia, gravitación, Bernoulli, gas ideal, ciclo de Carnot y entropía."
 ---
 
 ## Unidades de medida y vectores
