@@ -302,6 +302,18 @@ export const ALIAS_EN: Record<string, string[]> = {
 };
 
 export const ALIAS_ES: Record<string, string[]> = {
+  // Analisi 3
+  'teorema dei residui': ['Teorema de los residuos de Cauchy'],
+  'formula integrale di cauchy': ['Fórmula de Cauchy', 'Fórmula de representación de Cauchy'],
+  'teorema del punto fisso di banach': ['Principio de contracción', 'Teorema de Banach-Caccioppoli'],
+  'lemma di fatou': ['Lema de Fatou para integrales'],
+  'baire e principio di uniforme limitatezza': ['Teorema de Baire', 'Teorema de Banach-Steinhaus'],
+  'convergenza monotona': ['Teorema de Beppo Levi'],
+  'convergenza dominata': ['Teorema de convergencia dominada de Lebesgue'],
+  'uguaglianza di parseval': ['Identidad de Parseval'],
+  'teorema di abel': ['Teorema de Abel sobre series de potencias'],
+  'teorema del raggio di convergenza': ['Radio de convergencia de una serie de potencias', 'Teorema de Cauchy-Hadamard'],
+  'criterio di weierstrass: totale implica uniforme': ['Criterio M de Weierstrass', 'Criterio de Weierstrass para la convergencia uniforme'],
   // Fisica 1
   'legge della caduta dei gravi': ['Caída libre', 'Ley de Galileo sobre la caída de los cuerpos'],
   'primo principio della dinamica': ['Principio de inercia', 'Primera ley de Newton'],

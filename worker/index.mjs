@@ -1604,6 +1604,9 @@ export default {
       const gruppi = ripasso ? Object.values(dati?.argomenti || {}).filter((x) => x?.length) : [dati?.argomenti?.[argomento]].filter((x) => x?.length);
       const elenco = gruppi.flat();
       if (!elenco.length && quizConAnteprima && vendita) {
+        if (l === 'es' && materia === 'analisi-3') {
+          return json({ errore: 'Las preguntas de este tema están incluidas en el curso completo de Análisis matemático III. Puedes probar diez preguntas de muestra en el repaso general.', sblocca: '/analisi-3/sblocca?lingua=it' }, 403);
+        }
         const corsiInglesi = { 'analisi-3': 'Mathematical Analysis 3', statistica: 'Statistics and Probability', 'matematica-finanziaria': 'Financial Mathematics' };
         if (l === 'en' && Object.hasOwn(corsiInglesi, materia)) {
           return json({ errore: `These topic quizzes are included in the full ${corsiInglesi[materia]} course. You can try ten sample questions in the course review.`, sblocca: `/en/${materia}/sblocca` }, 403);
