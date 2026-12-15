@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import NotaSuperiori from '../components/NotaSuperiori.astro';
 import NotaAnalisi3 from '../components/NotaAnalisi3.astro';
 import { FORMULARI_ES } from '../data/formulari';
 import { STUDIO_GUIDATO } from '../data/studio-guidato.mjs';
@@ -44,6 +45,7 @@ const incluso = ['Teoría de todos los temas', 'Ejercicios resueltos paso a paso
   <p class="sopratitolo">{m.gruppo}</p>
   <h1>{m.titolo}</h1>
   <p class="sommario">{m.descrizione}</p>
+  {materia.startsWith('fisica-superiori-') && <NotaSuperiori lingua="es" />}
   {materia === 'analisi-3' && <NotaAnalisi3 lingua="es" />}
   <ProgrammaMateria materia={materia} titolo={m.titolo} prezzo={m.prezzo} lingua="es" studioGuidato={guidata}
     anteprima={url(`/${materia}/${argomenti[0].slug}/teoria`)} sblocca={link('it', `/${materia}/sblocca`) + '?lingua=it'}
