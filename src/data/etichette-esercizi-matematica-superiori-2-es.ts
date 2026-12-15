@@ -1,0 +1,26 @@
+// Etiquetas visibles. Los índices de respuesta se conservan en el orden original.
+export const ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_2_ES: Readonly<Record<string, string>> = {
+  "Insieme delle soluzioni": "Conjunto de soluciones",
+  "$4\\sqrt2-\\sqrt8$ ridotto": "$4\\sqrt2-\\sqrt8$ en su forma reducida",
+  "$5\\sqrt2-\\sqrt8$ ridotto": "$5\\sqrt2-\\sqrt8$ en su forma reducida",
+  "$\\sqrt{12}$ semplificato": "$\\sqrt{12}$ simplificada",
+  "$\\sqrt{48}$ semplificato": "$\\sqrt{48}$ simplificada",
+  "Dominio": "Dominio",
+  "Equazione della retta": "Ecuación de la recta",
+  "Frequenza percentuale": "Frecuencia porcentual",
+  "Infinite soluzioni": "Infinitas soluciones",
+  "Nessuna soluzione": "Ninguna solución",
+  "Numero dei ragazzi": "Número de chicos",
+  "Numero di soluzioni del sistema": "Número de soluciones del sistema",
+  "Punto di intersezione": "Punto de intersección",
+  "Punto medio $M$": "Punto medio $M$",
+  "Soluzione": "Solución",
+  "Soluzione $(x;\\,y)$": "Solución $(x;\\,y)$",
+  "Soluzione con $x$ maggiore": "Solución con el mayor valor de $x$",
+  "Soluzione con $x$ minore": "Solución con el menor valor de $x$",
+  "Soluzioni": "Soluciones",
+  "Soluzioni dell'equazione": "Soluciones de la ecuación",
+  "Una sola soluzione": "Una sola solución",
+  "Valori di $x$ per cui $\\sqrt{x-2}$ è definita": "Valores de $x$ para los que $\\sqrt{x-2}$ está definida",
+  "Valori di $x$ per cui $\\sqrt{x-3}$ è definita": "Valores de $x$ para los que $\\sqrt{x-3}$ está definida"
+};

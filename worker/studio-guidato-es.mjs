@@ -4,19 +4,20 @@ import FISICA_II from '../src/content-es/studio-guidato/fisica-2.json' with { ty
 import BASES_FISICA_II from '../src/content-es/studio-guidato/basi-fisica-2.json' with { type: 'json' };
 import FISICA from '../src/content-es/studio-guidato/fisica-1.json' with { type: 'json' };
 import BASES_FISICA from '../src/content-es/studio-guidato/precorso-fisica-1.json' with { type: 'json' };
+import CALCULO_II from '../src/content-es/studio-guidato/analisi-2.json' with { type: 'json' };
+import BASES_II from '../src/content-es/studio-guidato/precorso-analisi-2.json' with { type: 'json' };
 import CALCULO from '../src/content-es/studio-guidato/analisi-1.json' with { type: 'json' };
 import BASES from '../src/content-es/studio-guidato/precorso.json' with { type: 'json' };
 import { MATERIE_ES_COMPLETE } from '../src/data/materiali-es.mjs';
 import { ARGOMENTI_ES, MATERIE_ES } from '../src/data/materie-es.ts';
 
-// I rimandi ai prerequisiti di Cálculo II usano le ancore italiane finché non è attivo il corso in spagnolo.
 // I dati del corso completo hanno precedenza sulle traduzioni delle sole basi.
 export const DATI_ES = {
-  abilita: { ...BASES_FISICA_II.abilita, ...FISICA_II.abilita, ...FISICA.abilita, ...BASES_III.abilita, ...ANALISIS_III.abilita, ...CALCULO.abilita, ...BASES.abilita },
-  errori: { ...FISICA_II.errori, ...FISICA.errori, ...ANALISIS_III.errori, ...CALCULO.errori, ...BASES.errori },
-  rimandi: { ...BASES_FISICA_II.rimandi, ...FISICA_II.rimandi, ...FISICA.rimandi, ...BASES_III.rimandi, ...ANALISIS_III.rimandi, ...CALCULO.rimandi, ...BASES.rimandi },
+  abilita: { ...BASES_FISICA_II.abilita, ...FISICA_II.abilita, ...FISICA.abilita, ...BASES_III.abilita, ...ANALISIS_III.abilita, ...CALCULO_II.abilita, ...CALCULO.abilita, ...BASES.abilita },
+  errori: { ...FISICA_II.errori, ...FISICA.errori, ...ANALISIS_III.errori, ...CALCULO_II.errori, ...CALCULO.errori, ...BASES.errori },
+  rimandi: { ...BASES_FISICA_II.rimandi, ...FISICA_II.rimandi, ...FISICA.rimandi, ...BASES_III.rimandi, ...ANALISIS_III.rimandi, ...CALCULO_II.rimandi, ...CALCULO.rimandi, ...BASES.rimandi },
 };
-for (const basi of [BASES_FISICA, BASES_III, BASES_FISICA_II]) {
+for (const basi of [BASES_II, BASES_FISICA, BASES_III, BASES_FISICA_II]) {
   for (const [ma, integrazioni] of Object.entries(basi.errori)) {
     const esistenti = DATI_ES.errori[ma] ?? [];
     DATI_ES.errori[ma] = [...esistenti, ...integrazioni.filter((x) => !esistenti.some((y) => y.id === x.id))];
