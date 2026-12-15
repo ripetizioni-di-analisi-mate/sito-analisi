@@ -1,3 +1,5 @@
+import ANALISIS_III from '../src/content-es/studio-guidato/analisi-3.json' with { type: 'json' };
+import BASES_III from '../src/content-es/studio-guidato/prerequisiti-analisi-3.json' with { type: 'json' };
 import FISICA from '../src/content-es/studio-guidato/fisica-1.json' with { type: 'json' };
 import BASES_FISICA from '../src/content-es/studio-guidato/precorso-fisica-1.json' with { type: 'json' };
 import CALCULO from '../src/content-es/studio-guidato/analisi-1.json' with { type: 'json' };
@@ -6,13 +8,17 @@ import { MATERIE_ES_COMPLETE } from '../src/data/materiali-es.mjs';
 import { ARGOMENTI_ES, MATERIE_ES } from '../src/data/materie-es.ts';
 
 export const DATI_ES = {
-  abilita: { ...FISICA.abilita, ...CALCULO.abilita, ...BASES.abilita },
-  errori: { ...FISICA.errori, ...CALCULO.errori, ...BASES.errori },
-  rimandi: { ...FISICA.rimandi, ...CALCULO.rimandi, ...BASES.rimandi },
+  abilita: { ...FISICA.abilita, ...BASES_III.abilita, ...ANALISIS_III.abilita, ...CALCULO.abilita, ...BASES.abilita },
+  errori: { ...FISICA.errori, ...ANALISIS_III.errori, ...CALCULO.errori, ...BASES.errori },
+  rimandi: { ...FISICA.rimandi, ...BASES_III.rimandi, ...ANALISIS_III.rimandi, ...CALCULO.rimandi, ...BASES.rimandi },
 };
 for (const [ma, integrazioni] of Object.entries(BASES_FISICA.errori)) {
   const esistenti = DATI_ES.errori[ma] ?? [];
   DATI_ES.errori[ma] = [...esistenti, ...integrazioni.filter((x) => !esistenti.some((y) => y.id === x.id))];
+}
+for (const [ma, extra] of Object.entries(BASES_III.errori)) {
+  const presenti = DATI_ES.errori[ma] ?? [];
+  DATI_ES.errori[ma] = [...presenti, ...extra.filter((e) => !presenti.some((p) => p.id === e.id))];
 }
 export const guidatoEs = (materia) => MATERIE_ES_COMPLETE.includes(materia);
 export const titoliEs = { nomi: {} };

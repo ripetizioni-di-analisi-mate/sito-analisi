@@ -1,9 +1,18 @@
 ---
-interface Props { lingua: 'it' | 'en' }
+interface Props { lingua: 'it' | 'en' | 'es' }
 const { lingua } = Astro.props;
 ---
 <details class="programma-analisi">
-  {lingua === 'en' ? <>
+  {lingua === 'es' ? <>
+    <summary>¿Qué capítulos estudiar para Análisis matemático III o Análisis complejo?</summary>
+    <p>El temario cambia según la universidad y la titulación. Compara el programa de tu examen con los siguientes bloques.</p>
+    <ul>
+      <li><strong>Análisis complejo</strong> abarca las <a href="/es/analisi-3/funzioni-complesse/teoria">funciones holomorfas y el logaritmo complejo</a> y, a continuación, las <a href="/es/analisi-3/integrali-complessi-e-residui/teoria">integrales de contorno, la fórmula integral de Cauchy, las series de Laurent y los residuos</a>.</li>
+      <li><strong>Análisis de Fourier y métodos matemáticos</strong> incluye las sucesiones y series de funciones, las series de potencias, las series y la transformada de Fourier, la transformada de Laplace y las ecuaciones en derivadas parciales.</li>
+      <li><strong>Análisis real y funcional</strong> comprende la medida y la integral de Lebesgue, los espacios Lᵖ, de Hilbert y de Banach, y los operadores lineales.</li>
+    </ul>
+    <p>Los tres capítulos sobre sucesiones y series de funciones, series de potencias y series de Fourier son comunes a Cálculo II y están incluidos en Análisis matemático III. El <a href="/es/analisi-2">programa de Cálculo II</a> recoge los demás temas de cálculo en varias variables.</p>
+  </> : lingua === 'en' ? <>
     <summary>Which chapters should I study for Mathematical Analysis 3 or Complex Analysis?</summary>
     <p>Syllabuses vary by university and degree program. Match the topics on your exam syllabus to the modules below.</p>
     <ul>

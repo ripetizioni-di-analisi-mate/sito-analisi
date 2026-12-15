@@ -1,5 +1,5 @@
 // Soli corsi pubblicati con tutte le sezioni in spagnolo.
-export const MATERIE_ES_COMPLETE = ['analisi-1', 'fisica-1'];
+export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-3', 'fisica-1'];
 
 const numeri = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const capitolo = (svolti, esercizi, quiz) => ({
@@ -7,6 +7,17 @@ const capitolo = (svolti, esercizi, quiz) => ({
 });
 
 export const MATERIALI_ES = {
+  'analisi-3/successioni-e-serie-di-funzioni': capitolo(7, 14, 90),
+  'analisi-3/serie-di-potenze': capitolo(8, 14, 90),
+  'analisi-3/serie-di-fourier': capitolo(6, 12, 90),
+  'analisi-3/funzioni-complesse': capitolo(10, 14, 90),
+  'analisi-3/integrali-complessi-e-residui': capitolo(10, 14, 90),
+  'analisi-3/misura-e-integrale-di-lebesgue': capitolo(10, 18, 90),
+  'analisi-3/spazi-lp-e-hilbert': capitolo(10, 18, 90),
+  'analisi-3/banach-e-operatori': capitolo(10, 14, 90),
+  'analisi-3/trasformata-di-fourier': capitolo(10, 14, 90),
+  'analisi-3/trasformata-di-laplace': capitolo(10, 18, 90),
+  'analisi-3/equazioni-derivate-parziali': capitolo(10, 18, 90),
   'fisica-1/grandezze-e-vettori': capitolo(7, 13, 90),
   'fisica-1/cinematica-1d': capitolo(7, 13, 90),
   'fisica-1/moto-nel-piano': capitolo(7, 13, 90),

@@ -1,0 +1,1851 @@
+{
+  "abilita": {
+    "analisi-3/successioni-e-serie-di-funzioni": [
+      "Límite puntual",
+      "Criterio del supremo",
+      "Conjuntos de convergencia uniforme",
+      "Límites de integrales",
+      "Derivación de sucesiones y series",
+      "Convergencia puntual de series",
+      "Convergencia normal"
+    ],
+    "analisi-3/serie-di-potenze": [
+      "Radio de convergencia",
+      "Series lacunarias",
+      "Comportamiento en los extremos",
+      "Derivación e integración término a término",
+      "Series de Taylor y derivadas en el centro",
+      "Desarrollos de Maclaurin",
+      "Sumas de series y límites"
+    ],
+    "analisi-3/serie-di-fourier": [
+      "Polinomios trigonométricos",
+      "Ortogonalidad del sistema trigonométrico",
+      "Cálculo de los coeficientes de Fourier",
+      "Funciones pares e impares",
+      "Suma de la serie en un punto",
+      "Convergencia uniforme e hipótesis",
+      "Identidad de Parseval",
+      "Período y período 2L"
+    ],
+    "analisi-3/funzioni-complesse": [
+      "Límites y continuidad en el plano complejo",
+      "Derivada compleja y cociente incremental",
+      "Ecuaciones de Cauchy-Riemann",
+      "Exponencial y seno complejos",
+      "Logaritmo, ramas y potencias complejas",
+      "Funciones armónicas y armónicas conjugadas",
+      "Transformaciones conformes"
+    ],
+    "analisi-3/integrali-complessi-e-residui": [
+      "Integrales a lo largo de un camino",
+      "Primitivas y teorema de Cauchy",
+      "Fórmula de Cauchy y sus consecuencias",
+      "Desarrollos de Taylor y de Laurent",
+      "Singularidades y cálculo de residuos",
+      "Teorema de los residuos en contornos cerrados",
+      "Cálculo de integrales reales mediante residuos",
+      "Principio del argumento y teorema de Rouché"
+    ],
+    "analisi-3/misura-e-integrale-di-lebesgue": [
+      "Sigma-álgebras y propiedades de las medidas",
+      "Medida de Lebesgue de conjuntos",
+      "Funciones medibles y funciones simples",
+      "Integral de Lebesgue e integrabilidad",
+      "Convergencia monótona y lema de Fatou",
+      "Teorema de la convergencia dominada",
+      "Tonelli, Fubini e integrales iteradas",
+      "Integrales que dependen de un parámetro"
+    ],
+    "analisi-3/spazi-lp-e-hilbert": [
+      "Normas Lᵖ y supremo esencial",
+      "Hölder, Minkowski y completitud",
+      "Inclusiones y tipos de convergencia",
+      "Producto escalar y norma inducida",
+      "Proyección ortogonal y distancia",
+      "Sistemas ortonormales, desigualdad de Bessel e identidad de Parseval",
+      "Teorema de representación de Riesz",
+      "Convergencia débil"
+    ],
+    "analisi-3/banach-e-operatori": [
+      "Espacios de Banach y completitud",
+      "Norma de un operador lineal",
+      "Funcionales, norma dual y teorema de Hahn-Banach",
+      "Teorema de las contracciones",
+      "Serie de Neumann e inversas",
+      "Principio de acotación uniforme",
+      "Aplicación abierta y gráfica cerrada",
+      "Operadores compactos y teorema de Arzelà-Ascoli"
+    ],
+    "analisi-3/trasformata-di-fourier": [
+      "Definición, estimaciones y lema de Riemann-Lebesgue",
+      "Transformadas elementales",
+      "Traslaciones, modulaciones y dilataciones",
+      "Derivadas y multiplicación por x",
+      "Convolución",
+      "Inversión y teorema de Plancherel",
+      "Distribuciones y delta de Dirac",
+      "Ecuación del calor mediante la transformada de Fourier"
+    ],
+    "analisi-3/trasformata-di-laplace": [
+      "Semiplano de convergencia",
+      "Transformadas elementales y linealidad",
+      "Derivadas y multiplicación por t",
+      "Retardos, señales definidas a trozos y señales periódicas",
+      "Convolución causal",
+      "Transformada inversa mediante fracciones simples y residuos",
+      "Problemas de Cauchy mediante la transformada de Laplace",
+      "Teoremas del valor inicial y del valor final"
+    ],
+    "analisi-3/equazioni-derivate-parziali": [
+      "Clasificación de las EDP de segundo orden",
+      "Método de las características",
+      "Valores propios y desarrollo en serie de senos",
+      "Ecuación del calor en un intervalo",
+      "Fórmula de d'Alembert",
+      "Modos de vibración y energía de las ondas",
+      "Problemas de Laplace y principio del máximo",
+      "Derivadas débiles y formulación débil"
+    ]
+  },
+  "rimandi": {
+    "analisi-3/successioni-e-serie-di-funzioni": [
+      {
+        "t": [
+          {
+            "id": "sucesiones-de-funciones-y-convergencia-puntual",
+            "titolo": "Sucesiones de funciones y convergencia puntual"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Convergencia puntual de sucesiones de funciones"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#3",
+          "analisi-1/limiti#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "convergencia-uniforme",
+            "titolo": "Convergencia uniforme"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Convergencia uniforme mediante el criterio del supremo"
+          }
+        ],
+        "b": [
+          "analisi-1/studio-di-funzione#4",
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "convergencia-uniforme",
+            "titolo": "Convergencia uniforme"
+          },
+          {
+            "id": "continuidad-del-límite-uniforme",
+            "titolo": "Continuidad del límite uniforme"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Convergencia uniforme en subintervalos"
+          }
+        ],
+        "b": [
+          "analisi-1/insiemi#1",
+          "analisi-1/limiti#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "paso-al-límite-bajo-el-signo-integral",
+            "titolo": "Paso al límite bajo el signo integral"
+          },
+          {
+            "id": "continuidad-integración-y-derivación-término-a-término",
+            "titolo": "Continuidad, integración y derivación término a término"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Límites de integrales mediante la convergencia uniforme"
+          },
+          {
+            "n": 7,
+            "titolo": "Continuidad y derivabilidad de la suma de una serie"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "derivación-de-sucesiones-de-funciones",
+            "titolo": "Derivación de sucesiones de funciones"
+          },
+          {
+            "id": "continuidad-integración-y-derivación-término-a-término",
+            "titolo": "Continuidad, integración y derivación término a término"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Continuidad y derivabilidad de la suma de una serie"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "series-de-funciones",
+            "titolo": "Series de funciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Series de funciones con convergencia normal en compactos"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#4",
+          "analisi-1/serie#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "series-de-funciones",
+            "titolo": "Series de funciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Convergencia puntual y normal de series de funciones"
+          },
+          {
+            "n": 6,
+            "titolo": "Series de funciones con convergencia normal en compactos"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#3",
+          "analisi-1/studio-di-funzione#4"
+        ]
+      }
+    ],
+    "analisi-3/serie-di-potenze": [
+      {
+        "t": [
+          {
+            "id": "series-de-potencias-y-radio-de-convergencia",
+            "titolo": "Series de potencias y radio de convergencia"
+          },
+          {
+            "id": "cálculo-del-radio",
+            "titolo": "Cálculo del radio"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Radio y conjunto de convergencia mediante el criterio del cociente"
+          },
+          {
+            "n": 2,
+            "titolo": "Radio y conjunto de convergencia mediante el criterio de la raíz"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#4",
+          "analisi-1/limiti#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cálculo-del-radio",
+            "titolo": "Cálculo del radio"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Series de potencias lacunarias"
+          }
+        ],
+        "b": [
+          "precorso/irrazionali#1",
+          "analisi-1/serie#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "comportamiento-en-los-extremos",
+            "titolo": "Comportamiento en los extremos"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Estudio completo del comportamiento en los extremos"
+          },
+          {
+            "n": 1,
+            "titolo": "Radio y conjunto de convergencia mediante el criterio del cociente"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#5",
+          "analisi-1/serie#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "derivación-e-integración-término-a-término",
+            "titolo": "Derivación e integración término a término"
+          },
+          {
+            "id": "convergencia-normal-y-continuidad-de-la-suma",
+            "titolo": "Convergencia normal y continuidad de la suma"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Desarrollos por derivación e integración término a término"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#0",
+          "analisi-3/successioni-e-serie-di-funzioni#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "series-de-taylor",
+            "titolo": "Series de Taylor"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Series de Taylor centradas en un punto distinto del origen"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#4",
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "desarrollos-notables-de-maclaurin",
+            "titolo": "Desarrollos notables de Maclaurin"
+          },
+          {
+            "id": "nuevos-desarrollos-a-partir-de-los-conocidos",
+            "titolo": "Nuevos desarrollos a partir de los conocidos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Desarrollos de Maclaurin por sustitución y manipulación algebraica"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#4",
+          "analisi-1/serie#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "aplicaciones",
+            "titolo": "Aplicaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Sumas de series numéricas mediante desarrollos notables"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#0",
+          "analisi-1/limiti#4"
+        ]
+      }
+    ],
+    "analisi-3/serie-di-fourier": [
+      {
+        "t": [
+          {
+            "id": "funciones-periódicas-y-polinomios-trigonométricos",
+            "titolo": "Funciones periódicas y polinomios trigonométricos"
+          },
+          {
+            "id": "coeficientes-y-serie-de-fourier",
+            "titolo": "Coeficientes y serie de Fourier"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Series de Fourier de funciones pares"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ortogonalidad-del-sistema-trigonométrico",
+            "titolo": "Ortogonalidad del sistema trigonométrico"
+          }
+        ],
+        "s": [],
+        "b": [
+          "precorso/goniometriche#1",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "coeficientes-y-serie-de-fourier",
+            "titolo": "Coeficientes y serie de Fourier"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Series de Fourier de ondas cuadradas y funciones escalonadas"
+          },
+          {
+            "n": 3,
+            "titolo": "Series de Fourier de polinomios en [−π, π)"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#1",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "funciones-pares-e-impares",
+            "titolo": "Funciones pares e impares"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Series de Fourier de funciones pares"
+          },
+          {
+            "n": 1,
+            "titolo": "Series de Fourier de ondas cuadradas y funciones escalonadas"
+          }
+        ],
+        "b": [
+          "analisi-1/insiemi#5",
+          "analisi-1/integrali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "convergencia-puntual",
+            "titolo": "Convergencia puntual"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Estudio de la convergencia y valor en los puntos de salto"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "convergencia-uniforme",
+            "titolo": "Convergencia uniforme"
+          },
+          {
+            "id": "convergencia-puntual",
+            "titolo": "Convergencia puntual"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Series de Fourier de polinomios en [−π, π)"
+          }
+        ],
+        "b": [
+          "analisi-3/successioni-e-serie-di-funzioni#6",
+          "analisi-1/studio-di-funzione#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-identidad-de-parseval",
+            "titolo": "La identidad de Parseval"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Aplicaciones de la identidad de Parseval"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "período-arbitrario",
+            "titolo": "Período arbitrario"
+          },
+          {
+            "id": "funciones-periódicas-y-polinomios-trigonométricos",
+            "titolo": "Funciones periódicas y polinomios trigonométricos"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Series de Fourier de período arbitrario"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#2",
+          "analisi-1/integrali#2"
+        ]
+      }
+    ],
+    "analisi-3/funzioni-complesse": [
+      {
+        "t": [
+          {
+            "id": "funciones-y-límites-en-el-plano-complejo",
+            "titolo": "Funciones y límites en el plano complejo"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Límites a lo largo de caminos y cotas uniformes"
+          }
+        ],
+        "b": [
+          "analisi-2/funzioni-di-piu-variabili#3",
+          "analisi-1/numeri-complessi#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "derivada-compleja-y-holomorfía",
+            "titolo": "Derivada compleja y holomorfía"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Derivadas de funciones enteras"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1",
+          "analisi-1/numeri-complessi#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-de-cauchy-riemann",
+            "titolo": "Ecuaciones de Cauchy-Riemann"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Parámetros en las ecuaciones de Cauchy-Riemann"
+          },
+          {
+            "n": 6,
+            "titolo": "Derivabilidad en puntos aislados"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "analisi-2/calcolo-differenziale#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "exponencial-y-funciones-trigonométricas",
+            "titolo": "Exponencial y funciones trigonométricas"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Ecuaciones con la exponencial compleja"
+          }
+        ],
+        "b": [
+          "analisi-1/numeri-complessi#2",
+          "analisi-1/numeri-complessi#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "logaritmo-y-potencias-complejas",
+            "titolo": "Logaritmo y potencias complejas"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Valores del logaritmo principal"
+          },
+          {
+            "n": 9,
+            "titolo": "Ramas del logaritmo y raíces complejas"
+          }
+        ],
+        "b": [
+          "analisi-1/numeri-complessi#2",
+          "analisi-1/numeri-complessi#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "funciones-armónicas-y-sus-conjugadas",
+            "titolo": "Funciones armónicas y sus conjugadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Conjugadas armónicas de polinomios"
+          },
+          {
+            "n": 10,
+            "titolo": "Diferenciales, imágenes y conjugadas armónicas"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#5",
+          "analisi-2/campi-vettoriali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "aplicaciones-conformes",
+            "titolo": "Aplicaciones conformes"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Factores locales de dilatación"
+          },
+          {
+            "n": 10,
+            "titolo": "Diferenciales, imágenes y conjugadas armónicas"
+          }
+        ],
+        "b": [
+          "analisi-1/numeri-complessi#2",
+          "analisi-1/numeri-complessi#5"
+        ]
+      }
+    ],
+    "analisi-3/integrali-complessi-e-residui": [
+      {
+        "t": [
+          {
+            "id": "integral-a-lo-largo-de-un-camino",
+            "titolo": "Integral a lo largo de un camino"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-2/curve-e-integrali-di-linea#6",
+          "analisi-1/numeri-complessi#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "primitivas-y-teorema-de-cauchy",
+            "titolo": "Primitivas y teorema de Cauchy"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Integrales en segmentos con primitivas"
+          }
+        ],
+        "b": [
+          "analisi-3/funzioni-complesse#1",
+          "analisi-2/campi-vettoriali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fórmula-de-cauchy-y-consecuencias",
+            "titolo": "Fórmula de Cauchy y consecuencias"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Derivadas mediante la fórmula de Cauchy"
+          },
+          {
+            "n": 8,
+            "titolo": "Contornos, orientación y fórmula de Cauchy"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1",
+          "analisi-1/numeri-complessi#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "desarrollos-de-taylor-y-laurent",
+            "titolo": "Desarrollos de Taylor y Laurent"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Coeficientes de Laurent en un disco perforado"
+          },
+          {
+            "n": 9,
+            "titolo": "Desarrollos de Laurent y cancelación de polos"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#0",
+          "analisi-3/serie-di-potenze#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "singularidades-y-residuos",
+            "titolo": "Singularidades y residuos"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Residuos en polos simples"
+          },
+          {
+            "n": 4,
+            "titolo": "Residuos en polos múltiples"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#4",
+          "precorso/polinomi#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teorema-de-los-residuos-e-integrales-reales",
+            "titolo": "Teorema de los residuos e integrales reales"
+          },
+          {
+            "id": "singularidades-y-residuos",
+            "titolo": "Singularidades y residuos"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Contornos, orientación y fórmula de Cauchy"
+          }
+        ],
+        "b": [
+          "analisi-1/numeri-complessi#5",
+          "analisi-2/curve-e-integrali-di-linea#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teorema-de-los-residuos-e-integrales-reales",
+            "titolo": "Teorema de los residuos e integrales reales"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Integrales racionales en la recta real"
+          },
+          {
+            "n": 10,
+            "titolo": "Integrales reales y recuento de ceros"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali-impropri#0",
+          "analisi-1/numeri-complessi#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "recuento-de-ceros",
+            "titolo": "Recuento de ceros"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Recuento de ceros con el teorema de Rouché"
+          },
+          {
+            "n": 10,
+            "titolo": "Integrales reales y recuento de ceros"
+          }
+        ],
+        "b": [
+          "analisi-1/numeri-complessi#1",
+          "precorso/polinomi#6"
+        ]
+      }
+    ],
+    "analisi-3/misura-e-integrale-di-lebesgue": [
+      {
+        "t": [
+          {
+            "id": "sigma-álgebras-y-medidas",
+            "titolo": "Sigma-álgebras y medidas"
+          },
+          {
+            "id": "medida-de-lebesgue",
+            "titolo": "Medida de Lebesgue"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-1/insiemi#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "medida-de-lebesgue",
+            "titolo": "Medida de Lebesgue"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Medidas de uniones de intervalos"
+          },
+          {
+            "n": 8,
+            "titolo": "Medidas de conjuntos y sumas por niveles"
+          }
+        ],
+        "b": [
+          "analisi-1/insiemi#0",
+          "analisi-1/serie#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "funciones-medibles-y-funciones-simples",
+            "titolo": "Funciones medibles y funciones simples"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Integrales de funciones simples"
+          },
+          {
+            "n": 8,
+            "titolo": "Medidas de conjuntos y sumas por niveles"
+          }
+        ],
+        "b": [
+          "analisi-1/insiemi#0",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "integral-de-lebesgue",
+            "titolo": "Integral de Lebesgue"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Modificaciones en conjuntos de medida nula"
+          },
+          {
+            "n": 8,
+            "titolo": "Medidas de conjuntos y sumas por niveles"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali-impropri#2",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "convergencia-monótona-y-lema-de-fatou",
+            "titolo": "Convergencia monótona y lema de Fatou"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Concentraciones y lema de Fatou"
+          },
+          {
+            "n": 9,
+            "titolo": "Intercambio del límite y la integral"
+          }
+        ],
+        "b": [
+          "analisi-3/successioni-e-serie-di-funzioni#0",
+          "analisi-1/integrali-impropri#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "convergencia-dominada",
+            "titolo": "Convergencia dominada"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Límites por convergencia dominada"
+          },
+          {
+            "n": 9,
+            "titolo": "Intercambio del límite y la integral"
+          }
+        ],
+        "b": [
+          "analisi-3/successioni-e-serie-di-funzioni#0",
+          "analisi-1/integrali-impropri#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tonelli-y-fubini",
+            "titolo": "Tonelli y Fubini"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Integrales positivas en espacios producto"
+          },
+          {
+            "n": 10,
+            "titolo": "Integrales iteradas e integrales con parámetro"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#1",
+          "analisi-1/integrali-impropri#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "integrales-que-dependen-de-un-parámetro",
+            "titolo": "Integrales que dependen de un parámetro"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Derivación bajo el signo integral"
+          },
+          {
+            "n": 10,
+            "titolo": "Integrales iteradas e integrales con parámetro"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "analisi-1/integrali-impropri#0"
+        ]
+      }
+    ],
+    "analisi-3/spazi-lp-e-hilbert": [
+      {
+        "t": [
+          {
+            "id": "espacios-lᵖ",
+            "titolo": "Espacios Lᵖ"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Normas de monomios en L²"
+          },
+          {
+            "n": 2,
+            "titolo": "Potencias singulares en Lᵖ"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali-impropri#1",
+          "analisi-3/misura-e-integrale-di-lebesgue#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "hölder-y-minkowski",
+            "titolo": "Hölder y Minkowski"
+          }
+        ],
+        "s": [],
+        "b": [
+          "precorso/potenze-e-radici#1",
+          "analisi-1/integrali-impropri#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "inclusiones-y-tipos-de-convergencia",
+            "titolo": "Inclusiones y tipos de convergencia"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Normas de sucesiones concentradas"
+          },
+          {
+            "n": 8,
+            "titolo": "Normas, inclusiones y tipos de convergencia"
+          }
+        ],
+        "b": [
+          "analisi-3/misura-e-integrale-di-lebesgue#5",
+          "analisi-3/successioni-e-serie-di-funzioni#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "espacios-de-hilbert",
+            "titolo": "Espacios de Hilbert"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-1/numeri-complessi#1",
+          "precorso/polinomi#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "proyección-ortogonal",
+            "titolo": "Proyección ortogonal"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Proyección sobre constantes"
+          },
+          {
+            "n": 9,
+            "titolo": "Proyecciones y residuos ortogonales"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#6",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "bases-ortonormales-e-identidad-de-parseval",
+            "titolo": "Bases ortonormales e identidad de Parseval"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Energía en un sistema ortonormal"
+          },
+          {
+            "n": 10,
+            "titolo": "Coeficientes ortonormales y funcionales"
+          }
+        ],
+        "b": [
+          "analisi-3/serie-di-fourier#1",
+          "analisi-1/serie#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "representación-de-riesz-y-convergencia-débil",
+            "titolo": "Representación de Riesz y convergencia débil"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Normas y teorema de Riesz"
+          }
+        ],
+        "b": [
+          "analisi-1/numeri-complessi#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "representación-de-riesz-y-convergencia-débil",
+            "titolo": "Representación de Riesz y convergencia débil"
+          }
+        ],
+        "s": [
+          {
+            "n": 10,
+            "titolo": "Coeficientes ortonormales y funcionales"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#2"
+        ]
+      }
+    ],
+    "analisi-3/banach-e-operatori": [
+      {
+        "t": [
+          {
+            "id": "espacios-normados-y-completitud",
+            "titolo": "Espacios normados y completitud"
+          }
+        ],
+        "s": [
+          {
+            "n": 10,
+            "titolo": "Completitud, acotación y compacidad"
+          }
+        ],
+        "b": [
+          "analisi-3/successioni-e-serie-di-funzioni#1",
+          "analisi-3/spazi-lp-e-hilbert#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "operadores-lineales-continuos",
+            "titolo": "Operadores lineales continuos"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Normas de operadores de multiplicación"
+          },
+          {
+            "n": 2,
+            "titolo": "Normas de operadores integrales"
+          }
+        ],
+        "b": [
+          "analisi-1/studio-di-funzione#4",
+          "analisi-1/integrali#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "funcionales-y-espacio-dual",
+            "titolo": "Funcionales y espacio dual"
+          },
+          {
+            "id": "aplicación-abierta-gráfica-cerrada-y-teorema-de-hahn-banach",
+            "titolo": "Aplicación abierta, gráfica cerrada y teorema de Hahn-Banach"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Normas de funcionales de evaluación"
+          },
+          {
+            "n": 8,
+            "titolo": "Normas que se alcanzan o se aproximan"
+          }
+        ],
+        "b": [
+          "analisi-3/spazi-lp-e-hilbert#3",
+          "precorso/valore-assoluto#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "contracciones-y-serie-de-neumann",
+            "titolo": "Contracciones y serie de Neumann"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Puntos fijos de contracciones afines"
+          },
+          {
+            "n": 5,
+            "titolo": "Cotas a posteriori del error"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#3",
+          "analisi-1/serie#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "contracciones-y-serie-de-neumann",
+            "titolo": "Contracciones y serie de Neumann"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Inversos mediante series de Neumann"
+          },
+          {
+            "n": 9,
+            "titolo": "Contracciones e inversos de operadores"
+          }
+        ],
+        "b": [
+          "analisi-1/serie#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teorema-de-baire-y-acotación-uniforme",
+            "titolo": "Teorema de Baire y acotación uniforme"
+          }
+        ],
+        "s": [
+          {
+            "n": 10,
+            "titolo": "Completitud, acotación y compacidad"
+          }
+        ],
+        "b": [
+          "analisi-3/spazi-lp-e-hilbert#3",
+          "analisi-1/serie#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "aplicación-abierta-gráfica-cerrada-y-teorema-de-hahn-banach",
+            "titolo": "Aplicación abierta, gráfica cerrada y teorema de Hahn-Banach"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-3/spazi-lp-e-hilbert#1",
+          "analisi-3/successioni-e-serie-di-funzioni#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "operadores-compactos-y-teorema-de-arzelà-ascoli",
+            "titolo": "Operadores compactos y teorema de Arzelà-Ascoli"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Compacidad de operadores diagonales"
+          },
+          {
+            "n": 10,
+            "titolo": "Completitud, acotación y compacidad"
+          }
+        ],
+        "b": [
+          "analisi-3/spazi-lp-e-hilbert#5",
+          "analisi-3/successioni-e-serie-di-funzioni#1"
+        ]
+      }
+    ],
+    "analisi-3/trasformata-di-fourier": [
+      {
+        "t": [
+          {
+            "id": "convención-y-existencia-de-la-transformada",
+            "titolo": "Convención y existencia de la transformada"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-1/integrali-impropri#3",
+          "analisi-3/misura-e-integrale-di-lebesgue#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "transformadas-elementales",
+            "titolo": "Transformadas elementales"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Transformadas de exponenciales bilaterales"
+          },
+          {
+            "n": 2,
+            "titolo": "Transformadas de funciones indicadoras"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali-impropri#0",
+          "analisi-1/numeri-complessi#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "traslaciones-modulaciones-y-dilataciones",
+            "titolo": "Traslaciones, modulaciones y dilataciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Traslaciones en el espacio"
+          },
+          {
+            "n": 8,
+            "titolo": "Combinación de propiedades de la transformada"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#2",
+          "analisi-1/numeri-complessi#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "derivadas-y-multiplicaciones",
+            "titolo": "Derivadas y multiplicaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Transformadas de derivadas y multiplicaciones"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#1",
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "convolución",
+            "titolo": "Convolución"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Convolución de indicadoras en el centro"
+          },
+          {
+            "n": 9,
+            "titolo": "Convoluciones e integrales de energía"
+          }
+        ],
+        "b": [
+          "analisi-1/insiemi#0",
+          "analisi-2/integrali-doppi-e-tripli#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "inversión-y-teorema-de-plancherel",
+            "titolo": "Inversión y teorema de Plancherel"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Normas por el teorema de Plancherel"
+          },
+          {
+            "n": 9,
+            "titolo": "Convoluciones e integrales de energía"
+          }
+        ],
+        "b": [
+          "analisi-3/serie-di-fourier#6",
+          "analisi-3/spazi-lp-e-hilbert#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "distribuciones-temperadas",
+            "titolo": "Distribuciones temperadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 10,
+            "titolo": "Distribuciones y ecuación del calor"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#1",
+          "analisi-3/banach-e-operatori#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "aplicación-a-la-ecuación-del-calor",
+            "titolo": "Aplicación a la ecuación del calor"
+          }
+        ],
+        "s": [
+          {
+            "n": 10,
+            "titolo": "Distribuciones y ecuación del calor"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#2"
+        ]
+      }
+    ],
+    "analisi-3/trasformata-di-laplace": [
+      {
+        "t": [
+          {
+            "id": "transformada-unilateral-y-convergencia",
+            "titolo": "Transformada unilateral y convergencia"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-1/integrali-impropri#3",
+          "analisi-1/integrali-impropri#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "transformadas-elementales",
+            "titolo": "Transformadas elementales"
+          },
+          {
+            "id": "traslaciones-y-retardos",
+            "titolo": "Traslaciones y retardos"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Transformadas de potencias"
+          },
+          {
+            "n": 3,
+            "titolo": "Transformadas de oscilaciones amortiguadas"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#1",
+          "precorso/goniometriche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "derivadas-y-condiciones-iniciales",
+            "titolo": "Derivadas y condiciones iniciales"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-1/integrali#1",
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "traslaciones-y-retardos",
+            "titolo": "Traslaciones y retardos"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Términos de forzamiento retardados"
+          },
+          {
+            "n": 8,
+            "titolo": "Transformadas de señales a trozos y periódicas"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#2",
+          "analisi-1/serie#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "convolución-y-transformada-inversa",
+            "titolo": "Convolución y transformada inversa"
+          }
+        ],
+        "s": [
+          {
+            "n": 9,
+            "titolo": "Transformadas inversas con polos múltiples y complejos"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4",
+          "analisi-2/integrali-doppi-e-tripli#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "convolución-y-transformada-inversa",
+            "titolo": "Convolución y transformada inversa"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Transformadas inversas con polos distintos"
+          },
+          {
+            "n": 9,
+            "titolo": "Transformadas inversas con polos múltiples y complejos"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#3",
+          "analisi-3/integrali-complessi-e-residui#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "problemas-de-cauchy-y-términos-de-forzamiento",
+            "titolo": "Problemas de Cauchy y términos de forzamiento"
+          },
+          {
+            "id": "derivadas-y-condiciones-iniciales",
+            "titolo": "Derivadas y condiciones iniciales"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Problemas de Cauchy para osciladores"
+          },
+          {
+            "n": 10,
+            "titolo": "Problemas de Cauchy y de Volterra mediante la transformada de Laplace"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#4",
+          "analisi-1/equazioni-differenziali#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "valores-iniciales-y-finales",
+            "titolo": "Valores iniciales y finales"
+          }
+        ],
+        "s": [
+          {
+            "n": 10,
+            "titolo": "Problemas de Cauchy y de Volterra mediante la transformada de Laplace"
+          }
+        ],
+        "b": [
+          "analisi-1/numeri-complessi#6",
+          "analisi-1/limiti#1"
+        ]
+      }
+    ],
+    "analisi-3/equazioni-derivate-parziali": [
+      {
+        "t": [
+          {
+            "id": "ecuaciones-y-datos",
+            "titolo": "Ecuaciones y datos"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Clasificación de EDP de segundo orden"
+          }
+        ],
+        "b": [
+          "analisi-2/massimi-e-minimi#1",
+          "analisi-2/calcolo-differenziale#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "características-y-transporte",
+            "titolo": "Características y transporte"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Transporte de datos gaussianos"
+          },
+          {
+            "n": 8,
+            "titolo": "Problemas de transporte con datos de entrada"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#4",
+          "analisi-1/equazioni-differenziali#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "separación-de-variables",
+            "titolo": "Separación de variables"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-1/equazioni-differenziali#4",
+          "analisi-3/serie-di-fourier#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuación-del-calor",
+            "titolo": "Ecuación del calor"
+          },
+          {
+            "id": "separación-de-variables",
+            "titolo": "Separación de variables"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Modos del calor con extremos fijos"
+          },
+          {
+            "n": 9,
+            "titolo": "Calor y ondas con datos de contorno y fuentes"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#2",
+          "analisi-3/serie-di-fourier#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuación-de-ondas",
+            "titolo": "Ecuación de ondas"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Fórmula de d'Alembert con datos polinómicos"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#4",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuación-de-ondas",
+            "titolo": "Ecuación de ondas"
+          },
+          {
+            "id": "separación-de-variables",
+            "titolo": "Separación de variables"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Modos de ondas con velocidad inicial nula"
+          },
+          {
+            "n": 9,
+            "titolo": "Calor y ondas con datos de contorno y fuentes"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#4",
+          "analisi-1/integrali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "laplace-y-problemas-de-dirichlet",
+            "titolo": "Laplace y problemas de Dirichlet"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Ecuación de Laplace en rectángulos"
+          },
+          {
+            "n": 10,
+            "titolo": "Problemas elípticos y soluciones débiles"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#4",
+          "analisi-3/funzioni-complesse#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuación-de-poisson-y-soluciones-débiles",
+            "titolo": "Ecuación de Poisson y soluciones débiles"
+          },
+          {
+            "id": "existencia-y-método-de-la-energía",
+            "titolo": "Existencia y método de la energía"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Problemas de Poisson en una dimensión"
+          },
+          {
+            "n": 10,
+            "titolo": "Problemas elípticos y soluciones débiles"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#1",
+          "analisi-3/spazi-lp-e-hilbert#6"
+        ]
+      }
+    ]
+  },
+  "errori": {}
+}

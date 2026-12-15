@@ -1,3 +1,4 @@
+import { FORMULARI_ES } from '../data/formulari';
 import { MATERIE_ES_COMPLETE, PERCORSI_STUDIO_ES } from '../data/materiali-es.mjs';
 import { RIPASSO, RIPASSO_OGGI } from '../data/livelli';
 import { MATERIE } from '../data/materie';
@@ -50,7 +51,7 @@ for (const path of ['/formulari', '/teoremi', '/definizioni']) pagine.es.add(pat
 for (const m of MATERIE_ES_COMPLETE) {
   if (!pagine.es.has('/' + m)) continue;
   for (const path of [
-    `/studio-guidato/${m}`, `/formulari/${m}`, `/formulari/${m}/stampa`,
+    `/studio-guidato/${m}`, ...(FORMULARI_ES.includes(m) ? [`/formulari/${m}`, `/formulari/${m}/stampa`] : []),
     `/${m}/teoremi`, `/${m}/simulazione`, `/${m}/esercizi-svolti-gratuiti`,
     `/${m}/${RIPASSO}/domande`, `/${m}/${RIPASSO_OGGI}/domande`,
   ]) pagine.es.add(path);

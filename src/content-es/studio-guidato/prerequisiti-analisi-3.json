@@ -1,0 +1,977 @@
+{
+  "abilita": {
+    "analisi-2/calcolo-differenziale": [
+      "Derivadas parciales y gradiente",
+      "Diferenciabilidad",
+      "Plano tangente y diferencial",
+      "Derivadas direccionales",
+      "Regla de la cadena",
+      "Derivadas de segundo orden y matriz hessiana",
+      "Taylor de segundo orden"
+    ],
+    "analisi-2/campi-vettoriali": [
+      "Cálculo directo del trabajo",
+      "Potencial y trabajo de un campo conservativo",
+      "Campos irrotacionales y rotacional",
+      "Dominios simplemente conexos",
+      "Construcción del potencial",
+      "Teorema de Green",
+      "Áreas mediante la fórmula de Green"
+    ],
+    "analisi-2/curve-e-integrali-di-linea": [
+      "Traza y regularidad",
+      "Vector tangente y recta tangente",
+      "Longitud de una curva",
+      "Abscisa curvilínea",
+      "Integrales de línea de primera especie",
+      "Masa y centro de masas de un hilo",
+      "Integrales de línea de segunda especie",
+      "Orientación y signo de las integrales"
+    ],
+    "analisi-2/funzioni-di-piu-variabili": [
+      "Distancia y conjuntos del plano",
+      "Dominio natural",
+      "Curvas de nivel e imagen",
+      "Restricciones e inexistencia del límite",
+      "Límites mediante acotaciones y coordenadas polares",
+      "Límites notables en dos variables",
+      "Continuidad y extensión",
+      "Weierstrass y extremos absolutos"
+    ],
+    "analisi-2/integrali-doppi-e-tripli": [
+      "Integrales dobles sobre rectángulos",
+      "Dominios normales y cambio del orden de integración",
+      "Propiedades y simetrías",
+      "Coordenadas polares",
+      "Cambio de variables y jacobiano",
+      "Integrales triples por segmentos y por secciones",
+      "Coordenadas cilíndricas y esféricas",
+      "Áreas, volúmenes, masas y centros de masas"
+    ],
+    "analisi-2/massimi-e-minimi": [
+      "Extremos libres y puntos críticos",
+      "Clasificación mediante la matriz hessiana",
+      "Hessiana degenerada y estudio del signo",
+      "Extremos absolutos en un compacto",
+      "Multiplicadores de Lagrange",
+      "Restricciones en tres variables",
+      "Problemas geométricos de optimización"
+    ]
+  },
+  "rimandi": {
+    "analisi-2/calcolo-differenziale": [
+      {
+        "t": [
+          {
+            "titolo": "Derivadas parciales y gradiente",
+            "id": "derivate-parziali-e-gradiente"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Cálculo de las derivadas parciales y del gradiente"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Diferenciabilidad",
+            "id": "differenziabilità"
+          },
+          {
+            "titolo": "El teorema de la diferencial total",
+            "id": "il-teorema-del-differenziale-totale"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Estudio de la diferenciabilidad mediante la definición"
+          }
+        ],
+        "b": [
+          "analisi-2/funzioni-di-piu-variabili#4",
+          "analisi-2/funzioni-di-piu-variabili#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Plano tangente",
+            "id": "piano-tangente"
+          },
+          {
+            "titolo": "Diferenciabilidad",
+            "id": "differenziabilità"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Plano tangente a la gráfica"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Derivadas direccionales y fórmula del gradiente",
+            "id": "derivate-direzionali-e-formula-del-gradiente"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Derivadas direccionales y dirección de máximo crecimiento"
+          }
+        ],
+        "b": [
+          "analisi-2/funzioni-di-piu-variabili#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Regla de la cadena",
+            "id": "regola-della-catena"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Regla de la cadena"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Derivadas segundas y matriz hessiana",
+            "id": "derivate-seconde-e-matrice-hessiana"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Derivadas segundas y matriz hessiana"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Fórmula de Taylor de segundo orden",
+            "id": "formula-di-taylor-al-secondo-ordine"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Polinomio de Taylor de segundo orden"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#4"
+        ]
+      }
+    ],
+    "analisi-2/campi-vettoriali": [
+      {
+        "t": [
+          {
+            "titolo": "Trabajo y circulación",
+            "id": "lavoro-e-circuitazione"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Cálculo directo del trabajo de campos no conservativos"
+          }
+        ],
+        "b": [
+          "analisi-2/curve-e-integrali-di-linea#6",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Campos conservativos y potencial",
+            "id": "campi-conservativi-e-potenziale"
+          },
+          {
+            "titolo": "Independencia del camino",
+            "id": "indipendenza-dal-cammino"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Cálculo del trabajo de campos conservativos mediante el potencial"
+          },
+          {
+            "n": 7,
+            "titolo": "Potenciales y trabajo de campos en el espacio"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Campos irrotacionales",
+            "id": "campi-irrotazionali"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Identificación de campos conservativos y construcción del potencial"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "precorso/logica#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Dominios simplemente conexos",
+            "id": "domini-semplicemente-connessi"
+          },
+          {
+            "titolo": "Campos irrotacionales",
+            "id": "campi-irrotazionali"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Campos irrotacionales en dominios no simplemente conexos"
+          }
+        ],
+        "b": [
+          "precorso/logica#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Construcción del potencial",
+            "id": "costruzione-del-potenziale"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Identificación de campos conservativos y construcción del potencial"
+          },
+          {
+            "n": 7,
+            "titolo": "Potenciales y trabajo de campos en el espacio"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0",
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "El teorema de Green",
+            "id": "il-teorema-di-green"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Circulaciones mediante el teorema de Green"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#1",
+          "analisi-2/curve-e-integrali-di-linea#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Áreas mediante la fórmula de Green",
+            "id": "aree-con-la-formula-di-green"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Áreas mediante la fórmula de Green"
+          }
+        ],
+        "b": [
+          "analisi-2/curve-e-integrali-di-linea#7",
+          "precorso/goniometriche#1"
+        ]
+      }
+    ],
+    "analisi-2/curve-e-integrali-di-linea": [
+      {
+        "t": [
+          {
+            "titolo": "Curvas paramétricas",
+            "id": "curve-parametriche"
+          },
+          {
+            "titolo": "Curvas regulares y vector tangente",
+            "id": "curve-regolari-e-vettore-tangente"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Curvas regulares y vector tangente"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1",
+          "precorso/geometria-analitica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Curvas regulares y vector tangente",
+            "id": "curve-regolari-e-vettore-tangente"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Rectas tangentes a curvas paramétricas"
+          },
+          {
+            "n": 1,
+            "titolo": "Curvas regulares y vector tangente"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1",
+          "precorso/geometria-analitica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Longitud de una curva",
+            "id": "lunghezza-di-una-curva"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Longitudes de curvas"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0",
+          "precorso/goniometriche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Abscisa curvilínea",
+            "id": "ascissa-curvilinea"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-1/integrali#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Integrales de línea de primera especie",
+            "id": "integrali-di-linea-di-prima-specie"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Integrales de línea de primera especie"
+          },
+          {
+            "n": 7,
+            "titolo": "Integrales sobre curvas regulares a trozos"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0",
+          "analisi-1/integrali#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Integrales de línea de primera especie",
+            "id": "integrali-di-linea-di-prima-specie"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Centros de masas de curvas homogéneas"
+          }
+        ],
+        "b": [
+          "analisi-2/curve-e-integrali-di-linea#4",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Integrales de línea de segunda especie",
+            "id": "integrali-di-linea-di-seconda-specie"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Trabajo de un campo a lo largo de una curva"
+          },
+          {
+            "n": 7,
+            "titolo": "Integrales sobre curvas regulares a trozos"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0",
+          "precorso/goniometriche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Orientación y signo de las integrales",
+            "id": "orientazione-e-segno-degli-integrali"
+          },
+          {
+            "titolo": "Curvas equivalentes y orientación",
+            "id": "curve-equivalenti-e-orientazione"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Trabajo de un campo a lo largo de una curva"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#6"
+        ]
+      }
+    ],
+    "analisi-2/funzioni-di-piu-variabili": [
+      {
+        "t": [
+          {
+            "titolo": "El espacio ℝⁿ",
+            "id": "lo-spazio-ℝⁿ"
+          },
+          {
+            "titolo": "Puntos y conjuntos del plano",
+            "id": "punti-e-insiemi-del-piano"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Representación gráfica de regiones planas y de sus fronteras"
+          },
+          {
+            "n": 1,
+            "titolo": "Dominios de funciones de dos variables"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#0",
+          "analisi-2/disequazioni-grafiche#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Funciones de dos o más variables",
+            "id": "funzioni-di-due-e-più-variabili"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Dominios de funciones de dos variables"
+          }
+        ],
+        "b": [
+          "analisi-1/insiemi#4",
+          "analisi-2/disequazioni-grafiche#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Curvas y superficies de nivel",
+            "id": "curve-e-superfici-di-livello"
+          },
+          {
+            "titolo": "Funciones de dos o más variables",
+            "id": "funzioni-di-due-e-più-variabili"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Curvas de nivel"
+          }
+        ],
+        "b": [
+          "analisi-2/disequazioni-grafiche#5",
+          "precorso/geometria-analitica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Límites en dos variables",
+            "id": "limiti-in-due-variabili"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Inexistencia de límites mediante restricciones"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#0",
+          "precorso/logica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Cálculo de límites mediante comparación y coordenadas polares",
+            "id": "calcolo-dei-limiti-confronto-e-coordinate-polari"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Límites mediante cotas superiores"
+          },
+          {
+            "n": 4,
+            "titolo": "Límites mediante coordenadas polares"
+          }
+        ],
+        "b": [
+          "precorso/valore-assoluto#0",
+          "precorso/goniometriche#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Cálculo de límites mediante comparación y coordenadas polares",
+            "id": "calcolo-dei-limiti-confronto-e-coordinate-polari"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Límites mediante coordenadas polares"
+          },
+          {
+            "n": 7,
+            "titolo": "Prolongaciones por continuidad"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#3",
+          "analisi-1/limiti#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Continuidad",
+            "id": "continuità"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Estudio de la continuidad de funciones definidas a trozos"
+          },
+          {
+            "n": 7,
+            "titolo": "Prolongaciones por continuidad"
+          }
+        ],
+        "b": [
+          "analisi-1/limiti#5",
+          "analisi-1/studio-di-funzione#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "El teorema de Weierstrass",
+            "id": "il-teorema-di-weierstrass"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-1/limiti#7",
+          "analisi-1/studio-di-funzione#4"
+        ]
+      }
+    ],
+    "analisi-2/integrali-doppi-e-tripli": [
+      {
+        "t": [
+          {
+            "titolo": "La integral doble sobre rectángulos",
+            "id": "lintegrale-doppio-su-rettangoli"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Integrales dobles sobre rectángulos"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Dominios normales y fórmulas de reducción",
+            "id": "domini-normali-e-formule-di-riduzione"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Integrales dobles sobre dominios normales"
+          },
+          {
+            "n": 3,
+            "titolo": "Cambio del orden de integración"
+          }
+        ],
+        "b": [
+          "analisi-2/disequazioni-grafiche#7",
+          "precorso/geometria-analitica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Propiedades de la integral doble",
+            "id": "proprietà-dellintegrale-doppio"
+          },
+          {
+            "titolo": "Simetrías",
+            "id": "simmetrie"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-1/insiemi#5",
+          "analisi-1/integrali#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Cambio de variables",
+            "id": "cambiamento-di-variabili"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Integrales dobles en coordenadas polares"
+          }
+        ],
+        "b": [
+          "analisi-2/disequazioni-grafiche#3",
+          "analisi-2/funzioni-di-piu-variabili#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Cambio de variables",
+            "id": "cambiamento-di-variabili"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Cambios de variable mediante el jacobiano"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "precorso/geometria-analitica#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Integrales triples",
+            "id": "integrali-tripli"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Integrales triples por segmentos y por secciones"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#1",
+          "precorso/geometria-analitica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Coordenadas cilíndricas y esféricas",
+            "id": "coordinate-cilindriche-e-sferiche"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Integrales triples en coordenadas cilíndricas y esféricas"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#1",
+          "analisi-1/integrali#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Aplicaciones al cálculo de áreas, volúmenes, masas y centros de masas",
+            "id": "applicazioni-aree-volumi-masse-e-baricentri"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Volúmenes, masas y centros de masas"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4"
+        ]
+      }
+    ],
+    "analisi-2/massimi-e-minimi": [
+      {
+        "t": [
+          {
+            "titolo": "Máximos y mínimos libres",
+            "id": "massimi-e-minimi-liberi"
+          },
+          {
+            "titolo": "Puntos críticos y teorema de Fermat",
+            "id": "punti-critici-e-teorema-di-fermat"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Clasificación de los puntos críticos mediante la matriz hessiana"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "analisi-1/studio-di-funzione#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "La matriz hessiana y la clasificación de los puntos críticos",
+            "id": "la-matrice-hessiana-e-la-classificazione-dei-punti-critici"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Clasificación de los puntos críticos mediante la matriz hessiana"
+          },
+          {
+            "n": 2,
+            "titolo": "Puntos críticos de funciones con exponenciales y logaritmos"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Estudio directo del signo en el caso degenerado",
+            "id": "il-caso-degenere-studio-diretto-del-segno"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Puntos críticos con hessiana degenerada y estudio directo del signo"
+          }
+        ],
+        "b": [
+          "analisi-2/funzioni-di-piu-variabili#3",
+          "precorso/equazioni-polinomiali#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Extremos absolutos en conjuntos compactos",
+            "id": "estremi-assoluti-su-insiemi-compatti"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Extremos absolutos en rectángulos y triángulos"
+          },
+          {
+            "n": 5,
+            "titolo": "Extremos absolutos en circunferencias y discos"
+          }
+        ],
+        "b": [
+          "analisi-2/funzioni-di-piu-variabili#7",
+          "analisi-2/disequazioni-grafiche#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Extremos condicionados y multiplicadores de Lagrange",
+            "id": "estremi-vincolati-i-moltiplicatori-di-lagrange"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Multiplicadores de Lagrange con una restricción"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "analisi-2/disequazioni-grafiche#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Dos restricciones en tres variables",
+            "id": "due-vincoli-in-tre-variabili"
+          },
+          {
+            "titolo": "Extremos condicionados y multiplicadores de Lagrange",
+            "id": "estremi-vincolati-i-moltiplicatori-di-lagrange"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Multiplicadores de Lagrange con una restricción"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Problemas geométricos de optimización",
+            "id": "problemi-geometrici-di-ottimizzazione"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Problemas geométricos de optimización"
+          }
+        ],
+        "b": [
+          "analisi-1/studio-di-funzione#4",
+          "precorso/geometria-analitica#0"
+        ]
+      }
+    ]
+  },
+  "errori": {
+    "precorso/irrazionali": [
+      {
+        "id": "radice-quadrato-x",
+        "nome": "Escribir $\\sqrt{a^2} = a$ sin el valor absoluto",
+        "fatto": "Para todo número real $a$ se tiene $\\sqrt{a^2} = |a|$.",
+        "abilita": 1
+      },
+      {
+        "id": "radice-negativa",
+        "nome": "Atribuir a la raíz cuadrada también valores negativos",
+        "fatto": "Para $a \\geq 0$ la raíz cuadrada $\\sqrt{a}$ es el único número $b \\geq 0$ tal que $b^2 = a$.",
+        "abilita": 1
+      },
+      {
+        "id": "assoluto-centro-opposto",
+        "nome": "Interpretar $|x - a|$ como la distancia de $x$ a $-a$ en lugar de a $a$",
+        "fatto": "El número $|x - a|$ es la distancia de $x$ a $a$.",
+        "abilita": 1
+      },
+      {
+        "id": "eq-senza-condizione-b",
+        "nome": "Aceptar las soluciones de la ecuación elevada al cuadrado sin comprobar la condición $B \\geq 0$",
+        "fatto": "La ecuación $\\sqrt{A} = B$ equivale al sistema formado por $B \\geq 0$ y $A = B^2$.",
+        "abilita": 2
+      }
+    ]
+  }
+}

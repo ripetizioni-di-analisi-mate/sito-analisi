@@ -137,8 +137,9 @@ const versioneEn = nellaLingua('en', versioneIt);
 const versioniLocalizzate = lingueLocalizzate(versioneIt).map((l) => ({ l, path: nellaLingua(l, versioneIt) }));
 // seo.canonico: la pagina è la copia di un'altra (src/lib/canonici.ts); ai motori si indica l'originale, nella stessa lingua,
 // e non si dichiarano versioni in altre lingue (le dichiara l'originale).
-const canonico = assoluto(nonTradotta ? versioneIt : seo.canonico ? link(lingua, seo.canonico) : qui);
-const bilingue = !usa && !seo.soloQuestaLingua && !nonTradotta && sezione !== 'stampa' && !seo.canonico;
+const originaleDisponibile = seo.canonico && (!es || paginaLocalizzata('es', seo.canonico));
+const canonico = assoluto(nonTradotta ? versioneIt : originaleDisponibile ? link(lingua, seo.canonico!) : qui);
+const bilingue = !usa && !seo.soloQuestaLingua && !nonTradotta && sezione !== 'stampa' && !originaleDisponibile;
 const alternati = [
   ...(bilingue || (localizzato && versioniLocalizzate.length > 0) ? [{ l: 'it', path: versioneIt }] : []),
   ...(bilingue && !seo.senzaInglese ? [{ l: 'en', path: versioneEn }, { l: 'x-default', path: versioneEn }] : []),
