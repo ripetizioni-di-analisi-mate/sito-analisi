@@ -16,7 +16,7 @@
 import { componiEmail, inviaEmailResend } from './email.mjs';
 import { leggiFatturazione } from './fatturazione.mjs';
 import { stanzaMeet } from './prenotazioni.mjs';
-import { sincronizzaAula, statoDrive, idDrive, linkDrive } from './aula-drive.mjs';
+import { sincronizzaAula, statoDrive, idDrive, linkDrive, assegnaPdfDaPannello } from './aula-drive.mjs';
 
 export const AULA = {
   gruppo: { prezzo: 15, ogni: 6 },
@@ -55,6 +55,7 @@ export function creaTabelleAula(sql) {
     CREATE TABLE IF NOT EXISTS aula_bonifici (id TEXT PRIMARY KEY, testo TEXT, importo REAL, data TEXT, stato TEXT DEFAULT 'da-abbinare', creato TEXT);
     CREATE TABLE IF NOT EXISTS aula_impostazioni (chiave TEXT PRIMARY KEY, valore TEXT);
     CREATE TABLE IF NOT EXISTS aula_accessi (file TEXT, studente TEXT, email TEXT, chiesto TEXT, dato TEXT, PRIMARY KEY (file, studente));
+    CREATE TABLE IF NOT EXISTS aula_pdf_attesa (file TEXT PRIMARY KEY, nome TEXT, creato TEXT, proposta TEXT, motivo TEXT, stato TEXT DEFAULT 'attesa', visto TEXT);
     CREATE TABLE IF NOT EXISTS aula_sblocchi (corso TEXT, studente TEXT, lezione TEXT, importo REAL, creato TEXT, PRIMARY KEY (corso, studente, lezione));
   `);
   // Registro delle lezioni (15/12/2026): contenuto, video e PDF su Drive; email Google dello studente per i video.
@@ -317,18 +318,41 @@ export function archivioAula(o, pathname, c) {
       const adesso = c.adesso || Date.now();
       // Le lezioni delle ultime 8 ore si guardano a ogni giro, le altre (fino a 4 giorni) ogni mezz'ora.
       const lento = c.tutte || new Date(adesso).getUTCMinutes() % 30 < 3;
-      const recenti = o.righe(`SELECT l.id, l.giorno, l.inizio, l.video, l.pdf, c.nome, c.materia, c.meet FROM aula_lezioni l JOIN aula_corsi c ON c.id = l.corso
+      const recenti = o.righe(`SELECT l.id, l.giorno, l.inizio, l.video, l.pdf, l.corso, c.nome, c.materia, c.meet, c.tipo FROM aula_lezioni l JOIN aula_corsi c ON c.id = l.corso
         WHERE l.annullata = 0 AND l.giorno >= ?`, giornoRoma(adesso - 4 * 864e5)).filter((l) => lento || adesso - Date.parse(l.inizio) < 8 * 3600e3);
+      // Per capire a quale lezione va un PDF: iscritti del corso e argomenti delle ultime lezioni (worker/aula-drive.mjs, indiziPdf).
+      const studentiDi = (corsoId) => o.righe(`SELECT s.nome, s.cognome FROM aula_iscrizioni i JOIN aula_studenti s ON s.id = i.studente
+        WHERE i.corso = ? AND i.stato = 'attivo' LIMIT 20`, corsoId).map((x) => `${x.nome} ${x.cognome}`.trim());
+      const argomentiDi = (corsoId) => o.righe(`SELECT contenuto FROM aula_lezioni WHERE corso = ? AND annullata = 0 AND contenuto IS NOT NULL AND contenuto != ''
+        ORDER BY giorno DESC LIMIT 3`, corsoId).map((x) => x.contenuto);
       return {
-        senzaPdf: recenti.filter((l) => !l.pdf).map((l) => ({ id: l.id, inizio: l.inizio, nome: l.nome })),
+        lento,
+        senzaPdf: recenti.filter((l) => !l.pdf).map((l) => ({ id: l.id, inizio: l.inizio, nome: l.nome, materia: l.materia || '', tipo: l.tipo,
+          studenti: studentiDi(l.corso), argomenti: argomentiDi(l.corso) })),
         senzaVideo: recenti.filter((l) => !l.video).map((l) => ({ id: l.id, inizio: l.inizio, nome: l.nome, meet: l.meet })),
         daRiassumere: o.righe(`SELECT l.id, l.pdf, c.nome, c.materia FROM aula_lezioni l JOIN aula_corsi c ON c.id = l.corso
           WHERE l.annullata = 0 AND l.pdf IS NOT NULL AND l.pdf != '' AND (l.contenuto IS NULL OR l.contenuto = '') AND COALESCE(l.riassunto, 0) < 3 AND l.giorno >= ?
           ORDER BY l.giorno LIMIT 2`, giornoRoma(adesso - 10 * 864e5)),
         accessi: o.righe('SELECT file, studente, email FROM aula_accessi WHERE dato IS NULL AND chiesto > ?', new Date(adesso - 40 * 60000).toISOString()),
-        usati: o.righe('SELECT video AS f FROM aula_lezioni WHERE video IS NOT NULL UNION SELECT pdf AS f FROM aula_lezioni WHERE pdf IS NOT NULL').map((r) => r.f).filter(Boolean),
+        usati: o.righe(`SELECT video AS f FROM aula_lezioni WHERE video IS NOT NULL UNION SELECT pdf AS f FROM aula_lezioni WHERE pdf IS NOT NULL
+          UNION SELECT file AS f FROM aula_pdf_attesa`).map((r) => r.f).filter(Boolean),
       };
     }
+    case '/aula-pdf-attesa-salva': // un PDF che il sito non sa assegnare con sicurezza: decide Carmine dal pannello
+      o.sql.exec(`INSERT INTO aula_pdf_attesa (file, nome, creato, proposta, motivo, stato) VALUES (?, ?, ?, ?, ?, 'attesa')
+        ON CONFLICT(file) DO UPDATE SET proposta = excluded.proposta, motivo = excluded.motivo`, c.file, c.nome || '', c.creato || ora, c.proposta || null, c.motivo || '');
+      return { ok: true };
+    case '/aula-pdf-assegna': { // il PDF va a una lezione (dal sito o da Carmine); se c'è la riga degli argomenti la si scrive subito
+      const l = o.riga('SELECT * FROM aula_lezioni WHERE id = ?', c.lezione);
+      if (!l || !c.file) return { ok: false };
+      const contenuto = l.contenuto || String(c.contenuto || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200) || null;
+      o.sql.exec('UPDATE aula_lezioni SET pdf = ?, riassunto = 0, contenuto = ? WHERE id = ?', c.file, contenuto, l.id);
+      o.sql.exec('DELETE FROM aula_pdf_attesa WHERE file = ?', c.file);
+      return { ok: true };
+    }
+    case '/aula-pdf-ignora':
+      o.sql.exec("UPDATE aula_pdf_attesa SET stato = 'ignorato' WHERE file = ?", c.file);
+      return { ok: true };
     case '/aula-iscrizioni-attive': // per abbinare gli SMS della banca
       return { iscrizioni: o.righe(`SELECT i.corso, i.studente, i.causale, i.stato, s.nome, s.cognome FROM aula_iscrizioni i
         JOIN aula_studenti s ON s.id = i.studente`).map((r) => {
@@ -383,7 +407,11 @@ export function archivioAula(o, pathname, c) {
         LEFT JOIN aula_corsi c ON c.id = p.corso ORDER BY p.data DESC, p.creato DESC LIMIT 300`);
       const mesi = o.righe("SELECT substr(data, 1, 7) AS mese, SUM(importo) AS totale, COUNT(*) AS n FROM aula_pagamenti GROUP BY mese ORDER BY mese DESC LIMIT 24");
       const bonifici = o.righe("SELECT * FROM aula_bonifici WHERE stato = 'da-abbinare' ORDER BY creato DESC");
-      return { oggi, corsi: elenco, righe, pagamenti, mesi, bonifici };
+      // PDF da assegnare a mano e lezioni degli ultimi 10 giorni fra cui scegliere
+      const pdfAttesa = o.righe("SELECT file, nome, creato, proposta, motivo FROM aula_pdf_attesa WHERE stato = 'attesa' ORDER BY creato DESC LIMIT 20");
+      const lezioniRecenti = pdfAttesa.length ? o.righe(`SELECT l.id, l.giorno, l.inizio, l.pdf, c.nome FROM aula_lezioni l JOIN aula_corsi c ON c.id = l.corso
+        WHERE l.annullata = 0 AND l.giorno >= ? ORDER BY l.inizio DESC LIMIT 60`, giornoRoma(Date.now() - 10 * 864e5)) : [];
+      return { oggi, corsi: elenco, righe, pagamenti, mesi, bonifici, pdfAttesa, lezioniRecenti };
     }
   }
   return null;
@@ -591,6 +619,8 @@ export async function gestisciAula(req, env, ctx, p, h) {
         return json(await aDO(env, '/aula-lezione-dati', { id: String(c.id || ''), campi }));
       }
       case 'lezione-sposta': return json(await aDO(env, '/aula-lezione-sposta', { da: String(c.da || ''), a: String(c.a || ''), campo: c.campo === 'video' ? 'video' : 'pdf' }));
+      case 'pdf-assegna': return json(await assegnaPdfDaPannello(env, aDO, String(c.file || ''), String(c.lezione || '')).catch((e) => ({ errore: String(e?.message || e).slice(0, 200) })));
+      case 'pdf-ignora': return json(await aDO(env, '/aula-pdf-ignora', { file: String(c.file || '') }));
       case 'sincronizza': return json(await sincronizzaAula(env, aDO, { tutte: true }).catch((e) => ({ errore: String(e?.message || e).slice(0, 200) })));
       case 'lezione-aggiungi': return json(await aDO(env, '/aula-lezione-aggiungi', { corso: String(c.corso || ''), giorno: String(c.giorno || '') }));
       case 'esci': return json(await aDO(env, '/aula-esci', { corso: String(c.corso || ''), studente: String(c.studente || ''), giorno: c.giorno }));
@@ -799,6 +829,9 @@ function disegna() {
       + '<div style="background:#e7f5ec"><b style="color:#166534">' + att.filter((r) => r.colore === 'verde').length + '</b><span class="piccolo" style="color:#14532d">in regola</span></div></div>';
     h += '<h2>Oggi</h2>' + (oggiLez.length ? oggiLez.map((c) => '<div class="riga"><div class="testo"><b' + (c.oggi.annullata ? ' class="barrato"' : '') + '>' + esc(c.nome) + '</b><span class="sotto">' + (c.tipo === 'gruppo' ? c.oggi.presenti - (c.oggi.docente ? 1 : 0) + ' entrati su ' + c.iscritti.filter((i) => i.stato === 'attivo').length : 'individuale') + ' · lezione n. ' + c.lezioniFatte + '</span></div>'
       + '<button class="tasto chiaro piccolo" onclick="annulla(\\'' + c.oggi.id + '\\',' + (c.oggi.annullata ? 0 : 1) + ')">' + (c.oggi.annullata ? 'Ripristina' : 'Annulla') + '</button></div>').join('') : '<p class="piccolo" style="margin:0 4px">Nessuna lezione registrata oggi.</p>');
+    if (Q.pdfAttesa && Q.pdfAttesa.length) h += '<h2>PDF da assegnare</h2>' + Q.pdfAttesa.map((p) => '<div class="riga giallo" style="flex-wrap:wrap"><div class="testo"><b>' + esc(p.nome || 'PDF') + '</b><span class="sotto">Caricato ' + esc(new Date(p.creato).toLocaleString('it-IT', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + (p.motivo ? ' · ' + esc(p.motivo) : '') + '</span>'
+      + '<select id="pdf-' + esc(p.file) + '" style="margin-top:6px;height:38px;font-size:13px">' + Q.lezioniRecenti.map((l) => '<option value="' + esc(l.id) + '"' + (l.id === p.proposta ? ' selected' : '') + '>' + esc(l.nome + ' · ' + new Date(l.inizio).toLocaleString('it-IT', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + (l.pdf ? ' (ha già un PDF)' : '') + '</option>').join('') + '</select></div>'
+      + '<a class="tasto chiaro piccolo" target="_blank" rel="noopener" href="https://drive.google.com/file/d/' + esc(p.file) + '/view">Apri</a><button class="tasto piccolo" onclick="assegnaPdf(\\'' + esc(p.file) + '\\')">Assegna</button><button class="tasto chiaro piccolo" onclick="ignoraPdf(\\'' + esc(p.file) + '\\')">Non è di una lezione</button></div>').join('');
     if (Q.bonifici.length) h += '<h2>Bonifici da abbinare</h2>' + Q.bonifici.map((b) => '<div class="riga giallo"><div class="testo"><b>' + (b.importo ? euro(b.importo) : 'Importo non letto') + '</b><span class="sotto">' + esc(b.testo) + '</span></div><button class="tasto piccolo" onclick="abbina(\\'' + b.id + '\\',' + (b.importo || 0) + ')">Abbina</button><button class="tasto chiaro piccolo" onclick="scarta(\\'' + b.id + '\\')">Scarta</button></div>').join('');
     h += '<h2 style="color:#b91c1c">In ritardo</h2>' + (rossi.map((r) => rigaStudente(r, true)).join('') || '<p class="piccolo" style="margin:0 4px">Nessuno.</p>');
     h += '<h2 style="color:#92400e">Devono pagare</h2>' + (gialli.map((r) => rigaStudente(r, true)).join('') || '<p class="piccolo" style="margin:0 4px">Nessuno.</p>');
@@ -893,6 +926,8 @@ function modificaLezione(id) {
 }
 async function daDrive(b) { b.disabled = true; b.textContent = 'Controllo Drive…'; const e = await api('sincronizza', {}); b.textContent = e.errore ? 'Drive non risponde' : 'Trovati: ' + (e.pdf || 0) + ' PDF, ' + (e.video || 0) + ' video'; setTimeout(carica, 1200); }
 async function annulla(id, si) { await api('lezione-annulla', { id, annullata: !!si }); carica(); }
+async function assegnaPdf(file) { const s = document.getElementById('pdf-' + file); if (!s || !s.value) return; await api('pdf-assegna', { file, lezione: s.value }); carica(); }
+async function ignoraPdf(file) { await api('pdf-ignora', { file }); carica(); }
 async function esci(corso, studente) { if (confirm('Segnare che ha lasciato il corso da oggi?')) { await api('esci', { corso, studente }); carica(); } }
 async function paga(corso, studente, importo, bonifico) {
   const v = prompt('Importo ricevuto (€)', String(importo).replace('.', ',')); if (!v) return;

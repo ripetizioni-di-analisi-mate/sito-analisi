@@ -207,3 +207,73 @@ test('lezioni precedenti all\'iscrizione (12 € l\'una) e lezione del giorno di
   assert.equal(call('/aula-studente', { id: ugo, oggi: '2026-12-12' }).iscrizioni[0].quadro.dovuto, 40);
 });
 
+
+test('a quale lezione va un PDF: nomi, materia, orari, Claude e dubbio', async () => {
+  const L = (id, inizio, nome, materia, studenti = [], tipo = 'individuale') => ({ id, inizio, nome, materia, studenti, tipo, argomenti: [] });
+  const marta = L('M', '2026-12-15T14:00:00Z', 'Lezioni di Marta', 'Analisi 2', ['Marta Ricci']);
+  const gruppo = L('G', '2026-12-15T15:00:00Z', 'Gruppo 10', 'Analisi 1', ['Anna Rossi', 'Ciro Rossi'], 'gruppo');
+  const pdf = (name, ora = '2026-12-15T16:10:00Z') => ({ id: 'F', name, createdTime: ora });
+  assert.equal(A.archivioAula ? true : false, true);
+  assert.equal(D.indiziPdf(pdf('Ricci integrali.pdf'), [marta, gruppo]).lezione.id, 'M', 'cognome dello studente');
+  assert.equal(D.indiziPdf(pdf('marta.pdf'), [marta, gruppo]).lezione.id, 'M', 'nome dello studente');
+  assert.equal(D.indiziPdf(pdf('Analisi 1 limiti.pdf'), [marta, gruppo]).lezione.id, 'G', 'materia');
+  assert.equal(D.indiziPdf(pdf('Gruppo 10.pdf'), [marta, gruppo]).lezione.id, 'G', 'nome del corso');
+  assert.ok(D.indiziPdf(pdf('Note 15 dic.pdf'), [marta, gruppo]).dubbio, 'due lezioni vicine senza nomi: dubbio');
+  const ieri = L('Y', '2026-12-14T15:00:00Z', 'Lezioni di Luca', 'Fisica 1', ['Luca Bianchi']);
+  assert.equal(D.indiziPdf(pdf('Note.pdf'), [ieri, gruppo]).lezione.id, 'G', 'una sola lezione recente, l’altra di ieri');
+  assert.equal(D.indiziPdf(pdf('Note.pdf', '2026-12-15T13:00:00Z'), [marta, gruppo]).lezione, null, 'prima di ogni lezione');
+
+  // giro completo: due lezioni vicine, PDF senza nomi. Claude sceglie il primo, ha un dubbio sul secondo.
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec(q, ...p) { if (!p.length && q.trim().split(';').filter((x) => x.trim()).length > 1) { db.exec(q); return []; }
+    const st = db.prepare(q); return /^\s*(SELECT|WITH)/i.test(q) || /RETURNING/i.test(q) ? st.all(...p.map((x) => x === undefined ? null : x)) : (st.run(...p.map((x) => x === undefined ? null : x)), []); } };
+  const o = { sql, righe: (q, ...p) => [...sql.exec(q, ...p)], riga(q, ...p) { return this.righe(q, ...p)[0] ?? null; } };
+  A.creaTabelleAula(sql);
+  const call = (path, c = {}) => JSON.parse(JSON.stringify(A.archivioAula(o, path, c)));
+  call('/aula-crea-corso', { id: 'cm', tipo: 'individuale', nome: 'Lezioni di Marta', materia: 'Analisi 2', prezzo: 40, ogni: 1 });
+  call('/aula-crea-corso', { id: 'cg', tipo: 'gruppo', nome: 'Gruppo 10', materia: 'Analisi 1', prezzo: 15, ogni: 6 });
+  call('/aula-entra', { corso: 'cm', chi: 'docente', oggi: '2026-12-15' });
+  call('/aula-entra', { corso: 'cg', chi: 'docente', oggi: '2026-12-15' });
+  o.sql.exec("UPDATE aula_lezioni SET inizio = '2026-12-15T14:00:00.000Z' WHERE corso = 'cm'");
+  o.sql.exec("UPDATE aula_lezioni SET inizio = '2026-12-15T15:00:00.000Z' WHERE corso = 'cg'");
+  const lm = o.riga("SELECT id FROM aula_lezioni WHERE corso = 'cm'").id, lg = o.riga("SELECT id FROM aula_lezioni WHERE corso = 'cg'").id;
+  const adesso = Date.parse('2026-12-15T16:30:00Z');
+  const aDO = async (env, path, c = {}) => {
+    if (path === '/pren-impostazione') return { valore: { google_refresh: 'R', google_drive: '1' }[c.chiave] ?? null };
+    if (path === '/sg-ia-spesa') return { giorno: [], mese: [] };
+    if (path === '/sg-ia-conta') return { ok: true };
+    return call(path, { ...c, adesso, oggi: '2026-12-15', tutte: true });
+  };
+  const risposte = [{ lezione: 'L1', sicurezza: 'bassa', motivo: 'Entrambe possibili', argomenti: '' },
+    { lezione: 'L2', sicurezza: 'alta', motivo: 'Il PDF tratta integrali doppi, come le ultime lezioni di Marta', argomenti: 'Integrali doppi in coordinate polari.' }];
+  const prompt = [];
+  globalThis.fetch = async (u, init = {}) => {
+    const url = String(u), m = init.method || 'GET';
+    const J = (x, s = 200) => new Response(JSON.stringify(x), { status: s, headers: { 'content-type': 'application/json' } });
+    if (url.includes('oauth2.googleapis.com')) return J({ access_token: 'T', expires_in: 3600 });
+    if (url.includes('api.anthropic.com')) { prompt.push(JSON.parse(init.body).messages[0].content[1].text); return J({ content: [{ type: 'text', text: JSON.stringify(risposte.shift()) }], usage: { input_tokens: 9000, output_tokens: 60 } }); }
+    if (url.includes('/permissions')) return J({ id: 'anyone' });
+    if (url.includes('alt=media')) return new Response(new Uint8Array(1000).fill(37));
+    if (/files\/(P1|P2)_/.test(url)) return J({ size: '1000', name: 'Note.pdf', mimeType: 'application/pdf' });
+    if (url.includes('/files?q=') && decodeURIComponent(url).includes('in parents')) return J({ files: [
+      { id: 'P1_123456789012345', name: 'Note 15 dic.pdf', mimeType: 'application/pdf', createdTime: '2026-12-15T16:05:00Z' },
+      { id: 'P2_123456789012345', name: 'Note 15 dic (1).pdf', mimeType: 'application/pdf', createdTime: '2026-12-15T16:06:00Z' }] });
+    if (url.includes('/files?q=')) return J({ files: [] });
+    return J({}, 404);
+  };
+  call('/aula-impostazione', { chiave: 'drive_cartella', valore: 'CARTELLA_1234567890123' });
+  const e = await D.sincronizzaAula({ GOOGLE_CLIENT_ID: 'x', GOOGLE_CLIENT_SECRET: 'y', ANTHROPIC_API_KEY: 'k' }, aDO, { tutte: true });
+  assert.equal(e.pdf, 1); assert.equal(e.attesa, 1);
+  assert.match(prompt[0], /L1 · corso «Gruppo 10»/); assert.match(prompt[0], /L2 · corso «Lezioni di Marta»/);
+  const riga = (id) => o.riga('SELECT * FROM aula_lezioni WHERE id = ?', id);
+  assert.equal(riga(lm).pdf, 'P2_123456789012345'); assert.equal(riga(lm).contenuto, 'Integrali doppi in coordinate polari', 'argomenti scritti nella stessa lettura');
+  assert.equal(riga(lg).pdf, null, 'in dubbio: nessuna assegnazione');
+  const q = call('/aula-quadro', { oggi: '2026-12-15' });
+  assert.equal(q.pdfAttesa.length, 1); assert.equal(q.pdfAttesa[0].proposta, lg); assert.ok(q.lezioniRecenti.length >= 2);
+  // al giro dopo il PDF in attesa non si rilegge
+  const e2 = await D.sincronizzaAula({ GOOGLE_CLIENT_ID: 'x', GOOGLE_CLIENT_SECRET: 'y', ANTHROPIC_API_KEY: 'k' }, aDO, { tutte: true });
+  assert.equal(prompt.length, 2); assert.equal(e2.attesa || 0, 0);
+  // Carmine assegna dal pannello
+  assert.equal((await D.assegnaPdfDaPannello({ GOOGLE_CLIENT_ID: 'x', GOOGLE_CLIENT_SECRET: 'y' }, aDO, 'P1_123456789012345', lg)).ok, true);
+  assert.equal(riga(lg).pdf, 'P1_123456789012345'); assert.equal(call('/aula-quadro', { oggi: '2026-12-15' }).pdfAttesa.length, 0);
+});

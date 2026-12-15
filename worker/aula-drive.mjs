@@ -46,6 +46,36 @@ export function scegliLezionePdf(file, lezioni) {
   return (perNome.length ? perNome : candidate).sort((a, b) => Date.parse(b.inizio) - Date.parse(a.inizio))[0];
 }
 
+// Più indizi insieme (15/12/2026, richiesta di Carmine): nome del corso, nome e cognome di uno studente iscritto,
+// materia nel nome del file, orari. Restituisce la lezione quando la scelta è sicura; altrimenti `dubbio` con le
+// lezioni possibili, che passano a Claude (contenuto del PDF) o, se anche lui non è sicuro, a Carmine nel pannello.
+const ORE = 3600e3;
+export function indiziPdf(file, lezioni) {
+  const t = Date.parse(file.createdTime);
+  const candidate = lezioni.filter((l) => { const i = Date.parse(l.inizio); return i <= t + 5 * 60000 && t - i <= 36 * ORE; });
+  if (!candidate.length) return { lezione: null, candidate };
+  if (candidate.length === 1) return { lezione: candidate[0], motivo: 'unica lezione aperta' };
+  const nome = ` ${norm(file.name)} `;
+  const ha = (x) => { const n = norm(x); return n && nome.includes(` ${n} `); };
+  const punti = candidate.map((l) => {
+    let p = 0; const perche = [];
+    if (ha(l.nome)) { p += 10; perche.push('nome del corso'); }
+    const parole = new Set((l.studenti || []).flatMap((x) => norm(x).split(' ')).filter((x) => x.length >= 3));
+    if ([...parole].some((x) => nome.includes(` ${x} `))) { p += 8; perche.push('nome dello studente'); }
+    if (ha(l.materia)) { p += 4; perche.push('materia'); }
+    return { l, p, perche };
+  }).sort((a, b) => b.p - a.p || Date.parse(b.l.inizio) - Date.parse(a.l.inizio));
+  const [primo, secondo] = punti;
+  if (primo.p > 0 && primo.p - secondo.p >= 4) return { lezione: primo.l, motivo: primo.perche.join(' e ') + ' nel nome del file' };
+  if (primo.p === 0) {
+    // Nessun nome: se una sola lezione è cominciata nelle 3 ore prima del caricamento e le altre almeno 6 ore prima, è quella.
+    const perOra = [...candidate].sort((a, b) => Date.parse(b.inizio) - Date.parse(a.inizio));
+    const [r0, r1] = perOra;
+    if (t - Date.parse(r0.inizio) <= 3 * ORE && Date.parse(r0.inizio) - Date.parse(r1.inizio) >= 6 * ORE) return { lezione: r0, motivo: 'orario' };
+  }
+  return { lezione: null, dubbio: true, candidate: punti.map((x) => x.l) };
+}
+
 // Registrazione di una lezione: un video creato dopo l'inizio (entro 14 ore) che porta nel nome il codice della
 // stanza di Meet oppure «Aula · <nome del corso>» (il titolo dell'evento creato per la stanza fissa).
 export function scegliVideo(lezione, video, usati = new Set()) {
@@ -90,6 +120,70 @@ const ISTRUZIONI_RIASSUNTO = `Sei l'assistente di un docente universitario di ma
 Scrivi la riga dell'indice del corso per questa lezione: gli argomenti svolti, in italiano, in una sola riga di al più 110 caratteri.
 Regole: solo gli argomenti (per esempio «Integrali per parti e per sostituzione; esercizi d'esame»), nessuna frase introduttiva, niente «lezione», niente punto finale, niente formule, niente virgolette.
 Se il PDF non si legge o non contiene matematica, rispondi con la sola parola VUOTO.`;
+
+const quando = (iso) => new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+const speseFinite = async (env, aDO) => {
+  const { giorno = [], mese = [] } = await aDO(env, '/sg-ia-spesa', {}).catch(() => ({}));
+  return costoRighe(giorno) >= (Number(env.PI_CLAUDE_USD_GIORNO) || 5) || costoRighe(mese) >= (Number(env.PI_CLAUDE_USD_MESE) || 150);
+};
+async function scaricaPdf(token, id) {
+  const meta = await drive(token, 'GET', `/files/${id}?fields=size,name,mimeType`);
+  if (!meta.ok) return { errore: 'lettura' };
+  if (Number(meta.dati.size) > MAX_PDF_RIASSUNTO || !/pdf/i.test(meta.dati.mimeType || '')) return { errore: 'grande', nome: meta.dati.name };
+  const f = await fetch(`${API}/files/${id}?alt=media`, { headers: { authorization: `Bearer ${token}` } });
+  if (!f.ok) return { errore: 'lettura' };
+  return { dati: base64(await f.arrayBuffer()), nome: meta.dati.name || '' };
+}
+
+const ISTRUZIONI_SCELTA = `Sei l'assistente di un docente universitario di matematica. Ricevi il PDF della lavagna scritta a mano durante una lezione e l'elenco delle lezioni a cui può appartenere.
+Scegli la lezione giusta usando tutti gli indizi: materia e argomenti del PDF, argomenti delle ultime lezioni di ogni corso (una lezione di solito continua da dove si era fermata la precedente), nomi scritti nel PDF o nel nome del file, orario di inizio delle lezioni e del caricamento (il PDF si carica di solito subito dopo la fine della lezione).
+Rispondi solo con un oggetto JSON, senza altro testo:
+{"lezione": "L1" (il codice della lezione) oppure null, "sicurezza": "alta" | "media" | "bassa", "motivo": "una frase breve in italiano", "argomenti": "gli argomenti svolti, in una sola riga di al più 110 caratteri, senza frasi introduttive, senza formule, senza punto finale; stringa vuota se il PDF non si legge"}
+Usa "bassa" quando due lezioni sono ugualmente possibili.`;
+
+// Claude legge il PDF e sceglie fra le lezioni possibili; nella stessa chiamata scrive la riga degli argomenti.
+async function scegliConClaude(env, aDO, token, file, candidate) {
+  if (!env.ANTHROPIC_API_KEY || await speseFinite(env, aDO)) return { rimanda: true };
+  const pdf = await scaricaPdf(token, file.id);
+  if (pdf.errore === 'grande') return { motivo: 'PDF troppo grande per leggerlo' };
+  if (pdf.errore) return { rimanda: true };
+  const codici = new Map(candidate.map((l, k) => [`L${k + 1}`, l]));
+  const elenco = [...codici].map(([k, l]) => `${k} · corso «${l.nome}»${l.materia ? ' (' + l.materia + ')' : ''}, ${l.tipo === 'individuale' ? 'lezione individuale' : 'corso di gruppo'}, iniziata ${quando(l.inizio)}`
+    + (l.studenti?.length ? `; iscritti: ${l.studenti.slice(0, 8).join(', ')}` : '') + (l.argomenti?.length ? `; ultime lezioni: ${l.argomenti.join(' | ')}` : '')).join('\n');
+  for (const modello of MODELLI_RIASSUNTO) {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({ model: modello, max_tokens: 400, system: ISTRUZIONI_SCELTA, messages: [{ role: 'user', content: [
+        { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: pdf.dati } },
+        { type: 'text', text: `Nome del file: ${pdf.nome || file.name}. Caricato ${quando(file.createdTime)}.\nLezioni possibili:\n${elenco}` },
+      ] }] }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { console.log('aula scelta pdf', modello, r.status, JSON.stringify(d).slice(0, 200)); continue; }
+    await aDO(env, '/sg-ia-conta', { modello: `aula:${modello}`, tin: entrataEquivalente(modello, d.usage || {}), tout: d.usage?.output_tokens || 0 }).catch(() => {});
+    const testo = (d.content || []).filter((b) => b.type === 'text').map((b) => b.text).join(' ');
+    let j = null;
+    try { j = JSON.parse((testo.match(/\{[\s\S]*\}/) || ['{}'])[0]); } catch { j = null; }
+    if (!j) continue;
+    const l = codici.get(String(j.lezione || '').trim().toUpperCase()) || null;
+    const argomenti = String(j.argomenti || '').replace(/\s+/g, ' ').replace(/^[«"“]|[»"”.]$/g, '').trim().slice(0, 160);
+    return { lezione: l, sicura: Boolean(l) && j.sicurezza !== 'bassa', motivo: String(j.motivo || '').slice(0, 160), argomenti };
+  }
+  return { rimanda: true };
+}
+
+async function assegnaPdf(env, aDO, token, fileId, lezioneId, contenuto) {
+  // Link aperto: chi ha il link legge il PDF senza chiedere l'accesso (scelta di Carmine).
+  await drive(token, 'POST', `/files/${fileId}/permissions?sendNotificationEmail=false`, { role: 'reader', type: 'anyone' });
+  return aDO(env, '/aula-pdf-assegna', { file: fileId, lezione: lezioneId, contenuto });
+}
+// Dal pannello: Carmine sceglie la lezione di un PDF rimasto in dubbio.
+export async function assegnaPdfDaPannello(env, aDO, fileId, lezioneId) {
+  if (!fileId || !lezioneId) return { errore: 'Scegli la lezione.' };
+  const token = await tokenGoogle(env, aDO);
+  if (!token) return { errore: 'Google Drive non è collegato.' };
+  return assegnaPdf(env, aDO, token, fileId, lezioneId);
+}
 
 // Riassunto di una lezione dal suo PDF. Restituisce il testo, '' se non si può fare adesso, null se non si farà mai (file troppo grande).
 async function riassumi(env, aDO, token, l) {
@@ -166,13 +260,28 @@ export async function sincronizzaAula(env, aDO, { soloAccessi = false, tutte = f
       const r = await drive(token, 'GET', `/files?q=${q}&orderBy=createdTime&pageSize=100&fields=files(id,name,createdTime,mimeType)`);
       if (r.status === 404) await aDO(env, '/aula-impostazione', { chiave: 'drive_cartella', valore: null }); // cartella eliminata: si ricrea
       let libere = [...lav.senzaPdf];
+      let letture = 0; // al più due PDF letti da Claude per giro
       for (const f of r.dati.files || []) {
         if (usati.has(f.id) || !(/pdf/i.test(f.mimeType || '') || /\.pdf$/i.test(f.name || ''))) continue;
-        const l = scegliLezionePdf(f, libere);
-        if (!l) continue;
-        // Link aperto: chi ha il link legge il PDF senza chiedere l'accesso (scelta di Carmine).
-        await drive(token, 'POST', `/files/${f.id}/permissions?sendNotificationEmail=false`, { role: 'reader', type: 'anyone' });
-        await aDO(env, '/aula-lezione-dati', { id: l.id, campi: { pdf: f.id } });
+        const ind = indiziPdf(f, libere);
+        let l = ind.lezione, contenuto = '';
+        if (!l && ind.dubbio) {
+          if (letture >= 2) continue;
+          letture++;
+          const c = await scegliConClaude(env, aDO, token, f, ind.candidate).catch((e) => { console.log('aula scelta pdf', String(e?.message || e)); return { rimanda: true }; });
+          if (c.rimanda) continue;
+          if (c.sicura) { l = c.lezione; contenuto = c.argomenti; esito.letti = (esito.letti || 0) + 1; }
+          else {
+            await aDO(env, '/aula-pdf-attesa-salva', { file: f.id, nome: f.name, creato: f.createdTime, proposta: c.lezione?.id || ind.candidate[0]?.id, motivo: c.motivo || 'Due lezioni sono ugualmente possibili' });
+            usati.add(f.id); esito.attesa = (esito.attesa || 0) + 1; continue;
+          }
+        }
+        if (!l) {
+          // Nessuna lezione aperta nelle 36 ore prima: decide Carmine (solo nel giro lento, che vede tutte le lezioni recenti).
+          if (lav.lento) { await aDO(env, '/aula-pdf-attesa-salva', { file: f.id, nome: f.name, creato: f.createdTime, motivo: 'Nessuna lezione aperta prima del caricamento' }); usati.add(f.id); esito.attesa = (esito.attesa || 0) + 1; }
+          continue;
+        }
+        await assegnaPdf(env, aDO, token, f.id, l.id, contenuto);
         libere = libere.filter((x) => x.id !== l.id); usati.add(f.id); esito.pdf++;
       }
     }
