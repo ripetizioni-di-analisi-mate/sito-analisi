@@ -70,7 +70,8 @@ export function calcolaIscrizione(isc, corso, lezioni, pagato, presenze, oggi) {
   const colore = gialloDal ? (ritardo > AULA.giorniRosso ? 'rosso' : 'giallo') : (isc.stato === 'uscito' ? 'uscito' : 'verde');
   // Assenze di fila nelle ultime lezioni del gruppo (solo iscritti attivi)
   let assenze = 0;
-  if (corso.tipo === 'gruppo' && isc.stato === 'attivo') {
+  // Solo per chi entra dal tasto della sua pagina (altrimenti le assenze non si possono contare).
+  if (corso.tipo === 'gruppo' && isc.stato === 'attivo' && presenze.size > 0) {
     for (const l of [...sue].reverse()) { if (presenze.has(l.id)) break; assenze++; }
   }
   return {
@@ -153,6 +154,8 @@ export function archivioAula(o, pathname, c) {
       if (!co) return { ok: false, motivo: 'corso' };
       if (c.chi !== 'docente' && !o.riga("SELECT 1 FROM aula_iscrizioni WHERE corso = ? AND studente = ? AND stato = 'attivo'", co.id, c.chi)) return { ok: false, motivo: 'iscrizione' };
       let l = o.riga('SELECT * FROM aula_lezioni WHERE corso = ? AND giorno = ?', co.id, oggi);
+      // Gruppi: la lezione la conta solo l'entrata di Carmine; lo studente va su Meet e basta.
+      if (!l && co.tipo === 'gruppo' && c.chi !== 'docente') return { ok: true, meet: co.meet };
       if (!l) {
         l = { id: nuovoId() };
         o.sql.exec('INSERT INTO aula_lezioni (id, corso, giorno, inizio) VALUES (?, ?, ?, ?)', l.id, co.id, oggi, ora);
