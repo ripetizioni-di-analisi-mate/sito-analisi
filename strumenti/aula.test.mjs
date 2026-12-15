@@ -277,3 +277,58 @@ test('a quale lezione va un PDF: nomi, materia, orari, Claude e dubbio', async (
   assert.equal((await D.assegnaPdfDaPannello({ GOOGLE_CLIENT_ID: 'x', GOOGLE_CLIENT_SECRET: 'y' }, aDO, 'P1_123456789012345', lg)).ok, true);
   assert.equal(riga(lg).pdf, 'P1_123456789012345'); assert.equal(call('/aula-quadro', { oggi: '2026-12-15' }).pdfAttesa.length, 0);
 });
+
+test('modifica e cancellazione dal pannello: corso, iscrizione, studente, lezione; le fatture bloccano', () => {
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec(q, ...p) { if (!p.length && q.trim().split(';').filter((x) => x.trim()).length > 1) { db.exec(q); return []; }
+    const st = db.prepare(q); return /^\s*(SELECT|WITH)/i.test(q) ? st.all(...p.map((x) => x === undefined ? null : x)) : (st.run(...p.map((x) => x === undefined ? null : x)), []); } };
+  const o = { sql, righe: (q, ...p) => [...sql.exec(q, ...p)], riga(q, ...p) { return this.righe(q, ...p)[0] ?? null; } };
+  A.creaTabelleAula(sql);
+  const call = (path, c = {}) => JSON.parse(JSON.stringify(A.archivioAula(o, path, c)));
+  const conta = (t) => o.riga(`SELECT COUNT(*) AS n FROM ${t}`).n;
+  const g = call('/aula-crea-corso', { id: 'g', tipo: 'gruppo', nome: 'Gruppo prova', materia: 'Analisi 1', prezzo: 15, ogni: 6 });
+  const h = call('/aula-crea-corso', { id: 'h', tipo: 'gruppo', nome: 'Gruppo 2', materia: 'Analisi 2', prezzo: 15, ogni: 6 });
+  const isc = (cod, nome, oggi) => call('/aula-iscrivi', { codice: cod, email: nome + '@x.it', nome, cognome: 'Rossi', telefono: '3331112222', fatturazione: { nome, cognome: 'Rossi' }, oggi }).studente;
+  const anna = isc(g.corso.invito, 'anna', '2026-12-01'), ciro = isc(g.corso.invito, 'ciro', '2026-12-01');
+  isc(h.corso.invito, 'anna', '2026-12-01');
+  for (const gg of ['2026-12-01', '2026-12-03']) { call('/aula-entra', { corso: 'g', chi: 'docente', oggi: gg }); call('/aula-entra', { corso: 'h', chi: 'docente', oggi: gg }); }
+  call('/aula-paga', { corso: 'g', studente: anna, importo: 30 });
+  call('/aula-paga', { corso: 'h', studente: anna, importo: 30 });
+
+  // dati dello studente
+  assert.equal(call('/aula-studente-modifica', { id: anna, nome: 'Anna Maria', cognome: 'Rossi', telefono: '333', google: 'am@gmail.com', fatturazione: null }).ok, true);
+  const s = o.riga('SELECT * FROM aula_studenti WHERE id = ?', anna);
+  assert.equal(s.nome, 'Anna Maria'); assert.equal(s.google, 'am@gmail.com'); assert.equal(JSON.parse(s.fatturazione).nome, 'anna', 'senza dati nuovi la fattura resta');
+
+  // togliere uno studente dal corso
+  let p = call('/aula-elimina', { tipo: 'iscrizione', corso: 'g', studente: ciro, prova: true });
+  assert.equal(p.prova, true); assert.equal(conta('aula_iscrizioni'), 3, 'la prova non cancella');
+  call('/aula-elimina', { tipo: 'iscrizione', corso: 'g', studente: ciro });
+  assert.equal(conta('aula_iscrizioni'), 2);
+
+  // lezione: solo se annullata
+  const l = o.riga("SELECT id FROM aula_lezioni WHERE corso = 'g' AND giorno = '2026-12-03'").id;
+  assert.equal(call('/aula-elimina', { tipo: 'lezione', id: l }).ok, false);
+  call('/aula-lezione-annulla', { id: l, annullata: true });
+  assert.equal(call('/aula-elimina', { tipo: 'lezione', id: l }).ok, true);
+  assert.equal(o.riga("SELECT COUNT(*) AS n FROM aula_lezioni WHERE corso = 'g'").n, 1);
+
+  // una fattura emessa blocca la cancellazione
+  o.sql.exec("UPDATE aula_pagamenti SET fattura = '123' WHERE corso = 'h'");
+  assert.equal(call('/aula-elimina', { tipo: 'corso', id: 'h' }).motivo, 'fatture');
+  assert.equal(call('/aula-elimina', { tipo: 'studente', id: anna }).motivo, 'fatture');
+
+  // corso senza fatture: sparisce con lezioni, iscrizioni e pagamenti; l'altro corso resta
+  p = call('/aula-elimina', { tipo: 'corso', id: 'g', prova: true });
+  assert.deepEqual([p.lezioni, p.iscritti, p.pagamenti, p.fatture], [1, 1, 1, 0]);
+  call('/aula-elimina', { tipo: 'corso', id: 'g' });
+  assert.equal(o.riga("SELECT COUNT(*) AS n FROM aula_corsi WHERE id = 'g'").n, 0);
+  assert.equal(o.riga("SELECT COUNT(*) AS n FROM aula_lezioni WHERE corso = 'g'").n, 0);
+  assert.equal(o.riga("SELECT COUNT(*) AS n FROM aula_pagamenti WHERE corso = 'g'").n, 0);
+  assert.equal(o.riga("SELECT COUNT(*) AS n FROM aula_pagamenti WHERE corso = 'h'").n, 1);
+
+  // studente senza fatture
+  o.sql.exec("UPDATE aula_pagamenti SET fattura = NULL");
+  call('/aula-elimina', { tipo: 'studente', id: anna });
+  assert.equal(conta('aula_studenti'), 1); assert.equal(conta('aula_iscrizioni'), 0); assert.equal(conta('aula_pagamenti'), 0);
+});

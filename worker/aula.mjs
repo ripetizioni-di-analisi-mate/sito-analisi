@@ -251,6 +251,63 @@ export function archivioAula(o, pathname, c) {
     case '/aula-rientra':
       o.sql.exec("UPDATE aula_iscrizioni SET stato = 'attivo', al = NULL WHERE corso = ? AND studente = ?", c.corso, c.studente);
       return { ok: true };
+    // ----- modifiche e cancellazioni dal pannello (richiesta di Carmine del 15/12/2026) -----
+    // Un pagamento con la fattura già emessa non si cancella mai: corso, iscrizione o studente con fatture restano.
+    case '/aula-studente-modifica': {
+      const s = studente(c.id);
+      if (!s) return { ok: false };
+      const f = c.fatturazione ? JSON.stringify(c.fatturazione) : s.fatturazione;
+      o.sql.exec('UPDATE aula_studenti SET nome = ?, cognome = ?, telefono = ?, google = ?, fatturazione = ?, aggiornato = ? WHERE id = ?',
+        c.nome, c.cognome, c.telefono, c.google || null, f, ora, s.id);
+      return { ok: true };
+    }
+    case '/aula-elimina': { // tipo: corso | iscrizione | studente | lezione; con prova: true dice soltanto che cosa si cancellerebbe
+      const fatture = (dove, ...v) => o.riga(`SELECT COUNT(*) AS n FROM aula_pagamenti WHERE ${dove} AND fattura IS NOT NULL AND fattura <> ''`, ...v).n;
+      const conta = (q, ...v) => o.riga(q, ...v).n;
+      let quadro, esegui;
+      if (c.tipo === 'corso') {
+        if (!corso(c.id)) return { ok: false };
+        quadro = { fatture: fatture('corso = ?', c.id), lezioni: conta('SELECT COUNT(*) AS n FROM aula_lezioni WHERE corso = ?', c.id),
+          iscritti: conta('SELECT COUNT(*) AS n FROM aula_iscrizioni WHERE corso = ?', c.id), pagamenti: conta('SELECT COUNT(*) AS n FROM aula_pagamenti WHERE corso = ?', c.id) };
+        esegui = () => {
+          o.sql.exec('DELETE FROM aula_presenze WHERE lezione IN (SELECT id FROM aula_lezioni WHERE corso = ?)', c.id);
+          o.sql.exec('UPDATE aula_pdf_attesa SET proposta = NULL WHERE proposta IN (SELECT id FROM aula_lezioni WHERE corso = ?)', c.id);
+          for (const t of ['aula_sblocchi', 'aula_pagamenti', 'aula_iscrizioni', 'aula_lezioni']) o.sql.exec(`DELETE FROM ${t} WHERE corso = ?`, c.id);
+          o.sql.exec('DELETE FROM aula_corsi WHERE id = ?', c.id);
+        };
+      } else if (c.tipo === 'iscrizione') { // lo studente esce dal corso come se non si fosse mai iscritto
+        if (!o.riga('SELECT 1 FROM aula_iscrizioni WHERE corso = ? AND studente = ?', c.corso, c.studente)) return { ok: false };
+        quadro = { fatture: fatture('corso = ? AND studente = ?', c.corso, c.studente),
+          pagamenti: conta('SELECT COUNT(*) AS n FROM aula_pagamenti WHERE corso = ? AND studente = ?', c.corso, c.studente) };
+        esegui = () => {
+          o.sql.exec('DELETE FROM aula_presenze WHERE chi = ? AND lezione IN (SELECT id FROM aula_lezioni WHERE corso = ?)', c.studente, c.corso);
+          for (const t of ['aula_sblocchi', 'aula_pagamenti', 'aula_iscrizioni']) o.sql.exec(`DELETE FROM ${t} WHERE corso = ? AND studente = ?`, c.corso, c.studente);
+        };
+      } else if (c.tipo === 'studente') {
+        if (!studente(c.id)) return { ok: false };
+        quadro = { fatture: fatture('studente = ?', c.id), corsi: conta('SELECT COUNT(*) AS n FROM aula_iscrizioni WHERE studente = ?', c.id),
+          pagamenti: conta('SELECT COUNT(*) AS n FROM aula_pagamenti WHERE studente = ?', c.id) };
+        esegui = () => {
+          o.sql.exec('DELETE FROM aula_presenze WHERE chi = ?', c.id);
+          for (const t of ['aula_sblocchi', 'aula_pagamenti', 'aula_iscrizioni', 'aula_accessi']) o.sql.exec(`DELETE FROM ${t} WHERE studente = ?`, c.id);
+          o.sql.exec('DELETE FROM aula_studenti WHERE id = ?', c.id);
+        };
+      } else if (c.tipo === 'lezione') { // solo lezioni già annullate
+        const l = o.riga('SELECT * FROM aula_lezioni WHERE id = ?', c.id);
+        if (!l || !l.annullata) return { ok: false, motivo: 'non-annullata' };
+        quadro = { fatture: 0 };
+        esegui = () => {
+          o.sql.exec('DELETE FROM aula_presenze WHERE lezione = ?', c.id);
+          o.sql.exec('DELETE FROM aula_sblocchi WHERE lezione = ?', c.id);
+          o.sql.exec('UPDATE aula_pdf_attesa SET proposta = NULL WHERE proposta = ?', c.id);
+          o.sql.exec('DELETE FROM aula_lezioni WHERE id = ?', c.id);
+        };
+      } else return { ok: false };
+      if (quadro.fatture) return { ok: false, motivo: 'fatture', ...quadro };
+      if (c.prova) return { ok: true, prova: true, ...quadro };
+      esegui();
+      return { ok: true, ...quadro };
+    }
     case '/aula-paga': {
       if (!o.riga('SELECT 1 FROM aula_iscrizioni WHERE corso = ? AND studente = ?', c.corso, c.studente)) return { ok: false };
       const id = c.id || nuovoId();
@@ -385,7 +442,7 @@ export function archivioAula(o, pathname, c) {
       return { valore: o.riga('SELECT valore FROM aula_impostazioni WHERE chiave = ?', c.chiave)?.valore ?? null };
     case '/aula-quadro': { // tutto il pannello di Carmine
       const corsi = o.righe('SELECT * FROM aula_corsi ORDER BY stato, creato DESC');
-      const studenti = new Map(o.righe('SELECT id, nome, cognome, email, telefono, creato FROM aula_studenti').map((s) => [s.id, s]));
+      const studenti = new Map(o.righe('SELECT id, nome, cognome, email, telefono, google, fatturazione, creato FROM aula_studenti').map((s) => [s.id, s]));
       const righe = [];
       const elenco = corsi.map((co) => {
         const num = numeri(co.id);
@@ -396,7 +453,7 @@ export function archivioAula(o, pathname, c) {
         const iscritti = o.righe('SELECT * FROM aula_iscrizioni WHERE corso = ? ORDER BY creato', co.id).map((isc) => {
           const s = studenti.get(isc.studente) || {};
           const r = { corso: co.id, corsoNome: co.nome, tipo: co.tipo, studente: isc.studente, nome: s.nome, cognome: s.cognome, email: s.email,
-            telefono: s.telefono, causale: isc.causale, stato: isc.stato, dal: isc.dal, al: isc.al, presenteOggi: presOggi.includes(isc.studente), ...quadroIscrizione(isc, co) };
+            telefono: s.telefono, google: s.google || '', fatturazione: (() => { try { return JSON.parse(s.fatturazione || '{}'); } catch { return {}; } })(), causale: isc.causale, stato: isc.stato, dal: isc.dal, al: isc.al, presenteOggi: presOggi.includes(isc.studente), ...quadroIscrizione(isc, co) };
           righe.push(r);
           return r;
         });
@@ -635,6 +692,23 @@ export async function gestisciAula(req, env, ctx, p, h) {
         return json(r);
       }
       case 'pagamento-annulla': return json(await aDO(env, '/aula-pagamento-annulla', { id: String(c.id || '') }));
+      case 'studente-modifica': {
+        const nome = pulisci(c.nome, 80), cognome = pulisci(c.cognome, 80), telefono = pulisci(c.telefono, 30), google = pulisci(c.google, 120).toLowerCase();
+        if (nome.length < 2 || cognome.length < 2) return json({ errore: 'Scrivi nome e cognome.' }, 400);
+        if (google && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(google)) return json({ errore: 'L’email Google non è valida.' }, 400);
+        let fatturazione = null;
+        if (c.fatturazione) {
+          const f = leggiFatturazione(c.fatturazione);
+          if (f.errore) return json({ errore: f.errore }, 400);
+          fatturazione = f.dati;
+        }
+        return json(await aDO(env, '/aula-studente-modifica', { id: String(c.id || ''), nome, cognome, telefono, google, fatturazione }));
+      }
+      case 'elimina': {
+        const tipo = ['corso', 'iscrizione', 'studente', 'lezione'].includes(c.tipo) ? c.tipo : '';
+        if (!tipo) return json({ errore: 'Tipo sconosciuto' }, 400);
+        return json(await aDO(env, '/aula-elimina', { tipo, id: String(c.id || ''), corso: String(c.corso || ''), studente: String(c.studente || ''), prova: Boolean(c.prova) }));
+      }
       case 'fattura-riprova': return json(await emettiFattura(env, aDO, String(c.id || '')));
       case 'bonifico-scarta': return json(await aDO(env, '/aula-bonifico-chiudi', { id: String(c.id || ''), stato: 'scartato' }));
       case 'modello-fic-azzera': await impostazione(aDO, env, 'fic_modello', null); return json({ ok: true });
@@ -773,7 +847,7 @@ const CSS = `
 main{max-width:720px;margin:0 auto;padding:18px 16px 96px}h1{font-size:24px;margin:4px 0 2px}h2{font-size:13px;font-weight:600;color:#475569;margin:20px 4px 8px}
 a{color:#1d4ed8;text-decoration:none}.piccolo{font-size:12px;color:#64748b}.scheda{background:#fff;border-radius:14px;padding:12px 14px}
 .tasto{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;border-radius:12px;background:#1d4ed8;color:#fff;font-weight:600;font-size:14px;border:0;cursor:pointer;font-family:inherit}
-.tasto.chiaro{background:#fff;color:#0f172a;box-shadow:inset 0 0 0 1px #d1d5db}.tasto.piccolo{height:34px;padding:0 12px;font-size:12px;border-radius:10px}
+.tasto.chiaro{background:#fff;color:#0f172a;box-shadow:inset 0 0 0 1px #d1d5db}.tasto.elimina{background:#fff;color:#b91c1c;box-shadow:inset 0 0 0 1px #fca5a5}.tasto.elimina-pieno{background:#dc2626;color:#fff}.tasto.piccolo{height:34px;padding:0 12px;font-size:12px;border-radius:10px}
 label{display:block;font-size:12px;font-weight:600;color:#475569;margin:10px 0 5px}input,select,textarea{width:100%;height:44px;border:1px solid #d1d5db;border-radius:10px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#0f172a}
 textarea{height:auto;padding:10px 12px}.griglia2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.errore{color:#b91c1c;font-size:14px;margin-top:10px}
 .riga{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px}.riga .testo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -911,7 +985,7 @@ function modificaLezione(id) {
     + '<label for="lz-p">Link del PDF su Drive</label><input id="lz-p" value="' + link(l.pdf) + '" placeholder="Arriva da solo dalla cartella dei PDF">'
     + (l.pdf && altre.length ? '<label for="lz-s">Il PDF è di un’altra lezione?</label><select id="lz-s"><option value="">No, resta qui</option>' + altre.map((a) => '<option value="' + a.id + '">Spostalo su ' + esc(a.t) + '</option>').join('') + '</select>' : '')
     + '<p id="lz-e" class="errore"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="tasto" id="lz-ok">Salva</button>'
-    + '<button class="tasto chiaro" id="lz-an">' + (l.annullata ? 'Ripristina la lezione' : 'Annulla la lezione') + '</button><button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Chiudi</button></div>';
+    + '<button class="tasto chiaro" id="lz-an">' + (l.annullata ? 'Ripristina la lezione' : 'Annulla la lezione') + '</button>' + (l.annullata ? '<button class="tasto elimina" onclick="elimina({ tipo: \\'lezione\\', id: \\'' + id + '\\' }, \\'la lezione del ' + data(l.giorno) + '\\')">Elimina per sempre</button>' : '') + '<button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Chiudi</button></div>';
   d.querySelector('#lz-ok').onclick = async () => {
     const r = await fetch('/admin/aula/api/lezione-dati', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ id, contenuto: d.querySelector('#lz-c').value, video: d.querySelector('#lz-v').value, pdf: d.querySelector('#lz-p').value }) });
@@ -968,7 +1042,8 @@ function modificaCorso(id) {
   d.innerHTML = '<h2 style="margin:0 0 4px">Modifica ' + esc(c.nome) + '</h2><label for="mn">Nome</label><input id="mn" value="' + esc(c.nome) + '"><label for="mm">Materia</label><input id="mm" value="' + esc(c.materia || '') + '"><label for="mo">Giorni e orari</label><input id="mo" value="' + esc(c.orari || '') + '">'
     + '<div class="griglia2"><div><label for="mp">€ a lezione</label><input id="mp" value="' + c.prezzo + '"></div><div><label for="mg">Pagamento ogni</label><input id="mg" value="' + c.ogni + '"></div></div>'
     + '<label for="mmeet">Link di Google Meet</label><input id="mmeet" value="' + esc(c.meet || '') + '"><label for="ms">Stato</label><select id="ms"><option value="attivo"' + (c.stato === 'attivo' ? ' selected' : '') + '>In corso</option><option value="chiuso"' + (c.stato === 'chiuso' ? ' selected' : '') + '>Chiuso</option></select>'
-    + '<div style="display:flex;gap:8px;margin-top:14px"><button class="tasto" id="okm">Salva</button><button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Annulla</button></div>';
+    + '<div style="display:flex;gap:8px;margin-top:14px"><button class="tasto" id="okm">Salva</button><button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Annulla</button></div>'
+    + '<div style="border-top:1px solid #f1f5f9;margin-top:16px;padding-top:12px"><button class="tasto elimina piccolo" onclick="elimina({ tipo: \\'corso\\', id: \\'' + id + '\\' }, \\'il corso «' + esc(c.nome).replace(/'/g, '') + '»\\')">Elimina il corso</button></div>';
   d.querySelector('#okm').onclick = async () => { await api('corso-aggiorna', { id, nome: d.querySelector('#mn').value, materia: d.querySelector('#mm').value, orari: d.querySelector('#mo').value, prezzo: d.querySelector('#mp').value.replace(',', '.'), ogni: d.querySelector('#mg').value, meet: d.querySelector('#mmeet').value.trim(), stato: d.querySelector('#ms').value }); d.close(); carica(); };
   d.showModal();
 }
@@ -978,10 +1053,57 @@ function apriStudente(id) {
   const rr = Q.righe.filter((r) => r.studente === id), r = rr[0], pag = Q.pagamenti.filter((p) => p.studente === id), d = document.getElementById('dlg');
   d.innerHTML = '<h2 style="margin:0">' + esc(r.nome + ' ' + r.cognome) + '</h2><p class="piccolo">' + esc(r.email || '') + ' · <a target="_blank" href="https://wa.me/' + tel(r.telefono) + '">' + esc(r.telefono || '') + '</a></p>'
     + rr.map((x) => '<div class="scheda" style="background:#f6f7f9;margin-top:8px;font-size:13px;line-height:1.6"><b>' + esc(x.corsoNome) + '</b>' + (x.stato === 'uscito' ? ' · uscito il ' + data(x.al) : '') + '<br>Lezioni contate: ' + x.fatte + (x.arretrate && x.arretrate.richieste ? ' · lezioni precedenti: ' + x.arretrate.n + ' aperte' + (x.arretrate.daPagare ? ', ' + euro(x.arretrate.daPagare) + ' in attesa del bonifico' : '') : '') + ' · pagato ' + euro(x.pagato) + (x.daPagare ? ' · <b>deve ' + euro(x.daPagare) + '</b>' : '') + (x.credito ? ' · credito ' + x.credito + ' lezioni' : '') + '<br>Causale: ' + esc(x.causale)
-      + '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="tasto piccolo" onclick="paga(\\'' + x.corso + '\\',\\'' + id + '\\',' + (x.daPagare || x.prezzo) + ')">Segna un pagamento</button>' + (x.stato === 'attivo' ? '<button class="tasto chiaro piccolo" onclick="esci(\\'' + x.corso + '\\',\\'' + id + '\\')">Ha lasciato</button>' : '<button class="tasto chiaro piccolo" onclick="rientra(\\'' + x.corso + '\\',\\'' + id + '\\')">Rientra</button>') + '</div></div>').join('')
+      + '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="tasto piccolo" onclick="paga(\\'' + x.corso + '\\',\\'' + id + '\\',' + (x.daPagare || x.prezzo) + ')">Segna un pagamento</button>' + (x.stato === 'attivo' ? '<button class="tasto chiaro piccolo" onclick="esci(\\'' + x.corso + '\\',\\'' + id + '\\')">Ha lasciato</button>' : '<button class="tasto chiaro piccolo" onclick="rientra(\\'' + x.corso + '\\',\\'' + id + '\\')">Rientra</button>') + '<button class="tasto elimina piccolo" onclick="elimina({ tipo: \\'iscrizione\\', corso: \\'' + x.corso + '\\', studente: \\'' + id + '\\' }, \\'l’iscrizione a ' + esc(x.corsoNome).replace(/'/g, '') + '\\')">Togli dal corso</button></div></div>').join('')
     + (pag.length ? '<h2>Pagamenti</h2>' + pag.map((p) => '<div style="font-size:13px;padding:3px 0">' + data(p.data) + ' · ' + euro(p.importo) + ' · ' + esc(p.corsoNome || '') + ' · fattura ' + esc(p.fattura_stato || '') + '</div>').join('') : '')
-    + '<div style="margin-top:14px"><button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Chiudi</button></div>';
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="tasto" onclick="modificaStudente(\\'' + id + '\\')">Modifica i dati</button><button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Chiudi</button></div>'
+    + '<div style="border-top:1px solid #f1f5f9;margin-top:16px;padding-top:12px"><button class="tasto elimina piccolo" onclick="elimina({ tipo: \\'studente\\', id: \\'' + id + '\\' }, \\'lo studente ' + esc(r.nome + ' ' + r.cognome).replace(/'/g, '') + '\\')">Elimina lo studente</button></div>';
   d.showModal();
+}
+function modificaStudente(id) {
+  const r = Q.righe.find((x) => x.studente === id), f = r.fatturazione || {}, d = document.getElementById('dlg');
+  const campo = (k, t, v, extra) => '<label for="st-' + k + '">' + t + '</label><input id="st-' + k + '" value="' + esc(v || '') + '"' + (extra || '') + '>';
+  d.innerHTML = '<h2 style="margin:0 0 4px">Dati di ' + esc(r.nome + ' ' + r.cognome) + '</h2><p class="piccolo" style="margin:0">Email dell’account: ' + esc(r.email || '') + ' (non si cambia: è quella con cui entra nel sito)</p>'
+    + '<div class="griglia2"><div>' + campo('nome', 'Nome', r.nome) + '</div><div>' + campo('cognome', 'Cognome', r.cognome) + '</div></div>'
+    + campo('tel', 'Telefono', r.telefono, ' inputmode="tel"') + campo('google', 'Email Google per i video', r.google || r.email, ' inputmode="email"')
+    + '<details style="margin-top:12px"><summary style="font-size:13px;font-weight:600;color:#475569;cursor:pointer">Dati per la fattura</summary>'
+    + '<div class="griglia2"><div>' + campo('fn', 'Nome', f.nome) + '</div><div>' + campo('fc', 'Cognome', f.cognome) + '</div></div>'
+    + campo('fi', 'Indirizzo', f.indirizzo) + '<div class="griglia2"><div>' + campo('fcap', 'CAP', f.cap) + '</div><div>' + campo('fcom', 'Comune', f.comune) + '</div></div>'
+    + '<div class="griglia2"><div>' + campo('fpr', 'Provincia (sigla)', f.provincia) + '</div><div>' + campo('fpa', 'Paese (sigla)', f.paese || 'IT') + '</div></div>' + campo('fcf', 'Codice fiscale', f.cf) + '</details>'
+    + '<p id="st-e" class="errore"></p><div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="st-ok">Salva</button><button class="tasto chiaro" onclick="apriStudente(\\'' + id + '\\')">Indietro</button></div>';
+  const v = (k) => d.querySelector('#st-' + k).value;
+  d.querySelector('#st-ok').onclick = async () => {
+    const aperta = d.querySelector('details').open;
+    const corpo = { id, nome: v('nome'), cognome: v('cognome'), telefono: v('tel'), google: v('google') };
+    if (aperta) corpo.fatturazione = { nome: v('fn'), cognome: v('fc'), indirizzo: v('fi'), cap: v('fcap'), comune: v('fcom'), provincia: v('fpr'), paese: v('fpa'), cf: v('fcf') };
+    const e = await api('studente-modifica', corpo);
+    if (!e.ok) { d.querySelector('#st-e').textContent = e.errore || 'Non salvato. Riprova.'; return; }
+    await carica(); apriStudente(id);
+  };
+  if (!d.open) d.showModal();
+}
+// Cancellazioni: prima si chiede al sito che cosa sparirebbe, poi Carmine conferma.
+async function elimina(corpo, che) {
+  const d = document.getElementById('dlg'), q = await api('elimina', { ...corpo, prova: true });
+  const chiudi = '<button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Annulla</button>';
+  if (q.motivo === 'fatture') {
+    d.innerHTML = '<h2 style="margin:0 0 8px">Non si può eliminare</h2><p style="font-size:14px">Ci ' + (q.fatture === 1 ? 'è 1 pagamento' : 'sono ' + q.fatture + ' pagamenti') + ' con la fattura già emessa: le fatture non si cancellano. ' + (corpo.tipo === 'corso' ? 'Puoi chiudere il corso da «Modifica».' : 'Puoi segnare che ha lasciato il corso.') + '</p><div style="margin-top:12px">' + chiudi + '</div>';
+    if (!d.open) d.showModal(); return;
+  }
+  if (!q.ok) { alert('Non trovato: ricarica la pagina.'); return; }
+  const parti = [];
+  if (q.lezioni) parti.push(q.lezioni + (q.lezioni === 1 ? ' lezione' : ' lezioni') + ' con il registro');
+  if (q.iscritti) parti.push(q.iscritti + (q.iscritti === 1 ? ' iscritto' : ' iscritti'));
+  if (q.corsi) parti.push((q.corsi === 1 ? '1 iscrizione' : q.corsi + ' iscrizioni') + ' ai corsi');
+  if (q.pagamenti) parti.push(q.pagamenti + (q.pagamenti === 1 ? ' pagamento segnato' : ' pagamenti segnati'));
+  d.innerHTML = '<h2 style="margin:0 0 8px">Eliminare ' + esc(che) + '?</h2><p style="font-size:14px">' + (parti.length ? 'Si cancellano anche: ' + parti.join(', ') + '. ' : '') + 'Non si può tornare indietro.'
+    + (corpo.tipo === 'studente' ? ' L’account dello studente sul sito resta.' : '') + '</p><div style="display:flex;gap:8px;margin-top:12px"><button class="tasto elimina-pieno" id="el-ok">Elimina</button>' + chiudi + '</div>';
+  d.querySelector('#el-ok').onclick = async () => {
+    const r = await api('elimina', corpo);
+    if (!r.ok) { alert('Non eliminato. Riprova.'); return; }
+    if (corpo.tipo === 'corso' && gruppoSel === corpo.id) gruppoSel = null;
+    d.close(); carica();
+  };
+  if (!d.open) d.showModal();
 }
 async function rientra(corso, studente) { await api('rientra', { corso, studente }); carica(); }
 carica(); setInterval(() => { if (!document.getElementById('dlg').open && document.activeElement?.id !== 'cerca') carica(); }, 60000);
