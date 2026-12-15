@@ -1,5 +1,5 @@
 // Soli corsi pubblicati con tutte le sezioni in spagnolo.
-export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-3', 'fisica-1'];
+export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-3', 'fisica-1', 'fisica-2'];
 
 const numeri = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const capitolo = (svolti, esercizi, quiz) => ({
@@ -30,6 +30,18 @@ export const MATERIALI_ES = {
   'fisica-1/fluidi': capitolo(7, 13, 90),
   'fisica-1/primo-principio': capitolo(7, 13, 90),
   'fisica-1/secondo-principio': capitolo(7, 13, 90),
+  'fisica-2/carica-e-coulomb': capitolo(7, 13, 90),
+  'fisica-2/campo-elettrico': capitolo(7, 13, 90),
+  'fisica-2/legge-di-gauss': capitolo(7, 13, 90),
+  'fisica-2/potenziale-elettrico': capitolo(7, 13, 90),
+  'fisica-2/conduttori-e-condensatori': capitolo(7, 13, 90),
+  'fisica-2/corrente-e-circuiti': capitolo(7, 13, 90),
+  'fisica-2/campo-magnetico': capitolo(7, 13, 90),
+  'fisica-2/sorgenti-del-campo-magnetico': capitolo(7, 13, 90),
+  'fisica-2/induzione-elettromagnetica': capitolo(7, 13, 90),
+  'fisica-2/circuiti-in-corrente-alternata': capitolo(7, 13, 90),
+  'fisica-2/equazioni-di-maxwell-e-onde': capitolo(7, 13, 90),
+  'fisica-2/ottica': capitolo(7, 13, 90),
   'analisi-1/derivate': capitolo(8, 14, 90),
   'analisi-1/equazioni-differenziali': capitolo(8, 14, 90),
   'analisi-1/insiemi': capitolo(16, 34, 90),

@@ -37,7 +37,7 @@ export async function indiceRicercaCatalogo(lingua: LinguaCatalogo) {
         aggiungi('Preguntas cronometradas · ' + a.titolo, m, '/' + id + '/domande', 'preguntas de opción múltiple');
       }
       aggiungi('Estudio guiado · ' + m, m, '/studio-guidato' + base);
-      aggiungi('Formulario de ' + m, m, '/formulari' + base, 'fórmulas pdf', 'argomenti');
+      if (paginaLocalizzata('es', '/formulari' + base)) aggiungi('Formulario de ' + m, m, '/formulari' + base, 'fórmulas pdf', 'argomenti');
       aggiungi('Teoremas y definiciones · ' + m, m, base + '/teoremi', '', 'argomenti');
       aggiungi('Simulacro de examen · ' + m, m, base + '/simulazione');
       aggiungi('Práctica de examen · ' + m, m, base + '/' + RIPASSO + '/domande');

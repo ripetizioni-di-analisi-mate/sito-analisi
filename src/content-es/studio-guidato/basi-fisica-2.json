@@ -1,0 +1,203 @@
+{
+  "abilita": {
+    "analisi-2/superfici-e-flussi": [
+      "Superficies paramétricas y vector normal",
+      "Plano tangente",
+      "Área de una superficie",
+      "Integrales de superficie de campos escalares",
+      "Flujo a través de una superficie",
+      "Divergencia y rotacional",
+      "Teorema de la divergencia",
+      "Teorema de Stokes"
+    ]
+  },
+  "rimandi": {
+    "analisi-2/superfici-e-flussi": [
+      {
+        "t": [
+          {
+            "titolo": "Superficies paramétricas",
+            "id": "superfici-parametriche"
+          },
+          {
+            "titolo": "Vector normal y plano tangente",
+            "id": "vettore-normale-e-piano-tangente"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vector normal y plano tangente a superficies paramétricas"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "analisi-2/curve-e-integrali-di-linea#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Vector normal y plano tangente",
+            "id": "vettore-normale-e-piano-tangente"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vector normal y plano tangente a superficies paramétricas"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#2",
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Área de una superficie",
+            "id": "area-di-una-superficie"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Áreas de superficies cartesianas"
+          },
+          {
+            "n": 3,
+            "titolo": "Áreas de superficies de revolución y de porciones de esfera y de cilindro"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#3",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Integrales de superficie de funciones escalares",
+            "id": "integrali-di-superficie-di-funzioni-scalari"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Integrales de superficie de funciones escalares"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#3",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Superficies orientadas y flujo",
+            "id": "superfici-orientate-e-flusso"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Cálculo directo de flujos"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "Divergencia y rotacional",
+            "id": "divergenza-e-rotore"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Divergencia y rotacional de un campo vectorial"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "El teorema de la divergencia",
+            "id": "il-teorema-della-divergenza"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Flujos mediante el teorema de la divergencia"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "titolo": "El teorema de Stokes",
+            "id": "il-teorema-di-stokes"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Circulaciones mediante el teorema de Stokes"
+          }
+        ],
+        "b": [
+          "analisi-2/curve-e-integrali-di-linea#6",
+          "analisi-2/campi-vettoriali#5"
+        ]
+      }
+    ]
+  },
+  "errori": {
+    "precorso/equazioni-polinomiali": [
+      {
+        "id": "zeri-denominatore-accettati",
+        "nome": "Aceptar entre las soluciones valores que anulan un denominador",
+        "fatto": "Los valores que anulan un denominador quedan excluidos del dominio y, por tanto, no son soluciones.",
+        "abilita": 6
+      },
+      {
+        "id": "denominatore-eliminato-disequazione",
+        "nome": "Eliminar el denominador de una inecuación racional sin conocer su signo",
+        "fatto": "Al multiplicar una inecuación por un denominador se conserva el sentido solo donde el denominador es positivo, por lo que una inecuación racional se resuelve estudiando el signo del cociente.",
+        "abilita": 6
+      }
+    ],
+    "precorso/goniometriche": [
+      {
+        "id": "coseno-angolo-supplementare",
+        "nome": "Resolver una ecuación de coseno con el ángulo suplementario $\\pi - \\alpha$, como si fuera una ecuación de seno",
+        "fatto": "Las soluciones de $\\cos x = \\cos\\alpha$ son $x = \\pm\\alpha + 2n\\pi$, con $n \\in \\mathbb{Z}$.",
+        "abilita": 3
+      },
+      {
+        "id": "periodo-2pi-tangente",
+        "nome": "Usar $2n\\pi$ en lugar de $n\\pi$ en las soluciones de una ecuación de tangente",
+        "fatto": "La tangente tiene período $\\pi$, por lo que las soluciones de $\\tan x = \\tan\\alpha$ son $x = \\alpha + n\\pi$, con $n \\in \\mathbb{Z}$.",
+        "abilita": 3
+      },
+      {
+        "id": "segno-termine-trasportato",
+        "nome": "Equivocarse de signo al pasar un término de un miembro al otro de una ecuación",
+        "fatto": "Al pasar un término de un miembro al otro de una ecuación o de una inecuación, hay que cambiarle el signo.",
+        "abilita": 3
+      }
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 ---
 // La verifica del Worker è disponibile solo per i risultati che il sito riconosce.
 import { type Lingua } from '../i18n';
+import ETICHETTE_ESERCIZI_FISICA_2_ES from '../content-es/etichette-esercizi/fisica-2.json';
 import { ETICHETTE_ESERCIZI_FISICA_1_ES } from '../data/etichette-esercizi-fisica-1-es';
 import { ETICHETTE_ESERCIZI_ANALISI_3_ES } from '../data/etichette-esercizi-analisi-3-es';
 import { ETICHETTE_ESERCIZI_ANALISI_1_ES } from '../data/etichette-esercizi-analisi-1-es';
@@ -35,7 +36,8 @@ const etichettePerMateria: Record<string, Readonly<Record<string, string>>> = {
   'fisica-superiori-2': ETICHETTE_ESERCIZI_FISICA_SECONDO_ANNO_EN,
 };
 const materia = id.split('/', 1)[0];
-const etichette = en ? etichettePerMateria[materia]
+const etichette: Readonly<Record<string, string>> | undefined = en ? etichettePerMateria[materia]
+  : es && materia === 'fisica-2' ? ETICHETTE_ESERCIZI_FISICA_2_ES
   : es && materia === 'fisica-1' ? ETICHETTE_ESERCIZI_FISICA_1_ES
   : es && materia === 'analisi-3' ? ETICHETTE_ESERCIZI_ANALISI_3_ES
   : es && materia === 'analisi-1' ? ETICHETTE_ESERCIZI_ANALISI_1_ES : undefined;
