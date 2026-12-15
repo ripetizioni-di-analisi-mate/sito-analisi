@@ -1,0 +1,13 @@
+---
+// Riquadro «Il tuo corso dal vivo» nella pagina Account (15/12/2026, versione A scelta da Carmine sulle anteprime):
+// lezioni fatte verso il prossimo pagamento, «Entra in lezione», link al registro con video e PDF, «Lascio il corso».
+// Compare solo a chi è iscritto a un corso dal vivo (worker/aula.mjs, /api/aula/io); i corsi sono in italiano,
+// quindi il riquadro è in italiano in ogni lingua del sito.
+import '../styles/corso-dal-vivo.css';
+---
+<div id="corso-dal-vivo" hidden></div>
+<script>
+  import { riquadroAccount } from '../scripts/corso-dal-vivo.mjs';
+  const contenitore = document.getElementById('corso-dal-vivo');
+  if (contenitore) riquadroAccount(contenitore);
+</script>

@@ -41,6 +41,7 @@ Disallow: /prenota/confermata
 Disallow: /prenota/gestisci
 Disallow: /corsi-di-gruppo/la-tua-iscrizione
 Disallow: /invito/
+Disallow: /corso-dal-vivo
 Disallow: /cerca?
 Disallow: /en/cerca?
 

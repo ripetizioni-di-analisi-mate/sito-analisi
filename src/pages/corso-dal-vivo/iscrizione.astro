@@ -1,0 +1,107 @@
+---
+// Iscrizione a un corso dal vivo con l'account del sito (15/12/2026). Il link del gruppo che Carmine manda su
+// WhatsApp (/aula/invito/<codice>) porta qui con ?i=<codice>. Senza account la pagina propone di crearlo e torna qui.
+// Dati per la fattura obbligatori; email Google per i video delle lezioni. API: /api/aula/invito, /api/aula/iscriviti.
+import Base from '../../layouts/Base.astro';
+import '../../styles/corso-dal-vivo.css';
+---
+<Base titolo="Iscrizione al corso dal vivo" descrizione="Iscrizione a un corso dal vivo di Carmine Tornincasa con l'account del sito." seo={{ noindex: true, soloQuestaLingua: true, senzaInglese: true }}>
+  <div class="cdv-pagina" id="cdv-iscrizione">
+    <p class="sopratitolo">Corso dal vivo</p>
+    <h1 id="ci-titolo">Iscrizione al corso</h1>
+    <p class="cdv-orari" id="ci-orari" hidden></p>
+    <p class="cdv-nota" id="ci-stato" role="status">Caricamento…</p>
+
+    <div class="cdv-avviso" id="ci-accesso" hidden>
+      <p>Per iscriverti al corso serve l'account del sito: lì trovi poi il link delle lezioni, i video, i PDF e i pagamenti.</p>
+      <div class="cdv-azioni"><a class="bottone-primario" id="ci-crea" href="/accedi?nuovo=1">Crea un account gratuito</a><a class="bottone-secondario" id="ci-accedi" href="/accedi">Ho già un account</a></div>
+    </div>
+
+    <div id="ci-modulo" hidden>
+      <p class="cdv-condizioni" id="ci-condizioni"></p>
+      <form class="cdv-iscrizione" id="ci-form" autocomplete="on" novalidate>
+        <div class="cdv-due">
+          <label>Nome<input id="ci-nome" name="given-name" autocomplete="given-name" required /></label>
+          <label>Cognome<input id="ci-cognome" name="family-name" autocomplete="family-name" required /></label>
+        </div>
+        <label>Telefono WhatsApp<input id="ci-telefono" type="tel" autocomplete="tel" required /></label>
+        <label>Email Google per i video<small>Con questa email chiedi l'accesso ai video delle lezioni su Google Drive: viene accettato da solo.</small><input id="ci-google" type="email" autocomplete="email" required /></label>
+        <h2>Dati per la fattura</h2>
+        <label>Codice fiscale<input id="ci-cf" autocapitalize="characters" required /></label>
+        <label>Indirizzo<input id="ci-indirizzo" autocomplete="street-address" required /></label>
+        <div class="cdv-due">
+          <label>CAP<input id="ci-cap" inputmode="numeric" autocomplete="postal-code" required /></label>
+          <label>Comune<input id="ci-comune" autocomplete="address-level2" required /></label>
+        </div>
+        <label>Provincia (sigla)<input id="ci-provincia" maxlength="2" autocapitalize="characters" required /></label>
+        <details>
+          <summary>La fattura va intestata a un'altra persona (per esempio un genitore)</summary>
+          <div>
+            <div class="cdv-due">
+              <label>Nome dell'intestatario<input id="ci-f-nome" /></label>
+              <label>Cognome dell'intestatario<input id="ci-f-cognome" /></label>
+            </div>
+            <p class="cdv-nota">Codice fiscale e indirizzo qui sopra vanno allora riferiti all'intestatario.</p>
+          </div>
+        </details>
+        <label class="cdv-spunta"><input id="ci-ok" type="checkbox" /><span>I miei dati servono per le lezioni e per la fattura. Accetto le condizioni del corso descritte qui sopra e l'<a href="/privacy" target="_blank" rel="noopener">informativa sulla privacy</a>.</span></label>
+        <p class="cdv-errore" id="ci-errore" role="alert"></p>
+        <button class="bottone-primario" type="submit">Iscriviti al corso</button>
+        <p class="cdv-nota" id="ci-account"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id: string) => document.getElementById(id) as HTMLElement;
+    const campo = (id: string) => document.getElementById(id) as HTMLInputElement;
+    const codice = new URLSearchParams(location.search).get('i') || '';
+    const euro = (n: number) => new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+    (async () => {
+      const r = await fetch('/api/aula/invito?i=' + encodeURIComponent(codice), { credentials: 'same-origin', cache: 'no-store' }).catch(() => null);
+      const d = r ? await r.json().catch(() => ({})) : {};
+      if (!r || !r.ok || !d.corso) {
+        $('ci-stato').textContent = r && r.status === 404 ? 'Il link d’iscrizione non è corretto. Chiedi a Carmine un link nuovo.' : 'La pagina non risponde in questo momento. Riprova fra poco.';
+        return;
+      }
+      const c = d.corso;
+      $('ci-titolo').textContent = c.nome;
+      const riga = [c.materia && !c.nome.includes(c.materia) ? c.materia : '', c.orari, 'su Google Meet'].filter(Boolean).join(' · ');
+      $('ci-orari').textContent = riga; $('ci-orari').hidden = false;
+      if (d.iscritto) { location.replace('/corso-dal-vivo?c=' + encodeURIComponent(c.id)); return; }
+      $('ci-stato').hidden = true;
+      if (!d.account) {
+        const qui = encodeURIComponent(location.pathname + location.search);
+        ($('ci-crea') as HTMLAnchorElement).href = '/accedi?nuovo=1&dopo=' + qui;
+        ($('ci-accedi') as HTMLAnchorElement).href = '/accedi?dopo=' + qui;
+        $('ci-accesso').hidden = false;
+        return;
+      }
+      $('ci-condizioni').textContent = c.tipo === 'gruppo'
+        ? `${euro(c.prezzo)} a lezione, con bonifico ogni ${c.ogni} lezioni. La prima lezione la paghi solo se decidi di continuare. Puoi lasciare il corso quando vuoi: paghi solo le lezioni fatte fino a quel giorno, anche quelle a cui non hai partecipato.`
+        : `${euro(c.prezzo)} a lezione, con bonifico. Puoi pagare anche più lezioni insieme: restano come credito.`;
+      const s = d.studente || {}, f = s.fatturazione || {};
+      const parti = String(d.account.nome || '').trim().split(/\s+/);
+      campo('ci-nome').value = s.nome || parti[0] || '';
+      campo('ci-cognome').value = s.cognome || parti.slice(1).join(' ');
+      campo('ci-telefono').value = s.telefono || '';
+      campo('ci-google').value = s.google || d.account.email;
+      campo('ci-cf').value = f.cf || ''; campo('ci-indirizzo').value = f.indirizzo || ''; campo('ci-cap').value = f.cap || '';
+      campo('ci-comune').value = f.comune || ''; campo('ci-provincia').value = f.provincia || '';
+      $('ci-account').textContent = `Ti iscrivi con l'account ${d.account.email}.`;
+      $('ci-modulo').hidden = false;
+      $('ci-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const v = (id: string) => campo(id).value.trim();
+        $('ci-errore').textContent = '';
+        const corpo = { codice, nome: v('ci-nome'), cognome: v('ci-cognome'), telefono: v('ci-telefono'), google: v('ci-google'), cf: v('ci-cf'),
+          indirizzo: v('ci-indirizzo'), cap: v('ci-cap'), comune: v('ci-comune'), provincia: v('ci-provincia'), paese: 'IT',
+          f_nome: v('ci-f-nome'), f_cognome: v('ci-f-cognome'), accetto: campo('ci-ok').checked };
+        const invio = await fetch('/api/aula/iscriviti', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) }).catch(() => null);
+        const esito = invio ? await invio.json().catch(() => ({})) : {};
+        if (!invio || !invio.ok) { $('ci-errore').textContent = esito.errore || 'Qualcosa non ha funzionato. Riprova.'; return; }
+        location.href = '/corso-dal-vivo?c=' + encodeURIComponent(esito.corso);
+      });
+    })();
+  </script>
+</Base>

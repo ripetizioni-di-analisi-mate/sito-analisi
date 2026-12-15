@@ -24,7 +24,7 @@ export function entrataEquivalente(modello, u = {}) {
 export function costoRighe(righe = []) {
   let usd = 0;
   for (const r of righe) {
-    const p = PREZZI[String(r.modello || '').replace(/^(?:pi|compat):/, '')];
+    const p = PREZZI[String(r.modello || '').replace(/^(?:pi|compat|aula):/, '')];
     if (p) usd += ((Number(r.tin) || 0) * p[0] + (Number(r.tout) || 0) * p[1]) / 1e6;
   }
   return usd;

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import InvitaAmico from '../components/InvitaAmico.astro';
 import ScontoIscrizione from '../components/ScontoIscrizione.astro';
+import CorsoDalVivo from '../components/CorsoDalVivo.astro';
 import OrientamentoAccount from '../components/OrientamentoAccount.astro';
 import { materieL, testiJs, T, prefisso, type Lingua } from '../i18n';
 import { usaProducts } from '../data/stem-usa/pricing';
@@ -41,6 +42,9 @@ const configurazione = JSON.stringify({ lingua, pref, materie, js }).replace(/</
           <span class="ac-c-tasto"><span>{s.riprendi}</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></span>
         </a>
       </div>
+
+      {/* «Il tuo corso dal vivo»: solo per chi è iscritto a un corso di gruppo o a lezioni individuali (15/12/2026). */}
+      <CorsoDalVivo />
 
       {/* «Sconto iscrizione»: riga sotto la copertina finché lo sconto del primo acquisto spetta (28/11/2026). */}
       <ScontoIscrizione lingua={lingua} />

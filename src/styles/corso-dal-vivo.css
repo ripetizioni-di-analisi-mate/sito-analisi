@@ -1,0 +1,101 @@
+/* Corsi dal vivo dentro il sito (15/12/2026, scelte di Carmine sulle anteprime: riquadro «A» nell'Account,
+   registro delle lezioni a tabella «1»). Riquadro: src/components/CorsoDalVivo.astro; pagine: src/pages/corso-dal-vivo/. */
+.cdv-riquadro { margin: 1.7rem 0 0; padding: 1rem 1.05rem 0.6rem; border: 1px solid color-mix(in srgb, var(--accento) 30%, var(--riga)); border-radius: 10px; background: white; font-family: var(--ui); scroll-margin-top: calc(var(--altezza-testata) + 1rem); }
+.cdv-riquadro + .cdv-riquadro { margin-top: 0.9rem; }
+.cdv-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; }
+.cdv-su { font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--accento); }
+.cdv-stato { flex: none; font-size: 0.8rem; font-weight: 600; border-radius: 999px; padding: 0.1rem 0.65rem; background: #e3f1e6; color: #1f6b3a; }
+.cdv-stato.giallo { background: #fbf0d0; color: #7a5200; }
+.cdv-stato.rosso { background: #f8e4df; color: #9c3122; }
+.cdv-stato.uscito { background: var(--carta-2); color: var(--inchiostro-2); }
+.cdv-nome { margin: 0.55rem 0 0; font-family: var(--titoli); font-size: 1.25rem; line-height: 1.2; }
+.cdv-orari { margin: 0.15rem 0 0; font-size: 0.86rem; color: var(--inchiostro-2); }
+.cdv-tacche { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; margin: 0.8rem 0 0; }
+.cdv-tacche span { height: 6px; border-radius: 999px; background: var(--riga); }
+.cdv-tacche span.piena { background: var(--accento); }
+.cdv-tacche.giallo span.piena { background: #d9a514; }
+.cdv-tacche.rosso span.piena { background: var(--c-attenzione); }
+.cdv-nota { margin: 0.45rem 0 0; font-size: 0.88rem; line-height: 1.45; color: var(--inchiostro-2); }
+.cdv-entra { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.9rem; margin: 0.85rem 0 0; border-radius: 8px; background: var(--azione); color: white; font-size: 1rem; font-weight: 600; text-decoration: none; }
+.cdv-entra:hover { background: color-mix(in srgb, var(--azione) 86%, black); color: white; }
+.cdv-entra svg { width: 1.15rem; height: 1.15rem; }
+.cdv-piede { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.3rem 0 0; }
+.cdv-piede a, .cdv-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.92rem; font-weight: 600; color: var(--accento); text-decoration: underline; text-underline-offset: 0.2em; }
+.cdv-lascia { border: 0; background: none; min-height: 2.75rem; padding: 0; font: inherit; font-size: 0.86rem; color: var(--inchiostro-2); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.cdv-lascia:hover { color: var(--c-attenzione); }
+.cdv-conferma { margin: 0.4rem 0 0.5rem; padding: 0.75rem 0.85rem; border: 1px solid var(--riga); border-radius: 8px; background: var(--carta); font-size: 0.9rem; }
+.cdv-conferma p { margin: 0 0 0.6rem; }
+.cdv-conferma div { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.cdv-conferma button { min-height: 2.75rem; padding: 0 0.95rem; border-radius: var(--raggio); border: 1px solid var(--riga); background: white; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--inchiostro); cursor: pointer; }
+.cdv-conferma button.si { border-color: var(--c-attenzione); color: var(--c-attenzione); }
+
+/* Pagina del corso */
+.cdv-pagina { font-family: var(--ui); }
+.cdv-pagina .cdv-indietro { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.9rem; color: var(--inchiostro-2); text-decoration: none; }
+.cdv-pagina .cdv-indietro:hover { color: var(--accento); }
+.cdv-pagina h1 { margin: 0.1rem 0 0; }
+.cdv-pagina h2 { margin: 2rem 0 0.7rem; font-size: 1.3rem; }
+.cdv-pagina .cdv-entra { max-width: 24rem; }
+.cdv-scheda { margin: 1.1rem 0 0; padding: 0.9rem 1rem; border: 1px solid #b9d0c6; border-radius: 10px; background: #eef5f0; }
+.cdv-scheda.giallo { border: 2px solid #d9a514; background: white; }
+.cdv-scheda.rosso { border: 2px solid var(--c-attenzione); background: white; }
+.cdv-scheda-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem; }
+.cdv-scheda-testa b { font-size: 1rem; color: #1f6b3a; }
+.cdv-scheda.giallo .cdv-scheda-testa b { color: #7a5200; }
+.cdv-scheda.rosso .cdv-scheda-testa b { color: #9c3122; }
+.cdv-scheda-testa span { font-size: 0.86rem; color: var(--inchiostro-2); }
+.cdv-scheda-testa strong { font-family: var(--titoli); font-size: 1.6rem; }
+.cdv-scheda .cdv-tacche span { background: color-mix(in srgb, var(--accento) 18%, white); }
+.cdv-scheda .cdv-tacche span.piena { background: var(--accento); }
+.cdv-scheda details { margin-top: 0.5rem; font-size: 0.88rem; }
+.cdv-scheda summary { display: inline-flex; align-items: center; min-height: 2.75rem; cursor: pointer; color: var(--accento); text-decoration: underline; text-underline-offset: 0.2em; }
+.cdv-copia { display: flex; align-items: center; gap: 0.7rem; margin: 0.55rem 0 0; padding: 0.5rem 0.75rem; border-radius: 8px; background: var(--carta-2); }
+.cdv-scheda:not(.giallo):not(.rosso) .cdv-copia { background: white; }
+.cdv-copia > span { flex: 1; min-width: 0; display: grid; gap: 0.1rem; }
+.cdv-copia small { font-size: 0.74rem; color: var(--inchiostro-2); }
+.cdv-copia b { font-size: 0.92rem; overflow-wrap: anywhere; }
+.cdv-copia button, .cdv-google button { flex: none; min-height: 2.75rem; padding: 0 0.85rem; border: 1px solid var(--riga); border-radius: 8px; background: white; font: inherit; font-size: 0.84rem; font-weight: 600; color: var(--inchiostro); cursor: pointer; }
+.cdv-registro { width: 100%; border-collapse: collapse; }
+.cdv-registro th { padding: 0 0 0.4rem; border-bottom: 2px solid var(--inchiostro); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--inchiostro-2); text-align: left; }
+.cdv-registro th.cdv-c, .cdv-registro td.cdv-c { width: 3.1rem; text-align: center; padding-left: 0.35rem; }
+.cdv-registro td { padding: 0.6rem 0; border-bottom: 1px solid var(--riga); vertical-align: middle; }
+.cdv-registro td.cdv-n { width: 2rem; font-family: var(--titoli); font-size: 1.1rem; font-weight: 700; color: var(--accento); }
+.cdv-registro td.cdv-t { padding-right: 0.5rem; font-size: 0.96rem; font-weight: 500; line-height: 1.3; }
+.cdv-registro td.cdv-t small { display: block; margin-top: 0.15rem; font-size: 0.8rem; font-weight: 400; color: var(--inchiostro-2); }
+.cdv-registro td.cdv-t .cdv-attesa { font-weight: 400; color: var(--inchiostro-2); }
+.cdv-registro a.cdv-tasto { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--riga); border-radius: 8px; color: var(--accento); background: white; }
+.cdv-registro a.cdv-tasto:hover { border-color: var(--accento); }
+.cdv-registro a.cdv-tasto svg { width: 1.1rem; height: 1.1rem; }
+.cdv-registro .cdv-arrivo { font-size: 0.74rem; color: var(--inchiostro-2); }
+.cdv-google { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.8rem; margin: 1rem 0 0; font-size: 0.88rem; color: var(--inchiostro-2); }
+.cdv-google > span { flex: 1; min-width: 12rem; }
+.cdv-google b { color: var(--inchiostro); overflow-wrap: anywhere; }
+.cdv-google form { display: flex; gap: 0.5rem; flex-wrap: wrap; width: 100%; }
+.cdv-google input { flex: 1; min-width: 12rem; min-height: 2.75rem; padding: 0 0.8rem; border: 1px solid var(--riga); border-radius: var(--raggio); font: inherit; background: white; color: var(--inchiostro); }
+.cdv-pagamenti { list-style: none; margin: 0; padding: 0; }
+.cdv-pagamenti li { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: 0.55rem 0; border-bottom: 1px solid var(--riga); font-size: 0.92rem; }
+.cdv-fine { margin: 1.6rem 0 0; text-align: center; }
+.cdv-avviso { margin: 1.2rem 0; padding: 1rem 1.1rem; border: 1px solid var(--riga); border-radius: 10px; background: white; }
+.cdv-avviso p { margin: 0 0 0.8rem; }
+.cdv-avviso .cdv-azioni { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+.cdv-errore { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--c-attenzione); }
+.cdv-errore:empty { display: none; }
+
+/* Iscrizione al corso */
+.cdv-iscrizione { display: grid; gap: 0.9rem; max-width: 30rem; margin: 1.2rem 0 0; font-family: var(--ui); }
+.cdv-iscrizione label { display: grid; gap: 0.3rem; font-weight: 600; font-size: 0.95rem; }
+.cdv-iscrizione label small { font-weight: 400; font-size: 0.82rem; color: var(--inchiostro-2); }
+.cdv-iscrizione input:not([type="checkbox"]) { min-height: 2.75rem; font: inherit; font-weight: 400; padding: 0 0.8rem; border: 1px solid var(--riga); border-radius: var(--raggio); background: white; color: var(--inchiostro); }
+.cdv-iscrizione input:focus { outline: 2px solid var(--accento); outline-offset: -1px; }
+.cdv-iscrizione .cdv-due { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.cdv-iscrizione h2 { margin: 0.8rem 0 0; font-size: 1.2rem; }
+.cdv-iscrizione details summary { cursor: pointer; font-size: 0.88rem; color: var(--inchiostro-2); min-height: 2.75rem; display: inline-flex; align-items: center; }
+.cdv-iscrizione details > div { display: grid; gap: 0.9rem; margin-top: 0.4rem; }
+.cdv-iscrizione label.cdv-spunta { display: flex; align-items: flex-start; gap: 0.65rem; font-weight: 400; font-size: 0.9rem; line-height: 1.45; }
+.cdv-iscrizione label.cdv-spunta input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.1rem 0 0; }
+.cdv-iscrizione button[type="submit"] { min-height: 3rem; font-size: 1rem; }
+.cdv-condizioni { margin: 1rem 0 0; padding: 0.8rem 1rem; border-left: 3px solid var(--accento); background: color-mix(in srgb, var(--accento) 6%, var(--carta)); font-family: var(--ui); font-size: 0.94rem; line-height: 1.5; }
+@media (max-width: 30rem) {
+  .cdv-iscrizione .cdv-due { grid-template-columns: 1fr; }
+  .cdv-registro th.cdv-c, .cdv-registro td.cdv-c { width: 3rem; padding-left: 0.25rem; }
+}

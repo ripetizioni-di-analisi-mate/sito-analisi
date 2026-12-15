@@ -206,20 +206,23 @@ const isoRoma = (ms) => { const p = partiRoma(ms); return `${p.y}-${due(p.m)}-${
 
 // ---------- Google Calendar ----------
 const SCOPI_GOOGLE = 'https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.freebusy';
+// Aula (worker/aula-drive.mjs): con «Collega Google Drive» il sito legge i PDF e le registrazioni delle lezioni
+// e accetta le richieste di accesso ai video degli iscritti. Permesso chiesto solo da /admin/google/collega?drive=1.
+export const SCOPO_DRIVE = 'https://www.googleapis.com/auth/drive';
 const COOKIE_OAUTH_GOOGLE = '__Host-google_oauth';
 const DURATA_OAUTH_GOOGLE = 15 * 60;
 const cookieOAuthGoogle = (stato, durata = DURATA_OAUTH_GOOGLE) =>
   `${COOKIE_OAUTH_GOOGLE}=${encodeURIComponent(stato)}; Path=/; Max-Age=${durata}; HttpOnly; Secure; SameSite=Lax`;
-function esitoOAuthGoogle(testo, collegato = false) {
+function esitoOAuthGoogle(testo, collegato = false, aula = false) {
   // Una pagina del sito interrompe la navigazione iniziata su Google: il link successivo
   // riconosce di nuovo la sessione amministrativa, che conserva SameSite=Strict.
-  const r = pagina(`<h1>Google Calendar</h1><p>${esc(testo)}</p><p><a class="tasto" href="/admin/lezioni${collegato ? '?collegato=1' : ''}">Torna alle lezioni</a></p>`, 'Collegamento Google Calendar');
+  const r = pagina(`<h1>${aula ? 'Google Drive' : 'Google Calendar'}</h1><p>${esc(testo)}</p><p><a class="tasto" href="${aula ? '/admin/aula' : `/admin/lezioni${collegato ? '?collegato=1' : ''}`}">${aula ? 'Torna all’Aula' : 'Torna alle lezioni'}</a></p>`, 'Collegamento Google');
   r.headers.set('set-cookie', cookieOAuthGoogle('', 0));
   r.headers.set('referrer-policy', 'no-referrer');
   return r;
 }
 let accessoGoogle = null; // { token, scade } tenuto in memoria finché il Worker resta acceso
-async function tokenGoogle(env, aDO) {
+export async function tokenGoogle(env, aDO) {
   if (accessoGoogle && accessoGoogle.scade > Date.now() + 60000) return accessoGoogle.token;
   const refresh = (await aDO(env, '/pren-impostazione', { chiave: 'google_refresh' })).valore;
   if (!refresh || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return null;
@@ -634,7 +637,10 @@ export async function gestisciPrenotazioni(req, env, ctx, p, h) {
         return esitoOAuthGoogle('Google ha concesso solo parte dei permessi. Riprova selezionando sia la disponibilità sia la gestione degli eventi.');
       }
       await aDO(env, '/pren-imposta', { chiave: 'google_refresh', valore: d.refresh_token });
+      // Il permesso su Drive resta annotato a parte: senza, l'Aula non prova nemmeno a leggere Drive.
+      await aDO(env, '/pren-imposta', { chiave: 'google_drive', valore: concessi.has(SCOPO_DRIVE) ? '1' : null });
       accessoGoogle = null;
+      if (st.drive) return esitoOAuthGoogle(concessi.has(SCOPO_DRIVE) ? 'Google Drive collegato: PDF, registrazioni e richieste di accesso ai video ora sono gestiti dal sito.' : 'Google non ha concesso il permesso su Drive. Riprova e lascia selezionata la voce di Google Drive.', true, true);
       return esitoOAuthGoogle('Google Calendar collegato.', true);
     }
     const ma = h.leggiCookie(req, 'admin');
@@ -643,8 +649,9 @@ export async function gestisciPrenotazioni(req, env, ctx, p, h) {
     if (p === '/admin/google/collega') {
       if (!env.GOOGLE_CLIENT_ID) return pagina('Manca il codice GOOGLE_CLIENT_ID nelle impostazioni del sito.');
       if (!env.GOOGLE_CLIENT_SECRET) return pagina('Manca il segreto GOOGLE_CLIENT_SECRET nelle impostazioni del sito.');
-      const stato = await h.firmaToken(env, { scopo: 'google', t: Date.now(), nonce: crypto.randomUUID() });
-      const q = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: ritorno, response_type: 'code', scope: SCOPI_GOOGLE,
+      const conDrive = new URL(req.url).searchParams.get('drive') === '1';
+      const stato = await h.firmaToken(env, { scopo: 'google', t: Date.now(), nonce: crypto.randomUUID(), ...(conDrive ? { drive: true } : {}) });
+      const q = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: ritorno, response_type: 'code', scope: SCOPI_GOOGLE + (conDrive ? ' ' + SCOPO_DRIVE : ''),
         access_type: 'offline', prompt: 'consent', include_granted_scopes: 'true', state: stato });
       return new Response(null, { status: 302, headers: {
         location: `https://accounts.google.com/o/oauth2/v2/auth?${q}`, 'set-cookie': cookieOAuthGoogle(stato),
@@ -652,6 +659,7 @@ export async function gestisciPrenotazioni(req, env, ctx, p, h) {
     }
     if (p === '/admin/google/scollega' && POST) {
       await aDO(env, '/pren-imposta', { chiave: 'google_refresh', valore: null });
+      await aDO(env, '/pren-imposta', { chiave: 'google_drive', valore: null });
       accessoGoogle = null;
       return Response.redirect(`${origine}/admin/lezioni`, 303);
     }

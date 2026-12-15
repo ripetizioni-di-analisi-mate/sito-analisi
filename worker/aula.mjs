@@ -8,10 +8,15 @@
 //  - verde = in regola, giallo = scadenza raggiunta, rosso = giallo da più di 3 giorni;
 //  - un corso senza lezioni da 10 giorni si chiude da solo (resta «da saldare» finché qualcuno deve pagare);
 //  - a ogni pagamento la fattura su Fatture in Cloud (segreto FIC_TOKEN; invio allo SdI solo con AULA_FIC_INVIO = "1").
-// Segreti su Cloudflare: FIC_TOKEN, AULA_IBAN. Tutto il resto è in questo file.
+// Dal 15/12/2026 l'Aula sta dentro il sito: lo studente si iscrive al corso con l'account del sito (stessa email),
+// trova il riquadro «Il tuo corso dal vivo» nell'Account e la pagina /corso-dal-vivo con il registro delle lezioni
+// (numero, contenuto, video, PDF). Nei gruppi la lezione la conta solo l'entrata di Carmine. PDF, registrazioni,
+// riassunti e richieste di accesso ai video: worker/aula-drive.mjs.
+// Segreti su Cloudflare: FIC_TOKEN, AULA_IBAN.
 import { componiEmail, inviaEmailResend } from './email.mjs';
 import { leggiFatturazione } from './fatturazione.mjs';
 import { stanzaMeet } from './prenotazioni.mjs';
+import { sincronizzaAula, statoDrive, idDrive, linkDrive } from './aula-drive.mjs';
 
 export const AULA = {
   gruppo: { prezzo: 15, ogni: 6 },
@@ -48,7 +53,13 @@ export function creaTabelleAula(sql) {
       testo TEXT, fattura TEXT, fattura_stato TEXT, creato TEXT);
     CREATE TABLE IF NOT EXISTS aula_bonifici (id TEXT PRIMARY KEY, testo TEXT, importo REAL, data TEXT, stato TEXT DEFAULT 'da-abbinare', creato TEXT);
     CREATE TABLE IF NOT EXISTS aula_impostazioni (chiave TEXT PRIMARY KEY, valore TEXT);
+    CREATE TABLE IF NOT EXISTS aula_accessi (file TEXT, studente TEXT, email TEXT, chiesto TEXT, dato TEXT, PRIMARY KEY (file, studente));
   `);
+  // Registro delle lezioni (15/12/2026): contenuto, video e PDF su Drive; email Google dello studente per i video.
+  for (const colonna of ['aula_lezioni ADD COLUMN contenuto TEXT', 'aula_lezioni ADD COLUMN video TEXT', 'aula_lezioni ADD COLUMN pdf TEXT',
+    'aula_lezioni ADD COLUMN riassunto INTEGER DEFAULT 0', 'aula_studenti ADD COLUMN google TEXT']) {
+    try { sql.exec('ALTER TABLE ' + colonna); } catch { /* già presente */ }
+  }
 }
 
 // Quadro di ogni iscrizione: lezioni contate, pagato, colore. Funzione pura, usata dal pannello e dalla pagina dello studente.
@@ -87,6 +98,8 @@ export function archivioAula(o, pathname, c) {
   const oggi = c.oggi || giornoRoma();
   const corso = (id) => o.riga('SELECT * FROM aula_corsi WHERE id = ?', id);
   const studente = (id) => o.riga('SELECT * FROM aula_studenti WHERE id = ?', id);
+  // Numero di ogni lezione del corso: la posizione fra le lezioni non annullate, in ordine di data.
+  const numeri = (corsoId) => new Map(o.righe('SELECT id FROM aula_lezioni WHERE corso = ? AND annullata = 0 ORDER BY giorno', corsoId).map((l, k) => [l.id, k + 1]));
   const quadroIscrizione = (isc, co) => {
     const lez = o.righe('SELECT id, giorno, annullata FROM aula_lezioni WHERE corso = ?', co.id);
     const pag = o.riga('SELECT COALESCE(SUM(importo), 0) AS t FROM aula_pagamenti WHERE studente = ? AND corso = ?', isc.studente, co.id).t;
@@ -116,12 +129,12 @@ export function archivioAula(o, pathname, c) {
       if (!co) return { ok: false, motivo: 'invito' };
       let s = o.riga('SELECT * FROM aula_studenti WHERE email = ?', c.email);
       if (s) {
-        o.sql.exec('UPDATE aula_studenti SET nome = ?, cognome = ?, telefono = ?, fatturazione = ?, aggiornato = ? WHERE id = ?',
-          c.nome, c.cognome, c.telefono, JSON.stringify(c.fatturazione), ora, s.id);
+        o.sql.exec('UPDATE aula_studenti SET nome = ?, cognome = ?, telefono = ?, fatturazione = ?, google = ?, aggiornato = ? WHERE id = ?',
+          c.nome, c.cognome, c.telefono, JSON.stringify(c.fatturazione), c.google || null, ora, s.id);
       } else {
         s = { id: nuovoId() };
-        o.sql.exec(`INSERT INTO aula_studenti (id, nome, cognome, email, telefono, fatturazione, creato, aggiornato) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-          s.id, c.nome, c.cognome, c.email, c.telefono, JSON.stringify(c.fatturazione), ora, ora);
+        o.sql.exec(`INSERT INTO aula_studenti (id, nome, cognome, email, telefono, fatturazione, google, creato, aggiornato) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          s.id, c.nome, c.cognome, c.email, c.telefono, JSON.stringify(c.fatturazione), c.google || null, ora, ora);
       }
       const gia = o.riga('SELECT * FROM aula_iscrizioni WHERE corso = ? AND studente = ?', co.id, s.id);
       if (gia) {
@@ -141,13 +154,15 @@ export function archivioAula(o, pathname, c) {
       const iscr = o.righe('SELECT * FROM aula_iscrizioni WHERE studente = ? ORDER BY creato', s.id).map((isc) => {
         const co = corso(isc.corso);
         if (!co) return null;
-        const lez = o.righe(`SELECT l.giorno, l.annullata, EXISTS (SELECT 1 FROM aula_presenze p WHERE p.lezione = l.id AND p.chi = ?) AS presente
-          FROM aula_lezioni l WHERE l.corso = ? AND l.giorno >= ? ORDER BY l.giorno DESC LIMIT 60`, s.id, co.id, isc.dal);
+        // Registro: le lezioni del periodo in cui lo studente è iscritto, con il numero che hanno nel corso.
+        const num = numeri(co.id);
+        const lez = o.righe('SELECT id, giorno, contenuto, video, pdf FROM aula_lezioni WHERE corso = ? AND annullata = 0 AND giorno >= ? AND giorno <= ? ORDER BY giorno DESC',
+          co.id, isc.dal, isc.al || '9999-12-31').map((l) => ({ id: l.id, n: num.get(l.id), giorno: l.giorno, contenuto: l.contenuto || '', video: Boolean(l.video), pdf: l.pdf || '' }));
         return { corso: { id: co.id, tipo: co.tipo, nome: co.nome, materia: co.materia, orari: co.orari, stato: co.stato, prezzo: co.prezzo, ogni: co.ogni, meet: Boolean(co.meet) },
           stato: isc.stato, dal: isc.dal, al: isc.al, causale: isc.causale, quadro: quadroIscrizione(isc, co), lezioni: lez };
       }).filter(Boolean);
       const pagamenti = o.righe('SELECT id, corso, importo, data, fonte, fattura_stato FROM aula_pagamenti WHERE studente = ? ORDER BY data DESC, creato DESC', s.id);
-      return { studente: { id: s.id, nome: s.nome, cognome: s.cognome, email: s.email, telefono: s.telefono, fatturazione: JSON.parse(s.fatturazione || '{}') }, iscrizioni: iscr, pagamenti };
+      return { studente: { id: s.id, nome: s.nome, cognome: s.cognome, email: s.email, google: s.google || s.email, telefono: s.telefono, fatturazione: JSON.parse(s.fatturazione || '{}') }, iscrizioni: iscr, pagamenti };
     }
     case '/aula-entra': { // prima entrata del giorno = lezione registrata
       const co = corso(c.corso);
@@ -200,6 +215,64 @@ export function archivioAula(o, pathname, c) {
       o.sql.exec('UPDATE aula_pagamenti SET fattura = COALESCE(?, fattura), fattura_stato = ? WHERE id = ?', c.fattura ?? null, c.stato, c.id);
       if (c.cliente) o.sql.exec('UPDATE aula_studenti SET fic_cliente = ? WHERE id = ?', c.cliente, c.studente);
       return { ok: true };
+    case '/aula-studente-google':
+      o.sql.exec('UPDATE aula_studenti SET google = ?, aggiornato = ? WHERE id = ?', c.google, ora, c.id);
+      return { ok: true };
+    case '/aula-lezione-dati': { // contenuto, video e PDF di una lezione (dal pannello o da Drive)
+      const l = o.riga('SELECT * FROM aula_lezioni WHERE id = ?', c.id);
+      if (!l) return { ok: false };
+      if (c.tentativo) { o.sql.exec('UPDATE aula_lezioni SET riassunto = COALESCE(riassunto, 0) + ? WHERE id = ?', c.tentativo, l.id); return { ok: true }; }
+      const campi = ['contenuto', 'video', 'pdf'].filter((k) => k in (c.campi || {}));
+      for (const k of campi) {
+        if (k === 'contenuto' && c.soloSeVuoto && l.contenuto) continue;
+        o.sql.exec(`UPDATE aula_lezioni SET ${k} = ? WHERE id = ?`, c.campi[k] || null, l.id);
+        // PDF nuovo: il riassunto automatico può ripartire.
+        if (k === 'pdf' && (c.campi.pdf || '') !== (l.pdf || '')) o.sql.exec('UPDATE aula_lezioni SET riassunto = 0 WHERE id = ?', l.id);
+      }
+      return { ok: true };
+    }
+    case '/aula-lezione-sposta': { // il PDF (con il suo riassunto) o il video passa a un'altra lezione; se ne aveva uno, si scambiano
+      const da = o.riga('SELECT * FROM aula_lezioni WHERE id = ?', c.da), a = o.riga('SELECT * FROM aula_lezioni WHERE id = ?', c.a);
+      if (!da || !a || da.id === a.id) return { ok: false };
+      if (c.campo === 'video') {
+        o.sql.exec('UPDATE aula_lezioni SET video = ? WHERE id = ?', da.video, a.id);
+        o.sql.exec('UPDATE aula_lezioni SET video = ? WHERE id = ?', a.video, da.id);
+      } else {
+        o.sql.exec('UPDATE aula_lezioni SET pdf = ?, contenuto = ?, riassunto = ? WHERE id = ?', da.pdf, da.contenuto, da.riassunto, a.id);
+        o.sql.exec('UPDATE aula_lezioni SET pdf = ?, contenuto = ?, riassunto = ? WHERE id = ?', a.pdf, a.contenuto, a.riassunto, da.id);
+      }
+      return { ok: true };
+    }
+    case '/aula-video-clic': { // lo studente apre il video dalla pagina del corso: la sua richiesta di accesso verrà accettata
+      const l = o.riga('SELECT * FROM aula_lezioni WHERE id = ? AND annullata = 0', c.lezione);
+      if (!l?.video) return { ok: false };
+      const isc = o.riga('SELECT * FROM aula_iscrizioni WHERE corso = ? AND studente = ?', l.corso, c.studente);
+      if (!isc || l.giorno < isc.dal || (isc.al && l.giorno > isc.al)) return { ok: false };
+      const s = studente(c.studente);
+      o.sql.exec(`INSERT INTO aula_accessi (file, studente, email, chiesto) VALUES (?, ?, ?, ?)
+        ON CONFLICT(file, studente) DO UPDATE SET dato = CASE WHEN email = excluded.email THEN dato ELSE NULL END, email = excluded.email, chiesto = excluded.chiesto`,
+        l.video, s.id, String(s.google || s.email).toLowerCase(), ora);
+      return { ok: true, file: l.video };
+    }
+    case '/aula-accesso-dato':
+      o.sql.exec('UPDATE aula_accessi SET dato = ? WHERE file = ? AND studente = ?', ora, c.file, c.studente);
+      return { ok: true };
+    case '/aula-drive-lavoro': { // che cosa c'è da chiedere a Google Drive adesso (worker/aula-drive.mjs)
+      const adesso = c.adesso || Date.now();
+      // Le lezioni delle ultime 8 ore si guardano a ogni giro, le altre (fino a 4 giorni) ogni mezz'ora.
+      const lento = c.tutte || new Date(adesso).getUTCMinutes() % 30 < 3;
+      const recenti = o.righe(`SELECT l.id, l.giorno, l.inizio, l.video, l.pdf, c.nome, c.materia, c.meet FROM aula_lezioni l JOIN aula_corsi c ON c.id = l.corso
+        WHERE l.annullata = 0 AND l.giorno >= ?`, giornoRoma(adesso - 4 * 864e5)).filter((l) => lento || adesso - Date.parse(l.inizio) < 8 * 3600e3);
+      return {
+        senzaPdf: recenti.filter((l) => !l.pdf).map((l) => ({ id: l.id, inizio: l.inizio, nome: l.nome })),
+        senzaVideo: recenti.filter((l) => !l.video).map((l) => ({ id: l.id, inizio: l.inizio, nome: l.nome, meet: l.meet })),
+        daRiassumere: o.righe(`SELECT l.id, l.pdf, c.nome, c.materia FROM aula_lezioni l JOIN aula_corsi c ON c.id = l.corso
+          WHERE l.annullata = 0 AND l.pdf IS NOT NULL AND l.pdf != '' AND (l.contenuto IS NULL OR l.contenuto = '') AND COALESCE(l.riassunto, 0) < 3 AND l.giorno >= ?
+          ORDER BY l.giorno LIMIT 2`, giornoRoma(adesso - 10 * 864e5)),
+        accessi: o.righe('SELECT file, studente, email FROM aula_accessi WHERE dato IS NULL AND chiesto > ?', new Date(adesso - 40 * 60000).toISOString()),
+        usati: o.righe('SELECT video AS f FROM aula_lezioni WHERE video IS NOT NULL UNION SELECT pdf AS f FROM aula_lezioni WHERE pdf IS NOT NULL').map((r) => r.f).filter(Boolean),
+      };
+    }
     case '/aula-iscrizioni-attive': // per abbinare gli SMS della banca
       return { iscrizioni: o.righe(`SELECT i.corso, i.studente, i.causale, i.stato, s.nome, s.cognome FROM aula_iscrizioni i
         JOIN aula_studenti s ON s.id = i.studente`).map((r) => {
@@ -235,7 +308,9 @@ export function archivioAula(o, pathname, c) {
       const studenti = new Map(o.righe('SELECT id, nome, cognome, email, telefono, creato FROM aula_studenti').map((s) => [s.id, s]));
       const righe = [];
       const elenco = corsi.map((co) => {
-        const lez = o.righe('SELECT id, giorno, annullata, manuale FROM aula_lezioni WHERE corso = ? ORDER BY giorno DESC', co.id);
+        const num = numeri(co.id);
+        const lez = o.righe('SELECT id, giorno, annullata, manuale, contenuto, video, pdf FROM aula_lezioni WHERE corso = ? ORDER BY giorno DESC', co.id)
+          .map((l) => ({ ...l, n: num.get(l.id) || null }));
         const oggiL = lez.find((l) => l.giorno === oggi) || null;
         const presOggi = oggiL ? o.righe('SELECT chi FROM aula_presenze WHERE lezione = ?', oggiL.id).map((r) => r.chi) : [];
         const iscritti = o.righe('SELECT * FROM aula_iscrizioni WHERE corso = ? ORDER BY creato', co.id).map((isc) => {
@@ -394,13 +469,14 @@ export async function gestisciAula(req, env, ctx, p, h) {
     const t = h.leggiCookie(req, 'admin');
     return Boolean(t && (await h.leggiToken(env, t))?.admin);
   };
-  const studenteDaCookie = async () => {
-    const t = h.leggiCookie(req, 'aula');
-    const d = t ? await h.leggiToken(env, t) : null;
-    return d?.scopo === 'aula' && d.s ? d.s : null;
+  // Lo studente è l'account del sito: stessa email dell'iscrizione al corso.
+  const studenteCollegato = async () => {
+    const io = await h.utenteCollegato(req);
+    if (!io?.email) return { io: null, id: null };
+    const { studente } = await aDO(env, '/aula-studente-email', { email: io.email });
+    return { io, id: studente?.id || null };
   };
-  const cookieStudente = async (id) => `aula=${encodeURIComponent(await h.firmaToken(env, { s: id, scopo: 'aula' }))}; Path=/; Max-Age=34560000; HttpOnly; Secure; SameSite=Lax`;
-  const linkPersonale = async (id) => `${origine}/aula/link/${encodeURIComponent(await h.firmaToken(env, { s: id, scopo: 'aula-link', scade: Date.now() + 30 * 864e5 }))}`;
+  const privato = { 'cache-control': 'private, no-store' };
   const pulisci = (x, n) => (typeof x === 'string' ? x.replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n) : '');
   const pagina = (html, titolo) => new Response(paginaHtml(html, titolo), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
   const iban = env.AULA_IBAN || '';
@@ -417,7 +493,8 @@ export async function gestisciAula(req, env, ctx, p, h) {
     if (p === '/admin/aula/api/quadro') {
       const q = await aDO(env, '/aula-quadro', {});
       const k = await h.firmaToken(env, { scopo: 'aula-sms' });
-      return json({ ...q, iban, intestatario: AULA.intestatario, regole: AULA, sms: `${origine}/api/aula/sms?k=${encodeURIComponent(k)}`,
+      const drive = await statoDrive(env, aDO).catch((e) => { console.log('aula drive', String(e?.message || e)); return { collegato: false }; });
+      return json({ ...q, drive, iban, intestatario: AULA.intestatario, regole: AULA, sms: `${origine}/api/aula/sms?k=${encodeURIComponent(k)}`,
         fic: Boolean(env.FIC_TOKEN), ficAttive: env.AULA_FIC === '1', ficInvio: env.AULA_FIC_INVIO === '1' }, 200, { 'cache-control': 'no-store' });
     }
     if (!POST) return null;
@@ -447,6 +524,18 @@ export async function gestisciAula(req, env, ctx, p, h) {
         return json(await aDO(env, '/aula-corso-aggiorna', { id: String(c.id || ''), campi }));
       }
       case 'lezione-annulla': return json(await aDO(env, '/aula-lezione-annulla', { id: String(c.id || ''), annullata: Boolean(c.annullata) }));
+      case 'lezione-dati': { // contenuto scritto a mano, link del video e del PDF incollati da Drive (vuoto = togli)
+        const campi = {};
+        if (typeof c.contenuto === 'string') campi.contenuto = pulisci(c.contenuto, 200);
+        for (const k of ['video', 'pdf']) {
+          if (typeof c[k] !== 'string') continue;
+          if (c[k].trim() && !idDrive(c[k])) return json({ errore: 'Il link di Google Drive non è valido: incolla il link che ottieni da «Condividi» → «Copia link».' }, 400);
+          campi[k] = idDrive(c[k]);
+        }
+        return json(await aDO(env, '/aula-lezione-dati', { id: String(c.id || ''), campi }));
+      }
+      case 'lezione-sposta': return json(await aDO(env, '/aula-lezione-sposta', { da: String(c.da || ''), a: String(c.a || ''), campo: c.campo === 'video' ? 'video' : 'pdf' }));
+      case 'sincronizza': return json(await sincronizzaAula(env, aDO, { tutte: true }).catch((e) => ({ errore: String(e?.message || e).slice(0, 200) })));
       case 'lezione-aggiungi': return json(await aDO(env, '/aula-lezione-aggiungi', { corso: String(c.corso || ''), giorno: String(c.giorno || '') }));
       case 'esci': return json(await aDO(env, '/aula-esci', { corso: String(c.corso || ''), studente: String(c.studente || ''), giorno: c.giorno }));
       case 'rientra': return json(await aDO(env, '/aula-rientra', { corso: String(c.corso || ''), studente: String(c.studente || '') }));
@@ -486,72 +575,85 @@ export async function gestisciAula(req, env, ctx, p, h) {
     return json({ ok: true, abbinato: true, come: a.come });
   }
 
-  // ===== studenti =====
-  if (p.startsWith('/aula/invito/')) {
-    const cod = p.split('/').pop();
-    const { corso } = await aDO(env, '/aula-invito', { codice: cod });
-    if (!corso) return pagina('<h1>Invito non valido</h1><p>Il link d’iscrizione non è corretto. Chiedi a Carmine un link nuovo.</p>', 'Aula');
-    return pagina(paginaIscrizione(corso, cod), `Iscrizione · ${corso.nome}`);
+  // ===== studenti: dentro il sito, con l'account del sito =====
+  // I vecchi indirizzi dell'Aula separata portano alle pagine del sito.
+  if (p.startsWith('/aula/invito/')) return Response.redirect(`${origine}/corso-dal-vivo/iscrizione?i=${encodeURIComponent(p.split('/').pop())}`, 302);
+  if (p === '/aula' || p === '/aula/' || p === '/aula/esci' || p.startsWith('/aula/link/')) return Response.redirect(`${origine}/account#corso-dal-vivo`, 302);
+
+  if (p === '/api/aula/invito') { // pagina /corso-dal-vivo/iscrizione: il corso dell'invito e i dati già noti
+    const { corso } = await aDO(env, '/aula-invito', { codice: url.searchParams.get('i') || '' });
+    if (!corso) return json({ errore: 'invito' }, 404, privato);
+    const { io, id } = await studenteCollegato();
+    const d = id ? await aDO(env, '/aula-studente', { id }) : null;
+    const st = d?.studente;
+    return json({
+      corso: { id: corso.id, tipo: corso.tipo, nome: corso.nome, materia: corso.materia, orari: corso.orari, prezzo: corso.prezzo, ogni: corso.ogni },
+      account: io ? { nome: io.nome || '', email: io.email } : null,
+      studente: st ? { nome: st.nome, cognome: st.cognome, telefono: st.telefono, google: st.google, fatturazione: st.fatturazione } : null,
+      iscritto: Boolean(d?.iscrizioni?.some((i) => i.corso.id === corso.id && i.stato === 'attivo')),
+    }, 200, privato);
   }
   if (p === '/api/aula/iscriviti' && POST) {
+    const { io } = await studenteCollegato();
+    if (!io) return json({ errore: 'Per iscriverti al corso accedi con il tuo account del sito.', codice: 'accesso' }, 401, privato);
     const c = await req.json().catch(() => ({}));
-    const email = h.normalizza(c.email);
+    const email = io.email;
     const nome = pulisci(c.nome, 60), cognome = pulisci(c.cognome, 60), telefono = pulisci(c.telefono, 30);
     if (nome.length < 2 || cognome.length < 2) return json({ errore: 'Scrivi nome e cognome.' }, 400);
-    if (!h.emailValida(email)) return json({ errore: 'Scrivi un indirizzo email valido.' }, 400);
     if (!/^[+0-9 ]{6,20}$/.test(telefono)) return json({ errore: 'Scrivi un numero di telefono valido.' }, 400);
+    const google = c.google ? h.normalizza(c.google) : email;
+    if (!h.emailValida(google)) return json({ errore: 'Scrivi un indirizzo email Google valido per i video.' }, 400);
     if (c.accetto !== true) return json({ errore: 'Per iscriverti devi accettare le condizioni.' }, 400);
     const f = leggiFatturazione({ nome: c.f_nome || nome, cognome: c.f_cognome || cognome, indirizzo: c.indirizzo || '', cap: c.cap || '',
       comune: c.comune || '', provincia: c.provincia || '', paese: c.paese || 'IT', cf: c.cf || '' });
     if (f.errore) return json({ errore: f.errore }, 400);
-    const r = await aDO(env, '/aula-iscrivi', { codice: String(c.codice || ''), email, nome, cognome, telefono, fatturazione: f.dati });
+    const r = await aDO(env, '/aula-iscrivi', { codice: String(c.codice || ''), email, nome, cognome, telefono, google, fatturazione: f.dati });
     if (!r.ok) return json({ errore: 'Invito non valido.' }, 400);
-    const link = await linkPersonale(r.studente);
-    ctx.waitUntil(emailStudente(env, email, 'La tua iscrizione all’Aula di Carmine', [
-      `Ciao ${nome},`, 'la tua iscrizione è registrata. Dalla tua pagina entri in lezione, vedi le lezioni seguite e quanto c’è da pagare, con IBAN e causale già pronti.',
-      'Il link qui sotto apre la tua pagina anche da un altro dispositivo.',
-    ], ['Apri la tua pagina', link]));
-    return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json', 'set-cookie': await cookieStudente(r.studente) } });
+    ctx.waitUntil(emailStudente(env, email, 'La tua iscrizione al corso dal vivo', [
+      `Ciao ${nome},`, 'la tua iscrizione è registrata. Nella pagina del corso trovi il tasto per entrare in lezione, le lezioni svolte con video e PDF e quanto c’è da pagare, con IBAN e causale già pronti.',
+      'La pagina si apre anche dal tuo Account, nel riquadro «Il tuo corso dal vivo».',
+    ], ['Apri il tuo corso', `${origine}/corso-dal-vivo?c=${r.corso}`]));
+    return json({ ok: true, corso: r.corso }, 200, privato);
   }
-  if (p.startsWith('/aula/link/')) {
-    const d = await h.leggiToken(env, decodeURIComponent(p.slice('/aula/link/'.length)));
-    if (d?.scopo !== 'aula-link' || !(d.scade > Date.now())) return pagina('<h1>Link scaduto</h1><p>Il link non è più valido. <a href="/aula">Chiedine uno nuovo</a>.</p>', 'Aula');
-    return new Response(null, { status: 302, headers: { location: '/aula', 'set-cookie': await cookieStudente(d.s) } });
-  }
-  if (p === '/api/aula/accedi' && POST) {
-    const email = h.normalizza((await req.json().catch(() => ({}))).email);
-    if (h.emailValida(email)) {
-      const { studente } = await aDO(env, '/aula-studente-email', { email });
-      if (studente) ctx.waitUntil(emailStudente(env, email, 'Il link alla tua pagina dell’Aula', [
-        `Ciao ${studente.nome},`, 'ecco il link per aprire la tua pagina dell’Aula su questo dispositivo. Vale 30 giorni.',
-      ], ['Apri la tua pagina', await linkPersonale(studente.id)]));
-    }
-    return json({ ok: true }); // stessa risposta che l'email sia iscritta o no
-  }
-  if (p === '/aula/esci') return new Response(null, { status: 302, headers: { location: '/aula', 'set-cookie': 'aula=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax' } });
-  if (p === '/aula' || p === '/aula/') {
-    const id = await studenteDaCookie();
-    if (!id) return pagina(PAGINA_ACCEDI, 'Aula');
-    return pagina(PAGINA_STUDENTE, 'La tua Aula');
-  }
-  if (p === '/api/aula/io') {
-    const id = await studenteDaCookie();
-    if (!id) return json({ errore: 'accesso' }, 401);
+  if (p === '/api/aula/io') { // riquadro dell'Account e pagina del corso
+    const { io, id } = await studenteCollegato();
+    if (!io) return json({ errore: 'accesso' }, 401, privato);
+    if (!id) return json({ iscrizioni: [], pagamenti: [] }, 200, privato);
     const d = await aDO(env, '/aula-studente', { id });
-    if (!d.studente) return json({ errore: 'accesso' }, 401);
-    return json({ ...d, iban, intestatario: AULA.intestatario, whatsapp: AULA.whatsapp }, 200, { 'cache-control': 'private, no-store' });
+    // Il PDF ha il link aperto; il video passa da /aula/video/<lezione>, che registra la richiesta di accesso.
+    for (const i of d.iscrizioni || []) for (const l of i.lezioni) l.pdf = l.pdf ? linkDrive(l.pdf) : '';
+    return json({ ...d, iban, intestatario: AULA.intestatario, whatsapp: AULA.whatsapp }, 200, privato);
   }
   if (p.startsWith('/aula/entra/')) {
-    const id = await studenteDaCookie();
-    if (!id) return Response.redirect(`${origine}/aula`, 302);
+    const { id } = await studenteCollegato();
+    if (!id) return Response.redirect(`${origine}/accedi?dopo=${encodeURIComponent('/account#corso-dal-vivo')}`, 302);
     const r = await aDO(env, '/aula-entra', { corso: p.split('/').pop(), chi: id });
     if (r.ok && r.meet) return Response.redirect(r.meet, 302);
-    return pagina(`<h1>Lezione</h1><p>${r.ok ? 'Il link della lezione non è ancora pronto: scrivi a Carmine su WhatsApp.' : 'Non risulti iscritto a questo corso.'}</p><p><a class="tasto" href="/aula">Torna alla tua pagina</a></p>`, 'Aula');
+    return pagina(`<h1>Lezione</h1><p>${r.ok ? 'Il link della lezione non è ancora pronto: scrivi a Carmine su WhatsApp.' : 'Non risulti iscritto a questo corso.'}</p><p><a class="tasto" href="/account#corso-dal-vivo">Torna al tuo account</a></p>`, 'Corso dal vivo');
+  }
+  if (p.startsWith('/aula/video/')) {
+    const { id } = await studenteCollegato();
+    if (!id) return Response.redirect(`${origine}/accedi?dopo=${encodeURIComponent('/account#corso-dal-vivo')}`, 302);
+    const r = await aDO(env, '/aula-video-clic', { lezione: p.split('/').pop(), studente: id });
+    if (!r.ok) return pagina('<h1>Video</h1><p>Il video di questa lezione non è disponibile per il tuo account.</p><p><a class="tasto" href="/account#corso-dal-vivo">Torna al tuo account</a></p>', 'Corso dal vivo');
+    // Lo studente chiede l'accesso su Google: fra una ventina di secondi il sito guarda le richieste e accetta la sua.
+    ctx.waitUntil((async () => {
+      await new Promise((fatto) => setTimeout(fatto, 20000));
+      await sincronizzaAula(env, aDO, { soloAccessi: true });
+    })().catch((e) => console.log('aula accessi', String(e?.message || e))));
+    return Response.redirect(linkDrive(r.file), 302);
+  }
+  if (p === '/api/aula/google' && POST) { // email Google con cui lo studente guarda i video
+    const { id } = await studenteCollegato();
+    if (!id) return json({ errore: 'accesso' }, 401, privato);
+    const google = h.normalizza((await req.json().catch(() => ({}))).google);
+    if (!h.emailValida(google)) return json({ errore: 'Scrivi un indirizzo email valido.' }, 400);
+    return json(await aDO(env, '/aula-studente-google', { id, google }), 200, privato);
   }
   if (p === '/api/aula/lascio' && POST) {
-    const id = await studenteDaCookie();
-    if (!id) return json({ errore: 'accesso' }, 401);
-    return json(await aDO(env, '/aula-esci', { corso: String((await req.json().catch(() => ({}))).corso || ''), studente: id }));
+    const { id } = await studenteCollegato();
+    if (!id) return json({ errore: 'accesso' }, 401, privato);
+    return json(await aDO(env, '/aula-esci', { corso: String((await req.json().catch(() => ({}))).corso || ''), studente: id }), 200, privato);
   }
   return null;
 }
@@ -585,108 +687,6 @@ textarea{height:auto;padding:10px 12px}.griglia2{display:grid;grid-template-colu
 .copia{display:flex;align-items:center;gap:10px;background:#f6f7f9;border-radius:12px;padding:10px 12px;margin-top:8px}.copia div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .copia b{font-size:14px;word-break:break-all}dialog{border:0;border-radius:18px;padding:18px;max-width:420px;width:calc(100% - 32px)}dialog::backdrop{background:rgba(15,23,42,.35)}
 `;
-
-function paginaIscrizione(co, cod) {
-  const pagamento = co.tipo === 'gruppo'
-    ? `${co.prezzo} € a lezione, con bonifico ogni ${co.ogni} lezioni. La prima lezione la paghi solo se decidi di continuare. Puoi lasciare il corso quando vuoi: paghi solo le lezioni fatte.`
-    : `${co.prezzo} € a lezione, con bonifico. Puoi pagare anche più lezioni insieme: restano come credito.`;
-  return `<main><p class="piccolo">Invito di ${esc(AULA.intestatario)}</p><h1>${esc(co.nome)}</h1>
-<p style="color:#475569;margin:4px 0 14px">${esc(co.materia || '')}${co.orari ? ' · ' + esc(co.orari) : ''}${co.materia || co.orari ? ' · ' : ''}su Google Meet</p>
-<div class="scheda" style="background:#eff4ff;font-size:14px;line-height:1.5">${esc(pagamento)}</div>
-<form id="f" autocomplete="on">
-<div class="griglia2"><div><label for="nome">Nome</label><input id="nome" name="given-name" autocomplete="given-name" required></div>
-<div><label for="cognome">Cognome</label><input id="cognome" name="family-name" autocomplete="family-name" required></div></div>
-<label for="telefono">Telefono WhatsApp</label><input id="telefono" type="tel" autocomplete="tel" required>
-<label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
-<h2 style="margin-left:0">Dati per la fattura</h2>
-<label for="cf">Codice fiscale</label><input id="cf" autocapitalize="characters" required>
-<label for="indirizzo">Indirizzo</label><input id="indirizzo" autocomplete="street-address" required>
-<div class="griglia2"><div><label for="cap">CAP</label><input id="cap" inputmode="numeric" autocomplete="postal-code" required></div>
-<div><label for="comune">Comune</label><input id="comune" autocomplete="address-level2" required></div></div>
-<label for="provincia">Provincia (sigla)</label><input id="provincia" maxlength="2" autocapitalize="characters" required>
-<details style="margin-top:12px"><summary class="piccolo">La fattura va intestata a un’altra persona (per esempio un genitore)</summary>
-<div class="griglia2"><div><label for="f_nome">Nome dell’intestatario</label><input id="f_nome"></div><div><label for="f_cognome">Cognome dell’intestatario</label><input id="f_cognome"></div></div>
-<p class="piccolo">Codice fiscale e indirizzo qui sopra vanno allora riferiti all’intestatario.</p></details>
-<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;color:#334155;margin-top:16px"><input id="ok" type="checkbox" style="width:20px;height:20px;flex:none;margin:0">
-<span>I miei dati servono per le lezioni e per la fattura. Accetto le condizioni del corso descritte qui sopra e l’<a href="/privacy" target="_blank">informativa privacy</a>.</span></label>
-<p id="err" class="errore" role="alert"></p>
-<button class="tasto" style="width:100%;margin-top:14px;height:52px;font-size:16px" type="submit">Iscriviti</button></form></main>
-<script>
-document.getElementById('f').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const v = (id) => document.getElementById(id).value.trim();
-  const err = document.getElementById('err'); err.textContent = '';
-  const corpo = { codice: ${JSON.stringify(cod)}, nome: v('nome'), cognome: v('cognome'), telefono: v('telefono'), email: v('email'), cf: v('cf'), indirizzo: v('indirizzo'),
-    cap: v('cap'), comune: v('comune'), provincia: v('provincia'), paese: 'IT', f_nome: v('f_nome'), f_cognome: v('f_cognome'), accetto: document.getElementById('ok').checked };
-  const r = await fetch('/api/aula/iscriviti', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) { err.textContent = d.errore || 'Qualcosa non ha funzionato. Riprova.'; return; }
-  location.href = '/aula';
-});
-</script>`;
-}
-
-const PAGINA_ACCEDI = `<main><p class="piccolo">Aula · ${esc(AULA.intestatario)}</p><h1>La tua Aula</h1>
-<p style="color:#475569">Scrivi l’email con cui ti sei iscritto: ti mando il link per aprire la tua pagina su questo dispositivo.</p>
-<form id="f"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
-<button class="tasto" style="width:100%;margin-top:14px" type="submit">Mandami il link</button><p id="ok" class="piccolo" style="margin-top:12px"></p></form></main>
-<script>document.getElementById('f').addEventListener('submit', async (e) => { e.preventDefault();
-await fetch('/api/aula/accedi', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: document.getElementById('email').value }) });
-document.getElementById('ok').textContent = 'Se l’email è iscritta, tra poco ricevi il link. Controlla anche lo spam.'; });</script>`;
-
-const PAGINA_STUDENTE = `<main id="app"><p class="piccolo">Caricamento…</p></main>
-<script>
-const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const euro = (n) => new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
-const data = (g) => new Date(g + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
-const ibanSpazi = (x) => x.replace(/(.{4})/g, '$1 ').trim();
-const VERDI = ['#86d9a4', '#22a355', '#166534', '#14532d'];
-function copia(t, b) { navigator.clipboard?.writeText(t); const p = b.textContent; b.textContent = 'Copiato'; setTimeout(() => b.textContent = p, 1500); }
-async function carica() {
-  const r = await fetch('/api/aula/io'); if (!r.ok) { location.href = '/aula/esci'; return; }
-  const d = await r.json(); const s = d.studente;
-  let h = '<p class="piccolo">Aula · ' + esc(d.intestatario) + '</p><h1>Ciao ' + esc(s.nome) + '</h1>';
-  for (const i of d.iscrizioni) {
-    const q = i.quadro, c = i.corso, attivo = i.stato === 'attivo';
-    h += '<h2>' + esc(c.nome) + (c.materia && !c.nome.includes(c.materia) ? ' · ' + esc(c.materia) : '') + (attivo ? '' : ' · <span class="barrato">corso lasciato</span>') + '</h2>';
-    if (attivo) h += '<div class="scheda" style="background:#1d4ed8;color:#fff;display:flex;flex-direction:column;gap:10px">'
-      + (c.orari ? '<span style="font-size:13px;color:#dbe5ff">' + esc(c.orari) + '</span>' : '')
-      + '<a class="tasto" style="background:#fff;color:#1d4ed8;height:52px;font-size:16px" href="/aula/entra/' + esc(c.id) + '">Entra in lezione</a>'
-      + '<span style="font-size:12px;color:#c7d6ff">Il link è sempre lo stesso: entrando, la lezione si registra da sola.</span></div>';
-    const coordinate = (sfondo) => (d.iban ? '<div class="copia"' + sfondo + '><div><span class="piccolo">IBAN · ' + esc(d.intestatario) + '</span><b>' + esc(ibanSpazi(d.iban)) + '</b></div><button class="tasto chiaro piccolo" onclick="copia(\\'' + esc(d.iban) + '\\', this)">Copia</button></div>' : '')
-      + '<div class="copia"' + sfondo + '><div><span class="piccolo">Causale</span><b>' + esc(i.causale) + '</b></div><button class="tasto chiaro piccolo" onclick="copia(\\'' + esc(i.causale) + '\\', this)">Copia</button></div>';
-    if (q.daPagare > 0 && q.colore !== 'verde') {
-      const col = q.colore === 'rosso' ? '#dc2626' : '#f5b301';
-      h += '<div class="scheda" style="margin-top:10px;box-shadow:inset 0 0 0 2px ' + col + '"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><b style="color:#92400e">Da pagare</b><b style="font-size:24px">' + euro(q.daPagare) + '</b></div>'
-        + '<p class="piccolo" style="margin:6px 0 0">' + q.nonPagate + ' ' + (q.nonPagate === 1 ? 'lezione' : 'lezioni') + ' da ' + euro(q.prezzo) + '</p>'
-        + coordinate('') + '<p class="piccolo" style="margin:10px 0 0">Quando il bonifico arriva, questa scheda diventa verde da sola e la fattura ti arriva per email.</p></div>';
-    } else if (c.tipo === 'individuale') {
-      const k = Math.min(q.credito, 4);
-      h += '<div class="scheda" style="margin-top:10px;background:' + (k ? VERDI[k - 1] : '#e7f5ec') + ';color:' + (k >= 2 ? '#fff' : '#14532d') + '">'
-        + '<span style="font-size:12px;font-weight:600">Credito</span><div style="font-size:32px;font-weight:700">' + q.credito + ' <span style="font-size:15px">' + (q.credito === 1 ? 'lezione già pagata' : 'lezioni già pagate') + '</span></div>'
-        + '<span style="font-size:12px">A ogni lezione il credito scende di 1. Per pagarne altre: ' + euro(q.prezzo) + ' a lezione, anche più insieme.</span></div>'
-        + coordinate(' style="background:#fff"');
-    } else {
-      const manca = c.ogni - q.verso;
-      h += '<div class="scheda" style="margin-top:10px;background:#e7f5ec;color:#14532d"><b>In regola</b><p style="margin:4px 0 0;font-size:13px;color:#166534">'
-        + (q.verso ? 'Sei a ' + q.verso + (q.verso === 1 ? ' lezione' : ' lezioni') + ' su ' + c.ogni + '. Il pagamento di ' + euro(c.ogni * q.prezzo) + ' arriva dopo la ' + c.ogni + 'ª lezione' + (manca ? ' (ne ' + (manca === 1 ? 'manca 1' : 'mancano ' + manca) + ')' : '') + '.' : 'Nessuna lezione da pagare.') + '</p>'
-        + (q.verso ? '<details style="margin-top:8px"><summary class="piccolo" style="color:#166534">Vuoi pagare in anticipo?</summary>' + coordinate(' style="background:#fff"') + '</details>' : '') + '</div>';
-    }
-    h += '<div class="conta" style="grid-template-columns:1fr 1fr;margin-top:10px"><div class="scheda"><b>' + q.fatte + '</b><span class="piccolo">lezioni contate</span></div><div class="scheda"><b>' + euro(q.pagato) + '</b><span class="piccolo">pagati</span></div></div>';
-    if (i.lezioni.length) h += '<details style="margin-top:8px"><summary class="piccolo">Lezioni registrate</summary><div class="scheda" style="margin-top:6px">' + i.lezioni.map((l) => '<div class="piccolo" style="padding:4px 0">' + (l.annullata ? '<span class="barrato">' : '') + esc(data(l.giorno)) + (l.annullata ? '</span> annullata' : l.presente ? ' · presente' : ' · assente (vale comunque per il gruppo)') + '</div>').join('') + '</div></details>';
-    if (attivo) h += '<p style="text-align:center;margin:14px 0 0"><button class="tasto chiaro piccolo" onclick="lascia(\\'' + esc(c.id) + '\\')">Lascio il corso</button></p>';
-  }
-  if (d.pagamenti.length) h += '<h2>Pagamenti</h2><div class="scheda">' + d.pagamenti.map((p) => '<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px"><span>' + esc(data(p.data)) + ' · bonifico</span><b>' + euro(p.importo) + '</b></div>').join('') + '</div>';
-  h += '<p class="piccolo" style="margin-top:24px">Per qualsiasi cosa: <a href="https://wa.me/' + esc(d.whatsapp) + '">WhatsApp</a> · <a href="/aula/esci">Esci</a></p>';
-  document.getElementById('app').innerHTML = h;
-}
-async function lascia(corso) {
-  if (!confirm('Vuoi davvero lasciare il corso? Da oggi non ti vengono più contate lezioni.')) return;
-  await fetch('/api/aula/lascio', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ corso }) });
-  carica();
-}
-carica();
-</script>`;
 
 // Pannello di Carmine: versione A (semaforo) con la barra delle domande, scheda Gruppi (versione B), Studenti e Soldi.
 const PANNELLO = `<main id="app"><p class="piccolo">Caricamento…</p></main>
@@ -752,8 +752,9 @@ function disegna() {
         + (c.tipo === 'gruppo' ? '<div class="seg">' + Array.from({ length: c.ogni }, (_, k) => '<span style="background:' + (k < r.verso ? COL[r.colore] === COL.verde ? '#1d4ed8' : COL[r.colore] : '#e5e7eb') + '"></span>').join('') + '</div>' : '')
         + '<button class="tasto chiaro piccolo" onclick="apriStudente(\\'' + r.studente + '\\')">›</button></div>').join('') || '<p class="piccolo" style="margin:0 4px">Ancora nessuno iscritto: manda il link d’iscrizione.</p>');
       h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="tasto" onclick="copiaInvito(\\'' + c.invito + '\\', this)">Copia link d’iscrizione</button><a class="tasto chiaro" href="/admin/aula/entra/' + c.id + '" target="_blank">Apri l’aula</a><button class="tasto chiaro" onclick="modificaCorso(\\'' + c.id + '\\')">Modifica</button></div>'
-        + '<h2>Lezioni registrate</h2><div class="scheda">' + (c.recenti.map((l) => '<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:13px"><span' + (l.annullata ? ' class="barrato"' : '') + '>' + data(l.giorno) + (l.manuale ? ' · aggiunta a mano' : '') + '</span><button class="tasto chiaro piccolo" onclick="annulla(\\'' + l.id + '\\',' + (l.annullata ? 0 : 1) + ')">' + (l.annullata ? 'Ripristina' : 'Annulla') + '</button></div>').join('') || '<span class="piccolo">Nessuna</span>')
-        + '</div><button class="tasto chiaro piccolo" style="margin-top:8px" onclick="aggiungiLezione(\\'' + c.id + '\\')">+ Lezione fatta fuori dall’aula</button>';
+        + '<h2>Lezioni svolte</h2><div class="scheda">' + (c.recenti.map(rigaLezione).join('') || '<span class="piccolo">Nessuna</span>')
+        + '</div><button class="tasto chiaro piccolo" style="margin-top:8px" onclick="aggiungiLezione(\\'' + c.id + '\\')">+ Lezione fatta fuori dall’aula</button>'
+        + (Q.drive.collegato ? ' <button class="tasto chiaro piccolo" style="margin-top:8px" onclick="daDrive(this)">Aggiorna video e PDF da Drive</button>' : '');
     }
   }
   if (scheda === 'studenti') {
@@ -770,6 +771,7 @@ function disegna() {
       + (String(p.fattura_stato || '').startsWith('errore') || p.fattura_stato === 'da-fare' ? '<button class="tasto chiaro piccolo" onclick="riprova(\\'' + p.id + '\\')">Rifai fattura</button>' : '') + (!p.fattura ? '<button class="tasto chiaro piccolo" onclick="togliPag(\\'' + p.id + '\\')">Togli</button>' : '') + '</div>').join('') || '<p class="piccolo">Nessuno.</p>');
     h += '<h2>Impostazioni</h2><div class="scheda" style="font-size:13px;line-height:1.6">IBAN mostrato agli studenti: ' + (Q.iban ? esc(ibanSpazi(Q.iban)) : '<b style="color:#b91c1c">manca (segreto AULA_IBAN su Cloudflare)</b>')
       + '<br>Fatture in Cloud: ' + (Q.fic ? 'collegato · ' + (!Q.ficAttive ? 'fatture automatiche spente' : Q.ficInvio ? 'le fatture si creano e partono allo SdI' : 'le fatture si creano, l’invio allo SdI lo fai tu') : '<b style="color:#b91c1c">non collegato (segreto FIC_TOKEN)</b>')
+      + '<br>Google Drive: ' + (Q.drive.collegato ? 'collegato' + (Q.drive.cartella ? ' · i PDF delle lezioni vanno nella cartella <a href="' + esc(Q.drive.cartella) + '" target="_blank" rel="noopener">«' + esc(Q.drive.nomeCartella) + '»</a>' : '') : '<b style="color:#b91c1c">non collegato</b> · <a href="/admin/google/collega?drive=1">Collega Google Drive</a> (PDF, registrazioni e richieste di accesso ai video)')
       + '<br>Regole: gruppi ' + euro(Q.regole.gruppo.prezzo) + ' a lezione, pagamento ogni ' + Q.regole.gruppo.ogni + '; individuali ' + euro(Q.regole.individuale.prezzo) + '; rosso dopo ' + Q.regole.giorniRosso + ' giorni; corso chiuso dopo ' + Q.regole.giorniChiusura + ' giorni senza lezioni.'
       + '<details style="margin-top:8px"><summary>Indirizzo per gli SMS della banca (Comandi Rapidi)</summary><p class="piccolo" style="word-break:break-all">' + esc(Q.sms) + '</p></details></div>';
   }
@@ -785,6 +787,40 @@ function disegnaRisposta() {
   el.innerHTML = '<div class="scheda" style="margin-top:8px"><b style="font-size:15px">' + (dov.length ? dov.length + (dov.length === 1 ? ' deve pagare, ' : ' devono pagare, ') + euro(dov.reduce((s, r) => s + r.daPagare, 0)) + ' in tutto' : 'Nessuno deve pagare') + '</b>'
     + '<div style="margin-top:8px">' + righe.slice(0, 30).map((r) => rigaStudente(r, true)).join('') + '</div></div>';
 }
+function rigaLezione(l) {
+  const segno = (ok, t) => '<span style="flex:none;font-size:11px;font-weight:600;border-radius:99px;padding:2px 8px;background:' + (ok ? '#e7f5ec;color:#166534' : '#f1f5f9;color:#94a3b8') + '">' + t + '</span>';
+  return '<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:13px"><b style="width:20px;flex:none;color:#1d4ed8">' + (l.n || '') + '</b>'
+    + '<div style="flex:1;min-width:0"><div' + (l.annullata ? ' class="barrato"' : '') + '>' + (l.contenuto ? esc(l.contenuto) : '<span style="color:#94a3b8">' + (l.annullata ? 'Annullata' : l.pdf ? 'Riassunto in arrivo' : 'In attesa del PDF') + '</span>') + '</div>'
+    + '<div class="piccolo">' + data(l.giorno) + (l.manuale ? ' · aggiunta a mano' : '') + '</div></div>'
+    + (l.annullata ? '' : segno(l.video, 'Video') + segno(l.pdf, 'PDF'))
+    + '<button class="tasto chiaro piccolo" onclick="modificaLezione(\\'' + l.id + '\\')">Modifica</button></div>';
+}
+function modificaLezione(id) {
+  let c = null, l = null; for (const x of Q.corsi) { const y = x.recenti.find((r) => r.id === id); if (y) { c = x; l = y; } }
+  if (!l) return;
+  const d = document.getElementById('dlg'), link = (f) => f ? 'https://drive.google.com/file/d/' + esc(f) + '/view' : '';
+  const limite = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+  const altre = Q.corsi.flatMap((x) => x.recenti.filter((r) => r.id !== id && !r.annullata && r.giorno >= limite).map((r) => ({ id: r.id, t: x.nome + ' · ' + data(r.giorno) + (r.pdf ? ' (ha già un PDF: si scambiano)' : '') })));
+  d.innerHTML = '<h2 style="margin:0 0 2px">Lezione ' + (l.n || '') + ' · ' + data(l.giorno) + '</h2><p class="piccolo" style="margin:0">' + esc(c.nome) + '</p>'
+    + '<label for="lz-c">Che cosa abbiamo fatto</label><textarea id="lz-c" rows="2" placeholder="Si scrive da solo dal PDF della lezione">' + esc(l.contenuto || '') + '</textarea>'
+    + '<label for="lz-v">Link del video su Drive</label><input id="lz-v" value="' + link(l.video) + '" placeholder="Arriva da solo dalla registrazione di Meet">'
+    + '<label for="lz-p">Link del PDF su Drive</label><input id="lz-p" value="' + link(l.pdf) + '" placeholder="Arriva da solo dalla cartella dei PDF">'
+    + (l.pdf && altre.length ? '<label for="lz-s">Il PDF è di un’altra lezione?</label><select id="lz-s"><option value="">No, resta qui</option>' + altre.map((a) => '<option value="' + a.id + '">Spostalo su ' + esc(a.t) + '</option>').join('') + '</select>' : '')
+    + '<p id="lz-e" class="errore"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="tasto" id="lz-ok">Salva</button>'
+    + '<button class="tasto chiaro" id="lz-an">' + (l.annullata ? 'Ripristina la lezione' : 'Annulla la lezione') + '</button><button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Chiudi</button></div>';
+  d.querySelector('#lz-ok').onclick = async () => {
+    const r = await fetch('/admin/aula/api/lezione-dati', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ id, contenuto: d.querySelector('#lz-c').value, video: d.querySelector('#lz-v').value, pdf: d.querySelector('#lz-p').value }) });
+    const e = await r.json().catch(() => ({}));
+    if (!r.ok) { d.querySelector('#lz-e').textContent = e.errore || 'Non salvato. Riprova.'; return; }
+    const a = d.querySelector('#lz-s')?.value;
+    if (a) await api('lezione-sposta', { da: id, a, campo: 'pdf' });
+    d.close(); carica();
+  };
+  d.querySelector('#lz-an').onclick = async () => { d.close(); await annulla(id, l.annullata ? 0 : 1); };
+  d.showModal();
+}
+async function daDrive(b) { b.disabled = true; b.textContent = 'Controllo Drive…'; const e = await api('sincronizza', {}); b.textContent = e.errore ? 'Drive non risponde' : 'Trovati: ' + (e.pdf || 0) + ' PDF, ' + (e.video || 0) + ' video'; setTimeout(carica, 1200); }
 async function annulla(id, si) { await api('lezione-annulla', { id, annullata: !!si }); carica(); }
 async function esci(corso, studente) { if (confirm('Segnare che ha lasciato il corso da oggi?')) { await api('esci', { corso, studente }); carica(); } }
 async function paga(corso, studente, importo, bonifico) {

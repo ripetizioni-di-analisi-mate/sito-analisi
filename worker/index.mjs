@@ -55,6 +55,7 @@ import { inviaCodaPromemoria, provaPromemoria, inviaATutti, statoPromemoria, PAG
 import { creaTabellePrenotazioni, archivioPrenotazioni, gestisciPrenotazioni, avvisiLezioni } from './prenotazioni.mjs';
 import { creaTabelleGruppi, archivioGruppi, archivioFileGruppi, gestisciGruppi } from './gruppi.mjs';
 import { creaTabelleAula, archivioAula, gestisciAula, manutenzioneAula } from './aula.mjs';
+import { sincronizzaAula } from './aula-drive.mjs';
 import { creaTabelleInviti, archivioInviti, gestisciInviti, registraInvitato, dopoAcquistoMateria, scontoInvito } from './inviti.mjs';
 import { creaTabelleBenvenuto, archivioBenvenuto, gestisciBenvenuto, scontoBenvenuto } from './benvenuto.mjs';
 import { creaTabelleCodiciPromo, archivioCodiciPromo, gestisciCodiciPromo } from './codici-promo.mjs';
@@ -97,6 +98,7 @@ function quizScienzaRiservato(lingua, personale = false) {
 }
 const CRON_PROMEMORIA = '30 16 * * *';
 const CRON_LEZIONI = '58 * * * *'; // link di Meet 2 minuti prima delle lezioni (worker/prenotazioni.mjs)
+const CRON_AULA = '*/3 * * * *'; // corsi dal vivo: PDF, registrazioni e richieste di accesso ai video su Drive (worker/aula-drive.mjs)
 // Videocorsi: l'acquisto registra `video-<slug>` e sblocca le materie collegate.
 const VIDEO = Object.fromEntries(VIDEOCORSI.map((v) => [chiaveVideo(v.slug), v]));
 const conMaterieDeiVideo = (chiavi) => [...new Set(chiavi.flatMap((k) => (VIDEO[k] ? [k, ...VIDEO[k].sblocca] : [k])))];
@@ -1063,6 +1065,12 @@ export default {
   // Cron di Cloudflare (wrangler.jsonc → triggers): ogni mattina il banco di prova di Pi.
   // Alle 16:30 UTC (17:30 in Italia d'inverno) i promemoria per tornare a studiare (worker/promemoria.mjs).
   async scheduled(evento, env, ctx) {
+    if (evento.cron === CRON_AULA) {
+      // Senza lezioni recenti né video appena aperti il giro si ferma alla prima lettura dell'archivio.
+      ctx.waitUntil(sincronizzaAula(env, aDO).then((r) => { if (r.pdf || r.video || r.riassunti || r.accessi) console.log('aula drive', JSON.stringify(r)); })
+        .catch((e) => console.log('aula drive', String(e?.message || e))));
+      return;
+    }
     if (evento.cron === CRON_LEZIONI) {
       ctx.waitUntil(aDO(env, '/ori-pulisci').catch(() => console.error('orientamento: pulizia rinviata')));
       ctx.waitUntil(avvisiLezioni(env, aDO, firmaToken).then((r) => { if (r.lezioni) console.log('avvisi lezioni', JSON.stringify(r)); })
@@ -1207,7 +1215,8 @@ export default {
 
     // ===== Aula: pannello /admin/aula, pagine degli studenti /aula, SMS della banca (worker/aula.mjs) =====
     if (p === '/aula' || p.startsWith('/aula/') || p.startsWith('/api/aula/') || p === '/admin/aula' || p.startsWith('/admin/aula/')) {
-      const r = await gestisciAula(req, env, ctx, p, { aDO, firmaToken, leggiToken, json, leggiCookie, emailValida, normalizza });
+      const r = await gestisciAula(req, env, ctx, p, { aDO, firmaToken, leggiToken, json, leggiCookie, emailValida, normalizza,
+        utenteCollegato: (richiesta) => utenteCollegato(env, richiesta) });
       if (r) return r;
     }
 
