@@ -1,0 +1,1895 @@
+{
+  "abilita": {
+    "fisica-2/carica-e-coulomb": [
+      "Carga, cuantización y conservación",
+      "Conductores, aislantes e inducción",
+      "Reparto de la carga por contacto",
+      "Ley de Coulomb y principio de acción y reacción",
+      "Dependencia respecto a las cargas, la distancia y el medio",
+      "Superposición de fuerzas sobre cargas alineadas",
+      "Fuerzas sobre cargas en el plano",
+      "Equilibrio de cargas"
+    ],
+    "fisica-2/campo-elettrico": [
+      "Definición del campo y fuerza sobre una carga",
+      "Campo de cargas puntuales y superposición",
+      "Líneas de campo",
+      "Campo de un dipolo eléctrico",
+      "Dipolo en un campo externo",
+      "Distribuciones continuas en hilos y anillos",
+      "Disco y plano infinito",
+      "Movimiento de una carga en un campo uniforme"
+    ],
+    "fisica-2/legge-di-gauss": [
+      "Flujo a través de una superficie",
+      "Ley de Gauss y carga encerrada",
+      "Flujo parcial por simetría o cierre de la superficie",
+      "Elección de la superficie gaussiana",
+      "Campo con simetría esférica",
+      "Campo con simetría cilíndrica",
+      "Campo con simetría plana",
+      "Forma local de la ley de Gauss"
+    ],
+    "fisica-2/potenziale-elettrico": [
+      "Trabajo y campo conservativo",
+      "Diferencia de potencial y energía potencial",
+      "Potencial de cargas puntuales",
+      "Potencial de distribuciones continuas",
+      "Superficies equipotenciales",
+      "Relación entre el campo y el gradiente del potencial",
+      "Energía de un sistema de cargas",
+      "Movimiento de cargas y conservación de la energía"
+    ],
+    "fisica-2/conduttori-e-condensatori": [
+      "Conductores en equilibrio y cavidades",
+      "Campo en la superficie de un conductor",
+      "Capacidad y relación Q = CV",
+      "Condensadores planos, esféricos y cilíndricos",
+      "Condensadores en serie y en paralelo",
+      "Energía del condensador y del campo",
+      "Carga constante o tensión constante",
+      "Dieléctricos y láminas en los condensadores"
+    ],
+    "fisica-2/corrente-e-circuiti": [
+      "Corriente y densidad de corriente",
+      "Resistencia y resistividad",
+      "Potencia y efecto Joule",
+      "Generadores reales",
+      "Resistores en serie y en paralelo",
+      "Leyes de Kirchhoff e instrumentos de medida",
+      "Carga y descarga en circuitos RC"
+    ],
+    "fisica-2/campo-magnetico": [
+      "Campo magnético y fuerza de Lorentz",
+      "Sentido de la fuerza de Lorentz",
+      "Movimiento circular en un campo uniforme",
+      "Movimiento helicoidal y regiones con campo magnético",
+      "Selector de velocidades y espectrómetro",
+      "Efecto Hall",
+      "Fuerza magnética sobre un hilo",
+      "Momento magnético y momento de las fuerzas sobre una espira"
+    ],
+    "fisica-2/sorgenti-del-campo-magnetico": [
+      "Ley de Biot-Savart para tramos, espiras y arcos",
+      "Campo de un hilo rectilíneo infinito",
+      "Fuerza entre hilos paralelos",
+      "Ley de Ampère y corriente encerrada",
+      "Ley de Ampère con simetría cilíndrica",
+      "Solenoide y toroide",
+      "Flujo magnético y ley de Gauss",
+      "Materiales magnéticos"
+    ],
+    "fisica-2/induzione-elettromagnetica": [
+      "Flujo y ley de Faraday",
+      "Sentido de la corriente inducida y ley de Lenz",
+      "F.e.m. de movimiento y varilla sobre raíles",
+      "Espira giratoria y alternador",
+      "Campo eléctrico inducido",
+      "Inductancia y f.e.m. autoinducida",
+      "Circuito RL",
+      "Energía magnética e inducción mutua"
+    ],
+    "fisica-2/circuiti-in-corrente-alternata": [
+      "Oscilaciones en el circuito LC",
+      "Circuito RLC libre y amortiguamiento",
+      "Magnitudes sinusoidales y valores eficaces",
+      "Reactancias y desfases de los componentes",
+      "Fasores e impedancia de los circuitos",
+      "Resonancia y banda de paso",
+      "Potencia media y factor de potencia",
+      "Transformador y transporte de energía"
+    ],
+    "fisica-2/equazioni-di-maxwell-e-onde": [
+      "Corriente de desplazamiento y ley de Ampère-Maxwell",
+      "Ecuaciones de Maxwell en forma integral",
+      "Ecuaciones de Maxwell en forma local",
+      "Ecuación de ondas y propagación",
+      "Ondas planas armónicas",
+      "Ondas en medios materiales",
+      "Energía, intensidad y vector de Poynting",
+      "Cantidad de movimiento y presión de radiación"
+    ],
+    "fisica-2/ottica": [
+      "Índice de refracción y ley de Snell",
+      "Reflexión total y ángulo límite",
+      "Espejos planos y esféricos",
+      "Ecuación de las lentes y potencia óptica",
+      "Imágenes formadas por lentes y sistemas de lentes",
+      "Interferencia y experimento de Young",
+      "Difracción por una rendija y redes de difracción",
+      "Polarización y leyes de Malus y de Brewster"
+    ]
+  },
+  "rimandi": {
+    "fisica-2/carica-e-coulomb": [
+      {
+        "t": [
+          {
+            "id": "carga-eléctrica",
+            "titolo": "Carga eléctrica"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-1/grandezze-e-vettori#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "conductores-y-aislantes",
+            "titolo": "Conductores y aislantes"
+          },
+          {
+            "id": "electrización",
+            "titolo": "Electrización"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "electrización",
+            "titolo": "Electrización"
+          },
+          {
+            "id": "conductores-y-aislantes",
+            "titolo": "Conductores y aislantes"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Cargas tras el contacto entre esferas conductoras"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "ley-de-coulomb",
+            "titolo": "Ley de Coulomb"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Fuerzas entre dos cargas puntuales"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#2",
+          "fisica-1/leggi-di-newton#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ley-de-coulomb",
+            "titolo": "Ley de Coulomb"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Fuerzas entre dos cargas puntuales"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "principio-de-superposición",
+            "titolo": "Principio de superposición"
+          },
+          {
+            "id": "fuerzas-sobre-cargas-alineadas",
+            "titolo": "Fuerzas sobre cargas alineadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Fuerzas sobre cargas alineadas"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerzas-sobre-cargas-en-el-plano",
+            "titolo": "Fuerzas sobre cargas en el plano"
+          },
+          {
+            "id": "principio-de-superposición",
+            "titolo": "Principio de superposición"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Fuerzas sobre cargas en el plano"
+          },
+          {
+            "n": 7,
+            "titolo": "Fuerzas en configuraciones simétricas de cargas"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#3",
+          "fisica-1/grandezze-e-vettori#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "equilibrio-de-cargas",
+            "titolo": "Equilibrio de cargas"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Posiciones de equilibrio de cargas en una recta"
+          },
+          {
+            "n": 6,
+            "titolo": "Equilibrio de cargas sometidas también a fuerzas mecánicas"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#1",
+          "fisica-1/lavoro-ed-energia#3"
+        ]
+      }
+    ],
+    "fisica-2/campo-elettrico": [
+      {
+        "t": [
+          {
+            "id": "definición-del-campo-eléctrico",
+            "titolo": "Definición del campo eléctrico"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-2/carica-e-coulomb#3",
+          "fisica-1/grandezze-e-vettori#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "campo-de-cargas-puntuales",
+            "titolo": "Campo de cargas puntuales"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Campos de cargas puntuales alineadas"
+          },
+          {
+            "n": 2,
+            "titolo": "Campos de cargas puntuales en el plano"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#4",
+          "fisica-2/carica-e-coulomb#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "líneas-de-campo",
+            "titolo": "Líneas de campo"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "dipolo-eléctrico",
+            "titolo": "Dipolo eléctrico"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Dipolos eléctricos"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#4",
+          "analisi-1/derivate#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "dipolo-eléctrico",
+            "titolo": "Dipolo eléctrico"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Dipolos eléctricos"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6",
+          "fisica-1/oscillazioni#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "distribuciones-continuas-de-carga",
+            "titolo": "Distribuciones continuas de carga"
+          },
+          {
+            "id": "anillo-e-hilo-cargados",
+            "titolo": "Anillo e hilo cargados"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Campos de distribuciones lineales de carga"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#2",
+          "analisi-2/curve-e-integrali-di-linea#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "disco-y-plano-infinito",
+            "titolo": "Disco y plano infinito"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Campos de discos y planos cargados"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#2",
+          "fisica-1/grandezze-e-vettori#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimiento-de-una-carga-en-un-campo-uniforme",
+            "titolo": "Movimiento de una carga en un campo uniforme"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Movimientos de cargas en un campo eléctrico uniforme"
+          },
+          {
+            "n": 7,
+            "titolo": "Equilibrio y oscilaciones de cuerpos cargados en un campo eléctrico"
+          }
+        ],
+        "b": [
+          "fisica-1/moto-nel-piano#1",
+          "fisica-1/leggi-di-newton#0"
+        ]
+      }
+    ],
+    "fisica-2/legge-di-gauss": [
+      {
+        "t": [
+          {
+            "id": "flujo-del-campo-eléctrico",
+            "titolo": "Flujo del campo eléctrico"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Flujos a través de superficies planas y cerradas"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#5",
+          "analisi-2/superfici-e-flussi#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ley-de-gauss",
+            "titolo": "Ley de Gauss"
+          },
+          {
+            "id": "flujo-a-través-de-una-superficie-cerrada",
+            "titolo": "Flujo a través de una superficie cerrada"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Flujos a través de superficies planas y cerradas"
+          },
+          {
+            "n": 2,
+            "titolo": "Flujos del campo de cargas puntuales"
+          }
+        ],
+        "b": [
+          "fisica-2/campo-elettrico#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "flujo-a-través-de-una-superficie-cerrada",
+            "titolo": "Flujo a través de una superficie cerrada"
+          },
+          {
+            "id": "ley-de-gauss",
+            "titolo": "Ley de Gauss"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Flujos del campo de cargas puntuales"
+          },
+          {
+            "n": 1,
+            "titolo": "Flujos a través de superficies planas y cerradas"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "cálculo-del-campo-mediante-la-ley-de-gauss",
+            "titolo": "Cálculo del campo mediante la ley de Gauss"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-2/campo-elettrico#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "distribuciones-con-simetría-esférica",
+            "titolo": "Distribuciones con simetría esférica"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Esferas y cortezas esféricas cargadas"
+          },
+          {
+            "n": 4,
+            "titolo": "Esferas con densidad no uniforme y sistemas concéntricos"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "distribuciones-con-simetría-cilíndrica",
+            "titolo": "Distribuciones con simetría cilíndrica"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Hilos y cilindros cargados"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "distribuciones-con-simetría-plana",
+            "titolo": "Distribuciones con simetría plana"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Planos y láminas cargados"
+          }
+        ],
+        "b": [
+          "fisica-2/campo-elettrico#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "forma-local-de-la-ley-de-gauss",
+            "titolo": "Forma local de la ley de Gauss"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Densidad de carga a partir de la forma local de la ley de Gauss"
+          }
+        ],
+        "b": [
+          "analisi-2/superfici-e-flussi#5",
+          "analisi-2/superfici-e-flussi#6"
+        ]
+      }
+    ],
+    "fisica-2/potenziale-elettrico": [
+      {
+        "t": [
+          {
+            "id": "trabajo-de-la-fuerza-eléctrica",
+            "titolo": "Trabajo de la fuerza eléctrica"
+          },
+          {
+            "id": "carácter-conservativo-del-campo-electrostático",
+            "titolo": "Carácter conservativo del campo electrostático"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Trabajo de la fuerza eléctrica y diferencias de potencial"
+          }
+        ],
+        "b": [
+          "fisica-1/lavoro-ed-energia#3",
+          "analisi-2/campi-vettoriali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-potencial-eléctrica",
+            "titolo": "Energía potencial eléctrica"
+          },
+          {
+            "id": "potencial-eléctrico-y-diferencia-de-potencial",
+            "titolo": "Potencial eléctrico y diferencia de potencial"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Trabajo de la fuerza eléctrica y diferencias de potencial"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#5",
+          "fisica-2/campo-elettrico#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "potencial-de-cargas-puntuales",
+            "titolo": "Potencial de cargas puntuales"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Potenciales de sistemas de cargas puntuales"
+          }
+        ],
+        "b": [
+          "fisica-2/carica-e-coulomb#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "potencial-de-distribuciones-continuas",
+            "titolo": "Potencial de distribuciones continuas"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Potencial de distribuciones continuas de carga"
+          },
+          {
+            "n": 6,
+            "titolo": "Potencial de distribuciones con simetría esférica y cilíndrica"
+          }
+        ],
+        "b": [
+          "fisica-2/legge-di-gauss#4",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "superficies-equipotenciales",
+            "titolo": "Superficies equipotenciales"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-2/campo-elettrico#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "campo-a-partir-del-gradiente-del-potencial",
+            "titolo": "Campo a partir del gradiente del potencial"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Campos eléctricos obtenidos a partir del potencial"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-de-un-sistema-de-cargas",
+            "titolo": "Energía de un sistema de cargas"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Energía electrostática de sistemas de cargas"
+          }
+        ],
+        "b": [
+          "fisica-2/carica-e-coulomb#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimiento-de-cargas-y-conservación-de-la-energía",
+            "titolo": "Movimiento de cargas y conservación de la energía"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Partículas cargadas aceleradas por diferencias de potencial"
+          }
+        ],
+        "b": [
+          "fisica-1/lavoro-ed-energia#4",
+          "fisica-1/lavoro-ed-energia#2"
+        ]
+      }
+    ],
+    "fisica-2/conduttori-e-condensatori": [
+      {
+        "t": [
+          {
+            "id": "conductores-en-equilibrio-electrostático",
+            "titolo": "Conductores en equilibrio electrostático"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Conductores en equilibrio electrostático"
+          }
+        ],
+        "b": [
+          "fisica-2/legge-di-gauss#1",
+          "fisica-2/potenziale-elettrico#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "campo-en-la-superficie-y-poder-de-las-puntas",
+            "titolo": "Campo en la superficie y poder de las puntas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Conductores en equilibrio electrostático"
+          },
+          {
+            "n": 2,
+            "titolo": "Condensadores planos"
+          }
+        ],
+        "b": [
+          "fisica-2/legge-di-gauss#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "capacidad-de-un-conductor-y-condensadores",
+            "titolo": "Capacidad de un conductor y condensadores"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Condensadores esféricos y cilíndricos"
+          }
+        ],
+        "b": [
+          "fisica-2/potenziale-elettrico#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "condensadores-planos-esféricos-y-cilíndricos",
+            "titolo": "Condensadores planos, esféricos y cilíndricos"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Condensadores planos"
+          },
+          {
+            "n": 4,
+            "titolo": "Condensadores esféricos y cilíndricos"
+          }
+        ],
+        "b": [
+          "fisica-2/legge-di-gauss#4",
+          "fisica-2/potenziale-elettrico#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "condensadores-en-serie-y-en-paralelo",
+            "titolo": "Condensadores en serie y en paralelo"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Condensadores en serie y en paralelo"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "energía-del-condensador-y-del-campo-eléctrico",
+            "titolo": "Energía del condensador y del campo eléctrico"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Energía y fuerzas en los condensadores"
+          }
+        ],
+        "b": [
+          "fisica-2/potenziale-elettrico#1",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "dieléctricos",
+            "titolo": "Dieléctricos"
+          },
+          {
+            "id": "capacidad-de-un-conductor-y-condensadores",
+            "titolo": "Capacidad de un conductor y condensadores"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Condensadores llenos de dieléctrico"
+          }
+        ],
+        "b": [
+          "fisica-2/carica-e-coulomb#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "dieléctricos",
+            "titolo": "Dieléctricos"
+          },
+          {
+            "id": "condensadores-parcialmente-llenos-de-dieléctrico",
+            "titolo": "Condensadores parcialmente llenos de dieléctrico"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Condensadores llenos de dieléctrico"
+          },
+          {
+            "n": 7,
+            "titolo": "Condensadores con láminas y con llenado parcial de dieléctrico"
+          }
+        ],
+        "b": [
+          "fisica-2/legge-di-gauss#6"
+        ]
+      }
+    ],
+    "fisica-2/corrente-e-circuiti": [
+      {
+        "t": [
+          {
+            "id": "corriente-eléctrica-y-densidad-de-corriente",
+            "titolo": "Corriente eléctrica y densidad de corriente"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Corrientes, cargas transportadas y velocidades de deriva"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4",
+          "fisica-1/grandezze-e-vettori#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ley-de-ohm-y-resistencia",
+            "titolo": "Ley de Ohm y resistencia"
+          },
+          {
+            "id": "resistividad-y-temperatura",
+            "titolo": "Resistividad y temperatura"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Resistencias de hilos y dependencia con la temperatura"
+          }
+        ],
+        "b": [
+          "fisica-2/potenziale-elettrico#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "potencia-y-efecto-joule",
+            "titolo": "Potencia y efecto Joule"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Potencias eléctricas y efecto Joule"
+          }
+        ],
+        "b": [
+          "fisica-1/lavoro-ed-energia#0",
+          "fisica-2/potenziale-elettrico#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "generadores-y-fuerza-electromotriz",
+            "titolo": "Generadores y fuerza electromotriz"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Generadores reales y máxima transferencia de potencia"
+          }
+        ],
+        "b": [
+          "fisica-1/lavoro-ed-energia#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "resistencias-en-serie-y-en-paralelo",
+            "titolo": "Resistencias en serie y en paralelo"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Redes de resistencias en serie y en paralelo"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "leyes-de-kirchhoff",
+            "titolo": "Leyes de Kirchhoff"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Circuitos de varias mallas y leyes de Kirchhoff"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#3",
+          "fisica-2/potenziale-elettrico#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "carga-y-descarga-del-condensador-en-un-circuito-rc",
+            "titolo": "Carga y descarga del condensador en un circuito RC"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Carga y descarga de condensadores en circuitos RC"
+          }
+        ],
+        "b": [
+          "fisica-2/conduttori-e-condensatori#5",
+          "analisi-1/equazioni-differenziali#2"
+        ]
+      }
+    ],
+    "fisica-2/campo-magnetico": [
+      {
+        "t": [
+          {
+            "id": "campo-magnético-y-líneas-de-campo",
+            "titolo": "Campo magnético y líneas de campo"
+          },
+          {
+            "id": "fuerza-de-lorentz",
+            "titolo": "Fuerza de Lorentz"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Fuerzas de Lorentz sobre cargas en movimiento"
+          }
+        ],
+        "b": [
+          "fisica-2/campo-elettrico#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerza-de-lorentz",
+            "titolo": "Fuerza de Lorentz"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Fuerzas de Lorentz sobre cargas en movimiento"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimiento-de-una-carga-en-un-campo-magnético-uniforme",
+            "titolo": "Movimiento de una carga en un campo magnético uniforme"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Movimientos circulares en un campo magnético uniforme"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#6",
+          "fisica-1/moto-nel-piano#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimiento-de-una-carga-en-un-campo-magnético-uniforme",
+            "titolo": "Movimiento de una carga en un campo magnético uniforme"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Movimientos helicoidales y desviaciones en regiones con campo magnético"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#3",
+          "fisica-1/moto-nel-piano#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "selector-de-velocidades-y-espectrómetro-de-masas",
+            "titolo": "Selector de velocidades y espectrómetro de masas"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Selectores de velocidades y espectrómetros de masas"
+          }
+        ],
+        "b": [
+          "fisica-2/potenziale-elettrico#7",
+          "fisica-2/campo-elettrico#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "efecto-hall",
+            "titolo": "Efecto Hall"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Medidas mediante el efecto Hall"
+          }
+        ],
+        "b": [
+          "fisica-2/corrente-e-circuiti#0",
+          "fisica-2/potenziale-elettrico#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerza-magnética-sobre-un-hilo-por-el-que-circula-una-corriente",
+            "titolo": "Fuerza magnética sobre un hilo por el que circula una corriente"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Fuerzas magnéticas sobre hilos por los que circula corriente"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6",
+          "fisica-1/leggi-di-newton#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "momento-de-las-fuerzas-sobre-una-espira",
+            "titolo": "Momento de las fuerzas sobre una espira"
+          },
+          {
+            "id": "momento-magnético-y-energía-de-una-espira",
+            "titolo": "Momento magnético y energía de una espira"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Momentos de las fuerzas sobre espiras y bobinas"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#0",
+          "fisica-1/grandezze-e-vettori#6"
+        ]
+      }
+    ],
+    "fisica-2/sorgenti-del-campo-magnetico": [
+      {
+        "t": [
+          {
+            "id": "ley-de-biot-savart",
+            "titolo": "Ley de Biot-Savart"
+          },
+          {
+            "id": "campo-de-una-espira-y-de-un-arco",
+            "titolo": "Campo de una espira y de un arco"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Campos de espiras y de arcos de circunferencia"
+          },
+          {
+            "n": 4,
+            "titolo": "Campos de tramos rectilíneos y de espiras poligonales"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6",
+          "analisi-1/integrali#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "campo-de-un-hilo-rectilíneo",
+            "titolo": "Campo de un hilo rectilíneo"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Campos de hilos rectilíneos infinitos"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#4",
+          "fisica-1/grandezze-e-vettori#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerza-entre-hilos-paralelos-y-definición-del-amperio",
+            "titolo": "Fuerza entre hilos paralelos y definición del amperio"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Fuerzas entre hilos paralelos"
+          }
+        ],
+        "b": [
+          "fisica-2/campo-magnetico#6",
+          "fisica-1/grandezze-e-vettori#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ley-de-ampère",
+            "titolo": "Ley de Ampère"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-2/curve-e-integrali-di-linea#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "aplicaciones-de-la-ley-de-ampère",
+            "titolo": "Aplicaciones de la ley de Ampère"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Ley de Ampère para distribuciones con simetría cilíndrica"
+          }
+        ],
+        "b": [
+          "fisica-2/corrente-e-circuiti#0",
+          "analisi-2/integrali-doppi-e-tripli#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "solenoide-y-toroide",
+            "titolo": "Solenoide y toroide"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Solenoides y toroides"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "flujo-del-campo-magnético-y-ley-de-gauss",
+            "titolo": "Flujo del campo magnético y ley de Gauss"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Flujos del campo magnético"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#5",
+          "fisica-2/legge-di-gauss#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "materiales-magnéticos",
+            "titolo": "Materiales magnéticos"
+          }
+        ],
+        "s": [],
+        "b": []
+      }
+    ],
+    "fisica-2/induzione-elettromagnetica": [
+      {
+        "t": [
+          {
+            "id": "flujo-concatenado-y-ley-de-faraday-neumann-lenz",
+            "titolo": "Flujo concatenado y ley de Faraday-Neumann-Lenz"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Fuerzas electromotrices inducidas por campos variables"
+          }
+        ],
+        "b": [
+          "fisica-2/sorgenti-del-campo-magnetico#6",
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "corriente-inducida-y-ley-de-lenz",
+            "titolo": "Corriente inducida y ley de Lenz"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Sentidos de las corrientes inducidas"
+          }
+        ],
+        "b": [
+          "fisica-2/sorgenti-del-campo-magnetico#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerza-electromotriz-de-movimiento",
+            "titolo": "Fuerza electromotriz de movimiento"
+          },
+          {
+            "id": "fuerzas-y-balance-energético-de-una-varilla-sobre-raíles",
+            "titolo": "Fuerzas y balance energético de una varilla sobre raíles"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Varillas en movimiento sobre raíles"
+          }
+        ],
+        "b": [
+          "fisica-2/campo-magnetico#0",
+          "fisica-1/leggi-di-newton#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "espira-giratoria-y-alternador",
+            "titolo": "Espira giratoria y alternador"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Espiras giratorias y alternadores"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1",
+          "fisica-1/corpo-rigido#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "campo-eléctrico-inducido",
+            "titolo": "Campo eléctrico inducido"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-2/potenziale-elettrico#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "autoinducción-e-inductancia",
+            "titolo": "Autoinducción e inductancia"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Inductancias y fuerzas electromotrices autoinducidas"
+          }
+        ],
+        "b": [
+          "fisica-2/sorgenti-del-campo-magnetico#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "circuito-rl",
+            "titolo": "Circuito RL"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Circuitos RL en régimen transitorio"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#2",
+          "fisica-2/corrente-e-circuiti#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-del-campo-magnético",
+            "titolo": "Energía del campo magnético"
+          },
+          {
+            "id": "inducción-mutua",
+            "titolo": "Inducción mutua"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Energía magnética e inductancias mutuas"
+          }
+        ],
+        "b": [
+          "fisica-2/conduttori-e-condensatori#5",
+          "analisi-1/integrali#4"
+        ]
+      }
+    ],
+    "fisica-2/circuiti-in-corrente-alternata": [
+      {
+        "t": [
+          {
+            "id": "circuito-lc-y-oscilaciones-eléctricas",
+            "titolo": "Circuito LC y oscilaciones eléctricas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Oscilaciones libres en circuitos LC"
+          }
+        ],
+        "b": [
+          "fisica-1/oscillazioni#2",
+          "fisica-2/induzione-elettromagnetica#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "circuito-rlc-en-serie-y-oscilaciones-amortiguadas",
+            "titolo": "Circuito RLC en serie y oscilaciones amortiguadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Oscilaciones amortiguadas en circuitos RLC"
+          }
+        ],
+        "b": [
+          "fisica-1/oscillazioni#5",
+          "analisi-1/equazioni-differenziali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tensiones-y-corrientes-alternas",
+            "titolo": "Tensiones y corrientes alternas"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Resistencias, condensadores e inductores en corriente alterna"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#0",
+          "precorso/goniometriche#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "resistencia-condensador-e-inductor-en-corriente-alterna",
+            "titolo": "Resistencia, condensador e inductor en corriente alterna"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Resistencias, condensadores e inductores en corriente alterna"
+          }
+        ],
+        "b": [
+          "fisica-2/conduttori-e-condensatori#2",
+          "fisica-2/induzione-elettromagnetica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fasores",
+            "titolo": "Fasores"
+          },
+          {
+            "id": "circuito-rlc-en-serie-en-régimen-sinusoidal",
+            "titolo": "Circuito RLC en serie en régimen sinusoidal"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Impedancia y desfase en circuitos en serie"
+          }
+        ],
+        "b": [
+          "analisi-1/numeri-complessi#2",
+          "analisi-1/numeri-complessi#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "resonancia",
+            "titolo": "Resonancia"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Resonancia y banda de paso en circuitos RLC en serie"
+          }
+        ],
+        "b": [
+          "fisica-1/oscillazioni#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "potencia-en-corriente-alterna",
+            "titolo": "Potencia en corriente alterna"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Potencia media y factor de potencia"
+          }
+        ],
+        "b": [
+          "fisica-2/corrente-e-circuiti#2",
+          "precorso/goniometriche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "transformador",
+            "titolo": "Transformador"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Transformadores y transporte de energía eléctrica"
+          }
+        ],
+        "b": [
+          "fisica-2/induzione-elettromagnetica#0"
+        ]
+      }
+    ],
+    "fisica-2/equazioni-di-maxwell-e-onde": [
+      {
+        "t": [
+          {
+            "id": "corriente-de-desplazamiento",
+            "titolo": "Corriente de desplazamiento"
+          },
+          {
+            "id": "ley-de-ampère-maxwell",
+            "titolo": "Ley de Ampère-Maxwell"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Corrientes de desplazamiento en condensadores"
+          },
+          {
+            "n": 4,
+            "titolo": "Campos magnéticos producidos por campos eléctricos variables"
+          }
+        ],
+        "b": [
+          "fisica-2/conduttori-e-condensatori#3",
+          "fisica-2/sorgenti-del-campo-magnetico#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-de-maxwell",
+            "titolo": "Ecuaciones de Maxwell"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-2/legge-di-gauss#1",
+          "fisica-2/induzione-elettromagnetica#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "forma-local-de-las-ecuaciones-de-maxwell",
+            "titolo": "Forma local de las ecuaciones de Maxwell"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Campos de ondas dados en forma analítica"
+          }
+        ],
+        "b": [
+          "analisi-2/superfici-e-flussi#5",
+          "analisi-2/superfici-e-flussi#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuación-de-ondas-y-velocidad-de-la-luz",
+            "titolo": "Ecuación de ondas y velocidad de la luz"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Campos de ondas dados en forma analítica"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "fisica-1/cinematica-1d#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ondas-planas-armónicas",
+            "titolo": "Ondas planas armónicas"
+          },
+          {
+            "id": "espectro-electromagnético",
+            "titolo": "Espectro electromagnético"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Ondas armónicas y relación entre los campos"
+          }
+        ],
+        "b": [
+          "fisica-1/oscillazioni#0",
+          "fisica-1/grandezze-e-vettori#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "espectro-electromagnético",
+            "titolo": "Espectro electromagnético"
+          },
+          {
+            "id": "ecuación-de-ondas-y-velocidad-de-la-luz",
+            "titolo": "Ecuación de ondas y velocidad de la luz"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-2/conduttori-e-condensatori#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-y-vector-de-poynting",
+            "titolo": "Energía y vector de Poynting"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Intensidad de las ondas electromagnéticas"
+          },
+          {
+            "n": 6,
+            "titolo": "Densidad de energía y energía transportada por las ondas"
+          }
+        ],
+        "b": [
+          "fisica-1/lavoro-ed-energia#0",
+          "fisica-1/grandezze-e-vettori#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cantidad-de-movimiento-y-presión-de-radiación",
+            "titolo": "Cantidad de movimiento y presión de radiación"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Presiones y fuerzas ejercidas por la radiación"
+          }
+        ],
+        "b": [
+          "fisica-1/quantita-di-moto#0",
+          "fisica-1/leggi-di-newton#0"
+        ]
+      }
+    ],
+    "fisica-2/ottica": [
+      {
+        "t": [
+          {
+            "id": "luz-rayos-e-índice-de-refracción",
+            "titolo": "Luz, rayos e índice de refracción"
+          },
+          {
+            "id": "reflexión-y-refracción",
+            "titolo": "Reflexión y refracción"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Refracciones mediante la ley de Snell"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reflexión-total",
+            "titolo": "Reflexión total"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Reflexiones totales y ángulos límite"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "espejos-planos-y-esféricos",
+            "titolo": "Espejos planos y esféricos"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Imágenes formadas por espejos esféricos"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "lentes-delgadas",
+            "titolo": "Lentes delgadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Imágenes formadas por lentes delgadas"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "lentes-delgadas",
+            "titolo": "Lentes delgadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Imágenes formadas por lentes delgadas"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "interferencia-y-experimento-de-young",
+            "titolo": "Interferencia y experimento de Young"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Interferencias de dos rendijas"
+          }
+        ],
+        "b": [
+          "fisica-2/equazioni-di-maxwell-e-onde#4",
+          "precorso/goniometriche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "difracción-por-una-rendija",
+            "titolo": "Difracción por una rendija"
+          },
+          {
+            "id": "red-de-difracción",
+            "titolo": "Red de difracción"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Difracción por una rendija y redes de difracción"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "polarización",
+            "titolo": "Polarización"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Polarizadores, ley de Malus y ángulo de Brewster"
+          }
+        ],
+        "b": [
+          "fisica-2/equazioni-di-maxwell-e-onde#6",
+          "precorso/goniometriche#0"
+        ]
+      }
+    ]
+  },
+  "errori": {}
+}

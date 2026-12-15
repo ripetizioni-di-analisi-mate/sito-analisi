@@ -302,6 +302,21 @@ export const ALIAS_EN: Record<string, string[]> = {
 };
 
 export const ALIAS_ES: Record<string, string[]> = {
+  // Fisica 2
+  'legge di coulomb': ['Fuerza de Coulomb', 'Ley de las cargas eléctricas'],
+  'legge di gauss': ['Teorema de Gauss para el campo eléctrico', 'Ley del flujo eléctrico'],
+  'legge di gauss per il campo magnetico': ['Ley de Gauss del magnetismo', 'Teorema de Gauss para el campo magnético'],
+  'legge di ampère': ['Teorema de Ampère', 'Ley de circulación de Ampère'],
+  'legge di ampère-maxwell': ['Ley de Ampère generalizada', 'Corriente de desplazamiento'],
+  'legge di biot-savart': ['Ley de Biot y Savart'],
+  'legge di faraday-neumann-lenz': ['Ley de Faraday', 'Ley de inducción electromagnética', 'Ley de Faraday-Lenz'],
+  'legge di ohm': ['Primera ley de Ohm'],
+  'legge di ohm in forma locale': ['Ley de Ohm microscópica', 'Forma diferencial de la ley de Ohm'],
+  'legge di snell': ['Ley de la refracción', 'Ley de Snell-Descartes'],
+  'legge di malus': ['Ley de Malus para la luz polarizada'],
+  'equazioni di maxwell in forma integrale': ['Forma integral de las ecuaciones de Maxwell'],
+  'equazioni di maxwell in forma locale': ['Ecuaciones de Maxwell en forma diferencial'],
+  'principio di huygens-fresnel': ['Principio de Huygens'],
   // Analisi 3
   'teorema dei residui': ['Teorema de los residuos de Cauchy'],
   'formula integrale di cauchy': ['Fórmula de Cauchy', 'Fórmula de representación de Cauchy'],
