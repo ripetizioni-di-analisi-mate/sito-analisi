@@ -1,0 +1,1731 @@
+{
+  "abilita": {
+    "fisica-1/cinematica-1d": [
+      "Velocidad media y movimiento uniforme",
+      "Movimiento uniformemente acelerado",
+      "Caída libre y lanzamiento vertical",
+      "Gráficas del movimiento y áreas",
+      "Velocidad y aceleración a partir de la ecuación horaria",
+      "De la aceleración a la ecuación horaria",
+      "Aceleración dependiente de la velocidad"
+    ],
+    "fisica-1/corpo-rigido": [
+      "Magnitudes angulares y momento de una fuerza",
+      "Momento de inercia y teorema de Steiner",
+      "Ecuación del movimiento de rotación",
+      "Energía en los movimientos de rotación",
+      "Conservación del momento angular",
+      "Rodadura sin deslizamiento",
+      "Equilibrio estático"
+    ],
+    "fisica-1/fluidi": [
+      "Presión y ley de Stevin",
+      "Tubos en U, barómetros y manómetros",
+      "Principio de Pascal y prensa hidráulica",
+      "Empuje de Arquímedes y peso aparente",
+      "Flotación",
+      "Caudal y ecuación de continuidad",
+      "Bernoulli, Torricelli y Venturi",
+      "Viscosidad"
+    ],
+    "fisica-1/grandezze-e-vettori": [
+      "Conversión de unidades",
+      "Análisis dimensional",
+      "Notación científica y cifras significativas",
+      "Componentes de un vector",
+      "Suma y diferencia de vectores",
+      "Producto escalar y trabajo",
+      "Producto vectorial y momento",
+      "Derivada de un vector"
+    ],
+    "fisica-1/gravitazione": [
+      "Ley de gravitación universal",
+      "Campo y potencial de varias masas",
+      "Energía potencial y velocidad de escape",
+      "Gravedad a distintas alturas y profundidades",
+      "Velocidad y período en órbitas circulares",
+      "Energía de los satélites",
+      "Leyes de Kepler"
+    ],
+    "fisica-1/lavoro-ed-energia": [
+      "Trabajo de fuerzas constantes y potencia",
+      "Trabajo de fuerzas variables y muelles",
+      "Teorema de la energía cinética",
+      "Energía potencial y equilibrio",
+      "Conservación de la energía mecánica",
+      "Rozamiento y energía disipada"
+    ],
+    "fisica-1/leggi-di-newton": [
+      "Segunda ley de Newton y peso",
+      "Reacciones de ligadura y peso aparente",
+      "Hilos, poleas y cuerpos unidos",
+      "Rozamiento por deslizamiento",
+      "Plano inclinado",
+      "Fuerza elástica",
+      "Dinámica del movimiento circular"
+    ],
+    "fisica-1/moto-nel-piano": [
+      "Ecuaciones horarias vectoriales",
+      "Lanzamiento horizontal y lanzamiento desde cierta altura",
+      "Lanzamiento oblicuo desde el suelo",
+      "Movimiento circular uniforme",
+      "Aceleración tangencial y normal",
+      "Movimientos relativos"
+    ],
+    "fisica-1/oscillazioni": [
+      "Ecuación horaria del movimiento armónico",
+      "Oscilador masa-muelle",
+      "Energía del movimiento armónico",
+      "Péndulo simple",
+      "Péndulo físico y péndulo de torsión",
+      "Oscilaciones amortiguadas",
+      "Oscilaciones forzadas y resonancia"
+    ],
+    "fisica-1/primo-principio": [
+      "Escalas de temperatura y dilatación térmica",
+      "Calorimetría",
+      "Cambios de estado y transmisión del calor",
+      "Ecuación de estado del gas ideal",
+      "Trabajo termodinámico y primera ley",
+      "Energía interna y capacidades caloríficas molares",
+      "Procesos isotérmicos y adiabáticos",
+      "Ciclos termodinámicos"
+    ],
+    "fisica-1/quantita-di-moto": [
+      "Cantidad de movimiento e impulso",
+      "Centro de masas",
+      "Conservación de la cantidad de movimiento",
+      "Choques inelásticos",
+      "Choques elásticos y coeficiente de restitución",
+      "Choques en dos dimensiones",
+      "Cohete y sistemas de masa variable"
+    ],
+    "fisica-1/secondo-principio": [
+      "Máquinas térmicas y rendimiento",
+      "Refrigeradores y bombas de calor",
+      "Ciclo y teorema de Carnot",
+      "Enunciados y límites de la segunda ley",
+      "Desigualdad de Clausius y entropía",
+      "Entropía del gas ideal",
+      "Entropía de los cuerpos, los focos térmicos y el universo"
+    ]
+  },
+  "rimandi": {
+    "fisica-1/grandezze-e-vettori": [
+      {
+        "t": [
+          {
+            "id": "el-sistema-internacional",
+            "titolo": "El Sistema Internacional"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Conversiones de unidades y notación científica"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "análisis-dimensional",
+            "titolo": "Análisis dimensional"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Problemas de análisis dimensional"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "notación-científica-y-cifras-significativas",
+            "titolo": "Notación científica y cifras significativas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Conversiones de unidades y notación científica"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "componentes-cartesianas-y-polares",
+            "titolo": "Componentes cartesianas y polares"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Componentes de vectores y sumas de desplazamientos"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "magnitudes-escalares-y-vectoriales",
+            "titolo": "Magnitudes escalares y vectoriales"
+          },
+          {
+            "id": "componentes-cartesianas-y-polares",
+            "titolo": "Componentes cartesianas y polares"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Componentes de vectores y sumas de desplazamientos"
+          },
+          {
+            "n": 4,
+            "titolo": "Resultantes de fuerzas y fuerzas equilibrantes"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "producto-escalar-y-trabajo",
+            "titolo": "Producto escalar y trabajo"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Productos escalares, trabajo y ángulos entre vectores"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "producto-vectorial-y-momento-de-una-fuerza",
+            "titolo": "Producto vectorial y momento de una fuerza"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Productos vectoriales y momentos de fuerzas"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "derivada-de-un-vector",
+            "titolo": "Derivada de un vector"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Derivadas de vectores, velocidad y aceleración"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      }
+    ],
+    "fisica-1/cinematica-1d": [
+      {
+        "t": [
+          {
+            "id": "velocidad-media-y-velocidad-instantánea",
+            "titolo": "Velocidad media y velocidad instantánea"
+          },
+          {
+            "id": "movimiento-rectilíneo-uniforme",
+            "titolo": "Movimiento rectilíneo uniforme"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Movimientos rectilíneos uniformes y problemas de encuentro"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimiento-uniformemente-acelerado",
+            "titolo": "Movimiento uniformemente acelerado"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Arranques y frenados con aceleración constante"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "caída-libre-y-lanzamiento-vertical",
+            "titolo": "Caída libre y lanzamiento vertical"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Caídas libres y lanzamientos verticales"
+          }
+        ],
+        "b": [
+          "fisica-1/cinematica-1d#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "gráficas-en-función-del-tiempo-y-áreas",
+            "titolo": "Gráficas en función del tiempo y áreas"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Movimientos en varias fases y áreas bajo la gráfica de la velocidad"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "velocidad-media-y-velocidad-instantánea",
+            "titolo": "Velocidad media y velocidad instantánea"
+          },
+          {
+            "id": "aceleración",
+            "titolo": "Aceleración"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Velocidad y aceleración a partir de una ecuación horaria"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "de-la-aceleración-a-la-ecuación-horaria",
+            "titolo": "De la aceleración a la ecuación horaria"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Ecuaciones horarias a partir de la aceleración"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "aceleración-dependiente-de-la-velocidad",
+            "titolo": "Aceleración dependiente de la velocidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Movimientos con aceleración dependiente de la velocidad"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#0"
+        ]
+      }
+    ],
+    "fisica-1/moto-nel-piano": [
+      {
+        "t": [
+          {
+            "id": "vectores-de-posición-velocidad-y-aceleración",
+            "titolo": "Vectores de posición, velocidad y aceleración"
+          },
+          {
+            "id": "movimiento-con-aceleración-constante",
+            "titolo": "Movimiento con aceleración constante"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Ecuaciones horarias vectoriales, velocidad y aceleración"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "lanzamientos-desde-cierta-altura",
+            "titolo": "Lanzamientos desde cierta altura"
+          },
+          {
+            "id": "movimiento-de-un-proyectil",
+            "titolo": "Movimiento de un proyectil"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Lanzamientos horizontales desde cierta altura"
+          },
+          {
+            "n": 5,
+            "titolo": "Lanzamientos hacia objetivos a distintas alturas"
+          }
+        ],
+        "b": [
+          "fisica-1/cinematica-1d#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimiento-de-un-proyectil",
+            "titolo": "Movimiento de un proyectil"
+          },
+          {
+            "id": "altura-máxima-tiempo-de-vuelo-y-alcance",
+            "titolo": "Altura máxima, tiempo de vuelo y alcance"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Lanzamientos oblicuos desde el suelo"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimiento-circular-uniforme",
+            "titolo": "Movimiento circular uniforme"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Movimientos circulares uniformes"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimiento-circular-no-uniforme",
+            "titolo": "Movimiento circular no uniforme"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Movimientos circulares no uniformes"
+          }
+        ],
+        "b": [
+          "fisica-1/moto-nel-piano#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimientos-relativos-y-transformaciones-de-galileo",
+            "titolo": "Movimientos relativos y transformaciones de Galileo"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Movimientos relativos y composición de velocidades"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#4"
+        ]
+      }
+    ],
+    "fisica-1/leggi-di-newton": [
+      {
+        "t": [
+          {
+            "id": "fuerzas-y-primer-principio-de-la-dinámica",
+            "titolo": "Fuerzas y primer principio de la dinámica"
+          },
+          {
+            "id": "segundo-principio-masa-y-peso",
+            "titolo": "Segundo principio, masa y peso"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Cuerpos sometidos a fuerzas constantes"
+          }
+        ],
+        "b": [
+          "fisica-1/cinematica-1d#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tercer-principio-y-reacciones-de-ligadura",
+            "titolo": "Tercer principio y reacciones de ligadura"
+          },
+          {
+            "id": "sistemas-no-inerciales-y-fuerzas-aparentes",
+            "titolo": "Sistemas no inerciales y fuerzas aparentes"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Cuerpos sometidos a fuerzas constantes"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "hilos-ideales-y-poleas",
+            "titolo": "Hilos ideales y poleas"
+          },
+          {
+            "id": "sistemas-de-cuerpos-unidos-entre-sí",
+            "titolo": "Sistemas de cuerpos unidos entre sí"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Cuerpos en equilibrio suspendidos de hilos"
+          },
+          {
+            "n": 5,
+            "titolo": "Cuerpos unidos mediante hilos y poleas"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "rozamiento-por-deslizamiento",
+            "titolo": "Rozamiento por deslizamiento"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Problemas de rozamiento por deslizamiento en planos horizontales"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "plano-inclinado",
+            "titolo": "Plano inclinado"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Planos inclinados"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerza-elástica",
+            "titolo": "Fuerza elástica"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Muelles y fuerza elástica"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "dinámica-del-movimiento-circular",
+            "titolo": "Dinámica del movimiento circular"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Dinámica del movimiento circular"
+          }
+        ],
+        "b": [
+          "fisica-1/moto-nel-piano#3"
+        ]
+      }
+    ],
+    "fisica-1/lavoro-ed-energia": [
+      {
+        "t": [
+          {
+            "id": "trabajo-de-una-fuerza-constante",
+            "titolo": "Trabajo de una fuerza constante"
+          },
+          {
+            "id": "potencia",
+            "titolo": "Potencia"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Trabajo de fuerzas constantes"
+          },
+          {
+            "n": 6,
+            "titolo": "Potencia de fuerzas y motores"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "trabajo-de-una-fuerza-variable",
+            "titolo": "Trabajo de una fuerza variable"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Fuerzas variables y curvas de energía potencial"
+          },
+          {
+            "n": 4,
+            "titolo": "Muelles y energía potencial elástica"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-cinética-y-teorema-de-la-energía-cinética",
+            "titolo": "Energía cinética y teorema de la energía cinética"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Velocidades y distancias de parada mediante el teorema de la energía cinética"
+          }
+        ],
+        "b": [
+          "fisica-1/lavoro-ed-energia#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerzas-conservativas",
+            "titolo": "Fuerzas conservativas"
+          },
+          {
+            "id": "energía-potencial",
+            "titolo": "Energía potencial"
+          },
+          {
+            "id": "curvas-de-energía-potencial-y-equilibrio",
+            "titolo": "Curvas de energía potencial y equilibrio"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Fuerzas variables y curvas de energía potencial"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "conservación-de-la-energía-mecánica",
+            "titolo": "Conservación de la energía mecánica"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Movimientos con conservación de la energía mecánica"
+          },
+          {
+            "n": 4,
+            "titolo": "Muelles y energía potencial elástica"
+          }
+        ],
+        "b": [
+          "fisica-1/lavoro-ed-energia#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerzas-no-conservativas-y-trabajo-del-rozamiento",
+            "titolo": "Fuerzas no conservativas y trabajo del rozamiento"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Recorridos con rozamiento y energía disipada"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#3"
+        ]
+      }
+    ],
+    "fisica-1/oscillazioni": [
+      {
+        "t": [
+          {
+            "id": "movimiento-periódico-y-movimiento-armónico-simple",
+            "titolo": "Movimiento periódico y movimiento armónico simple"
+          },
+          {
+            "id": "ecuación-del-movimiento-armónico",
+            "titolo": "Ecuación del movimiento armónico"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Ecuaciones horarias del movimiento armónico"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "oscilador-masa-muelle",
+            "titolo": "Oscilador masa-muelle"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Osciladores masa-muelle"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-del-movimiento-armónico",
+            "titolo": "Energía del movimiento armónico"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Energía y pequeñas oscilaciones"
+          }
+        ],
+        "b": [
+          "fisica-1/lavoro-ed-energia#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "péndulo-simple",
+            "titolo": "Péndulo simple"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Péndulos simples para pequeñas oscilaciones"
+          }
+        ],
+        "b": [
+          "fisica-1/oscillazioni#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "péndulo-físico-y-péndulo-de-torsión",
+            "titolo": "Péndulo físico y péndulo de torsión"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Péndulos físicos y péndulos de torsión"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "oscilaciones-amortiguadas",
+            "titolo": "Oscilaciones amortiguadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Oscilaciones amortiguadas"
+          }
+        ],
+        "b": [
+          "precorso/esponenziali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "oscilaciones-forzadas-y-resonancia",
+            "titolo": "Oscilaciones forzadas y resonancia"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Oscilaciones forzadas y resonancia"
+          }
+        ],
+        "b": [
+          "fisica-1/oscillazioni#5"
+        ]
+      }
+    ],
+    "fisica-1/quantita-di-moto": [
+      {
+        "t": [
+          {
+            "id": "cantidad-de-movimiento-de-una-partícula",
+            "titolo": "Cantidad de movimiento de una partícula"
+          },
+          {
+            "id": "impulso-y-teorema-del-impulso",
+            "titolo": "Impulso y teorema del impulso"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Impulsos y fuerzas medias"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-de-partículas-y-centro-de-masas",
+            "titolo": "Sistemas de partículas y centro de masas"
+          },
+          {
+            "id": "movimiento-del-centro-de-masas",
+            "titolo": "Movimiento del centro de masas"
+          },
+          {
+            "id": "teorema-de-könig",
+            "titolo": "Teorema de König"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Centros de masas y movimiento del centro de masas"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "conservación-de-la-cantidad-de-movimiento",
+            "titolo": "Conservación de la cantidad de movimiento"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Explosiones, retrocesos y desplazamientos en sistemas aislados"
+          }
+        ],
+        "b": [
+          "fisica-1/quantita-di-moto#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "choques-en-una-dimensión",
+            "titolo": "Choques en una dimensión"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Choques completamente inelásticos y péndulos balísticos"
+          }
+        ],
+        "b": [
+          "fisica-1/quantita-di-moto#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "choques-en-una-dimensión",
+            "titolo": "Choques en una dimensión"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Choques elásticos en una dimensión"
+          }
+        ],
+        "b": [
+          "fisica-1/quantita-di-moto#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "choques-en-dos-dimensiones",
+            "titolo": "Choques en dos dimensiones"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Choques en dos dimensiones"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-de-masa-variable-y-cohete",
+            "titolo": "Sistemas de masa variable y cohete"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Cohetes y sistemas de masa variable"
+          }
+        ],
+        "b": [
+          "fisica-1/quantita-di-moto#0"
+        ]
+      }
+    ],
+    "fisica-1/corpo-rigido": [
+      {
+        "t": [
+          {
+            "id": "sólido-rígido-y-magnitudes-angulares",
+            "titolo": "Sólido rígido y magnitudes angulares"
+          },
+          {
+            "id": "momento-de-una-fuerza-y-momento-angular",
+            "titolo": "Momento de una fuerza y momento angular"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "momento-de-inercia",
+            "titolo": "Momento de inercia"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Momentos de inercia y teorema de Steiner"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "segunda-ecuación-fundamental-y-movimiento-de-rotación",
+            "titolo": "Segunda ecuación fundamental y movimiento de rotación"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Volantes de inercia y poleas con masa"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-en-los-movimientos-de-rotación",
+            "titolo": "Energía en los movimientos de rotación"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Conservación de la energía en los movimientos de rotación"
+          }
+        ],
+        "b": [
+          "fisica-1/lavoro-ed-energia#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "conservación-del-momento-angular",
+            "titolo": "Conservación del momento angular"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Conservación del momento angular"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "rodadura-pura",
+            "titolo": "Rodadura pura"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Rodadura pura en planos inclinados y guías"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "equilibrio-estático-del-sólido-rígido",
+            "titolo": "Equilibrio estático del sólido rígido"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Palancas, vigas y barras articuladas en equilibrio"
+          },
+          {
+            "n": 7,
+            "titolo": "Escaleras apoyadas y cuerpos que vuelcan"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#0"
+        ]
+      }
+    ],
+    "fisica-1/gravitazione": [
+      {
+        "t": [
+          {
+            "id": "ley-de-gravitación-universal",
+            "titolo": "Ley de gravitación universal"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Fuerzas gravitatorias entre cuerpos puntuales y esféricos"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "campo-gravitatorio",
+            "titolo": "Campo gravitatorio"
+          },
+          {
+            "id": "energía-potencial-gravitatoria",
+            "titolo": "Energía potencial gravitatoria"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Campo gravitatorio de varias masas"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-potencial-gravitatoria",
+            "titolo": "Energía potencial gravitatoria"
+          },
+          {
+            "id": "velocidad-de-escape-y-movimientos-no-ligados",
+            "titolo": "Velocidad de escape y movimientos no ligados"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Trabajo y energía potencial gravitatoria"
+          },
+          {
+            "n": 6,
+            "titolo": "Velocidad de escape y lanzamientos verticales"
+          }
+        ],
+        "b": [
+          "fisica-1/lavoro-ed-energia#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cuerpos-con-simetría-esférica",
+            "titolo": "Cuerpos con simetría esférica"
+          },
+          {
+            "id": "aceleración-de-la-gravedad-y-altura",
+            "titolo": "Aceleración de la gravedad y altura"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Aceleración de la gravedad en otros planetas, en altura y en profundidad"
+          }
+        ],
+        "b": [
+          "fisica-1/gravitazione#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "órbitas-circulares-y-satélites",
+            "titolo": "Órbitas circulares y satélites"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Satélites en órbita circular"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "órbitas-circulares-y-satélites",
+            "titolo": "Órbitas circulares y satélites"
+          },
+          {
+            "id": "energía-potencial-gravitatoria",
+            "titolo": "Energía potencial gravitatoria"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Energía de los satélites y leyes de Kepler"
+          }
+        ],
+        "b": [
+          "fisica-1/gravitazione#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "leyes-de-kepler",
+            "titolo": "Leyes de Kepler"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Energía de los satélites y leyes de Kepler"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#1"
+        ]
+      }
+    ],
+    "fisica-1/fluidi": [
+      {
+        "t": [
+          {
+            "id": "densidad-y-presión",
+            "titolo": "Densidad y presión"
+          },
+          {
+            "id": "ley-de-stevin",
+            "titolo": "Ley de Stevin"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Presiones y fuerzas en líquidos en reposo"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ley-de-stevin",
+            "titolo": "Ley de Stevin"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Tubos en U, barómetros y manómetros"
+          }
+        ],
+        "b": [
+          "fisica-1/fluidi#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "principio-de-pascal-y-prensa-hidráulica",
+            "titolo": "Principio de Pascal y prensa hidráulica"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Prensas y elevadores hidráulicos"
+          }
+        ],
+        "b": [
+          "fisica-1/fluidi#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "principio-de-arquímedes",
+            "titolo": "Principio de Arquímedes"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Pesos aparentes y cuerpos sujetos en fluidos"
+          }
+        ],
+        "b": [
+          "fisica-1/fluidi#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "flotación",
+            "titolo": "Flotación"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Cuerpos flotantes y fracción sumergida"
+          }
+        ],
+        "b": [
+          "fisica-1/fluidi#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fluidos-en-movimiento-caudal-y-ecuación-de-continuidad",
+            "titolo": "Fluidos en movimiento: caudal y ecuación de continuidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Conductos con variaciones de sección y de cota"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teorema-de-bernoulli",
+            "titolo": "Teorema de Bernoulli"
+          },
+          {
+            "id": "aplicaciones-torricelli-y-venturi",
+            "titolo": "Aplicaciones: Torricelli y Venturi"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Conductos con variaciones de sección y de cota"
+          },
+          {
+            "n": 7,
+            "titolo": "Salida de líquidos de depósitos"
+          }
+        ],
+        "b": [
+          "fisica-1/fluidi#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "viscosidad",
+            "titolo": "Viscosidad"
+          }
+        ],
+        "s": [],
+        "b": []
+      }
+    ],
+    "fisica-1/primo-principio": [
+      {
+        "t": [
+          {
+            "id": "temperatura-y-equilibrio-térmico",
+            "titolo": "Temperatura y equilibrio térmico"
+          },
+          {
+            "id": "dilatación-térmica",
+            "titolo": "Dilatación térmica"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Dilatación térmica de sólidos y líquidos"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "calor-y-calorimetría",
+            "titolo": "Calor y calorimetría"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Temperaturas de equilibrio en un calorímetro"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cambios-de-estado-y-propagación-del-calor",
+            "titolo": "Cambios de estado y propagación del calor"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Balances de calor con cambios de estado"
+          }
+        ],
+        "b": [
+          "fisica-1/primo-principio#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "gas-ideal-y-ecuación-de-estado",
+            "titolo": "Gas ideal y ecuación de estado"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Estados de equilibrio del gas ideal"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "trabajo-termodinámico",
+            "titolo": "Trabajo termodinámico"
+          },
+          {
+            "id": "primera-ley-de-la-termodinámica",
+            "titolo": "Primera ley de la termodinámica"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Procesos isocóricos e isobáricos"
+          }
+        ],
+        "b": [
+          "fisica-1/lavoro-ed-energia#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-interna-y-capacidades-caloríficas-molares-del-gas-ideal",
+            "titolo": "Energía interna y capacidades caloríficas molares del gas ideal"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Procesos isocóricos e isobáricos"
+          }
+        ],
+        "b": [
+          "fisica-1/primo-principio#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "procesos-del-gas-ideal",
+            "titolo": "Procesos del gas ideal"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Procesos isotérmicos y adiabáticos"
+          }
+        ],
+        "b": [
+          "precorso/logaritmiche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ciclos-termodinámicos",
+            "titolo": "Ciclos termodinámicos"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Ciclos termodinámicos del gas ideal"
+          }
+        ],
+        "b": [
+          "fisica-1/primo-principio#4"
+        ]
+      }
+    ],
+    "fisica-1/secondo-principio": [
+      {
+        "t": [
+          {
+            "id": "máquinas-térmicas-y-rendimiento",
+            "titolo": "Máquinas térmicas y rendimiento"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Balances energéticos de máquinas térmicas y frigoríficos"
+          },
+          {
+            "n": 4,
+            "titolo": "Ciclos de un gas ideal y comparación con el ciclo de Carnot"
+          }
+        ],
+        "b": [
+          "fisica-1/primo-principio#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "máquinas-frigoríficas-y-bombas-de-calor",
+            "titolo": "Máquinas frigoríficas y bombas de calor"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Balances energéticos de máquinas térmicas y frigoríficos"
+          }
+        ],
+        "b": [
+          "fisica-1/secondo-principio#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ciclo-de-carnot",
+            "titolo": "Ciclo de Carnot"
+          },
+          {
+            "id": "teorema-de-carnot-y-temperatura-termodinámica",
+            "titolo": "Teorema de Carnot y temperatura termodinámica"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Máquinas de Carnot y límites del rendimiento"
+          },
+          {
+            "n": 5,
+            "titolo": "Ciclos de Carnot de un gas ideal"
+          }
+        ],
+        "b": [
+          "fisica-1/secondo-principio#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "enunciados-de-la-segunda-ley",
+            "titolo": "Enunciados de la segunda ley"
+          },
+          {
+            "id": "procesos-reversibles-e-irreversibles",
+            "titolo": "Procesos reversibles e irreversibles"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Máquinas de Carnot y límites del rendimiento"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "desigualdad-de-clausius",
+            "titolo": "Desigualdad de Clausius"
+          },
+          {
+            "id": "entropía",
+            "titolo": "Entropía"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Variaciones de entropía en las transferencias de calor"
+          }
+        ],
+        "b": [
+          "fisica-1/secondo-principio#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "entropía-del-gas-ideal",
+            "titolo": "Entropía del gas ideal"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Variaciones de entropía del gas ideal"
+          }
+        ],
+        "b": [
+          "fisica-1/primo-principio#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "entropía-de-los-cuerpos-y-los-focos",
+            "titolo": "Entropía de los cuerpos y los focos"
+          },
+          {
+            "id": "principio-de-aumento-de-la-entropía",
+            "titolo": "Principio de aumento de la entropía"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Variaciones de entropía en las transferencias de calor"
+          },
+          {
+            "n": 7,
+            "titolo": "Entropía del universo en los procesos irreversibles"
+          }
+        ],
+        "b": [
+          "fisica-1/primo-principio#1"
+        ]
+      }
+    ]
+  },
+  "errori": {}
+}

@@ -1,5 +1,5 @@
 // Soli corsi pubblicati con tutte le sezioni in spagnolo.
-export const MATERIE_ES_COMPLETE = ['analisi-1'];
+export const MATERIE_ES_COMPLETE = ['analisi-1', 'fisica-1'];
 
 const numeri = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const capitolo = (svolti, esercizi, quiz) => ({
@@ -7,6 +7,18 @@ const capitolo = (svolti, esercizi, quiz) => ({
 });
 
 export const MATERIALI_ES = {
+  'fisica-1/grandezze-e-vettori': capitolo(7, 13, 90),
+  'fisica-1/cinematica-1d': capitolo(7, 13, 90),
+  'fisica-1/moto-nel-piano': capitolo(7, 13, 90),
+  'fisica-1/leggi-di-newton': capitolo(7, 13, 90),
+  'fisica-1/lavoro-ed-energia': capitolo(7, 13, 90),
+  'fisica-1/oscillazioni': capitolo(7, 13, 90),
+  'fisica-1/quantita-di-moto': capitolo(7, 13, 90),
+  'fisica-1/corpo-rigido': capitolo(7, 13, 90),
+  'fisica-1/gravitazione': capitolo(7, 13, 90),
+  'fisica-1/fluidi': capitolo(7, 13, 90),
+  'fisica-1/primo-principio': capitolo(7, 13, 90),
+  'fisica-1/secondo-principio': capitolo(7, 13, 90),
   'analisi-1/derivate': capitolo(8, 14, 90),
   'analisi-1/equazioni-differenziali': capitolo(8, 14, 90),
   'analisi-1/insiemi': capitolo(16, 34, 90),

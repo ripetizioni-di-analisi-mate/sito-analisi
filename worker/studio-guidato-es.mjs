@@ -1,13 +1,19 @@
+import FISICA from '../src/content-es/studio-guidato/fisica-1.json' with { type: 'json' };
+import BASES_FISICA from '../src/content-es/studio-guidato/precorso-fisica-1.json' with { type: 'json' };
 import CALCULO from '../src/content-es/studio-guidato/analisi-1.json' with { type: 'json' };
 import BASES from '../src/content-es/studio-guidato/precorso.json' with { type: 'json' };
 import { MATERIE_ES_COMPLETE } from '../src/data/materiali-es.mjs';
 import { ARGOMENTI_ES, MATERIE_ES } from '../src/data/materie-es.ts';
 
 export const DATI_ES = {
-  abilita: { ...CALCULO.abilita, ...BASES.abilita },
-  errori: { ...CALCULO.errori, ...BASES.errori },
-  rimandi: { ...CALCULO.rimandi, ...BASES.rimandi },
+  abilita: { ...FISICA.abilita, ...CALCULO.abilita, ...BASES.abilita },
+  errori: { ...FISICA.errori, ...CALCULO.errori, ...BASES.errori },
+  rimandi: { ...FISICA.rimandi, ...CALCULO.rimandi, ...BASES.rimandi },
 };
+for (const [ma, integrazioni] of Object.entries(BASES_FISICA.errori)) {
+  const esistenti = DATI_ES.errori[ma] ?? [];
+  DATI_ES.errori[ma] = [...esistenti, ...integrazioni.filter((x) => !esistenti.some((y) => y.id === x.id))];
+}
 export const guidatoEs = (materia) => MATERIE_ES_COMPLETE.includes(materia);
 export const titoliEs = { nomi: {} };
 for (const ma of Object.keys(DATI_ES.abilita)) {
