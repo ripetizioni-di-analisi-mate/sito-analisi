@@ -151,6 +151,7 @@ function cliente() {
     wa: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"></path></svg>',
   };
   let Q = null;
+  const TOLTE = new Set(); // stanze appena eliminate: la ricerca del calendario le restituisce ancora per qualche secondo
   const S = { vista: 'oggi', id: '', filtro: 'tutti', ordina: 'pagare', materia: '', studente: '', gruppiArchivio: 'attivi', tabGruppo: 'iscritti', mostra: 40, stanze: null };
 
   // ---------- dati ----------
@@ -445,7 +446,7 @@ function cliente() {
   function vStanze() {
     if (!S.stanze) { setTimeout(caricaStanze, 0); return '<p class="vuoto">Leggo le stanze dal tuo calendario…</p>'; }
     if (S.stanze.errore) return '<div class="avviso r">' + esc(S.stanze.errore) + '</div>';
-    const l = S.stanze.stanze;
+    const l = S.stanze.stanze.filter((x) => !TOLTE.has(x.id));
     return '<div class="avviso b">Ogni corso ha una stanza fissa di Google Meet, che è un evento nel tuo calendario. Una stanza senza corso (per esempio un doppione) si può eliminare qui; quella di un corso si elimina insieme al corso.</div>'
       + '<div class="scatola tabella"><table class="t"><thead><tr><th scope="col">Stanza</th><th scope="col">Creata</th><th scope="col">Usata da</th><th scope="col">Registrazioni</th><th scope="col"></th></tr></thead><tbody>'
       + l.map((x) => '<tr><th scope="row" class="nome"><b>' + esc(x.titolo.replace(/^Aula · /, '').replace(/ \(stanza fissa\)$/, '')) + '</b><small>' + esc(x.link.replace('https://', '')) + '</small></th><td>' + esc(quando(x.creato)) + '</td>'
@@ -600,7 +601,7 @@ function cliente() {
       if (!confirm('Eliminare questa stanza dal calendario? Il suo link di Meet smette di servire; le registrazioni su Drive restano.')) return;
       const d = await api('stanza-elimina', { id });
       if (d.errore) { alert(d.errore); return; }
-      S.stanze = null; disegna();
+      TOLTE.add(id); disegna();
     },
     abbina: (id, importo, giorno) => {
       const pr = proposta(importo), lista = Q.righe.filter((r) => r.stato === 'attivo' || r.daPagare > 0);
