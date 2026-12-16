@@ -1,0 +1,23 @@
+{
+  "Estremo inferiore": "Extremo inferior",
+  "Estremo superiore": "Extremo superior",
+  "Esiti in cui si verifica $B$ e non $A$": "Resultados en los que ocurre $B$ y no ocurre $A$",
+  "Statistica $T$": "Estadístico $T$",
+  "Decisione su $H_0$": "Decisión sobre $H_0$",
+  "Si rifiuta $H_0$": "Se rechaza $H_0$",
+  "Non si rifiuta $H_0$": "No se rechaza $H_0$",
+  "Problema suggerito dai residui": "Problema que sugieren los residuos",
+  "Andamento curvo della risposta media": "Relación curvilínea en la respuesta media",
+  "Varianza non costante": "Varianza no constante",
+  "Un valore anomalo isolato": "Un valor atípico aislado",
+  "Nessun problema evidente": "Ningún problema evidente",
+  "Insieme delle stime di massima verosimiglianza di $\\theta$": "Conjunto de estimaciones de máxima verosimilitud de $\\theta$",
+  "Estremo inferiore del supporto": "Extremo inferior del soporte",
+  "Estremo superiore del supporto": "Extremo superior del soporte",
+  "Quantile di ordine $0{,}05$": "Cuantil de orden $0{,}05$",
+  "Probabilità richiesta": "Probabilidad solicitada",
+  "Probabilità di zero arrivi in mezz'ora": "Probabilidad de que no haya llegadas en media hora",
+  "Probabilità che il primo successo sia alla quarta prova": "Probabilidad de que el primer éxito se produzca en el cuarto ensayo",
+  "Varianza dell'indicatore": "Varianza de la variable indicadora",
+  "Probabilità che il secondo successo sia alla quarta prova": "Probabilidad de que el segundo éxito se produzca en el cuarto ensayo"
+}

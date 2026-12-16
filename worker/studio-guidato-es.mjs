@@ -1,3 +1,7 @@
+import SG_ALGEBRA_LINEARE from '../src/content-es/studio-guidato/algebra-lineare.json' with { type: 'json' };
+import BASES_ALGEBRA_LINEARE from '../src/content-es/studio-guidato/basi-algebra-lineare.json' with { type: 'json' };
+import SG_MATEMATICA_GENERALE from '../src/content-es/studio-guidato/matematica-generale.json' with { type: 'json' };
+import BASES_MATEMATICA_GENERALE from '../src/content-es/studio-guidato/basi-matematica-generale.json' with { type: 'json' };
 import ANALISIS_III from '../src/content-es/studio-guidato/analisi-3.json' with { type: 'json' };
 import BASES_III from '../src/content-es/studio-guidato/prerequisiti-analisi-3.json' with { type: 'json' };
 import FISICA_II from '../src/content-es/studio-guidato/fisica-2.json' with { type: 'json' };
@@ -13,11 +17,11 @@ import { ARGOMENTI_ES, MATERIE_ES } from '../src/data/materie-es.ts';
 
 // I dati del corso completo hanno precedenza sulle traduzioni delle sole basi.
 export const DATI_ES = {
-  abilita: { ...BASES_FISICA_II.abilita, ...FISICA_II.abilita, ...FISICA.abilita, ...BASES_III.abilita, ...ANALISIS_III.abilita, ...CALCULO_II.abilita, ...CALCULO.abilita, ...BASES.abilita },
-  errori: { ...FISICA_II.errori, ...FISICA.errori, ...ANALISIS_III.errori, ...CALCULO_II.errori, ...CALCULO.errori, ...BASES.errori },
-  rimandi: { ...BASES_FISICA_II.rimandi, ...FISICA_II.rimandi, ...FISICA.rimandi, ...BASES_III.rimandi, ...ANALISIS_III.rimandi, ...CALCULO_II.rimandi, ...CALCULO.rimandi, ...BASES.rimandi },
+  abilita: { ...SG_MATEMATICA_GENERALE.abilita, ...SG_ALGEBRA_LINEARE.abilita, ...BASES_FISICA_II.abilita, ...FISICA_II.abilita, ...FISICA.abilita, ...BASES_III.abilita, ...ANALISIS_III.abilita, ...CALCULO_II.abilita, ...CALCULO.abilita, ...BASES.abilita },
+  errori: { ...SG_MATEMATICA_GENERALE.errori, ...SG_ALGEBRA_LINEARE.errori, ...FISICA_II.errori, ...FISICA.errori, ...ANALISIS_III.errori, ...CALCULO_II.errori, ...CALCULO.errori, ...BASES.errori },
+  rimandi: { ...SG_MATEMATICA_GENERALE.rimandi, ...SG_ALGEBRA_LINEARE.rimandi, ...BASES_FISICA_II.rimandi, ...FISICA_II.rimandi, ...FISICA.rimandi, ...BASES_III.rimandi, ...ANALISIS_III.rimandi, ...CALCULO_II.rimandi, ...CALCULO.rimandi, ...BASES.rimandi },
 };
-for (const basi of [BASES_II, BASES_FISICA, BASES_III, BASES_FISICA_II]) {
+for (const basi of [BASES_II, BASES_MATEMATICA_GENERALE, BASES_ALGEBRA_LINEARE, BASES_FISICA, BASES_III, BASES_FISICA_II]) {
   for (const [ma, integrazioni] of Object.entries(basi.errori)) {
     const esistenti = DATI_ES.errori[ma] ?? [];
     DATI_ES.errori[ma] = [...esistenti, ...integrazioni.filter((x) => !esistenti.some((y) => y.id === x.id))];

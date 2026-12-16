@@ -1,6 +1,9 @@
 ---
 // La verifica del Worker è disponibile solo per i risultati che il sito riconosce.
 import { type Lingua } from '../i18n';
+import ETICHETTE_ESERCIZI_ALGEBRA_LINEARE_ES from '../content-es/etichette-esercizi/algebra-lineare.json';
+import ETICHETTE_ESERCIZI_STATISTICA_ES from '../content-es/etichette-esercizi/statistica.json';
+import ETICHETTE_ESERCIZI_MATEMATICA_GENERALE_ES from '../content-es/etichette-esercizi/matematica-generale.json';
 import ETICHETTE_ESERCIZI_FISICA_2_ES from '../content-es/etichette-esercizi/fisica-2.json';
 import { ETICHETTE_ESERCIZI_FISICA_1_ES } from '../data/etichette-esercizi-fisica-1-es';
 import { ETICHETTE_ESERCIZI_ANALISI_3_ES } from '../data/etichette-esercizi-analisi-3-es';
@@ -25,9 +28,6 @@ const { id, tipo, primitiva = false, unita, campi = [], lingua, mostraIndizio = 
 const conFormule = (t: string) => t.split(/(\$[^$]+\$)/g).map((x) => (/^\$[^$]+\$$/.test(x)
   ? katex.renderToString(x.slice(1, -1), { throwOnError: false, strict: false, output: 'html' })
   : x.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!))).join('');
-const leggibile = (u?: string) => u?.replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\^-1/g, '⁻¹').replace(/\^-2/g, '⁻²');
-// Unità di misura del risultato, scritta come la leggerebbe uno studente (m/s^2 → m/s²).
-const unitaLeggibile = unita?.replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\^-1/g, '⁻¹').replace(/\^-2/g, '⁻²');
 const en = lingua === 'en';
 const es = lingua === 'es';
 const etichettePerMateria: Record<string, Readonly<Record<string, string>>> = {
@@ -50,12 +50,18 @@ const etichette: Readonly<Record<string, string>> | undefined = en ? etichettePe
   : es && /^fisica-superiori-[1-5]$/.test(materia) ? ETICHETTE_ESERCIZI_FISICA_SUPERIORI_ES
   : es && materia === 'matematica-superiori-4' ? ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_4_ES
   : es && materia === 'matematica-superiori-5' ? ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_5_ES
+  : es && materia === 'algebra-lineare' ? ETICHETTE_ESERCIZI_ALGEBRA_LINEARE_ES
+  : es && materia === 'statistica' ? ETICHETTE_ESERCIZI_STATISTICA_ES
+  : es && materia === 'matematica-generale' ? ETICHETTE_ESERCIZI_MATEMATICA_GENERALE_ES
   : es && materia === 'fisica-2' ? ETICHETTE_ESERCIZI_FISICA_2_ES
   : es && materia === 'fisica-1' ? ETICHETTE_ESERCIZI_FISICA_1_ES
   : es && materia === 'analisi-3' ? ETICHETTE_ESERCIZI_ANALISI_3_ES
   : es && materia === 'analisi-2' ? ETICHETTE_ESERCIZI_ANALISI_2_ES
   : es && materia === 'analisi-1' ? ETICHETTE_ESERCIZI_ANALISI_1_ES : undefined;
 const testoCasella = (testo: string) => etichette?.[testo] ?? testo;
+// Traduce le unità della chiave italiana solo per la visualizzazione.
+const leggibile = (u?: string) => u && (es && materia === 'matematica-generale' ? testoCasella(u) : u).replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\^-1/g, '⁻¹').replace(/\^-2/g, '⁻²');
+const unitaLeggibile = leggibile(unita);
 const campo = `verifica-${id.replace(/[^a-z0-9]+/gi, '-')}`;
 const esempio = tipo === 'numero'
   ? (en ? 'e.g. 3/2, e^6, sqrt(2), pi/4, -inf' : es ? 'p. ej., 3/2, e^6, sqrt(2), pi/4, -inf' : 'per esempio 3/2, e^6, sqrt(2), pi/4, -inf')

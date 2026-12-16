@@ -11,7 +11,7 @@ const materia = 'algebra-lineare';
 const condivisi = ['numeri-complessi'];
 const rx = new RegExp(`/${origine}/(${condivisi.join('|')})(?=/|#|\\)|$)`, 'g');
 
-for (const base of ['src/content', 'src/content-en']) {
+for (const base of ['src/content', 'src/content-en', 'src/content-es']) {
   for (const tipo of ['teoria', 'svolti', 'dafare', 'domande']) {
     for (const argomento of condivisi) {
       const suffisso = tipo === 'teoria' ? argomento + '.md' : argomento;
