@@ -56,6 +56,7 @@ import { creaTabellePrenotazioni, archivioPrenotazioni, gestisciPrenotazioni, av
 import { creaTabelleGruppi, archivioGruppi, archivioFileGruppi, gestisciGruppi } from './gruppi.mjs';
 import { creaTabelleAula, archivioAula, gestisciAula, manutenzioneAula, webhookAula } from './aula.mjs';
 import { sincronizzaAula } from './aula-drive.mjs';
+import { verificaLezioniMeet } from './aula-meet.mjs';
 import { creaTabelleInviti, archivioInviti, gestisciInviti, registraInvitato, dopoAcquistoMateria, scontoInvito } from './inviti.mjs';
 import { creaTabelleBenvenuto, archivioBenvenuto, gestisciBenvenuto, scontoBenvenuto } from './benvenuto.mjs';
 import { creaTabelleCodiciPromo, archivioCodiciPromo, gestisciCodiciPromo } from './codici-promo.mjs';
@@ -1069,6 +1070,9 @@ export default {
       // Senza lezioni recenti né video appena aperti il giro si ferma alla prima lettura dell'archivio.
       ctx.waitUntil(sincronizzaAula(env, aDO).then((r) => { if (r.pdf || r.video || r.riassunti || r.accessi) console.log('aula drive', JSON.stringify(r)); })
         .catch((e) => console.log('aula drive', String(e?.message || e))));
+      // Lezioni contate solo con 30 minuti passati insieme su Google Meet (worker/aula-meet.mjs).
+      ctx.waitUntil(verificaLezioniMeet(env, aDO).then((r) => { if (r.controllate) console.log('aula meet', JSON.stringify(r)); })
+        .catch((e) => console.log('aula meet', String(e?.message || e))));
       return;
     }
     if (evento.cron === CRON_LEZIONI) {

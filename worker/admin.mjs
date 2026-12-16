@@ -57,6 +57,12 @@ td,th,.tab{font-variant-numeric:tabular-nums}
 .marchio i{width:2rem;height:2rem;border-radius:9px;background:linear-gradient(135deg,#3d8a81,#2f6f68);display:grid;place-items:center;font:600 1.05rem var(--num);font-style:italic;color:#fff;flex:none}
 .marchio small{display:block;font-weight:400;color:var(--barra-ink);font-size:.78rem}
 .lato nav{display:grid;gap:.15rem}
+/* Interruttore Sito | Aula (16/12/2026, richiesta di Carmine: l'Aula al pari della dashboard, subito visibile) */
+.interr-dash{display:flex;background:rgba(255,255,255,.07);border-radius:10px;padding:3px;margin:0 .2rem 1rem}
+.lato .interr-dash a{flex:1;justify-content:center;padding:.45rem .5rem;border-radius:8px;font-weight:600;gap:.4rem}
+.lato .interr-dash a.sel{background:#fff;color:#0f172a}
+.lato .interr-dash a:not(.sel){color:#fff}
+.lato nav a.aula-tel{display:none}
 .lato a{display:flex;align-items:center;gap:.7rem;padding:.55rem .7rem;border-radius:8px;color:var(--barra-ink);text-decoration:none;font-weight:500}
 .lato a svg{width:1.15rem;height:1.15rem;flex:none}
 .lato a:hover{background:rgba(255,255,255,.06);color:#fff}
@@ -284,7 +290,8 @@ td.destra,th.destra{text-align:right}
 @media (max-width:860px){
   .app{grid-template-columns:minmax(0,1fr)}
   .lato{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:.35rem max(8px,env(safe-area-inset-left,0px)) calc(.35rem + env(safe-area-inset-bottom,0px));z-index:15;gap:0}
-  .lato .marchio,.lato .fondo-lato{display:none}
+  .lato .marchio,.lato .fondo-lato,.lato .interr-dash{display:none}
+  .lato nav a.aula-tel{display:flex;color:#fff;background:rgba(111,184,173,.16)}
   .lato nav{grid-auto-flow:column;grid-auto-columns:minmax(4.25rem,1fr);width:100%;overflow-x:auto}
   .lato a{flex-direction:column;gap:.15rem;font-size:.7rem;padding:.4rem .2rem;text-align:center}
   main{padding-bottom:6rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -308,7 +315,8 @@ td.destra,th.destra{text-align:right}
 <div class="app" id="app" hidden>
   <aside class="lato">
     <div class="marchio"><i>∫</i><span>Ripetizioni di Analisi<small>Dashboard</small></span></div>
-    <nav>${nav}<a href="/admin/aula">${icona('lezioni')}<span>Aula</span></a><a href="/admin/lezioni">${icona('lezioni')}<span>Lezioni</span></a><a href="/admin/gruppi">${icona('studenti')}<span>Gruppi</span></a><a href="/admin/esami">${icona('esami')}<span>Compiti</span></a><a href="/admin/benvenuto">${icona('newsletter')}<span>Benvenuto</span></a><a href="/admin/codici">${icona('newsletter')}<span>Codici sconto</span></a><a href="/admin/semrush">${icona('traffico')}<span>Prova Semrush</span></a></nav>
+    <div class="interr-dash" role="group" aria-label="Sito o Aula"><a class="sel" href="/admin" aria-current="page">Sito</a><a href="/admin/aula">${icona('lezioni')}Aula</a></div>
+    <nav><a class="aula-tel" href="/admin/aula">${icona('lezioni')}<span>Aula</span></a>${nav}<a href="/admin/lezioni">${icona('lezioni')}<span>Lezioni</span></a><a href="/admin/gruppi">${icona('studenti')}<span>Gruppi</span></a><a href="/admin/esami">${icona('esami')}<span>Compiti</span></a><a href="/admin/benvenuto">${icona('newsletter')}<span>Benvenuto</span></a><a href="/admin/codici">${icona('newsletter')}<span>Codici sconto</span></a><a href="/admin/semrush">${icona('traffico')}<span>Prova Semrush</span></a></nav>
     <div class="fondo-lato">
       <button type="button" onclick="window.open('/','_blank')">${icona('sito')}<span>Apri il sito</span></button>
       <button type="button" id="esci">${icona('esci')}<span>Esci</span></button>

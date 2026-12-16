@@ -17,7 +17,9 @@
 // Segreti su Cloudflare: FIC_TOKEN, AULA_IBAN.
 import { componiEmail, inviaEmailResend } from './email.mjs';
 import { leggiFatturazione } from './fatturazione.mjs';
-import { stanzaMeet } from './prenotazioni.mjs';
+import { stanzaMeet, stanzeMeet, eliminaStanzaMeet } from './prenotazioni.mjs';
+import { meetCollegato } from './aula-meet.mjs';
+import { paginaPannello } from './aula-pannello.mjs';
 import { sincronizzaAula, statoDrive, idDrive, linkDrive, assegnaPdfDaPannello } from './aula-drive.mjs';
 import { creaFatturaFic, impostazioneFic, personaFic } from './fatture.mjs';
 import { apriPagamento, eventoAula, riconciliaAula } from './aula-stripe.mjs';
@@ -66,7 +68,10 @@ export function creaTabelleAula(sql) {
   `);
   // Registro delle lezioni (15/12/2026): contenuto, video e PDF su Drive; email Google dello studente per i video.
   for (const colonna of ['aula_lezioni ADD COLUMN contenuto TEXT', 'aula_lezioni ADD COLUMN video TEXT', 'aula_lezioni ADD COLUMN pdf TEXT',
-    'aula_lezioni ADD COLUMN riassunto INTEGER DEFAULT 0', 'aula_studenti ADD COLUMN google TEXT', 'aula_studenti ADD COLUMN stripe TEXT']) {
+    'aula_lezioni ADD COLUMN riassunto INTEGER DEFAULT 0', 'aula_studenti ADD COLUMN google TEXT', 'aula_studenti ADD COLUMN stripe TEXT',
+    // Durata delle lezioni letta da Google Meet (worker/aula-meet.mjs, 16/12/2026) e id dell'evento della stanza fissa.
+    'aula_lezioni ADD COLUMN verifica TEXT', 'aula_lezioni ADD COLUMN durata INTEGER', 'aula_lezioni ADD COLUMN persone INTEGER',
+    'aula_corsi ADD COLUMN meet_evento TEXT']) {
     try { sql.exec('ALTER TABLE ' + colonna); } catch { /* già presente */ }
   }
   // 16/12/2026: nei gruppi l'arancione scatta a 5 lezioni non pagate (prima il pagamento era ogni 6). Una sola volta.
@@ -153,10 +158,14 @@ export function archivioAula(o, pathname, c) {
   switch (pathname) {
     case '/aula-crea-corso': {
       const invito = codice(8);
-      o.sql.exec(`INSERT INTO aula_corsi (id, tipo, nome, materia, orari, meet, prezzo, ogni, invito, stato, creato)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'attivo', ?)`, c.id, c.tipo, c.nome, c.materia, c.orari || '', c.meet || '', c.prezzo, c.ogni, invito, ora);
+      o.sql.exec(`INSERT INTO aula_corsi (id, tipo, nome, materia, orari, meet, meet_evento, prezzo, ogni, invito, stato, creato)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'attivo', ?)`, c.id, c.tipo, c.nome, c.materia, c.orari || '', c.meet || '', c.meetEvento || null, c.prezzo, c.ogni, invito, ora);
       return { ok: true, corso: corso(c.id) };
     }
+    case '/aula-corso-recente': // lo stesso corso creato meno di un minuto fa (doppio clic su «Crea»): si restituisce quello
+      return { corso: o.riga('SELECT * FROM aula_corsi WHERE tipo = ? AND nome = ? AND creato > ? ORDER BY creato DESC', c.tipo, c.nome, new Date(Date.now() - 90e3).toISOString()) };
+    case '/aula-meet-usato': // corsi che usano una stanza di Meet
+      return { corsi: o.righe('SELECT id, nome, tipo, stato FROM aula_corsi WHERE meet = ?', c.meet || '-') };
     case '/aula-corso-aggiorna': {
       const campi = ['nome', 'materia', 'orari', 'meet', 'prezzo', 'ogni', 'stato'].filter((k) => k in (c.campi || {}));
       if (!campi.length) return { ok: true };
@@ -246,9 +255,14 @@ export function archivioAula(o, pathname, c) {
       let l = o.riga('SELECT * FROM aula_lezioni WHERE corso = ? AND giorno = ?', co.id, oggi);
       // Gruppi: la lezione la conta solo l'entrata di Carmine; lo studente va su Meet e basta.
       if (!l && co.tipo === 'gruppo' && c.chi !== 'docente') return { ok: true, meet: co.meet };
+      // Con Google Meet collegato la lezione nasce «in verifica»: conta solo con 30 minuti passati insieme (worker/aula-meet.mjs).
+      const verifica = c.verifica && co.meet ? 'attesa' : null;
       if (!l) {
         l = { id: nuovoId() };
-        o.sql.exec('INSERT INTO aula_lezioni (id, corso, giorno, inizio) VALUES (?, ?, ?, ?)', l.id, co.id, oggi, ora);
+        o.sql.exec('INSERT INTO aula_lezioni (id, corso, giorno, inizio, verifica) VALUES (?, ?, ?, ?, ?)', l.id, co.id, oggi, ora, verifica);
+      } else if (l.verifica === 'breve' && verifica && (co.tipo === 'individuale' || c.chi === 'docente')) {
+        // incontro breve già chiuso come non contato: si rientra, la lezione torna in verifica (si somma tutto il giorno)
+        o.sql.exec("UPDATE aula_lezioni SET annullata = 0, verifica = 'attesa' WHERE id = ?", l.id);
       }
       o.sql.exec('INSERT OR IGNORE INTO aula_presenze (lezione, chi, ora) VALUES (?, ?, ?)', l.id, c.chi, ora);
       if (co.stato === 'chiuso') o.sql.exec("UPDATE aula_corsi SET stato = 'attivo', chiuso = NULL WHERE id = ?", co.id);
@@ -256,7 +270,24 @@ export function archivioAula(o, pathname, c) {
     }
     case '/aula-lezione-annulla':
       o.sql.exec('UPDATE aula_lezioni SET annullata = ? WHERE id = ?', c.annullata ? 1 : 0, c.id);
+      // una lezione breve ripristinata a mano conta come decisa da Carmine
+      if (!c.annullata) o.sql.exec("UPDATE aula_lezioni SET verifica = 'manuale' WHERE id = ? AND verifica IN ('breve', 'attesa', 'ignota')", c.id);
       return { ok: true };
+    case '/aula-da-verificare': // lezioni in attesa della durata da Google Meet
+      return { lezioni: o.righe(`SELECT l.id, l.inizio, l.giorno, c.meet, c.nome FROM aula_lezioni l JOIN aula_corsi c ON c.id = l.corso
+        WHERE l.verifica = 'attesa' AND l.annullata = 0 ORDER BY l.inizio LIMIT 20`) };
+    case '/aula-lezione-verifica': { // esito della verifica: 'ok' contata, 'breve' annullata (non si paga), 'ignota' resta contata da controllare
+      const l = o.riga('SELECT * FROM aula_lezioni WHERE id = ?', c.id);
+      if (!l) return { ok: false };
+      if (Number.isFinite(c.durata)) o.sql.exec('UPDATE aula_lezioni SET durata = ? WHERE id = ?', c.durata, l.id);
+      if (Number.isFinite(c.persone)) o.sql.exec('UPDATE aula_lezioni SET persone = ? WHERE id = ?', c.persone, l.id);
+      if (['ok', 'breve', 'ignota', 'manuale'].includes(c.verifica)) {
+        o.sql.exec('UPDATE aula_lezioni SET verifica = ? WHERE id = ?', c.verifica, l.id);
+        if (c.verifica === 'breve') o.sql.exec('UPDATE aula_lezioni SET annullata = 1 WHERE id = ?', l.id);
+        if (c.verifica === 'manuale') o.sql.exec('UPDATE aula_lezioni SET annullata = 0 WHERE id = ?', l.id);
+      }
+      return { ok: true };
+    }
     case '/aula-lezione-aggiungi': {
       if (!corso(c.corso) || !/^\d{4}-\d{2}-\d{2}$/.test(c.giorno || '')) return { ok: false };
       const gia = o.riga('SELECT id FROM aula_lezioni WHERE corso = ? AND giorno = ?', c.corso, c.giorno);
@@ -287,8 +318,11 @@ export function archivioAula(o, pathname, c) {
       const conta = (q, ...v) => o.riga(q, ...v).n;
       let quadro, esegui;
       if (c.tipo === 'corso') {
-        if (!corso(c.id)) return { ok: false };
-        quadro = { fatture: fatture('corso = ?', c.id), lezioni: conta('SELECT COUNT(*) AS n FROM aula_lezioni WHERE corso = ?', c.id),
+        const co = corso(c.id);
+        if (!co) return { ok: false };
+        // la stanza di Meet si cancella con il corso, se nessun altro corso la usa
+        const evento = co.meet_evento && !o.riga('SELECT 1 FROM aula_corsi WHERE meet = ? AND id <> ?', co.meet, co.id) ? co.meet_evento : null;
+        quadro = { evento, fatture: fatture('corso = ?', c.id), lezioni: conta('SELECT COUNT(*) AS n FROM aula_lezioni WHERE corso = ?', c.id),
           iscritti: conta('SELECT COUNT(*) AS n FROM aula_iscrizioni WHERE corso = ?', c.id), pagamenti: conta('SELECT COUNT(*) AS n FROM aula_pagamenti WHERE corso = ?', c.id) };
         esegui = () => {
           o.sql.exec('DELETE FROM aula_presenze WHERE lezione IN (SELECT id FROM aula_lezioni WHERE corso = ?)', c.id);
@@ -506,7 +540,7 @@ export function archivioAula(o, pathname, c) {
       const righe = [];
       const elenco = corsi.map((co) => {
         const num = numeri(co.id);
-        const lez = o.righe('SELECT id, giorno, annullata, manuale, contenuto, video, pdf FROM aula_lezioni WHERE corso = ? ORDER BY giorno DESC', co.id)
+        const lez = o.righe('SELECT id, giorno, inizio, annullata, manuale, contenuto, video, pdf, verifica, durata FROM aula_lezioni WHERE corso = ? ORDER BY giorno DESC', co.id)
           .map((l) => ({ ...l, n: num.get(l.id) || null }));
         const oggiL = lez.find((l) => l.giorno === oggi) || null;
         const presOggi = oggiL ? o.righe('SELECT chi FROM aula_presenze WHERE lezione = ?', oggiL.id).map((r) => r.chi) : [];
@@ -518,7 +552,7 @@ export function archivioAula(o, pathname, c) {
           return r;
         });
         return { ...co, invito: co.invito, lezioniFatte: lez.filter((l) => !l.annullata).length, ultima: lez.find((l) => !l.annullata)?.giorno || null,
-          recenti: lez.slice(0, 40), oggi: oggiL ? { id: oggiL.id, annullata: oggiL.annullata, presenti: presOggi.length, docente: presOggi.includes('docente') } : null, iscritti };
+          recenti: lez.slice(0, 60), oggi: oggiL ? { id: oggiL.id, annullata: oggiL.annullata, verifica: oggiL.verifica, durata: oggiL.durata, presenti: presOggi.length, docente: presOggi.includes('docente') } : null, iscritti };
       });
       const pagamenti = o.righe(`SELECT p.*, s.nome, s.cognome, c.nome AS corsoNome FROM aula_pagamenti p LEFT JOIN aula_studenti s ON s.id = p.studente
         LEFT JOIN aula_corsi c ON c.id = p.corso ORDER BY p.data DESC, p.creato DESC LIMIT 300`);
@@ -528,7 +562,10 @@ export function archivioAula(o, pathname, c) {
       const pdfAttesa = o.righe("SELECT file, nome, creato, proposta, motivo FROM aula_pdf_attesa WHERE stato = 'attesa' ORDER BY creato DESC LIMIT 20");
       const lezioniRecenti = pdfAttesa.length ? o.righe(`SELECT l.id, l.giorno, l.inizio, l.pdf, c.nome FROM aula_lezioni l JOIN aula_corsi c ON c.id = l.corso
         WHERE l.annullata = 0 AND l.giorno >= ? ORDER BY l.inizio DESC LIMIT 60`, giornoRoma(Date.now() - 10 * 864e5)) : [];
-      return { oggi, corsi: elenco, righe, pagamenti, mesi, bonifici, pdfAttesa, lezioniRecenti };
+      // Rubrica: tutti gli studenti, anche senza corsi in questo momento
+      const rubrica = [...studenti.values()].map((s) => ({ id: s.id, nome: s.nome, cognome: s.cognome, email: s.email, telefono: s.telefono, creato: s.creato }));
+      const meetErrore = o.riga("SELECT valore FROM aula_impostazioni WHERE chiave = 'meet_errore'")?.valore || null;
+      return { oggi, corsi: elenco, righe, pagamenti, mesi, bonifici, pdfAttesa, lezioniRecenti, rubrica, meetErrore };
     }
   }
   return null;
@@ -665,9 +702,9 @@ export async function gestisciAula(req, env, ctx, p, h) {
   // ===== pannello di Carmine =====
   if (p === '/admin/aula' || p.startsWith('/admin/aula/')) {
     if (!(await admin())) return Response.redirect(`${origine}/admin`, 302);
-    if (p === '/admin/aula') return pagina(PANNELLO, 'Aula · pannello');
+    if (p === '/admin/aula') return new Response(paginaPannello(), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
     if (p.startsWith('/admin/aula/entra/')) {
-      const r = await aDO(env, '/aula-entra', { corso: p.split('/').pop(), chi: 'docente' });
+      const r = await aDO(env, '/aula-entra', { corso: p.split('/').pop(), chi: 'docente', verifica: await meetCollegato(env, aDO).catch(() => false) });
       if (r.ok && r.meet) return Response.redirect(r.meet, 302);
       return pagina('<h1>Aula</h1><p>Lezione registrata, ma il corso non ha ancora il link di Google Meet. Aggiungilo dal pannello.</p><p><a class="tasto" href="/admin/aula">Torna al pannello</a></p>', 'Aula');
     }
@@ -675,7 +712,8 @@ export async function gestisciAula(req, env, ctx, p, h) {
       const q = await aDO(env, '/aula-quadro', {});
       const k = await h.firmaToken(env, { scopo: 'aula-sms' });
       const drive = await statoDrive(env, aDO).catch((e) => { console.log('aula drive', String(e?.message || e)); return { collegato: false }; });
-      return json({ ...q, drive, iban, intestatario: AULA.intestatario, regole: AULA, sms: `${origine}/api/aula/sms?k=${encodeURIComponent(k)}`,
+      const meet = { collegato: await meetCollegato(env, aDO).catch(() => false), errore: q.meetErrore || null };
+      return json({ ...q, drive, meet, iban, intestatario: AULA.intestatario, regole: AULA, sms: `${origine}/api/aula/sms?k=${encodeURIComponent(k)}`,
         fic: Boolean(env.FIC_TOKEN), ficAttive: env.AULA_FIC === '1', ficInvio: env.AULA_FIC_INVIO === '1' }, 200, { 'cache-control': 'no-store' });
     }
     if (!POST) return null;
@@ -686,10 +724,17 @@ export async function gestisciAula(req, env, ctx, p, h) {
         const tipo = c.tipo === 'individuale' ? 'individuale' : 'gruppo';
         const nome = pulisci(c.nome, 80), materia = pulisci(c.materia, 80);
         if (nome.length < 2) return json({ errore: 'Scrivi il nome del corso.' }, 400);
+        // Doppio clic su «Crea»: lo stesso corso creato meno di un minuto e mezzo fa si restituisce senza crearne un altro
+        // (il 15/12/2026 tre clic avevano creato tre stanze di Meet per lo stesso corso).
+        const recente = (await aDO(env, '/aula-corso-recente', { tipo, nome })).corso;
+        if (recente) return json({ ok: true, corso: recente, invito: `${origine}/aula/invito/${recente.invito}`, meetCreato: Boolean(recente.meet), gia: true });
         const id = nuovoId();
-        let meet = /^https:\/\/meet\.google\.com\/[a-z0-9-]+$/i.test(c.meet || '') ? c.meet : '';
-        if (!meet) meet = await stanzaMeet(env, aDO, nome, id).catch((e) => { console.log('aula meet', String(e?.message || e)); return ''; }) || '';
-        const r = await aDO(env, '/aula-crea-corso', { id, tipo, nome, materia, orari: pulisci(c.orari, 120), meet,
+        let meet = /^https:\/\/meet\.google\.com\/[a-z0-9-]+$/i.test(c.meet || '') ? c.meet : '', meetEvento = null;
+        if (!meet) {
+          const st = await stanzaMeet(env, aDO, nome, id).catch((e) => { console.log('aula meet', String(e?.message || e)); return null; });
+          meet = st?.link || ''; meetEvento = st?.evento || null;
+        }
+        const r = await aDO(env, '/aula-crea-corso', { id, tipo, nome, materia, orari: pulisci(c.orari, 120), meet, meetEvento,
           prezzo: Number(c.prezzo) > 0 ? Number(c.prezzo) : AULA[tipo].prezzo, ogni: Number(c.ogni) > 0 ? Math.round(Number(c.ogni)) : AULA[tipo].ogni });
         return json({ ok: true, corso: r.corso, invito: `${origine}/aula/invito/${r.corso.invito}`, meetCreato: Boolean(meet) });
       }
@@ -747,7 +792,24 @@ export async function gestisciAula(req, env, ctx, p, h) {
       case 'elimina': {
         const tipo = ['corso', 'iscrizione', 'studente', 'lezione'].includes(c.tipo) ? c.tipo : '';
         if (!tipo) return json({ errore: 'Tipo sconosciuto' }, 400);
-        return json(await aDO(env, '/aula-elimina', { tipo, id: String(c.id || ''), corso: String(c.corso || ''), studente: String(c.studente || ''), prova: Boolean(c.prova) }));
+        const r = await aDO(env, '/aula-elimina', { tipo, id: String(c.id || ''), corso: String(c.corso || ''), studente: String(c.studente || ''), prova: Boolean(c.prova) });
+        // il corso eliminato si porta via anche la sua stanza fissa nel calendario
+        if (r.ok && !c.prova && r.evento) await eliminaStanzaMeet(env, aDO, r.evento).catch((e) => console.log('aula stanza', String(e?.message || e)));
+        return json(r);
+      }
+      case 'lezione-conta': return json(await aDO(env, '/aula-lezione-verifica', { id: String(c.id || ''), verifica: 'manuale' }));
+      case 'stanze': { // stanze fisse nel calendario, con il corso che le usa (o nessuno)
+        const st = await stanzeMeet(env, aDO).catch((e) => ({ errore: String(e?.message || e).slice(0, 200) }));
+        if (st.errore) return json({ errore: 'Il calendario non risponde: ' + st.errore }, 502);
+        const out = [];
+        for (const x of st) out.push({ ...x, corsi: x.link ? (await aDO(env, '/aula-meet-usato', { meet: x.link })).corsi : [] });
+        return json({ ok: true, stanze: out });
+      }
+      case 'stanza-elimina': {
+        const st = (await stanzeMeet(env, aDO).catch(() => [])).find((x) => x.id === String(c.id || ''));
+        if (!st) return json({ errore: 'Stanza non trovata nel calendario.' }, 404);
+        if (st.link && (await aDO(env, '/aula-meet-usato', { meet: st.link })).corsi.length) return json({ errore: 'Questa stanza è usata da un corso: si elimina insieme al corso, oppure si cambia prima il link del corso.' }, 409);
+        return json(await eliminaStanzaMeet(env, aDO, st.id).catch((e) => ({ errore: String(e?.message || e).slice(0, 200) })));
       }
       case 'fattura-riprova': return json(await emettiFattura(env, aDO, String(c.id || '')));
       case 'bonifico-scarta': return json(await aDO(env, '/aula-bonifico-chiudi', { id: String(c.id || ''), stato: 'scartato' }));
@@ -833,7 +895,7 @@ export async function gestisciAula(req, env, ctx, p, h) {
   if (p.startsWith('/aula/entra/')) {
     const { id } = await studenteCollegato();
     if (!id) return Response.redirect(`${origine}/accedi?dopo=${encodeURIComponent('/account#corso-dal-vivo')}`, 302);
-    const r = await aDO(env, '/aula-entra', { corso: p.split('/').pop(), chi: id });
+    const r = await aDO(env, '/aula-entra', { corso: p.split('/').pop(), chi: id, verifica: await meetCollegato(env, aDO).catch(() => false) });
     if (r.ok && r.meet) return Response.redirect(r.meet, 302);
     return pagina(`<h1>Lezione</h1><p>${r.ok ? 'Il link della lezione non è ancora pronto: scrivi a Carmine su WhatsApp.' : 'Non risulti iscritto a questo corso.'}</p><p><a class="tasto" href="/account#corso-dal-vivo">Torna al tuo account</a></p>`, 'Corso dal vivo');
   }
@@ -929,267 +991,5 @@ textarea{height:auto;padding:10px 12px}.griglia2{display:grid;grid-template-colu
 .copia b{font-size:14px;word-break:break-all}dialog{border:0;border-radius:18px;padding:18px;max-width:420px;width:calc(100% - 32px)}dialog::backdrop{background:rgba(15,23,42,.35)}
 `;
 
-// Pannello di Carmine: versione A (semaforo) con la barra delle domande, scheda Gruppi (versione B), Studenti e Soldi.
-const PANNELLO = `<main id="app"><p class="piccolo">Caricamento…</p></main>
-<dialog id="dlg"></dialog>
-<script>
-const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const euro = (n) => new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
-const data = (g) => g ? new Date(g + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) : '';
-const ibanSpazi = (x) => x.replace(/(.{4})/g, '$1 ').trim();
-const COL = { rosso: '#dc2626', giallo: '#ea7a0c', verde: '#16a34a', uscito: '#94a3b8' };
-let Q = null, scheda = 'oggi', filtro = '', gruppoSel = null;
-async function api(azione, corpo) {
-  const r = await fetch('/admin/aula/api/' + azione, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo || {}) });
-  const d = await r.json().catch(() => ({})); if (!r.ok) alert(d.errore || 'Errore'); return d;
-}
-async function carica() { const r = await fetch('/admin/aula/api/quadro'); if (r.status === 401 || r.redirected) { location.href = '/admin'; return; } Q = await r.json(); disegna(); }
-function tel(t) { const c = String(t || '').replace(/^\\+/, '').replace(/[^0-9]/g, ''); return /^3\\d{8,9}$/.test(c) ? '39' + c : c.replace(/^00/, ''); }
-function messaggio(r) {
-  return 'Ciao ' + r.nome + ', ti ricordo il pagamento di ' + euro(r.daPagare) + ' per ' + (r.tipo === 'gruppo' ? 'le lezioni del ' + r.corsoNome : 'le lezioni individuali') + '.'
-    + (Q.iban ? ' IBAN ' + ibanSpazi(Q.iban) + ' intestato a ' + Q.intestatario + ',' : '') + ' causale ' + r.causale + '. Grazie!';
-}
-function rigaStudente(r, conTasti) {
-  const sotto = r.colore === 'rosso' ? r.corsoNome + ' · in ritardo da ' + r.ritardo + ' gg' : r.colore === 'giallo' ? r.corsoNome + ' · da ' + (r.ritardo ? r.ritardo + ' gg' : 'oggi')
-    : r.colore === 'uscito' ? r.corsoNome + ' · uscito il ' + data(r.al) : r.tipo === 'individuale' ? r.corsoNome + (r.credito ? ' · credito ' + r.credito : '') : r.corsoNome + ' · ' + r.verso + ' di ' + r.ogni;
-  return '<div class="riga ' + (r.colore === 'uscito' ? '' : r.colore) + '"><div class="testo"><b class="' + (r.stato === 'uscito' ? 'barrato' : '') + '">' + esc(r.nome + ' ' + r.cognome) + '</b><span class="sotto">' + esc(sotto)
-    + (r.assenze >= ${AULA.assenzeAvviso} ? ' · <span style="color:#b45309">assente da ' + r.assenze + ' lezioni: ha lasciato?</span>' : '') + '</span></div>'
-    + (r.daPagare > 0 ? '<b style="font-size:14px">' + euro(r.daPagare) + '</b>' : '')
-    + (conTasti && r.daPagare > 0 ? '<a class="tasto chiaro piccolo" target="_blank" href="https://wa.me/' + tel(r.telefono) + '?text=' + encodeURIComponent(messaggio(r)) + '" aria-label="Scrivi su WhatsApp">WhatsApp</a>'
-      + '<button class="tasto piccolo" onclick="paga(\\'' + r.corso + '\\',\\'' + r.studente + '\\',' + r.daPagare + ')">Pagato</button>' : '')
-    + '<button class="tasto chiaro piccolo" aria-label="Scheda" onclick="apriStudente(\\'' + r.studente + '\\')">›</button></div>';
-}
-function disegna() {
-  const tutte = Q.righe, att = tutte.filter((r) => r.stato === 'attivo' || r.daPagare > 0);
-  const rossi = tutte.filter((r) => r.colore === 'rosso'), gialli = tutte.filter((r) => r.colore === 'giallo');
-  const oggiLez = Q.corsi.filter((c) => c.oggi);
-  let h = '<div style="display:flex;justify-content:space-between;align-items:center"><div><span class="piccolo">' + new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }) + '</span><h1>Aula</h1></div><a class="piccolo" href="/admin">Dashboard</a></div>'
-    + '<input id="cerca" placeholder="Chiedi, per esempio «gruppo 10» o un nome" value="' + esc(filtro) + '" style="margin:10px 0 4px" oninput="filtro=this.value;disegnaRisposta()"><div id="risposta"></div>'
-    + '<div class="schede" style="margin:10px 0">' + [['oggi', 'Oggi'], ['gruppi', 'Gruppi'], ['studenti', 'Studenti'], ['soldi', 'Soldi']].map(([k, t]) => '<button class="' + (scheda === k ? 'sel' : '') + '" onclick="scheda=\\'' + k + '\\';disegna()">' + t + '</button>').join('') + '</div>';
-  if (scheda === 'oggi') {
-    h += '<div class="conta"><div style="background:#fdecec"><b style="color:#b91c1c">' + rossi.length + '</b><span class="piccolo" style="color:#7f1d1d">in ritardo</span></div>'
-      + '<div style="background:#fff4cc"><b style="color:#92400e">' + gialli.length + '</b><span class="piccolo" style="color:#78350f">devono pagare</span></div>'
-      + '<div style="background:#e7f5ec"><b style="color:#166534">' + att.filter((r) => r.colore === 'verde').length + '</b><span class="piccolo" style="color:#14532d">in regola</span></div></div>';
-    h += '<h2>Oggi</h2>' + (oggiLez.length ? oggiLez.map((c) => '<div class="riga"><div class="testo"><b' + (c.oggi.annullata ? ' class="barrato"' : '') + '>' + esc(c.nome) + '</b><span class="sotto">' + (c.tipo === 'gruppo' ? c.oggi.presenti - (c.oggi.docente ? 1 : 0) + ' entrati su ' + c.iscritti.filter((i) => i.stato === 'attivo').length : 'individuale') + ' · lezione n. ' + c.lezioniFatte + '</span></div>'
-      + '<button class="tasto chiaro piccolo" onclick="annulla(\\'' + c.oggi.id + '\\',' + (c.oggi.annullata ? 0 : 1) + ')">' + (c.oggi.annullata ? 'Ripristina' : 'Annulla') + '</button></div>').join('') : '<p class="piccolo" style="margin:0 4px">Nessuna lezione registrata oggi.</p>');
-    if (Q.pdfAttesa && Q.pdfAttesa.length) h += '<h2>PDF da assegnare</h2>' + Q.pdfAttesa.map((p) => '<div class="riga giallo" style="flex-wrap:wrap"><div class="testo"><b>' + esc(p.nome || 'PDF') + '</b><span class="sotto">Caricato ' + esc(new Date(p.creato).toLocaleString('it-IT', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + (p.motivo ? ' · ' + esc(p.motivo) : '') + '</span>'
-      + '<select id="pdf-' + esc(p.file) + '" style="margin-top:6px;height:38px;font-size:13px">' + Q.lezioniRecenti.map((l) => '<option value="' + esc(l.id) + '"' + (l.id === p.proposta ? ' selected' : '') + '>' + esc(l.nome + ' · ' + new Date(l.inizio).toLocaleString('it-IT', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + (l.pdf ? ' (ha già un PDF)' : '') + '</option>').join('') + '</select></div>'
-      + '<a class="tasto chiaro piccolo" target="_blank" rel="noopener" href="https://drive.google.com/file/d/' + esc(p.file) + '/view">Apri</a><button class="tasto piccolo" onclick="assegnaPdf(\\'' + esc(p.file) + '\\')">Assegna</button><button class="tasto chiaro piccolo" onclick="ignoraPdf(\\'' + esc(p.file) + '\\')">Non è di una lezione</button></div>').join('');
-    if (Q.bonifici.length) h += '<h2>Bonifici da abbinare</h2><p class="piccolo" style="margin:-4px 0 8px">Qui restano solo i bonifici che il sito non sa attribuire da solo: importo che non torna con nessuno o più studenti con lo stesso importo. Con «Abbina» si segna il pagamento e parte la fattura.</p>' + Q.bonifici.map((b) => { const pr = proposta(b.importo); return '<div class="riga giallo"><div class="testo"><b>' + (b.importo ? euro(b.importo) : 'Importo non letto') + ' · ' + data(b.data) + '</b><span class="sotto">' + (pr ? 'Forse: ' + esc(pr.nome + ' ' + pr.cognome + ' · ' + pr.corsoNome) + (pr.daPagare ? ' (deve ' + euro(pr.daPagare) + ')' : '') : (candidati(b.importo).length ? 'Più studenti possono aver pagato questo importo' : 'Nessuno studente deve esattamente questo importo')) + '</span></div><button class="tasto piccolo" onclick="abbina(\\'' + b.id + '\\',' + (b.importo || 0) + ',\\'' + (b.data || '') + '\\')">Abbina</button><button class="tasto chiaro piccolo" onclick="scarta(\\'' + b.id + '\\')">Non è di uno studente</button></div>'; }).join('');
-    h += '<h2 style="color:#b91c1c">In ritardo</h2>' + (rossi.map((r) => rigaStudente(r, true)).join('') || '<p class="piccolo" style="margin:0 4px">Nessuno.</p>');
-    h += '<h2 style="color:#92400e">Devono pagare</h2>' + (gialli.map((r) => rigaStudente(r, true)).join('') || '<p class="piccolo" style="margin:0 4px">Nessuno.</p>');
-    const arretrate = tutte.filter((r) => r.arretrate && r.arretrate.daPagare > 0 && r.colore !== 'giallo' && r.colore !== 'rosso');
-    if (arretrate.length) h += '<h2>Lezioni precedenti da pagare</h2>' + arretrate.map((r) => rigaStudente({ ...r, daPagare: r.arretrate.daPagare }, true)).join('')
-      + '<p class="piccolo" style="margin:0 4px">Hanno chiesto di sbloccare lezioni svolte prima della loro iscrizione: si aprono quando segni il pagamento o arriva il bonifico.</p>';
-    const avvisi = tutte.filter((r) => r.assenze >= ${AULA.assenzeAvviso} && r.stato === 'attivo');
-    if (avvisi.length) h += '<h2 style="color:#b45309">Forse hanno lasciato</h2>' + avvisi.map((r) => '<div class="riga"><div class="testo"><b>' + esc(r.nome + ' ' + r.cognome) + '</b><span class="sotto">' + esc(r.corsoNome) + ' · assente alle ultime ' + r.assenze + ' lezioni</span></div><button class="tasto piccolo" onclick="esci(\\'' + r.corso + '\\',\\'' + r.studente + '\\')">Ha lasciato</button></div>').join('');
-  }
-  if (scheda === 'gruppi') {
-    const corsi = Q.corsi; if (!gruppoSel && corsi.length) gruppoSel = corsi[0].id;
-    h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="tasto piccolo" onclick="nuovoCorso(\\'gruppo\\')">+ Nuovo gruppo</button><button class="tasto chiaro piccolo" onclick="nuovoCorso(\\'individuale\\')">+ Nuovo individuale</button></div>';
-    h += '<div class="schede">' + corsi.map((c) => '<button class="' + (c.id === gruppoSel ? 'sel' : '') + '" onclick="gruppoSel=\\'' + c.id + '\\';disegna()">' + esc(c.nome) + (c.stato === 'chiuso' ? ' · chiuso' : '') + '</button>').join('') + '</div>';
-    const c = corsi.find((x) => x.id === gruppoSel);
-    if (c) {
-      const attivi = c.iscritti.filter((i) => i.stato === 'attivo').length, debito = c.iscritti.reduce((s, i) => s + i.daPagare, 0);
-      h += '<div class="scheda" style="background:#eff4ff;margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:17px">' + esc(c.materia || c.nome) + '</b><span class="piccolo" style="color:#1e3a8a;font-weight:600">' + esc(c.orari || '') + '</span></div>'
-        + '<div style="display:flex;gap:20px;margin-top:8px"><div><b style="font-size:20px">' + c.lezioniFatte + '</b><div class="piccolo">lezioni</div></div><div><b style="font-size:20px">' + attivi + '</b><div class="piccolo">iscritti attivi</div></div><div><b style="font-size:20px">' + euro(c.prezzo) + '</b><div class="piccolo">a lezione · ogni ' + c.ogni + '</div></div><div><b style="font-size:20px">' + euro(debito) + '</b><div class="piccolo">da incassare</div></div></div>'
-        + (c.stato === 'chiuso' ? '<p class="piccolo" style="color:#92400e">Chiuso il ' + data(c.chiuso) + ' (10 giorni senza lezioni). Si riapre da solo alla prossima entrata.</p>' : '') + '</div>';
-      h += '<h2>Iscritti</h2>' + (c.iscritti.map((r) => '<div class="riga"><span class="pallino" style="background:' + COL[r.colore] + '"></span><div class="testo"><b class="' + (r.stato === 'uscito' ? 'barrato' : '') + '">' + esc(r.nome + ' ' + r.cognome) + '</b><span class="sotto">'
-        + (r.stato === 'uscito' ? 'Uscito il ' + data(r.al) + (r.daPagare > 0 ? ' · deve ' + euro(r.daPagare) : ' · saldato') : r.daPagare > 0 && r.colore !== 'verde' ? euro(r.daPagare) + ' da pagare' : c.tipo === 'gruppo' ? r.verso + ' di ' + r.ogni + (r.dal > (c.recenti.at(-1)?.giorno || '') ? '' : '') : (r.credito ? 'Credito ' + r.credito + ' lezioni' : 'In regola')) + '</span></div>'
-        + (c.tipo === 'gruppo' ? '<div class="seg">' + Array.from({ length: c.ogni }, (_, k) => '<span style="background:' + (k < r.verso ? COL[r.colore] === COL.verde ? '#1d4ed8' : COL[r.colore] : '#e5e7eb') + '"></span>').join('') + '</div>' : '')
-        + '<button class="tasto chiaro piccolo" onclick="apriStudente(\\'' + r.studente + '\\')">›</button></div>').join('') || '<p class="piccolo" style="margin:0 4px">Ancora nessuno iscritto: manda il link d’iscrizione.</p>');
-      h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="tasto" onclick="copiaInvito(\\'' + c.invito + '\\', this)">Copia link d’iscrizione</button><a class="tasto chiaro" href="/admin/aula/entra/' + c.id + '" target="_blank">Apri l’aula</a><button class="tasto chiaro" onclick="modificaCorso(\\'' + c.id + '\\')">Modifica</button></div>'
-        + '<h2>Lezioni svolte</h2><div class="scheda">' + (c.recenti.map(rigaLezione).join('') || '<span class="piccolo">Nessuna</span>')
-        + '</div><button class="tasto chiaro piccolo" style="margin-top:8px" onclick="aggiungiLezione(\\'' + c.id + '\\')">+ Lezione fatta fuori dall’aula</button>'
-        + (Q.drive.collegato ? ' <button class="tasto chiaro piccolo" style="margin-top:8px" onclick="daDrive(this)">Aggiorna video e PDF da Drive</button>' : '');
-    }
-  }
-  if (scheda === 'studenti') {
-    const per = new Map(); for (const r of Q.righe) { if (!per.has(r.studente)) per.set(r.studente, []); per.get(r.studente).push(r); }
-    h += [...per.values()].sort((a, b) => b.reduce((s, r) => s + r.daPagare, 0) - a.reduce((s, r) => s + r.daPagare, 0) || a[0].cognome.localeCompare(b[0].cognome))
-      .map((rr) => { const r = rr[0], tot = rr.reduce((s, x) => s + x.daPagare, 0), peggio = rr.some((x) => x.colore === 'rosso') ? 'rosso' : rr.some((x) => x.colore === 'giallo') ? 'giallo' : 'verde';
-        return '<div class="riga ' + peggio + '"><div class="testo"><b>' + esc(r.nome + ' ' + r.cognome) + '</b><span class="sotto">' + esc(rr.map((x) => x.corsoNome).join(' · ')) + '</span></div>' + (tot > 0 ? '<b>' + euro(tot) + '</b>' : '') + '<button class="tasto chiaro piccolo" onclick="apriStudente(\\'' + r.studente + '\\')">›</button></div>'; }).join('') || '<p class="piccolo">Nessuno studente ancora.</p>';
-  }
-  if (scheda === 'soldi') {
-    const daInc = Q.righe.reduce((s, r) => s + r.daPagare, 0);
-    h += '<div class="conta" style="grid-template-columns:1fr 1fr"><div style="background:#e7f5ec"><span class="piccolo" style="color:#14532d">Incassato questo mese</span><b style="color:#166534">' + euro(Q.mesi.find((m) => m.mese === Q.oggi.slice(0, 7))?.totale || 0) + '</b></div><div style="background:#fff4cc"><span class="piccolo" style="color:#78350f">Da incassare</span><b style="color:#92400e">' + euro(daInc) + '</b></div></div>';
-    h += '<h2>Per mese</h2><div class="scheda">' + (Q.mesi.map((m) => '<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:14px"><span>' + new Date(m.mese + '-15').toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }) + ' · ' + m.n + ' bonifici</span><b>' + euro(m.totale) + '</b></div>').join('') || '<span class="piccolo">Nessun incasso ancora.</span>') + '</div>';
-    h += '<h2>Ultimi pagamenti</h2>' + (Q.pagamenti.slice(0, 40).map((p) => '<div class="riga"><div class="testo"><b>' + esc((p.nome || '') + ' ' + (p.cognome || '')) + ' · ' + euro(p.importo) + '</b><span class="sotto">' + data(p.data) + ' · ' + esc(p.corsoNome || '') + ' · ' + (p.fonte === 'stripe' ? (p.testo === 'carta' ? 'carta, con Stripe' : 'bonifico, con Stripe') : p.fonte === 'sms' ? (String(p.testo || '').startsWith('[abbinato per importo]') ? 'SMS, abbinato per importo' : 'SMS della banca') : 'segnato a mano') + ' · fattura: ' + esc(p.fattura_stato || '') + '</span></div>'
-      + (String(p.fattura_stato || '').startsWith('errore') || p.fattura_stato === 'da-fare' ? '<button class="tasto chiaro piccolo" onclick="riprova(\\'' + p.id + '\\')">Rifai fattura</button>' : '') + (!p.fattura ? '<button class="tasto chiaro piccolo" onclick="togliPag(\\'' + p.id + '\\')">Togli</button>' : '') + '</div>').join('') || '<p class="piccolo">Nessuno.</p>');
-    h += '<h2>Impostazioni</h2><div class="scheda" style="font-size:13px;line-height:1.6">IBAN mostrato agli studenti: ' + (Q.iban ? esc(ibanSpazi(Q.iban)) : '<b style="color:#b91c1c">manca (segreto AULA_IBAN su Cloudflare)</b>')
-      + '<br>Fatture in Cloud: ' + (Q.fic ? 'collegato · ' + (!Q.ficAttive ? 'fatture automatiche spente' : Q.ficInvio ? 'le fatture si creano e partono allo SdI' : 'le fatture si creano, l’invio allo SdI lo fai tu') : '<b style="color:#b91c1c">non collegato (segreto FIC_TOKEN)</b>')
-      + '<br>Google Drive: ' + (Q.drive.collegato ? 'collegato' + (Q.drive.cartella ? ' · i PDF delle lezioni vanno nella cartella <a href="' + esc(Q.drive.cartella) + '" target="_blank" rel="noopener">«' + esc(Q.drive.nomeCartella) + '»</a>' : '') : '<b style="color:#b91c1c">non collegato</b> · <a href="/admin/google/collega?drive=1">Collega Google Drive</a> (PDF, registrazioni e richieste di accesso ai video)')
-      + '<br>Regole: gruppi ' + euro(Q.regole.gruppo.prezzo) + ' a lezione, pagamento ogni ' + Q.regole.gruppo.ogni + '; individuali ' + euro(Q.regole.individuale.prezzo) + '; rosso dopo ' + Q.regole.giorniRosso + ' giorni; corso chiuso dopo ' + Q.regole.giorniChiusura + ' giorni senza lezioni.'
-      + '<details style="margin-top:8px"><summary>Indirizzo per gli SMS della banca (Comandi Rapidi)</summary><p class="piccolo" style="word-break:break-all">' + esc(Q.sms) + '</p></details></div>';
-  }
-  document.getElementById('app').innerHTML = h; disegnaRisposta();
-}
-function disegnaRisposta() {
-  const el = document.getElementById('risposta'); if (!el) return;
-  const t = filtro.trim().toLowerCase(); if (!t) { el.innerHTML = ''; return; }
-  const n = (t.match(/\\d+/) || [])[0];
-  const corsi = Q.corsi.filter((c) => c.nome.toLowerCase().includes(t) || (n && new RegExp('\\\\b' + n + '\\\\b').test(c.nome)) || (c.materia || '').toLowerCase().includes(t));
-  const righe = Q.righe.filter((r) => (r.nome + ' ' + r.cognome).toLowerCase().includes(t) || corsi.some((c) => c.id === r.corso));
-  const dov = righe.filter((r) => r.daPagare > 0 && r.colore !== 'verde');
-  el.innerHTML = '<div class="scheda" style="margin-top:8px"><b style="font-size:15px">' + (dov.length ? dov.length + (dov.length === 1 ? ' deve pagare, ' : ' devono pagare, ') + euro(dov.reduce((s, r) => s + r.daPagare, 0)) + ' in tutto' : 'Nessuno deve pagare') + '</b>'
-    + '<div style="margin-top:8px">' + righe.slice(0, 30).map((r) => rigaStudente(r, true)).join('') + '</div></div>';
-}
-function rigaLezione(l) {
-  const segno = (ok, t) => '<span style="flex:none;font-size:11px;font-weight:600;border-radius:99px;padding:2px 8px;background:' + (ok ? '#e7f5ec;color:#166534' : '#f1f5f9;color:#94a3b8') + '">' + t + '</span>';
-  return '<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:13px"><b style="width:20px;flex:none;color:#1d4ed8">' + (l.n || '') + '</b>'
-    + '<div style="flex:1;min-width:0"><div' + (l.annullata ? ' class="barrato"' : '') + '>' + (l.contenuto ? esc(l.contenuto) : '<span style="color:#94a3b8">' + (l.annullata ? 'Annullata' : l.pdf ? 'Riassunto in arrivo' : 'In attesa del PDF') + '</span>') + '</div>'
-    + '<div class="piccolo">' + data(l.giorno) + (l.manuale ? ' · aggiunta a mano' : '') + '</div></div>'
-    + (l.annullata ? '' : segno(l.video, 'Video') + segno(l.pdf, 'PDF'))
-    + '<button class="tasto chiaro piccolo" onclick="modificaLezione(\\'' + l.id + '\\')">Modifica</button></div>';
-}
-function modificaLezione(id) {
-  let c = null, l = null; for (const x of Q.corsi) { const y = x.recenti.find((r) => r.id === id); if (y) { c = x; l = y; } }
-  if (!l) return;
-  const d = document.getElementById('dlg'), link = (f) => f ? 'https://drive.google.com/file/d/' + esc(f) + '/view' : '';
-  const limite = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
-  const altre = Q.corsi.flatMap((x) => x.recenti.filter((r) => r.id !== id && !r.annullata && r.giorno >= limite).map((r) => ({ id: r.id, t: x.nome + ' · ' + data(r.giorno) + (r.pdf ? ' (ha già un PDF: si scambiano)' : '') })));
-  d.innerHTML = '<h2 style="margin:0 0 2px">Lezione ' + (l.n || '') + ' · ' + data(l.giorno) + '</h2><p class="piccolo" style="margin:0">' + esc(c.nome) + '</p>'
-    + '<label for="lz-c">Che cosa abbiamo fatto</label><textarea id="lz-c" rows="2" placeholder="Si scrive da solo dal PDF della lezione">' + esc(l.contenuto || '') + '</textarea>'
-    + '<label for="lz-v">Link del video su Drive</label><input id="lz-v" value="' + link(l.video) + '" placeholder="Arriva da solo dalla registrazione di Meet">'
-    + '<label for="lz-p">Link del PDF su Drive</label><input id="lz-p" value="' + link(l.pdf) + '" placeholder="Arriva da solo dalla cartella dei PDF">'
-    + (l.pdf && altre.length ? '<label for="lz-s">Il PDF è di un’altra lezione?</label><select id="lz-s"><option value="">No, resta qui</option>' + altre.map((a) => '<option value="' + a.id + '">Spostalo su ' + esc(a.t) + '</option>').join('') + '</select>' : '')
-    + '<p id="lz-e" class="errore"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="tasto" id="lz-ok">Salva</button>'
-    + '<button class="tasto chiaro" id="lz-an">' + (l.annullata ? 'Ripristina la lezione' : 'Annulla la lezione') + '</button>' + (l.annullata ? '<button class="tasto elimina" onclick="elimina({ tipo: \\'lezione\\', id: \\'' + id + '\\' }, \\'la lezione del ' + data(l.giorno) + '\\')">Elimina per sempre</button>' : '') + '<button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Chiudi</button></div>';
-  d.querySelector('#lz-ok').onclick = async () => {
-    const r = await fetch('/admin/aula/api/lezione-dati', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ id, contenuto: d.querySelector('#lz-c').value, video: d.querySelector('#lz-v').value, pdf: d.querySelector('#lz-p').value }) });
-    const e = await r.json().catch(() => ({}));
-    if (!r.ok) { d.querySelector('#lz-e').textContent = e.errore || 'Non salvato. Riprova.'; return; }
-    const a = d.querySelector('#lz-s')?.value;
-    if (a) await api('lezione-sposta', { da: id, a, campo: 'pdf' });
-    d.close(); carica();
-  };
-  d.querySelector('#lz-an').onclick = async () => { d.close(); await annulla(id, l.annullata ? 0 : 1); };
-  d.showModal();
-}
-async function daDrive(b) { b.disabled = true; b.textContent = 'Controllo Drive…'; const e = await api('sincronizza', {}); b.textContent = e.errore ? 'Drive non risponde' : 'Trovati: ' + (e.pdf || 0) + ' PDF, ' + (e.video || 0) + ' video'; setTimeout(carica, 1200); }
-async function annulla(id, si) { await api('lezione-annulla', { id, annullata: !!si }); carica(); }
-async function assegnaPdf(file) { const s = document.getElementById('pdf-' + file); if (!s || !s.value) return; await api('pdf-assegna', { file, lezione: s.value }); carica(); }
-async function ignoraPdf(file) { await api('pdf-ignora', { file }); carica(); }
-async function esci(corso, studente) { if (confirm('Segnare che ha lasciato il corso da oggi?')) { await api('esci', { corso, studente }); carica(); } }
-async function paga(corso, studente, importo, bonifico) {
-  const v = prompt('Importo ricevuto (€)', String(importo).replace('.', ',')); if (!v) return;
-  await api('paga', { corso, studente, importo: v, bonifico }); carica();
-}
-async function riprova(id) { const d = await api('fattura-riprova', { id }); if (d.errore) alert(d.errore); carica(); }
-async function togliPag(id) { if (confirm('Togliere questo pagamento?')) { await api('pagamento-annulla', { id }); carica(); } }
-async function scarta(id) { await api('bonifico-scarta', { id }); carica(); }
-// Stessa regola di proposteImporto nel Worker: chi deve esattamente l'importo, poi i multipli del prezzo.
-function candidati(importo) {
-  const x = Math.round(Number(importo) * 100), out = [];
-  if (!(x > 0)) return out;
-  Q.righe.forEach((r) => {
-    if (r.stato !== 'attivo' && !(r.daPagare > 0)) return;
-    const deve = Math.round((r.daPagare || 0) * 100), prezzo = Math.round((r.prezzo || 0) * 100), blocco = prezzo * (r.ogni || 1);
-    if (deve > 0 && x === deve) out.push([3, r]);
-    else if (r.tipo === 'individuale' && prezzo > 0 && x % prezzo === 0) out.push([2, r]);
-    else if (r.tipo === 'gruppo' && blocco > 0 && x % blocco === 0) out.push([1, r]);
-  });
-  return out.sort((a, b) => b[0] - a[0]);
-}
-// Si propone uno studente solo se è l'unico con il punteggio più alto.
-function proposta(importo) { const c = candidati(importo); return c.length && (c.length === 1 || c[0][0] > c[1][0]) ? c[0][1] : null; }
-function abbina(id, importo, giorno) {
-  const pr = proposta(importo);
-  const opzioni = Q.righe.filter((r) => r.stato === 'attivo' || r.daPagare > 0).map((r, k) => '<option value="' + k + '"' + (r === pr ? ' selected' : '') + '>' + esc(r.nome + ' ' + r.cognome + ' · ' + r.corsoNome + (r.daPagare ? ' · ' + euro(r.daPagare) : '')) + '</option>').join('');
-  const d = document.getElementById('dlg');
-  d.innerHTML = '<h2 style="margin:0 0 8px">Di chi è il bonifico?</h2><select id="chi">' + opzioni + '</select><label for="imp">Importo</label><input id="imp" value="' + String(importo || '').replace('.', ',') + '"><div style="display:flex;gap:8px;margin-top:14px"><button class="tasto" id="okb">Abbina</button><button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Annulla</button></div>';
-  const lista = Q.righe.filter((r) => r.stato === 'attivo' || r.daPagare > 0);
-  d.querySelector('#okb').onclick = async () => { const r = lista[Number(d.querySelector('#chi').value)]; await api('paga', { corso: r.corso, studente: r.studente, importo: d.querySelector('#imp').value, bonifico: id, data: giorno || undefined }); d.close(); carica(); };
-  d.showModal();
-}
-function nuovoCorso(tipo) {
-  const d = document.getElementById('dlg'), R = Q.regole[tipo];
-  d.innerHTML = '<h2 style="margin:0 0 4px">' + (tipo === 'gruppo' ? 'Nuovo gruppo' : 'Nuovo studente individuale') + '</h2>'
-    + '<label for="cn">' + (tipo === 'gruppo' ? 'Nome del gruppo' : 'Nome (per esempio il nome dello studente)') + '</label><input id="cn" placeholder="' + (tipo === 'gruppo' ? 'Gruppo 11 · Analisi 1' : 'Marco · Analisi 1') + '">'
-    + '<label for="cm">Materia</label><input id="cm" placeholder="Analisi 1"><label for="co">Giorni e orari (facoltativo)</label><input id="co" placeholder="Lun · Mer · Ven 15:00">'
-    + '<div class="griglia2"><div><label for="cp">€ a lezione</label><input id="cp" inputmode="decimal" value="' + R.prezzo + '"></div><div><label for="cg">Pagamento ogni (lezioni)</label><input id="cg" inputmode="numeric" value="' + R.ogni + '"></div></div>'
-    + '<label for="cmeet">Link di Google Meet (facoltativo)</label><input id="cmeet" placeholder="Se lo lasci vuoto lo creo io"><p id="cerr" class="errore"></p>'
-    + '<div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="okc">Crea</button><button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Annulla</button></div>';
-  d.querySelector('#okc').onclick = async () => {
-    const r = await api('corso-nuovo', { tipo, nome: d.querySelector('#cn').value, materia: d.querySelector('#cm').value, orari: d.querySelector('#co').value, prezzo: d.querySelector('#cp').value.replace(',', '.'), ogni: d.querySelector('#cg').value, meet: d.querySelector('#cmeet').value.trim() });
-    if (!r.ok) return;
-    gruppoSel = r.corso.id;
-    d.innerHTML = '<h2 style="margin:0 0 8px">Corso creato</h2><p style="font-size:14px">Manda questo link a ' + (tipo === 'gruppo' ? 'tutti i ragazzi del gruppo' : 'lo studente') + ':</p><div class="copia"><div><b>' + esc(r.invito) + '</b></div></div>'
-      + (r.meetCreato ? '' : '<p class="errore">Non sono riuscito a creare la stanza di Meet: aggiungi il link con «Modifica».</p>')
-      + '<div style="display:flex;gap:8px;margin-top:12px"><button class="tasto" onclick="navigator.clipboard.writeText(\\'' + r.invito + '\\');this.textContent=\\'Copiato\\'">Copia il link</button><button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Fatto</button></div>';
-    carica();
-  };
-  d.showModal();
-}
-function modificaCorso(id) {
-  const c = Q.corsi.find((x) => x.id === id), d = document.getElementById('dlg');
-  d.innerHTML = '<h2 style="margin:0 0 4px">Modifica ' + esc(c.nome) + '</h2><label for="mn">Nome</label><input id="mn" value="' + esc(c.nome) + '"><label for="mm">Materia</label><input id="mm" value="' + esc(c.materia || '') + '"><label for="mo">Giorni e orari</label><input id="mo" value="' + esc(c.orari || '') + '">'
-    + '<div class="griglia2"><div><label for="mp">€ a lezione</label><input id="mp" value="' + c.prezzo + '"></div><div><label for="mg">Pagamento ogni</label><input id="mg" value="' + c.ogni + '"></div></div>'
-    + '<label for="mmeet">Link di Google Meet</label><input id="mmeet" value="' + esc(c.meet || '') + '"><label for="ms">Stato</label><select id="ms"><option value="attivo"' + (c.stato === 'attivo' ? ' selected' : '') + '>In corso</option><option value="chiuso"' + (c.stato === 'chiuso' ? ' selected' : '') + '>Chiuso</option></select>'
-    + '<div style="display:flex;gap:8px;margin-top:14px"><button class="tasto" id="okm">Salva</button><button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Annulla</button></div>'
-    + '<div style="border-top:1px solid #f1f5f9;margin-top:16px;padding-top:12px"><button class="tasto elimina piccolo" onclick="elimina({ tipo: \\'corso\\', id: \\'' + id + '\\' }, \\'il corso «' + esc(c.nome).replace(/'/g, '') + '»\\')">Elimina il corso</button></div>';
-  d.querySelector('#okm').onclick = async () => { await api('corso-aggiorna', { id, nome: d.querySelector('#mn').value, materia: d.querySelector('#mm').value, orari: d.querySelector('#mo').value, prezzo: d.querySelector('#mp').value.replace(',', '.'), ogni: d.querySelector('#mg').value, meet: d.querySelector('#mmeet').value.trim(), stato: d.querySelector('#ms').value }); d.close(); carica(); };
-  d.showModal();
-}
-async function aggiungiLezione(corso) { const g = prompt('Data della lezione (AAAA-MM-GG)', Q.oggi); if (g) { await api('lezione-aggiungi', { corso, giorno: g }); carica(); } }
-function copiaInvito(cod, b) { navigator.clipboard.writeText(location.origin + '/aula/invito/' + cod); b.textContent = 'Link copiato'; setTimeout(() => b.textContent = 'Copia link d’iscrizione', 1500); }
-function apriStudente(id) {
-  const rr = Q.righe.filter((r) => r.studente === id), r = rr[0], pag = Q.pagamenti.filter((p) => p.studente === id), d = document.getElementById('dlg');
-  d.innerHTML = '<h2 style="margin:0">' + esc(r.nome + ' ' + r.cognome) + '</h2><p class="piccolo">' + esc(r.email || '') + ' · <a target="_blank" href="https://wa.me/' + tel(r.telefono) + '">' + esc(r.telefono || '') + '</a></p>'
-    + rr.map((x) => '<div class="scheda" style="background:#f6f7f9;margin-top:8px;font-size:13px;line-height:1.6"><b>' + esc(x.corsoNome) + '</b>' + (x.stato === 'uscito' ? ' · uscito il ' + data(x.al) : '') + '<br>Lezioni contate: ' + x.fatte + (x.arretrate && x.arretrate.richieste ? ' · lezioni precedenti: ' + x.arretrate.n + ' aperte' + (x.arretrate.daPagare ? ', ' + euro(x.arretrate.daPagare) + ' in attesa del bonifico' : '') : '') + ' · pagato ' + euro(x.pagato) + (x.daPagare ? ' · <b>deve ' + euro(x.daPagare) + '</b>' : '') + (x.credito ? ' · credito ' + x.credito + ' lezioni' : '') + '<br>Causale: ' + esc(x.causale)
-      + '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="tasto piccolo" onclick="paga(\\'' + x.corso + '\\',\\'' + id + '\\',' + (x.daPagare || x.prezzo) + ')">Segna un pagamento</button>' + (x.stato === 'attivo' ? '<button class="tasto chiaro piccolo" onclick="esci(\\'' + x.corso + '\\',\\'' + id + '\\')">Ha lasciato</button>' : '<button class="tasto chiaro piccolo" onclick="rientra(\\'' + x.corso + '\\',\\'' + id + '\\')">Rientra</button>') + '<button class="tasto elimina piccolo" onclick="elimina({ tipo: \\'iscrizione\\', corso: \\'' + x.corso + '\\', studente: \\'' + id + '\\' }, \\'l’iscrizione a ' + esc(x.corsoNome).replace(/'/g, '') + '\\')">Togli dal corso</button></div></div>').join('')
-    + (pag.length ? '<h2>Pagamenti</h2>' + pag.map((p) => '<div style="font-size:13px;padding:3px 0">' + data(p.data) + ' · ' + euro(p.importo) + ' · ' + esc(p.corsoNome || '') + ' · fattura ' + esc(p.fattura_stato || '') + '</div>').join('') : '')
-    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="tasto" onclick="modificaStudente(\\'' + id + '\\')">Modifica i dati</button><button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Chiudi</button></div>'
-    + '<div style="border-top:1px solid #f1f5f9;margin-top:16px;padding-top:12px"><button class="tasto elimina piccolo" onclick="elimina({ tipo: \\'studente\\', id: \\'' + id + '\\' }, \\'lo studente ' + esc(r.nome + ' ' + r.cognome).replace(/'/g, '') + '\\')">Elimina lo studente</button></div>';
-  d.showModal();
-}
-function modificaStudente(id) {
-  const r = Q.righe.find((x) => x.studente === id), f = r.fatturazione || {}, d = document.getElementById('dlg');
-  const campo = (k, t, v, extra) => '<label for="st-' + k + '">' + t + '</label><input id="st-' + k + '" value="' + esc(v || '') + '"' + (extra || '') + '>';
-  d.innerHTML = '<h2 style="margin:0 0 4px">Dati di ' + esc(r.nome + ' ' + r.cognome) + '</h2><p class="piccolo" style="margin:0">Email dell’account: ' + esc(r.email || '') + ' (non si cambia: è quella con cui entra nel sito)</p>'
-    + '<div class="griglia2"><div>' + campo('nome', 'Nome', r.nome) + '</div><div>' + campo('cognome', 'Cognome', r.cognome) + '</div></div>'
-    + campo('tel', 'Telefono', r.telefono, ' inputmode="tel"') + campo('google', 'Email Google per i video', r.google || r.email, ' inputmode="email"')
-    + '<details style="margin-top:12px"><summary style="font-size:13px;font-weight:600;color:#475569;cursor:pointer">Dati per la fattura</summary>'
-    + '<div class="griglia2"><div>' + campo('fn', 'Nome', f.nome) + '</div><div>' + campo('fc', 'Cognome', f.cognome) + '</div></div>'
-    + campo('fi', 'Indirizzo', f.indirizzo) + '<div class="griglia2"><div>' + campo('fcap', 'CAP', f.cap) + '</div><div>' + campo('fcom', 'Comune', f.comune) + '</div></div>'
-    + '<div class="griglia2"><div>' + campo('fpr', 'Provincia (sigla)', f.provincia) + '</div><div>' + campo('fpa', 'Paese (sigla)', f.paese || 'IT') + '</div></div>' + campo('fcf', 'Codice fiscale', f.cf) + '</details>'
-    + '<p id="st-e" class="errore"></p><div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="st-ok">Salva</button><button class="tasto chiaro" onclick="apriStudente(\\'' + id + '\\')">Indietro</button></div>';
-  const v = (k) => d.querySelector('#st-' + k).value;
-  d.querySelector('#st-ok').onclick = async () => {
-    const aperta = d.querySelector('details').open;
-    const corpo = { id, nome: v('nome'), cognome: v('cognome'), telefono: v('tel'), google: v('google') };
-    if (aperta) corpo.fatturazione = { nome: v('fn'), cognome: v('fc'), indirizzo: v('fi'), cap: v('fcap'), comune: v('fcom'), provincia: v('fpr'), paese: v('fpa'), cf: v('fcf') };
-    const e = await api('studente-modifica', corpo);
-    if (!e.ok) { d.querySelector('#st-e').textContent = e.errore || 'Non salvato. Riprova.'; return; }
-    await carica(); apriStudente(id);
-  };
-  if (!d.open) d.showModal();
-}
-// Cancellazioni: prima si chiede al sito che cosa sparirebbe, poi Carmine conferma.
-async function elimina(corpo, che) {
-  const d = document.getElementById('dlg'), q = await api('elimina', { ...corpo, prova: true });
-  const chiudi = '<button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Annulla</button>';
-  if (q.motivo === 'fatture') {
-    d.innerHTML = '<h2 style="margin:0 0 8px">Non si può eliminare</h2><p style="font-size:14px">Ci ' + (q.fatture === 1 ? 'è 1 pagamento' : 'sono ' + q.fatture + ' pagamenti') + ' con la fattura già emessa: le fatture non si cancellano. ' + (corpo.tipo === 'corso' ? 'Puoi chiudere il corso da «Modifica».' : 'Puoi segnare che ha lasciato il corso.') + '</p><div style="margin-top:12px">' + chiudi + '</div>';
-    if (!d.open) d.showModal(); return;
-  }
-  if (!q.ok) { alert('Non trovato: ricarica la pagina.'); return; }
-  const parti = [];
-  if (q.lezioni) parti.push(q.lezioni + (q.lezioni === 1 ? ' lezione' : ' lezioni') + ' con il registro');
-  if (q.iscritti) parti.push(q.iscritti + (q.iscritti === 1 ? ' iscritto' : ' iscritti'));
-  if (q.corsi) parti.push((q.corsi === 1 ? '1 iscrizione' : q.corsi + ' iscrizioni') + ' ai corsi');
-  if (q.pagamenti) parti.push(q.pagamenti + (q.pagamenti === 1 ? ' pagamento segnato' : ' pagamenti segnati'));
-  d.innerHTML = '<h2 style="margin:0 0 8px">Eliminare ' + esc(che) + '?</h2><p style="font-size:14px">' + (parti.length ? 'Si cancellano anche: ' + parti.join(', ') + '. ' : '') + 'Non si può tornare indietro.'
-    + (corpo.tipo === 'studente' ? ' L’account dello studente sul sito resta.' : '') + '</p><div style="display:flex;gap:8px;margin-top:12px"><button class="tasto elimina-pieno" id="el-ok">Elimina</button>' + chiudi + '</div>';
-  d.querySelector('#el-ok').onclick = async () => {
-    const r = await api('elimina', corpo);
-    if (!r.ok) { alert('Non eliminato. Riprova.'); return; }
-    if (corpo.tipo === 'corso' && gruppoSel === corpo.id) gruppoSel = null;
-    d.close(); carica();
-  };
-  if (!d.open) d.showModal();
-}
-async function rientra(corso, studente) { await api('rientra', { corso, studente }); carica(); }
-carica(); setInterval(() => { if (!document.getElementById('dlg').open && document.activeElement?.id !== 'cerca') carica(); }, 60000);
-</script>`;
+// Pannello di Carmine: worker/aula-pannello.mjs (versione «misto A + B» del 16/12/2026).
+

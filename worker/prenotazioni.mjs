@@ -209,6 +209,9 @@ const SCOPI_GOOGLE = 'https://www.googleapis.com/auth/calendar.events https://ww
 // Aula (worker/aula-drive.mjs): con «Collega Google Drive» il sito legge i PDF e le registrazioni delle lezioni
 // e accetta le richieste di accesso ai video degli iscritti. Permesso chiesto solo da /admin/google/collega?drive=1.
 export const SCOPO_DRIVE = 'https://www.googleapis.com/auth/drive';
+// Aula (worker/aula-meet.mjs, 16/12/2026): con lo stesso collegamento il sito legge da Google Meet quanto tempo
+// docente e studenti sono stati insieme nella stanza, e conta la lezione solo da 30 minuti in su.
+export const SCOPO_MEET = 'https://www.googleapis.com/auth/meetings.space.readonly';
 const COOKIE_OAUTH_GOOGLE = '__Host-google_oauth';
 const DURATA_OAUTH_GOOGLE = 15 * 60;
 const cookieOAuthGoogle = (stato, durata = DURATA_OAUTH_GOOGLE) =>
@@ -284,6 +287,8 @@ async function creaEvento(env, aDO, l, linkGestione) {
 
 // Stanza di Google Meet fissa per un corso di Aula (worker/aula.mjs): un evento di un'ora oggi, senza invitati,
 // il cui link resta valido per tutte le lezioni del corso.
+// Stanza fissa di Google Meet per un corso dell'Aula: un evento nel calendario di Carmine con la videoconferenza.
+// Restituisce il link e l'id dell'evento (per cancellarlo insieme al corso).
 export async function stanzaMeet(env, aDO, titolo, id) {
   const ora = Date.now();
   const ev = await google(env, aDO, 'POST', `/calendars/${calendario(env)}/events?conferenceDataVersion=1&sendUpdates=none`, {
@@ -299,7 +304,21 @@ export async function stanzaMeet(env, aDO, titolo, id) {
     const ev2 = await google(env, aDO, 'GET', `/calendars/${calendario(env)}/events/${encodeURIComponent(ev.id)}`).catch(() => ({}));
     link = ev2.hangoutLink || null;
   }
-  return link;
+  return { link, evento: ev.id || null };
+}
+
+// Tutte le stanze fisse create dall'Aula nel calendario (anche quelle rimaste senza corso, come i doppioni di un clic ripetuto).
+export async function stanzeMeet(env, aDO) {
+  const q = new URLSearchParams({ q: 'stanza fissa', maxResults: '250', singleEvents: 'true', showDeleted: 'false', timeMin: '2026-12-01T00:00:00Z' });
+  const d = await google(env, aDO, 'GET', `/calendars/${calendario(env)}/events?${q}`);
+  return (d.items || []).filter((e) => /^Aula · /.test(e.summary || '') && /stanza fissa/.test(e.summary || ''))
+    .map((e) => ({ id: e.id, titolo: e.summary, creato: e.created, link: e.hangoutLink || e.conferenceData?.entryPoints?.find((x) => x.entryPointType === 'video')?.uri || '',
+      registrazioni: (e.attachments || []).filter((a) => /recording|registrazione/i.test(a.title || '')).length }));
+}
+export async function eliminaStanzaMeet(env, aDO, idEvento) {
+  if (!idEvento) return { ok: false };
+  await google(env, aDO, 'DELETE', `/calendars/${calendario(env)}/events/${encodeURIComponent(idEvento)}?sendUpdates=none`);
+  return { ok: true };
 }
 
 // ---------- Stripe ----------
@@ -639,8 +658,13 @@ export async function gestisciPrenotazioni(req, env, ctx, p, h) {
       await aDO(env, '/pren-imposta', { chiave: 'google_refresh', valore: d.refresh_token });
       // Il permesso su Drive resta annotato a parte: senza, l'Aula non prova nemmeno a leggere Drive.
       await aDO(env, '/pren-imposta', { chiave: 'google_drive', valore: concessi.has(SCOPO_DRIVE) ? '1' : null });
+      await aDO(env, '/pren-imposta', { chiave: 'google_meet', valore: concessi.has(SCOPO_MEET) ? '1' : null });
       accessoGoogle = null;
-      if (st.drive) return esitoOAuthGoogle(concessi.has(SCOPO_DRIVE) ? 'Google Drive collegato: PDF, registrazioni e richieste di accesso ai video ora sono gestiti dal sito.' : 'Google non ha concesso il permesso su Drive. Riprova e lascia selezionata la voce di Google Drive.', true, true);
+      if (st.drive) {
+        const mancano = [!concessi.has(SCOPO_DRIVE) && 'Google Drive', !concessi.has(SCOPO_MEET) && 'Google Meet'].filter(Boolean);
+        return esitoOAuthGoogle(mancano.length ? `Google non ha concesso il permesso su ${mancano.join(' e ')}. Riprova e lascia selezionate tutte le voci.`
+          : 'Google Drive e Google Meet collegati: PDF, registrazioni, accessi ai video e durata delle lezioni ora sono gestiti dal sito.', true, true);
+      }
       return esitoOAuthGoogle('Google Calendar collegato.', true);
     }
     const ma = h.leggiCookie(req, 'admin');
@@ -651,7 +675,7 @@ export async function gestisciPrenotazioni(req, env, ctx, p, h) {
       if (!env.GOOGLE_CLIENT_SECRET) return pagina('Manca il segreto GOOGLE_CLIENT_SECRET nelle impostazioni del sito.');
       const conDrive = new URL(req.url).searchParams.get('drive') === '1';
       const stato = await h.firmaToken(env, { scopo: 'google', t: Date.now(), nonce: crypto.randomUUID(), ...(conDrive ? { drive: true } : {}) });
-      const q = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: ritorno, response_type: 'code', scope: SCOPI_GOOGLE + (conDrive ? ' ' + SCOPO_DRIVE : ''),
+      const q = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: ritorno, response_type: 'code', scope: SCOPI_GOOGLE + (conDrive ? ' ' + SCOPO_DRIVE + ' ' + SCOPO_MEET : ''),
         access_type: 'offline', prompt: 'consent', include_granted_scopes: 'true', state: stato });
       return new Response(null, { status: 302, headers: {
         location: `https://accounts.google.com/o/oauth2/v2/auth?${q}`, 'set-cookie': cookieOAuthGoogle(stato),
@@ -660,6 +684,7 @@ export async function gestisciPrenotazioni(req, env, ctx, p, h) {
     if (p === '/admin/google/scollega' && POST) {
       await aDO(env, '/pren-imposta', { chiave: 'google_refresh', valore: null });
       await aDO(env, '/pren-imposta', { chiave: 'google_drive', valore: null });
+      await aDO(env, '/pren-imposta', { chiave: 'google_meet', valore: null });
       accessoGoogle = null;
       return Response.redirect(`${origine}/admin/lezioni`, 303);
     }
