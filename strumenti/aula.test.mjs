@@ -332,3 +332,33 @@ test('modifica e cancellazione dal pannello: corso, iscrizione, studente, lezion
   call('/aula-elimina', { tipo: 'studente', id: anna });
   assert.equal(conta('aula_studenti'), 1); assert.equal(conta('aula_iscrizioni'), 0); assert.equal(conta('aula_pagamenti'), 0);
 });
+
+test('SMS di Crédit Agricole: importo «E.42,50», data, uscite, doppioni, proposte per importo', () => {
+  const t = "c/c 570/**6782: il 16/12/26 alle 07:28 e' stato effettuato un accredito di E.42,50 per GIROCONTO/BONIFICO.";
+  const l = A.leggiSms(t);
+  assert.equal(l.importo, 42.5); assert.equal(l.data, '2026-12-16'); assert.equal(l.uscita, false); assert.equal(l.causale, null);
+  assert.equal(A.leggiSms("c/c 570/**6782: il 16/12/26 alle 06:23 e' stato effettuato un accredito di E.90,00 per GIROCONTO/BONIFICO.").importo, 90);
+  assert.equal(A.leggiSms("c/c 570/**6782: il 16/12/26 alle 01:36 e' stato effettuato un accredito di E.1,00 per GIROCONTO/BONIFICO.").importo, 1);
+  assert.equal(A.leggiSms("c/c 570/**6782: il 02/01/27 alle 10:00 e' stato effettuato un accredito di E.1.200,00 per GIROCONTO/BONIFICO.").importo, 1200);
+  assert.equal(A.leggiSms("c/c 570/**6782: il 16/12/26 alle 09:00 e' stato effettuato un addebito di E.30,00 per PAGAMENTO POS.").uscita, true);
+  assert.equal(A.abbinaSms(l, [{ corso: 'g', studente: 's', causale: 'AULA-ABCDE', nome: 'Anna', cognome: 'Rossi', dovuto: 90 }]), null, 'senza nome né causale non si abbina da solo');
+  const righe = [
+    { corso: 'g', studente: 'a', tipo: 'gruppo', prezzo: 15, ogni: 6, stato: 'attivo', daPagare: 90 },
+    { corso: 'g', studente: 'b', tipo: 'gruppo', prezzo: 15, ogni: 6, stato: 'attivo', daPagare: 0 },
+    { corso: 'i', studente: 'c', tipo: 'individuale', prezzo: 40, ogni: 1, stato: 'attivo', daPagare: 0 },
+  ];
+  assert.deepEqual(A.proposteImporto(90, righe).map((x) => x.studente), ['a', 'b']);
+  assert.deepEqual(A.proposteImporto(120, righe).map((x) => x.studente), ['c']);
+  assert.deepEqual(A.proposteImporto(42.5, righe), []);
+
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec(q, ...p) { if (!p.length && q.trim().split(';').filter((x) => x.trim()).length > 1) { db.exec(q); return []; }
+    const st = db.prepare(q); return /^\s*(SELECT|WITH)/i.test(q) ? st.all(...p.map((x) => x === undefined ? null : x)) : (st.run(...p.map((x) => x === undefined ? null : x)), []); } };
+  const o = { sql, righe: (q, ...p) => [...sql.exec(q, ...p)], riga(q, ...p) { return this.righe(q, ...p)[0] ?? null; } };
+  A.creaTabelleAula(sql);
+  const call = (path, c = {}) => JSON.parse(JSON.stringify(A.archivioAula(o, path, c)));
+  call('/aula-bonifico', { testo: t, importo: 42.5, data: '2026-12-16' });
+  assert.equal(call('/aula-bonifico', { testo: t, importo: 42.5, data: '2026-12-16' }).doppio, true);
+  assert.equal(o.riga('SELECT COUNT(*) AS n FROM aula_bonifici').n, 1);
+  assert.equal(o.riga('SELECT data FROM aula_bonifici').data, '2026-12-16');
+});

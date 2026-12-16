@@ -310,6 +310,7 @@ export function archivioAula(o, pathname, c) {
     }
     case '/aula-paga': {
       if (!o.riga('SELECT 1 FROM aula_iscrizioni WHERE corso = ? AND studente = ?', c.corso, c.studente)) return { ok: false };
+      if (c.fonte === 'sms' && c.testo && o.riga("SELECT 1 FROM aula_pagamenti WHERE fonte = 'sms' AND testo = ?", c.testo)) return { ok: false, doppio: true };
       const id = c.id || nuovoId();
       o.sql.exec(`INSERT INTO aula_pagamenti (id, studente, corso, importo, data, fonte, testo, fattura_stato, creato) VALUES (?, ?, ?, ?, ?, ?, ?, 'da-fare', ?)`,
         id, c.studente, c.corso, tondo(c.importo), c.data || oggi, c.fonte || 'manuale', c.testo || '', ora);
@@ -417,7 +418,8 @@ export function archivioAula(o, pathname, c) {
         return { ...r, dovuto: co ? quadroIscrizione(r, co).dovuto : 0, corsoStato: co?.stato };
       }) };
     case '/aula-bonifico':
-      o.sql.exec("INSERT INTO aula_bonifici (id, testo, importo, data, stato, creato) VALUES (?, ?, ?, ?, 'da-abbinare', ?)", nuovoId(), c.testo, c.importo ?? null, oggi, ora);
+      if (o.riga('SELECT 1 FROM aula_bonifici WHERE testo = ?', c.testo)) return { ok: true, doppio: true }; // stesso SMS inoltrato due volte
+      o.sql.exec("INSERT INTO aula_bonifici (id, testo, importo, data, stato, creato) VALUES (?, ?, ?, ?, 'da-abbinare', ?)", nuovoId(), c.testo, c.importo ?? null, c.data || oggi, ora);
       return { ok: true };
     case '/aula-bonifico-chiudi':
       o.sql.exec('UPDATE aula_bonifici SET stato = ? WHERE id = ?', c.stato, c.id);
@@ -452,7 +454,7 @@ export function archivioAula(o, pathname, c) {
         const presOggi = oggiL ? o.righe('SELECT chi FROM aula_presenze WHERE lezione = ?', oggiL.id).map((r) => r.chi) : [];
         const iscritti = o.righe('SELECT * FROM aula_iscrizioni WHERE corso = ? ORDER BY creato', co.id).map((isc) => {
           const s = studenti.get(isc.studente) || {};
-          const r = { corso: co.id, corsoNome: co.nome, tipo: co.tipo, studente: isc.studente, nome: s.nome, cognome: s.cognome, email: s.email,
+          const r = { corso: co.id, corsoNome: co.nome, tipo: co.tipo, prezzo: co.prezzo, ogni: co.ogni, studente: isc.studente, nome: s.nome, cognome: s.cognome, email: s.email,
             telefono: s.telefono, google: s.google || '', fatturazione: (() => { try { return JSON.parse(s.fatturazione || '{}'); } catch { return {}; } })(), causale: isc.causale, stato: isc.stato, dal: isc.dal, al: isc.al, presenteOggi: presOggi.includes(isc.studente), ...quadroIscrizione(isc, co) };
           righe.push(r);
           return r;
@@ -482,7 +484,8 @@ export function leggiSms(testo) {
   const uscita = /(addebit|pagamento con carta|prelievo|hai pagato|bonifico disposto|bonifico inviato|spesa)/.test(piccolo)
     && !/(accredit|ricevut|in entrata|a tuo favore)/.test(piccolo);
   const num = '([0-9]{1,3}(?:[.\\s][0-9]{3})+(?:,[0-9]{1,2})?|[0-9]+(?:[.,][0-9]{1,2})?)';
-  const m = t.match(new RegExp(`(?:€|eur(?:o)?)\\s*${num}`, 'i')) || t.match(new RegExp(`${num}\\s*(?:€|eur)`, 'i'));
+  // «E.42,50» è come scrive gli importi Crédit Agricole: «c/c 570/**6782: il 16/12/26 alle 07:28 e' stato effettuato un accredito di E.42,50 per GIROCONTO/BONIFICO.»
+  const m = t.match(new RegExp(`(?:€|eur(?:o)?|\\bE\\.)\\s*${num}`, 'i')) || t.match(new RegExp(`${num}\\s*(?:€|eur)`, 'i'));
   let importo = null;
   if (m) {
     let x = m[1].replace(/\s/g, '');
@@ -492,7 +495,13 @@ export function leggiSms(testo) {
     if (!Number.isFinite(importo) || importo <= 0) importo = null;
   }
   const causale = (t.match(/AULA[-\s]?([A-Z2-9]{5})\b/i) || [])[1];
-  return { importo, causale: causale ? 'AULA-' + causale.toUpperCase() : null, uscita, piccolo };
+  const d = t.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})\b/);
+  let data = null;
+  if (d) {
+    const anno = d[3].length === 2 ? 2000 + Number(d[3]) : Number(d[3]), mese = Number(d[2]), giorno = Number(d[1]);
+    if (mese >= 1 && mese <= 12 && giorno >= 1 && giorno <= 31) data = `${anno}-${String(mese).padStart(2, '0')}-${String(giorno).padStart(2, '0')}`;
+  }
+  return { importo, causale: causale ? 'AULA-' + causale.toUpperCase() : null, uscita, piccolo, data };
 }
 export function abbinaSms(letto, iscrizioni) {
   if (letto.causale) {
@@ -507,6 +516,23 @@ export function abbinaSms(letto, iscrizioni) {
   if (persone.length !== 1) return null;
   const sue = nomi.filter((i) => i.studente === persone[0]).sort((a, b) => b.dovuto - a.dovuto || (a.stato === 'attivo' ? -1 : 1));
   return { corso: sue[0].corso, studente: persone[0], come: 'nome' };
+}
+
+// Proposta per un bonifico senza nome né causale: gli iscritti che devono esattamente quell'importo,
+// oppure, per gli individuali, un multiplo del prezzo della lezione. La sceglie Carmine con un tocco.
+export function proposteImporto(importo, righe) {
+  const x = Math.round(Number(importo) * 100);
+  if (!(x > 0)) return [];
+  const p = (r, punti) => ({ corso: r.corso, studente: r.studente, punti });
+  const out = [];
+  for (const r of righe) {
+    if (r.stato !== 'attivo' && !(r.daPagare > 0)) continue;
+    const deve = Math.round((r.daPagare || 0) * 100), prezzo = Math.round((r.prezzo || 0) * 100), blocco = prezzo * (r.ogni || 1);
+    if (deve > 0 && x === deve) out.push(p(r, 3));
+    else if (r.tipo === 'individuale' && prezzo > 0 && x % prezzo === 0) out.push(p(r, 2));
+    else if (r.tipo === 'gruppo' && blocco > 0 && x % blocco === 0) out.push(p(r, 1));
+  }
+  return out.sort((a, b) => b.punti - a.punti);
 }
 
 // ---------- Fatture in Cloud ----------
@@ -727,10 +753,10 @@ export async function gestisciAula(req, env, ctx, p, h) {
     const { iscrizioni } = await aDO(env, '/aula-iscrizioni-attive', {});
     const a = abbinaSms(letto, iscrizioni);
     if (!a) {
-      await aDO(env, '/aula-bonifico', { testo: testo.slice(0, 600), importo: letto.importo });
+      await aDO(env, '/aula-bonifico', { testo: testo.slice(0, 600), importo: letto.importo, data: letto.data });
       return json({ ok: true, abbinato: false });
     }
-    const r = await aDO(env, '/aula-paga', { corso: a.corso, studente: a.studente, importo: letto.importo, fonte: 'sms', testo: testo.slice(0, 600) });
+    const r = await aDO(env, '/aula-paga', { corso: a.corso, studente: a.studente, importo: letto.importo, fonte: 'sms', testo: testo.slice(0, 600), data: letto.data || undefined });
     if (r.ok) ctx.waitUntil(emettiFattura(env, aDO, r.id));
     return json({ ok: true, abbinato: true, come: a.come });
   }
@@ -906,7 +932,7 @@ function disegna() {
     if (Q.pdfAttesa && Q.pdfAttesa.length) h += '<h2>PDF da assegnare</h2>' + Q.pdfAttesa.map((p) => '<div class="riga giallo" style="flex-wrap:wrap"><div class="testo"><b>' + esc(p.nome || 'PDF') + '</b><span class="sotto">Caricato ' + esc(new Date(p.creato).toLocaleString('it-IT', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + (p.motivo ? ' · ' + esc(p.motivo) : '') + '</span>'
       + '<select id="pdf-' + esc(p.file) + '" style="margin-top:6px;height:38px;font-size:13px">' + Q.lezioniRecenti.map((l) => '<option value="' + esc(l.id) + '"' + (l.id === p.proposta ? ' selected' : '') + '>' + esc(l.nome + ' · ' + new Date(l.inizio).toLocaleString('it-IT', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + (l.pdf ? ' (ha già un PDF)' : '') + '</option>').join('') + '</select></div>'
       + '<a class="tasto chiaro piccolo" target="_blank" rel="noopener" href="https://drive.google.com/file/d/' + esc(p.file) + '/view">Apri</a><button class="tasto piccolo" onclick="assegnaPdf(\\'' + esc(p.file) + '\\')">Assegna</button><button class="tasto chiaro piccolo" onclick="ignoraPdf(\\'' + esc(p.file) + '\\')">Non è di una lezione</button></div>').join('');
-    if (Q.bonifici.length) h += '<h2>Bonifici da abbinare</h2>' + Q.bonifici.map((b) => '<div class="riga giallo"><div class="testo"><b>' + (b.importo ? euro(b.importo) : 'Importo non letto') + '</b><span class="sotto">' + esc(b.testo) + '</span></div><button class="tasto piccolo" onclick="abbina(\\'' + b.id + '\\',' + (b.importo || 0) + ')">Abbina</button><button class="tasto chiaro piccolo" onclick="scarta(\\'' + b.id + '\\')">Scarta</button></div>').join('');
+    if (Q.bonifici.length) h += '<h2>Bonifici da abbinare</h2><p class="piccolo" style="margin:-4px 0 8px">La banca non scrive chi ha pagato: scegli tu lo studente. Con «Abbina» si segna il pagamento e parte la fattura.</p>' + Q.bonifici.map((b) => { const pr = proposta(b.importo); return '<div class="riga giallo"><div class="testo"><b>' + (b.importo ? euro(b.importo) : 'Importo non letto') + ' · ' + data(b.data) + '</b><span class="sotto">' + (pr ? 'Forse: ' + esc(pr.nome + ' ' + pr.cognome + ' · ' + pr.corsoNome) + (pr.daPagare ? ' (deve ' + euro(pr.daPagare) + ')' : '') : (candidati(b.importo).length ? 'Più studenti possono aver pagato questo importo' : 'Nessuno studente deve esattamente questo importo')) + '</span></div><button class="tasto piccolo" onclick="abbina(\\'' + b.id + '\\',' + (b.importo || 0) + ',\\'' + (b.data || '') + '\\')">Abbina</button><button class="tasto chiaro piccolo" onclick="scarta(\\'' + b.id + '\\')">Non è di uno studente</button></div>'; }).join('');
     h += '<h2 style="color:#b91c1c">In ritardo</h2>' + (rossi.map((r) => rigaStudente(r, true)).join('') || '<p class="piccolo" style="margin:0 4px">Nessuno.</p>');
     h += '<h2 style="color:#92400e">Devono pagare</h2>' + (gialli.map((r) => rigaStudente(r, true)).join('') || '<p class="piccolo" style="margin:0 4px">Nessuno.</p>');
     const arretrate = tutte.filter((r) => r.arretrate && r.arretrate.daPagare > 0 && r.colore !== 'giallo' && r.colore !== 'rosso');
@@ -1010,12 +1036,28 @@ async function paga(corso, studente, importo, bonifico) {
 async function riprova(id) { const d = await api('fattura-riprova', { id }); if (d.errore) alert(d.errore); carica(); }
 async function togliPag(id) { if (confirm('Togliere questo pagamento?')) { await api('pagamento-annulla', { id }); carica(); } }
 async function scarta(id) { await api('bonifico-scarta', { id }); carica(); }
-function abbina(id, importo) {
-  const opzioni = Q.righe.filter((r) => r.stato === 'attivo' || r.daPagare > 0).map((r, k) => '<option value="' + k + '">' + esc(r.nome + ' ' + r.cognome + ' · ' + r.corsoNome + (r.daPagare ? ' · ' + euro(r.daPagare) : '')) + '</option>').join('');
+// Stessa regola di proposteImporto nel Worker: chi deve esattamente l'importo, poi i multipli del prezzo.
+function candidati(importo) {
+  const x = Math.round(Number(importo) * 100), out = [];
+  if (!(x > 0)) return out;
+  Q.righe.forEach((r) => {
+    if (r.stato !== 'attivo' && !(r.daPagare > 0)) return;
+    const deve = Math.round((r.daPagare || 0) * 100), prezzo = Math.round((r.prezzo || 0) * 100), blocco = prezzo * (r.ogni || 1);
+    if (deve > 0 && x === deve) out.push([3, r]);
+    else if (r.tipo === 'individuale' && prezzo > 0 && x % prezzo === 0) out.push([2, r]);
+    else if (r.tipo === 'gruppo' && blocco > 0 && x % blocco === 0) out.push([1, r]);
+  });
+  return out.sort((a, b) => b[0] - a[0]);
+}
+// Si propone uno studente solo se è l'unico con il punteggio più alto.
+function proposta(importo) { const c = candidati(importo); return c.length && (c.length === 1 || c[0][0] > c[1][0]) ? c[0][1] : null; }
+function abbina(id, importo, giorno) {
+  const pr = proposta(importo);
+  const opzioni = Q.righe.filter((r) => r.stato === 'attivo' || r.daPagare > 0).map((r, k) => '<option value="' + k + '"' + (r === pr ? ' selected' : '') + '>' + esc(r.nome + ' ' + r.cognome + ' · ' + r.corsoNome + (r.daPagare ? ' · ' + euro(r.daPagare) : '')) + '</option>').join('');
   const d = document.getElementById('dlg');
   d.innerHTML = '<h2 style="margin:0 0 8px">Di chi è il bonifico?</h2><select id="chi">' + opzioni + '</select><label for="imp">Importo</label><input id="imp" value="' + String(importo || '').replace('.', ',') + '"><div style="display:flex;gap:8px;margin-top:14px"><button class="tasto" id="okb">Abbina</button><button class="tasto chiaro" onclick="this.closest(\\'dialog\\').close()">Annulla</button></div>';
   const lista = Q.righe.filter((r) => r.stato === 'attivo' || r.daPagare > 0);
-  d.querySelector('#okb').onclick = async () => { const r = lista[Number(d.querySelector('#chi').value)]; await api('paga', { corso: r.corso, studente: r.studente, importo: d.querySelector('#imp').value, bonifico: id }); d.close(); carica(); };
+  d.querySelector('#okb').onclick = async () => { const r = lista[Number(d.querySelector('#chi').value)]; await api('paga', { corso: r.corso, studente: r.studente, importo: d.querySelector('#imp').value, bonifico: id, data: giorno || undefined }); d.close(); carica(); };
   d.showModal();
 }
 function nuovoCorso(tipo) {
