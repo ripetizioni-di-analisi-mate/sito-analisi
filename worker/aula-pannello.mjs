@@ -79,7 +79,7 @@ h2.sez{font-size:13px;font-weight:600;color:#475569;margin:6px 4px 0}
 .blocco.r{background:#fdecec}.blocco.g{background:#fff4cc}
 .lez{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px solid #f1f5f9}.lez:last-child{border-bottom:0}
 .mat{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
-.mat-ok{background:#16a34a;color:#fff}.mat-no{background:#334155;color:#fff}.mats{display:inline-flex;gap:4px;flex:none}
+.mat-ok{background:#e7f5ec;color:#166534}.mat-no{background:#e2e8f0;color:#475569}.blocco .mat-ok{background:#d9f0e1}.mats{display:inline-flex;gap:4px;flex:none}
 .lez2{display:flex;align-items:center;gap:8px;font-size:13px;padding:7px 0;border-bottom:1px solid #f1f5f9}.lez2:last-child{border-bottom:0}
 .lez2 .t1{flex:1;min-width:0}.lez2 .t1>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lez2 small{display:block;font-size:11.5px;color:#64748b;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lez2 .riga2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}.lez2 .riga2 small{margin:0;min-width:0}
@@ -197,8 +197,8 @@ function cliente() {
     return l.annullata ? '<span class="dur-no">annullata</span>' : '<span class="dur-ok">contata</span>';
   }
   // PDF e video della lezione: scuro finché non sono nel registro dello studente, verde quando ci sono.
-  function chipMat(ok, t) { return '<span class="mat ' + (ok ? 'mat-ok' : 'mat-no') + '" title="' + t + (ok ? ' pubblicato nel registro dello studente' : ' non ancora pubblicato') + '">' + (ok ? '✓ ' : '') + t + '</span>'; }
-  function segniMat(l) { return l.annullata || l.storico ? '' : '<span class="mats">' + chipMat(l.pdf, 'PDF') + chipMat(l.video, 'Video') + '</span>'; }
+  function chipMat(ok, t) { return '<span class="mat ' + (ok ? 'mat-ok' : 'mat-no') + '" title="' + t + (ok ? ' pubblicato nel registro dello studente' : ' non ancora pubblicato') + '">' + t + '</span>'; }
+  function segniMat(l) { return l.annullata || l.storico ? '' : '<span class="mats">' + chipMat(l.video, 'Video') + chipMat(l.pdf, 'PDF') + '</span>'; }
   function chipPagamento(r) {
     if (r.stato === 'uscito') return '<span class="stato s-n">' + (r.daPagare > 0 ? 'Uscito · deve ' + euro(r.daPagare) : 'Uscito il ' + data(r.al)) + '</span>';
     if (r.colore === 'rosso') return '<span class="stato s-r">In ritardo da ' + r.ritardo + (r.ritardo === 1 ? ' giorno' : ' giorni') + '</span>';
