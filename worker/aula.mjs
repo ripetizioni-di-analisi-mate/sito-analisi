@@ -414,9 +414,14 @@ export function archivioAula(o, pathname, c) {
     case '/aula-iscrizioni-attive': // per abbinare gli SMS della banca
       return { iscrizioni: o.righe(`SELECT i.corso, i.studente, i.causale, i.stato, s.nome, s.cognome FROM aula_iscrizioni i
         JOIN aula_studenti s ON s.id = i.studente`).map((r) => {
-        const co = corso(r.corso);
-        return { ...r, dovuto: co ? quadroIscrizione(r, co).dovuto : 0, corsoStato: co?.stato };
+        const co = corso(r.corso), q = co ? quadroIscrizione(r, co) : null;
+        return { ...r, dovuto: q ? q.dovuto : 0, daPagare: q ? q.daPagare : 0, tipo: co?.tipo, prezzo: co?.prezzo, ogni: co?.ogni, corsoStato: co?.stato };
       }) };
+    case '/aula-sms-visto': { // lo stesso SMS inoltrato due volte (anche se la prima volta è stato abbinato)
+      const t = String(c.testo || '');
+      return { visto: Boolean(o.riga('SELECT 1 FROM aula_bonifici WHERE testo = ?', t)
+        || o.riga("SELECT 1 FROM aula_pagamenti WHERE fonte = 'sms' AND (testo = ? OR testo = ?)", t, '[abbinato per importo] ' + t.slice(0, 580))) };
+    }
     case '/aula-bonifico':
       if (o.riga('SELECT 1 FROM aula_bonifici WHERE testo = ?', c.testo)) return { ok: true, doppio: true }; // stesso SMS inoltrato due volte
       o.sql.exec("INSERT INTO aula_bonifici (id, testo, importo, data, stato, creato) VALUES (?, ?, ?, ?, 'da-abbinare', ?)", nuovoId(), c.testo, c.importo ?? null, c.data || oggi, ora);
@@ -533,6 +538,18 @@ export function proposteImporto(importo, righe) {
     else if (r.tipo === 'gruppo' && blocco > 0 && x % blocco === 0) out.push(p(r, 1));
   }
   return out.sort((a, b) => b.punti - a.punti);
+}
+
+// Abbinamento automatico per solo importo (gli SMS di Crédit Agricole non hanno nome né causale):
+// se un solo iscritto deve esattamente quell'importo, oppure se c'è un solo iscritto che può averlo pagato.
+// Con più candidati alla pari resta a Carmine.
+export function abbinaPerImporto(importo, righe) {
+  const c = proposteImporto(importo, righe);
+  if (!c.length) return null;
+  const esatti = c.filter((x) => x.punti === 3);
+  if (esatti.length === 1) return { corso: esatti[0].corso, studente: esatti[0].studente, come: 'importo' };
+  if (!esatti.length && c.length === 1) return { corso: c[0].corso, studente: c[0].studente, come: 'importo' };
+  return null;
 }
 
 // ---------- Fatture in Cloud ----------
@@ -750,13 +767,14 @@ export async function gestisciAula(req, env, ctx, p, h) {
     const testo = tipo.includes('json') ? String((await req.json().catch(() => ({}))).testo || '') : await req.text();
     const letto = leggiSms(testo.slice(0, 2000));
     if (letto.uscita || !letto.importo) return json({ ok: true, ignorato: true });
+    if ((await aDO(env, '/aula-sms-visto', { testo: testo.slice(0, 600) })).visto) return json({ ok: true, doppio: true });
     const { iscrizioni } = await aDO(env, '/aula-iscrizioni-attive', {});
-    const a = abbinaSms(letto, iscrizioni);
+    const a = abbinaSms(letto, iscrizioni) || abbinaPerImporto(letto.importo, iscrizioni);
     if (!a) {
       await aDO(env, '/aula-bonifico', { testo: testo.slice(0, 600), importo: letto.importo, data: letto.data });
       return json({ ok: true, abbinato: false });
     }
-    const r = await aDO(env, '/aula-paga', { corso: a.corso, studente: a.studente, importo: letto.importo, fonte: 'sms', testo: testo.slice(0, 600), data: letto.data || undefined });
+    const r = await aDO(env, '/aula-paga', { corso: a.corso, studente: a.studente, importo: letto.importo, fonte: 'sms', testo: (a.come === 'importo' ? '[abbinato per importo] ' : '') + testo.slice(0, 580), data: letto.data || undefined });
     if (r.ok) ctx.waitUntil(emettiFattura(env, aDO, r.id));
     return json({ ok: true, abbinato: true, come: a.come });
   }
@@ -932,7 +950,7 @@ function disegna() {
     if (Q.pdfAttesa && Q.pdfAttesa.length) h += '<h2>PDF da assegnare</h2>' + Q.pdfAttesa.map((p) => '<div class="riga giallo" style="flex-wrap:wrap"><div class="testo"><b>' + esc(p.nome || 'PDF') + '</b><span class="sotto">Caricato ' + esc(new Date(p.creato).toLocaleString('it-IT', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + (p.motivo ? ' · ' + esc(p.motivo) : '') + '</span>'
       + '<select id="pdf-' + esc(p.file) + '" style="margin-top:6px;height:38px;font-size:13px">' + Q.lezioniRecenti.map((l) => '<option value="' + esc(l.id) + '"' + (l.id === p.proposta ? ' selected' : '') + '>' + esc(l.nome + ' · ' + new Date(l.inizio).toLocaleString('it-IT', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + (l.pdf ? ' (ha già un PDF)' : '') + '</option>').join('') + '</select></div>'
       + '<a class="tasto chiaro piccolo" target="_blank" rel="noopener" href="https://drive.google.com/file/d/' + esc(p.file) + '/view">Apri</a><button class="tasto piccolo" onclick="assegnaPdf(\\'' + esc(p.file) + '\\')">Assegna</button><button class="tasto chiaro piccolo" onclick="ignoraPdf(\\'' + esc(p.file) + '\\')">Non è di una lezione</button></div>').join('');
-    if (Q.bonifici.length) h += '<h2>Bonifici da abbinare</h2><p class="piccolo" style="margin:-4px 0 8px">La banca non scrive chi ha pagato: scegli tu lo studente. Con «Abbina» si segna il pagamento e parte la fattura.</p>' + Q.bonifici.map((b) => { const pr = proposta(b.importo); return '<div class="riga giallo"><div class="testo"><b>' + (b.importo ? euro(b.importo) : 'Importo non letto') + ' · ' + data(b.data) + '</b><span class="sotto">' + (pr ? 'Forse: ' + esc(pr.nome + ' ' + pr.cognome + ' · ' + pr.corsoNome) + (pr.daPagare ? ' (deve ' + euro(pr.daPagare) + ')' : '') : (candidati(b.importo).length ? 'Più studenti possono aver pagato questo importo' : 'Nessuno studente deve esattamente questo importo')) + '</span></div><button class="tasto piccolo" onclick="abbina(\\'' + b.id + '\\',' + (b.importo || 0) + ',\\'' + (b.data || '') + '\\')">Abbina</button><button class="tasto chiaro piccolo" onclick="scarta(\\'' + b.id + '\\')">Non è di uno studente</button></div>'; }).join('');
+    if (Q.bonifici.length) h += '<h2>Bonifici da abbinare</h2><p class="piccolo" style="margin:-4px 0 8px">Qui restano solo i bonifici che il sito non sa attribuire da solo: importo che non torna con nessuno o più studenti con lo stesso importo. Con «Abbina» si segna il pagamento e parte la fattura.</p>' + Q.bonifici.map((b) => { const pr = proposta(b.importo); return '<div class="riga giallo"><div class="testo"><b>' + (b.importo ? euro(b.importo) : 'Importo non letto') + ' · ' + data(b.data) + '</b><span class="sotto">' + (pr ? 'Forse: ' + esc(pr.nome + ' ' + pr.cognome + ' · ' + pr.corsoNome) + (pr.daPagare ? ' (deve ' + euro(pr.daPagare) + ')' : '') : (candidati(b.importo).length ? 'Più studenti possono aver pagato questo importo' : 'Nessuno studente deve esattamente questo importo')) + '</span></div><button class="tasto piccolo" onclick="abbina(\\'' + b.id + '\\',' + (b.importo || 0) + ',\\'' + (b.data || '') + '\\')">Abbina</button><button class="tasto chiaro piccolo" onclick="scarta(\\'' + b.id + '\\')">Non è di uno studente</button></div>'; }).join('');
     h += '<h2 style="color:#b91c1c">In ritardo</h2>' + (rossi.map((r) => rigaStudente(r, true)).join('') || '<p class="piccolo" style="margin:0 4px">Nessuno.</p>');
     h += '<h2 style="color:#92400e">Devono pagare</h2>' + (gialli.map((r) => rigaStudente(r, true)).join('') || '<p class="piccolo" style="margin:0 4px">Nessuno.</p>');
     const arretrate = tutte.filter((r) => r.arretrate && r.arretrate.daPagare > 0 && r.colore !== 'giallo' && r.colore !== 'rosso');
@@ -971,7 +989,7 @@ function disegna() {
     const daInc = Q.righe.reduce((s, r) => s + r.daPagare, 0);
     h += '<div class="conta" style="grid-template-columns:1fr 1fr"><div style="background:#e7f5ec"><span class="piccolo" style="color:#14532d">Incassato questo mese</span><b style="color:#166534">' + euro(Q.mesi.find((m) => m.mese === Q.oggi.slice(0, 7))?.totale || 0) + '</b></div><div style="background:#fff4cc"><span class="piccolo" style="color:#78350f">Da incassare</span><b style="color:#92400e">' + euro(daInc) + '</b></div></div>';
     h += '<h2>Per mese</h2><div class="scheda">' + (Q.mesi.map((m) => '<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:14px"><span>' + new Date(m.mese + '-15').toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }) + ' · ' + m.n + ' bonifici</span><b>' + euro(m.totale) + '</b></div>').join('') || '<span class="piccolo">Nessun incasso ancora.</span>') + '</div>';
-    h += '<h2>Ultimi pagamenti</h2>' + (Q.pagamenti.slice(0, 40).map((p) => '<div class="riga"><div class="testo"><b>' + esc((p.nome || '') + ' ' + (p.cognome || '')) + ' · ' + euro(p.importo) + '</b><span class="sotto">' + data(p.data) + ' · ' + esc(p.corsoNome || '') + ' · ' + (p.fonte === 'sms' ? 'SMS della banca' : 'segnato a mano') + ' · fattura: ' + esc(p.fattura_stato || '') + '</span></div>'
+    h += '<h2>Ultimi pagamenti</h2>' + (Q.pagamenti.slice(0, 40).map((p) => '<div class="riga"><div class="testo"><b>' + esc((p.nome || '') + ' ' + (p.cognome || '')) + ' · ' + euro(p.importo) + '</b><span class="sotto">' + data(p.data) + ' · ' + esc(p.corsoNome || '') + ' · ' + (p.fonte === 'sms' ? (String(p.testo || '').startsWith('[abbinato per importo]') ? 'SMS, abbinato per importo' : 'SMS della banca') : 'segnato a mano') + ' · fattura: ' + esc(p.fattura_stato || '') + '</span></div>'
       + (String(p.fattura_stato || '').startsWith('errore') || p.fattura_stato === 'da-fare' ? '<button class="tasto chiaro piccolo" onclick="riprova(\\'' + p.id + '\\')">Rifai fattura</button>' : '') + (!p.fattura ? '<button class="tasto chiaro piccolo" onclick="togliPag(\\'' + p.id + '\\')">Togli</button>' : '') + '</div>').join('') || '<p class="piccolo">Nessuno.</p>');
     h += '<h2>Impostazioni</h2><div class="scheda" style="font-size:13px;line-height:1.6">IBAN mostrato agli studenti: ' + (Q.iban ? esc(ibanSpazi(Q.iban)) : '<b style="color:#b91c1c">manca (segreto AULA_IBAN su Cloudflare)</b>')
       + '<br>Fatture in Cloud: ' + (Q.fic ? 'collegato · ' + (!Q.ficAttive ? 'fatture automatiche spente' : Q.ficInvio ? 'le fatture si creano e partono allo SdI' : 'le fatture si creano, l’invio allo SdI lo fai tu') : '<b style="color:#b91c1c">non collegato (segreto FIC_TOKEN)</b>')

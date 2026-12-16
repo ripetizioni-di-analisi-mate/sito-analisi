@@ -362,3 +362,28 @@ test('SMS di Crédit Agricole: importo «E.42,50», data, uscite, doppioni, prop
   assert.equal(o.riga('SELECT COUNT(*) AS n FROM aula_bonifici').n, 1);
   assert.equal(o.riga('SELECT data FROM aula_bonifici').data, '2026-12-16');
 });
+
+test('abbinamento automatico per importo: un solo candidato sì, candidati alla pari no', () => {
+  const r = (studente, tipo, daPagare, extra = {}) => ({ corso: tipo === 'gruppo' ? 'g' : 'i' + studente, studente, tipo, prezzo: tipo === 'gruppo' ? 15 : 40, ogni: tipo === 'gruppo' ? 6 : 1, stato: 'attivo', daPagare, ...extra });
+  assert.equal(A.abbinaPerImporto(90, [r('a', 'gruppo', 90), r('b', 'gruppo', 0)]).studente, 'a', 'chi deve esattamente 90 vince sugli altri del gruppo');
+  assert.equal(A.abbinaPerImporto(90, [r('a', 'gruppo', 90), r('b', 'gruppo', 90)]), null, 'due che devono 90: resta a Carmine');
+  assert.equal(A.abbinaPerImporto(80, [r('c', 'individuale', 0), r('a', 'gruppo', 90)]).studente, 'c', 'unico individuale con un multiplo di 40');
+  assert.equal(A.abbinaPerImporto(80, [r('c', 'individuale', 0), r('d', 'individuale', 0)]), null);
+  assert.equal(A.abbinaPerImporto(42.5, [r('a', 'gruppo', 90)]), null, 'importo che non torna con nessuno');
+  assert.equal(A.abbinaPerImporto(1, [r('a', 'gruppo', 90)]), null);
+
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec(q, ...p) { if (!p.length && q.trim().split(';').filter((x) => x.trim()).length > 1) { db.exec(q); return []; }
+    const st = db.prepare(q); return /^\s*(SELECT|WITH)/i.test(q) ? st.all(...p.map((x) => x === undefined ? null : x)) : (st.run(...p.map((x) => x === undefined ? null : x)), []); } };
+  const o = { sql, righe: (q, ...p) => [...sql.exec(q, ...p)], riga(q, ...p) { return this.righe(q, ...p)[0] ?? null; } };
+  A.creaTabelleAula(sql);
+  const call = (path, c = {}) => JSON.parse(JSON.stringify(A.archivioAula(o, path, c)));
+  const g = call('/aula-crea-corso', { id: 'g', tipo: 'gruppo', nome: 'G', materia: 'Analisi 1', prezzo: 15, ogni: 6 });
+  call('/aula-iscrivi', { codice: g.corso.invito, email: 'a@x.it', nome: 'Anna', cognome: 'Rossi', telefono: '3', fatturazione: {}, oggi: '2026-12-01' });
+  const isc = call('/aula-iscrizioni-attive').iscrizioni[0];
+  assert.equal(isc.tipo, 'gruppo'); assert.equal(isc.prezzo, 15); assert.equal(isc.ogni, 6);
+  const t = "c/c 570/**6782: il 16/12/26 alle 06:23 e' stato effettuato un accredito di E.90,00 per GIROCONTO/BONIFICO.";
+  assert.equal(call('/aula-sms-visto', { testo: t }).visto, false);
+  call('/aula-paga', { corso: 'g', studente: isc.studente, importo: 90, fonte: 'sms', testo: '[abbinato per importo] ' + t });
+  assert.equal(call('/aula-sms-visto', { testo: t }).visto, true, 'lo stesso SMS dopo l\'abbinamento non si registra di nuovo');
+});
