@@ -21,6 +21,7 @@ export interface PostPdf {
 }
 
 export const POST_PDF: PostPdf[] = [
+  { slug: 'esercitazione-esame-scritto-analisi-2', data: '2026-12-16', ig: 'DhAi_QhIG_B', pagine: 26, categoria: 'Analisi 2', titolo: 'Esercitazione per l’esame scritto di Analisi 2', descrizione: '34 esercizi su limiti, massimi e minimi, integrali doppi, forme differenziali e campi conservativi, dal più semplice al più difficile, tutti svolti.' },
   { slug: 'le-disequazioni-in-una-pagina', data: '2026-12-15', ig: 'Dg9_6aLIL_n', pagine: 11, categoria: 'Liceo', titolo: 'Le disequazioni in una pagina', descrizione: 'Uno schema per ogni tipo di disequazione, dal primo grado alle goniometriche, poi la spiegazione di ogni schema con 25 esercizi svolti.' },
   { slug: 'simulazione-cattolica-matematica-generale-modulo-a', data: '2026-12-14', ig: 'Dg8LKwnmSaV', pagine: 17, categoria: 'Analisi 1', titolo: 'Simulazione CATTOLICA di Matematica Generale, Modulo A', descrizione: 'Simulazione d’esame di Matematica Generale (Cattolica), Modulo A: 8 domande a risposta multipla e 2 esercizi, con lo svolgimento completo.' },
   { slug: 'esercitazione-2-esame-scritto-analisi-1', data: '2026-12-14', ig: 'Dg7cxY_IY6Z', pagine: 47, categoria: 'Analisi 1', titolo: 'Esercitazione n. 2 per l’esame scritto di Analisi 1', descrizione: '64 esercizi su numeri complessi, successioni, derivabilità, integrali, Taylor, integrali impropri, serie di potenze ed equazioni differenziali, dal più semplice al più difficile, tutti svolti.' },
