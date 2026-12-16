@@ -109,9 +109,16 @@ function instagramFinto() {
     if (percorso === '/me') return { username: 'ripetizioni_di_analisi_mate' };
     if (percorso === '/me/media') return { data: POST_PDF.map((p) => ({ id: numero(p.ig), shortcode: p.ig })) };
     if (percorso === '/me/conversations') {
-      return { data: ig.dm.map((m, i) => ({ id: 'c' + i, updated_time: new Date().toISOString(),
-        messages: { data: [{ message: m.testo, from: { id: m.id, username: m.username }, created_time: new Date().toISOString() },
-          { message: 'Ciao!', from: { id: '1', username: 'ripetizioni_di_analisi_mate' }, created_time: new Date().toISOString() }] } })) };
+      // come Instagram: i messaggi dal più recente, al massimo quanti ne chiede messages.limit(N);
+      // m.dopo = messaggi scritti nella conversazione dopo quello con il codice
+      const quanti = Number(String(parametri.fields).match(/messages\.limit\((\d+)\)/)?.[1] ?? 25);
+      const ora = new Date().toISOString();
+      return { data: ig.dm.map((m, i) => ({ id: 'c' + i, updated_time: ora,
+        messages: { data: [
+          ...Array.from({ length: m.dopo || 0 }, (_, k) => ({ message: 'messaggio ' + k, from: k % 2 ? { id: m.id, username: m.username } : { id: '1', username: 'ripetizioni_di_analisi_mate' }, created_time: ora })),
+          { message: m.testo, from: { id: m.id, username: m.username }, created_time: ora },
+          { message: 'Ciao!', from: { id: '1', username: 'ripetizioni_di_analisi_mate' }, created_time: ora },
+        ].slice(0, quanti) } })) };
     }
     const commenti = percorso.match(/^\/(m-[\w-]+)\/comments$/);
     if (commenti) return { data: (ig.commenti[commenti[1]] || []).map((c, i) => ({ id: 'k' + i, from: c, timestamp: new Date().toISOString() })) };
@@ -212,6 +219,15 @@ test('Instagram attivo: collegamento con il codice in DM, poi follow e commento'
   s = await stato(b, studente);
   assert.equal(s.instagram, null);
   assert.deepEqual(s.sbloccati, []);
+});
+
+test('Instagram attivo: il codice si trova anche con altri messaggi scritti dopo (16/12/2026)', async (t) => {
+  const { ig, b } = conInstagram(t);
+  const studente = await iscrivi(b, 'dopo-il-codice@example.com');
+  const s = await stato(b, studente);
+  // caso reale: dopo il codice lo studente e la pagina si sono scritti altri 10 messaggi
+  ig.dm.push({ id: '7788', username: 'ezio.prova', testo: s.codice, dopo: 10 });
+  assert.deepEqual(await chiama(b, studente, '/api/post-pdf/collega'), { ok: true, instagram: 'ezio.prova' });
 });
 
 test('ospite con Instagram attivo: prima l’iscrizione', async (t) => {

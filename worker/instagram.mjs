@@ -73,11 +73,16 @@ const soloLettere = (x) => String(x ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '
 
 // Cerca fra i DM più recenti un messaggio che contiene il codice: { igsid, username } di chi l'ha mandato, o null.
 // Le conversazioni arrivano dalla più recente; ci si ferma a quelle ferme da prima che il codice esistesse.
+// 16/12/2026: prima si leggevano solo gli ultimi 4 messaggi di ogni conversazione. Se dopo il codice lo studente
+// o la pagina scrivevano altro (domande, risposte, il DM automatico di un altro post), il codice usciva dai 4 e il
+// sito diceva «non è ancora arrivato» (caso ezio.coccia__: codice al 10° messaggio). Ora si leggono gli ultimi 25
+// messaggi e fino a 6 pagine di conversazioni (circa un giorno e mezzo di DM, quanto dura un codice).
+export const MESSAGGI_PER_CONVERSAZIONE = 25;
 export async function cercaCodiceNeiDm(env, codice, creato) {
   let dopo = '';
-  for (let pagina = 0; pagina < 3; pagina++) {
+  for (let pagina = 0; pagina < 6; pagina++) {
     const r = await chiamaInstagram(env, '/me/conversations', {
-      platform: 'instagram', fields: 'updated_time,messages.limit(4){message,from,created_time}', limit: 25, ...(dopo ? { after: dopo } : {}),
+      platform: 'instagram', fields: `updated_time,messages.limit(${MESSAGGI_PER_CONVERSAZIONE}){message,from,created_time}`, limit: 25, ...(dopo ? { after: dopo } : {}),
     });
     const conversazioni = r.data || [];
     for (const c of conversazioni) {
