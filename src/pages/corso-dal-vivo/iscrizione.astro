@@ -86,6 +86,12 @@ import '../../styles/corso-dal-vivo.css';
       campo('ci-cognome').value = s.cognome || parti.slice(1).join(' ');
       campo('ci-telefono').value = s.telefono || '';
       campo('ci-google').value = s.google || d.account.email;
+      // Email dei video già salvata: resta fissa (16/12/2026, Carmine).
+      if (s.google) {
+        campo('ci-google').readOnly = true;
+        const nota = campo('ci-google').previousElementSibling;
+        if (nota) nota.textContent = 'È l’email con cui guardi già i video e non si può cambiare.';
+      }
       campo('ci-cf').value = f.cf || ''; campo('ci-indirizzo').value = f.indirizzo || ''; campo('ci-cap').value = f.cap || '';
       campo('ci-comune').value = f.comune || ''; campo('ci-provincia').value = f.provincia || '';
       $('ci-account').textContent = `Ti iscrivi con l'account ${d.account.email}.`;

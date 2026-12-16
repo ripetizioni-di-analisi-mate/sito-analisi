@@ -182,8 +182,10 @@ export function archivioAula(o, pathname, c) {
       if (!co) return { ok: false, motivo: 'invito' };
       let s = o.riga('SELECT * FROM aula_studenti WHERE email = ?', c.email);
       if (s) {
-        o.sql.exec('UPDATE aula_studenti SET nome = ?, cognome = ?, telefono = ?, fatturazione = ?, google = ?, aggiornato = ? WHERE id = ?',
-          c.nome, c.cognome, c.telefono, JSON.stringify(c.fatturazione), c.google || null, ora, s.id);
+        // L'email Google dei video, una volta salvata, resta quella (16/12/2026, Carmine): niente scambi di email fra colleghi.
+        // La cambia solo Carmine dal pannello; lo studente deve creare un nuovo account.
+        o.sql.exec('UPDATE aula_studenti SET nome = ?, cognome = ?, telefono = ?, fatturazione = ?, google = COALESCE(google, email), aggiornato = ? WHERE id = ?',
+          c.nome, c.cognome, c.telefono, JSON.stringify(c.fatturazione), ora, s.id);
       } else {
         s = { id: nuovoId() };
         o.sql.exec(`INSERT INTO aula_studenti (id, nome, cognome, email, telefono, fatturazione, google, creato, aggiornato) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -416,8 +418,8 @@ export function archivioAula(o, pathname, c) {
       o.sql.exec('UPDATE aula_pagamenti SET fattura = COALESCE(?, fattura), fattura_stato = ? WHERE id = ?', c.fattura ?? null, c.stato, c.id);
       if (c.cliente) o.sql.exec('UPDATE aula_studenti SET fic_cliente = ? WHERE id = ?', c.cliente, c.studente);
       return { ok: true };
-    case '/aula-studente-google':
-      o.sql.exec('UPDATE aula_studenti SET google = ?, aggiornato = ? WHERE id = ?', c.google, ora, c.id);
+    case '/aula-studente-google': // non più usata dallo studente (16/12/2026): resta per compatibilità, cambia solo un'email vuota
+      o.sql.exec('UPDATE aula_studenti SET google = COALESCE(google, ?), aggiornato = ? WHERE id = ?', c.google, ora, c.id);
       return { ok: true };
     case '/aula-lezione-dati': { // contenuto, video e PDF di una lezione (dal pannello o da Drive)
       const l = o.riga('SELECT * FROM aula_lezioni WHERE id = ?', c.id);
@@ -907,13 +909,8 @@ export async function gestisciAula(req, env, ctx, p, h) {
     })().catch((e) => console.log('aula accessi', String(e?.message || e))));
     return Response.redirect(linkDrive(r.file), 302);
   }
-  if (p === '/api/aula/google' && POST) { // email Google con cui lo studente guarda i video
-    const { id } = await studenteCollegato();
-    if (!id) return json({ errore: 'accesso' }, 401, privato);
-    const google = h.normalizza((await req.json().catch(() => ({}))).google);
-    if (!h.emailValida(google)) return json({ errore: 'Scrivi un indirizzo email valido.' }, 400);
-    return json(await aDO(env, '/aula-studente-google', { id, google }), 200, privato);
-  }
+  if (p === '/api/aula/google' && POST) // l'email Google dei video non si cambia più (16/12/2026, Carmine)
+    return json({ errore: 'L’email per i video non si può cambiare. Per usarne un’altra serve un nuovo account.' }, 403, privato);
   if (p === '/api/aula/sblocca' && POST) { // lezioni precedenti all'iscrizione: una, alcune o tutte
     const { id } = await studenteCollegato();
     if (!id) return json({ errore: 'accesso' }, 401, privato);

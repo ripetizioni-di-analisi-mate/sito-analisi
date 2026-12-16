@@ -217,7 +217,7 @@ function attivaPrecedenti(contenitore, i, dopo) {
 }
 
 function rigaGoogle(d) {
-  return `<div class="cdv-google" id="cdv-google"><span>I video si aprono su Google Drive con questa email Google: <b>${esc(d.studente.google)}</b></span><button type="button" data-cdv-cambia>Cambia email</button></div>`;
+  return `<div class="cdv-google" id="cdv-google"><span>I video si aprono su Google Drive con questa email Google: <b>${esc(d.studente.google)}</b></span></div>`;
 }
 // Avvisi sopra il registro: quando compaiono PDF e video e come si apre il video la prima volta.
 const avvisi = () => `<ul class="cdv-avvisi">
@@ -242,17 +242,6 @@ function attivaCorpo(contenitore, d, i, dopo) {
   confermaLascia(contenitore, i.corso.id, dopo);
   attivaPrecedenti(contenitore, i, dopo);
   attivaPaga(contenitore);
-  contenitore.querySelector('[data-cdv-cambia]')?.addEventListener('click', () => {
-    const box = contenitore.querySelector('#cdv-google');
-    box.innerHTML = `<form><input type="email" name="google" autocomplete="email" required value="${esc(d.studente.google)}" aria-label="Email Google con cui guardi i video"><button type="submit">Salva</button></form><p class="cdv-errore" role="alert"></p>`;
-    box.querySelector('form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const r = await fetch('/api/aula/google', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ google: box.querySelector('input').value.trim() }) }).catch(() => null);
-      const esito = r ? await r.json().catch(() => ({})) : {};
-      if (!r?.ok) { box.querySelector('.cdv-errore').textContent = esito.errore || 'Non salvato. Riprova.'; return; }
-      dopo();
-    });
-  });
 }
 // Ritorno da Stripe: la sessione va al sito, che controlla subito l'esito; poi l'indirizzo torna pulito.
 const sessioneRitorno = () => new URLSearchParams(location.search).get('sessione');
