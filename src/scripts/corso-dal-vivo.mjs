@@ -136,12 +136,15 @@ function attivaPaga(contenitore) {
   });
 }
 
+const quandoLezione = (l) => (l.senzaData ? 'prima dell’Aula' : data(l.giorno));
 function registro(i) {
   if (!i.lezioni.length) return '<p class="cdv-nota">Le lezioni compaiono qui dopo la prima, con argomenti, video e PDF.</p>';
+  // Lezioni dello storico (svolte prima dell'Aula, inserite da Carmine): niente «in arrivo», e senza data vera «prima dell'Aula».
+  const vuoto = (l) => (l.prima ? '<span class="cdv-arrivo">—</span>' : '<span class="cdv-arrivo">in arrivo</span>');
   const righe = i.lezioni.map((l) => `<tr><td class="cdv-n">${l.n ?? ''}</td>
-    <td class="cdv-t">${l.contenuto ? esc(l.contenuto) : '<span class="cdv-attesa">Argomenti in arrivo</span>'}<small>${esc(data(l.giorno))}</small></td>
-    <td class="cdv-c">${l.video ? `<a class="cdv-tasto" href="/aula/video/${esc(l.id)}" target="_blank" rel="noopener" aria-label="Video della lezione ${l.n ?? ''}">${VIDEO}</a>` : '<span class="cdv-arrivo">in arrivo</span>'}</td>
-    <td class="cdv-c">${l.pdf ? `<a class="cdv-tasto" href="${esc(l.pdf)}" target="_blank" rel="noopener" aria-label="PDF della lezione ${l.n ?? ''}">${PDF}</a>` : '<span class="cdv-arrivo">in arrivo</span>'}</td></tr>`).join('');
+    <td class="cdv-t">${l.contenuto ? esc(l.contenuto) : l.prima ? 'Lezione svolta prima dell’Aula' : '<span class="cdv-attesa">Argomenti in arrivo</span>'}<small>${esc(quandoLezione(l))}</small></td>
+    <td class="cdv-c">${l.video ? `<a class="cdv-tasto" href="/aula/video/${esc(l.id)}" target="_blank" rel="noopener" aria-label="Video della lezione ${l.n ?? ''}">${VIDEO}</a>` : vuoto(l)}</td>
+    <td class="cdv-c">${l.pdf ? `<a class="cdv-tasto" href="${esc(l.pdf)}" target="_blank" rel="noopener" aria-label="PDF della lezione ${l.n ?? ''}">${PDF}</a>` : vuoto(l)}</td></tr>`).join('');
   return `<table class="cdv-registro"><thead><tr><th scope="col">N°</th><th scope="col">Che cosa abbiamo fatto</th><th scope="col" class="cdv-c">Video</th><th scope="col" class="cdv-c">PDF</th></tr></thead><tbody>${righe}</tbody></table>`;
 }
 // Lezioni svolte prima dell'iscrizione (solo gruppi): lo studente sceglie quali sbloccare (una, alcune o tutte)
@@ -155,7 +158,7 @@ function precedenti(i) {
   try { chiuso = !chieste.length && localStorage.getItem(chiaveContinua(i)) === String(p.length); } catch { /* niente */ }
   const righe = p.map((l) => `<li${l.richiesta ? ' class="chiesta"' : ''}><label>
     ${l.richiesta ? '<span class="cdv-attesa-b">In attesa del bonifico</span>' : `<input type="checkbox" value="${esc(l.id)}">`}
-    <span class="cdv-pn">${l.n ?? ''}</span><span class="cdv-pt">${l.contenuto ? esc(l.contenuto) : 'Lezione'}<small>${esc(data(l.giorno))}</small></span></label></li>`).join('');
+    <span class="cdv-pn">${l.n ?? ''}</span><span class="cdv-pt">${l.contenuto ? esc(l.contenuto) : 'Lezione'}<small>${esc(quandoLezione(l))}</small></span></label></li>`).join('');
   return `<section class="cdv-prec"${chiuso ? ' data-chiuso' : ''}>
     <div class="cdv-prec-testa"><b>Lezioni prima della tua iscrizione</b><span>${lezioni(p.length)}</span></div>
     <button type="button" class="cdv-prec-mostra" data-mostra>Mostra</button>

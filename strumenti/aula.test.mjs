@@ -387,3 +387,96 @@ test('abbinamento automatico per importo: un solo candidato sì, candidati alla 
   call('/aula-paga', { corso: 'g', studente: isc.studente, importo: 90, fonte: 'sms', testo: '[abbinato per importo] ' + t });
   assert.equal(call('/aula-sms-visto', { testo: t }).visto, true, 'lo stesso SMS dopo l\'abbinamento non si registra di nuovo');
 });
+
+test('storico dei ragazzi già seguiti: lezioni e saldi inseriti a mano, link personale', () => {
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec(q, ...p) { if (!p.length && q.trim().split(';').filter((x) => x.trim()).length > 1) { db.exec(q); return []; }
+    const st = db.prepare(q); return /^\s*(SELECT|WITH)/i.test(q) || /RETURNING/i.test(q) ? st.all(...p.map((x) => x === undefined ? null : x)) : (st.run(...p.map((x) => x === undefined ? null : x)), []); } };
+  const o = { sql, righe: (q, ...p) => [...sql.exec(q, ...p)], riga(q, ...p) { return this.righe(q, ...p)[0] ?? null; } };
+  A.creaTabelleAula(sql);
+  const call = (path, c = {}) => JSON.parse(JSON.stringify(A.archivioAula(o, path, c)));
+  const riga = (oggi, corso, stud) => call('/aula-quadro', { oggi }).righe.find((r) => r.corso === corso && r.studente === stud);
+
+  // individuale: 8 lezioni prima dell'Aula (due con la data), 5 saldate
+  const ind = call('/aula-crea-corso', { id: 'i1', tipo: 'individuale', nome: 'Marco Rossi', materia: 'Analisi 1', prezzo: 40, ogni: 1 }).corso;
+  const marco = call('/aula-studente-nuovo', { corso: 'i1', nome: 'Marco', cognome: 'Rossi', telefono: '3331112222', email: '', oggi: '2026-12-16' });
+  assert.ok(marco.ok && marco.invito && marco.codice === ind.invito);
+  const date = ['2026-11-02', '', '2026-11-20'];
+  assert.equal(call('/aula-storico-lezioni', { corso: 'i1', n: 8, date: [...date, '2026-12-16'], oggi: '2026-12-16' }).ok, false, 'niente date di oggi o future');
+  assert.equal(call('/aula-storico-lezioni', { corso: 'i1', n: 8, date, contenuti: ['Limiti'], oggi: '2026-12-16' }).ok, true);
+  call('/aula-studente-storico', { corso: 'i1', studente: marco.studente, saldate: 5, oggi: '2026-12-16' });
+  let r = riga('2026-12-16', 'i1', marco.studente);
+  assert.equal(r.fatte, 8, 'tutte le lezioni dello storico contano per lo studente individuale');
+  assert.equal(r.nonPagate, 3); assert.equal(r.dovuto, 120); assert.equal(r.saldateStorico, 5);
+  assert.equal(r.colore, 'giallo', 'le lezioni dello storico scadono dal giorno dell’inserimento');
+  assert.equal(riga('2026-12-20', 'i1', marco.studente).colore, 'rosso', 'rosse dopo i 3 giorni');
+  assert.equal(r.account, false);
+  // la modifica dei saldati riscrive il pagamento dello storico, senza fattura
+  call('/aula-studente-storico', { corso: 'i1', studente: marco.studente, saldate: 9, oggi: '2026-12-16' });
+  r = riga('2026-12-16', 'i1', marco.studente);
+  assert.equal(r.credito, 1); assert.equal(r.colore, 'verde');
+  const ps = o.righe("SELECT * FROM aula_pagamenti WHERE studente = ?", marco.studente);
+  assert.equal(ps.length, 1); assert.equal(ps[0].fattura_stato, 'fuori-sito'); assert.equal(ps[0].importo, 360);
+  // registro dello studente: numeri dall'1, «prima dell'Aula» senza data vera
+  let pag = call('/aula-studente', { id: marco.studente, oggi: '2026-12-16' });
+  const lez = pag.iscrizioni[0].lezioni;
+  assert.deepEqual(lez.map((l) => l.n), [8, 7, 6, 5, 4, 3, 2, 1]);
+  assert.ok(lez.every((l) => l.prima));
+  assert.equal(lez.filter((l) => !l.senzaData).length, 2);
+  assert.equal(lez.find((l) => l.n === 1).giorno, '2026-11-02', 'la data vera più vecchia resta la prima');
+  assert.equal(pag.pagamenti[0].come, 'pagato prima dell’Aula');
+  // Drive non deve proporre le lezioni dello storico come lezioni di oggi
+  assert.ok(o.righe('SELECT inizio FROM aula_lezioni WHERE storico IS NOT NULL').every((l) => l.inizio < '2026-12-16'));
+
+  // gruppo: 3 lezioni nell'Aula, poi 10 prima dell'Aula; Giulia c'è dalla lezione 4 e ne aveva saldate 5
+  call('/aula-crea-corso', { id: 'g5', tipo: 'gruppo', nome: 'Gruppo 5', materia: 'Analisi 1', prezzo: 15, ogni: 5 });
+  for (const g of ['2026-12-10', '2026-12-12', '2026-12-15']) call('/aula-entra', { corso: 'g5', chi: 'docente', oggi: g });
+  call('/aula-storico-lezioni', { corso: 'g5', n: 10, oggi: '2026-12-16' });
+  const giulia = call('/aula-studente-nuovo', { corso: 'g5', nome: 'Giulia', cognome: 'Bianchi', telefono: '3330000000', email: 'giulia@x.it', oggi: '2026-12-16' });
+  assert.equal(call('/aula-studente-storico', { corso: 'g5', studente: giulia.studente, dalLezione: 99, oggi: '2026-12-16' }).ok, false);
+  call('/aula-studente-storico', { corso: 'g5', studente: giulia.studente, dalLezione: 4, saldate: 5, oggi: '2026-12-16' });
+  r = riga('2026-12-16', 'g5', giulia.studente);
+  assert.equal(r.fatte, 10); assert.equal(r.dalN, 4); assert.equal(r.nonPagate, 5); assert.equal(r.colore, 'giallo', 'a 5 lezioni non pagate: arancione');
+  assert.equal(call('/aula-quadro', { oggi: '2026-12-16' }).corsi.find((c) => c.id === 'g5').storico, 10);
+  // chi si iscrive dopo non vede le lezioni dello storico da sbloccare (non hanno né video né PDF)
+  const g5 = o.riga("SELECT invito FROM aula_corsi WHERE id = 'g5'").invito;
+  const nuovo = call('/aula-iscrivi', { codice: g5, email: 'nuovo@x.it', nome: 'Nuovo', cognome: 'X', telefono: '3', fatturazione: {}, oggi: '2026-12-16' }).studente;
+  pag = call('/aula-studente', { id: nuovo, oggi: '2026-12-16' });
+  assert.deepEqual(pag.iscrizioni[0].precedenti.map((l) => l.n), [13, 12, 11]);
+
+  // link personale: Marco si iscrive con il suo account e la scheda con lo storico prende la sua email
+  call('/aula-iscrivi', { codice: ind.invito, personale: marco.invito, email: 'marco@x.it', nome: 'Marco', cognome: 'Rossi', telefono: '333', fatturazione: { cf: 'X' }, oggi: '2026-12-17' });
+  assert.equal(o.riga('SELECT email FROM aula_studenti WHERE id = ?', marco.studente).email, 'marco@x.it');
+  assert.equal(o.righe('SELECT * FROM aula_studenti WHERE nome = ?', 'Marco').length, 1);
+  assert.equal(riga('2026-12-17', 'i1', marco.studente).fatte, 8);
+  // stessa persona con un account già nell'Aula (un altro corso): le due schede si uniscono
+  const anna = call('/aula-iscrivi', { codice: g5, email: 'anna@x.it', nome: 'Anna', cognome: 'Verdi', telefono: '1', fatturazione: {}, oggi: '2026-12-16' }).studente;
+  call('/aula-crea-corso', { id: 'i2', tipo: 'individuale', nome: 'Anna Verdi', materia: 'Analisi 2', prezzo: 40, ogni: 1 });
+  const annaPre = call('/aula-studente-nuovo', { corso: 'i2', nome: 'Anna', cognome: 'Verdi', telefono: '1', email: '', oggi: '2026-12-16' });
+  call('/aula-storico-lezioni', { corso: 'i2', n: 2, oggi: '2026-12-16' });
+  call('/aula-studente-storico', { corso: 'i2', studente: annaPre.studente, saldate: 1, oggi: '2026-12-16' });
+  const i2 = o.riga("SELECT invito FROM aula_corsi WHERE id = 'i2'").invito;
+  call('/aula-iscrivi', { codice: i2, personale: annaPre.invito, email: 'anna@x.it', nome: 'Anna', cognome: 'Verdi', telefono: '1', fatturazione: {}, oggi: '2026-12-17' });
+  assert.equal(o.riga('SELECT COUNT(*) AS n FROM aula_studenti WHERE email = ? OR id = ?', 'anna@x.it', annaPre.studente).n, 1);
+  const ra = riga('2026-12-17', 'i2', anna);
+  assert.equal(ra.fatte, 2); assert.equal(ra.saldateStorico, 1);
+  assert.ok(riga('2026-12-17', 'g5', anna), 'resta iscritta anche al gruppo');
+
+  // una lezione dello storico si può togliere
+  const una = o.riga("SELECT id FROM aula_lezioni WHERE corso = 'i2' AND storico IS NOT NULL").id;
+  assert.equal(call('/aula-elimina', { tipo: 'lezione', id: una }).ok, true);
+  assert.equal(riga('2026-12-17', 'i2', anna).fatte, 1);
+});
+
+test('storico: un corso appena inserito con lezioni vecchie non si chiude subito', () => {
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec(q, ...p) { if (!p.length && q.trim().split(';').filter((x) => x.trim()).length > 1) { db.exec(q); return []; }
+    const st = db.prepare(q); return /^\s*(SELECT|WITH)/i.test(q) ? st.all(...p.map((x) => x === undefined ? null : x)) : (st.run(...p.map((x) => x === undefined ? null : x)), []); } };
+  const o = { sql, righe: (q, ...p) => [...sql.exec(q, ...p)], riga(q, ...p) { return this.righe(q, ...p)[0] ?? null; } };
+  A.creaTabelleAula(sql);
+  const call = (path, c = {}) => JSON.parse(JSON.stringify(A.archivioAula(o, path, c)));
+  call('/aula-crea-corso', { id: 'i9', tipo: 'individuale', nome: 'Luca', materia: 'Analisi 1', prezzo: 40, ogni: 1 });
+  call('/aula-storico-lezioni', { corso: 'i9', n: 3, date: ['2026-10-01', '2026-10-08', '2026-10-15'], oggi: '2026-12-16' });
+  assert.deepEqual(call('/aula-manutenzione', { oggi: '2026-12-16' }).chiusi, []);
+  assert.deepEqual(call('/aula-manutenzione', { oggi: '2026-12-27' }).chiusi, ['Luca'], 'dopo 10 giorni senza lezioni nuove sì');
+});

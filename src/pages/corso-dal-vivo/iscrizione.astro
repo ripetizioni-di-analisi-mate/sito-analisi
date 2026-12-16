@@ -56,9 +56,11 @@ import '../../styles/corso-dal-vivo.css';
     const $ = (id: string) => document.getElementById(id) as HTMLElement;
     const campo = (id: string) => document.getElementById(id) as HTMLInputElement;
     const codice = new URLSearchParams(location.search).get('i') || '';
+    // link personale di chi Carmine seguiva già prima dell'Aula: l'iscrizione si aggancia al suo storico
+    const personale = new URLSearchParams(location.search).get('p') || '';
     const euro = (n: number) => new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
     (async () => {
-      const r = await fetch('/api/aula/invito?i=' + encodeURIComponent(codice), { credentials: 'same-origin', cache: 'no-store' }).catch(() => null);
+      const r = await fetch('/api/aula/invito?i=' + encodeURIComponent(codice) + (personale ? '&p=' + encodeURIComponent(personale) : ''), { credentials: 'same-origin', cache: 'no-store' }).catch(() => null);
       const d = r ? await r.json().catch(() => ({})) : {};
       if (!r || !r.ok || !d.corso) {
         $('ci-stato').textContent = r && r.status === 404 ? 'Il link d’iscrizione non è corretto. Chiedi a Carmine un link nuovo.' : 'La pagina non risponde in questo momento. Riprova fra poco.';
@@ -68,7 +70,7 @@ import '../../styles/corso-dal-vivo.css';
       $('ci-titolo').textContent = c.nome;
       const riga = [c.materia && !c.nome.includes(c.materia) ? c.materia : '', c.orari, 'su Google Meet'].filter(Boolean).join(' · ');
       $('ci-orari').textContent = riga; $('ci-orari').hidden = false;
-      if (d.iscritto) { location.replace('/corso-dal-vivo?c=' + encodeURIComponent(c.id)); return; }
+      if (d.iscritto && !d.daCompletare) { location.replace('/corso-dal-vivo?c=' + encodeURIComponent(c.id)); return; }
       $('ci-stato').hidden = true;
       if (!d.account) {
         const qui = encodeURIComponent(location.pathname + location.search);
@@ -100,7 +102,7 @@ import '../../styles/corso-dal-vivo.css';
         e.preventDefault();
         const v = (id: string) => campo(id).value.trim();
         $('ci-errore').textContent = '';
-        const corpo = { codice, nome: v('ci-nome'), cognome: v('ci-cognome'), telefono: v('ci-telefono'), google: v('ci-google'), cf: v('ci-cf'),
+        const corpo = { codice, personale, nome: v('ci-nome'), cognome: v('ci-cognome'), telefono: v('ci-telefono'), google: v('ci-google'), cf: v('ci-cf'),
           indirizzo: v('ci-indirizzo'), cap: v('ci-cap'), comune: v('ci-comune'), provincia: v('ci-provincia'), paese: 'IT',
           f_nome: v('ci-f-nome'), f_cognome: v('ci-f-cognome'), accetto: campo('ci-ok').checked };
         const invio = await fetch('/api/aula/iscriviti', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) }).catch(() => null);
