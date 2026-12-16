@@ -362,6 +362,7 @@ function cliente() {
     if (s.startsWith('errore')) return '<span class="stato s-r" title="' + esc(s) + '">Errore</span>';
     if (s === 'inviata') return '<span class="stato s-v">Inviata</span>';
     if (s === 'creata') return '<span class="stato s-b">Creata</span>';
+    if (s === 'fuori-sito' || (!s && p.fonte !== 'stripe')) return '<span class="stato s-n" title="Pagamento fuori dal sito: la fattura automatica parte solo per i pagamenti sul sito">Non automatica</span>';
     return '<span class="stato s-n">Da fare</span>';
   }
 
@@ -424,14 +425,14 @@ function cliente() {
   }
   function vBonifici() {
     if (!Q.bonifici.length) return '<div class="scatola vuoto">Nessun bonifico da abbinare. Gli SMS della banca che il sito sa attribuire diventano pagamenti da soli.</div>';
-    return '<div class="avviso b">Qui restano i bonifici che il sito non sa attribuire da solo: importo che non torna con nessuno, oppure più studenti con lo stesso importo. Con «Abbina» si segna il pagamento e parte la fattura.</div>'
+    return '<div class="avviso b">Qui restano i bonifici che il sito non sa attribuire da solo: importo che non torna con nessuno, oppure più studenti con lo stesso importo. Gli SMS della banca non dicono chi paga, quindi ogni bonifico arriva qui e lo attribuisci tu con «Abbina». La fattura automatica parte solo per i pagamenti fatti sul sito.</div>'
       + '<div class="scatola">' + Q.bonifici.map((b) => { const pr = proposta(b.importo); return '<div class="riga"><div class="t1"><b>' + (b.importo ? euro(b.importo) : 'Importo non letto') + ' · ' + data(b.data) + '</b><small>'
         + (pr ? 'Forse: ' + esc(pr.nome + ' ' + pr.cognome + ' · ' + pr.corsoNome) + (pr.daPagare ? ' (deve ' + euro(pr.daPagare) + ')' : '') : candidati(b.importo).length ? 'Più studenti possono aver pagato questo importo' : 'Nessuno studente deve esattamente questo importo') + '</small></div>'
         + '<button class="tasto p" data-act="abbina" data-a="' + b.id + '" data-b="' + (b.importo || 0) + '" data-c="' + (b.data || '') + '">Abbina</button><button class="tasto chiaro p" data-act="scarta" data-a="' + b.id + '">Non è di uno studente</button></div>'; }).join('') + '</div>';
   }
   function vFatture() {
     const err = Q.pagamenti.filter((p) => String(p.fattura_stato || '').startsWith('errore') || p.fattura_stato === 'da-fare');
-    return '<div class="avviso b">' + (Q.fic ? (!Q.ficAttive ? 'Fatture automatiche spente.' : Q.ficInvio ? 'A ogni pagamento la fattura si crea su Fatture in Cloud e parte allo SdI.' : 'A ogni pagamento la fattura si crea su Fatture in Cloud; l’invio allo SdI lo fai tu da Fatture in Cloud.') : 'Fatture in Cloud non collegato (segreto FIC_TOKEN).') + '</div>'
+    return '<div class="avviso b">' + (Q.fic ? (!Q.ficAttive ? 'Fatture automatiche spente.' : Q.ficInvio ? 'A ogni pagamento fatto sul sito la fattura si crea su Fatture in Cloud e parte allo SdI. I pagamenti segnati a mano (bonifici, PayPal) non hanno la fattura automatica.' : 'A ogni pagamento fatto sul sito la fattura si crea su Fatture in Cloud; l’invio allo SdI lo fai tu da Fatture in Cloud. I pagamenti segnati a mano non hanno la fattura automatica.') : 'Fatture in Cloud non collegato (segreto FIC_TOKEN).') + '</div>'
       + (err.length ? '<h2 class="sez">Da sistemare</h2><div class="scatola">' + tabellaPagamenti(err) + '</div>' : '')
       + '<h2 class="sez">Tutte</h2><div class="scatola">' + tabellaPagamenti(Q.pagamenti.slice(0, 200)) + '</div>';
   }

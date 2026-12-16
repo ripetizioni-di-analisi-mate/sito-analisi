@@ -772,7 +772,8 @@ export async function gestisciAula(req, env, ctx, p, h) {
         if (!(importo > 0)) return json({ errore: 'Importo non valido.' }, 400);
         const r = await aDO(env, '/aula-paga', { corso: String(c.corso || ''), studente: String(c.studente || ''), importo, fonte: 'manuale',
           data: /^\d{4}-\d{2}-\d{2}$/.test(c.data || '') ? c.data : undefined });
-        if (r.ok) ctx.waitUntil(emettiFattura(env, aDO, r.id));
+        // Fattura automatica solo per i pagamenti fatti sul sito (Stripe): un pagamento segnato a mano non la fa partire.
+        if (r.ok) await aDO(env, '/aula-fattura', { id: r.id, stato: 'fuori-sito' });
         if (r.ok && c.bonifico) await aDO(env, '/aula-bonifico-chiudi', { id: String(c.bonifico), stato: 'abbinato' });
         return json(r);
       }
@@ -827,15 +828,10 @@ export async function gestisciAula(req, env, ctx, p, h) {
     const letto = leggiSms(testo.slice(0, 2000));
     if (letto.uscita || !letto.importo) return json({ ok: true, ignorato: true });
     if ((await aDO(env, '/aula-sms-visto', { testo: testo.slice(0, 600) })).visto) return json({ ok: true, doppio: true });
-    const { iscrizioni } = await aDO(env, '/aula-iscrizioni-attive', {});
-    const a = abbinaSms(letto, iscrizioni) || abbinaPerImporto(letto.importo, iscrizioni);
-    if (!a) {
-      await aDO(env, '/aula-bonifico', { testo: testo.slice(0, 600), importo: letto.importo, data: letto.data });
-      return json({ ok: true, abbinato: false });
-    }
-    const r = await aDO(env, '/aula-paga', { corso: a.corso, studente: a.studente, importo: letto.importo, fonte: 'sms', testo: (a.come === 'importo' ? '[abbinato per importo] ' : '') + testo.slice(0, 580), data: letto.data || undefined });
-    if (r.ok) ctx.waitUntil(emettiFattura(env, aDO, r.id));
-    return json({ ok: true, abbinato: true, come: a.come });
+    // Scelta di Carmine (16/12/2026): gli SMS non dicono chi paga e arrivano anche i bonifici di chi non è
+    // nell'Aula, quindi nessun abbinamento automatico. Il bonifico resta in «Bonifici da abbinare» e decide lui.
+    await aDO(env, '/aula-bonifico', { testo: testo.slice(0, 600), importo: letto.importo, data: letto.data });
+    return json({ ok: true, abbinato: false });
   }
 
   // ===== studenti: dentro il sito, con l'account del sito =====
