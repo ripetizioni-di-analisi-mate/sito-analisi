@@ -417,6 +417,16 @@ test('storico dei ragazzi già seguiti: lezioni e saldi inseriti a mano, link pe
   assert.equal(r.credito, 1); assert.equal(r.colore, 'verde');
   const ps = o.righe("SELECT * FROM aula_pagamenti WHERE studente = ?", marco.studente);
   assert.equal(ps.length, 1); assert.equal(ps[0].fattura_stato, 'fuori-sito'); assert.equal(ps[0].importo, 360);
+  // prezzo corretto (40 → 30): le 9 lezioni saldate prima dell'Aula restano 9, il saldo si ricalcola
+  call('/aula-paga', { corso: 'i1', studente: marco.studente, importo: 40, fonte: 'manuale', oggi: '2026-12-16' });
+  call('/aula-corso-aggiorna', { id: 'i1', campi: { prezzo: 30 }, oggi: '2026-12-16' });
+  assert.equal(o.riga("SELECT importo FROM aula_pagamenti WHERE studente = ? AND fonte = 'storico'", marco.studente).importo, 270);
+  assert.equal(o.riga("SELECT importo FROM aula_pagamenti WHERE studente = ? AND fonte = 'manuale'", marco.studente).importo, 40, 'i pagamenti veri restano in euro');
+  r = riga('2026-12-16', 'i1', marco.studente);
+  assert.equal(r.prezzo, 30); assert.equal(r.pagato, 310); assert.equal(r.credito, 2);
+  call('/aula-corso-aggiorna', { id: 'i1', campi: { prezzo: 40 }, oggi: '2026-12-16' });
+  o.sql.exec("DELETE FROM aula_pagamenti WHERE studente = ? AND fonte = 'manuale'", marco.studente);
+  assert.equal(o.riga("SELECT importo FROM aula_pagamenti WHERE studente = ? AND fonte = 'storico'", marco.studente).importo, 360);
   // registro dello studente: numeri dall'1, «prima dell'Aula» senza data vera
   let pag = call('/aula-studente', { id: marco.studente, oggi: '2026-12-16' });
   const lez = pag.iscrizioni[0].lezioni;

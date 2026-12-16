@@ -176,6 +176,13 @@ export function archivioAula(o, pathname, c) {
       if (!campi.length) return { ok: true };
       const val = campi.map((k) => c.campi[k]);
       const chiuso = 'stato' in c.campi ? (c.campi.stato === 'chiuso' ? oggi : null) : undefined;
+      // Prezzo corretto (16/12/2026, Carmine): le lezioni saldate prima dell'Aula restano lo stesso numero di lezioni,
+      // quindi il loro importo si ricalcola con il prezzo nuovo; i pagamenti veri (carta, bonifici, «Pagato») restano in euro.
+      const prima = corso(c.id);
+      if (prima && 'prezzo' in c.campi && Number(c.campi.prezzo) > 0 && Number(c.campi.prezzo) !== prima.prezzo) {
+        for (const p of o.righe("SELECT id, importo FROM aula_pagamenti WHERE corso = ? AND fonte = 'storico'", c.id))
+          o.sql.exec('UPDATE aula_pagamenti SET importo = ? WHERE id = ?', tondo(Math.round(p.importo / prima.prezzo) * Number(c.campi.prezzo)), p.id);
+      }
       o.sql.exec(`UPDATE aula_corsi SET ${campi.map((k) => `${k} = ?`).join(', ')}${chiuso !== undefined ? ', chiuso = ?' : ''} WHERE id = ?`,
         ...val, ...(chiuso !== undefined ? [chiuso] : []), c.id);
       return { ok: true, corso: corso(c.id) };

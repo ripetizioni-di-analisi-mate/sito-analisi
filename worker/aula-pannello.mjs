@@ -502,13 +502,14 @@ function cliente() {
       const co = corsoDi(r.corso);
       const lez = (co?.recenti || []).filter((l) => l.giorno >= r.dal && (!r.al || l.giorno <= r.al)).slice(0, 5);
       h += '<div class="blocco"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + esc(r.tipo === 'gruppo' ? r.corsoNome : 'Lezioni individuali') + '</b>' + chipPagamento(r) + '</div>'
-        + '<div style="font-size:13px;line-height:1.55">' + r.fatte + (r.fatte === 1 ? ' lezione contata' : ' lezioni contate') + ' · pagato ' + euro(r.pagato) + (dovutoOra(r) > 0 ? ' · <b>deve ' + euro(dovutoOra(r)) + '</b>' : r.daPagare > 0 ? ' · maturati ' + euro(r.daPagare) : '') + (r.credito ? ' · credito ' + r.credito : '')
+        + '<div style="font-size:13px;line-height:1.55">' + euro(r.prezzo) + ' a lezione · ' + r.fatte + (r.fatte === 1 ? ' lezione contata' : ' lezioni contate') + ' · pagato ' + euro(r.pagato) + (dovutoOra(r) > 0 ? ' · <b>deve ' + euro(dovutoOra(r)) + '</b>' : r.daPagare > 0 ? ' · maturati ' + euro(r.daPagare) : '') + (r.credito ? ' · credito ' + r.credito : '')
         + (r.arretrate && r.arretrate.richieste ? '<br>Lezioni precedenti: ' + r.arretrate.n + ' aperte' + (r.arretrate.daPagare ? ', ' + euro(r.arretrate.daPagare) + ' in attesa del bonifico' : '') : '')
         + (r.saldateStorico ? '<br>Prima dell’Aula: ' + r.saldateStorico + (r.saldateStorico === 1 ? ' lezione saldata' : ' lezioni saldate') : '')
         + '<br><span style="color:#64748b">Causale ' + esc(r.causale) + ' · ' + (r.tipo === 'gruppo' && r.dalN ? 'dalla lezione ' + r.dalN : 'dal ' + data(r.dal)) + (r.al ? ' al ' + data(r.al) : '') + '</span></div>'
         + (lez.length ? '<div>' + lez.map((l) => '<div class="lez"><span' + (l.annullata && l.verifica !== 'breve' ? ' class="barr"' : '') + '>' + giornoL(l) + (l.contenuto ? ' · ' + esc(l.contenuto.slice(0, 40)) : '') + '</span>' + durata(l) + '</div>').join('') + '</div>' : '')
         + '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="tasto p" data-act="paga" data-a="' + r.corso + '" data-b="' + id + '" data-c="' + (r.daPagare || r.prezzo) + '">Segna pagamento</button>'
         + '<button class="tasto chiaro p" data-act="storico" data-a="' + r.corso + '" data-b="' + id + '">Storico</button>'
+        + '<button class="tasto chiaro p" data-act="prezzo" data-a="' + r.corso + '">' + (r.tipo === 'gruppo' ? 'Prezzo del gruppo' : 'Cambia prezzo') + '</button>'
         + (r.stato === 'attivo' ? '<button class="tasto chiaro p" data-act="esci" data-a="' + r.corso + '" data-b="' + id + '">Ha lasciato</button>' : '<button class="tasto chiaro p" data-act="rientra" data-a="' + r.corso + '" data-b="' + id + '">Rientra</button>')
         + (r.tipo === 'gruppo' ? '<button class="tasto chiaro p" data-act="gruppo" data-a="' + r.corso + '">Apri il gruppo</button>' : (co?.stato === 'chiuso' ? '<button class="tasto chiaro p" data-act="archivia" data-a="' + r.corso + '" data-b="attivo">Riattiva</button>' : '<button class="tasto chiaro p" data-act="archivia" data-a="' + r.corso + '" data-b="chiuso">Archivia</button>'))
         + '<button class="tasto elimina p" data-act="elimina" data-a="iscrizione" data-b="' + r.corso + '" data-c="' + id + '" data-d="l’iscrizione a ' + esc(r.corsoNome) + '">Togli dal corso</button></div></div>';
@@ -657,6 +658,23 @@ function cliente() {
   const opzioniLezioni = (tot, sel) => Array.from({ length: tot }, (_, k) => '<option value="' + (k + 1) + '"' + (k + 1 === sel ? ' selected' : '') + '>' + (k + 1) + '</option>').join('');
 
   const AZIONI = {
+    prezzo: (corso) => {
+      const c = corsoDi(corso);
+      if (!c) return;
+      const iscritti = c.iscritti.filter((i) => i.stato === 'attivo').length;
+      mostra('<h2>Prezzo a lezione</h2><p style="margin:0;font-size:13px;color:#64748b">' + esc(c.tipo === 'gruppo' ? c.nome + ' · vale per tutti gli iscritti (' + iscritti + ')' : c.nome) + '</p>'
+        + '<label for="pz">€ a lezione</label><input id="pz" inputmode="decimal" value="' + String(c.prezzo).replace('.', ',') + '">'
+        + '<p style="font-size:12px;color:#64748b;margin:8px 0 0">Vale anche per le lezioni già fatte: il saldo si ricalcola subito. Le lezioni saldate prima dell’Aula restano saldate; i pagamenti già registrati (carta, bonifici, «Pagato») restano con il loro importo.</p>'
+        + '<p id="pz-e" class="errore"></p><div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="pz-ok">Salva</button>' + chiudiDlg + '</div>');
+      dlg.querySelector('#pz-ok').onclick = async (e) => {
+        const v = Number(dlg.querySelector('#pz').value.replace(',', '.'));
+        if (!(v > 0)) { dlg.querySelector('#pz-e').textContent = 'Scrivi un prezzo valido.'; return; }
+        e.target.disabled = true;
+        const d = await api('corso-aggiorna', { id: corso, prezzo: v });
+        if (d.errore) { dlg.querySelector('#pz-e').textContent = d.errore; e.target.disabled = false; return; }
+        dlg.close(); carica();
+      };
+    },
     'copia-personale': (cod, pers, __, ___, b) => { navigator.clipboard.writeText(location.origin + '/aula/invito/' + cod + '?p=' + pers); const t = b.textContent; b.textContent = 'Link copiato'; setTimeout(() => { b.textContent = t; }, 1500); },
     'storico-lezioni': (corso) => {
       const c = corsoDi(corso);
