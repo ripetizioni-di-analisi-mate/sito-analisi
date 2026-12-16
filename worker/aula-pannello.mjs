@@ -360,8 +360,8 @@ function cliente() {
   function statoFattura(p) {
     const s = String(p.fattura_stato || '');
     if (s.startsWith('errore')) return '<span class="stato s-r" title="' + esc(s) + '">Errore</span>';
-    if (s === 'inviata') return '<span class="stato s-v">Inviata</span>';
-    if (s === 'creata') return '<span class="stato s-b">Creata</span>';
+    if (s.startsWith('inviata')) return '<span class="stato s-v" title="' + esc(s) + '">Inviata</span>';
+    if (s.startsWith('creata')) return '<span class="stato s-b" title="' + esc(s) + '">Creata</span>';
     if (s === 'fuori-sito' || (!s && p.fonte !== 'stripe')) return '<span class="stato s-n" title="Pagamento fuori dal sito: la fattura automatica parte solo per i pagamenti sul sito">Non automatica</span>';
     return '<span class="stato s-n">Da fare</span>';
   }
