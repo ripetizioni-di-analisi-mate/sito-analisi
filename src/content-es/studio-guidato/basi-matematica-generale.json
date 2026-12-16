@@ -1,0 +1,124 @@
+{
+  "errori": {
+    "precorso/esponenziali": [
+      {
+        "id": "esponenziale-uguale-uno-senza-soluzione",
+        "abilita": 4,
+        "nome": "Descartar la solución de la ecuación $a^{x} = 1$ por olvidar que $a^{0} = 1$",
+        "fatto": "Para toda base $a > 0$ se cumple $a^{0} = 1$, de modo que $a^{x} = 1$ admite la solución $x = 0$."
+      },
+      {
+        "id": "moltiplicare-invece-di-dividere",
+        "abilita": 3,
+        "nome": "Multiplicar por el coeficiente de la incógnita en lugar de dividir por él",
+        "fatto": "De $c \\cdot x = d$ con $c \\neq 0$ se deduce $x = \\dfrac{d}{c}$. Por ejemplo, de $x \\log 2 = \\log 13$ se deduce $x = \\dfrac{\\log 13}{\\log 2}$."
+      },
+      {
+        "id": "quoziente-di-logaritmi",
+        "abilita": 3,
+        "nome": "Escribir el cociente de dos logaritmos como el logaritmo del cociente de los argumentos",
+        "fatto": "El logaritmo del cociente es la diferencia de los logaritmos, $\\log \\dfrac{b}{a} = \\log b - \\log a$, que en general es distinta de $\\dfrac{\\log b}{\\log a}$."
+      },
+      {
+        "id": "quoziente-rovesciato",
+        "abilita": 3,
+        "nome": "Invertir el cociente al dividir por el coeficiente y obtener $\\dfrac{a}{b}$ en lugar de $\\dfrac{b}{a}$",
+        "fatto": "De $a \\cdot y = b$ con $a \\neq 0$ se deduce $y = \\dfrac{b}{a}$."
+      },
+      {
+        "id": "trasporto-senza-cambio-segno",
+        "abilita": 2,
+        "nome": "Pasar un término de un miembro al otro sin cambiarle el signo",
+        "fatto": "Al pasar un término de un miembro al otro de una ecuación o de una inecuación, hay que cambiarle el signo."
+      }
+    ],
+    "precorso/geometria-analitica": [
+      {
+        "id": "parallela-perpendicolare-scambiate",
+        "abilita": 2,
+        "nome": "Confundir las condiciones de paralelismo y perpendicularidad de dos rectas",
+        "fatto": "Dos rectas no verticales son paralelas si $m_1 = m_2$ y perpendiculares si $m_1 m_2 = -1$."
+      }
+    ],
+    "precorso/logaritmiche": [
+      {
+        "id": "ce-non-controllate",
+        "abilita": 4,
+        "nome": "Aceptar las soluciones de la ecuación algebraica sin comprobar las condiciones de existencia de los logaritmos",
+        "fatto": "Una solución de la ecuación entre los argumentos solo es válida si cumple las condiciones de existencia de los logaritmos originales."
+      },
+      {
+        "id": "ce-un-solo-argomento",
+        "abilita": 2,
+        "nome": "Exigir que solo uno de los argumentos sea positivo cuando la expresión contiene varios logaritmos",
+        "fatto": "Una expresión con varios logaritmos requiere que todos sus argumentos sean positivos, por lo que las condiciones forman un sistema."
+      },
+      {
+        "id": "esponente-negativo",
+        "abilita": 3,
+        "nome": "Calcular una potencia de exponente negativo como si el exponente fuera positivo",
+        "fatto": "Una potencia de exponente negativo es el recíproco de la potencia de exponente opuesto, es decir, $a^{-n} = \\dfrac{1}{a^{n}}$."
+      },
+      {
+        "id": "estremi-inclusi",
+        "abilita": 2,
+        "nome": "Incluir en el dominio los valores que anulan el argumento del logaritmo",
+        "fatto": "El logaritmo está definido para argumentos estrictamente positivos, por lo que los valores que anulan el argumento quedan excluidos del dominio."
+      },
+      {
+        "id": "log-segno-reciproco",
+        "abilita": 0,
+        "nome": "Equivocarse de signo al calcular un logaritmo cuya base o cuyo argumento es menor que $1$",
+        "fatto": "El logaritmo $\\log_a b$ es negativo cuando uno de los números $a$ y $b$ es menor que $1$ y el otro es mayor que la unidad. Por ejemplo, $\\log_2 \\dfrac{1}{8} = -3$."
+      },
+      {
+        "id": "log-sempre-positivo",
+        "abilita": 2,
+        "nome": "Creer que el logaritmo solo toma valores positivos",
+        "fatto": "El logaritmo toma todos los valores reales y es negativo para los argumentos comprendidos entre $0$ y $1$ cuando la base es mayor que $1$."
+      },
+      {
+        "id": "log-zero-argomento-zero",
+        "abilita": 0,
+        "nome": "Creer que el logaritmo vale cero cuando su argumento es cero",
+        "fatto": "El logaritmo $\\log_a x$ vale $0$ si y solo si $x = 1$, mientras que para $x = 0$ no existe."
+      },
+      {
+        "id": "potenza-come-prodotto",
+        "abilita": 3,
+        "nome": "Calcular la potencia $a^{n}$ multiplicando la base por el exponente",
+        "fatto": "Para un exponente entero positivo, la potencia $a^{n}$ es el producto de $n$ factores iguales a $a$. Por ejemplo, $3^{3} = 27$."
+      },
+      {
+        "id": "radice-un-solo-segno",
+        "abilita": 3,
+        "nome": "Considerar solo la raíz positiva al resolver $x^{2} = k$ o $x^{2} < k$",
+        "fatto": "Para $k > 0$, la ecuación $x^{2} = k$ tiene las soluciones $\\pm\\sqrt{k}$ y la inecuación $x^{2} < k$ equivale a $-\\sqrt{k} < x < \\sqrt{k}$."
+      },
+      {
+        "id": "radici-segni-scambiati",
+        "abilita": 5,
+        "nome": "Confundir los signos de las raíces al factorizar un trinomio de segundo grado",
+        "fatto": "Si el trinomio se factoriza como $(t - r_1)(t - r_2)$, sus raíces son $r_1$ y $r_2$. Cada raíz es el valor que se resta a la variable en el factor correspondiente."
+      },
+      {
+        "id": "segno-trasporto",
+        "abilita": 3,
+        "nome": "Equivocarse de signo al pasar un término de un miembro al otro",
+        "fatto": "Al pasar un término de un miembro al otro de una ecuación, hay que cambiarle el signo."
+      },
+      {
+        "id": "segno-trinomio-scambiato",
+        "abilita": 2,
+        "nome": "Confundir el intervalo entre las raíces con los dos intervalos exteriores al estudiar el signo de un trinomio",
+        "fatto": "Un trinomio de segundo grado con coeficiente principal positivo y dos raíces reales distintas es negativo entre ellas y positivo en los intervalos exteriores."
+      },
+      {
+        "id": "valore-senza-potenza",
+        "abilita": 3,
+        "nome": "Igualar el argumento al valor del logaritmo sin elevar la base al exponente correspondiente",
+        "fatto": "Por la definición de logaritmo, $\\log_a f(x) = c$ equivale a $f(x) = a^{c}$."
+      }
+    ]
+  }
+}

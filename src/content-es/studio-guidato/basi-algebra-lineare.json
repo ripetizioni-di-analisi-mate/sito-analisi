@@ -1,0 +1,26 @@
+{
+  "errori": {
+    "precorso/equazioni-polinomiali": [
+      {
+        "id": "ruffini-coefficiente-nullo",
+        "abilita": 2,
+        "nome": "Omitir el coeficiente cero del término que falta al aplicar la regla de Ruffini",
+        "fatto": "Al aplicar la regla de Ruffini se escriben todos los coeficientes del polinomio, incluido el $0$ de los términos que faltan."
+      }
+    ],
+    "precorso/potenze-e-radici": [
+      {
+        "id": "invariantiva-parziale",
+        "abilita": 2,
+        "nome": "Cambiar solo el índice o solo el exponente del radicando al aplicar la propiedad de invariancia",
+        "fatto": "Por la propiedad de invariancia se cumple $\\sqrt[n]{a^m} = \\sqrt[np]{a^{mp}}$, es decir, el índice y el exponente del radicando se multiplican o se dividen por el mismo número."
+      },
+      {
+        "id": "radicali-simili-segno",
+        "abilita": 2,
+        "nome": "Equivocarse en el signo de los coeficientes al sumar o restar radicales semejantes",
+        "fatto": "Para sumar o restar radicales semejantes se suman los coeficientes con su signo, es decir, $p\\sqrt[n]{a} - q\\sqrt[n]{a} = (p-q)\\sqrt[n]{a}$."
+      }
+    ]
+  }
+}

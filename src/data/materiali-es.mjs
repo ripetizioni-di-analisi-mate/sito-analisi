@@ -1,5 +1,5 @@
 // Soli corsi pubblicati con tutte le sezioni in spagnolo.
-export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-2', 'analisi-3', 'fisica-1', 'fisica-2', 'matematica-superiori-1', 'matematica-superiori-2', 'matematica-superiori-3', 'fisica-superiori-1', 'fisica-superiori-2', 'fisica-superiori-3', 'fisica-superiori-4', 'fisica-superiori-5', 'matematica-superiori-4', 'matematica-superiori-5'];
+export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-2', 'analisi-3', 'fisica-1', 'fisica-2', 'matematica-superiori-1', 'matematica-superiori-2', 'matematica-superiori-3', 'fisica-superiori-1', 'fisica-superiori-2', 'fisica-superiori-3', 'fisica-superiori-4', 'fisica-superiori-5', 'matematica-superiori-4', 'matematica-superiori-5', 'algebra-lineare', 'statistica', 'matematica-generale'];
 
 const numeri = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const capitolo = (svolti, esercizi, quiz) => ({
@@ -179,6 +179,39 @@ export const MATERIALI_ES = {
   'matematica-superiori-5/equazioni-differenziali': capitolo(8, 14, 90),
   'matematica-superiori-5/geometria-spazio': capitolo(8, 14, 90),
   'matematica-superiori-5/probabilita-e-distribuzioni': capitolo(8, 14, 90),
+  'algebra-lineare/numeri-complessi': capitolo(8, 14, 90),
+  'algebra-lineare/vettori': capitolo(7, 13, 90),
+  'algebra-lineare/matrici': capitolo(7, 13, 90),
+  'algebra-lineare/determinanti': capitolo(7, 13, 90),
+  'algebra-lineare/sistemi-lineari': capitolo(7, 13, 90),
+  'algebra-lineare/spazi-vettoriali': capitolo(7, 13, 90),
+  'algebra-lineare/applicazioni-lineari': capitolo(7, 13, 90),
+  'algebra-lineare/autovalori': capitolo(7, 13, 90),
+  'algebra-lineare/prodotto-scalare': capitolo(7, 13, 90),
+  'algebra-lineare/rette-e-piani': capitolo(7, 13, 90),
+  'algebra-lineare/coniche-e-quadriche': capitolo(7, 13, 90),
+  'statistica/dati-e-frequenze': capitolo(10, 14, 90),
+  'statistica/indici-descrittivi': capitolo(10, 14, 90),
+  'statistica/probabilita-e-combinatoria': capitolo(10, 14, 90),
+  'statistica/probabilita-condizionata': capitolo(10, 14, 90),
+  'statistica/variabili-discrete': capitolo(10, 14, 90),
+  'statistica/variabili-continue': capitolo(10, 14, 90),
+  'statistica/distribuzioni-congiunte': capitolo(10, 14, 90),
+  'statistica/campionamento-e-teoremi-limite': capitolo(10, 14, 90),
+  'statistica/stima-puntuale': capitolo(10, 14, 90),
+  'statistica/intervalli-di-confidenza': capitolo(10, 14, 90),
+  'statistica/test-di-ipotesi': capitolo(10, 14, 90),
+  'statistica/regressione-e-correlazione': capitolo(10, 14, 90),
+  'matematica-generale/funzioni': capitolo(8, 14, 90),
+  'matematica-generale/successioni-e-serie': capitolo(7, 14, 90),
+  'matematica-generale/limiti-e-continuita': capitolo(7, 14, 90),
+  'matematica-generale/derivate': capitolo(8, 14, 90),
+  'matematica-generale/studio-di-funzione': capitolo(8, 14, 90),
+  'matematica-generale/integrali': capitolo(8, 14, 90),
+  'matematica-generale/matematica-finanziaria': capitolo(8, 14, 90),
+  'matematica-generale/matrici-e-sistemi': capitolo(8, 14, 90),
+  'matematica-generale/funzioni-di-due-variabili': capitolo(8, 14, 90),
+  'matematica-generale/ottimizzazione': capitolo(8, 14, 90),
 };
 
 export const PERCORSI_STUDIO_ES = Object.entries(MATERIALI_ES).flatMap(([capitolo, risorse]) => [

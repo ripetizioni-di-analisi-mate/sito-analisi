@@ -1,0 +1,1584 @@
+{
+  "abilita": {
+    "matematica-generale/funzioni": [
+      "Intervalos y dominio natural",
+      "Gráfica y recorrido de una función",
+      "Monotonía, función inversa y composición",
+      "Rectas y funciones lineales",
+      "Funciones cuadráticas y vértice",
+      "Exponenciales y logaritmos",
+      "Demanda, oferta y equilibrio",
+      "Coste, ingreso y punto de equilibrio"
+    ],
+    "matematica-generale/successioni-e-serie": [
+      "Términos y monotonía de las sucesiones",
+      "Progresiones aritméticas",
+      "Progresiones geométricas",
+      "Cálculo de límites de sucesiones",
+      "Convergencia y límite de qⁿ",
+      "Sumas parciales y condición necesaria de convergencia",
+      "Serie geométrica y aplicaciones",
+      "El número e"
+    ],
+    "matematica-generale/limiti-e-continuita": [
+      "Definición de límite y límites laterales",
+      "Factorización y racionalización en las formas 0/0",
+      "Límites de polinomios y raíces en el infinito",
+      "Límites notables",
+      "Comparación de infinitos",
+      "Cálculo de asíntotas",
+      "Continuidad y tipos de discontinuidad",
+      "Teoremas de Bolzano y Weierstrass"
+    ],
+    "matematica-generale/derivate": [
+      "Definición de derivada y derivabilidad",
+      "Recta tangente y aproximación lineal",
+      "Derivadas elementales, del producto y del cociente",
+      "Derivada de una función compuesta",
+      "Funciones marginales",
+      "Elasticidad",
+      "Teoremas de Fermat, Rolle y Lagrange y estudio de la monotonía",
+      "Regla de L’Hôpital"
+    ],
+    "matematica-generale/studio-di-funzione": [
+      "Monotonía y extremos relativos",
+      "Concavidad y puntos de inflexión",
+      "Criterio de la segunda derivada",
+      "Dominio, signo, simetrías y asíntotas",
+      "Máximos y mínimos absolutos",
+      "Problemas de optimización",
+      "Optimización en economía"
+    ],
+    "matematica-generale/integrali": [
+      "Primitivas e integrales inmediatas",
+      "Sustitución e integración por partes",
+      "Integrales de funciones racionales",
+      "Integral definida y sus propiedades",
+      "Función integral y teorema fundamental del cálculo",
+      "Áreas entre curvas",
+      "Integrales impropias",
+      "Aplicaciones económicas de las integrales"
+    ],
+    "matematica-generale/matematica-finanziaria": [
+      "Interés simple y compuesto",
+      "Valor actual y descuento",
+      "Tipos equivalentes y capitalización continua",
+      "Equivalencia financiera y vencimiento medio",
+      "Rentas",
+      "Amortización de préstamos",
+      "VAN y TIR"
+    ],
+    "matematica-generale/matrici-e-sistemi": [
+      "Operaciones con matrices",
+      "Determinante y sus propiedades",
+      "Matriz inversa",
+      "Rango de una matriz",
+      "Sistemas cuadrados y regla de Cramer",
+      "Teorema de Rouché-Frobenius y método de Gauss",
+      "Sistemas con un parámetro",
+      "Aplicaciones económicas"
+    ],
+    "matematica-generale/funzioni-di-due-variabili": [
+      "Conjuntos del plano y dominio",
+      "Gráfica y curvas de nivel",
+      "Límites y continuidad",
+      "Derivadas parciales y gradiente",
+      "Derivadas segundas y matriz hessiana",
+      "Diferencial, plano tangente y derivada a lo largo de una curva",
+      "Productividades marginales y relación marginal de sustitución",
+      "Funciones homogéneas y rendimientos de escala"
+    ],
+    "matematica-generale/ottimizzazione": [
+      "Puntos estacionarios",
+      "Criterio de la matriz hessiana",
+      "Casos no concluyentes y estudio del signo",
+      "Extremos absolutos en conjuntos cerrados y acotados",
+      "Restricciones y método de sustitución",
+      "Multiplicadores de Lagrange",
+      "Beneficio máximo con dos bienes o factores",
+      "Elección del consumidor y coste mínimo"
+    ]
+  },
+  "rimandi": {
+    "matematica-generale/funzioni": [
+      {
+        "t": [
+          {
+            "id": "conjuntos-e-intervalos",
+            "titolo": "Conjuntos e intervalos"
+          },
+          {
+            "id": "dominio-natural",
+            "titolo": "Dominio natural"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Dominios naturales de funciones"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#4",
+          "precorso/equazioni-polinomiali#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "funciones-dominio-y-gráfica",
+            "titolo": "Funciones, dominio y gráfica"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Recorrido, monotonía e inyectividad"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "monotonía-función-inversa-y-composición",
+            "titolo": "Monotonía, función inversa y composición"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Funciones inversas y funciones compuestas"
+          },
+          {
+            "n": 2,
+            "titolo": "Recorrido, monotonía e inyectividad"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0",
+          "precorso/logaritmiche#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "funciones-lineales",
+            "titolo": "Funciones lineales"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Rectas y funciones lineales"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0",
+          "precorso/equazioni-polinomiali#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "funciones-cuadráticas",
+            "titolo": "Funciones cuadráticas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Problemas de máximos y mínimos con funciones cuadráticas"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#1",
+          "precorso/equazioni-polinomiali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "potencias-exponenciales-y-logaritmos",
+            "titolo": "Potencias, exponenciales y logaritmos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Ecuaciones e inecuaciones exponenciales y logarítmicas"
+          }
+        ],
+        "b": [
+          "precorso/esponenziali#0",
+          "precorso/logaritmiche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "demanda-oferta-y-equilibrio-de-mercado",
+            "titolo": "Demanda, oferta y equilibrio de mercado"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Problemas de equilibrio de mercado"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0",
+          "precorso/equazioni-polinomiali#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "coste-ingreso-y-beneficio",
+            "titolo": "Coste, ingreso y beneficio"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Punto de equilibrio y coste medio"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0",
+          "precorso/equazioni-polinomiali#3"
+        ]
+      }
+    ],
+    "matematica-generale/successioni-e-serie": [
+      {
+        "t": [
+          {
+            "id": "sucesiones",
+            "titolo": "Sucesiones"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Términos, monotonía y acotación de sucesiones"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#6",
+          "matematica-generale/funzioni#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "progresiones-aritméticas",
+            "titolo": "Progresiones aritméticas"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Problemas con progresiones aritméticas"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "progresiones-geométricas",
+            "titolo": "Progresiones geométricas"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Problemas con progresiones geométricas"
+          },
+          {
+            "n": 7,
+            "titolo": "Aplicaciones financieras de las progresiones y las series"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#0",
+          "precorso/esponenziali#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "límite-de-una-sucesión",
+            "titolo": "Límite de una sucesión"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Límites de sucesiones"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#3",
+          "precorso/potenze-e-radici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "límite-de-una-sucesión",
+            "titolo": "Límite de una sucesión"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Límites de sucesiones"
+          }
+        ],
+        "b": [
+          "precorso/esponenziali#1",
+          "precorso/valore-assoluto#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "series-numéricas",
+            "titolo": "Series numéricas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Condición necesaria y series telescópicas"
+          }
+        ],
+        "b": [
+          "precorso/logaritmiche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "serie-geométrica",
+            "titolo": "Serie geométrica"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Series geométricas y números decimales periódicos"
+          },
+          {
+            "n": 7,
+            "titolo": "Aplicaciones financieras de las progresiones y las series"
+          }
+        ],
+        "b": [
+          "precorso/valore-assoluto#4",
+          "precorso/potenze-e-radici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-número-e",
+            "titolo": "El número e"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Aplicaciones financieras de las progresiones y las series"
+          }
+        ],
+        "b": [
+          "precorso/logaritmiche#1",
+          "precorso/esponenziali#1"
+        ]
+      }
+    ],
+    "matematica-generale/limiti-e-continuita": [
+      {
+        "t": [
+          {
+            "id": "límite-finito-en-un-punto",
+            "titolo": "Límite finito en un punto"
+          },
+          {
+            "id": "límites-infinitos-y-límites-en-el-infinito",
+            "titolo": "Límites infinitos y límites en el infinito"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Límites por la derecha y por la izquierda y límites infinitos"
+          }
+        ],
+        "b": [
+          "precorso/valore-assoluto#4",
+          "precorso/equazioni-polinomiali#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reglas-de-cálculo-e-indeterminaciones",
+            "titolo": "Reglas de cálculo e indeterminaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Límites en un punto con la forma indeterminada cero entre cero"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#5",
+          "precorso/potenze-e-radici#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reglas-de-cálculo-e-indeterminaciones",
+            "titolo": "Reglas de cálculo e indeterminaciones"
+          },
+          {
+            "id": "límites-infinitos-y-límites-en-el-infinito",
+            "titolo": "Límites infinitos y límites en el infinito"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Límites en el infinito de funciones racionales e irracionales"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#0",
+          "precorso/irrazionali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "límites-notables-y-comparación-de-infinitos",
+            "titolo": "Límites notables y comparación de infinitos"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Límites notables y comparación de infinitos"
+          }
+        ],
+        "b": [
+          "precorso/logaritmiche#1",
+          "precorso/esponenziali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "límites-notables-y-comparación-de-infinitos",
+            "titolo": "Límites notables y comparación de infinitos"
+          },
+          {
+            "id": "reglas-de-cálculo-e-indeterminaciones",
+            "titolo": "Reglas de cálculo e indeterminaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Límites notables y comparación de infinitos"
+          }
+        ],
+        "b": [
+          "matematica-generale/funzioni#5",
+          "precorso/logaritmiche#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "asíntotas",
+            "titolo": "Asíntotas"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Cálculo de asíntotas"
+          }
+        ],
+        "b": [
+          "matematica-generale/funzioni#0",
+          "precorso/polinomi#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "continuidad",
+            "titolo": "Continuidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Continuidad y clasificación de las discontinuidades"
+          }
+        ],
+        "b": [
+          "matematica-generale/funzioni#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teoremas-sobre-funciones-continuas",
+            "titolo": "Teoremas sobre funciones continuas"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Teorema de Bolzano, bisección y teorema de Weierstrass"
+          }
+        ],
+        "b": [
+          "precorso/logica#3",
+          "matematica-generale/funzioni#4"
+        ]
+      }
+    ],
+    "matematica-generale/derivate": [
+      {
+        "t": [
+          {
+            "id": "cociente-incremental-y-derivada",
+            "titolo": "Cociente incremental y derivada"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Derivadas a partir de la definición y rectas tangentes"
+          }
+        ],
+        "b": [
+          "matematica-generale/limiti-e-continuita#1",
+          "analisi-1/limiti#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cociente-incremental-y-derivada",
+            "titolo": "Cociente incremental y derivada"
+          },
+          {
+            "id": "aproximación-lineal",
+            "titolo": "Aproximación lineal"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Derivadas a partir de la definición y rectas tangentes"
+          },
+          {
+            "n": 8,
+            "titolo": "Aproximaciones lineales y diferencial"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1",
+          "precorso/geometria-analitica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "derivadas-de-las-funciones-elementales",
+            "titolo": "Derivadas de las funciones elementales"
+          },
+          {
+            "id": "reglas-de-derivación",
+            "titolo": "Reglas de derivación"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Derivadas de productos y cocientes"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#1",
+          "precorso/logaritmiche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reglas-de-derivación",
+            "titolo": "Reglas de derivación"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Derivadas de funciones compuestas"
+          }
+        ],
+        "b": [
+          "matematica-generale/funzioni#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "funciones-marginales",
+            "titolo": "Funciones marginales"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Costes, ingresos y beneficios marginales"
+          }
+        ],
+        "b": [
+          "matematica-generale/funzioni#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "elasticidad",
+            "titolo": "Elasticidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Elasticidad de la demanda"
+          }
+        ],
+        "b": [
+          "matematica-generale/funzioni#6",
+          "precorso/equazioni-polinomiali#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teoremas-de-fermat-rolle-y-lagrange",
+            "titolo": "Teoremas de Fermat, Rolle y Lagrange"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Teoremas de Rolle y Lagrange y monotonía"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#5",
+          "matematica-generale/limiti-e-continuita#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "regla-de-lhôpital",
+            "titolo": "Regla de L’Hôpital"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Límites mediante la regla de L’Hôpital"
+          }
+        ],
+        "b": [
+          "matematica-generale/limiti-e-continuita#1",
+          "analisi-1/limiti#3"
+        ]
+      }
+    ],
+    "matematica-generale/studio-di-funzione": [
+      {
+        "t": [
+          {
+            "id": "máximos-y-mínimos",
+            "titolo": "Máximos y mínimos"
+          },
+          {
+            "id": "criterio-de-la-primera-derivada",
+            "titolo": "Criterio de la primera derivada"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Máximos y mínimos relativos mediante la primera derivada"
+          }
+        ],
+        "b": [
+          "matematica-generale/derivate#2",
+          "precorso/equazioni-polinomiali#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "concavidad-y-puntos-de-inflexión",
+            "titolo": "Concavidad y puntos de inflexión"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Concavidad y puntos de inflexión"
+          }
+        ],
+        "b": [
+          "matematica-generale/derivate#2",
+          "precorso/equazioni-polinomiali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "criterio-de-la-segunda-derivada",
+            "titolo": "Criterio de la segunda derivada"
+          }
+        ],
+        "s": [],
+        "b": [
+          "matematica-generale/derivate#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "esquema-del-estudio-de-funciones",
+            "titolo": "Esquema del estudio de funciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Estudio completo de funciones racionales"
+          },
+          {
+            "n": 4,
+            "titolo": "Estudio completo de funciones exponenciales"
+          }
+        ],
+        "b": [
+          "matematica-generale/limiti-e-continuita#5",
+          "matematica-generale/funzioni#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "máximos-y-mínimos-absolutos",
+            "titolo": "Máximos y mínimos absolutos"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Máximos y mínimos absolutos en intervalos cerrados"
+          }
+        ],
+        "b": [
+          "matematica-generale/limiti-e-continuita#7",
+          "matematica-generale/derivate#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "problemas-de-optimización",
+            "titolo": "Problemas de optimización"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Problemas de optimización geométrica"
+          }
+        ],
+        "b": [
+          "matematica-generale/derivate#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "aplicaciones-económicas",
+            "titolo": "Aplicaciones económicas"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Beneficio máximo, coste medio mínimo e ingreso máximo"
+          }
+        ],
+        "b": [
+          "matematica-generale/derivate#4",
+          "matematica-generale/funzioni#7"
+        ]
+      }
+    ],
+    "matematica-generale/integrali": [
+      {
+        "t": [
+          {
+            "id": "primitivas-e-integral-indefinida",
+            "titolo": "Primitivas e integral indefinida"
+          },
+          {
+            "id": "integrales-inmediatas",
+            "titolo": "Integrales inmediatas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Integrales inmediatas y de funciones compuestas"
+          }
+        ],
+        "b": [
+          "matematica-generale/derivate#2",
+          "precorso/potenze-e-radici#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "integración-por-sustitución-y-por-partes",
+            "titolo": "Integración por sustitución y por partes"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Integrales por sustitución"
+          },
+          {
+            "n": 4,
+            "titolo": "Integrales por partes"
+          }
+        ],
+        "b": [
+          "matematica-generale/derivate#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "integrales-de-funciones-racionales",
+            "titolo": "Integrales de funciones racionales"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Integrales de funciones racionales"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#2",
+          "precorso/polinomi#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "integral-definida",
+            "titolo": "Integral definida"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Integrales definidas y teorema fundamental del cálculo"
+          }
+        ],
+        "b": [
+          "matematica-generale/funzioni#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teorema-del-valor-medio-y-teorema-fundamental-del-cálculo",
+            "titolo": "Teorema del valor medio y teorema fundamental del cálculo"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Integrales definidas y teorema fundamental del cálculo"
+          }
+        ],
+        "b": [
+          "matematica-generale/derivate#3",
+          "matematica-generale/studio-di-funzione#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "áreas-entre-curvas",
+            "titolo": "Áreas entre curvas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Áreas entre curvas"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#1",
+          "precorso/equazioni-polinomiali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "integrales-impropias",
+            "titolo": "Integrales impropias"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Integrales impropias"
+          }
+        ],
+        "b": [
+          "matematica-generale/limiti-e-continuita#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "aplicaciones-económicas",
+            "titolo": "Aplicaciones económicas"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Problemas económicos con integrales definidas"
+          }
+        ],
+        "b": [
+          "matematica-generale/derivate#4"
+        ]
+      }
+    ],
+    "matematica-generale/matematica-finanziaria": [
+      {
+        "t": [
+          {
+            "id": "interés-simple-e-interés-compuesto",
+            "titolo": "Interés simple e interés compuesto"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Montantes, valores actuales y descuentos"
+          },
+          {
+            "n": 4,
+            "titolo": "Problemas con el plazo o el tipo de interés como incógnita"
+          }
+        ],
+        "b": [
+          "precorso/esponenziali#3",
+          "precorso/potenze-e-radici#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "valor-actual-y-descuento",
+            "titolo": "Valor actual y descuento"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Montantes, valores actuales y descuentos"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tipos-de-interés-equivalentes-y-tipo-nominal",
+            "titolo": "Tipos de interés equivalentes y tipo nominal"
+          },
+          {
+            "id": "capitalización-continua",
+            "titolo": "Capitalización continua"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Tipos de interés equivalentes, nominales e instantáneos"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#1",
+          "matematica-generale/limiti-e-continuita#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "equivalencia-financiera-y-vencimiento-medio",
+            "titolo": "Equivalencia financiera y vencimiento medio"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Equivalencia financiera y vencimiento medio"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "rentas",
+            "titolo": "Rentas"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Rentas inmediatas pospagables y prepagables"
+          },
+          {
+            "n": 6,
+            "titolo": "Rentas diferidas y perpetuas"
+          }
+        ],
+        "b": [
+          "matematica-generale/successioni-e-serie#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "amortización-de-préstamos",
+            "titolo": "Amortización de préstamos"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Planes de amortización de los sistemas francés e italiano"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "valor-actual-neto-y-tasa-interna-de-rentabilidad",
+            "titolo": "Valor actual neto y tasa interna de rentabilidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "VAN y TIR de inversiones"
+          }
+        ],
+        "b": [
+          "matematica-generale/limiti-e-continuita#7",
+          "precorso/equazioni-polinomiali#1"
+        ]
+      }
+    ],
+    "matematica-generale/matrici-e-sistemi": [
+      {
+        "t": [
+          {
+            "id": "matrices-y-operaciones",
+            "titolo": "Matrices y operaciones"
+          },
+          {
+            "id": "matrices-cuadradas",
+            "titolo": "Matrices cuadradas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Operaciones con matrices"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "determinante",
+            "titolo": "Determinante"
+          },
+          {
+            "id": "propiedades-del-determinante",
+            "titolo": "Propiedades del determinante"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Cálculo de determinantes"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "matriz-inversa",
+            "titolo": "Matriz inversa"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Matrices inversas"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "rango",
+            "titolo": "Rango"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Rango de una matriz"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-lineales-y-regla-de-cramer",
+            "titolo": "Sistemas lineales y regla de Cramer"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Sistemas lineales mediante la regla de Cramer"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teorema-de-rouché-frobenius-y-método-de-gauss",
+            "titolo": "Teorema de Rouché-Frobenius y método de Gauss"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Sistemas lineales mediante el teorema de Rouché-Frobenius y el método de Gauss"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-con-un-parámetro",
+            "titolo": "Sistemas con un parámetro"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Sistemas lineales con un parámetro"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#5",
+          "precorso/equazioni-polinomiali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "aplicaciones-económicas",
+            "titolo": "Aplicaciones económicas"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Equilibrio de mercado con dos bienes y modelo de Leontief"
+          }
+        ],
+        "b": [
+          "matematica-generale/funzioni#6"
+        ]
+      }
+    ],
+    "matematica-generale/funzioni-di-due-variabili": [
+      {
+        "t": [
+          {
+            "id": "el-plano-ℝ-entornos-y-conjuntos",
+            "titolo": "El plano ℝ², entornos y conjuntos"
+          },
+          {
+            "id": "funciones-de-dos-variables-y-dominio",
+            "titolo": "Funciones de dos variables y dominio"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Dominios de funciones de dos variables"
+          }
+        ],
+        "b": [
+          "matematica-generale/funzioni#0",
+          "precorso/geometria-analitica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "gráfica-y-curvas-de-nivel",
+            "titolo": "Gráfica y curvas de nivel"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Curvas de nivel"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#5",
+          "precorso/geometria-analitica#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "límites-y-continuidad",
+            "titolo": "Límites y continuidad"
+          }
+        ],
+        "s": [],
+        "b": [
+          "matematica-generale/limiti-e-continuita#3",
+          "analisi-1/limiti#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "derivadas-parciales-y-gradiente",
+            "titolo": "Derivadas parciales y gradiente"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Derivadas parciales y gradiente"
+          }
+        ],
+        "b": [
+          "matematica-generale/derivate#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "derivadas-segundas-y-teorema-de-schwarz",
+            "titolo": "Derivadas segundas y teorema de Schwarz"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Derivadas segundas y matrices hessianas"
+          }
+        ],
+        "b": [
+          "matematica-generale/derivate#2",
+          "matematica-generale/matrici-e-sistemi#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "diferencial-plano-tangente-y-aproximación-lineal",
+            "titolo": "Diferencial, plano tangente y aproximación lineal"
+          },
+          {
+            "id": "derivada-a-lo-largo-de-una-curva",
+            "titolo": "Derivada a lo largo de una curva"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Planos tangentes y aproximaciones lineales"
+          },
+          {
+            "n": 6,
+            "titolo": "Derivadas a lo largo de una curva"
+          }
+        ],
+        "b": [
+          "matematica-generale/derivate#1",
+          "matematica-generale/derivate#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "funciones-de-producción-y-de-utilidad",
+            "titolo": "Funciones de producción y de utilidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Productividades marginales y relaciones marginales de sustitución"
+          }
+        ],
+        "b": [
+          "matematica-generale/derivate#2",
+          "precorso/potenze-e-radici#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "funciones-homogéneas-y-rendimientos-de-escala",
+            "titolo": "Funciones homogéneas y rendimientos de escala"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Funciones homogéneas y rendimientos de escala"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#0",
+          "precorso/potenze-e-radici#1"
+        ]
+      }
+    ],
+    "matematica-generale/ottimizzazione": [
+      {
+        "t": [
+          {
+            "id": "puntos-estacionarios-y-condición-de-primer-orden",
+            "titolo": "Puntos estacionarios y condición de primer orden"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Puntos estacionarios y criterio de la hessiana"
+          },
+          {
+            "n": 4,
+            "titolo": "Puntos estacionarios de funciones con exponenciales y logaritmos"
+          }
+        ],
+        "b": [
+          "matematica-generale/funzioni-di-due-variabili#3",
+          "precorso/equazioni-polinomiali#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "matriz-hessiana-y-criterio-de-la-hessiana",
+            "titolo": "Matriz hessiana y criterio de la hessiana"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Puntos estacionarios y criterio de la hessiana"
+          },
+          {
+            "n": 4,
+            "titolo": "Puntos estacionarios de funciones con exponenciales y logaritmos"
+          }
+        ],
+        "b": [
+          "matematica-generale/funzioni-di-due-variabili#4",
+          "analisi-1/studio-di-funzione#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "casos-en-los-que-el-criterio-no-es-concluyente",
+            "titolo": "Casos en los que el criterio no es concluyente"
+          },
+          {
+            "id": "máximos-y-mínimos-relativos-y-absolutos",
+            "titolo": "Máximos y mínimos relativos y absolutos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Puntos estacionarios con determinante hessiano nulo"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "máximos-y-mínimos-absolutos-en-conjuntos-cerrados-y-acotados",
+            "titolo": "Máximos y mínimos absolutos en conjuntos cerrados y acotados"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Máximos y mínimos absolutos en conjuntos cerrados y acotados"
+          }
+        ],
+        "b": [
+          "analisi-1/studio-di-funzione#4",
+          "matematica-generale/funzioni-di-due-variabili#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "restricciones-de-igualdad-y-método-de-sustitución",
+            "titolo": "Restricciones de igualdad y método de sustitución"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Extremos condicionados mediante el método de sustitución"
+          }
+        ],
+        "b": [
+          "matematica-generale/studio-di-funzione#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "multiplicadores-de-lagrange",
+            "titolo": "Multiplicadores de Lagrange"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Extremos condicionados mediante multiplicadores de Lagrange"
+          }
+        ],
+        "b": [
+          "matematica-generale/funzioni-di-due-variabili#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "aplicaciones-económicas",
+            "titolo": "Aplicaciones económicas"
+          },
+          {
+            "id": "matriz-hessiana-y-criterio-de-la-hessiana",
+            "titolo": "Matriz hessiana y criterio de la hessiana"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Beneficio máximo con dos bienes o dos factores"
+          }
+        ],
+        "b": [
+          "matematica-generale/funzioni-di-due-variabili#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "aplicaciones-económicas",
+            "titolo": "Aplicaciones económicas"
+          },
+          {
+            "id": "multiplicadores-de-lagrange",
+            "titolo": "Multiplicadores de Lagrange"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Problemas del consumidor y de minimización del coste"
+          }
+        ],
+        "b": [
+          "matematica-generale/funzioni-di-due-variabili#6"
+        ]
+      }
+    ]
+  },
+  "errori": {}
+}
