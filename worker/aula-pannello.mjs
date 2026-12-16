@@ -70,7 +70,7 @@ h2.sez{font-size:13px;font-weight:600;color:#475569;margin:6px 4px 0}
 .riga.cliccabile{cursor:pointer}.riga.cliccabile:hover{background:#f8fafc}
 .barr{text-decoration:line-through;color:#64748b}
 .seg{display:flex;gap:3px}.seg span{width:13px;height:6px;border-radius:3px;background:#e5e7eb}
-.scheda{flex:0 0 360px;max-width:380px;background:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 3px rgba(15,23,42,.06);position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}
+.scheda{flex:0 0 400px;max-width:420px;background:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 3px rgba(15,23,42,.06);position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}
 .scheda[hidden]{display:none}
 .scheda .chiudi{all:unset;cursor:pointer;color:#64748b;font-size:20px;line-height:1;padding:2px 6px}
 .et{font-size:11px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.04em}
@@ -78,6 +78,12 @@ h2.sez{font-size:13px;font-weight:600;color:#475569;margin:6px 4px 0}
 .blocco{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:#f6f7f9}
 .blocco.r{background:#fdecec}.blocco.g{background:#fff4cc}
 .lez{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px solid #f1f5f9}.lez:last-child{border-bottom:0}
+.mat{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.mat-ok{background:#16a34a;color:#fff}.mat-no{background:#334155;color:#fff}.mats{display:inline-flex;gap:4px;flex:none}
+.lez2{display:flex;align-items:center;gap:8px;font-size:13px;padding:7px 0;border-bottom:1px solid #f1f5f9}.lez2:last-child{border-bottom:0}
+.lez2 .t1{flex:1;min-width:0}.lez2 .t1>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lez2 small{display:block;font-size:11.5px;color:#64748b;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lez2 .riga2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}.lez2 .riga2 small{margin:0;min-width:0}
+.lez2 .n{width:20px;flex:none;font-weight:700;color:#1d4ed8}.lez2 .ico{width:30px;height:30px}
 .dur-ok{color:#166534;font-weight:600;white-space:nowrap}.dur-no{color:#64748b;font-weight:600;white-space:nowrap}.dur-att{color:#92400e;font-weight:600;white-space:nowrap}
 .gruppi{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
 .elenco-g{flex:1 1 220px;max-width:280px;display:flex;flex-direction:column;gap:8px}
@@ -148,6 +154,7 @@ function cliente() {
   const COL = { rosso: '#dc2626', giallo: '#ea7a0c', verde: '#16a34a', uscito: '#94a3b8' };
   const ICO = {
     meet: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="M16 10l5-3v10l-5-3"></path></svg>',
+    matita: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>',
     wa: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"></path></svg>',
   };
   let Q = null;
@@ -189,6 +196,9 @@ function cliente() {
     if (l.verifica === 'ok') return '<span class="dur-ok">' + l.durata + ' min · contata</span>';
     return l.annullata ? '<span class="dur-no">annullata</span>' : '<span class="dur-ok">contata</span>';
   }
+  // PDF e video della lezione: scuro finché non sono nel registro dello studente, verde quando ci sono.
+  function chipMat(ok, t) { return '<span class="mat ' + (ok ? 'mat-ok' : 'mat-no') + '" title="' + t + (ok ? ' pubblicato nel registro dello studente' : ' non ancora pubblicato') + '">' + (ok ? '✓ ' : '') + t + '</span>'; }
+  function segniMat(l) { return l.annullata || l.storico ? '' : '<span class="mats">' + chipMat(l.pdf, 'PDF') + chipMat(l.video, 'Video') + '</span>'; }
   function chipPagamento(r) {
     if (r.stato === 'uscito') return '<span class="stato s-n">' + (r.daPagare > 0 ? 'Uscito · deve ' + euro(r.daPagare) : 'Uscito il ' + data(r.al)) + '</span>';
     if (r.colore === 'rosso') return '<span class="stato s-r">In ritardo da ' + r.ritardo + (r.ritardo === 1 ? ' giorno' : ' giorni') + '</span>';
@@ -345,11 +355,10 @@ function cliente() {
       + '</tbody></table></div>';
   }
   function rigaLezione(l) {
-    const segno = (ok, t) => '<span class="stato ' + (ok ? 's-v' : 's-n') + '" style="height:20px;font-size:11px;padding:0 8px">' + t + '</span>';
     return '<div class="riga"><b style="width:24px;flex:none;color:#1d4ed8">' + (l.n || '') + '</b><div class="t1"><span class="' + (l.annullata && l.verifica !== 'breve' ? 'barr' : '') + '">'
       + (l.contenuto ? esc(l.contenuto) : '<span style="color:#64748b">' + (l.storico ? 'Lezione prima dell’Aula' : l.verifica === 'breve' ? 'Incontro breve' : l.annullata ? 'Annullata' : l.pdf ? 'Riassunto in arrivo' : 'In attesa del PDF') + '</span>') + '</span>'
       + '<small>' + (l.storico ? (l.data_finta ? 'prima dell’Aula · senza data' : data(l.giorno) + ' · prima dell’Aula') : data(l.giorno) + (l.manuale ? ' · aggiunta a mano' : '') + ' · ' + durata(l)) + '</small></div>'
-      + (l.annullata || l.storico ? '' : segno(l.video, 'Video') + segno(l.pdf, 'PDF'))
+      + segniMat(l)
       + (l.storico ? '<button class="tasto chiaro p" data-act="elimina" data-a="lezione" data-b="' + l.id + '" data-d="la lezione ' + (l.n || '') + ' dello storico">Togli</button>' : '')
       + (l.verifica === 'breve' ? '<button class="tasto chiaro p" data-act="conta" data-a="' + l.id + '">Contala</button>' : '')
       + '<button class="tasto chiaro p" data-act="lezione" data-a="' + l.id + '">Modifica</button></div>';
@@ -500,13 +509,22 @@ function cliente() {
       + '<div style="font-size:12px">' + (peggio ? (peggio.colore === 'rosso' ? 'in ritardo da ' + peggio.ritardo + ' giorni' : 'scadenza raggiunta') : '') + '</div></div></div>';
     for (const r of rr) {
       const co = corsoDi(r.corso);
-      const lez = (co?.recenti || []).filter((l) => l.giorno >= r.dal && (!r.al || l.giorno <= r.al)).slice(0, 5);
+      // negli individuali tutte le lezioni, come nella linguetta «Lezioni» dei gruppi; nei gruppi le ultime 5
+      const tutteL = (co?.recenti || []).filter((l) => l.giorno >= r.dal && (!r.al || l.giorno <= r.al));
+      const lez = r.tipo === 'individuale' ? tutteL : tutteL.slice(0, 5);
       h += '<div class="blocco"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + esc(r.tipo === 'gruppo' ? r.corsoNome : 'Lezioni individuali') + '</b>' + chipPagamento(r) + '</div>'
         + '<div style="font-size:13px;line-height:1.55">' + euro(r.prezzo) + ' a lezione · ' + r.fatte + (r.fatte === 1 ? ' lezione contata' : ' lezioni contate') + ' · pagato ' + euro(r.pagato) + (dovutoOra(r) > 0 ? ' · <b>deve ' + euro(dovutoOra(r)) + '</b>' : r.daPagare > 0 ? ' · maturati ' + euro(r.daPagare) : '') + (r.credito ? ' · credito ' + r.credito : '')
         + (r.arretrate && r.arretrate.richieste ? '<br>Lezioni precedenti: ' + r.arretrate.n + ' aperte' + (r.arretrate.daPagare ? ', ' + euro(r.arretrate.daPagare) + ' in attesa del bonifico' : '') : '')
         + (r.saldateStorico ? '<br>Prima dell’Aula: ' + r.saldateStorico + (r.saldateStorico === 1 ? ' lezione saldata' : ' lezioni saldate') : '')
         + '<br><span style="color:#64748b">Causale ' + esc(r.causale) + ' · ' + (r.tipo === 'gruppo' && r.dalN ? 'dalla lezione ' + r.dalN : 'dal ' + data(r.dal)) + (r.al ? ' al ' + data(r.al) : '') + '</span></div>'
-        + (lez.length ? '<div>' + lez.map((l) => '<div class="lez"><span' + (l.annullata && l.verifica !== 'breve' ? ' class="barr"' : '') + '>' + giornoL(l) + (l.contenuto ? ' · ' + esc(l.contenuto.slice(0, 40)) : '') + '</span>' + durata(l) + '</div>').join('') + '</div>' : '')
+        + (r.tipo === 'individuale' ? '<div class="et" style="margin-top:2px">Lezioni · ' + lez.filter((l) => !l.annullata).length + '</div>' : '')
+        + (lez.length ? '<div>' + lez.map((l) => '<div class="lez2">' + (r.tipo === 'individuale' ? '<span class="n">' + (l.n || '') + '</span>' : '')
+          + '<div class="t1"><span' + (l.annullata && l.verifica !== 'breve' ? ' class="barr"' : '') + '>' + (l.contenuto ? esc(l.contenuto) : '<span style="color:#64748b">' + (l.storico ? 'Lezione prima dell’Aula' : l.verifica === 'breve' ? 'Incontro breve' : l.annullata ? 'Annullata' : 'In attesa del PDF') + '</span>') + '</span>'
+          + '<div class="riga2"><small>' + giornoL(l) + ' · ' + durata(l) + '</small>' + segniMat(l) + '</div></div>'
+          + (r.tipo === 'individuale' ? '<button class="ico" data-act="lezione" data-a="' + l.id + '" aria-label="Modifica la lezione" title="Modifica">' + ICO.matita + '</button>' : '') + '</div>').join('') + '</div>'
+          : (r.tipo === 'individuale' ? '<p class="vuoto" style="margin:0">Nessuna lezione.</p>' : ''))
+        + (r.tipo === 'individuale' ? '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="tasto chiaro p" data-act="aggiungi-lezione" data-a="' + r.corso + '">+ Lezione fatta fuori dall’aula</button>'
+          + (Q.drive.collegato ? '<button class="tasto chiaro p" data-act="drive">Aggiorna video e PDF da Drive</button>' : '') + '</div>' : '')
         + '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="tasto p" data-act="paga" data-a="' + r.corso + '" data-b="' + id + '" data-c="' + (r.daPagare || r.prezzo) + '">Segna pagamento</button>'
         + '<button class="tasto chiaro p" data-act="storico" data-a="' + r.corso + '" data-b="' + id + '">Storico</button>'
         + '<button class="tasto chiaro p" data-act="prezzo" data-a="' + r.corso + '">' + (r.tipo === 'gruppo' ? 'Prezzo del gruppo' : 'Cambia prezzo') + '</button>'
