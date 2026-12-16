@@ -1,0 +1,1981 @@
+{
+  "abilita": {
+    "algebra-lineare/numeri-complessi": [
+      "Operaciones en forma algebraica",
+      "Conjugado y módulo",
+      "Forma trigonométrica y exponencial",
+      "Potencias y raíces n-ésimas",
+      "Ecuaciones en el cuerpo de los números complejos",
+      "Lugares geométricos en el plano de Gauss",
+      "Polinomios con coeficientes reales"
+    ],
+    "algebra-lineare/vettori": [
+      "Operaciones geométricas con vectores",
+      "Componentes y combinaciones lineales",
+      "Módulo, distancia y vectores unitarios",
+      "Producto escalar y ángulos",
+      "Ortogonalidad y proyecciones",
+      "Producto vectorial y áreas",
+      "Paralelismo y puntos alineados",
+      "Producto mixto y volúmenes"
+    ],
+    "algebra-lineare/matrici": [
+      "Notación y matrices especiales",
+      "Suma y multiplicación por un escalar",
+      "Producto de filas por columnas",
+      "Falta de conmutatividad y productos notables",
+      "Matriz traspuesta",
+      "Potencias de una matriz",
+      "Matriz inversa y ecuaciones matriciales",
+      "Reducción a la forma escalonada y método de Gauss-Jordan"
+    ],
+    "algebra-lineare/determinanti": [
+      "Determinantes de orden 2 y 3",
+      "Desarrollo de Laplace",
+      "Propiedades del determinante",
+      "Cálculo mediante operaciones elementales",
+      "Determinante e invertibilidad",
+      "Teorema de Binet",
+      "Cálculo de la matriz inversa",
+      "Determinantes con un parámetro"
+    ],
+    "algebra-lineare/sistemi-lineari": [
+      "Forma matricial e interpretación geométrica",
+      "Método de Gauss",
+      "Rango de una matriz",
+      "Teorema de los menores orlados",
+      "Teorema de Rouché-Frobenius",
+      "Regla de Cramer",
+      "Sistemas homogéneos y estructura de las soluciones",
+      "Sistemas con un parámetro"
+    ],
+    "algebra-lineare/spazi-vettoriali": [
+      "Espacios vectoriales y subespacios",
+      "Combinaciones lineales y sistemas generadores",
+      "Dependencia e independencia lineal",
+      "Coordenadas respecto de una base",
+      "Base y dimensión de un subespacio",
+      "Extracción y ampliación de bases",
+      "Forma paramétrica y forma cartesiana",
+      "Suma, intersección y suma directa"
+    ],
+    "algebra-lineare/applicazioni-lineari": [
+      "Linealidad y aplicaciones definidas sobre una base",
+      "Matriz asociada",
+      "Núcleo e imagen",
+      "Inyectividad, sobreyectividad y dimensión",
+      "Isomorfismos y aplicación inversa",
+      "Composición y producto de matrices",
+      "Cambio de base y semejanza",
+      "Aplicaciones lineales con un parámetro"
+    ],
+    "algebra-lineare/autovalori": [
+      "Definición de valor propio y vector propio",
+      "Polinomio característico y valores propios",
+      "Matrices semejantes y endomorfismos",
+      "Cálculo de los subespacios propios",
+      "Multiplicidad e independencia de los vectores propios",
+      "Criterio de diagonalización",
+      "Matriz de paso para la diagonalización y potencias",
+      "Diagonalización en función de un parámetro"
+    ],
+    "algebra-lineare/prodotto-scalare": [
+      "Producto escalar, norma y distancia",
+      "Ángulo y desigualdad de Cauchy-Schwarz",
+      "Ortogonalidad y bases ortonormales",
+      "Proyección ortogonal",
+      "Procedimiento de Gram-Schmidt",
+      "Complemento ortogonal",
+      "Matrices ortogonales",
+      "Teorema espectral y diagonalización ortogonal"
+    ],
+    "algebra-lineare/rette-e-piani": [
+      "Ecuación del plano",
+      "Ecuaciones de la recta",
+      "Posición relativa de dos planos o de una recta y un plano",
+      "Posición relativa de dos rectas y rectas que se cruzan",
+      "Ángulos entre rectas y planos",
+      "Distancias entre puntos, rectas y planos",
+      "Proyecciones ortogonales y puntos simétricos",
+      "Haces de planos"
+    ],
+    "algebra-lineare/coniche-e-quadriche": [
+      "Ecuaciones canónicas de la elipse, la hipérbola y la parábola",
+      "Matriz asociada, giros y traslaciones",
+      "Clasificación mediante invariantes",
+      "Reducción a la forma canónica",
+      "Centro, ejes, asíntotas y vértice",
+      "Cónicas degeneradas y cónicas con un parámetro",
+      "Identificación de cuádricas",
+      "Centro y secciones de las cuádricas"
+    ]
+  },
+  "rimandi": {
+    "algebra-lineare/numeri-complessi": [
+      {
+        "t": [
+          {
+            "id": "operaciones",
+            "titolo": "Operaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Operaciones y cocientes en forma algebraica"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "conjugado",
+            "titolo": "Conjugado"
+          },
+          {
+            "id": "plano-de-gauss",
+            "titolo": "Plano de Gauss"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Ecuaciones con conjugado y módulo"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "forma-trigonométrica",
+            "titolo": "Forma trigonométrica"
+          },
+          {
+            "id": "forma-exponencial",
+            "titolo": "Forma exponencial"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Formas trigonométrica y exponencial en los distintos cuadrantes"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "raíces-n-ésimas",
+            "titolo": "Raíces n-ésimas"
+          },
+          {
+            "id": "forma-trigonométrica",
+            "titolo": "Forma trigonométrica"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Potencias mediante la fórmula de De Moivre"
+          },
+          {
+            "n": 4,
+            "titolo": "Raíces n-ésimas"
+          }
+        ],
+        "b": [
+          "algebra-lineare/numeri-complessi#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-en-el-cuerpo-de-los-números-complejos",
+            "titolo": "Ecuaciones en el cuerpo de los números complejos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Ecuaciones de segundo grado con discriminante negativo"
+          },
+          {
+            "n": 6,
+            "titolo": "Ecuaciones de la forma z^n = w"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "plano-de-gauss",
+            "titolo": "Plano de Gauss"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Lugares geométricos con módulos y factorizaciones de polinomios reales"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teorema-fundamental-del-álgebra",
+            "titolo": "Teorema fundamental del álgebra"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Lugares geométricos con módulos y factorizaciones de polinomios reales"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#6"
+        ]
+      }
+    ],
+    "algebra-lineare/vettori": [
+      {
+        "t": [
+          {
+            "id": "vectores-geométricos-y-operaciones",
+            "titolo": "Vectores geométricos y operaciones"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "componentes-en-un-sistema-de-referencia-cartesiano",
+            "titolo": "Componentes en un sistema de referencia cartesiano"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Operaciones con las componentes, módulos y vectores unitarios"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "módulo-distancia-y-vectores-unitarios",
+            "titolo": "Módulo, distancia y vectores unitarios"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Operaciones con las componentes, módulos y vectores unitarios"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#0",
+          "precorso/potenze-e-radici#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "producto-escalar-y-ángulo-entre-vectores",
+            "titolo": "Producto escalar y ángulo entre vectores"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Ángulos entre vectores mediante el producto escalar"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ortogonalidad-y-proyección-ortogonal",
+            "titolo": "Ortogonalidad y proyección ortogonal"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Vectores ortogonales y proyecciones ortogonales"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "producto-vectorial",
+            "titolo": "Producto vectorial"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Productos vectoriales y vectores ortogonales a dos vectores dados"
+          },
+          {
+            "n": 5,
+            "titolo": "Áreas de paralelogramos y triángulos"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "paralelismo-y-puntos-alineados",
+            "titolo": "Paralelismo y puntos alineados"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Vectores paralelos y puntos alineados"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "producto-mixto-volúmenes-y-coplanaridad",
+            "titolo": "Producto mixto, volúmenes y coplanaridad"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Volúmenes y coplanaridad mediante el producto mixto"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#5"
+        ]
+      }
+    ],
+    "algebra-lineare/matrici": [
+      {
+        "t": [
+          {
+            "id": "matrices-y-notación",
+            "titolo": "Matrices y notación"
+          },
+          {
+            "id": "matrices-cuadradas-especiales",
+            "titolo": "Matrices cuadradas especiales"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Combinaciones lineales, traspuestas y matrices simétricas"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "suma-y-producto-por-un-escalar",
+            "titolo": "Suma y producto por un escalar"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Combinaciones lineales, traspuestas y matrices simétricas"
+          }
+        ],
+        "b": [
+          "algebra-lineare/vettori#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "producto-de-filas-por-columnas",
+            "titolo": "Producto de filas por columnas"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Productos de filas por columnas"
+          }
+        ],
+        "b": [
+          "algebra-lineare/vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "falta-de-conmutatividad-y-divisores-de-cero",
+            "titolo": "Falta de conmutatividad y divisores de cero"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Matrices que conmutan con una matriz dada"
+          },
+          {
+            "n": 2,
+            "titolo": "Productos de filas por columnas"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "matriz-traspuesta",
+            "titolo": "Matriz traspuesta"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Combinaciones lineales, traspuestas y matrices simétricas"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "potencias-de-una-matriz",
+            "titolo": "Potencias de una matriz"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Potencias de matrices"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "matriz-inversa",
+            "titolo": "Matriz inversa"
+          },
+          {
+            "id": "cálculo-de-la-inversa-por-el-método-de-gauss-jordan",
+            "titolo": "Cálculo de la inversa por el método de Gauss-Jordan"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Ecuaciones matriciales"
+          },
+          {
+            "n": 4,
+            "titolo": "Cálculo de inversas por el método de Gauss-Jordan"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "reducción-por-filas-a-la-forma-escalonada",
+            "titolo": "Reducción por filas a la forma escalonada"
+          },
+          {
+            "id": "cálculo-de-la-inversa-por-el-método-de-gauss-jordan",
+            "titolo": "Cálculo de la inversa por el método de Gauss-Jordan"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Reducción por filas a la forma escalonada"
+          },
+          {
+            "n": 4,
+            "titolo": "Cálculo de inversas por el método de Gauss-Jordan"
+          }
+        ],
+        "b": []
+      }
+    ],
+    "algebra-lineare/determinanti": [
+      {
+        "t": [
+          {
+            "id": "determinantes-de-orden-2-y-3",
+            "titolo": "Determinantes de orden 2 y 3"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Determinantes de orden 2 y 3 con la regla de Sarrus"
+          }
+        ],
+        "b": [
+          "algebra-lineare/matrici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "desarrollo-de-laplace",
+            "titolo": "Desarrollo de Laplace"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Determinantes mediante el desarrollo de Laplace"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "propiedades-del-determinante",
+            "titolo": "Propiedades del determinante"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Cálculo de determinantes mediante el teorema de Binet y las propiedades del determinante"
+          }
+        ],
+        "b": [
+          "algebra-lineare/matrici#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cálculo-mediante-operaciones-elementales",
+            "titolo": "Cálculo mediante operaciones elementales"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Determinantes mediante operaciones elementales"
+          }
+        ],
+        "b": [
+          "algebra-lineare/matrici#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "determinante-e-invertibilidad",
+            "titolo": "Determinante e invertibilidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Invertibilidad de matrices con un parámetro"
+          }
+        ],
+        "b": [
+          "algebra-lineare/vettori#1",
+          "algebra-lineare/matrici#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teorema-de-binet",
+            "titolo": "Teorema de Binet"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Cálculo de determinantes mediante el teorema de Binet y las propiedades del determinante"
+          }
+        ],
+        "b": [
+          "algebra-lineare/matrici#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cálculo-de-la-inversa-mediante-la-matriz-de-cofactores",
+            "titolo": "Cálculo de la inversa mediante la matriz de cofactores"
+          },
+          {
+            "id": "determinante-e-invertibilidad",
+            "titolo": "Determinante e invertibilidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Matrices inversas mediante cofactores"
+          },
+          {
+            "n": 7,
+            "titolo": "Ecuaciones matriciales e inversas con un parámetro"
+          }
+        ],
+        "b": [
+          "algebra-lineare/matrici#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "determinantes-con-un-parámetro",
+            "titolo": "Determinantes con un parámetro"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Invertibilidad de matrices con un parámetro"
+          },
+          {
+            "n": 7,
+            "titolo": "Ecuaciones matriciales e inversas con un parámetro"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#2",
+          "precorso/polinomi#5"
+        ]
+      }
+    ],
+    "algebra-lineare/sistemi-lineari": [
+      {
+        "t": [
+          {
+            "id": "sistemas-lineales-y-forma-matricial",
+            "titolo": "Sistemas lineales y forma matricial"
+          },
+          {
+            "id": "interpretación-geométrica",
+            "titolo": "Interpretación geométrica"
+          }
+        ],
+        "s": [],
+        "b": [
+          "algebra-lineare/matrici#2",
+          "precorso/geometria-analitica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "operaciones-elementales-y-método-de-gauss",
+            "titolo": "Operaciones elementales y método de Gauss"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Sistemas lineales resueltos por el método de Gauss"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-rango-de-una-matriz",
+            "titolo": "El rango de una matriz"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Cálculo del rango de una matriz"
+          }
+        ],
+        "b": [
+          "algebra-lineare/vettori#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-teorema-de-los-menores-orlados",
+            "titolo": "El teorema de los menores orlados"
+          },
+          {
+            "id": "el-rango-de-una-matriz",
+            "titolo": "El rango de una matriz"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Cálculo del rango de una matriz"
+          }
+        ],
+        "b": [
+          "algebra-lineare/determinanti#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-teorema-de-rouché-frobenius",
+            "titolo": "El teorema de Rouché-Frobenius"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Compatibilidad y número de soluciones según el teorema de Rouché-Frobenius"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "la-regla-de-cramer",
+            "titolo": "La regla de Cramer"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Sistemas resueltos mediante la regla de Cramer"
+          }
+        ],
+        "b": [
+          "algebra-lineare/determinanti#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-homogéneos-y-estructura-de-las-soluciones",
+            "titolo": "Sistemas homogéneos y estructura de las soluciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Sistemas homogéneos y estructura de las soluciones"
+          }
+        ],
+        "b": [
+          "algebra-lineare/vettori#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-con-un-parámetro",
+            "titolo": "Sistemas con un parámetro"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Sistemas cuadrados con un parámetro"
+          },
+          {
+            "n": 7,
+            "titolo": "Sistemas con un parámetro y matriz rectangular o singular"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#1",
+          "algebra-lineare/determinanti#7"
+        ]
+      }
+    ],
+    "algebra-lineare/spazi-vettoriali": [
+      {
+        "t": [
+          {
+            "id": "subespacios-vectoriales",
+            "titolo": "Subespacios vectoriales"
+          },
+          {
+            "id": "espacios-vectoriales",
+            "titolo": "Espacios vectoriales"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Aplicación del criterio de subespacio"
+          }
+        ],
+        "b": [
+          "precorso/logica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "combinaciones-lineales-y-generadores",
+            "titolo": "Combinaciones lineales y generadores"
+          }
+        ],
+        "s": [],
+        "b": [
+          "algebra-lineare/sistemi-lineari#1",
+          "algebra-lineare/vettori#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "dependencia-e-independencia-lineal",
+            "titolo": "Dependencia e independencia lineal"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Estudio de la dependencia y la independencia lineal"
+          }
+        ],
+        "b": [
+          "algebra-lineare/matrici#7",
+          "algebra-lineare/determinanti#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "bases-y-coordenadas",
+            "titolo": "Bases y coordenadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Coordenadas de un vector respecto de una base"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "dimensión",
+            "titolo": "Dimensión"
+          },
+          {
+            "id": "bases-y-coordenadas",
+            "titolo": "Bases y coordenadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Bases y dimensión de subespacios definidos por ecuaciones"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "extracción-y-ampliación-de-bases",
+            "titolo": "Extracción y ampliación de bases"
+          },
+          {
+            "id": "dimensión",
+            "titolo": "Dimensión"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Extracción y ampliación de bases"
+          }
+        ],
+        "b": [
+          "algebra-lineare/matrici#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "forma-paramétrica-y-forma-cartesiana",
+            "titolo": "Forma paramétrica y forma cartesiana"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Paso de la forma paramétrica a la cartesiana y viceversa"
+          },
+          {
+            "n": 3,
+            "titolo": "Bases y dimensión de subespacios definidos por ecuaciones"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#6",
+          "algebra-lineare/matrici#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "intersección-suma-y-fórmula-de-grassmann",
+            "titolo": "Intersección, suma y fórmula de Grassmann"
+          },
+          {
+            "id": "suma-directa",
+            "titolo": "Suma directa"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Sumas e intersecciones de subespacios mediante la fórmula de Grassmann"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#1"
+        ]
+      }
+    ],
+    "algebra-lineare/applicazioni-lineari": [
+      {
+        "t": [
+          {
+            "id": "definición-y-ejemplos",
+            "titolo": "Definición y ejemplos"
+          },
+          {
+            "id": "aplicaciones-definidas-en-los-vectores-de-una-base",
+            "titolo": "Aplicaciones definidas en los vectores de una base"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Comprobaciones de la linealidad"
+          },
+          {
+            "n": 4,
+            "titolo": "Aplicaciones lineales definidas en los vectores de una base"
+          }
+        ],
+        "b": [
+          "algebra-lineare/spazi-vettoriali#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-matriz-asociada",
+            "titolo": "La matriz asociada"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Matrices asociadas respecto de las bases canónicas"
+          },
+          {
+            "n": 5,
+            "titolo": "Matrices asociadas respecto de bases cualesquiera y cambios de base"
+          }
+        ],
+        "b": [
+          "algebra-lineare/matrici#2",
+          "algebra-lineare/spazi-vettoriali#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "núcleo-e-imagen",
+            "titolo": "Núcleo e imagen"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Cálculo del núcleo y de la imagen"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#6",
+          "algebra-lineare/spazi-vettoriali#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "inyectividad-y-sobreyectividad",
+            "titolo": "Inyectividad y sobreyectividad"
+          },
+          {
+            "id": "el-teorema-de-la-dimensión",
+            "titolo": "El teorema de la dimensión"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Cálculo del núcleo y de la imagen"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#2",
+          "algebra-lineare/spazi-vettoriali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "isomorfismos",
+            "titolo": "Isomorfismos"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Composiciones, isomorfismos y aplicaciones inversas"
+          }
+        ],
+        "b": [
+          "algebra-lineare/determinanti#4",
+          "algebra-lineare/matrici#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "composición-y-producto-de-matrices",
+            "titolo": "Composición y producto de matrices"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Composiciones, isomorfismos y aplicaciones inversas"
+          }
+        ],
+        "b": [
+          "algebra-lineare/matrici#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cambio-de-base-y-matrices-semejantes",
+            "titolo": "Cambio de base y matrices semejantes"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Matrices asociadas respecto de bases cualesquiera y cambios de base"
+          }
+        ],
+        "b": [
+          "algebra-lineare/matrici#6",
+          "algebra-lineare/spazi-vettoriali#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "aplicaciones-lineales-con-un-parámetro",
+            "titolo": "Aplicaciones lineales con un parámetro"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Aplicaciones lineales con un parámetro"
+          }
+        ],
+        "b": [
+          "algebra-lineare/determinanti#7",
+          "algebra-lineare/sistemi-lineari#2"
+        ]
+      }
+    ],
+    "algebra-lineare/autovalori": [
+      {
+        "t": [
+          {
+            "id": "valores-propios-y-vectores-propios",
+            "titolo": "Valores propios y vectores propios"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Valores propios de endomorfismos y matrices con vectores propios dados"
+          }
+        ],
+        "b": [
+          "algebra-lineare/matrici#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-polinomio-característico",
+            "titolo": "El polinomio característico"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Valores propios y subespacios propios de matrices de orden 2"
+          },
+          {
+            "n": 2,
+            "titolo": "Valores propios y subespacios propios de matrices de orden 3"
+          }
+        ],
+        "b": [
+          "algebra-lineare/determinanti#1",
+          "precorso/polinomi#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "matrices-semejantes-y-endomorfismos",
+            "titolo": "Matrices semejantes y endomorfismos"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Valores propios de endomorfismos y matrices con vectores propios dados"
+          }
+        ],
+        "b": [
+          "algebra-lineare/applicazioni-lineari#1",
+          "algebra-lineare/matrici#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "subespacios-propios",
+            "titolo": "Subespacios propios"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Valores propios y subespacios propios de matrices de orden 2"
+          },
+          {
+            "n": 2,
+            "titolo": "Valores propios y subespacios propios de matrices de orden 3"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "multiplicidad-algebraica-y-geométrica",
+            "titolo": "Multiplicidad algebraica y geométrica"
+          },
+          {
+            "id": "independencia-de-los-vectores-propios",
+            "titolo": "Independencia de los vectores propios"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Valores propios y subespacios propios de matrices de orden 3"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#6",
+          "algebra-lineare/spazi-vettoriali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "diagonalizabilidad",
+            "titolo": "Diagonalizabilidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Comprobación de la diagonalizabilidad mediante el criterio de las multiplicidades"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#2",
+          "precorso/equazioni-polinomiali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-matriz-diagonalizadora-y-las-potencias",
+            "titolo": "La matriz diagonalizadora y las potencias"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Diagonalización mediante la matriz diagonalizadora"
+          },
+          {
+            "n": 6,
+            "titolo": "Potencias de matrices diagonalizables"
+          }
+        ],
+        "b": [
+          "algebra-lineare/matrici#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "matrices-con-un-parámetro",
+            "titolo": "Matrices con un parámetro"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Diagonalizabilidad de matrices con un parámetro"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#2",
+          "precorso/equazioni-polinomiali#4"
+        ]
+      }
+    ],
+    "algebra-lineare/prodotto-scalare": [
+      {
+        "t": [
+          {
+            "id": "producto-escalar-estándar-y-norma",
+            "titolo": "Producto escalar estándar y norma"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Normas, ángulos y condiciones de ortogonalidad entre vectores"
+          }
+        ],
+        "b": [
+          "algebra-lineare/vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "desigualdad-de-cauchy-schwarz-y-ángulo-entre-vectores",
+            "titolo": "Desigualdad de Cauchy-Schwarz y ángulo entre vectores"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Normas, ángulos y condiciones de ortogonalidad entre vectores"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ortogonalidad-y-bases-ortonormales",
+            "titolo": "Ortogonalidad y bases ortonormales"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Normas, ángulos y condiciones de ortogonalidad entre vectores"
+          }
+        ],
+        "b": [
+          "algebra-lineare/spazi-vettoriali#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "proyección-ortogonal",
+            "titolo": "Proyección ortogonal"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Proyecciones ortogonales sobre un vector y sobre un subespacio"
+          }
+        ],
+        "b": [
+          "algebra-lineare/spazi-vettoriali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-método-de-gram-schmidt",
+            "titolo": "El método de Gram-Schmidt"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Bases ortonormales mediante el método de Gram-Schmidt"
+          }
+        ],
+        "b": [
+          "algebra-lineare/spazi-vettoriali#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "complemento-ortogonal",
+            "titolo": "Complemento ortogonal"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Complementos ortogonales de subespacios"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#6",
+          "algebra-lineare/spazi-vettoriali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "matrices-ortogonales",
+            "titolo": "Matrices ortogonales"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Matrices ortogonales y cómo completarlas"
+          }
+        ],
+        "b": [
+          "algebra-lineare/matrici#4",
+          "algebra-lineare/determinanti#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-teorema-espectral",
+            "titolo": "El teorema espectral"
+          },
+          {
+            "id": "diagonalización-ortogonal",
+            "titolo": "Diagonalización ortogonal"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Diagonalización ortogonal con valores propios distintos"
+          },
+          {
+            "n": 7,
+            "titolo": "Diagonalización ortogonal con valores propios múltiples"
+          }
+        ],
+        "b": [
+          "algebra-lineare/autovalori#5"
+        ]
+      }
+    ],
+    "algebra-lineare/rette-e-piani": [
+      {
+        "t": [
+          {
+            "id": "ecuación-cartesiana-y-vector-normal-de-un-plano",
+            "titolo": "Ecuación cartesiana y vector normal de un plano"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Ecuaciones de planos"
+          }
+        ],
+        "b": [
+          "algebra-lineare/vettori#5",
+          "algebra-lineare/determinanti#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-paramétricas-y-cartesianas-de-la-recta",
+            "titolo": "Ecuaciones paramétricas y cartesianas de la recta"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Ecuaciones paramétricas y cartesianas de rectas"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#6",
+          "precorso/geometria-analitica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "posiciones-relativas-de-dos-planos-y-de-una-recta-y-un-plano",
+            "titolo": "Posiciones relativas de dos planos y de una recta y un plano"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Posiciones relativas de rectas y planos"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#4",
+          "algebra-lineare/prodotto-scalare#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "posiciones-relativas-de-dos-rectas",
+            "titolo": "Posiciones relativas de dos rectas"
+          },
+          {
+            "id": "distancia-y-recta-de-mínima-distancia-entre-dos-rectas-que-se-cruzan",
+            "titolo": "Distancia y recta de mínima distancia entre dos rectas que se cruzan"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Posiciones relativas de rectas y planos"
+          },
+          {
+            "n": 7,
+            "titolo": "Distancias entre rectas que se cruzan y rectas de mínima distancia"
+          }
+        ],
+        "b": [
+          "algebra-lineare/vettori#7",
+          "algebra-lineare/vettori#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ángulos-entre-rectas-y-planos",
+            "titolo": "Ángulos entre rectas y planos"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Ángulos entre rectas y planos"
+          }
+        ],
+        "b": [
+          "algebra-lineare/prodotto-scalare#1",
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "distancias",
+            "titolo": "Distancias"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Distancias entre puntos, rectas y planos"
+          }
+        ],
+        "b": [
+          "algebra-lineare/prodotto-scalare#0",
+          "algebra-lineare/vettori#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "proyecciones-ortogonales-y-puntos-simétricos",
+            "titolo": "Proyecciones ortogonales y puntos simétricos"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Proyecciones ortogonales y puntos simétricos"
+          }
+        ],
+        "b": [
+          "algebra-lineare/prodotto-scalare#3",
+          "precorso/geometria-analitica#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "haces-de-planos",
+            "titolo": "Haces de planos"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Proyecciones ortogonales y puntos simétricos"
+          }
+        ],
+        "b": [
+          "algebra-lineare/spazi-vettoriali#2"
+        ]
+      }
+    ],
+    "algebra-lineare/coniche-e-quadriche": [
+      {
+        "t": [
+          {
+            "id": "elipse-hipérbola-y-parábola",
+            "titolo": "Elipse, hipérbola y parábola"
+          }
+        ],
+        "s": [],
+        "b": [
+          "precorso/geometria-analitica#6",
+          "precorso/geometria-analitica#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-matriz-asociada-a-una-cónica",
+            "titolo": "La matriz asociada a una cónica"
+          },
+          {
+            "id": "rotaciones-traslaciones-e-invariantes",
+            "titolo": "Rotaciones, traslaciones e invariantes"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Clasificación de cónicas mediante invariantes"
+          }
+        ],
+        "b": [
+          "algebra-lineare/matrici#2",
+          "algebra-lineare/prodotto-scalare#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "clasificación-de-las-cónicas",
+            "titolo": "Clasificación de las cónicas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Clasificación de cónicas mediante invariantes"
+          }
+        ],
+        "b": [
+          "algebra-lineare/determinanti#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reducción-a-la-forma-canónica",
+            "titolo": "Reducción a la forma canónica"
+          },
+          {
+            "id": "rotaciones-traslaciones-e-invariantes",
+            "titolo": "Rotaciones, traslaciones e invariantes"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Formas canónicas de cónicas con centro"
+          },
+          {
+            "n": 3,
+            "titolo": "Reducción a la forma canónica mediante rotación y traslación"
+          }
+        ],
+        "b": [
+          "algebra-lineare/autovalori#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "centro-ejes-y-asíntotas",
+            "titolo": "Centro, ejes y asíntotas"
+          },
+          {
+            "id": "eje-y-vértice-de-la-parábola",
+            "titolo": "Eje y vértice de la parábola"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Reducción a la forma canónica mediante rotación y traslación"
+          },
+          {
+            "n": 4,
+            "titolo": "Parábolas en forma canónica con eje y vértice"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#1",
+          "algebra-lineare/autovalori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cónicas-degeneradas-y-cónicas-con-parámetro",
+            "titolo": "Cónicas degeneradas y cónicas con parámetro"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Clasificación de cónicas en función de un parámetro"
+          },
+          {
+            "n": 6,
+            "titolo": "Cónicas degeneradas y su descomposición en rectas"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#5",
+          "precorso/equazioni-polinomiali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "las-cuádricas-y-su-matriz",
+            "titolo": "Las cuádricas y su matriz"
+          },
+          {
+            "id": "clasificación-de-las-cuádricas",
+            "titolo": "Clasificación de las cuádricas"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Identificación de cuádricas"
+          }
+        ],
+        "b": [
+          "algebra-lineare/autovalori#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "clasificación-de-las-cuádricas",
+            "titolo": "Clasificación de las cuádricas"
+          },
+          {
+            "id": "las-cuádricas-y-su-matriz",
+            "titolo": "Las cuádricas y su matriz"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Identificación de cuádricas"
+          }
+        ],
+        "b": [
+          "algebra-lineare/rette-e-piani#1",
+          "precorso/geometria-analitica#5"
+        ]
+      }
+    ]
+  },
+  "errori": {
+    "algebra-lineare/numeri-complessi": [
+      {
+        "id": "i-quadro-uguale-uno",
+        "nome": "Sustituir $i^2$ por $1$ en lugar de por $-1$ al efectuar los cálculos",
+        "fatto": "La unidad imaginaria satisface $i^2 = -1$.",
+        "abilita": 0
+      },
+      {
+        "id": "doppio-prodotto",
+        "nome": "Omitir el doble producto o su factor $2$ al desarrollar el cuadrado de un binomio",
+        "fatto": "Para cualesquiera $a, b \\in \\mathbb{C}$ se tiene $(a + b)^2 = a^2 + 2ab + b^2$.",
+        "abilita": 0
+      },
+      {
+        "id": "quoziente-componente-per-componente",
+        "nome": "Calcular el cociente o el inverso de números complejos dividiendo por separado la parte real y la parte imaginaria",
+        "fatto": "El cociente $\\dfrac{z}{w}$ se calcula multiplicando el numerador y el denominador por $\\bar{w}$, ya que $w\\bar{w} = |w|^2$ es un número real.",
+        "abilita": 0
+      },
+      {
+        "id": "scambiare-parte-reale-immaginaria",
+        "nome": "Intercambiar la parte real y la parte imaginaria de un número complejo",
+        "fatto": "En el número $a + ib$ con $a, b$ reales, la parte real es $a$ y la parte imaginaria es $b$, es decir, la abscisa y la ordenada del punto $(a, b)$, respectivamente.",
+        "abilita": 0
+      },
+      {
+        "id": "b-e-ib",
+        "nome": "Confundir la parte imaginaria $b$ con el término imaginario $ib$",
+        "fatto": "La parte imaginaria de $a + ib$ es el número real $b$, por lo que $z - \\bar{z} = 2i\\operatorname{Im}(z)$.",
+        "abilita": 0
+      },
+      {
+        "id": "condizione-reale-su-parte-reale",
+        "nome": "Anular la parte real en lugar de la parte imaginaria para obtener un número real",
+        "fatto": "Un número complejo es real si y solo si su parte imaginaria es nula.",
+        "abilita": 0
+      },
+      {
+        "id": "ordinamento-in-c",
+        "nome": "Comparar dos números complejos no reales mediante las relaciones de orden «menor que» y «mayor que»",
+        "fatto": "En $\\mathbb{C}$ no existe un orden compatible con las operaciones, por lo que las desigualdades se escriben entre cantidades reales como la parte real o el módulo.",
+        "abilita": 1
+      },
+      {
+        "id": "modulo-e-quadrato",
+        "nome": "Confundir el módulo de un número complejo con el cuadrado del módulo",
+        "fatto": "El módulo de $a + ib$ es $\\sqrt{a^2 + b^2}$, mientras que $z\\bar{z} = |z|^2 = a^2 + b^2$.",
+        "abilita": 1
+      },
+      {
+        "id": "coniugato-e-opposto",
+        "nome": "Confundir el conjugado, el opuesto y el opuesto del conjugado de un número complejo",
+        "fatto": "En el plano de Gauss, $\\bar{z}$ es el simétrico de $z$ respecto del eje real, $-z$ lo es respecto del origen y $-\\bar{z}$ respecto del eje imaginario.",
+        "abilita": 1
+      },
+      {
+        "id": "coniugato-come-z",
+        "nome": "Tratar $\\bar{z}$ como si fuera $z$ en una ecuación que contiene el conjugado",
+        "fatto": "Con $z = x + iy$ se tiene $\\bar{z} = x - iy$, por lo que una ecuación en $z$ y $\\bar{z}$ se resuelve separando la parte real y la parte imaginaria.",
+        "abilita": 4
+      },
+      {
+        "id": "argomento-quadrante-sbagliato",
+        "nome": "Calcular el argumento con el arcotangente sin tener en cuenta el cuadrante en el que se encuentra el punto",
+        "fatto": "El arcotangente de $\\dfrac{b}{a}$ es el argumento de $a + ib$ solo para $a > 0$. Para $a < 0$ se suma o se resta $\\pi$.",
+        "abilita": 2
+      },
+      {
+        "id": "arcotangente-rapporto-invertito",
+        "nome": "Calcular el argumento con el arcotangente de $\\dfrac{a}{b}$ en lugar del de $\\dfrac{b}{a}$",
+        "fatto": "Para $a > 0$ el argumento principal de $a + ib$ es $\\arctan\\dfrac{b}{a}$.",
+        "abilita": 2
+      },
+      {
+        "id": "scambiare-coseno-seno",
+        "nome": "Intercambiar el coseno y el seno al pasar de la forma trigonométrica a la forma algebraica",
+        "fatto": "El número $\\rho(\\cos\\theta + i\\sin\\theta)$ tiene parte real $\\rho\\cos\\theta$ y parte imaginaria $\\rho\\sin\\theta$.",
+        "abilita": 2
+      },
+      {
+        "id": "parita-seno",
+        "nome": "Tratar el seno como una función par al calcular con argumentos negativos",
+        "fatto": "El coseno es una función par y el seno es una función impar, es decir, $\\cos(-\\theta) = \\cos\\theta$ y $\\sin(-\\theta) = -\\sin\\theta$.",
+        "abilita": 2
+      },
+      {
+        "id": "moduli-sommati",
+        "nome": "Sumar o restar los módulos en el producto o en el cociente en forma exponencial",
+        "fatto": "En el producto de dos números complejos los módulos se multiplican y en el cociente se dividen.",
+        "abilita": 2
+      },
+      {
+        "id": "argomenti-sottratti-prodotto",
+        "nome": "Restar los argumentos en el producto de dos números complejos en lugar de sumarlos",
+        "fatto": "Un argumento del producto $zw$ es la suma de un argumento de $z$ y un argumento de $w$.",
+        "abilita": 2
+      },
+      {
+        "id": "rotazione-verso",
+        "nome": "Asociar a la multiplicación por $i$ una rotación de un ángulo recto en sentido horario",
+        "fatto": "La multiplicación por $i$ hace girar cada punto un ángulo de $\\dfrac{\\pi}{2}$ en sentido antihorario alrededor del origen.",
+        "abilita": 2
+      },
+      {
+        "id": "radice-del-modulo-sbagliata",
+        "nome": "Usar como módulo de las raíces $n$-ésimas una raíz del módulo de índice distinto de $n$",
+        "fatto": "Las raíces $n$-ésimas de $w \\neq 0$ tienen todas módulo $\\sqrt[n]{|w|}$.",
+        "abilita": 3
+      },
+      {
+        "id": "argomento-pi-reale-positivo",
+        "nome": "Considerar real positivo un número real negativo, es decir, un número de argumento $\\pi$",
+        "fatto": "Un número complejo no nulo es real positivo si y solo si uno de sus argumentos es un múltiplo entero de $2\\pi$.",
+        "abilita": 3
+      },
+      {
+        "id": "potenza-pari-negativa",
+        "nome": "Atribuir soluciones reales a la ecuación $x^n = w$ con $n$ par y $w$ real negativo",
+        "fatto": "Para $n$ par, la potencia $x^n$ de un número real es no negativa, por lo que todas las soluciones de la ecuación $x^n = w$ con $w < 0$ tienen parte imaginaria distinta de $0$.",
+        "abilita": 3
+      },
+      {
+        "id": "complesse-contate-come-reali",
+        "nome": "Confundir el número de soluciones complejas de $z^n = w$ con el número de soluciones reales",
+        "fatto": "Para $w \\neq 0$ la ecuación $z^n = w$ tiene exactamente $n$ soluciones en $\\mathbb{C}$, que en general no son reales.",
+        "abilita": 3
+      },
+      {
+        "id": "solo-radici-reali",
+        "nome": "Considerar solo las soluciones reales de una ecuación que se debe resolver en el cuerpo de los números complejos",
+        "fatto": "En $\\mathbb{C}$ una ecuación polinómica de grado $n$ tiene $n$ soluciones contadas con su multiplicidad, que pueden ser no reales.",
+        "abilita": 4
+      },
+      {
+        "id": "radice-di-negativo-senza-i",
+        "nome": "Extraer la raíz cuadrada de un número negativo olvidando la unidad imaginaria",
+        "fatto": "Para $a > 0$ las soluciones de la ecuación $z^2 = -a$ son $\\pm i\\sqrt{a}$.",
+        "abilita": 4
+      },
+      {
+        "id": "segno-b-formula-risolutiva",
+        "nome": "Usar $b$ en lugar de $-b$ en la fórmula de resolución de la ecuación de segundo grado",
+        "fatto": "Las soluciones de la ecuación $az^2 + bz + c = 0$ son $\\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$.",
+        "abilita": 4
+      },
+      {
+        "id": "divisione-parziale-per-2a",
+        "nome": "Dividir por $2a$ solo la parte real en la fórmula de resolución de la ecuación de segundo grado",
+        "fatto": "En la fórmula de resolución se divide todo el numerador $-b \\pm i\\sqrt{-\\Delta}$ por $2a$.",
+        "abilita": 4
+      },
+      {
+        "id": "centro-con-segno-sbagliato",
+        "nome": "Equivocarse en el signo de las coordenadas del centro en un lugar geométrico del tipo $|z - z_0| = r$",
+        "fatto": "El módulo $|z - z_0|$ es la distancia de $z$ a $z_0$, por lo que $|z + z_0|$ es la distancia de $z$ a $-z_0$.",
+        "abilita": 5
+      },
+      {
+        "id": "raggio-non-diviso",
+        "nome": "Dividir por el coeficiente de $z$ solo el centro y no el radio en $|az - w| = r$",
+        "fatto": "Para $a > 0$ la ecuación $|az - w| = r$ equivale a $\\left|z - \\dfrac{w}{a}\\right| = \\dfrac{r}{a}$.",
+        "abilita": 5
+      },
+      {
+        "id": "radice-senza-doppio-segno",
+        "nome": "Deducir $x = y$ de la igualdad $x^2 = y^2$ olvidando la solución $x = -y$",
+        "fatto": "La igualdad $x^2 = y^2$ equivale a $x = y$ o bien $x = -y$.",
+        "abilita": 5
+      },
+      {
+        "id": "verso-disequazione",
+        "nome": "Cambiar de signo ambos miembros de una inecuación sin invertir su sentido",
+        "fatto": "Al multiplicar ambos miembros de una inecuación por un número negativo se invierte el sentido de la inecuación.",
+        "abilita": 5
+      },
+      {
+        "id": "fattore-radice-segno",
+        "nome": "Escribir $z + z_0$ en lugar de $z - z_0$ como factor correspondiente a la raíz $z_0$",
+        "fatto": "Por el teorema de Ruffini, $z_0$ es raíz del polinomio $p$ si y solo si $p$ es divisible por $z - z_0$.",
+        "abilita": 6
+      },
+      {
+        "id": "coniugata-dimenticata",
+        "nome": "Ignorar que las raíces no reales de un polinomio con coeficientes reales aparecen en pares conjugados",
+        "fatto": "Si un polinomio con coeficientes reales tiene la raíz $z_0$, también tiene la raíz $\\bar{z}_0$ con la misma multiplicidad.",
+        "abilita": 6
+      },
+      {
+        "id": "viete-segno",
+        "nome": "Olvidar el signo menos en la relación entre la suma de las raíces y el coeficiente de $z^{n-1}$",
+        "fatto": "En un polinomio mónico de grado $n$ el coeficiente de $z^{n-1}$ es el opuesto de la suma de las raíces.",
+        "abilita": 6
+      }
+    ]
+  }
+}

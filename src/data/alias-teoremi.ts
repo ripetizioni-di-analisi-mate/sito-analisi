@@ -302,6 +302,32 @@ export const ALIAS_EN: Record<string, string[]> = {
 };
 
 export const ALIAS_ES: Record<string, string[]> = {
+  'teorema di eulero': ['Teorema de Euler sobre funciones homogéneas', 'Identidad de Euler para funciones homogéneas'],
+  // Probabilidad y estadística
+  'formula di bayes': ['Teorema de Bayes', 'Regla de Bayes'],
+  'teorema di bayes': ['Fórmula de Bayes', 'Regla de Bayes'],
+  'formula della probabilità totale': ['Teorema de la probabilidad total', 'Ley de la probabilidad total'],
+  'principio dei cassetti': ['Principio del palomar', 'Principio de Dirichlet'],
+  'convergenza della media in probabilità': ['Ley débil de los grandes números', 'Ley de los grandes números'],
+  'limite normale della media standardizzata': ['Teorema central del límite', 'Teorema del límite central', 'TCL'],
+  'disuguaglianza di chebyshev': ['Desigualdad de Chebyshev', 'Desigualdad de Bienaymé-Chebyshev'],
+  'legge della somma di variabili indipendenti': ['Fórmula de convolución', 'Convolución de distribuciones'],
+  'coefficiente di correlazione di pearson': ['Correlación lineal de Pearson', 'Coeficiente r de Pearson'],
+  'intervallo di wilson': ['Intervalo de confianza de Wilson para una proporción'],
+  'varianza e deviazione standard': ['Varianza y desviación estándar', 'Varianza y desviación típica'],
+  // Algebra lineare
+  'teorema di rouché-capelli': ['Teorema de Rouché-Capelli', 'Teorema de Kronecker-Capelli'],
+  'regola di cramer': ['Método de Cramer', 'Teorema de Cramer'],
+  'regola di sarrus': ['Método de Sarrus para determinantes'],
+  'teorema di binet': ['Determinante de un producto de matrices'],
+  'teorema di laplace': ['Desarrollo por cofactores', 'Expansión de Laplace'],
+  'teorema della dimensione': ['Teorema del rango y la nulidad', 'Teorema de las dimensiones'],
+  'formula di grassmann': ['Teorema de Grassmann', 'Dimensión de la suma de dos subespacios'],
+  'teorema degli orlati (di kronecker)': ['Teorema de Kronecker', 'Criterio de los menores orlados'],
+  'lemma di steinitz': ['Lema de intercambio de Steinitz'],
+  'disuguaglianza di cauchy-schwarz': ['Desigualdad de Schwarz', 'Desigualdad de Cauchy-Buniakovski-Schwarz'],
+  'teorema di gauss-jordan': ['Método de Gauss-Jordan', 'Eliminación de Gauss-Jordan'],
+  'criterio di diagonalizzabilità': ['Condición necesaria y suficiente para la diagonalización'],
   'teorema di schwarz': ['Teorema de Schwarz sobre derivadas mixtas', 'Teorema de Clairaut', 'Simetría de las derivadas segundas'],
   'teorema del differenziale totale': ['Condición suficiente de diferenciabilidad'],
   'teorema dei moltiplicatori di lagrange': ['Multiplicadores de Lagrange', 'Método de los multiplicadores de Lagrange', 'Extremos condicionados'],
