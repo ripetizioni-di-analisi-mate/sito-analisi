@@ -2,10 +2,12 @@
 //  - Carmine crea un corso (gruppo o individuale) dal pannello /admin/aula e manda il link d'invito;
 //  - lo studente si iscrive una volta (dati per la fattura compresi) e da lì entra sempre dallo stesso link;
 //  - la prima entrata del giorno in un corso (studente o Carmine) registra la lezione: +1 a ogni iscritto attivo;
-//  - i pagamenti arrivano con bonifico: l'SMS della banca (inoltrato dall'iPhone) o un tocco su «Pagato» li registra;
-//  - gruppi: si paga ogni 6 lezioni (15 € l'una), la prima lezione si paga solo se si continua;
-//    individuali: 40 € a lezione, anche più lezioni insieme (credito);
-//  - verde = in regola, giallo = scadenza raggiunta, rosso = giallo da più di 3 giorni;
+//  - dal 16/12/2026 lo studente paga dalla sua pagina con Stripe (carta o bonifico su un IBAN di Stripe, worker/aula-stripe.mjs):
+//    il pagamento si registra da solo e parte la fattura; restano l'SMS della banca e il tasto «Pagato» per i casi a mano;
+//  - gruppi: 15 € a lezione, la prima lezione si paga solo se si continua; individuali: 40 € a lezione;
+//    in entrambi lo studente può pagare quante lezioni vuole (credito);
+//  - gruppi (scelta di Carmine del 16/12/2026): verde finché le lezioni non pagate sono meno di 5 (75 €), arancione
+//    («giallo» nel codice) a 5, rosso oltre; individuali: giallo alla lezione non pagata, rosso dopo 3 giorni;
 //  - un corso senza lezioni da 10 giorni si chiude da solo (resta «da saldare» finché qualcuno deve pagare);
 //  - a ogni pagamento la fattura su Fatture in Cloud (segreto FIC_TOKEN; invio allo SdI solo con AULA_FIC_INVIO = "1").
 // Dal 15/12/2026 l'Aula sta dentro il sito: lo studente si iscrive al corso con l'account del sito (stessa email),
@@ -17,9 +19,10 @@ import { componiEmail, inviaEmailResend } from './email.mjs';
 import { leggiFatturazione } from './fatturazione.mjs';
 import { stanzaMeet } from './prenotazioni.mjs';
 import { sincronizzaAula, statoDrive, idDrive, linkDrive, assegnaPdfDaPannello } from './aula-drive.mjs';
+import { apriPagamento, eventoAula, riconciliaAula } from './aula-stripe.mjs';
 
 export const AULA = {
-  gruppo: { prezzo: 15, ogni: 6 },
+  gruppo: { prezzo: 15, ogni: 5 },   // ogni = lezioni non pagate che fanno scattare l'arancione (oltre: rosso)
   individuale: { prezzo: 40, ogni: 1 },
   giorniRosso: 3,       // giorni di giallo prima del rosso
   giorniChiusura: 10,   // giorni senza lezioni dopo i quali un corso si chiude
@@ -57,12 +60,22 @@ export function creaTabelleAula(sql) {
     CREATE TABLE IF NOT EXISTS aula_accessi (file TEXT, studente TEXT, email TEXT, chiesto TEXT, dato TEXT, PRIMARY KEY (file, studente));
     CREATE TABLE IF NOT EXISTS aula_pdf_attesa (file TEXT PRIMARY KEY, nome TEXT, creato TEXT, proposta TEXT, motivo TEXT, stato TEXT DEFAULT 'attesa', visto TEXT);
     CREATE TABLE IF NOT EXISTS aula_sblocchi (corso TEXT, studente TEXT, lezione TEXT, importo REAL, creato TEXT, PRIMARY KEY (corso, studente, lezione));
+    CREATE TABLE IF NOT EXISTS aula_stripe (sessione TEXT PRIMARY KEY, studente TEXT, corso TEXT, importo REAL, lezioni INTEGER, arretrate REAL,
+      stato TEXT DEFAULT 'aperto', metodo TEXT, istruzioni TEXT, pagamento TEXT, url TEXT, creato TEXT, aggiornato TEXT);
   `);
   // Registro delle lezioni (15/12/2026): contenuto, video e PDF su Drive; email Google dello studente per i video.
   for (const colonna of ['aula_lezioni ADD COLUMN contenuto TEXT', 'aula_lezioni ADD COLUMN video TEXT', 'aula_lezioni ADD COLUMN pdf TEXT',
-    'aula_lezioni ADD COLUMN riassunto INTEGER DEFAULT 0', 'aula_studenti ADD COLUMN google TEXT']) {
+    'aula_lezioni ADD COLUMN riassunto INTEGER DEFAULT 0', 'aula_studenti ADD COLUMN google TEXT', 'aula_studenti ADD COLUMN stripe TEXT']) {
     try { sql.exec('ALTER TABLE ' + colonna); } catch { /* già presente */ }
   }
+  // 16/12/2026: nei gruppi l'arancione scatta a 5 lezioni non pagate (prima il pagamento era ogni 6). Una sola volta.
+  try {
+    const fatto = [...sql.exec("SELECT valore FROM aula_impostazioni WHERE chiave = 'gruppi_ogni_5'")].length;
+    if (!fatto) {
+      sql.exec("UPDATE aula_corsi SET ogni = 5 WHERE tipo = 'gruppo' AND ogni = 6");
+      sql.exec("INSERT INTO aula_impostazioni (chiave, valore) VALUES ('gruppi_ogni_5', '1')");
+    }
+  } catch { /* niente */ }
 }
 
 // Lezioni che contano per un'iscrizione: dal giorno dell'iscrizione in poi; per chi ha lasciato, fino al giorno dell'uscita.
@@ -100,9 +113,11 @@ export function calcolaIscrizione(isc, corso, lezioni, pagato, presenze, oggi, s
   const dovuto = tondo(Math.max(0, fatte * prezzo - perLezioni));
   let gialloDal = null;
   if (nonPagate >= ogni) gialloDal = sue[coperte + ogni - 1]?.giorno || oggi;
-  else if (dovuto > 0 && (isc.stato === 'uscito' || corso.stato === 'chiuso')) gialloDal = (isc.stato === 'uscito' ? isc.al : corso.chiuso) || oggi;
+  else if (dovuto > 0 && tutteScadute) gialloDal = (isc.stato === 'uscito' ? isc.al : corso.chiuso) || oggi;
   const ritardo = gialloDal ? Math.max(0, giorni(gialloDal, oggi)) : 0;
-  const colore = gialloDal ? (ritardo > AULA.giorniRosso ? 'rosso' : 'giallo') : (isc.stato === 'uscito' ? 'uscito' : 'verde');
+  let colore = gialloDal ? (ritardo > AULA.giorniRosso ? 'rosso' : 'giallo') : (isc.stato === 'uscito' ? 'uscito' : 'verde');
+  // Gruppi in corso: il colore dipende solo dalle lezioni non pagate (verde sotto le 5, arancione a 5, rosso oltre).
+  if (corso.tipo === 'gruppo' && !tutteScadute && gialloDal) colore = nonPagate > ogni ? 'rosso' : 'giallo';
   // Assenze di fila nelle ultime lezioni del gruppo (solo iscritti attivi)
   let assenze = 0;
   // Solo per chi entra dal tasto della sua pagina (altrimenti le assenze non si possono contare).
@@ -198,8 +213,13 @@ export function archivioAula(o, pathname, c) {
           stato: isc.stato, dal: isc.dal, al: isc.al, causale: isc.causale, quadro, lezioni: lez,
           precedenti, prezzoArretrata: AULA.arretrata };
       }).filter(Boolean);
-      const pagamenti = o.righe('SELECT id, corso, importo, data, fonte, fattura_stato FROM aula_pagamenti WHERE studente = ? ORDER BY data DESC, creato DESC', s.id);
-      return { studente: { id: s.id, nome: s.nome, cognome: s.cognome, email: s.email, google: s.google || s.email, telefono: s.telefono, fatturazione: JSON.parse(s.fatturazione || '{}') }, iscrizioni: iscr, pagamenti };
+      const pagamenti = o.righe('SELECT id, corso, importo, data, fonte, testo, fattura_stato FROM aula_pagamenti WHERE studente = ? ORDER BY data DESC, creato DESC', s.id)
+        .map((x) => ({ id: x.id, corso: x.corso, importo: x.importo, data: x.data, fattura_stato: x.fattura_stato,
+          come: x.fonte === 'stripe' ? (x.testo === 'carta' ? 'carta' : 'bonifico') : x.fonte === 'manuale' ? 'registrato da Carmine' : 'bonifico' }));
+      // Bonifici avviati con Stripe e non ancora arrivati: si mostrano con il link alle istruzioni.
+      const attesa = o.righe("SELECT sessione, corso, importo, istruzioni, creato FROM aula_stripe WHERE studente = ? AND stato = 'attesa-bonifico' ORDER BY creato DESC", s.id);
+      return { studente: { id: s.id, nome: s.nome, cognome: s.cognome, email: s.email, google: s.google || s.email, telefono: s.telefono, stripe: s.stripe || null,
+        fatturazione: JSON.parse(s.fatturazione || '{}') }, iscrizioni: iscr, pagamenti, attesa };
     }
     case '/aula-sblocca-annulla': { // lo studente ritira le richieste non ancora pagate
       const co = corso(c.corso), isc = co && o.riga('SELECT * FROM aula_iscrizioni WHERE corso = ? AND studente = ?', co.id, c.studente);
@@ -316,6 +336,38 @@ export function archivioAula(o, pathname, c) {
         id, c.studente, c.corso, tondo(c.importo), c.data || oggi, c.fonte || 'manuale', c.testo || '', ora);
       return { ok: true, id };
     }
+    // ----- pagamenti con Stripe (worker/aula-stripe.mjs) -----
+    case '/aula-stripe-cliente':
+      o.sql.exec('UPDATE aula_studenti SET stripe = ? WHERE id = ?', c.cliente, c.studente);
+      return { ok: true };
+    case '/aula-stripe-apri':
+      o.sql.exec(`INSERT OR IGNORE INTO aula_stripe (sessione, studente, corso, importo, lezioni, arretrate, stato, url, creato, aggiornato)
+        VALUES (?, ?, ?, ?, ?, ?, 'aperto', ?, ?, ?)`, c.sessione, c.studente, c.corso, tondo(c.importo), c.lezioni || 0, tondo(c.arretrate || 0), c.url || '', ora, ora);
+      return { ok: true };
+    case '/aula-stripe-leggi':
+      return { r: o.riga('SELECT * FROM aula_stripe WHERE sessione = ?', c.sessione) };
+    case '/aula-stripe-stato': { // aperto → attesa-bonifico / scaduto / fallito (mai indietro da «pagato»)
+      const r = o.riga('SELECT * FROM aula_stripe WHERE sessione = ?', c.sessione);
+      if (!r || r.stato === 'pagato') return { ok: false };
+      o.sql.exec('UPDATE aula_stripe SET stato = ?, istruzioni = COALESCE(?, istruzioni), metodo = COALESCE(?, metodo), aggiornato = ? WHERE sessione = ?',
+        c.stato, c.istruzioni || null, c.metodo || null, ora, c.sessione);
+      return { ok: true };
+    }
+    case '/aula-stripe-pagato': { // registra il pagamento una volta sola, anche se Stripe manda l'avviso più volte
+      const r = o.riga('SELECT * FROM aula_stripe WHERE sessione = ?', c.sessione);
+      if (!r) return { ok: false, motivo: 'sessione' };
+      if (r.stato === 'pagato') return { ok: true, gia: true, id: r.pagamento };
+      if (!o.riga('SELECT 1 FROM aula_iscrizioni WHERE corso = ? AND studente = ?', r.corso, r.studente)) return { ok: false, motivo: 'iscrizione' };
+      const id = 'st' + nuovoId();
+      const importo = c.importo > 0 ? tondo(c.importo) : r.importo;
+      o.sql.exec(`INSERT INTO aula_pagamenti (id, studente, corso, importo, data, fonte, testo, fattura_stato, creato) VALUES (?, ?, ?, ?, ?, 'stripe', ?, 'da-fare', ?)`,
+        id, r.studente, r.corso, importo, c.data || oggi, c.metodo === 'carta' ? 'carta' : 'bonifico', ora);
+      o.sql.exec("UPDATE aula_stripe SET stato = 'pagato', metodo = ?, pagamento = ?, aggiornato = ? WHERE sessione = ?", c.metodo || null, id, ora, c.sessione);
+      return { ok: true, id };
+    }
+    case '/aula-stripe-aperti': // da ricontrollare con Stripe (cron orario o ritorno dello studente)
+      return { righe: o.righe(`SELECT * FROM aula_stripe WHERE stato IN ('aperto', 'attesa-bonifico') AND creato > ? ${c.studente ? 'AND studente = ?' : ''}
+        ORDER BY creato LIMIT ?`, new Date(Date.now() - 40 * 864e5).toISOString(), ...(c.studente ? [c.studente] : []), c.limite || 20) };
     case '/aula-pagamento-annulla':
       o.sql.exec("DELETE FROM aula_pagamenti WHERE id = ? AND (fattura IS NULL OR fattura = '')", c.id);
       return { ok: true };
@@ -617,7 +669,8 @@ export async function emettiFattura(env, aDO, idPagamento) {
       type: 'invoice', entity: { id: cliente, ...persona }, date: p.data, ...(m.numeration ? { numeration: m.numeration } : {}),
       use_gross_prices: true, items_list: [{ name: voce, gross_price: p.importo, qty: 1, vat: { id: m.vat } }],
       payments_list: [{ amount: p.importo, due_date: p.data, paid_date: p.data, status: 'paid', payment_account: { id: m.conto } }],
-      e_invoice: true, ei_data: { vat_kind: m.vat_kind, payment_method: 'MP05' },
+      // MP08 = carta di pagamento, MP05 = bonifico (anche quello su Stripe)
+      e_invoice: true, ei_data: { vat_kind: m.vat_kind, payment_method: p.fonte === 'stripe' && p.testo === 'carta' ? 'MP08' : 'MP05' },
       ...(m.bollo && p.importo > 77.47 ? { stamp_duty: 2 } : {}),
     } };
     const doc = (await fic(env, 'POST', `/c/${az}/issued_documents`, corpo)).data;
@@ -625,6 +678,9 @@ export async function emettiFattura(env, aDO, idPagamento) {
     if (env.AULA_FIC_INVIO === '1') {
       await fic(env, 'POST', `/c/${az}/issued_documents/${doc.id}/e_invoice/send`, { data: {} });
       stato = 'inviata';
+      // Copia di cortesia della fattura allo studente, per email da Fatture in Cloud (la fattura vera è quella dello SdI).
+      if (await copiaFattura(env, az, doc.id, s.email).catch((e) => { console.log('aula copia fattura', String(e?.message || e)); return false; }))
+        stato = 'inviata e mandata allo studente';
     }
     await aDO(env, '/aula-fattura', { id: p.id, fattura: String(doc.id), stato, cliente, studente: s.id });
     return { ok: true, stato };
@@ -634,6 +690,19 @@ export async function emettiFattura(env, aDO, idPagamento) {
     await aDO(env, '/aula-fattura', { id: p.id, stato: 'errore: ' + msg });
     return { ok: false, errore: msg };
   }
+}
+
+// Copia della fattura per email allo studente, con il mittente e i testi predefiniti di Fatture in Cloud.
+async function copiaFattura(env, az, idDoc, email) {
+  if (!email) return false;
+  const d = (await fic(env, 'GET', `/c/${az}/issued_documents/${idDoc}/email`)).data || {};
+  const mittente = d.default_sender_email?.id ?? d.sender_emails_list?.[0]?.id;
+  await fic(env, 'POST', `/c/${az}/issued_documents/${idDoc}/email`, { data: {
+    ...(mittente != null ? { sender_id: mittente } : {}), recipient_email: email,
+    subject: d.subject || 'La tua fattura', body: d.body || 'In allegato la fattura delle lezioni. Grazie!',
+    include: { document: true, delivery_note: false, attachment: false, accompanying_invoice: false }, attach_pdf: true, send_copy: false,
+  } });
+  return true;
 }
 
 // ---------- email ----------
@@ -814,7 +883,7 @@ export async function gestisciAula(req, env, ctx, p, h) {
     const r = await aDO(env, '/aula-iscrivi', { codice: String(c.codice || ''), email, nome, cognome, telefono, google, fatturazione: f.dati });
     if (!r.ok) return json({ errore: 'Invito non valido.' }, 400);
     ctx.waitUntil(emailStudente(env, email, 'La tua iscrizione al corso dal vivo', [
-      `Ciao ${nome},`, 'la tua iscrizione è registrata. Nella pagina del corso trovi il tasto per entrare in lezione, le lezioni svolte con video e PDF e quanto c’è da pagare, con IBAN e causale già pronti.',
+      `Ciao ${nome},`, 'la tua iscrizione è registrata. Nella pagina del corso trovi il tasto per entrare in lezione, le lezioni svolte con video e PDF, il saldo e il tasto per pagare con carta o bonifico.',
       'La pagina si apre anche dal tuo Account, nel riquadro «Il tuo corso dal vivo».',
     ], ['Apri il tuo corso', `${origine}/corso-dal-vivo?c=${r.corso}`]));
     return json({ ok: true, corso: r.corso }, 200, privato);
@@ -823,10 +892,15 @@ export async function gestisciAula(req, env, ctx, p, h) {
     const { io, id } = await studenteCollegato();
     if (!io) return json({ errore: 'accesso' }, 401, privato);
     if (!id) return json({ iscrizioni: [], pagamenti: [] }, 200, privato);
+    // Ritorno da Stripe: l'esito si controlla subito, senza aspettare l'avviso del webhook.
+    const sessione = url.searchParams.get('sessione');
+    if (sessione && /^cs_[A-Za-z0-9_]+$/.test(sessione))
+      await riconciliaAula(env, { aDO, emettiFattura }, { studente: id, sessione }).catch((e) => console.log('aula stripe ritorno', String(e?.message || e)));
     const d = await aDO(env, '/aula-studente', { id });
     // Il PDF ha il link aperto; il video passa da /aula/video/<lezione>, che registra la richiesta di accesso.
     for (const i of d.iscrizioni || []) for (const l of i.lezioni) l.pdf = l.pdf ? linkDrive(l.pdf) : '';
-    return json({ ...d, iban, intestatario: AULA.intestatario, whatsapp: AULA.whatsapp }, 200, privato);
+    return json({ ...d, studente: d.studente && { ...d.studente, stripe: undefined }, pagaOnline: Boolean(env.STRIPE_SECRET_KEY),
+      fatturaAutomatica: env.AULA_FIC === '1' && env.AULA_FIC_INVIO === '1', whatsapp: AULA.whatsapp }, 200, privato);
   }
   if (p.startsWith('/aula/entra/')) {
     const { id } = await studenteCollegato();
@@ -866,6 +940,21 @@ export async function gestisciAula(req, env, ctx, p, h) {
     if (!id) return json({ errore: 'accesso' }, 401, privato);
     return json(await aDO(env, '/aula-sblocca-annulla', { corso: String((await req.json().catch(() => ({}))).corso || ''), studente: id }), 200, privato);
   }
+  if (p === '/api/aula/paga' && POST) { // pagamento con Stripe: carta o bonifico, quante lezioni vuole lo studente
+    const { io, id } = await studenteCollegato();
+    if (!id) return json({ errore: 'accesso' }, 401, privato);
+    const c = await req.json().catch(() => ({}));
+    const d = await aDO(env, '/aula-studente', { id });
+    const isc = (d.iscrizioni || []).find((i) => i.corso.id === String(c.corso || ''));
+    if (!isc || (isc.stato !== 'attivo' && !(isc.quadro.daPagare > 0))) return json({ errore: 'Corso non trovato.' }, 404, privato);
+    try {
+      const r = await apriPagamento(env, { aDO, origine }, { studente: d.studente, iscrizione: isc, lezioni: c.lezioni, conArretrate: c.arretrate === true, email: io.email });
+      return json(r.url ? { url: r.url } : { errore: r.errore, codice: r.codice }, r.url ? 200 : r.status || 400, privato);
+    } catch (e) {
+      console.log('aula stripe apri', String(e?.message || e));
+      return json({ errore: 'Il pagamento non si è aperto. Riprova fra poco.' }, 502, privato);
+    }
+  }
   if (p === '/api/aula/lascio' && POST) {
     const { id } = await studenteCollegato();
     if (!id) return json({ errore: 'accesso' }, 401, privato);
@@ -878,7 +967,15 @@ export async function gestisciAula(req, env, ctx, p, h) {
 export async function manutenzioneAula(env, aDO) {
   const r = await aDO(env, '/aula-manutenzione', {});
   if (r.chiusi?.length) console.log('aula: corsi chiusi', r.chiusi.join(', '));
+  // Pagamenti Stripe rimasti aperti o in attesa del bonifico (se un avviso del webhook non è arrivato).
+  await riconciliaAula(env, { aDO, emettiFattura }).catch((e) => console.log('aula stripe controllo', String(e?.message || e)));
   return r;
+}
+
+// Avviso del webhook di Stripe (worker/index.mjs → /api/stripe/webhook): null se non riguarda l'Aula.
+export async function webhookAula(env, aDO, ev) {
+  const r = await eventoAula(env, { aDO, emettiFattura }, ev);
+  return r ? new Response(JSON.stringify(r), { headers: { 'content-type': 'application/json' } }) : null;
 }
 
 // ---------- pagine ----------
@@ -895,7 +992,7 @@ a{color:#1d4ed8;text-decoration:none}.piccolo{font-size:12px;color:#64748b}.sche
 label{display:block;font-size:12px;font-weight:600;color:#475569;margin:10px 0 5px}input,select,textarea{width:100%;height:44px;border:1px solid #d1d5db;border-radius:10px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#0f172a}
 textarea{height:auto;padding:10px 12px}.griglia2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.errore{color:#b91c1c;font-size:14px;margin-top:10px}
 .riga{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px}.riga .testo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.riga b{font-size:14px}.riga .sotto{font-size:12px;color:#64748b}.rosso{box-shadow:inset 3px 0 0 #dc2626}.giallo{box-shadow:inset 3px 0 0 #f5b301}.verde{box-shadow:inset 3px 0 0 #16a34a}
+.riga b{font-size:14px}.riga .sotto{font-size:12px;color:#64748b}.rosso{box-shadow:inset 3px 0 0 #dc2626}.giallo{box-shadow:inset 3px 0 0 #ea7a0c}.verde{box-shadow:inset 3px 0 0 #16a34a}
 .pallino{width:10px;height:10px;border-radius:99px;flex:none}.seg{display:flex;gap:3px}.seg span{width:12px;height:6px;border-radius:3px;background:#e5e7eb}
 .conta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.conta div{border-radius:14px;padding:12px;display:flex;flex-direction:column}.conta b{font-size:24px}
 .nascosto{display:none!important}.schede{display:flex;gap:6px;overflow-x:auto;padding:2px 0}.schede button{height:36px;padding:0 14px;border-radius:999px;border:0;background:#eef2f7;font:inherit;font-size:13px;font-weight:600;color:#0f172a;cursor:pointer;white-space:nowrap}
@@ -912,7 +1009,7 @@ const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const euro = (n) => new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 const data = (g) => g ? new Date(g + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) : '';
 const ibanSpazi = (x) => x.replace(/(.{4})/g, '$1 ').trim();
-const COL = { rosso: '#dc2626', giallo: '#f5b301', verde: '#16a34a', uscito: '#94a3b8' };
+const COL = { rosso: '#dc2626', giallo: '#ea7a0c', verde: '#16a34a', uscito: '#94a3b8' };
 let Q = null, scheda = 'oggi', filtro = '', gruppoSel = null;
 async function api(azione, corpo) {
   const r = await fetch('/admin/aula/api/' + azione, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo || {}) });
@@ -989,7 +1086,7 @@ function disegna() {
     const daInc = Q.righe.reduce((s, r) => s + r.daPagare, 0);
     h += '<div class="conta" style="grid-template-columns:1fr 1fr"><div style="background:#e7f5ec"><span class="piccolo" style="color:#14532d">Incassato questo mese</span><b style="color:#166534">' + euro(Q.mesi.find((m) => m.mese === Q.oggi.slice(0, 7))?.totale || 0) + '</b></div><div style="background:#fff4cc"><span class="piccolo" style="color:#78350f">Da incassare</span><b style="color:#92400e">' + euro(daInc) + '</b></div></div>';
     h += '<h2>Per mese</h2><div class="scheda">' + (Q.mesi.map((m) => '<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:14px"><span>' + new Date(m.mese + '-15').toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }) + ' · ' + m.n + ' bonifici</span><b>' + euro(m.totale) + '</b></div>').join('') || '<span class="piccolo">Nessun incasso ancora.</span>') + '</div>';
-    h += '<h2>Ultimi pagamenti</h2>' + (Q.pagamenti.slice(0, 40).map((p) => '<div class="riga"><div class="testo"><b>' + esc((p.nome || '') + ' ' + (p.cognome || '')) + ' · ' + euro(p.importo) + '</b><span class="sotto">' + data(p.data) + ' · ' + esc(p.corsoNome || '') + ' · ' + (p.fonte === 'sms' ? (String(p.testo || '').startsWith('[abbinato per importo]') ? 'SMS, abbinato per importo' : 'SMS della banca') : 'segnato a mano') + ' · fattura: ' + esc(p.fattura_stato || '') + '</span></div>'
+    h += '<h2>Ultimi pagamenti</h2>' + (Q.pagamenti.slice(0, 40).map((p) => '<div class="riga"><div class="testo"><b>' + esc((p.nome || '') + ' ' + (p.cognome || '')) + ' · ' + euro(p.importo) + '</b><span class="sotto">' + data(p.data) + ' · ' + esc(p.corsoNome || '') + ' · ' + (p.fonte === 'stripe' ? (p.testo === 'carta' ? 'carta, con Stripe' : 'bonifico, con Stripe') : p.fonte === 'sms' ? (String(p.testo || '').startsWith('[abbinato per importo]') ? 'SMS, abbinato per importo' : 'SMS della banca') : 'segnato a mano') + ' · fattura: ' + esc(p.fattura_stato || '') + '</span></div>'
       + (String(p.fattura_stato || '').startsWith('errore') || p.fattura_stato === 'da-fare' ? '<button class="tasto chiaro piccolo" onclick="riprova(\\'' + p.id + '\\')">Rifai fattura</button>' : '') + (!p.fattura ? '<button class="tasto chiaro piccolo" onclick="togliPag(\\'' + p.id + '\\')">Togli</button>' : '') + '</div>').join('') || '<p class="piccolo">Nessuno.</p>');
     h += '<h2>Impostazioni</h2><div class="scheda" style="font-size:13px;line-height:1.6">IBAN mostrato agli studenti: ' + (Q.iban ? esc(ibanSpazi(Q.iban)) : '<b style="color:#b91c1c">manca (segreto AULA_IBAN su Cloudflare)</b>')
       + '<br>Fatture in Cloud: ' + (Q.fic ? 'collegato · ' + (!Q.ficAttive ? 'fatture automatiche spente' : Q.ficInvio ? 'le fatture si creano e partono allo SdI' : 'le fatture si creano, l’invio allo SdI lo fai tu') : '<b style="color:#b91c1c">non collegato (segreto FIC_TOKEN)</b>')

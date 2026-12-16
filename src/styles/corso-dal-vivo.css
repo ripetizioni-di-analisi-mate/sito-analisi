@@ -5,7 +5,7 @@
 .cdv-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; }
 .cdv-su { font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--accento); }
 .cdv-stato { flex: none; font-size: 0.8rem; font-weight: 600; border-radius: 999px; padding: 0.1rem 0.65rem; background: #e3f1e6; color: #1f6b3a; }
-.cdv-stato.giallo { background: #fbf0d0; color: #7a5200; }
+.cdv-stato.giallo { background: #fde6cf; color: #8a4300; }
 .cdv-stato.rosso { background: #f8e4df; color: #9c3122; }
 .cdv-stato.uscito { background: var(--carta-2); color: var(--inchiostro-2); }
 .cdv-nome { margin: 0.55rem 0 0; font-family: var(--titoli); font-size: 1.25rem; line-height: 1.2; }
@@ -13,7 +13,7 @@
 .cdv-tacche { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; margin: 0.8rem 0 0; }
 .cdv-tacche span { height: 6px; border-radius: 999px; background: var(--riga); }
 .cdv-tacche span.piena { background: var(--accento); }
-.cdv-tacche.giallo span.piena { background: #d9a514; }
+.cdv-tacche.giallo span.piena { background: #e8790c; }
 .cdv-tacche.rosso span.piena { background: var(--c-attenzione); }
 .cdv-nota { margin: 0.45rem 0 0; font-size: 0.88rem; line-height: 1.45; color: var(--inchiostro-2); }
 .cdv-entra { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.9rem; margin: 0.85rem 0 0; border-radius: 8px; background: var(--azione); color: white; font-size: 1rem; font-weight: 600; text-decoration: none; }
@@ -65,7 +65,7 @@
 .cdv-pagina h2 { margin: 2rem 0 0.7rem; font-size: 1.3rem; }
 .cdv-pagina .cdv-entra { max-width: 24rem; }
 .cdv-scheda { margin: 1.1rem 0 0; padding: 0.9rem 1rem; border: 1px solid #b9d0c6; border-radius: 10px; background: #eef5f0; }
-.cdv-scheda.giallo { border: 2px solid #d9a514; background: white; }
+.cdv-scheda.giallo { border: 2px solid #e8790c; background: white; }
 .cdv-scheda.rosso { border: 2px solid var(--c-attenzione); background: white; }
 .cdv-scheda-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem; }
 .cdv-scheda-testa b { font-size: 1rem; color: #1f6b3a; }
@@ -127,3 +127,58 @@
   .cdv-iscrizione .cdv-due { grid-template-columns: 1fr; }
   .cdv-registro th.cdv-c, .cdv-registro td.cdv-c { width: 3rem; padding-left: 0.25rem; }
 }
+
+/* 16/12/2026: corso intero già aperto nell'Account, saldo grande con il bollino, pagamento con Stripe.
+   Bollino dei gruppi: verde sotto le 5 lezioni non pagate, arancione («giallo» nel codice) a 5, rosso oltre. */
+.cdv-testa .cdv-apri { font-size: 0.82rem; color: var(--inchiostro-2); text-decoration: underline; text-underline-offset: 0.2em; }
+.cdv-riquadro { padding-bottom: 0.4rem; }
+.cdv-riquadro .cdv-orari { margin-top: 0.2rem; }
+.cdv-soldi { display: grid; gap: 0.7rem; margin: 1rem 0 0; }
+.cdv-saldo { padding: 0.9rem 1rem 0.8rem; border-radius: 10px; border: 1px solid #b9d0c6; background: #eef5f0; }
+.cdv-saldo.giallo { border: 2px solid #e8790c; background: #fff6ee; }
+.cdv-saldo.rosso { border: 2px solid var(--c-attenzione); background: #fdf0ed; }
+.cdv-saldo.uscito { border-color: var(--riga); background: var(--carta-2); }
+.cdv-saldo-testa { display: flex; align-items: center; gap: 0.5rem; }
+.cdv-saldo-testa b { font-size: 1rem; color: #1f6b3a; }
+.cdv-saldo.giallo .cdv-saldo-testa b { color: #8a4300; }
+.cdv-saldo.rosso .cdv-saldo-testa b { color: #9c3122; }
+.cdv-bollino { flex: none; width: 0.95rem; height: 0.95rem; border-radius: 50%; background: #2e9d57; box-shadow: 0 0 0 3px color-mix(in srgb, #2e9d57 22%, transparent); }
+.cdv-bollino.giallo { background: #e8790c; box-shadow: 0 0 0 3px color-mix(in srgb, #e8790c 24%, transparent); }
+.cdv-bollino.rosso { background: var(--c-attenzione); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-attenzione) 24%, transparent); }
+.cdv-bollino.uscito { background: var(--inchiostro-2); box-shadow: none; }
+.cdv-saldo-cifra { display: flex; align-items: baseline; gap: 0.6rem; margin: 0.35rem 0 0; }
+.cdv-saldo-cifra small { font-size: 0.86rem; color: var(--inchiostro-2); }
+.cdv-saldo-cifra strong { font-family: var(--titoli); font-size: 2.6rem; line-height: 1.05; color: var(--inchiostro); }
+.cdv-saldo .cdv-tacche { margin-top: 0.6rem; }
+.cdv-saldo .cdv-tacche span { height: 8px; background: color-mix(in srgb, var(--inchiostro) 12%, transparent); }
+.cdv-saldo .cdv-tacche.verde span.piena { background: #2e9d57; }
+.cdv-attesa-bon { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.3rem 1rem; padding: 0.7rem 0.9rem; border-radius: 10px; border: 1px dashed #e8790c; background: white; }
+.cdv-attesa-bon span { display: grid; gap: 0.1rem; }
+.cdv-attesa-bon b { font-size: 0.95rem; }
+.cdv-attesa-bon small { font-size: 0.82rem; color: var(--inchiostro-2); }
+.cdv-attesa-bon a { min-height: 2.75rem; display: inline-flex; align-items: center; font-size: 0.9rem; font-weight: 600; color: var(--accento); }
+.cdv-paga { padding: 0.85rem 1rem 0.7rem; border: 1px solid var(--riga); border-radius: 10px; background: white; }
+.cdv-paga-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+.cdv-paga-testa b { font-size: 1rem; }
+.cdv-paga-testa span { font-size: 0.86rem; color: var(--inchiostro-2); }
+.cdv-paga-riga { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 0.9rem; margin: 0.7rem 0 0; }
+.cdv-paga-su { font-size: 0.92rem; color: var(--inchiostro-2); }
+.cdv-passo { display: inline-flex; align-items: center; border: 1px solid var(--riga); border-radius: 999px; overflow: hidden; }
+.cdv-passo button { width: 2.75rem; height: 2.75rem; border: 0; background: white; font: inherit; font-size: 1.3rem; color: var(--inchiostro); cursor: pointer; }
+.cdv-passo button:hover { background: var(--carta-2); }
+.cdv-passo output { min-width: 2.4rem; text-align: center; font-family: var(--titoli); font-size: 1.3rem; font-weight: 700; }
+.cdv-scelte { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.cdv-scelte button { min-height: 2.4rem; padding: 0 0.8rem; border: 1px solid var(--riga); border-radius: 999px; background: white; font: inherit; font-size: 0.86rem; color: var(--inchiostro); cursor: pointer; }
+.cdv-scelte button.sel { border-color: var(--azione); background: color-mix(in srgb, var(--azione) 9%, white); color: var(--azione); font-weight: 600; }
+.cdv-paga-arr { display: flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; margin: 0.3rem 0 0; font-size: 0.9rem; }
+.cdv-paga-arr input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--azione); }
+.cdv-paga-tasto { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 3rem; margin: 0.8rem 0 0; border: 0; border-radius: 8px; background: var(--azione); color: white; font: inherit; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+.cdv-paga-tasto:disabled { background: var(--carta-2); color: var(--inchiostro-2); cursor: default; }
+.cdv-sez { display: flex; align-items: baseline; gap: 0.5rem; margin: 1.6rem 0 0.4rem; font-size: 1.2rem; }
+.cdv-sez span { font-family: var(--ui); font-size: 0.86rem; font-weight: 600; color: var(--inchiostro-2); }
+.cdv-pagina .cdv-sez { font-size: 1.3rem; margin-top: 2rem; }
+.cdv-avvisi { margin: 0 0 0.6rem; padding: 0 0 0 1.1rem; font-size: 0.86rem; line-height: 1.45; color: var(--inchiostro-2); }
+.cdv-avvisi li { margin: 0.15rem 0; }
+.cdv-ritorno { margin: 0.8rem 0 0; padding: 0.6rem 0.85rem; border-radius: 8px; background: #e3f1e6; color: #1f6b3a; font-size: 0.92rem; font-weight: 600; }
+.cdv-riquadro .cdv-registro { margin-top: 0.2rem; }
+.cdv-riquadro .cdv-fine { margin: 1rem 0 0.2rem; }

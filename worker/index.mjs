@@ -54,7 +54,7 @@ import { esercizioRisolto, quizSbagliato, ripassoOggi, registraVista, progressi,
 import { inviaCodaPromemoria, provaPromemoria, inviaATutti, statoPromemoria, PAGINA_DISATTIVATO } from './promemoria.mjs';
 import { creaTabellePrenotazioni, archivioPrenotazioni, gestisciPrenotazioni, avvisiLezioni } from './prenotazioni.mjs';
 import { creaTabelleGruppi, archivioGruppi, archivioFileGruppi, gestisciGruppi } from './gruppi.mjs';
-import { creaTabelleAula, archivioAula, gestisciAula, manutenzioneAula } from './aula.mjs';
+import { creaTabelleAula, archivioAula, gestisciAula, manutenzioneAula, webhookAula } from './aula.mjs';
 import { sincronizzaAula } from './aula-drive.mjs';
 import { creaTabelleInviti, archivioInviti, gestisciInviti, registraInvitato, dopoAcquistoMateria, scontoInvito } from './inviti.mjs';
 import { creaTabelleBenvenuto, archivioBenvenuto, gestisciBenvenuto, scontoBenvenuto } from './benvenuto.mjs';
@@ -1203,7 +1203,7 @@ export default {
     // ===== lezioni individuali: prenotazione, pagamento con Stripe, Google Calendar (worker/prenotazioni.mjs) =====
     if (p.startsWith('/api/prenota/') || p === '/api/stripe/webhook' || p === '/admin/lezioni' || p.startsWith('/admin/google/')) {
       const r = await gestisciPrenotazioni(req, env, ctx, p, { aDO, firmaToken, leggiToken, json, leggiCookie, emailValida, normalizza,
-        altriEventiStripe: async (ev) => (await eventoDigitale(env, serviziAcquisto, ev)) || (await webhookPostvendita(env, ev, { aDO })) });
+        altriEventiStripe: async (ev) => (await webhookAula(env, aDO, ev)) || (await eventoDigitale(env, serviziAcquisto, ev)) || (await webhookPostvendita(env, ev, { aDO })) });
       if (r) return r;
     }
 
