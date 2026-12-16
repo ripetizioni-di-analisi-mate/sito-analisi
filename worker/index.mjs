@@ -1305,7 +1305,7 @@ export default {
       const fonte = (leggiCookie(req, 'fonte') || '').slice(0, 60) || null;
       const fonteConversione = fonteIscrizione(req, fonte);
       const r = await aDO(env, '/utente-crea', { email, hash, sale, iterazioni: ITERAZIONI_PBKDF2, nome: pulisciNome(nome), fonte, fonteConversione, campagna: campagnaIscrizione(req), corso, lingua });
-      if (!r.ok) return json({ errore: lingua === 'fr' ? 'Un compte est déjà associé à cette adresse. Connecte-toi.' : lingua === 'es' ? 'Ya existe una cuenta con este correo. Inicia sesión.' : lingua === 'de' ? 'Es gibt bereits ein Konto mit dieser E-Mail-Adresse. Melde dich an.' : 'Esiste già un account con questa email. Accedi.' }, 409);
+      if (!r.ok) return json({ errore: lingua === 'fr' ? 'Un compte est déjà associé à cette adresse. Connecte-toi.' : lingua === 'es' ? 'Ya existe una cuenta con este correo. Inicia sesión.' : lingua === 'de' ? 'Es gibt bereits ein Konto mit dieser E-Mail-Adresse. Melde dich an.' : 'Esiste già un account con questa email. Accedi.', esiste: true }, 409);
       // arrivato con il link d'invito di un altro studente: 15% sul primo acquisto di una materia
       const invito = leggiCookie(req, 'invito');
       if (invito) await registraInvitato(env, aDO, email, invito).catch((e) => console.log('inviti: registrazione', String(e)));

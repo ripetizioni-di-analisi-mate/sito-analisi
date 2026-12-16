@@ -293,8 +293,36 @@ const pref = prefisso(lingua);
             body: JSON.stringify({ email, password, nome: modulo.nome.value.trim(), corso: scheda === 'registrati' ? corsoSeguito() : '', lingua,
               offerte: scheda === 'registrati' && Boolean(modulo.offerte && modulo.offerte.checked) }),
           });
-          const d = await r.json().catch(() => ({}));
-          if (!r.ok) {
+          let d = await r.json().catch(() => ({}));
+          // 16/12/2026: chi ha già un account e compila «Crea un account» (succede arrivando dal link di un PDF,
+          // che apre la scheda dell'iscrizione) entra subito con la password appena scritta; se la password
+          // non è quella dell'account, passa alla scheda «Accedi» con l'email già scritta e un avviso chiaro.
+          let entrato = false;
+          if (!r.ok && scheda === 'registrati' && d.esiste) {
+            const r2 = await fetch('/api/accedi', {
+              method: 'POST', headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ email, password, lingua }),
+            });
+            const d2 = await r2.json().catch(() => ({}));
+            if (r2.ok) entrato = true;
+            else if (d2.limite || d2.sospeso) d = d2;
+            else {
+              invia.disabled = false;
+              imposta('accedi');
+              modulo.email.value = email;
+              modulo.password.value = '';
+              modulo.password.focus();
+              const gia = {
+                it: 'Hai già un account con questa email. Scrivi la tua password e premi «Accedi». Se non la ricordi, usa «Hai dimenticato la password?».',
+                en: 'You already have an account with this email. Enter your password and press «Log in». If you do not remember it, use «Forgot your password?».',
+                es: 'Ya tienes una cuenta con este correo. Escribe tu contraseña y pulsa «Iniciar sesión».',
+                fr: 'Tu as déjà un compte avec cette adresse. Saisis ton mot de passe et appuie sur «Se connecter».',
+                de: 'Du hast bereits ein Konto mit dieser E-Mail-Adresse. Gib dein Passwort ein und melde dich an.',
+              };
+              return errore(gia[lingua] || gia.it);
+            }
+          }
+          if (!r.ok && !entrato) {
             invia.disabled = false;
             if (d.limite && d.gestione && Array.isArray(d.dispositivi)) { mostraGestione(d); return; }
             // account sospeso da Carmine (worker/sospensione.mjs): frase e link alla pagina Contatti
@@ -308,7 +336,7 @@ const pref = prefisso(lingua);
             return errore(d.errore || js.erroreGenerico);
           }
           // conversione per Google Ads (src/data/misurazione.ts)
-          if (scheda === 'registrati') {
+          if (scheda === 'registrati' && !entrato) {
             try { window.misura && window.misura('account', { email }); } catch (_) {}
             // Con il pixel di Meta caricato, una breve attesa lascia partire l'evento CompleteRegistration prima del cambio di pagina.
             if (window.fbq) await new Promise((fatto) => setTimeout(fatto, 400));
