@@ -1,4 +1,5 @@
 ---
+import RichiamoCorso from '../components/RichiamoCorso.astro';
 import '@fontsource-variable/source-serif-4';
 import '@fontsource/source-sans-3/400.css';
 import '@fontsource/source-sans-3/600.css';
@@ -367,6 +368,7 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
     </div>
   </header>
 
+  {lingua === 'it' && !usa && <RichiamoCorso dove="striscia" />}
   <slot name="sotto-testata" />
 
   <div class="corpo">

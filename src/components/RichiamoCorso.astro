@@ -1,0 +1,41 @@
+---
+// Richiamo al corso dal vivo (scelta di Carmine del 16/12/2026):
+//  - dove = 'indice': rettangolo arancione in cima all'indice laterale, al computer e al telefono;
+//  - dove = 'striscia': striscia sotto la testata, solo al telefono (versione B).
+// Compare soltanto a chi ha fatto l'accesso ed è iscritto a un corso dal vivo (dati da /api/aula/io,
+// tenuti per qualche minuto nel browser). Solo in italiano.
+interface Props { dove: 'indice' | 'striscia' }
+const { dove } = Astro.props;
+---
+{dove === 'indice' ? <div class="rc-indice" data-rc-indice hidden></div> : <div class="rc-striscia" data-rc-striscia hidden></div>}
+
+<script>
+  import { avviaRichiamo } from '../scripts/richiamo-corso.mjs';
+  avviaRichiamo();
+</script>
+
+<style is:global>
+  .rc-indice { margin: 0 0 0.9rem; padding: 0.65rem 0.75rem 0.7rem; border: 1.5px solid #e8790c; border-radius: 10px; background: #fff6ee; font-family: var(--ui); }
+  .rc-indice[hidden], .rc-striscia[hidden] { display: none; }
+  .rc-su { display: block; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: #8a4300; }
+  .rc-voce { display: flex; align-items: flex-start; gap: 0.55rem; margin-top: 0.4rem; color: var(--inchiostro); text-decoration: none; }
+  .rc-voce:hover .rc-nome { text-decoration: underline; }
+  .rc-voce + .rc-voce { margin-top: 0.55rem; }
+  .rc-nome { display: block; font-weight: 600; font-size: 0.93rem; line-height: 1.25; }
+  .rc-sotto { display: block; margin-top: 0.1rem; font-size: 0.78rem; color: var(--inchiostro-2); }
+  .rc-sotto b { color: #8a4300; }
+  .rc-dot { flex: none; width: 0.7rem; height: 0.7rem; margin-top: 0.3rem; border-radius: 50%; background: #2e9d57; box-shadow: 0 0 0 3px color-mix(in srgb, #2e9d57 22%, transparent); }
+  .rc-dot.giallo { background: #e8790c; box-shadow: 0 0 0 3px color-mix(in srgb, #e8790c 24%, transparent); }
+  .rc-dot.rosso { background: var(--c-attenzione); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-attenzione) 24%, transparent); }
+  .rc-dot.uscito { background: var(--inchiostro-2); box-shadow: none; }
+  .rc-striscia { display: none; }
+  @media (max-width: 720px) {
+    .rc-striscia:not([hidden]) { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.9rem; background: #fff6ee; border-bottom: 1px solid #f3c79e; font-family: var(--ui); font-size: 0.88rem; color: var(--inchiostro); }
+    .rc-striscia a.rc-corpo { display: flex; align-items: center; gap: 0.5rem; min-width: 0; flex: 1; color: inherit; text-decoration: none; }
+    .rc-striscia .rc-dot { margin-top: 0; }
+    .rc-striscia .rc-testi { min-width: 0; }
+    .rc-striscia .rc-nome { font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rc-striscia .rc-sotto { margin: 0; font-size: 0.78rem; }
+    .rc-entra { flex: none; display: inline-flex; align-items: center; min-height: 2.4rem; padding: 0 0.8rem; border-radius: 8px; background: var(--azione); color: white; font-weight: 600; text-decoration: none; font-size: 0.85rem; }
+  }
+</style>

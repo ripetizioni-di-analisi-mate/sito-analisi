@@ -5,6 +5,7 @@ import { VIDEOCORSI } from '../src/data/videocorsi.ts';
 import { VERSIONE_CONDIZIONI } from '../src/data/consenso-digitale.mjs';
 import { allegatoContrattoDigitale } from './contratto-digitale.mjs';
 import { leggiFatturazione } from './fatturazione.mjs';
+import { creaFatturaFic, personaFic } from './fatture.mjs';
 import { stripe } from './prenotazioni.mjs';
 import { normalizzaCodice, PREFISSO_CODICE } from './codici-promo.mjs';
 import { componiEmail, inviaEmailResend, SITO_EMAIL } from './email.mjs';
@@ -29,6 +30,9 @@ export function creaTabelleStripeDigitale(sql) {
     pagamento TEXT UNIQUE, pagato TEXT, consenso TEXT NOT NULL, recesso TEXT, conferma TEXT, tentativo TEXT);
     CREATE INDEX IF NOT EXISTS ordini_stripe_email ON ordini_stripe(email, stato);
     CREATE INDEX IF NOT EXISTS ordini_stripe_recupero ON ordini_stripe(stato,tentativo,creato);`);
+  // Fattura su Fatture in Cloud (dal 16/12/2026): numero del documento, stato, tentativi e inizio del lavoro in corso.
+  for (const col of ['fattura TEXT', 'fattura_stato TEXT', 'fattura_tentativi INTEGER', 'fattura_presa INTEGER'])
+    try { sql.exec('ALTER TABLE ordini_stripe ADD COLUMN ' + col); } catch { /* colonna già presente */ }
 }
 
 export function archivioStripeDigitale(o, p, c) {
@@ -103,6 +107,23 @@ export function archivioStripeDigitale(o, p, c) {
     }
     case '/dig-leggi':
       return { r: carica(c.id) };
+    // Fatture degli acquisti: si prende un ordine alla volta (niente doppioni se il webhook arriva due volte).
+    case '/dig-fattura-prendi': {
+      const ora = Date.now();
+      const r = o.riga(`SELECT id FROM ordini_stripe WHERE id=? AND stato='pagato' AND fattura IS NULL
+        AND COALESCE(fattura_tentativi,0)<5 AND (fattura_presa IS NULL OR fattura_presa<?)`, c.id, ora - 600000);
+      if (!r) return { ok: false };
+      o.sql.exec('UPDATE ordini_stripe SET fattura_presa=? WHERE id=?', ora, c.id);
+      return { ok: true };
+    }
+    case '/dig-fattura': {
+      if (c.fattura) o.sql.exec('UPDATE ordini_stripe SET fattura=?,fattura_stato=?,fattura_presa=NULL WHERE id=?', c.fattura, c.stato, c.id);
+      else o.sql.exec('UPDATE ordini_stripe SET fattura_stato=?,fattura_tentativi=COALESCE(fattura_tentativi,0)+1,fattura_presa=NULL WHERE id=?', c.stato, c.id);
+      return { ok: true };
+    }
+    case '/dig-da-fatturare':
+      return { righe: o.righe(`SELECT * FROM ordini_stripe WHERE stato='pagato' AND fattura IS NULL AND pagato>=?
+        AND COALESCE(fattura_tentativi,0)<5 ORDER BY pagato LIMIT 6`, c.dal).map(parse) };
     case '/dig-sessione': {
       o.sql.exec('UPDATE ordini_stripe SET sessione=COALESCE(sessione,?) WHERE id=?', c.sessione, c.id);
       return { ok: true };
@@ -439,6 +460,34 @@ async function avvisoAcquisto(env, r) {
   });
 }
 
+// Fattura dell'acquisto su Fatture in Cloud (16/12/2026, richiesta di Carmine). I dati sono quelli inseriti nella pagina
+// di acquisto. Accesa con FATTURE_DIGITALI = "1" e solo per gli ordini pagati da FATTURE_DIGITALI_DAL in poi.
+// L'invio allo SdI e la copia per email seguono AULA_FIC_INVIO (worker/fatture.mjs). Gli errori non fermano l'acquisto:
+// il controllo orario (recuperaOrdiniDigitali) riprova fino a 5 volte.
+const fattureDigitali = (env) => env.FATTURE_DIGITALI === '1' && Boolean(env.FATTURE_DIGITALI_DAL);
+export async function fatturaOrdine(env, h, r) {
+  if (!fattureDigitali(env) || !r || r.stato !== 'pagato' || r.fattura || !r.pagato || r.pagato < env.FATTURE_DIGITALI_DAL) return { ok: false };
+  if (!(await h.aDO(env, '/dig-fattura-prendi', { id: r.id })).ok) return { ok: false, gia: true };
+  try {
+    const f = JSON.parse(r.fatturazione || 'null');
+    if (!f) throw new Error('Mancano i dati di fatturazione');
+    const q = r.ordine;
+    const data = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(Date.parse(r.pagato));
+    const voce = `${q.tipo === 'video' || q.tipo === 'videocorso' ? 'Videocorso' : 'Materiale digitale di studio'}: ${q.titolo}`.slice(0, 250);
+    const destinatario = r.email;
+    const { doc, stato } = await creaFatturaFic(env, h.aDO, {
+      persona: personaFic(f, { email: destinatario }), data, importo: r.in_centesimi / 100, voce, metodo: 'carta', email: destinatario,
+    });
+    await h.aDO(env, '/dig-fattura', { id: r.id, fattura: String(doc.id), stato });
+    return { ok: true, stato };
+  } catch (e) {
+    const msg = String(e?.message || e).slice(0, 240);
+    console.log('fattura acquisto', r.id, msg);
+    await h.aDO(env, '/dig-fattura', { id: r.id, stato: 'errore: ' + msg });
+    return { ok: false, errore: msg };
+  }
+}
+
 export async function eventoDigitale(env, h, ev) {
   const s = ev.data?.object,
     id = s?.metadata?.ordine_digitale;
@@ -457,6 +506,7 @@ export async function eventoDigitale(env, h, ev) {
     const esito = await h.aDO(env, '/dig-pagato', { id, sessione: s });
     if (!esito?.ok) return errore('Ordine non coerente.', 400);
     if (!(await confermaOrdine(env, h, esito.r))) return errore('Conferma in attesa.', 503);
+    await fatturaOrdine(env, h, (await h.aDO(env, '/dig-leggi', { id })).r);
   }
   return risposta({ ok: true });
 }
@@ -514,6 +564,10 @@ export async function recuperaOrdiniDigitali(env, h) {
     } catch {
       console.error('ordine digitale: riconciliazione rinviata');
     }
+  }
+  if (fattureDigitali(env)) {
+    const { righe: daFatturare } = await h.aDO(env, '/dig-da-fatturare', { dal: env.FATTURE_DIGITALI_DAL });
+    for (const r of daFatturare) await fatturaOrdine(env, h, r).catch(() => {});
   }
 }
 

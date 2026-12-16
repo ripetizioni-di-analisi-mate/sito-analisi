@@ -10,6 +10,7 @@ import { blocchiUsa, gruppiUsa, materieUsa, materiaUsa, linkArgomentoUsa } from 
 import { courseUrl, hasUsStudyPages } from '../data/stem-usa/catalog.mjs';
 import { highSchoolName, highSchoolPath } from '../data/stem-usa/high-school/index.mjs';
 import LezioniCarmine from './LezioniCarmine.astro';
+import RichiamoCorso from './RichiamoCorso.astro';
 import PercorsoIndice from './PercorsoIndice.astro';
 import { VIDEOCORSI, chiaveVideo } from '../data/videocorsi';
 import { BEST_SELLER } from '../data/best-seller';
@@ -50,6 +51,7 @@ const regoleVideo = VIDEOCORSI.map((v) => `html[data-materie~="${chiaveVideo(v.s
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
     <input type="search" name="q" aria-label={t.cerca} placeholder={fr ? 'Rechercher un chapitre…' : es ? 'Buscar un tema…' : de ? 'Thema suchen …' : lingua === 'en' ? 'Search a topic…' : 'Cerca un argomento…'} autocomplete="off" />
   </form>
+  {lingua === 'it' && !usa && <RichiamoCorso dove="indice" />}
   {lingua === 'it' && <LezioniCarmine dove="indice" />}
   {/* «Compatibilità con il tuo esame» (versione B scelta da Carmine il 04/11) */}
   {lingua === 'it' && (

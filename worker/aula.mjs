@@ -2,7 +2,7 @@
 //  - Carmine crea un corso (gruppo o individuale) dal pannello /admin/aula e manda il link d'invito;
 //  - lo studente si iscrive una volta (dati per la fattura compresi) e da lì entra sempre dallo stesso link;
 //  - la prima entrata del giorno in un corso (studente o Carmine) registra la lezione: +1 a ogni iscritto attivo;
-//  - dal 16/12/2026 lo studente paga dalla sua pagina con Stripe (carta o bonifico su un IBAN di Stripe, worker/aula-stripe.mjs):
+//  - dal 16/12/2026 lo studente paga dalla sua pagina con Stripe (per ora solo carta, worker/aula-stripe.mjs):
 //    il pagamento si registra da solo e parte la fattura; restano l'SMS della banca e il tasto «Pagato» per i casi a mano;
 //  - gruppi: 15 € a lezione, la prima lezione si paga solo se si continua; individuali: 40 € a lezione;
 //    in entrambi lo studente può pagare quante lezioni vuole (credito);
@@ -19,6 +19,7 @@ import { componiEmail, inviaEmailResend } from './email.mjs';
 import { leggiFatturazione } from './fatturazione.mjs';
 import { stanzaMeet } from './prenotazioni.mjs';
 import { sincronizzaAula, statoDrive, idDrive, linkDrive, assegnaPdfDaPannello } from './aula-drive.mjs';
+import { creaFatturaFic, impostazioneFic, personaFic } from './fatture.mjs';
 import { apriPagamento, eventoAula, riconciliaAula } from './aula-stripe.mjs';
 
 export const AULA = {
@@ -604,85 +605,25 @@ export function abbinaPerImporto(importo, righe) {
   return null;
 }
 
-// ---------- Fatture in Cloud ----------
-const FIC = 'https://api-v2.fattureincloud.it';
-async function fic(env, metodo, percorso, corpo) {
-  if (!env.FIC_TOKEN) throw new Error('Fatture in Cloud non collegato (manca FIC_TOKEN)');
-  const r = await fetch(FIC + percorso, {
-    method: metodo, headers: { authorization: `Bearer ${env.FIC_TOKEN}`, 'content-type': 'application/json', accept: 'application/json' },
-    body: corpo ? JSON.stringify(corpo) : undefined, signal: AbortSignal.timeout(20000),
-  });
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(`Fatture in Cloud ${r.status}: ${JSON.stringify(d.error || d).slice(0, 300)}`);
-  return d;
-}
-async function impostazione(aDO, env, chiave, valore) {
-  return valore === undefined ? (await aDO(env, '/aula-impostazione', { chiave })).valore : aDO(env, '/aula-impostazione', { chiave, valore });
-}
-async function aziendaFic(env, aDO) {
-  const gia = await impostazione(aDO, env, 'fic_azienda');
-  if (gia) return Number(gia);
-  const d = await fic(env, 'GET', '/user/companies');
-  const id = d.data?.companies?.[0]?.id;
-  if (!id) throw new Error('Nessuna azienda su Fatture in Cloud');
-  await impostazione(aDO, env, 'fic_azienda', String(id));
-  return id;
-}
-// Le scelte fiscali (aliquota, conto di saldo, numerazione, bollo) si copiano dall'ultima fattura emessa da Carmine.
-async function modelloFic(env, aDO, az) {
-  const gia = await impostazione(aDO, env, 'fic_modello');
-  if (gia) return JSON.parse(gia);
-  const elenco = await fic(env, 'GET', `/c/${az}/issued_documents?type=invoice&per_page=5&sort=-date&fieldset=detailed`);
-  const f = (elenco.data || []).find((x) => x.items_list?.length && x.payments_list?.length);
-  if (!f) throw new Error('Nessuna fattura precedente da usare come modello');
-  const voce = f.items_list.find((i) => !/bollo/i.test(i.name || '')) || f.items_list[0];
-  const m = {
-    vat: voce.vat?.id ?? 0, conto: f.payments_list.find((p) => p.payment_account?.id)?.payment_account?.id ?? null,
-    vat_kind: f.ei_data?.vat_kind || 'I', numeration: f.numeration || '', bollo: Boolean(f.stamp_duty) || f.items_list.some((i) => /bollo/i.test(i.name || '')),
-    da: f.id,
-  };
-  if (!m.conto) throw new Error('Nell\'ultima fattura manca il conto di saldo');
-  await impostazione(aDO, env, 'fic_modello', JSON.stringify(m));
-  return m;
-}
+// ---------- Fatture in Cloud (codice comune in worker/fatture.mjs) ----------
+const impostazione = impostazioneFic;
 export async function emettiFattura(env, aDO, idPagamento) {
   const { pagamento: p, studente: s, corso: co } = await aDO(env, '/aula-pagamento', { id: idPagamento });
   if (!p || !s || !co) return { ok: false };
   if (p.fattura) return { ok: true, gia: true };
   if (env.AULA_FIC !== '1') { await aDO(env, '/aula-fattura', { id: p.id, stato: 'da-fare' }); return { ok: false, errore: 'Fatture automatiche spente (AULA_FIC)' }; }
   try {
-    const az = await aziendaFic(env, aDO);
-    const m = await modelloFic(env, aDO, az);
-    const f = s.fatturazione || {};
-    const persona = {
-      name: `${f.nome || s.nome} ${f.cognome || s.cognome}`.trim(), first_name: f.nome || s.nome, last_name: f.cognome || s.cognome, type: 'person',
-      tax_code: f.cf || '', address_street: f.indirizzo || '', address_postal_code: f.cap || '', address_city: f.comune || '',
-      address_province: f.provincia || '', country: (f.paese || 'IT') === 'IT' ? 'Italia' : f.paese, email: s.email, phone: s.telefono || '',
-      e_invoice: true, ei_code: '0000000',
-    };
-    let cliente = s.fic_cliente;
-    if (!cliente) cliente = (await fic(env, 'POST', `/c/${az}/entities/clients`, { data: persona })).data?.id;
+    const f = { ...(s.fatturazione || {}) };
+    f.nome = f.nome || s.nome; f.cognome = f.cognome || s.cognome;
+    const persona = personaFic(f, { email: s.email, telefono: s.telefono || '' });
     const n = Math.round(p.importo / co.prezzo);
     const voce = `${co.tipo === 'gruppo' ? 'Lezioni del corso di gruppo' : 'Lezioni individuali'} di ${co.materia || co.nome}`
       + (Math.abs(n * co.prezzo - p.importo) < 0.01 && n > 0 ? ` (${n} ${n === 1 ? 'lezione' : 'lezioni'})` : '');
-    const corpo = { data: {
-      type: 'invoice', entity: { id: cliente, ...persona }, date: p.data, ...(m.numeration ? { numeration: m.numeration } : {}),
-      use_gross_prices: true, items_list: [{ name: voce, gross_price: p.importo, qty: 1, vat: { id: m.vat } }],
-      payments_list: [{ amount: p.importo, due_date: p.data, paid_date: p.data, status: 'paid', payment_account: { id: m.conto } }],
-      // MP08 = carta di pagamento, MP05 = bonifico (anche quello su Stripe)
-      e_invoice: true, ei_data: { vat_kind: m.vat_kind, payment_method: p.fonte === 'stripe' && p.testo === 'carta' ? 'MP08' : 'MP05' },
-      ...(m.bollo && p.importo > 77.47 ? { stamp_duty: 2 } : {}),
-    } };
-    const doc = (await fic(env, 'POST', `/c/${az}/issued_documents`, corpo)).data;
-    let stato = 'creata';
-    if (env.AULA_FIC_INVIO === '1') {
-      await fic(env, 'POST', `/c/${az}/issued_documents/${doc.id}/e_invoice/send`, { data: {} });
-      stato = 'inviata';
-      // Copia di cortesia della fattura allo studente, per email da Fatture in Cloud (la fattura vera è quella dello SdI).
-      if (await copiaFattura(env, az, doc.id, s.email).catch((e) => { console.log('aula copia fattura', String(e?.message || e)); return false; }))
-        stato = 'inviata e mandata allo studente';
-    }
-    await aDO(env, '/aula-fattura', { id: p.id, fattura: String(doc.id), stato, cliente, studente: s.id });
+    const { doc, cliente, stato } = await creaFatturaFic(env, aDO, {
+      persona, cliente: s.fic_cliente, data: p.data, importo: p.importo, voce, email: s.email,
+      metodo: p.fonte === 'stripe' && p.testo === 'carta' ? 'carta' : 'bonifico',
+    });
+    await aDO(env, '/aula-fattura', { id: p.id, fattura: String(doc.id), stato: stato.replace('al cliente', 'allo studente'), cliente, studente: s.id });
     return { ok: true, stato };
   } catch (e) {
     const msg = String(e?.message || e).slice(0, 240);
@@ -690,19 +631,6 @@ export async function emettiFattura(env, aDO, idPagamento) {
     await aDO(env, '/aula-fattura', { id: p.id, stato: 'errore: ' + msg });
     return { ok: false, errore: msg };
   }
-}
-
-// Copia della fattura per email allo studente, con il mittente e i testi predefiniti di Fatture in Cloud.
-async function copiaFattura(env, az, idDoc, email) {
-  if (!email) return false;
-  const d = (await fic(env, 'GET', `/c/${az}/issued_documents/${idDoc}/email`)).data || {};
-  const mittente = d.default_sender_email?.id ?? d.sender_emails_list?.[0]?.id;
-  await fic(env, 'POST', `/c/${az}/issued_documents/${idDoc}/email`, { data: {
-    ...(mittente != null ? { sender_id: mittente } : {}), recipient_email: email,
-    subject: d.subject || 'La tua fattura', body: d.body || 'In allegato la fattura delle lezioni. Grazie!',
-    include: { document: true, delivery_note: false, attachment: false, accompanying_invoice: false }, attach_pdf: true, send_copy: false,
-  } });
-  return true;
 }
 
 // ---------- email ----------
@@ -883,7 +811,7 @@ export async function gestisciAula(req, env, ctx, p, h) {
     const r = await aDO(env, '/aula-iscrivi', { codice: String(c.codice || ''), email, nome, cognome, telefono, google, fatturazione: f.dati });
     if (!r.ok) return json({ errore: 'Invito non valido.' }, 400);
     ctx.waitUntil(emailStudente(env, email, 'La tua iscrizione al corso dal vivo', [
-      `Ciao ${nome},`, 'la tua iscrizione è registrata. Nella pagina del corso trovi il tasto per entrare in lezione, le lezioni svolte con video e PDF, il saldo e il tasto per pagare con carta o bonifico.',
+      `Ciao ${nome},`, 'la tua iscrizione è registrata. Nella pagina del corso trovi il tasto per entrare in lezione, le lezioni svolte con video e PDF, il saldo e il tasto per pagare con la carta.',
       'La pagina si apre anche dal tuo Account, nel riquadro «Il tuo corso dal vivo».',
     ], ['Apri il tuo corso', `${origine}/corso-dal-vivo?c=${r.corso}`]));
     return json({ ok: true, corso: r.corso }, 200, privato);
@@ -899,7 +827,7 @@ export async function gestisciAula(req, env, ctx, p, h) {
     const d = await aDO(env, '/aula-studente', { id });
     // Il PDF ha il link aperto; il video passa da /aula/video/<lezione>, che registra la richiesta di accesso.
     for (const i of d.iscrizioni || []) for (const l of i.lezioni) l.pdf = l.pdf ? linkDrive(l.pdf) : '';
-    return json({ ...d, studente: d.studente && { ...d.studente, stripe: undefined }, pagaOnline: Boolean(env.STRIPE_SECRET_KEY),
+    return json({ ...d, studente: d.studente && { ...d.studente, stripe: undefined }, pagaOnline: Boolean(env.STRIPE_SECRET_KEY), bonificoStripe: env.AULA_BONIFICO_STRIPE === '1',
       fatturaAutomatica: env.AULA_FIC === '1' && env.AULA_FIC_INVIO === '1', whatsapp: AULA.whatsapp }, 200, privato);
   }
   if (p.startsWith('/aula/entra/')) {

@@ -20,7 +20,14 @@
     // Aula (worker/aula.mjs): "1" = fattura su Fatture in Cloud a ogni pagamento; AULA_FIC_INVIO "1" = invio automatico allo SdI.
     // Segreti su Cloudflare: FIC_TOKEN (token personale di Fatture in Cloud) e AULA_IBAN.
     "AULA_FIC": "1",
-    "AULA_FIC_INVIO": "0",
+    // Dal 16/12/2026 (richiesta di Carmine) le fatture partono da sole allo SdI e Fatture in Cloud ne manda la copia al cliente.
+    "AULA_FIC_INVIO": "1",
+    // Aula su Stripe: "1" = anche bonifico su un IBAN di Stripe; altrimenti solo carta (scelta del 16/12/2026).
+    "AULA_BONIFICO_STRIPE": "0",
+    // Fattura automatica anche per gli acquisti di materie, pacchetti e videocorsi (worker/stripe-digitale.mjs),
+    // solo per gli ordini pagati da FATTURE_DIGITALI_DAL in poi.
+    "FATTURE_DIGITALI": "1",
+    "FATTURE_DIGITALI_DAL": "2026-12-16T12:00:00.000Z",
     // PDF dei post e Instagram (worker/pdf-post.mjs): "0" = i PDF si scaricano con il solo account; "gm" = follow e
     // commento richiesti solo agli account GM (prova); "1" = richiesti a tutti. Serve il segreto COMPOSIO_API_KEY nel
     // pannello Cloudflare (worker/instagram.mjs); senza, vale "0". COMPOSIO_IG_ACCOUNT = collegamento Instagram su Composio.

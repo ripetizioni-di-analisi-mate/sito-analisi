@@ -68,15 +68,26 @@ function confermaLascia(contenitore, corso, dopo) {
 }
 
 // ---------- saldo e pagamento ----------
-// Saldo grande con il bollino; sotto il pagamento con Stripe: lo studente sceglie quante lezioni pagare (anche in anticipo).
+// Scelte di Carmine del 16/12/2026: si capisce subito quanto pagare. Quando il saldo arriva alla soglia (gruppi: 5 lezioni)
+// il riquadro del saldo mostra «Paga X €»; solo dopo il tocco compare, come opzione in più, il pagamento di più lezioni
+// insieme a multipli di 5. Finché il saldo è verde c'è soltanto il link discreto «Paga in anticipo».
+function dovuto(i) {
+  const q = i.quadro, att = q.arretrate?.daPagare || 0;
+  return { n: q.nonPagate || 0, att, lez: Math.max(0, q.dovuto || 0), totale: Math.round((Math.max(0, q.dovuto || 0) + att) * 100) / 100 };
+}
+const urgente = (i) => { const s = stato(i); return (s.colore === 'giallo' || s.colore === 'rosso') && dovuto(i).totale > 0; };
 function saldo(d, i) {
-  const c = i.corso, q = i.quadro, s = stato(i);
+  const c = i.corso, q = i.quadro, s = stato(i), du = dovuto(i), attivo = i.stato === 'attivo';
+  const puoPagare = d.pagaOnline && (attivo || du.totale > 0);
+  const azione = !puoPagare ? '' : urgente(i)
+    ? `<button type="button" class="cdv-paga-ora" data-paga-apri>Paga ${euro(du.totale)}</button>`
+    : attivo ? `<button type="button" class="cdv-anticipo" data-paga-apri>Paga in anticipo</button>` : '';
   return `<div class="cdv-saldo ${s.colore}">
     <div class="cdv-saldo-testa"><span class="cdv-bollino ${s.colore}" aria-hidden="true"></span><b>${esc(s.etichetta)}</b></div>
-    <div class="cdv-saldo-cifra"><small>Saldo</small><strong>${euro(q.daPagare)}</strong></div>
+    <div class="cdv-saldo-riga"><div class="cdv-saldo-cifra"><small>Saldo</small><strong>${euro(du.totale)}</strong></div>${azione}</div>
     ${tacche(i, s.colore)}
     <p class="cdv-nota">${esc(spiega(i))} ${esc(regola(c))}</p>
-  </div>`;
+  </div>${puoPagare ? opzioni(d, i) : !d.pagaOnline && du.totale > 0 ? `<p class="cdv-nota">Per pagare scrivi a Carmine su <a href="https://wa.me/${esc(d.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>.</p>` : ''}`;
 }
 function attesa(d, i) {
   const r = (d.attesa || []).filter((x) => x.corso === i.corso.id);
@@ -84,52 +95,44 @@ function attesa(d, i) {
   return r.map((x) => `<div class="cdv-attesa-bon"><span><b>Bonifico in attesa · ${euro(x.importo)}</b><small>Risulta pagato appena arriva l'importo.</small></span>
     ${x.istruzioni ? `<a href="${esc(x.istruzioni)}" target="_blank" rel="noopener">IBAN e riferimento</a>` : ''}</div>`).join('');
 }
-function paga(d, i) {
-  const c = i.corso, q = i.quadro;
-  if (!d.pagaOnline) return `<p class="cdv-nota">Per pagare scrivi a Carmine su <a href="https://wa.me/${esc(d.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>.</p>`;
-  const att = q.arretrate?.daPagare || 0;
-  const iniziale = q.nonPagate || (att ? 0 : c.tipo === 'gruppo' ? c.ogni : 1);
-  const scelte = [...new Set([q.nonPagate, c.tipo === 'gruppo' ? 10 : 5, c.tipo === 'gruppo' ? 20 : 10].filter((n) => n > 0))].sort((a, b) => a - b);
-  return `<form class="cdv-paga" data-prezzo="${c.prezzo}" data-arretrate="${att}" data-corso="${esc(c.id)}">
-    <div class="cdv-paga-testa"><b>Paga con carta o bonifico</b><span>${euro(c.prezzo)} a lezione</span></div>
-    <div class="cdv-paga-riga">
-      <span class="cdv-paga-su">Quante lezioni?</span>
-      <div class="cdv-passo"><button type="button" data-meno aria-label="Una lezione in meno">−</button><output data-n>${iniziale}</output><button type="button" data-piu aria-label="Una lezione in più">+</button></div>
-      <div class="cdv-scelte">${scelte.map((n) => `<button type="button" data-scelta="${n}">${n === q.nonPagate ? `Il saldo (${n})` : n}</button>`).join('')}</div>
-    </div>
-    ${att ? `<label class="cdv-paga-arr"><input type="checkbox" data-arr checked> Lezioni precedenti scelte · ${euro(att)}</label>` : ''}
-    <button type="submit" class="cdv-paga-tasto">Paga</button>
-    <p class="cdv-nota">Su Stripe scegli tu: carta (anche Apple Pay e Google Pay) oppure bonifico. Con la carta il pagamento risulta subito, con il bonifico appena arriva.${d.fatturaAutomatica ? ' La fattura ti arriva da sola.' : ''}</p>
+// Riquadro che si apre dopo «Paga»: prima il saldo, sotto (opzione in più) più lezioni insieme a multipli di 5.
+function opzioni(d, i) {
+  const c = i.corso, du = dovuto(i), attivo = i.stato === 'attivo';
+  const piu = [];
+  if (attivo) for (let k = (Math.floor(du.n / 5) + 1) * 5; piu.length < 3 && k <= 60; k += 5) piu.push(k);
+  const prezzo = (n) => euro(Math.round(((du.n ? du.lez + (n - du.n) * c.prezzo : n * c.prezzo) + du.att) * 100) / 100);
+  const fatte = du.n ? `${lezioni(du.n)} ${du.n === 1 ? 'fatta' : 'fatte'}` : '';
+  const primo = du.totale > 0
+    ? `<button type="button" class="cdv-opz-primo" data-paga-n="${du.n}"><span>Paga il saldo</span><b>${euro(du.totale)}</b><small>${[fatte, du.att ? 'lezioni precedenti scelte' : ''].filter(Boolean).join(' e ')}</small></button>`
+    : '';
+  const altre = piu.map((n) => `<button type="button" data-paga-n="${n}"><b>${lezioni(n)}</b><span>${prezzo(n)}</span>${du.n ? `<small>${du.n} ${du.n === 1 ? 'fatta' : 'fatte'} + ${n - du.n} in anticipo</small>` : ''}</button>`).join('');
+  const perche = c.tipo === 'gruppo' ? `così non ci pensi ogni ${c.ogni} lezioni` : 'così non ci pensi a ogni lezione';
+  return `<div class="cdv-opz" data-corso="${esc(c.id)}" data-arretrate="${du.att ? 1 : 0}" hidden>
+    ${primo}
+    ${altre ? `<p class="cdv-opz-su">${du.totale > 0 ? 'Oppure paga più lezioni insieme' : 'Quante lezioni vuoi pagare in anticipo?'}, ${perche}:</p><div class="cdv-opz-altre">${altre}</div>` : ''}
+    <p class="cdv-nota">Paghi con carta, Apple Pay o Google Pay${d.bonificoStripe ? ' oppure con un bonifico' : ''}.${d.fatturaAutomatica ? ' La fattura ti arriva da sola per email.' : ''}</p>
+    <button type="button" class="cdv-opz-chiudi" data-paga-chiudi>Annulla</button>
     <p class="cdv-errore" role="alert"></p>
-  </form>`;
+  </div>`;
 }
 function attivaPaga(contenitore) {
-  contenitore.querySelectorAll('.cdv-paga').forEach((f) => {
-    const prezzo = Number(f.dataset.prezzo), att = Number(f.dataset.arretrate) || 0;
-    const out = f.querySelector('[data-n]'), tasto = f.querySelector('.cdv-paga-tasto'), arr = f.querySelector('[data-arr]');
-    const n = () => Number(out.textContent) || 0;
-    const aggiorna = () => {
-      const tot = n() * prezzo + (arr?.checked ? att : 0);
-      tasto.textContent = tot > 0 ? `Paga ${euro(Math.round(tot * 100) / 100)}` : 'Scegli quante lezioni';
-      tasto.disabled = !(tot > 0);
-      f.querySelectorAll('[data-scelta]').forEach((b) => b.classList.toggle('sel', Number(b.dataset.scelta) === n()));
-    };
-    const metti = (x) => { out.textContent = String(Math.max(0, Math.min(60, x))); aggiorna(); };
-    f.querySelector('[data-meno]').addEventListener('click', () => metti(n() - 1));
-    f.querySelector('[data-piu]').addEventListener('click', () => metti(n() + 1));
-    f.querySelectorAll('[data-scelta]').forEach((b) => b.addEventListener('click', () => metti(Number(b.dataset.scelta))));
-    arr?.addEventListener('change', aggiorna);
-    f.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      tasto.disabled = true; tasto.textContent = 'Apro il pagamento…';
+  contenitore.querySelectorAll('[data-paga-apri]').forEach((apri) => {
+    const box = apri.closest('.cdv-soldi')?.querySelector('.cdv-opz');
+    if (!box) return;
+    apri.addEventListener('click', () => { box.hidden = false; apri.hidden = true; box.querySelector('button')?.focus(); });
+    box.querySelector('[data-paga-chiudi]').addEventListener('click', () => { box.hidden = true; apri.hidden = false; });
+    box.querySelectorAll('[data-paga-n]').forEach((b) => b.addEventListener('click', async () => {
+      box.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+      const testo = b.innerHTML;
+      b.innerHTML = '<span>Apro il pagamento…</span>';
       const r = await fetch('/api/aula/paga', { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ corso: f.dataset.corso, lezioni: n(), arretrate: Boolean(arr?.checked) }) }).catch(() => null);
+        body: JSON.stringify({ corso: box.dataset.corso, lezioni: Number(b.dataset.pagaN), arretrate: box.dataset.arretrate === '1' }) }).catch(() => null);
       const esito = r ? await r.json().catch(() => ({})) : {};
       if (esito.url) { location.href = esito.url; return; }
-      f.querySelector('.cdv-errore').textContent = esito.errore || 'Il pagamento non si è aperto. Riprova fra poco.';
-      aggiorna();
-    });
-    aggiorna();
+      b.innerHTML = testo;
+      box.querySelectorAll('button').forEach((x) => { x.disabled = false; });
+      box.querySelector('.cdv-errore').textContent = esito.errore || 'Il pagamento non si è aperto. Riprova fra poco.';
+    }));
   });
 }
 
@@ -157,7 +160,7 @@ function precedenti(i) {
     <div class="cdv-prec-testa"><b>Lezioni prima della tua iscrizione</b><span>${lezioni(p.length)}</span></div>
     <button type="button" class="cdv-prec-mostra" data-mostra>Mostra</button>
     <div class="cdv-prec-corpo">
-      <p class="cdv-nota">${libere.length ? `Il corso era già iniziato quando ti sei iscritto. Scegli le lezioni da sbloccare, ${euro(i.prezzoArretrata)} l'una, oppure continua da dove sei. Le lezioni scelte si aprono, con video e PDF, appena sono pagate.` : 'Le lezioni scelte si aprono, con video e PDF, appena sono pagate. Si pagano dal riquadro del pagamento qui sopra.'}</p>
+      <p class="cdv-nota">${libere.length ? `Il corso era già iniziato quando ti sei iscritto. Scegli le lezioni da sbloccare, ${euro(i.prezzoArretrata)} l'una, oppure continua da dove sei. Le lezioni scelte si aprono, con video e PDF, appena sono pagate.` : 'Le lezioni scelte si aprono, con video e PDF, appena sono pagate. Si pagano con il saldo qui sopra.'}</p>
       ${libere.length > 1 ? '<button type="button" class="cdv-prec-tutte" data-tutte>Seleziona tutte</button>' : ''}
       <ul class="cdv-prec-lista">${righe}</ul>
       <div class="cdv-prec-scelte">${libere.length ? '<button type="button" class="pieno" data-sblocca disabled>Scegli le lezioni</button>' : ''}
@@ -206,7 +209,7 @@ function attivaPrecedenti(contenitore, i, dopo) {
   };
   tasto?.addEventListener('click', () => {
     const n = scelte().length;
-    chiedi(`Sblocchi ${lezioni(n)}. Dopo la conferma le paghi dal riquadro del pagamento qui sopra: le lezioni si aprono appena sono pagate.`, 'Conferma',
+    chiedi(`Sblocchi ${lezioni(n)}. Dopo la conferma si aggiungono al saldo qui sopra: le lezioni si aprono appena sono pagate.`, 'Conferma',
       '/api/aula/sblocca', { lezioni: scelte().map((c) => c.value) });
   });
   box.querySelector('[data-ritira]')?.addEventListener('click', () => chiedi('Annulli la richiesta delle lezioni in attesa del bonifico?', 'Sì, annulla', '/api/aula/sblocca-annulla', {}));
@@ -228,7 +231,7 @@ function corpoCorso(d, i, account) {
   const pagamenti = (d.pagamenti || []).filter((p) => p.corso === c.id);
   const h = account ? 'h3' : 'h2';
   return `${attivo ? `<a class="cdv-entra" href="/aula/entra/${esc(c.id)}" target="_blank" rel="noopener">${VIDEO} Entra in lezione</a>` : ''}
-    <div class="cdv-soldi">${saldo(d, i)}${attesa(d, i)}${attivo || i.quadro.daPagare > 0 ? paga(d, i) : ''}</div>
+    <div class="cdv-soldi">${saldo(d, i)}${attesa(d, i)}</div>
     <${h} class="cdv-sez">Lezioni svolte <span>${i.lezioni.length}</span></${h}>
     ${i.lezioni.length ? avvisi() : ''}${precedenti(i)}${registro(i)}
     ${i.lezioni.some((l) => l.video) || attivo ? rigaGoogle(d) : ''}
@@ -317,4 +320,10 @@ export async function paginaCorso(contenitore) {
   document.title = `${c.nome} · Corso dal vivo`;
   togliSessione();
   attivaCorpo(contenitore, d, i, () => paginaCorso(contenitore));
+}
+
+// Riassunto per il richiamo nell'indice e nella striscia del telefono (src/scripts/richiamo-corso.mjs).
+export function riassunto(i) {
+  const s = stato(i), du = dovuto(i);
+  return { colore: s.colore, etichetta: s.etichetta, totale: du.totale, testoTotale: euro(du.totale), urgente: urgente(i) };
 }

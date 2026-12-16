@@ -104,11 +104,28 @@ function banco(t) {
       ];
     },
     sconto: async () => sconto,
-    aDO: (_, p, c = {}) => archivioStripeDigitale(o, p, c),
+    aDO: async (_, p, c = {}) => {
+      if (p === '/aula-impostazione') { if (c.valore !== undefined) { impostazioni.set(c.chiave, c.valore); return { ok: true }; } return { valore: impostazioni.get(c.chiave) ?? null }; }
+      return archivioStripeDigitale(o, p, c);
+    },
     utenteCollegato: async () => ({ ...io, materie: o.materieDi(io.email) }),
     dopoAcquistoMateria: async () => {},
   };
+  const fic = { chiamate: [], guasto: 0, documenti: 0 };
+  const impostazioni = new Map();
   t.mock.method(globalThis, 'fetch', async (u, opts) => {
+    if (String(u).startsWith('https://api-v2.fattureincloud.it')) {
+      const url = new URL(u), m = opts?.method || 'GET', corpo = opts?.body ? JSON.parse(opts.body) : null;
+      fic.chiamate.push([m, url.pathname, corpo]);
+      if (fic.guasto) { fic.guasto--; return Response.json({ error: { message: 'guasto' } }, { status: 500 }); }
+      if (url.pathname === '/user/companies') return Response.json({ data: { companies: [{ id: 7 }] } });
+      if (url.pathname === '/c/7/issued_documents' && m === 'GET') return Response.json({ data: [{ id: 1, numeration: '',
+        items_list: [{ name: 'Lezioni', vat: { id: 3 } }], payments_list: [{ payment_account: { id: 9 } }], ei_data: { vat_kind: 'I' } }] });
+      if (url.pathname === '/c/7/entities/clients') return Response.json({ data: { id: 55 } });
+      if (url.pathname === '/c/7/issued_documents' && m === 'POST') return Response.json({ data: { id: 100 + ++fic.documenti } });
+      if (url.pathname.endsWith('/email') && m === 'GET') return Response.json({ data: { default_sender_email: { id: 2 }, subject: 'Fattura', body: 'Ciao' } });
+      return Response.json({ data: {} });
+    }
     if (u === 'https://api.resend.com/emails') {
       assert.doesNotMatch(opts.body, /RSSMRA|Via Esempio/);
       if (JSON.parse(opts.body).to[0] === 'avvisi@example.test') {
@@ -174,6 +191,7 @@ function banco(t) {
     return { status: r.status, ...(await r.json()) };
   };
   return {
+    fic,
     db,
     o,
     io,
@@ -435,4 +453,43 @@ test('una materia aperta solo in demo si può comprare; una materia posseduta no
   const gia = await b.call('preventivo', sel);
   assert.equal(gia.status, 400);
   assert.match(gia.errore, /Hai già accesso/);
+});
+
+test('fattura automatica dell\'acquisto: una sola, inviata allo SdI e al cliente; riprova dopo un guasto', async (t) => {
+  const b = banco(t);
+  Object.assign(b.env, { FIC_TOKEN: 'token-test', AULA_FIC_INVIO: '1', FATTURE_DIGITALI: '1', FATTURE_DIGITALI_DAL: '2000-01-01T00:00:00.000Z' });
+  await b.call('checkout', acquista({ tipo: 'materia', slug: 'analisi-1' }, 4900));
+  const [s] = b.sessioni.values();
+  Object.assign(s, { status: 'complete', payment_status: 'paid', payment_intent: 'pi_fattura' });
+  b.fic.guasto = 1;
+  await eventoDigitale(b.env, b.h, { type: 'checkout.session.completed', data: { object: s } });
+  let r = b.o.riga('SELECT fattura, fattura_stato, fattura_tentativi FROM ordini_stripe');
+  assert.equal(r.fattura, null); assert.match(r.fattura_stato, /^errore/); assert.equal(r.fattura_tentativi, 1);
+  // il controllo orario riprova: fattura creata, inviata allo SdI e mandata al cliente
+  await recuperaOrdiniDigitali(b.env, b.h);
+  await eventoDigitale(b.env, b.h, { type: 'checkout.session.completed', data: { object: s } });
+  await recuperaOrdiniDigitali(b.env, b.h);
+  r = b.o.riga('SELECT fattura, fattura_stato FROM ordini_stripe');
+  assert.equal(r.fattura, '101'); assert.equal(r.fattura_stato, 'inviata e mandata al cliente');
+  const create = b.fic.chiamate.filter(([m, p]) => m === 'POST' && p === '/c/7/issued_documents');
+  assert.equal(create.length, 1, 'una sola fattura');
+  const doc = create[0][2].data;
+  assert.equal(doc.items_list[0].gross_price, 49);
+  assert.match(doc.items_list[0].name, /^Materiale digitale di studio: /);
+  assert.equal(doc.entity.tax_code, fattura.cf); assert.equal(doc.entity.ei_code, '0000000');
+  assert.equal(doc.ei_data.payment_method, 'MP08');
+  assert.ok(b.fic.chiamate.some(([m, p]) => m === 'POST' && p === '/c/7/issued_documents/101/e_invoice/send'));
+  const copia = b.fic.chiamate.find(([m, p]) => m === 'POST' && p === '/c/7/issued_documents/101/email');
+  assert.equal(copia[2].data.recipient_email, b.io.email);
+});
+
+test('fattura automatica spenta o ordine precedente alla data di inizio: nessuna fattura', async (t) => {
+  const b = banco(t);
+  Object.assign(b.env, { FIC_TOKEN: 'token-test', FATTURE_DIGITALI: '1', FATTURE_DIGITALI_DAL: '2999-01-01T00:00:00.000Z' });
+  await b.call('checkout', acquista({ tipo: 'materia', slug: 'analisi-1' }, 4900));
+  const [s] = b.sessioni.values();
+  Object.assign(s, { status: 'complete', payment_status: 'paid', payment_intent: 'pi_vecchio' });
+  await eventoDigitale(b.env, b.h, { type: 'checkout.session.completed', data: { object: s } });
+  await recuperaOrdiniDigitali(b.env, b.h);
+  assert.equal(b.fic.chiamate.length, 0);
 });

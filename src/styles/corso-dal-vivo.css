@@ -182,3 +182,25 @@
 .cdv-ritorno { margin: 0.8rem 0 0; padding: 0.6rem 0.85rem; border-radius: 8px; background: #e3f1e6; color: #1f6b3a; font-size: 0.92rem; font-weight: 600; }
 .cdv-riquadro .cdv-registro { margin-top: 0.2rem; }
 .cdv-riquadro .cdv-fine { margin: 1rem 0 0.2rem; }
+
+/* Pagamento semplificato (16/12/2026): «Paga X €» nel riquadro del saldo, poi le opzioni */
+.cdv-saldo-riga { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.6rem 1rem; flex-wrap: wrap; }
+.cdv-paga-ora { min-height: 3rem; padding: 0 1.3rem; border: 0; border-radius: 10px; background: var(--inchiostro); color: white; font: inherit; font-family: var(--ui); font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+.cdv-paga-ora:hover { background: color-mix(in srgb, var(--inchiostro) 85%, white); }
+.cdv-anticipo { min-height: 2.75rem; padding: 0 0.2rem; border: 0; background: none; color: var(--accento); font: inherit; font-family: var(--ui); font-size: 0.92rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cdv-paga-ora[hidden], .cdv-anticipo[hidden], .cdv-opz[hidden] { display: none; }
+.cdv-opz { display: grid; gap: 0.6rem; padding: 0.9rem 1rem 0.8rem; border: 1px solid var(--riga); border-radius: 10px; background: white; font-family: var(--ui); }
+.cdv-opz-primo { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0.1rem 0.8rem; width: 100%; padding: 0.85rem 1rem; border: 0; border-radius: 10px; background: var(--azione); color: white; font: inherit; text-align: left; cursor: pointer; }
+.cdv-opz-primo span { font-size: 1.05rem; font-weight: 700; }
+.cdv-opz-primo b { font-family: var(--titoli); font-size: 1.5rem; }
+.cdv-opz-primo small { grid-column: 1 / -1; font-size: 0.84rem; opacity: 0.9; }
+.cdv-opz-su { margin: 0.3rem 0 0; font-size: 0.9rem; color: var(--inchiostro-2); }
+.cdv-opz-altre { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.5rem; }
+.cdv-opz-altre button { display: grid; gap: 0.1rem; padding: 0.6rem 0.75rem; border: 1px solid var(--riga); border-radius: 10px; background: white; font: inherit; text-align: left; color: var(--inchiostro); cursor: pointer; }
+.cdv-opz-altre button:hover { border-color: var(--azione); background: color-mix(in srgb, var(--azione) 6%, white); }
+.cdv-opz-altre b { font-size: 0.95rem; }
+.cdv-opz-altre span { font-family: var(--titoli); font-size: 1.15rem; font-weight: 700; }
+.cdv-opz-altre small { font-size: 0.76rem; color: var(--inchiostro-2); }
+.cdv-opz-chiudi { justify-self: start; min-height: 2.4rem; padding: 0 0.2rem; border: 0; background: none; color: var(--inchiostro-2); font: inherit; font-size: 0.88rem; text-decoration: underline; cursor: pointer; }
+.cdv-opz button:disabled { opacity: 0.6; cursor: default; }
+@media (max-width: 720px) { .cdv-paga-ora { width: 100%; } }

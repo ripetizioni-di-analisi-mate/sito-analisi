@@ -1,6 +1,7 @@
 // Aula: pagamento delle lezioni con Stripe (richiesta di Carmine del 16/12/2026: «l'importante è che sia tutto automatico»).
 // Lo studente sceglie quante lezioni pagare dalla sua pagina (Account o /corso-dal-vivo) e va su Stripe Checkout, dove
-// paga con la carta oppure con un bonifico SEPA verso un IBAN di Stripe riservato a lui (metodo «customer_balance»).
+// paga con la carta (Apple Pay e Google Pay compresi). Il bonifico SEPA verso un IBAN di Stripe riservato a lui
+// (metodo «customer_balance») è pronto ma spento: si accende con AULA_BONIFICO_STRIPE = "1" (scelta di Carmine del 16/12/2026).
 // Quando il pagamento è confermato (subito con la carta, all'arrivo del bonifico) il sito lo registra nell'Aula e parte
 // la fattura su Fatture in Cloud (emettiFattura in worker/aula.mjs). Fonti dell'esito, nell'ordine:
 //  1) webhook di Stripe (/api/stripe/webhook): checkout.session.completed, async_payment_succeeded/failed, expired;
@@ -16,11 +17,17 @@ const tondo = (x) => Math.round(x * 100) / 100;
 const oggiRoma = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(Date.now());
 
 // Importo di un pagamento: n lezioni del corso più, se lo studente lo sceglie, le lezioni precedenti all'iscrizione in attesa.
+// Con n almeno pari alle lezioni non pagate si paga il saldo esatto delle lezioni (q.dovuto, che tiene conto dei pagamenti
+// parziali) più le lezioni in anticipo; con n più piccolo, n lezioni a prezzo pieno.
 export function importoPagamento(isc, n, conArretrate) {
-  const q = isc.quadro;
+  const q = isc.quadro, prezzo = isc.corso.prezzo;
   const lezioni = Math.max(0, Math.min(MAX_LEZIONI, Math.floor(Number(n) || 0)));
   const arretrate = conArretrate ? tondo(q.arretrate?.daPagare || 0) : 0;
-  return { lezioni, arretrate, importo: tondo(lezioni * isc.corso.prezzo + arretrate) };
+  const nonPagate = q.nonPagate || 0;
+  const lezioniEuro = lezioni >= nonPagate && nonPagate > 0
+    ? Math.max(0, q.dovuto || 0) + (lezioni - nonPagate) * prezzo
+    : lezioni * prezzo;
+  return { lezioni, arretrate, importo: tondo(lezioniEuro + arretrate) };
 }
 
 // Apre la pagina di pagamento di Stripe. h = { aDO, origine }
@@ -47,9 +54,12 @@ export async function apriPagamento(env, h, { studente, iscrizione, lezioni, con
   const meta = { aula_pagamento: '1', corso: c.id, studente: studente.id, lezioni: String(n), arretrate: String(arretrate) };
   const s = await stripe(env, 'POST', '/checkout/sessions', {
     mode: 'payment', locale: 'it', customer: cliente, client_reference_id: 'aula-' + studente.id,
-    payment_method_types: { 0: 'card', 1: 'customer_balance' },
-    payment_method_options: { customer_balance: { funding_type: 'bank_transfer',
-      bank_transfer: { type: 'eu_bank_transfer', eu_bank_transfer: { country: env.AULA_IBAN_PAESE || 'IE' } } } },
+    // Dal 16/12/2026 solo carta (scelta di Carmine). Il bonifico su Stripe si riaccende con AULA_BONIFICO_STRIPE = "1".
+    ...(env.AULA_BONIFICO_STRIPE === '1' ? {
+      payment_method_types: { 0: 'card', 1: 'customer_balance' },
+      payment_method_options: { customer_balance: { funding_type: 'bank_transfer',
+        bank_transfer: { type: 'eu_bank_transfer', eu_bank_transfer: { country: env.AULA_IBAN_PAESE || 'IE' } } } },
+    } : { payment_method_types: { 0: 'card' } }),
     line_items: { 0: { quantity: 1, price_data: { currency: 'eur', unit_amount: Math.round(importo * 100), product_data: { name: nome } } } },
     metadata: meta,
     payment_intent_data: { description: nome, metadata: meta },

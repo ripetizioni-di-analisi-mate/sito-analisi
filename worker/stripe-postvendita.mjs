@@ -26,7 +26,7 @@ export function creaTabellePostvendita(sql) {
 const daOrdini = ` FROM ordini_stripe o
   LEFT JOIN recessi_digitali d ON d.ordine_id = o.id
   LEFT JOIN rimborsi_digitali r ON r.ordine_id = o.id `;
-const campi = `o.id,o.email,o.in_centesimi,o.pagato,o.pagamento,o.ordine,o.fatturazione,
+const campi = `o.id,o.email,o.in_centesimi,o.pagato,o.pagamento,o.ordine,o.fatturazione,o.fattura,o.fattura_stato,
   d.nome AS dichiarante,d.recapito,d.inviato,d.lingua AS lingua_recesso,d.conferma,d.avviso,
   COALESCE(r.confermati,0) AS rimborsati,COALESCE(r.in_attesa,0) AS in_attesa`;
 const pagato = "o.stato='pagato'";
@@ -213,6 +213,7 @@ async function paginaVendite(env,aDO,url) {
     const residuo=x.in_centesimi-x.rimborsati;
     return `<article id="o-${esc(x.id)}"><h2>${esc(t)} · ${euro(x.in_centesimi)}</h2><p>${esc(dataOra(x.pagato))} · ${esc(x.email)}<br>Ordine ${esc(x.id)}</p>
       <details><summary>Dati fattura</summary><p>${fattura.map(esc).join('<br>')}</p><small>Pagamento ${esc(x.pagamento)}</small></details>
+      <p>Fattura: ${x.fattura ? esc(x.fattura_stato||'creata')+' (Fatture in Cloud n. '+esc(x.fattura)+')' : x.fattura_stato ? esc(x.fattura_stato) : 'non ancora emessa dal sito'}</p>
       ${ritiro}<p>Rimborsato: ${euro(x.rimborsati)}.${x.in_attesa?' Operazione in elaborazione su Stripe.':''}</p>
       ${residuo===0 && ordine.chiavi?.some(k=>k.startsWith('video-')) ? '<p>Controlla anche le autorizzazioni delle cartelle video su Google Drive.</p>' : ''}
       <form method="post" action="${ADMIN}/aggiorna"><input type="hidden" name="id" value="${esc(x.id)}"><button>Aggiorna da Stripe</button></form>

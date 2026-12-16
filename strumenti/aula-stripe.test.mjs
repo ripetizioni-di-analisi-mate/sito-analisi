@@ -64,7 +64,8 @@ test('Stripe: pagina di pagamento, bonifico in attesa, arrivo del bonifico, cart
   const aDO = async (env, path, c = {}) => call(path, { ...c, oggi: '2026-12-03' });
   const fatture = [];
   const h = { aDO, origine: 'https://sito.test', emettiFattura: async (env, a, id) => { fatture.push(id); } };
-  const env = { STRIPE_SECRET_KEY: 'sk_test' };
+  // il bonifico su Stripe è spento di base (16/12/2026): qui si prova acceso
+  const env = { STRIPE_SECRET_KEY: 'sk_test', AULA_BONIFICO_STRIPE: '1' };
   const sessioni = new Map(), chiamate = [];
   let pi = { id: 'pi_1', status: 'requires_action', payment_method: { type: 'customer_balance' },
     next_action: { display_bank_transfer_instructions: { hosted_instructions_url: 'https://pay.stripe.test/istruzioni' } } };
@@ -122,7 +123,10 @@ test('Stripe: pagina di pagamento, bonifico in attesa, arrivo del bonifico, cart
 
   // carta: pagamento subito; il ricontrollo (ritorno dello studente) basta anche senza webhook
   pi = { id: 'pi_1', status: 'succeeded', payment_method: { type: 'card' } };
-  await S.apriPagamento(env, h, { studente: { ...studente.studente, stripe: 'cus_1' }, iscrizione: isc, lezioni: 2, email: 'anna@x.it' });
+  await S.apriPagamento({ STRIPE_SECRET_KEY: 'sk_test' }, h, { studente: { ...studente.studente, stripe: 'cus_1' }, iscrizione: isc, lezioni: 2, email: 'anna@x.it' });
+  const soloCarta = chiamate.filter(([m, p]) => m === 'POST' && p === '/v1/checkout/sessions')[1][2];
+  assert.equal(soloCarta.get('payment_method_types[0]'), 'card');
+  assert.equal(soloCarta.get('payment_method_types[1]'), null, 'senza AULA_BONIFICO_STRIPE solo carta');
   const sid2 = [...sessioni.keys()][1];
   sessioni.set(sid2, { ...sessioni.get(sid2), status: 'complete', payment_status: 'paid' });
   await S.riconciliaAula(env, h, { studente: s, sessione: sid2 });
