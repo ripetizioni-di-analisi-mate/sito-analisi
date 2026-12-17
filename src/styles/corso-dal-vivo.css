@@ -204,3 +204,15 @@
 .cdv-opz-chiudi { justify-self: start; min-height: 2.4rem; padding: 0 0.2rem; border: 0; background: none; color: var(--inchiostro-2); font: inherit; font-size: 0.88rem; text-decoration: underline; cursor: pointer; }
 .cdv-opz button:disabled { opacity: 0.6; cursor: default; }
 @media (max-width: 720px) { .cdv-paga-ora { width: 100%; } }
+
+/* Account GM (17/12/2026, Carmine): appartiene a tutti i corsi e sceglie quale controllare (src/scripts/corso-dal-vivo.mjs) */
+.cdv-gm-scelta { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.35rem 0.6rem; margin: 0.75rem 0 0.2rem; font-family: var(--ui); }
+.cdv-gm-eti { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; border-radius: 999px; padding: 0.12rem 0.6rem; background: var(--carta-2); color: var(--inchiostro-2); }
+.cdv-gm-su { font-size: 0.86rem; color: var(--inchiostro-2); }
+.cdv-gm-scelta select { grid-column: 1 / -1; width: 100%; min-height: 2.75rem; padding: 0 0.7rem; border: 1px solid var(--riga); border-radius: 8px; background: white; font: inherit; font-size: 0.95rem; color: var(--inchiostro); }
+.cdv-gm-nota { font-size: 0.8rem; }
+.cdv-gm-quadro { margin: 0.9rem 0 0; padding: 0.7rem 0.85rem; border: 1px solid var(--riga); border-radius: 8px; background: var(--carta); font-size: 0.88rem; line-height: 1.45; }
+.cdv-gm-quadro p { margin: 0; }
+.cdv-gm-quadro p + p { margin-top: 0.3rem; font-weight: 600; }
+.cdv-gm-ok { color: #1f6b3a; }
+.cdv-gm-manca { color: #8a4300; }

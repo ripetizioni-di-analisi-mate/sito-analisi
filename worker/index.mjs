@@ -2387,8 +2387,9 @@ export default {
       }).on('html', {
         element(e) {
           // le materie gratuite con account non sono «sbloccate»: niente spunta né protezioni delle materie acquistate
-          // «sfondo-prova»: sfondo bianco in prova, solo per gli account GM (src/components/SfondoProva.astro).
-          const classi = [(e.getAttribute('class') || ''), io ? 'collegato' : '', sbloccataQui && !(info && conAccount(info.materia)) ? 'sbloccato' : '', io.gm ? 'sfondo-prova' : ''].filter(Boolean).join(' ').trim();
+          // «sfondo-prova» (sfondo bianco, src/components/SfondoProva.astro) era solo per gli account GM; dal 17/12/2026 i GM
+          // vedono il sito con la stessa grafica degli altri account (richiesta di Carmine). Per riaccenderla: io.gm ? 'sfondo-prova' : ''.
+          const classi = [(e.getAttribute('class') || ''), io ? 'collegato' : '', sbloccataQui && !(info && conAccount(info.materia)) ? 'sbloccato' : ''].filter(Boolean).join(' ').trim();
           e.setAttribute('class', classi);
           e.setAttribute('data-materie', io.materie.join(' '));
           // demo di 24 ore: scadenze delle prove in corso e prove terminate da segnalare (src/components/DemoMateria.astro)

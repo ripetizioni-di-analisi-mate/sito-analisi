@@ -7,8 +7,12 @@ const lezioni = (n) => `${n} ${n === 1 ? 'lezione' : 'lezioni'}`;
 const VIDEO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>';
 const PDF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>';
 
-export async function leggi(sessione) {
-  const r = await fetch('/api/aula/io' + (sessione ? '?sessione=' + encodeURIComponent(sessione) : ''), { credentials: 'same-origin', cache: 'no-store' }).catch(() => null);
+// `gm`: corso da guardare con l'account GM (17/12/2026); il sito lo ignora per gli altri account.
+export async function leggi(sessione, gm) {
+  const q = new URLSearchParams();
+  if (sessione) q.set('sessione', sessione);
+  if (gm !== undefined) q.set('gm', gm || '');
+  const r = await fetch('/api/aula/io' + (q.size ? '?' + q : ''), { credentials: 'same-origin', cache: 'no-store' }).catch(() => null);
   if (!r) return { errore: 'rete' };
   if (r.status === 401) return { errore: 'accesso' };
   return r.ok ? r.json() : { errore: 'rete' };
@@ -138,12 +142,13 @@ function attivaPaga(contenitore) {
 
 const quandoLezione = (l) => (l.senzaData ? 'prima dell’Aula' : data(l.giorno));
 function registro(i) {
+  const gm = i.vistaGm ? '?gm=1' : '';
   if (!i.lezioni.length) return '<p class="cdv-nota">Le lezioni compaiono qui dopo la prima, con argomenti, video e PDF.</p>';
   // Lezioni dello storico (svolte prima dell'Aula, inserite da Carmine): niente «in arrivo», e senza data vera «prima dell'Aula».
   const vuoto = (l) => (l.prima ? '<span class="cdv-arrivo">—</span>' : '<span class="cdv-arrivo">in arrivo</span>');
   const righe = i.lezioni.map((l) => `<tr><td class="cdv-n">${l.n ?? ''}</td>
     <td class="cdv-t">${l.contenuto ? esc(l.contenuto) : l.prima ? 'Lezione svolta prima dell’Aula' : '<span class="cdv-attesa">Argomenti in arrivo</span>'}<small>${esc(quandoLezione(l))}</small></td>
-    <td class="cdv-c">${l.video ? `<a class="cdv-tasto" href="/aula/video/${esc(l.id)}" target="_blank" rel="noopener" aria-label="Video della lezione ${l.n ?? ''}">${VIDEO}</a>` : vuoto(l)}</td>
+    <td class="cdv-c">${l.video ? `<a class="cdv-tasto" href="/aula/video/${esc(l.id)}${gm}" target="_blank" rel="noopener" aria-label="Video della lezione ${l.n ?? ''}">${VIDEO}</a>` : vuoto(l)}</td>
     <td class="cdv-c">${l.pdf ? `<a class="cdv-tasto" href="${esc(l.pdf)}" target="_blank" rel="noopener" aria-label="PDF della lezione ${l.n ?? ''}">${PDF}</a>` : vuoto(l)}</td></tr>`).join('');
   return `<table class="cdv-registro"><thead><tr><th scope="col">N°</th><th scope="col">Che cosa abbiamo fatto</th><th scope="col" class="cdv-c">Video</th><th scope="col" class="cdv-c">PDF</th></tr></thead><tbody>${righe}</tbody></table>`;
 }
@@ -231,6 +236,7 @@ const avvisi = () => `<ul class="cdv-avvisi">
 // Tutto il corso in un blocco: saldo, pagamento, registro già aperto, pagamenti. Uguale nell'Account e nella pagina del corso.
 function corpoCorso(d, i, account) {
   const c = i.corso, attivo = i.stato === 'attivo';
+  if (i.vistaGm) return corpoGm(i, account);
   const pagamenti = (d.pagamenti || []).filter((p) => p.corso === c.id);
   const h = account ? 'h3' : 'h2';
   return `${attivo ? `<a class="cdv-entra" href="/aula/entra/${esc(c.id)}" target="_blank" rel="noopener">${VIDEO} Entra in lezione</a>` : ''}
@@ -242,6 +248,7 @@ function corpoCorso(d, i, account) {
     ${attivo ? '<p class="cdv-fine"><button type="button" class="cdv-lascia" data-cdv-lascia>Lascio il corso</button></p>' : ''}`;
 }
 function attivaCorpo(contenitore, d, i, dopo) {
+  if (i.vistaGm) return;
   confermaLascia(contenitore, i.corso.id, dopo);
   attivaPrecedenti(contenitore, i, dopo);
   attivaPaga(contenitore);
@@ -261,9 +268,40 @@ function avvisoRitorno(d, i) {
   return `<p class="cdv-ritorno" role="status">${inAttesa ? 'Bonifico registrato: risulta pagato appena arriva l’importo.' : pagato ? 'Pagamento ricevuto, grazie!' : 'Se hai completato il pagamento, fra poco lo trovi qui.'}</p>`;
 }
 
+// ---------- account GM: fa parte di tutti i corsi e sceglie quale controllare (17/12/2026, Carmine) ----------
+// Il registro è quello che vede un iscritto, con tutte le lezioni del corso; niente saldo, pagamenti né «Lascio il corso».
+const CHIAVE_GM = 'cdv-gm-corso';
+const corsoGm = () => { try { return localStorage.getItem(CHIAVE_GM) || ''; } catch { return ''; } };
+function sceltaGm(d) {
+  const corsi = d.gm.corsi || [];
+  const gruppo = (titolo, lista) => (lista.length ? `<optgroup label="${titolo}">${lista.map((c) => `<option value="${esc(c.id)}"${c.id === d.gm.scelto ? ' selected' : ''}>${esc(c.nome)}${c.materia && !c.nome.includes(c.materia) ? ' · ' + esc(c.materia) : ''} (${c.iscritti} ${c.iscritti === 1 ? 'iscritto' : 'iscritti'}, ${lezioni(c.lezioni)})</option>`).join('')}</optgroup>` : '');
+  return `<label class="cdv-gm-scelta"><span class="cdv-gm-eti">Vista GM</span><span class="cdv-gm-su">Corso da controllare</span>
+    <select data-gm-corso>${gruppo('Gruppi attivi', corsi.filter((c) => c.tipo === 'gruppo' && c.stato !== 'chiuso'))}${gruppo('Gruppi chiusi', corsi.filter((c) => c.tipo === 'gruppo' && c.stato === 'chiuso'))}${gruppo('Individuali', corsi.filter((c) => c.tipo !== 'gruppo'))}</select></label>`;
+}
+function attivaSceltaGm(contenitore, ricarica) {
+  contenitore.querySelector('[data-gm-corso]')?.addEventListener('change', (e) => {
+    try { localStorage.setItem(CHIAVE_GM, e.target.value); } catch { /* niente */ }
+    ricarica(e.target.value);
+  });
+}
+function corpoGm(i, account) {
+  const h = account ? 'h3' : 'h2', l = i.lezioni;
+  const senzaPdf = l.filter((x) => !x.pdf && !x.prima).length, senzaVideo = l.filter((x) => !x.video && !x.prima).length;
+  const controllo = !l.length ? 'Nessuna lezione registrata.'
+    : !senzaPdf && !senzaVideo ? 'Tutte le lezioni hanno PDF e video.'
+    : [senzaPdf ? `${senzaPdf === 1 ? '1 lezione' : senzaPdf + ' lezioni'} senza PDF` : '', senzaVideo ? `${senzaVideo === 1 ? '1 lezione' : senzaVideo + ' lezioni'} senza video` : ''].filter(Boolean).join(' · ') + '.';
+  return `${i.corso.meet ? `<a class="cdv-entra" href="/aula/entra/${esc(i.corso.id)}?gm=1" target="_blank" rel="noopener">${VIDEO} Entra in lezione</a>
+    <p class="cdv-nota cdv-gm-nota">Da qui entri nella stanza senza registrare la lezione: la lezione la conta «Apri l'aula» dal pannello.</p>` : ''}
+    <div class="cdv-gm-quadro"><p><b>${i.iscritti.length ? (i.iscritti.length === 1 ? '1 iscritto' : i.iscritti.length + ' iscritti') : 'Nessun iscritto'}</b>${i.iscritti.length ? ': ' + esc(i.iscritti.join(', ')) : ''}</p>
+      <p class="${senzaPdf || senzaVideo ? 'cdv-gm-manca' : 'cdv-gm-ok'}">${esc(controllo)}</p></div>
+    <${h} class="cdv-sez">Lezioni svolte <span>${l.length}</span></${h}>
+    ${registro(i)}`;
+}
+
 // ---------- riquadro dell'Account: il corso intero, già aperto ----------
-export async function riquadroAccount(contenitore) {
-  const d = await leggi();
+export async function riquadroAccount(contenitore, gm = corsoGm()) {
+  const d = await leggi(undefined, gm);
+  if (d.gm) return riquadroGm(contenitore, d);
   const corsi = d.errore ? [] : visibili(d);
   contenitore.hidden = !corsi.length;
   contenitore.innerHTML = corsi.map((i) => {
@@ -283,17 +321,38 @@ export async function riquadroAccount(contenitore) {
   if (corsi.length && location.hash === '#corso-dal-vivo') contenitore.scrollIntoView();
 }
 
+async function riquadroGm(contenitore, d) {
+  const i = d.iscrizioni[0];
+  contenitore.hidden = false;
+  contenitore.innerHTML = `<section class="cdv-riquadro cdv-gm">
+    <div class="cdv-testa"><span class="cdv-su">Corsi dal vivo</span>${i ? `<a class="cdv-apri" href="/corso-dal-vivo?c=${esc(i.corso.id)}">Apri a tutta pagina</a>` : ''}</div>
+    ${d.gm.corsi.length ? sceltaGm(d) : '<p class="cdv-nota">Nell\'Aula non c\'è ancora nessun corso.</p>'}
+    ${i ? `<h2 class="cdv-nome">${titolo(i.corso)}</h2>${i.corso.orari ? `<p class="cdv-orari">${esc(i.corso.orari)} · su Google Meet</p>` : ''}${corpoCorso(d, i, true)}` : ''}
+  </section>`;
+  attivaSceltaGm(contenitore, (id) => riquadroAccount(contenitore, id));
+  if (location.hash === '#corso-dal-vivo') contenitore.scrollIntoView();
+}
+
 // ---------- pagina del corso ----------
-export async function paginaCorso(contenitore) {
-  const d = await leggi(sessioneRitorno());
+export async function paginaCorso(contenitore, gm) {
+  const voluto = new URLSearchParams(location.search).get('c');
+  const d = await leggi(sessioneRitorno(), gm ?? voluto ?? corsoGm());
   const qui = encodeURIComponent(location.pathname + location.search);
   if (d.errore === 'accesso') {
     contenitore.innerHTML = `<h1>Corso dal vivo</h1><div class="cdv-avviso"><p>Per vedere il tuo corso accedi con l'account del sito.</p><div class="cdv-azioni"><a class="bottone-primario" href="/accedi?dopo=${qui}">Accedi</a></div></div>`;
     return;
   }
   if (d.errore) { contenitore.innerHTML = '<h1>Corso dal vivo</h1><p class="cdv-nota">La pagina non risponde in questo momento. Riprova fra poco.</p>'; return; }
+  if (d.gm) {
+    const i = d.iscrizioni[0];
+    contenitore.innerHTML = `<a class="cdv-indietro" href="/account#corso-dal-vivo">‹ Il tuo account</a>
+      <p class="sopratitolo">Corsi dal vivo</p>${d.gm.corsi.length ? sceltaGm(d) : ''}
+      ${i ? `<h1>${titolo(i.corso)}</h1>${i.corso.orari ? `<p class="cdv-orari">${esc(i.corso.orari)} · su Google Meet</p>` : ''}${corpoCorso(d, i, false)}` : '<h1>Corsi dal vivo</h1><p class="cdv-nota">Nell\'Aula non c\'è ancora nessun corso.</p>'}`;
+    if (i) document.title = `${i.corso.nome} · Corso dal vivo`;
+    attivaSceltaGm(contenitore, (id) => { history.replaceState(null, '', '/corso-dal-vivo?c=' + encodeURIComponent(id)); paginaCorso(contenitore, id); });
+    return;
+  }
   const tutte = d.iscrizioni || [];
-  const voluto = new URLSearchParams(location.search).get('c');
   const i = tutte.find((x) => x.corso.id === voluto) || (tutte.length === 1 ? tutte[0] : visibili(d).length === 1 ? visibili(d)[0] : null);
   if (!tutte.length) {
     contenitore.innerHTML = '<h1>Corso dal vivo</h1><div class="cdv-avviso"><p>Con questo account non risulti iscritto a un corso dal vivo. Se Carmine ti ha mandato il link del gruppo, aprilo da qui dopo aver fatto l\'accesso.</p><div class="cdv-azioni"><a class="bottone-secondario" href="/corsi-di-gruppo">Come funzionano i corsi di gruppo</a></div></div>';

@@ -259,6 +259,39 @@ export function archivioAula(o, pathname, c) {
       return { studente: { id: s.id, nome: s.nome, cognome: s.cognome, email: s.email, google: s.google || s.email, telefono: s.telefono, stripe: s.stripe || null,
         fatturazione: JSON.parse(s.fatturazione || '{}') }, iscrizioni: iscr, pagamenti, attesa };
     }
+    case '/aula-gm-vista': { // account GM (17/12/2026, Carmine): appartiene a tutti i corsi e sceglie dall'Account quale guardare
+      const conta = (sql, ...a) => o.riga(sql, ...a).n;
+      const corsi = o.righe('SELECT id, tipo, nome, materia, orari, stato, prezzo, ogni, meet, creato FROM aula_corsi ORDER BY creato DESC').map((co) => ({
+        id: co.id, tipo: co.tipo, nome: co.nome, materia: co.materia, stato: co.stato,
+        iscritti: conta("SELECT COUNT(*) AS n FROM aula_iscrizioni WHERE corso = ? AND stato = 'attivo'", co.id),
+        lezioni: conta('SELECT COUNT(*) AS n FROM aula_lezioni WHERE corso = ? AND annullata = 0', co.id),
+      }));
+      // Corso scelto; altrimenti il gruppo attivo più recente (poi qualsiasi corso).
+      const co = (c.corso && corso(c.corso)) || corso((corsi.find((x) => x.tipo === 'gruppo' && x.stato === 'attivo') || corsi[0] || {}).id || '-');
+      if (!co) return { corsi, iscrizione: null };
+      // Registro completo del corso, come lo vede un iscritto dal primo giorno: nessun saldo, nessun pagamento.
+      const num = numeri(co.id);
+      const lez = o.righe('SELECT id, giorno, contenuto, video, pdf, storico, data_finta, verifica, durata FROM aula_lezioni WHERE corso = ? AND annullata = 0 ORDER BY giorno DESC', co.id)
+        .map((l) => ({ id: l.id, n: num.get(l.id), giorno: l.giorno, contenuto: l.contenuto || '', video: Boolean(l.video), pdf: l.pdf || '',
+          ...(l.storico ? { prima: true, ...(l.data_finta ? { senzaData: true } : {}) } : {}), verifica: l.verifica || null, durata: l.durata ?? null }));
+      const quadro = { fatte: lez.length, pagato: 0, dovuto: 0, nonPagate: 0, credito: 0, gialloDal: null, ritardo: 0, colore: 'verde', assenze: 0,
+        arretrate: { n: 0, importo: 0, pagate: [], richieste: 0, daPagare: 0, prezzo: AULA.arretrata }, verso: co.tipo === 'gruppo' ? 0 : null, ogni: co.ogni, prezzo: co.prezzo, daPagare: 0 };
+      const iscritti = o.righe(`SELECT s.nome, s.cognome FROM aula_iscrizioni i JOIN aula_studenti s ON s.id = i.studente
+        WHERE i.corso = ? AND i.stato = 'attivo' ORDER BY s.cognome, s.nome`, co.id).map((s) => `${s.nome} ${s.cognome}`.trim());
+      return { corsi, iscrizione: {
+        vistaGm: true, iscritti,
+        corso: { id: co.id, tipo: co.tipo, nome: co.nome, materia: co.materia, orari: co.orari, stato: co.stato, prezzo: co.prezzo, ogni: co.ogni, meet: Boolean(co.meet) },
+        stato: 'attivo', dal: lez.length ? lez[lez.length - 1].giorno : oggi, al: null, causale: '', quadro, lezioni: lez, precedenti: [], prezzoArretrata: AULA.arretrata,
+      } };
+    }
+    case '/aula-gm-video': { // file del video di una lezione, per l'account GM (nessuna richiesta di accesso da registrare)
+      const l = o.riga('SELECT video FROM aula_lezioni WHERE id = ? AND annullata = 0', c.lezione);
+      return l?.video ? { ok: true, file: l.video } : { ok: false };
+    }
+    case '/aula-gm-meet': { // stanza di Meet del corso, per l'account GM: si entra senza registrare la lezione
+      const co = corso(c.corso);
+      return { ok: Boolean(co), meet: co?.meet || '' };
+    }
     case '/aula-sblocca-annulla': { // lo studente ritira le richieste non ancora pagate
       const co = corso(c.corso), isc = co && o.riga('SELECT * FROM aula_iscrizioni WHERE corso = ? AND studente = ?', co.id, c.studente);
       if (!isc) return { ok: false };
@@ -1044,6 +1077,15 @@ export async function gestisciAula(req, env, ctx, p, h) {
   if (p === '/api/aula/io') { // riquadro dell'Account e pagina del corso
     const { io, id } = await studenteCollegato();
     if (!io) return json({ errore: 'accesso' }, 401, privato);
+    // Account GM (17/12/2026, Carmine): fa parte di tutti i corsi e sceglie dall'Account quale controllare (PDF, video, registro).
+    // Solo con ?gm=: il richiamo nell'indice e le altre chiamate restano quelle di un account qualsiasi.
+    if (io.gm && url.searchParams.has('gm')) {
+      const v = await aDO(env, '/aula-gm-vista', { corso: url.searchParams.get('gm') || '' });
+      const iscrizioni = v.iscrizione ? [v.iscrizione] : [];
+      for (const i of iscrizioni) for (const l of i.lezioni) l.pdf = l.pdf ? linkDrive(l.pdf) : '';
+      return json({ gm: { corsi: v.corsi, scelto: v.iscrizione?.corso.id || null }, iscrizioni, pagamenti: [], attesa: [],
+        studente: { google: io.email }, pagaOnline: false, whatsapp: AULA.whatsapp }, 200, privato);
+    }
     if (!id) return json({ iscrizioni: [], pagamenti: [] }, 200, privato);
     // Ritorno da Stripe: l'esito si controlla subito, senza aspettare l'avviso del webhook.
     const sessione = url.searchParams.get('sessione');
@@ -1056,14 +1098,25 @@ export async function gestisciAula(req, env, ctx, p, h) {
       fatturaAutomatica: env.AULA_FIC === '1' && env.AULA_FIC_INVIO === '1', whatsapp: AULA.whatsapp }, 200, privato);
   }
   if (p.startsWith('/aula/entra/')) {
-    const { id } = await studenteCollegato();
+    const { io, id } = await studenteCollegato();
+    // Account GM: entra nella stanza come osservatore, senza registrare la lezione (la conta «Apri l'aula» dal pannello).
+    if (io?.gm && url.searchParams.has('gm')) {
+      const r = await aDO(env, '/aula-gm-meet', { corso: p.split('/').pop() });
+      if (r.meet) return Response.redirect(r.meet, 302);
+      return pagina('<h1>Lezione</h1><p>Questo corso non ha ancora la stanza di Meet.</p><p><a class="tasto" href="/account#corso-dal-vivo">Torna al tuo account</a></p>', 'Corso dal vivo');
+    }
     if (!id) return Response.redirect(`${origine}/accedi?dopo=${encodeURIComponent('/account#corso-dal-vivo')}`, 302);
     const r = await aDO(env, '/aula-entra', { corso: p.split('/').pop(), chi: id, verifica: await meetCollegato(env, aDO).catch(() => false) });
     if (r.ok && r.meet) return Response.redirect(r.meet, 302);
     return pagina(`<h1>Lezione</h1><p>${r.ok ? 'Il link della lezione non è ancora pronto: scrivi a Carmine su WhatsApp.' : 'Non risulti iscritto a questo corso.'}</p><p><a class="tasto" href="/account#corso-dal-vivo">Torna al tuo account</a></p>`, 'Corso dal vivo');
   }
   if (p.startsWith('/aula/video/')) {
-    const { id } = await studenteCollegato();
+    const { io, id } = await studenteCollegato();
+    if (io?.gm && url.searchParams.has('gm')) { // account GM: il video si apre direttamente su Drive
+      const r = await aDO(env, '/aula-gm-video', { lezione: p.split('/').pop() });
+      if (r.ok) return Response.redirect(linkDrive(r.file), 302);
+      return pagina('<h1>Video</h1><p>Il video di questa lezione non c’è ancora.</p><p><a class="tasto" href="/account#corso-dal-vivo">Torna al tuo account</a></p>', 'Corso dal vivo');
+    }
     if (!id) return Response.redirect(`${origine}/accedi?dopo=${encodeURIComponent('/account#corso-dal-vivo')}`, 302);
     const r = await aDO(env, '/aula-video-clic', { lezione: p.split('/').pop(), studente: id });
     if (!r.ok) return pagina('<h1>Video</h1><p>Il video di questa lezione non è disponibile per il tuo account.</p><p><a class="tasto" href="/account#corso-dal-vivo">Torna al tuo account</a></p>', 'Corso dal vivo');
