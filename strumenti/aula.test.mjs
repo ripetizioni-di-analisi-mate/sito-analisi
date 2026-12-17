@@ -306,11 +306,11 @@ test('modifica e cancellazione dal pannello: corso, iscrizione, studente, lezion
   call('/aula-elimina', { tipo: 'iscrizione', corso: 'g', studente: ciro });
   assert.equal(conta('aula_iscrizioni'), 2);
 
-  // lezione: solo se annullata
+  // lezione: quella di oggi registrata dall'entrata si annulla soltanto; annullata (o di un giorno passato) si cancella del tutto
   const l = o.riga("SELECT id FROM aula_lezioni WHERE corso = 'g' AND giorno = '2026-12-03'").id;
-  assert.equal(call('/aula-elimina', { tipo: 'lezione', id: l }).ok, false);
+  assert.equal(call('/aula-elimina', { tipo: 'lezione', id: l, oggi: '2026-12-03' }).ok, false);
   call('/aula-lezione-annulla', { id: l, annullata: true });
-  assert.equal(call('/aula-elimina', { tipo: 'lezione', id: l }).ok, true);
+  assert.equal(call('/aula-elimina', { tipo: 'lezione', id: l, oggi: '2026-12-03' }).ok, true);
   assert.equal(o.riga("SELECT COUNT(*) AS n FROM aula_lezioni WHERE corso = 'g'").n, 1);
 
   // una fattura emessa blocca la cancellazione
@@ -415,18 +415,21 @@ test('storico dei ragazzi già seguiti: lezioni e saldi inseriti a mano, link pe
   call('/aula-studente-storico', { corso: 'i1', studente: marco.studente, saldate: 9, oggi: '2026-12-16' });
   r = riga('2026-12-16', 'i1', marco.studente);
   assert.equal(r.credito, 1); assert.equal(r.colore, 'verde');
+  // dal 17/12/2026 un pagamento per lezione (le 8 lezioni) più la lezione pagata in anticipo, tutti senza fattura
   const ps = o.righe("SELECT * FROM aula_pagamenti WHERE studente = ?", marco.studente);
-  assert.equal(ps.length, 1); assert.equal(ps[0].fattura_stato, 'fuori-sito'); assert.equal(ps[0].importo, 360);
-  // prezzo corretto (40 → 30): le 9 lezioni saldate prima dell'Aula restano 9, il saldo si ricalcola
+  assert.equal(ps.length, 9); assert.ok(ps.every((x) => x.fattura_stato === 'fuori-sito'));
+  assert.equal(ps.filter((x) => x.lezione).length, 8); assert.equal(ps.find((x) => !x.lezione).importo, 40);
+  assert.ok(Object.values(r.perLezione).every((x) => x.s === 'pagata' && x.importo === 40));
+  // prezzo corretto (40 → 30): le lezioni pagate una per una restano pagate con il loro importo, il credito si ricalcola
   call('/aula-paga', { corso: 'i1', studente: marco.studente, importo: 40, fonte: 'manuale', oggi: '2026-12-16' });
   call('/aula-corso-aggiorna', { id: 'i1', campi: { prezzo: 30 }, oggi: '2026-12-16' });
-  assert.equal(o.riga("SELECT importo FROM aula_pagamenti WHERE studente = ? AND fonte = 'storico'", marco.studente).importo, 270);
+  assert.equal(o.riga("SELECT importo FROM aula_pagamenti WHERE studente = ? AND fonte = 'storico' AND lezione IS NULL", marco.studente).importo, 30);
   assert.equal(o.riga("SELECT importo FROM aula_pagamenti WHERE studente = ? AND fonte = 'manuale'", marco.studente).importo, 40, 'i pagamenti veri restano in euro');
   r = riga('2026-12-16', 'i1', marco.studente);
-  assert.equal(r.prezzo, 30); assert.equal(r.pagato, 310); assert.equal(r.credito, 2);
+  assert.equal(r.prezzo, 30); assert.equal(r.pagato, 390); assert.equal(r.credito, 2);
   call('/aula-corso-aggiorna', { id: 'i1', campi: { prezzo: 40 }, oggi: '2026-12-16' });
   o.sql.exec("DELETE FROM aula_pagamenti WHERE studente = ? AND fonte = 'manuale'", marco.studente);
-  assert.equal(o.riga("SELECT importo FROM aula_pagamenti WHERE studente = ? AND fonte = 'storico'", marco.studente).importo, 360);
+  assert.equal(o.riga("SELECT importo FROM aula_pagamenti WHERE studente = ? AND fonte = 'storico' AND lezione IS NULL", marco.studente).importo, 40);
   // registro dello studente: numeri dall'1, «prima dell'Aula» senza data vera
   let pag = call('/aula-studente', { id: marco.studente, oggi: '2026-12-16' });
   const lez = pag.iscrizioni[0].lezioni;
@@ -472,10 +475,14 @@ test('storico dei ragazzi già seguiti: lezioni e saldi inseriti a mano, link pe
   assert.equal(ra.fatte, 2); assert.equal(ra.saldateStorico, 1);
   assert.ok(riga('2026-12-17', 'g5', anna), 'resta iscritta anche al gruppo');
 
-  // una lezione dello storico si può togliere
-  const una = o.riga("SELECT id FROM aula_lezioni WHERE corso = 'i2' AND storico IS NOT NULL").id;
+  // una lezione dello storico si può togliere: se ne va anche il suo pagamento
+  const una = o.riga("SELECT id FROM aula_lezioni WHERE corso = 'i2' AND storico IS NOT NULL ORDER BY giorno").id;
+  assert.equal(o.riga('SELECT COUNT(*) AS n FROM aula_pagamenti WHERE lezione = ?', una).n, 1);
   assert.equal(call('/aula-elimina', { tipo: 'lezione', id: una }).ok, true);
-  assert.equal(riga('2026-12-17', 'i2', anna).fatte, 1);
+  assert.equal(o.riga('SELECT COUNT(*) AS n FROM aula_pagamenti WHERE lezione = ?', una).n, 0);
+  assert.equal(o.riga('SELECT COUNT(*) AS n FROM aula_lezioni WHERE id = ?', una).n, 0, 'nessuna riga annullata resta');
+  const ra2 = riga('2026-12-17', 'i2', anna);
+  assert.equal(ra2.fatte, 1); assert.equal(ra2.pagato, 0); assert.equal(ra2.dovuto, 40);
 });
 
 test('storico: un corso appena inserito con lezioni vecchie non si chiude subito', () => {
@@ -489,4 +496,79 @@ test('storico: un corso appena inserito con lezioni vecchie non si chiude subito
   call('/aula-storico-lezioni', { corso: 'i9', n: 3, date: ['2026-10-01', '2026-10-08', '2026-10-15'], oggi: '2026-12-16' });
   assert.deepEqual(call('/aula-manutenzione', { oggi: '2026-12-16' }).chiusi, []);
   assert.deepEqual(call('/aula-manutenzione', { oggi: '2026-12-27' }).chiusi, ['Luca'], 'dopo 10 giorni senza lezioni nuove sì');
+});
+
+test('pagamento lezione per lezione: data, importo, interruttore, cancellazione completa, vecchio saldo convertito', () => {
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec(q, ...p) { if (!p.length && q.trim().split(';').filter((x) => x.trim()).length > 1) { db.exec(q); return []; }
+    const st = db.prepare(q); return /^\s*(SELECT|WITH)/i.test(q) ? st.all(...p.map((x) => x === undefined ? null : x)) : (st.run(...p.map((x) => x === undefined ? null : x)), []); } };
+  const o = { sql, righe: (q, ...p) => [...sql.exec(q, ...p)], riga(q, ...p) { return this.righe(q, ...p)[0] ?? null; } };
+  A.creaTabelleAula(sql);
+  const call = (path, c = {}) => JSON.parse(JSON.stringify(A.archivioAula(o, path, { oggi: '2026-12-17', ...c })));
+  const riga = (corso, stud) => call('/aula-quadro').righe.find((r) => r.corso === corso && r.studente === stud);
+
+  // individuale: 4 lezioni dello storico con data e importo pagato riga per riga (40, 30, niente, 40)
+  call('/aula-crea-corso', { id: 'i1', tipo: 'individuale', nome: 'Sara', materia: 'Analisi 1', prezzo: 40, ogni: 1 });
+  const sara = call('/aula-studente-nuovo', { corso: 'i1', nome: 'Sara', cognome: 'Neri', telefono: '3', email: '' }).studente;
+  call('/aula-storico-lezioni', { corso: 'i1', n: 4, date: ['2026-11-02', '2026-11-05', '2026-11-09', '2026-11-12'], pagate: [40, 30, null, 40] });
+  let r = riga('i1', sara);
+  const lez = o.righe("SELECT * FROM aula_lezioni WHERE corso = 'i1' ORDER BY giorno");
+  assert.equal(r.fatte, 4); assert.equal(r.pagato, 110); assert.equal(r.nonPagate, 1); assert.equal(r.dovuto, 40, 'la lezione pagata 30 € è saldata');
+  assert.deepEqual(lez.map((l) => r.perLezione[l.id].s), ['pagata', 'pagata', 'no', 'pagata']);
+  assert.equal(r.perLezione[lez[1].id].importo, 30);
+  assert.equal(o.riga('SELECT data FROM aula_pagamenti WHERE lezione = ?', lez[0].id).data, '2026-11-02', 'il pagamento dello storico ha la data della lezione');
+  // interruttore: la terza diventa pagata (35 €), poi la seconda si spegne
+  assert.equal(call('/aula-lezione-pagata', { lezione: lez[2].id, studente: sara, importo: 35 }).ok, true);
+  r = riga('i1', sara); assert.equal(r.dovuto, 0); assert.equal(r.colore, 'verde');
+  call('/aula-lezione-pagata', { lezione: lez[1].id, studente: sara, importo: null });
+  r = riga('i1', sara); assert.equal(r.perLezione[lez[1].id].s, 'no'); assert.equal(r.dovuto, 40);
+  assert.equal(o.riga('SELECT COUNT(*) AS n FROM aula_pagamenti WHERE lezione = ?', lez[1].id).n, 0);
+  // un pagamento senza lezione (carta) copre la lezione non pagata più vecchia
+  call('/aula-paga', { corso: 'i1', studente: sara, importo: 40, fonte: 'stripe', testo: 'carta' });
+  r = riga('i1', sara); assert.equal(r.perLezione[lez[1].id].s, 'coperta'); assert.equal(r.dovuto, 0);
+  // data: si cambia, non può coincidere con un'altra lezione né essere futura
+  assert.equal(call('/aula-lezione-data', { id: lez[3].id, giorno: '2026-11-02' }).ok, false);
+  assert.equal(call('/aula-lezione-data', { id: lez[3].id, giorno: '2026-12-20' }).ok, false);
+  assert.equal(call('/aula-lezione-data', { id: lez[3].id, giorno: '2026-11-13' }).ok, true);
+  assert.equal(o.riga('SELECT data FROM aula_pagamenti WHERE lezione = ?', lez[3].id).data, '2026-11-13');
+  // cancellazione: la lezione e il suo pagamento spariscono del tutto
+  call('/aula-elimina', { tipo: 'lezione', id: lez[0].id });
+  assert.equal(o.riga('SELECT COUNT(*) AS n FROM aula_lezioni WHERE id = ?', lez[0].id).n, 0);
+  assert.equal(o.riga('SELECT COUNT(*) AS n FROM aula_pagamenti WHERE lezione = ?', lez[0].id).n, 0);
+  r = riga('i1', sara); assert.equal(r.fatte, 3); assert.equal(r.pagato, 115);
+  // la lezione di oggi registrata dall'entrata non si cancella (rientrando si conterebbe di nuovo): si annulla
+  call('/aula-entra', { corso: 'i1', chi: 'docente' });
+  const oggiL = o.riga("SELECT id FROM aula_lezioni WHERE corso = 'i1' AND giorno = '2026-12-17'").id;
+  assert.equal(call('/aula-elimina', { tipo: 'lezione', id: oggiL }).ok, false);
+  assert.equal(call('/aula-lezione-data', { id: oggiL, giorno: '2026-12-01' }).ok, false, 'la data si cambia solo sulle lezioni inserite a mano');
+
+  // gruppo: Luca dalla lezione 2, pagamenti scelti lezione per lezione
+  call('/aula-crea-corso', { id: 'g1', tipo: 'gruppo', nome: 'G', materia: 'Analisi 1', prezzo: 15, ogni: 5 });
+  call('/aula-storico-lezioni', { corso: 'g1', n: 4, date: ['2026-11-03', '2026-11-10', '2026-11-17', '2026-11-24'] });
+  const luca = call('/aula-studente-nuovo', { corso: 'g1', nome: 'Luca', cognome: 'B', telefono: '3', email: '' }).studente;
+  const lg = o.righe("SELECT id FROM aula_lezioni WHERE corso = 'g1' ORDER BY giorno");
+  call('/aula-studente-storico', { corso: 'g1', studente: luca, dalLezione: 2, pagate: [{ lezione: lg[1].id, importo: 15 }, { lezione: lg[2].id, importo: 10 }, { lezione: lg[3].id, importo: null }] });
+  r = riga('g1', luca);
+  assert.equal(r.fatte, 3); assert.equal(r.pagato, 25); assert.equal(r.nonPagate, 1);
+  assert.equal(r.perLezione[lg[0].id], undefined, 'la lezione prima del suo ingresso non conta');
+  // se Luca ha cominciato più tardi (dalla lezione 3), il pagamento della lezione 2 se ne va: niente credito fantasma
+  call('/aula-studente-storico', { corso: 'g1', studente: luca, dalLezione: 3 });
+  r = riga('g1', luca); assert.equal(r.fatte, 2); assert.equal(r.pagato, 10); assert.equal(r.credito, 0);
+  call('/aula-studente-storico', { corso: 'g1', studente: luca, dalLezione: 2, pagate: [{ lezione: lg[1].id, importo: 15 }] });
+  // cancellare una lezione del gruppo toglie anche i pagamenti di quella lezione
+  const prova = call('/aula-elimina', { tipo: 'lezione', id: lg[1].id, prova: true });
+  assert.equal(prova.pagamenti, 1); assert.equal(prova.iscritti, 1);
+
+  // vecchio saldo «N lezioni saldate» (un solo pagamento) convertito una volta in pagamenti per lezione
+  call('/aula-crea-corso', { id: 'i2', tipo: 'individuale', nome: 'Vecchio', materia: 'Analisi 2', prezzo: 40, ogni: 1 });
+  const vec = call('/aula-studente-nuovo', { corso: 'i2', nome: 'Ve', cognome: 'Cchio', telefono: '3', email: '' }).studente;
+  call('/aula-storico-lezioni', { corso: 'i2', n: 3, date: ['2026-11-01', '2026-11-04', '2026-11-08'] });
+  o.sql.exec(`INSERT INTO aula_pagamenti (id, studente, corso, importo, data, fonte, testo, fattura_stato, creato) VALUES ('vecchio', ?, 'i2', 200, '2026-12-16', 'storico', '5 lezioni saldate', 'fuori-sito', 'x')`, vec);
+  o.sql.exec("DELETE FROM aula_impostazioni WHERE chiave = 'pagamenti_per_lezione'");
+  A.creaTabelleAula(sql);
+  const conv = o.righe("SELECT * FROM aula_pagamenti WHERE corso = 'i2' ORDER BY data");
+  assert.equal(conv.filter((x) => x.lezione).length, 3); assert.equal(conv.find((x) => !x.lezione).importo, 80, 'le 2 lezioni in più restano credito');
+  r = riga('i2', vec); assert.equal(r.credito, 2); assert.equal(r.pagato, 200);
+  A.creaTabelleAula(sql);
+  assert.equal(o.righe("SELECT * FROM aula_pagamenti WHERE corso = 'i2'").length, 4, 'la conversione si fa una volta sola');
 });

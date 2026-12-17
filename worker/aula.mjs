@@ -74,7 +74,9 @@ export function creaTabelleAula(sql) {
     'aula_corsi ADD COLUMN meet_evento TEXT',
     // Storico dei ragazzi già seguiti prima dell'Aula (16/12/2026): lezioni inserite a mano (storico = giorno dell'inserimento,
     // data_finta = 1 se Carmine non ha indicato la data) e link d'iscrizione personale dello studente creato dal pannello.
-    'aula_lezioni ADD COLUMN storico TEXT', 'aula_lezioni ADD COLUMN data_finta INTEGER DEFAULT 0', 'aula_studenti ADD COLUMN invito TEXT']) {
+    'aula_lezioni ADD COLUMN storico TEXT', 'aula_lezioni ADD COLUMN data_finta INTEGER DEFAULT 0', 'aula_studenti ADD COLUMN invito TEXT',
+    // Pagamento di una lezione precisa (17/12/2026, Carmine: «accanto a ogni lezione il pagamento, da spegnere in autonomia»).
+    'aula_pagamenti ADD COLUMN lezione TEXT']) {
     try { sql.exec('ALTER TABLE ' + colonna); } catch { /* già presente */ }
   }
   // 16/12/2026: nei gruppi l'arancione scatta a 5 lezioni non pagate (prima il pagamento era ogni 6). Una sola volta.
@@ -85,6 +87,39 @@ export function creaTabelleAula(sql) {
       sql.exec("INSERT INTO aula_impostazioni (chiave, valore) VALUES ('gruppi_ogni_5', '1')");
     }
   } catch { /* niente */ }
+  // 17/12/2026: le «N lezioni saldate prima dell'Aula» (un solo pagamento per iscrizione) diventano un pagamento per lezione,
+  // sulle lezioni più vecchie dello studente; ciò che avanza (lezioni di credito) resta un pagamento senza lezione. Una sola volta.
+  try {
+    const righe = (q, ...p) => [...sql.exec(q, ...p)];
+    if (!righe("SELECT 1 FROM aula_impostazioni WHERE chiave = 'pagamenti_per_lezione'").length) {
+      for (const p of righe("SELECT * FROM aula_pagamenti WHERE fonte = 'storico' AND lezione IS NULL")) {
+        const co = righe('SELECT * FROM aula_corsi WHERE id = ?', p.corso)[0];
+        const isc = righe('SELECT * FROM aula_iscrizioni WHERE corso = ? AND studente = ?', p.corso, p.studente)[0];
+        if (!co || !isc || !(co.prezzo > 0)) continue;
+        const gia = new Set(righe('SELECT lezione FROM aula_pagamenti WHERE studente = ? AND lezione IS NOT NULL', p.studente).map((r) => r.lezione));
+        const lez = righe('SELECT id, giorno, storico, data_finta FROM aula_lezioni WHERE corso = ? AND annullata = 0 ORDER BY giorno', co.id)
+          .filter((l) => contata(isc, co, l.giorno) && !gia.has(l.id));
+        const k = Math.min(Math.round(p.importo / co.prezzo), lez.length);
+        for (let i = 0; i < k; i++) {
+          const l = lez[i];
+          sql.exec(`INSERT INTO aula_pagamenti (id, studente, corso, importo, data, fonte, testo, fattura_stato, creato, lezione)
+            VALUES (?, ?, ?, ?, ?, 'storico', ?, 'fuori-sito', ?, ?)`, nuovoId(), p.studente, co.id, co.prezzo,
+          l.storico && !l.data_finta ? l.giorno : p.data, testoPagLezione(l), p.creato, l.id);
+        }
+        const resto = tondo(p.importo - k * co.prezzo);
+        if (resto > 0.004) sql.exec('UPDATE aula_pagamenti SET importo = ? WHERE id = ?', resto, p.id);
+        else sql.exec('DELETE FROM aula_pagamenti WHERE id = ?', p.id);
+      }
+      sql.exec("INSERT INTO aula_impostazioni (chiave, valore) VALUES ('pagamenti_per_lezione', '1')");
+    }
+  } catch (e) { console.log('aula pagamenti per lezione', String(e?.message || e)); }
+}
+
+// Testo del pagamento di una lezione precisa (si vede nell'elenco dei pagamenti).
+function testoPagLezione(l) {
+  if (l.storico && l.data_finta) return 'Lezione prima dell’Aula';
+  const [a, m, g] = String(l.giorno).split('-');
+  return 'Lezione del ' + Number(g) + '/' + Number(m) + '/' + a + (l.storico ? ' (prima dell’Aula)' : '');
 }
 
 // Lezioni che contano per un'iscrizione: dal giorno dell'iscrizione in poi; per chi ha lasciato, fino al giorno dell'uscita.
@@ -97,17 +132,27 @@ export function contata(isc, corso, giorno) {
 
 // Quadro di ogni iscrizione: lezioni contate, pagato, colore. Funzione pura, usata dal pannello e dalla pagina dello studente.
 // `sblocchi` = lezioni svolte prima dell'iscrizione che lo studente ha chiesto di sbloccare: [{ lezione, importo, creato, giorno }].
+// `pagato` = pagamenti senza lezione (carta, bonifici, «Pagato»); `legate` = pagamenti di una lezione precisa (Map lezione → { id, importo }):
+// la lezione con il suo pagamento è saldata qualunque sia l'importo; le altre si pagano con i pagamenti senza lezione, dalla più vecchia.
 // Si aprono solo quando il pagamento le copre (scelta di Carmine del 15/12/2026).
-export function calcolaIscrizione(isc, corso, lezioni, pagato, presenze, oggi, sblocchi = []) {
+export function calcolaIscrizione(isc, corso, lezioni, pagato, presenze, oggi, sblocchi = [], legate = new Map()) {
   const sue = lezioni.filter((l) => !l.annullata && contata(isc, corso, l.giorno)).sort((a, b) => a.giorno.localeCompare(b.giorno));
   let fatte = sue.length;
   // Gruppi: la prima lezione si paga solo se lo studente continua.
   if (corso.tipo === 'gruppo' && isc.stato === 'uscito' && fatte === 1) fatte = 0;
   const prezzo = corso.prezzo, ogni = corso.ogni;
+  // Lezioni con il loro pagamento: saldate. Un pagamento di una lezione che non conta più (annullata, fuori dal periodo) vale come credito.
+  const contate = sue.slice(0, fatte);
+  const ids = new Set(contate.map((l) => l.id));
+  let totLegate = 0;
+  for (const [id, p] of legate) { totLegate += p.importo; if (!ids.has(id)) pagato += p.importo; }
+  const libere = contate.filter((l) => !legate.has(l.id));
+  const nLibere = libere.length;
+  const totale = pagato + [...legate].filter(([id]) => ids.has(id)).reduce((x, [, p]) => x + p.importo, 0);
   // Ordine dei pagamenti: prima le lezioni già scadute (blocchi completi; tutte, se il corso è chiuso o lasciato),
   // poi le lezioni precedenti richieste, in ordine di richiesta, poi le lezioni del blocco in corso (anticipo).
   const tutteScadute = isc.stato === 'uscito' || corso.stato === 'chiuso';
-  const scadute = (tutteScadute ? fatte : Math.floor(fatte / ogni) * ogni) * prezzo;
+  const scadute = (tutteScadute ? nLibere : Math.floor(nLibere / ogni) * ogni) * prezzo;
   let resto = pagato;
   const aiBlocchi = Math.min(resto, scadute); resto -= aiBlocchi;
   const sbloccate = [];
@@ -117,13 +162,13 @@ export function calcolaIscrizione(isc, corso, lezioni, pagato, presenze, oggi, s
   }
   const perLezioni = aiBlocchi + resto;
   const coperte = Math.floor((perLezioni + 0.005) / prezzo);
-  const nonPagate = Math.max(0, fatte - coperte);
-  const credito = Math.max(0, coperte - fatte);
-  const dovuto = tondo(Math.max(0, fatte * prezzo - perLezioni));
+  const nonPagate = Math.max(0, nLibere - coperte);
+  const credito = Math.max(0, coperte - nLibere);
+  const dovuto = tondo(Math.max(0, nLibere * prezzo - perLezioni));
   let gialloDal = null;
   // Le lezioni inserite a mano come storico scadono dal giorno dell'inserimento, non dalla loro data (16/12/2026).
   const scadenza = (l) => (l ? (l.storico && l.storico > l.giorno ? l.storico : l.giorno) : null);
-  if (nonPagate >= ogni) gialloDal = scadenza(sue[coperte + ogni - 1]) || oggi;
+  if (nonPagate >= ogni) gialloDal = scadenza(libere[coperte + ogni - 1]) || oggi;
   else if (dovuto > 0 && tutteScadute) gialloDal = (isc.stato === 'uscito' ? isc.al : corso.chiuso) || oggi;
   const ritardo = gialloDal ? Math.max(0, giorni(gialloDal, oggi)) : 0;
   let colore = gialloDal ? (ritardo > AULA.giorniRosso ? 'rosso' : 'giallo') : (isc.stato === 'uscito' ? 'uscito' : 'verde');
@@ -135,8 +180,14 @@ export function calcolaIscrizione(isc, corso, lezioni, pagato, presenze, oggi, s
   if (corso.tipo === 'gruppo' && isc.stato === 'attivo' && presenze.size > 0) {
     for (const l of [...sue].reverse()) { if (presenze.has(l.id)) break; assenze++; }
   }
+  // Stato di ogni lezione contata: pagata (con il suo pagamento), coperta (dai pagamenti senza lezione) o da pagare.
+  const perLezione = {};
+  for (const l of contate) {
+    const p = legate.get(l.id);
+    perLezione[l.id] = p ? { s: 'pagata', importo: tondo(p.importo), id: p.id } : { s: libere.indexOf(l) < coperte ? 'coperta' : 'no' };
+  }
   return {
-    fatte, pagato: tondo(pagato), dovuto, nonPagate, credito, gialloDal, ritardo, colore, assenze,
+    fatte, pagato: tondo(totale), dovuto, nonPagate, credito, gialloDal, ritardo, colore, assenze, perLezione, legate: tondo(totLegate),
     // lezioni precedenti: aperte (pagate) e in attesa del bonifico
     arretrate: { n: sbloccate.length, importo: tondo(importoSbloccate), pagate: sbloccate, richieste: sblocchi.length, daPagare: tondo(attesa), prezzo: AULA.arretrata },
     verso: corso.tipo === 'gruppo' ? Math.min(nonPagate, ogni) : null, ogni, prezzo,
@@ -154,11 +205,16 @@ export function archivioAula(o, pathname, c) {
   const numeri = (corsoId) => new Map(o.righe('SELECT id FROM aula_lezioni WHERE corso = ? AND annullata = 0 ORDER BY giorno', corsoId).map((l, k) => [l.id, k + 1]));
   const quadroIscrizione = (isc, co) => {
     const lez = o.righe('SELECT id, giorno, annullata, storico FROM aula_lezioni WHERE corso = ?', co.id);
-    const pag = o.riga('SELECT COALESCE(SUM(importo), 0) AS t FROM aula_pagamenti WHERE studente = ? AND corso = ?', isc.studente, co.id).t;
+    const pag = o.riga('SELECT COALESCE(SUM(importo), 0) AS t FROM aula_pagamenti WHERE studente = ? AND corso = ? AND lezione IS NULL', isc.studente, co.id).t;
+    const legate = new Map();
+    for (const p of o.righe('SELECT id, lezione, importo FROM aula_pagamenti WHERE studente = ? AND corso = ? AND lezione IS NOT NULL ORDER BY creato', isc.studente, co.id)) {
+      const g = legate.get(p.lezione);
+      legate.set(p.lezione, g ? { id: g.id, importo: g.importo + p.importo } : { id: p.id, importo: p.importo });
+    }
     const pres = new Set(o.righe('SELECT p.lezione FROM aula_presenze p JOIN aula_lezioni l ON l.id = p.lezione WHERE l.corso = ? AND p.chi = ?', co.id, isc.studente).map((r) => r.lezione));
     const sb = o.righe(`SELECT s.lezione, s.importo, s.creato, l.giorno FROM aula_sblocchi s JOIN aula_lezioni l ON l.id = s.lezione
       WHERE s.corso = ? AND s.studente = ? AND l.annullata = 0`, co.id, isc.studente);
-    return calcolaIscrizione(isc, co, lez, pag, pres, oggi, sb);
+    return calcolaIscrizione(isc, co, lez, pag, pres, oggi, sb, legate);
   };
   switch (pathname) {
     case '/aula-crea-corso': {
@@ -180,7 +236,8 @@ export function archivioAula(o, pathname, c) {
       // quindi il loro importo si ricalcola con il prezzo nuovo; i pagamenti veri (carta, bonifici, «Pagato») restano in euro.
       const prima = corso(c.id);
       if (prima && 'prezzo' in c.campi && Number(c.campi.prezzo) > 0 && Number(c.campi.prezzo) !== prima.prezzo) {
-        for (const p of o.righe("SELECT id, importo FROM aula_pagamenti WHERE corso = ? AND fonte = 'storico'", c.id))
+        // le lezioni segnate come pagate una per una restano con il loro importo
+        for (const p of o.righe("SELECT id, importo FROM aula_pagamenti WHERE corso = ? AND fonte = 'storico' AND lezione IS NULL", c.id))
           o.sql.exec('UPDATE aula_pagamenti SET importo = ? WHERE id = ?', tondo(Math.round(p.importo / prima.prezzo) * Number(c.campi.prezzo)), p.id);
       }
       o.sql.exec(`UPDATE aula_corsi SET ${campi.map((k) => `${k} = ?`).join(', ')}${chiuso !== undefined ? ', chiuso = ?' : ''} WHERE id = ?`,
@@ -408,11 +465,16 @@ export function archivioAula(o, pathname, c) {
           for (const t of ['aula_sblocchi', 'aula_pagamenti', 'aula_iscrizioni', 'aula_accessi']) o.sql.exec(`DELETE FROM ${t} WHERE studente = ?`, c.id);
           o.sql.exec('DELETE FROM aula_studenti WHERE id = ?', c.id);
         };
-      } else if (c.tipo === 'lezione') { // solo lezioni già annullate o inserite a mano come storico
+      } else if (c.tipo === 'lezione') {
+        // Si cancella del tutto, senza lasciare righe annullate (17/12/2026, Carmine): lezioni dello storico, aggiunte a mano,
+        // già annullate o dei giorni passati. La lezione di oggi registrata dall'entrata in aula si annulla soltanto
+        // (cancellata, rientrando in aula si conterebbe di nuovo).
         const l = o.riga('SELECT * FROM aula_lezioni WHERE id = ?', c.id);
-        if (!l || (!l.annullata && !l.storico)) return { ok: false, motivo: 'non-annullata' };
-        quadro = { fatture: 0 };
+        if (!l || (!l.annullata && !l.storico && !l.manuale && l.giorno >= oggi)) return { ok: false, motivo: 'non-annullata' };
+        quadro = { fatture: fatture('lezione = ?', c.id), pagamenti: conta('SELECT COUNT(*) AS n FROM aula_pagamenti WHERE lezione = ?', c.id),
+          iscritti: l.annullata ? 0 : o.righe('SELECT * FROM aula_iscrizioni WHERE corso = ?', l.corso).filter((i) => { const co = corso(l.corso); return co && co.tipo === 'gruppo' && contata(i, co, l.giorno); }).length };
         esegui = () => {
+          o.sql.exec('DELETE FROM aula_pagamenti WHERE lezione = ?', c.id);
           o.sql.exec('DELETE FROM aula_presenze WHERE lezione = ?', c.id);
           o.sql.exec('DELETE FROM aula_sblocchi WHERE lezione = ?', c.id);
           o.sql.exec('UPDATE aula_pdf_attesa SET proposta = NULL WHERE proposta = ?', c.id);
@@ -637,7 +699,47 @@ export function archivioAula(o, pathname, c) {
         const primo = o.riga('SELECT MIN(giorno) AS g FROM aula_lezioni WHERE corso = ? AND annullata = 0', co.id).g;
         if (primo) o.sql.exec('UPDATE aula_iscrizioni SET dal = ? WHERE corso = ? AND dal > ?', primo, co.id, primo);
       }
+      // Quanto è stata pagata ogni lezione (17/12/2026): vale per gli iscritti per cui la lezione conta.
+      const pagate = Array.isArray(c.pagate) ? c.pagate : [];
+      if (pagate.some((x) => Number(x) > 0)) {
+        const iscr = o.righe('SELECT * FROM aula_iscrizioni WHERE corso = ?', co.id);
+        nuove.forEach((l, k) => {
+          if (!(Number(pagate[k]) > 0)) return;
+          for (const i of iscr) if (contata(i, co, l.giorno)) archivioAula(o, '/aula-lezione-pagata', { lezione: l.id, studente: i.studente, importo: Number(pagate[k]), oggi });
+        });
+      }
       return { ok: true, lezioni: nuove };
+    }
+    case '/aula-lezione-pagata': { // pagamento di una lezione precisa: importo > 0 lo segna (o lo corregge), altrimenti lo toglie
+      const l = o.riga('SELECT * FROM aula_lezioni WHERE id = ?', c.lezione), co = l && corso(l.corso);
+      const isc = co && o.riga('SELECT * FROM aula_iscrizioni WHERE corso = ? AND studente = ?', co.id, c.studente);
+      if (!isc) return { ok: false, errore: 'Lezione o studente non trovati.' };
+      const importo = Number(c.importo);
+      if (c.importo != null && c.importo !== '' && !(importo >= 0 && importo <= 10000)) return { ok: false, errore: 'Importo non valido.' };
+      if (o.riga("SELECT 1 FROM aula_pagamenti WHERE lezione = ? AND studente = ? AND fattura IS NOT NULL AND fattura <> ''", l.id, isc.studente))
+        return { ok: false, errore: 'Il pagamento di questa lezione ha la fattura: si toglie da Fatture in Cloud.' };
+      o.sql.exec('DELETE FROM aula_pagamenti WHERE lezione = ? AND studente = ?', l.id, isc.studente);
+      if (importo > 0) {
+        o.sql.exec(`INSERT INTO aula_pagamenti (id, studente, corso, importo, data, fonte, testo, fattura_stato, creato, lezione)
+          VALUES (?, ?, ?, ?, ?, ?, ?, 'fuori-sito', ?, ?)`, nuovoId(), isc.studente, co.id, tondo(importo),
+        l.storico && !l.data_finta ? l.giorno : oggi, l.storico ? 'storico' : 'manuale', testoPagLezione(l), ora, l.id);
+      }
+      return { ok: true };
+    }
+    case '/aula-lezione-data': { // data di una lezione inserita a mano (storico o «fatta fuori dall'aula»)
+      const l = o.riga('SELECT * FROM aula_lezioni WHERE id = ?', c.id), co = l && corso(l.corso);
+      if (!co) return { ok: false, errore: 'Lezione non trovata.' };
+      if (!l.storico && !l.manuale) return { ok: false, errore: 'La data si cambia solo per le lezioni inserite a mano.' };
+      const g = String(c.giorno || '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(g) || g > oggi || (l.storico && g === oggi)) return { ok: false, errore: 'Serve un giorno passato.' };
+      if (g === l.giorno && !l.data_finta) return { ok: true };
+      if (o.riga('SELECT 1 FROM aula_lezioni WHERE corso = ? AND giorno = ? AND id <> ?', co.id, g, l.id)) return { ok: false, errore: 'Quel giorno c’è già una lezione di questo corso.' };
+      o.sql.exec('UPDATE aula_lezioni SET giorno = ?, data_finta = 0' + (l.storico ? ', inizio = ?' : '') + ' WHERE id = ?', g, ...(l.storico ? [g + 'T08:00:00.000Z'] : []), l.id);
+      const nuova = { ...l, giorno: g, data_finta: 0 };
+      for (const p of o.righe('SELECT id, fonte FROM aula_pagamenti WHERE lezione = ?', l.id))
+        o.sql.exec('UPDATE aula_pagamenti SET testo = ?' + (p.fonte === 'storico' ? ', data = ?' : '') + ' WHERE id = ?', testoPagLezione(nuova), ...(p.fonte === 'storico' ? [g] : []), p.id);
+      if (co.tipo === 'individuale') o.sql.exec('UPDATE aula_iscrizioni SET dal = ? WHERE corso = ? AND dal > ?', g, co.id, g);
+      return { ok: true };
     }
     case '/aula-studente-nuovo': { // studente già seguito, inserito da Carmine: niente account per ora, link personale per agganciarlo
       const co = corso(c.corso);
@@ -664,15 +766,26 @@ export function archivioAula(o, pathname, c) {
         if (!l) return { ok: false, errore: 'Quella lezione non esiste nel corso.' };
         if (isc.al && l.giorno > isc.al) return { ok: false, errore: 'La lezione scelta viene dopo l’uscita dello studente.' };
         o.sql.exec('UPDATE aula_iscrizioni SET dal = ? WHERE corso = ? AND studente = ?', l.giorno, co.id, isc.studente);
+        // le lezioni prima del nuovo inizio non contano più: i loro pagamenti se ne vanno con loro (niente credito fantasma)
+        o.sql.exec(`DELETE FROM aula_pagamenti WHERE studente = ? AND corso = ? AND (fattura IS NULL OR fattura = '')
+          AND lezione IN (SELECT id FROM aula_lezioni WHERE corso = ? AND giorno < ?)`, isc.studente, co.id, co.id, l.giorno);
       }
       if (c.saldate !== undefined && c.saldate !== null && c.saldate !== '') {
+        // «le prime N lezioni sono saldate»: un pagamento per lezione, al prezzo del corso; niente fattura automatica
         const n = Math.round(Number(c.saldate));
         if (!(n >= 0 && n <= 500)) return { ok: false, errore: 'Numero di lezioni saldate non valido.' };
-        // un solo pagamento «storico» per iscrizione: si riscrive a ogni modifica; niente fattura automatica
-        o.sql.exec("DELETE FROM aula_pagamenti WHERE corso = ? AND studente = ? AND fonte = 'storico'", co.id, isc.studente);
-        if (n > 0) o.sql.exec(`INSERT INTO aula_pagamenti (id, studente, corso, importo, data, fonte, testo, fattura_stato, creato)
-          VALUES (?, ?, ?, ?, ?, 'storico', ?, 'fuori-sito', ?)`, nuovoId(), isc.studente, co.id, tondo(n * co.prezzo), oggi,
-          `${n} ${n === 1 ? 'lezione saldata' : 'lezioni saldate'} prima dell'Aula`, ora);
+        const isc2 = o.riga('SELECT * FROM aula_iscrizioni WHERE corso = ? AND studente = ?', co.id, isc.studente);
+        const lez = o.righe('SELECT * FROM aula_lezioni WHERE corso = ? AND annullata = 0 ORDER BY giorno', co.id).filter((l) => contata(isc2, co, l.giorno));
+        o.sql.exec("DELETE FROM aula_pagamenti WHERE corso = ? AND studente = ? AND fonte = 'storico' AND (fattura IS NULL OR fattura = '')", co.id, isc.studente);
+        lez.forEach((l, k) => { if (k < n) archivioAula(o, '/aula-lezione-pagata', { lezione: l.id, studente: isc.studente, importo: co.prezzo, oggi }); });
+        if (n > lez.length) o.sql.exec(`INSERT INTO aula_pagamenti (id, studente, corso, importo, data, fonte, testo, fattura_stato, creato)
+          VALUES (?, ?, ?, ?, ?, 'storico', ?, 'fuori-sito', ?)`, nuovoId(), isc.studente, co.id, tondo((n - lez.length) * co.prezzo), oggi,
+          `${n - lez.length} ${n - lez.length === 1 ? 'lezione pagata' : 'lezioni pagate'} in anticipo prima dell'Aula`, ora);
+      }
+      // Pagamento lezione per lezione: [{ lezione, importo }] (importo vuoto o 0 = non pagata).
+      for (const x of Array.isArray(c.pagate) ? c.pagate : []) {
+        const r = archivioAula(o, '/aula-lezione-pagata', { lezione: x.lezione, studente: isc.studente, importo: Number(x.importo) > 0 ? Number(x.importo) : null, oggi });
+        if (!r.ok) return r;
       }
       return { ok: true };
     }
@@ -681,7 +794,7 @@ export function archivioAula(o, pathname, c) {
       const studenti = new Map(o.righe('SELECT id, nome, cognome, email, telefono, google, fatturazione, invito, creato FROM aula_studenti').map((s) => [s.id, s]));
       // Studente con l'account del sito (stessa email): se manca, Carmine gli manda il link personale.
       const conAccount = (email) => { if (!email) return false; try { return Boolean(o.riga('SELECT 1 FROM utenti WHERE email = ?', email)); } catch { return true; } };
-      const storicoPagato = (corsoId, stud) => o.riga("SELECT COALESCE(SUM(importo), 0) AS t FROM aula_pagamenti WHERE corso = ? AND studente = ? AND fonte = 'storico'", corsoId, stud).t;
+      const storicoPagato = (corsoId, stud) => o.riga("SELECT COUNT(*) AS n FROM aula_pagamenti WHERE corso = ? AND studente = ? AND fonte = 'storico' AND lezione IS NOT NULL", corsoId, stud).n;
       const righe = [];
       const elenco = corsi.map((co) => {
         const num = numeri(co.id);
@@ -694,7 +807,7 @@ export function archivioAula(o, pathname, c) {
           const r = { corso: co.id, corsoNome: co.nome, tipo: co.tipo, prezzo: co.prezzo, ogni: co.ogni, studente: isc.studente, nome: s.nome, cognome: s.cognome, email: s.email,
             telefono: s.telefono, google: s.google || '', fatturazione: (() => { try { return JSON.parse(s.fatturazione || '{}'); } catch { return {}; } })(), causale: isc.causale, stato: isc.stato, dal: isc.dal, al: isc.al, presenteOggi: presOggi.includes(isc.studente),
             dalN: num.get(o.riga('SELECT id FROM aula_lezioni WHERE corso = ? AND annullata = 0 AND giorno >= ? ORDER BY giorno', co.id, isc.dal)?.id) || null,
-            saldateStorico: Math.round(storicoPagato(co.id, isc.studente) / co.prezzo), account: conAccount(s.email), invito: s.invito || null, ...quadroIscrizione(isc, co) };
+            saldateStorico: storicoPagato(co.id, isc.studente), account: conAccount(s.email), invito: s.invito || null, ...quadroIscrizione(isc, co) };
           righe.push(r);
           return r;
         });
@@ -967,13 +1080,25 @@ export async function gestisciAula(req, env, ctx, p, h) {
         return json(r);
       }
       case 'lezione-conta': return json(await aDO(env, '/aula-lezione-verifica', { id: String(c.id || ''), verifica: 'manuale' }));
+      // Pagamento di una lezione precisa e data delle lezioni inserite a mano (17/12/2026)
+      case 'lezione-pagata': {
+        const v = c.importo == null || c.importo === '' ? null : Number(String(c.importo).replace(',', '.'));
+        if (v !== null && !(v >= 0 && v <= 10000)) return json({ errore: 'Importo non valido.' }, 400);
+        const r = await aDO(env, '/aula-lezione-pagata', { lezione: String(c.lezione || ''), studente: String(c.studente || ''), importo: v });
+        return json(r, r.ok ? 200 : 400);
+      }
+      case 'lezione-data': {
+        const r = await aDO(env, '/aula-lezione-data', { id: String(c.id || ''), giorno: String(c.giorno || '') });
+        return json(r, r.ok ? 200 : 400);
+      }
       // ----- storico dei ragazzi già seguiti (16/12/2026) -----
       case 'storico-lezioni': {
         const n = Math.round(Number(c.n));
         if (!(n >= 1 && n <= 200)) return json({ errore: 'Scrivi quante lezioni (da 1 a 200).' }, 400);
         const date = (Array.isArray(c.date) ? c.date : []).map((d) => String(d || '').trim());
         const contenuti = (Array.isArray(c.contenuti) ? c.contenuti : []).map((t) => pulisci(String(t || ''), 200));
-        const r = await aDO(env, '/aula-storico-lezioni', { corso: String(c.corso || ''), n, date, contenuti });
+        const pagate = (Array.isArray(c.pagate) ? c.pagate : []).map((x) => (Number(x) > 0 && Number(x) <= 10000 ? Number(x) : null));
+        const r = await aDO(env, '/aula-storico-lezioni', { corso: String(c.corso || ''), n, date, contenuti, pagate });
         return json(r, r.ok ? 200 : 400);
       }
       case 'studente-nuovo': {
@@ -986,7 +1111,8 @@ export async function gestisciAula(req, env, ctx, p, h) {
         return json({ ...r, link: origine + '/aula/invito/' + r.codice + '?p=' + r.invito });
       }
       case 'studente-storico': {
-        const r = await aDO(env, '/aula-studente-storico', { corso: String(c.corso || ''), studente: String(c.studente || ''), dalLezione: c.dalLezione, saldate: c.saldate });
+        const pagate = (Array.isArray(c.pagate) ? c.pagate : []).slice(0, 500).map((x) => ({ lezione: String(x?.lezione || ''), importo: Number(x?.importo) > 0 ? Number(x.importo) : null }));
+        const r = await aDO(env, '/aula-studente-storico', { corso: String(c.corso || ''), studente: String(c.studente || ''), dalLezione: c.dalLezione, saldate: c.saldate, pagate });
         return json(r, r.ok ? 200 : 400);
       }
       case 'stanze': { // stanze fisse nel calendario, con il corso che le usa (o nessuno)
