@@ -11,6 +11,14 @@ export const PACCHETTI_MATERIE = [
   { id: 'concorsi', titolo: 'Preparazione concorsi', materie: ['matematica-concorsi', 'logica-concorsi'] },
   { id: 'scientifico', titolo: 'Pacchetto scientifico', materie: ['analisi-1', 'analisi-2', 'fisica-1', 'fisica-2'] },
   { id: 'semestre-filtro', titolo: 'Semestre filtro', materie: ['matematica-semestre-filtro', 'fisica-semestre-filtro'] },
+  // Superiori complete (18/12/2026, richiesta di Carmine): 5 o 10 materie, quindi sempre il 25%.
+  { id: 'matematica-superiori', titolo: 'Matematica dal 1° al 5° anno', descrizione: 'Matematica 1° · 2° · 3° · 4° · 5° anno',
+    materie: ['matematica-superiori-1', 'matematica-superiori-2', 'matematica-superiori-3', 'matematica-superiori-4', 'matematica-superiori-5'] },
+  { id: 'fisica-superiori', titolo: 'Fisica dal 1° al 5° anno', descrizione: 'Fisica 1° · 2° · 3° · 4° · 5° anno',
+    materie: ['fisica-superiori-1', 'fisica-superiori-2', 'fisica-superiori-3', 'fisica-superiori-4', 'fisica-superiori-5'] },
+  { id: 'superiori-complete', titolo: 'Matematica e Fisica · 10 materie', descrizione: 'Matematica e Fisica, tutti e cinque gli anni',
+    materie: ['matematica-superiori-1', 'matematica-superiori-2', 'matematica-superiori-3', 'matematica-superiori-4', 'matematica-superiori-5',
+      'fisica-superiori-1', 'fisica-superiori-2', 'fisica-superiori-3', 'fisica-superiori-4', 'fisica-superiori-5'] },
 ];
 export const PACCHETTI_VIDEO = [
   { id: 'video-analisi', titolo: 'Pacchetto Analisi', video: ['analisi-1-e-2'], confronto: ['analisi-1', 'analisi-2'], prezzo: 499 },
