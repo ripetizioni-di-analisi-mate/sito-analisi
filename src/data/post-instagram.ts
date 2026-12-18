@@ -21,6 +21,7 @@ export interface PostPdf {
 }
 
 export const POST_PDF: PostPdf[] = [
+  { slug: 'le-equazioni-in-una-pagina', data: '2026-12-18', ig: 'DhFuhbioVLy', pagine: 11, categoria: 'Liceo', titolo: 'Le equazioni in una pagina', descrizione: 'Per ogni tipo di equazione i passaggi e le condizioni da controllare, dal primo grado ai sistemi lineari, poi una pagina per tipo con gli esempi svolti.' },
   { slug: 'domande-prima-dell-esame-analisi-1', data: '2026-12-17', ig: 'DhEC3QlHSUM', pagine: 5, categoria: 'Analisi 1', titolo: 'Ehi, prima dell’esame rispondi a queste domande', descrizione: 'Dieci domande d’esame di Analisi 1 a tre risposte, ciascuna con la risposta giusta, la spiegazione completa e l’errore in cui si cade.' },
   { slug: 'matematica-test-di-ingresso', data: '2026-12-17', ig: 'DhDTZGhof-H', pagine: 14, categoria: 'Concorsi e test', titolo: 'La matematica che serve per superare i test d’ingresso', descrizione: 'La matematica dei test d’ingresso in una pagina, con gli argomenti dei sillabi CISIA, e dodici quesiti tipo test svolti.' },
   { slug: 'il-dominio-in-una-pagina', data: '2026-12-16', ig: 'DhBVwgBnaVG', pagine: 9, categoria: 'Liceo', titolo: 'Il dominio in una pagina', descrizione: 'La condizione da scrivere per ogni tipo di funzione, dalle fratte alle goniometriche, poi la spiegazione di ogni condizione con 25 esercizi svolti.' },
