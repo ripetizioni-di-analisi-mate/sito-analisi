@@ -230,7 +230,9 @@ function cliente() {
   }
   // PDF e video della lezione: scuro finché non sono nel registro dello studente, verde quando ci sono.
   function chipMat(ok, t) { return '<span class="mat ' + (ok ? 'mat-ok' : 'mat-no') + '" title="' + t + (ok ? ' pubblicato nel registro dello studente' : ' non ancora pubblicato') + '">' + t + '</span>'; }
-  function segniMat(l) { return l.annullata || l.storico ? '' : '<span class="mats">' + chipMat(l.video, 'Video') + chipMat(l.pdf, 'PDF') + '</span>'; }
+  // Lezioni dello storico (18/12/2026, richiesta di Carmine): grigie finché non hanno video o PDF, poi «accese» come le altre.
+  const spenta = (l) => Boolean(l.storico && !l.pdf && !l.video);
+  function segniMat(l) { return l.annullata || spenta(l) ? '' : '<span class="mats">' + chipMat(l.video, 'Video') + chipMat(l.pdf, 'PDF') + '</span>'; }
   // Pagamento della lezione per lo studente (17/12/2026): interruttore acceso con l'importo (che si tocca per cambiarlo),
   // spento «da pagare»; «col saldo» = coperta dai pagamenti senza lezione (carta, bonifici, «Pagato»).
   function chipPag(r, l) {
@@ -400,7 +402,7 @@ function cliente() {
   }
   function rigaLezione(l) {
     return '<div class="riga"' + (l.annullata ? '' : ' data-drop-lez="' + l.id + '" title="Trascina qui il PDF della lezione"') + '><b style="width:24px;flex:none;color:#1d4ed8">' + (l.n || '') + '</b><div class="t1"><span class="' + (l.annullata && l.verifica !== 'breve' ? 'barr' : '') + '">'
-      + (l.contenuto ? esc(l.contenuto) : '<span style="color:#64748b">' + (l.storico ? 'Lezione prima dell’Aula' : l.verifica === 'breve' ? 'Incontro breve' : l.annullata ? 'Annullata' : l.pdf ? 'Riassunto in arrivo' : 'In attesa del PDF') + '</span>') + '</span>'
+      + (l.contenuto ? esc(l.contenuto) : '<span style="color:#64748b">' + (spenta(l) ? 'Lezione prima dell’Aula' : l.verifica === 'breve' ? 'Incontro breve' : l.annullata ? 'Annullata' : l.pdf ? 'Riassunto in arrivo' : l.storico ? 'Lezione prima dell’Aula' : 'In attesa del PDF') + '</span>') + '</span>'
       + '<small>' + (l.storico ? (l.data_finta ? 'prima dell’Aula · senza data' : data(l.giorno) + ' · prima dell’Aula') : data(l.giorno) + (l.manuale ? ' · aggiunta a mano' : '') + ' · ' + durata(l)) + '</small></div>'
       + segniMat(l)
       + (l.storico ? '<button class="tasto chiaro p" data-act="elimina" data-a="lezione" data-b="' + l.id + '" data-d="la lezione ' + (l.n || '') + ' dello storico">Togli</button>' : '')
@@ -562,7 +564,7 @@ function cliente() {
         + '<br><span style="color:#64748b">Causale ' + esc(r.causale) + ' · ' + (r.tipo === 'gruppo' && r.dalN ? 'dalla lezione ' + r.dalN : 'dal ' + data(r.dal)) + (r.al ? ' al ' + data(r.al) : '') + '</span></div>'
         + (r.tipo === 'individuale' ? '<div class="et" style="margin-top:2px">Lezioni · ' + lez.filter((l) => !l.annullata).length + '</div>' : '')
         + (lez.length ? '<div>' + lez.map((l) => '<div class="lez2">' + (r.tipo === 'individuale' ? '<span class="n">' + (l.n || '') + '</span>' : '')
-          + '<div class="t1"><div class="riga1"><span' + (l.annullata && l.verifica !== 'breve' ? ' class="barr"' : '') + '>' + (l.contenuto ? esc(l.contenuto) : '<span style="color:#64748b">' + (l.storico ? 'Lezione prima dell’Aula' : l.verifica === 'breve' ? 'Incontro breve' : l.annullata ? 'Annullata' : 'In attesa del PDF') + '</span>') + '</span>' + chipPag(r, l) + '</div>'
+          + '<div class="t1"><div class="riga1"><span' + (l.annullata && l.verifica !== 'breve' ? ' class="barr"' : '') + '>' + (l.contenuto ? esc(l.contenuto) : '<span style="color:#64748b">' + (spenta(l) ? 'Lezione prima dell’Aula' : l.verifica === 'breve' ? 'Incontro breve' : l.annullata ? 'Annullata' : l.pdf ? 'Riassunto in arrivo' : l.storico ? 'Lezione prima dell’Aula' : 'In attesa del PDF') + '</span>') + '</span>' + chipPag(r, l) + '</div>'
           + '<div class="riga2"><small>' + giornoL(l) + ' · ' + durata(l) + '</small>' + segniMat(l) + '</div></div>'
           + (r.tipo === 'individuale' ? '<button class="ico" data-act="lezione" data-a="' + l.id + '" aria-label="Modifica la lezione" title="Modifica">' + ICO.matita + '</button>' : '') + '</div>').join('') + '</div>'
           : (r.tipo === 'individuale' ? '<p class="vuoto" style="margin:0">Nessuna lezione.</p>' : ''))

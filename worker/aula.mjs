@@ -623,7 +623,7 @@ export function archivioAula(o, pathname, c) {
           studenti: studentiDi(l.corso), argomenti: argomentiDi(l.corso) })),
         senzaVideo: recenti.filter((l) => !l.video).map((l) => ({ id: l.id, inizio: l.inizio, nome: l.nome, meet: l.meet })),
         daRiassumere: o.righe(`SELECT l.id, l.pdf, c.nome, c.materia FROM aula_lezioni l JOIN aula_corsi c ON c.id = l.corso
-          WHERE l.annullata = 0 AND l.pdf IS NOT NULL AND l.pdf != '' AND (l.contenuto IS NULL OR l.contenuto = '') AND COALESCE(l.riassunto, 0) < 3 AND l.giorno >= ?
+          WHERE l.annullata = 0 AND l.pdf IS NOT NULL AND l.pdf != '' AND (l.contenuto IS NULL OR l.contenuto = '') AND COALESCE(l.riassunto, 0) < 3 AND (l.giorno >= ? OR l.storico IS NOT NULL OR l.manuale = 1)
           ORDER BY l.giorno LIMIT 2`, giornoRoma(adesso - 10 * 864e5)),
         accessi: o.righe('SELECT file, studente, email FROM aula_accessi WHERE dato IS NULL AND chiesto > ?', new Date(adesso - 40 * 60000).toISOString()),
         usati: o.righe(`SELECT video AS f FROM aula_lezioni WHERE video IS NOT NULL UNION SELECT pdf AS f FROM aula_lezioni WHERE pdf IS NOT NULL
