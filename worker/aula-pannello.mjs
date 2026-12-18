@@ -112,7 +112,9 @@ dialog h2{margin:0 0 6px;font-size:18px}dialog.largo{max-width:660px}
 .pagl i::after{content:'';position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;transition:left .12s}
 .pagl.on{background:#e7f5ec;color:#166534}.pagl.on i{background:#16a34a}.pagl.on i::after{left:12px}
 .pagl.cop{background:#eef4ff;color:#1d4ed8;padding:0 9px;cursor:help}
-.st-testa,.st-riga{display:grid;grid-template-columns:22px 142px 1fr var(--pg,0px) 30px;gap:6px;align-items:center}
+.st-testa,.st-riga{display:grid;grid-template-columns:22px 142px 1fr 64px var(--pg,0px) 30px;gap:6px;align-items:center}
+.st-riga select{height:36px;font-size:13px;padding:0 6px}
+.ore-l{color:#1d4ed8;font-weight:700;white-space:nowrap}
 .st-testa{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#64748b;margin-top:12px}
 .st-riga{margin-top:6px}.st-riga input{height:36px;font-size:13px;padding:0 8px}.st-riga b{color:#1d4ed8;font-size:13px}
 .st-pag{display:flex;align-items:center;gap:6px}.st-pag input[type=checkbox]{width:16px;height:16px;margin:0;flex:none}.st-pag .st-imp{width:70px}
@@ -209,8 +211,15 @@ function cliente() {
   // lezioni dello storico (svolte prima dell'Aula, inserite a mano): senza data vera si scrive «prima dell'Aula»
   const giornoL = (l) => (l.storico && l.data_finta ? 'senza data' : data(l.giorno));
   const giornoPrima = (g) => { const d = new Date(g + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
+  // Ore della lezione (18/12/2026): una lezione di 2 ore vale 2 lezioni; da Meet (da 90 minuti 2 ore) o scelte a mano.
+  const oreDi = (l) => Math.max(1, Number(l && l.ore) || 1);
+  const testoOre = (n) => n + (n === 1 ? ' ora' : ' ore');
   function durata(l) {
     if (!l) return '';
+    const d = durataSola(l);
+    return oreDi(l) > 1 && !l.annullata ? '<span class="ore-l" title="Vale ' + oreDi(l) + ' lezioni' + (l.ore_mano ? ' (scelto a mano)' : ' (dalla durata di Meet)') + '">' + testoOre(oreDi(l)) + '</span> · ' + d : d;
+  }
+  function durataSola(l) {
     if (l.storico) return '<span class="dur-no">prima dell’Aula</span>';
     if (l.verifica === 'attesa') return '<span class="dur-att">' + (l.durata ? l.durata + ' min · ' : '') + 'in verifica</span>';
     if (l.verifica === 'breve') return '<span class="dur-no">' + (l.durata || 0) + ' min · non contata</span>';
@@ -231,7 +240,8 @@ function cliente() {
     if (st.s === 'pagata') return '<span class="pagl on"><button data-act="lez-paga"' + dati + ' data-c="" aria-pressed="true" title="Pagata: tocca per segnarla da pagare"><i></i></button>'
       + '<button class="imp" data-act="lez-importo"' + dati + ' data-c="' + st.importo + '" title="Cambia l’importo pagato">' + euro(st.importo) + '</button></span>';
     if (st.s === 'coperta') return '<span class="pagl cop" title="Coperta dai pagamenti registrati senza una lezione (carta, bonifico, «Pagato»). Per cambiarla togli quel pagamento dall’elenco dei pagamenti.">col saldo</span>';
-    return '<span class="pagl"><button data-act="lez-paga"' + dati + ' data-c="' + r.prezzo + '" aria-pressed="false" title="Da pagare: tocca per segnarla pagata (' + euro(r.prezzo) + ')"><i></i>da pagare</button></span>';
+    const imp = Math.round(r.prezzo * oreDi(l) * 100) / 100;
+    return '<span class="pagl"><button data-act="lez-paga"' + dati + ' data-c="' + imp + '" aria-pressed="false" title="Da pagare: tocca per segnarla pagata (' + euro(imp) + ')"><i></i>da pagare</button></span>';
   }
   function chipPagamento(r) {
     if (r.stato === 'uscito') return '<span class="stato s-n">' + (r.daPagare > 0 ? 'Uscito · deve ' + euro(r.daPagare) : 'Uscito il ' + data(r.al)) + '</span>';
@@ -335,7 +345,7 @@ function cliente() {
       const co = corsoDi(r.corso), ul = ultimaLezione(co, r);
       return '<tr class="cliccabile' + (S.studente === r.studente ? ' sel' : '') + '" data-act="studente" data-a="' + r.studente + '">'
         + '<th scope="row" class="nome"><b class="' + (r.stato === 'uscito' ? 'barr' : '') + '">' + esc(r.nome + ' ' + r.cognome) + '</b><small>' + esc(co?.materia || co?.nome || '') + '</small></th>'
-        + '<td class="solo-pc">' + r.fatte + '</td><td class="solo-pc">' + (ul ? giornoL(ul) + '<br>' + durata(ul) : '<span class="dur-no">nessuna</span>') + '</td>'
+        + '<td class="solo-pc">' + r.fatte + (r.ore && r.ore !== r.fatte ? '<br><small style="color:#64748b">' + testoOre(r.ore) + '</small>' : '') + '</td><td class="solo-pc">' + (ul ? giornoL(ul) + '<br>' + durata(ul) : '<span class="dur-no">nessuna</span>') + '</td>'
         + '<td>' + chipPagamento(r) + '</td><td>' + (dovutoOra(r) > 0 ? '<b>' + euro(dovutoOra(r)) + '</b>' : '<span style="color:#64748b">—</span>') + '</td>'
         + '<td><div class="azioni">' + (co?.meet ? '<a class="ico" data-stop href="/admin/aula/entra/' + r.corso + '" target="_blank" rel="noopener" aria-label="Entra in lezione" title="Entra in lezione">' + ICO.meet + '</a>' : '')
         + '<a class="ico" data-stop href="' + esc(linkWa(r, r.daPagare > 0 ? messaggio(r) : '')) + '" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">' + ICO.wa + '</a>'
@@ -547,7 +557,7 @@ function cliente() {
       const tutteL = (co?.recenti || []).filter((l) => l.giorno >= r.dal && (!r.al || l.giorno <= r.al));
       const lez = r.tipo === 'individuale' ? tutteL : tutteL.slice(0, 5);
       h += '<div class="blocco"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + esc(r.tipo === 'gruppo' ? r.corsoNome : 'Lezioni individuali') + '</b>' + chipPagamento(r) + '</div>'
-        + '<div style="font-size:13px;line-height:1.55">' + euro(r.prezzo) + ' a lezione · ' + r.fatte + (r.fatte === 1 ? ' lezione contata' : ' lezioni contate') + ' · pagato ' + euro(r.pagato) + (dovutoOra(r) > 0 ? ' · <b>deve ' + euro(dovutoOra(r)) + '</b>' : r.daPagare > 0 ? ' · maturati ' + euro(r.daPagare) : '') + (r.credito ? ' · credito ' + r.credito : '')
+        + '<div style="font-size:13px;line-height:1.55">' + euro(r.prezzo) + ' a lezione · ' + r.fatte + (r.fatte === 1 ? ' lezione contata' : ' lezioni contate') + (r.ore && r.ore !== r.fatte ? ' (' + testoOre(r.ore) + ')' : '') + ' · pagato ' + euro(r.pagato) + (dovutoOra(r) > 0 ? ' · <b>deve ' + euro(dovutoOra(r)) + '</b>' : r.daPagare > 0 ? ' · maturati ' + euro(r.daPagare) : '') + (r.credito ? ' · credito ' + r.credito : '')
         + (r.arretrate && r.arretrate.richieste ? '<br>Lezioni precedenti: ' + r.arretrate.n + ' aperte' + (r.arretrate.daPagare ? ', ' + euro(r.arretrate.daPagare) + ' in attesa del bonifico' : '') : '')
         + '<br><span style="color:#64748b">Causale ' + esc(r.causale) + ' · ' + (r.tipo === 'gruppo' && r.dalN ? 'dalla lezione ' + r.dalN : 'dal ' + data(r.dal)) + (r.al ? ' al ' + data(r.al) : '') + '</span></div>'
         + (r.tipo === 'individuale' ? '<div class="et" style="margin-top:2px">Lezioni · ' + lez.filter((l) => !l.annullata).length + '</div>' : '')
@@ -650,7 +660,7 @@ function cliente() {
     const leggiDom = () => q('righe').querySelectorAll('[data-k]').forEach((r) => {
       const k = Number(r.dataset.k), v = righe[k];
       if (!v) return;
-      v.d = r.querySelector('input[type=date]').value; v.t = r.querySelector('input[type=text]').value;
+      v.d = r.querySelector('input[type=date]').value; v.t = r.querySelector('input[type=text]').value; v.o = Number(r.querySelector('select[data-ore]').value) || 1;
       const c = r.querySelector('[data-pg]');
       if (c) { v.p = c.checked; v.imp = r.querySelector('.st-imp').value; }
     });
@@ -658,11 +668,12 @@ function cliente() {
       q('n').value = n();
       if (!n()) { q('righe').innerHTML = '<p class="vuoto" style="padding:8px 0">Scrivi quante lezioni oppure «+ Aggiungi una lezione».</p>'; nota(); return; }
       const pg = o.pagate ? '150px' : '0px';
-      let h = '<div class="st-testa" style="--pg:' + pg + '"><span>N°</span><span>Data (facoltativa)</span><span>Argomenti (facoltativi)</span><span>' + (o.pagate ? 'Pagata' : '') + '</span><span></span></div><div class="st-elenco">';
+      let h = '<div class="st-testa" style="--pg:' + pg + '"><span>N°</span><span>Data (facoltativa)</span><span>Argomenti (facoltativi)</span><span>Ore</span><span>' + (o.pagate ? 'Pagata' : '') + '</span><span></span></div><div class="st-elenco">';
       righe.forEach((v, k) => {
         h += '<div class="st-riga" data-k="' + k + '" style="--pg:' + pg + '"><b>' + (k + 1) + '</b>'
           + '<input type="date" max="' + Q.oggi + '" value="' + esc(v.d) + '" aria-label="Data della lezione ' + (k + 1) + '">'
           + '<input type="text" value="' + esc(v.t) + '" placeholder="Argomenti" aria-label="Argomenti della lezione ' + (k + 1) + '">'
+          + '<select data-ore aria-label="Ore della lezione ' + (k + 1) + '" title="Una lezione di 2 ore vale 2 lezioni">' + [1, 2, 3, 4].map((x) => '<option value="' + x + '"' + (v.o === x ? ' selected' : '') + '>' + x + ' h</option>').join('') + '</select>'
           + (o.pagate ? '<span class="st-pag"><input type="checkbox" data-pg' + (v.p ? ' checked' : '') + ' aria-label="Lezione ' + (k + 1) + ' pagata">'
             + '<input class="st-imp" inputmode="decimal" value="' + esc(v.imp) + '"' + (v.p ? '' : ' disabled') + ' aria-label="Importo pagato per la lezione ' + (k + 1) + '"><span>€</span></span>' : '<span></span>')
           + '<button type="button" class="st-x" data-x="' + k + '" aria-label="Togli la lezione ' + (k + 1) + '" title="Togli questa lezione">×</button></div>';
@@ -670,14 +681,17 @@ function cliente() {
       q('righe').innerHTML = h + '</div>';
       nota();
     }
-    const nuova = () => ({ d: '', t: '', p: false, imp: String(prezzo() || '').replace('.', ',') });
+    // importo proposto per una lezione: prezzo a lezione × ore (18/12/2026)
+    const prezzoDi = (v) => String(Math.round((prezzo() || 0) * (v.o || 1) * 100) / 100 || '').replace('.', ',');
+    const nuova = () => { const v = { d: '', t: '', o: 1, p: false }; v.imp = prezzoDi(v); return v; };
     const importo = (v) => Number(String(v.imp).replace(',', '.'));
     function nota() {
       if (!o.pagate) { q('nota').textContent = o.notaGruppo || ''; return; }
       const pag = righe.filter((v) => v.p), da = n() - pag.length;
       const tot = pag.reduce((x, v) => x + (importo(v) || 0), 0);
-      q('nota').textContent = n() ? n() + (n() === 1 ? ' lezione' : ' lezioni') + ' · pagate ' + pag.length + (pag.length ? ' (' + euro(tot) + ')' : '')
-        + (da ? ' · da pagare ' + da + (prezzo() ? ' (' + euro(da * prezzo()) + ')' : '') : ' · in regola') : '';
+      const oreDa = righe.filter((v) => !v.p).reduce((x, v) => x + (v.o || 1), 0), oreTot = righe.reduce((x, v) => x + (v.o || 1), 0);
+      q('nota').textContent = n() ? n() + (n() === 1 ? ' lezione' : ' lezioni') + (oreTot !== n() ? ' (' + oreTot + ' ore)' : '') + ' · pagate ' + pag.length + (pag.length ? ' (' + euro(tot) + ')' : '')
+        + (da ? ' · da pagare ' + da + (prezzo() ? ' (' + euro(oreDa * prezzo()) + ')' : '') : ' · in regola') : '';
     }
     q('n').addEventListener('input', () => {
       leggiDom();
@@ -687,27 +701,35 @@ function cliente() {
       disegnaRighe(); q('n').focus();
     });
     q('piu').addEventListener('click', () => { leggiDom(); righe.push(nuova()); disegnaRighe(); q('righe').querySelector('[data-k="' + (n() - 1) + '"] input[type=date]')?.focus(); });
-    if (o.pagate) q('tutte').addEventListener('click', () => { leggiDom(); righe.forEach((v) => { v.p = true; if (!(importo(v) > 0)) v.imp = String(prezzo() || '').replace('.', ','); }); disegnaRighe(); });
+    if (o.pagate) q('tutte').addEventListener('click', () => { leggiDom(); righe.forEach((v) => { v.p = true; if (!(importo(v) > 0)) v.imp = prezzoDi(v); }); disegnaRighe(); });
     q('righe').addEventListener('click', (e) => {
       const x = e.target.closest('[data-x]');
       if (!x) return;
       leggiDom(); righe.splice(Number(x.dataset.x), 1); disegnaRighe();
     });
     q('righe').addEventListener('change', (e) => {
+      if (e.target.matches('[data-ore]')) {
+        // cambiando le ore, l'importo proposto segue (se non è stato scritto a mano)
+        const v = righe[Number(e.target.closest('[data-k]').dataset.k)], prima = prezzoDi(v);
+        leggiDom();
+        if (!v.p || v.imp === prima || !(importo(v) > 0)) v.imp = prezzoDi(v);
+        disegnaRighe(); return;
+      }
       if (!e.target.matches('[data-pg]')) return;
       leggiDom();
       const v = righe[Number(e.target.closest('[data-k]').dataset.k)];
-      if (v.p && !(importo(v) > 0)) v.imp = String(prezzo() || '').replace('.', ',');
+      if (v.p && !(importo(v) > 0)) v.imp = prezzoDi(v);
       disegnaRighe();
     });
     q('righe').addEventListener('input', (e) => { if (e.target.classList.contains('st-imp')) { leggiDom(); nota(); } });
-    if (o.campoPrezzo) o.campoPrezzo.addEventListener('input', () => { leggiDom(); righe.forEach((v) => { if (!v.p) v.imp = String(prezzo() || '').replace('.', ','); }); disegnaRighe(); });
+    if (o.campoPrezzo) o.campoPrezzo.addEventListener('input', () => { leggiDom(); righe.forEach((v) => { if (!v.p) v.imp = prezzoDi(v); }); disegnaRighe(); });
     disegnaRighe();
     return {
       n,
       leggi() {
         leggiDom();
-        return { date: righe.map((v) => v.d), contenuti: righe.map((v) => v.t.trim()), ...(o.pagate ? { pagate: righe.map((v) => (v.p ? (importo(v) > 0 ? importo(v) : prezzo() || o.prezzoStandard || null) : null)) } : {}) };
+        return { date: righe.map((v) => v.d), contenuti: righe.map((v) => v.t.trim()), ore: righe.map((v) => v.o || 1),
+          ...(o.pagate ? { pagate: righe.map((v) => (v.p ? (importo(v) > 0 ? importo(v) : ((prezzo() || o.prezzoStandard || 0) * (v.o || 1)) || null) : null)) } : {}) };
       },
       // ogni lezione con la sua data: passata e diversa dalle altre; importo valido per le lezioni pagate
       errore() {
@@ -729,7 +751,7 @@ function cliente() {
     const tutte = (c.recenti || []).filter((l) => !l.annullata).slice().reverse();
     const prezzo = c.prezzo;
     const val = {};
-    for (const l of tutte) { const st = stato && stato[l.id]; val[l.id] = st && st.s === 'pagata' ? { p: true, imp: String(st.importo).replace('.', ',') } : { p: false, imp: String(prezzo).replace('.', ','), cop: st && st.s === 'coperta' }; }
+    for (const l of tutte) { const st = stato && stato[l.id]; val[l.id] = st && st.s === 'pagata' ? { p: true, imp: String(st.importo).replace('.', ',') } : { p: false, imp: String(Math.round(prezzo * oreDi(l) * 100) / 100).replace('.', ','), cop: st && st.s === 'coperta' }; }
     const q = (x) => dlg.querySelector('#' + pre + x);
     const leggiDom = () => q('el').querySelectorAll('[data-l]').forEach((r) => { const v = val[r.dataset.l]; v.p = r.querySelector('[data-pg]').checked; v.imp = r.querySelector('.st-imp').value; });
     const importo = (v) => Number(String(v.imp).replace(',', '.'));
@@ -738,7 +760,7 @@ function cliente() {
       const vis = tutte.filter((l) => (l.n || 0) >= dal);
       q('el').innerHTML = vis.map((l) => {
         const v = val[l.id];
-        return '<div class="pl-riga" data-l="' + l.id + '"><b>' + (l.n || '') + '</b><small>' + giornoL(l) + '</small><span class="t">' + esc(l.contenuto || (l.storico ? 'Lezione prima dell’Aula' : '')) + (v.cop && !v.p ? ' <small>· col saldo</small>' : '') + '</span>'
+        return '<div class="pl-riga" data-l="' + l.id + '"><b>' + (l.n || '') + '</b><small>' + giornoL(l) + (oreDi(l) > 1 ? ' · <span class="ore-l">' + testoOre(oreDi(l)) + '</span>' : '') + '</small><span class="t">' + esc(l.contenuto || (l.storico ? 'Lezione prima dell’Aula' : '')) + (v.cop && !v.p ? ' <small>· col saldo</small>' : '') + '</span>'
           + '<span class="st-pag"><input type="checkbox" data-pg' + (v.p ? ' checked' : '') + ' aria-label="Lezione ' + (l.n || '') + ' pagata"><input class="st-imp" inputmode="decimal" value="' + esc(v.imp) + '"' + (v.p ? '' : ' disabled') + ' aria-label="Importo della lezione ' + (l.n || '') + '"><span>€</span></span></div>';
       }).join('') || '<p class="vuoto" style="padding:8px 0">Nessuna lezione.</p>';
       notaL();
@@ -755,7 +777,7 @@ function cliente() {
         if (campoDal) { dal = Number(campoDal.value) || 1; campoDal.addEventListener('change', () => { leggiDom(); dal = Number(campoDal.value) || 1; disegnaL(); }); }
         q('el').addEventListener('change', (e) => { if (e.target.matches('[data-pg]')) { leggiDom(); disegnaL(); } });
         q('el').addEventListener('input', (e) => { if (e.target.classList.contains('st-imp')) { leggiDom(); notaL(); } });
-        q('tutte').onclick = () => { leggiDom(); tutte.filter((l) => (l.n || 0) >= dal).forEach((l) => { val[l.id].p = true; if (!(importo(val[l.id]) > 0)) val[l.id].imp = String(prezzo); }); disegnaL(); };
+        q('tutte').onclick = () => { leggiDom(); tutte.filter((l) => (l.n || 0) >= dal).forEach((l) => { val[l.id].p = true; if (!(importo(val[l.id]) > 0)) val[l.id].imp = String(Math.round(prezzo * oreDi(l) * 100) / 100).replace('.', ','); }); disegnaL(); };
         q('nessuna').onclick = () => { leggiDom(); tutte.forEach((l) => { val[l.id].p = false; }); disegnaL(); };
         disegnaL();
       },
@@ -1006,7 +1028,13 @@ function cliente() {
     'pdf-ignora': async (file) => fatto(await api('pdf-ignora', { file })),
     drive: async (_, __, ___, ____, b) => { b.disabled = true; b.textContent = 'Controllo Drive…'; const e = await api('sincronizza', {}); b.textContent = e.errore ? 'Drive non risponde' : 'Trovati: ' + (e.pdf || 0) + ' PDF, ' + (e.video || 0) + ' video'; setTimeout(carica, 1200); },
     'copia-invito': (cod, _, __, ___, b) => { navigator.clipboard.writeText(location.origin + '/aula/invito/' + cod); const t = b.textContent; b.textContent = 'Link copiato'; setTimeout(() => { b.textContent = t; }, 1500); },
-    'aggiungi-lezione': async (corso) => { const g = prompt('Data della lezione (AAAA-MM-GG)', Q.oggi); if (g) await fatto(await api('lezione-aggiungi', { corso, giorno: g })); },
+    'aggiungi-lezione': async (corso) => {
+      const g = prompt('Data della lezione (AAAA-MM-GG)', Q.oggi);
+      if (!g) return;
+      const o = prompt('Quante ore? (da 1 a 4: una lezione di 2 ore vale 2 lezioni)', '1');
+      if (o === null) return;
+      await fatto(await api('lezione-aggiungi', { corso, giorno: g, ore: Math.max(1, Math.min(4, Math.round(Number(o) || 1))) }));
+    },
     'stanza-elimina': async (id) => {
       if (!confirm('Eliminare questa stanza dal calendario? Il suo link di Meet smette di servire; le registrazioni su Drive restano.')) return;
       const d = await api('stanza-elimina', { id });
@@ -1064,8 +1092,12 @@ function cliente() {
       const st = isc && isc.perLezione ? isc.perLezione[l.id] : null;
       mostra('<h2>Lezione ' + (l.n || '') + ' · ' + giornoL(l) + '</h2><p style="margin:0;font-size:13px;color:#64748b">' + esc(c.nome) + ' · ' + durata(l) + '</p>'
         + (aMano || st ? '<div class="griglia2">' + (aMano ? '<div><label for="lz-d">Data</label><input id="lz-d" type="date" max="' + (l.storico ? giornoPrima(Q.oggi) : Q.oggi) + '" value="' + (l.data_finta ? '' : esc(l.giorno)) + '"></div>' : '<div></div>')
-          + (st ? '<div><label for="lz-pi">Pagata</label><span class="st-pag" style="height:42px"><input type="checkbox" id="lz-pg"' + (st.s === 'pagata' ? ' checked' : '') + '><input id="lz-pi" class="st-imp" style="height:42px;width:90px" inputmode="decimal" value="' + String(st.s === 'pagata' ? st.importo : c.prezzo).replace('.', ',') + '"' + (st.s === 'pagata' ? '' : ' disabled') + '><span>€</span>'
+          + (st ? '<div><label for="lz-pi">Pagata</label><span class="st-pag" style="height:42px"><input type="checkbox" id="lz-pg"' + (st.s === 'pagata' ? ' checked' : '') + '><input id="lz-pi" class="st-imp" style="height:42px;width:90px" inputmode="decimal" value="' + String(st.s === 'pagata' ? st.importo : Math.round(c.prezzo * oreDi(l) * 100) / 100).replace('.', ',') + '"' + (st.s === 'pagata' ? '' : ' disabled') + '><span>€</span>'
             + (st.s === 'coperta' ? '<small style="color:#1d4ed8;margin-left:4px">ora col saldo</small>' : '') + '</span></div>' : '<div></div>') + '</div>' : '')
+        // Ore della lezione (18/12/2026): automatiche dalla durata di Meet (da 90 minuti 2 ore) oppure scelte a mano.
+        + '<label for="lz-o">Durata</label><select id="lz-o">'
+        + (aMano ? '' : '<option value=""' + (l.ore_mano ? '' : ' selected') + '>Automatica: ' + testoOre(oreDi(l)) + (l.durata != null ? ' (' + l.durata + ' min su Meet)' : '') + '</option>')
+        + [1, 2, 3, 4].map((n) => '<option value="' + n + '"' + ((aMano || l.ore_mano) && oreDi(l) === n ? ' selected' : '') + '>' + testoOre(n) + ' · vale ' + n + (n === 1 ? ' lezione' : ' lezioni') + '</option>').join('') + '</select>'
         + '<label for="lz-c">Che cosa abbiamo fatto</label><textarea id="lz-c" rows="2" placeholder="Si scrive da solo dal PDF della lezione">' + esc(l.contenuto || '') + '</textarea>'
         + '<label for="lz-v">Link del video su Drive</label><input id="lz-v" value="' + link(l.video) + '" placeholder="Arriva da solo dalla registrazione di Meet">'
         + '<label>PDF della lezione</label><input type="hidden" id="lz-p" value="' + link(l.pdf) + '">'
@@ -1075,14 +1107,19 @@ function cliente() {
         + '<p id="lz-e" class="errore"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="tasto" id="lz-ok">Salva</button>'
         + (l.verifica === 'breve' ? '<button class="tasto chiaro" data-act="conta" data-a="' + id + '">Contala</button>' : l.annullata ? '<button class="tasto chiaro" id="lz-an">Ripristina la lezione</button>' : !eliminabile ? '<button class="tasto chiaro" id="lz-an">Annulla la lezione</button>' : '')
         + (eliminabile ? '<button class="tasto elimina" data-act="elimina" data-a="lezione" data-b="' + id + '" data-d="la lezione ' + (l.n || '') + ' (' + (l.storico && l.data_finta ? 'senza data' : data(l.giorno)) + ')">Elimina la lezione</button>' : '') + chiudiDlg + '</div>');
-      const pg = dlg.querySelector('#lz-pg');
+      const pg = dlg.querySelector('#lz-pg'), sOre = dlg.querySelector('#lz-o');
+      const oreScelte = () => Number(sOre.value) || oreDi(l);
       if (pg) pg.onchange = () => { dlg.querySelector('#lz-pi').disabled = !pg.checked; };
+      // non ancora pagata: l'importo proposto segue le ore
+      if (pg && st.s !== 'pagata') sOre.onchange = () => { dlg.querySelector('#lz-pi').value = String(Math.round(c.prezzo * oreScelte() * 100) / 100).replace('.', ','); };
       zonaPdf(dlg.querySelector('#lz-zona'), dlg.querySelector('#lz-file'), dlg.querySelector('#lz-p'), id);
       dlg.querySelector('#lz-ok').onclick = async () => {
         const err = (t) => { dlg.querySelector('#lz-e').textContent = t; };
         const giorno = aMano ? dlg.querySelector('#lz-d').value : '';
 
-        const imp = pg && pg.checked ? (Number(dlg.querySelector('#lz-pi').value.replace(',', '.')) || c.prezzo) : null;
+        const imp = pg && pg.checked ? (Number(dlg.querySelector('#lz-pi').value.replace(',', '.')) || c.prezzo * oreScelte()) : null;
+        const oreV = sOre.value;
+        if (oreV !== ((aMano || l.ore_mano) ? String(oreDi(l)) : '')) { const r = await api('lezione-ore', { id, ore: oreV === '' ? null : Number(oreV) }); if (r.errore) return err(r.errore); }
         if (aMano && giorno && (giorno !== l.giorno || l.data_finta)) { const r = await api('lezione-data', { id, giorno }); if (r.errore) return err(r.errore); }
         if (pg && (pg.checked !== (st.s === 'pagata') || (pg.checked && imp !== st.importo))) { const r = await api('lezione-pagata', { lezione: id, studente: isc.studente, importo: imp }); if (r.errore) return err(r.errore); }
         const d = await api('lezione-dati', { id, contenuto: dlg.querySelector('#lz-c').value, video: dlg.querySelector('#lz-v').value, pdf: dlg.querySelector('#lz-p').value });

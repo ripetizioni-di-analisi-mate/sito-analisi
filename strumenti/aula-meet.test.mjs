@@ -126,3 +126,75 @@ test('doppio clic su «Crea»: il corso appena creato si ritrova', () => {
   // la pagina del pannello si costruisce
   assert.match(P.paginaPannello(), /Cerca in tutta l’Aula/);
 });
+
+test('ore della lezione: da 90 minuti 2 ore, misura fino alla fine, ore a mano, conti a ore (18/12/2026)', async () => {
+  assert.deepEqual([29, 89, 90, 149, 150, 209, 210, 600].map(A.oreDaMinuti), [1, 1, 2, 2, 3, 3, 4, 4]);
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec(q, ...p) { if (!p.length && q.trim().split(';').filter((x) => x.trim()).length > 1) { db.exec(q); return []; }
+    const st = db.prepare(q); return /^\s*(SELECT|WITH)/i.test(q) ? st.all(...p.map((x) => x === undefined ? null : x)) : (st.run(...p.map((x) => x === undefined ? null : x)), []); } };
+  const o = { sql, righe: (q, ...p) => [...sql.exec(q, ...p)], riga(q, ...p) { return this.righe(q, ...p)[0] ?? null; } };
+  A.creaTabelleAula(sql);
+  const call = (path, c = {}) => JSON.parse(JSON.stringify(A.archivioAula(o, path, { oggi: '2026-12-16', ...c })));
+  const co = call('/aula-crea-corso', { id: 'i2', tipo: 'individuale', nome: 'Sara', materia: 'Analisi 2', prezzo: 40, ogni: 2, meet: 'https://meet.google.com/abc-defg-hij' });
+  const s = call('/aula-iscrivi', { codice: co.corso.invito, email: 's@x.it', nome: 'Sara', cognome: 'Neri', telefono: '333', fatturazione: {}, oggi: '2026-12-01' }).studente;
+  call('/aula-entra', { corso: 'i2', chi: s, verifica: true });
+  const l = o.riga("SELECT * FROM aula_lezioni WHERE corso = 'i2'");
+  o.sql.exec('UPDATE aula_lezioni SET inizio = ? WHERE id = ?', T('15:00'), l.id);
+
+  let sessioni;
+  const aDO = async (env, path, c = {}) => (path === '/pren-impostazione' ? { valore: c.chiave === 'google_meet' ? '1' : 'R' } : call(path, c));
+  globalThis.fetch = async (u) => {
+    const url = String(u);
+    const risp = (d) => new Response(JSON.stringify(d), { status: 200, headers: { 'content-type': 'application/json' } });
+    if (url.includes('oauth2.googleapis.com/token')) return risp({ access_token: 'T', expires_in: 3600 });
+    if (url.includes('/conferenceRecords?')) return risp({ conferenceRecords: [{ name: 'conferenceRecords/c1', startTime: T('15:00'), endTime: sessioni.fine }] });
+    if (url.endsWith('/participants?pageSize=100')) return risp({ participants: [{ name: 'conferenceRecords/c1/participants/p0' }, { name: 'conferenceRecords/c1/participants/p1' }] });
+    if (url.includes('participantSessions')) return risp({ participantSessions: [{ startTime: T('15:00'), ...(sessioni.fine ? { endTime: sessioni.fine } : {}) }] });
+    throw new Error('richiesta inattesa ' + url);
+  };
+  const env = { GOOGLE_CLIENT_ID: 'x', GOOGLE_CLIENT_SECRET: 'y' };
+  const riga = () => o.riga('SELECT * FROM aula_lezioni WHERE id = ?', l.id);
+  const quadro = () => call('/aula-quadro').righe.find((r) => r.corso === 'i2');
+
+  // dopo 40 minuti la lezione è contata, 1 ora; la chiamata è ancora in corso: si continua a misurare
+  sessioni = { fine: undefined };
+  await M.verificaLezioniMeet(env, aDO, Date.parse(T('15:40')));
+  assert.equal(riga().verifica, 'ok'); assert.equal(riga().ore, 1); assert.equal(riga().misurata, 0);
+  // a 1 h 35 la lezione vale 2 ore
+  await M.verificaLezioniMeet(env, aDO, Date.parse(T('16:35')));
+  assert.equal(riga().durata, 95); assert.equal(riga().ore, 2); assert.equal(riga().misurata, 0);
+  assert.equal(quadro().ore, 2); assert.equal(quadro().fatte, 1);
+  assert.equal(quadro().daPagare, 80, 'due ore = due lezioni da 40 €');
+  assert.equal(quadro().colore, 'giallo', 'ogni 2 lezioni: le due ore fanno scattare la scadenza');
+  // chiamata finita alle 17:00, 20 minuti dopo la misura si chiude: 2 ore
+  sessioni = { fine: T('17:00') };
+  await M.verificaLezioniMeet(env, aDO, Date.parse(T('17:25')));
+  assert.equal(riga().durata, 120); assert.equal(riga().ore, 2); assert.equal(riga().misurata, 1);
+  // misura chiusa: il giro dopo non la guarda più
+  globalThis.fetch = async () => { throw new Error('nessuna chiamata attesa'); };
+  await M.verificaLezioniMeet(env, aDO, Date.parse(T('17:40')));
+
+  // un pagamento di 40 € copre solo metà della lezione: resta da pagare
+  call('/aula-paga', { corso: 'i2', studente: s, importo: 40, fonte: 'manuale' });
+  assert.equal(quadro().daPagare, 40); assert.equal(quadro().perLezione[l.id].s, 'no');
+  call('/aula-paga', { corso: 'i2', studente: s, importo: 40, fonte: 'manuale' });
+  assert.equal(quadro().daPagare, 0); assert.equal(quadro().perLezione[l.id].s, 'coperta');
+
+  // ore corrette a mano, poi di nuovo automatiche
+  assert.equal(call('/aula-lezione-ore', { id: l.id, ore: 1 }).ok, true);
+  assert.equal(riga().ore, 1); assert.equal(riga().ore_mano, 1); assert.equal(quadro().credito, 1);
+  call('/aula-lezione-verifica', { id: l.id, durata: 150 });
+  assert.equal(riga().ore, 1, 'le ore scelte a mano non cambiano con la durata');
+  call('/aula-lezione-ore', { id: l.id, ore: null });
+  assert.equal(riga().ore, 3); assert.equal(riga().ore_mano, 0);
+  assert.equal(call('/aula-lezione-ore', { id: l.id, ore: 9 }).ok, false);
+
+  // storico: ore scelte riga per riga (scelta B per le lezioni prima dell'Aula)
+  const st = call('/aula-storico-lezioni', { corso: 'i2', n: 2, date: ['2026-12-10', ''], contenuti: ['', ''], ore: [2, 1] });
+  assert.equal(st.ok, true);
+  const oreSt = o.righe('SELECT ore, ore_mano FROM aula_lezioni WHERE storico IS NOT NULL ORDER BY giorno').map((x) => [x.ore, x.ore_mano]);
+  assert.deepEqual(oreSt, [[2, 1], [1, 1]]);
+  // «le prime N lezioni sono saldate»: ogni lezione al prezzo delle sue ore
+  call('/aula-studente-storico', { corso: 'i2', studente: s, saldate: 2 });
+  assert.deepEqual(o.righe("SELECT importo FROM aula_pagamenti WHERE fonte = 'storico' ORDER BY data").map((x) => x.importo).sort(), [40, 80]);
+});

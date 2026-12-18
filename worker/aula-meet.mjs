@@ -8,6 +8,8 @@
 //  - Da 30 minuti in su: 'ok' (contata). Sotto i 30 minuti a chiamate finite: 'breve' (lezione annullata, non si paga).
 //    Senza nessuna chiamata trovata dopo 12 ore: 'ignota' (resta contata, compare nel pannello da controllare).
 //  - Dal pannello «Contala» la rimette fra le contate ('manuale').
+//  - Dopo i 30 minuti la durata si continua a leggere fino alla fine delle chiamate: dà le ore della lezione
+//    (da 90 minuti 2 ore, da 150 minuti 3 ore; `oreDaMinuti` in worker/aula.mjs), salvo ore scelte a mano.
 import { tokenGoogle } from './prenotazioni.mjs';
 
 export const MINUTI_LEZIONE = 30;
@@ -80,7 +82,7 @@ export const meetCollegato = async (env, aDO) => (await aDO(env, '/pren-impostaz
 
 // Giro del cron: controlla le lezioni in verifica. Pochissime chiamate: solo lezioni «in verifica» iniziate da almeno 30 minuti.
 export async function verificaLezioniMeet(env, aDO, adesso = Date.now()) {
-  const { lezioni } = await aDO(env, '/aula-da-verificare', {});
+  const { lezioni } = await aDO(env, '/aula-da-verificare', { adesso });
   const esito = { controllate: 0, contate: 0, brevi: 0, ignote: 0 };
   const pronte = (lezioni || []).filter((l) => adesso - Date.parse(l.inizio) >= MINUTI_LEZIONE * 60e3);
   if (!pronte.length) return esito;
@@ -103,12 +105,19 @@ export async function verificaLezioniMeet(env, aDO, adesso = Date.now()) {
     esito.controllate++;
     const ms = dati ? tempoInsieme(dati.sessioni, adesso) : 0;
     const minuti = Math.round(ms / 60e3);
+    // a chiamate finite da 20 minuti (o dopo 12 ore) la durata non cambia più: la misura delle ore è chiusa
+    const finita = (dati && dati.chiamate && !dati.inCorso && adesso - dati.ultimaFine >= SILENZIO) || eta >= ATTESA_MAX;
+    // Lezione già contata: si continua solo a misurare la durata, che dà le ore (18/12/2026, «dopo 1,5 h risulta 2 ore»).
+    if (l.verifica === 'ok') {
+      await aDO(env, '/aula-lezione-verifica', { id: l.id, ...(dati ? { durata: minuti, persone: dati.persone || 0 } : {}), fine: finita });
+      continue;
+    }
     let stato = null;
     if (minuti >= MINUTI_LEZIONE) stato = 'ok';
     else if (dati && dati.chiamate && !dati.inCorso && adesso - dati.ultimaFine >= SILENZIO) stato = 'breve';
     else if (eta >= ATTESA_MAX) stato = dati && dati.chiamate ? 'breve' : 'ignota';
     if (!stato) { if (dati) await aDO(env, '/aula-lezione-verifica', { id: l.id, durata: minuti }); continue; }
-    await aDO(env, '/aula-lezione-verifica', { id: l.id, verifica: stato, durata: minuti, persone: dati?.persone || 0 });
+    await aDO(env, '/aula-lezione-verifica', { id: l.id, verifica: stato, durata: minuti, persone: dati?.persone || 0, fine: finita || stato !== 'ok' });
     if (stato === 'ok') esito.contate++; else if (stato === 'breve') esito.brevi++; else esito.ignote++;
   }
   return esito;
