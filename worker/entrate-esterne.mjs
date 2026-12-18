@@ -319,7 +319,7 @@ button.secondario{background:transparent;color:#2f6f68;border:1px solid #2f6f68;
 .stato{background:#fff;border:1px solid #ddd6c8;border-radius:12px;padding:12px 16px;margin:14px 0}
 code{font-family:ui-monospace,Menlo,monospace;background:#f1ede4;border-radius:6px;padding:1px 6px}
 </style></head><body><main>
-<p class="piccolo"><a href="/admin">← Dashboard</a></p>
+<p class="piccolo"><a href="/admin/sito">← Dashboard</a></p>
 <h1>Entrate del sito dei corsi (.it)</h1>
 <p class="piccolo">Ordini del negozio Hostinger, contati nell’incasso della dashboard a partire dall’ordine ${PRIMO_ORDINE}. Dell’acquirente qui non si salva nulla: nome e contatti restano nell’email di Hostinger.</p>
 ${avviso}${note}

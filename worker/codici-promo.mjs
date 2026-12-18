@@ -145,7 +145,7 @@ button.secondario{background:transparent;color:#2f6f68;border:1px solid #2f6f68;
 .et{font-size:13px;font-weight:600;color:#2f6f68;background:#e4f1ec;border-radius:999px;padding:2px 10px}.et.spento{color:#7a6a55;background:#f1ece2}
 .avviso{background:#fbeee0;border:1px solid #e8c9a3;border-radius:10px;padding:10px 14px}.fatto{background:#e4f1ec;border:1px solid #b9d9cd;border-radius:10px;padding:10px 14px}
 </style></head><body><main>
-<p class="piccolo"><a href="/admin">← Dashboard</a></p>
+<p class="piccolo"><a href="/admin/sito">← Dashboard</a></p>
 <h1>Codici promozionali</h1>
 <p class="piccolo">Lo studente scrive il codice nella pagina di acquisto, sotto «Hai un codice promozionale?». Vale su materie, pacchetti e videocorsi, una volta per account. Non si somma agli altri sconti (10% dell’iscrizione, pacchetti, invito): si applica il più alto.</p>
 ${avviso}

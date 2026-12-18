@@ -281,7 +281,7 @@ function cliente() {
       rubrica: Q.rubrica.length, bonifici: Q.bonifici.length,
       fatture: Q.pagamenti.filter((p) => String(p.fattura_stato || '').startsWith('errore')).length,
     };
-    let h = '<div class="interr" role="group" aria-label="Sito o Aula"><a href="/admin">Sito</a><a class="sel" href="/admin/aula" aria-current="page">Aula</a></div>';
+    let h = '<div class="interr" role="group" aria-label="Aula o Sito"><a class="sel" href="/admin/aula" aria-current="page">Aula</a><a href="/admin/sito">Sito</a></div>';
     for (const v of VOCI) {
       if (v === null) { h += '<div style="height:6px"></div>'; continue; }
       if (typeof v === 'string') { h += '<div class="gruppo-voci">' + v + '</div>'; continue; }

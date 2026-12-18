@@ -38,7 +38,7 @@ th{background:#f1ede4;font-size:13px;text-transform:uppercase;letter-spacing:.05
 .elenco{list-style:none;padding:0}.elenco li{background:#fff;border:1px solid #ddd6c8;border-radius:10px;padding:10px 14px}
 .stato{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;background:#f1ede4;border-radius:999px;padding:2px 10px;margin-right:8px;color:#5a6664}
 </style></head><body><main>
-<p class="piccolo"><a href="/admin">← Dashboard</a></p>
+<p class="piccolo"><a href="/admin/sito">← Dashboard</a></p>
 <h1>Prova di Semrush</h1>
 <p class="piccolo">Che cosa ha fatto scoprire Semrush, che cosa è stato cambiato sul sito grazie a quei dati e con quale effetto. Serve a decidere se rinnovare.</p>
 <div class="verdetto"><b>${esc(d.verdetto)}</b><br>${esc(d.notaVerdetto)}</div>

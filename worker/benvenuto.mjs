@@ -99,7 +99,7 @@ th{background:#f1ede4;font-size:13px;text-transform:uppercase;letter-spacing:.05
 .tasto{font-weight:600;background:#2f6f68;color:#fff;border-radius:999px;padding:8px 18px;text-decoration:none;display:inline-block}
 .numeri{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}.numeri div{background:#fff;border:1px solid #ddd6c8;border-radius:10px;padding:10px 14px}.numeri b{display:block;font-size:1.4rem}
 .avviso{background:#fbeee0;border:1px solid #e8c9a3;border-radius:10px;padding:10px 14px}</style></head><body><main>
-<p class="piccolo"><a href="/admin">← Dashboard</a></p>
+<p class="piccolo"><a href="/admin/sito">← Dashboard</a></p>
 <h1>Sconto di benvenuto</h1>
 <p class="piccolo">Ogni account ha il ${SCONTO_BENVENUTO}% sul primo acquisto, se è una materia comprata da sola, applicato da solo al pagamento; non si somma allo sconto dei pacchetti. L’elenco riporta gli account creati dalla barra in basso e quelli arrivati al riepilogo di pagamento.</p>
 ${attivo ? '' : '<p class="avviso">I pagamenti con Stripe non sono configurati.</p>'}

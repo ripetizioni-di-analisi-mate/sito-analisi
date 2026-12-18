@@ -1976,7 +1976,14 @@ export default {
       200, { 'cache-control': 'no-store' });
 
     // ===== dashboard =====
-    if (p === '/admin') return new Response(paginaAdmin(A_PAGAMENTO.concat(usaProducts.map(v => v.slug), Object.keys(VIDEO)), MATERIE.concat(usaProducts.map(v => ({ ...v, breve: v.titolo, colore: '#2e6b63', argomenti: [] })), VIDEOCORSI.map((v) => ({ slug: chiaveVideo(v.slug), titolo: v.titolo, breve: `Videocorso ${v.breve}`, colore: v.colore, prezzo: v.prezzo, argomenti: [] }))), url.searchParams.get('lang') === 'en' ? 'en' : 'it'), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+    // La dashboard si apre sempre sull'Aula (richiesta di Carmine del 18/12/2026): chi ha già fatto
+    // l'accesso e apre /admin va al pannello dell'Aula; la parte del sito sta in /admin/sito.
+    // Senza accesso /admin mostra la richiesta della password e dopo porta all'Aula.
+    if (p === '/admin') {
+      const ma = leggiCookie(req, 'admin');
+      if (ma && (await leggiToken(env, ma))?.admin) return Response.redirect(`${url.origin}/admin/aula`, 302);
+    }
+    if (p === '/admin' || p === '/admin/sito') return new Response(paginaAdmin(A_PAGAMENTO.concat(usaProducts.map(v => v.slug), Object.keys(VIDEO)), MATERIE.concat(usaProducts.map(v => ({ ...v, breve: v.titolo, colore: '#2e6b63', argomenti: [] })), VIDEOCORSI.map((v) => ({ slug: chiaveVideo(v.slug), titolo: v.titolo, breve: `Videocorso ${v.breve}`, colore: v.colore, prezzo: v.prezzo, argomenti: [] }))), url.searchParams.get('lang') === 'en' ? 'en' : 'it'), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
     if (p.startsWith('/admin/api/')) {
       const pwGiusta = env.ADMIN_PASSWORD || 'cambiami';
       if (p === '/admin/api/login' && POST) {

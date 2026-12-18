@@ -736,7 +736,7 @@ async function paginaAdminLezioni(env, aDO, url) {
 <td>${dettagliFattura(l)}</td>
 <td><span class="stato s-${esc(l.stato)}">${esc(STATI[l.stato] || l.stato)}</span>${l.spostamenti ? `<br><span class="piccolo">spostata ${l.spostamenti} ${l.spostamenti === 1 ? 'volta' : 'volte'}</span>` : ''}</td>
 <td>${l.meet ? `<a href="${esc(l.meet)}" target="_blank" rel="noopener">Meet</a>` : ''}</td></tr>`).join('');
-  return pagina(`<p class="piccolo"><a href="/admin">← Dashboard</a></p>
+  return pagina(`<p class="piccolo"><a href="/admin/sito">← Dashboard</a></p>
 <h1>Lezioni prenotate</h1>
 <p class="piccolo">Prenotazioni dalla pagina <a href="/prenota" target="_blank">/prenota</a>: ${LEZIONI.prezzo} € a lezione, pagamento con Stripe, evento e link di Meet nel tuo Google Calendar.</p>
 ${url.searchParams.get('collegato') ? '<div class="box ok">Google Calendar collegato.</div>' : ''}

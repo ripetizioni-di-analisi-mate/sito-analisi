@@ -1260,7 +1260,7 @@ pre{white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,monospace;background:
 .v-conta{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#fff;font-size:14px}
 @media (max-width:640px){.compito>summary{flex-wrap:wrap;gap:4px 10px}.quando{width:auto}.materia{width:auto;font-weight:600}.materia{white-space:normal}.uni{flex-basis:100%;order:5}.pc{margin-left:auto}.pagine{order:6;width:auto;flex-basis:100%;justify-content:flex-start}.freccia{display:none}.grande{height:180px}}
 </style></head><body><main>
-<p class="piccolo"><a href="/admin">← Dashboard</a></p>
+<p class="piccolo"><a href="/admin/sito">← Dashboard</a></p>
 <h1>Compiti inviati</h1>
 <p class="piccolo">Compiti caricati in <a href="/compatibilita" target="_blank">Compatibilità con il tuo esame</a>, senza nome né email. Tocca una miniatura per vedere la pagina grande, la riga per le richieste e il testo.</p>
 ${tutti.length ? `${filtri}${blocco}<div class="elenco">${righe}</div>` : '<p class="piccolo">Nessun compito per ora.</p>'}

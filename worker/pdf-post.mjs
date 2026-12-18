@@ -220,5 +220,5 @@ export async function provaInstagram(env, h) {
   return new Response(`<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Collegamento con Instagram</title>
 <body style="font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem"><h1 style="font-size:1.4rem">Collegamento con Instagram</h1>
 <table>${riga('Accesso a Instagram', esito)}${riga('PDF dei post', stato)}${riga('Profili collegati', n.collegati)}${riga('Commenti registrati', n.sbloccati)}</table>
-<p><a href="/admin">Torna alla dashboard</a></p></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+<p><a href="/admin/sito">Torna alla dashboard</a></p></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 }

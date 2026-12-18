@@ -241,7 +241,7 @@ main{max-width:1150px;margin:0 auto}h1,h2{font-family:Georgia,serif;font-weight:
 table{border-collapse:collapse;width:100%;background:#fff;border:1px solid #ddd6c8;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eee8dc;vertical-align:top}
 th{background:#f1ede4;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#5a6664}.piccolo{font-size:13px;color:#5a6664}.tab{overflow-x:auto}details{margin-top:8px}
 .tasto{font-weight:600;background:#2f6f68;color:#fff;border-radius:999px;padding:7px 16px;text-decoration:none;display:inline-block}</style></head><body><main>
-<p class="piccolo"><a href="/admin">← Dashboard</a></p>
+<p class="piccolo"><a href="/admin/sito">← Dashboard</a></p>
 <h1>Corsi di gruppo</h1>
 <p class="piccolo">Iscrizioni dalla pagina <a href="/corsi-di-gruppo" target="_blank">/corsi-di-gruppo</a>, ordinate per data d’esame. Le tracce si aprono con un clic.</p>
 <p><a class="tasto" href="/admin/gruppi.csv">Scarica l’elenco (CSV)</a></p>

@@ -315,7 +315,7 @@ td.destra,th.destra{text-align:right}
 <div class="app" id="app" hidden>
   <aside class="lato">
     <div class="marchio"><i>∫</i><span>Ripetizioni di Analisi<small>Dashboard</small></span></div>
-    <div class="interr-dash" role="group" aria-label="Sito o Aula"><a class="sel" href="/admin" aria-current="page">Sito</a><a href="/admin/aula">${icona('lezioni')}Aula</a></div>
+    <div class="interr-dash" role="group" aria-label="Aula o Sito"><a href="/admin/aula">${icona('lezioni')}Aula</a><a class="sel" href="/admin/sito" aria-current="page">Sito</a></div>
     <nav><a class="aula-tel" href="/admin/aula">${icona('lezioni')}<span>Aula</span></a>${nav}<a href="/admin/lezioni">${icona('lezioni')}<span>Lezioni</span></a><a href="/admin/gruppi">${icona('studenti')}<span>Gruppi</span></a><a href="/admin/esami">${icona('esami')}<span>Compiti</span></a><a href="/admin/benvenuto">${icona('newsletter')}<span>Benvenuto</span></a><a href="/admin/codici">${icona('newsletter')}<span>Codici sconto</span></a><a href="/admin/semrush">${icona('traffico')}<span>Prova Semrush</span></a></nav>
     <div class="fondo-lato">
       <button type="button" onclick="window.open('/','_blank')">${icona('sito')}<span>Apri il sito</span></button>
@@ -1798,9 +1798,11 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   });
   $('#modulo-login').addEventListener('submit', async (e) => {
     e.preventDefault(); const r = await fetch('/admin/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pw: $('#pw').value }) });
+    // Da /admin, dopo la password, si apre l'Aula; la parte del sito resta in /admin/sito.
+    if (r.ok && location.pathname === '/admin') { location.replace(location.hash.length > 1 ? '/admin/sito' + location.hash : '/admin/aula'); return; }
     if (r.ok) { $('#login-errore').textContent = ''; await carica(); if ($('#app').hidden) $('#login-errore').textContent = 'Password corretta, ma in questo momento i dati non si caricano. Riprova tra qualche minuto.'; } else $('#login-errore').textContent = 'Password sbagliata.';
   });
-  $('#esci').addEventListener('click', () => { document.cookie = 'admin=; Max-Age=0; Path=/admin'; fetch('/admin/api/esci', { method: 'POST' }).finally(() => location.reload()); });
+  $('#esci').addEventListener('click', () => { document.cookie = 'admin=; Max-Age=0; Path=/admin'; fetch('/admin/api/esci', { method: 'POST' }).finally(() => location.replace('/admin')); });
   // Dati ricaricati ogni 3 minuti con la pagina in vista (l'archivio li ricalcola al più ogni 3 minuti:
   // più spesso si superava il limite di righe lette del piano gratuito di Cloudflare).
   setInterval(() => { if (document.visibilityState === 'visible' && !stato.aperto) carica(true); }, 180000);
