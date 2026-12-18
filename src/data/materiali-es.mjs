@@ -1,5 +1,5 @@
 // Soli corsi pubblicati con tutte le sezioni in spagnolo.
-export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-2', 'analisi-3', 'fisica-1', 'fisica-2', 'matematica-superiori-1', 'matematica-superiori-2', 'matematica-superiori-3', 'fisica-superiori-1', 'fisica-superiori-2', 'fisica-superiori-3', 'fisica-superiori-4', 'fisica-superiori-5', 'matematica-superiori-4', 'matematica-superiori-5', 'algebra-lineare', 'statistica', 'matematica-generale'];
+export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-2', 'analisi-3', 'fisica-1', 'fisica-2', 'matematica-superiori-1', 'matematica-superiori-2', 'matematica-superiori-3', 'fisica-superiori-1', 'fisica-superiori-2', 'fisica-superiori-3', 'fisica-superiori-4', 'fisica-superiori-5', 'matematica-superiori-4', 'matematica-superiori-5', 'algebra-lineare', 'statistica', 'matematica-generale', 'precorso', 'fisica-zero'];
 
 const numeri = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const capitolo = (svolti, esercizi, quiz) => ({
@@ -212,6 +212,26 @@ export const MATERIALI_ES = {
   'matematica-generale/matrici-e-sistemi': capitolo(8, 14, 90),
   'matematica-generale/funzioni-di-due-variabili': capitolo(8, 14, 90),
   'matematica-generale/ottimizzazione': capitolo(8, 14, 90),
+  'precorso/equazioni-polinomiali': capitolo(10, 18, 90),
+  'precorso/esponenziali': capitolo(8, 14, 90),
+  'precorso/geometria-analitica': capitolo(8, 14, 90),
+  'precorso/goniometriche': capitolo(8, 14, 90),
+  'precorso/irrazionali': capitolo(8, 14, 90),
+  'precorso/logaritmiche': capitolo(8, 14, 90),
+  'precorso/logica': capitolo(8, 14, 90),
+  'precorso/polinomi': capitolo(8, 14, 90),
+  'precorso/potenze-e-radici': capitolo(8, 14, 90),
+  'precorso/valore-assoluto': capitolo(8, 14, 90),
+  'fisica-zero/accelerazione-e-caduta': capitolo(8, 14, 90),
+  'fisica-zero/dinamica-ed-equilibrio': capitolo(8, 14, 90),
+  'fisica-zero/elettricita-e-circuiti': capitolo(8, 14, 90),
+  'fisica-zero/grandezze-e-unita': capitolo(8, 14, 90),
+  'fisica-zero/lavoro-ed-energia': capitolo(8, 14, 90),
+  'fisica-zero/misure-formule-e-grafici': capitolo(8, 14, 90),
+  'fisica-zero/moto-rettilineo': capitolo(8, 14, 90),
+  'fisica-zero/pressione-e-fluidi': capitolo(8, 14, 90),
+  'fisica-zero/temperatura-e-calore': capitolo(8, 14, 90),
+  'fisica-zero/vettori-e-forze': capitolo(8, 14, 90),
 };
 
 export const PERCORSI_STUDIO_ES = Object.entries(MATERIALI_ES).flatMap(([capitolo, risorse]) => [
