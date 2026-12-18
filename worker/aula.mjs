@@ -20,7 +20,7 @@ import { leggiFatturazione } from './fatturazione.mjs';
 import { stanzaMeet, stanzeMeet, eliminaStanzaMeet } from './prenotazioni.mjs';
 import { meetCollegato } from './aula-meet.mjs';
 import { paginaPannello } from './aula-pannello.mjs';
-import { sincronizzaAula, statoDrive, idDrive, linkDrive, assegnaPdfDaPannello } from './aula-drive.mjs';
+import { sincronizzaAula, statoDrive, idDrive, linkDrive, assegnaPdfDaPannello, caricaPdfLezione, MAX_PDF_CARICA } from './aula-drive.mjs';
 import { creaFatturaFic, impostazioneFic, personaFic } from './fatture.mjs';
 import { apriPagamento, eventoAula, riconciliaAula } from './aula-stripe.mjs';
 
@@ -998,6 +998,14 @@ export async function gestisciAula(req, env, ctx, p, h) {
         fic: Boolean(env.FIC_TOKEN), ficAttive: env.AULA_FIC === '1', ficInvio: env.AULA_FIC_INVIO === '1' }, 200, { 'cache-control': 'no-store' });
     }
     if (!POST) return null;
+    // PDF trascinato sopra una lezione: il corpo è il file, la lezione e il nome nell'indirizzo (18/12/2026)
+    if (p === '/admin/aula/api/pdf-carica') {
+      if (Number(req.headers.get('content-length')) > MAX_PDF_CARICA) return json({ errore: 'Il PDF supera i 60 MB.' }, 413);
+      const dati = await req.arrayBuffer();
+      const r = await caricaPdfLezione(env, aDO, { lezione: url.searchParams.get('lezione') || '', nome: url.searchParams.get('nome') || '', dati })
+        .catch((e) => ({ errore: String(e?.message || e).slice(0, 200) }));
+      return json(r, r.errore ? 400 : 200);
+    }
     const c = await req.json().catch(() => ({}));
     const azione = p.slice('/admin/aula/api/'.length);
     switch (azione) {

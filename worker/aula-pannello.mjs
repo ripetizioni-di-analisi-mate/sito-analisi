@@ -120,6 +120,10 @@ dialog h2{margin:0 0 6px;font-size:18px}dialog.largo{max-width:660px}
 .st-x{all:unset;cursor:pointer;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:18px}.st-x:hover{background:#fdecec;color:#b91c1c}
 .st-elenco{max-height:300px;overflow-y:auto;padding-right:4px}
 .st-link{all:unset;cursor:pointer;color:#1d4ed8;font-size:13px;font-weight:600;margin-top:8px;display:inline-block}
+.pdf-zona{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:58px;padding:10px 14px;border:1.5px dashed #94a3b8;border-radius:10px;background:#f8fafc;font-size:13px;color:#475569;cursor:pointer;box-sizing:border-box}
+.pdf-zona .st-link{margin-top:0}.pdf-zona.ha{border-style:solid;border-color:#bbe5c8;background:#f3fbf6;cursor:default}.pdf-zona.sopra{border-color:#1d4ed8;background:#eff6ff}
+.pdf-zona a{color:#1d4ed8;font-weight:600;text-decoration:none}.pz-ok{color:#166534;font-weight:600}.pz-err{flex-basis:100%;color:#b91c1c;font-size:12px}
+.riga[data-drop-lez].sopra{background:#eff6ff;box-shadow:inset 0 0 0 2px #1d4ed8}.riga.carica{opacity:.55;pointer-events:none}
 .pl-riga{display:grid;grid-template-columns:24px 70px 1fr auto;gap:8px;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid #f1f5f9}
 .pl-riga input.st-imp{height:32px;font-size:13px;padding:0 8px}.pl-riga b{color:#1d4ed8}.pl-riga .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155}.pl-riga small{color:#64748b}
 .solo-tel{display:none}
@@ -385,7 +389,7 @@ function cliente() {
       + '</tbody></table></div>';
   }
   function rigaLezione(l) {
-    return '<div class="riga"><b style="width:24px;flex:none;color:#1d4ed8">' + (l.n || '') + '</b><div class="t1"><span class="' + (l.annullata && l.verifica !== 'breve' ? 'barr' : '') + '">'
+    return '<div class="riga"' + (l.annullata ? '' : ' data-drop-lez="' + l.id + '" title="Trascina qui il PDF della lezione"') + '><b style="width:24px;flex:none;color:#1d4ed8">' + (l.n || '') + '</b><div class="t1"><span class="' + (l.annullata && l.verifica !== 'breve' ? 'barr' : '') + '">'
       + (l.contenuto ? esc(l.contenuto) : '<span style="color:#64748b">' + (l.storico ? 'Lezione prima dell’Aula' : l.verifica === 'breve' ? 'Incontro breve' : l.annullata ? 'Annullata' : l.pdf ? 'Riassunto in arrivo' : 'In attesa del PDF') + '</span>') + '</span>'
       + '<small>' + (l.storico ? (l.data_finta ? 'prima dell’Aula · senza data' : data(l.giorno) + ' · prima dell’Aula') : data(l.giorno) + (l.manuale ? ' · aggiunta a mano' : '') + ' · ' + durata(l)) + '</small></div>'
       + segniMat(l)
@@ -628,7 +632,8 @@ function cliente() {
   async function fatto(d) { if (d && d.errore) { alert(d.errore); return false; } await carica(); return true; }
 
   // ---------- storico dei ragazzi già seguiti prima dell'Aula (16/12/2026; data e pagamento di ogni lezione dal 17/12/2026) ----------
-  // Una riga per lezione: data (obbligatoria), argomenti (facoltativi) e, dove c'è uno studente, quanto è stata pagata.
+  // Una riga per lezione: data, argomenti e, dove c'è uno studente, quanto è stata pagata. Tutto facoltativo (18/12/2026):
+  // senza data la lezione va prima di quelle già registrate; pagata senza importo vale il prezzo a lezione.
   // La × toglie la riga del tutto; il numero in alto aggiunge o toglie righe in fondo.
   function campiStorico(pre, o) {
     return '<div class="griglia2"><div><label for="' + pre + 'n">' + (o.etichetta || 'Lezioni già fatte') + '</label><input id="' + pre + 'n" type="number" min="0" max="200" inputmode="numeric" value="0"></div><div></div></div>'
@@ -653,7 +658,7 @@ function cliente() {
       q('n').value = n();
       if (!n()) { q('righe').innerHTML = '<p class="vuoto" style="padding:8px 0">Scrivi quante lezioni oppure «+ Aggiungi una lezione».</p>'; nota(); return; }
       const pg = o.pagate ? '150px' : '0px';
-      let h = '<div class="st-testa" style="--pg:' + pg + '"><span>N°</span><span>Data</span><span>Argomenti (facoltativi)</span><span>' + (o.pagate ? 'Pagata' : '') + '</span><span></span></div><div class="st-elenco">';
+      let h = '<div class="st-testa" style="--pg:' + pg + '"><span>N°</span><span>Data (facoltativa)</span><span>Argomenti (facoltativi)</span><span>' + (o.pagate ? 'Pagata' : '') + '</span><span></span></div><div class="st-elenco">';
       righe.forEach((v, k) => {
         h += '<div class="st-riga" data-k="' + k + '" style="--pg:' + pg + '"><b>' + (k + 1) + '</b>'
           + '<input type="date" max="' + Q.oggi + '" value="' + esc(v.d) + '" aria-label="Data della lezione ' + (k + 1) + '">'
@@ -702,7 +707,7 @@ function cliente() {
       n,
       leggi() {
         leggiDom();
-        return { date: righe.map((v) => v.d), contenuti: righe.map((v) => v.t.trim()), ...(o.pagate ? { pagate: righe.map((v) => (v.p ? importo(v) : null)) } : {}) };
+        return { date: righe.map((v) => v.d), contenuti: righe.map((v) => v.t.trim()), ...(o.pagate ? { pagate: righe.map((v) => (v.p ? (importo(v) > 0 ? importo(v) : prezzo() || o.prezzoStandard || null) : null)) } : {}) };
       },
       // ogni lezione con la sua data: passata e diversa dalle altre; importo valido per le lezioni pagate
       errore() {
@@ -710,11 +715,10 @@ function cliente() {
         const viste = new Set();
         for (let k = 0; k < righe.length; k++) {
           const v = righe[k];
-          if (!v.d) return 'Manca la data della lezione ' + (k + 1) + ': scrivila oppure togli la riga con ×.';
+          if (!v.d) continue; // senza data: la lezione va prima di quelle già registrate (18/12/2026, richiesta di Carmine)
           if (v.d >= Q.oggi) return 'La data della lezione ' + (k + 1) + ' deve essere un giorno passato.';
           if (viste.has(v.d)) return 'Le lezioni ' + ([...viste].indexOf(v.d) + 1) + ' e ' + (k + 1) + ' hanno la stessa data.';
           viste.add(v.d);
-          if (o.pagate && v.p && !(importo(v) > 0)) return 'Scrivi quanto è stata pagata la lezione ' + (k + 1) + '.';
         }
         return '';
       },
@@ -770,6 +774,71 @@ function cliente() {
       + '<div style="display:flex;gap:8px;margin-top:12px"><button class="tasto" id="cop">Copia il link</button><button class="tasto chiaro" data-act="chiudi-dlg">Fatto</button></div>');
     dlg.querySelector('#cop').onclick = (e) => { navigator.clipboard.writeText(link); e.target.textContent = 'Copiato'; };
   }
+  // ---------- PDF delle lezioni trascinati nel pannello (18/12/2026, richiesta di Carmine; i video restano con il link di Drive) ----------
+  async function caricaPdf(lezione, file) {
+    if (!file) return { errore: 'Nessun file.' };
+    if (!/pdf$/i.test(file.type || '') && !/\.pdf$/i.test(file.name || '')) return { errore: 'Il file non è un PDF.' };
+    if (file.size > 60 * 1024 * 1024) return { errore: 'Il PDF supera i 60 MB.' };
+    const r = await fetch('/admin/aula/api/pdf-carica?lezione=' + encodeURIComponent(lezione) + '&nome=' + encodeURIComponent(file.name || ''), { method: 'POST', headers: { 'content-type': 'application/pdf' }, body: file });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok && !d.errore) d.errore = 'Errore ' + r.status;
+    return d;
+  }
+  const filePdf = (e) => [...((e.dataTransfer && e.dataTransfer.files) || [])].find((f) => /pdf$/i.test(f.type || '') || /\.pdf$/i.test(f.name || '')) || (e.dataTransfer && e.dataTransfer.files[0]);
+  const conFile = (e) => [...((e.dataTransfer && e.dataTransfer.types) || [])].includes('Files');
+  // Zona della finestra «Modifica»: mostra il PDF attuale (Apri, Togli) e accetta un file trascinato o scelto.
+  function zonaPdf(zona, scegli, campo, lezione) {
+    const disegna = (stato) => {
+      const ha = campo.value;
+      zona.classList.toggle('ha', Boolean(ha));
+      zona.innerHTML = stato ? '<span class="pz-t">' + stato + '</span>'
+        : ha ? '<span class="pz-ok">PDF caricato</span><a href="' + esc(ha) + '" target="_blank" rel="noopener">Apri</a><button type="button" class="st-link" data-pz="cambia">Sostituisci</button><button type="button" class="st-link" data-pz="togli">Togli</button>'
+          : '<span class="pz-t"><b>Trascina qui il PDF</b> della lezione oppure <button type="button" class="st-link" data-pz="cambia">scegli il file</button></span>';
+    };
+    async function invia(file) {
+      if (!file) return;
+      disegna('Carico «' + esc(file.name || 'PDF') + '» su Drive…');
+      const d = await caricaPdf(lezione, file);
+      if (d.errore) { disegna(); zona.insertAdjacentHTML('beforeend', '<span class="pz-err">' + esc(d.errore) + '</span>'); return; }
+      campo.value = d.link; disegna();
+      carica(); // il registro si aggiorna subito: il PDF è già collegato alla lezione, anche senza «Salva»
+    }
+    zona.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-pz]');
+      if (b && b.dataset.pz === 'togli') { campo.value = ''; disegna(); return; }
+      if ((b && b.dataset.pz === 'cambia') || (!b && !e.target.closest('a') && !campo.value)) scegli.click();
+    });
+    zona.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === zona) { e.preventDefault(); scegli.click(); } });
+    scegli.addEventListener('change', () => { invia(scegli.files[0]); scegli.value = ''; });
+    zona.addEventListener('dragover', (e) => { if (!conFile(e)) return; e.preventDefault(); e.stopPropagation(); zona.classList.add('sopra'); });
+    zona.addEventListener('dragleave', () => zona.classList.remove('sopra'));
+    zona.addEventListener('drop', (e) => { if (!conFile(e)) return; e.preventDefault(); e.stopPropagation(); zona.classList.remove('sopra'); invia(filePdf(e)); });
+    disegna();
+  }
+  // Riga di una lezione (linguetta «Lezioni» dei gruppi): il PDF trascinato sopra la riga va a quella lezione.
+  document.addEventListener('dragover', (e) => {
+    if (!conFile(e)) return;
+    e.preventDefault(); // un file lasciato fuori dalle zone non deve aprirsi al posto del pannello
+    document.querySelectorAll('.riga.sopra').forEach((r) => r.classList.remove('sopra'));
+    const r = !dlg.open && e.target.closest && e.target.closest('[data-drop-lez]');
+    if (r) r.classList.add('sopra');
+    e.dataTransfer.dropEffect = r ? 'copy' : 'none';
+  });
+  document.addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.querySelectorAll('.riga.sopra').forEach((r) => r.classList.remove('sopra')); });
+  document.addEventListener('drop', async (e) => {
+    if (!conFile(e)) return;
+    e.preventDefault();
+    document.querySelectorAll('.riga.sopra').forEach((r) => r.classList.remove('sopra'));
+    const r = !dlg.open && e.target.closest && e.target.closest('[data-drop-lez]');
+    if (!r) return;
+    const file = filePdf(e);
+    r.classList.add('carica');
+    const d = await caricaPdf(r.dataset.dropLez, file);
+    r.classList.remove('carica');
+    if (d.errore) { alert(d.errore); return; }
+    carica();
+  });
+
   const opzioniLezioni = (tot, sel) => Array.from({ length: tot }, (_, k) => '<option value="' + (k + 1) + '"' + (k + 1 === sel ? ' selected' : '') + '>' + (k + 1) + '</option>').join('');
 
   const AZIONI = {
@@ -832,19 +901,20 @@ function cliente() {
     'indiv-gia': () => {
       const R = Q.regole.individuale;
       mostra('<h2>Studente individuale che seguo già</h2>' + campiStudente('ig')
-        + '<div class="griglia2"><div><label for="ig-ma">Materia</label><input id="ig-ma" placeholder="Analisi 1"></div><div><label for="ig-pr">€ a lezione</label><input id="ig-pr" inputmode="decimal" value="' + R.prezzo + '"></div></div>'
+        + '<div class="griglia2"><div><label for="ig-ma">Materia</label><input id="ig-ma" placeholder="Analisi 1"></div><div><label for="ig-pr">€ a lezione (facoltativo)</label><input id="ig-pr" inputmode="decimal" value="" placeholder="' + R.prezzo + ' (standard)"></div></div>'
+        + '<p style="font-size:12px;color:#64748b;margin:6px 0 0">Prezzo e date si possono lasciare vuoti: senza prezzo vale quello standard (' + euro(R.prezzo) + '), che cambi quando vuoi dalla scheda con «Cambia prezzo»; senza data la lezione si mette prima delle altre.</p>'
         + campiStorico('is', { pagate: true })
         + '<p id="ig-e" class="errore"></p><div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="ig-ok">Aggiungi</button>' + chiudiDlg + '</div>', true);
       const q = (x) => dlg.querySelector('#ig-' + x);
       const prezzo = () => Number(q('pr').value.replace(',', '.')) || 0;
-      const st = collegaStorico('is', { pagate: true, prezzo, campoPrezzo: q('pr') });
+      const st = collegaStorico('is', { pagate: true, prezzo: () => prezzo() || R.prezzo, campoPrezzo: q('pr') });
       const ok = q('ok');
       ok.onclick = async () => {
         const dati = leggiStudente('ig');
-        const err = dati.nome.length < 2 || dati.cognome.length < 2 ? 'Scrivi nome e cognome.' : !(prezzo() > 0) ? 'Scrivi il prezzo a lezione.' : st.errore();
+        const err = dati.nome.length < 2 || dati.cognome.length < 2 ? 'Scrivi nome e cognome.' : q('pr').value.trim() && !(prezzo() > 0) ? 'Il prezzo a lezione non è un numero: correggilo oppure lascialo vuoto.' : st.errore();
         if (err) { q('e').textContent = err; return; }
         ok.disabled = true; ok.textContent = 'Creo la sua aula…';
-        const cr = await api('corso-nuovo', { tipo: 'individuale', nome: dati.nome + ' ' + dati.cognome, materia: q('ma').value, orari: '', prezzo: prezzo(), ogni: R.ogni, meet: '' });
+        const cr = await api('corso-nuovo', { tipo: 'individuale', nome: dati.nome + ' ' + dati.cognome, materia: q('ma').value, orari: '', prezzo: prezzo() || R.prezzo, ogni: R.ogni, meet: '' });
         if (!cr.ok) { q('e').textContent = cr.errore || 'Non creato. Riprova.'; ok.disabled = false; ok.textContent = 'Aggiungi'; return; }
         const corso = cr.corso.id;
         const d = await api('studente-nuovo', { corso, ...dati });
@@ -998,20 +1068,22 @@ function cliente() {
             + (st.s === 'coperta' ? '<small style="color:#1d4ed8;margin-left:4px">ora col saldo</small>' : '') + '</span></div>' : '<div></div>') + '</div>' : '')
         + '<label for="lz-c">Che cosa abbiamo fatto</label><textarea id="lz-c" rows="2" placeholder="Si scrive da solo dal PDF della lezione">' + esc(l.contenuto || '') + '</textarea>'
         + '<label for="lz-v">Link del video su Drive</label><input id="lz-v" value="' + link(l.video) + '" placeholder="Arriva da solo dalla registrazione di Meet">'
-        + '<label for="lz-p">Link del PDF su Drive</label><input id="lz-p" value="' + link(l.pdf) + '" placeholder="Arriva da solo dalla cartella dei PDF">'
+        + '<label>PDF della lezione</label><input type="hidden" id="lz-p" value="' + link(l.pdf) + '">'
+        + '<div class="pdf-zona" id="lz-zona" tabindex="0" role="button" aria-label="Trascina qui il PDF della lezione oppure scegli il file"></div>'
+        + '<input type="file" id="lz-file" accept="application/pdf,.pdf" hidden>'
         + (l.pdf && altre.length ? '<label for="lz-s">Il PDF è di un’altra lezione?</label><select id="lz-s"><option value="">No, resta qui</option>' + altre.map((a) => '<option value="' + a.id + '">Spostalo su ' + esc(a.t) + '</option>').join('') + '</select>' : '')
         + '<p id="lz-e" class="errore"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="tasto" id="lz-ok">Salva</button>'
         + (l.verifica === 'breve' ? '<button class="tasto chiaro" data-act="conta" data-a="' + id + '">Contala</button>' : l.annullata ? '<button class="tasto chiaro" id="lz-an">Ripristina la lezione</button>' : !eliminabile ? '<button class="tasto chiaro" id="lz-an">Annulla la lezione</button>' : '')
         + (eliminabile ? '<button class="tasto elimina" data-act="elimina" data-a="lezione" data-b="' + id + '" data-d="la lezione ' + (l.n || '') + ' (' + (l.storico && l.data_finta ? 'senza data' : data(l.giorno)) + ')">Elimina la lezione</button>' : '') + chiudiDlg + '</div>');
       const pg = dlg.querySelector('#lz-pg');
       if (pg) pg.onchange = () => { dlg.querySelector('#lz-pi').disabled = !pg.checked; };
+      zonaPdf(dlg.querySelector('#lz-zona'), dlg.querySelector('#lz-file'), dlg.querySelector('#lz-p'), id);
       dlg.querySelector('#lz-ok').onclick = async () => {
         const err = (t) => { dlg.querySelector('#lz-e').textContent = t; };
         const giorno = aMano ? dlg.querySelector('#lz-d').value : '';
-        if (aMano && !giorno) return err('Scrivi la data della lezione.');
-        const imp = pg && pg.checked ? Number(dlg.querySelector('#lz-pi').value.replace(',', '.')) : null;
-        if (pg && pg.checked && !(imp > 0)) return err('Scrivi quanto è stata pagata.');
-        if (aMano && (giorno !== l.giorno || l.data_finta)) { const r = await api('lezione-data', { id, giorno }); if (r.errore) return err(r.errore); }
+
+        const imp = pg && pg.checked ? (Number(dlg.querySelector('#lz-pi').value.replace(',', '.')) || c.prezzo) : null;
+        if (aMano && giorno && (giorno !== l.giorno || l.data_finta)) { const r = await api('lezione-data', { id, giorno }); if (r.errore) return err(r.errore); }
         if (pg && (pg.checked !== (st.s === 'pagata') || (pg.checked && imp !== st.importo))) { const r = await api('lezione-pagata', { lezione: id, studente: isc.studente, importo: imp }); if (r.errore) return err(r.errore); }
         const d = await api('lezione-dati', { id, contenuto: dlg.querySelector('#lz-c').value, video: dlg.querySelector('#lz-v').value, pdf: dlg.querySelector('#lz-p').value });
         if (d.errore) return err(d.errore);

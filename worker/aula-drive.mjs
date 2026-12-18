@@ -185,6 +185,37 @@ export async function assegnaPdfDaPannello(env, aDO, fileId, lezioneId) {
   return assegnaPdf(env, aDO, token, fileId, lezioneId);
 }
 
+// PDF trascinato nel pannello sopra una lezione (18/12/2026, richiesta di Carmine: «nei gruppi i PDF li devo inserire
+// trascinandoli, non con i link di Drive; i video con Drive sì»). Il file va nella stessa cartella «Lezioni Aula», riceve
+// il link aperto e si collega subito alla lezione, così il registro, i segni del pannello e il riassunto restano quelli
+// di sempre. Caricamento «resumable» di Drive: vale anche oltre i 5 MB. Il PDF che la lezione aveva prima resta su Drive.
+export const MAX_PDF_CARICA = 60 * 1024 * 1024;
+export async function caricaPdfLezione(env, aDO, { lezione, nome, dati }) {
+  if (!lezione) return { errore: 'Lezione non indicata.' };
+  if (!dati || !dati.byteLength) return { errore: 'Il file è vuoto.' };
+  if (dati.byteLength > MAX_PDF_CARICA) return { errore: 'Il PDF supera i 60 MB.' };
+  const testa = new TextDecoder().decode(new Uint8Array(dati, 0, Math.min(1024, dati.byteLength)));
+  if (!testa.includes('%PDF')) return { errore: 'Il file non è un PDF.' };
+  if (!(await driveCollegato(env, aDO))) return { errore: 'Google Drive non è collegato: collegalo da Impostazioni.' };
+  const token = await tokenGoogle(env, aDO);
+  if (!token) return { errore: 'Google Drive non è collegato: collegalo da Impostazioni.' };
+  const cartella = await cartellaPdf(env, aDO, token);
+  const nomeFile = (String(nome || '').replace(/[\u0000-\u001f\\/]/g, ' ').trim().slice(0, 150) || 'Lezione') .replace(/(\.pdf)?$/i, '.pdf');
+  const avvio = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json; charset=UTF-8', 'x-upload-content-type': 'application/pdf', 'x-upload-content-length': String(dati.byteLength) },
+    body: JSON.stringify({ name: nomeFile, mimeType: 'application/pdf', ...(cartella ? { parents: [cartella] } : {}) }),
+  });
+  const dove = avvio.headers.get('location');
+  if (!avvio.ok || !dove) { console.log('aula pdf carica avvio', avvio.status, (await avvio.text().catch(() => '')).slice(0, 200)); return { errore: 'Drive non ha accettato il caricamento. Riprova.' }; }
+  const su = await fetch(dove, { method: 'PUT', headers: { 'content-type': 'application/pdf' }, body: dati });
+  const file = await su.json().catch(() => ({}));
+  if (!su.ok || !file.id) { console.log('aula pdf carica', su.status, JSON.stringify(file).slice(0, 200)); return { errore: 'Caricamento su Drive non riuscito. Riprova.' }; }
+  const r = await assegnaPdf(env, aDO, token, file.id, lezione);
+  if (!r || !r.ok) { await drive(token, 'DELETE', `/files/${file.id}`); return { errore: 'Lezione non trovata: ricarica la pagina.' }; }
+  return { ok: true, pdf: file.id, link: linkDrive(file.id) };
+}
+
 // Riassunto di una lezione dal suo PDF. Restituisce il testo, '' se non si può fare adesso, null se non si farà mai (file troppo grande).
 async function riassumi(env, aDO, token, l) {
   if (!env.ANTHROPIC_API_KEY) return '';
