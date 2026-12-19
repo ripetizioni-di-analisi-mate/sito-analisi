@@ -21,6 +21,7 @@ export interface PostPdf {
 }
 
 export const POST_PDF: PostPdf[] = [
+  { slug: 'maturita-2025-2024-seconda-prova-matematica', data: '2026-12-19', ig: 'DhIRramoWS6', pagine: 40, categoria: 'Liceo', titolo: 'Seconda prova di matematica svolta: maturità 2025 e 2024', descrizione: 'Il problema 1 e tutti gli 8 quesiti della seconda prova di matematica del 2025 e del 2024, con il testo ufficiale, svolti passo per passo con i grafici.' },
   { slug: 'le-equazioni-in-una-pagina', data: '2026-12-18', ig: 'DhFuhbioVLy', pagine: 11, categoria: 'Liceo', titolo: 'Le equazioni in una pagina', descrizione: 'Per ogni tipo di equazione i passaggi e le condizioni da controllare, dal primo grado ai sistemi lineari, poi una pagina per tipo con gli esempi svolti.' },
   { slug: 'domande-prima-dell-esame-analisi-1', data: '2026-12-17', ig: 'DhEC3QlHSUM', pagine: 5, categoria: 'Analisi 1', titolo: 'Ehi, prima dell’esame rispondi a queste domande', descrizione: 'Dieci domande d’esame di Analisi 1 a tre risposte, ciascuna con la risposta giusta, la spiegazione completa e l’errore in cui si cade.' },
   { slug: 'matematica-test-di-ingresso', data: '2026-12-17', ig: 'DhDTZGhof-H', pagine: 14, categoria: 'Concorsi e test', titolo: 'La matematica che serve per superare i test d’ingresso', descrizione: 'La matematica dei test d’ingresso in una pagina, con gli argomenti dei sillabi CISIA, e dodici quesiti tipo test svolti.' },
