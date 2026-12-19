@@ -112,6 +112,19 @@ dialog h2{margin:0 0 6px;font-size:18px}dialog.largo{max-width:660px}
 .pagl i::after{content:'';position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;transition:left .12s}
 .pagl.on{background:#e7f5ec;color:#166534}.pagl.on i{background:#16a34a}.pagl.on i::after{left:12px}
 .pagl.cop{background:#eef4ff;color:#1d4ed8;padding:0 9px;cursor:help}
+.int{all:unset;box-sizing:border-box;width:34px;height:20px;border-radius:10px;background:#cbd5e1;position:relative;cursor:pointer;flex:none;transition:background .12s}
+.int::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .12s}
+.int[aria-checked="true"]{background:#1d4ed8}.int[aria-checked="true"]::after{left:17px}.int.sal[aria-checked="true"]{background:#16a34a}
+.int:disabled{opacity:.35;cursor:default}.int:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.pl-testa,.pl-riga.due{grid-template-columns:24px 62px 1fr 56px 112px}
+.pl-testa{display:grid;gap:8px;align-items:end;font-size:12px;font-weight:600;color:#475569;padding:0 4px 8px 0;border-bottom:1px solid #e2e8f0;margin-top:14px}
+.pl-testa .tutte{grid-column:1/4;font-size:13px;color:#0f172a}.pl-col{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.pl-sal{display:flex;align-items:center;gap:6px}.pl-riga.due .st-imp{width:50px;padding:0 6px}.pl-riga.due .st-imp[hidden]{display:block;visibility:hidden}.pl-riga.due .st-imp[hidden]+span{visibility:hidden}
+.pl-riga.spenta b,.pl-riga.spenta .t,.pl-riga.spenta small{color:#94a3b8}
+.st-elenco.alta{max-height:min(52vh,520px)}
+.st-conto{font-size:13px;color:#334155;background:#f6f7f9;border-radius:10px;padding:9px 12px;margin:10px 0 0;line-height:1.5}
+.lez2 .riga3{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12px;font-weight:600;color:#475569}.lez2 .riga3 .dopo{margin-left:10px}
+.lez2 .riga3 .imp-l{all:unset;cursor:pointer;color:#166534;text-decoration:underline dotted;text-underline-offset:2px}.lez2.spenta .riga1,.lez2.spenta .riga2{opacity:.5}
 .st-testa,.st-riga{display:grid;grid-template-columns:22px 142px 1fr 64px var(--pg,0px) 30px;gap:6px;align-items:center}
 .st-riga select{height:36px;font-size:13px;padding:0 6px}
 .ore-l{color:#1d4ed8;font-weight:700;white-space:nowrap}
@@ -244,6 +257,22 @@ function cliente() {
     if (st.s === 'coperta') return '<span class="pagl cop" title="Coperta dai pagamenti registrati senza una lezione (carta, bonifico, «Pagato»). Per cambiarla togli quel pagamento dall’elenco dei pagamenti.">col saldo</span>';
     const imp = Math.round(r.prezzo * oreDi(l) * 100) / 100;
     return '<span class="pagl"><button data-act="lez-paga"' + dati + ' data-c="' + imp + '" aria-pressed="false" title="Da pagare: tocca per segnarla pagata (' + euro(imp) + ')"><i></i>da pagare</button></span>';
+  }
+  // Gruppi (19/12/2026, Carmine): due interruttori per ogni lezione dello studente. Visibile = la lezione è nel suo registro;
+  // Saldata = pagata. Visibile e non saldata = da pagare; non visibile = fuori dal registro e dai conti.
+  function interruttoriLez(r, l) {
+    const st = r && r.perLezione && r.perLezione[l.id];
+    if (!st || l.annullata) return '';
+    const dati = ' data-a="' + l.id + '" data-b="' + r.studente + '"', n = l.n || '';
+    const vis = st.s !== 'nascosta';
+    let h = '<div class="riga3"><span>Visibile</span><button class="int" role="switch" aria-checked="' + vis + '" data-act="lez-visibile"' + dati + ' data-c="' + (vis ? '' : '1') + '" aria-label="Lezione ' + n + ' visibile"></button>';
+    if (!vis) return h + '</div>';
+    h += '<span class="dopo">Saldata</span>';
+    if (st.s === 'coperta') return h + '<span class="pagl cop" title="Coperta dai pagamenti registrati senza una lezione (carta, bonifico, «Pagato»). Per cambiarla togli quel pagamento dall’elenco dei pagamenti.">col saldo</span></div>';
+    const imp = Math.round(r.prezzo * oreDi(l) * 100) / 100;
+    if (st.s === 'pagata') return h + '<button class="int sal" role="switch" aria-checked="true" data-act="lez-paga"' + dati + ' data-c="" aria-label="Lezione ' + n + ' saldata"></button>'
+      + '<button class="imp-l" data-act="lez-importo"' + dati + ' data-c="' + st.importo + '" title="Cambia l’importo pagato">' + euro(st.importo) + '</button></div>';
+    return h + '<button class="int sal" role="switch" aria-checked="false" data-act="lez-paga"' + dati + ' data-c="' + imp + '" aria-label="Lezione ' + n + ' saldata" title="Da pagare: ' + euro(imp) + '"></button></div>';
   }
   function chipPagamento(r) {
     if (r.stato === 'uscito') return '<span class="stato s-n">' + (r.daPagare > 0 ? 'Uscito · deve ' + euro(r.daPagare) : 'Uscito il ' + data(r.al)) + '</span>';
@@ -559,13 +588,13 @@ function cliente() {
       const tutteL = (co?.recenti || []).filter((l) => l.giorno >= r.dal && (!r.al || l.giorno <= r.al));
       const lez = r.tipo === 'individuale' ? tutteL : tutteL.slice(0, 5);
       h += '<div class="blocco"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + esc(r.tipo === 'gruppo' ? r.corsoNome : 'Lezioni individuali') + '</b>' + chipPagamento(r) + '</div>'
-        + '<div style="font-size:13px;line-height:1.55">' + euro(r.prezzo) + ' a lezione · ' + r.fatte + (r.fatte === 1 ? ' lezione contata' : ' lezioni contate') + (r.ore && r.ore !== r.fatte ? ' (' + testoOre(r.ore) + ')' : '') + ' · pagato ' + euro(r.pagato) + (dovutoOra(r) > 0 ? ' · <b>deve ' + euro(dovutoOra(r)) + '</b>' : r.daPagare > 0 ? ' · maturati ' + euro(r.daPagare) : '') + (r.credito ? ' · credito ' + r.credito : '')
+        + '<div style="font-size:13px;line-height:1.55">' + euro(r.prezzo) + ' a lezione · ' + r.fatte + (r.fatte === 1 ? ' lezione contata' : ' lezioni contate') + (r.ore && r.ore !== r.fatte ? ' (' + testoOre(r.ore) + ')' : '') + (r.tipo === 'gruppo' && co && co.lezioniFatte > r.vede ? ' · vede ' + r.vede + ' lezioni su ' + co.lezioniFatte : '') + ' · pagato ' + euro(r.pagato) + (dovutoOra(r) > 0 ? ' · <b>deve ' + euro(dovutoOra(r)) + '</b>' : r.daPagare > 0 ? ' · maturati ' + euro(r.daPagare) : '') + (r.credito ? ' · credito ' + r.credito : '')
         + (r.arretrate && r.arretrate.richieste ? '<br>Lezioni precedenti: ' + r.arretrate.n + ' aperte' + (r.arretrate.daPagare ? ', ' + euro(r.arretrate.daPagare) + ' in attesa del bonifico' : '') : '')
         + '<br><span style="color:#64748b">Causale ' + esc(r.causale) + ' · ' + (r.tipo === 'gruppo' && r.dalN ? 'dalla lezione ' + r.dalN : 'dal ' + data(r.dal)) + (r.al ? ' al ' + data(r.al) : '') + '</span></div>'
         + (r.tipo === 'individuale' ? '<div class="et" style="margin-top:2px">Lezioni · ' + lez.filter((l) => !l.annullata).length + '</div>' : '')
-        + (lez.length ? '<div>' + lez.map((l) => '<div class="lez2">' + (r.tipo === 'individuale' ? '<span class="n">' + (l.n || '') + '</span>' : '')
-          + '<div class="t1"><div class="riga1"><span' + (l.annullata && l.verifica !== 'breve' ? ' class="barr"' : '') + '>' + (l.contenuto ? esc(l.contenuto) : '<span style="color:#64748b">' + (spenta(l) ? 'Lezione prima dell’Aula' : l.verifica === 'breve' ? 'Incontro breve' : l.annullata ? 'Annullata' : l.pdf ? 'Riassunto in arrivo' : l.storico ? 'Lezione prima dell’Aula' : 'In attesa del PDF') + '</span>') + '</span>' + chipPag(r, l) + '</div>'
-          + '<div class="riga2"><small>' + giornoL(l) + ' · ' + durata(l) + '</small>' + segniMat(l) + '</div></div>'
+        + (lez.length ? '<div>' + lez.map((l) => '<div class="lez2' + (r.perLezione && r.perLezione[l.id] && r.perLezione[l.id].s === 'nascosta' ? ' spenta' : '') + '">' + (r.tipo === 'individuale' ? '<span class="n">' + (l.n || '') + '</span>' : '')
+          + '<div class="t1"><div class="riga1"><span' + (l.annullata && l.verifica !== 'breve' ? ' class="barr"' : '') + '>' + (l.contenuto ? esc(l.contenuto) : '<span style="color:#64748b">' + (spenta(l) ? 'Lezione prima dell’Aula' : l.verifica === 'breve' ? 'Incontro breve' : l.annullata ? 'Annullata' : l.pdf ? 'Riassunto in arrivo' : l.storico ? 'Lezione prima dell’Aula' : 'In attesa del PDF') + '</span>') + '</span>' + (r.tipo === 'gruppo' ? '' : chipPag(r, l)) + '</div>'
+          + '<div class="riga2"><small>' + giornoL(l) + ' · ' + durata(l) + '</small>' + segniMat(l) + '</div>' + (r.tipo === 'gruppo' ? interruttoriLez(r, l) : '') + '</div>'
           + (r.tipo === 'individuale' ? '<button class="ico" data-act="lezione" data-a="' + l.id + '" aria-label="Modifica la lezione" title="Modifica">' + ICO.matita + '</button>' : '') + '</div>').join('') + '</div>'
           : (r.tipo === 'individuale' ? '<p class="vuoto" style="margin:0">Nessuna lezione.</p>' : ''))
         + (r.tipo === 'individuale' ? '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="tasto chiaro p" data-act="aggiungi-lezione" data-a="' + r.corso + '">+ Lezione fatta fuori dall’aula</button>'
@@ -748,43 +777,68 @@ function cliente() {
       },
     };
   }
-  // Lezioni già nel corso, con il pagamento dello studente lezione per lezione (gruppi: «Studente che seguo già» e «Storico»).
-  function listaPagamenti(pre, c, stato) {
+  // Lezioni del gruppo per uno studente («Studente che seguo già» e «Storico»). Dal 19/12/2026 (Carmine) ogni lezione ha due
+  // interruttori: Visibile (è nel suo registro) e Saldata (pagata, con l'importo). In testa i due comandi generali.
+  // `r` = riga dell'iscrizione già esistente (Storico); senza, tutte visibili e nessuna saldata.
+  function listaPagamenti(pre, c, r) {
     const tutte = (c.recenti || []).filter((l) => !l.annullata).slice().reverse();
     const prezzo = c.prezzo;
+    const pieno = (l) => String(Math.round(prezzo * oreDi(l) * 100) / 100).replace('.', ',');
     const val = {};
-    for (const l of tutte) { const st = stato && stato[l.id]; val[l.id] = st && st.s === 'pagata' ? { p: true, imp: String(st.importo).replace('.', ',') } : { p: false, imp: String(Math.round(prezzo * oreDi(l) * 100) / 100).replace('.', ','), cop: st && st.s === 'coperta' }; }
+    for (const l of tutte) {
+      const st = r && r.perLezione ? r.perLezione[l.id] : null;
+      // stessa regola di contata() nell'archivio: nei gruppi la lezione del giorno di uscita non è dello studente
+      const v = r ? l.giorno >= r.dal && (r.stato !== 'uscito' || !r.al || (r.tipo === 'gruppo' ? l.giorno < r.al : l.giorno <= r.al)) && !(st && st.s === 'nascosta') : true;
+      val[l.id] = { v, s: v && Boolean(st) && st.s === 'pagata', imp: st && st.s === 'pagata' ? String(st.importo).replace('.', ',') : pieno(l), cop: v && Boolean(st) && st.s === 'coperta' };
+    }
     const q = (x) => dlg.querySelector('#' + pre + x);
-    const leggiDom = () => q('el').querySelectorAll('[data-l]').forEach((r) => { const v = val[r.dataset.l]; v.p = r.querySelector('[data-pg]').checked; v.imp = r.querySelector('.st-imp').value; });
+    const leggiDom = () => q('el').querySelectorAll('[data-l]').forEach((x) => { val[x.dataset.l].imp = x.querySelector('.st-imp').value; });
     const importo = (v) => Number(String(v.imp).replace(',', '.'));
-    let dal = 1;
+    const visti = () => tutte.filter((l) => val[l.id].v);
     function disegnaL() {
-      const vis = tutte.filter((l) => (l.n || 0) >= dal);
-      q('el').innerHTML = vis.map((l) => {
-        const v = val[l.id];
-        return '<div class="pl-riga" data-l="' + l.id + '"><b>' + (l.n || '') + '</b><small>' + giornoL(l) + (oreDi(l) > 1 ? ' · <span class="ore-l">' + testoOre(oreDi(l)) + '</span>' : '') + '</small><span class="t">' + esc(l.contenuto || (l.storico ? 'Lezione prima dell’Aula' : '')) + (v.cop && !v.p ? ' <small>· col saldo</small>' : '') + '</span>'
-          + '<span class="st-pag"><input type="checkbox" data-pg' + (v.p ? ' checked' : '') + ' aria-label="Lezione ' + (l.n || '') + ' pagata"><input class="st-imp" inputmode="decimal" value="' + esc(v.imp) + '"' + (v.p ? '' : ' disabled') + ' aria-label="Importo della lezione ' + (l.n || '') + '"><span>€</span></span></div>';
+      const su = q('el').scrollTop;
+      q('el').innerHTML = tutte.map((l) => {
+        const v = val[l.id], n = l.n || '';
+        return '<div class="pl-riga due' + (v.v ? '' : ' spenta') + '" data-l="' + l.id + '"><b>' + n + '</b><small>' + giornoL(l) + (oreDi(l) > 1 ? ' · <span class="ore-l">' + testoOre(oreDi(l)) + '</span>' : '') + '</small><span class="t">' + esc(l.contenuto || (l.storico ? 'Lezione prima dell’Aula' : '')) + (v.cop && !v.s ? ' <small>· col saldo</small>' : '') + '</span>'
+          + '<span><button type="button" class="int" role="switch" data-v aria-checked="' + v.v + '" aria-label="Lezione ' + n + ' visibile"></button></span>'
+          + '<span class="pl-sal"><button type="button" class="int sal" role="switch" data-s aria-checked="' + v.s + '"' + (v.v ? '' : ' disabled') + ' aria-label="Lezione ' + n + ' saldata"></button>'
+          + '<input class="st-imp" inputmode="decimal" value="' + esc(v.imp) + '"' + (v.s ? '' : ' hidden') + ' aria-label="Importo pagato per la lezione ' + n + '"><span>€</span></span></div>';
       }).join('') || '<p class="vuoto" style="padding:8px 0">Nessuna lezione.</p>';
+      q('el').scrollTop = su;
+      const vis = visti();
+      q('tv').setAttribute('aria-checked', String(tutte.length > 0 && vis.length === tutte.length));
+      q('ts').setAttribute('aria-checked', String(vis.length > 0 && vis.every((l) => val[l.id].s)));
+      q('ts').disabled = !vis.length;
       notaL();
     }
     function notaL() {
-      const vis = tutte.filter((l) => (l.n || 0) >= dal), pag = vis.filter((l) => val[l.id].p);
-      q('nota').textContent = vis.length ? vis.length + (vis.length === 1 ? ' lezione' : ' lezioni') + ' · pagate ' + pag.length + (pag.length ? ' (' + euro(pag.reduce((x, l) => x + (importo(val[l.id]) || 0), 0)) + ')' : '') + ' · da pagare ' + (vis.length - pag.length) : '';
+      const vis = visti(), pag = vis.filter((l) => val[l.id].s), da = vis.filter((l) => !val[l.id].s);
+      q('nota').innerHTML = 'Vede <b>' + vis.length + (vis.length === 1 ? ' lezione' : ' lezioni') + '</b> su ' + tutte.length
+        + ' · saldate <b>' + pag.length + '</b>' + (pag.length ? ' (' + euro(pag.reduce((x, l) => x + (importo(val[l.id]) || 0), 0)) + ')' : '')
+        + ' · da saldare <b>' + da.length + '</b>' + (da.length ? ' (' + euro(da.reduce((x, l) => x + prezzo * oreDi(l), 0)) + ')' : '');
     }
     return {
-      html: '<div class="et" style="margin-top:12px">Pagamento di ogni lezione</div><div class="st-elenco" id="' + pre + 'el"></div>'
-        + '<div style="display:flex;gap:16px"><button type="button" class="st-link" id="' + pre + 'tutte">Segna tutte pagate</button><button type="button" class="st-link" id="' + pre + 'nessuna">Nessuna pagata</button></div>'
-        + '<p id="' + pre + 'nota" style="font-size:12px;color:#64748b;margin:8px 0 0"></p>',
-      collega(campoDal) {
-        if (campoDal) { dal = Number(campoDal.value) || 1; campoDal.addEventListener('change', () => { leggiDom(); dal = Number(campoDal.value) || 1; disegnaL(); }); }
-        q('el').addEventListener('change', (e) => { if (e.target.matches('[data-pg]')) { leggiDom(); disegnaL(); } });
+      html: '<div class="pl-testa"><span class="tutte">Tutte le lezioni</span>'
+        + '<span class="pl-col">Visibile<button type="button" class="int" role="switch" id="' + pre + 'tv" aria-checked="false" aria-label="Tutte visibili"></button></span>'
+        + '<span class="pl-col">Saldata<button type="button" class="int sal" role="switch" id="' + pre + 'ts" aria-checked="false" aria-label="Tutte saldate"></button></span></div>'
+        + '<div class="st-elenco alta" id="' + pre + 'el"></div><p class="st-conto" id="' + pre + 'nota"></p>',
+      collega() {
+        q('el').addEventListener('click', (e) => {
+          const b = e.target.closest('button.int'); if (!b || b.disabled) return;
+          leggiDom();
+          const l = tutte.find((x) => x.id === b.closest('[data-l]').dataset.l), v = val[l.id];
+          if (b.hasAttribute('data-v')) { v.v = !v.v; if (!v.v) v.s = false; } else { v.s = !v.s; if (v.s && !(importo(v) > 0)) v.imp = pieno(l); }
+          disegnaL();
+          const dopo = q('el').querySelector('[data-l="' + l.id + '"] ' + (b.hasAttribute('data-v') ? '[data-v]' : '[data-s]')); if (dopo) dopo.focus();
+        });
         q('el').addEventListener('input', (e) => { if (e.target.classList.contains('st-imp')) { leggiDom(); notaL(); } });
-        q('tutte').onclick = () => { leggiDom(); tutte.filter((l) => (l.n || 0) >= dal).forEach((l) => { val[l.id].p = true; if (!(importo(val[l.id]) > 0)) val[l.id].imp = String(Math.round(prezzo * oreDi(l) * 100) / 100).replace('.', ','); }); disegnaL(); };
-        q('nessuna').onclick = () => { leggiDom(); tutte.forEach((l) => { val[l.id].p = false; }); disegnaL(); };
+        // comandi generali: accesi mettono tutte le lezioni visibili (o saldate tutte quelle visibili), spenti le spengono
+        q('tv').onclick = () => { leggiDom(); const su = visti().length !== tutte.length; tutte.forEach((l) => { val[l.id].v = su; if (!su) val[l.id].s = false; }); disegnaL(); };
+        q('ts').onclick = () => { leggiDom(); const vis = visti(), su = !vis.every((l) => val[l.id].s); vis.forEach((l) => { val[l.id].s = su; if (su && !(importo(val[l.id]) > 0)) val[l.id].imp = pieno(l); }); disegnaL(); };
         disegnaL();
       },
-      errore() { leggiDom(); const x = tutte.find((l) => (l.n || 0) >= dal && val[l.id].p && !(importo(val[l.id]) > 0)); return x ? 'Scrivi quanto è stata pagata la lezione ' + x.n + '.' : ''; },
-      pagate() { leggiDom(); return tutte.filter((l) => (l.n || 0) >= dal).map((l) => ({ lezione: l.id, importo: val[l.id].p ? importo(val[l.id]) : null })); },
+      errore() { leggiDom(); const x = visti().find((l) => val[l.id].s && !(importo(val[l.id]) > 0)); return x ? 'Scrivi quanto è stata pagata la lezione ' + x.n + '.' : ''; },
+      lezioni() { leggiDom(); return tutte.map((l) => ({ lezione: l.id, visibile: val[l.id].v, importo: val[l.id].v && val[l.id].s ? importo(val[l.id]) : null })); },
     };
   }
   function campiStudente(pre) {
@@ -863,7 +917,6 @@ function cliente() {
     carica();
   });
 
-  const opzioniLezioni = (tot, sel) => Array.from({ length: tot }, (_, k) => '<option value="' + (k + 1) + '"' + (k + 1 === sel ? ' selected' : '') + '>' + (k + 1) + '</option>').join('');
 
   const AZIONI = {
     prezzo: (corso) => {
@@ -902,11 +955,11 @@ function cliente() {
       const c = corsoDi(corso), tot = c.lezioniFatte;
       const lp = listaPagamenti('gp', c, null);
       mostra('<h2>Studente che seguo già</h2><p style="margin:0;font-size:13px;color:#64748b">' + esc(c.nome) + '</p>' + campiStudente('gg')
-        + (tot ? '<div class="griglia2"><div><label for="gg-dal">Ha cominciato dalla lezione</label><select id="gg-dal">' + opzioniLezioni(tot, 1) + '</select></div><div></div></div>' + lp.html
+        + (tot ? lp.html
           : '<div class="avviso g" style="margin-top:12px">Il gruppo non ha ancora lezioni: prima aggiungi quelle fatte prima dell’Aula dalla linguetta «Lezioni».</div>')
         + '<p id="gg-e" class="errore"></p><div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="gg-ok">Aggiungi</button>' + chiudiDlg + '</div>', true);
       const q = (x) => dlg.querySelector('#gg-' + x);
-      if (tot) lp.collega(q('dal'));
+      if (tot) lp.collega();
       q('ok').onclick = async (e) => {
         const dati = leggiStudente('gg');
         const err = dati.nome.length < 2 || dati.cognome.length < 2 ? 'Scrivi nome e cognome.' : tot ? lp.errore() : '';
@@ -915,7 +968,7 @@ function cliente() {
         const d = await api('studente-nuovo', { corso, ...dati });
         if (d.errore) { q('e').textContent = d.errore; e.target.disabled = false; return; }
         if (tot) {
-          const r = await api('studente-storico', { corso, studente: d.studente, dalLezione: q('dal').value, pagate: lp.pagate() });
+          const r = await api('studente-storico', { corso, studente: d.studente, lezioni: lp.lezioni() });
           if (r.errore) { q('e').textContent = r.errore + ' Lo studente è stato aggiunto: correggi dallo «Storico» della sua scheda.'; return; }
         }
         await carica(); S.studente = d.studente; disegna();
@@ -952,17 +1005,17 @@ function cliente() {
       const r = Q.righe.find((x) => x.corso === corso && x.studente === studente), c = corsoDi(corso);
       if (!r || !c) return;
       if (r.tipo === 'gruppo') {
-        const lp = listaPagamenti('sp', c, r.perLezione);
+        const lp = listaPagamenti('sp', c, r);
         mostra('<h2>Storico di ' + esc(r.nome + ' ' + r.cognome) + '</h2><p style="margin:0;font-size:13px;color:#64748b">' + esc(c.nome) + ' · ' + c.lezioniFatte + ' lezioni nel gruppo · ' + euro(c.prezzo) + ' a lezione</p>'
-          + '<div class="griglia2"><div><label for="sg-dal">Ha cominciato dalla lezione</label><select id="sg-dal">' + opzioniLezioni(c.lezioniFatte, r.dalN || 1) + '</select></div><div></div></div>' + lp.html
-          + '<p style="font-size:12px;color:#64748b;margin:8px 0 0">I pagamenti registrati senza una lezione (carta, bonifici, «Pagato») restano e coprono le lezioni non segnate, dalla più vecchia («col saldo»).</p>'
+          + lp.html
+          + '<p style="font-size:12px;color:#64748b;margin:8px 0 0">I pagamenti registrati senza una lezione (carta, bonifici, «Pagato») restano e coprono le lezioni non saldate, dalla più vecchia («col saldo»).</p>'
           + '<p id="sg-e" class="errore"></p><div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="sg-ok">Salva</button>' + chiudiDlg + '</div>', true);
-        lp.collega(dlg.querySelector('#sg-dal'));
+        lp.collega();
         dlg.querySelector('#sg-ok').onclick = async (e) => {
           const err = lp.errore();
           if (err) { dlg.querySelector('#sg-e').textContent = err; return; }
           e.target.disabled = true;
-          const d = await api('studente-storico', { corso, studente, dalLezione: dlg.querySelector('#sg-dal').value, pagate: lp.pagate() });
+          const d = await api('studente-storico', { corso, studente, lezioni: lp.lezioni() });
           if (d.errore) { dlg.querySelector('#sg-e').textContent = d.errore; e.target.disabled = false; return; }
           dlg.close(); carica();
         };
@@ -986,6 +1039,13 @@ function cliente() {
     'lez-paga': async (lezione, studente, importo, _, b) => {
       b.disabled = true;
       const d = await api('lezione-pagata', { lezione, studente, importo: importo ? Number(importo) : null });
+      if (d.errore) { alert(d.errore); b.disabled = false; return; }
+      carica();
+    },
+    // interruttore «Visibile» di una lezione: data-c = 1 la accende, vuoto la spegne (esce dal registro e dai conti dello studente)
+    'lez-visibile': async (lezione, studente, visibile, _, b) => {
+      b.disabled = true;
+      const d = await api('lezione-visibile', { lezione, studente, visibile: visibile === '1' });
       if (d.errore) { alert(d.errore); b.disabled = false; return; }
       carica();
     },

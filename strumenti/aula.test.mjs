@@ -572,3 +572,82 @@ test('pagamento lezione per lezione: data, importo, interruttore, cancellazione 
   A.creaTabelleAula(sql);
   assert.equal(o.righe("SELECT * FROM aula_pagamenti WHERE corso = 'i2'").length, 4, 'la conversione si fa una volta sola');
 });
+
+// 19/12/2026, Carmine: «ci deve essere una differenza tra le lezioni saldate e le lezioni visibili». Ogni lezione ha due
+// interruttori per studente, Visibile e Saldata. Uno studente già seguito, inserito nel gruppo alla lezione 12:
+// le vede tutte e 12, ne ha saldate 6, ne deve saldare 6.
+test('lezioni visibili e lezioni saldate: due interruttori indipendenti per ogni lezione', () => {
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec(q, ...p) { if (!p.length && q.trim().split(';').filter((x) => x.trim()).length > 1) { db.exec(q); return []; }
+    const st = db.prepare(q); return /^\s*(SELECT|WITH)/i.test(q) || /RETURNING/i.test(q) ? st.all(...p.map((x) => x === undefined ? null : x)) : (st.run(...p.map((x) => x === undefined ? null : x)), []); } };
+  const o = { sql, righe: (q, ...p) => [...sql.exec(q, ...p)], riga(q, ...p) { return this.righe(q, ...p)[0] ?? null; } };
+  A.creaTabelleAula(sql);
+  const call = (path, c = {}) => JSON.parse(JSON.stringify(A.archivioAula(o, path, c)));
+  const oggi = '2026-12-19';
+  call('/aula-crea-corso', { id: 'g26', tipo: 'gruppo', nome: 'Gruppo 26', materia: 'Analisi 1', prezzo: 15, ogni: 5, meet: '' });
+  const giorni = ['11-10', '11-12', '11-17', '11-19', '11-24', '11-26', '12-01', '12-03', '12-08', '12-10', '12-15', '12-17'].map((g) => '2026-' + g);
+  for (const g of giorni) call('/aula-entra', { corso: 'g26', chi: 'docente', oggi: g });
+  const lez = o.righe("SELECT id, giorno FROM aula_lezioni WHERE corso = 'g26' ORDER BY giorno");
+  for (const k of [0, 2]) sql.exec('UPDATE aula_lezioni SET video = ? WHERE id = ?', 'VIDEO' + k, lez[k].id);
+  const tizio = call('/aula-studente-nuovo', { corso: 'g26', nome: 'Tizio', cognome: 'Rossi', telefono: '', email: 'tizio@x.it', oggi }).studente;
+  const io = () => call('/aula-studente', { id: tizio, oggi }).iscrizioni[0];
+  const numeri = (q) => q.lezioni.map((l) => l.n).sort((a, b) => a - b);
+  const storico = (stato) => call('/aula-studente-storico', { corso: 'g26', studente: tizio, oggi, lezioni: lez.map((l, k) => ({ lezione: l.id, ...stato(k) })) });
+
+  // appena aggiunto dal pannello, prima di scegliere: non vede le lezioni già fatte
+  assert.deepEqual(numeri(io()), []);
+
+  // tutte visibili, le prime 6 saldate
+  assert.equal(storico((k) => ({ visibile: true, importo: k < 6 ? 15 : null })).ok, true);
+  let q = io();
+  assert.deepEqual(numeri(q), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'il registro ha tutte e 12 le lezioni');
+  assert.equal(q.precedenti.length, 0);
+  assert.deepEqual([q.quadro.vede, q.quadro.nascoste, q.quadro.fatte, q.quadro.pagato, q.quadro.dovuto, q.quadro.nonPagate], [12, 0, 12, 90, 90, 6]);
+  assert.equal(q.quadro.perLezione[lez[0].id].s, 'pagata');
+  assert.equal(q.quadro.perLezione[lez[11].id].s, 'no');
+  assert.equal(call('/aula-video-clic', { lezione: lez[0].id, studente: tizio, oggi }).ok, true);
+
+  // interruttore Visibile dalla scheda: la lezione 12 esce dal registro e dai conti, poi rientra
+  assert.equal(call('/aula-lezione-visibile', { lezione: lez[11].id, studente: tizio, visibile: false, oggi }).ok, true);
+  q = io();
+  assert.deepEqual(numeri(q), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.deepEqual([q.quadro.vede, q.quadro.nascoste, q.quadro.dovuto, q.quadro.perLezione[lez[11].id].s], [11, 1, 75, 'nascosta']);
+  call('/aula-lezione-visibile', { lezione: lez[11].id, studente: tizio, visibile: true, oggi });
+  assert.deepEqual([io().quadro.vede, io().quadro.dovuto], [12, 90]);
+
+  // spegnere una lezione saldata toglie anche il suo pagamento (niente credito sulle altre)
+  call('/aula-lezione-visibile', { lezione: lez[0].id, studente: tizio, visibile: false, oggi });
+  q = io();
+  assert.deepEqual([q.quadro.vede, q.quadro.pagato, q.quadro.dovuto, q.quadro.credito], [11, 75, 90, 0]);
+  assert.equal(call('/aula-video-clic', { lezione: lez[0].id, studente: tizio, oggi }).ok, false, 'il video di una lezione spenta non si apre');
+
+  // visibili a salti: 3, 4 e dalla 7 alla 12; saldate 3, 4, 7
+  const acc = new Set([2, 3, 6, 7, 8, 9, 10, 11]);
+  storico((k) => ({ visibile: acc.has(k), importo: [2, 3, 6].includes(k) ? 15 : null }));
+  q = io();
+  assert.deepEqual(numeri(q), [3, 4, 7, 8, 9, 10, 11, 12]);
+  assert.deepEqual([q.quadro.vede, q.quadro.nascoste, q.quadro.pagato, q.quadro.dovuto], [8, 2, 45, 75]);
+  assert.deepEqual(q.precedenti.map((l) => l.n), [2, 1], 'le lezioni prima della prima visibile restano fra le precedenti');
+  assert.equal(o.righe('SELECT * FROM aula_pagamenti WHERE studente = ?', tizio).length, 3);
+
+  // accendere dalla scheda una lezione prima dell'inizio: entra nel registro, quelle in mezzo restano spente
+  call('/aula-lezione-visibile', { lezione: lez[0].id, studente: tizio, visibile: true, oggi });
+  q = io();
+  assert.deepEqual(numeri(q), [1, 3, 4, 7, 8, 9, 10, 11, 12]);
+  assert.deepEqual([q.quadro.vede, q.quadro.nascoste, q.quadro.dovuto], [9, 3, 90]);
+
+  // nessuna visibile: registro vuoto, niente da pagare; la lezione nuova del gruppo torna visibile e si conta
+  storico(() => ({ visibile: false, importo: 15 }));
+  q = io();
+  assert.deepEqual([numeri(q).length, q.quadro.dovuto, q.quadro.pagato], [0, 0, 0]);
+  call('/aula-entra', { corso: 'g26', chi: 'docente', oggi: '2026-12-22' });
+  q = call('/aula-studente', { id: tizio, oggi: '2026-12-22' }).iscrizioni[0];
+  assert.deepEqual([numeri(q), q.quadro.dovuto], [[13], 15]);
+
+  // gli altri iscritti non cambiano; togliendo lo studente dal corso non restano righe
+  const anna = call('/aula-iscrivi', { codice: o.riga("SELECT invito FROM aula_corsi WHERE id = 'g26'").invito, email: 'anna@x.it', nome: 'Anna', cognome: 'Bianchi', telefono: '', fatturazione: {}, oggi: '2026-11-10' }).studente;
+  const qa = call('/aula-studente', { id: anna, oggi }).iscrizioni[0].quadro;
+  assert.deepEqual([qa.vede, qa.nascoste], [13, 0]);
+  call('/aula-elimina', { tipo: 'iscrizione', corso: 'g26', studente: tizio, oggi });
+  assert.equal(o.righe('SELECT * FROM aula_nascoste').length, 0);
+});
