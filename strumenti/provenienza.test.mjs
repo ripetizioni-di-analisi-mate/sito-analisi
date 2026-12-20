@@ -214,9 +214,14 @@ test('la spesa di Meta si legge per campagna e senza chiave resta spenta', async
   const d = await speseMeta(env, Date.parse('2026-11-17T12:00:00Z'), finto);
   assert.equal(d.collegato, true);
   assert.deepEqual(d[30], [{ campagna: '120252248678190156', nome: 'Post di Instagram: Compito', speso: 156.12 }]);
-  assert.equal(chiamate.length, 3);
+  const { PERIODI_DASHBOARD, SEMPRE } = await import('../worker/periodi.mjs');
+  assert.equal(chiamate.length, PERIODI_DASHBOARD.length);
   assert.ok(chiamate.every((c) => !c.url.includes('chiave-di-prova') && c.opz.headers.authorization === 'Bearer chiave-di-prova'));
-  assert.match(decodeURIComponent(chiamate[1].url), /"since":"2026-10-19","until":"2026-11-17"/);
+  assert.match(decodeURIComponent(chiamate[PERIODI_DASHBOARD.indexOf(30)].url), /"since":"2026-10-19","until":"2026-11-17"/);
+  // «Sempre»: tutta la storia dell'account pubblicitario
+  assert.match(chiamate[PERIODI_DASHBOARD.indexOf(SEMPRE)].url, /date_preset=maximum/);
+  assert.ok(!chiamate[PERIODI_DASHBOARD.indexOf(SEMPRE)].url.includes('time_range'));
+  assert.ok(Array.isArray(d[SEMPRE]));
   azzeraSpeseMeta();
   const e = await speseMeta(env, Date.now(), async () => Response.json({ error: { message: 'no' } }, { status: 400 }));
   assert.deepEqual(e, { collegato: true, errore: true });

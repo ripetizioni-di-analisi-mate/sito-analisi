@@ -36,7 +36,7 @@ import { creaColonneSospensione, sospendiAccount, messaggioSospeso, pulisciMotiv
 import { creaTabelleFermi, datiFermi, improntaGiornaliera, registraFermo } from './fermi-iscrizione.mjs';
 import { ROBOT, fonteIngresso, fonteStorica, cookieAttribuzione, fonteIscrizione, riepilogoFonti, cookieCampagna, campagnaIscrizione, riepilogoCampagne } from './provenienza.mjs';
 import { speseMeta } from './meta-ads.mjs';
-import { PERIODI_DASHBOARD } from './periodi.mjs';
+import { PERIODI_DASHBOARD, giorniQuery } from './periodi.mjs';
 import { MATERIE } from '../src/data/materie.ts';
 import { creaTabellePdfPost, archivioPdfPost, statoPdfPost, collegaInstagram, verificaPost, lasciapassare, lasciapassareValido, provaInstagram, postEsiste } from './pdf-post.mjs';
 import { guidatoEs, titoliEs } from './studio-guidato-es.mjs';
@@ -644,27 +644,27 @@ export class Archivio {
         };
         const campagne = (giorni) => this.righe(`SELECT materia AS campagna, SUM(n) AS n FROM eventi WHERE evento = 'campagna'
                                                  AND giorno >= date('now', '-${giorni - 1} days') GROUP BY materia ORDER BY n DESC LIMIT 30`);
-        const perPeriodo = (f) => Object.fromEntries(PERIODI_DASHBOARD.map((g) => [g, f(g)]));
+        const perPeriodo = (f) => Object.fromEntries(PERIODI_DASHBOARD.map((g) => [g, f(giorniQuery(g))]));
         return Response.json({
-          visite: this.righe(`SELECT giorno, SUM(n) AS n FROM pagine WHERE giorno >= date('now', '-179 days') GROUP BY giorno ORDER BY giorno`),
+          visite: this.righe(`SELECT giorno, SUM(n) AS n FROM pagine GROUP BY giorno ORDER BY giorno`),
           visitatori: this.righe(`SELECT giorno, COUNT(*) AS n, SUM(mobile) AS mobile FROM visitatori
-                                  WHERE giorno >= date('now', '-179 days') GROUP BY giorno ORDER BY giorno`),
+                                  GROUP BY giorno ORDER BY giorno`),
           inizioVisitatori: this.riga('SELECT MIN(giorno) AS g FROM visitatori')?.g || null,
           orarioIeri: orarioIeri(this),
           verificati: this.righe(`SELECT giorno, COUNT(*) AS n, SUM(mobile) AS mobile FROM presenze
-                                  WHERE giorno >= date('now', '-179 days') GROUP BY giorno ORDER BY giorno`),
+                                  GROUP BY giorno ORDER BY giorno`),
           invitiIscrizione: datiFermi(this),
           inizioVerificati: this.riga('SELECT MIN(giorno) AS g FROM presenze')?.g || null,
           sezioni: perPeriodo(sezioni),
           percorsoAcquisto: perPeriodo(percorsoAcquisto),
           campagne: perPeriodo(campagne),
           ricaviCampagne: perPeriodo((g) => riepilogoCampagne(this, g)),
-          studioGuidato: this.righe(`SELECT giorno, evento, materia, n FROM eventi WHERE (evento LIKE 'sg-%' OR evento = 'ap-clic') AND giorno >= date('now', '-179 days') ORDER BY giorno`),
-          guidaEsame: this.righe(`SELECT giorno, evento, materia, n FROM eventi WHERE evento LIKE 'pe-%' AND giorno >= date('now', '-179 days') ORDER BY giorno`),
+          studioGuidato: this.righe(`SELECT giorno, evento, materia, n FROM eventi WHERE (evento LIKE 'sg-%' OR evento = 'ap-clic') ORDER BY giorno`),
+          guidaEsame: this.righe(`SELECT giorno, evento, materia, n FROM eventi WHERE evento LIKE 'pe-%' ORDER BY giorno`),
           // download dei PDF (post di Instagram e formulari), contati dal 07/12/2026: per giorno e, a parte, il totale da sempre
-          download: this.righe(`SELECT giorno, evento, materia, n FROM eventi WHERE evento IN ('pdf-post', 'pdf-formulario') AND giorno >= date('now', '-179 days') ORDER BY giorno`),
+          download: this.righe(`SELECT giorno, evento, materia, n FROM eventi WHERE evento IN ('pdf-post', 'pdf-formulario') ORDER BY giorno`),
           downloadTotali: this.righe(`SELECT evento, materia, SUM(n) AS n FROM eventi WHERE evento IN ('pdf-post', 'pdf-formulario') GROUP BY evento, materia`),
-          ingressi: this.righe(`SELECT giorno, fonte, n FROM ingressi WHERE giorno >= date('now', '-179 days') ORDER BY giorno`)
+          ingressi: this.righe(`SELECT giorno, fonte, n FROM ingressi ORDER BY giorno`)
             .map((r) => ({ ...r, fonte: fonteStorica(r.fonte, r.giorno) })),
           provenienze: perPeriodo((g) => riepilogoFonti(this, g)),
           fontiIscritti: this.righe(`SELECT COALESCE(u.fonte, 'Non registrata') AS fonte, COUNT(*) AS iscritti,
@@ -674,11 +674,14 @@ export class Archivio {
           // le lezioni individuali pagate con Stripe contano come acquisti (materia «lezione:<slug>»), come le materie
           acquisti: this.righe(`SELECT * FROM (SELECT id, email, materia, importo, valuta, transazione, creato FROM acquisti
                                 UNION ALL SELECT NULL, email, 'lezione:' || materia, importo, 'EUR', COALESCE(pagamento, id), creato
-                                FROM lezioni WHERE stato = 'pagata') ORDER BY creato DESC LIMIT 500`),
+                                FROM lezioni WHERE stato = 'pagata') ORDER BY creato DESC LIMIT 5000`),
           totali: this.righe(`SELECT materia, COUNT(*) AS vendite, SUM(importo) AS incasso FROM acquisti GROUP BY materia
                               UNION ALL SELECT 'lezione:' || materia, COUNT(*), SUM(importo) FROM lezioni WHERE stato = 'pagata' GROUP BY materia`),
           // ordini dell'altro sito, quello dei corsi (.it): a parte, perché non sono acquisti di studenti di questo sito
           esterne: datiEntrateEsterne(this),
+          // iscrizioni per giorno da sempre (l'elenco degli studenti qui sotto si ferma ai 1000 più recenti)
+          iscrittiGiorni: this.righe(`SELECT substr(creato, 1, 10) AS giorno, COUNT(*) AS n FROM utenti
+                                      WHERE creato IS NOT NULL GROUP BY giorno ORDER BY giorno`),
           // livello e studio di ogni studente (EXP totali in utenti.exp; minuti e risposte dalle tabelle dei livelli)
           // attivita = ultima volta che lo studente ha usato il sito con l'account (pagine, studio, domande), in millisecondi
           utenti: this.righe(`SELECT u.email, u.nome, u.fonte, u.fonte_conversione, u.corso, u.creato, u.ultimo_accesso, u.premium_manuale, u.gm_manuale, u.sospeso, u.sospeso_motivo, GROUP_CONCAT(a.materia, ', ') AS materie,

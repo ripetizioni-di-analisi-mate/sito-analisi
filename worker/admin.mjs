@@ -2,7 +2,7 @@
 // I dati arrivano da /admin/api/*; il codice del browser è la funzione `cliente`, inserita nella pagina come sorgente.
 import { TIPI_EMAIL } from './storico-email.mjs';
 import { FONTI_CHATGPT, TESTI_PROVENIENZA } from './provenienza.mjs';
-import { PERIODI_DASHBOARD } from './periodi.mjs';
+import { PERIODI_DASHBOARD, SEMPRE } from './periodi.mjs';
 
 const ICONE = {
   panoramica: '<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 7h6V4h-6z"/>',
@@ -328,7 +328,7 @@ td.destra,th.destra{text-align:right}
       <span class="stato-agg" id="stato-agg">Caricamento…</span>
       <div class="destra">
         <div class="segmenti" role="group" aria-label="Periodo">
-          ${PERIODI_DASHBOARD.map((g) => `<button type="button" data-giorni="${g}" aria-pressed="${g === 30}">${g}<span class="solo-largo"> giorni</span></button>`).join('')}
+          ${PERIODI_DASHBOARD.map((g) => `<button type="button" data-giorni="${g}" aria-pressed="${g === 30}">${g === SEMPRE ? 'Sempre' : `${g}<span class="solo-largo"> giorni</span>`}</button>`).join('')}
         </div>
         <button type="button" class="bottone" id="aggiorna" title="Aggiorna i dati">${icona('aggiorna')}<span class="solo-largo">Aggiorna</span></button>
       </div>
@@ -366,12 +366,23 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     return tipo ? testiFonti[tipo] : fonte;
   };
 
-  let D = null, giorni = 30, vista = 'panoramica', aggiornato = null, inCorso = false;
+  let D = null, periodo = 30, giorni = 30, vista = 'panoramica', aggiornato = null, inCorso = false;
   const stato = { cerca: '', filtro: 'tutti', fonte: '', ordina: 'creato', verso: -1, aperto: null };
   const statoLeghe = { dati: null, settimana: '', gruppo: '', mostraBot: false, caricamento: false, errore: false };
   const filtriEmail = { giorni: '30', giorno: '', tipo: '', pagina: 1 };
   let pannelloPromo = null;
-  try { const g = Number(localStorage.getItem('dash-giorni')); if (PERIODI.includes(g)) giorni = g; } catch {}
+  try { const x = localStorage.getItem('dash-giorni'); const g = Number(x); if (x !== null && PERIODI.includes(g)) { periodo = g; if (g) giorni = g; } } catch {}
+  // «Sempre» (0): tutto lo storico, dal primo dato registrato fino a oggi
+  const sempre = () => periodo === 0;
+  const testoPeriodo = () => (sempre() ? 'da sempre' : giorni + ' giorni');
+  function giorniDaSempre() {
+    const date = [D.visite[0]?.giorno, D.inizioVisitatori, D.ingressi[0]?.giorno, (D.iscrittiGiorni || [])[0]?.giorno,
+      ...D.acquisti.map((a) => String(a.creato || '').slice(0, 10)), ...esterne().map((a) => String(a.creato || '').slice(0, 10))]
+      .filter((g) => /^\d{4}-\d{2}-\d{2}$/.test(g || '')).sort();
+    if (!date.length) return 30;
+    return Math.max(1, Math.round((Date.parse(oggiISO()) - Date.parse(date[0])) / 864e5) + 1);
+  }
+  function aggiornaGiorni() { giorni = sempre() ? giorniDaSempre() : periodo; }
 
   // ---------- utilità di data ----------
   const oggiISO = () => new Date().toISOString().slice(0, 10);
@@ -419,7 +430,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     if (inCorso) return; inCorso = true;
     const b = $('#aggiorna'); b.classList.add('ruota');
     try {
-      D = await api('dati'); aggiornato = new Date(); prepara();
+      D = await api('dati'); aggiornato = new Date(); prepara(); aggiornaGiorni();
       $('#login').hidden = true; $('#app').hidden = false;
       disegna(); if (stato.aperto) apriStudente(stato.aperto, true);
     } catch (e) { if (!silenzioso && e.message !== '401') avviso('Impossibile aggiornare i dati'); }
@@ -495,7 +506,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       case 'visite': return g.map((d) => (S.visite[d] || {}).n || 0);
       case 'visitatori': return g.map((d) => (S.visitatori[d] || {}).n || 0);
       case 'verificati': return g.map((d) => (S.verificati[d] || {}).n || 0);
-      case 'iscritti': return conta(D.utenti.map((u) => u.creato));
+      case 'iscritti': { if (!D.iscrittiGiorni) return conta(D.utenti.map((u) => u.creato)); const c = {}; D.iscrittiGiorni.forEach((r) => { c[r.giorno] = r.n; }); return g.map((d) => c[d] || 0); }
       case 'paganti': return conta(Object.values(S.primoAcquisto));
       case 'vendite': return conta(tutteLeVendite().map((a) => a.creato));
       case 'incasso': { const c = {}; tutteLeVendite().forEach((a) => { const k = a.creato.slice(0, 10); c[k] = (c[k] || 0) + (Number(a.importo) || 0); }); return g.map((d) => Math.round((c[d] || 0) * 100) / 100); }
@@ -620,7 +631,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   }
   function kpi(etichetta, valore, attuale, precedente, valori, colore, formato) {
     let delta = '';
-    if (precedente > 0) { const p = ((attuale - precedente) / precedente) * 100; const cl = Math.abs(p) < 0.5 ? 'pari' : p > 0 ? 'su' : 'giu'; delta = '<span class="delta ' + cl + '">' + (p > 0 ? '▲ ' : p < 0 ? '▼ ' : '') + Math.abs(Math.round(p)) + '% <span>sui ' + giorni + ' giorni prima</span></span>'; }
+    if (sempre()) delta = '<span class="delta pari">da sempre</span>';
+    else if (precedente > 0) { const p = ((attuale - precedente) / precedente) * 100; const cl = Math.abs(p) < 0.5 ? 'pari' : p > 0 ? 'su' : 'giu'; delta = '<span class="delta ' + cl + '">' + (p > 0 ? '▲ ' : p < 0 ? '▼ ' : '') + Math.abs(Math.round(p)) + '% <span>sui ' + giorni + ' giorni prima</span></span>'; }
     else if (attuale > 0) delta = '<span class="delta su">nuovo <span>sui ' + giorni + ' giorni prima</span></span>';
     else delta = '<span class="delta pari">—</span>';
     return '<div class="card kpi"><span class="etichetta">' + etichetta + '</span><b>' + valore + '</b>' + delta + (valori.length > 1 ? sparkline(valori, colore) : '') + '</div>';
@@ -631,7 +643,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     grafici = [];
     $('#titolo-vista').textContent = VISTE[vista];
     $$('.lato a').forEach((a) => a.classList.toggle('attiva', a.dataset.vista === vista));
-    $$('.segmenti button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.giorni) === giorni)));
+    $$('.segmenti button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.giorni) === periodo)));
     $('.segmenti').hidden = vista === 'strumenti' || vista === 'leghe' || vista === 'email';
     ({ panoramica, studenti, leghe, vendite, traffico, guida, email, strumenti })[vista]();
     segnaAggiornato();
@@ -691,7 +703,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       riepilogoFermi() +
       '<div class="due"><section class="card"><header><h2>Visitatori unici</h2><span class="nota">' + notaTraffico + '</span></header>' +
       legenda(andamento.serieG) + '<div class="corpo">' + andamento.parziale + '<div class="grafico" id="g-andamento"></div></div></section>' +
-      '<section class="card"><header><h2>Dalla visita al pagamento</h2><span class="nota">' + giorni + ' giorni</span></header><div class="corpo">' + imbuto(somma(v), somma(is), somma(pa)) + '</div></section></div>' +
+      '<section class="card"><header><h2>Dalla visita al pagamento</h2><span class="nota">' + testoPeriodo() + '</span></header><div class="corpo">' + imbuto(somma(v), somma(is), somma(pa)) + '</div></section></div>' +
       '<div class="due"><section class="card"><header><h2>Iscrizioni e nuovi clienti</h2><span class="nota">al giorno</span></header>' +
       legenda([{ nome: 'Nuovi iscritti', colore: 'var(--c3)' }, { nome: 'Nuovi clienti', colore: 'var(--c4)' }]) + '<div class="corpo"><div class="grafico" id="g-iscritti"></div></div></section>' +
       '<section class="card"><header><h2>Da dove arrivano</h2><span class="nota">ingressi dall\u2019esterno</span></header><div class="corpo">' + barreFonti(6) + '</div></section></div>' +
@@ -718,7 +730,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const riga = (etichetta, x) => '<tr><td>' + etichetta + '</td>' + cella(x.oggi) + cella(x.periodo) + cella(x.sempre) + '</tr>';
     return '<section class="card" style="margin-bottom:1rem"><header><h2>Download dei PDF</h2><span class="nota">post di Instagram e formulari · conteggi dal 7 dicembre</span></header>' +
       (righe.length ? '<div class="tabella"><table><thead><tr><th>PDF</th>' +
-        '<th class="destra">Oggi</th><th class="destra">' + giorni + ' giorni</th><th class="destra" title="Dal 7 dicembre 2026, giorno in cui è partito il conteggio">Da sempre</th></tr></thead><tbody>' +
+        '<th class="destra">Oggi</th><th class="destra">' + (sempre() ? 'Periodo' : giorni + ' giorni') + '</th><th class="destra" title="Dal 7 dicembre 2026, giorno in cui è partito il conteggio">Da sempre</th></tr></thead><tbody>' +
         (righe.length > 1 ? riga('<b>Totale</b>', tot) : '') +
         righe.map((x) => riga(esc(nome(x)), x)).join('') +
         '</tbody></table></div>' : '<div class="vuoto">Nessun download ancora. Il conteggio parte dal 7 dicembre.</div>') +
@@ -760,7 +772,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       '<div class="card kpi"><span class="etichetta">Ospiti arrivati al risultato</span><b>' + nf.format(finO) + '</b><span class="delta pari">risultato bloccato, serve l’account</span></div>' +
       '<div class="card kpi"><span class="etichetta">Si sono iscritti per vederlo</span><b>' + nf.format(riv) + '</b><span class="delta pari">' + (finO ? perc(riv, finO) + ' degli ospiti · ' + nf.format(Math.max(0, finO - riv)) + ' non iscritti' : 'nessun ospite nel periodo') + '</span></div>' +
       '</div>' +
-      '<section class="card" style="margin-bottom:1rem"><header><h2>Studio guidato per materia</h2><span class="nota">' + giorni + ' giorni · conteggi dal 15 novembre</span></header>' +
+      '<section class="card" style="margin-bottom:1rem"><header><h2>Studio guidato per materia</h2><span class="nota">' + testoPeriodo() + ' · conteggi dal 15 novembre</span></header>' +
       (righe.length ? '<div class="tabella"><table><thead><tr><th>Materia</th>' +
         '<th class="destra" title="Persone che hanno cliccato su «Inizia il test» (una volta al giorno per browser e materia)">Clic</th>' +
         '<th class="destra" title="Test cominciati, iscritti e ospiti">Iniziati</th>' +
@@ -812,7 +824,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       '</div>' +
       '<div class="due"><section class="card"><header><h2>Dalla prima domanda al pagamento</h2><span class="nota">schermate raggiunte · % delle guide aperte</span></header><div class="corpo">' + scala + '</div></section>' +
       '<section class="card"><header><h2>Guide aperte e risultati</h2><span class="nota">al giorno</span></header>' + legenda(serieG) + '<div class="corpo"><div class="grafico" id="g-guida"></div></div></section></div>' +
-      '<section class="card" style="margin-bottom:1rem"><header><h2>Guida per materia</h2><span class="nota">' + giorni + ' giorni · conteggi dal 30 novembre</span></header>' +
+      '<section class="card" style="margin-bottom:1rem"><header><h2>Guida per materia</h2><span class="nota">' + testoPeriodo() + ' · conteggi dal 30 novembre</span></header>' +
       (righe.length ? '<div class="tabella"><table><thead><tr><th>Materia</th>' +
         '<th class="destra" title="Inviti comparsi nelle pagine degli esercizi svolti agli iscritti senza acquisti">Inviti</th>' +
         '<th class="destra" title="Inviti accettati con «Prepara la guida»">Accettati</th>' +
@@ -1124,10 +1136,10 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     $('#vista').innerHTML = '<div class="kpi-riga">' +
       kpi('Incasso lordo', eur.format(somma(inc)), somma(inc), somma(incp), inc, 'var(--c5)') +
       kpi('Vendite', nf.format(somma(ve)), somma(ve), somma(vep), ve, 'var(--c4)') +
-      '<div class="card kpi"><span class="etichetta">Scontrino medio</span><b>' + (delSito.length ? eur.format(medio) : '—') + '</b><span class="delta pari">' + giorni + ' giorni</span></div>' +
+      '<div class="card kpi"><span class="etichetta">Scontrino medio</span><b>' + (delSito.length ? eur.format(medio) : '—') + '</b><span class="delta pari">' + testoPeriodo() + '</span></div>' +
       '<div class="card kpi"><span class="etichetta">Incasso da sempre</span><b>' + eur.format(somma(D.totali.map((t) => t.incasso || 0)) + somma(est.map((a) => Number(a.importo) || 0))) + '</b><span class="delta pari">' + nf.format(somma(D.totali.map((t) => t.vendite)) + est.length) + ' vendite in tutto</span></div></div>' +
       '<div class="due"><section class="card"><header><h2>Incasso giornaliero</h2><span class="nota">importi lordi prima dei rimborsi e delle commissioni</span></header><div class="corpo"><div class="grafico" id="g-incasso"></div></div></section>' +
-      '<section class="card"><header><h2>Per materia</h2><span class="nota">' + giorni + ' giorni</span></header><div class="corpo">' +
+      '<section class="card"><header><h2>Per materia</h2><span class="nota">' + testoPeriodo() + '</span></header><div class="corpo">' +
       barre(A_PAGAMENTO.map((m) => ({ nome: breveMateria(m), valore: Math.round(((perM[m] || {}).e || 0) * 100) / 100, colore: M[m].colore, extra: '' }))
         .concat([{ nome: 'Lezioni individuali', valore: Math.round(somma(nel.filter((a) => String(a.materia).startsWith(LEZ)).map((a) => Number(a.importo) || 0)) * 100) / 100, colore: 'var(--c4)', extra: '' },
           { nome: SITO_CORSI, valore: Math.round(somma(nel.filter((a) => a.esterno).map((a) => Number(a.importo) || 0)) * 100) / 100, colore: COLORE_CORSI, extra: '' }]).filter((r) => r.valore > 0).sort((a, b) => b.valore - a.valore), { formato: (x) => eur.format(x), vuoto: 'Nessuna vendita nel periodo' }) +
@@ -1161,12 +1173,12 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const [storicoVisitatori, storicoPagine] = andamento.serieG;
     const inizio = g[0]; const vis = D.visitatori.filter((r) => r.giorno >= inizio); const tot = somma(vis.map((r) => r.n)), mob = somma(vis.map((r) => r.mobile || 0));
     const ingressi = Object.fromEntries(fontiPeriodo());
-    const isc = Object.fromEntries(((D.provenienze || {})[giorni] || []).map((r) => [r.fonte, r]));
+    const isc = Object.fromEntries(((D.provenienze || {})[periodo] || []).map((r) => [r.fonte, r]));
     const f = [...new Set([...Object.keys(ingressi), ...Object.keys(isc)])]
       .map((fonte) => [fonte, ingressi[fonte] || 0]).sort((a, b) => b[1] - a[1]);
     const totF = somma(f.map((x) => x[1]));
     const chatgpt = Object.values(FONTI_CHATGPT).map((fonte) => [fonte, ingressi[fonte] || 0]);
-    const sez = (D.sezioni && D.sezioni[giorni]) || [];
+    const sez = (D.sezioni && D.sezioni[periodo]) || [];
     $('#vista').innerHTML =
       '<div class="kpi-riga">' +
       kpi('Visitatori unici', nf.format(somma(v)), somma(v), somma(serie('visitatori', giorni, giorni)), storicoVisitatori.valori.filter((n) => n != null), storicoVisitatori.colore) +
@@ -1176,13 +1188,13 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       riepilogoFermi(true) +
       '<section class="card" style="margin-bottom:1rem"><header><h2>Visite</h2><span class="nota">Giorni conclusi · robot e anteprime esclusi</span></header>' + legenda(andamento.serieG) +
       '<div class="corpo">' + andamento.parziale + '<div class="grafico" id="g-visite"></div></div></section>' +
-      '<section class="card" style="margin-bottom:1rem"><header><h2>' + esc(testiFonti.titolo) + '</h2><span class="nota">' + giorni + ' ' + esc(testiFonti.giorni) + '</span></header>' +
+      '<section class="card" style="margin-bottom:1rem"><header><h2>' + esc(testiFonti.titolo) + '</h2><span class="nota">' + (sempre() ? 'da sempre' : giorni + ' ' + esc(testiFonti.giorni)) + '</span></header>' +
       tabellaProvenienze(chatgpt, isc) + '<div class="corpo"><p class="nota">' + esc(testiFonti.periodo) + '</p><p class="nota">' +
       esc(testiFonti.criterio) + '</p><p class="nota">' + esc(testiFonti.storico) + '</p></div></section>' +
-      '<div class="due pari"><section class="card"><header><h2>Provenienza</h2><span class="nota">' + giorni + ' giorni</span></header>' +
+      '<div class="due pari"><section class="card"><header><h2>Provenienza</h2><span class="nota">' + testoPeriodo() + '</span></header>' +
       tabellaProvenienze(f, isc, totF) +
       '<div class="corpo"><p class="nota">' + esc(testiFonti.conteggio) + '</p><p class="nota">' + esc(testiFonti.diretto) + '</p></div></section>' +
-      '<section class="card"><header><h2>Pagine più viste</h2><span class="nota">' + giorni + ' giorni</span></header><div class="corpo">' +
+      '<section class="card"><header><h2>Pagine più viste</h2><span class="nota">' + testoPeriodo() + '</span></header><div class="corpo">' +
       barre(sez.map((r) => { const m = r.sezione.split('/')[0]; return { nome: nomeSezione(r.sezione), valore: r.n, colore: (M[m] || {}).colore || '#7a8a87' }; }), { quota: false, vuoto: 'Nessuna visita nel periodo' }) + '</div></section></div>' +
       percorsoAcquisto();
     graficoTraffico($('#g-visite'), andamento, { id: 'vis', titolo: 'Visite nei giorni conclusi' });
@@ -1200,7 +1212,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   // Nome dato da Meta alla campagna (arriva con la spesa, quando la chiave di Meta è collegata).
   const nomeDaMeta = (c) => {
     const sp = D.speseMeta || {};
-    for (const g of [90, 30, 7]) { const x = (sp[g] || []).find((r) => r.campagna === c); if (x && x.nome) return x.nome.replace(/^Post di Instagram:\s*/, ''); }
+    for (const g of [0, 90, 30, 7]) { const x = (sp[g] || []).find((r) => r.campagna === c); if (x && x.nome) return x.nome.replace(/^Post di Instagram:\s*/, ''); }
     return '';
   };
   const titoloCampagna = (c) => CAMPAGNE_META[c] || nomeDaMeta(c);
@@ -1212,9 +1224,9 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const r = {};
     const voce = (c) => (r[c] ??= { campagna: c, visite: 0, speso: null, ricavo: 0, paganti: 0, iscritti: 0 });
     const meta = (c) => /^\d{15,}$/.test(c);
-    for (const x of sp[giorni] || []) if (x.speso > 0) voce(x.campagna).speso = x.speso;
-    for (const x of (D.campagne && D.campagne[giorni]) || []) if (meta(x.campagna)) voce(x.campagna).visite = x.n;
-    for (const x of (D.ricaviCampagne && D.ricaviCampagne[giorni]) || []) if (meta(x.campagna)) { const v = voce(x.campagna); v.ricavo = x.incasso; v.paganti = x.paganti; v.iscritti = x.iscritti; }
+    for (const x of sp[periodo] || []) if (x.speso > 0) voce(x.campagna).speso = x.speso;
+    for (const x of (D.campagne && D.campagne[periodo]) || []) if (meta(x.campagna)) voce(x.campagna).visite = x.n;
+    for (const x of (D.ricaviCampagne && D.ricaviCampagne[periodo]) || []) if (meta(x.campagna)) { const v = voce(x.campagna); v.ricavo = x.incasso; v.paganti = x.paganti; v.iscritti = x.iscritti; }
     const righe = Object.values(r).sort((a, b) => (b.speso || 0) - (a.speso || 0) || b.visite - a.visite);
     const conSpesa = sp.collegato && !sp.errore;
     const speso = (v) => (conSpesa ? eur.format(v.speso || 0) : '—');
@@ -1222,7 +1234,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const riga = (nome, v, forte) => '<tr' + (forte ? ' style="font-weight:700"' : '') + '><td>' + nome + '</td><td class="destra">' + nf.format(v.visite) + '</td><td class="destra">' + nf.format(v.iscritti) + '</td><td class="destra">' + nf.format(v.paganti) + '</td><td class="destra">' + speso(v) + '</td><td class="destra">' + eur.format(v.ricavo) + '</td></tr>';
     const avviso = !sp.collegato ? 'Speso: manca la chiave di Meta (segreto META_ADS_TOKEN su Cloudflare). '
       : sp.errore ? 'Speso: Meta non ha risposto, si riprova fra due minuti. ' : '';
-    return '<section class="card"><header><h2>Inserzioni Meta: speso e ricavo</h2><span class="nota">' + giorni + ' giorni</span></header><div class="tabella"><table><thead><tr><th>Inserzione</th><th class="destra" title="Ingressi sul sito dal link dell’inserzione">Visite</th><th class="destra" title="Account creati da chi è arrivato dall’inserzione">Iscritti</th><th class="destra" title="Iscritti dall’inserzione che hanno comprato">Paganti</th><th class="destra" title="Importo speso su Meta nel periodo">Speso</th><th class="destra" title="Acquisti di chi si è iscritto arrivando dall’inserzione">Ricavo</th></tr></thead><tbody>' +
+    return '<section class="card"><header><h2>Inserzioni Meta: speso e ricavo</h2><span class="nota">' + testoPeriodo() + '</span></header><div class="tabella"><table><thead><tr><th>Inserzione</th><th class="destra" title="Ingressi sul sito dal link dell’inserzione">Visite</th><th class="destra" title="Account creati da chi è arrivato dall’inserzione">Iscritti</th><th class="destra" title="Iscritti dall’inserzione che hanno comprato">Paganti</th><th class="destra" title="Importo speso su Meta nel periodo">Speso</th><th class="destra" title="Acquisti di chi si è iscritto arrivando dall’inserzione">Ricavo</th></tr></thead><tbody>' +
       (righe.length ? righe.map((v) => riga(esc(titoloCampagna(v.campagna) || 'ID ' + v.campagna), v)).join('') + (righe.length > 1 ? riga('Totale', tot, true) : '')
         : '<tr><td colspan="6"><div class="vuoto">Nessuna inserzione nel periodo</div></td></tr>') +
       '</tbody></table></div><p class="nota" style="padding:0 1.2rem 1rem;margin:.6rem 0 0">' + avviso + 'Il ricavo conta gli acquisti di chi ha creato l’account dopo essere arrivato dall’inserzione, a partire dal 17 novembre 2026. Chi aveva già un account non è contato.</p></section>';
@@ -1230,14 +1242,14 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
 
   // Percorso d'acquisto per materia (conteggi anonimi dal 02/11/2026) e campagne dei link (utm_campaign).
   function percorsoAcquisto() {
-    const righe = ((D.percorsoAcquisto && D.percorsoAcquisto[giorni]) || []).slice().sort((a, b) => (b.pagine + b.sblocca) - (a.pagine + a.sblocca));
-    const camp = (D.campagne && D.campagne[giorni]) || [];
+    const righe = ((D.percorsoAcquisto && D.percorsoAcquisto[periodo]) || []).slice().sort((a, b) => (b.pagine + b.sblocca) - (a.pagine + a.sblocca));
+    const camp = (D.campagne && D.campagne[periodo]) || [];
     const quota = (x, base) => (base ? ' <span class="nota">' + Math.round((x / base) * 100) + '%</span>' : '');
-    return '<section class="card" style="margin-top:1rem"><header><h2>Percorso d’acquisto</h2><span class="nota">' + giorni + ' giorni · dal 2 novembre</span></header><div class="tabella"><table><thead><tr><th>Materia</th><th class="destra" title="Pagine della materia viste (teoria, schede, esercizi)">Pagine</th><th class="destra" title="Persone che hanno cliccato su «Inizia con l’anteprima» (una volta al giorno per browser e materia)">Clic anteprima</th><th class="destra" title="Volte in cui il riquadro di fine anteprima è arrivato sullo schermo">Fine anteprima</th><th class="destra" title="Pagina Sblocca della materia vista">Sblocca</th><th class="destra" title="Tasti «Crea l’account e paga», «Sblocca ora», «Acquista il videocorso» premuti">Tasto</th><th class="destra">Pagati</th></tr></thead><tbody>' +
+    return '<section class="card" style="margin-top:1rem"><header><h2>Percorso d’acquisto</h2><span class="nota">' + testoPeriodo() + ' · dal 2 novembre</span></header><div class="tabella"><table><thead><tr><th>Materia</th><th class="destra" title="Pagine della materia viste (teoria, schede, esercizi)">Pagine</th><th class="destra" title="Persone che hanno cliccato su «Inizia con l’anteprima» (una volta al giorno per browser e materia)">Clic anteprima</th><th class="destra" title="Volte in cui il riquadro di fine anteprima è arrivato sullo schermo">Fine anteprima</th><th class="destra" title="Pagina Sblocca della materia vista">Sblocca</th><th class="destra" title="Tasti «Crea l’account e paga», «Sblocca ora», «Acquista il videocorso» premuti">Tasto</th><th class="destra">Pagati</th></tr></thead><tbody>' +
       (righe.length ? righe.map((r) => '<tr><td><span style="display:flex;align-items:center;gap:.45rem"><i class="punto" style="background:' + ((M[r.materia] || {}).colore || '#7a8a87') + '"></i>' + esc(breveMateria(r.materia)) + '</span></td><td class="destra">' + nf.format(r.pagine) + '</td><td class="destra">' + nf.format(r.anteprima || 0) + '</td><td class="destra">' + nf.format(r.fine) + '</td><td class="destra">' + nf.format(r.sblocca) + '</td><td class="destra">' + nf.format(r.tasto) + quota(r.tasto, r.sblocca) + '</td><td class="destra"><b>' + nf.format(r.pagati) + '</b>' + quota(r.pagati, r.tasto) + '</td></tr>').join('') :
         '<tr><td colspan="7"><div class="vuoto">Ancora nessun dato: i conteggi partono dal 2 novembre</div></td></tr>') +
       '</tbody></table></div><p class="nota" style="padding:0 1.2rem 1rem;margin:.6rem 0 0">Si contano solo i numeri, senza sapere chi. La percentuale accanto a «Tasto» è sul numero di pagine Sblocca viste; quella accanto a «Pagati» sul numero di tasti premuti. Per i videocorsi «Pagine» è la pagina del videocorso.</p></section>' +
-      '<div class="due pari" style="margin-top:1rem"><section class="card"><header><h2>Campagne dei link</h2><span class="nota">' + giorni + ' giorni</span></header><div class="corpo">' +
+      '<div class="due pari" style="margin-top:1rem"><section class="card"><header><h2>Campagne dei link</h2><span class="nota">' + testoPeriodo() + '</span></header><div class="corpo">' +
       barre(camp.map((r) => ({ nome: nomeCampagna(r.campagna), valore: r.n, colore: 'var(--c6)' })), { quota: false, vuoto: 'Nessun ingresso con utm_campaign nel periodo' }) +
       '<p class="nota" style="margin:.8rem 0 0">Per sapere quale post porta visite, nel link del carosello aggiungi in fondo <b>?utm_source=ig&amp;utm_campaign=nome-del-post</b> (solo lettere minuscole, numeri e trattini). Le righe «Inserzione Meta» sono le sponsorizzate: il numero è l’ID della campagna in Gestione inserzioni.</p></div></section>' + tabellaInserzioni() + '</div>';
   }
@@ -1552,7 +1564,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       '<section class="card"><header><h2>Flussi e risultati</h2><span class="nota">Ultimi 30 giorni</span></header><div class="corpo" id="email-flussi" role="status">Caricamento…</div></section>' +
       '<section class="card"><header><h2>Invii giorno per giorno</h2><span class="nota">Ora italiana</span></header>' +
       '<div class="strumenti-tab"><label for="email-periodo">Periodo</label><select class="scelta" id="email-periodo">' +
-      PERIODI.map((n) => '<option value="' + n + '">Ultimi ' + n + ' giorni</option>').join('') +
+      PERIODI.map((n) => '<option value="' + n + '">' + (n === 0 ? 'Da sempre' : 'Ultimi ' + n + ' giorni') + '</option>').join('') +
       '</select><label for="email-tipo">Tipologia</label><select class="scelta" id="email-tipo"><option value="">Tutte le tipologie</option>' +
       Object.entries(TIPI_EMAIL).map(([tipo, nome]) => '<option value="' + esc(tipo) + '">' + esc(nome) + '</option>').join('') +
       '</select></div><p class="nota" style="margin:.35rem 1.2rem .7rem" id="email-copertura"></p>' +
@@ -1787,7 +1799,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     else if (prima === 'leghe' && Date.now() - aggiornato >= 180000) carica(true);
   }
   window.addEventListener('hashchange', daHash);
-  $$('.segmenti button').forEach((b) => b.addEventListener('click', () => { giorni = Number(b.dataset.giorni); try { localStorage.setItem('dash-giorni', giorni); } catch {} disegna(); }));
+  $$('.segmenti button').forEach((b) => b.addEventListener('click', () => { periodo = Number(b.dataset.giorni); if (D) aggiornaGiorni(); try { localStorage.setItem('dash-giorni', periodo); } catch {} disegna(); }));
   $('#aggiorna').addEventListener('click', () => carica());
   $('#velo').addEventListener('click', chiudiStudente);
   document.addEventListener('click', (e) => { const r = e.target.closest('tr.cliccabile[data-email], .attivita li[data-email]'); if (r) apriStudente(r.dataset.email); });

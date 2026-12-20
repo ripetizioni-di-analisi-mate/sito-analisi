@@ -2,7 +2,7 @@
 // Servono META_ADS_ACCOUNT (numero dell'account pubblicitario, in wrangler.jsonc) e il segreto META_ADS_TOKEN
 // (chiave di sola lettura, permesso ads_read). Senza chiave la dashboard mostra solo il ricavo.
 const VALIDITA = 30 * 60000;
-import { PERIODI_DASHBOARD as PERIODI } from './periodi.mjs';
+import { PERIODI_DASHBOARD as PERIODI, SEMPRE } from './periodi.mjs';
 let copia = null;
 
 const giornoRoma = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date(t));
@@ -12,9 +12,11 @@ async function periodo(env, giorni, ora, prendi) {
   const q = new URLSearchParams({
     level: 'campaign',
     fields: 'campaign_id,campaign_name,spend',
-    time_range: JSON.stringify({ since: giornoRoma(ora - (giorni - 1) * 86400000), until: giornoRoma(ora) }),
     limit: '500',
   });
+  // «Sempre»: tutta la storia dell'account pubblicitario (Meta non accetta date più vecchie di 37 mesi)
+  if (giorni === SEMPRE) q.set('date_preset', 'maximum');
+  else q.set('time_range', JSON.stringify({ since: giornoRoma(ora - (giorni - 1) * 86400000), until: giornoRoma(ora) }));
   const r = await prendi(base + 'act_' + env.META_ADS_ACCOUNT + '/insights?' + q, {
     headers: { authorization: 'Bearer ' + env.META_ADS_TOKEN },
     signal: AbortSignal.timeout(8000),
