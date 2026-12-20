@@ -651,3 +651,76 @@ test('lezioni visibili e lezioni saldate: due interruttori indipendenti per ogni
   call('/aula-elimina', { tipo: 'iscrizione', corso: 'g26', studente: tizio, oggi });
   assert.equal(o.righe('SELECT * FROM aula_nascoste').length, 0);
 });
+
+test('ore pagate in anticipo fuori dal sito: le lezioni nuove risultano saldate da sole', () => {
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec(q, ...p) { if (!p.length && q.trim().split(';').filter((x) => x.trim()).length > 1) { db.exec(q); return []; }
+    const st = db.prepare(q); return /^\s*(SELECT|WITH)/i.test(q) || /RETURNING/i.test(q) ? st.all(...p.map((x) => x === undefined ? null : x)) : (st.run(...p.map((x) => x === undefined ? null : x)), []); } };
+  const o = { sql, righe: (q, ...p) => [...sql.exec(q, ...p)], riga(q, ...p) { return this.righe(q, ...p)[0] ?? null; } };
+  A.creaTabelleAula(sql);
+  const call = (path, c = {}) => JSON.parse(JSON.stringify(A.archivioAula(o, path, c)));
+  const oggi = '2026-12-20';
+  // Caso di Carmine: 10 ore pagate fuori dal sito, 6 fatte e 4 da fare.
+  call('/aula-crea-corso', { id: 'im', tipo: 'individuale', nome: 'Mario Bianchi', materia: 'Analisi 1', prezzo: 40, ogni: 1, meet: 'https://meet.google.com/abc-defg-hij' });
+  const mario = call('/aula-studente-nuovo', { corso: 'im', nome: 'Mario', cognome: 'Bianchi', telefono: '', email: '', oggi }).studente;
+  call('/aula-storico-lezioni', { corso: 'im', n: 6, date: [], contenuti: [], ore: [], pagate: [40, 40, 40, 40, 40, 40], oggi });
+  const q = (g = oggi) => call('/aula-quadro', { oggi: g }).righe.find((r) => r.studente === mario && r.corso === 'im');
+  const stati = (r) => Object.values(r.perLezione).map((x) => x.s);
+  assert.deepEqual([q().fatte, q().pagato, q().dovuto, q().credito], [6, 240, 0, 0]);
+  let r = call('/aula-anticipo', { corso: 'im', studente: mario, ore: 4, oggi });
+  assert.deepEqual([r.ok, r.credito, r.resto], [true, 4, 0]);
+  assert.deepEqual([q().pagato, q().dovuto, q().credito, q().colore], [400, 0, 4, 'verde']);
+  const pa = o.riga("SELECT * FROM aula_pagamenti WHERE fonte = 'anticipo'");
+  assert.deepEqual([pa.importo, pa.lezione, pa.fattura_stato], [160, null, 'fuori-sito'], 'un pagamento senza lezione, senza fattura automatica');
+  // due lezioni nuove: saldate da sole, il credito scala
+  call('/aula-entra', { corso: 'im', chi: 'docente', oggi: '2026-12-21' });
+  call('/aula-entra', { corso: 'im', chi: 'docente', oggi: '2026-12-22' });
+  let d = q('2026-12-22');
+  assert.deepEqual([d.fatte, d.dovuto, d.nonPagate, d.credito, d.colore], [8, 0, 0, 2, 'verde']);
+  assert.deepEqual(stati(d).slice(-2), ['coperta', 'coperta']);
+  // una lezione di 2 ore scala 2 ore
+  call('/aula-entra', { corso: 'im', chi: 'docente', oggi: '2026-12-23' });
+  call('/aula-lezione-ore', { id: o.riga("SELECT id FROM aula_lezioni WHERE corso = 'im' AND giorno = '2026-12-23'").id, ore: 2 });
+  d = q('2026-12-23');
+  assert.deepEqual([d.ore, d.dovuto, d.credito], [10, 0, 0]);
+  // finite le ore in anticipo, la lezione dopo è da pagare
+  call('/aula-entra', { corso: 'im', chi: 'docente', oggi: '2026-12-24' });
+  d = q('2026-12-24');
+  assert.deepEqual([d.dovuto, d.nonPagate, stati(d).at(-1)], [40, 1, 'no']);
+  // lo stesso numero non cambia nulla; un numero nuovo corregge lo stesso pagamento, zero lo toglie
+  r = call('/aula-anticipo', { corso: 'im', studente: mario, ore: 3, oggi: '2026-12-24' });
+  assert.deepEqual([r.credito, r.nonPagate], [2, 0], 'le ore in anticipo coprono prima la lezione non saldata');
+  assert.equal(o.righe("SELECT * FROM aula_pagamenti WHERE fonte = 'anticipo'").length, 1);
+  assert.equal(o.riga("SELECT importo FROM aula_pagamenti WHERE fonte = 'anticipo'").importo, 280);
+  r = call('/aula-anticipo', { corso: 'im', studente: mario, ore: 2, oggi: '2026-12-24' });
+  assert.equal(o.riga("SELECT importo FROM aula_pagamenti WHERE fonte = 'anticipo'").importo, 280, 'stesso numero: nessuna modifica');
+  r = call('/aula-anticipo', { corso: 'im', studente: mario, ore: 0, oggi: '2026-12-24' });
+  assert.deepEqual([r.credito, r.resto, o.riga("SELECT importo FROM aula_pagamenti WHERE fonte = 'anticipo'").importo], [0, 0, 200]);
+  // con altri pagamenti registrati («Pagato», carta) si riduce prima il pagamento in anticipo; finito quello, il credito
+  // che resta viene dagli altri pagamenti e da qui non si toglie
+  call('/aula-paga', { corso: 'im', studente: mario, importo: 120, fonte: 'manuale', oggi: '2026-12-24' });
+  assert.equal(q('2026-12-24').credito, 3);
+  r = call('/aula-anticipo', { corso: 'im', studente: mario, ore: 0, oggi: '2026-12-24' });
+  assert.deepEqual([r.ok, r.credito, r.resto, o.riga("SELECT importo FROM aula_pagamenti WHERE fonte = 'anticipo'").importo], [true, 0, 0, 80]);
+  call('/aula-paga', { corso: 'im', studente: mario, importo: 120, fonte: 'manuale', oggi: '2026-12-24' });
+  r = call('/aula-anticipo', { corso: 'im', studente: mario, ore: 0, oggi: '2026-12-24' });
+  assert.deepEqual([r.ok, r.credito, r.resto], [true, 1, 1]);
+  assert.equal(o.righe("SELECT * FROM aula_pagamenti WHERE fonte = 'anticipo'").length, 0);
+  assert.equal(call('/aula-anticipo', { corso: 'im', studente: mario, ore: -1 }).ok, false);
+  assert.equal(call('/aula-anticipo', { corso: 'im', studente: 'nessuno', ore: 2 }).ok, false);
+
+  // Gruppo: stesso meccanismo, anche per uno studente aggiunto con le lezioni già saldate
+  call('/aula-crea-corso', { id: 'g7', tipo: 'gruppo', nome: 'Gruppo 7', materia: 'Analisi 2', prezzo: 15, ogni: 5, meet: 'https://meet.google.com/zzz-yyyy-xxx' });
+  for (const g of ['2026-12-01', '2026-12-03', '2026-12-08']) call('/aula-entra', { corso: 'g7', chi: 'docente', oggi: g });
+  const lez = o.righe("SELECT id FROM aula_lezioni WHERE corso = 'g7' ORDER BY giorno");
+  const lia = call('/aula-studente-nuovo', { corso: 'g7', nome: 'Lia', cognome: 'Verdi', telefono: '', email: '', oggi }).studente;
+  call('/aula-studente-storico', { corso: 'g7', studente: lia, lezioni: lez.map((l) => ({ lezione: l.id, visibile: true, importo: 15 })), oggi });
+  assert.equal(call('/aula-anticipo', { corso: 'g7', studente: lia, ore: 2, oggi }).credito, 2);
+  call('/aula-entra', { corso: 'g7', chi: 'docente', oggi: '2026-12-21' });
+  const ql = call('/aula-quadro', { oggi: '2026-12-21' }).righe.find((x) => x.studente === lia);
+  assert.deepEqual([ql.fatte, ql.pagato, ql.dovuto, ql.credito, ql.perLezione[o.riga("SELECT id FROM aula_lezioni WHERE corso = 'g7' AND giorno = '2026-12-21'").id].s], [4, 75, 0, 1, 'coperta']);
+  // la pagina dello studente dice che ha lezioni già pagate
+  const pagina = call('/aula-studente', { id: lia, oggi: '2026-12-21' });
+  assert.equal(pagina.iscrizioni[0].quadro.credito, 1);
+  assert.equal(pagina.pagamenti.find((p) => p.importo === 30).come, 'registrato da Carmine');
+});

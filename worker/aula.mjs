@@ -331,7 +331,7 @@ export function archivioAula(o, pathname, c) {
       }).filter(Boolean);
       const pagamenti = o.righe('SELECT id, corso, importo, data, fonte, testo, fattura_stato FROM aula_pagamenti WHERE studente = ? ORDER BY data DESC, creato DESC', s.id)
         .map((x) => ({ id: x.id, corso: x.corso, importo: x.importo, data: x.data, fattura_stato: x.fattura_stato,
-          come: x.fonte === 'stripe' ? (x.testo === 'carta' ? 'carta' : 'bonifico') : x.fonte === 'manuale' ? 'registrato da Carmine'
+          come: x.fonte === 'stripe' ? (x.testo === 'carta' ? 'carta' : 'bonifico') : x.fonte === 'manuale' || x.fonte === 'anticipo' ? 'registrato da Carmine'
             : x.fonte === 'storico' ? 'pagato prima dell’Aula' : 'bonifico' }));
       // Bonifici avviati con Stripe e non ancora arrivati: si mostrano con il link alle istruzioni.
       const attesa = o.righe("SELECT sessione, corso, importo, istruzioni, creato FROM aula_stripe WHERE studente = ? AND stato = 'attesa-bonifico' ORDER BY creato DESC", s.id);
@@ -561,6 +561,33 @@ export function archivioAula(o, pathname, c) {
     case '/aula-stripe-aperti': // da ricontrollare con Stripe (cron orario o ritorno dello studente)
       return { righe: o.righe(`SELECT * FROM aula_stripe WHERE stato IN ('aperto', 'attesa-bonifico') AND creato > ? ${c.studente ? 'AND studente = ?' : ''}
         ORDER BY creato LIMIT ?`, new Date(Date.now() - 40 * 864e5).toISOString(), ...(c.studente ? [c.studente] : []), c.limite || 20) };
+    case '/aula-anticipo': { // ore pagate in anticipo, fuori dal sito (20/12/2026, Carmine: «mi paga 10 ore, 6 fatte e 4 da fare»)
+      // `ore` = ore già pagate che restano da fare. È un pagamento senza lezione (fonte 'anticipo'): a ogni lezione nuova ne scala
+      // una e la lezione risulta saldata da sola («col saldo»). Se ci sono lezioni non saldate, il pagamento copre prima quelle.
+      const isc = o.riga('SELECT * FROM aula_iscrizioni WHERE corso = ? AND studente = ?', c.corso, c.studente), co = corso(c.corso);
+      const ore = Math.round(Number(c.ore));
+      if (!isc || !co || !(ore >= 0 && ore <= 200)) return { ok: false, errore: 'Numero di ore non valido.' };
+      const prima = quadroIscrizione(isc, co).credito;
+      let delta = tondo((ore - prima) * co.prezzo);
+      const righe = o.righe("SELECT id, importo FROM aula_pagamenti WHERE corso = ? AND studente = ? AND fonte = 'anticipo' AND lezione IS NULL AND (fattura IS NULL OR fattura = '') ORDER BY creato DESC", co.id, isc.studente);
+      if (delta > 0) {
+        if (righe[0]) o.sql.exec('UPDATE aula_pagamenti SET importo = ? WHERE id = ?', tondo(righe[0].importo + delta), righe[0].id);
+        else o.sql.exec(`INSERT INTO aula_pagamenti (id, studente, corso, importo, data, fonte, testo, fattura_stato, creato) VALUES (?, ?, ?, ?, ?, 'anticipo', 'ore pagate in anticipo', 'fuori-sito', ?)`,
+          nuovoId(), isc.studente, co.id, delta, oggi, ora);
+      } else if (delta < 0) {
+        let togli = -delta;
+        for (const r of righe) {
+          if (togli <= 0.005) break;
+          const t = Math.min(r.importo, togli);
+          if (r.importo - t <= 0.005) o.sql.exec('DELETE FROM aula_pagamenti WHERE id = ?', r.id);
+          else o.sql.exec('UPDATE aula_pagamenti SET importo = ? WHERE id = ?', tondo(r.importo - t), r.id);
+          togli = tondo(togli - t);
+        }
+      }
+      const dopo = quadroIscrizione(isc, co);
+      // `resto`: ore di credito in più che vengono da altri pagamenti (carta, bonifici, «Pagato»), da togliere dall'elenco dei pagamenti
+      return { ok: true, credito: dopo.credito, nonPagate: dopo.nonPagate, resto: Math.max(0, dopo.credito - ore) };
+    }
     case '/aula-pagamento-annulla':
       o.sql.exec("DELETE FROM aula_pagamenti WHERE id = ? AND (fattura IS NULL OR fattura = '')", c.id);
       return { ok: true };
@@ -1176,6 +1203,10 @@ export async function gestisciAula(req, env, ctx, p, h) {
         if (r.ok) await aDO(env, '/aula-fattura', { id: r.id, stato: 'fuori-sito' });
         if (r.ok && c.bonifico) await aDO(env, '/aula-bonifico-chiudi', { id: String(c.bonifico), stato: 'abbinato' });
         return json(r);
+      }
+      case 'anticipo': { // ore pagate in anticipo fuori dal sito: le prossime lezioni risultano saldate da sole
+        const r = await aDO(env, '/aula-anticipo', { corso: String(c.corso || ''), studente: String(c.studente || ''), ore: Number(String(c.ore ?? '').replace(',', '.')) });
+        return json(r, r.ok ? 200 : 400);
       }
       case 'pagamento-annulla': return json(await aDO(env, '/aula-pagamento-annulla', { id: String(c.id || '') }));
       case 'studente-modifica': {

@@ -122,6 +122,9 @@ dialog h2{margin:0 0 6px;font-size:18px}dialog.largo{max-width:660px}
 .pl-sal{display:flex;align-items:center;gap:6px}.pl-riga.due .st-imp{width:50px;padding:0 6px}.pl-riga.due .st-imp[hidden]{display:block;visibility:hidden}.pl-riga.due .st-imp[hidden]+span{visibility:hidden}
 .pl-riga.spenta b,.pl-riga.spenta .t,.pl-riga.spenta small{color:#94a3b8}
 .st-elenco.alta{max-height:min(52vh,520px)}
+.ant{margin-top:12px;border:1px solid #d9e2f1;background:#f5f8ff;border-radius:12px;padding:10px 12px}.ant label{margin:0 0 6px;display:block}.ant label small{font-weight:400;color:#64748b}
+.ant-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ant-r input{width:86px;flex:none}.ant-r span{font-size:13px;color:#334155;line-height:1.45;flex:1;min-width:200px}
+.pagl.cop{background:#e7f5ec;color:#166534}
 .st-conto{font-size:13px;color:#334155;background:#f6f7f9;border-radius:10px;padding:9px 12px;margin:10px 0 0;line-height:1.5}
 .lez2 .riga3{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12px;font-weight:600;color:#475569}.lez2 .riga3 .dopo{margin-left:10px}
 .lez2 .riga3 .imp-l{all:unset;cursor:pointer;color:#166534;text-decoration:underline dotted;text-underline-offset:2px}.lez2.spenta .riga1,.lez2.spenta .riga2{opacity:.5}
@@ -254,7 +257,7 @@ function cliente() {
     const dati = ' data-a="' + l.id + '" data-b="' + r.studente + '"';
     if (st.s === 'pagata') return '<span class="pagl on"><button data-act="lez-paga"' + dati + ' data-c="" aria-pressed="true" title="Pagata: tocca per segnarla da pagare"><i></i></button>'
       + '<button class="imp" data-act="lez-importo"' + dati + ' data-c="' + st.importo + '" title="Cambia l’importo pagato">' + euro(st.importo) + '</button></span>';
-    if (st.s === 'coperta') return '<span class="pagl cop" title="Coperta dai pagamenti registrati senza una lezione (carta, bonifico, «Pagato»). Per cambiarla togli quel pagamento dall’elenco dei pagamenti.">col saldo</span>';
+    if (st.s === 'coperta') return '<span class="pagl cop" title="Coperta dai pagamenti registrati senza una lezione (carta, bonifico, «Pagato»). Per cambiarla togli quel pagamento dall’elenco dei pagamenti.">saldata col saldo</span>';
     const imp = Math.round(r.prezzo * oreDi(l) * 100) / 100;
     return '<span class="pagl"><button data-act="lez-paga"' + dati + ' data-c="' + imp + '" aria-pressed="false" title="Da pagare: tocca per segnarla pagata (' + euro(imp) + ')"><i></i>da pagare</button></span>';
   }
@@ -278,7 +281,7 @@ function cliente() {
     if (r.stato === 'uscito') return '<span class="stato s-n">' + (r.daPagare > 0 ? 'Uscito · deve ' + euro(r.daPagare) : 'Uscito il ' + data(r.al)) + '</span>';
     if (r.colore === 'rosso') return '<span class="stato s-r">In ritardo da ' + r.ritardo + (r.ritardo === 1 ? ' giorno' : ' giorni') + '</span>';
     if (r.colore === 'giallo') return '<span class="stato s-g">Da pagare ' + (r.ritardo ? 'da ' + r.ritardo + (r.ritardo === 1 ? ' giorno' : ' giorni') : 'da oggi') + '</span>';
-    if (r.credito) return '<span class="stato s-b">Credito: ' + r.credito + (r.credito === 1 ? ' lezione' : ' lezioni') + '</span>';
+    if (r.credito) return '<span class="stato s-b" title="Ore già pagate che restano da fare: a ogni lezione ne scala una">In anticipo: ' + r.credito + (r.credito === 1 ? ' ora' : ' ore') + '</span>';
     if (corsoDi(r.corso)?.stato === 'chiuso') return '<span class="stato s-n">Archiviato</span>';
     return '<span class="stato s-v">In regola</span>';
   }
@@ -345,9 +348,9 @@ function cliente() {
       + '<button class="k-r" data-act="filtro" data-a="ritardo"><span>In ritardo</span><b>' + rossi.length + ' · ' + euro(somma(rossi)) + '</b></button>'
       + '<button class="k-g" data-act="filtro" data-a="pagare"><span>Da pagare</span><b>' + gialli.length + ' · ' + euro(somma(gialli)) + '</b></button>'
       + '<button class="k-v" data-act="filtro" data-a="regola"><span>In regola</span><b>' + lista.filter((r) => r.colore === 'verde' && !inattivo(r)).length + '</b></button>'
-      + '<button class="k-b" data-act="filtro" data-a="credito"><span>Con lezioni di credito</span><b>' + lista.filter((r) => r.credito > 0).length + '</b></button></div>';
+      + '<button class="k-b" data-act="filtro" data-a="credito"><span>Con ore pagate in anticipo</span><b>' + lista.filter((r) => r.credito > 0).length + '</b></button></div>';
   }
-  const FILTRI = [['tutti', 'Tutti'], ['ritardo', 'In ritardo', COL.rosso], ['pagare', 'Da pagare', COL.giallo], ['regola', 'In regola', COL.verde], ['credito', 'Con credito'], ['inattivi', 'Archiviati e usciti']];
+  const FILTRI = [['tutti', 'Tutti'], ['ritardo', 'In ritardo', COL.rosso], ['pagare', 'Da pagare', COL.giallo], ['regola', 'In regola', COL.verde], ['credito', 'In anticipo'], ['inattivi', 'Archiviati e usciti']];
   function filtra(lista) {
     const f = S.filtro;
     let l = lista.filter((r) => f === 'tutti' ? !inattivo(r) || r.daPagare > 0 : f === 'ritardo' ? r.colore === 'rosso' : f === 'pagare' ? r.colore === 'giallo'
@@ -442,7 +445,7 @@ function cliente() {
     if (!lista.length) return '<p class="vuoto">Nessun pagamento.</p>';
     return '<div class="tabella"><table class="t"><thead><tr><th scope="col">Data</th><th scope="col">Studente</th><th scope="col">Corso</th><th scope="col">Importo</th><th scope="col">Come</th><th scope="col">Fattura</th><th scope="col"></th></tr></thead><tbody>'
       + lista.map((p) => '<tr><td>' + data(p.data) + '</td><th scope="row" class="nome"><button class="voce" style="height:auto;padding:0;font-weight:600" data-act="studente" data-a="' + p.studente + '">' + esc((p.nome || '') + ' ' + (p.cognome || '')) + '</button></th>'
-        + '<td>' + esc(p.corsoNome || '') + '</td><td><b>' + euro(p.importo) + '</b></td><td>' + (p.fonte === 'stripe' ? (p.testo === 'carta' ? 'carta, con Stripe' : 'bonifico, con Stripe') : p.fonte === 'sms' ? (String(p.testo || '').startsWith('[abbinato per importo]') ? 'SMS, per importo' : 'SMS della banca') : 'a mano') + '</td>'
+        + '<td>' + esc(p.corsoNome || '') + '</td><td><b>' + euro(p.importo) + '</b></td><td>' + (p.fonte === 'stripe' ? (p.testo === 'carta' ? 'carta, con Stripe' : 'bonifico, con Stripe') : p.fonte === 'sms' ? (String(p.testo || '').startsWith('[abbinato per importo]') ? 'SMS, per importo' : 'SMS della banca') : p.fonte === 'anticipo' ? 'a mano, in anticipo' : 'a mano') + '</td>'
         + '<td>' + statoFattura(p) + '</td><td><div class="azioni">' + (String(p.fattura_stato || '').startsWith('errore') || p.fattura_stato === 'da-fare' ? '<button class="tasto chiaro p" data-act="rifai" data-a="' + p.id + '">Rifai fattura</button>' : '')
         + (!p.fattura ? '<button class="tasto chiaro p" data-act="togli-pag" data-a="' + p.id + '">Togli</button>' : '') + '</div></td></tr>').join('') + '</tbody></table></div>';
   }
@@ -588,7 +591,7 @@ function cliente() {
       // per ogni lezione l'elenco non può fermarsi alle ultime 5)
       const lez = (co?.recenti || []).filter((l) => l.giorno >= r.dal && (!r.al || l.giorno <= r.al));
       h += '<div class="blocco"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + esc(r.tipo === 'gruppo' ? r.corsoNome : 'Lezioni individuali') + '</b>' + chipPagamento(r) + '</div>'
-        + '<div style="font-size:13px;line-height:1.55">' + euro(r.prezzo) + ' a lezione · ' + r.fatte + (r.fatte === 1 ? ' lezione contata' : ' lezioni contate') + (r.ore && r.ore !== r.fatte ? ' (' + testoOre(r.ore) + ')' : '') + (r.tipo === 'gruppo' && co && co.lezioniFatte > r.vede ? ' · vede ' + r.vede + ' lezioni su ' + co.lezioniFatte : '') + ' · pagato ' + euro(r.pagato) + (dovutoOra(r) > 0 ? ' · <b>deve ' + euro(dovutoOra(r)) + '</b>' : r.daPagare > 0 ? ' · maturati ' + euro(r.daPagare) : '') + (r.credito ? ' · credito ' + r.credito : '')
+        + '<div style="font-size:13px;line-height:1.55">' + euro(r.prezzo) + ' a lezione · ' + r.fatte + (r.fatte === 1 ? ' lezione contata' : ' lezioni contate') + (r.ore && r.ore !== r.fatte ? ' (' + testoOre(r.ore) + ')' : '') + (r.tipo === 'gruppo' && co && co.lezioniFatte > r.vede ? ' · vede ' + r.vede + ' lezioni su ' + co.lezioniFatte : '') + ' · pagato ' + euro(r.pagato) + (dovutoOra(r) > 0 ? ' · <b>deve ' + euro(dovutoOra(r)) + '</b>' : r.daPagare > 0 ? ' · maturati ' + euro(r.daPagare) : '') + (r.credito ? ' · <b>' + r.credito + (r.credito === 1 ? ' ora pagata' : ' ore pagate') + ' in anticipo</b>' : '')
         + (r.arretrate && r.arretrate.richieste ? '<br>Lezioni precedenti: ' + r.arretrate.n + ' aperte' + (r.arretrate.daPagare ? ', ' + euro(r.arretrate.daPagare) + ' in attesa del bonifico' : '') : '')
         + '<br><span style="color:#64748b">Causale ' + esc(r.causale) + ' · ' + (r.tipo === 'gruppo' && r.dalN ? 'dalla lezione ' + r.dalN : 'dal ' + data(r.dal)) + (r.al ? ' al ' + data(r.al) : '') + '</span></div>'
         + (r.tipo === 'individuale' ? '<div class="et" style="margin-top:2px">Lezioni · ' + lez.filter((l) => !l.annullata).length + '</div>' : '')
@@ -777,6 +780,40 @@ function cliente() {
       },
     };
   }
+  // Ore pagate in anticipo (20/12/2026, Carmine: «mi paga fuori dal sito 10 ore: 6 fatte e 4 da fare»): le ore già pagate che
+  // restano da fare. Si salvano come pagamento senza lezione: a ogni lezione nuova ne scala una e la lezione risulta saldata da sola.
+  // `prezzo` = funzione che dà il prezzo a lezione; `iniziale` = ore in anticipo che lo studente ha già.
+  function campoAnticipo(pre, iniziale) {
+    return '<div class="ant"><label for="' + pre + 'an">Ore pagate in anticipo <small>(lezioni già pagate, ancora da fare)</small></label>'
+      + '<div class="ant-r"><input id="' + pre + 'an" inputmode="numeric" value="' + (iniziale || '') + '" placeholder="0" aria-describedby="' + pre + 'an-n"><span id="' + pre + 'an-n"></span></div></div>';
+  }
+  function collegaAnticipo(pre, prezzo, iniziale) {
+    const campo = dlg.querySelector('#' + pre + 'an'), nota = dlg.querySelector('#' + pre + 'an-n');
+    const ore = () => { const t = campo.value.trim(); return t === '' ? 0 : Number(t.replace(',', '.')); };
+    const valido = () => Number.isInteger(ore()) && ore() >= 0 && ore() <= 200;
+    function disegnaA() {
+      const n = ore();
+      nota.textContent = !valido() ? 'Scrivi un numero intero di ore.'
+        : n ? (prezzo() ? euro(n * prezzo()) + ' già ricevuti. ' : '') + (n === 1 ? 'La prossima ora di lezione risulterà saldata da sola.' : 'Le prossime ' + n + ' ore di lezione risulteranno saldate da sole.')
+          : 'Se ha già pagato lezioni che dovete ancora fare, scrivi quante ore.';
+    }
+    campo.addEventListener('input', disegnaA);
+    disegnaA();
+    return {
+      aggiorna: disegnaA,
+      errore: () => (valido() ? '' : 'Le ore pagate in anticipo devono essere un numero intero.'),
+      cambiato: () => valido() && ore() !== (iniziale || 0),
+      // salva solo se Carmine ha cambiato il numero; risposta dell'archivio: { ok, credito, nonPagate, resto }
+      salva: async (corso, studente) => (valido() && ore() !== (iniziale || 0) ? api('anticipo', { corso, studente, ore: ore() }) : { ok: true }),
+    };
+  }
+  // Dopo il salvataggio: avvisa se le ore in anticipo hanno coperto lezioni non saldate o se resta credito di altri pagamenti.
+  function avvisoAnticipo(d, chiesto) {
+    if (!d || d.errore) return d && d.errore ? d.errore : '';
+    if (d.resto > 0) return 'Restano ' + d.credito + ' ore in anticipo: vengono da pagamenti già registrati (carta, bonifici, «Pagato»). Per toglierle elimina quel pagamento dall’elenco dei pagamenti.';
+    if (chiesto > 0 && d.credito < chiesto) return 'Le ore pagate in anticipo hanno coperto prima le lezioni non saldate: ne restano ' + d.credito + ' per le prossime lezioni.';
+    return '';
+  }
   // Lezioni del gruppo per uno studente («Studente che seguo già» e «Storico»). Dal 19/12/2026 (Carmine) ogni lezione ha due
   // interruttori: Visibile (è nel suo registro) e Saldata (pagata, con l'importo). In testa i due comandi generali.
   // `r` = riga dell'iscrizione già esistente (Storico); senza, tutte visibili e nessuna saldata.
@@ -957,12 +994,14 @@ function cliente() {
       mostra('<h2>Studente che seguo già</h2><p style="margin:0;font-size:13px;color:#64748b">' + esc(c.nome) + '</p>' + campiStudente('gg')
         + (tot ? lp.html
           : '<div class="avviso g" style="margin-top:12px">Il gruppo non ha ancora lezioni: prima aggiungi quelle fatte prima dell’Aula dalla linguetta «Lezioni».</div>')
+        + campoAnticipo('gg', 0)
         + '<p id="gg-e" class="errore"></p><div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="gg-ok">Aggiungi</button>' + chiudiDlg + '</div>', true);
       const q = (x) => dlg.querySelector('#gg-' + x);
       if (tot) lp.collega();
+      const an = collegaAnticipo('gg', () => c.prezzo, 0);
       q('ok').onclick = async (e) => {
         const dati = leggiStudente('gg');
-        const err = dati.nome.length < 2 || dati.cognome.length < 2 ? 'Scrivi nome e cognome.' : tot ? lp.errore() : '';
+        const err = dati.nome.length < 2 || dati.cognome.length < 2 ? 'Scrivi nome e cognome.' : (tot ? lp.errore() : '') || an.errore();
         if (err) { q('e').textContent = err; return; }
         e.target.disabled = true;
         const d = await api('studente-nuovo', { corso, ...dati });
@@ -971,6 +1010,8 @@ function cliente() {
           const r = await api('studente-storico', { corso, studente: d.studente, lezioni: lp.lezioni() });
           if (r.errore) { q('e').textContent = r.errore + ' Lo studente è stato aggiunto: correggi dallo «Storico» della sua scheda.'; return; }
         }
+        const ra = await an.salva(corso, d.studente);
+        if (ra.errore) { q('e').textContent = ra.errore + ' Lo studente è stato aggiunto: correggi dallo «Storico» della sua scheda.'; return; }
         await carica(); S.studente = d.studente; disegna();
         linkPersonale('Studente aggiunto', d.link);
       };
@@ -981,14 +1022,17 @@ function cliente() {
         + '<div class="griglia2"><div><label for="ig-ma">Materia</label><input id="ig-ma" placeholder="Analisi 1"></div><div><label for="ig-pr">€ a lezione (facoltativo)</label><input id="ig-pr" inputmode="decimal" value="" placeholder="' + R.prezzo + ' (standard)"></div></div>'
         + '<p style="font-size:12px;color:#64748b;margin:6px 0 0">Prezzo e date si possono lasciare vuoti: senza prezzo vale quello standard (' + euro(R.prezzo) + '), che cambi quando vuoi dalla scheda con «Cambia prezzo»; senza data la lezione si mette prima delle altre.</p>'
         + campiStorico('is', { pagate: true })
+        + campoAnticipo('ig', 0)
         + '<p id="ig-e" class="errore"></p><div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="ig-ok">Aggiungi</button>' + chiudiDlg + '</div>', true);
       const q = (x) => dlg.querySelector('#ig-' + x);
       const prezzo = () => Number(q('pr').value.replace(',', '.')) || 0;
       const st = collegaStorico('is', { pagate: true, prezzo: () => prezzo() || R.prezzo, campoPrezzo: q('pr') });
+      const an = collegaAnticipo('ig', () => prezzo() || R.prezzo, 0);
+      q('pr').addEventListener('input', an.aggiorna);
       const ok = q('ok');
       ok.onclick = async () => {
         const dati = leggiStudente('ig');
-        const err = dati.nome.length < 2 || dati.cognome.length < 2 ? 'Scrivi nome e cognome.' : q('pr').value.trim() && !(prezzo() > 0) ? 'Il prezzo a lezione non è un numero: correggilo oppure lascialo vuoto.' : st.errore();
+        const err = dati.nome.length < 2 || dati.cognome.length < 2 ? 'Scrivi nome e cognome.' : q('pr').value.trim() && !(prezzo() > 0) ? 'Il prezzo a lezione non è un numero: correggilo oppure lascialo vuoto.' : st.errore() || an.errore();
         if (err) { q('e').textContent = err; return; }
         ok.disabled = true; ok.textContent = 'Creo la sua aula…';
         const cr = await api('corso-nuovo', { tipo: 'individuale', nome: dati.nome + ' ' + dati.cognome, materia: q('ma').value, orari: '', prezzo: prezzo() || R.prezzo, ogni: R.ogni, meet: '' });
@@ -997,6 +1041,8 @@ function cliente() {
         const d = await api('studente-nuovo', { corso, ...dati });
         if (d.errore) { q('e').textContent = d.errore; return; }
         if (st.n()) { const r = await api('storico-lezioni', { corso, n: st.n(), ...st.leggi() }); if (r.errore) { q('e').textContent = r.errore; return; } }
+        const ra = await an.salva(corso, d.studente);
+        if (ra.errore) { q('e').textContent = ra.errore; return; }
         await carica(); S.studente = d.studente; vai('individuali');
         linkPersonale('Studente aggiunto', d.link);
       };
@@ -1008,31 +1054,42 @@ function cliente() {
         const lp = listaPagamenti('sp', c, r);
         mostra('<h2>Storico di ' + esc(r.nome + ' ' + r.cognome) + '</h2><p style="margin:0;font-size:13px;color:#64748b">' + esc(c.nome) + ' · ' + c.lezioniFatte + ' lezioni nel gruppo · ' + euro(c.prezzo) + ' a lezione</p>'
           + lp.html
-          + '<p style="font-size:12px;color:#64748b;margin:8px 0 0">I pagamenti registrati senza una lezione (carta, bonifici, «Pagato») restano e coprono le lezioni non saldate, dalla più vecchia («col saldo»).</p>'
+          + campoAnticipo('sg', r.credito)
+          + '<p style="font-size:12px;color:#64748b;margin:8px 0 0">I pagamenti registrati senza una lezione (carta, bonifici, «Pagato», ore in anticipo) restano e coprono le lezioni non saldate, dalla più vecchia («col saldo»).</p>'
           + '<p id="sg-e" class="errore"></p><div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="sg-ok">Salva</button>' + chiudiDlg + '</div>', true);
         lp.collega();
+        const an = collegaAnticipo('sg', () => c.prezzo, r.credito);
         dlg.querySelector('#sg-ok').onclick = async (e) => {
-          const err = lp.errore();
+          const err = lp.errore() || an.errore();
           if (err) { dlg.querySelector('#sg-e').textContent = err; return; }
           e.target.disabled = true;
           const d = await api('studente-storico', { corso, studente, lezioni: lp.lezioni() });
           if (d.errore) { dlg.querySelector('#sg-e').textContent = d.errore; e.target.disabled = false; return; }
-          dlg.close(); carica();
+          const chiesto = Number(dlg.querySelector('#sgan').value) || 0, ra = await an.salva(corso, studente);
+          dlg.close(); await carica();
+          const av = avvisoAnticipo(ra, chiesto); if (av) alert(av);
         };
         return;
       }
       mostra('<h2>Lezioni prima dell’Aula · ' + esc(r.nome + ' ' + r.cognome) + '</h2><p style="margin:0;font-size:13px;color:#64748b">' + (c.storico ? c.storico + (c.storico === 1 ? ' lezione dello storico già inserita' : ' lezioni dello storico già inserite') : 'Nessuna lezione dello storico') + ' · ' + euro(c.prezzo) + ' a lezione</p>'
         + campiStorico('ss', { pagate: true, etichetta: 'Lezioni da aggiungere' })
+        + campoAnticipo('ss', r.credito)
         + '<p style="font-size:12px;color:#64748b;margin:8px 0 0">Le lezioni già inserite si cambiano dalla scheda: l’interruttore accanto a ogni lezione la segna pagata o da pagare, la matita cambia data e importo o la elimina.</p>'
         + '<p id="ss-e" class="errore"></p><div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="ss-ok">Aggiungi</button>' + chiudiDlg + '</div>', true);
       const st = collegaStorico('ss', { pagate: true, prezzo: () => c.prezzo });
+      const an = collegaAnticipo('ss', () => c.prezzo, r.credito);
+      dlg.querySelector('#ss-ok').textContent = 'Salva';
       dlg.querySelector('#ss-ok').onclick = async (e) => {
-        const err = !st.n() ? 'Aggiungi almeno una lezione.' : st.errore();
+        const err = !st.n() && !an.cambiato() ? (an.errore() || 'Aggiungi almeno una lezione oppure cambia le ore pagate in anticipo.') : st.errore() || an.errore();
         if (err) { dlg.querySelector('#ss-e').textContent = err; return; }
         e.target.disabled = true;
-        const d = await api('storico-lezioni', { corso, n: st.n(), ...st.leggi() });
-        if (d.errore) { dlg.querySelector('#ss-e').textContent = d.errore; e.target.disabled = false; return; }
-        dlg.close(); carica();
+        if (st.n()) {
+          const d = await api('storico-lezioni', { corso, n: st.n(), ...st.leggi() });
+          if (d.errore) { dlg.querySelector('#ss-e').textContent = d.errore; e.target.disabled = false; return; }
+        }
+        const chiesto = Number(dlg.querySelector('#ssan').value) || 0, ra = await an.salva(corso, studente);
+        dlg.close(); await carica();
+        const av = avvisoAnticipo(ra, chiesto); if (av) alert(av);
       };
     },
     // interruttore del pagamento di una lezione: data-c = importo da segnare, vuoto = togli il pagamento
@@ -1071,9 +1128,42 @@ function cliente() {
     chiudi: () => { S.studente = ''; disegna(); },
     nulla: () => {},
     'chiudi-dlg': () => dlg.close(),
-    paga: async (corso, studente, importo, bonifico) => {
-      const v = prompt('Importo ricevuto (€)', String(importo).replace('.', ',')); if (!v) return;
-      await fatto(await api('paga', { corso, studente, importo: v, bonifico }));
+    // Pagamento ricevuto fuori dal sito (20/12/2026): si scrive in ore o in euro. Ciò che avanza dopo le lezioni già fatte
+    // resta come ore pagate in anticipo: le prossime lezioni risultano saldate da sole.
+    paga: (corso, studente, importo, bonifico) => {
+      const r = Q.righe.find((x) => x.corso === corso && x.studente === studente);
+      if (!r) return;
+      const num = (t) => Number(String(t).trim().replace(',', '.'));
+      const scrivi = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
+      const oreIni = Number(importo) / r.prezzo;
+      mostra('<h2>Pagamento ricevuto fuori dal sito</h2><p style="margin:0;font-size:13px;color:#64748b">' + esc(r.nome + ' ' + r.cognome) + ' · ' + (r.tipo === 'gruppo' ? esc(r.corsoNome || '') : 'Lezioni individuali') + ' · ' + euro(r.prezzo) + ' a lezione</p>'
+        + '<div class="griglia2"><div><label for="pg-o">Ore pagate</label><input id="pg-o" inputmode="decimal" value="' + (Number.isInteger(oreIni) ? oreIni : '') + '"></div>'
+        + '<div><label for="pg-i">Importo ricevuto (€)</label><input id="pg-i" inputmode="decimal" value="' + scrivi(Number(importo) || 0) + '"></div></div>'
+        + '<p class="st-conto" id="pg-n"></p><p id="pg-e" class="errore"></p><div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="pg-ok">Salva</button>' + chiudiDlg + '</div>');
+      const o = dlg.querySelector('#pg-o'), i = dlg.querySelector('#pg-i'), n = dlg.querySelector('#pg-n');
+      const ore = (k) => k + (k === 1 ? ' ora' : ' ore');
+      function nota() {
+        const v = num(i.value);
+        if (!(v > 0)) { n.textContent = 'Scrivi quante ore ha pagato oppure l’importo ricevuto.'; return; }
+        // prima le lezioni già fatte e non saldate, poi le lezioni precedenti richieste, il resto in anticipo
+        const fatte = Math.min(r.nonPagate, Math.floor((v + 0.005) / r.prezzo));
+        const resto = v - r.dovuto - ((r.arretrate && r.arretrate.daPagare) || 0);
+        const anticipo = resto > 0 ? Math.floor((resto + 0.005) / r.prezzo) : 0;
+        const parti = [];
+        if (fatte) parti.push('Copre <b>' + ore(fatte) + '</b> di lezione già ' + (fatte === 1 ? 'fatta' : 'fatte') + (fatte < r.nonPagate ? ' su ' + r.nonPagate + ' da saldare' : ''));
+        if (anticipo) parti.push('<b>' + ore(anticipo) + ' in anticipo</b>: ' + (anticipo === 1 ? 'la prossima ora di lezione risulterà saldata da sola' : 'le prossime ' + anticipo + ' ore di lezione risulteranno saldate da sole'));
+        n.innerHTML = (parti.join(' · ') || 'Importo più basso di una lezione') + '.' + (r.credito ? ' Ha già ' + ore(r.credito) + ' in anticipo.' : '');
+      }
+      o.addEventListener('input', () => { const k = num(o.value); if (k > 0) i.value = scrivi(k * r.prezzo); nota(); });
+      i.addEventListener('input', () => { const k = num(i.value) / r.prezzo; o.value = k > 0 && Number.isInteger(Math.round(k * 100) / 100) ? String(Math.round(k)) : ''; nota(); });
+      nota(); o.focus(); o.select();
+      dlg.querySelector('#pg-ok').onclick = async (e) => {
+        if (!(num(i.value) > 0)) { dlg.querySelector('#pg-e').textContent = 'Scrivi l’importo ricevuto.'; return; }
+        e.target.disabled = true;
+        const d = await api('paga', { corso, studente, importo: i.value, bonifico });
+        if (d.errore) { dlg.querySelector('#pg-e').textContent = d.errore; e.target.disabled = false; return; }
+        dlg.close(); carica();
+      };
     },
     esci: async (corso, studente) => { if (confirm('Segnare che ha lasciato il corso da oggi?')) await fatto(await api('esci', { corso, studente })); },
     rientra: async (corso, studente) => fatto(await api('rientra', { corso, studente })),
