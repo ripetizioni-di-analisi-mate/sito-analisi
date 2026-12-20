@@ -584,9 +584,9 @@ function cliente() {
       + '<div style="font-size:12px">' + (peggio ? (peggio.colore === 'rosso' ? 'in ritardo da ' + peggio.ritardo + ' giorni' : 'scadenza raggiunta') : '') + '</div></div></div>';
     for (const r of rr) {
       const co = corsoDi(r.corso);
-      // negli individuali tutte le lezioni, come nella linguetta «Lezioni» dei gruppi; nei gruppi le ultime 5
-      const tutteL = (co?.recenti || []).filter((l) => l.giorno >= r.dal && (!r.al || l.giorno <= r.al));
-      const lez = r.tipo === 'individuale' ? tutteL : tutteL.slice(0, 5);
+      // tutte le lezioni dello studente, anche nei gruppi (20/12/2026, Carmine: con gli interruttori Visibile e Saldata
+      // per ogni lezione l'elenco non può fermarsi alle ultime 5)
+      const lez = (co?.recenti || []).filter((l) => l.giorno >= r.dal && (!r.al || l.giorno <= r.al));
       h += '<div class="blocco"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + esc(r.tipo === 'gruppo' ? r.corsoNome : 'Lezioni individuali') + '</b>' + chipPagamento(r) + '</div>'
         + '<div style="font-size:13px;line-height:1.55">' + euro(r.prezzo) + ' a lezione · ' + r.fatte + (r.fatte === 1 ? ' lezione contata' : ' lezioni contate') + (r.ore && r.ore !== r.fatte ? ' (' + testoOre(r.ore) + ')' : '') + (r.tipo === 'gruppo' && co && co.lezioniFatte > r.vede ? ' · vede ' + r.vede + ' lezioni su ' + co.lezioniFatte : '') + ' · pagato ' + euro(r.pagato) + (dovutoOra(r) > 0 ? ' · <b>deve ' + euro(dovutoOra(r)) + '</b>' : r.daPagare > 0 ? ' · maturati ' + euro(r.daPagare) : '') + (r.credito ? ' · credito ' + r.credito : '')
         + (r.arretrate && r.arretrate.richieste ? '<br>Lezioni precedenti: ' + r.arretrate.n + ' aperte' + (r.arretrate.daPagare ? ', ' + euro(r.arretrate.daPagare) + ' in attesa del bonifico' : '') : '')
