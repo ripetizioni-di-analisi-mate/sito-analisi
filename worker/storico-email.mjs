@@ -1,4 +1,4 @@
-import { PERIODI_DASHBOARD } from './periodi.mjs';
+import { PERIODI_DASHBOARD, SEMPRE } from './periodi.mjs';
 const GIORNO = 86_400_000;
 const FUSO = 'Europe/Rome';
 const dataRoma = new Intl.DateTimeFormat('sv-SE', { timeZone: FUSO, year: 'numeric', month: '2-digit', day: '2-digit' });
@@ -92,8 +92,14 @@ function mezzanotteRoma(utc) {
 }
 
 export function storicoEmail(ar, c, ora) {
-  const giorni = PERIODI_DASHBOARD.includes(Number(c.giorni)) ? Number(c.giorni) : 30;
+  let giorni = PERIODI_DASHBOARD.includes(Number(c.giorni)) ? Number(c.giorni) : 30;
   const oggi = Date.parse(dataRoma.format(ora));
+  if (giorni === SEMPRE) {
+    // «Sempre»: dal giorno del primo invio registrato
+    const primo = Number(ar.riga('SELECT MIN(inviato) AS t FROM email_inviate')?.t);
+    giorni = Number.isFinite(primo) && primo > 0
+      ? Math.min(3650, Math.max(1, Math.floor((oggi - Date.parse(dataRoma.format(primo))) / GIORNO) + 1)) : 30;
+  }
   const calendario = Array.from({ length: giorni }, (_, i) => {
     const utc = oggi - i * GIORNO;
     return {

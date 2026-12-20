@@ -31,6 +31,6 @@ export function datiFermi(archivio) {
       SUM(CASE WHEN f.esito = 'accesso' THEN 1 ELSE 0 END) AS accessi,
       SUM(CASE WHEN f.esito IS NULL AND f.proseguito = 1 THEN 1 ELSE 0 END) AS proseguiti
       FROM fermi_iscrizione f JOIN presenze p ON p.giorno = f.giorno AND p.h = f.h
-      WHERE f.giorno >= date('now', '-179 days') GROUP BY f.giorno ORDER BY f.giorno`),
+      GROUP BY f.giorno ORDER BY f.giorno`),
   };
 }

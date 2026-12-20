@@ -51,6 +51,7 @@ Prezzi dal 29/10 pomeriggio (sito e Paddle allineati): Precorso 29 €, Analisi 
 ## Dashboard (/admin)
 - https://ripetizionidianalisi.com/admin — rifatta il 28/10: Panoramica, Studenti (scheda laterale con attivazioni, revoche, dispositivi, password provvisoria), Vendite, Traffico (provenienza: Instagram, Google, ecc.), Strumenti.
 - Le visite contano solo persone (robot esclusi) dal 28/10; visitatori unici giornalieri.
+- Periodi in alto (`worker/periodi.mjs`): 7, 10, 15, 20, 25, 30, 90 giorni e **«Sempre»** (chiave 0 = `SEMPRE`, richiesta di Carmine del 20/12/2026: lo storico completo, non solo 90 giorni). Con «Sempre» le query usano `giorniQuery` (36.500 giorni), la spesa Meta `date_preset=maximum`, lo storico delle email parte dal primo invio; nel browser `periodo` è la chiave scelta e `giorni` i giorni effettivi (dal primo dato registrato a oggi), i riquadri mostrano «da sempre» al posto del confronto col periodo precedente. Le serie giornaliere di `/dati` non hanno più il limite di 179 giorni; le iscrizioni per giorno arrivano a parte (`iscrittiGiorni`), perché l'elenco degli studenti si ferma ai 1000 più recenti; i pagamenti nell'elenco arrivano fino a 5000.
 - Password: segreto `ADMIN_PASSWORD` su Cloudflare (Settings → Variables and Secrets). Non è leggibile: se Carmine la dimentica, la reimposta lui con la matita su quella riga.
 - Nota tecnica: il codice del browser della dashboard è la funzione `cliente` inserita come sorgente; la pagina definisce `__name` perché il bundler di Wrangler lo inserisce.
 
