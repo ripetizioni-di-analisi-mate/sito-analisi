@@ -21,6 +21,7 @@ export interface PostPdf {
 }
 
 export const POST_PDF: PostPdf[] = [
+  { slug: 'compito-analisi-1-21-dicembre', data: '2026-12-21', ig: 'DhNcj-UoW4S', pagine: 17, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto: Tor Vergata, 9 luglio 2026', descrizione: 'La prova scritta di Tor Vergata del 9 luglio 2026: studio di funzione con valore assoluto ed esponenziale, limite con Taylor, integrale improprio con parametro, problema di Cauchy.' },
   { slug: 'maturita-2025-2024-seconda-prova-matematica', data: '2026-12-19', ig: 'DhIRramoWS6', pagine: 40, categoria: 'Liceo', titolo: 'Seconda prova di matematica svolta: maturità 2025 e 2024', descrizione: 'Il problema 1 e tutti gli 8 quesiti della seconda prova di matematica del 2025 e del 2024, con il testo ufficiale, svolti passo per passo con i grafici.' },
   { slug: 'le-equazioni-in-una-pagina', data: '2026-12-18', ig: 'DhFuhbioVLy', pagine: 11, categoria: 'Liceo', titolo: 'Le equazioni in una pagina', descrizione: 'Per ogni tipo di equazione i passaggi e le condizioni da controllare, dal primo grado ai sistemi lineari, poi una pagina per tipo con gli esempi svolti.' },
   { slug: 'domande-prima-dell-esame-analisi-1', data: '2026-12-17', ig: 'DhEC3QlHSUM', pagine: 5, categoria: 'Analisi 1', titolo: 'Ehi, prima dell’esame rispondi a queste domande', descrizione: 'Dieci domande d’esame di Analisi 1 a tre risposte, ciascuna con la risposta giusta, la spiegazione completa e l’errore in cui si cade.' },
