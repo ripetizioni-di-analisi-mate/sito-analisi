@@ -64,14 +64,51 @@ export function personaFic(f, { email = '', telefono = '' } = {}) {
   };
 }
 
+// Cliente già presente su Fatture in Cloud con lo stesso codice fiscale (21/12/2026, richiesta di Carmine).
+// Caso tipico: la studentessa scrive il suo nome e il codice fiscale del padre, che paga e che su Fatture in Cloud
+// è già un cliente. Prima il sito creava un cliente nuovo con quel codice fiscale e Fatture in Cloud dava errore;
+// ora la fattura va al cliente esistente, con la sua anagrafica (nome del padre), come Carmine faceva a mano.
+const stessoCodice = (a, b) => String(a || '').trim().toUpperCase() === String(b || '').trim().toUpperCase();
+async function leggiClienteFic(env, az, id) {
+  try { return (await fic(env, 'GET', `/c/${az}/entities/clients/${id}?fieldset=detailed`)).data || null; } catch { return null; }
+}
+// Gli errori della ricerca passano a chi chiama: senza la ricerca non si crea un cliente che potrebbe essere un doppione.
+export async function clientePerCodiceFiscale(env, az, cf) {
+  const codice = String(cf || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!codice) return null;
+  const q = encodeURIComponent(`tax_code = '${codice}'`);
+  const d = await fic(env, 'GET', `/c/${az}/entities/clients?fieldset=detailed&per_page=5&q=${q}`);
+  return (Array.isArray(d.data) ? d.data : []).find((c) => c?.id && stessoCodice(c.tax_code, codice)) || null;
+}
+// Anagrafica del cliente di Fatture in Cloud per l'intestazione della fattura; dai dati del sito si prende solo ciò che manca.
+export function anagraficaFic(c, persona) {
+  const e = { type: c.type || 'person' };
+  for (const k of ['name', 'first_name', 'last_name', 'vat_number', 'tax_code', 'address_street', 'address_postal_code',
+    'address_city', 'address_province', 'address_extra', 'country', 'country_iso', 'certified_email', 'ei_code']) {
+    if (c[k] != null && c[k] !== '') e[k] = c[k];
+  }
+  if (!e.name) e.name = `${c.first_name || ''} ${c.last_name || ''}`.trim() || persona.name;
+  for (const k of ['address_street', 'address_postal_code', 'address_city', 'address_province', 'country', 'country_iso']) {
+    if (!e[k] && persona[k]) e[k] = persona[k];
+  }
+  return { ...e, email: c.email || persona.email || '', e_invoice: true, ei_code: e.ei_code || persona.ei_code };
+}
+
 // Crea la fattura (e, con AULA_FIC_INVIO = "1", la invia allo SdI e ne manda la copia al cliente).
 // Restituisce { doc, cliente, stato }; gli errori passano a chi chiama.
 export async function creaFatturaFic(env, aDO, { persona, cliente, data, importo, voce, metodo, email }) {
   const az = await aziendaFic(env, aDO);
   const m = await modelloFic(env, aDO, az);
-  if (!cliente) cliente = (await fic(env, 'POST', `/c/${az}/entities/clients`, { data: persona })).data?.id;
+  const cf = persona.tax_code;
+  // Cliente già collegato: vale solo se ha ancora lo stesso codice fiscale. Altrimenti si cerca il codice fiscale.
+  let c = cliente ? await leggiClienteFic(env, az, cliente) : null;
+  if (c && cf && !stessoCodice(c.tax_code, cf)) c = null;
+  if (!c && cf) c = await clientePerCodiceFiscale(env, az, cf);
+  if (c) cliente = c.id;
+  else if (!cliente || cf) cliente = (await fic(env, 'POST', `/c/${az}/entities/clients`, { data: persona })).data?.id;
+  const intestatario = c && cf ? anagraficaFic(c, persona) : persona;
   const corpo = { data: {
-    type: 'invoice', entity: { id: cliente, ...persona }, date: data, ...(m.numeration ? { numeration: m.numeration } : {}),
+    type: 'invoice', entity: { id: cliente, ...intestatario }, date: data, ...(m.numeration ? { numeration: m.numeration } : {}),
     use_gross_prices: true, items_list: [{ name: voce, gross_price: importo, qty: 1, vat: { id: m.vat } }],
     payments_list: [{ amount: importo, due_date: data, paid_date: data, status: 'paid', payment_account: { id: m.conto } }],
     // MP08 = carta di pagamento, MP05 = bonifico
