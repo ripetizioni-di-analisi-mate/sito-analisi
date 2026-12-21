@@ -34,6 +34,7 @@ export async function GET() {
   t += `## Pagine utili\n\n`;
   t += `- [Materiale gratuito](${assoluto('/gratis')}): tutto ciò che si usa senza pagare, con o senza account\n`;
   t += `- [PDF dei post di Instagram](${assoluto('/post-instagram')}): formulari, teoria e compiti d'esame svolti pubblicati su Instagram; si scaricano con un account gratuito, seguendo la pagina Instagram e commentando sotto il post\n`;
+  t += `- [Regala una materia](${assoluto('/regala')}): si regala una materia o un videocorso; chi paga scrive il biglietto e chi riceve apre il regalo con un codice nel proprio account\n`;
   t += `- [Formulari gratuiti](${assoluto('/formulari')}): le formule di ogni materia con le condizioni di validità\n`;
   t += `- [Domande a tempo](${assoluto('/domande-a-tempo')}): quiz gratuiti a risposta multipla per materia e capitolo, con la spiegazione\n`;
   t += `- [Il sito copre il tuo esame?](${assoluto('/compatibilita')}): si carica il compito o il programma del proprio corso e il sito indica quali parti tratta\n`;
