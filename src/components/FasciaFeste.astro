@@ -139,11 +139,11 @@ const abeti = [...bosco(PC, 130, 'ff-pc'), ...bosco(TEL, 84, 'ff-tel')];
   /* Tasto dei regali (21/12/2026): porta a /regala. Per ora solo per gli account GM (data-orientamento-gm): l'apertura a tutti
      e la variante definitiva le sceglie Carmine sulle schermate (A rosso pieno, B chiaro con il bordo, C piccolo in alto a destra). */
   .ff-regalo { position: absolute; left: 50%; top: 63%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: .55rem;
-    padding: .62rem 1.35rem .66rem 1.1rem; border-radius: 999px; background: #a3262a; color: #fff; text-decoration: none; white-space: nowrap;
-    font: 600 1.02rem/1.2 var(--ui); box-shadow: 0 6px 16px rgba(120, 28, 30, .28); }
+    padding: .62rem 1.35rem .66rem 1.1rem; border-radius: 999px; background: #fffaf0; color: #a3262a; border: 1.5px solid #a3262a; text-decoration: none; white-space: nowrap;
+    font: 600 1.02rem/1.2 var(--ui); box-shadow: 0 4px 12px rgba(120, 28, 30, .14); }
   .ff-regalo[hidden] { display: none; }
   .ff-regalo svg { flex: none; width: 1.25rem; height: 1.25rem; }
-  .ff-regalo:hover { filter: brightness(1.08); }
+  .ff-regalo:hover { background: #fff; }
   @keyframes ff-cade { to { transform: translateY(calc(var(--ff-alta) + 170px)); } }
   @keyframes ff-oscilla { from { transform: translateX(-13px); } to { transform: translateX(13px); } }
   @keyframes ff-gira { to { transform: rotate(360deg); } }
