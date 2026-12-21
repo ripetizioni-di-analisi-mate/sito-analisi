@@ -18,6 +18,46 @@ const selezione = tipo === 'materie' ? { tipo, materie }
   : tipo === 'video' ? { tipo, pacchetto: params.get('pacchetto') }
   : tipo === 'post' ? { tipo }
   : { tipo, slug };
+// Regalo (worker/regali.mjs): stesso pagamento, il materiale va a chi riceve il codice. Solo in italiano.
+const regalo = params.get('regalo') === '1' && !en;
+const sezioneRegalo = document.getElementById('dati-regalo');
+const campo = <T extends HTMLElement = HTMLInputElement>(nome: string) => form.querySelector<T>(`[name="${nome}"]`);
+function consegnaRegalo() {
+  const perEmail = campo('regaloConsegna')?.form && new FormData(form).get('regaloConsegna') !== 'mano';
+  const blocco = document.getElementById('regalo-per-email');
+  if (blocco) blocco.hidden = !perEmail;
+  const email = campo('regaloEmail');
+  if (email) email.required = Boolean(perEmail);
+}
+if (regalo && sezioneRegalo) {
+  sezioneRegalo.hidden = false;
+  document.querySelector('.acquisto h1')!.textContent = 'Il tuo regalo';
+  document.getElementById('nota-fattura')!.textContent = 'Inserisci i dati della persona a cui intestare la fattura, cioè di chi paga il regalo.';
+  campo('regaloDa')!.required = true;
+  const giorno = campo('regaloGiorno')!;
+  const oggi = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  giorno.min = oggi;
+  giorno.max = new Date(Date.parse(oggi) + 90 * 86400000).toISOString().slice(0, 10);
+  for (const r of form.querySelectorAll<HTMLInputElement>('[name="regaloConsegna"]')) r.addEventListener('change', consegnaRegalo);
+  // tornando da Stripe senza pagare il biglietto resta com'era (solo in questa scheda del browser)
+  try {
+    const salvato = JSON.parse(sessionStorage.getItem('biglietto-regalo') || 'null');
+    if (salvato) {
+      for (const [nome, chiave] of [['regaloDa', 'da'], ['regaloA', 'a'], ['regaloMessaggio', 'messaggio'], ['regaloEmail', 'email'], ['regaloGiorno', 'giorno']])
+        if (typeof salvato[chiave] === 'string') campo<HTMLInputElement>(nome)!.value = salvato[chiave];
+      if (giorno.value && giorno.value < oggi) giorno.value = '';
+      const scelta = form.querySelector<HTMLInputElement>(`[name="regaloConsegna"][value="${salvato.consegna === 'mano' ? 'mano' : 'email'}"]`);
+      if (scelta) scelta.checked = true;
+    }
+  } catch { /* senza memoria della scheda il modulo parte vuoto */ }
+  consegnaRegalo();
+}
+function datiRegalo(f: FormData) {
+  const consegna = f.get('regaloConsegna') === 'mano' ? 'mano' : 'email';
+  return { da: f.get('regaloDa'), a: f.get('regaloA'), messaggio: f.get('regaloMessaggio'), consegna,
+    ...(consegna === 'email' ? { email: f.get('regaloEmail'), giorno: f.get('regaloGiorno') || '' } : {}) };
+}
+const catalogo = regalo ? '/regala' : pref + '/prezzi';
 const aggiornaIndirizzo = preparaIndirizzo(form.querySelector<HTMLElement>('[data-campi-fattura]')!);
 const formatta = (centesimi: number) => (centesimi / 100).toLocaleString(en ? 'en-IE' : 'it-IT', {style: 'currency', currency: 'EUR'});
 const messaggioRete = en ? 'Could not connect. Please try again.' : 'Connessione non disponibile. Riprova.';
@@ -90,8 +130,9 @@ function mostraAzione(testo: string, href: string) {
 
 function accesso() {
   form.hidden = true;
-  stato.textContent = en ? 'Sign in to the account for this purchase.' : 'Accedi all’account con cui vuoi acquistare o hai acquistato il materiale.';
-  mostraAzione(en ? 'Sign in' : 'Accedi', pref + '/accedi?' + new URLSearchParams({ dopo: location.pathname + location.search }));
+  stato.textContent = regalo ? 'Per pagare il regalo serve un account: accedi oppure creane uno gratuito. Lì ritrovi il codice del regalo e la fattura.'
+    : en ? 'Sign in to the account for this purchase.' : 'Accedi all’account con cui vuoi acquistare o hai acquistato il materiale.';
+  mostraAzione(regalo ? 'Accedi o crea un account' : en ? 'Sign in' : 'Accedi', pref + '/accedi?' + new URLSearchParams({ dopo: location.pathname + location.search }));
 }
 
 async function richiedi(rotta: string, dati?: Record<string,unknown>) {
@@ -109,13 +150,13 @@ async function richiedi(rotta: string, dati?: Record<string,unknown>) {
 }
 
 async function preventivo() {
-  const d = await richiedi('preventivo', { ...selezione, lingua: en ? 'en' : 'it', ...(codice ? { codice } : {}) });
+  const d = await richiedi('preventivo', { ...selezione, lingua: en ? 'en' : 'it', ...(codice ? { codice } : {}), ...(regalo ? { regalo: true } : {}) });
   if (!d) return;
   esitoCodice(d.codice);
   if (!Number.isSafeInteger(d.totale) || d.totale <= 0) throw new Error(en ? 'The price is unavailable.' : 'Il prezzo non è disponibile.');
   totaleAtteso = d.totale;
   const titolo = tipo === 'materia' && nomi[slug] ? nomi[slug] : d.titolo;
-  document.getElementById('titolo-prodotto')!.textContent = titolo;
+  document.getElementById('titolo-prodotto')!.textContent = (regalo ? 'Regalo: ' : '') + titolo;
   const elenco = document.getElementById('voci-prodotto')!;
   if (tipo === 'materie') {
     elenco.textContent = materie.map((s) => nomi[s] || s).join(' · ');
@@ -150,6 +191,20 @@ async function preventivo() {
 async function esito(sessione: string, tentativo = 0): Promise<void> {
   const d = await richiedi('stato?session_id=' + encodeURIComponent(sessione));
   if (!d) return;
+  if (d.stato === 'pagato' && d.regalo) {
+    try { sessionStorage.removeItem('biglietto-regalo'); } catch { /* facoltativo */ }
+    stato.textContent = 'Pagamento confermato. Il regalo è pronto: nel biglietto trovi il codice e il link per chi lo riceve. Ti è arrivata anche un’email con gli stessi dati.';
+    mostraAzione('Apri il biglietto del regalo', new URL(d.destinazione, location.origin).pathname.startsWith('/regalo/') ? d.destinazione : '/regala');
+    try {
+      const chiave = 'misurato-' + sessione;
+      const misura = (window as any).misura;
+      if (misura && !sessionStorage.getItem(chiave)) {
+        misura('acquisto', { valore: d.totale / 100, valuta: 'EUR', id: sessione, voce: 'Regalo: ' + d.titolo });
+        sessionStorage.setItem(chiave, '1');
+      }
+    } catch { /* la conferma funziona anche con le statistiche disattivate */ }
+    return;
+  }
   if (d.stato === 'pagato') {
     stato.textContent = en ? 'Payment confirmed. Your purchase is now available in your account.' : 'Pagamento confermato. Il materiale acquistato è disponibile nel tuo account.';
     const destinazione = new URL(d.destinazione || pref + '/account', location.origin);
@@ -166,7 +221,7 @@ async function esito(sessione: string, tentativo = 0): Promise<void> {
   }
   if (d.stato === 'scaduto') {
     stato.textContent = en ? 'This payment session has expired. Return to the catalogue to start again.' : 'La sessione di pagamento è scaduta. Puoi ripartire dal catalogo.';
-    mostraAzione(en ? 'Browse subjects' : 'Vai alle materie', pref + '/prezzi');
+    mostraAzione(regalo ? 'Scegli il regalo' : en ? 'Browse subjects' : 'Vai alle materie', catalogo);
     return;
   }
   if (d.stato === 'fallito') {
@@ -209,7 +264,7 @@ async function apri() {
   } else stato.textContent = '';
   if (!['materia','videocorso','materie','video','post'].includes(tipo || '')) {
     stato.textContent = en ? 'Choose a subject or course to start your order.' : 'Scegli una materia o un videocorso per iniziare l’acquisto.';
-    mostraAzione(en ? 'Browse subjects' : 'Vai alle materie', pref + '/prezzi');
+    mostraAzione(regalo ? 'Scegli il regalo' : en ? 'Browse subjects' : 'Vai alle materie', catalogo);
     return;
   }
   await preventivo();
@@ -249,8 +304,11 @@ form.addEventListener('submit', async (e) => {
   occupato = true;
   paga.disabled = true;
   errore.textContent = '';
+  const biglietto = regalo ? datiRegalo(f) : null;
+  if (biglietto) try { sessionStorage.setItem('biglietto-regalo', JSON.stringify(biglietto)); } catch { /* facoltativo */ }
   try {
     const d = await richiedi('checkout', { ...selezione, lingua: en ? 'en' : 'it', totaleAtteso, ...(codice ? { codice } : {}),
+      ...(regalo ? { regalo: biglietto } : {}),
       fatturazione: datiIntestatario(f), versioneCondizioni: f.get('versioneCondizioni'), condizioni: f.has('condizioni') });
     if (!d) return;
     if (d.sessione) return mostraStatoSessione(d.sessione);

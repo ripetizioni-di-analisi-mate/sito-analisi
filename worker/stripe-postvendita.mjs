@@ -1,4 +1,5 @@
 import { componiEmail, inviaEmailResend } from './email.mjs';
+import { annullaRegaloDiOrdine } from './regali.mjs';
 import { stripe } from './prenotazioni.mjs';
 
 const ADMIN = '/admin/vendite-stripe';
@@ -78,7 +79,11 @@ export function archivioPostvendita(o, p, c) {
         in_attesa=excluded.in_attesa,falliti=excluded.falliti,verificato=excluded.verificato
         WHERE excluded.verificato>=rimborsi_digitali.verificato`, x.id, c.confermati, c.in_attesa, c.falliti, c.verificato);
       const nuovo = trova(x.id);
-      if (nuovo.rimborsati >= x.in_centesimi && x.in_centesimi > 0) aggiornaAbilitazioni(o,x);
+      if (nuovo.rimborsati >= x.in_centesimi && x.in_centesimi > 0) {
+        aggiornaAbilitazioni(o,x);
+        // ordine di un regalo (worker/regali.mjs): il codice non vale più e il materiale esce dall'account di chi l'aveva aperto
+        annullaRegaloDiOrdine(o, x.id);
+      }
       return { ok:true };
     }
     case '/postvendita-coda': {
