@@ -60,6 +60,7 @@ import { verificaLezioniMeet } from './aula-meet.mjs';
 import { creaTabelleInviti, archivioInviti, gestisciInviti, registraInvitato, dopoAcquistoMateria, scontoInvito } from './inviti.mjs';
 import { creaTabelleBenvenuto, archivioBenvenuto, gestisciBenvenuto, scontoBenvenuto } from './benvenuto.mjs';
 import { creaTabelleCodiciPromo, archivioCodiciPromo, gestisciCodiciPromo } from './codici-promo.mjs';
+import { creaTabelleRegali, archivioRegali, gestisciRegali } from './regali.mjs';
 import { creaTabelleDemo, archivioDemo, demoDi, datiDemo, materieProprie, attributiDemo } from './demo.mjs';
 import { creaTabelleEntrateEsterne, archivioEntrateEsterne, datiEntrateEsterne, gestisciEntrateEsterne, riceviEmailOrdini } from './entrate-esterne.mjs';
 import { gestisciProvaSemrush } from './prova-semrush.mjs';
@@ -253,6 +254,8 @@ export class Archivio {
     creaTabelleStripeDigitale(this.sql);
     // codici promozionali creati in /admin/codici (worker/codici-promo.mjs)
     creaTabelleCodiciPromo(this.sql);
+    // regali: codici nati dagli ordini pagati in modalità regalo (worker/regali.mjs)
+    creaTabelleRegali(this.sql);
     // demo di 24 ore di una materia, avviate dalla scheda dello studente in dashboard (worker/demo.mjs)
     creaTabelleDemo(this.sql);
     // ordini dell'altro sito, quello dei corsi (.it), contati nell'incasso della dashboard (worker/entrate-esterne.mjs)
@@ -323,6 +326,7 @@ export class Archivio {
     if (pathname.startsWith('/pren-')) { const r = archivioPrenotazioni(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/inv-')) { const r = archivioInviti(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/cp-')) { const r = archivioCodiciPromo(this, pathname, c); if (r) return Response.json(r); }
+    if (pathname.startsWith('/regalo-')) { const r = archivioRegali(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/demo-')) { const r = archivioDemo(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/pdfpost-')) { const r = archivioPdfPost(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/ee-')) { const r = archivioEntrateEsterne(this, pathname, c); if (r) return Response.json(r); }
@@ -1253,6 +1257,12 @@ export default {
     // ===== codici promozionali: pagina della dashboard (worker/codici-promo.mjs) =====
     if (p === '/admin/codici') {
       const r = await gestisciCodiciPromo(req, env, p, { aDO, leggiCookie, leggiToken });
+      if (r) return r;
+    }
+
+    // ===== regali: apertura del regalo con il codice, elenco per Carmine (worker/regali.mjs) =====
+    if (p === '/api/regalo' || p === '/api/regalo/riscatta' || p === '/admin/regali') {
+      const r = await gestisciRegali(req, env, p, { aDO, utenteCollegato, leggiCookie, leggiToken });
       if (r) return r;
     }
 

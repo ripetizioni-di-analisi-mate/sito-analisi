@@ -41,9 +41,30 @@ const materie = Object.fromEntries(materieL(lingua).filter((m) => m.attiva && m.
           <button type="button" class="codice-togli" id="codice-togli" hidden>{en ? 'Remove' : 'Togli'}</button></p>
       </div>
 
+      {!en && (
+        <section class="dati regalo" id="dati-regalo" hidden aria-labelledby="titolo-regalo">
+          <h2 id="titolo-regalo">Il biglietto del regalo</h2>
+          <p>Il materiale entra nell’account di chi riceve il regalo, quando lo apre con il codice.</p>
+          <div class="rg-due">
+            <label class="rg-campo"><span>Il tuo nome</span><input name="regaloDa" maxlength="60" autocomplete="given-name" placeholder="Compare nel biglietto" /></label>
+            <label class="rg-campo"><span>Nome di chi lo riceve <small>(facoltativo)</small></span><input name="regaloA" maxlength="60" autocomplete="off" /></label>
+          </div>
+          <label class="rg-campo"><span>Messaggio <small>(facoltativo)</small></span><textarea name="regaloMessaggio" maxlength="400" rows="3" placeholder="Per esempio: in bocca al lupo per l’esame"></textarea></label>
+          <fieldset class="rg-consegna">
+            <legend>Come arriva il regalo</legend>
+            <label class="rg-scelta"><input type="radio" name="regaloConsegna" value="email" checked /><span><b>Per email dal sito</b><small>Il sito scrive a chi lo riceve, subito oppure nel giorno scelto.</small></span></label>
+            <label class="rg-scelta"><input type="radio" name="regaloConsegna" value="mano" /><span><b>Lo consegno io</b><small>Dopo il pagamento ricevi il codice e un biglietto da stampare o da inoltrare.</small></span></label>
+          </fieldset>
+          <div class="rg-due" id="regalo-per-email">
+            <label class="rg-campo"><span>Email di chi lo riceve</span><input type="email" name="regaloEmail" maxlength="200" autocomplete="off" /></label>
+            <label class="rg-campo"><span>Giorno di consegna <small>(vuoto: subito)</small></span><input type="date" name="regaloGiorno" /></label>
+          </div>
+        </section>
+      )}
+
       <section class="dati" aria-labelledby="dati-fattura">
         <h2 id="dati-fattura">{en ? 'Billing details' : 'Dati per la fattura'}</h2>
-        <p>{en ? 'Enter the details of the person receiving the invoice. The study materials will be available in the account used for this purchase.' : 'Inserisci i dati della persona a cui intestare la fattura. Il materiale sarà disponibile nell’account con cui stai acquistando.'}</p>
+        <p id="nota-fattura">{en ? 'Enter the details of the person receiving the invoice. The study materials will be available in the account used for this purchase.' : 'Inserisci i dati della persona a cui intestare la fattura. Il materiale sarà disponibile nell’account con cui stai acquistando.'}</p>
         <CampiFattura lingua={lingua} />
         <p class="nota"><a href={pref + '/privacy#fatturazione-digitale'} target="_blank" rel="noopener">{en ? 'How your billing details are used' : 'Come vengono trattati i dati di fatturazione'}</a></p>
       </section>
@@ -87,6 +108,22 @@ const materie = Object.fromEntries(materieL(lingua).filter((m) => m.attiva && m.
   .codice-esito.no { color: var(--c-attenzione,#903b23); }
   .codice-togli { border: 0; background: none; padding: 0; font: inherit; font-size: .88rem; color: var(--inchiostro-2); text-decoration: underline; cursor: pointer; }
   .dati { margin: 1.5rem 0; }
+  .regalo { padding: 1.1rem 1.25rem 1.2rem; background: #fff; border: 1px solid var(--riga); border-radius: 12px; }
+  .regalo > p { margin: .3rem 0 .9rem; font-size: .94rem; color: var(--inchiostro-2); }
+  .rg-due { display: grid; gap: .8rem; margin-bottom: .8rem; }
+  @media (min-width: 34rem) { .rg-due { grid-template-columns: 1fr 1fr; } }
+  .rg-campo { display: flex; flex-direction: column; gap: .3rem; font-size: .92rem; font-weight: 600; }
+  .rg-campo small, .rg-scelta small { font-weight: 400; color: var(--inchiostro-2); }
+  .rg-campo input, .rg-campo textarea { width: 100%; box-sizing: border-box; padding: .55rem .75rem; border: 1px solid var(--riga); border-radius: 8px; font: 400 1rem/1.35 var(--ui); background: #fff; color: var(--inchiostro); }
+  .rg-campo textarea { resize: vertical; min-height: 4.6rem; }
+  .rg-consegna { margin: 1rem 0 .9rem; padding: 0; border: 0; display: grid; gap: .5rem; }
+  .rg-consegna legend { padding: 0; margin-bottom: .45rem; font-size: .92rem; font-weight: 600; }
+  .rg-scelta { display: flex; align-items: flex-start; gap: .65rem; padding: .6rem .8rem; border: 1px solid var(--riga); border-radius: 10px; cursor: pointer; }
+  .rg-scelta:has(input:checked) { border-color: var(--azione); background: #edf6f2; }
+  .rg-scelta input { flex: none; margin: .2rem 0 0; accent-color: var(--azione); }
+  .rg-scelta span { display: flex; flex-direction: column; font-size: .95rem; }
+  .rg-scelta small { font-size: .86rem; }
+  #regalo-per-email { margin-bottom: 0; }
   .dati > p { margin: .45rem 0 1rem; }
   .dati > p.nota { margin-top: .55rem; }
   .conferma { padding-top: 1rem; border-top: 1px solid var(--riga); }

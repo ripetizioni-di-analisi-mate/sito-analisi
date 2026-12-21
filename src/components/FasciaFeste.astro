@@ -106,6 +106,12 @@ const abeti = [...bosco(PC, 130, 'ff-pc'), ...bosco(TEL, 84, 'ff-tel')];
     ))}
   </div>
   <p class="ff-scritta"><span>{sopra}</span>{sotto}</p>
+  {lingua === 'it' && (
+    <a class="ff-regalo" href={url('/regala')} data-ff-regalo data-orientamento-gm hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9.500" width="17" height="11" rx="1.500"/><path d="M2.500 6.500h19v3h-19zM12 6.500V20.500M12 6.500c-1.500-3.500-6-3.500-5.500-1 .3 1.500 3 1.500 5.500 1Zm0 0c1.500-3.500 6-3.500 5.500-1-.3 1.500-3 1.500-5.500 1Z"/></svg>
+      <span>Regala una materia</span>
+    </a>
+  )}
 </div>
 <script is:inline>
   // Dal 7 gennaio 2027 (ora italiana) la fascia non compare più.
@@ -130,6 +136,14 @@ const abeti = [...bosco(PC, 130, 'ff-pc'), ...bosco(TEL, 84, 'ff-tel')];
   .ff-stella { position: absolute; left: 50%; top: 2%; animation: ff-pulsa 3.6s ease-in-out infinite; }
   .ff-scritta { position: absolute; left: 0; right: 0; top: 36%; transform: translateY(-50%); margin: 0; text-align: center; font: 350 6.25rem/0.95 var(--titoli); letter-spacing: -0.02em; color: #a3262a; }
   .ff-scritta span { display: block; font: italic 400 2.3rem/1.1 'Source Serif 4 Corsivo', var(--titoli); letter-spacing: 0; color: #3a2f26; }
+  /* Tasto dei regali (21/12/2026): porta a /regala. Per ora solo per gli account GM (data-orientamento-gm): l'apertura a tutti
+     e la variante definitiva le sceglie Carmine sulle schermate (A rosso pieno, B chiaro con il bordo, C piccolo in alto a destra). */
+  .ff-regalo { position: absolute; left: 50%; top: 63%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: .55rem;
+    padding: .62rem 1.35rem .66rem 1.1rem; border-radius: 999px; background: #a3262a; color: #fff; text-decoration: none; white-space: nowrap;
+    font: 600 1.02rem/1.2 var(--ui); box-shadow: 0 6px 16px rgba(120, 28, 30, .28); }
+  .ff-regalo[hidden] { display: none; }
+  .ff-regalo svg { flex: none; width: 1.25rem; height: 1.25rem; }
+  .ff-regalo:hover { filter: brightness(1.08); }
   @keyframes ff-cade { to { transform: translateY(calc(var(--ff-alta) + 170px)); } }
   @keyframes ff-oscilla { from { transform: translateX(-13px); } to { transform: translateX(13px); } }
   @keyframes ff-gira { to { transform: rotate(360deg); } }
@@ -141,6 +155,7 @@ const abeti = [...bosco(PC, 130, 'ff-pc'), ...bosco(TEL, 84, 'ff-tel')];
     .ff-tel { display: block; }
     .ff-scritta { top: 38%; font-size: 4rem; }
     .ff-scritta span { font-size: 1.55rem; }
+    .ff-regalo { top: 64%; padding: .5rem 1.05rem .54rem .9rem; font-size: .94rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .ff-f, .ff-o, .ff-g, .ff-luce, .ff-stella { animation: none; }

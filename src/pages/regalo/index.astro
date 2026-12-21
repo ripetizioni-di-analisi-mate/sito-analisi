@@ -1,0 +1,127 @@
+---
+// Pagina di chi riceve un regalo (worker/regali.mjs): si apre dal link dell'email o del biglietto, /regalo?c=CODICE.
+// Mostra il biglietto e, con l'account, fa entrare il materiale nell'account (POST /api/regalo/riscatta). Solo italiano.
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+<Base titolo="Il tuo regalo" descrizione="Apri il regalo con il codice che hai ricevuto: il materiale entra nel tuo account." lingua="it" percorso={[{ titolo: 'Il tuo regalo' }]} seo={{ noindex: true, senzaInglese: true }}>
+  <div class="ra" id="apri-regalo">
+    <p class="sopratitolo">Regali</p>
+    <h1>Il tuo regalo</h1>
+    <p id="ra-stato" role="status" aria-live="polite"></p>
+
+    <form id="ra-codice" hidden>
+      <label for="ra-input">Scrivi il codice del regalo</label>
+      <div class="ra-riga">
+        <input id="ra-input" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHJK" required />
+        <button class="bottone-primario">Apri</button>
+      </div>
+      <p class="ra-nota">Il codice è nell’email del regalo oppure nel biglietto che ti hanno consegnato.</p>
+    </form>
+
+    <article class="ra-biglietto" id="ra-biglietto" hidden>
+      <svg class="ra-fiocco" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="19" width="34" height="22" rx="2.500"/><path d="M4.500 12.500h39v6.500h-39zM24 12.500V41M24 12.500c-3-7.500-12-7.500-11-2 .6 3 6 3 11 2Zm0 0c3-7.500 12-7.500 11-2-.6 3-6 3-11 2Z"/></svg>
+      <p class="ra-da" id="ra-da"></p>
+      <h2 id="ra-titolo"></h2>
+      <p class="ra-prodotti" id="ra-prodotti" hidden></p>
+      <blockquote id="ra-messaggio" hidden></blockquote>
+      <div class="ra-azioni" id="ra-azioni"></div>
+      <p class="ra-errore" id="ra-errore" role="alert"></p>
+    </article>
+    <p class="ra-nota ra-aiuto">Qualcosa non torna? <a href={url('/contatti')}>Scrivi a Carmine</a>.</p>
+  </div>
+
+  <script is:inline>
+    (async () => {
+      const $ = (id) => document.getElementById(id);
+      const stato = $('ra-stato'), modulo = $('ra-codice'), biglietto = $('ra-biglietto'), azioni = $('ra-azioni'), errore = $('ra-errore');
+      const pulito = (x) => String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const codice = pulito(new URLSearchParams(location.search).get('c'));
+      modulo.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const c = pulito($('ra-input').value);
+        if (c) location.assign('/regalo?c=' + encodeURIComponent(c));
+      });
+      const chiedi = (testo) => { stato.textContent = testo || ''; modulo.hidden = false; };
+      if (!codice) return chiedi('');
+      stato.textContent = 'Apertura del biglietto…';
+      const tasto = (testo, href, classe) => {
+        const a = document.createElement(href ? 'a' : 'button');
+        a.className = classe || 'bottone-primario';
+        a.textContent = testo;
+        if (href) a.href = href; else a.type = 'button';
+        azioni.append(a);
+        return a;
+      };
+      const fatto = (titolo, destinazione) => {
+        azioni.textContent = '';
+        errore.textContent = '';
+        stato.textContent = 'Il regalo è nel tuo account.';
+        tasto(destinazione === '/account' || destinazione.startsWith('/account#') ? 'Apri il tuo account' : 'Apri ' + titolo, destinazione);
+      };
+      let d;
+      try {
+        const r = await fetch('/api/regalo?c=' + encodeURIComponent(codice), { cache: 'no-store' });
+        d = await r.json();
+        if (!r.ok) { $('ra-input').value = codice; return chiedi(d.errore || 'Codice non valido.'); }
+      } catch { return chiedi('Connessione non disponibile. Riprova.'); }
+      stato.textContent = '';
+      $('ra-da').textContent = (d.a ? d.a + ', ' : '') + (d.da + ' ti ha fatto un regalo');
+      $('ra-titolo').textContent = d.titolo;
+      if (Array.isArray(d.prodotti) && d.prodotti.length > 1) { $('ra-prodotti').textContent = d.prodotti.join(' · '); $('ra-prodotti').hidden = false; }
+      if (d.messaggio) { $('ra-messaggio').textContent = d.messaggio; $('ra-messaggio').hidden = false; }
+      biglietto.hidden = false;
+      if (d.stato === 'annullato') { errore.textContent = 'Questo regalo è stato annullato.'; return; }
+      if (d.stato === 'riscattato') {
+        if (d.aperto) return fatto(d.titolo, d.aperto);
+        errore.textContent = 'Questo regalo è già stato aperto. Se lo hai aperto tu, accedi con lo stesso account.';
+        if (!document.documentElement.classList.contains('collegato')) tasto('Accedi', '/accedi?' + new URLSearchParams({ dopo: location.pathname + location.search }), 'bottone-secondario');
+        return;
+      }
+      const qui = location.pathname + '?c=' + codice;
+      if (!document.documentElement.classList.contains('collegato')) {
+        stato.textContent = 'Per riceverlo serve un account: il materiale resta lì, senza scadenza.';
+        tasto('Crea un account gratuito', '/accedi?' + new URLSearchParams({ nuovo: '1', dopo: qui }));
+        tasto('Ho già un account', '/accedi?' + new URLSearchParams({ dopo: qui }), 'bottone-secondario');
+        return;
+      }
+      const apri = tasto('Apri il regalo');
+      apri.addEventListener('click', async () => {
+        apri.disabled = true;
+        errore.textContent = '';
+        try {
+          const r = await fetch('/api/regalo/riscatta', { method: 'POST', cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ codice }) });
+          const e = await r.json();
+          if (r.status === 401) return location.assign('/accedi?' + new URLSearchParams({ dopo: qui }));
+          if (!r.ok) { errore.textContent = e.errore || 'Il regalo non si è aperto. Riprova.'; apri.disabled = false; return; }
+          fatto(e.titolo, e.destinazione);
+        } catch { errore.textContent = 'Connessione non disponibile. Riprova.'; apri.disabled = false; }
+      });
+    })();
+  </script>
+
+  <style>
+    .ra { max-width: 36rem; font-family: var(--ui); }
+    .ra [hidden] { display: none !important; }
+    #ra-stato:empty, .ra-errore:empty { display: none; }
+    #ra-stato { font-size: 1.02rem; line-height: 1.5; }
+    #ra-codice label { display: block; font-weight: 600; margin-bottom: .4rem; }
+    .ra-riga { display: flex; gap: .5rem; }
+    .ra-riga input { flex: 1; min-width: 0; max-width: 15rem; padding: .6rem .8rem; border: 1px solid var(--riga); border-radius: 8px; background: #fff; font: 600 1.05rem/1.2 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .ra-riga input::placeholder { font-weight: 400; color: #b9b3a6; }
+    .ra-riga .bottone-primario, .ra-azioni :global(.bottone-primario) { background: var(--azione); }
+    .ra-nota { font-size: .9rem; color: var(--inchiostro-2); }
+    .ra-biglietto { margin: 1rem 0 0; padding: 1.6rem 1.4rem 1.5rem; text-align: center; background: #fff; border: 1px solid var(--riga); border-radius: 16px; box-shadow: 0 6px 22px rgba(40, 34, 24, .06); }
+    .ra-fiocco { width: 3rem; height: 3rem; color: #a3262a; }
+    .ra-da { margin: .5rem 0 .2rem; color: var(--inchiostro-2); }
+    .ra-biglietto h2 { margin: 0; font: 600 1.7rem/1.2 var(--titoli); }
+    .ra-prodotti { margin: .4rem 0 0; font-size: .95rem; color: var(--inchiostro-2); }
+    .ra-biglietto blockquote { margin: 1rem auto 0; max-width: 26rem; padding: 0; border: 0; font: italic 400 1.08rem/1.5 var(--titoli); color: var(--inchiostro); white-space: pre-line; }
+    .ra-biglietto blockquote::before { content: '«'; } .ra-biglietto blockquote::after { content: '»'; }
+    .ra-azioni { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; margin-top: 1.3rem; }
+    .ra-azioni:empty { display: none; }
+    .ra-azioni :global(a) { text-decoration: none; display: inline-block; }
+    .ra-errore { margin: 1rem 0 0; color: var(--c-attenzione, #903b23); }
+    .ra-aiuto { margin-top: 1.4rem; }
+  </style>
+</Base>

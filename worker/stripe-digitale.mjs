@@ -12,6 +12,7 @@ import { componiEmail, inviaEmailResend, SITO_EMAIL } from './email.mjs';
 import { avvisaCarmine, dataItaliana, euro as euroAvviso, linkDashboard } from './avvisi-carmine.mjs';
 import { usaProduct } from '../src/data/stem-usa/pricing.ts';
 import { courseUrl } from '../src/data/stem-usa/catalog.mjs';
+import { CHIAVE_ACQUISTO_REGALO, creaRegalo, fraseConsegna, inviaRegaliProgrammati, leggiRegalo, mostraCodiceRegalo } from './regali.mjs';
 import { CHIAVE_TUTTI_I_POST, PAGINA_POST, POST_GRATIS_PER_TUTTI, PREZZO_TUTTI_I_POST, TITOLO_TUTTI_I_POST } from '../src/data/post-instagram.ts';
 
 const DURATA = 31 * 60;
@@ -42,7 +43,8 @@ export function archivioStripeDigitale(o, p, c) {
     case '/dig-apri': {
       const posseduti = o.materieDi(c.email);
       const video = c.ordine.tipo === 'video' || c.ordine.tipo === 'videocorso';
-      if (video ? videoSovrapposti(c.ordine.chiavi, posseduti, VIDEOCORSI) : sovrapposti(c.ordine.chiavi, posseduti))
+      // Un regalo (worker/regali.mjs) non entra nell'account di chi paga: si compra anche avendo già quel materiale.
+      if (!c.ordine.regalo && (video ? videoSovrapposti(c.ordine.chiavi, posseduti, VIDEOCORSI) : sovrapposti(c.ordine.chiavi, posseduti)))
         return { posseduto: true };
       // «Tutti i PDF dei post»: chi nel frattempo ha sbloccato una materia li scarica già tutti
       if (c.ordine.tipo === 'post' && posseduti.length) return { posseduto: true };
@@ -179,13 +181,16 @@ export function archivioStripeDigitale(o, p, c) {
           o.sql.exec(
             'INSERT INTO acquisti(email,materia,importo,valuta,transazione,creato) VALUES (?,?,?,?,?,?)',
             r.email,
-            k,
+            // regalo: la vendita si registra a parte, così non conta come «prima materia» di chi paga
+            q.regalo ? CHIAVE_ACQUISTO_REGALO + k : k,
             importo / 100,
             'EUR',
             q.chiavi.length === 1 ? s.payment_intent : s.payment_intent + ':' + k,
             adesso,
           );
         }
+        // Regalo: nessun materiale a chi paga (q.abilitazioni è vuoto); nasce il codice per chi lo riceve.
+        if (q.regalo) q.regalo.codice = creaRegalo(o, r, q, adesso);
         for (const k of q.abilitazioni)
           o.sql.exec(
             'INSERT OR IGNORE INTO abilitazioni(email,materia,origine,creato) VALUES (?,?,?,?)',
@@ -248,6 +253,9 @@ function sessioneCoerente(s, r) {
 export async function preventivoDigitale(c, io, h) {
   const tipo = c.tipo;
   const en = c.lingua === 'en';
+  // Regalo (worker/regali.mjs): stesso listino, il materiale va a chi riceve il codice.
+  const regalo = Boolean(c.regalo);
+  if (regalo && (en || tipo === 'post')) throw new Error('Questo prodotto non si può regalare.');
   const materiaDigitale = (slug) => h.MATERIE.find((m) => m.slug === slug) || usaProduct(slug);
   let q;
   if (tipo === 'materie') q = riepilogoMaterie(c.materie, h.MATERIE);
@@ -276,7 +284,7 @@ export async function preventivoDigitale(c, io, h) {
     q = { tipo, titolo: TITOLO_TUTTI_I_POST, chiavi: [CHIAVE_TUTTI_I_POST], importi: [prezzo], totale: prezzo };
   } else throw new Error('Scegli un prodotto.');
   const video = tipo === 'video' || tipo === 'videocorso';
-  if (video ? videoSovrapposti(q.chiavi, io.materie, h.VIDEOCORSI) : sovrapposti(q.chiavi, io.materie))
+  if (!regalo && (video ? videoSovrapposti(q.chiavi, io.materie, h.VIDEOCORSI) : sovrapposti(q.chiavi, io.materie)))
     throw new Error('Hai già accesso a questo materiale. Controlla il tuo account prima di acquistare.');
   // Sconti nell'ordine in cui si applicano, ciascuno sul prezzo già ridotto dal precedente (righe del riepilogo).
   //  - materia singola: uno sconto solo (offerta via email, invito, oppure 10% del primo acquisto);
@@ -284,11 +292,13 @@ export async function preventivoDigitale(c, io, h) {
   //    21/11/2026): il 10% del primo acquisto vale soltanto per una materia comprata da sola.
   //  - offerta di 24 ore ai nuovi iscritti (26/11/2026): vale su tutto l'acquisto, anche su più materie insieme;
   //    non si somma allo sconto del pacchetto, si applica sul prezzo pieno solo se è più alta.
-  let sconto = tipo === 'materia' ? await h.sconto(io, c.slug) : null;
+  //  - regalo: solo lo sconto del pacchetto e i codici promozionali. Il 10% del primo acquisto, l'invito e le offerte
+  //    personali restano a chi compra per sé.
+  let sconto = tipo === 'materia' && !regalo ? await h.sconto(io, c.slug) : null;
   const sconti = [];
   let totale = q.totale;
   let offerta = null;
-  if (tipo === 'materie' && h.offertaAcquisto) {
+  if (tipo === 'materie' && h.offertaAcquisto && !regalo) {
     const p = await h.offertaAcquisto(io);
     if (p?.id && p.percentuale > (q.percentuale || 0)) offerta = p;
   }
@@ -330,12 +340,17 @@ export async function preventivoDigitale(c, io, h) {
   if (tipo === 'materie') selezione.materie = q.chiavi.join(',');
   else if (tipo === 'video') selezione.pacchetto = c.pacchetto;
   else if (tipo !== 'post') selezione.slug = c.slug;
+  if (regalo) selezione.regalo = '1';
+  const risorse = lista([...abilitazioni, ...(video ? videoPosseduti(q.chiavi, h.VIDEOCORSI) : [])]);
   const prodotti = tipo === 'post' ? [q.titolo] : q.chiavi.map(
     (k) => (video ? h.VIDEOCORSI.find((v) => 'video-' + v.slug === k) : materiaDigitale(k)).titolo,
   );
   return {
     tipo,
-    titolo: en && tipo === 'materie' ? q.chiavi.length + ' subjects' : q.titolo,
+    // regalo di più materie: nel biglietto e nelle email il titolo sono i nomi, non «N materie a scelta»
+    titolo: regalo && tipo === 'materie'
+      ? (prodotti.length <= 3 ? prodotti.slice(0, -1).join(', ') + ' e ' + prodotti.at(-1) : prodotti.length + ' materie')
+      : en && tipo === 'materie' ? q.chiavi.length + ' subjects' : q.titolo,
     prodotti,
     chiavi: q.chiavi,
     importi: q.importi,
@@ -344,8 +359,10 @@ export async function preventivoDigitale(c, io, h) {
     listino,
     sconti,
     sconto: sconto?.id ? { id: sconto.id, tipo: sconto.tipo } : null,
-    abilitazioni,
-    risorse: lista([...abilitazioni, ...(video ? videoPosseduti(q.chiavi, h.VIDEOCORSI) : [])]),
+    // In un regalo l'ordine non concede nulla a chi paga: l'elenco di ciò che si regala sta in `regalo.abilitazioni`.
+    abilitazioni: regalo ? [] : abilitazioni,
+    risorse: regalo ? risorse.map((k) => 'regalo:' + k) : risorse,
+    ...(regalo ? { regalo: { abilitazioni } } : {}),
     lingua: en ? 'en' : 'it',
     selezione,
     codice,
@@ -371,7 +388,7 @@ async function apriStripe(env, r, origine) {
       metadata: { ordine_digitale: r.id },
       payment_intent_data: { receipt_email: r.email, metadata: { ordine_digitale: r.id } },
       line_items: {
-        0: { quantity: 1, price_data: { currency: 'eur', unit_amount: r.in_centesimi, product_data: { name: q.titolo } } },
+        0: { quantity: 1, price_data: { currency: 'eur', unit_amount: r.in_centesimi, product_data: { name: (q.regalo ? 'Regalo · ' : '') + q.titolo } } },
       },
       cancel_url: ritorno + '?' + params,
       success_url: ritorno + '?session_id={CHECKOUT_SESSION_ID}',
@@ -385,6 +402,7 @@ async function confermaOrdine(env, h, r) {
   const q = r.ordine,
     en = q.lingua === 'en',
     pref = en ? '/en' : '';
+  if (q.regalo) return confermaRegalo(env, h, r);
   if (q.tipo === 'materia' || q.tipo === 'materie')
     await h.dopoAcquistoMateria(env, h.aDO, SITO_EMAIL, { email: r.email, transazione: r.pagamento, sconto: q.sconto?.id });
   await avvisoAcquisto(env, r);
@@ -434,6 +452,41 @@ async function confermaOrdine(env, h, r) {
   return esito.ok;
 }
 
+// Regalo pagato: email a chi ha pagato con il codice e il biglietto; se ha scelto l'email dal sito, parte anche quella
+// per chi riceve il regalo (subito, oppure al controllo orario del giorno scelto).
+async function confermaRegalo(env, h, r) {
+  const q = r.ordine, g = q.regalo;
+  await avvisoAcquisto(env, r);
+  const messaggio = componiEmail({
+    lingua: 'it',
+    subject: 'Il tuo regalo è pronto · ' + q.titolo,
+    categoria: 'Regalo',
+    titolo: 'Il tuo regalo è pronto',
+    righe: [
+      `Hai acquistato da Carmine Tornincasa un regalo${g.a ? ' per ' + g.a : ''}: ${q.prodotti.join(', ')}.`,
+      fraseConsegna(g),
+      'Chi riceve il regalo lo apre con il codice, dal suo account. Il materiale entra nel suo account e non nel tuo.',
+      'Numero d’ordine: ' + r.id,
+      'Data dell’acquisto: ' + new Date(r.pagato).toLocaleString('it-IT', { timeZone: 'Europe/Rome', timeZoneName: 'short' }),
+    ],
+    scheda: { etichetta: 'Codice del regalo', valore: mostraCodiceRegalo(g.codice), nota: q.titolo + ' · ' + formatoEuro(r.in_centesimi, false) },
+    dopo: [
+      'Prima del pagamento hai accettato le condizioni di vendita. Hai 14 giorni dalla data dell’acquisto per recedere dal contratto senza indicare il motivo. La dichiarazione di recesso si invia dalla pagina indicata qui sotto. Con il rimborso il regalo viene annullato.',
+      'Versione dei termini: ' + q.versioneCondizioni,
+      SITO_EMAIL + '/termini',
+      SITO_EMAIL + '/rimborsi',
+      SITO_EMAIL + '/recesso',
+      'Carmine Tornincasa · P. IVA 04779350612 · carminetornincasa98@gmail.com',
+    ],
+    pulsante: ['Apri il biglietto del regalo', SITO_EMAIL + '/regalo/biglietto?c=' + g.codice],
+  });
+  messaggio.attachments = [allegatoContrattoDigitale('it', q.versioneCondizioni)];
+  const esito = await inviaEmailResend(env, r.email, messaggio, 'conferma-digitale-' + r.id, 'acquisto-digitale');
+  if (esito.ok) await h.aDO(env, '/dig-conferma', { id: r.id });
+  await inviaRegaliProgrammati(env, h.aDO).catch(() => {});
+  return esito.ok;
+}
+
 // Email a Carmine con chi ha comprato, che cosa e quanto ha pagato (solo nome ed email, niente dati di fatturazione)
 async function avvisoAcquisto(env, r) {
   const q = r.ordine;
@@ -445,10 +498,11 @@ async function avvisoAcquisto(env, r) {
   const importo = r.in_centesimi / 100;
   await avvisaCarmine(env, {
     chiave: 'digitale-' + r.id,
-    oggetto: `Nuovo acquisto: ${q.titolo} · ${euroAvviso(importo)}`,
-    titolo: 'Nuovo acquisto sul sito',
+    oggetto: `${q.regalo ? 'Nuovo regalo' : 'Nuovo acquisto'}: ${q.titolo} · ${euroAvviso(importo)}`,
+    titolo: q.regalo ? 'Nuovo regalo acquistato sul sito' : 'Nuovo acquisto sul sito',
     righe: [
-      `Studente: ${nome ? nome + ' (' + r.email + ')' : r.email}`,
+      `${q.regalo ? 'Chi regala' : 'Studente'}: ${nome ? nome + ' (' + r.email + ')' : r.email}`,
+      ...(q.regalo ? [`Regalo${q.regalo.a ? ' per ' + q.regalo.a : ''}. ${q.regalo.consegna === 'email' ? 'Consegna per email dal sito.' : 'Consegna a mano.'}`] : []),
       `Prodotti: ${q.prodotti.join(', ')}`,
       `Data: ${dataItaliana(r.pagato || Date.now())}`,
       ...(q.sconto?.id ? ['Prezzo con sconto applicato.'] : []),
@@ -456,7 +510,7 @@ async function avvisoAcquisto(env, r) {
     ],
     prodotto: q.titolo,
     importo,
-    link: linkDashboard(),
+    link: q.regalo ? linkDashboard('/admin/regali') : linkDashboard(),
   });
 }
 
@@ -473,7 +527,7 @@ export async function fatturaOrdine(env, h, r) {
     if (!f) throw new Error('Mancano i dati di fatturazione');
     const q = r.ordine;
     const data = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(Date.parse(r.pagato));
-    const voce = `${q.tipo === 'video' || q.tipo === 'videocorso' ? 'Videocorso' : 'Materiale digitale di studio'}: ${q.titolo}`.slice(0, 250);
+    const voce = `${q.tipo === 'video' || q.tipo === 'videocorso' ? 'Videocorso' : 'Materiale digitale di studio'}: ${q.titolo}${q.regalo ? ' (regalo)' : ''}`.slice(0, 250);
     const destinatario = r.email;
     const { doc, stato } = await creaFatturaFic(env, h.aDO, {
       persona: personaFic(f, { email: destinatario }), data, importo: r.in_centesimi / 100, voce, metodo: 'carta', email: destinatario,
@@ -565,6 +619,8 @@ export async function recuperaOrdiniDigitali(env, h) {
       console.error('ordine digitale: riconciliazione rinviata');
     }
   }
+  // regali da consegnare per email nel giorno scelto da chi li ha pagati
+  await inviaRegaliProgrammati(env, h.aDO).catch(() => console.error('regali: invio rinviato'));
   if (fattureDigitali(env)) {
     const { righe: daFatturare } = await h.aDO(env, '/dig-da-fatturare', { dal: env.FATTURE_DIGITALI_DAL });
     for (const r of daFatturare) await fatturaOrdine(env, h, r).catch(() => {});
@@ -602,7 +658,9 @@ export async function gestisciAcquisti(req, env, p, h) {
       stato: ordine.stato,
       titolo: ordine.ordine.titolo,
       totale: ordine.in_centesimi,
-      destinazione: corsoUsa ? courseUrl(corsoUsa.slug) : ordine.ordine.tipo === 'post' ? PAGINA_POST : pref + '/account',
+      regalo: Boolean(ordine.ordine.regalo),
+      destinazione: ordine.ordine.regalo?.codice ? '/regalo/biglietto?c=' + ordine.ordine.regalo.codice
+        : corsoUsa ? courseUrl(corsoUsa.slug) : ordine.ordine.tipo === 'post' ? PAGINA_POST : pref + '/account',
       riprova: ordine.stato === 'fallito' ? pref + '/acquisto?' + new URLSearchParams(ordine.ordine.selezione) : undefined,
     });
   }
@@ -660,7 +718,13 @@ export async function gestisciAcquisti(req, env, p, h) {
     return errore(e.message, 400);
   }
   if (p.endsWith('/preventivo'))
-    return risposta({ titolo: q.titolo, totale: q.totale, percentuale: q.percentuale, chiavi: q.chiavi, listino: q.listino, sconti: q.sconti, codice: q.codice });
+    return risposta({ titolo: q.titolo, totale: q.totale, percentuale: q.percentuale, chiavi: q.chiavi, listino: q.listino, sconti: q.sconti, codice: q.codice,
+      prodotti: q.prodotti, regalo: Boolean(q.regalo) });
+  if (q.regalo) {
+    const g = leggiRegalo(c.regalo);
+    if (g.errore) return errore(g.errore, 400);
+    q.regalo = { ...g.dati, abilitazioni: q.regalo.abilitazioni };
+  }
   const anagrafica = leggiFatturazione(c.fatturazione);
   if (anagrafica.errore) return errore(anagrafica.errore, 400);
   if (c.versioneCondizioni !== VERSIONE_CONDIZIONI)
@@ -675,7 +739,7 @@ export async function gestisciAcquisti(req, env, p, h) {
     if (apertura.pendente) {
       const { r } = await h.aDO(env, '/dig-leggi', { id: apertura.pendente });
       const precedente = await riconcilia(env, h, r);
-      if (precedente.stato === 'pagato') return errore('Hai già acquistato questo materiale.', 409);
+      if (precedente.stato === 'pagato') return q.regalo ? risposta({ sessione: r.sessione }) : errore('Hai già acquistato questo materiale.', 409);
       if (precedente.stato === 'in_elaborazione') return risposta({ sessione: r.sessione });
       let chiuso = precedente.stato === 'scaduto' || precedente.stato === 'fallito';
       const stessoAcquisto =

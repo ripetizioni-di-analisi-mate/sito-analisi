@@ -1,0 +1,164 @@
+---
+// Regali (21/12/2026, richiesta di Carmine: «una sezione per fare regali, deve essere possibile pagare per fare regali»).
+// Scelte di Carmine: si regala un prodotto preciso (una o più materie, un videocorso); chi regala decide se il sito
+// scrive a chi lo riceve (subito o in un giorno scelto) oppure se consegna lui codice e biglietto.
+// Qui si sceglie che cosa regalare; biglietto e pagamento sono nella pagina di acquisto (/acquisto?…&regalo=1);
+// chi riceve apre /regalo con il codice. Regole e archivio: worker/regali.mjs. Solo italiano.
+import Base from '../layouts/Base.astro';
+import { MATERIE } from '../data/materie';
+import { VIDEOCORSI } from '../data/videocorsi';
+import PREZZI from '../data/prezzi.json';
+import { SCONTI_PACCHETTI } from '../data/pacchetti.mjs';
+import { url } from '../lib/url';
+
+const prezzi = PREZZI as Record<string, number>;
+const gruppi: { nome: string; materie: { slug: string; titolo: string; prezzo: number; colore: string }[] }[] = [];
+for (const m of MATERIE) {
+  if (!m.attiva || !(prezzi[m.slug] > 0)) continue;
+  let g = gruppi.find((x) => x.nome === m.gruppo);
+  if (!g) gruppi.push((g = { nome: m.gruppo, materie: [] }));
+  g.materie.push({ slug: m.slug, titolo: m.titolo, prezzo: prezzi[m.slug], colore: m.colore });
+}
+const euro = (n: number) => n.toLocaleString('it-IT', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
+const sconti = [...SCONTI_PACCHETTI].sort((a, b) => a.da - b.da);
+const svg = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const passi = [
+  { icona: svg('<rect x="3.5" y="9" width="17" height="11.500" rx="1.500"/><path d="M2.500 6h19v3h-19zM12 6v14.500M12 6c-1.500-3.500-6-3.500-5.500-1 .3 1.500 3 1.500 5.500 1Zm0 0c1.500-3.500 6-3.500 5.500-1-.3 1.500-3 1.500-5.500 1Z"/>'), titolo: 'Scegli il regalo', nota: 'Una o più materie, oppure un videocorso' },
+  { icona: svg('<path d="M4 20.500 5 16 16.500 4.500a2.100 2.100 0 0 1 3 3L8 19l-4 1.500ZM14.500 6.500l3 3"/>'), titolo: 'Scrivi il biglietto', nota: 'Il tuo nome e, se vuoi, un messaggio' },
+  { icona: svg('<rect x="3" y="5.500" width="18" height="13" rx="1.800"/><path d="m3.500 7 8.500 6.500L20.500 7"/>'), titolo: 'Arriva a chi lo riceve', nota: 'Per email dal sito, anche in un giorno scelto, oppure lo consegni tu' },
+];
+---
+<Base titolo="Regala una materia" descrizione="Regala una materia o un videocorso di ripetizionidianalisi.com: scegli il regalo, scrivi il biglietto e paga. Chi lo riceve lo apre con un codice e trova il materiale nel suo account." lingua="it" percorso={[{ titolo: 'Regala' }]} seo={{ senzaInglese: true, noindex: true }}>
+  <div class="rg" id="regala">
+    <p class="sopratitolo">Regali</p>
+    <h1>Regala una materia</h1>
+    <p class="sommario">Scegli che cosa regalare e paga. Chi riceve il regalo lo apre con un codice e trova il materiale nel suo account, senza scadenza.</p>
+
+    <ol class="rg-passi">
+      {passi.map((p, i) => (
+        <li><span class="rg-ic" set:html={p.icona} /><span class="rg-t"><b>{i + 1}. {p.titolo}</b><small>{p.nota}</small></span></li>
+      ))}
+    </ol>
+
+    <h2 class="rg-h">Materie</h2>
+    <p class="rg-nota">Con più materie nello stesso regalo si applica lo sconto dei pacchetti: {sconti.map((s, i) => `${s.da}${i === sconti.length - 1 ? ' o più' : ''} materie −${s.percentuale}%`).join(', ')}.</p>
+    {gruppi.map((g, i) => (
+      <details class="rg-gruppo" open={i === 0}>
+        <summary><span>{g.nome}</span><small>{g.materie.length} materie</small></summary>
+        <ul>
+          {g.materie.map((m) => (
+            <li>
+              <label>
+                <input type="checkbox" value={m.slug} data-prezzo={m.prezzo} data-titolo={m.titolo} />
+                <i style={`background:${m.colore}`}></i>
+                <span class="rg-nome">{m.titolo}</span>
+                <span class="rg-prezzo">{euro(m.prezzo)}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))}
+
+    <h2 class="rg-h">Videocorsi</h2>
+    <p class="rg-nota">Le lezioni registrate di Carmine. Ogni videocorso comprende anche le materie del sito collegate.</p>
+    <ul class="rg-video">
+      {VIDEOCORSI.map((v) => (
+        <li>
+          <a href={url('/acquisto?' + new URLSearchParams({ tipo: 'videocorso', slug: v.slug, regalo: '1' }))}>
+            <i style={`background:${v.colore}`}></i>
+            <span class="rg-nome">{v.titolo}<small>{v.lezioni} lezioni</small></span>
+            <span class="rg-prezzo">{euro(v.prezzo)}</span>
+            <svg class="rg-fr" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7.500 4.500 5.500 5.500-5.500 5.500"/></svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="rg-ricevuto">Hai ricevuto un regalo? <a href={url('/regalo')}>Aprilo con il codice</a>.</p>
+
+    <div class="rg-barra">
+      <p id="rg-totale">Scegli una o più materie.</p>
+      <button class="bottone-primario" type="button" id="rg-continua" disabled>Continua</button>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ SCONTI: SCONTI_PACCHETTI }}>
+    (() => {
+      const euro = (c) => (c / 100).toLocaleString('it-IT', { style: 'currency', currency: 'EUR', minimumFractionDigits: c % 100 === 0 ? 0 : 2 });
+      const scontoPacchetto = (n) => SCONTI.find((s) => n >= s.da)?.percentuale || 0;
+      const caselle = [...document.querySelectorAll('#regala input[type="checkbox"]')];
+      const totale = document.getElementById('rg-totale'), continua = document.getElementById('rg-continua');
+      const scelte = () => caselle.filter((c) => c.checked);
+      // Stesso calcolo del pagamento (riepilogoMaterie in src/data/pacchetti.mjs): lo sconto si applica a ogni materia.
+      const aggiorna = () => {
+        const s = scelte();
+        continua.disabled = !s.length;
+        if (!s.length) { totale.textContent = 'Scegli una o più materie.'; return; }
+        const cent = s.map((c) => Math.round(Number(c.dataset.prezzo) * 100));
+        const p = s.length > 1 ? scontoPacchetto(s.length) : 0;
+        const tot = cent.reduce((a, b) => a + Math.round(b * (100 - p) / 100), 0);
+        const nome = s.length === 1 ? s[0].dataset.titolo : s.length + ' materie';
+        totale.textContent = '';
+        totale.append(nome + ' · ');
+        const b = document.createElement('b');
+        b.textContent = euro(tot);
+        totale.append(b);
+        if (p) { const n = document.createElement('small'); n.textContent = 'sconto pacchetto −' + p + '%'; totale.append(' ', n); }
+      };
+      caselle.forEach((c) => c.addEventListener('change', aggiorna));
+      continua.addEventListener('click', () => {
+        const s = scelte().map((c) => c.value);
+        if (!s.length) return;
+        location.assign('/acquisto?' + new URLSearchParams({ ...(s.length === 1 ? { tipo: 'materia', slug: s[0] } : { tipo: 'materie', materie: s.join(',') }), regalo: '1' }));
+      });
+      // tornando indietro dal pagamento il browser può ricordare le caselle: il totale le segue
+      addEventListener('pageshow', aggiorna);
+      aggiorna();
+    })();
+  </script>
+
+  <style>
+    .rg { max-width: 46rem; font-family: var(--ui); }
+    .rg-passi { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .6rem; }
+    @media (min-width: 44rem) { .rg-passi { grid-template-columns: repeat(3, 1fr); gap: .9rem; } }
+    .rg-passi li { display: flex; align-items: flex-start; gap: .7rem; }
+    .rg-ic { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 10px; color: var(--azione); background: color-mix(in srgb, var(--azione) 11%, #fff); }
+    .rg-ic :global(svg) { width: 56%; height: 56%; }
+    .rg-t { display: flex; flex-direction: column; min-width: 0; }
+    .rg-t b { font: 600 .98rem/1.3 var(--ui); }
+    .rg-t small { font: 400 .86rem/1.35 var(--ui); color: var(--inchiostro-2); }
+    .rg-h { margin: 2rem 0 .3rem; font: 700 .8rem/1.4 var(--ui); letter-spacing: .06em; text-transform: uppercase; color: var(--inchiostro); }
+    .rg-nota { margin: 0 0 .7rem; font-size: .92rem; line-height: 1.45; color: var(--inchiostro-2); }
+    .rg-gruppo { border: 1px solid var(--riga); border-radius: 12px; background: #fff; overflow: hidden; }
+    .rg-gruppo + .rg-gruppo { margin-top: .55rem; }
+    .rg-gruppo summary { display: flex; align-items: center; gap: .6rem; padding: .7rem .9rem; cursor: pointer; font-weight: 600; list-style: none; }
+    .rg-gruppo summary::-webkit-details-marker { display: none; }
+    .rg-gruppo summary::before { content: ''; flex: none; width: .5rem; height: .5rem; border-right: 2px solid var(--inchiostro-2); border-bottom: 2px solid var(--inchiostro-2); transform: rotate(-45deg); transition: transform .15s; }
+    .rg-gruppo[open] summary::before { transform: rotate(45deg); }
+    .rg-gruppo summary span { flex: 1; }
+    .rg-gruppo summary small { font-weight: 400; font-size: .85rem; color: var(--inchiostro-2); }
+    .rg-gruppo ul, .rg-video { list-style: none; margin: 0; padding: 0; }
+    .rg-gruppo li { border-top: 1px solid var(--riga); }
+    .rg-gruppo label, .rg-video a { display: flex; align-items: center; gap: .7rem; padding: .62rem .9rem; cursor: pointer; }
+    .rg-gruppo label:has(input:checked) { background: color-mix(in srgb, var(--azione) 8%, #fff); }
+    .rg-gruppo input { flex: none; width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--azione); }
+    .rg i { flex: none; width: .55rem; height: .55rem; border-radius: 50%; }
+    .rg-nome { flex: 1; min-width: 0; line-height: 1.3; }
+    .rg-nome small { display: block; font-size: .85rem; color: var(--inchiostro-2); }
+    .rg-prezzo { flex: none; font-weight: 600; white-space: nowrap; }
+    .rg-video { border: 1px solid var(--riga); border-radius: 12px; background: #fff; overflow: hidden; }
+    .rg-video li + li { border-top: 1px solid var(--riga); }
+    .rg-video a { color: var(--inchiostro); text-decoration: none; }
+    .rg-video a:hover { background: color-mix(in srgb, var(--azione) 6%, #fff); }
+    .rg-fr { flex: none; width: 1rem; height: 1rem; color: #b9b3a6; }
+    .rg-ricevuto { margin: 1.4rem 0 0; font-size: .95rem; color: var(--inchiostro-2); }
+    .rg-barra { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: .8rem 1rem; flex-wrap: wrap;
+      margin-top: 1.2rem; padding: .85rem 0 1rem; background: var(--carta); border-top: 1px solid var(--riga); }
+    .rg-barra p { margin: 0; line-height: 1.35; }
+    .rg-barra :global(small) { color: var(--inchiostro-2); font-size: .85rem; }
+    .rg-barra .bottone-primario { background: var(--azione); }
+    .rg-barra .bottone-primario:disabled { opacity: .45; cursor: default; }
+    @media (max-width: 34rem) { .rg-barra .bottone-primario { width: 100%; } }
+  </style>
+</Base>
