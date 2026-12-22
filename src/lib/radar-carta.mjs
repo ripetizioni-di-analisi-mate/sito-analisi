@@ -150,38 +150,36 @@ function grafico({ voci, corso, arg, debole, selezione, bloccata, t }) {
   const attivo = (i) => voci[i].chiave === selezione?.chiave;
   const evidenza = (i) => voci[i].chiave === (selezione?.chiave || debole);
   const accento = '#a8692e';
-  const limite = '#9fb5ad';
-  let griglia = poligono(punte, '#f3f4ed', 'opacity=".65"');
-  for (const f of [.25, .5, .75, 1]) {
+  const limite = '#b9c6bf';
+  // Griglia essenziale (22/12/2026, scelta di Carmine): fondo pieno, due anelli interni a un terzo e due terzi,
+  // niente tacche lungo i lati, un pallino tondo a ogni vertice.
+  let griglia = poligono(punte, '#f1f1ea');
+  for (const f of [1 / 3, 2 / 3, 1]) {
     griglia += poligono(voci.map((_, i) => punto(i, f)), 'none',
-      `stroke="${f === 1 ? limite : '#d1dad5'}" stroke-width="${f === 1 ? 1.2 : .88}" stroke-linejoin="round"`);
+      `stroke="${f === 1 ? limite : '#c9d3cc'}" stroke-width="${f === 1 ? 1.2 : .8}" stroke-linejoin="round"`);
   }
   punte.forEach((p, i) => {
-    if (esagono) for (let k = 1; k < 10; k++) {
-      const tacca = interpola(p, punte[(i + 1) % n], k / 10);
-      griglia += linea(tacca, interpola(tacca, centro, k === 5 ? .044 : .022), '#91a6a1', k === 5 ? 1 : .7, 'opacity=".84"');
-    }
-    griglia += linea(centro, p, attivo(i) ? accento : '#b5c3bb', attivo(i) ? 1.9 : .95,
-      voci[i].valore == null ? 'stroke-dasharray="3.3 3.3"' : 'opacity=".8"');
-    griglia += `<rect x="${arrotonda(p[0] - 2.05)}" y="${arrotonda(p[1] - 2.05)}" width="4.1" height="4.1" fill="#b48650" transform="rotate(45 ${xy(p)})"/>`;
+    griglia += linea(centro, p, attivo(i) ? accento : '#c9d3cc', attivo(i) ? 1.9 : .8,
+      voci[i].valore == null ? 'stroke-dasharray="3.3 3.3"' : '');
+    griglia += cerchio(p, 2.4, '#b0703c');
     if (voci[i].valore > 0 && (attivo(i) || piccoli)) griglia += linea(centro, punti[i], attivo(i) ? accento : '#136465', 1.6);
   });
 
   // Evita di disegnare dati mancanti come zeri e di sovrapporre i punti vicini al centro.
   const misurati = punti.filter((_, i) => voci[i].valore != null);
-  let forma = positivi.length ? poligono(misurati, 'url(#rs-carta-area)',
-    `stroke="#136465" stroke-width="${piccoli ? 1.85 : 2.55}" stroke-linejoin="round"`) : cerchio(centro, 2, limite);
+  let forma = positivi.length ? poligono(misurati, '#1f6a70',
+    `fill-opacity=".28" stroke="#1f6a70" stroke-width="${piccoli ? 1.85 : 2.8}" stroke-linejoin="round"`) : cerchio(centro, 2, limite);
   for (const i of positivi) {
     const p = punti[i];
     const dist = (q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
     const d = Math.min(dist(centro), ...positivi.filter((k) => k !== i).map((k) => dist(punti[k])));
-    const r = Math.min(d * .35, piccoli ? 2.75 : 4.15);
+    const r = Math.min(d * .35, piccoli ? 2.75 : 4.7);
     if (r < 1.35) continue;
     if (evidenza(i)) {
       forma += cerchio(p, r * 2.45, accento, 'opacity="0.18"');
       if (!piccoli) forma += cerchio(p, r * 1.94, 'none', `stroke="${accento}" stroke-width=".92" opacity=".62"`);
       forma += cerchio(p, r, accento, 'stroke="#fffdf7" stroke-width="1.7"');
-    } else forma += cerchio(p, r, '#fffdf7', 'stroke="#10575b" stroke-width="2.2"');
+    } else forma += cerchio(p, r, '#faf8f3', 'stroke="#1f6a70" stroke-width="2.4"');
   }
 
   const controlli = voci.map((v, i) => {
@@ -200,7 +198,6 @@ function grafico({ voci, corso, arg, debole, selezione, bloccata, t }) {
     return `<g class="hx-click" ${azioni}><title>${esc(v.dettaglio || nome)}</title>${settore}${label}</g>`;
   }).join('');
   return `<svg class="hx-grafico" viewBox="0 0 360 328" role="group" aria-label="${esc((arg ? t.argomenti : t.abilita) + ' · ' + corso)}" text-anchor="middle" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="rs-carta-area" x1="70%" y1="0%" x2="23%" y2="100%"><stop stop-color="#27938b" stop-opacity=".17"/><stop offset="1" stop-color="#175766" stop-opacity=".41"/></linearGradient></defs>
     ${griglia}<g class="hx-forma">${forma}</g>${controlli}</svg>`;
 }
 
