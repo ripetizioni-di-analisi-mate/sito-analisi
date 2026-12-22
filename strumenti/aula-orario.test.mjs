@@ -209,3 +209,30 @@ test('lo studente prenota e disdice dal sito (senza Google collegato)', async ()
   assert.ok(!(await chiama('/api/aula/orario', gm, null)).dati.liberi.includes(k), 'l’ora tolta da Carmine non è più prenotabile');
   await Promise.all(attese);
 });
+
+test('festività nazionali: niente orario per gli studenti né per il sito a pagamento', () => {
+  assert.deepEqual(['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01', '2027-01-06', '2027-03-28', '2027-03-29', '2027-10-04', '2026-04-06', '2027-11-04'].map(O.festa),
+    ['', 'Natale', 'Santo Stefano', '', 'Capodanno', 'Epifania', 'Pasqua', 'Lunedì dell’Angelo', 'San Francesco', 'Lunedì dell’Angelo', ''], 'solo i giorni rossi: vigilie e 4 novembre restano giorni normali');
+  // martedì 22 dicembre 2026, ore 17:30: Natale è venerdì, Santo Stefano sabato, Capodanno venerdì, l'Epifania mercoledì
+  const t = archivio(), ora22 = O.istanteDa('2026-12-22T17') + 30 * 60000;
+  const d = t.aula('/aula-orario-liberi', { adesso: ora22, studente: null, email: 'gm@x.it', gm: true });
+  for (const g of ['2026-12-25', '2026-12-26', '2027-01-01', '2027-01-06']) assert.ok(!d.liberi.some((k) => k.startsWith(g)), g + ' non è prenotabile');
+  assert.ok(d.liberi.includes('2026-12-24T09') && d.liberi.includes('2026-12-31T17'), 'le vigilie restano giorni normali');
+  assert.deepEqual(d.feste, { '2026-12-25': 'Natale', '2026-12-26': 'Santo Stefano', '2027-01-01': 'Capodanno', '2027-01-06': 'Epifania' });
+  assert.equal(t.aula('/aula-orario-prenota', { adesso: ora22, studente: null, email: 'gm@x.it', gm: true, k: '2026-12-25T10' }).motivo, 'occupata');
+  assert.deepEqual(Object.keys(t.aula('/aula-orario-quadro', { adesso: ora22 }).feste), ['2026-12-25', '2026-12-26', '2027-01-01', '2027-01-06']);
+  // il sito a pagamento non vende le ore di un giorno festivo
+  const ora = (k) => ({ inizio: O.istanteDa(k), fine: O.istanteDa(k) + 3600e3 });
+  const paga = (id, k) => t.pren('/pren-blocca', { id, ...ora(k), materia: 'analisi-1', nome: 'Paolo Neri', email: id + '@y.it', telefono: '333', universita: '', note: '', fatturazione: {}, rete: null, scadenza: ora22 + 30 * 60000 });
+  assert.equal(O.occupatoOrario(t.o, ora('2026-12-25T10').inizio, ora('2026-12-25T10').fine).length, 1);
+  assert.equal(O.occupatoOrario(t.o, ora('2026-12-24T10').inizio, ora('2026-12-24T10').fine).length, 0);
+  assert.ok(!paga('natale', '2026-12-25T10').ok, 'a Natale il sito non vende');
+  assert.ok(paga('vigilia', '2026-12-24T10').ok, 'la vigilia sì');
+  // Carmine può aprire apposta un'ora in un giorno festivo: la prenotano solo i suoi studenti
+  t.aula('/aula-orario-slot', { k: '2026-12-26T10', stato: 'aperto', adesso: ora22 });
+  const dopo = t.aula('/aula-orario-liberi', { adesso: ora22, studente: null, email: 'gm@x.it', gm: true });
+  assert.deepEqual(dopo.liberi.filter((k) => k.startsWith('2026-12-26')), ['2026-12-26T10']);
+  assert.ok(!paga('stefano', '2026-12-26T10').ok, 'l’ora aperta a Santo Stefano non si vende dal sito');
+  t.aula('/aula-orario-slot', { k: '2026-12-26T10', stato: 'chiuso', adesso: ora22 });
+  assert.deepEqual(t.aula('/aula-orario-quadro', { adesso: ora22 }).aperte, [], 'richiusa senza lasciare segni');
+});

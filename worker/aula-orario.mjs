@@ -53,6 +53,25 @@ export function quandoOra(k) {
   return `${GIORNI[giornoSett(g)]} ${+g.slice(8)} ${MESI[+g.slice(5, 7) - 1]}, ${due(h)}:00-${due(h + 1)}:00`;
 }
 
+// ---------- festività ----------
+// Solo le festività nazionali, i «giorni rossi» del calendario (richiesta di Carmine del 22/12/2026): in quei giorni l'orario è vuoto
+// per gli studenti e per il sito a pagamento. Vigilie e ponti restano giorni normali. Carmine può sempre aprire un'ora in più con «+».
+// Il 4 ottobre è festa nazionale dal 2026 (legge 8 ottobre 2025, n. 151).
+const FESTE_FISSE = { '01-01': 'Capodanno', '01-06': 'Epifania', '04-25': 'Liberazione', '05-01': 'Festa del lavoro', '06-02': 'Festa della Repubblica',
+  '08-15': 'Ferragosto', '10-04': 'San Francesco', '11-01': 'Ognissanti', '12-08': 'Immacolata', '12-25': 'Natale', '12-26': 'Santo Stefano' };
+function pasqua(y) { // calendario gregoriano, algoritmo di Meeus
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  return `${y}-${due(Math.floor((h + l - 7 * m + 114) / 31))}-${due(((h + l - 7 * m + 114) % 31) + 1)}`;
+}
+// Nome della festività di un giorno «AAAA-MM-GG», oppure stringa vuota.
+export function festa(g) {
+  const fissa = FESTE_FISSE[String(g).slice(5, 10)];
+  if (fissa) return fissa;
+  const p = pasqua(+String(g).slice(0, 4));
+  return g === p ? 'Pasqua' : g === giornoPiu(p, 1) ? 'Lunedì dell’Angelo' : '';
+}
+
 // ---------- archivio ----------
 export function creaTabelleOrario(sql) {
   sql.exec(`
@@ -90,19 +109,26 @@ function statoOra(o, k, cfg, adesso) {
   if (prenotazioneIn(o, k)) return { t: 'prenotata' };
   if (pagateIn(o, inizio, inizio + ORA_MS, adesso).length) return { t: 'pagata' };
   const ecc = eccezione(o, k);
-  const stud = (cfg.base[giornoSett(g)] || []).includes(h) || ecc === 'aperto', sito = oreSito(g, h);
+  const rosso = !!festa(g); // festività: niente orario base e niente vendita dal sito; resta solo un'ora aperta apposta da Carmine
+  const stud = (!rosso && (cfg.base[giornoSett(g)] || []).includes(h)) || ecc === 'aperto', sito = !rosso && oreSito(g, h);
   if (!stud && !sito) return { t: 'fuori', stud, sito };
   return { t: ecc === 'chiuso' ? 'chiusa' : 'libera', stud, sito };
 }
 
-// Ore non prenotabili a pagamento per via dell'Aula: prenotate dagli studenti oppure tolte da Carmine.
+// Ore non prenotabili a pagamento per via dell'Aula: prenotate dagli studenti, tolte da Carmine, oppure di un giorno festivo.
 // Per worker/prenotazioni.mjs: entrano fra gli impegni, non fra le prenotazioni a pagamento della giornata.
 export function occupatoOrario(o, da, a) {
   try {
     const pren = o.righe("SELECT inizio, fine FROM aula_prenotazioni WHERE stato = 'prenotata' AND inizio < ? AND fine > ?", a, da);
     const chiuse = o.righe("SELECT k FROM aula_orario_ecc WHERE stato = 'chiuso' AND k >= ? AND k <= ?", chiaveDa(da - ORA_MS), chiaveDa(a))
       .map((r) => ({ inizio: istanteDa(r.k), fine: istanteDa(r.k) + ORA_MS })).filter((x) => x.inizio < a && x.fine > da);
-    return [...pren, ...chiuse];
+    const feste = [];
+    for (let g = chiaveDa(da).slice(0, 10), ultimo = chiaveDa(a).slice(0, 10); g <= ultimo; g = giornoPiu(g, 1)) {
+      if (!festa(g)) continue;
+      const x = { inizio: istanteDa(g + 'T00'), fine: istanteDa(giornoPiu(g, 1) + 'T00') };
+      if (x.inizio < a && x.fine > da) feste.push(x);
+    }
+    return [...pren, ...chiuse, ...feste];
   } catch { return []; }
 }
 
@@ -127,9 +153,11 @@ export function archivioOrario(o, pathname, c = {}) {
         WHERE p.stato = 'prenotata' AND p.inizio >= ? AND p.inizio < ? ORDER BY p.inizio`, da, a)
         .map((p) => ({ id: p.id, k: p.k, studente: p.studente || '', corso: p.corso || '', nome: p.nome || p.nomeScritto || p.email || 'Account GM', cognome: p.cognome || '',
           materia: p.materia || (p.studente ? '' : 'Prova GM'), da: p.da, creato: p.creato }));
+      const feste = {};
+      for (let g = lunedi; g < fine; g = giornoPiu(g, 1)) if (festa(g)) feste[g] = festa(g);
       const pagate = pagateIn(o, da, a, adesso).map((l) => ({ id: l.id, k: chiaveDa(l.inizio), nome: l.nome || '', cognome: '', materia: l.materia || '', importo: l.importo || null, attesa: l.stato !== 'pagata' }));
       return { ...s, chiuse: ecc.filter((e) => e.stato === 'chiuso').map((e) => e.k), aperte: ecc.filter((e) => e.stato === 'aperto').map((e) => e.k),
-        prenotate, pagate, adesso: chiaveDa(adesso), da, a, sito: { giorni: LEZIONI.giorni, ore: LEZIONI.ore, prezzo: LEZIONI.prezzo } };
+        prenotate, pagate, feste, adesso: chiaveDa(adesso), da, a, sito: { giorni: LEZIONI.giorni, ore: LEZIONI.ore, prezzo: LEZIONI.prezzo } };
     }
     case '/aula-orario-slot': { // chiuso = toglie l'ora (o richiude un'ora aperta in più), aperto = apre un'ora fuori dall'orario base, vuoto = riapre
       if (!futura(c.k)) return { errore: 'Quest’ora è già passata.' };
@@ -139,7 +167,7 @@ export function archivioOrario(o, pathname, c = {}) {
       } else if (c.stato === 'chiuso') {
         if (st.t === 'prenotata' || st.t === 'pagata') return { errore: 'Quest’ora è già prenotata: prima va annullata la prenotazione.' };
         const g = c.k.slice(0, 10), h = +c.k.slice(11, 13), s = cfg();
-        const diBase = (s.base[giornoSett(g)] || []).includes(h) || oreSito(g, h);
+        const diBase = !festa(g) && ((s.base[giornoSett(g)] || []).includes(h) || oreSito(g, h));
         if (ecc === 'aperto' && !diBase) o.sql.exec('DELETE FROM aula_orario_ecc WHERE k = ?', c.k);
         else if (st.t === 'libera') o.sql.exec("INSERT INTO aula_orario_ecc (k, stato, creato) VALUES (?, 'chiuso', ?) ON CONFLICT(k) DO UPDATE SET stato = 'chiuso'", c.k, ora);
       } else o.sql.exec("DELETE FROM aula_orario_ecc WHERE k = ? AND stato = 'chiuso'", c.k);
@@ -171,9 +199,10 @@ export function archivioOrario(o, pathname, c = {}) {
       const oggi = chiaveDa(adesso).slice(0, 10), lunedi = giornoPiu(oggi, -((giornoSett(oggi) + 6) % 7));
       const ultimo = giornoPiu(lunedi, 7 * Math.max(1, s.regole.settimane));
       const minimo = adesso + s.regole.preavviso * ORA_MS, liberi = [];
-      const righe = new Set(), colonne = new Set(); // ore e giorni della settimana che compaiono nell'orario: righe e colonne della tabella dello studente al computer
+      const feste = {}, righe = new Set(), colonne = new Set(); // ore e giorni della settimana che compaiono nell'orario: righe e colonne della tabella dello studente al computer
       for (let g = oggi; g < ultimo; g = giornoPiu(g, 1)) {
-        const ore = new Set(s.base[giornoSett(g)] || []);
+        const ore = new Set(festa(g) ? [] : s.base[giornoSett(g)] || []);
+        if (festa(g)) feste[g] = festa(g);
         for (const e of o.righe("SELECT k FROM aula_orario_ecc WHERE stato = 'aperto' AND k >= ? AND k <= ?", g + 'T00', g + 'T23')) ore.add(+e.k.slice(11, 13));
         for (const h of ore) righe.add(h);
         if (ore.size) colonne.add(giornoSett(g));
@@ -187,7 +216,7 @@ export function archivioOrario(o, pathname, c = {}) {
       const mie = o.righe(`SELECT p.id, p.k, p.corso, p.inizio, c.materia FROM aula_prenotazioni p LEFT JOIN aula_corsi c ON c.id = p.corso
         WHERE p.stato = 'prenotata' AND p.fine > ? AND ${c.studente ? 'p.studente = ?' : 'p.studente IS NULL AND p.email = ?'} ORDER BY p.inizio`, adesso, c.studente || c.email || '')
         .map((p) => ({ id: p.id, k: p.k, corso: p.corso || '', materia: p.materia || '', disdici: p.inizio - s.regole.disdetta * ORA_MS > adesso }));
-      return { attivo: true, prova: s.aperto === 'gm', corsi: corsi.map(({ id, nome, materia }) => ({ id, nome, materia })), liberi, mie, ore: [...righe].sort((x, y) => x - y), giorni: [...colonne], regole: s.regole, adesso: chiaveDa(adesso) };
+      return { attivo: true, prova: s.aperto === 'gm', corsi: corsi.map(({ id, nome, materia }) => ({ id, nome, materia })), liberi, mie, ore: [...righe].sort((x, y) => x - y), giorni: [...colonne], feste, regole: s.regole, adesso: chiaveDa(adesso) };
     }
     case '/aula-orario-prenota': { // disponibilità e inserimento insieme: due studenti non prendono la stessa ora
       const s = cfg(), corsi = corsiIndividuali(o, c.studente);

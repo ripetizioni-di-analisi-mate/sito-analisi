@@ -56,7 +56,7 @@ export async function riquadroPrenota(el) {
         <b>${esc(titoloSett(giorni[0] || lun, giorni.at(-1) || giornoPiu(lun, 6)))}</b>
         <button type="button" data-pl-sett="1" aria-label="Settimana successiva"${S.sett >= quante - 1 ? ' disabled' : ''}>›</button></div>
       <table class="pl-tab"><caption>Ore della settimana ${esc(titoloSett(giorni[0] || lun, giorni.at(-1) || giornoPiu(lun, 6)))}</caption>
-        <thead><tr><td></td>${giorni.map((g) => `<th scope="col"${g === oggi ? ' class="oggi"' : ''}>${BREVI[giornoSett(g)]}<b>${+g.slice(8)}</b></th>`).join('')}</tr></thead>
+        <thead><tr><td></td>${giorni.map((g) => `<th scope="col"${d.feste?.[g] ? ' class="festa"' : g === oggi ? ' class="oggi"' : ''}>${BREVI[giornoSett(g)]}<b>${+g.slice(8)}</b>${d.feste?.[g] ? `<small>${esc(d.feste[g])}</small>` : ''}</th>`).join('')}</tr></thead>
         <tbody>${ore.map((h, i) => `<tr${i && h - ore[i - 1] > 1 ? ' class="stacco"' : ''}><th scope="row">${h}:00</th>${giorni.map((g) => casella(g, h)).join('')}</tr>`).join('')}</tbody></table>
       <p class="pl-legenda"><span class="l-lib">Libera</span><span class="l-mia">Prenotata da te</span><span class="l-no">Non disponibile</span></p>`;
   }

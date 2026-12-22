@@ -176,6 +176,7 @@ dialog.visore[open]{display:flex;flex-direction:column}dialog.visore::backdrop{b
 .or-kpi div{border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}.or-kpi span{font-size:12px;font-weight:600}.or-kpi b{font-size:22px}
 .or-griglia{display:grid;gap:4px;padding:14px 14px 10px;min-width:0}
 .or-gt{font-size:12px;font-weight:600;color:#64748b;text-align:center;padding:0 0 6px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.or-festa{font-size:11.5px;font-weight:600;color:#b91c1c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.or-gt.festa b{color:#b91c1c}
 .or-gt b{font-size:14px;color:#0f172a}.or-gt.oggi b{color:#1d4ed8}.or-gt.oggi span{color:#1d4ed8}
 .or-gt button,.or-el-t button{all:unset;cursor:pointer;font-size:11.5px;font-weight:600;color:#64748b;text-decoration:underline dotted;text-underline-offset:2px}
 .or-gt button:hover,.or-el-t button:hover{color:#1d4ed8}
@@ -496,8 +497,9 @@ function cliente() {
     const pg = O.pagate.find((x) => x.k === k);
     if (pg) return { ...s, t: pg.attesa ? 'attesa' : 'pagamento', d: pg };
     if (O.impegni.includes(k)) return { ...s, t: 'impegno' };
-    const stud = (O.base[gs] || []).includes(h) || O.aperte.includes(k);
-    const sito = O.sito.giorni.includes(gs) && O.sito.ore.includes(h);
+    const rosso = !!(O.feste && O.feste[g]); // festività: niente orario, resta solo un'ora aperta apposta con «+»
+    const stud = (!rosso && (O.base[gs] || []).includes(h)) || O.aperte.includes(k);
+    const sito = !rosso && O.sito.giorni.includes(gs) && O.sito.ore.includes(h);
     if (!stud && !sito) return { ...s, t: 'fuori' };
     return { ...s, t: O.chiuse.includes(k) ? 'chiusa' : 'libera', stud, sito };
   }
@@ -555,6 +557,7 @@ function cliente() {
       const sl = futuri.filter((s) => s.g === g);
       if (sl.some((s) => s.t === 'libera')) return '<button data-act="or-giorno" data-a="' + g + '" data-b="1">Chiudi il giorno</button>';
       if (sl.some((s) => s.t === 'chiusa')) return '<button data-act="or-giorno" data-a="' + g + '" data-b="0">Riapri il giorno</button>';
+      if (O.feste && O.feste[g]) return '<span class="or-festa">' + esc(O.feste[g]) + '</span>';
       return '<span style="font-size:11.5px;visibility:hidden">–</span>';
     };
     const legenda = '<div class="or-leg"><span><i style="background:#e3ecff;box-shadow:inset 3px 0 0 #1d4ed8"></i>Prenotata da un tuo studente, senza pagamento</span>'
@@ -581,7 +584,7 @@ function cliente() {
     // con un giorno solo, le ore già trascorse senza lezione non si mostrano
     const righe = colonne.length > 1 ? ore : ore.filter((hh) => { const s = slotOr(colonne[0], hh); return !(s.passata && (s.t === 'libera' || s.t === 'chiusa' || s.t === 'fuori')); });
     return h + '<div class="scatola"><div class="or-griglia" style="grid-template-columns:48px repeat(' + colonne.length + ',minmax(0,1fr))"><span></span>'
-      + colonne.map((g) => '<div class="or-gt' + (g === Q.oggi ? ' oggi' : '') + '"><span>' + (colonne.length === 1 ? gLungo(g) : GS_BREVI[gSett(g)]) + '</span>' + (colonne.length === 1 ? '' : '<b>' + gNum(g) + '</b>') + tastoGiorno(g) + '</div>').join('')
+      + colonne.map((g) => '<div class="or-gt' + (g === Q.oggi ? ' oggi' : '') + (O.feste && O.feste[g] ? ' festa' : '') + '"><span>' + (colonne.length === 1 ? gLungo(g) : GS_BREVI[gSett(g)]) + '</span>' + (colonne.length === 1 ? '' : '<b>' + gNum(g) + '</b>') + tastoGiorno(g) + '</div>').join('')
       + righe.map((hh) => '<span class="or-h">' + oraT(hh) + '</span>' + colonne.map((g) => casellaOr(slotOr(g, hh))).join('')).join('')
       + (righe.length ? '' : '<span></span><p class="vuoto" style="padding:8px 0">Nessun orario rimasto in questo giorno.</p>') + '</div>' + legenda + '</div>';
   }

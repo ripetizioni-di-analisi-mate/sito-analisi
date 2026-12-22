@@ -262,6 +262,9 @@
 .pl-tab thead th { padding-bottom: 0.3rem; font-size: 0.8rem; font-weight: 600; line-height: 1.15; text-align: center; color: var(--inchiostro-2); }
 .pl-tab thead th b { display: block; font-size: 1.1rem; color: var(--inchiostro); }
 .pl-tab thead th.oggi, .pl-tab thead th.oggi b { color: var(--azione); }
+.pl-tab thead th.festa, .pl-tab thead th.festa b { color: var(--c-attenzione); }
+.pl-tab thead th small { display: block; overflow: hidden; font-size: 0.72rem; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.pl-tab thead th { vertical-align: top; }
 .pl-tab thead td { width: 3.4rem; }
 .pl-tab tbody th { padding-right: 0.45rem; font-size: 0.88rem; font-weight: 600; text-align: right; color: var(--inchiostro-2); }
 .pl-tab tr.stacco > * { padding-top: 0.6rem; }
