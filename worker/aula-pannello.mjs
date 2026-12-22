@@ -173,6 +173,10 @@ dialog.visore[open]{display:flex;flex-direction:column}dialog.visore::backdrop{b
 .ico[disabled]{opacity:.4;cursor:default}
 .or-barra{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .or-nav{display:flex;align-items:center;gap:6px}.or-nav b{font-size:15px;white-space:nowrap;padding:0 4px}
+.or-conto{padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.or-conto-t{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap}.or-conto-t span{font-size:13px;font-weight:600;color:#1e3a8a}.or-conto-t b{font-size:22px;color:#1d4ed8;line-height:1}.or-conto-t small{font-size:12.5px;color:#64748b}
+.or-conto-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.or-conto-e{font-size:11px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.05em;flex:none;width:104px}
+.or-conto .filtro{height:30px;background:#f8fafc}.or-conto .filtro b{font-weight:700;color:#1d4ed8}.or-conto .filtro.sel{background:#0f172a}.or-conto .filtro.sel b{color:#fff}.or-conto .filtro.zero{color:#94a3b8}.or-conto .filtro.zero b{color:#94a3b8}
 .or-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .or-kpi div{border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}.or-kpi span{font-size:12px;font-weight:600}.or-kpi b{font-size:22px}
 .or-griglia{display:grid;gap:4px;padding:14px 14px 10px;min-width:0}
@@ -225,6 +229,7 @@ button.or-c{cursor:pointer}button.or-c:focus-visible{outline:2px solid #1d4ed8;o
   .solo-tel{display:inline}.solo-pc{display:none}
   .tasto.agg{width:40px;height:40px;padding:0;flex:none}.cerca{min-width:150px}
   .or-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.or-griglia{padding:10px}
+  .or-conto-e{width:100%}
 }
 `;
 
@@ -524,6 +529,34 @@ function cliente() {
       ? '<button class="or-c or-chi" data-act="or-slot" data-a="' + s.k + '" data-b="" title="Tolta da te: nessuno può prenotarla. Tocca per riaprirla.">' + ora + corpo + '</button>'
       : '<button class="or-c or-lib" data-act="or-slot" data-a="' + s.k + '" data-b="chiuso" title="Libera. Tocca per toglierla dalla disponibilità.">' + ora + corpo + '</button>';
   }
+  // Conto generale delle ore prenotate (22/12/2026, Carmine: «deve essere possibile avere il conto delle ore prenotate in
+  // generale»): i riquadri sotto contano solo la settimana che si guarda; qui il totale delle ore prenotate da adesso in poi,
+  // su tutte le settimane prenotabili, diviso per settimana (un tocco porta a quella settimana) e per studente (apre la scheda).
+  // Le ore a pagamento dal sito entrano solo a pagamento concluso.
+  const CONTO_ORARIO = 'c';
+  function contoOrario(O, max) {
+    const stud = O.prenotate.filter((p) => p.k > O.adesso), sito = O.pagate.filter((p) => !p.attesa && p.k > O.adesso);
+    const tutte = [...stud, ...sito], ore = (n) => n + (n === 1 ? ' ora' : ' ore');
+    let h = '<div class="or-conto-t"><span>Ore prenotate in generale</span><b>' + tutte.length + '</b><small>da adesso in poi · ' + stud.length + (stud.length === 1 ? ' dal tuo studente' : ' dai tuoi studenti')
+      + ' · ' + sito.length + ' a pagamento dal sito</small></div>';
+    if (CONTO_ORARIO === 'a') return '<div class="scatola or-conto">' + h + '</div>';
+    const lun0 = gPiu(Q.oggi, -((gSett(Q.oggi) + 6) % 7));
+    h += '<div class="or-conto-r"><span class="or-conto-e">Per settimana</span>';
+    for (let i = 0; i < max; i++) {
+      const da = gPiu(lun0, 7 * i), dom = gPiu(da, (O.base[0] || []).length ? 6 : 5), a = gPiu(da, 7), n = tutte.filter((p) => p.k >= da + 'T00' && p.k < a + 'T00').length;
+      const nome = i === 0 ? 'Questa settimana' : gNum(da) + (gMese(da) !== gMese(dom) ? ' ' + gMese(da).slice(0, 3) : '') + ' – ' + gNum(dom) + ' ' + gMese(dom).slice(0, 3);
+      h += '<button class="filtro' + (i === S.orSett ? ' sel' : '') + (n ? '' : ' zero') + '" data-act="or-vai" data-a="' + i + '">' + nome + ' <b>' + n + '</b></button>';
+    }
+    h += '</div>';
+    if (CONTO_ORARIO === 'b') return '<div class="scatola or-conto">' + h + '</div>';
+    const per = new Map();
+    for (const p of stud) { const k = p.studente || p.nome; const v = per.get(k) || { id: p.studente, nome: (p.nome + ' ' + (p.cognome || '')).trim(), n: 0 }; v.n++; per.set(k, v); }
+    const elenco = [...per.values()].sort((x, y) => y.n - x.n || x.nome.localeCompare(y.nome));
+    if (elenco.length) h += '<div class="or-conto-r"><span class="or-conto-e">Per studente</span>'
+      + elenco.map((v) => (v.id ? '<button class="filtro" data-act="studente" data-a="' + v.id + '" title="' + esc(v.nome) + ': ' + ore(v.n) + ' prenotate">' : '<span class="filtro" style="cursor:default">') + esc(v.nome) + ' <b>' + v.n + '</b>' + (v.id ? '</button>' : '</span>')).join('')
+      + (sito.length ? '<span class="filtro" style="cursor:default" title="Lezioni prenotate a pagamento dal sito">Dal sito <b>' + sito.length + '</b></span>' : '') + '</div>';
+    return '<div class="scatola or-conto">' + h + '</div>';
+  }
   function vOrario() {
     const O = Q.orario;
     if (!O) return '<div class="scatola vuoto">L’orario prenotabile non è ancora attivo.</div>';
@@ -547,6 +580,7 @@ function cliente() {
     const accesso = O.aperto === 'tutti' ? '<span class="stato s-v">Aperto a tutti gli studenti individuali</span>'
       : O.aperto === 'gm' ? '<span class="stato s-g">In prova: prenotano solo gli account GM</span>' : '<span class="stato s-n">Prenotazioni degli studenti spente</span>';
     let h = (O.google === false ? '<div class="avviso g">Google Calendar non risponde: gli impegni del calendario qui non si vedono.</div>' : '')
+      + contoOrario(O, max)
       + '<div class="or-barra"><div class="or-nav"><button class="ico" data-act="or-sett" data-a="-1"' + (S.orSett === 0 ? ' disabled' : '') + ' aria-label="Settimana precedente">‹</button><b>' + titolo + '</b>'
       + '<button class="ico" data-act="or-sett" data-a="1"' + (S.orSett >= max - 1 ? ' disabled' : '') + ' aria-label="Settimana successiva">›</button>'
       + (S.orSett ? '<button class="tasto chiaro p" data-act="or-sett" data-a="0">Questa settimana</button>' : '') + '</div>' + accesso + '<span style="flex:1"></span>'
@@ -1221,6 +1255,7 @@ function cliente() {
   const AZIONI = {
     // ----- Orario prenotabile (22/12/2026) -----
     'or-sett': (n) => { S.orSett = Number(n) ? S.orSett + Number(n) : 0; S.orGiorno = ''; disegna(); },
+    'or-vai': (n) => { S.orSett = Number(n) || 0; S.orGiorno = ''; disegna(); },
     'or-modo': (m) => { S.orModo = m; disegna(); },
     'or-giorno-vedi': (g) => { S.orGiorno = g; disegna(); },
     'or-slot': async (k, stato, _, __, b) => {
