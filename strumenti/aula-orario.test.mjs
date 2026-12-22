@@ -29,7 +29,7 @@ function archivio() {
   const pren = (path, c = {}) => JSON.parse(JSON.stringify(P.archivioPrenotazioni(o, path, c)));
   return { o, aula, pren };
 }
-// mercoledì 13 gennaio 2027, ore 10 italiane: l'orario base (lun-sab 9-13 e 14-18) offre le 9, 10, 11, 12, 14, 15, 16, 17
+// mercoledì 13 gennaio 2027, ore 10 italiane: l'orario base (lun-sab 9-13 e 14-19) offre le 9, 10, 11, 12, 14, 15, 16, 17, 18
 const ADESSO = O.istanteDa('2027-01-13T10') + 5 * 60000;
 function conStudente(t, nome = 'giulia') {
   const c = t.aula('/aula-crea-corso', { id: 'c-' + nome, tipo: 'individuale', nome, materia: 'Analisi 1', prezzo: 40, ogni: 1, meet: 'https://meet.google.com/aaa-bbbb-ccc' });
@@ -39,7 +39,7 @@ function conStudente(t, nome = 'giulia') {
 test('orario base, ore tolte e riaperte, ore in più', () => {
   const t = archivio(), q = () => t.aula('/aula-orario-quadro', { adesso: ADESSO });
   assert.equal(q().aperto, 'tutti', 'aperto a tutti gli studenti con un corso individuale');
-  assert.deepEqual(q().base[3], [9, 10, 11, 12, 14, 15, 16, 17]);
+  assert.deepEqual(q().base[3], [9, 10, 11, 12, 14, 15, 16, 17, 18]);
   assert.deepEqual(q().base[0], []);
   assert.equal(q().adesso, '2027-01-13T10');
   // un'ora passata non si tocca
@@ -53,9 +53,9 @@ test('orario base, ore tolte e riaperte, ore in più', () => {
   assert.deepEqual(q().aperte, ['2027-01-14T19']);
   t.aula('/aula-orario-slot', { k: '2027-01-14T19', stato: 'chiuso', adesso: ADESSO });
   assert.deepEqual([q().aperte, q().chiuse], [[], []]);
-  // «Chiudi il giorno»: le ore dell'orario base e quelle vendute dal sito (venerdì: 9-12 e 14-17), poi «Riapri»
+  // «Chiudi il giorno»: le ore dell'orario base e quelle vendute dal sito (venerdì: 9-12 e 14-18), poi «Riapri»
   t.aula('/aula-orario-giorno', { g: '2027-01-15', chiudi: true, adesso: ADESSO });
-  assert.deepEqual(q().chiuse.map((k) => +k.slice(11)), [9, 10, 11, 12, 14, 15, 16, 17]);
+  assert.deepEqual(q().chiuse.map((k) => +k.slice(11)), [9, 10, 11, 12, 14, 15, 16, 17, 18]);
   t.aula('/aula-orario-giorno', { g: '2027-01-15', chiudi: false, adesso: ADESSO });
   assert.deepEqual(q().chiuse, []);
   // orario base e regole
@@ -77,7 +77,7 @@ test('chi può prenotare, ore libere, prenotazione, disdetta', () => {
   assert.equal(gm.attivo, true);
   assert.equal(gm.liberi[0], '2027-01-13T11', 'oggi restano le ore non ancora cominciate (nessun preavviso)');
   assert.ok(!gm.liberi.some((k) => k.startsWith('2027-01-17')), 'la domenica non è nell’orario base');
-  assert.deepEqual(gm.ore, [9, 10, 11, 12, 14, 15, 16, 17], 'le righe della tabella dello studente sono le ore dell’orario');
+  assert.deepEqual(gm.ore, [9, 10, 11, 12, 14, 15, 16, 17, 18], 'le righe della tabella dello studente sono le ore dell’orario');
   assert.deepEqual([...gm.giorni].sort(), [1, 2, 3, 4, 5, 6], 'le colonne sono i giorni con almeno un’ora');
   // prova di un account GM senza corsi: occupa l'ora, non conta lezioni
   const prova = t.aula('/aula-orario-prenota', { studente: null, email: 'gm@x.it', nome: 'Carmine', gm: true, k: '2027-01-13T11', adesso: ADESSO });
@@ -243,4 +243,34 @@ test('festività nazionali: niente orario per gli studenti né per il sito a pag
   assert.ok(!paga('stefano', '2026-12-26T10').ok, 'l’ora aperta a Santo Stefano non si vende dal sito');
   t.aula('/aula-orario-slot', { k: '2026-12-26T10', stato: 'chiuso', adesso: ora22 });
   assert.deepEqual(t.aula('/aula-orario-quadro', { adesso: ora22 }).aperte, [], 'richiusa senza lasciare segni');
+});
+
+test('ora 18-19: prenotabile dagli studenti, non venduta dal sito a pagamento', () => {
+  const t = archivio(), giulia = conStudente(t);
+  const liberi = t.aula('/aula-orario-liberi', { studente: giulia, email: 'giulia@x.it', adesso: ADESSO }).liberi;
+  // da lunedì a sabato le 18 sono libere, la domenica no; le 19 restano fuori
+  for (const g of ['2027-01-13', '2027-01-14', '2027-01-15', '2027-01-16', '2027-01-18', '2027-01-19']) assert.ok(liberi.includes(g + 'T18'), g + ' alle 18');
+  assert.ok(!liberi.some((k) => k.startsWith('2027-01-17')), 'domenica');
+  assert.ok(!liberi.some((k) => +k.slice(11) >= 19), 'le 19 non sono offerte');
+  const p = t.aula('/aula-orario-prenota', { studente: giulia, email: 'giulia@x.it', nome: 'giulia', k: '2027-01-14T18', adesso: ADESSO });
+  assert.equal(p.ok, true);
+  assert.equal(O.quandoOra('2027-01-14T18'), 'giovedì 14 gennaio, 18:00-19:00');
+  assert.equal(t.aula('/aula-orario-prenota', { studente: giulia, email: 'giulia@x.it', k: '2027-01-14T19', adesso: ADESSO }).motivo, 'occupata', 'le 19 non sono offerte');
+  // il sito a pagamento continua a vendere fino alle 17 (ultima lezione 16-17)
+  const sito = t.aula('/aula-orario-quadro', { adesso: ADESSO }).sito;
+  assert.equal(Math.max(...sito.ore), 16);
+  assert.ok(!sito.ore.includes(18));
+});
+
+test('ora 18-19: un orario già salvato dal pannello riceve le 18 una volta sola', () => {
+  const t = archivio(), q = () => t.aula('/aula-orario-quadro', { adesso: ADESSO });
+  // orario personalizzato: lunedì pomeriggio, martedì solo mattina, mercoledì vuoto
+  t.aula('/aula-orario-base', { base: { 1: [15, 16, 17], 2: [9, 10], 3: [] }, aperto: 'tutti', regole: O.ORARIO.regole });
+  t.o.sql.exec("DELETE FROM aula_impostazioni WHERE chiave = 'orario_ore_18'"); // come un archivio creato prima di questa modifica
+  A.creaTabelleAula(t.o.sql);
+  assert.deepEqual([q().base[1], q().base[2], q().base[3]], [[15, 16, 17, 18], [9, 10], []]);
+  // se poi Carmine toglie le 18 dal pannello, non tornano
+  t.aula('/aula-orario-base', { base: { 1: [15, 16, 17] }, aperto: 'tutti', regole: O.ORARIO.regole });
+  A.creaTabelleAula(t.o.sql);
+  assert.deepEqual(q().base[1], [15, 16, 17]);
 });

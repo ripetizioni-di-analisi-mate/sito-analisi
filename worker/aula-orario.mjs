@@ -4,7 +4,7 @@
 //  - I due calendari si parlano: un'ora prenotata da uno studente, o tolta da Carmine, non è più prenotabile a pagamento
 //    (occupatoOrario, usato da worker/prenotazioni.mjs); un'ora pagata dal sito non è più prenotabile dagli studenti.
 //  - Aperto a tutti gli studenti con un corso individuale dal 22/12/2026 (prima in prova per i soli account GM).
-//  - Regole di Carmine: lun-sab 9-13 e 14-18, nessun preavviso, disdetta fino all'inizio; un'ora prenotata e non disdetta
+//  - Regole di Carmine: lun-sab 9-13 e 14-19 (l'ora 18-19 aggiunta il 22/12/2026 sera), nessun preavviso, disdetta fino all'inizio; un'ora prenotata e non disdetta
 //    si conta come lezione fatta quando comincia (/aula-orario-attiva, chiamata dal cron dell'Aula).
 // Qui c'è solo l'archivio (rotte /aula-orario-* del Durable Object) e le funzioni pure; Google Calendar, email e
 // pagine stanno in worker/aula-orario-api.mjs. Le ore sono chiavi «AAAA-MM-GGTHH» in ora italiana.
@@ -14,7 +14,7 @@ const FUSO = 'Europe/Rome';
 const ORA_MS = 3600 * 1000;
 const due = (n) => String(n).padStart(2, '0');
 const nuovoId = () => crypto.randomUUID().replace(/-/g, '').slice(0, 16);
-const ORE_BASE = [9, 10, 11, 12, 14, 15, 16, 17]; // 9-13 e 14-18: l'ultima lezione comincia alle 17
+const ORE_BASE = [9, 10, 11, 12, 14, 15, 16, 17, 18]; // 9-13 e 14-19: l'ultima lezione comincia alle 18 (22/12/2026, Carmine: «deve essere prenotabile anche 18-19»)
 export const ORARIO = {
   base: { 0: [], 1: ORE_BASE, 2: ORE_BASE, 3: ORE_BASE, 4: ORE_BASE, 5: ORE_BASE, 6: ORE_BASE },
   aperto: 'tutti',                                // tutti = ogni studente con un corso individuale (dal 22/12/2026); gm = solo gli account GM; spento
@@ -89,6 +89,21 @@ export function creaTabelleOrario(sql) {
     if (![...sql.exec("SELECT valore FROM aula_impostazioni WHERE chiave = 'orario_per_tutti'")].length) {
       sql.exec("INSERT INTO aula_impostazioni (chiave, valore) VALUES ('orario_aperto', 'tutti') ON CONFLICT(chiave) DO UPDATE SET valore = 'tutti'");
       sql.exec("INSERT INTO aula_impostazioni (chiave, valore) VALUES ('orario_per_tutti', '1')");
+    }
+    // Ora 18-19 (22/12/2026 sera, Carmine: «deve essere prenotabile anche 18-19»). Se in «Orario base e regole» è già stato salvato
+    // un orario, le 18 si aggiungono ai giorni che hanno già ore di pomeriggio; i giorni vuoti o di sola mattina restano come sono.
+    // Una volta sola: poi vale quello che Carmine sceglie nel pannello.
+    if (![...sql.exec("SELECT valore FROM aula_impostazioni WHERE chiave = 'orario_ore_18'")].length) {
+      const salvato = [...sql.exec("SELECT valore FROM aula_impostazioni WHERE chiave = 'orario_base'")][0]?.valore;
+      const base = salvato ? leggiJson(salvato, null) : null;
+      if (base) {
+        for (const gs of Object.keys(base)) {
+          const ore = Array.isArray(base[gs]) ? base[gs] : [];
+          if (ore.some((h) => h >= 14) && !ore.includes(18)) base[gs] = [...ore, 18].sort((x, y) => x - y);
+        }
+        sql.exec("UPDATE aula_impostazioni SET valore = ? WHERE chiave = 'orario_base'", JSON.stringify(base));
+      }
+      sql.exec("INSERT INTO aula_impostazioni (chiave, valore) VALUES ('orario_ore_18', '1')");
     }
   } catch { /* archivio senza le impostazioni dell'Aula (prove) */ }
 }
