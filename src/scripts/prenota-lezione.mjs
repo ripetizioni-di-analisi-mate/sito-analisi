@@ -1,5 +1,6 @@
 // Riquadro «Prenota una lezione» della pagina Account (22/12/2026, richiesta di Carmine): lo studente con un corso individuale
-// sceglie da solo giorno e ora, senza pagare; disdice da qui fino all'inizio. Dati da /api/aula/orario (worker/aula-orario-api.mjs).
+// sceglie da solo giorno e ora, senza pagare; disdice da qui fino all'inizio. Al computer la scelta è una tabella della settimana
+// (richiesta di Carmine dello stesso giorno), al telefono giorni a pillole e ore del giorno scelto. Dati da /api/aula/orario (worker/aula-orario-api.mjs).
 // In prova lo vedono solo gli account GM: per tutti gli altri l'API risponde «non attivo» e il riquadro resta nascosto.
 const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const BREVI = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
@@ -9,6 +10,11 @@ const giornoSett = (g) => new Date(g + 'T12:00:00Z').getUTCDay();
 const giornoLungo = (g) => `${GIORNI[giornoSett(g)]} ${+g.slice(8)} ${MESI[+g.slice(5, 7) - 1]}`;
 const due = (n) => String(n).padStart(2, '0');
 const fascia = (k) => `${k.slice(11)}:00-${due(+k.slice(11) + 1)}:00`;
+const giornoPiu = (g, n) => new Date(Date.parse(g + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const lunediDi = (g) => giornoPiu(g, -((giornoSett(g) + 6) % 7));
+const mese = (g) => MESI[+g.slice(5, 7) - 1];
+// «22 – 27 dicembre», «28 dicembre – 2 gennaio»
+const titoloSett = (a, b) => (a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)} – ${+b.slice(8)} ${mese(b)}` : `${+a.slice(8)} ${mese(a)} – ${+b.slice(8)} ${mese(b)}`);
 
 async function chiama(percorso, corpo) {
   const r = await fetch(percorso, corpo ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) } : { headers: { accept: 'application/json' } });
@@ -21,7 +27,39 @@ export async function riquadroPrenota(el) {
   let d = await chiama('/api/aula/orario');
   if (!d.attivo) return;
   // giorno = giorno aperto, scelta = ora da confermare, disdetta = prenotazione di cui si sta chiedendo conferma
-  const S = { giorno: '', scelta: '', corso: '', disdetta: '', avviso: '', errore: '', attesa: false };
+  // sett = settimana mostrata nella tabella del computer (0 = quella in corso)
+  const S = { giorno: '', scelta: '', corso: '', disdetta: '', avviso: '', errore: '', attesa: false, sett: null };
+
+  // Al computer: tabella della settimana, giorni in colonna e ore in riga, come l'orario che vede Carmine nell'Aula.
+  // Un'ora libera è un tasto; le ore prese da altri, tolte o passate restano caselle vuote.
+  function tabella(mie) {
+    const oggi = (d.adesso || new Date().toISOString()).slice(0, 10), primo = lunediDi(oggi);
+    const quante = Math.max(1, Number(d.regole?.settimane) || 1);
+    const liberi = new Set(d.liberi), prenotate = new Map(mie.map((m) => [m.k, m]));
+    const piene = [...liberi, ...prenotate.keys()];
+    if (S.sett == null) { // si apre sulla prima settimana in cui c'è qualcosa da vedere
+      const i = Math.min(...piene.map((k) => Math.round((Date.parse(lunediDi(k.slice(0, 10))) - Date.parse(primo)) / (7 * 864e5))));
+      S.sett = Number.isFinite(i) ? i : 0;
+    }
+    S.sett = Math.max(0, Math.min(quante - 1, S.sett));
+    const lun = giornoPiu(primo, 7 * S.sett);
+    const sett = new Set([...(d.giorni?.length ? d.giorni : [1, 2, 3, 4, 5, 6]), ...piene.map((k) => giornoSett(k.slice(0, 10)))]);
+    const giorni = [0, 1, 2, 3, 4, 5, 6].map((i) => giornoPiu(lun, i)).filter((g) => sett.has(giornoSett(g)));
+    const ore = [...new Set([...(d.ore || []), ...piene.map((k) => +k.slice(11))])].sort((x, y) => x - y);
+    const casella = (g, h) => {
+      const k = `${g}T${due(h)}`, quando = `${giornoLungo(g)}, ${fascia(k)}`;
+      if (prenotate.has(k)) return `<td><span class="pl-t-mia" title="${esc(quando)}">Prenotata</span></td>`;
+      if (liberi.has(k)) return `<td><button type="button" data-pl-ora="${k}" aria-pressed="${k === S.scelta}" aria-label="${esc(quando)}, libera">${k === S.scelta ? 'Scelta' : 'Libera'}</button></td>`;
+      return '<td><span class="pl-t-no"></span></td>';
+    };
+    return `<div class="pl-sett"><button type="button" data-pl-sett="-1" aria-label="Settimana precedente"${S.sett <= 0 ? ' disabled' : ''}>‹</button>
+        <b>${esc(titoloSett(giorni[0] || lun, giorni.at(-1) || giornoPiu(lun, 6)))}</b>
+        <button type="button" data-pl-sett="1" aria-label="Settimana successiva"${S.sett >= quante - 1 ? ' disabled' : ''}>›</button></div>
+      <table class="pl-tab"><caption>Ore della settimana ${esc(titoloSett(giorni[0] || lun, giorni.at(-1) || giornoPiu(lun, 6)))}</caption>
+        <thead><tr><td></td>${giorni.map((g) => `<th scope="col"${g === oggi ? ' class="oggi"' : ''}>${BREVI[giornoSett(g)]}<b>${+g.slice(8)}</b></th>`).join('')}</tr></thead>
+        <tbody>${ore.map((h, i) => `<tr${i && h - ore[i - 1] > 1 ? ' class="stacco"' : ''}><th scope="row">${h}:00</th>${giorni.map((g) => casella(g, h)).join('')}</tr>`).join('')}</tbody></table>
+      <p class="pl-legenda"><span class="l-lib">Libera</span><span class="l-mia">Prenotata da te</span><span class="l-no">Non disponibile</span></p>`;
+  }
 
   function disegna() {
     const giorni = [...new Set(d.liberi.map((k) => k.slice(0, 10)))];
@@ -35,9 +73,10 @@ export async function riquadroPrenota(el) {
       ${mie.length ? `<h3 class="cdv-sez">Lezioni prenotate <span>${mie.length}</span></h3><ul class="pl-mie">${mie.map((m) => `<li><span><b>${esc(giornoLungo(m.k.slice(0, 10)))}</b>, ${fascia(m.k)}${m.materia ? ' · ' + esc(m.materia) : ''}</span>
         ${m.disdici ? `<button type="button" data-pl-disdici="${esc(m.id)}"${S.disdetta === m.id ? ' class="si"' : ''}>${S.disdetta === m.id ? 'Confermi la disdetta?' : 'Disdici'}</button>` : '<small>in corso</small>'}</li>`).join('')}</ul>` : ''}
       <h3 class="cdv-sez">Scegli giorno e ora</h3>
-      ${giorni.length ? `<div class="pl-giorni" role="group" aria-label="Giorno">${giorni.map((g) => `<button type="button" data-pl-giorno="${g}" aria-pressed="${g === S.giorno}"><small>${BREVI[giornoSett(g)]}</small><b>${+g.slice(8)}</b><small>${MESI[+g.slice(5, 7) - 1].slice(0, 3)}</small></button>`).join('')}</div>
+      ${giorni.length ? `<div class="pl-pc">${tabella(mie)}</div>
+      <div class="pl-tel"><div class="pl-giorni" role="group" aria-label="Giorno">${giorni.map((g) => `<button type="button" data-pl-giorno="${g}" aria-pressed="${g === S.giorno}"><small>${BREVI[giornoSett(g)]}</small><b>${+g.slice(8)}</b><small>${MESI[+g.slice(5, 7) - 1].slice(0, 3)}</small></button>`).join('')}</div>
       <p class="pl-giorno-t">Ore libere di ${esc(giornoLungo(S.giorno))}</p>
-      <div class="pl-ore" role="group" aria-label="Ora">${ore.map((k) => `<button type="button" data-pl-ora="${k}" aria-pressed="${k === S.scelta}">${k.slice(11)}:00</button>`).join('')}</div>`
+      <div class="pl-ore" role="group" aria-label="Ora">${ore.map((k) => `<button type="button" data-pl-ora="${k}" aria-pressed="${k === S.scelta}">${k.slice(11)}:00</button>`).join('')}</div></div>`
     : '<p class="cdv-nota">In queste settimane non ci sono ore libere.</p>'}
       ${S.scelta ? `<div class="cdv-conferma"><p>Lezione di <b>${esc(giornoLungo(S.scelta.slice(0, 10)))}, ${fascia(S.scelta)}</b>.</p>
         ${d.corsi.length > 1 ? `<p><label>Corso <select data-pl-corso>${d.corsi.map((c) => `<option value="${esc(c.id)}"${c.id === S.corso ? ' selected' : ''}>${esc(c.materia || c.nome)}</option>`).join('')}</select></label></p>` : ''}
@@ -55,6 +94,7 @@ export async function riquadroPrenota(el) {
   el.addEventListener('click', async (e) => {
     const b = e.target.closest('button');
     if (!b || S.attesa) return;
+    if (b.dataset.plSett) { S.sett += Number(b.dataset.plSett); return disegna(); }
     if (b.dataset.plGiorno) { S.giorno = b.dataset.plGiorno; S.scelta = ''; S.errore = ''; return disegna(); }
     if (b.dataset.plOra) { S.scelta = b.dataset.plOra; S.errore = ''; S.avviso = ''; S.disdetta = ''; return disegna(); }
     if ('plAnnulla' in b.dataset) { S.scelta = ''; return disegna(); }

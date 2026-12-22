@@ -73,6 +73,8 @@ test('chi può prenotare, ore libere, prenotazione, disdetta', () => {
   assert.equal(gm.attivo, true);
   assert.equal(gm.liberi[0], '2027-01-13T11', 'oggi restano le ore non ancora cominciate (nessun preavviso)');
   assert.ok(!gm.liberi.some((k) => k.startsWith('2027-01-17')), 'la domenica non è nell’orario base');
+  assert.deepEqual(gm.ore, [9, 10, 11, 12, 14, 15, 16, 17], 'le righe della tabella dello studente sono le ore dell’orario');
+  assert.deepEqual([...gm.giorni].sort(), [1, 2, 3, 4, 5, 6], 'le colonne sono i giorni con almeno un’ora');
   // prova di un account GM senza corsi: occupa l'ora, non conta lezioni
   const prova = t.aula('/aula-orario-prenota', { studente: null, email: 'gm@x.it', nome: 'Carmine', gm: true, k: '2027-01-13T11', adesso: ADESSO });
   assert.equal(prova.ok, true);

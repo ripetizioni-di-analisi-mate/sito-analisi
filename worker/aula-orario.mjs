@@ -171,9 +171,12 @@ export function archivioOrario(o, pathname, c = {}) {
       const oggi = chiaveDa(adesso).slice(0, 10), lunedi = giornoPiu(oggi, -((giornoSett(oggi) + 6) % 7));
       const ultimo = giornoPiu(lunedi, 7 * Math.max(1, s.regole.settimane));
       const minimo = adesso + s.regole.preavviso * ORA_MS, liberi = [];
+      const righe = new Set(), colonne = new Set(); // ore e giorni della settimana che compaiono nell'orario: righe e colonne della tabella dello studente al computer
       for (let g = oggi; g < ultimo; g = giornoPiu(g, 1)) {
         const ore = new Set(s.base[giornoSett(g)] || []);
         for (const e of o.righe("SELECT k FROM aula_orario_ecc WHERE stato = 'aperto' AND k >= ? AND k <= ?", g + 'T00', g + 'T23')) ore.add(+e.k.slice(11, 13));
+        for (const h of ore) righe.add(h);
+        if (ore.size) colonne.add(giornoSett(g));
         for (const h of [...ore].sort((x, y) => x - y)) {
           const k = `${g}T${due(h)}`;
           if (istanteDa(k) <= minimo) continue;
@@ -184,7 +187,7 @@ export function archivioOrario(o, pathname, c = {}) {
       const mie = o.righe(`SELECT p.id, p.k, p.corso, p.inizio, c.materia FROM aula_prenotazioni p LEFT JOIN aula_corsi c ON c.id = p.corso
         WHERE p.stato = 'prenotata' AND p.fine > ? AND ${c.studente ? 'p.studente = ?' : 'p.studente IS NULL AND p.email = ?'} ORDER BY p.inizio`, adesso, c.studente || c.email || '')
         .map((p) => ({ id: p.id, k: p.k, corso: p.corso || '', materia: p.materia || '', disdici: p.inizio - s.regole.disdetta * ORA_MS > adesso }));
-      return { attivo: true, prova: s.aperto === 'gm', corsi: corsi.map(({ id, nome, materia }) => ({ id, nome, materia })), liberi, mie, regole: s.regole, adesso: chiaveDa(adesso) };
+      return { attivo: true, prova: s.aperto === 'gm', corsi: corsi.map(({ id, nome, materia }) => ({ id, nome, materia })), liberi, mie, ore: [...righe].sort((x, y) => x - y), giorni: [...colonne], regole: s.regole, adesso: chiaveDa(adesso) };
     }
     case '/aula-orario-prenota': { // disponibilità e inserimento insieme: due studenti non prendono la stessa ora
       const s = cfg(), corsi = corsiIndividuali(o, c.studente);

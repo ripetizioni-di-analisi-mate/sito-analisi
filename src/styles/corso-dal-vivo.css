@@ -244,3 +244,36 @@
 .pl-ok { margin: 0.7rem 0 0; padding: 0.55rem 0.75rem; border-radius: 8px; background: #e3f1e6; color: #1f6b3a; font-size: 0.92rem; font-weight: 600; }
 .pl-err { margin: 0.7rem 0 0; font-size: 0.92rem; font-weight: 600; color: var(--c-attenzione); }
 .pl-regola { margin-top: 0.9rem; }
+
+/* Al computer la scelta di giorno e ora è la tabella della settimana (giorni in colonna, ore in riga); al telefono restano le pillole. */
+.pl-pc { display: none; }
+@media (min-width: 721px) {
+  .pl-pc { display: block; }
+  .pl-tel { display: none; }
+}
+.pl-sett { display: flex; align-items: center; gap: 0.5rem; margin: 0.35rem 0 0.5rem; }
+.pl-sett b { min-width: 12.5rem; text-align: center; font-size: 0.98rem; }
+.pl-sett button { width: 2.5rem; height: 2.5rem; border: 1px solid var(--riga); border-radius: 8px; background: white; font: inherit; font-size: 1.25rem; line-height: 1; color: var(--inchiostro); cursor: pointer; }
+.pl-sett button:hover:not([disabled]) { border-color: var(--azione); }
+.pl-sett button[disabled] { opacity: 0.35; cursor: default; }
+.pl-tab { width: 100%; margin: 0; border-collapse: separate; border-spacing: 4px; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.pl-tab caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pl-tab th, .pl-tab td { padding: 0; border: 0; background: none; }
+.pl-tab thead th { padding-bottom: 0.3rem; font-size: 0.8rem; font-weight: 600; line-height: 1.15; text-align: center; color: var(--inchiostro-2); }
+.pl-tab thead th b { display: block; font-size: 1.1rem; color: var(--inchiostro); }
+.pl-tab thead th.oggi, .pl-tab thead th.oggi b { color: var(--azione); }
+.pl-tab thead td { width: 3.4rem; }
+.pl-tab tbody th { padding-right: 0.45rem; font-size: 0.88rem; font-weight: 600; text-align: right; color: var(--inchiostro-2); }
+.pl-tab tr.stacco > * { padding-top: 0.6rem; }
+.pl-tab td > * { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 2.6rem; border-radius: 8px; font-size: 0.86rem; font-weight: 600; }
+.pl-tab button { border: 1px solid color-mix(in srgb, var(--azione) 40%, var(--riga)); background: white; font-family: inherit; color: var(--azione); cursor: pointer; }
+.pl-tab button:hover { background: color-mix(in srgb, var(--azione) 9%, white); }
+.pl-tab button[aria-pressed="true"] { border-color: var(--azione); background: var(--azione); color: white; }
+.pl-t-mia { background: var(--c-teorema); color: white; }
+.pl-t-no { background: var(--carta-2); }
+.pl-legenda { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0.55rem 0 0; font-size: 0.82rem; color: var(--inchiostro-2); }
+.pl-legenda span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.pl-legenda span::before { content: ''; width: 0.95rem; height: 0.95rem; border-radius: 4px; box-sizing: border-box; }
+.pl-legenda .l-lib::before { border: 1px solid color-mix(in srgb, var(--azione) 40%, var(--riga)); background: white; }
+.pl-legenda .l-mia::before { background: var(--c-teorema); }
+.pl-legenda .l-no::before { background: var(--carta-2); }
