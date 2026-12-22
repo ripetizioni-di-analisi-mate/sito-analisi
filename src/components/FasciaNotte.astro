@@ -1,0 +1,234 @@
+---
+// Fascia delle feste «B · Notte d'inverno» (22/12/2026, scelta da Carmine fra tre alternative «più ambiziose e armoniose»
+// sulla tela «Fascia delle feste: alternative più ambiziose»). Prende il posto del «Bosco di Sierpinski» (FasciaFeste.astro).
+// Per ora è un'anteprima per gli account GM (data-orientamento-gm): il Worker toglie questo blocco dalle pagine di tutti gli altri,
+// che continuano a vedere la fascia di prima. Per aprirla a tutti: vedi CLAUDE.md, «Fascia delle feste, versione Notte d'inverno».
+// Dopo il 6 gennaio lo script in fondo la toglie dalla pagina.
+import type { Lingua } from '../lib/lingue-sito';
+import { url } from '../lib/url';
+import corsivo from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-italic.woff2?url';
+
+interface Props { lingua: Lingua }
+const { lingua } = Astro.props;
+
+const PAROLE: Record<string, [string, string]> = {
+  it: ['Buone', 'Feste'],
+  en: ['Happy', 'Holidays'],
+  es: ['Felices', 'Fiestas'],
+  fr: ['Joyeuses', 'Fêtes'],
+  de: ['Frohe', 'Festtage'],
+};
+const [sopra, sotto] = PAROLE[lingua] ?? PAROLE.en;
+const img = (nome: string) => url(`/feste/${nome}.svg`);
+
+// Numeri casuali con seme fisso: la fascia è identica a ogni build.
+function casuale(seme: number) {
+  let a = seme >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const r = casuale(42);
+const fra = (a: number, b: number) => a + (b - a) * r();
+const uno = <T,>(v: T[]) => v[Math.floor(r() * v.length)];
+
+// Cielo: stelle piccole che tremolano (al telefono se ne vede una su due).
+const astri = Array.from({ length: 70 }, () => ({
+  x: fra(0.5, 99.5), y: Math.round(fra(6, 300)), lato: uno([1.5, 1.5, 2, 2, 2.5, 3]), durata: fra(2.2, 5), ritardo: -fra(0, 5),
+}));
+
+// Fiocchi a curva di Koch, chiari: piccoli e leggeri sopra la scritta e sopra l'albero, più grandi ai lati.
+const N = 16;
+const fiocchi = Array.from({ length: N }, (_, i) => {
+  const x = ((i + fra(0.15, 0.85)) / N) * 100;
+  const libero = x < 6 || (x > 56 && x < 61) || x > 88;
+  const lato = libero ? uno([28, 34, 42]) : uno([14, 18, 22]);
+  const durata = fra(16, 26) * (1.35 - lato / 110);
+  return {
+    x, lato, opaco: libero ? 0.85 : 0.5, durata, ritardo: -fra(0, durata),
+    ondeggia: fra(3, 5.5), ritardoOnda: -fra(0, 4), gira: Math.round(fra(22, 44)), verso: uno(['normal', 'reverse']), tipo: uno(['koch-p', 'dend-p']),
+  };
+});
+
+// Albero di luci: elica conica. Lungo l'asse (dall'alto, t fra 0 e 1) il raggio è R·t, la quota è H·t e l'angolo è 2π·GIRI·t.
+// La rotazione attorno all'asse si vede di lato come due moti armonici sfasati di un quarto di periodo: lo spostamento
+// orizzontale r·cos(ωτ + θ) e la profondità r·sin(ωτ + θ), resa con opacità e grandezza. Ogni moto è un'animazione CSS
+// che va avanti e indietro con andamento a seno (cubic-bezier .37, 0, .63, 1); il ritardo negativo fissa la fase θ di ogni luce.
+// Gli stili in linea danno la posizione a moto fermo (movimento ridotto), l'animazione li sostituisce mentre gira.
+const H = 322, R = 124, GIRI = 4.5, PERIODO = 10, DUE_PI = 2 * Math.PI;
+const mod = (a: number) => ((a % DUE_PI) + DUE_PI) % DUE_PI;
+const TINTE: [string, string][] = [['#ffe9a8', '#f1c95f'], ['#fff6dd', '#fff3c4'], ['#ff8f7d', '#d8433a']];
+const elica = [0, 1].flatMap((filo) => {
+  const n = filo === 0 ? 104 : 46; // filo 0: ghirlanda dorata fitta; filo 1: luci più grandi, panna e rosse, sfasate di mezzo giro
+  return Array.from({ length: n }, (_, k) => {
+    const i = k + 1;
+    const t = Math.sqrt(i / n) * 0.985 + 0.015; // radice: luci distribuite in modo uniforme sulla superficie del cono
+    const raggio = R * t, th = DUE_PI * GIRI * t + filo * Math.PI;
+    const lato = filo === 0 ? 3.4 + 3 * t : 4 + 3.4 * t;
+    const [colore, luce] = filo === 0 ? TINTE[0] : TINTE[1 + (i % 2)];
+    const davanti = (Math.sin(th) + 1) / 2;
+    return {
+      y: H * t, raggio, lato, colore, luce,
+      fermoX: 50 * Math.cos(th), fermoOpaco: 0.16 + 0.84 * davanti, fermoScala: 0.45 + 0.8 * davanti,
+      ritardoX: -PERIODO * mod(th - Math.PI) / DUE_PI, ritardoZ: -PERIODO * mod(th - 1.5 * Math.PI) / DUE_PI,
+    };
+  });
+});
+
+// Colline: stesso profilo di public/feste/colline.svg (vedi FasciaFeste.astro), per appoggiare gli abeti di Sierpinski.
+type Collina = [number, number, number, number, number, number, number];
+const DIETRO: Collina = [0.16, 1.0, 0.6, 0.07, 2.6, 2.0, 0.42];
+const DAVANTI: Collina = [0.14, 1.35, 3.6, 0.05, 3.1, 0.4, 0.62];
+const quota = (x: number, h: number, [a1, k1, f1, a2, k2, f2, base]: Collina) =>
+  base * h + a1 * h * Math.sin(2 * Math.PI * x * k1 + f1) + a2 * h * Math.sin(2 * Math.PI * x * k2 + f2);
+type Abete = [number, number, boolean];
+const PC: Abete[] = [[2.5, 66, true], [7.5, 40, false], [13, 92, true], [19.5, 46, false], [26, 60, true], [33, 34, false], [40, 44, false], [47, 56, true], [53, 30, false], [90.5, 44, false], [96.5, 72, true]];
+const TEL: Abete[] = [[5, 50, true], [15, 28, false], [26, 36, true], [74, 32, true], [85, 24, false], [94, 54, true]];
+const ALTEZZA_TRIANGOLO = (Math.sqrt(3) / 2) * 100;
+const LUCI: [number, number][] = [[37.5, 0.25], [62.5, 0.25], [25, 0.5], [75, 0.5], [50, 0.5], [12.5, 0.75], [62.5, 0.75], [87.5, 0.75], [37.5, 1], [75, 1]];
+const COLORI = ['#f1c95f', '#e2574c', '#fff6dd'];
+const bosco = (elenco: Abete[], colline: number, classe: string) =>
+  elenco.map(([x, h, davanti]) => ({
+    classe, x, h, davanti,
+    fondo: Math.round(colline - quota(x / 100, colline, davanti ? DAVANTI : DIETRO) - h * 0.06),
+    disegno: h >= 60 ? 'albero' : 'albero4',
+    luci: h >= 50 ? LUCI.map(([lx, quotaLuce], i) => ({
+      sx: ((lx + 2) / 104) * 100, su: ((quotaLuce * ALTEZZA_TRIANGOLO + 2) / 104) * 100,
+      lato: h >= 90 ? 6 : 4, colore: COLORI[i % 3], durata: fra(1.6, 3.2), ritardo: -fra(0, 3),
+    })) : [],
+  }));
+const abeti = [...bosco(PC, 130, 'ffn-pc'), ...bosco(TEL, 84, 'ffn-tel')];
+const n1 = (v: number) => v.toFixed(1);
+const n2 = (v: number) => v.toFixed(2);
+---
+<div class="fascia-notte" data-fascia-notte data-orientamento-gm hidden>
+  <div aria-hidden="true">
+    {astri.map((s) => (
+      <span class="ffn-astro" style={`left:${n1(s.x)}%;top:${s.y}px;width:${s.lato}px;height:${s.lato}px;animation-duration:${n1(s.durata)}s;animation-delay:${n1(s.ritardo)}s`}></span>
+    ))}
+  </div>
+  <div class="ffn-bagliore" aria-hidden="true"></div>
+  <div class="ffn-neve" aria-hidden="true">
+    {fiocchi.map((f) => (
+      <div class="ffn-f" style={`left:${n1(f.x)}%;animation-duration:${n1(f.durata)}s;animation-delay:${n1(f.ritardo)}s`}>
+        <div class="ffn-o" style={`animation-duration:${n1(f.ondeggia)}s;animation-delay:${n1(f.ritardoOnda)}s`}>
+          <img class="ffn-g" src={img(f.tipo)} alt="" loading="lazy" decoding="async" style={`width:${f.lato}px;height:${f.lato}px;opacity:${f.opaco};animation-duration:${f.gira}s;animation-direction:${f.verso}`} />
+        </div>
+      </div>
+    ))}
+  </div>
+  <img class="ffn-colline" src={img('colline')} alt="" loading="lazy" decoding="async" aria-hidden="true" />
+  <div aria-hidden="true">
+    {abeti.map((a) => (
+      <div class:list={['ffn-abete', a.classe, { 'ffn-dietro': !a.davanti }]} style={`left:${a.x}%;bottom:${a.fondo}px;width:${a.h}px;height:${a.h}px;margin-left:-${Math.round(a.h / 2)}px`}>
+        <img src={img(a.disegno)} alt="" loading="lazy" decoding="async" width={a.h} height={a.h} />
+        {a.luci.map((l) => (
+          <span class="ffn-luce" style={`left:${n1(l.sx)}%;top:${n1(l.su)}%;width:${l.lato}px;height:${l.lato}px;margin:-${l.lato / 2}px 0 0 -${l.lato / 2}px;background:${l.colore};box-shadow:0 0 ${l.lato}px 1px ${l.colore};animation-duration:${n1(l.durata)}s;animation-delay:${n1(l.ritardo)}s`}></span>
+        ))}
+      </div>
+    ))}
+  </div>
+  <div class="ffn-albero" aria-hidden="true">
+    <div class="ffn-cono"></div>
+    <div class="ffn-piede"></div>
+    <img class="ffn-pacchi ffn-pacchi-sx" src={img('regali')} alt="" loading="lazy" decoding="async" />
+    <img class="ffn-pacchi ffn-pacchi-dx" src={img('regali2')} alt="" loading="lazy" decoding="async" />
+    {elica.map((p) => (
+      <div class="ffn-sp" style={`top:${n1(p.y)}px;width:${n1(2 * p.raggio)}px;margin-left:-${n1(p.raggio)}px;transform:translateX(${n1(p.fermoX)}%);animation-delay:${n2(p.ritardoX)}s`}>
+        <span class="ffn-sl" style={`width:${n1(p.lato)}px;height:${n1(p.lato)}px;margin:-${n1(p.lato / 2)}px 0 0 -${n1(p.lato / 2)}px;background:${p.colore};box-shadow:0 0 ${n1(p.lato * 1.6)}px ${n1(p.lato / 4)}px ${p.luce};opacity:${n2(p.fermoOpaco)};transform:scale(${n2(p.fermoScala)});animation-delay:${n2(p.ritardoZ)}s`}></span>
+      </div>
+    ))}
+    <img class="ffn-punta" src={img('stella')} alt="" loading="lazy" decoding="async" />
+  </div>
+  <div class="ffn-testo">
+    <p class:list={['ffn-scritta', { 'ffn-lunga': sotto.length > 6 }]}><span>{sopra}</span>{sotto}</p>
+    <div class="ffn-filetto" aria-hidden="true"><span></span><img src={img('koch-p')} alt="" loading="lazy" decoding="async" /><span></span></div>
+    {lingua === 'it' && (
+      <a class="ffn-regalo" href={url('/regala')}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9.500" width="17" height="11" rx="1.500"/><path d="M2.500 6.500h19v3h-19zM12 6.500V20.500M12 6.500c-1.500-3.500-6-3.500-5.500-1 .3 1.500 3 1.500 5.500 1Zm0 0c1.500-3.500 6-3.500 5.500-1-.3 1.500-3 1.500-5.500 1Z"/></svg>
+        <span>Regala una materia</span>
+      </a>
+    )}
+  </div>
+</div>
+<script is:inline>
+  // Dal 7 gennaio 2027 (ora italiana) la fascia non compare più.
+  (() => {
+    const fascia = document.querySelector('[data-fascia-notte]');
+    if (fascia && Date.now() >= Date.UTC(2027, 0, 6, 23, 0)) fascia.remove();
+  })();
+</script>
+<style is:inline set:html={`@font-face{font-family:'Source Serif 4 Corsivo';font-style:italic;font-weight:200 900;font-display:swap;src:url(${corsivo}) format('woff2-variations')}`}></style>
+<style>
+  /* Finché è un'anteprima: per gli account GM (html.gm-anteprima, vedi Base.astro) la fascia di prima lascia il posto a questa. */
+  :global(html.gm-anteprima .fascia-feste) { display: none; }
+  .fascia-notte { --ffn-alta: 480px; --ffn-colline: 130px; position: relative; height: var(--ffn-alta); overflow: hidden;
+    background: linear-gradient(180deg, #0f2b32 0%, #17393d 30%, #214f50 62%, #3a726b 86%, #5d9082 100%); }
+  .fascia-notte[hidden] { display: none; }
+  .ffn-astro { position: absolute; border-radius: 50%; background: #fff6dd; animation: ffn-tremola ease-in-out infinite; }
+  .ffn-bagliore { position: absolute; left: 0; right: 0; bottom: 60px; height: 200px; background: radial-gradient(60% 100% at 72% 100%, rgba(246, 220, 143, .42), rgba(246, 220, 143, 0)); }
+  .ffn-neve { position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(#000 0, #000 60%, transparent 86%); mask-image: linear-gradient(#000 0, #000 60%, transparent 86%); }
+  .ffn-f { position: absolute; top: -90px; animation: ffn-cade linear infinite; }
+  .ffn-o { animation: ffn-oscilla ease-in-out infinite alternate; }
+  .ffn-g { display: block; animation: ffn-gira linear infinite; }
+  .ffn-colline { position: absolute; left: 0; bottom: 0; display: block; width: 100%; height: var(--ffn-colline); }
+  .ffn-abete { position: absolute; }
+  /* Gli abeti di Sierpinski sono disegnati per il fondo chiaro: sul cielo scuro vanno schiariti. */
+  .ffn-abete > img { display: block; width: 100%; height: 100%; filter: brightness(1.55) saturate(.8); }
+  .ffn-dietro { opacity: .8; }
+  .ffn-tel { display: none; }
+  .ffn-luce { position: absolute; border-radius: 50%; animation: ffn-brilla ease-in-out infinite; }
+  .ffn-albero { position: absolute; left: 72%; bottom: 84px; width: 0; height: 330px; }
+  .ffn-cono { position: absolute; left: -128px; top: 8px; width: 256px; height: 330px; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgba(12, 38, 42, .08), rgba(10, 34, 38, .42)); }
+  .ffn-piede { position: absolute; left: -150px; top: 318px; width: 300px; height: 40px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 238, 180, .75), rgba(255, 238, 180, 0)); }
+  /* Il contenitore dell'albero è largo zero (tutto è centrato sull'asse): senza questa riga la regola generale delle immagini le ridurrebbe a zero. */
+  .ffn-albero img { max-width: none; }
+  .ffn-pacchi { position: absolute; }
+  .ffn-pacchi-sx { left: -196px; top: 286px; width: 96px; height: 67px; }
+  .ffn-pacchi-dx { left: 112px; top: 284px; width: 80px; height: 72px; }
+  .ffn-sp { position: absolute; left: 0; height: 0; animation: ffn-orbita 5s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+  .ffn-sl { position: absolute; left: 50%; border-radius: 50%; animation: ffn-fondo 5s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
+  .ffn-punta { position: absolute; left: -30px; top: -34px; width: 60px; height: 60px; animation: ffn-pulsa 3.6s ease-in-out infinite; }
+  .ffn-testo { position: absolute; left: 3%; width: 54%; top: 43%; transform: translateY(-50%); text-align: center; }
+  .ffn-scritta { margin: 0; font: 350 clamp(5.4rem, 11.4vw, 9.1rem)/.95 var(--titoli); letter-spacing: -.02em; color: #fdf3dc; text-shadow: 0 0 46px rgba(246, 220, 143, .28); }
+  .ffn-scritta span { display: block; font: italic 400 .33em/1.1 'Source Serif 4 Corsivo', var(--titoli); letter-spacing: 0; color: #f3d78c; text-shadow: none; }
+  .ffn-filetto { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 1rem 0 1.5rem; }
+  .ffn-filetto span { width: 86px; height: 1px; background: #c9973f; }
+  .ffn-filetto img { width: 18px; height: 18px; }
+  .ffn-regalo { display: inline-flex; align-items: center; gap: .7rem; padding: .88rem 1.9rem .94rem 1.5rem; border-radius: 999px; background: #a3262a; color: #fffaf0; text-decoration: none; white-space: nowrap;
+    font: 600 1.125rem/1.2 var(--ui); box-shadow: 0 12px 26px -8px rgba(0, 0, 0, .55), inset 0 0 0 1.5px rgba(246, 220, 143, .6); }
+  .ffn-regalo svg { flex: none; width: 1.375rem; height: 1.375rem; color: #f6dc8f; }
+  .ffn-regalo:hover { background: #b62d31; color: #fff; }
+  .ffn-regalo:focus-visible { outline: 3px solid #f6dc8f; outline-offset: 3px; }
+  @keyframes ffn-cade { to { transform: translateY(calc(var(--ffn-alta) + 170px)); } }
+  @keyframes ffn-oscilla { from { transform: translateX(-13px); } to { transform: translateX(13px); } }
+  @keyframes ffn-gira { to { transform: rotate(360deg); } }
+  @keyframes ffn-brilla { 0%, 100% { opacity: .25; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
+  @keyframes ffn-tremola { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  @keyframes ffn-pulsa { 0%, 100% { transform: scale(.92) rotate(-5deg); } 50% { transform: scale(1.08) rotate(5deg); } }
+  @keyframes ffn-orbita { from { transform: translateX(-50%); } to { transform: translateX(50%); } }
+  @keyframes ffn-fondo { from { opacity: .16; transform: scale(.45); } to { opacity: 1; transform: scale(1.25); } }
+  /* Telefono e finestre strette: l'albero di luci in alto al centro, la scritta e il tasto sotto. */
+  @media (max-width: 48rem) {
+    .fascia-notte { --ffn-alta: 548px; --ffn-colline: 84px; }
+    .ffn-albero { left: 50%; bottom: auto; top: 38px; transform: scale(.66); transform-origin: 50% 0; }
+    .ffn-bagliore { bottom: 40px; background: radial-gradient(70% 100% at 50% 100%, rgba(246, 220, 143, .36), rgba(246, 220, 143, 0)); }
+    .ffn-f:nth-child(even), .ffn-astro:nth-child(even), .ffn-pc { display: none; }
+    .ffn-tel { display: block; }
+    .ffn-testo { left: 0; width: 100%; top: 276px; transform: none; }
+    .ffn-scritta { font-size: 5.4rem; }
+    .ffn-scritta.ffn-lunga { font-size: 4.3rem; } /* «Holidays», «Festtage», «Fiestas»: parole più lunghe di «Feste» */
+    .ffn-lunga span { font-size: .4em; }
+    .ffn-filetto { margin: .8rem 0 1.1rem; }
+    .ffn-regalo { padding: .68rem 1.4rem .72rem 1.15rem; font-size: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ffn-f, .ffn-o, .ffn-g, .ffn-luce, .ffn-astro, .ffn-punta, .ffn-sp, .ffn-sl { animation: none; }
+    .ffn-neve { display: none; }
+  }
+  @media print { .fascia-notte { display: none; } }
+</style>
