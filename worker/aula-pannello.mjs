@@ -488,11 +488,13 @@ function cliente() {
     }
     return h + '</div>';
   }
+  const testoOscurate = (n) => (n === 1 ? 'prima lezione oscurata' : 'prime ' + n + ' lezioni oscurate');
   function tabellaIscritti(c, lista) {
     if (!lista.length) return '<p class="vuoto">' + (S.tabGruppo === 'usciti' ? 'Nessuno ha lasciato il gruppo.' : 'Ancora nessuno iscritto: manda il link d’iscrizione.') + '</p>';
     return '<div class="tabella"><table class="t stretta"><thead><tr><th scope="col" style="width:32%">Studente</th><th scope="col" class="solo-largo">Iscritto dal</th><th scope="col" class="solo-pc" style="white-space:normal">Verso il pagamento</th><th scope="col">Stato</th><th scope="col">Saldo</th></tr></thead><tbody>'
       + lista.map((r) => '<tr class="cliccabile' + (S.studente === r.studente ? ' sel' : '') + '" data-act="studente" data-a="' + r.studente + '"><th scope="row" class="nome"><b class="' + (r.stato === 'uscito' ? 'barr' : '') + '">' + esc(r.nome + ' ' + r.cognome) + '</b>'
-        + (r.assenze >= Q.regole.assenzeAvviso && r.stato === 'attivo' ? '<small style="color:#b45309">assente da ' + r.assenze + ' lezioni</small>' : '') + '</th>'
+        + (r.assenze >= Q.regole.assenzeAvviso && r.stato === 'attivo' ? '<small style="color:#b45309">assente da ' + r.assenze + ' lezioni</small>' : '')
+        + (r.oscurate ? '<small style="color:#64748b">' + testoOscurate(r.oscurate) + '</small>' : '') + '</th>'
         + '<td class="solo-largo">' + data(r.dal) + '</td><td class="solo-pc"><div class="seg">' + Array.from({ length: c.ogni }, (_, k) => '<span style="background:' + (k < (r.verso || 0) ? (r.colore === 'verde' ? '#1d4ed8' : COL[r.colore] || '#94a3b8') : '#e5e7eb') + '"></span>').join('') + '</div></td>'
         + '<td>' + chipPagamento(r) + '</td><td>' + saldoRiga(r) + '</td></tr>').join('')
       + '</tbody></table></div>';
@@ -549,6 +551,11 @@ function cliente() {
       + '<select id="pdf-' + esc(p.file) + '" style="margin-top:6px;height:36px;font-size:13px">' + Q.lezioniRecenti.map((l) => '<option value="' + esc(l.id) + '"' + (l.id === p.proposta ? ' selected' : '') + '>' + esc(l.nome + ' · ' + quando(l.inizio)) + (l.pdf ? ' (ha già un PDF)' : '') + '</option>').join('') + '</select></div>'
       + '<button class="tasto chiaro p" data-act="vedi-file" data-a="' + esc(p.file) + '" data-b="' + esc(p.nome || 'PDF') + '">Apri</button><button class="tasto p" data-act="pdf-assegna" data-a="' + esc(p.file) + '">Assegna</button><button class="tasto chiaro p" data-act="pdf-ignora" data-a="' + esc(p.file) + '">Non è di una lezione</button></div>').join('') + '</div>';
     if (Q.bonifici.length) h += '<div class="avviso g" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>' + (Q.bonifici.length === 1 ? '1 bonifico da abbinare' : Q.bonifici.length + ' bonifici da abbinare') + '</span><button class="tasto p" data-act="vai" data-a="bonifici">Abbina</button></div>';
+    // Iscritti dal link a corso già iniziato (22/12/2026, Carmine): vedono tutte le lezioni, da pagare; qui si decide se oscurarle.
+    const nuovi = tutte.filter((r) => r.tipo === 'gruppo' && r.avviso && r.stato === 'attivo');
+    if (nuovi.length) h += '<h2 class="sez">Iscritti a corso già iniziato</h2><div class="scatola">' + nuovi.map((r) => '<div class="riga" style="flex-wrap:wrap"><div class="t1"><b>' + esc(r.nome + ' ' + r.cognome) + '</b><small>' + esc(r.corsoNome)
+      + ' · iscrizione del ' + data(r.iscritto) + ', dopo ' + r.lezioniPrima + (r.lezioniPrima === 1 ? ' lezione' : ' lezioni') + ' · le vede tutte, da pagare</small></div>'
+      + '<button class="tasto p" data-act="oscura" data-a="' + r.corso + '" data-b="' + r.studente + '">Oscura lezioni</button><button class="tasto chiaro p" data-act="oscura-no" data-a="' + r.corso + '" data-b="' + r.studente + '">Va bene così</button></div>').join('') + '</div>';
     const lista = (t, l) => '<h2 class="sez">' + t + '</h2><div class="scatola">' + (l.map(rigaBreve).join('') || '<p class="vuoto">Nessuno.</p>') + '</div>';
     h += lista('In ritardo', rossi) + lista('Devono pagare', gialli);
     const arretrate = tutte.filter((r) => r.arretrate && r.arretrate.daPagare > 0 && r.colore !== 'giallo' && r.colore !== 'rosso');
@@ -658,7 +665,7 @@ function cliente() {
       const lez = (co?.recenti || []).filter((l) => l.giorno >= r.dal && (!r.al || l.giorno <= r.al));
       h += '<div class="blocco"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + esc(r.tipo === 'gruppo' ? r.corsoNome : 'Lezioni individuali') + '</b>' + chipPagamento(r) + '</div>'
         + dueNumeri(r)
-        + '<div style="font-size:13px;line-height:1.55">' + euro(r.prezzo) + ' a lezione · ' + r.fatte + (r.fatte === 1 ? ' lezione contata' : ' lezioni contate') + (r.ore && r.ore !== r.fatte ? ' (' + testoOre(r.ore) + ')' : '') + (r.tipo === 'gruppo' && co && co.lezioniFatte > r.vede ? ' · vede ' + r.vede + ' lezioni su ' + co.lezioniFatte : '') + ' · pagato ' + euro(r.pagato) + (r.credito ? ' · <b>' + r.credito + (r.credito === 1 ? ' ora pagata' : ' ore pagate') + ' in anticipo</b>' : '')
+        + '<div style="font-size:13px;line-height:1.55">' + euro(r.prezzo) + ' a lezione · ' + r.fatte + (r.fatte === 1 ? ' lezione contata' : ' lezioni contate') + (r.ore && r.ore !== r.fatte ? ' (' + testoOre(r.ore) + ')' : '') + (r.tipo === 'gruppo' && co && co.lezioniFatte > r.vede ? ' · vede ' + r.vede + ' lezioni su ' + co.lezioniFatte + (r.oscurate ? ' (' + testoOscurate(r.oscurate) + ')' : '') : '') + ' · pagato ' + euro(r.pagato) + (r.credito ? ' · <b>' + r.credito + (r.credito === 1 ? ' ora pagata' : ' ore pagate') + ' in anticipo</b>' : '')
         + (r.arretrate && r.arretrate.richieste ? '<br>Lezioni precedenti: ' + r.arretrate.n + ' aperte' + (r.arretrate.daPagare ? ', ' + euro(r.arretrate.daPagare) + ' in attesa del bonifico' : '') : '')
         + '<br><span style="color:#64748b">Causale ' + esc(r.causale) + ' · ' + (r.tipo === 'gruppo' && r.dalN ? 'dalla lezione ' + r.dalN : 'dal ' + data(r.dal)) + (r.al ? ' al ' + data(r.al) : '') + '</span></div>'
         + (r.tipo === 'individuale' ? '<div class="et" style="margin-top:2px">Lezioni · ' + lez.filter((l) => !l.annullata).length + '</div>' : '')
@@ -671,6 +678,7 @@ function cliente() {
           + (Q.drive.collegato ? '<button class="tasto chiaro p" data-act="drive">Aggiorna video e PDF da Drive</button>' : '') + '</div>' : '')
         + '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="tasto p" data-act="paga" data-a="' + r.corso + '" data-b="' + id + '" data-c="' + (r.daPagare || r.prezzo) + '">Segna pagamento</button>'
         + '<button class="tasto chiaro p" data-act="storico" data-a="' + r.corso + '" data-b="' + id + '">Storico</button>'
+        + (r.tipo === 'gruppo' ? '<button class="tasto chiaro p" data-act="oscura" data-a="' + r.corso + '" data-b="' + id + '">Oscura lezioni</button>' : '')
         + '<button class="tasto chiaro p" data-act="prezzo" data-a="' + r.corso + '">' + (r.tipo === 'gruppo' ? 'Prezzo del gruppo' : 'Cambia prezzo') + '</button>'
         + (r.stato === 'attivo' ? '<button class="tasto chiaro p" data-act="esci" data-a="' + r.corso + '" data-b="' + id + '">Ha lasciato</button>' : '<button class="tasto chiaro p" data-act="rientra" data-a="' + r.corso + '" data-b="' + id + '">Rientra</button>')
         + (r.tipo === 'gruppo' ? '<button class="tasto chiaro p" data-act="gruppo" data-a="' + r.corso + '">Apri il gruppo</button>' : (co?.stato === 'chiuso' ? '<button class="tasto chiaro p" data-act="archivia" data-a="' + r.corso + '" data-b="attivo">Riattiva</button>' : '<button class="tasto chiaro p" data-act="archivia" data-a="' + r.corso + '" data-b="chiuso">Archivia</button>'))
@@ -1186,6 +1194,48 @@ function cliente() {
         dlg.close(); await carica();
         const av = avvisoAnticipo(ra, chiesto); if (av) alert(av);
       };
+    },
+    // Lezioni oscurate (22/12/2026, Carmine: «al momento della nuova iscrizione in un gruppo deve esserci l'opzione oscura tot
+    // lezioni; finché il comando non è attivo devono poterle vedere tutte»): le prime N lezioni del gruppo escono dal registro e
+    // dai conti dello studente, che le può aprire pagandole; 0 = le vede tutte e quelle non saldate risultano da pagare.
+    oscura: (corso, studente) => {
+      const c = corsoDi(corso), r = Q.righe.find((x) => x.corso === corso && x.studente === studente);
+      if (!c || !r) return;
+      const tot = c.lezioniFatte, parti = (n) => n + (n === 1 ? ' lezione' : ' lezioni');
+      const proposta = r.oscurate || (r.avviso ? Math.min(r.lezioniPrima || 0, tot) : 0);
+      mostra('<h2>Lezioni oscurate</h2><p style="margin:0;font-size:13px;color:#64748b">' + esc(r.nome + ' ' + r.cognome) + ' · ' + esc(c.nome) + ' · ' + parti(tot) + (tot === 1 ? ' svolta' : ' svolte')
+        + (r.lezioniPrima ? '<br>Iscrizione del ' + data(r.iscritto) + ', dopo ' + parti(r.lezioniPrima) + '.' : '') + '</p>'
+        + '<label for="os-n">Quante lezioni oscurare, partendo dalla prima</label><input id="os-n" type="number" min="0" max="' + tot + '" inputmode="numeric" value="' + proposta + '">'
+        + '<p class="st-conto" id="os-nota"></p><p id="os-e" class="errore"></p>'
+        + '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="tasto" id="os-ok">Salva</button><button class="tasto chiaro" id="os-tutte">Le vede tutte</button>' + chiudiDlg + '</div>');
+      const campo = dlg.querySelector('#os-n'), nota = dlg.querySelector('#os-nota');
+      const leggi = () => Math.round(Number(campo.value));
+      const aggiorna = () => {
+        const n = leggi();
+        if (!(n >= 0 && n <= tot)) { nota.textContent = 'Scrivi un numero da 0 a ' + tot + '.'; return; }
+        nota.innerHTML = n === 0 ? 'Vede <b>tutte le ' + parti(tot) + '</b>. Quelle non saldate risultano da pagare.'
+          : (n === tot ? 'Non vede <b>nessuna</b> delle lezioni già svolte: vedrà le prossime.' : 'Vede le lezioni <b>dalla ' + (n + 1) + ' in poi</b>.')
+            + ' ' + (n === 1 ? 'La prima è oscurata e non entra nel saldo: per aprirla la paga ' : 'Le prime ' + n + ' sono oscurate e non entrano nel saldo: per aprirle le paga ') + euro(Q.regole.arretrata) + (n === 1 ? '' : ' l’una') + '.';
+      };
+      const salva = async (n, b) => {
+        if (!(n >= 0 && n <= tot)) { dlg.querySelector('#os-e').textContent = 'Scrivi un numero da 0 a ' + tot + '.'; return; }
+        b.disabled = true;
+        const d = await api('oscura', { corso, studente, n });
+        if (d.errore) { dlg.querySelector('#os-e').textContent = d.errore; b.disabled = false; return; }
+        dlg.close(); carica();
+      };
+      campo.addEventListener('input', aggiorna);
+      dlg.querySelector('#os-ok').onclick = (e) => salva(leggi(), e.target);
+      dlg.querySelector('#os-tutte').onclick = (e) => salva(0, e.target);
+      aggiorna(); campo.select();
+    },
+    // «Va bene così»: lo studente continua a vedere tutte le lezioni e l'avviso sparisce
+    'oscura-no': async (corso, studente, _c, _d, b) => {
+      b.disabled = true;
+      const r = Q.righe.find((x) => x.corso === corso && x.studente === studente);
+      const d = await api('oscura', { corso, studente, n: r ? r.oscurate || 0 : 0 });
+      if (d.errore) { alert(d.errore); b.disabled = false; return; }
+      carica();
     },
     // interruttore del pagamento di una lezione: data-c = importo da segnare, vuoto = togli il pagamento
     'lez-paga': async (lezione, studente, importo, _, b) => {
