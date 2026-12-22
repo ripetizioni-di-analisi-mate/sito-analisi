@@ -724,3 +724,32 @@ test('ore pagate in anticipo fuori dal sito: le lezioni nuove risultano saldate 
   assert.equal(pagina.iscrizioni[0].quadro.credito, 1);
   assert.equal(pagina.pagamenti.find((p) => p.importo === 30).come, 'registrato da Carmine');
 });
+
+test('lezioni da saldare accanto al saldo: si contano le lezioni, non le ore', () => {
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec(q, ...p) { if (!p.length && q.trim().split(';').filter((x) => x.trim()).length > 1) { db.exec(q); return []; }
+    const st = db.prepare(q); return /^\s*(SELECT|WITH)/i.test(q) || /RETURNING/i.test(q) ? st.all(...p.map((x) => x === undefined ? null : x)) : (st.run(...p.map((x) => x === undefined ? null : x)), []); } };
+  const o = { sql, righe: (q, ...p) => [...sql.exec(q, ...p)], riga(q, ...p) { return this.righe(q, ...p)[0] ?? null; } };
+  A.creaTabelleAula(sql);
+  const call = (path, c = {}) => JSON.parse(JSON.stringify(A.archivioAula(o, path, c)));
+  const oggi = '2026-12-22';
+  // individuale: tre lezioni, la seconda di 2 ore, nessuna saldata → 3 lezioni (4 ore), 160 €
+  call('/aula-crea-corso', { id: 'ig', tipo: 'individuale', nome: 'Giorgio Neri', materia: 'Analisi 1', prezzo: 40, ogni: 1 });
+  const gio = call('/aula-studente-nuovo', { corso: 'ig', nome: 'Giorgio', cognome: 'Neri', telefono: '', email: '', oggi: '2026-12-01' }).studente;
+  o.sql.exec("UPDATE aula_iscrizioni SET dal = '2026-12-01' WHERE corso = 'ig'");
+  for (const g of ['2026-12-10', '2026-12-14', '2026-12-18']) call('/aula-entra', { corso: 'ig', chi: 'docente', oggi: g });
+  const idL = (g) => o.riga("SELECT id FROM aula_lezioni WHERE corso = 'ig' AND giorno = ?", g).id;
+  call('/aula-lezione-ore', { id: idL('2026-12-14'), ore: 2 });
+  const q = () => call('/aula-quadro', { oggi }).righe.find((r) => r.studente === gio);
+  assert.deepEqual([q().lezioniNonPagate, q().nonPagate, q().dovuto], [3, 4, 160]);
+  // un pagamento di 40 € copre la prima lezione; altri 40 € coprono solo metà della lezione di 2 ore, che resta da saldare
+  call('/aula-paga', { corso: 'ig', studente: gio, importo: 40, oggi });
+  assert.deepEqual([q().lezioniNonPagate, q().nonPagate, q().dovuto], [2, 3, 120]);
+  call('/aula-paga', { corso: 'ig', studente: gio, importo: 40, oggi });
+  assert.deepEqual([q().lezioniNonPagate, q().nonPagate, q().dovuto], [2, 2, 80]);
+  // la lezione segnata pagata con il suo interruttore non è più da saldare
+  call('/aula-lezione-pagata', { lezione: idL('2026-12-18'), studente: gio, importo: 40, oggi });
+  assert.deepEqual([q().lezioniNonPagate, q().nonPagate, q().dovuto], [1, 1, 40]);
+  call('/aula-paga', { corso: 'ig', studente: gio, importo: 40, oggi });
+  assert.deepEqual([q().lezioniNonPagate, q().nonPagate, q().dovuto, q().colore], [0, 0, 0, 'verde']);
+});

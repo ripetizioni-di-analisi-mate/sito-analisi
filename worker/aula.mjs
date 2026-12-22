@@ -204,10 +204,13 @@ export function calcolaIscrizione(isc, corso, lezioni, pagato, presenze, oggi, s
     perLezione[l.id] = p ? { s: 'pagata', importo: tondo(p.importo), id: p.id } : { s: unita.lastIndexOf(l) < coperte ? 'coperta' : 'no' };
   }
   for (const l of nelPeriodo) if (nascoste.has(l.id)) perLezione[l.id] = { s: 'nascosta' };
+  // Lezioni da saldare (22/12/2026, Carmine: «oltre al saldo devono uscire anche quante lezioni corrispettive devono essere
+  // saldate»): le lezioni contate non ancora saldate. `nonPagate` conta le ore (una lezione di 2 ore vale 2), questo le lezioni.
+  const lezioniNonPagate = contate.filter((l) => perLezione[l.id].s === 'no').length;
   return {
     // lezioni che vede nel registro e lezioni del periodo spente per lui
     vede: sue.length, nascoste: nelPeriodo.length - sue.length,
-    fatte, ore: contate.reduce((x, l) => x + peso(l), 0), pagato: tondo(totale), dovuto, nonPagate, credito, gialloDal, ritardo, colore, assenze, perLezione, legate: tondo(totLegate),
+    fatte, ore: contate.reduce((x, l) => x + peso(l), 0), pagato: tondo(totale), dovuto, nonPagate, lezioniNonPagate, credito, gialloDal, ritardo, colore, assenze, perLezione, legate: tondo(totLegate),
     // lezioni precedenti: aperte (pagate) e in attesa del bonifico
     arretrate: { n: sbloccate.length, importo: tondo(importoSbloccate), pagate: sbloccate, richieste: sblocchi.length, daPagare: tondo(attesa), prezzo: AULA.arretrata },
     verso: corso.tipo === 'gruppo' ? Math.min(nonPagate, ogni) : null, ogni, prezzo,
@@ -353,7 +356,7 @@ export function archivioAula(o, pathname, c) {
       const lez = o.righe('SELECT id, giorno, contenuto, video, pdf, storico, data_finta, verifica, durata, ore FROM aula_lezioni WHERE corso = ? AND annullata = 0 ORDER BY giorno DESC', co.id)
         .map((l) => ({ id: l.id, n: num.get(l.id), giorno: l.giorno, contenuto: l.contenuto || '', video: Boolean(l.video), pdf: l.pdf || '', ...(peso(l) > 1 ? { ore: peso(l) } : {}),
           ...(l.storico ? { prima: true, ...(l.data_finta ? { senzaData: true } : {}) } : {}), verifica: l.verifica || null, durata: l.durata ?? null }));
-      const quadro = { fatte: lez.length, pagato: 0, dovuto: 0, nonPagate: 0, credito: 0, gialloDal: null, ritardo: 0, colore: 'verde', assenze: 0,
+      const quadro = { fatte: lez.length, pagato: 0, dovuto: 0, nonPagate: 0, lezioniNonPagate: 0, credito: 0, gialloDal: null, ritardo: 0, colore: 'verde', assenze: 0,
         arretrate: { n: 0, importo: 0, pagate: [], richieste: 0, daPagare: 0, prezzo: AULA.arretrata }, verso: co.tipo === 'gruppo' ? 0 : null, ogni: co.ogni, prezzo: co.prezzo, daPagare: 0 };
       const iscritti = o.righe(`SELECT s.nome, s.cognome FROM aula_iscrizioni i JOIN aula_studenti s ON s.id = i.studente
         WHERE i.corso = ? AND i.stato = 'attivo' ORDER BY s.cognome, s.nome`, co.id).map((s) => `${s.nome} ${s.cognome}`.trim());

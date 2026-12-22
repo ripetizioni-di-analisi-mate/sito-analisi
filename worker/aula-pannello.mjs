@@ -93,6 +93,18 @@ h2.sez{font-size:13px;font-weight:600;color:#475569;margin:6px 4px 0}
 .dettaglio{flex:999 1 440px;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px}
 .num4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .num4 div{background:#f6f7f9;border-radius:12px;padding:10px 12px}.num4 b{font-size:20px;display:block}.num4 span{font-size:12px;color:#64748b}
+.num4 span.n4l{display:block;font-weight:600;color:#7f1d1d}
+.saldo{display:flex;flex-direction:column;gap:1px;line-height:1.3;white-space:nowrap}
+.saldo b{font-size:14px}.saldo .sl{font-size:12px;font-weight:600;color:#334155}.saldo .so{font-size:12px;color:#64748b}.saldo .zero,.saldo .sl.zero{color:#64748b;font-weight:400}.saldo .matur{font-size:14px;color:#475569}
+.t.stretta thead th,.t.stretta td,.t.stretta tbody th{padding-left:10px;padding-right:10px}
+.riga .saldo{align-items:flex-end}
+.kpi small{font-size:12px;font-weight:600}.k-r small{color:#b91c1c}.k-g small{color:#92400e}
+.due-num{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.due-num>div{background:#fff;border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;gap:1px}
+.blocco.r .due-num>div,.blocco.g .due-num>div{background:rgba(255,255,255,.7)}
+.due-num small{font-size:11px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.04em}
+.due-num b{font-size:20px;line-height:1.25}.due-num em{font-style:normal;font-size:12px;color:#64748b}
+.due-num .n-r{color:#b91c1c}.due-num .n-g{color:#92400e}.due-num .zero{color:#64748b}
 .linguette{display:flex;gap:22px;border-bottom:1px solid #eef0f3;font-size:14px;font-weight:600}
 .linguette button{all:unset;cursor:pointer;padding-bottom:10px;color:#64748b}.linguette button.sel{color:#1d4ed8;box-shadow:inset 0 -2px 0 #1d4ed8}
 .segm{display:flex;background:#eef2f7;border-radius:10px;padding:3px;font-size:13px;font-weight:600;align-self:flex-start}
@@ -240,6 +252,34 @@ function cliente() {
   // importo da chiedere adesso: solo a scadenza raggiunta (giallo o rosso) o per chi ha lasciato; prima è solo maturato
   const dovutoOra = (r) => (r.colore === 'rosso' || r.colore === 'giallo' || r.stato === 'uscito' || corsoDi(r.corso)?.stato === 'chiuso') ? r.daPagare : 0;
   const nomeCorso = (r) => r.tipo === 'individuale' ? 'Individuale · ' + (corsoDi(r.corso)?.materia || '') : r.corsoNome;
+  // Lezioni da saldare accanto al saldo (22/12/2026, Carmine: «oltre al saldo devono uscire anche quante lezioni corrispettive
+  // devono essere saldate»). `lez` = lezioni contate non ancora saldate; `ore` = le loro ore (il saldo si conta a ore: si
+  // scrivono solo se una lezione dura più di un'ora); `prec` = lezioni precedenti chieste dallo studente e non ancora pagate.
+  const precAttesa = (r) => (r.arretrate ? Math.max(0, (r.arretrate.richieste || 0) - (r.arretrate.n || 0)) : 0);
+  const contaLez = (r) => (r.soloPrec ? { lez: 0, ore: 0, prec: precAttesa(r) } : { lez: r.lezioniNonPagate ?? r.nonPagate ?? 0, ore: r.nonPagate || 0, prec: precAttesa(r) });
+  const sommaLez = (l) => l.reduce((s, r) => { const c = contaLez(r); return { lez: s.lez + c.lez, ore: s.ore + c.ore, prec: s.prec + c.prec }; }, { lez: 0, ore: 0, prec: 0 });
+  function testoLez(c) {
+    if (!c.lez && c.prec) return c.prec + (c.prec === 1 ? ' lezione precedente' : ' lezioni precedenti');
+    return c.lez + (c.lez === 1 ? ' lezione' : ' lezioni') + (c.ore !== c.lez ? ' (' + testoOre(c.ore) + ')' : '') + (c.prec ? ' + ' + c.prec + (c.prec === 1 ? ' precedente' : ' precedenti') : '');
+  }
+  // Saldo e, sotto, le lezioni a cui corrisponde: sempre tutti e due, anche a zero. Nelle tabelle le ore e le lezioni
+  // precedenti vanno su una riga loro, così la colonna resta stretta. `maturato` = importo non ancora in scadenza (grigio).
+  function cellaSaldo(importo, c, maturato) {
+    const sotto = '<small class="sl' + (c.lez + c.prec ? '' : ' zero') + '">' + (!c.lez && c.prec ? testoLez(c) : c.lez + (c.lez === 1 ? ' lezione' : ' lezioni')) + '</small>'
+      + (c.ore !== c.lez ? '<small class="so">' + testoOre(c.ore) + '</small>' : '') + (c.lez && c.prec ? '<small class="so">+ ' + c.prec + (c.prec === 1 ? ' precedente' : ' precedenti') + '</small>' : '');
+    if (importo > 0) return '<div class="saldo"><b>' + euro(importo) + '</b>' + sotto + '</div>';
+    if (maturato > 0) return '<div class="saldo" title="Maturato, non ancora in scadenza"><span class="matur">' + euro(maturato) + '</span>' + sotto + '</div>';
+    return '<div class="saldo"><span class="zero">0 €</span>' + sotto + '</div>';
+  }
+  const saldoRiga = (r) => cellaSaldo(dovutoOra(r), contaLez(r), r.daPagare);
+  // I due numeri in grande nella scheda dello studente, per ogni corso.
+  function dueNumeri(r) {
+    const c = contaLez(r), tinta = r.colore === 'rosso' ? 'n-r' : r.colore === 'giallo' ? 'n-g' : '';
+    return '<div class="due-num"><div><small>Lezioni da saldare</small><b class="' + (c.lez ? tinta : 'zero') + '">' + c.lez + '</b>'
+      + (c.ore !== c.lez ? '<em>' + testoOre(c.ore) + '</em>' : '') + (c.prec ? '<em>+ ' + c.prec + (c.prec === 1 ? ' precedente' : ' precedenti') + '</em>' : '') + '</div>'
+      + '<div><small>Saldo</small><b class="' + (r.daPagare > 0 ? tinta : 'zero') + '">' + euro(r.daPagare || 0) + '</b>'
+      + (r.daPagare > 0 && !(dovutoOra(r) > 0) ? '<em>maturati, non ancora in scadenza</em>' : '') + '</div></div>';
+  }
   const inattivo = (r) => r.stato === 'uscito' || corsoDi(r.corso)?.stato === 'chiuso';
 
   // lezioni dello storico (svolte prima dell'Aula, inserite a mano): senza data vera si scrive «prima dell'Aula»
@@ -369,8 +409,8 @@ function cliente() {
     const rossi = lista.filter((r) => r.colore === 'rosso'), gialli = lista.filter((r) => r.colore === 'giallo');
     const somma = (l) => l.reduce((s, r) => s + dovutoOra(r), 0);
     return '<div class="kpi">'
-      + '<button class="k-r" data-act="filtro" data-a="ritardo"><span>In ritardo</span><b>' + rossi.length + ' · ' + euro(somma(rossi)) + '</b></button>'
-      + '<button class="k-g" data-act="filtro" data-a="pagare"><span>Da pagare</span><b>' + gialli.length + ' · ' + euro(somma(gialli)) + '</b></button>'
+      + '<button class="k-r" data-act="filtro" data-a="ritardo"><span>In ritardo</span><b>' + rossi.length + ' · ' + euro(somma(rossi)) + '</b><small>' + testoLez(sommaLez(rossi)) + '</small></button>'
+      + '<button class="k-g" data-act="filtro" data-a="pagare"><span>Da pagare</span><b>' + gialli.length + ' · ' + euro(somma(gialli)) + '</b><small>' + testoLez(sommaLez(gialli)) + '</small></button>'
       + '<button class="k-v" data-act="filtro" data-a="regola"><span>In regola</span><b>' + lista.filter((r) => r.colore === 'verde' && !inattivo(r)).length + '</b></button>'
       + '<button class="k-b" data-act="filtro" data-a="credito"><span>Con ore pagate in anticipo</span><b>' + lista.filter((r) => r.credito > 0).length + '</b></button></div>';
   }
@@ -398,13 +438,13 @@ function cliente() {
     const lista = filtra(tutti);
     let h = kpi(tutti.filter((r) => !inattivo(r) || r.daPagare > 0)) + barraFiltri(tutti);
     if (!tutti.length) return h + '<div class="scatola vuoto">Nessuno studente individuale. Con «+ Nuovo studente» crei la sua aula e il link d’iscrizione da mandargli.</div>';
-    h += '<div class="scatola tabella"><table class="t"><thead><tr><th scope="col" style="width:27%">Studente</th><th scope="col" class="solo-pc">Lezioni</th><th scope="col" class="solo-pc">Ultima lezione</th><th scope="col">Pagamento</th><th scope="col">Importo</th><th scope="col">Azioni</th></tr></thead><tbody>';
+    h += '<div class="scatola tabella"><table class="t"><thead><tr><th scope="col" style="width:27%">Studente</th><th scope="col" class="solo-pc">Lezioni</th><th scope="col" class="solo-pc">Ultima lezione</th><th scope="col">Pagamento</th><th scope="col">Saldo</th><th scope="col">Azioni</th></tr></thead><tbody>';
     h += lista.slice(0, S.mostra).map((r) => {
       const co = corsoDi(r.corso), ul = ultimaLezione(co, r);
       return '<tr class="cliccabile' + (S.studente === r.studente ? ' sel' : '') + '" data-act="studente" data-a="' + r.studente + '">'
         + '<th scope="row" class="nome"><b class="' + (r.stato === 'uscito' ? 'barr' : '') + '">' + esc(r.nome + ' ' + r.cognome) + '</b><small>' + esc(co?.materia || co?.nome || '') + '</small></th>'
         + '<td class="solo-pc">' + r.fatte + (r.ore && r.ore !== r.fatte ? '<br><small style="color:#64748b">' + testoOre(r.ore) + '</small>' : '') + '</td><td class="solo-pc">' + (ul ? giornoL(ul) + '<br>' + durata(ul) : '<span class="dur-no">nessuna</span>') + '</td>'
-        + '<td>' + chipPagamento(r) + '</td><td>' + (dovutoOra(r) > 0 ? '<b>' + euro(dovutoOra(r)) + '</b>' : '<span style="color:#64748b">—</span>') + '</td>'
+        + '<td>' + chipPagamento(r) + '</td><td>' + saldoRiga(r) + '</td>'
         + '<td><div class="azioni">' + (co?.meet ? '<a class="ico" data-stop href="/admin/aula/entra/' + r.corso + '" target="_blank" rel="noopener" aria-label="Entra in lezione" title="Entra in lezione">' + ICO.meet + '</a>' : '')
         + '<a class="ico" data-stop href="' + esc(linkWa(r, r.daPagare > 0 ? messaggio(r) : '')) + '" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">' + ICO.wa + '</a>'
         + (dovutoOra(r) > 0 ? '<button class="tasto p" data-act="paga" data-a="' + r.corso + '" data-b="' + r.studente + '" data-c="' + r.daPagare + '">Pagato</button>' : '') + '</div></td></tr>';
@@ -436,7 +476,8 @@ function cliente() {
         + '<button class="tasto chiaro" data-act="copia-invito" data-a="' + c.invito + '">Copia link d’iscrizione</button><button class="tasto chiaro" data-act="modifica-corso" data-a="' + c.id + '">Modifica</button></div></div>'
         + (c.stato === 'chiuso' ? '<div class="avviso g">Chiuso il ' + data(c.chiuso) + ' (10 giorni senza lezioni). Si riapre da solo alla prossima entrata.</div>' : '')
         + '<div class="num4"><div><b>' + c.lezioniFatte + '</b><span>lezioni valide</span></div><div><b>' + attiviI.length + '</b><span>iscritti attivi</span></div><div><b>' + nonContate + '</b><span>' + (nonContate === 1 ? 'lezione non contata' : 'lezioni non contate') + '</span></div>'
-        + '<div style="' + (debito(c) > 0 ? 'background:#fdecec' : '') + '"><b style="color:' + (debito(c) > 0 ? '#b91c1c' : '#166534') + '">' + euro(debito(c)) + '</b><span>da incassare</span></div></div>'
+        + '<div style="' + (debito(c) > 0 ? 'background:#fdecec' : '') + '"><b style="color:' + (debito(c) > 0 ? '#b91c1c' : '#166534') + '">' + euro(debito(c)) + '</b><span>da incassare</span>'
+        + '<span class="n4l"' + (debito(c) > 0 ? '' : ' style="color:#64748b;font-weight:400"') + '>' + testoLez(sommaLez(c.iscritti.filter((i) => dovutoOra(i) > 0))) + '</span></div></div>'
         + '<div class="linguette">' + [['iscritti', 'Iscritti'], ['lezioni', 'Lezioni'], ['pagamenti', 'Pagamenti'], ['usciti', 'Usciti · ' + usciti.length]].map(([k, t]) => '<button class="' + (S.tabGruppo === k ? 'sel' : '') + '" data-act="tab" data-a="' + k + '">' + t + '</button>').join('') + '</div>';
       if (S.tabGruppo === 'iscritti' || S.tabGruppo === 'usciti') h += tabellaIscritti(c, S.tabGruppo === 'iscritti' ? attiviI : usciti)
         + (S.tabGruppo === 'iscritti' ? '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="tasto chiaro p" data-act="gruppo-gia" data-a="' + c.id + '">+ Studente che seguo già</button></div>' : '');
@@ -449,11 +490,11 @@ function cliente() {
   }
   function tabellaIscritti(c, lista) {
     if (!lista.length) return '<p class="vuoto">' + (S.tabGruppo === 'usciti' ? 'Nessuno ha lasciato il gruppo.' : 'Ancora nessuno iscritto: manda il link d’iscrizione.') + '</p>';
-    return '<div class="tabella"><table class="t"><thead><tr><th scope="col" style="width:32%">Studente</th><th scope="col" class="solo-largo">Iscritto dal</th><th scope="col">Verso il pagamento</th><th scope="col">Stato</th><th scope="col">Da pagare</th></tr></thead><tbody>'
+    return '<div class="tabella"><table class="t stretta"><thead><tr><th scope="col" style="width:32%">Studente</th><th scope="col" class="solo-largo">Iscritto dal</th><th scope="col" class="solo-pc" style="white-space:normal">Verso il pagamento</th><th scope="col">Stato</th><th scope="col">Saldo</th></tr></thead><tbody>'
       + lista.map((r) => '<tr class="cliccabile' + (S.studente === r.studente ? ' sel' : '') + '" data-act="studente" data-a="' + r.studente + '"><th scope="row" class="nome"><b class="' + (r.stato === 'uscito' ? 'barr' : '') + '">' + esc(r.nome + ' ' + r.cognome) + '</b>'
         + (r.assenze >= Q.regole.assenzeAvviso && r.stato === 'attivo' ? '<small style="color:#b45309">assente da ' + r.assenze + ' lezioni</small>' : '') + '</th>'
-        + '<td class="solo-largo">' + data(r.dal) + '</td><td><div class="seg">' + Array.from({ length: c.ogni }, (_, k) => '<span style="background:' + (k < (r.verso || 0) ? (r.colore === 'verde' ? '#1d4ed8' : COL[r.colore] || '#94a3b8') : '#e5e7eb') + '"></span>').join('') + '</div></td>'
-        + '<td>' + chipPagamento(r) + '</td><td>' + (dovutoOra(r) > 0 ? '<b>' + euro(dovutoOra(r)) + '</b>' : r.daPagare > 0 ? '<span style="color:#64748b" title="maturato, non ancora da pagare">' + euro(r.daPagare) + ' maturati</span>' : '<span style="color:#64748b">—</span>') + '</td></tr>').join('')
+        + '<td class="solo-largo">' + data(r.dal) + '</td><td class="solo-pc"><div class="seg">' + Array.from({ length: c.ogni }, (_, k) => '<span style="background:' + (k < (r.verso || 0) ? (r.colore === 'verde' ? '#1d4ed8' : COL[r.colore] || '#94a3b8') : '#e5e7eb') + '"></span>').join('') + '</div></td>'
+        + '<td>' + chipPagamento(r) + '</td><td>' + saldoRiga(r) + '</td></tr>').join('')
       + '</tbody></table></div>';
   }
   function rigaLezione(l) {
@@ -511,14 +552,14 @@ function cliente() {
     const lista = (t, l) => '<h2 class="sez">' + t + '</h2><div class="scatola">' + (l.map(rigaBreve).join('') || '<p class="vuoto">Nessuno.</p>') + '</div>';
     h += lista('In ritardo', rossi) + lista('Devono pagare', gialli);
     const arretrate = tutte.filter((r) => r.arretrate && r.arretrate.daPagare > 0 && r.colore !== 'giallo' && r.colore !== 'rosso');
-    if (arretrate.length) h += lista('Lezioni precedenti da pagare', arretrate.map((r) => ({ ...r, daPagare: r.arretrate.daPagare })));
+    if (arretrate.length) h += lista('Lezioni precedenti da pagare', arretrate.map((r) => ({ ...r, daPagare: r.arretrate.daPagare, soloPrec: true })));
     const avvisi = tutte.filter((r) => r.assenze >= Q.regole.assenzeAvviso && r.stato === 'attivo');
     if (avvisi.length) h += '<h2 class="sez">Forse hanno lasciato</h2><div class="scatola">' + avvisi.map((r) => '<div class="riga"><div class="t1"><b>' + esc(r.nome + ' ' + r.cognome) + '</b><small>' + esc(r.corsoNome) + ' · assente alle ultime ' + r.assenze + ' lezioni</small></div><button class="tasto p" data-act="esci" data-a="' + r.corso + '" data-b="' + r.studente + '">Ha lasciato</button></div>').join('') + '</div>';
     return h;
   }
   function rigaBreve(r) {
-    return '<div class="riga cliccabile" data-act="studente" data-a="' + r.studente + '"><span class="pall" style="width:10px;height:10px;background:' + (COL[r.colore] || '#94a3b8') + '"></span><div class="t1"><b>' + esc(r.nome + ' ' + r.cognome) + '</b><small>' + esc(nomeCorso(r)) + (r.ritardo ? ' · da ' + r.ritardo + ' giorni' : '') + '</small></div>'
-      + (r.daPagare > 0 ? '<b>' + euro(r.daPagare) + '</b><a class="ico" data-stop href="' + esc(linkWa(r, messaggio(r))) + '" target="_blank" rel="noopener" aria-label="WhatsApp">' + ICO.wa + '</a><button class="tasto p" data-act="paga" data-a="' + r.corso + '" data-b="' + r.studente + '" data-c="' + r.daPagare + '">Pagato</button>' : '') + '</div>';
+    return '<div class="riga cliccabile" data-act="studente" data-a="' + r.studente + '"><span class="pall" style="width:10px;height:10px;background:' + (COL[r.colore] || '#94a3b8') + '"></span><div class="t1"><b>' + esc(r.nome + ' ' + r.cognome) + '</b><small>' + esc(nomeCorso(r)) + (r.ritardo ? ' · da ' + r.ritardo + (r.ritardo === 1 ? ' giorno' : ' giorni') : '') + '</small></div>'
+      + (r.daPagare > 0 ? cellaSaldo(r.daPagare, contaLez(r), 0) + '<a class="ico" data-stop href="' + esc(linkWa(r, messaggio(r))) + '" target="_blank" rel="noopener" aria-label="WhatsApp">' + ICO.wa + '</a><button class="tasto p" data-act="paga" data-a="' + r.corso + '" data-b="' + r.studente + '" data-c="' + r.daPagare + '">Pagato</button>' : '') + '</div>';
   }
 
   function vRubrica() {
@@ -526,17 +567,18 @@ function cliente() {
     const lista = Q.rubrica.map((s) => ({ ...s, righe: righeDi(s.id) })).filter((s) => !t || norm(s.nome + ' ' + s.cognome + ' ' + s.email + ' ' + s.telefono).includes(t))
       .sort((a, b) => (a.cognome + a.nome).localeCompare(b.cognome + b.nome));
     return '<input data-in="rubrica" value="' + esc(S.rubricaCerca || '') + '" placeholder="Filtra per nome, email o telefono" style="max-width:420px">'
-      + '<div class="scatola tabella"><table class="t"><thead><tr><th scope="col" style="width:28%">Studente</th><th scope="col">Corsi</th><th scope="col">Telefono</th><th scope="col">Da pagare</th><th scope="col" class="solo-largo">Iscritto dal</th></tr></thead><tbody>'
+      + '<div class="scatola tabella"><table class="t"><thead><tr><th scope="col" style="width:28%">Studente</th><th scope="col">Corsi</th><th scope="col">Telefono</th><th scope="col">Saldo</th><th scope="col" class="solo-largo">Iscritto dal</th></tr></thead><tbody>'
       + lista.map((s) => { const deve = s.righe.reduce((x, r) => x + dovutoOra(r), 0); return '<tr class="cliccabile' + (S.studente === s.id ? ' sel' : '') + '" data-act="studente" data-a="' + s.id + '"><th scope="row" class="nome"><b>' + esc(s.cognome + ' ' + s.nome) + '</b><small>' + esc(s.email || '') + '</small></th>'
         + '<td>' + (s.righe.map((r) => esc(r.corsoNome) + (r.stato === 'uscito' ? ' (uscito)' : '')).join(', ') || '<span style="color:#64748b">nessuno</span>') + '</td><td>' + esc(s.telefono || '') + '</td>'
-        + '<td>' + (deve > 0 ? '<b>' + euro(deve) + '</b>' : '—') + '</td><td>' + data((s.creato || '').slice(0, 10)) + '</td></tr>'; }).join('')
+        + '<td>' + (s.righe.length ? (deve > 0 ? cellaSaldo(deve, sommaLez(s.righe.filter((r) => dovutoOra(r) > 0)), 0) : cellaSaldo(0, sommaLez(s.righe.filter((r) => r.daPagare > 0)), s.righe.reduce((x, r) => x + r.daPagare, 0))) : '—')
+        + '</td><td class="solo-largo">' + data((s.creato || '').slice(0, 10)) + '</td></tr>'; }).join('')
       + '</tbody></table>' + (lista.length ? '' : '<p class="vuoto">Nessuno studente.</p>') + '</div>';
   }
 
   function vPagamenti() {
     const daInc = Q.righe.reduce((s, r) => s + r.daPagare, 0);
     return '<div class="kpi" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="k-v" data-act="nulla"><span>Incassato questo mese</span><b>' + euro(Q.mesi.find((m) => m.mese === Q.oggi.slice(0, 7))?.totale || 0) + '</b></button>'
-      + '<button class="k-g" data-act="filtro" data-a="pagare"><span>Da incassare</span><b>' + euro(daInc) + '</b></button></div>'
+      + '<button class="k-g" data-act="filtro" data-a="pagare"><span>Da incassare</span><b>' + euro(daInc) + '</b><small>' + testoLez(sommaLez(Q.righe.filter((r) => r.daPagare > 0))) + '</small></button></div>'
       + '<h2 class="sez">Per mese</h2><div class="scatola">' + (Q.mesi.map((m) => '<div class="riga"><div class="t1"><b>' + new Date(m.mese + '-15').toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }) + '</b><small>' + m.n + (m.n === 1 ? ' pagamento' : ' pagamenti') + '</small></div><b>' + euro(m.totale) + '</b></div>').join('') || '<p class="vuoto">Nessun incasso ancora.</p>') + '</div>'
       + '<h2 class="sez">Ultimi pagamenti</h2><div class="scatola">' + tabellaPagamenti(Q.pagamenti.slice(0, 120)) + '</div>';
   }
@@ -607,7 +649,7 @@ function cliente() {
     const senzaAccount = rr.find((r) => !r.account && r.invito && r.stato === 'attivo');
     if (senzaAccount) h += '<div class="avviso b" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>Non ha ancora l’account sul sito. Mandagli il suo link personale: iscrivendosi trova già il suo storico.</span>'
       + '<button class="tasto p" data-act="copia-personale" data-a="' + esc(corsoDi(senzaAccount.corso)?.invito || '') + '" data-b="' + esc(senzaAccount.invito) + '">Copia il link</button></div>';
-    if (deve > 0) h += '<div class="blocco ' + (peggio?.colore === 'rosso' ? 'r' : 'g') + '" style="flex-direction:row;justify-content:space-between;align-items:center"><div><b style="font-size:15px;color:' + (peggio?.colore === 'rosso' ? '#b91c1c' : '#92400e') + '">Deve ' + euro(deve) + '</b>'
+    if (deve > 0) h += '<div class="blocco ' + (peggio?.colore === 'rosso' ? 'r' : 'g') + '" style="flex-direction:row;justify-content:space-between;align-items:center"><div><b style="font-size:15px;color:' + (peggio?.colore === 'rosso' ? '#b91c1c' : '#92400e') + '">Deve ' + euro(deve) + ' · ' + testoLez(sommaLez(rr.filter((r) => dovutoOra(r) > 0))) + '</b>'
       + '<div style="font-size:12px">' + (peggio ? (peggio.colore === 'rosso' ? 'in ritardo da ' + peggio.ritardo + ' giorni' : 'scadenza raggiunta') : '') + '</div></div></div>';
     for (const r of rr) {
       const co = corsoDi(r.corso);
@@ -615,7 +657,8 @@ function cliente() {
       // per ogni lezione l'elenco non può fermarsi alle ultime 5)
       const lez = (co?.recenti || []).filter((l) => l.giorno >= r.dal && (!r.al || l.giorno <= r.al));
       h += '<div class="blocco"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + esc(r.tipo === 'gruppo' ? r.corsoNome : 'Lezioni individuali') + '</b>' + chipPagamento(r) + '</div>'
-        + '<div style="font-size:13px;line-height:1.55">' + euro(r.prezzo) + ' a lezione · ' + r.fatte + (r.fatte === 1 ? ' lezione contata' : ' lezioni contate') + (r.ore && r.ore !== r.fatte ? ' (' + testoOre(r.ore) + ')' : '') + (r.tipo === 'gruppo' && co && co.lezioniFatte > r.vede ? ' · vede ' + r.vede + ' lezioni su ' + co.lezioniFatte : '') + ' · pagato ' + euro(r.pagato) + (dovutoOra(r) > 0 ? ' · <b>deve ' + euro(dovutoOra(r)) + '</b>' : r.daPagare > 0 ? ' · maturati ' + euro(r.daPagare) : '') + (r.credito ? ' · <b>' + r.credito + (r.credito === 1 ? ' ora pagata' : ' ore pagate') + ' in anticipo</b>' : '')
+        + dueNumeri(r)
+        + '<div style="font-size:13px;line-height:1.55">' + euro(r.prezzo) + ' a lezione · ' + r.fatte + (r.fatte === 1 ? ' lezione contata' : ' lezioni contate') + (r.ore && r.ore !== r.fatte ? ' (' + testoOre(r.ore) + ')' : '') + (r.tipo === 'gruppo' && co && co.lezioniFatte > r.vede ? ' · vede ' + r.vede + ' lezioni su ' + co.lezioniFatte : '') + ' · pagato ' + euro(r.pagato) + (r.credito ? ' · <b>' + r.credito + (r.credito === 1 ? ' ora pagata' : ' ore pagate') + ' in anticipo</b>' : '')
         + (r.arretrate && r.arretrate.richieste ? '<br>Lezioni precedenti: ' + r.arretrate.n + ' aperte' + (r.arretrate.daPagare ? ', ' + euro(r.arretrate.daPagare) + ' in attesa del bonifico' : '') : '')
         + '<br><span style="color:#64748b">Causale ' + esc(r.causale) + ' · ' + (r.tipo === 'gruppo' && r.dalN ? 'dalla lezione ' + r.dalN : 'dal ' + data(r.dal)) + (r.al ? ' al ' + data(r.al) : '') + '</span></div>'
         + (r.tipo === 'individuale' ? '<div class="et" style="margin-top:2px">Lezioni · ' + lez.filter((l) => !l.annullata).length + '</div>' : '')
