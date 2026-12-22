@@ -3,6 +3,7 @@
 //    e si salda nell'Aula come sempre. Gli estranei continuano a prenotare a pagamento da /prenota (worker/prenotazioni.mjs).
 //  - I due calendari si parlano: un'ora prenotata da uno studente, o tolta da Carmine, non è più prenotabile a pagamento
 //    (occupatoOrario, usato da worker/prenotazioni.mjs); un'ora pagata dal sito non è più prenotabile dagli studenti.
+//  - Aperto a tutti gli studenti con un corso individuale dal 22/12/2026 (prima in prova per i soli account GM).
 //  - Regole di Carmine: lun-sab 9-13 e 14-18, nessun preavviso, disdetta fino all'inizio; un'ora prenotata e non disdetta
 //    si conta come lezione fatta quando comincia (/aula-orario-attiva, chiamata dal cron dell'Aula).
 // Qui c'è solo l'archivio (rotte /aula-orario-* del Durable Object) e le funzioni pure; Google Calendar, email e
@@ -16,7 +17,7 @@ const nuovoId = () => crypto.randomUUID().replace(/-/g, '').slice(0, 16);
 const ORE_BASE = [9, 10, 11, 12, 14, 15, 16, 17]; // 9-13 e 14-18: l'ultima lezione comincia alle 17
 export const ORARIO = {
   base: { 0: [], 1: ORE_BASE, 2: ORE_BASE, 3: ORE_BASE, 4: ORE_BASE, 5: ORE_BASE, 6: ORE_BASE },
-  aperto: 'gm',                                   // gm = in prova, prenotano solo gli account GM; tutti; spento
+  aperto: 'tutti',                                // tutti = ogni studente con un corso individuale (dal 22/12/2026); gm = solo gli account GM; spento
   regole: { settimane: 4, preavviso: 0, disdetta: 0 }, // ore di preavviso per prenotare e per disdire (0 = fino all'inizio)
   maxFuture: 20,                                  // prenotazioni future per studente (tetto di sicurezza)
   oreLezione: 4,                                  // ore al massimo per una lezione (come ORE_MAX dell'Aula)
@@ -82,6 +83,14 @@ export function creaTabelleOrario(sql) {
   `);
   // ore prenotate e non disdette che hanno fatto contare la lezione: una lezione così non si annulla per la durata breve
   try { sql.exec('ALTER TABLE aula_lezioni ADD COLUMN prenotate INTEGER DEFAULT 0'); } catch { /* già presente */ }
+  // Apertura a tutti gli studenti con un corso individuale (22/12/2026, Carmine dopo la prova con i GM: «Pubblica per tutti»).
+  // Una volta sola: poi vale quello che Carmine sceglie in «Orario base e regole».
+  try {
+    if (![...sql.exec("SELECT valore FROM aula_impostazioni WHERE chiave = 'orario_per_tutti'")].length) {
+      sql.exec("INSERT INTO aula_impostazioni (chiave, valore) VALUES ('orario_aperto', 'tutti') ON CONFLICT(chiave) DO UPDATE SET valore = 'tutti'");
+      sql.exec("INSERT INTO aula_impostazioni (chiave, valore) VALUES ('orario_per_tutti', '1')");
+    }
+  } catch { /* archivio senza le impostazioni dell'Aula (prove) */ }
 }
 
 const leggiJson = (testo, riserva) => { try { const v = JSON.parse(testo); return v && typeof v === 'object' ? v : riserva; } catch { return riserva; } };

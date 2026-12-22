@@ -38,7 +38,7 @@ function conStudente(t, nome = 'giulia') {
 
 test('orario base, ore tolte e riaperte, ore in più', () => {
   const t = archivio(), q = () => t.aula('/aula-orario-quadro', { adesso: ADESSO });
-  assert.equal(q().aperto, 'gm', 'si parte in prova: prenotano solo gli account GM');
+  assert.equal(q().aperto, 'tutti', 'aperto a tutti gli studenti con un corso individuale');
   assert.deepEqual(q().base[3], [9, 10, 11, 12, 14, 15, 16, 17]);
   assert.deepEqual(q().base[0], []);
   assert.equal(q().adesso, '2027-01-13T10');
@@ -66,7 +66,11 @@ test('orario base, ore tolte e riaperte, ore in più', () => {
 test('chi può prenotare, ore libere, prenotazione, disdetta', () => {
   const t = archivio(), giulia = conStudente(t), marco = conStudente(t, 'marco');
   const liberi = (c) => t.aula('/aula-orario-liberi', { adesso: ADESSO, ...c });
+  // un account senza corso individuale non vede il riquadro, nemmeno con l'orario aperto a tutti
+  assert.equal(liberi({ studente: null, email: 'ospite@x.it' }).attivo, false);
+  assert.equal(liberi({ studente: giulia, email: 'giulia@x.it' }).attivo, true, 'lo studente con un corso individuale prenota');
   // in prova: lo studente no, l'account GM sì
+  t.aula('/aula-orario-base', { base: O.ORARIO.base, aperto: 'gm', regole: O.ORARIO.regole });
   assert.equal(liberi({ studente: giulia, email: 'giulia@x.it' }).attivo, false);
   assert.equal(t.aula('/aula-orario-prenota', { studente: giulia, email: 'giulia@x.it', k: '2027-01-14T15', adesso: ADESSO }).motivo, 'accesso');
   const gm = liberi({ studente: null, email: 'gm@x.it', gm: true });
@@ -184,7 +188,11 @@ test('lo studente prenota e disdice dal sito (senza Google collegato)', async ()
   const chiama = (p, io, id, corpo) => Api.apiOrarioStudente({ method: corpo ? 'POST' : 'GET', json: async () => corpo }, {}, ctx, p, { aDO, json, io, id, privato: {} });
   // senza accesso
   assert.equal((await chiama('/api/aula/orario', null, null)).stato, 401);
+  // aperto a tutti: lo studente con un corso individuale vede il riquadro, senza l'etichetta della prova
+  const aperto = (await chiama('/api/aula/orario', { email: 'giulia@x.it' }, giulia)).dati;
+  assert.deepEqual([aperto.attivo, aperto.prova], [true, false]);
   // in prova lo studente non vede nulla; il GM sì
+  t.aula('/aula-orario-base', { base: O.ORARIO.base, aperto: 'gm', regole: O.ORARIO.regole });
   assert.equal((await chiama('/api/aula/orario', { email: 'giulia@x.it' }, giulia)).dati.attivo, false);
   const gm = { email: 'gm@x.it', nome: 'Carmine', gm: true };
   const d = (await chiama('/api/aula/orario', gm, null)).dati;
