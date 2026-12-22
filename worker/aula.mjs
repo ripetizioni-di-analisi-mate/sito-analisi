@@ -20,7 +20,7 @@ import { leggiFatturazione } from './fatturazione.mjs';
 import { stanzaMeet, stanzeMeet, eliminaStanzaMeet } from './prenotazioni.mjs';
 import { meetCollegato } from './aula-meet.mjs';
 import { paginaPannello } from './aula-pannello.mjs';
-import { sincronizzaAula, statoDrive, idDrive, linkDrive, assegnaPdfDaPannello, caricaPdfLezione, MAX_PDF_CARICA } from './aula-drive.mjs';
+import { sincronizzaAula, statoDrive, idDrive, linkDrive, assegnaPdfDaPannello, caricaPdfLezione, MAX_PDF_CARICA, leggiVideoDrive } from './aula-drive.mjs';
 import { creaFatturaFic, impostazioneFic, personaFic } from './fatture.mjs';
 import { apriPagamento, eventoAula, riconciliaAula } from './aula-stripe.mjs';
 
@@ -362,6 +362,10 @@ export function archivioAula(o, pathname, c) {
         corso: { id: co.id, tipo: co.tipo, nome: co.nome, materia: co.materia, orari: co.orari, stato: co.stato, prezzo: co.prezzo, ogni: co.ogni, meet: Boolean(co.meet) },
         stato: 'attivo', dal: lez.length ? lez[lez.length - 1].giorno : oggi, al: null, causale: '', quadro, lezioni: lez, precedenti: [], prezzoArretrata: AULA.arretrata,
       } };
+    }
+    case '/aula-lezione-file': { // file di video e PDF di una lezione, per il visore del pannello (anche di una lezione annullata)
+      const l = o.riga('SELECT video, pdf FROM aula_lezioni WHERE id = ?', c.lezione);
+      return { ok: Boolean(l), video: l?.video || '', pdf: l?.pdf || '' };
     }
     case '/aula-gm-video': { // file del video di una lezione, per l'account GM (nessuna richiesta di accesso da registrare)
       const l = o.riga('SELECT video FROM aula_lezioni WHERE id = ? AND annullata = 0', c.lezione);
@@ -1122,6 +1126,12 @@ export async function gestisciAula(req, env, ctx, p, h) {
       const r = await aDO(env, '/aula-entra', { corso: p.split('/').pop(), chi: 'docente', verifica: await meetCollegato(env, aDO).catch(() => false) });
       if (r.ok && r.meet) return Response.redirect(r.meet, 302);
       return pagina('<h1>Aula</h1><p>Lezione registrata, ma il corso non ha ancora il link di Google Meet. Aggiungilo dal pannello.</p><p><a class="tasto" href="/admin/aula">Torna al pannello</a></p>', 'Aula');
+    }
+    // Video di una lezione guardato dentro il pannello (22/12/2026): il file resta privato su Drive e passa da qui.
+    if (p.startsWith('/admin/aula/video/') && (req.method === 'GET' || req.method === 'HEAD')) {
+      const l = await aDO(env, '/aula-lezione-file', { lezione: p.split('/').pop() });
+      const r = l.video ? await leggiVideoDrive(env, aDO, l.video, req.headers.get('range') || '').catch((e) => { console.log('aula video', String(e?.message || e)); return null; }) : null;
+      return r || new Response('Video non disponibile', { status: 404, headers: { 'cache-control': 'no-store' } });
     }
     if (p === '/admin/aula/api/quadro') {
       const q = await aDO(env, '/aula-quadro', {});

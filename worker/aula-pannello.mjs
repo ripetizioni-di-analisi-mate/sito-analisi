@@ -144,7 +144,21 @@ dialog h2{margin:0 0 6px;font-size:18px}dialog.largo{max-width:660px}
 .riga[data-drop-lez].sopra{background:#eff6ff;box-shadow:inset 0 0 0 2px #1d4ed8}.riga.carica{opacity:.55;pointer-events:none}
 .pl-riga{display:grid;grid-template-columns:24px 70px 1fr auto;gap:8px;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid #f1f5f9}
 .pl-riga input.st-imp{height:32px;font-size:13px;padding:0 8px}.pl-riga b{color:#1d4ed8}.pl-riga .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155}.pl-riga small{color:#64748b}
+button.mat{border:0;font-family:inherit;cursor:pointer;gap:4px;padding:0 9px 0 7px}button.mat svg{flex:none}
+button.mat-ok:hover{background:#c5e9d1}.blocco button.mat-ok:hover{background:#c5e9d1}button.mat:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+dialog.visore{max-width:none;max-height:none;width:min(1180px,calc(100% - 32px));height:min(92vh,860px);padding:0;overflow:hidden;background:#0f172a}
+dialog.visore[open]{display:flex;flex-direction:column}dialog.visore::backdrop{background:rgba(15,23,42,.6)}
+.vs-testa{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px;background:#fff;flex:none}
+.vs-tit{flex:1;min-width:0}.vs-tit b,.vs-tit small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vs-tit b{font-size:15px}.vs-tit small{font-size:12px;color:#64748b;margin-top:1px}
+.vs-seg{display:inline-flex;background:#f1f5f9;border-radius:10px;padding:3px;flex:none}
+.vs-seg button{all:unset;cursor:pointer;height:28px;line-height:28px;padding:0 13px;border-radius:8px;font-size:13px;font-weight:600;color:#475569}
+.vs-seg button[aria-pressed="true"]{background:#fff;color:#0f172a;box-shadow:0 1px 2px rgba(15,23,42,.14)}.vs-seg button:focus-visible{outline:2px solid #1d4ed8}
+.vs-corpo{flex:1;min-height:0;position:relative;background:#0f172a}.vs-corpo.pdf{background:#e5e7eb}
+.vs-corpo video,.vs-corpo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vs-corpo video{background:#000}
+.vs-att{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;color:#cbd5e1;font-size:14px}
+.vs-nota{position:absolute;left:0;right:0;top:0;z-index:1;margin:0;padding:7px 16px;background:#1e293b;color:#e2e8f0;font-size:12.5px}.vs-nota+iframe{top:32px;height:calc(100% - 32px)}
 .solo-tel{display:none}
+@media (max-width:700px){dialog.visore{width:100%;height:100%;border-radius:0}.vs-testa{flex-wrap:wrap;padding:8px 10px 8px 12px;gap:8px}.vs-tit{flex-basis:calc(100% - 44px);order:-2}.vs-testa .ico{order:-1}}
 @media (max-width:1500px){.solo-largo{display:none}}
 @media (max-width:1180px){
   .scheda{position:fixed;top:0;right:0;bottom:0;max-height:none;height:100vh;border-radius:0;z-index:40;box-shadow:-10px 0 30px rgba(15,23,42,.18);width:min(400px,100vw);max-width:none}
@@ -178,6 +192,7 @@ export function paginaPannello() {
   </div>
 </div>
 <dialog id="dlg"></dialog>
+<dialog id="visore" class="visore" aria-label="Video e PDF della lezione"></dialog>
 <script>var __name = function (f) { return f; };
 (${cliente.toString()})();</script>
 </body></html>`;
@@ -196,6 +211,9 @@ function cliente() {
     meet: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="M16 10l5-3v10l-5-3"></path></svg>',
     matita: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>',
     wa: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"></path></svg>',
+    chiudi: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>',
+    video: '<svg width="9" height="10" viewBox="0 0 9 10" fill="currentColor" aria-hidden="true"><path d="M0 .9v8.2a.6.6 0 0 0 .9.5l7.2-4.1a.6.6 0 0 0 0-1L.9.4a.6.6 0 0 0-.9.5z"></path></svg>',
+    pdf: '<svg width="10" height="12" viewBox="0 0 10 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M1 .9h5l3 3v7.2H1z"></path><path d="M6 .9v3h3"></path></svg>',
   };
   let Q = null;
   const TOLTE = new Set(); // stanze appena eliminate: la ricerca del calendario le restituisce ancora per qualche secondo
@@ -245,10 +263,16 @@ function cliente() {
     return l.annullata ? '<span class="dur-no">annullata</span>' : '<span class="dur-ok">contata</span>';
   }
   // PDF e video della lezione: scuro finché non sono nel registro dello studente, verde quando ci sono.
-  function chipMat(ok, t) { return '<span class="mat ' + (ok ? 'mat-ok' : 'mat-no') + '" title="' + t + (ok ? ' pubblicato nel registro dello studente' : ' non ancora pubblicato') + '">' + t + '</span>'; }
+  // Il segno verde è un tasto (22/12/2026, richiesta di Carmine: «visualizzare videolezioni e PDF nel gestionale, non
+  // vedere solo se ci sono o no»): apre il video o il PDF nel visore del pannello.
+  function chipMat(ok, t, l) {
+    if (!ok) return '<span class="mat mat-no" title="' + t + ' non ancora pubblicato">' + t + '</span>';
+    const k = t === 'PDF' ? 'pdf' : 'video';
+    return '<button type="button" class="mat mat-ok" data-act="vedi" data-a="' + esc(l.id) + '" data-b="' + k + '" title="' + (k === 'pdf' ? 'Apri il PDF' : 'Guarda il video') + ' qui nel pannello">' + ICO[k] + t + '</button>';
+  }
   // Lezioni dello storico (18/12/2026, richiesta di Carmine): grigie finché non hanno video o PDF, poi «accese» come le altre.
   const spenta = (l) => Boolean(l.storico && !l.pdf && !l.video);
-  function segniMat(l) { return l.annullata || spenta(l) ? '' : '<span class="mats">' + chipMat(l.video, 'Video') + chipMat(l.pdf, 'PDF') + '</span>'; }
+  function segniMat(l) { return l.annullata || spenta(l) ? '' : '<span class="mats">' + chipMat(l.video, 'Video', l) + chipMat(l.pdf, 'PDF', l) + '</span>'; }
   // Pagamento della lezione per lo studente (17/12/2026): interruttore acceso con l'importo (che si tocca per cambiarlo),
   // spento «da pagare»; «col saldo» = coperta dai pagamenti senza lezione (carta, bonifici, «Pagato»).
   function chipPag(r, l) {
@@ -482,7 +506,7 @@ function cliente() {
       + (l.verifica === 'breve' ? '<button class="tasto chiaro p" data-act="conta" data-a="' + l.id + '">Contala</button>' : '<button class="tasto chiaro p" data-act="conta" data-a="' + l.id + '">Va bene</button><button class="tasto chiaro p" data-act="annulla" data-a="' + l.id + '" data-b="1">Non contarla</button>') + '</div>').join('') + '</div>';
     if (Q.pdfAttesa && Q.pdfAttesa.length) h += '<h2 class="sez">PDF da assegnare</h2><div class="scatola">' + Q.pdfAttesa.map((p) => '<div class="riga" style="flex-wrap:wrap"><div class="t1"><b>' + esc(p.nome || 'PDF') + '</b><small>Caricato ' + esc(quando(p.creato)) + (p.motivo ? ' · ' + esc(p.motivo) : '') + '</small>'
       + '<select id="pdf-' + esc(p.file) + '" style="margin-top:6px;height:36px;font-size:13px">' + Q.lezioniRecenti.map((l) => '<option value="' + esc(l.id) + '"' + (l.id === p.proposta ? ' selected' : '') + '>' + esc(l.nome + ' · ' + quando(l.inizio)) + (l.pdf ? ' (ha già un PDF)' : '') + '</option>').join('') + '</select></div>'
-      + '<a class="tasto chiaro p" target="_blank" rel="noopener" href="https://drive.google.com/file/d/' + esc(p.file) + '/view">Apri</a><button class="tasto p" data-act="pdf-assegna" data-a="' + esc(p.file) + '">Assegna</button><button class="tasto chiaro p" data-act="pdf-ignora" data-a="' + esc(p.file) + '">Non è di una lezione</button></div>').join('') + '</div>';
+      + '<button class="tasto chiaro p" data-act="vedi-file" data-a="' + esc(p.file) + '" data-b="' + esc(p.nome || 'PDF') + '">Apri</button><button class="tasto p" data-act="pdf-assegna" data-a="' + esc(p.file) + '">Assegna</button><button class="tasto chiaro p" data-act="pdf-ignora" data-a="' + esc(p.file) + '">Non è di una lezione</button></div>').join('') + '</div>';
     if (Q.bonifici.length) h += '<div class="avviso g" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>' + (Q.bonifici.length === 1 ? '1 bonifico da abbinare' : Q.bonifici.length + ' bonifici da abbinare') + '</span><button class="tasto p" data-act="vai" data-a="bonifici">Abbina</button></div>';
     const lista = (t, l) => '<h2 class="sez">' + t + '</h2><div class="scatola">' + (l.map(rigaBreve).join('') || '<p class="vuoto">Nessuno.</p>') + '</div>';
     h += lista('In ritardo', rossi) + lista('Devono pagare', gialli);
@@ -889,6 +913,34 @@ function cliente() {
       + '<div style="display:flex;gap:8px;margin-top:12px"><button class="tasto" id="cop">Copia il link</button><button class="tasto chiaro" data-act="chiudi-dlg">Fatto</button></div>');
     dlg.querySelector('#cop').onclick = (e) => { navigator.clipboard.writeText(link); e.target.textContent = 'Copiato'; };
   }
+  // ---------- Visore di video e PDF dentro il pannello (22/12/2026, richiesta di Carmine) ----------
+  // PDF: anteprima di Drive (il PDF ha il link aperto). Video: resta privato su Drive e passa dal sito
+  // (/admin/aula/video/<lezione>, solo con la sessione della dashboard); se da lì non si legge, il visore ripiega
+  // sul lettore di Drive, che funziona nel browser dove Carmine è entrato con il suo account Google.
+  const visore = $('#visore');
+  const drv = (f, modo) => 'https://drive.google.com/file/d/' + encodeURIComponent(f) + '/' + (modo || 'view');
+  let VS = null; // { titolo, sotto, video: { file, src } | null, pdf: file | null, parte: 'video' | 'pdf' }
+  function disegnaVisore() {
+    const v = VS, parte = v.parte, file = parte === 'video' ? v.video.file : v.pdf;
+    visore.innerHTML = '<div class="vs-testa"><div class="vs-tit"><b>' + esc(v.titolo) + '</b><small>' + esc(v.sotto) + '</small></div>'
+      + (v.video && v.pdf ? '<div class="vs-seg" role="group" aria-label="Video o PDF">' + ['video', 'pdf'].map((k) => '<button type="button" data-act="visore-parte" data-a="' + k + '" aria-pressed="' + (parte === k) + '">' + (k === 'video' ? 'Video' : 'PDF') + '</button>').join('') + '</div>' : '')
+      + '<a class="tasto chiaro p" target="_blank" rel="noopener" href="' + drv(file) + '">Apri su Drive</a>'
+      + '<button type="button" class="ico" data-act="chiudi-visore" aria-label="Chiudi" title="Chiudi">' + ICO.chiudi + '</button></div>'
+      + '<div class="vs-corpo ' + parte + '"></div>';
+    const corpo = visore.querySelector('.vs-corpo');
+    if (parte === 'pdf') { corpo.innerHTML = '<iframe title="PDF della lezione" src="' + drv(file, 'preview') + '"></iframe>'; return; }
+    corpo.innerHTML = '<p class="vs-att">Carico il video…</p><video controls playsinline preload="metadata" src="' + esc(v.video.src) + '"></video>';
+    const el = corpo.querySelector('video');
+    el.addEventListener('loadedmetadata', () => { const a = corpo.querySelector('.vs-att'); if (a) a.remove(); });
+    el.addEventListener('error', () => {
+      if (VS !== v || v.parte !== 'video') return;
+      corpo.innerHTML = '<p class="vs-nota">Il video si apre con il lettore di Google Drive. Se non parte, premi «Apri su Drive».</p><iframe title="Video della lezione" src="' + drv(file, 'preview') + '" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    }, { once: true });
+  }
+  function apriVisore(v) { VS = v; disegnaVisore(); if (!visore.open) visore.showModal(); }
+  visore.addEventListener('close', () => { VS = null; visore.innerHTML = ''; }); // toglie anche il video, che così si ferma
+  visore.addEventListener('click', (e) => { if (e.target === visore) visore.close(); });
+
   // ---------- PDF delle lezioni trascinati nel pannello (18/12/2026, richiesta di Carmine; i video restano con il link di Drive) ----------
   async function caricaPdf(lezione, file) {
     if (!file) return { errore: 'Nessun file.' };
@@ -1128,6 +1180,17 @@ function cliente() {
     chiudi: () => { S.studente = ''; disegna(); },
     nulla: () => {},
     'chiudi-dlg': () => dlg.close(),
+    // Video e PDF di una lezione nel visore (22/12/2026): si apre sulla parte toccata, con il passaggio all'altra se c'è.
+    vedi: (id, parte) => {
+      let c = null, l = null; for (const x of Q.corsi) { const y = x.recenti.find((r) => r.id === id); if (y) { c = x; l = y; } }
+      if (!l || (!l.video && !l.pdf)) return;
+      apriVisore({ titolo: 'Lezione ' + (l.n || '') + (l.contenuto ? ' · ' + l.contenuto : ''), sotto: c.nome + ' · ' + giornoL(l),
+        video: l.video ? { file: l.video, src: '/admin/aula/video/' + encodeURIComponent(l.id) } : null, pdf: l.pdf || null,
+        parte: (parte === 'pdf' && l.pdf) || !l.video ? 'pdf' : 'video' });
+    },
+    'vedi-file': (file, nome) => { if (file) apriVisore({ titolo: nome || 'PDF', sotto: 'PDF da assegnare a una lezione', video: null, pdf: file, parte: 'pdf' }); },
+    'visore-parte': (parte) => { if (VS && VS.parte !== parte && (parte === 'pdf' ? VS.pdf : VS.video)) { VS.parte = parte; disegnaVisore(); } },
+    'chiudi-visore': () => visore.close(),
     // Pagamento ricevuto fuori dal sito (20/12/2026): si scrive in ore o in euro. Ciò che avanza dopo le lezioni già fatte
     // resta come ore pagate in anticipo: le prossime lezioni risultano saldate da sole.
     paga: (corso, studente, importo, bonifico) => {
@@ -1354,10 +1417,10 @@ function cliente() {
       const n = document.querySelector('[data-in="rubrica"]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); }
     }
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.studente && !dlg.open && document.activeElement?.id !== 'cerca') { S.studente = ''; disegna(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.studente && !dlg.open && !visore.open && document.activeElement?.id !== 'cerca') { S.studente = ''; disegna(); } });
   window.addEventListener('hashchange', () => { leggiIndirizzo(); disegna(); });
 
   leggiIndirizzo();
   carica();
-  setInterval(() => { if (!dlg.open && !['cerca'].includes(document.activeElement?.id) && !document.activeElement?.dataset?.in) carica(); }, 60000);
+  setInterval(() => { if (!dlg.open && !visore.open && !['cerca'].includes(document.activeElement?.id) && !document.activeElement?.dataset?.in) carica(); }, 60000);
 }

@@ -216,6 +216,26 @@ export async function caricaPdfLezione(env, aDO, { lezione, nome, dati }) {
   return { ok: true, pdf: file.id, link: linkDrive(file.id) };
 }
 
+// Video di una lezione letto da Drive con il permesso del sito, per guardarlo dentro il pannello (22/12/2026, richiesta
+// di Carmine: «deve essere possibile visualizzare videolezioni e PDF nel gestionale»). Il video resta privato su Drive:
+// qui passa solo a chi ha la sessione della dashboard. Si inoltra l'intestazione Range, così il lettore del browser
+// può spostarsi avanti e indietro senza scaricare tutto il file. null = non leggibile (il pannello ripiega su Drive).
+export async function leggiVideoDrive(env, aDO, file, range) {
+  if (!file || !(await driveCollegato(env, aDO))) return null;
+  const token = await tokenGoogle(env, aDO);
+  if (!token) return null;
+  const r = await fetch(`${API}/files/${file}?alt=media&supportsAllDrives=true`, { headers: { authorization: `Bearer ${token}`, ...(range ? { range } : {}) } });
+  const tipo = r.headers.get('content-type') || '';
+  if (!r.ok || !/^video\//i.test(tipo)) {
+    console.log('aula video leggi', r.status, tipo.slice(0, 60));
+    await r.body?.cancel().catch(() => {});
+    return null;
+  }
+  const h = new Headers({ 'content-type': tipo, 'accept-ranges': 'bytes', 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex', 'content-disposition': 'inline' });
+  for (const k of ['content-length', 'content-range']) { const v = r.headers.get(k); if (v) h.set(k, v); }
+  return new Response(r.body, { status: r.status === 206 ? 206 : 200, headers: h });
+}
+
 // Riassunto di una lezione dal suo PDF. Restituisce il testo, '' se non si può fare adesso, null se non si farà mai (file troppo grande).
 async function riassumi(env, aDO, token, l) {
   if (!env.ANTHROPIC_API_KEY) return '';
