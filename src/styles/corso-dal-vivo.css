@@ -243,7 +243,10 @@
 .pl .cdv-conferma select { min-height: 2.5rem; margin-left: 0.4rem; border: 1px solid var(--riga); border-radius: 8px; background: white; font: inherit; padding: 0 0.5rem; }
 .pl-ok { margin: 0.7rem 0 0; padding: 0.55rem 0.75rem; border-radius: 8px; background: #e3f1e6; color: #1f6b3a; font-size: 0.92rem; font-weight: 600; }
 .pl-err { margin: 0.7rem 0 0; font-size: 0.92rem; font-weight: 600; color: var(--c-attenzione); }
-.pl-regola { margin-top: 0.9rem; }
+/* Avviso con le regole, sopra la tabella delle ore (richiesta di Carmine del 22/12/2026: deve leggersi come avvertimento, non come nota in fondo). */
+.pl-avviso { display: flex; align-items: flex-start; gap: 0.6rem; margin: 0.6rem 0 0.2rem; padding: 0.65rem 0.8rem; border: 1px solid #ecd9a6; border-radius: 10px; background: #fdf4dc; color: #4f3b0c; font-size: 0.92rem; line-height: 1.45; }
+.pl-avviso svg { flex: none; margin-top: 0.1rem; color: var(--c-esempio); }
+.pl-avviso b { font-weight: 700; }
 
 /* Al computer la scelta di giorno e ora è la tabella della settimana (giorni in colonna, ore in riga); al telefono restano le pillole. */
 .pl-pc { display: none; }

@@ -73,6 +73,7 @@ export async function riquadroPrenota(el) {
       ${mie.length ? `<h3 class="cdv-sez">Lezioni prenotate <span>${mie.length}</span></h3><ul class="pl-mie">${mie.map((m) => `<li><span><b>${esc(giornoLungo(m.k.slice(0, 10)))}</b>, ${fascia(m.k)}${m.materia ? ' · ' + esc(m.materia) : ''}</span>
         ${m.disdici ? `<button type="button" data-pl-disdici="${esc(m.id)}"${S.disdetta === m.id ? ' class="si"' : ''}>${S.disdetta === m.id ? 'Confermi la disdetta?' : 'Disdici'}</button>` : '<small>in corso</small>'}</li>`).join('')}</ul>` : ''}
       <h3 class="cdv-sez">Scegli giorno e ora</h3>
+      <p class="pl-avviso" role="note"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5 2.6 20h18.8L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>La prenotazione è senza pagamento. Se hai un imprevisto puoi disdire da qui fino all’inizio della lezione. <b>Un’ora prenotata e non disdetta conta come lezione svolta.</b></span></p>
       ${giorni.length ? `<div class="pl-pc">${tabella(mie)}</div>
       <div class="pl-tel"><div class="pl-giorni" role="group" aria-label="Giorno">${giorni.map((g) => `<button type="button" data-pl-giorno="${g}" aria-pressed="${g === S.giorno}"><small>${BREVI[giornoSett(g)]}</small><b>${+g.slice(8)}</b><small>${MESI[+g.slice(5, 7) - 1].slice(0, 3)}</small></button>`).join('')}</div>
       <p class="pl-giorno-t">Ore libere di ${esc(giornoLungo(S.giorno))}</p>
@@ -82,7 +83,6 @@ export async function riquadroPrenota(el) {
         ${d.corsi.length > 1 ? `<p><label>Corso <select data-pl-corso>${d.corsi.map((c) => `<option value="${esc(c.id)}"${c.id === S.corso ? ' selected' : ''}>${esc(c.materia || c.nome)}</option>`).join('')}</select></label></p>` : ''}
         <div><button type="button" class="ok" data-pl-conferma${S.attesa ? ' disabled' : ''}>Prenota</button><button type="button" data-pl-annulla>Annulla</button></div></div>` : ''}
       ${S.errore ? `<p class="pl-err" role="alert">${esc(S.errore)}</p>` : ''}
-      <p class="cdv-nota pl-regola">La prenotazione è senza pagamento e si disdice da qui fino all’inizio della lezione. Un’ora prenotata e non disdetta conta come lezione svolta.</p>
     </section>`;
   }
   async function ricarica() {
