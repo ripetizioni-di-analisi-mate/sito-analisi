@@ -216,3 +216,31 @@
 .cdv-gm-quadro p + p { margin-top: 0.3rem; font-weight: 600; }
 .cdv-gm-ok { color: #1f6b3a; }
 .cdv-gm-manca { color: #8a4300; }
+
+/* «Prenota una lezione» nell'Account (22/12/2026): giorni a pillole, ore libere, conferma sul posto.
+   src/scripts/prenota-lezione.mjs; in prova solo per gli account GM. */
+#prenota-lezione { scroll-margin-top: calc(var(--altezza-testata) + 1rem); }
+.pl { padding-bottom: 0.9rem; }
+.pl .cdv-sez { font-size: 1.05rem; margin-top: 1.1rem; }
+.pl-mie { list-style: none; margin: 0; padding: 0; }
+.pl-mie li { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; min-height: 2.9rem; margin: 0; padding: 0.3rem 0; border-top: 1px solid var(--riga); font-size: 0.94rem; line-height: 1.35; }
+.pl-mie li:first-child { border-top: 0; }
+.pl-mie small { flex: none; font-size: 0.82rem; color: var(--inchiostro-2); }
+.pl-mie button { flex: none; border: 0; background: none; min-height: 2.75rem; padding: 0; font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--inchiostro-2); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.pl-mie button.si { color: var(--c-attenzione); }
+.pl-giorni { display: flex; gap: 0.4rem; overflow-x: auto; margin: 0.2rem 0 0; padding: 0.1rem 0 0.4rem; scrollbar-width: thin; }
+.pl-giorni button { flex: none; display: flex; flex-direction: column; align-items: center; min-width: 3.3rem; padding: 0.4rem 0.5rem; border: 1px solid var(--riga); border-radius: 8px; background: white; font: inherit; line-height: 1.15; color: var(--inchiostro); cursor: pointer; }
+.pl-giorni small { font-size: 0.74rem; color: var(--inchiostro-2); }
+.pl-giorni b { font-size: 1.1rem; }
+.pl-giorni button[aria-pressed="true"] { border-color: var(--azione); background: var(--azione); color: white; }
+.pl-giorni button[aria-pressed="true"] small { color: white; }
+.pl-giorno-t { margin: 0.5rem 0 0; font-size: 0.88rem; color: var(--inchiostro-2); }
+.pl-ore { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr)); gap: 0.45rem; margin: 0.45rem 0 0; }
+.pl-ore button { min-height: 2.75rem; border: 1px solid var(--riga); border-radius: 8px; background: white; font: inherit; font-size: 0.98rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--inchiostro); cursor: pointer; }
+.pl-ore button:hover { border-color: var(--azione); }
+.pl-ore button[aria-pressed="true"] { border-color: var(--azione); box-shadow: inset 0 0 0 1px var(--azione); color: var(--azione); }
+.pl .cdv-conferma { margin: 0.8rem 0 0; }
+.pl .cdv-conferma select { min-height: 2.5rem; margin-left: 0.4rem; border: 1px solid var(--riga); border-radius: 8px; background: white; font: inherit; padding: 0 0.5rem; }
+.pl-ok { margin: 0.7rem 0 0; padding: 0.55rem 0.75rem; border-radius: 8px; background: #e3f1e6; color: #1f6b3a; font-size: 0.92rem; font-weight: 600; }
+.pl-err { margin: 0.7rem 0 0; font-size: 0.92rem; font-weight: 600; color: var(--c-attenzione); }
+.pl-regola { margin-top: 0.9rem; }

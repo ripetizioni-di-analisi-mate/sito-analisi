@@ -23,6 +23,9 @@ import { paginaPannello } from './aula-pannello.mjs';
 import { sincronizzaAula, statoDrive, idDrive, linkDrive, assegnaPdfDaPannello, caricaPdfLezione, MAX_PDF_CARICA, leggiVideoDrive } from './aula-drive.mjs';
 import { creaFatturaFic, impostazioneFic, personaFic } from './fatture.mjs';
 import { apriPagamento, eventoAula, riconciliaAula } from './aula-stripe.mjs';
+// Orario prenotabile dagli studenti individuali (22/12/2026): archivio in aula-orario.mjs, pagine e Google in aula-orario-api.mjs.
+import { creaTabelleOrario, archivioOrario } from './aula-orario.mjs';
+import { quadroOrario, azioneOrario, apiOrarioStudente } from './aula-orario-api.mjs';
 
 export const AULA = {
   gruppo: { prezzo: 15, ogni: 5 },   // ogni = lezioni non pagate che fanno scattare l'arancione (oltre: rosso)
@@ -121,6 +124,7 @@ export function creaTabelleAula(sql) {
       sql.exec("INSERT INTO aula_impostazioni (chiave, valore) VALUES ('pagamenti_per_lezione', '1')");
     }
   } catch (e) { console.log('aula pagamenti per lezione', String(e?.message || e)); }
+  creaTabelleOrario(sql);
 }
 
 // Testo del pagamento di una lezione precisa (si vede nell'elenco dei pagamenti).
@@ -453,14 +457,17 @@ export function archivioAula(o, pathname, c) {
       if (Number.isFinite(c.durata)) {
         o.sql.exec('UPDATE aula_lezioni SET durata = ? WHERE id = ?', c.durata, l.id);
         // ore dalla durata, se Carmine non le ha scelte a mano
-        if (!l.ore_mano) o.sql.exec('UPDATE aula_lezioni SET ore = ? WHERE id = ?', oreDaMinuti(c.durata), l.id);
+        // (con ore prenotate e non disdette la lezione vale almeno quelle)
+        if (!l.ore_mano) o.sql.exec('UPDATE aula_lezioni SET ore = ? WHERE id = ?', Math.min(ORE_MAX, Math.max(oreDaMinuti(c.durata), Number(l.prenotate) || 0)), l.id);
       }
       if (c.fine) o.sql.exec('UPDATE aula_lezioni SET misurata = 1 WHERE id = ?', l.id);
       if (Number.isFinite(c.persone)) o.sql.exec('UPDATE aula_lezioni SET persone = ? WHERE id = ?', c.persone, l.id);
-      if (['ok', 'breve', 'ignota', 'manuale'].includes(c.verifica)) {
-        o.sql.exec('UPDATE aula_lezioni SET verifica = ? WHERE id = ?', c.verifica, l.id);
-        if (c.verifica === 'breve') o.sql.exec('UPDATE aula_lezioni SET annullata = 1 WHERE id = ?', l.id);
-        if (c.verifica === 'manuale') o.sql.exec('UPDATE aula_lezioni SET annullata = 0 WHERE id = ?', l.id);
+      // Ora prenotata e non disdetta (22/12/2026, Carmine: «si conta come fatta»): incontro breve o mai cominciato, la lezione resta contata.
+      const esito = Number(l.prenotate) > 0 && (c.verifica === 'breve' || c.verifica === 'ignota') ? 'prenotata' : c.verifica;
+      if (['ok', 'breve', 'ignota', 'manuale', 'prenotata'].includes(esito)) {
+        o.sql.exec('UPDATE aula_lezioni SET verifica = ? WHERE id = ?', esito, l.id);
+        if (esito === 'breve') o.sql.exec('UPDATE aula_lezioni SET annullata = 1 WHERE id = ?', l.id);
+        if (esito === 'manuale') o.sql.exec('UPDATE aula_lezioni SET annullata = 0 WHERE id = ?', l.id);
       }
       return { ok: true };
     }
@@ -1027,7 +1034,7 @@ export function archivioAula(o, pathname, c) {
       return { oggi, corsi: elenco, righe, pagamenti, mesi, bonifici, pdfAttesa, lezioniRecenti, rubrica, meetErrore };
     }
   }
-  return null;
+  return archivioOrario(o, pathname, c);
 }
 
 // Due schede dello stesso studente (quella creata da Carmine con lo storico e quella del suo account): tutto passa alla seconda.
@@ -1196,7 +1203,8 @@ export async function gestisciAula(req, env, ctx, p, h) {
       const k = await h.firmaToken(env, { scopo: 'aula-sms' });
       const drive = await statoDrive(env, aDO).catch((e) => { console.log('aula drive', String(e?.message || e)); return { collegato: false }; });
       const meet = { collegato: await meetCollegato(env, aDO).catch(() => false), errore: q.meetErrore || null };
-      return json({ ...q, drive, meet, iban, intestatario: AULA.intestatario, regole: AULA, sms: `${origine}/api/aula/sms?k=${encodeURIComponent(k)}`,
+      const orario = await quadroOrario(env, aDO).catch((e) => { console.log('aula orario', String(e?.message || e)); return null; });
+      return json({ ...q, orario, drive, meet, iban, intestatario: AULA.intestatario, regole: AULA, sms: `${origine}/api/aula/sms?k=${encodeURIComponent(k)}`,
         fic: Boolean(env.FIC_TOKEN), ficAttive: env.AULA_FIC === '1', ficInvio: env.AULA_FIC_INVIO === '1' }, 200, { 'cache-control': 'no-store' });
     }
     if (!POST) return null;
@@ -1210,6 +1218,7 @@ export async function gestisciAula(req, env, ctx, p, h) {
     }
     const c = await req.json().catch(() => ({}));
     const azione = p.slice('/admin/aula/api/'.length);
+    if (azione.startsWith('orario-')) return json(await azioneOrario(env, aDO, azione, c, ctx));
     switch (azione) {
       case 'corso-nuovo': {
         const tipo = c.tipo === 'individuale' ? 'individuale' : 'gruppo';
@@ -1427,6 +1436,10 @@ export async function gestisciAula(req, env, ctx, p, h) {
       'La pagina si apre anche dal tuo Account, nel riquadro «Il tuo corso dal vivo».',
     ], ['Apri il tuo corso', `${origine}/corso-dal-vivo?c=${r.corso}`]));
     return json({ ok: true, corso: r.corso }, 200, privato);
+  }
+  if (p === '/api/aula/orario' || p.startsWith('/api/aula/orario/')) { // ore prenotabili dallo studente individuale
+    const { io, id } = await studenteCollegato();
+    return apiOrarioStudente(req, env, ctx, p, { aDO, json, io, id, privato });
   }
   if (p === '/api/aula/io') { // riquadro dell'Account e pagina del corso
     const { io, id } = await studenteCollegato();

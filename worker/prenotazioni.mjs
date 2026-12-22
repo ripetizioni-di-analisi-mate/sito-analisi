@@ -11,6 +11,8 @@ import { avvisaCarmine, linkDashboard } from './avvisi-carmine.mjs';
 import { LEZIONI, MATERIE_LEZIONI } from '../src/data/lezioni.ts';
 import { materia } from '../src/data/materie.ts';
 import { leggiFatturazione } from './fatturazione.mjs';
+// Orario dell'Aula (22/12/2026): le ore prenotate dagli studenti individuali o tolte da Carmine non si vendono.
+import { occupatoOrario } from './aula-orario.mjs';
 
 const ORA_MS = 3600 * 1000;
 const MAX_ATTESE_EMAIL = 2;   // prenotazioni non ancora pagate per indirizzo email
@@ -51,9 +53,9 @@ export function archivioPrenotazioni(o, pathname, c) {
   const leggi = (id) => o.riga('SELECT * FROM lezioni WHERE id = ?', id);
   switch (pathname) {
     case '/pren-occupate':
-      return { occupate: occupateDB(o, c.da, c.a) };
+      return { occupate: occupateDB(o, c.da, c.a), aula: occupatoOrario(o, c.da, c.a) };
     case '/pren-blocca': { // disponibilità e quota si controllano insieme all'inserimento
-      if (occupateDB(o, c.inizio, c.fine).length || limiteRaggiunto(o, c.inizio)) return { ok: false, motivo: 'occupato' };
+      if (occupateDB(o, c.inizio, c.fine).length || occupatoOrario(o, c.inizio, c.fine).length || limiteRaggiunto(o, c.inizio)) return { ok: false, motivo: 'occupato' };
       const attese = (campo, valore) => o.riga(`SELECT COUNT(*) AS n FROM lezioni WHERE ${campo} = ? AND stato = 'in-attesa' AND scadenza > ?`, valore, Date.now()).n;
       if (attese('email', c.email) >= MAX_ATTESE_EMAIL || (c.rete && attese('rete', c.rete) >= MAX_ATTESE_RETE)) return { ok: false, motivo: 'troppe' };
       o.sql.exec(`INSERT INTO lezioni (id, inizio, fine, materia, nome, email, telefono, universita, note, fatturazione, rete, stato, scadenza, creato, aggiornato)
@@ -90,7 +92,7 @@ export function archivioPrenotazioni(o, pathname, c) {
     case '/pren-sposta': {
       const r = leggi(c.id);
       if (!r || r.stato !== 'pagata') return { ok: false, motivo: 'stato' };
-      if (occupateDB(o, c.inizio, c.fine, c.id).length || limiteRaggiunto(o, c.inizio, c.id)) return { ok: false, motivo: 'occupato' };
+      if (occupateDB(o, c.inizio, c.fine, c.id).length || occupatoOrario(o, c.inizio, c.fine).length || limiteRaggiunto(o, c.inizio, c.id)) return { ok: false, motivo: 'occupato' };
       o.sql.exec('UPDATE lezioni SET inizio = ?, fine = ?, spostamenti = spostamenti + 1, avvisata = NULL, aggiornato = ? WHERE id = ?', c.inizio, c.fine, ora, c.id);
       return { ok: true, lezione: leggi(c.id), prima: r };
     }
@@ -239,7 +241,7 @@ export async function tokenGoogle(env, aDO) {
   return accessoGoogle.token;
 }
 const calendario = (env) => encodeURIComponent(env.GOOGLE_CALENDARIO || 'primary');
-async function google(env, aDO, metodo, percorso, corpo) {
+export async function google(env, aDO, metodo, percorso, corpo) {
   const token = await tokenGoogle(env, aDO);
   if (!token) throw new Error('Google Calendar non collegato');
   const r = await fetch('https://www.googleapis.com/calendar/v3' + percorso, {
@@ -251,7 +253,7 @@ async function google(env, aDO, metodo, percorso, corpo) {
   if (!r.ok) throw new Error(`Google ${r.status}: ${JSON.stringify(d).slice(0, 300)}`);
   return d;
 }
-async function occupatoGoogle(env, aDO, da, a) {
+export async function occupatoGoogle(env, aDO, da, a) {
   const id = env.GOOGLE_CALENDARIO || 'primary';
   const d = await google(env, aDO, 'POST', '/freeBusy', { timeMin: new Date(da).toISOString(), timeMax: new Date(a).toISOString(), items: [{ id }] });
   const cal = d.calendars?.[id];
@@ -414,7 +416,8 @@ export async function gestisciPrenotazioni(req, env, ctx, p, h) {
     const daDB = db.occupate.filter((x) => !(nostre && x.inizio === nostre.inizio && x.fine === nostre.fine));
     const minimo = adesso + (nostre ? LEZIONI.preavvisoSpostamentoOre * ORA_MS : LEZIONI.preavvisoOre * ORA_MS);
     const alternative = nostre ? previsti.filter((s) => s.inizio !== nostre.inizio) : previsti;
-    return selezionaOrari(alternative, daGoogle, daDB, adesso, minimo);
+    // le ore dell'Aula (prenotate dagli studenti individuali, tolte da Carmine) contano come impegni, non come lezioni vendute
+    return selezionaOrari(alternative, [...daGoogle, ...(db.aula || [])], daDB, adesso, minimo);
   };
   const pubblico = (l) => ({ materia: titoloMateria(l.materia), quando: quando(l.inizio, l.fine), inizio: l.inizio, stato: l.stato, meet: l.meet,
     nome: l.nome, email: l.email, rimborsabile: l.stato === 'pagata' && Date.now() <= l.inizio - LEZIONI.rimborsoOre * ORA_MS });

@@ -82,6 +82,8 @@ export const meetCollegato = async (env, aDO) => (await aDO(env, '/pren-impostaz
 
 // Giro del cron: controlla le lezioni in verifica. Pochissime chiamate: solo lezioni «in verifica» iniziate da almeno 30 minuti.
 export async function verificaLezioniMeet(env, aDO, adesso = Date.now()) {
+  // Ore prenotate dagli studenti e non disdette che sono cominciate: la lezione si conta come fatta (worker/aula-orario.mjs).
+  await aDO(env, '/aula-orario-attiva', { adesso }).catch((e) => console.log('aula orario attiva', String(e?.message || e)));
   const { lezioni } = await aDO(env, '/aula-da-verificare', { adesso });
   const esito = { controllate: 0, contate: 0, brevi: 0, ignote: 0 };
   const pronte = (lezioni || []).filter((l) => adesso - Date.parse(l.inizio) >= MINUTI_LEZIONE * 60e3);

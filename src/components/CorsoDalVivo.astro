@@ -6,9 +6,14 @@
 // quindi il riquadro è in italiano in ogni lingua del sito.
 import '../styles/corso-dal-vivo.css';
 ---
+<!-- «Prenota una lezione» (22/12/2026): ore prenotabili senza pagamento dagli studenti individuali; in prova solo per gli account GM. -->
+<div id="prenota-lezione" hidden></div>
 <div id="corso-dal-vivo" hidden></div>
 <script>
   import { riquadroAccount } from '../scripts/corso-dal-vivo.mjs';
+  import { riquadroPrenota } from '../scripts/prenota-lezione.mjs';
   const contenitore = document.getElementById('corso-dal-vivo');
   if (contenitore) riquadroAccount(contenitore);
+  const prenota = document.getElementById('prenota-lezione');
+  if (prenota) riquadroPrenota(prenota).catch(() => {});
 </script>

@@ -169,6 +169,42 @@ dialog.visore[open]{display:flex;flex-direction:column}dialog.visore::backdrop{b
 .vs-corpo video,.vs-corpo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vs-corpo video{background:#000}
 .vs-att{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;color:#cbd5e1;font-size:14px}
 .vs-nota{position:absolute;left:0;right:0;top:0;z-index:1;margin:0;padding:7px 16px;background:#1e293b;color:#e2e8f0;font-size:12.5px}.vs-nota+iframe{top:32px;height:calc(100% - 32px)}
+.ico[disabled]{opacity:.4;cursor:default}
+.or-barra{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.or-nav{display:flex;align-items:center;gap:6px}.or-nav b{font-size:15px;white-space:nowrap;padding:0 4px}
+.or-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.or-kpi div{border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}.or-kpi span{font-size:12px;font-weight:600}.or-kpi b{font-size:22px}
+.or-griglia{display:grid;gap:4px;padding:14px 14px 10px;min-width:0}
+.or-gt{font-size:12px;font-weight:600;color:#64748b;text-align:center;padding:0 0 6px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.or-gt b{font-size:14px;color:#0f172a}.or-gt.oggi b{color:#1d4ed8}.or-gt.oggi span{color:#1d4ed8}
+.or-gt button,.or-el-t button{all:unset;cursor:pointer;font-size:11.5px;font-weight:600;color:#64748b;text-decoration:underline dotted;text-underline-offset:2px}
+.or-gt button:hover,.or-el-t button:hover{color:#1d4ed8}
+.or-h{font-size:12px;color:#64748b;text-align:right;padding:5px 6px 0 0;font-variant-numeric:tabular-nums}
+.or-c{all:unset;box-sizing:border-box;min-height:48px;border-radius:9px;padding:5px 9px;display:flex;flex-direction:column;justify-content:center;gap:1px;font-size:12px;line-height:1.25;min-width:0;overflow:hidden}
+button.or-c{cursor:pointer}button.or-c:focus-visible{outline:2px solid #1d4ed8;outline-offset:1px}
+.or-c b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.or-c small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.or-lib{background:#fff;box-shadow:inset 0 0 0 1.5px #cbd5e1;color:#0f172a}.or-lib small{color:#64748b}button.or-lib:hover{box-shadow:inset 0 0 0 1.5px #1d4ed8}
+.or-chi{background:repeating-linear-gradient(135deg,#e9ecf1 0 6px,#f6f7f9 6px 12px);color:#475569}.or-chi small{color:#64748b}
+.or-fuo{background:#f6f7f9;color:#cbd5e1;align-items:center;font-size:16px}button.or-fuo:hover,button.or-fuo:focus-visible{color:#475569;box-shadow:inset 0 0 0 1.5px #cbd5e1}
+.or-pre{background:#e3ecff;color:#1e3a8a;box-shadow:inset 3px 0 0 #1d4ed8}
+.or-pag{background:#dff3e6;color:#14532d;box-shadow:inset 3px 0 0 #16a34a}
+.or-att{background:#fff4cc;color:#78350f;box-shadow:inset 3px 0 0 #ea7a0c}
+.or-imp{background:#e2e8f0;color:#475569}
+.or-pas{opacity:.42}
+.or-leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12px;color:#475569;padding:4px 14px 14px}
+.or-leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-3px;margin-right:6px}
+.or-giorni{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.or-giorni .filtro{flex:none}
+.or-el{padding:12px 14px;border-bottom:1px solid #f1f5f9}.or-el:last-child{border-bottom:0}
+.or-el-t{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}.or-el-t b{font-size:14px}.or-el-t small{font-size:12px;color:#64748b;flex:1}
+.or-chips{display:flex;flex-wrap:wrap;gap:6px}
+.or-chips .or-c{min-height:34px;flex-direction:row;align-items:center;gap:7px;padding:0 11px;border-radius:999px;font-size:12.5px}
+.or-chips .or-c time{font-weight:700;font-variant-numeric:tabular-nums}
+.ob-g{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));gap:3px;margin-top:10px}
+.ob-g span{font-size:11.5px;font-weight:600;color:#64748b;text-align:center;align-self:center}
+.ob-g .ob-h{text-align:right;padding-right:6px;font-variant-numeric:tabular-nums;font-weight:500}
+.ob-g button{all:unset;box-sizing:border-box;cursor:pointer;height:26px;border-radius:6px;background:#f1f5f9}
+.ob-g button[aria-pressed="true"]{background:#1d4ed8}.ob-g button:focus-visible{outline:2px solid #0f172a;outline-offset:1px}
+.ob-g button.sito{box-shadow:inset 0 0 0 2px #4ade80}
 .solo-tel{display:none}
 @media (max-width:700px){dialog.visore{width:100%;height:100%;border-radius:0}.vs-testa{flex-wrap:wrap;padding:8px 10px 8px 12px;gap:8px}.vs-tit{flex-basis:calc(100% - 44px);order:-2}.vs-testa .ico{order:-1}}
 @media (max-width:1500px){.solo-largo{display:none}}
@@ -185,6 +221,7 @@ dialog.visore[open]{display:flex;flex-direction:column}dialog.visore::backdrop{b
   .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.num4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .elenco-g{max-width:none}.dettaglio{padding:14px}
   .solo-tel{display:inline}.solo-pc{display:none}
+  .or-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.or-griglia{padding:10px}
 }
 `;
 
@@ -229,7 +266,7 @@ function cliente() {
   };
   let Q = null;
   const TOLTE = new Set(); // stanze appena eliminate: la ricerca del calendario le restituisce ancora per qualche secondo
-  const S = { vista: 'oggi', id: '', filtro: 'tutti', ordina: 'pagare', materia: '', studente: '', gruppiArchivio: 'attivi', tabGruppo: 'iscritti', mostra: 40, stanze: null };
+  const S = { vista: 'oggi', id: '', filtro: 'tutti', ordina: 'pagare', materia: '', studente: '', gruppiArchivio: 'attivi', tabGruppo: 'iscritti', mostra: 40, stanze: null, orSett: 0, orModo: 'griglia', orGiorno: '' };
 
   // ---------- dati ----------
   async function api(azione, corpo) {
@@ -298,6 +335,7 @@ function cliente() {
     if (l.verifica === 'attesa') return '<span class="dur-att">' + (l.durata ? l.durata + ' min · ' : '') + 'in verifica</span>';
     if (l.verifica === 'breve') return '<span class="dur-no">' + (l.durata || 0) + ' min · non contata</span>';
     if (l.verifica === 'ignota') return '<span class="dur-att">durata non letta · contata</span>';
+    if (l.verifica === 'prenotata') return '<span class="dur-ok" title="Ora prenotata dallo studente e non disdetta: conta come lezione fatta">' + (l.durata ? l.durata + ' min · ' : '') + 'prenotata · contata</span>';
     if (l.verifica === 'manuale') return '<span class="dur-ok">' + (l.durata ? l.durata + ' min · ' : '') + 'contata a mano</span>';
     if (l.verifica === 'ok') return '<span class="dur-ok">' + l.durata + ' min · contata</span>';
     return l.annullata ? '<span class="dur-no">annullata</span>' : '<span class="dur-ok">contata</span>';
@@ -358,7 +396,7 @@ function cliente() {
 
   // ---------- navigazione ----------
   const VOCI = [
-    ['oggi', 'Oggi'], null, ['individuali', 'Individuali'], ['gruppi', 'Gruppi'], ['rubrica', 'Rubrica completa'],
+    ['oggi', 'Oggi'], ['orario', 'Orario'], null, ['individuali', 'Individuali'], ['gruppi', 'Gruppi'], ['rubrica', 'Rubrica completa'],
     'Soldi', ['pagamenti', 'Pagamenti'], ['bonifici', 'Bonifici da abbinare'], ['fatture', 'Fatture'],
     'Lezioni', ['registro', 'Registro e durate'], ['stanze', 'Stanze di Meet'], null, ['impostazioni', 'Impostazioni'],
   ];
@@ -378,6 +416,7 @@ function cliente() {
       gruppi: gruppi().filter((c) => c.stato !== 'chiuso').length,
       rubrica: Q.rubrica.length, bonifici: Q.bonifici.length,
       fatture: Q.pagamenti.filter((p) => String(p.fattura_stato || '').startsWith('errore')).length,
+      orario: Q.orario ? Q.orario.prenotate.filter((x) => x.k > Q.orario.adesso).length : 0,
     };
     let h = '<div class="interr" role="group" aria-label="Aula o Sito"><a class="sel" href="/admin/aula" aria-current="page">Aula</a><a href="/admin/sito">Sito</a></div>';
     for (const v of VOCI) {
@@ -386,21 +425,22 @@ function cliente() {
       const [k, t] = v, n = conti[k];
       const cls = k === 'oggi' && n ? 'ross' : (k === 'bonifici' || k === 'fatture') && n ? 'avv' : '';
       h += '<button class="voce' + (S.vista === k ? ' sel' : '') + '" data-act="vai" data-a="' + k + '">' + t
-        + (n ? '<span class="n ' + cls + '">' + (k === 'oggi' ? n + ' in ritardo' : k === 'gruppi' ? n + ' attivi' : n) + '</span>' : '') + '</button>';
+        + (n ? '<span class="n ' + cls + '">' + (k === 'oggi' ? n + ' in ritardo' : k === 'gruppi' ? n + ' attivi' : k === 'orario' ? n + (n === 1 ? ' prenotata' : ' prenotate') : n) + '</span>' : '') + '</button>';
     }
     $('#lato').innerHTML = h;
   }
 
   // ---------- viste ----------
-  const TITOLI = { oggi: 'Oggi', individuali: 'Individuali', gruppi: 'Gruppi', rubrica: 'Rubrica completa', pagamenti: 'Pagamenti', bonifici: 'Bonifici da abbinare', fatture: 'Fatture', registro: 'Registro e durate', stanze: 'Stanze di Meet', impostazioni: 'Impostazioni' };
+  const TITOLI = { oggi: 'Oggi', orario: 'Orario', individuali: 'Individuali', gruppi: 'Gruppi', rubrica: 'Rubrica completa', pagamenti: 'Pagamenti', bonifici: 'Bonifici da abbinare', fatture: 'Fatture', registro: 'Registro e durate', stanze: 'Stanze di Meet', impostazioni: 'Impostazioni' };
   function disegna() {
     if (!Q) return;
     lato();
     $('#titolo').textContent = TITOLI[S.vista] || 'Aula';
-    $('#testa-tasti').innerHTML = S.vista === 'gruppi' ? '<button class="tasto" data-act="nuovo" data-a="gruppo">+ Nuovo gruppo</button>'
+    $('#testa-tasti').innerHTML = S.vista === 'orario' ? (Q.orario ? '<button class="tasto chiaro" data-act="or-base">Orario base e regole</button>' : '')
+      : S.vista === 'gruppi' ? '<button class="tasto" data-act="nuovo" data-a="gruppo">+ Nuovo gruppo</button>'
       : S.vista === 'individuali' ? '<button class="tasto chiaro" data-act="indiv-gia">+ Studente che seguo già</button> <button class="tasto" data-act="nuovo" data-a="individuale">+ Nuovo studente</button>'
         : '<button class="tasto chiaro" data-act="nuovo" data-a="gruppo">+ Gruppo</button> <button class="tasto" data-act="nuovo" data-a="individuale">+ Studente</button>';
-    const f = { oggi: vOggi, individuali: vIndividuali, gruppi: vGruppi, rubrica: vRubrica, pagamenti: vPagamenti, bonifici: vBonifici, fatture: vFatture, registro: vRegistro, stanze: vStanze, impostazioni: vImpostazioni }[S.vista] || vOggi;
+    const f = { oggi: vOggi, orario: vOrario, individuali: vIndividuali, gruppi: vGruppi, rubrica: vRubrica, pagamenti: vPagamenti, bonifici: vBonifici, fatture: vFatture, registro: vRegistro, stanze: vStanze, impostazioni: vImpostazioni }[S.vista] || vOggi;
     $('#vista').innerHTML = f();
     disegnaScheda();
   }
@@ -431,6 +471,119 @@ function cliente() {
       + (c ? '<span class="pall" style="background:' + c + '"></span>' : '') + t + (k === 'tutti' ? ' · ' + lista.filter((r) => !inattivo(r)).length : '') + '</button>').join('')
       + (materie.length > 1 ? '<select data-ch="materia" aria-label="Materia"><option value="">Tutte le materie</option>' + materie.map((m) => '<option' + (S.materia === m ? ' selected' : '') + '>' + esc(m) + '</option>').join('') + '</select>' : '')
       + '<span style="flex:1"></span><select data-ch="ordina" aria-label="Ordina"><option value="pagare"' + (S.ordina === 'pagare' ? ' selected' : '') + '>Ordina per: da pagare</option><option value="nome"' + (S.ordina === 'nome' ? ' selected' : '') + '>Ordina per: nome</option><option value="ultima"' + (S.ordina === 'ultima' ? ' selected' : '') + '>Ordina per: ultima lezione</option></select></div>';
+  }
+
+  // ---------- Orario prenotabile (22/12/2026, richiesta di Carmine) ----------
+  // Una casella per ogni ora: libera (per gli studenti individuali, per il sito a pagamento o per entrambi), tolta da Carmine,
+  // prenotata da uno studente individuale (senza pagamento), prenotata a pagamento dal sito, impegno del calendario Google.
+  // I dati arrivano già in ora italiana, con la chiave «AAAA-MM-GGTHH»: qui non si fanno conti sui fusi orari.
+  const GS_BREVI = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
+  const GS_LUNGHI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+  const gPiu = (g, n) => { const d = new Date(g + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const gSett = (g) => new Date(g + 'T12:00:00Z').getUTCDay();
+  const gNum = (g) => Number(g.slice(8));
+  const gMese = (g) => new Date(g + 'T12:00:00Z').toLocaleDateString('it-IT', { month: 'long', timeZone: 'UTC' });
+  const gLungo = (g) => GS_LUNGHI[gSett(g)] + ' ' + gNum(g) + ' ' + gMese(g);
+  const kOra = (g, h) => g + 'T' + String(h).padStart(2, '0');
+  const oraT = (h) => String(h).padStart(2, '0') + ':00';
+  const alTelefono = () => window.matchMedia('(max-width:900px)').matches;
+  const nomeBreve = (x) => esc(x.nome + (x.cognome ? ' ' + x.cognome.charAt(0) + '.' : ''));
+  function slotOr(g, h) {
+    const O = Q.orario, k = kOra(g, h), gs = gSett(g);
+    const s = { k, g, h, passata: k <= O.adesso };
+    const pr = O.prenotate.find((x) => x.k === k);
+    if (pr) return { ...s, t: 'prenotata', d: pr };
+    const pg = O.pagate.find((x) => x.k === k);
+    if (pg) return { ...s, t: pg.attesa ? 'attesa' : 'pagamento', d: pg };
+    if (O.impegni.includes(k)) return { ...s, t: 'impegno' };
+    const stud = (O.base[gs] || []).includes(h) || O.aperte.includes(k);
+    const sito = O.sito.giorni.includes(gs) && O.sito.ore.includes(h);
+    if (!stud && !sito) return { ...s, t: 'fuori' };
+    return { ...s, t: O.chiuse.includes(k) ? 'chiusa' : 'libera', stud, sito };
+  }
+  // chip = versione su una riga, con l'ora dentro (impaginazione «Elenco»)
+  function casellaOr(s, chip) {
+    const ora = chip ? '<time>' + oraT(s.h) + '</time>' : '', pas = s.passata ? ' or-pas' : '';
+    if (s.t === 'prenotata') return '<button class="or-c or-pre' + pas + '" data-act="or-pren" data-a="' + esc(s.d.id) + '" title="Prenotata da ' + esc(s.d.nome + ' ' + s.d.cognome) + ', senza pagamento">' + ora + '<b>' + nomeBreve(s.d) + '</b>'
+      + (chip ? '' : '<small>' + esc(s.d.materia || 'Individuale') + '</small>') + '</button>';
+    if (s.t === 'pagamento' || s.t === 'attesa') return '<button class="or-c ' + (s.t === 'attesa' ? 'or-att' : 'or-pag') + pas + '" data-act="or-pag" data-a="' + esc(s.d.id) + '" title="Prenotata a pagamento dal sito">' + ora + '<b>' + nomeBreve(s.d) + '</b>'
+      + '<small>' + (s.t === 'attesa' ? 'sta pagando' : chip ? 'a pagamento' : 'a pagamento · ' + euro(s.d.importo || Q.orario.sito.prezzo)) + '</small></button>';
+    if (s.t === 'impegno') return '<span class="or-c or-imp' + pas + '" title="Impegno nel tuo Google Calendar: l’ora non è prenotabile">' + ora + '<b>Impegno</b>' + (chip ? '' : '<small>Google Calendar</small>') + '</span>';
+    if (s.t === 'fuori') return s.passata || chip ? '<span class="or-c or-fuo' + pas + '"></span>'
+      : '<button class="or-c or-fuo" data-act="or-slot" data-a="' + s.k + '" data-b="aperto" title="Fuori dall’orario base. Tocca per aprirla ai tuoi studenti solo questo giorno." aria-label="Apri le ' + oraT(s.h) + ' di ' + gLungo(s.g) + '">+</button>';
+    const chi = s.stud && s.sito ? 'studenti e sito' : s.stud ? 'solo i tuoi studenti' : 'solo a pagamento';
+    const corpo = s.t === 'chiusa' ? '<b>Tolta</b>' + (chip ? '' : '<small>non prenotabile</small>') : '<b>Libera</b><small>' + chi + '</small>';
+    if (s.passata) return '<span class="or-c or-fuo or-pas"></span>'; // ore già trascorse senza lezione: vuote
+    return s.t === 'chiusa'
+      ? '<button class="or-c or-chi" data-act="or-slot" data-a="' + s.k + '" data-b="" title="Tolta da te: nessuno può prenotarla. Tocca per riaprirla.">' + ora + corpo + '</button>'
+      : '<button class="or-c or-lib" data-act="or-slot" data-a="' + s.k + '" data-b="chiuso" title="Libera. Tocca per toglierla dalla disponibilità.">' + ora + corpo + '</button>';
+  }
+  function vOrario() {
+    const O = Q.orario;
+    if (!O) return '<div class="scatola vuoto">L’orario prenotabile non è ancora attivo.</div>';
+    const max = Math.max(1, O.regole.settimane);
+    S.orSett = Math.min(Math.max(0, S.orSett), max - 1);
+    const lun = gPiu(Q.oggi, -((gSett(Q.oggi) + 6) % 7) + 7 * S.orSett);
+    const occupati = [...O.prenotate, ...O.pagate].map((x) => x.k).concat(O.aperte);
+    const giorni = [];
+    for (let i = 0; i < 7; i++) {
+      const g = gPiu(lun, i);
+      if (gSett(g) !== 0 || (O.base[0] || []).length || occupati.some((k) => k.startsWith(g))) giorni.push(g);
+    }
+    const oreS = new Set(O.sito.ore);
+    for (const gs of Object.keys(O.base)) for (const hh of O.base[gs]) oreS.add(hh);
+    for (const k of occupati) if (giorni.includes(k.slice(0, 10))) oreS.add(Number(k.slice(11)));
+    const ore = [];
+    for (let hh = Math.min(...oreS); hh <= Math.max(...oreS); hh++) ore.push(hh);
+    const tutti = giorni.flatMap((g) => ore.map((hh) => slotOr(g, hh)));
+    const futuri = tutti.filter((s) => !s.passata);
+    const titolo = gNum(giorni[0]) + (gMese(giorni[0]) !== gMese(giorni.at(-1)) ? ' ' + gMese(giorni[0]) : '') + ' – ' + gNum(giorni.at(-1)) + ' ' + gMese(giorni.at(-1));
+    const accesso = O.aperto === 'tutti' ? '<span class="stato s-v">Aperto a tutti gli studenti individuali</span>'
+      : O.aperto === 'gm' ? '<span class="stato s-g">In prova: prenotano solo gli account GM</span>' : '<span class="stato s-n">Prenotazioni degli studenti spente</span>';
+    let h = (O.google === false ? '<div class="avviso g">Google Calendar non risponde: gli impegni del calendario qui non si vedono.</div>' : '')
+      + '<div class="or-barra"><div class="or-nav"><button class="ico" data-act="or-sett" data-a="-1"' + (S.orSett === 0 ? ' disabled' : '') + ' aria-label="Settimana precedente">‹</button><b>' + titolo + '</b>'
+      + '<button class="ico" data-act="or-sett" data-a="1"' + (S.orSett >= max - 1 ? ' disabled' : '') + ' aria-label="Settimana successiva">›</button>'
+      + (S.orSett ? '<button class="tasto chiaro p" data-act="or-sett" data-a="0">Questa settimana</button>' : '') + '</div>' + accesso + '<span style="flex:1"></span>'
+      + '<div class="segm" style="align-self:center" role="group" aria-label="Impaginazione"><button class="' + (S.orModo === 'griglia' ? 'sel' : '') + '" data-act="or-modo" data-a="griglia">Settimana</button>'
+      + '<button class="' + (S.orModo === 'elenco' ? 'sel' : '') + '" data-act="or-modo" data-a="elenco">Elenco</button></div></div>';
+    h += '<div class="or-kpi"><div class="k-b" style="background:#eff4ff"><span>Prenotate dai tuoi studenti</span><b>' + tutti.filter((s) => s.t === 'prenotata').length + '</b></div>'
+      + '<div class="k-v" style="background:#e7f5ec"><span>A pagamento dal sito</span><b>' + tutti.filter((s) => s.t === 'pagamento' || s.t === 'attesa').length + '</b></div>'
+      + '<div class="k-n scatola"><span>Ore ancora libere</span><b>' + futuri.filter((s) => s.t === 'libera').length + '</b></div>'
+      + '<div class="k-n scatola"><span>Tolte da te</span><b>' + futuri.filter((s) => s.t === 'chiusa').length + '</b></div></div>';
+    // «Chiudi il giorno» toglie tutte le ore ancora libere di quel giorno; «Riapri» le rimette
+    const tastoGiorno = (g) => {
+      const sl = futuri.filter((s) => s.g === g);
+      if (sl.some((s) => s.t === 'libera')) return '<button data-act="or-giorno" data-a="' + g + '" data-b="1">Chiudi il giorno</button>';
+      if (sl.some((s) => s.t === 'chiusa')) return '<button data-act="or-giorno" data-a="' + g + '" data-b="0">Riapri il giorno</button>';
+      return '<span style="font-size:11.5px;visibility:hidden">–</span>';
+    };
+    const legenda = '<div class="or-leg"><span><i style="background:#e3ecff;box-shadow:inset 3px 0 0 #1d4ed8"></i>Prenotata da un tuo studente, senza pagamento</span>'
+      + '<span><i style="background:#dff3e6;box-shadow:inset 3px 0 0 #16a34a"></i>Prenotata a pagamento dal sito</span>'
+      + '<span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #cbd5e1"></i>Libera: un tocco la toglie</span>'
+      + '<span><i style="background:repeating-linear-gradient(135deg,#dfe3ea 0 4px,#f6f7f9 4px 8px)"></i>Tolta da te: un tocco la riapre</span>'
+      + '<span><i style="background:#e2e8f0"></i>Impegno su Google Calendar</span></div>';
+    if (S.orModo === 'elenco') {
+      return h + '<div class="scatola">' + giorni.map((g) => {
+        const sl = ore.map((hh) => slotOr(g, hh)).filter((s) => s.t !== 'fuori' && !(s.passata && (s.t === 'libera' || s.t === 'chiusa')));
+        const np = sl.filter((s) => s.t === 'prenotata' || s.t === 'pagamento' || s.t === 'attesa').length, nl = sl.filter((s) => s.t === 'libera' && !s.passata).length;
+        return '<div class="or-el"><div class="or-el-t"><b' + (g === Q.oggi ? ' style="color:#1d4ed8"' : '') + '>' + gLungo(g) + '</b><small>' + (np ? np + (np === 1 ? ' lezione' : ' lezioni') : 'nessuna lezione')
+          + ' · ' + nl + (nl === 1 ? ' ora libera' : ' ore libere') + '</small>' + tastoGiorno(g) + '</div>'
+          + '<div class="or-chips">' + (sl.map((s) => casellaOr(s, true)).join('') || '<span style="font-size:13px;color:#64748b">Nessun orario.</span>') + '</div></div>';
+      }).join('') + '</div>' + legenda;
+    }
+    // al telefono la settimana non ci sta: un giorno per volta, scelto dalle pillole
+    let colonne = giorni;
+    if (alTelefono()) {
+      if (!giorni.includes(S.orGiorno)) S.orGiorno = giorni.includes(Q.oggi) ? Q.oggi : giorni[0];
+      colonne = [S.orGiorno];
+      h += '<div class="or-giorni">' + giorni.map((g) => '<button class="filtro' + (g === S.orGiorno ? ' sel' : '') + '" data-act="or-giorno-vedi" data-a="' + g + '">' + GS_BREVI[gSett(g)] + ' ' + gNum(g) + '</button>').join('') + '</div>';
+    }
+    // con un giorno solo, le ore già trascorse senza lezione non si mostrano
+    const righe = colonne.length > 1 ? ore : ore.filter((hh) => { const s = slotOr(colonne[0], hh); return !(s.passata && (s.t === 'libera' || s.t === 'chiusa' || s.t === 'fuori')); });
+    return h + '<div class="scatola"><div class="or-griglia" style="grid-template-columns:48px repeat(' + colonne.length + ',minmax(0,1fr))"><span></span>'
+      + colonne.map((g) => '<div class="or-gt' + (g === Q.oggi ? ' oggi' : '') + '"><span>' + (colonne.length === 1 ? gLungo(g) : GS_BREVI[gSett(g)]) + '</span>' + (colonne.length === 1 ? '' : '<b>' + gNum(g) + '</b>') + tastoGiorno(g) + '</div>').join('')
+      + righe.map((hh) => '<span class="or-h">' + oraT(hh) + '</span>' + colonne.map((g) => casellaOr(slotOr(g, hh))).join('')).join('')
+      + (righe.length ? '' : '<span></span><p class="vuoto" style="padding:8px 0">Nessun orario rimasto in questo giorno.</p>') + '</div>' + legenda + '</div>';
   }
 
   function vIndividuali() {
@@ -1059,6 +1212,83 @@ function cliente() {
 
 
   const AZIONI = {
+    // ----- Orario prenotabile (22/12/2026) -----
+    'or-sett': (n) => { S.orSett = Number(n) ? S.orSett + Number(n) : 0; S.orGiorno = ''; disegna(); },
+    'or-modo': (m) => { S.orModo = m; disegna(); },
+    'or-giorno-vedi': (g) => { S.orGiorno = g; disegna(); },
+    'or-slot': async (k, stato, _, __, b) => {
+      b.disabled = true;
+      const d = await api('orario-slot', { k, stato });
+      if (d.errore) { alert(d.errore); b.disabled = false; return; }
+      carica();
+    },
+    'or-giorno': async (g, chiudi) => {
+      const d = await api('orario-giorno', { g, chiudi: chiudi === '1' });
+      if (d.errore) { alert(d.errore); return; }
+      carica();
+    },
+    'or-pren': (id) => {
+      const x = Q.orario.prenotate.find((p) => p.id === id);
+      if (!x) return;
+      const g = x.k.slice(0, 10), hh = Number(x.k.slice(11)), passata = x.k <= Q.orario.adesso;
+      mostra('<h2>' + esc(x.nome + ' ' + x.cognome) + '</h2><p style="margin:0;font-size:13px;color:#64748b">Lezione individuale' + (x.materia ? ' · ' + esc(x.materia) : '') + '</p>'
+        + '<div class="blocco" style="margin-top:12px"><div class="kv"><span>Quando</span><span><b>' + gLungo(g) + ', ' + oraT(hh) + '–' + oraT(hh + 1) + '</b></span></div>'
+        + '<div class="kv"><span>Prenotata</span><span>' + (x.da === 'gm' ? 'da un account GM, per prova' : 'dallo studente, dal suo account') + (x.creato ? ' · ' + esc(quando(x.creato)) : '') + '</span></div>'
+        + '<div class="kv"><span>Pagamento</span><span>nessuno alla prenotazione</span></div></div>'
+        + '<p style="font-size:12px;color:#64748b;margin:10px 0 0">' + (x.studente ? 'Se non viene disdetta, quando comincia si conta come lezione fatta e si salda nell’Aula come sempre.' : 'È una prova: occupa l’ora, ma non conta lezioni.') + '</p>'
+        + '<p id="op-e" class="errore"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' + (x.studente ? '<button class="tasto" id="op-s">Apri la scheda</button>' : '')
+        + (passata ? '' : '<button class="tasto elimina" id="op-x">Annulla la prenotazione</button>') + chiudiDlg + '</div>');
+      if (x.studente) dlg.querySelector('#op-s').onclick = () => { dlg.close(); S.studente = x.studente; disegna(); };
+      const bx = dlg.querySelector('#op-x');
+      if (bx) bx.onclick = async () => {
+        if (bx.dataset.sicuro !== '1') { bx.dataset.sicuro = '1'; bx.className = 'tasto elimina-pieno'; bx.textContent = 'Confermi? L’ora torna libera e lo studente riceve un’email'; return; }
+        bx.disabled = true;
+        const d = await api('orario-disdici', { id });
+        if (d.errore) { dlg.querySelector('#op-e').textContent = d.errore; bx.disabled = false; return; }
+        dlg.close(); carica();
+      };
+    },
+    'or-pag': (id) => {
+      const x = Q.orario.pagate.find((p) => p.id === id);
+      if (!x) return;
+      const g = x.k.slice(0, 10), hh = Number(x.k.slice(11));
+      mostra('<h2>' + esc(x.nome + (x.cognome ? ' ' + x.cognome : '')) + '</h2><p style="margin:0;font-size:13px;color:#64748b">Lezione prenotata dal sito' + (x.materia ? ' · ' + esc(x.materia) : '') + '</p>'
+        + '<div class="blocco" style="margin-top:12px"><div class="kv"><span>Quando</span><span><b>' + gLungo(g) + ', ' + oraT(hh) + '–' + oraT(hh + 1) + '</b></span></div>'
+        + '<div class="kv"><span>Pagamento</span><span>' + (x.attesa ? 'sta pagando adesso: l’ora resta bloccata finché non paga o rinuncia' : euro(x.importo || Q.orario.sito.prezzo) + ' con carta, già incassati') + '</span></div></div>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="tasto" href="/admin/lezioni">Apri in «Lezioni a pagamento»</a>' + chiudiDlg + '</div>');
+    },
+    'or-base': () => {
+      const O = Q.orario, base = {}, ordine = [1, 2, 3, 4, 5, 6, 0], ore = [];
+      for (let gs = 0; gs < 7; gs++) base[gs] = new Set(O.base[gs] || []);
+      for (let hh = 8; hh <= 21; hh++) ore.push(hh);
+      const griglia = () => '<div class="ob-g"><span></span>' + ordine.map((gs) => '<span>' + GS_BREVI[gs] + '</span>').join('')
+        + ore.map((hh) => '<span class="ob-h">' + oraT(hh) + '</span>' + ordine.map((gs) => '<button type="button" data-gs="' + gs + '" data-h="' + hh + '" aria-pressed="' + base[gs].has(hh) + '"'
+          + (O.sito.giorni.includes(gs) && O.sito.ore.includes(hh) ? ' class="sito"' : '') + ' aria-label="' + GS_LUNGHI[gs] + ' ' + oraT(hh) + '"></button>').join('')).join('') + '</div>';
+      mostra('<h2>Orario base e regole</h2><p style="margin:0;font-size:13px;color:#64748b;line-height:1.5">Le ore in blu sono quelle che i tuoi studenti individuali trovano prenotabili ogni settimana, senza pagamento. Un tocco le accende o le spegne. '
+        + 'Il bordo verde segna le ore offerte a pagamento sul sito. Un’ora prenotata e non disdetta si conta come lezione fatta quando comincia.</p><div id="ob-g">' + griglia() + '</div>'
+        + '<div class="griglia2"><div><label for="ob-a">Chi può prenotare senza pagare</label><select id="ob-a"><option value="gm">Solo gli account GM (prova)</option><option value="tutti">Tutti gli studenti con un corso individuale</option><option value="spento">Nessuno</option></select></div>'
+        + '<div><label for="ob-s">Settimane prenotabili in avanti</label><input id="ob-s" inputmode="numeric" value="' + O.regole.settimane + '"></div>'
+        + '<div><label for="ob-p">Preavviso per prenotare, in ore (0 = fino all’inizio)</label><input id="ob-p" inputmode="numeric" value="' + O.regole.preavviso + '"></div>'
+        + '<div><label for="ob-d">Disdetta fino a, ore prima (0 = fino all’inizio)</label><input id="ob-d" inputmode="numeric" value="' + O.regole.disdetta + '"></div></div>'
+        + '<p id="ob-e" class="errore"></p><div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="ob-ok">Salva</button>' + chiudiDlg + '</div>', true);
+      dlg.querySelector('#ob-a').value = O.aperto;
+      dlg.querySelector('#ob-g').onclick = (e) => {
+        const b = e.target.closest('button[data-h]');
+        if (!b) return;
+        const gs = Number(b.dataset.gs), hh = Number(b.dataset.h);
+        if (base[gs].has(hh)) base[gs].delete(hh); else base[gs].add(hh);
+        b.setAttribute('aria-pressed', String(base[gs].has(hh)));
+      };
+      dlg.querySelector('#ob-ok').onclick = async (e) => {
+        const num = (id) => Math.round(Number(dlg.querySelector(id).value.replace(',', '.')));
+        const regole = { settimane: num('#ob-s'), preavviso: num('#ob-p'), disdetta: num('#ob-d') };
+        if (!(regole.settimane >= 1 && regole.settimane <= 8) || !(regole.preavviso >= 0) || !(regole.disdetta >= 0)) { dlg.querySelector('#ob-e').textContent = 'Controlla i numeri: le settimane vanno da 1 a 8, le ore non possono essere negative.'; return; }
+        e.target.disabled = true;
+        const d = await api('orario-base', { base: Object.fromEntries(Object.entries(base).map(([gs, s]) => [gs, [...s].sort((a, b) => a - b)])), aperto: dlg.querySelector('#ob-a').value, regole });
+        if (d.errore) { dlg.querySelector('#ob-e').textContent = d.errore; e.target.disabled = false; return; }
+        dlg.close(); carica();
+      };
+    },
     prezzo: (corso) => {
       const c = corsoDi(corso);
       if (!c) return;
@@ -1512,6 +1742,8 @@ function cliente() {
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.studente && !dlg.open && !visore.open && document.activeElement?.id !== 'cerca') { S.studente = ''; disegna(); } });
   window.addEventListener('hashchange', () => { leggiIndirizzo(); disegna(); });
+  // l'Orario ha due impaginazioni (settimana intera al computer, un giorno per volta al telefono): si ridisegna al cambio
+  window.matchMedia('(max-width:900px)').addEventListener('change', () => { if (S.vista === 'orario') disegna(); });
 
   leggiIndirizzo();
   carica();
