@@ -34,6 +34,7 @@ a{color:#1d4ed8;text-decoration:none}button{font:inherit}
 .tasto[disabled]{opacity:.55;cursor:default}
 .tasto.chiaro{background:#fff;color:#0f172a;box-shadow:inset 0 0 0 1px #d1d5db}.tasto.elimina{background:#fff;color:#b91c1c;box-shadow:inset 0 0 0 1px #fca5a5}
 .tasto.elimina-pieno{background:#dc2626;color:#fff}.tasto.p{height:32px;padding:0 11px;font-size:12px;border-radius:9px}
+.tasto.agg svg{width:16px;height:16px;flex:none}.tasto.agg.ruota svg{animation:ruota .8s linear infinite}@keyframes ruota{to{transform:rotate(360deg)}}
 .ico{width:32px;height:32px;border-radius:9px;box-shadow:inset 0 0 0 1px #e2e8f0;display:inline-flex;align-items:center;justify-content:center;color:#334155;background:#fff;border:0;cursor:pointer;flex:none}
 .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .kpi>button{all:unset;box-sizing:border-box;border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:2px;cursor:pointer}
@@ -222,6 +223,7 @@ button.or-c{cursor:pointer}button.or-c:focus-visible{outline:2px solid #1d4ed8;o
   .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.num4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .elenco-g{max-width:none}.dettaglio{padding:14px}
   .solo-tel{display:inline}.solo-pc{display:none}
+  .tasto.agg{width:40px;height:40px;padding:0;flex:none}.cerca{min-width:150px}
   .or-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.or-griglia{padding:10px}
 }
 `;
@@ -236,6 +238,7 @@ export function paginaPannello() {
       <h1 id="titolo">Aula</h1>
       <div class="cerca"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
         <input id="cerca" type="search" autocomplete="off" placeholder="Cerca in tutta l’Aula: studente, gruppo, telefono, causale…" aria-label="Cerca nell’Aula"><div class="risultati" id="risultati" hidden></div></div>
+      <button type="button" class="tasto chiaro agg" id="aggiorna" title="Aggiorna i dati" aria-label="Aggiorna i dati"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg><span class="solo-pc">Aggiorna</span></button>
       <span id="testa-tasti"></span>
     </div>
     <div class="contenuto"><div id="vista"><p class="vuoto">Caricamento…</p></div><aside class="scheda" id="scheda" hidden></aside></div>
@@ -280,6 +283,7 @@ function cliente() {
     const r = await fetch('/admin/aula/api/quadro');
     if (r.status === 401 || r.redirected) { location.href = '/admin'; return; }
     Q = await r.json();
+    segnaAgg();
     disegna();
   }
   const corsoDi = (id) => Q.corsi.find((c) => c.id === id);
@@ -1747,6 +1751,20 @@ function cliente() {
   window.addEventListener('hashchange', () => { leggiIndirizzo(); disegna(); });
   // l'Orario ha due impaginazioni (settimana intera al computer, un giorno per volta al telefono): si ridisegna al cambio
   window.matchMedia('(max-width:900px)').addEventListener('change', () => { if (S.vista === 'orario') disegna(); });
+
+  // Tasto «Aggiorna» nella testata, come nella dashboard del sito (22/12/2026, Carmine: «deve essere anche nell'aula il pulsante
+  // AGGIORNA»): rilegge subito il quadro senza aspettare il giro automatico del minuto. La freccia gira finché i dati arrivano;
+  // l'ora dell'ultimo aggiornamento sta nel suggerimento del tasto.
+  const tastoAgg = $('#aggiorna');
+  const segnaAgg = () => { tastoAgg.title = 'Aggiorna i dati · aggiornati alle ' + new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }); };
+  tastoAgg.addEventListener('click', async () => {
+    if (tastoAgg.disabled) return;
+    tastoAgg.disabled = true; tastoAgg.classList.add('ruota');
+    const minimo = new Promise((ok) => setTimeout(ok, 500));
+    try { await carica(); if (S.vista === 'stanze') { S.stanze = null; disegna(); } } catch { alert('Dati non aggiornati: controlla la connessione e riprova.'); }
+    await minimo;
+    tastoAgg.disabled = false; tastoAgg.classList.remove('ruota');
+  });
 
   leggiIndirizzo();
   carica();
