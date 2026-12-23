@@ -10,10 +10,11 @@ export const LEZIONI = {
   ore: [9, 10, 11, 12, 14, 15, 16],
   // Nei giorni imminenti si mostrano pochi orari, come in un'agenda già piena,
   // e mai le lezioni delle 9 e delle 10 (oreSoloLontane).
-  limitiPrimiGiorni: [0, 1, 1, 2, 2, 3, 3], // da oggi, contando i giorni di calendario: i primi 7 sono «imminenti»
+  // Dal 23/12/2026 (Carmine: «zero preavviso») anche oggi ha un orario, finché l'ora non è cominciata.
+  limitiPrimiGiorni: [1, 1, 1, 2, 2, 3, 3], // da oggi, contando i giorni di calendario: i primi 7 sono «imminenti»
   oreSoloLontane: [9, 10],
   limiteSuccessivi: 7,        // dalle settimane dopo tutte le fasce libere (salvo gli impegni del calendario Google)
-  preavvisoOre: 24,           // niente prenotazioni in giornata
+  preavvisoOre: 0,            // nessun preavviso: si prenota fino all'inizio dell'ora (24 fino al 23/12/2026)
   preavvisoSpostamentoOre: 24,
   rimborsoOre: 24,            // spostamento o disdetta con rimborso fino a 24 ore prima dell'inizio (16 fino al 02/11)
   avvisoMinuti: 2,            // email con il link di Google Meet e promemoria nel calendario, 2 minuti prima

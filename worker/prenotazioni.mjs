@@ -753,7 +753,7 @@ ${collegato ? '<form method="post" action="/admin/google/scollega" style="margin
 <button type="submit">Mostra</button>${periodo.da ? '<a href="/admin/lezioni">Torna alle lezioni recenti</a>' : ''}</form>
 ${righe ? `<div class="tab"><table><thead><tr><th>Quando</th><th>Materia</th><th>Studente</th><th>Università e argomenti</th><th>Fatturazione</th><th>Stato</th><th></th></tr></thead><tbody>${righe}</tbody></table></div>`
     : '<p>Nessuna lezione da mostrare per il periodo selezionato.</p>'}
-<p class="piccolo">Lezioni dal lunedì al sabato nelle fasce 9–13 e 14–17. Per prenotare servono almeno ${LEZIONI.preavvisoOre} ore di anticipo. Nei 7 giorni successivi a oggi si mostrano pochi orari (mai alle 9 e alle 10); dalle settimane dopo tutte le fasce, salvo gli impegni del calendario Google.</p>`);
+<p class="piccolo">Lezioni dal lunedì al sabato nelle fasce 9–13 e 14–17. ${LEZIONI.preavvisoOre > 0 ? `Per prenotare servono almeno ${LEZIONI.preavvisoOre} ore di anticipo.` : 'Si prenota senza preavviso, fino all\'inizio dell\'ora.'} Oggi e nei 6 giorni successivi si mostrano pochi orari (mai alle 9 e alle 10); dalle settimane dopo tutte le fasce, salvo gli impegni del calendario Google.</p>`);
 }
 
 function dettagliFattura(l) {
