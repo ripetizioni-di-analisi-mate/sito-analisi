@@ -5,6 +5,7 @@ import { componiPromemoria } from './promemoria.mjs';
 import { componiAvvisoLega } from './avvisi-lega.mjs';
 import { contaPromozioniOggi } from './promozioni-email.mjs';
 import { registraAvvioEmail, registraInviiEmail, storicoEmail } from './storico-email.mjs';
+import { TIPO_SALUTO, candidatiSaluto, componiSaluto, contaRisposte, mittenteSaluto } from './saluto-iscritti.mjs';
 
 const GIORNO = 86400000;
 const ORA = GIORNO / 24;
@@ -12,7 +13,7 @@ const PERCENTUALE = 15;
 const ORIGINE = 'analisi-1';
 const DESTINAZIONE = 'analisi-2';
 const MATERIE_ATTIVE = new Map(MATERIE.filter((m) => m.attiva).map((m) => [m.slug, m]));
-export const FLUSSI_EMAIL = ['prima-prova', 'studio', 'seconda-materia'];
+export const FLUSSI_EMAIL = ['prima-prova', 'studio', 'seconda-materia', TIPO_SALUTO];
 // Promemoria «Riprendi da dove eri» (scelta di Carmine del 26/11/2026): giorni dall'ultima attività con l'account.
 // Più fitti nelle prime due settimane, poi uno a settimana fino a due mesi.
 export const GIORNI_STUDIO = [2, 4, 7, 10, 14, 21, 28, 35, 42, 49, 56];
@@ -69,12 +70,16 @@ function disattivaOfferte(ar, email, ora, daLink = false) {
 }
 
 function flussoAttivo(ar, tipo) {
-  return ar.riga('SELECT valore FROM email_config WHERE chiave = ?', tipo)?.valore !== '0';
+  const valore = ar.riga('SELECT valore FROM email_config WHERE chiave = ?', tipo)?.valore;
+  // Il saluto ai nuovi iscritti nasce in pausa: lo accende Carmine dalla dashboard (worker/saluto-iscritti.mjs).
+  return tipo === TIPO_SALUTO ? valore === '1' : valore !== '0';
 }
 
 function disponibile(env, tipo) {
   if (!env.RESEND_API_KEY) return false;
   if (tipo === 'studio') return env.PROMEMORIA !== '0';
+  // Saluto di Carmine ai nuovi iscritti (23/12/2026): un messaggio personale, senza offerte.
+  if (tipo === TIPO_SALUTO) return true;
   // Email promozionali (esercizio gratuito, sconto sulla seconda materia) spente il 18/11/2026: Carmine non vuole
   // newsletter né offerte via email. Restano solo i promemoria per studiare.
   return false;
@@ -141,6 +146,9 @@ export function archivioEmail(ar, p, c) {
     case '/em-interruttore':
       if (!FLUSSI_EMAIL.includes(c.tipo) || typeof c.attivo !== 'boolean') return { errore: 'Flusso non valido.' };
       ar.sql.exec(`INSERT INTO email_config (chiave, valore) VALUES (?, ?) ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore`, c.tipo, c.attivo ? '1' : '0');
+      // Il saluto vale per chi si iscrive dopo l'accensione: nessun invio agli iscritti di prima.
+      if (c.tipo === TIPO_SALUTO && c.attivo) ar.sql.exec(`INSERT INTO email_config (chiave, valore) VALUES ('saluto-dal', ?)
+        ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore`, String(ora));
       return { ok: true };
     case '/em-registra':
       registraInviiEmail(ar.sql, c.righe);
@@ -163,6 +171,7 @@ export function archivioEmail(ar, p, c) {
         consensi: ar.riga('SELECT COUNT(*) AS n FROM email_preferenze WHERE confermato IS NOT NULL')?.n || 0,
         revoche: ar.riga(`SELECT COUNT(*) AS n FROM email_consensi WHERE evento = 'revoca' AND quando >= ?`, ora - 30 * GIORNO)?.n || 0,
         statoConsegne: ar.riga("SELECT valore FROM email_config WHERE chiave = 'stato-consegne'")?.valore || null,
+        risposte: contaRisposte(ar),
       };
     }
     default:
@@ -220,14 +229,31 @@ function accoda(ar, ora, prove) {
   }
 }
 
+// Saluto ai nuovi iscritti: si accoda a ogni giro (anche orario), così parte un'ora o due dopo l'iscrizione.
+function accodaSaluti(ar, ora) {
+  if (!flussoAttivo(ar, TIPO_SALUTO) || !disponibile(ar.env, TIPO_SALUTO)) return;
+  const dal = Number(ar.riga("SELECT valore FROM email_config WHERE chiave = 'saluto-dal'")?.valore);
+  if (!dal) return;
+  for (const r of candidatiSaluto(ar, ora, dal)) {
+    ar.sql.exec(`INSERT OR IGNORE INTO email_automatiche (id, email, tipo, evento, materia, prossimo, scadenza)
+      VALUES (?, ?, ?, 'iscrizione', '', ?, ?)`, crypto.randomUUID(), r.email, TIPO_SALUTO, ora, r.scadenza);
+  }
+}
+
 function destinatarioValido(ar, f) {
-  const u = ar.riga(`SELECT u.nome, u.lingua, u.exp, COALESCE(u.promemoria, 1) AS promemoria,
+  const u = ar.riga(`SELECT u.nome, u.lingua, u.exp, u.sospeso, COALESCE(u.promemoria, 1) AS promemoria,
       MAX(COALESCE(u.attivo, 0), COALESCE((SELECT MAX(ultimo) FROM sessioni WHERE email = u.email), 0),
           COALESCE((SELECT MAX(ultimo_uso) FROM dispositivi WHERE email = u.email), 0)) AS ultima,
       e.confermato, e.materia
     FROM utenti u LEFT JOIN email_preferenze e ON e.email = u.email WHERE u.email = ? AND u.hash IS NOT NULL`, f.email);
   if (!u) return null;
   if (f.tipo === 'studio') return u.promemoria && u.ultima === f.riferimento ? u : null;
+  if (f.tipo === TIPO_SALUTO) {
+    // Chi nel frattempo ha comprato, ha disattivato le email o è stato sospeso non riceve il saluto.
+    const haMaterie = ar.riga('SELECT 1 FROM abilitazioni WHERE email = ? LIMIT 1', f.email)
+      || ar.riga('SELECT 1 FROM acquisti WHERE email = ? LIMIT 1', f.email);
+    return u.promemoria && !u.sospeso && !haMaterie ? u : null;
+  }
   if (!u.confermato) return null;
   if (f.tipo === 'prima-prova') {
     const iniziato = ar.riga('SELECT 1 FROM sessioni WHERE email = ? AND materia IS NOT NULL LIMIT 1', f.email)
@@ -310,6 +336,7 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
     ar.sql.exec('DELETE FROM email_inviate WHERE inviato < ?', ora - 91 * GIORNO);
     accoda(ar, ora, prove);
   }
+  accodaSaluti(ar, ora);
 
   const quota = () => {
     const n = ar.riga('SELECT COUNT(*) AS n FROM email_automatiche WHERE inviato >= ? OR (stato = ? AND iniziato >= ?)', Date.parse(oggi), 'invio', Date.parse(oggi))?.n || 0;
@@ -331,7 +358,7 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
     if (f.tipo === 'studio' && ar.riga('SELECT 1 FROM promemoria WHERE email = ? AND giorno >= ?', f.email, giornoDi(ora - GIORNO))) {
       annulla(); continue;
     }
-    if (f.tipo !== 'studio') {
+    if (f.tipo !== 'studio' && f.tipo !== TIPO_SALUTO) {
       const ultima = ar.riga(`SELECT MAX(COALESCE(inviato, iniziato)) AS t FROM email_automatiche
         WHERE email = ? AND tipo != 'studio' AND id != ? AND stato IN ('inviata','invio')`, f.email, f.id)?.t;
       if (ultima && Date.now() - ultima < 7 * GIORNO) {
@@ -350,8 +377,10 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
       }
       if (!destinatarioValido(ar, f)) { annulla(); continue; }
       if (!flussoAttivo(ar, f.tipo)) continue;
-      const scopo = f.tipo === 'studio' ? 'promemoria' : 'offerte-email';
-      const percorso = f.tipo === 'studio' ? '/promemoria/disattiva' : '/email/disattiva';
+      // Il saluto si disattiva come i promemoria: è un'email di servizio dell'account, non un'offerta.
+      const diServizio = f.tipo === 'studio' || f.tipo === TIPO_SALUTO;
+      const scopo = diServizio ? 'promemoria' : 'offerte-email';
+      const percorso = diServizio ? '/promemoria/disattiva' : '/email/disattiva';
       const token = await firmaToken(ar.env, { scopo, r: f.email, l: u.lingua });
       const linkNo = `${SITO_EMAIL}${percorso}?t=${encodeURIComponent(token)}`;
       let mail = f.payload && JSON.parse(f.payload);
@@ -360,9 +389,10 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
           const n = ar.riga("SELECT COUNT(*) AS n FROM promemoria WHERE email = ?", f.email)?.n || 0;
           const m = componiPromemoria({ ...f, ...u, inviati: n, materia: f.materia }, catalogo, linkNo);
           mail = { subject: m.oggetto, html: m.html, text: m.testo };
-        } else mail = componiCampagna(f, u, prove, linkNo);
+        } else if (f.tipo === TIPO_SALUTO) mail = componiSaluto(u, linkNo);
+        else mail = componiCampagna(f, u, prove, linkNo);
         if (!mail) { annulla(); continue; }
-        mail.from = mittenteEmail(ar.env);
+        mail.from = f.tipo === TIPO_SALUTO ? mittenteSaluto(mittenteEmail(ar.env)) : mittenteEmail(ar.env);
         mail.headers = intestazioniDisiscrizione(linkNo);
         ar.sql.exec('UPDATE email_automatiche SET payload = ? WHERE id = ?', JSON.stringify(mail), f.id);
       }
@@ -423,6 +453,7 @@ export function paginaPreferenzeEmail(tipo, lingua, valido, fatto) {
 export function esempioEmail(tipo) {
   const linkNo = `${SITO_EMAIL}/account#impostazioni`;
   if (tipo === 'lega') return componiAvvisoLega({ nome: 'Andrea', lega: 0, da: 2, a: 3 }, linkNo);
+  if (tipo === TIPO_SALUTO) return componiSaluto({ nome: 'Andrea' }, linkNo);
   if (tipo === 'studio') {
     const m = componiPromemoria({ nome: 'Andrea', exp: 310, materia: ORIGINE, argomento: 'limiti' }, { [ORIGINE]: ['limiti'] }, linkNo);
     return { subject: m.oggetto, html: m.html, text: m.testo };

@@ -12,7 +12,7 @@ const paragrafo = (s) => `<p style="margin:0 0 15px;line-height:1.55">${esc(s)}<
 
 export function componiEmail({
   subject, titolo = subject, anteprima, categoria, lingua = 'it', righe, scheda, dopo = [], pulsante,
-  firma = 'Carmine', motivo, disattiva, bronzo = false, autore, biglietto,
+  firma = 'Carmine', motivo, disattiva, bronzo = false, autore, biglietto, pulsantePrima = false,
 }) {
   // Biglietto dell'offerta: percentuale grande, conto alla rovescia (GIF di /email/timer.gif) e tasto.
   // Biglietto verde, scelto da Carmine il 26/11/2026; la GIF del conto alla rovescia ha lo stesso fondo.
@@ -51,13 +51,14 @@ ${scheda.nota ? `<div style="font-size:13px;color:#59645f;margin-top:4px">${esc(
 <tr><td style="padding:17px 24px 3px;font:15px/1.55 Arial,sans-serif;color:#23302e">
 ${categoria ? `<div style="font:700 11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:${colore}">${esc(categoria)}</div>` : ''}
 <h1 style="margin:5px 0 13px;font:700 28px/1.17 Georgia,serif;color:#23302e">${esc(titolo)}</h1>
-${presentazione}${righe.map(paragrafo).join('')}${dettagli}${offerta}${dopo.map(paragrafo).join('')}${bottone}
+${presentazione}${righe.map(paragrafo).join('')}${dettagli}${offerta}${pulsantePrima ? bottone : ''}${dopo.map(paragrafo).join('')}${pulsantePrima ? '' : bottone}
 <p style="margin:0 0 14px;line-height:1.4"><strong>${esc(firma)}</strong><br><span style="color:#59645f;font-size:12px">Ripetizioni di Analisi</span></p>
 </td></tr>${piede}</table></td></tr></table></body></html>`;
   const text = [
     'Ripetizioni di Analisi', titolo, ...righe, biglietto && [biglietto.etichetta, biglietto.valore + ' ' + biglietto.sotto, biglietto.nota,
-      biglietto.pulsante[0] + '\n' + biglietto.pulsante[1]].join('\n'), scheda?.etichetta, scheda?.prima, scheda?.valore, scheda?.nota, ...dopo,
-    pulsante && `${pulsante[0]}\n${pulsante[1]}`, firma, motivo, disattiva && `${disattiva[0]}\n${disattiva[1]}`,
+      biglietto.pulsante[0] + '\n' + biglietto.pulsante[1]].join('\n'), scheda?.etichetta, scheda?.prima, scheda?.valore, scheda?.nota,
+    // pulsantePrima: il tasto sta sopra le righe finali (saluto ai nuovi iscritti, dove l'ultima riga è il congedo)
+    ...(pulsantePrima ? [] : dopo), pulsante && `${pulsante[0]}\n${pulsante[1]}`, ...(pulsantePrima ? dopo : []), firma, motivo, disattiva && `${disattiva[0]}\n${disattiva[1]}`,
   ].filter(Boolean).join('\n\n');
   return { subject, html, text };
 }

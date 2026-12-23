@@ -1555,11 +1555,15 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       studio: ['Riprendi lo studio', 'Dopo 2, 4, 7, 10 e 14 giorni di inattività, poi una a settimana fino a due mesi (al massimo una ogni due giorni).'],
       lega: ['Sorpasso in lega', 'Al primo sorpasso della settimana (al massimo una a settimana).'],
       'offerta-24h': ['Offerta 24 ore ai nuovi iscritti', 'Dal riquadro qui sopra, una volta per iscritto.'],
+      // Saluto di Carmine (23/12/2026, worker/saluto-iscritti.mjs): le risposte si leggono in /admin/risposte.
+      saluto: ['Saluto ai nuovi iscritti', 'Circa un’ora dopo l’iscrizione, una volta sola, a chi si iscrive in italiano e non ha materie. Vale per chi si iscrive dopo l’accensione.'],
     };
     const formatoData = new Intl.DateTimeFormat('it-IT', { dateStyle: 'medium', timeZone: 'Europe/Rome' });
     const formatoOra = new Intl.DateTimeFormat('it-IT', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Rome' });
     const dataGiorno = (g) => formatoData.format(new Date(g + 'T12:00:00Z'));
     $('#vista').innerHTML = '<div class="griglia">' +
+      '<section class="card"><header><h2>Risposte degli studenti</h2><span class="nota" id="email-risposte" role="status">Risposte all’email «Un saluto da Carmine»</span>' +
+      '<a class="bottone" href="/admin/risposte">Apri le risposte</a></header></section>' +
       '<div id="email-promozioni"></div>' +
       '<section class="card"><header><h2>Flussi e risultati</h2><span class="nota">Ultimi 30 giorni</span></header><div class="corpo" id="email-flussi" role="status">Caricamento…</div></section>' +
       '<section class="card"><header><h2>Invii giorno per giorno</h2><span class="nota">Ora italiana</span></header>' +
@@ -1652,6 +1656,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       try {
         const d = await api('email-stato');
         if (!flussi.isConnected) return;
+        if (d.risposte) $('#email-risposte').textContent = nf.format(d.risposte.nuove) + ' da leggere · ' + nf.format(d.risposte.totale) + ' ricevute in tutto';
         const nota = d.statoConsegne === 'permessi' ? 'La chiave di Resend può inviare ma non leggere lo stato delle consegne.' :
           d.statoConsegne === 'ok' ? 'Le consegne sono verificate con Resend.' : 'Le consegne saranno verificate dopo i primi invii.';
         flussi.innerHTML = '<p class="nota">' + nf.format(d.consensi || 0) + ' consensi confermati · ' + nf.format(d.revoche || 0) +
