@@ -113,6 +113,7 @@
 .cdv-iscrizione { display: grid; gap: 0.9rem; max-width: 30rem; margin: 1.2rem 0 0; font-family: var(--ui); }
 .cdv-iscrizione label { display: grid; gap: 0.3rem; font-weight: 600; font-size: 0.95rem; }
 .cdv-iscrizione label small { font-weight: 400; font-size: 0.82rem; color: var(--inchiostro-2); }
+.cdv-iscrizione label[hidden] { display: none; }
 .cdv-iscrizione input:not([type="checkbox"]) { min-height: 2.75rem; font: inherit; font-weight: 400; padding: 0 0.8rem; border: 1px solid var(--riga); border-radius: var(--raggio); background: white; color: var(--inchiostro); }
 .cdv-iscrizione input:focus { outline: 2px solid var(--accento); outline-offset: -1px; }
 .cdv-iscrizione .cdv-due { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
