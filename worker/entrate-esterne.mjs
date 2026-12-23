@@ -210,6 +210,14 @@ export function leggiMessaggio(grezzo) {
   };
 }
 
+// Messaggio grezzo → intestazioni, mittente, oggetto e le due versioni del corpo, per le altre caselle del sito
+// (risposte degli studenti al saluto di Carmine, worker/saluto-iscritti.mjs).
+export function leggiPosta(grezzo) {
+  const raccolta = { testo: '', html: '' };
+  const int = parte(String(grezzo || ''), raccolta);
+  return { int, da: parolaCodificata(int.from || ''), oggetto: parolaCodificata(int.subject || ''), testo: raccolta.testo, html: raccolta.html };
+}
+
 // ---------- email in arrivo (Cloudflare Email Routing → gestore `email` del Worker) ----------
 const pulisci = (indirizzo) => String(indirizzo || '').trim().toLowerCase().replace(/\+[^@]*@/, '@');
 function mittenteAmmesso(busta, env) {

@@ -63,6 +63,7 @@ import { creaTabelleCodiciPromo, archivioCodiciPromo, gestisciCodiciPromo } from
 import { creaTabelleRegali, archivioRegali, gestisciRegali } from './regali.mjs';
 import { creaTabelleDemo, archivioDemo, demoDi, datiDemo, materieProprie, attributiDemo } from './demo.mjs';
 import { creaTabelleEntrateEsterne, archivioEntrateEsterne, datiEntrateEsterne, gestisciEntrateEsterne, riceviEmailOrdini } from './entrate-esterne.mjs';
+import { creaTabelleRisposte, archivioRisposte, gestisciRisposte, perLeRisposte, riceviRisposta } from './saluto-iscritti.mjs';
 import { gestisciProvaSemrush } from './prova-semrush.mjs';
 import { creaTabellePacchetti, archivioPacchetti, completaPacchetto } from './pacchetti.mjs';
 import { creaTabelleStripeDigitale, archivioStripeDigitale, gestisciAcquisti, eventoDigitale, recuperaOrdiniDigitali } from './stripe-digitale.mjs';
@@ -260,6 +261,8 @@ export class Archivio {
     creaTabelleDemo(this.sql);
     // ordini dell'altro sito, quello dei corsi (.it), contati nell'incasso della dashboard (worker/entrate-esterne.mjs)
     creaTabelleEntrateEsterne(this.sql);
+    // risposte degli studenti al saluto di Carmine ai nuovi iscritti (worker/saluto-iscritti.mjs)
+    creaTabelleRisposte(this.sql);
     // PDF dei post di Instagram presi con il solo account gratuito (worker/pdf-post.mjs)
     creaTabellePdfPost(this.sql);
     creaTabellePostvendita(this.sql);
@@ -330,6 +333,7 @@ export class Archivio {
     if (pathname.startsWith('/demo-')) { const r = archivioDemo(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/pdfpost-')) { const r = archivioPdfPost(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/ee-')) { const r = archivioEntrateEsterne(this, pathname, c); if (r) return Response.json(r); }
+    if (pathname.startsWith('/saluto-')) { const r = archivioRisposte(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/bv-')) { const r = archivioBenvenuto(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/pac-')) return Response.json(archivioPacchetti(this, pathname, c));
     if (pathname.startsWith('/sfi-')) { const r = archivioSfide(this, pathname, c); if (r) return Response.json(r); }
@@ -1063,6 +1067,15 @@ export default {
   // Posta in arrivo (Cloudflare Email Routing): le email «Hai ricevuto un nuovo ordine» del sito dei corsi,
   // inoltrate da Gmail, diventano righe delle entrate in dashboard (worker/entrate-esterne.mjs).
   async email(message, env, ctx) {
+    // Risposte degli studenti al saluto di Carmine (worker/saluto-iscritti.mjs): si leggono in /admin/risposte.
+    if (perLeRisposte(message.to)) {
+      try {
+        console.log('risposte al saluto', JSON.stringify(await riceviRisposta(message, env, aDO)));
+      } catch (e) {
+        console.error('risposte al saluto: email non letta', String(e?.message || e));
+      }
+      return;
+    }
     try {
       const r = await riceviEmailOrdini(message, env, aDO);
       console.log('entrate esterne', JSON.stringify(r));
@@ -1164,6 +1177,12 @@ export default {
     // Entrate dell'altro sito, quello dei corsi (.it): pagina della dashboard (worker/entrate-esterne.mjs)
     if (p === '/admin/entrate') {
       const r = await gestisciEntrateEsterne(req, env, p, { aDO, leggiCookie, leggiToken });
+      if (r) return r;
+    }
+
+    // Risposte degli studenti al saluto ai nuovi iscritti: pagina della dashboard (worker/saluto-iscritti.mjs)
+    if (p === '/admin/risposte') {
+      const r = await gestisciRisposte(req, env, p, { aDO, leggiCookie, leggiToken });
       if (r) return r;
     }
 
