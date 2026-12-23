@@ -180,7 +180,7 @@ function grafico({ voci, corso, arg, debole, selezione, bloccata, t }) {
   const limite = '#b9c6bf';
   // Griglia essenziale (22/12/2026, scelta di Carmine): fondo pieno, due anelli interni a un terzo e due terzi,
   // niente tacche lungo i lati, un pallino tondo a ogni vertice.
-  let griglia = poligono(punte, '#f1f1ea');
+  let griglia = poligono(punte, '#f5f5ef');
   for (const f of [1 / 3, 2 / 3, 1]) {
     griglia += poligono(voci.map((_, i) => punto(i, f)), 'none',
       `stroke="${f === 1 ? limite : '#c9d3cc'}" stroke-width="${f === 1 ? 1.2 : .8}" stroke-linejoin="round"`);
@@ -195,18 +195,18 @@ function grafico({ voci, corso, arg, debole, selezione, bloccata, t }) {
   // Evita di disegnare dati mancanti come zeri e di sovrapporre i punti vicini al centro.
   const misurati = punti.filter((_, i) => voci[i].valore != null);
   let forma = positivi.length ? poligono(misurati, '#1f6a70',
-    `fill-opacity=".28" stroke="#1f6a70" stroke-width="${piccoli ? 1.85 : 2.8}" stroke-linejoin="round"`) : cerchio(centro, 2, limite);
+    `fill-opacity=".18" stroke="#1f6a70" stroke-width="${piccoli ? 1.4 : 1.8}" stroke-linejoin="round"`) : cerchio(centro, 2, limite);
   for (const i of positivi) {
     const p = punti[i];
     const dist = (q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
     const d = Math.min(dist(centro), ...positivi.filter((k) => k !== i).map((k) => dist(punti[k])));
-    const r = Math.min(d * .35, piccoli ? 2.75 : 4.7);
+    const r = Math.min(d * .35, piccoli ? 2.3 : 3.5);
     if (r < 1.35) continue;
     if (evidenza(i)) {
       forma += cerchio(p, r * 2.45, accento, 'opacity="0.18"');
       if (!piccoli) forma += cerchio(p, r * 1.94, 'none', `stroke="${accento}" stroke-width=".92" opacity=".62"`);
-      forma += cerchio(p, r, accento, 'stroke="#fffdf7" stroke-width="1.7"');
-    } else forma += cerchio(p, r, '#faf8f3', 'stroke="#1f6a70" stroke-width="2.4"');
+      forma += cerchio(p, r, accento, 'stroke="#fffdf7" stroke-width="1.3"');
+    } else forma += cerchio(p, r, '#faf8f3', 'stroke="#1f6a70" stroke-width="1.7"');
   }
 
   const controlli = voci.map((v, i) => {
