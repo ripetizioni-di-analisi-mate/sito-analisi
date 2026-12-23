@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { calcolaAbilita, calcolaArgomenti, daAllenare, prossimoArgomento, materieStudiate, menuMaterie, daSempre, peso, GIORNI_PIENI, FRESCHEZZA } from '../src/lib/abilita.mjs';
+import { calcolaAbilita, calcolaArgomenti, daAllenare, prossimoArgomento, materieStudiate, menuMaterie, formaDi, daSempre, FORMA, GIORNI_PIENI } from '../src/lib/abilita.mjs';
 
 import { carta, modelloCarta } from '../src/lib/radar-carta.mjs';
 
@@ -132,95 +132,89 @@ test('l’archivio riassume per materia ciò che ha fatto lo studente', () => {
   const { materie, giorniCostanza } = abilita(ar, { email: io });
   assert.equal(giorniCostanza, 14);
   assert.deepEqual(Object.keys(materie).sort(), ['analisi-1', 'fisica-1']);
-  // Tutto fatto negli ultimi sette giorni: i pesi freschi sono uguali ai conteggi.
-  assert.deepEqual(materie['analisi-1'].argomenti, { limiti: { teoria: true, schede: 2, esercizi: 1, domande: 1, f: { teoria: 1, schede: 2, esercizi: 1, domande: 1 } } });
-  assert.deepEqual(materie['analisi-1'].f, { risposte: 3, corrette: 2, veloci: 1, ultima: 1, ultimaOk: 1 });
+  assert.deepEqual(materie['analisi-1'].argomenti, { limiti: { teoria: true, schede: 2, esercizi: 1, domande: 1 } });
+  assert.equal(materie['analisi-1'].forma, 1); // ha studiato oggi e nei tre giorni prima
+  // Fisica 1: un solo giorno di studio, 40 giorni fa; da allora 39 giorni senza studio (oggi non è ancora finito).
+  assert.equal(materie['fisica-1'].forma, Math.round(formaDi([giornoRoma(ora - 40 * giorno)], giornoRoma(ora)) * 1000) / 1000);
+  assert.ok(materie['fisica-1'].forma > .19 && materie['fisica-1'].forma < .22);
   assert.deepEqual([materie['analisi-1'].risposte, materie['analisi-1'].corrette, materie['analisi-1'].veloci], [3, 2, 1]);
   assert.equal(materie['analisi-1'].giorni, 4); // tre giorni fa, due giorni fa, ieri, oggi
   assert.equal(materie['analisi-1'].ultimo, ora);
   assert.equal(materie['fisica-1'].giorni, 0);
   assert.equal(materie['fisica-1'].argomenti.cinematica.teoria, true);
-  // Capitolo letto 40 giorni fa: conta ancora come letto, ma oggi pesa 0,5 elevato a (40 − 7) / 21.
-  assert.equal(materie['fisica-1'].argomenti.cinematica.f.teoria, Math.round(Math.pow(0.5, 33 / 21) * 1000) / 1000);
   db.close();
 });
 
-test('il peso di una cosa fatta è pieno per sette giorni, poi si dimezza ogni ventuno', () => {
-  assert.deepEqual(FRESCHEZZA, { pieno: 7, meta: 21 });
-  assert.equal(peso(0), 1);
-  assert.equal(peso(7), 1);
-  assert.equal(peso(28), 0.5);
-  assert.equal(peso(49), 0.25);
-  assert.ok(peso(8) < 1 && peso(8) > 0.96);
+test('la forma scende del 4% nei giorni senza studio e risale di 15 punti nei giorni di studio', () => {
+  assert.deepEqual(FORMA, { perde: .04, recupera: .15 });
+  const vicino = (x, y) => assert.ok(Math.abs(x - y) < 1e-9, `${x} ≠ ${y}`);
+  vicino(formaDi([], '2026-12-23'), 1);
+  vicino(formaDi(['2026-12-23'], '2026-12-23'), 1);
+  vicino(formaDi(['2026-12-22'], '2026-12-23'), 1); // oggi non è finito: non toglie niente
+  vicino(formaDi(['2026-12-20'], '2026-12-23'), .96 ** 2); // 21 e 22 senza studio
+  vicino(formaDi(['2026-11-25'], '2026-12-23'), .96 ** 27);
+  // Ripresa: dopo 27 giorni fermi, tre giorni di studio di fila rimettono 45 punti.
+  vicino(formaDi(['2026-11-23', '2026-12-21', '2026-12-22', '2026-12-23'], '2026-12-23'), .96 ** 27 + .45);
+  // Non supera mai 1, e un giorno nel futuro non conta.
+  vicino(formaDi(['2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-30'], '2026-12-23'), 1);
 });
 
-test('con i pesi freschi l’esagono scende e i conti da sempre restano disponibili', () => {
-  // Stessi conteggi di FATTI, ma tutto fatto 28 giorni fa (peso 0,5) e nessuna risposta da allora.
-  const vecchi = { ...FATTI, giorni: 0,
-    argomenti: {
-      limiti: { ...FATTI.argomenti.limiti, f: { teoria: 0.5, schede: 2.5, esercizi: 2, domande: 22.5 } },
-      derivate: { ...FATTI.argomenti.derivate, f: { teoria: 0, schede: 0, esercizi: 0.5, domande: 0 } },
-    },
-    f: { risposte: 30, corrette: 22.5, veloci: 4.5, ultima: 0.5, ultimaOk: 0.5 } };
-  const voci = calcolaAbilita(MATERIA, vecchi);
-  assert.equal(valore(voci, 'teoria'), 0.25); // metà di 0,5
-  assert.equal(valore(voci, 'svolti'), 0.125);
-  assert.equal(valore(voci, 'dafare'), 0.25);
-  assert.equal(valore(voci, 'velocita'), 0.1); // 0,2 per il peso dell'ultima risposta corretta
-  assert.equal(valore(voci, 'precisione'), 0.375);
-  assert.equal(valore(voci, 'costanza'), 0);
-  assert.equal(valore(calcolaArgomenti(MATERIA, vecchi), 'limiti'), (0.5 + 0.25 + 0.5 + 0.25) / 4);
-  // Senza i pesi freschi tornano i conti da sempre.
-  const pieni = calcolaAbilita(MATERIA, daSempre(vecchi));
-  assert.equal(valore(pieni, 'teoria'), 0.5);
-  assert.equal(valore(pieni, 'precisione'), 0.75);
-  // Risposte nuove di oggi: l'ultima risposta pesa 1 e le recenti contano di più delle vecchie.
-  const ripreso = { ...vecchi, f: { risposte: 30 + 10, corrette: 22.5 + 10, veloci: 4.5 + 10, ultima: 1, ultimaOk: 1 } };
-  assert.equal(valore(calcolaAbilita(MATERIA, ripreso), 'precisione'), 32.5 / 40);
-  // La frase del dettaglio conserva il conteggio da sempre e spiega perché la percentuale è più bassa.
-  const scesa = modelloCarta({ ...opzioni, fatti: vecchi, scelta: 'teoria' });
-  assert.equal(scesa.titolo, 'Teoria · 25%');
-  assert.match(scesa.dettaglio, /^Hai aperto 1 capitolo di teoria su 2\. Un capitolo conta per intero per 7 giorni/);
-  assert.doesNotMatch(modelloCarta({ ...opzioni, scelta: 'teoria' }).dettaglio, /conta per intero/);
-  const capitolo = modelloCarta({ ...opzioni, fatti: vecchi, scheda: 'argomenti', scelta: 'limiti' });
-  assert.match(capitolo.dettaglio, /non riapri da più di 7 giorni/);
-  assert.doesNotMatch(carta({ ...opzioni, fatti: vecchi }), /NaN|undefined|Infinity/);
+test('con la forma tutto il grafico si restringe insieme, tranne la costanza', () => {
+  const pieni = calcolaAbilita(MATERIA, FATTI);
+  const oggi = calcolaAbilita(MATERIA, { ...FATTI, forma: .5 });
+  for (const v of oggi) {
+    const p = valore(pieni, v.chiave);
+    assert.ok(Math.abs(v.valore - (v.chiave === 'costanza' ? p : p * .5)) < 1e-9, v.chiave);
+  }
+  const capitoli = calcolaArgomenti(MATERIA, { ...FATTI, forma: .5 });
+  calcolaArgomenti(MATERIA, FATTI).forEach((c, i) => assert.ok(Math.abs(capitoli[i].valore - c.valore * .5) < 1e-9));
+  assert.deepEqual(calcolaAbilita(MATERIA, daSempre({ ...FATTI, forma: .5 })), pieni);
+  assert.deepEqual(calcolaAbilita(MATERIA, { ...FATTI, forma: 1 }), pieni);
+
+  // Le frasi tengono i numeri da sempre e spiegano perché la percentuale è più bassa.
+  const base = { lingua: 'it', materia: MATERIA, giorni: 14, secondi: 60 };
+  const ferma = modelloCarta({ ...base, scheda: 'abilita', scelta: 'teoria', fatti: { ...FATTI, forma: .5 } });
+  assert.match(ferma.titolo, /Teoria · 25%/);
+  assert.match(ferma.dettaglio, /^Hai aperto 1 capitolo di teoria su 2\. Il grafico si restringe/);
+  const piena = modelloCarta({ ...base, scheda: 'abilita', scelta: 'teoria', fatti: FATTI });
+  assert.equal(piena.dettaglio, 'Hai aperto 1 capitolo di teoria su 2.');
+  const costanza = modelloCarta({ ...base, scheda: 'abilita', scelta: 'costanza', fatti: { ...FATTI, forma: .5 } });
+  assert.doesNotMatch(costanza.dettaglio, /si restringe/);
+  const capitolo = modelloCarta({ ...base, scheda: 'argomenti', scelta: 'limiti', fatti: { ...FATTI, forma: .5 } });
+  assert.match(capitolo.dettaglio, /si restringe/);
+  assert.match(modelloCarta({ ...base, lingua: 'en', scheda: 'abilita', scelta: 'teoria', fatti: { ...FATTI, forma: .5 } }).dettaglio, /The chart shrinks/);
 });
 
-test('riaprire, rifare e rispondere di nuovo riportano il peso a uno', () => {
+test('sessioni di studio ed esercizi risolti di nuovo fanno risalire la forma', () => {
   const db = new DatabaseSync(':memory:');
   const sql = { exec: (testo, ...valori) => (valori.length ? db.prepare(testo).run(...valori) : db.exec(testo)) };
-  db.exec('CREATE TABLE utenti (email TEXT PRIMARY KEY, exp INTEGER DEFAULT 0)');
   creaTabelleLivelli(sql);
+  sql.exec('CREATE TABLE utenti (email TEXT PRIMARY KEY, exp INTEGER DEFAULT 0, nome TEXT, lega INTEGER, soprannome TEXT, pubblico INTEGER, pid TEXT)');
   const ar = { sql, righe: (testo, ...valori) => db.prepare(testo).all(...valori), riga: (testo, ...valori) => db.prepare(testo).get(...valori) };
   const io = 'studente@test.invalid';
-  const ora = Date.now();
-  const giorno = 86400000;
-  const fa = ora - 28 * giorno; // 28 giorni fa: peso 0,5
-  sql.exec('INSERT INTO viste (email, materia, argomento, tipo, n, quando) VALUES (?, ?, ?, ?, ?, ?)', io, 'analisi-1', 'limiti', 'teoria', 0, fa);
-  sql.exec('INSERT INTO viste (email, materia, argomento, tipo, n, quando) VALUES (?, ?, ?, ?, ?, ?)', io, 'analisi-1', 'limiti', 'esercizi-svolti', 1, fa);
-  sql.exec('INSERT INTO esercizi (email, id, materia, argomento, quando) VALUES (?, ?, ?, ?, ?)', io, 'analisi-1/limiti/4', 'analisi-1', 'limiti', fa);
-  const risposta = (domanda, quando, corretta, veloce) => sql.exec(
-    'INSERT INTO risposte (email, domanda, materia, argomento, giorno, quando, corretta, veloce, punti, token, valida) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)',
-    io, domanda, 'analisi-1', 'limiti', giornoRoma(quando), quando, corretta, veloce, 0, `${domanda}-${quando}`);
-  risposta('analisi-1/limiti/1', fa, 1, 1);
-  risposta('analisi-1/limiti/2', fa, 0, 0);
+  sql.exec('INSERT INTO utenti (email) VALUES (?)', io);
+  const ora = Date.now(), giorno = 86400000;
+  const forma = () => abilita(ar, { email: io }).materie['analisi-1'].forma;
+  sql.exec('INSERT INTO viste (email, materia, argomento, tipo, n, quando) VALUES (?, ?, ?, ?, ?, ?)', io, 'analisi-1', 'limiti', 'teoria', 0, ora - 30 * giorno);
+  sql.exec('INSERT INTO esercizi (email, id, materia, argomento, quando) VALUES (?, ?, ?, ?, ?)', io, 'analisi-1/limiti/4', 'analisi-1', 'limiti', ora - 30 * giorno);
+  const ferma = forma();
+  assert.equal(ferma, Math.round(.96 ** 29 * 1000) / 1000);
 
-  const prima = abilita(ar, { email: io }).materie['analisi-1'];
-  assert.deepEqual(prima.argomenti.limiti, { teoria: true, schede: 1, esercizi: 1, domande: 1, f: { teoria: 0.5, schede: 0.5, esercizi: 0.5, domande: 0.5 } });
-  assert.deepEqual(prima.f, { risposte: 1, corrette: 0.5, veloci: 0.5, ultima: 0.5, ultimaOk: 0.5 });
-  assert.equal(prima.giorni, 0);
+  // Una sessione di studio di ieri su quella materia: un giorno di studio in più.
+  sql.exec('INSERT INTO sessioni (email, inizio, ultimo, materia, argomento, minuti) VALUES (?, ?, ?, ?, ?, 12)', io, ora - giorno, ora - giorno, 'analisi-1', 'limiti');
+  const ieri = forma();
+  assert.equal(ieri, Math.round((.96 ** 28 + .15) * 1000) / 1000);
+  // Una sessione senza minuti né risposte, o di una materia mai aperta, non conta.
+  sql.exec('INSERT INTO sessioni (email, inizio, ultimo, materia, argomento, minuti) VALUES (?, ?, ?, ?, ?, 0)', io, ora - 2 * giorno, ora - 2 * giorno, 'analisi-1', 'limiti');
+  sql.exec('INSERT INTO sessioni (email, inizio, ultimo, materia, argomento, minuti) VALUES (?, ?, ?, ?, ?, 9)', io, ora, ora, 'fisica-1', 'cinematica');
+  assert.equal(forma(), ieri);
+  assert.equal(abilita(ar, { email: io }).materie['fisica-1'], undefined);
 
-  // Il capitolo viene riaperto (la vista aggiorna la data), l'esercizio risolto di nuovo, la domanda indovinata di nuovo.
-  sql.exec('UPDATE viste SET quando = ? WHERE tipo = ?', ora, 'teoria');
-  const esito = esercizioRisolto(ar, { email: io, id: 'analisi-1/limiti/4', materia: 'analisi-1', argomento: 'limiti' });
-  assert.equal(esito.punti, 0); // nessun EXP la seconda volta
-  risposta('analisi-1/limiti/1', ora, 1, 0);
-
-  const dopo = abilita(ar, { email: io }).materie['analisi-1'];
-  assert.deepEqual(dopo.argomenti.limiti, { teoria: true, schede: 1, esercizi: 1, domande: 1, f: { teoria: 1, schede: 0.5, esercizi: 1, domande: 1 } });
-  assert.deepEqual(dopo.f, { risposte: 2, corrette: 1.5, veloci: 0.5, ultima: 1, ultimaOk: 1 });
-  assert.equal(dopo.giorni, 1);
+  // Risolvere di nuovo lo stesso esercizio oggi: niente EXP, ma è un giorno di studio.
+  const esito = esercizioRisolto(ar, { email: io, id: 'analisi-1/limiti/4', materia: 'analisi-1', argomento: 'limiti', lingua: 'it' });
+  assert.equal(esito.punti, 0);
+  assert.equal(esito.motivo, 'gia-risolto');
+  assert.equal(forma(), Math.round((.96 ** 28 + .30) * 1000) / 1000);
   db.close();
 });
 
