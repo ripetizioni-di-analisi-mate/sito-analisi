@@ -1,5 +1,5 @@
 // Vista «Carta» del radar. Le quote e le regole del corso rimangono in abilita.mjs.
-import { calcolaAbilita, calcolaArgomenti, daAllenare, prossimoArgomento, haAttivita, vertice, GIORNI_PIENI } from './abilita.mjs';
+import { calcolaAbilita, calcolaArgomenti, daAllenare, prossimoArgomento, haAttivita, vertice, daSempre, GIORNI_PIENI, FRESCHEZZA } from './abilita.mjs';
 
 export const testi = {
   it: {
@@ -12,6 +12,15 @@ export const testi = {
     nessuno: 'Dati non ancora disponibili', chiudi: 'Chiudi il dettaglio',
     errore: 'Non è stato possibile caricare i progressi.', riprova: 'Riprova',
     media: 'Media dei progressi tra teoria, schede, esercizi e quiz disponibili.',
+    // Frasi aggiunte solo quando il valore è sceso con il tempo (n = giorni in cui una cosa fatta conta per intero).
+    mediaSfuma: (n) => `Ciò che non riapri da più di ${n} giorni conta sempre meno.`,
+    sfuma: {
+      teoria: (n) => `Un capitolo conta per intero per ${n} giorni, poi sempre meno finché non lo riapri.`,
+      svolti: (n) => `Una scheda conta per intero per ${n} giorni, poi sempre meno finché non la riapri.`,
+      dafare: (n) => `Un esercizio conta per intero per ${n} giorni, poi sempre meno finché non lo risolvi di nuovo.`,
+      velocita: (n) => `Le risposte recenti contano di più; dopo ${n} giorni senza risposte corrette il valore scende.`,
+      precisione: (n) => `Le risposte recenti contano di più; dopo ${n} giorni senza risposte il valore scende.`,
+    },
     spiega: {
       teoria: (n, t) => `Hai aperto ${n} ${n === 1 ? 'capitolo' : 'capitoli'} di teoria su ${t}.`,
       svolti: (n, t) => `Hai consultato ${n} ${n === 1 ? 'scheda' : 'schede'} di esercizi svolti su ${t}.`,
@@ -31,6 +40,14 @@ export const testi = {
     nessuno: 'No data yet', chiudi: 'Close details',
     errore: 'Couldn’t load your progress.', riprova: 'Try again',
     media: 'Average progress across the available theory, worked examples, exercises and quizzes.',
+    mediaSfuma: (n) => `Anything you haven’t reopened for more than ${n} days counts less and less.`,
+    sfuma: {
+      teoria: (n) => `A chapter counts in full for ${n} days, then less and less until you reopen it.`,
+      svolti: (n) => `A sheet counts in full for ${n} days, then less and less until you reopen it.`,
+      dafare: (n) => `An exercise counts in full for ${n} days, then less and less until you solve it again.`,
+      velocita: (n) => `Recent answers count more; after ${n} days without a correct answer the value drops.`,
+      precisione: (n) => `Recent answers count more; after ${n} days without answers the value drops.`,
+    },
     spiega: {
       teoria: (n, t) => `You’ve opened ${n} of ${t} theory ${t === 1 ? 'chapter' : 'chapters'}.`,
       svolti: (n, t) => `You’ve viewed ${n} of ${t} worked example ${t === 1 ? 'sheet' : 'sheets'}.`,
@@ -49,12 +66,15 @@ function abilita(materia, fatti, t, giorni, secondi) {
   const somma = (k) => materia.a.reduce((n, a) => n + (a[k] || 0), 0);
   const totali = { teoria: somma('t'), svolti: somma('sv'), dafare: somma('ve'),
     velocita: fatti?.corrette || 0, precisione: fatti?.risposte || 0, costanza: GIORNI_PIENI };
+  // I numeri delle frasi sono i conteggi da sempre; la percentuale è quella di oggi, che scende con il tempo.
+  const pieni = Object.fromEntries(calcolaAbilita(materia, daSempre(fatti)).map((v) => [v.chiave, v.valore]));
   return calcolaAbilita(materia, fatti).map(({ chiave, valore }) => {
     const totale = totali[chiave];
     // Un quiz mai tentato e una risposta sbagliata non sono lo stesso dato.
-    const numero = chiave === 'costanza' ? fatti?.giorni || 0 : Math.round(valore * totale);
+    const numero = chiave === 'costanza' ? fatti?.giorni || 0 : Math.round(pieni[chiave] * totale);
+    const sceso = valore < pieni[chiave] - .005 && t.sfuma[chiave] ? ' ' + t.sfuma[chiave](FRESCHEZZA.pieno) : '';
     return { chiave, nome: t.voci[chiave], righe: t.righe[chiave] || [t.voci[chiave]],
-      valore: totale ? valore : null, dettaglio: t.spiega[chiave](numero, totale, giorni, secondi) };
+      valore: totale ? valore : null, dettaglio: t.spiega[chiave](numero, totale, giorni, secondi) + sceso };
   });
 }
 
@@ -72,7 +92,10 @@ function destinazione(materia, fatti, capitoli, chiave, pref) {
   const inCorso = daFare.filter((a) => iniziati.has(a.s));
   // Se lo studente ha già letto la teoria, proponi la prima attività ancora da aprire.
   const primaScheda = chiave === 'svolti' && inCorso.find((a) => fatti?.argomenti?.[a.s]?.teoria && numero(a) === 0);
-  const a = primaScheda || inCorso[0] || daFare[0] || disponibili[0];
+  // Se non resta niente di nuovo da fare, si riparte dal capitolo in cui quella voce è scesa di più con il tempo.
+  const fresco = (x) => { const f = fatti?.argomenti?.[x.s]?.f; return f ? (Number(f[campo]) || 0) / (campo === 'teoria' ? 1 : x[totale]) : 1; };
+  const sbiadito = daFare.length ? null : disponibili.reduce((m, x) => (fresco(x) < fresco(m) - .005 ? x : m), disponibili[0]);
+  const a = primaScheda || inCorso[0] || daFare[0] || sbiadito || disponibili[0];
   if (!a) return base;
   const lingua = sezione === 'domande' ? materia.pd ?? pref : pref;
   const prima = chiave === 'svolti' && a.prima && !numero(a);
@@ -91,8 +114,12 @@ export function modelloCarta({ materia, fatti, lingua, scheda, scelta, bloccata,
   const dati = { t, voci, arg, corso: materia.t, bloccata, selezione, link: t.apri, href: base, simbolo: 'bersaglio' };
   if (bloccata) return { ...dati, alto: t.bloccata, titolo: corso, simbolo: 'lucchetto', href: base + '/sblocca', link: t.sblocca };
   const per = (k) => destinazione(materia, fatti, capitoli, k, pref);
-  if (selezione) return { ...dati, titolo: selezione.nome + ' · ' + percentuale(selezione.valore),
-    dettaglio: arg ? t.media : selezione.dettaglio, href: arg ? base + '/' + scelta + '/teoria' : per(scelta) };
+  if (selezione) {
+    const pieno = arg ? calcolaArgomenti(materia, daSempre(fatti)).find((v) => v.chiave === scelta)?.valore : 0;
+    const media = t.media + (arg && selezione.valore < pieno - .005 ? ' ' + t.mediaSfuma(FRESCHEZZA.pieno) : '');
+    return { ...dati, titolo: selezione.nome + ' · ' + percentuale(selezione.valore),
+      dettaglio: arg ? media : selezione.dettaglio, href: arg ? base + '/' + scelta + '/teoria' : per(scelta) };
+  }
 
   const nuovo = !haAttivita(fatti);
   const prossimo = prossimoArgomento(materia, fatti, pref);

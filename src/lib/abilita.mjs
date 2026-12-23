@@ -4,40 +4,67 @@
 //
 // Totali di una materia: { s: slug, t: titolo, c: colore, pd: prefisso delle pagine delle domande,
 //   a: [{ s: slug, b: nome breve, t: 1 se la teoria c'è, sv: schede svolte, ve: esercizi verificabili, d: domande a tempo }] }
-// Fatti di una materia:  { argomenti: { slug: { teoria, schede, esercizi, domande } }, risposte, corrette, veloci, giorni, ultimo }
+// Fatti di una materia:  { argomenti: { slug: { teoria, schede, esercizi, domande, f } }, risposte, corrette, veloci, giorni, ultimo, f }
+//
+// Freschezza (23/12/2026, regola «A» scelta da Carmine: l'esagono si restringe nel tempo e ricresce con lo studio).
+// I conteggi «da sempre» restano e servono per le frasi e per i collegamenti. Accanto a loro l'archivio manda i pesi
+// freschi `f`: ogni capitolo letto, scheda aperta, esercizio risolto e domanda indovinata vale 1 per FRESCHEZZA.pieno
+// giorni dall'ultima volta, poi il suo peso si dimezza ogni FRESCHEZZA.meta giorni. Riaprire o rifare riporta il peso a 1.
+//   f di un capitolo: { teoria: peso, schede: somma dei pesi, esercizi: somma, domande: somma }
+//   f della materia:  { risposte, corrette, veloci: somme pesate per giorno; ultima, ultimaOk: peso dell'ultima risposta e dell'ultima corretta }
+// Senza `f` (dati vecchi, prove) i conti sono quelli da sempre.
 
 /** Giorni di studio, nelle ultime due settimane, con cui la costanza è piena. */
 export const GIORNI_PIENI = 10;
 
+/** Giorni in cui una cosa fatta conta per intero, e giorni in cui poi il suo peso si dimezza. */
+export const FRESCHEZZA = { pieno: 7, meta: 21 };
+/** Peso di una cosa fatta `eta` giorni fa. */
+export const peso = (eta) => (eta > FRESCHEZZA.pieno ? Math.pow(0.5, (eta - FRESCHEZZA.pieno) / FRESCHEZZA.meta) : 1);
+
 const VUOTO = { teoria: false, schede: 0, esercizi: 0, domande: 0 };
 const quota = (fatti, totale) => (totale > 0 ? Math.min(Math.max(fatti, 0), totale) / totale : 0);
 const fattiDi = (fatti, slug) => fatti?.argomenti?.[slug] || VUOTO;
+// Quanto vale oggi ciò che è stato fatto in un capitolo: il peso fresco se l'archivio lo manda, altrimenti il conto da sempre.
+const valeOggi = (fatti, slug, chiave) => {
+  const v = fattiDi(fatti, slug);
+  if (v.f) return Number(v.f[chiave]) || 0;
+  return chiave === 'teoria' ? (v.teoria ? 1 : 0) : v[chiave] || 0;
+};
+
+/** Gli stessi fatti senza i pesi freschi: i conti «da sempre», per sapere se un valore è sceso con il tempo. */
+export function daSempre(fatti) {
+  if (!fatti) return fatti;
+  const argomenti = Object.fromEntries(Object.entries(fatti.argomenti || {}).map(([slug, v]) => [slug, { ...v, f: undefined }]));
+  return { ...fatti, f: undefined, argomenti };
+}
 
 /** Le abilità della materia, in senso orario dall'alto. Un'abilità compare solo se la materia ha quel materiale. */
 export function calcolaAbilita(totali, fatti) {
   const capitoli = totali.a.filter((a) => a.t);
   const somma = (campo) => totali.a.reduce((n, a) => n + (a[campo] || 0), 0);
-  const fatto = (campo, chiave) => totali.a.reduce((n, a) => n + Math.min(fattiDi(fatti, a.s)[chiave] || 0, a[campo] || 0), 0);
+  const fatto = (campo, chiave) => totali.a.reduce((n, a) => n + Math.min(valeOggi(fatti, a.s, chiave), a[campo] || 0), 0);
   const voci = [];
-  if (capitoli.length) voci.push({ chiave: 'teoria', valore: quota(capitoli.filter((a) => fattiDi(fatti, a.s).teoria).length, capitoli.length) });
+  if (capitoli.length) voci.push({ chiave: 'teoria', valore: quota(capitoli.reduce((n, a) => n + Math.min(valeOggi(fatti, a.s, 'teoria'), 1), 0), capitoli.length) });
   if (somma('sv')) voci.push({ chiave: 'svolti', valore: quota(fatto('sv', 'schede'), somma('sv')) });
   if (somma('ve')) voci.push({ chiave: 'dafare', valore: quota(fatto('ve', 'esercizi'), somma('ve')) });
   if (somma('d')) {
-    voci.push({ chiave: 'velocita', valore: quota(fatti?.veloci || 0, fatti?.corrette || 0) });
-    voci.push({ chiave: 'precisione', valore: quota(fatti?.corrette || 0, fatti?.risposte || 0) });
+    // Con i pesi freschi le risposte recenti contano di più, e la quota si riduce se non si risponde da tempo.
+    const f = fatti?.f;
+    voci.push({ chiave: 'velocita', valore: f ? quota(f.veloci || 0, f.corrette || 0) * (f.ultimaOk ?? 1) : quota(fatti?.veloci || 0, fatti?.corrette || 0) });
+    voci.push({ chiave: 'precisione', valore: f ? quota(f.corrette || 0, f.risposte || 0) * (f.ultima ?? 1) : quota(fatti?.corrette || 0, fatti?.risposte || 0) });
   }
   voci.push({ chiave: 'costanza', valore: quota(fatti?.giorni || 0, GIORNI_PIENI) });
   return voci;
 }
 
-/** Avanzamento di ogni capitolo: la stessa media della pagina della materia (teoria, schede, esercizi, domande). */
+/** Avanzamento di ogni capitolo: la media della pagina della materia (teoria, schede, esercizi, domande), con i pesi freschi se ci sono. */
 export function calcolaArgomenti(totali, fatti) {
   return totali.a.filter((a) => a.t).map((a) => {
-    const f = fattiDi(fatti, a.s);
-    const quote = [f.teoria ? 1 : 0];
-    if (a.sv) quote.push(quota(f.schede, a.sv));
-    if (a.ve) quote.push(quota(f.esercizi, a.ve));
-    if (a.d) quote.push(quota(f.domande, a.d));
+    const quote = [Math.min(valeOggi(fatti, a.s, 'teoria'), 1)];
+    if (a.sv) quote.push(quota(valeOggi(fatti, a.s, 'schede'), a.sv));
+    if (a.ve) quote.push(quota(valeOggi(fatti, a.s, 'esercizi'), a.ve));
+    if (a.d) quote.push(quota(valeOggi(fatti, a.s, 'domande'), a.d));
     return { chiave: a.s, nome: a.b, valore: quote.reduce((x, y) => x + y, 0) / quote.length };
   });
 }

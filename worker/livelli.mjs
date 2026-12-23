@@ -10,6 +10,7 @@ import { ARGOMENTI_ES, MATERIE_ES } from '../src/data/materie-es.ts';
 import { courses } from '../src/data/stem-usa/catalog.mjs';
 import { entraInLega, riassuntoLega, fotografiaLega } from './sfide.mjs';
 import { accodaSorpassi } from './avvisi-lega.mjs';
+import { peso } from '../src/lib/abilita.mjs';
 
 const SESSIONE_PAUSA = 15 * 60 * 1000; // dopo 15 minuti senza attività la sessione si considera chiusa
 const materieUsa = new Map(courses.map(course => [course.slug, course]));
@@ -342,14 +343,22 @@ export function progressi(ar, c) {
 // ha studiato qualcosa, gli stessi conteggi per argomento di progressi() e in più le risposte alle domande a tempo
 // (date, corrette, corrette entro il tempo veloce), i giorni di studio delle ultime due settimane e l'ultima attività.
 // I totali di ogni materia (schede, esercizi verificabili, domande) li conosce la pagina: qui solo ciò che ha fatto lo studente.
+// Freschezza (23/12/2026): accanto ai conteggi da sempre, i pesi `f` di oggi. Ogni cosa fatta vale 1 per alcuni giorni
+// dall'ultima volta e poi sempre meno (`peso` in src/lib/abilita.mjs): così l'esagono si restringe se non si studia
+// e ricresce quando si riapre un capitolo, si rifà un esercizio o si risponde di nuovo alle domande.
 export const GIORNI_COSTANZA = 14;
+const mille = (x) => Math.round(x * 1000) / 1000;
 export function abilita(ar, c) {
   const { email } = c;
   const materie = {};
-  const m = (slug) => (materie[slug] ??= { argomenti: {}, risposte: 0, corrette: 0, veloci: 0, giorni: 0, ultimo: 0 });
-  const voce = (slug, a) => (m(slug).argomenti[a] ??= { teoria: false, schede: 0, esercizi: 0, domande: 0 });
+  const m = (slug) => (materie[slug] ??= { argomenti: {}, risposte: 0, corrette: 0, veloci: 0, giorni: 0, ultimo: 0, f: { risposte: 0, corrette: 0, veloci: 0, ultima: 0, ultimaOk: 0 } });
+  const voce = (slug, a) => (m(slug).argomenti[a] ??= { teoria: false, schede: 0, esercizi: 0, domande: 0, f: { teoria: 0, schede: 0, esercizi: 0, domande: 0 } });
   const oggi = giornoRoma();
   const da = spostaGiorno(oggi, -(GIORNI_COSTANZA - 1));
+  const mezzogiorno = (g) => Date.parse(`${g}T12:00:00Z`);
+  // Peso di oggi di una cosa fatta nel giorno g (AAAA-MM-GG, ora italiana); senza data vale per intero.
+  const pesoGiorno = (g) => (g ? peso(Math.round((mezzogiorno(oggi) - mezzogiorno(g)) / 86400000)) : 1);
+  const pesoDi = (quando) => (quando ? pesoGiorno(giornoRoma(quando)) : 1);
   const giorni = {};
   const attivita = (slug, quando) => {
     if (!slug || !quando) return;
@@ -360,27 +369,48 @@ export function abilita(ar, c) {
   };
   for (const r of ar.righe('SELECT materia, argomento, tipo, quando FROM viste WHERE email = ?', email)) {
     if (!r.materia || !r.argomento) continue;
-    if (r.tipo === 'teoria') voce(r.materia, r.argomento).teoria = true;
-    else if (r.tipo === 'esercizi-svolti') voce(r.materia, r.argomento).schede += 1;
+    const v = voce(r.materia, r.argomento);
+    if (r.tipo === 'teoria') { v.teoria = true; v.f.teoria = Math.max(v.f.teoria, pesoDi(r.quando)); }
+    else if (r.tipo === 'esercizi-svolti') { v.schede += 1; v.f.schede += pesoDi(r.quando); }
     attivita(r.materia, r.quando);
   }
   for (const r of ar.righe('SELECT materia, argomento, quando FROM esercizi WHERE email = ?', email)) {
     if (!r.materia || !r.argomento) continue;
-    voce(r.materia, r.argomento).esercizi += 1;
+    const v = voce(r.materia, r.argomento);
+    v.esercizi += 1;
+    v.f.esercizi += pesoDi(r.quando);
     attivita(r.materia, r.quando);
   }
-  for (const r of ar.righe('SELECT materia, argomento, COUNT(DISTINCT domanda) AS k FROM risposte WHERE email = ? AND corretta = 1 GROUP BY materia, argomento', email)) {
-    if (r.materia && r.argomento) voce(r.materia, r.argomento).domande = r.k;
+  // Domande indovinate di ogni capitolo: ognuna una volta sola, con il peso dell'ultimo giorno in cui è stata indovinata.
+  for (const r of ar.righe('SELECT materia, argomento, domanda, MAX(giorno) AS g FROM risposte WHERE email = ? AND corretta = 1 GROUP BY materia, argomento, domanda', email)) {
+    if (!r.materia || !r.argomento) continue;
+    const v = voce(r.materia, r.argomento);
+    v.domande += 1;
+    v.f.domande += pesoGiorno(r.g);
   }
-  for (const r of ar.righe('SELECT materia, COUNT(*) AS n, COALESCE(SUM(corretta), 0) AS ok, COALESCE(SUM(veloce), 0) AS veloci, MAX(quando) AS ultimo FROM risposte WHERE email = ? GROUP BY materia', email)) {
+  // Risposte alle domande a tempo, un giorno alla volta: i totali da sempre e le somme pesate con il peso di quel giorno.
+  const ultimi = {};
+  for (const r of ar.righe('SELECT materia, giorno, COUNT(*) AS n, COALESCE(SUM(corretta), 0) AS ok, COALESCE(SUM(veloce), 0) AS veloci, MAX(quando) AS ultimo FROM risposte WHERE email = ? GROUP BY materia, giorno', email)) {
     if (!r.materia) continue;
-    Object.assign(m(r.materia), { risposte: r.n, corrette: r.ok, veloci: r.veloci });
-    if (r.ultimo > m(r.materia).ultimo) m(r.materia).ultimo = r.ultimo;
+    const x = m(r.materia);
+    const p = pesoGiorno(r.giorno);
+    x.risposte += r.n; x.corrette += r.ok; x.veloci += r.veloci;
+    x.f.risposte += p * r.n; x.f.corrette += p * r.ok; x.f.veloci += p * r.veloci;
+    if (r.ultimo > x.ultimo) x.ultimo = r.ultimo;
+    const u = (ultimi[r.materia] ??= { g: '', ok: '' });
+    if (r.giorno > u.g) u.g = r.giorno;
+    if (r.ok > 0 && r.giorno > u.ok) u.ok = r.giorno;
+    if (r.giorno >= da && r.giorno <= oggi) (giorni[r.materia] ??= new Set()).add(r.giorno);
   }
-  for (const r of ar.righe('SELECT materia, giorno FROM risposte WHERE email = ? AND giorno BETWEEN ? AND ? GROUP BY materia, giorno', email, da, oggi)) {
-    if (r.materia) (giorni[r.materia] ??= new Set()).add(r.giorno);
+  for (const [slug, u] of Object.entries(ultimi)) {
+    m(slug).f.ultima = u.g ? pesoGiorno(u.g) : 0;
+    m(slug).f.ultimaOk = u.ok ? pesoGiorno(u.ok) : 0;
   }
   for (const [slug, g] of Object.entries(giorni)) m(slug).giorni = g.size;
+  for (const x of Object.values(materie)) {
+    for (const k of Object.keys(x.f)) x.f[k] = mille(x.f[k]);
+    for (const v of Object.values(x.argomenti)) for (const k of Object.keys(v.f)) v.f[k] = mille(v.f[k]);
+  }
   return { materie, giorniCostanza: GIORNI_COSTANZA };
 }
 export function salvaEsame(ar, c) {
@@ -395,11 +425,15 @@ export function quizSbagliato(ar, c) {
   return { ok: true };
 }
 
-// Esercizio da fare risolto (risposta verificata dal Worker): EXP la prima volta, poi nulla.
+// Esercizio da fare risolto (risposta verificata dal Worker): EXP la prima volta, poi solo la data aggiornata.
 export function esercizioRisolto(ar, c) {
   const { email } = c;
-  if (ar.riga('SELECT id FROM esercizi WHERE email = ? AND id = ?', email, c.id)) return { punti: 0, motivo: 'gia-risolto', nuovi: [], stato: statoDi(ar, email, c.lingua) };
   const ora = Date.now();
+  if (ar.riga('SELECT id FROM esercizi WHERE email = ? AND id = ?', email, c.id)) {
+    // Risolto di nuovo: niente EXP, ma la data si aggiorna, così nel grafico delle abilità l'esercizio torna a contare per intero.
+    ar.sql.exec('UPDATE esercizi SET quando = ? WHERE email = ? AND id = ?', ora, email, c.id);
+    return { punti: 0, motivo: 'gia-risolto', nuovi: [], stato: statoDi(ar, email, c.lingua) };
+  }
   ar.sql.exec('INSERT INTO esercizi (email, id, materia, argomento, quando) VALUES (?, ?, ?, ?, ?)', email, c.id, c.materia, c.argomento, ora);
   if (c.scelta && ar.riga('SELECT id FROM quiz_sbagliati WHERE email = ? AND id = ?', email, c.id))
     return { punti: 0, motivo: 'dopo-errore', nuovi: [], stato: statoDi(ar, email, c.lingua) };
