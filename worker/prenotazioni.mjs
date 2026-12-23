@@ -6,11 +6,14 @@ import { avvisaCarmine, linkDashboard } from './avvisi-carmine.mjs';
 //    e riceve un evento con il link di Google Meet e l'invito allo studente;
 //  - pagamento di 40 € con Stripe (account di Carmine); mentre si paga l'orario resta bloccato;
 //  - spostamento o disdetta con rimborso fino a 24 ore prima, dal link nell'email di conferma;
-//  - 2 minuti prima della lezione lo studente riceve l'email con il link di Google Meet (cron al minuto 58).
+//  - 2 minuti prima della lezione lo studente riceve l'email con il link di Google Meet (cron al minuto 58);
+//  - fattura su Fatture in Cloud subito al pagamento (23/12/2026, scelta di Carmine), con i dati inseriti alla prenotazione:
+//    FATTURE_LEZIONI = "1" e solo per le lezioni pagate da FATTURE_LEZIONI_DAL in poi (worker/fatture.mjs).
 // Segreti su Cloudflare: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, GOOGLE_CLIENT_SECRET (GOOGLE_CLIENT_ID è in wrangler.jsonc).
 import { LEZIONI, MATERIE_LEZIONI } from '../src/data/lezioni.ts';
 import { materia } from '../src/data/materie.ts';
 import { leggiFatturazione } from './fatturazione.mjs';
+import { creaFatturaFic, personaFic } from './fatture.mjs';
 // Orario dell'Aula (22/12/2026): le ore prenotate dagli studenti individuali o tolte da Carmine non si vendono.
 import { occupatoOrario } from './aula-orario.mjs';
 
@@ -32,6 +35,11 @@ export function creaTabellePrenotazioni(sql) {
   // momento in cui è partita l'email con il link di Meet, 2 minuti prima della lezione
   try { sql.exec('ALTER TABLE lezioni ADD COLUMN avvisata INTEGER'); } catch { /* già presente */ }
   try { sql.exec('ALTER TABLE lezioni ADD COLUMN fatturazione TEXT'); } catch { /* già presente */ }
+  // fattura su Fatture in Cloud (23/12/2026): momento del pagamento, numero del documento, esito, tentativi falliti
+  // e momento in cui un tentativo ha preso in carico la lezione (niente doppioni se il webhook arriva due volte)
+  for (const colonna of ['pagata_il TEXT', 'fattura TEXT', 'fattura_stato TEXT', 'fattura_tentativi INTEGER DEFAULT 0', 'fattura_presa INTEGER']) {
+    try { sql.exec('ALTER TABLE lezioni ADD COLUMN ' + colonna); } catch { /* già presente */ }
+  }
 }
 
 // Orari occupati da lezioni pagate o in attesa di pagamento (escluso, se indicato, l'id dato).
@@ -70,9 +78,28 @@ export function archivioPrenotazioni(o, pathname, c) {
       const r = leggi(c.id);
       if (!r) return { ok: false };
       if (r.stato === 'pagata' || r.stato === 'disdetta') return { ok: true, primaVolta: false, lezione: r };
-      o.sql.exec("UPDATE lezioni SET stato = 'pagata', pagamento = ?, importo = ?, aggiornato = ? WHERE id = ?", c.pagamento, c.importo, ora, c.id);
+      o.sql.exec("UPDATE lezioni SET stato = 'pagata', pagamento = ?, importo = ?, pagata_il = ?, aggiornato = ? WHERE id = ?", c.pagamento, c.importo, ora, ora, c.id);
       return { ok: true, primaVolta: true, lezione: leggi(c.id) };
     }
+    // Fattura della lezione: si prende una lezione alla volta; dopo 5 errori il sito smette di riprovare da solo.
+    case '/pren-fattura-prendi': {
+      const adesso = Date.now();
+      const r = o.riga(`SELECT id FROM lezioni WHERE id = ? AND stato = 'pagata' AND fattura IS NULL AND fatturazione IS NOT NULL
+        AND COALESCE(fattura_tentativi, 0) < 5 AND (fattura_presa IS NULL OR fattura_presa < ?)`, c.id, adesso - 600000);
+      if (!r) return { ok: false };
+      o.sql.exec('UPDATE lezioni SET fattura_presa = ? WHERE id = ?', adesso, c.id);
+      return { ok: true };
+    }
+    case '/pren-fattura':
+      if (c.fattura) o.sql.exec('UPDATE lezioni SET fattura = ?, fattura_stato = ?, fattura_presa = NULL WHERE id = ?', c.fattura, c.stato, c.id);
+      else o.sql.exec('UPDATE lezioni SET fattura_stato = ?, fattura_tentativi = COALESCE(fattura_tentativi, 0) + 1, fattura_presa = NULL WHERE id = ?', c.stato, c.id);
+      return { ok: true };
+    case '/pren-fattura-riapri': // «Riprova» dalla pagina /admin/lezioni: i tentativi ripartono da zero
+      o.sql.exec('UPDATE lezioni SET fattura_tentativi = 0, fattura_presa = NULL WHERE id = ? AND fattura IS NULL', c.id);
+      return { ok: true, lezione: leggi(c.id) };
+    case '/pren-da-fatturare': // per le lezioni pagate prima del 23/12/2026 sera il momento del pagamento è quello della prenotazione
+      return { righe: o.righe(`SELECT * FROM lezioni WHERE stato = 'pagata' AND fattura IS NULL AND fatturazione IS NOT NULL
+        AND COALESCE(pagata_il, creato) >= ? AND COALESCE(fattura_tentativi, 0) < 5 ORDER BY creato LIMIT 6`, c.dal) };
     case '/pren-evento':
       o.sql.exec('UPDATE lezioni SET evento = ?, meet = ?, aggiornato = ? WHERE id = ?', c.evento, c.meet, ora, c.id);
       return { ok: true };
@@ -363,6 +390,52 @@ async function inviaEmail(env, tipo, a, oggetto, righe, tasto, dettagli = {}) {
 const rigaMeet = (l) => (l.meet ? `Link della lezione su Google Meet: ${l.meet}` : 'Il link di Google Meet arriva con l’invito di Google Calendar a questo indirizzo.');
 const rigaRegole = () => `La lezione si può spostare o disdire con rimborso completo fino a ${LEZIONI.rimborsoOre} ore prima dell’inizio. Dopo quel momento non è previsto il rimborso.`;
 
+// ---------- fattura della lezione su Fatture in Cloud ----------
+// Subito al pagamento (23/12/2026, scelta di Carmine fra «subito» e «quando la lezione non è più rimborsabile»).
+// Intestata con i dati inseriti alla prenotazione; invio allo SdI e copia al cliente seguono AULA_FIC_INVIO.
+// Gli errori non fermano la prenotazione: il controllo orario (avvisiLezioni) riprova fino a 5 volte e al primo
+// errore Carmine riceve un avviso. Se la lezione viene poi rimborsata, la nota di credito la fa Carmine (avviso).
+export const fattureLezioni = (env) => env.FATTURE_LEZIONI === '1' && Boolean(env.FATTURE_LEZIONI_DAL);
+const pagataIl = (l) => l?.pagata_il || l?.creato || '';
+const daFatturare = (env, l) => Boolean(fattureLezioni(env) && l && l.stato === 'pagata' && !l.fattura && l.fatturazione
+  && pagataIl(l) >= env.FATTURE_LEZIONI_DAL);
+const dataFattura = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(Date.parse(iso));
+export async function fatturaLezione(env, aDO, l) {
+  if (!daFatturare(env, l)) return { ok: false };
+  if (!(await aDO(env, '/pren-fattura-prendi', { id: l.id })).ok) return { ok: false, gia: true };
+  const importo = Number(l.importo) > 0 ? Number(l.importo) : LEZIONI.prezzo;
+  try {
+    const f = JSON.parse(l.fatturazione);
+    const { doc, stato } = await creaFatturaFic(env, aDO, {
+      persona: personaFic(f, { email: l.email }), data: dataFattura(pagataIl(l)), importo,
+      voce: `Lezione individuale di ${titoloMateria(l.materia)}`.slice(0, 250), metodo: 'carta', email: l.email,
+    });
+    await aDO(env, '/pren-fattura', { id: l.id, fattura: String(doc.id), stato });
+    return { ok: true, stato };
+  } catch (e) {
+    const msg = String(e?.message || e).slice(0, 240);
+    console.log('fattura lezione', l.id, msg);
+    await aDO(env, '/pren-fattura', { id: l.id, stato: 'errore: ' + msg });
+    if (!l.fattura_tentativi) {
+      await avvisaCarmine(env, {
+        chiave: 'fattura-lezione-' + l.id,
+        oggetto: `Fattura non emessa: lezione di ${l.nome}`,
+        titolo: 'Fattura della lezione non emessa',
+        righe: [
+          `Studente: ${l.nome} (${l.email})`,
+          `Lezione: ${titoloMateria(l.materia)} · ${quando(l.inizio, l.fine)}`,
+          `Errore: ${msg}`,
+          'Il sito riprova da solo ogni ora, fino a 5 volte. Dalla pagina Lezioni si può riprovare subito con «Riprova».',
+        ],
+        prodotto: 'Lezione individuale · ' + titoloMateria(l.materia),
+        importo,
+        link: linkDashboard('/admin/lezioni'),
+      }).catch(() => false);
+    }
+    return { ok: false, errore: msg };
+  }
+}
+
 // ---------- link di Meet 2 minuti prima della lezione ----------
 // Cron di Cloudflare al minuto 58 di ogni ora (le lezioni iniziano sempre all'ora esatta):
 // a chi ha una lezione pagata che inizia nei prossimi minuti arriva l'email con il link di Google Meet.
@@ -387,7 +460,13 @@ export async function avvisiLezioni(env, aDO, firmaToken, adesso = Date.now()) {
       if (!l.sessione || sessione?.status === 'expired') await aDO(env, '/pren-libera', { id: l.id });
     }
   }
-  return { lezioni: lezioni.length, inviate };
+  // Fatture delle lezioni pagate che ancora non l'hanno (errore al primo tentativo, webhook perso).
+  let fatture = 0;
+  if (fattureLezioni(env)) {
+    const { righe } = await aDO(env, '/pren-da-fatturare', { dal: env.FATTURE_LEZIONI_DAL });
+    for (const l of righe || []) if ((await fatturaLezione(env, aDO, l).catch(() => null))?.ok) fatture++;
+  }
+  return { lezioni: lezioni.length, inviate, fatture };
 }
 
 // ---------- percorsi del Worker ----------
@@ -565,6 +644,22 @@ export async function gestisciPrenotazioni(req, env, ctx, p, h) {
       return json({ errore: 'Il rimborso non è andato a buon fine. Scrivimi su WhatsApp e lo sistemo io.' }, 502);
     }
     const r = await aDO(env, '/pren-disdici', { id: l.id });
+    if (l.fattura) {
+      const avviso = avvisaCarmine(env, {
+        chiave: 'nota-credito-lezione-' + l.id,
+        oggetto: `Lezione rimborsata con fattura già emessa: ${l.nome}`,
+        titolo: 'Serve la nota di credito',
+        righe: [
+          `Studente: ${l.nome} (${l.email})`,
+          `Lezione disdetta: ${titoloMateria(l.materia)} · ${quando(l.inizio, l.fine)}`,
+          'Il rimborso è partito su Stripe. La fattura di questa lezione era già stata emessa: la nota di credito va fatta da Fatture in Cloud.',
+        ],
+        prodotto: 'Lezione individuale · ' + titoloMateria(l.materia),
+        importo: l.importo || LEZIONI.prezzo,
+        link: linkDashboard('/admin/lezioni'),
+      }).catch(() => false);
+      if (ctx?.waitUntil) ctx.waitUntil(avviso); else await avviso;
+    }
     if (l.evento) ctx.waitUntil(google(env, aDO, 'DELETE', `/calendars/${calendario(env)}/events/${encodeURIComponent(l.evento)}?sendUpdates=all`)
       .catch((e) => console.log('prenota disdici google', String(e?.message || e))));
     ctx.waitUntil(inviaEmail(env, 'lezione-disdetta', l.email, 'Lezione disdetta e rimborsata', [
@@ -621,6 +716,9 @@ export async function gestisciPrenotazioni(req, env, ctx, p, h) {
           dopo: [rigaMeet(l), 'Se hai una traccia d’esame o degli esercizi su cui lavorare, mandameli su WhatsApp prima della lezione.', rigaRegole()],
           motivo: 'Ricevi questa email perché hai prenotato una lezione individuale.',
         });
+        // Fattura subito al pagamento; se Fatture in Cloud non risponde, riprova il controllo orario.
+        const fattura = fatturaLezione(env, aDO, l).catch((e) => console.log('fattura lezione', String(e?.message || e)));
+        if (ctx?.waitUntil) ctx.waitUntil(fattura); else await fattura;
       }
     } else if (ev.type === 'checkout.session.expired') {
       await aDO(env, '/pren-libera', { id });
@@ -691,7 +789,17 @@ export async function gestisciPrenotazioni(req, env, ctx, p, h) {
       accessoGoogle = null;
       return Response.redirect(`${origine}/admin/lezioni`, 303);
     }
-    if (p === '/admin/lezioni') return paginaAdminLezioni(env, aDO, new URL(req.url));
+    if (p === '/admin/lezioni') {
+      const u = new URL(req.url);
+      const daRifare = u.searchParams.get('fattura');
+      if (daRifare) { // «Riprova» accanto a una fattura non emessa
+        const { lezione } = await aDO(env, '/pren-fattura-riapri', { id: daRifare });
+        if (lezione) await fatturaLezione(env, aDO, lezione).catch(() => null);
+        u.searchParams.delete('fattura');
+        return Response.redirect(u.toString(), 303);
+      }
+      return paginaAdminLezioni(env, aDO, u);
+    }
   }
   return null;
 }
@@ -736,7 +844,7 @@ async function paginaAdminLezioni(env, aDO, url) {
 <td>${esc(quando(l.inizio, l.fine))}</td><td>${esc(titoloMateria(l.materia))}</td>
 <td>${esc(l.nome)}<br><span class="piccolo"><a href="mailto:${esc(l.email)}">${esc(l.email)}</a> · <a href="https://wa.me/${esc(numeroWhatsApp(l.telefono))}">${esc(l.telefono)}</a></span></td>
 <td>${esc(l.universita || '')}${l.note ? `<br><span class="piccolo">${esc(l.note)}</span>` : ''}</td>
-<td>${dettagliFattura(l)}</td>
+<td>${dettagliFattura(l)}${statoFattura(env, l, mese)}</td>
 <td><span class="stato s-${esc(l.stato)}">${esc(STATI[l.stato] || l.stato)}</span>${l.spostamenti ? `<br><span class="piccolo">spostata ${l.spostamenti} ${l.spostamenti === 1 ? 'volta' : 'volte'}</span>` : ''}</td>
 <td>${l.meet ? `<a href="${esc(l.meet)}" target="_blank" rel="noopener">Meet</a>` : ''}</td></tr>`).join('');
   return pagina(`<p class="piccolo"><a href="/admin/sito">← Dashboard</a></p>
@@ -754,6 +862,16 @@ ${collegato ? '<form method="post" action="/admin/google/scollega" style="margin
 ${righe ? `<div class="tab"><table><thead><tr><th>Quando</th><th>Materia</th><th>Studente</th><th>Università e argomenti</th><th>Fatturazione</th><th>Stato</th><th></th></tr></thead><tbody>${righe}</tbody></table></div>`
     : '<p>Nessuna lezione da mostrare per il periodo selezionato.</p>'}
 <p class="piccolo">Lezioni dal lunedì al sabato nelle fasce 9–13 e 14–17. ${LEZIONI.preavvisoOre > 0 ? `Per prenotare servono almeno ${LEZIONI.preavvisoOre} ore di anticipo.` : 'Si prenota senza preavviso, fino all\'inizio dell\'ora.'} Oggi e nei 6 giorni successivi si mostrano pochi orari (mai alle 9 e alle 10); dalle settimane dopo tutte le fasce, salvo gli impegni del calendario Google.</p>`);
+}
+
+// Riga sotto i dati di fatturazione: esito della fattura automatica su Fatture in Cloud.
+function statoFattura(env, l, mese = '') {
+  if (l.fattura) return `<br><span class="piccolo ok">Fattura ${esc(l.fattura_stato || 'creata')}</span>`;
+  if (!daFatturare(env, l)) return '';
+  if (!/^errore/.test(l.fattura_stato || '')) return '<br><span class="piccolo">Fattura in preparazione</span>';
+  const q = new URLSearchParams({ ...(mese ? { mese } : {}), fattura: l.id });
+  return `<br><span class="piccolo no">Fattura non emessa</span><br><span class="piccolo">${esc(l.fattura_stato.replace(/^errore: /, ''))}</span>
+<br><a class="piccolo" href="/admin/lezioni?${esc(q)}">Riprova</a>`;
 }
 
 function dettagliFattura(l) {

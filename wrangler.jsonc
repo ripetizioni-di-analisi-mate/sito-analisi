@@ -28,6 +28,10 @@
     // solo per gli ordini pagati da FATTURE_DIGITALI_DAL in poi.
     "FATTURE_DIGITALI": "1",
     "FATTURE_DIGITALI_DAL": "2026-12-16T10:40:00.000Z",
+    // Fattura automatica anche per le lezioni prenotate da /prenota (worker/prenotazioni.mjs), subito al pagamento
+    // (23/12/2026, scelta di Carmine), solo per le lezioni pagate da FATTURE_LEZIONI_DAL in poi (mezzanotte italiana del 23/12).
+    "FATTURE_LEZIONI": "1",
+    "FATTURE_LEZIONI_DAL": "2026-12-22T23:00:00.000Z",
     // PDF dei post e Instagram (worker/pdf-post.mjs): "0" = i PDF si scaricano con il solo account; "gm" = follow e
     // commento richiesti solo agli account GM (prova); "1" = richiesti a tutti. Serve il segreto COMPOSIO_API_KEY nel
     // pannello Cloudflare (worker/instagram.mjs); senza, vale "0". COMPOSIO_IG_ACCOUNT = collegamento Instagram su Composio.
