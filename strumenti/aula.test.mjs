@@ -824,3 +824,138 @@ test('gruppi: chi si iscrive vede tutte le lezioni, da pagare; le lezioni si osc
   r = riga('2026-12-24', dino);
   assert.equal(r.avviso, false); assert.equal(r.vede, 8);
 });
+
+test('link unico per i nuovi studenti individuali: l\'aula nasce all\'iscrizione, avviso in Oggi, mai due aule, link nuovo', async () => {
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec(q, ...p) { if (!p.length && q.trim().split(';').filter((x) => x.trim()).length > 1) { db.exec(q); return []; }
+    const st = db.prepare(q); return /^\s*(SELECT|WITH)/i.test(q) || /RETURNING/i.test(q) ? st.all(...p.map((x) => x === undefined ? null : x)) : (st.run(...p.map((x) => x === undefined ? null : x)), []); } };
+  const o = { sql, righe: (q, ...p) => [...sql.exec(q, ...p)], riga(q, ...p) { return this.righe(q, ...p)[0] ?? null; } };
+  A.creaTabelleAula(sql); A.creaTabelleAula(sql);
+  const call = (path, c = {}) => JSON.parse(JSON.stringify(A.archivioAula(o, path, c)));
+  const riga = (oggi, stud) => call('/aula-quadro', { oggi }).righe.find((r) => r.studente === stud);
+
+  // il codice nasce quando il pannello lo chiede e poi resta lo stesso
+  assert.equal(call('/aula-invito', { codice: '' }).individuali, false);
+  const cod = call('/aula-quadro', { oggi: '2026-12-23' }).invitoIndividuali;
+  assert.equal(cod.length, 10);
+  assert.equal(call('/aula-quadro', { oggi: '2026-12-23' }).invitoIndividuali, cod);
+  assert.deepEqual(call('/aula-invito', { codice: cod }), { corso: null, individuali: true });
+  assert.equal(call('/aula-invito', { codice: 'SBAGLIATO1' }).individuali, false);
+
+  const dati = (k, piu = {}) => ({ codice: cod, email: k + '@x.it', nome: k[0].toUpperCase() + k.slice(1), cognome: 'Bianchi', telefono: '3331112222', google: k + '@gmail.com',
+    fatturazione: { cf: 'BNCXXX00A00A000A' }, materia: 'Analisi 1', oggi: '2026-12-23', ...piu });
+  assert.equal(call('/aula-iscrivi-link', dati('ugo', { codice: 'SBAGLIATO1' })).ok, false, 'codice sbagliato: niente');
+  assert.equal(o.righe('SELECT * FROM aula_corsi').length, 0);
+
+  // Ugo si registra: aula individuale con il suo nome, la materia scritta da lui, prezzo standard, già attiva
+  const u = call('/aula-iscrivi-link', dati('ugo'));
+  assert.equal(u.ok, true); assert.equal(u.nuovo, true); assert.equal(u.nome, 'Ugo Bianchi');
+  let co = o.riga('SELECT * FROM aula_corsi WHERE id = ?', u.corso);
+  assert.equal(co.tipo, 'individuale'); assert.equal(co.nome, 'Ugo Bianchi'); assert.equal(co.materia, 'Analisi 1');
+  assert.equal(co.prezzo, A.AULA.individuale.prezzo); assert.equal(co.ogni, A.AULA.individuale.ogni); assert.equal(co.stato, 'attivo'); assert.ok(co.dal_link);
+  assert.deepEqual(call('/aula-individuale-di', { email: 'ugo@x.it' }), { corso: u.corso, attivo: true });
+  // la stanza di Meet arriva subito dopo
+  call('/aula-corso-meet', { id: u.corso, meet: 'https://meet.google.com/abc-defg-hij', meetEvento: 'ev1' });
+  let r = riga('2026-12-23', u.studente);
+  assert.equal(r.tipo, 'individuale'); assert.equal(r.dalLink, true); assert.equal(r.avviso, true); assert.equal(r.senzaMeet, false); assert.equal(r.materia, 'Analisi 1'); assert.equal(r.stato, 'attivo');
+  // lo studente vede la sua aula e la lezione si conta come per ogni individuale
+  call('/aula-entra', { corso: u.corso, chi: 'docente', oggi: '2026-12-23' });
+  const p = call('/aula-studente', { id: u.studente, oggi: '2026-12-23' });
+  assert.equal(p.iscrizioni.length, 1); assert.equal(p.iscrizioni[0].quadro.fatte, 1); assert.equal(p.iscrizioni[0].quadro.dovuto, 40);
+
+  // secondo invio (doppio clic o link riaperto): stessa aula, nessun doppione
+  const u2 = call('/aula-iscrivi-link', dati('ugo', { materia: 'Analisi 2' }));
+  assert.equal(u2.ok, true); assert.equal(u2.gia, true); assert.equal(u2.corso, u.corso); assert.equal(u2.nuovo, undefined);
+  assert.equal(o.righe("SELECT * FROM aula_corsi WHERE tipo = 'individuale'").length, 1);
+
+  // «Va bene così»: l'avviso sparisce, il segno «dal link» resta
+  call('/aula-link-visto', { corso: u.corso, studente: u.studente });
+  r = riga('2026-12-23', u.studente);
+  assert.equal(r.avviso, false); assert.equal(r.dalLink, true);
+
+  // archiviato (corso chiuso): resta la sua aula; uscito, poi si registra di nuovo dal link: torna attiva la stessa aula
+  call('/aula-corso-aggiorna', { id: u.corso, campi: { stato: 'chiuso' } });
+  assert.deepEqual(call('/aula-individuale-di', { email: 'ugo@x.it' }), { corso: u.corso, attivo: true });
+  o.sql.exec("UPDATE aula_iscrizioni SET stato = 'uscito', al = '2026-12-23' WHERE corso = ?", u.corso);
+  assert.deepEqual(call('/aula-individuale-di', { email: 'ugo@x.it' }), { corso: u.corso, attivo: false });
+  assert.equal(call('/aula-iscrivi-link', dati('ugo')).corso, u.corso);
+  assert.equal(o.riga('SELECT stato FROM aula_corsi WHERE id = ?', u.corso).stato, 'attivo');
+  assert.equal(o.riga('SELECT stato FROM aula_iscrizioni WHERE corso = ?', u.corso).stato, 'attivo');
+
+  // chi è già in un gruppo e si registra dal link: stessa scheda, un'aula individuale in più; l'email dei video non cambia
+  const g = call('/aula-crea-corso', { id: 'g', tipo: 'gruppo', nome: 'Gruppo 30', materia: 'Analisi 1', prezzo: 15, ogni: 5, meet: 'https://meet.google.com/zzz-yyyy-xxx' });
+  const vera = call('/aula-iscrivi', { codice: g.corso.invito, email: 'vera@x.it', nome: 'Vera', cognome: 'Neri', telefono: '3330000000', fatturazione: {}, google: 'vera.video@gmail.com', oggi: '2026-12-20' }).studente;
+  const v = call('/aula-iscrivi-link', dati('vera', { cognome: 'Neri', google: 'altra@gmail.com' }));
+  assert.equal(v.studente, vera); assert.equal(v.nuovo, true);
+  assert.equal(o.riga('SELECT google FROM aula_studenti WHERE id = ?', vera).google, 'vera.video@gmail.com');
+  assert.equal(o.righe('SELECT * FROM aula_iscrizioni WHERE studente = ?', vera).length, 2);
+
+  // «Rimuovi»: un estraneo sparisce del tutto (aula, iscrizione, scheda) e la stanza da cancellare torna indietro
+  const z = call('/aula-iscrivi-link', dati('zeno'));
+  call('/aula-corso-meet', { id: z.corso, meet: 'https://meet.google.com/qqq-wwww-eee', meetEvento: 'ev9' });
+  assert.equal(call('/aula-link-rimuovi', { corso: z.corso, studente: z.studente, prova: true }).prova, true);
+  assert.ok(o.riga('SELECT 1 FROM aula_corsi WHERE id = ?', z.corso), 'la prova non cancella');
+  const via = call('/aula-link-rimuovi', { corso: z.corso, studente: z.studente });
+  assert.equal(via.ok, true); assert.equal(via.evento, 'ev9');
+  assert.equal(o.riga('SELECT 1 FROM aula_corsi WHERE id = ?', z.corso), null);
+  assert.equal(o.riga('SELECT 1 FROM aula_studenti WHERE id = ?', z.studente), null);
+  // chi ha anche un gruppo perde solo l'aula nata dal link
+  assert.equal(call('/aula-link-rimuovi', { corso: v.corso, studente: vera }).ok, true);
+  assert.ok(o.riga('SELECT 1 FROM aula_studenti WHERE id = ?', vera));
+  assert.equal(o.righe('SELECT * FROM aula_iscrizioni WHERE studente = ?', vera).length, 1);
+  // «Rimuovi» vale solo per le aule nate dal link
+  const mano = call('/aula-crea-corso', { id: 'mano', tipo: 'individuale', nome: 'Lia Verdi', materia: 'Analisi 2', prezzo: 40, ogni: 1, meet: '' });
+  assert.equal(call('/aula-link-rimuovi', { corso: mano.corso.id, studente: 'x' }).ok, false);
+
+  // link nuovo: il vecchio smette di funzionare
+  const cod2 = call('/aula-invito-individuali', { nuovo: true }).codice;
+  assert.notEqual(cod2, cod);
+  assert.equal(call('/aula-invito', { codice: cod }).individuali, false);
+  assert.equal(call('/aula-iscrivi-link', dati('tina')).ok, false);
+  assert.equal(call('/aula-iscrivi-link', dati('tina', { codice: cod2 })).ok, true);
+
+  // tetto di sicurezza: oltre il limite di aule nuove in 24 ore il link non ne crea altre
+  let ultimo;
+  for (let k = 0; k < 30; k++) ultimo = call('/aula-iscrivi-link', dati('s' + k, { codice: cod2 }));
+  assert.equal(ultimo.ok, false); assert.equal(ultimo.motivo, 'limite');
+  assert.equal(o.riga('SELECT COUNT(*) AS n FROM aula_corsi WHERE dal_link IS NOT NULL').n, 25);
+  // chi ha già la sua aula rientra anche con il tetto raggiunto
+  assert.equal(call('/aula-iscrivi-link', dati('ugo', { codice: cod2 })).ok, true);
+
+  // ----- le stesse cose dalle pagine del sito (Worker): Google non risponde, quindi l'aula nasce senza la stanza di Meet -----
+  o.sql.exec("UPDATE aula_corsi SET dal_link = '2026-01-01T00:00:00.000Z' WHERE dal_link IS NOT NULL"); // il tetto delle 24 ore non c'entra più
+  globalThis.fetch = async () => { throw new Error('nessuna rete nel test'); };
+  const aDO = async (env, path, c = {}) => call(path, c);
+  const h = (io) => ({ aDO, json: (d, st = 200, hd = {}) => new Response(JSON.stringify(d), { status: st, headers: hd }), leggiCookie: () => null,
+    leggiToken: async () => null, firmaToken: async () => 'x', normalizza: (x) => String(x).trim().toLowerCase(), emailValida: (x) => /@/.test(x), utenteCollegato: async () => io });
+  const chiedi = async (indirizzo, io, corpo) => A.gestisciAula(new Request('https://sito.test' + indirizzo, corpo ? { method: 'POST', body: JSON.stringify(corpo), headers: { 'content-type': 'application/json' } } : {}),
+    {}, { waitUntil() {} }, new URL('https://sito.test' + indirizzo).pathname, h(io));
+  let rr = await chiedi('/aula/invito/' + cod2, null);
+  assert.equal(rr.status, 302); assert.equal(rr.headers.get('location'), 'https://sito.test/corso-dal-vivo/iscrizione?i=' + cod2);
+  assert.equal((await chiedi('/api/aula/invito?i=' + cod, null)).status, 404, 'il link vecchio non esiste più');
+  let d = await (await chiedi('/api/aula/invito?i=' + cod2, null)).json();
+  assert.equal(d.corso.nuovo, true); assert.equal(d.corso.tipo, 'individuale'); assert.equal(d.corso.prezzo, undefined, 'il prezzo non si mostra'); assert.equal(d.account, null);
+  const io = { email: 'nora@x.it', nome: 'Nora Gialli' };
+  d = await (await chiedi('/api/aula/invito?i=' + cod2, io)).json();
+  assert.equal(d.account.email, 'nora@x.it'); assert.equal(d.iscritto, false); assert.equal(d.studente, null);
+  const modulo = { codice: cod2, nome: 'Nora', cognome: 'Gialli', telefono: '333 1112222', google: 'nora@gmail.com', cf: '12345678903', indirizzo: 'Via Roma 1', cap: '81033',
+    comune: 'Casal di Principe', provincia: 'CE', paese: 'IT', accetto: true };
+  rr = await chiedi('/api/aula/iscriviti', io, modulo);
+  assert.equal(rr.status, 400); assert.match((await rr.json()).errore, /materia/, 'senza la materia non nasce niente');
+  assert.equal(call('/aula-individuale-di', { email: 'nora@x.it' }).corso, null);
+  rr = await chiedi('/api/aula/iscriviti', io, { ...modulo, materia: 'Analisi 2' });
+  const fatto = await rr.json();
+  assert.equal(rr.status, 200); assert.equal(fatto.ok, true); assert.equal(fatto.dove, '/account#prenota-lezione');
+  co = o.riga('SELECT * FROM aula_corsi WHERE id = ?', fatto.corso);
+  assert.equal(co.nome, 'Nora Gialli'); assert.equal(co.materia, 'Analisi 2'); assert.equal(co.meet, '', 'Google non ha risposto: la stanza si aggiunge dalla scheda');
+  assert.equal(call('/aula-quadro', {}).righe.find((x) => x.corso === fatto.corso).senzaMeet, true);
+  // secondo invio: stessa aula; il link riaperto porta al corso
+  rr = await chiedi('/api/aula/iscriviti', io, { ...modulo, materia: 'Analisi 2' });
+  const bis = await rr.json();
+  assert.equal(bis.corso, fatto.corso); assert.equal(bis.dove, '');
+  d = await (await chiedi('/api/aula/invito?i=' + cod2, io)).json();
+  assert.equal(d.iscritto, true); assert.equal(d.corso.id, fatto.corso); assert.equal(d.daCompletare, false);
+  // il link di un gruppo continua a funzionare come prima
+  d = await (await chiedi('/api/aula/invito?i=' + g.corso.invito, io)).json();
+  assert.equal(d.corso.id, 'g'); assert.equal(d.corso.nuovo, undefined); assert.equal(d.corso.prezzo, 15);
+});

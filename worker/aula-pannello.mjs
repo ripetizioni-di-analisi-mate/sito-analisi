@@ -597,7 +597,7 @@ function cliente() {
     const tutti = individuali();
     const lista = filtra(tutti);
     let h = kpi(tutti.filter((r) => !inattivo(r) || r.daPagare > 0)) + barraFiltri(tutti);
-    if (!tutti.length) return h + '<div class="scatola vuoto">Nessuno studente individuale. Con «+ Nuovo studente» crei la sua aula e il link d’iscrizione da mandargli.</div>';
+    if (!tutti.length) return h + '<div class="scatola vuoto">Nessuno studente individuale. In «+ Nuovo studente» trovi il link da mandare ai ragazzi: si registrano da soli e la scheda nasce da sola.</div>';
     h += '<div class="scatola tabella"><table class="t"><thead><tr><th scope="col" style="width:27%">Studente</th><th scope="col" class="solo-pc">Lezioni</th><th scope="col" class="solo-pc">Ultima lezione</th><th scope="col">Pagamento</th><th scope="col">Saldo</th><th scope="col">Azioni</th></tr></thead><tbody>';
     h += lista.slice(0, S.mostra).map((r) => {
       const co = corsoDi(r.corso), ul = ultimaLezione(co, r);
@@ -716,6 +716,11 @@ function cliente() {
     if (nuovi.length) h += '<h2 class="sez">Iscritti a corso già iniziato</h2><div class="scatola">' + nuovi.map((r) => '<div class="riga" style="flex-wrap:wrap"><div class="t1"><b>' + esc(r.nome + ' ' + r.cognome) + '</b><small>' + esc(r.corsoNome)
       + ' · iscrizione del ' + data(r.iscritto) + ', dopo ' + r.lezioniPrima + (r.lezioniPrima === 1 ? ' lezione' : ' lezioni') + ' · le vede tutte, da pagare</small></div>'
       + '<button class="tasto p" data-act="oscura" data-a="' + r.corso + '" data-b="' + r.studente + '">Oscura lezioni</button><button class="tasto chiaro p" data-act="oscura-no" data-a="' + r.corso + '" data-b="' + r.studente + '">Va bene così</button></div>').join('') + '</div>';
+    // Registrati da soli con il link unico (23/12/2026, Carmine): sono già attivi; qui li si conferma o li si toglie.
+    const dalLink = tutte.filter((r) => r.tipo === 'individuale' && r.dalLink && r.avviso && r.stato === 'attivo');
+    if (dalLink.length) h += '<h2 class="sez">Nuovi studenti dal link</h2><div class="scatola">' + dalLink.map((r) => '<div class="riga" style="flex-wrap:wrap"><div class="t1" style="cursor:pointer" data-act="studente" data-a="' + r.studente + '"><b>' + esc(r.nome + ' ' + r.cognome) + '</b><small>'
+      + esc([r.materia, 'registrato il ' + data(r.iscritto), euro(r.prezzo) + ' a lezione'].filter(Boolean).join(' · ')) + (r.senzaMeet ? ' · <span style="color:#b91c1c">stanza di Meet non creata: aggiungila dalla sua scheda</span>' : '') + '</small></div>'
+      + '<button class="tasto p" data-act="link-visto" data-a="' + r.corso + '" data-b="' + r.studente + '">Va bene così</button><button class="tasto chiaro p" data-act="link-rimuovi" data-a="' + r.corso + '" data-b="' + r.studente + '">Rimuovi</button></div>').join('') + '</div>';
     const lista = (t, l) => '<h2 class="sez">' + t + '</h2><div class="scatola">' + (l.map(rigaBreve).join('') || '<p class="vuoto">Nessuno.</p>') + '</div>';
     h += lista('In ritardo', rossi) + lista('Devono pagare', gialli);
     const arretrate = tutte.filter((r) => r.arretrate && r.arretrate.daPagare > 0 && r.colore !== 'giallo' && r.colore !== 'rosso');
@@ -1466,6 +1471,20 @@ function cliente() {
       dlg.querySelector('#os-tutte').onclick = (e) => salva(0, e.target);
       aggiorna(); campo.select();
     },
+    // Nuovi studenti dal link unico: «Va bene così» toglie l'avviso, «Rimuovi» cancella l'aula appena nata (e la scheda, se non ha altro)
+    'link-visto': async (corso, studente, _c, _d, b) => { b.disabled = true; await api('link-visto', { corso, studente }); carica(); },
+    'link-rimuovi': async (corso, studente, _c, _d, b) => {
+      const r = Q.righe.find((x) => x.corso === corso && x.studente === studente);
+      const q = await api('link-rimuovi', { corso, studente, prova: true });
+      if (!q.ok) { alert(q.motivo === 'fatture' ? 'Ha già un pagamento con la fattura emessa: non si può rimuovere da qui.' : 'Non rimosso. Riprova.'); return; }
+      const cosa = [q.lezioni ? q.lezioni + (q.lezioni === 1 ? ' lezione' : ' lezioni') : '', q.pagamenti ? q.pagamenti + (q.pagamenti === 1 ? ' pagamento' : ' pagamenti') : ''].filter(Boolean).join(' e ');
+      if (!confirm('Rimuovo ' + (r ? r.nome + ' ' + r.cognome : 'lo studente') + ' dall’Aula? Si cancellano la sua scheda e la stanza di Meet' + (cosa ? ', con ' + cosa : '') + '. Il suo account del sito resta.')) return;
+      b.disabled = true;
+      const d = await api('link-rimuovi', { corso, studente });
+      if (!d.ok) { alert('Non rimosso. Riprova.'); b.disabled = false; return; }
+      if (S.studente === studente) S.studente = '';
+      carica();
+    },
     // «Va bene così»: lo studente continua a vedere tutte le lezioni e l'avviso sparisce
     'oscura-no': async (corso, studente, _c, _d, b) => {
       b.disabled = true;
@@ -1594,12 +1613,33 @@ function cliente() {
     },
     nuovo: (tipo) => {
       const R = Q.regole[tipo];
-      mostra('<h2>' + (tipo === 'gruppo' ? 'Nuovo gruppo' : 'Nuovo studente individuale') + '</h2>'
-        + '<label for="cn">' + (tipo === 'gruppo' ? 'Nome del gruppo' : 'Nome (per esempio nome e cognome dello studente)') + '</label><input id="cn" placeholder="' + (tipo === 'gruppo' ? 'Gruppo 18 · Analisi 1' : 'Marco Rossi') + '">'
+      const modulo = '<label for="cn">' + (tipo === 'gruppo' ? 'Nome del gruppo' : 'Nome (per esempio nome e cognome dello studente)') + '</label><input id="cn" placeholder="' + (tipo === 'gruppo' ? 'Gruppo 18 · Analisi 1' : 'Marco Rossi') + '">'
         + '<label for="cm">Materia</label><input id="cm" placeholder="Analisi 1"><label for="co">Giorni e orari (facoltativo)</label><input id="co" placeholder="' + (tipo === 'gruppo' ? 'Lun · Mer · Ven 15:00' : 'da concordare') + '">'
         + '<div class="griglia2"><div><label for="cp">€ a lezione</label><input id="cp" inputmode="decimal" value="' + R.prezzo + '"></div><div><label for="cg">Pagamento ogni (lezioni)</label><input id="cg" inputmode="numeric" value="' + R.ogni + '"></div></div>'
         + '<label for="cmeet">Link di Google Meet (facoltativo)</label><input id="cmeet" placeholder="Se lo lasci vuoto lo creo io"><p id="cerr" class="errore"></p>'
-        + '<div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="okc">Crea</button>' + chiudiDlg + '</div>');
+        + '<div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="okc">Crea</button>' + chiudiDlg + '</div>';
+      if (tipo === 'gruppo') mostra('<h2>Nuovo gruppo</h2>' + modulo);
+      else {
+        // Link unico (23/12/2026, Carmine: «con un link che mando io, il ragazzo registrandosi si crea il profilo»):
+        // lo studente compila tutto da solo e la sua aula nasce da sola; la scheda fatta a mano resta qui sotto.
+        const waLink = (l) => 'https://wa.me/?text=' + encodeURIComponent('Per le lezioni individuali registrati da questo link: ' + l);
+        mostra('<h2>Nuovo studente individuale</h2>'
+          + '<p style="font-size:14px;line-height:1.5;margin:6px 0 0">Manda questo link al ragazzo. Scrive lui nome, cognome, telefono, materia e dati per la fattura; la sua scheda nasce da sola, con la stanza di Meet e ' + euro(R.prezzo) + ' a lezione. Il link è lo stesso per tutti.</p>'
+          + '<div class="copia" id="li-link">' + esc(Q.linkIndividuali || '') + '</div>'
+          + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="tasto" id="li-copia">Copia il link</button><a class="tasto chiaro" id="li-wa" target="_blank" rel="noopener" style="text-decoration:none" href="' + esc(waLink(Q.linkIndividuali || '')) + '">WhatsApp</a><button class="tasto chiaro" data-act="chiudi-dlg">Fatto</button></div>'
+          + '<p style="font-size:12px;color:#64748b;line-height:1.5;margin:12px 0 0">Appena un ragazzo si registra lo trovi in Oggi, sotto «Nuovi studenti dal link». Se il link è finito a chi non doveva averlo: <button id="li-nuovo" style="all:unset;cursor:pointer;color:#1d4ed8;font-weight:600">crea un link nuovo</button> (quello di adesso smette di funzionare).</p>'
+          + '<details style="margin-top:16px;border-top:1px solid #e5e7eb;padding-top:12px"><summary style="font-size:13px;font-weight:600;color:#475569;cursor:pointer">Oppure crea tu la scheda a mano</summary>' + modulo + '</details>');
+        dlg.querySelector('#li-copia').onclick = (e) => { navigator.clipboard.writeText(dlg.querySelector('#li-link').textContent); e.target.textContent = 'Link copiato'; setTimeout(() => { e.target.textContent = 'Copia il link'; }, 1500); };
+        dlg.querySelector('#li-nuovo').onclick = async (e) => {
+          if (!confirm('Creo un link nuovo? Quello di adesso smette di funzionare: chi non si è ancora registrato dovrà usare il nuovo.')) return;
+          e.target.style.pointerEvents = 'none';
+          const d = await api('link-nuovo', {});
+          e.target.style.pointerEvents = '';
+          if (!d.link) { alert('Link non cambiato. Riprova.'); return; }
+          Q.linkIndividuali = d.link; dlg.querySelector('#li-link').textContent = d.link; dlg.querySelector('#li-wa').href = waLink(d.link);
+          e.target.textContent = 'link nuovo creato';
+        };
+      }
       const ok = dlg.querySelector('#okc');
       ok.onclick = async () => {
         // un solo clic: il tasto si blocca finché il sito non risponde (prima tre clic creavano tre stanze di Meet)

@@ -87,7 +87,11 @@ export function creaTabelleAula(sql) {
     // Iscrizione a corso già iniziato (22/12/2026, Carmine: «di default devono poterle vedere tutte; al momento della nuova iscrizione
     // l'opzione oscura tot lezioni»): lezioni_prima = lezioni già svolte quando lo studente si è iscritto dal link del gruppo,
     // avviso = 1 finché Carmine non ha deciso se oscurargliele.
-    'aula_iscrizioni ADD COLUMN lezioni_prima INTEGER', 'aula_iscrizioni ADD COLUMN avviso INTEGER DEFAULT 0']) {
+    'aula_iscrizioni ADD COLUMN lezioni_prima INTEGER', 'aula_iscrizioni ADD COLUMN avviso INTEGER DEFAULT 0',
+    // Link unico per i nuovi studenti individuali (23/12/2026, Carmine: «con un link che mando io, il ragazzo registrandosi si crea
+    // il profilo»): dal_link = momento in cui lo studente ha creato da solo la sua aula. Per queste iscrizioni avviso = 1 finché
+    // Carmine non preme «Va bene così» (o «Rimuovi») in Oggi.
+    'aula_corsi ADD COLUMN dal_link TEXT']) {
     try { sql.exec('ALTER TABLE ' + colonna); } catch { /* già presente */ }
   }
   // 16/12/2026: nei gruppi l'arancione scatta a 5 lezioni non pagate (prima il pagamento era ogni 6). Una sola volta.
@@ -136,6 +140,8 @@ function testoPagLezione(l) {
 
 // Ore di una lezione dalla durata letta da Meet (scelta di Carmine del 18/12/2026: «dopo 1,5 h deve risultare 2 ore»):
 // fino a 89 minuti 1 ora, da 90 a 149 minuti 2 ore, da 150 a 209 minuti 3 ore, e così via (al massimo ORE_MAX).
+// Iscrizioni dal link unico dei nuovi studenti individuali: al massimo tante aule nuove in 24 ore (se il link finisce in giro).
+const LINK_MAX_GIORNO = 25;
 export const ORE_MAX = 4;
 export const oreDaMinuti = (minuti) => Math.max(1, Math.min(ORE_MAX, Math.floor((Math.max(0, Number(minuti) || 0) + 30) / 60)));
 const peso = (l) => Math.max(1, Math.min(ORE_MAX, Math.round(Number(l?.ore) || 1)));
@@ -235,6 +241,24 @@ export function archivioAula(o, pathname, c) {
   // Numero di ogni lezione del corso: la posizione fra le lezioni non annullate, in ordine di data.
   const numeri = (corsoId) => new Map(o.righe('SELECT id FROM aula_lezioni WHERE corso = ? AND annullata = 0 ORDER BY giorno', corsoId).map((l, k) => [l.id, k + 1]));
   const nascosteDi = (corsoId, stud) => new Set(o.righe('SELECT lezione FROM aula_nascoste WHERE corso = ? AND studente = ?', corsoId, stud).map((r) => r.lezione));
+  // Link unico per i nuovi studenti individuali (23/12/2026): un solo codice per tutti, tenuto nelle impostazioni.
+  // `crea` lo genera se manca (lo fa il pannello), `nuovo` lo sostituisce: il link vecchio smette di funzionare.
+  const invitoIndividuali = (crea, nuovo = false) => {
+    let v = o.riga("SELECT valore FROM aula_impostazioni WHERE chiave = 'invito_individuali'")?.valore || '';
+    if ((crea && !v) || nuovo) {
+      v = codice(10);
+      o.sql.exec("INSERT INTO aula_impostazioni (chiave, valore) VALUES ('invito_individuali', ?) ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore", v);
+    }
+    return v;
+  };
+  // L'aula individuale dello studente con questa email: prima quella in cui è ancora iscritto (anche se archiviata: si riapre
+  // alla prossima lezione), altrimenti l'ultima che ha lasciato.
+  const individualeDi = (email) => {
+    const r = email ? o.righe(`SELECT i.corso, i.stato FROM aula_iscrizioni i JOIN aula_corsi c ON c.id = i.corso
+      JOIN aula_studenti s ON s.id = i.studente WHERE s.email = ? AND c.tipo = 'individuale' ORDER BY i.creato DESC`, email) : [];
+    const attiva = r.find((x) => x.stato === 'attivo');
+    return attiva ? { corso: attiva.corso, attivo: true } : r[0] ? { corso: r[0].corso, attivo: false } : null;
+  };
   // Gruppi (22/12/2026, Carmine: «tutti devono poter visualizzare le lezioni»): chi vede il corso dall'inizio continua a vederlo
   // dall'inizio anche quando si aggiungono lezioni con una data più vecchia (storico, lezione aggiunta a mano, data corretta).
   // `dallInizio` va chiamata prima della modifica, `arretraInizio` dopo. Chi ha lezioni oscurate (inizio dopo la prima lezione) resta com'è.
@@ -289,8 +313,63 @@ export function archivioAula(o, pathname, c) {
         ...val, ...(chiuso !== undefined ? [chiuso] : []), c.id);
       return { ok: true, corso: corso(c.id) };
     }
-    case '/aula-invito':
-      return { corso: o.riga('SELECT id, tipo, nome, materia, orari, prezzo, ogni, stato FROM aula_corsi WHERE invito = ?', c.codice) };
+    case '/aula-invito': {
+      const co = o.riga('SELECT id, tipo, nome, materia, orari, prezzo, ogni, stato FROM aula_corsi WHERE invito = ?', c.codice);
+      // il link unico dei nuovi studenti individuali non appartiene a un corso: l'aula nasce all'iscrizione
+      return { corso: co, individuali: !co && Boolean(c.codice) && c.codice === invitoIndividuali(false) };
+    }
+    // ----- link unico per i nuovi studenti individuali (23/12/2026) -----
+    case '/aula-invito-individuali': // il codice del link; con nuovo: true se ne crea un altro e il vecchio smette di funzionare
+      return { codice: invitoIndividuali(true, c.nuovo === true) };
+    case '/aula-individuale-di': { // l'aula individuale che lo studente con questa email ha già (per non crearne due)
+      const r = individualeDi(c.email);
+      return { corso: r ? r.corso : null, attivo: Boolean(r && r.attivo) };
+    }
+    case '/aula-iscrivi-link': { // iscrizione dal link unico: aula individuale, scheda dello studente e iscrizione in un colpo solo
+      if (!c.codice || c.codice !== invitoIndividuali(false)) return { ok: false, motivo: 'invito' };
+      let s = o.riga('SELECT * FROM aula_studenti WHERE email = ?', c.email);
+      const dati = () => {
+        // stessa regola di /aula-iscrivi: l'email Google dei video, una volta salvata, resta quella
+        if (s) o.sql.exec('UPDATE aula_studenti SET nome = ?, cognome = ?, telefono = ?, fatturazione = ?, google = COALESCE(google, ?, email), aggiornato = ? WHERE id = ?',
+          c.nome, c.cognome, c.telefono, JSON.stringify(c.fatturazione), c.google || null, ora, s.id);
+        else {
+          s = { id: nuovoId() };
+          o.sql.exec('INSERT INTO aula_studenti (id, nome, cognome, email, telefono, fatturazione, google, creato, aggiornato) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            s.id, c.nome, c.cognome, c.email, c.telefono, JSON.stringify(c.fatturazione), c.google || null, ora, ora);
+        }
+      };
+      // Chi ha già un'aula individuale (anche archiviata o lasciata) rientra in quella: mai due aule per lo stesso studente.
+      const gia = individualeDi(c.email);
+      if (gia) {
+        dati();
+        o.sql.exec("UPDATE aula_iscrizioni SET stato = 'attivo', al = NULL WHERE corso = ? AND studente = ?", gia.corso, s.id);
+        o.sql.exec("UPDATE aula_corsi SET stato = 'attivo', chiuso = NULL WHERE id = ?", gia.corso);
+        return { ok: true, studente: s.id, corso: gia.corso, gia: true };
+      }
+      // Tetto di sicurezza: se il link finisce in giro, non nascono aule (e stanze di Meet) senza fine.
+      if (o.riga('SELECT COUNT(*) AS n FROM aula_corsi WHERE dal_link > ?', new Date(Date.now() - 864e5).toISOString()).n >= LINK_MAX_GIORNO) return { ok: false, motivo: 'limite' };
+      dati();
+      const id = nuovoId(), nome = (c.nome + ' ' + c.cognome).slice(0, 80);
+      o.sql.exec(`INSERT INTO aula_corsi (id, tipo, nome, materia, orari, meet, meet_evento, prezzo, ogni, invito, stato, creato, dal_link)
+        VALUES (?, 'individuale', ?, ?, '', '', NULL, ?, ?, ?, 'attivo', ?, ?)`, id, nome, c.materia || '', AULA.individuale.prezzo, AULA.individuale.ogni, codice(8), ora, ora);
+      o.sql.exec(`INSERT INTO aula_iscrizioni (corso, studente, causale, dal, stato, creato, avviso) VALUES (?, ?, ?, ?, 'attivo', ?, 1)`, id, s.id, 'AULA-' + codice(5), oggi, ora);
+      return { ok: true, studente: s.id, corso: id, nome, nuovo: true };
+    }
+    case '/aula-corso-meet': // stanza di Meet creata dopo l'aula (iscrizione dal link unico)
+      o.sql.exec('UPDATE aula_corsi SET meet = ?, meet_evento = ? WHERE id = ?', c.meet || '', c.meetEvento || null, c.id);
+      return { ok: true };
+    case '/aula-link-visto': // «Va bene così» in Oggi: l'avviso del nuovo studente sparisce
+      o.sql.exec('UPDATE aula_iscrizioni SET avviso = 0 WHERE corso = ? AND studente = ?', c.corso, c.studente);
+      return { ok: true };
+    case '/aula-link-rimuovi': { // «Rimuovi» in Oggi: via l'aula nata dal link e, se non ha altro nell'Aula, anche la scheda dello studente
+      const co = corso(c.corso);
+      if (!co || !co.dal_link) return { ok: false };
+      const via = archivioAula(o, '/aula-elimina', { tipo: 'corso', id: co.id, prova: c.prova === true, oggi });
+      if (!via.ok || c.prova) return via;
+      const altro = o.riga('SELECT 1 FROM aula_iscrizioni WHERE studente = ?', c.studente) || o.riga('SELECT 1 FROM aula_pagamenti WHERE studente = ?', c.studente);
+      if (!altro && studente(c.studente)) archivioAula(o, '/aula-elimina', { tipo: 'studente', id: c.studente, oggi });
+      return via;
+    }
     case '/aula-iscrivi': {
       const co = o.riga('SELECT * FROM aula_corsi WHERE invito = ?', c.codice);
       if (!co) return { ok: false, motivo: 'invito' };
@@ -1010,6 +1089,8 @@ export function archivioAula(o, pathname, c) {
             saldateStorico: storicoPagato(co.id, isc.studente), account: conAccount(s.email), invito: s.invito || null,
             // iscrizione a corso iniziato: giorno dell'iscrizione, lezioni già svolte in quel momento, avviso da decidere, lezioni oscurate
             iscritto: isc.creato ? giornoRoma(Date.parse(isc.creato)) : null, lezioniPrima: isc.lezioni_prima ?? null, avviso: Boolean(isc.avviso),
+            // aula creata dallo studente con il link unico (23/12/2026): finché avviso è acceso compare in Oggi «Nuovi studenti dal link»
+            dalLink: Boolean(co.dal_link), materia: co.materia || '', senzaMeet: !co.meet,
             oscurate: co.tipo === 'gruppo' ? lez.filter((l) => !l.annullata && l.giorno < isc.dal).length : 0, ...quadroIscrizione(isc, co) };
           righe.push(r);
           return r;
@@ -1031,7 +1112,7 @@ export function archivioAula(o, pathname, c) {
       const rubrica = [...studenti.values()].map((s) => ({ id: s.id, nome: s.nome, cognome: s.cognome, email: s.email, telefono: s.telefono, creato: s.creato,
         invito: s.invito || null, account: conAccount(s.email) }));
       const meetErrore = o.riga("SELECT valore FROM aula_impostazioni WHERE chiave = 'meet_errore'")?.valore || null;
-      return { oggi, corsi: elenco, righe, pagamenti, mesi, bonifici, pdfAttesa, lezioniRecenti, rubrica, meetErrore };
+      return { oggi, corsi: elenco, righe, pagamenti, mesi, bonifici, pdfAttesa, lezioniRecenti, rubrica, meetErrore, invitoIndividuali: invitoIndividuali(true) };
     }
   }
   return archivioOrario(o, pathname, c);
@@ -1205,6 +1286,7 @@ export async function gestisciAula(req, env, ctx, p, h) {
       const meet = { collegato: await meetCollegato(env, aDO).catch(() => false), errore: q.meetErrore || null };
       const orario = await quadroOrario(env, aDO).catch((e) => { console.log('aula orario', String(e?.message || e)); return null; });
       return json({ ...q, orario, drive, meet, iban, intestatario: AULA.intestatario, regole: AULA, sms: `${origine}/api/aula/sms?k=${encodeURIComponent(k)}`,
+        linkIndividuali: `${origine}/aula/invito/${q.invitoIndividuali}`,
         fic: Boolean(env.FIC_TOKEN), ficAttive: env.AULA_FIC === '1', ficInvio: env.AULA_FIC_INVIO === '1' }, 200, { 'cache-control': 'no-store' });
     }
     if (!POST) return null;
@@ -1314,6 +1396,14 @@ export async function gestisciAula(req, env, ctx, p, h) {
         const r = await aDO(env, '/aula-lezione-pagata', { lezione: String(c.lezione || ''), studente: String(c.studente || ''), importo: v });
         return json(r, r.ok ? 200 : 400);
       }
+      // Link unico dei nuovi studenti individuali (23/12/2026): link nuovo, «Va bene così» e «Rimuovi» dell'avviso in Oggi
+      case 'link-nuovo': return json({ ok: true, link: `${origine}/aula/invito/${(await aDO(env, '/aula-invito-individuali', { nuovo: true })).codice}` });
+      case 'link-visto': return json(await aDO(env, '/aula-link-visto', { corso: String(c.corso || ''), studente: String(c.studente || '') }));
+      case 'link-rimuovi': {
+        const r = await aDO(env, '/aula-link-rimuovi', { corso: String(c.corso || ''), studente: String(c.studente || ''), prova: Boolean(c.prova) });
+        if (r.ok && !c.prova && r.evento) await eliminaStanzaMeet(env, aDO, r.evento).catch((e) => console.log('aula stanza', String(e?.message || e)));
+        return json(r);
+      }
       case 'oscura': { // prime N lezioni oscurate per uno studente del gruppo (0 = le vede tutte)
         const r = await aDO(env, '/aula-oscura', { corso: String(c.corso || ''), studente: String(c.studente || ''), n: Number(c.n) || 0 });
         return json(r, r.ok ? 200 : 400);
@@ -1397,10 +1487,22 @@ export async function gestisciAula(req, env, ctx, p, h) {
   if (p === '/aula' || p === '/aula/' || p === '/aula/esci' || p.startsWith('/aula/link/')) return Response.redirect(`${origine}/account#corso-dal-vivo`, 302);
 
   if (p === '/api/aula/invito') { // pagina /corso-dal-vivo/iscrizione: il corso dell'invito e i dati già noti
-    const { corso } = await aDO(env, '/aula-invito', { codice: url.searchParams.get('i') || '' });
-    if (!corso) return json({ errore: 'invito' }, 404, privato);
+    const { corso, individuali } = await aDO(env, '/aula-invito', { codice: url.searchParams.get('i') || '' });
+    if (!corso && !individuali) return json({ errore: 'invito' }, 404, privato);
     const { io, id } = await studenteCollegato();
     const d = id ? await aDO(env, '/aula-studente', { id }) : null;
+    // Link unico dei nuovi studenti individuali (23/12/2026): non c'è ancora un corso, l'aula nasce all'iscrizione.
+    // Il prezzo non si mostra: è quello concordato con Carmine (40 € di partenza, lo corregge lui dal pannello).
+    if (individuali) {
+      const gia = io ? await aDO(env, '/aula-individuale-di', { email: io.email }) : { corso: null, attivo: false };
+      const st = d?.studente;
+      return json({
+        corso: { id: gia.attivo ? gia.corso : '', tipo: 'individuale', nuovo: true, nome: 'Lezioni individuali', materia: '', orari: '' },
+        account: io ? { nome: io.nome || '', email: io.email } : null,
+        studente: st ? { nome: st.nome, cognome: st.cognome, telefono: st.telefono, google: st.google, fatturazione: st.fatturazione || {} } : null,
+        iscritto: Boolean(gia.attivo), daCompletare: !st?.fatturazione?.cf,
+      }, 200, privato);
+    }
     // Link personale (storico inserito da Carmine): nome e telefono già noti si propongono nel modulo.
     const pers = (url.searchParams.get('p') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20);
     const pre = !d?.studente && pers ? (await aDO(env, '/aula-studente-invito', { invito: pers })).studente : null;
@@ -1429,6 +1531,23 @@ export async function gestisciAula(req, env, ctx, p, h) {
       comune: c.comune || '', provincia: c.provincia || '', paese: c.paese || 'IT', cf: c.cf || '' });
     if (f.errore) return json({ errore: f.errore }, 400);
     const personale = String(c.personale || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20);
+    // Link unico dei nuovi studenti individuali (23/12/2026): lo studente crea da solo la sua aula (nome e cognome come nome,
+    // materia scritta da lui, prezzo standard, stanza di Meet fissa). Chi ha già un'aula individuale rientra in quella.
+    if ((await aDO(env, '/aula-invito', { codice: String(c.codice || '') })).individuali) {
+      const materia = pulisci(c.materia, 80);
+      const gia = await aDO(env, '/aula-individuale-di', { email });
+      if (!gia.corso && materia.length < 2) return json({ errore: 'Scrivi la materia che devi preparare.' }, 400);
+      const r = await aDO(env, '/aula-iscrivi-link', { codice: String(c.codice || ''), email, nome, cognome, telefono, google, fatturazione: f.dati, materia });
+      if (!r.ok) return json({ errore: r.motivo === 'limite' ? 'Oggi le registrazioni dal link sono al completo. Scrivi a Carmine su WhatsApp.' : 'Il link non è più valido. Chiedi a Carmine un link nuovo.' }, 400);
+      if (r.nuovo) {
+        const st = await stanzaMeet(env, aDO, r.nome, r.corso).catch((e) => { console.log('aula meet', String(e?.message || e)); return null; });
+        if (st?.link) await aDO(env, '/aula-corso-meet', { id: r.corso, meet: st.link, meetEvento: st.evento || null });
+        ctx.waitUntil(emailStudente(env, email, 'La tua registrazione alle lezioni individuali', [
+          `Ciao ${nome},`, 'la tua registrazione è fatta. Dal tuo Account prenoti l’ora della lezione ed entri in lezione; dopo ogni lezione trovi lì il video, il PDF e il saldo.',
+        ], ['Apri il tuo Account', `${origine}/account#prenota-lezione`]));
+      }
+      return json({ ok: true, corso: r.corso, dove: r.nuovo ? '/account#prenota-lezione' : '' }, 200, privato);
+    }
     const r = await aDO(env, '/aula-iscrivi', { codice: String(c.codice || ''), email, nome, cognome, telefono, google, fatturazione: f.dati, personale });
     if (!r.ok) return json({ errore: 'Invito non valido.' }, 400);
     ctx.waitUntil(emailStudente(env, email, 'La tua iscrizione al corso dal vivo', [
