@@ -531,11 +531,9 @@ function cliente() {
     S.orSett = Math.min(Math.max(0, S.orSett), max - 1);
     const lun = gPiu(Q.oggi, -((gSett(Q.oggi) + 6) % 7) + 7 * S.orSett);
     const occupati = [...O.prenotate, ...O.pagate].map((x) => x.k).concat(O.aperte);
+    // Tutti e sette i giorni, domenica compresa (richiesta di Carmine del 23/12/2026): senza ore nell'orario base resta una colonna vuota, con il «+» per aprire un'ora
     const giorni = [];
-    for (let i = 0; i < 7; i++) {
-      const g = gPiu(lun, i);
-      if (gSett(g) !== 0 || (O.base[0] || []).length || occupati.some((k) => k.startsWith(g))) giorni.push(g);
-    }
+    for (let i = 0; i < 7; i++) giorni.push(gPiu(lun, i));
     const oreS = new Set(O.sito.ore);
     for (const gs of Object.keys(O.base)) for (const hh of O.base[gs]) oreS.add(hh);
     for (const k of occupati) if (giorni.includes(k.slice(0, 10))) oreS.add(Number(k.slice(11)));
