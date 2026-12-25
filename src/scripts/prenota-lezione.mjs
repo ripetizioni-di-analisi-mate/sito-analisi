@@ -2,6 +2,8 @@
 // sceglie da solo giorno e ora, senza pagare; disdice da qui fino all'inizio. Al computer la scelta è una tabella della settimana
 // (richiesta di Carmine dello stesso giorno), al telefono giorni a pillole e ore del giorno scelto. Dati da /api/aula/orario (worker/aula-orario-api.mjs).
 // In prova lo vedono solo gli account GM: per tutti gli altri l'API risponde «non attivo» e il riquadro resta nascosto.
+// Proposta di spostamento (25/12/2026, richiesta di Carmine): quando Carmine sposta una lezione dal pannello, in cima al riquadro
+// compare la proposta con «Conferma» e «Rifiuta» (/api/aula/orario/proposta). Se lo studente rifiuta, la lezione torna nell'ora di prima.
 const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const BREVI = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
 const GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
@@ -28,7 +30,9 @@ export async function riquadroPrenota(el) {
   if (!d.attivo) return;
   // giorno = giorno aperto, scelta = ora da confermare, disdetta = prenotazione di cui si sta chiedendo conferma
   // sett = settimana mostrata nella tabella del computer (0 = quella in corso)
-  const S = { giorno: '', scelta: '', corso: '', disdetta: '', avviso: '', errore: '', attesa: false, sett: null };
+  // rifiuto = proposta di cui si sta chiedendo conferma del rifiuto (solo quando rifiutare annulla la lezione)
+  const S = { giorno: '', scelta: '', corso: '', disdetta: '', avviso: '', errore: '', attesa: false, sett: null, rifiuto: '' };
+  const quando = (k) => `${giornoLungo(k.slice(0, 10))}, ${fascia(k)}`;
 
   // Al computer: tabella della settimana, giorni in colonna e ore in riga, come l'orario che vede Carmine nell'Aula.
   // Un'ora libera è un tasto; le ore prese da altri, tolte o passate restano caselle vuote.
@@ -36,7 +40,9 @@ export async function riquadroPrenota(el) {
     const oggi = (d.adesso || new Date().toISOString()).slice(0, 10), primo = lunediDi(oggi);
     const quante = Math.max(1, Number(d.regole?.settimane) || 1);
     const liberi = new Set(d.liberi), prenotate = new Map(mie.map((m) => [m.k, m]));
-    const piene = [...liberi, ...prenotate.keys()];
+    // ore di prima delle lezioni spostate da Carmine: restano dello studente finché non risponde
+    const diPrima = new Set(mie.filter((m) => m.prima && !m.annulla).map((m) => m.prima));
+    const piene = [...liberi, ...prenotate.keys(), ...diPrima];
     if (S.sett == null) { // si apre sulla prima settimana in cui c'è qualcosa da vedere
       const i = Math.min(...piene.map((k) => Math.round((Date.parse(lunediDi(k.slice(0, 10))) - Date.parse(primo)) / (7 * 864e5))));
       S.sett = Number.isFinite(i) ? i : 0;
@@ -48,7 +54,9 @@ export async function riquadroPrenota(el) {
     const ore = [...new Set([...(d.ore || []), ...piene.map((k) => +k.slice(11))])].sort((x, y) => x - y);
     const casella = (g, h) => {
       const k = `${g}T${due(h)}`, quando = `${giornoLungo(g)}, ${fascia(k)}`;
-      if (prenotate.has(k)) return `<td><span class="pl-t-mia" title="${esc(quando)}">Prenotata</span></td>`;
+      if (prenotate.has(k)) return prenotate.get(k).prima ? `<td><span class="pl-t-prop" title="${esc(quando)}, proposta da Carmine">Proposta</span></td>`
+        : `<td><span class="pl-t-mia" title="${esc(quando)}">Prenotata</span></td>`;
+      if (diPrima.has(k)) return `<td><span class="pl-t-mia" title="${esc(quando)}">Prenotata</span></td>`;
       if (liberi.has(k)) return `<td><button type="button" data-pl-ora="${k}" aria-pressed="${k === S.scelta}" aria-label="${esc(quando)}, libera">${k === S.scelta ? 'Scelta' : 'Libera'}</button></td>`;
       return '<td><span class="pl-t-no"></span></td>';
     };
@@ -58,7 +66,7 @@ export async function riquadroPrenota(el) {
       <table class="pl-tab"><caption>Ore della settimana ${esc(titoloSett(giorni[0] || lun, giorni.at(-1) || giornoPiu(lun, 6)))}</caption>
         <thead><tr><td></td>${giorni.map((g) => `<th scope="col"${d.feste?.[g] ? ' class="festa"' : g === oggi ? ' class="oggi"' : ''}>${BREVI[giornoSett(g)]}<b>${+g.slice(8)}</b>${d.feste?.[g] ? `<small>${esc(d.feste[g])}</small>` : ''}</th>`).join('')}</tr></thead>
         <tbody>${ore.map((h, i) => `<tr${i && h - ore[i - 1] > 1 ? ' class="stacco"' : ''}><th scope="row">${h}:00</th>${giorni.map((g) => casella(g, h)).join('')}</tr>`).join('')}</tbody></table>
-      <p class="pl-legenda"><span class="l-lib">Libera</span><span class="l-mia">Prenotata da te</span><span class="l-no">Non disponibile</span></p>`;
+      <p class="pl-legenda"><span class="l-lib">Libera</span><span class="l-mia">Prenotata da te</span>${mie.some((m) => m.prima) ? '<span class="l-prop">Proposta da Carmine</span>' : ''}<span class="l-no">Non disponibile</span></p>`;
   }
 
   function disegna() {
@@ -70,7 +78,16 @@ export async function riquadroPrenota(el) {
     el.innerHTML = `<section class="cdv-riquadro pl">
       <div class="cdv-testa"><span class="cdv-su">Prenota una lezione</span>${d.prova ? '<span class="cdv-stato giallo">In prova · account GM</span>' : ''}</div>
       ${S.avviso ? `<p class="pl-ok" role="status">${esc(S.avviso)}</p>` : ''}
-      ${mie.length ? `<h3 class="cdv-sez">Lezioni prenotate <span>${mie.length}</span></h3><ul class="pl-mie">${mie.map((m) => `<li><span><b>${esc(giornoLungo(m.k.slice(0, 10)))}</b>, ${fascia(m.k)}${m.materia ? ' · ' + esc(m.materia) : ''}</span>
+      ${mie.filter((m) => m.prima).map((m) => `<div class="pl-prop" role="group" aria-label="Proposta di spostamento">
+        <p class="pl-prop-t">Carmine propone di spostare la lezione${m.materia ? ' di ' + esc(m.materia) : ''}</p>
+        <div class="pl-prop-ore"><p><small>Ora di prima</small><b>${esc(giornoLungo(m.prima.slice(0, 10)))}</b><span>${fascia(m.prima)}</span></p>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p class="nuova"><small>Nuova ora</small><b>${esc(giornoLungo(m.k.slice(0, 10)))}</b><span>${fascia(m.k)}</span></p></div>
+        <p class="pl-prop-n">${m.annulla ? 'L’ora di prima è già passata. Se rifiuti, la lezione viene annullata.' : 'Se rifiuti, la lezione resta nell’ora di prima.'}</p>
+        <div class="pl-prop-tasti"><button type="button" class="ok" data-pl-prop="${esc(m.id)}" data-si="1"${S.attesa ? ' disabled' : ''}>Conferma</button>
+          <button type="button" data-pl-prop="${esc(m.id)}" data-si="0"${S.rifiuto === m.id ? ' class="si"' : ''}${S.attesa ? ' disabled' : ''}>${S.rifiuto === m.id ? 'Confermi il rifiuto?' : 'Rifiuta'}</button></div>
+      </div>`).join('')}
+      ${mie.length ? `<h3 class="cdv-sez">Lezioni prenotate <span>${mie.length}</span></h3><ul class="pl-mie">${mie.map((m) => `<li><span><b>${esc(giornoLungo(m.k.slice(0, 10)))}</b>, ${fascia(m.k)}${m.materia ? ' · ' + esc(m.materia) : ''}${m.prima ? ' · <i class="pl-attesa">da confermare</i>' : ''}</span>
         ${m.disdici ? `<button type="button" data-pl-disdici="${esc(m.id)}"${S.disdetta === m.id ? ' class="si"' : ''}>${S.disdetta === m.id ? 'Confermi la disdetta?' : 'Disdici'}</button>` : '<small>in corso</small>'}</li>`).join('')}</ul>` : ''}
       <h3 class="cdv-sez">Scegli giorno e ora</h3>
       <p class="pl-avviso" role="note"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5 2.6 20h18.8L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>La prenotazione è senza pagamento. Se hai un imprevisto puoi disdire da qui fino all’inizio della lezione. <b>Un’ora prenotata e non disdetta conta come lezione svolta.</b></span></p>
@@ -105,6 +122,20 @@ export async function riquadroPrenota(el) {
       if (r.errore) S.errore = r.errore;
       else { S.avviso = `Lezione prenotata per ${giornoLungo(S.scelta.slice(0, 10))}, ${fascia(S.scelta)}.`; S.errore = ''; }
       S.scelta = '';
+      await ricarica();
+      return disegna();
+    }
+    if (b.dataset.plProp) { // risposta alla proposta di spostamento
+      const id = b.dataset.plProp, accetta = b.dataset.si === '1', m = (d.mie || []).find((x) => x.id === id);
+      if (!m) return;
+      // rifiutare annulla la lezione solo se l'ora di prima è già passata: in quel caso il primo tocco chiede conferma
+      if (!accetta && m.annulla && S.rifiuto !== id) { S.rifiuto = id; S.avviso = ''; return disegna(); }
+      S.attesa = true; disegna();
+      const r = await chiama('/api/aula/orario/proposta', { id, accetta });
+      S.attesa = false; S.rifiuto = '';
+      S.errore = r.errore || '';
+      S.avviso = r.errore ? '' : r.esito === 'accettata' ? `Spostamento confermato: la lezione è ${quando(r.k)}.`
+        : r.esito === 'annullata' ? 'Proposta rifiutata: la lezione è annullata.' : `Proposta rifiutata: la lezione resta ${quando(r.k)}.`;
       await ricarica();
       return disegna();
     }

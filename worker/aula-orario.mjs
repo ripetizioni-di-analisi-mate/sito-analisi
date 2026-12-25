@@ -6,6 +6,12 @@
 //  - Aperto a tutti gli studenti con un corso individuale dal 22/12/2026 (prima in prova per i soli account GM).
 //  - Regole di Carmine: lun-sab 9-13 e 14-19 (l'ora 18-19 aggiunta il 22/12/2026 sera), nessun preavviso, disdetta fino all'inizio; un'ora prenotata e non disdetta
 //    si conta come lezione fatta quando comincia (/aula-orario-attiva, chiamata dal cron dell'Aula).
+//  - Spostamento (25/12/2026, richiesta di Carmine: «spostare le lezioni prenotate con un trascinamento, poi la lezione resta fissata
+//    e sul sito si chiede l'accettazione con un conferma/rifiuta»): Carmine trascina una lezione prenotata da un suo studente su un'altra
+//    ora. La lezione va subito nella nuova ora e l'ora di prima resta tenuta per lo studente (colonna `sposta_da`). Scelte di Carmine:
+//    «Conferma» libera l'ora di prima; «Rifiuta» riporta la lezione nell'ora di prima; senza risposta la lezione nella nuova ora
+//    non si conta da sola (si conta solo se si fa davvero, con l'entrata e Google Meet come ogni lezione). Solo le lezioni degli
+//    studenti, non quelle pagate da /prenota.
 // Qui c'è solo l'archivio (rotte /aula-orario-* del Durable Object) e le funzioni pure; Google Calendar, email e
 // pagine stanno in worker/aula-orario-api.mjs. Le ore sono chiavi «AAAA-MM-GGTHH» in ora italiana.
 import { LEZIONI } from '../src/data/lezioni.ts';
@@ -81,6 +87,9 @@ export function creaTabelleOrario(sql) {
       email TEXT, nome TEXT, stato TEXT DEFAULT 'prenotata', da TEXT, evento TEXT, contata TEXT, creato TEXT, aggiornato TEXT);
     CREATE INDEX IF NOT EXISTS aula_prenotazioni_k ON aula_prenotazioni (k);
   `);
+  // Spostamento proposto da Carmine (25/12/2026): sposta_da = ora di prima, tenuta per lo studente finché non risponde;
+  // sposta_esito = accettata | rifiutata | ritirata | scaduta (solo come traccia dell'ultima proposta).
+  for (const col of ['sposta_da TEXT', 'sposta_il TEXT', 'sposta_esito TEXT']) { try { sql.exec('ALTER TABLE aula_prenotazioni ADD COLUMN ' + col); } catch { /* già presente */ } }
   // ore prenotate e non disdette che hanno fatto contare la lezione: una lezione così non si annulla per la durata breve
   try { sql.exec('ALTER TABLE aula_lezioni ADD COLUMN prenotate INTEGER DEFAULT 0'); } catch { /* già presente */ }
   // Apertura a tutti gli studenti con un corso individuale (22/12/2026, Carmine dopo la prova con i GM: «Pubblica per tutti»).
@@ -118,6 +127,8 @@ function impostazioni(o) {
 const salva = (o, chiave, valore) => o.sql.exec('INSERT INTO aula_impostazioni (chiave, valore) VALUES (?, ?) ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore', chiave, valore);
 const eccezione = (o, k) => o.riga('SELECT stato FROM aula_orario_ecc WHERE k = ?', k)?.stato || null;
 const prenotazioneIn = (o, k) => o.riga("SELECT * FROM aula_prenotazioni WHERE k = ? AND stato = 'prenotata'", k);
+// Ora di prima di una lezione spostata da Carmine: resta dello studente finché non risponde alla proposta.
+const tenutaIn = (o, k) => o.riga("SELECT id FROM aula_prenotazioni WHERE sposta_da = ? AND stato = 'prenotata'", k);
 // Lezioni a pagamento del sito che toccano l'intervallo (pagate, o con il pagamento in corso).
 function pagateIn(o, da, a, adesso = Date.now()) {
   try {
@@ -126,11 +137,13 @@ function pagateIn(o, da, a, adesso = Date.now()) {
   } catch { return []; } // archivio senza la tabella delle prenotazioni a pagamento (prove)
 }
 const oreSito = (g, h) => LEZIONI.giorni.includes(giornoSett(g)) && LEZIONI.ore.includes(h);
-// Stato di un'ora: prenotata (da uno studente), pagata (dal sito), chiusa (tolta da Carmine), libera, fuori (non offerta).
+// Stato di un'ora: prenotata (da uno studente), tenuta (ora di prima di una lezione spostata, in attesa della risposta),
+// pagata (dal sito), chiusa (tolta da Carmine), libera, fuori (non offerta).
 // stud = prenotabile dagli studenti, sito = offerta anche a pagamento.
 function statoOra(o, k, cfg, adesso) {
   const g = k.slice(0, 10), h = +k.slice(11, 13), inizio = istanteDa(k);
   if (prenotazioneIn(o, k)) return { t: 'prenotata' };
+  if (tenutaIn(o, k)) return { t: 'tenuta' };
   if (pagateIn(o, inizio, inizio + ORA_MS, adesso).length) return { t: 'pagata' };
   const ecc = eccezione(o, k);
   const rosso = !!festa(g); // festività: niente orario base e niente vendita dal sito; resta solo un'ora aperta apposta da Carmine
@@ -139,12 +152,15 @@ function statoOra(o, k, cfg, adesso) {
   return { t: ecc === 'chiuso' ? 'chiusa' : 'libera', stud, sito };
 }
 
-// Ore non prenotabili a pagamento per via dell'Aula: prenotate dagli studenti, tolte da Carmine, oppure di un giorno festivo.
+// Ore non prenotabili a pagamento per via dell'Aula: prenotate dagli studenti, tenute per uno studente in attesa della sua
+// risposta a uno spostamento, tolte da Carmine, oppure di un giorno festivo.
 // Per worker/prenotazioni.mjs: entrano fra gli impegni, non fra le prenotazioni a pagamento della giornata.
 export function occupatoOrario(o, da, a) {
   try {
     const pren = o.righe("SELECT inizio, fine FROM aula_prenotazioni WHERE stato = 'prenotata' AND inizio < ? AND fine > ?", a, da);
     const chiuse = o.righe("SELECT k FROM aula_orario_ecc WHERE stato = 'chiuso' AND k >= ? AND k <= ?", chiaveDa(da - ORA_MS), chiaveDa(a))
+      .map((r) => ({ inizio: istanteDa(r.k), fine: istanteDa(r.k) + ORA_MS })).filter((x) => x.inizio < a && x.fine > da);
+    const tenute = o.righe("SELECT sposta_da AS k FROM aula_prenotazioni WHERE stato = 'prenotata' AND sposta_da IS NOT NULL AND sposta_da >= ? AND sposta_da <= ?", chiaveDa(da - ORA_MS), chiaveDa(a))
       .map((r) => ({ inizio: istanteDa(r.k), fine: istanteDa(r.k) + ORA_MS })).filter((x) => x.inizio < a && x.fine > da);
     const feste = [];
     for (let g = chiaveDa(da).slice(0, 10), ultimo = chiaveDa(a).slice(0, 10); g <= ultimo; g = giornoPiu(g, 1)) {
@@ -152,13 +168,22 @@ export function occupatoOrario(o, da, a) {
       const x = { inizio: istanteDa(g + 'T00'), fine: istanteDa(giornoPiu(g, 1) + 'T00') };
       if (x.inizio < a && x.fine > da) feste.push(x);
     }
-    return [...pren, ...chiuse, ...feste];
+    return [...pren, ...tenute, ...chiuse, ...feste];
   } catch { return []; }
 }
 
 // Corsi individuali attivi di uno studente: sono quelli per cui può prenotare.
 const corsiIndividuali = (o, studente) => (studente ? o.righe(`SELECT c.id, c.nome, c.materia, c.meet FROM aula_iscrizioni i JOIN aula_corsi c ON c.id = i.corso
   WHERE i.studente = ? AND i.stato = 'attivo' AND c.tipo = 'individuale' ORDER BY i.creato`, studente) : []);
+
+// Dati di uno spostamento per email e Google Calendar: k = ora in cui la lezione si trova adesso, prima = ora prenotata dallo studente,
+// proposta = ora proposta da Carmine. `titolo` è il nome scritto nell'evento del calendario alla prenotazione.
+function datiSpostamento(o, p, k, prima, proposta) {
+  const s = p.studente ? o.riga('SELECT nome, cognome, email FROM aula_studenti WHERE id = ?', p.studente) : null;
+  const co = p.corso ? o.riga('SELECT materia FROM aula_corsi WHERE id = ?', p.corso) : null;
+  return { id: p.id, k, prima, proposta, evento: p.evento || null, email: s?.email || p.email || '', nome: s?.nome || p.nome || '', cognome: s?.cognome || '',
+    titolo: p.nome || s?.nome || p.email || '', prova: !p.corso, materia: co?.materia || '' };
+}
 
 // Rotte interne del Durable Object. Restituisce null se il percorso non è suo.
 export function archivioOrario(o, pathname, c = {}) {
@@ -172,11 +197,13 @@ export function archivioOrario(o, pathname, c = {}) {
       const lunedi = giornoPiu(oggi, -((giornoSett(oggi) + 6) % 7)), fine = giornoPiu(lunedi, 7 * Math.max(1, s.regole.settimane));
       const da = istanteDa(lunedi + 'T00'), a = istanteDa(fine + 'T00');
       const ecc = o.righe('SELECT k, stato FROM aula_orario_ecc WHERE k >= ? AND k < ?', lunedi + 'T00', fine + 'T00');
-      const prenotate = o.righe(`SELECT p.id, p.k, p.studente, p.corso, p.nome AS nomeScritto, p.email, p.da, p.creato, s.nome, s.cognome, c.materia
+      const prenotate = o.righe(`SELECT p.id, p.k, p.studente, p.corso, p.nome AS nomeScritto, p.email, p.da, p.creato, p.sposta_da, p.sposta_il, p.contata, s.nome, s.cognome, c.materia
         FROM aula_prenotazioni p LEFT JOIN aula_studenti s ON s.id = p.studente LEFT JOIN aula_corsi c ON c.id = p.corso
         WHERE p.stato = 'prenotata' AND p.inizio >= ? AND p.inizio < ? ORDER BY p.inizio`, da, a)
         .map((p) => ({ id: p.id, k: p.k, studente: p.studente || '', corso: p.corso || '', nome: p.nome || p.nomeScritto || p.email || 'Account GM', cognome: p.cognome || '',
-          materia: p.materia || (p.studente ? '' : 'Prova GM'), da: p.da, creato: p.creato }));
+          materia: p.materia || (p.studente ? '' : 'Prova GM'), da: p.da, creato: p.creato,
+          // prima = ora di prima di una lezione spostata, tenuta finché lo studente non risponde; nonConfermata = proposta rimasta senza risposta
+          prima: p.sposta_da || '', spostataIl: p.sposta_da ? p.sposta_il || '' : '', nonConfermata: p.contata === 'non-confermata' }));
       const feste = {};
       for (let g = lunedi; g < fine; g = giornoPiu(g, 1)) if (festa(g)) feste[g] = festa(g);
       const pagate = pagateIn(o, da, a, adesso).map((l) => ({ id: l.id, k: chiaveDa(l.inizio), nome: l.nome || '', cognome: '', materia: l.materia || '', importo: l.importo || null, attesa: l.stato !== 'pagata' }));
@@ -190,6 +217,7 @@ export function archivioOrario(o, pathname, c = {}) {
         if (st.t === 'fuori') o.sql.exec("INSERT INTO aula_orario_ecc (k, stato, creato) VALUES (?, 'aperto', ?) ON CONFLICT(k) DO UPDATE SET stato = 'aperto'", c.k, ora);
       } else if (c.stato === 'chiuso') {
         if (st.t === 'prenotata' || st.t === 'pagata') return { errore: 'Quest’ora è già prenotata: prima va annullata la prenotazione.' };
+        if (st.t === 'tenuta') return { errore: 'Quest’ora è tenuta per lo studente della lezione spostata, finché non risponde alla proposta.' };
         const g = c.k.slice(0, 10), h = +c.k.slice(11, 13), s = cfg();
         const diBase = !festa(g) && ((s.base[giornoSett(g)] || []).includes(h) || oreSito(g, h));
         if (ecc === 'aperto' && !diBase) o.sql.exec('DELETE FROM aula_orario_ecc WHERE k = ?', c.k);
@@ -237,9 +265,11 @@ export function archivioOrario(o, pathname, c = {}) {
           if (st.t === 'libera' && st.stud) liberi.push(k);
         }
       }
-      const mie = o.righe(`SELECT p.id, p.k, p.corso, p.inizio, c.materia FROM aula_prenotazioni p LEFT JOIN aula_corsi c ON c.id = p.corso
+      const mie = o.righe(`SELECT p.id, p.k, p.corso, p.inizio, p.sposta_da, c.materia FROM aula_prenotazioni p LEFT JOIN aula_corsi c ON c.id = p.corso
         WHERE p.stato = 'prenotata' AND p.fine > ? AND ${c.studente ? 'p.studente = ?' : 'p.studente IS NULL AND p.email = ?'} ORDER BY p.inizio`, adesso, c.studente || c.email || '')
-        .map((p) => ({ id: p.id, k: p.k, corso: p.corso || '', materia: p.materia || '', disdici: p.inizio - s.regole.disdetta * ORA_MS > adesso }));
+        .map((p) => ({ id: p.id, k: p.k, corso: p.corso || '', materia: p.materia || '', disdici: p.inizio - s.regole.disdetta * ORA_MS > adesso,
+          // proposta di spostamento di Carmine: prima = ora di prima; annulla = l'ora di prima è già passata, quindi rifiutando la lezione si annulla
+          ...(p.sposta_da ? { prima: p.sposta_da, annulla: istanteDa(p.sposta_da) <= adesso } : {}) }));
       return { attivo: true, prova: s.aperto === 'gm', corsi: corsi.map(({ id, nome, materia }) => ({ id, nome, materia })), liberi, mie, ore: [...righe].sort((x, y) => x - y), giorni: [...colonne], feste, regole: s.regole, adesso: chiaveDa(adesso) };
     }
     case '/aula-orario-prenota': { // disponibilità e inserimento insieme: due studenti non prendono la stessa ora
@@ -274,9 +304,54 @@ export function archivioOrario(o, pathname, c = {}) {
       const s = p.studente ? o.riga('SELECT nome, cognome, email FROM aula_studenti WHERE id = ?', p.studente) : null;
       return { ok: true, prenotazione: { id: p.id, k: p.k, evento: p.evento, email: s?.email || p.email || '', nome: s?.nome || p.nome || '' } };
     }
+    case '/aula-orario-sposta': { // Carmine sposta una lezione prenotata da uno studente: va nella nuova ora, l'ora di prima resta tenuta finché lo studente risponde
+      const p = o.riga("SELECT * FROM aula_prenotazioni WHERE id = ? AND stato = 'prenotata'", c.id);
+      if (!p) return { ok: false, motivo: 'manca' };
+      if (p.inizio <= adesso) return { ok: false, motivo: 'tardi' };
+      if (!futura(c.k)) return { ok: false, motivo: 'passata' };
+      if (c.k === p.k) return { ok: false, motivo: 'uguale' };
+      const inizio = istanteDa(c.k);
+      if (p.sposta_da && c.k === p.sposta_da) { // rimessa nell'ora di prima: la proposta è ritirata
+        o.sql.exec("UPDATE aula_prenotazioni SET k = ?, inizio = ?, fine = ?, sposta_da = NULL, sposta_esito = 'ritirata', aggiornato = ? WHERE id = ?", c.k, inizio, inizio + ORA_MS, ora, p.id);
+        return { ok: true, ritirata: true, prenotazione: datiSpostamento(o, p, c.k, '', p.k) };
+      }
+      const st = statoOra(o, c.k, cfg(), adesso);
+      if (st.t === 'prenotata' || st.t === 'pagata' || st.t === 'tenuta') return { ok: false, motivo: 'occupata' };
+      const prima = p.sposta_da || p.k; // spostata una seconda volta prima della risposta: l'ora di prima resta quella prenotata dallo studente
+      o.sql.exec('UPDATE aula_prenotazioni SET k = ?, inizio = ?, fine = ?, sposta_da = ?, sposta_il = ?, sposta_esito = NULL, aggiornato = ? WHERE id = ?', c.k, inizio, inizio + ORA_MS, prima, ora, ora, p.id);
+      return { ok: true, prenotazione: datiSpostamento(o, p, c.k, prima, p.k) };
+    }
+    case '/aula-orario-proposta': { // lo studente risponde alla proposta: conferma (l'ora di prima torna libera) o rifiuta (la lezione torna nell'ora di prima)
+      const p = o.riga("SELECT * FROM aula_prenotazioni WHERE id = ? AND stato = 'prenotata' AND sposta_da IS NOT NULL", c.id);
+      const sua = p && (p.studente ? p.studente === c.studente : Boolean(c.email) && p.email === c.email);
+      if (!sua) return { ok: false, motivo: 'manca' };
+      if (c.accetta) {
+        o.sql.exec("UPDATE aula_prenotazioni SET sposta_da = NULL, sposta_esito = 'accettata', aggiornato = ? WHERE id = ?", ora, p.id);
+        return { ok: true, accettata: true, prenotazione: datiSpostamento(o, p, p.k, p.sposta_da, p.k) };
+      }
+      const vecchio = istanteDa(p.sposta_da);
+      if (vecchio > adesso) {
+        o.sql.exec("UPDATE aula_prenotazioni SET k = ?, inizio = ?, fine = ?, sposta_da = NULL, sposta_esito = 'rifiutata', aggiornato = ? WHERE id = ?", p.sposta_da, vecchio, vecchio + ORA_MS, ora, p.id);
+        return { ok: true, tornata: true, prenotazione: datiSpostamento(o, p, p.sposta_da, p.sposta_da, p.k) };
+      }
+      // l'ora di prima è già passata: non c'è più un'ora in cui tornare, la lezione si annulla
+      o.sql.exec("UPDATE aula_prenotazioni SET stato = 'disdetta', da = 'rifiuto-studente', sposta_da = NULL, sposta_esito = 'rifiutata', aggiornato = ? WHERE id = ?", ora, p.id);
+      return { ok: true, annullata: true, prenotazione: datiSpostamento(o, p, p.k, p.sposta_da, p.k) };
+    }
     case '/aula-orario-attiva': { // l'ora prenotata e non disdetta è cominciata: la lezione si conta come fatta
+      // Proposte di spostamento rimaste senza risposta quando la nuova ora comincia (scelta di Carmine del 25/12/2026: «conta solo se si fa»).
+      // Se l'ora di prima deve ancora venire la lezione torna lì, com'era prenotata. Altrimenti la lezione resta nella nuova ora senza
+      // contarsi da sola: si conta se la lezione si fa davvero (entrata e Google Meet, come ogni lezione).
+      const tornate = [];
+      for (const p of o.righe("SELECT * FROM aula_prenotazioni WHERE stato = 'prenotata' AND sposta_da IS NOT NULL AND inizio <= ? ORDER BY inizio LIMIT 40", adesso)) {
+        const vecchio = istanteDa(p.sposta_da);
+        if (vecchio > adesso) {
+          o.sql.exec("UPDATE aula_prenotazioni SET k = ?, inizio = ?, fine = ?, sposta_da = NULL, sposta_esito = 'scaduta', aggiornato = ? WHERE id = ?", p.sposta_da, vecchio, vecchio + ORA_MS, ora, p.id);
+          tornate.push(datiSpostamento(o, p, p.sposta_da, p.sposta_da, p.k));
+        } else o.sql.exec("UPDATE aula_prenotazioni SET contata = 'non-confermata', sposta_da = NULL, sposta_esito = 'scaduta', aggiornato = ? WHERE id = ?", ora, p.id);
+      }
       const pronte = o.righe("SELECT * FROM aula_prenotazioni WHERE stato = 'prenotata' AND contata IS NULL AND inizio <= ? ORDER BY inizio LIMIT 40", adesso);
-      if (!pronte.length) return { contate: 0 };
+      if (!pronte.length) return { contate: 0, tornate };
       // Con Google Meet collegato la lezione nasce «in verifica» come le altre, ma con le ore prenotate non può essere annullata.
       let meet = Boolean(c.verifica);
       if (c.verifica === undefined) { try { meet = o.riga("SELECT valore FROM impostazioni WHERE chiave = 'google_meet'")?.valore === '1'; } catch { meet = false; } }
@@ -287,7 +362,7 @@ export function archivioOrario(o, pathname, c = {}) {
         if (!iscritto) { o.sql.exec("UPDATE aula_prenotazioni SET contata = ? WHERE id = ?", p.studente ? 'senza-corso' : 'prova', p.id); continue; }
         const giorno = p.k.slice(0, 10);
         // ore prenotate e cominciate di quel corso in quel giorno: due ore di fila valgono una lezione di 2 ore
-        const ore = Math.min(ORARIO.oreLezione, o.riga("SELECT COUNT(*) AS n FROM aula_prenotazioni WHERE corso = ? AND stato = 'prenotata' AND k LIKE ? AND inizio <= ?", co.id, giorno + 'T%', adesso).n);
+        const ore = Math.min(ORARIO.oreLezione, o.riga("SELECT COUNT(*) AS n FROM aula_prenotazioni WHERE corso = ? AND stato = 'prenotata' AND IFNULL(contata, '') <> 'non-confermata' AND k LIKE ? AND inizio <= ?", co.id, giorno + 'T%', adesso).n);
         let l = o.riga('SELECT * FROM aula_lezioni WHERE corso = ? AND giorno = ?', co.id, giorno);
         const verifica = meet && co.meet ? 'attesa' : 'prenotata';
         if (!l) {
@@ -303,7 +378,7 @@ export function archivioOrario(o, pathname, c = {}) {
         o.sql.exec('UPDATE aula_prenotazioni SET contata = ? WHERE id = ?', l.id, p.id);
         contate++;
       }
-      return { contate };
+      return { contate, tornate };
     }
   }
   return null;

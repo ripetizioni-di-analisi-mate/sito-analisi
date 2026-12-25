@@ -242,6 +242,29 @@
 .pl-ore button[aria-pressed="true"] { border-color: var(--azione); box-shadow: inset 0 0 0 1px var(--azione); color: var(--azione); }
 .pl .cdv-conferma { margin: 0.8rem 0 0; }
 .pl .cdv-conferma select { min-height: 2.5rem; margin-left: 0.4rem; border: 1px solid var(--riga); border-radius: 8px; background: white; font: inherit; padding: 0 0.5rem; }
+/* Proposta di spostamento di Carmine (25/12/2026): ora di prima, nuova ora, «Conferma» e «Rifiuta». */
+.pl-prop { margin: 0.8rem 0 0.2rem; padding: 0.85rem 0.95rem 0.9rem; border: 1px solid #ecd9a6; border-radius: 10px; background: #fdf4dc; color: #4f3b0c; }
+.pl-prop p { margin: 0; }
+.pl-prop-t { font-size: 0.98rem; font-weight: 700; }
+.pl-prop-ore { display: flex; align-items: center; gap: 0.7rem; margin: 0.65rem 0 0.6rem; }
+.pl-prop-ore > p { flex: 1; min-width: 0; padding: 0.5rem 0.7rem; border: 1px solid #ecd9a6; border-radius: 8px; background: white; font-size: 0.92rem; line-height: 1.35; color: var(--inchiostro); }
+.pl-prop-ore > p.nuova { border-color: var(--azione); box-shadow: inset 0 0 0 1px var(--azione); }
+.pl-prop-ore small { display: block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--inchiostro-2); }
+.pl-prop-ore b { display: block; }
+.pl-prop-ore span { font-variant-numeric: tabular-nums; }
+.pl-prop-ore svg { flex: none; color: #8a6a1c; }
+.pl-prop-n { font-size: 0.88rem; }
+.pl-prop-tasti { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.7rem; }
+.pl-prop-tasti button { min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid #d9c48a; border-radius: var(--raggio); background: white; font: inherit; font-size: 0.92rem; font-weight: 600; color: var(--inchiostro); cursor: pointer; }
+.pl-prop-tasti button.ok { border-color: var(--azione); background: var(--azione); color: white; }
+.pl-prop-tasti button.si { border-color: var(--c-attenzione); color: var(--c-attenzione); }
+.pl-prop-tasti button:disabled { opacity: 0.6; cursor: default; }
+.pl-attesa { font-style: normal; font-weight: 600; color: #8a5a00; }
+@media (max-width: 560px) {
+  .pl-prop-ore { flex-direction: column; align-items: stretch; gap: 0.3rem; }
+  .pl-prop-ore svg { align-self: center; transform: rotate(90deg); }
+  .pl-prop-tasti button { flex: 1; }
+}
 .pl-ok { margin: 0.7rem 0 0; padding: 0.55rem 0.75rem; border-radius: 8px; background: #e3f1e6; color: #1f6b3a; font-size: 0.92rem; font-weight: 600; }
 .pl-err { margin: 0.7rem 0 0; font-size: 0.92rem; font-weight: 600; color: var(--c-attenzione); }
 /* Avviso con le regole, sopra la tabella delle ore (richiesta di Carmine del 22/12/2026: deve leggersi come avvertimento, non come nota in fondo). */
@@ -277,10 +300,12 @@
 .pl-tab button:hover { background: color-mix(in srgb, var(--azione) 9%, white); }
 .pl-tab button[aria-pressed="true"] { border-color: var(--azione); background: var(--azione); color: white; }
 .pl-t-mia { background: var(--c-teorema); color: white; }
+.pl-t-prop { border: 1px solid #d9a521; background: #fdf4dc; color: #6b4a00; }
 .pl-t-no { background: var(--carta-2); }
 .pl-legenda { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0.55rem 0 0; font-size: 0.82rem; color: var(--inchiostro-2); }
 .pl-legenda span { display: inline-flex; align-items: center; gap: 0.4rem; }
 .pl-legenda span::before { content: ''; width: 0.95rem; height: 0.95rem; border-radius: 4px; box-sizing: border-box; }
 .pl-legenda .l-lib::before { border: 1px solid color-mix(in srgb, var(--azione) 40%, var(--riga)); background: white; }
 .pl-legenda .l-mia::before { background: var(--c-teorema); }
+.pl-legenda .l-prop::before { border: 1px solid #d9a521; background: #fdf4dc; }
 .pl-legenda .l-no::before { background: var(--carta-2); }

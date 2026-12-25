@@ -91,10 +91,13 @@ function finto(QUADRO, STUD) {
     if (tolto(kk) && !O.impegni.includes(kk) && ((O.base[w] || []).includes(h) || (O.sito.giorni.includes(w) && O.sito.ore.includes(h)))) O.chiuse.push(kk);
   }
   O.chiuse.push(k(1, 4, 9), k(1, 4, 11));
+  // una lezione già spostata, in attesa della risposta dello studente (settimana prossima)
+  const spostata = O.prenotate.find((p) => p.k === k(1, 1, 16));
+  if (spostata) { spostata.prima = spostata.k; spostata.k = k(1, 2, 11); spostata.spostataIl = new Date(Date.now() - 3 * 3600e3).toISOString(); }
 
   const stato = (kk) => {
     const gg = kk.slice(0, 10), h = Number(kk.slice(11)), w = gs(gg);
-    if (O.prenotate.some((p) => p.k === kk) || O.pagate.some((p) => p.k === kk) || O.impegni.includes(kk)) return 'occupata';
+    if (O.prenotate.some((p) => p.k === kk || p.prima === kk) || O.pagate.some((p) => p.k === kk) || O.impegni.includes(kk)) return 'occupata';
     const stud = (O.base[w] || []).includes(h) || O.aperte.includes(kk), sito = O.sito.giorni.includes(w) && O.sito.ore.includes(h);
     if (!stud && !sito) return 'fuori';
     return O.chiuse.includes(kk) ? 'chiusa' : 'libera';
@@ -118,6 +121,16 @@ function finto(QUADRO, STUD) {
     },
     'orario-base': (c) => { O.base = c.base; O.aperto = c.aperto; O.regole = c.regole; return { ok: true }; },
     'orario-disdici': (c) => { O.prenotate = O.prenotate.filter((p) => p.id !== c.id); return { ok: true }; },
+    // spostamento di una lezione (25/12/2026): stesse regole dell'archivio vero, senza email
+    'orario-sposta': (c) => {
+      const p = O.prenotate.find((x) => x.id === c.id);
+      if (!p || p.k <= adesso) return { errore: 'La lezione è già cominciata: non si sposta più.' };
+      if (c.k <= adesso) return { errore: 'Quell’ora è già passata.' };
+      if (p.prima === c.k) { p.k = c.k; p.prima = ''; return { ok: true, ritirata: true }; }
+      if (stato(c.k) === 'occupata') return { errore: 'Quell’ora è già occupata.' };
+      p.prima = p.prima || p.k; p.k = c.k; p.spostataIl = new Date().toISOString();
+      return { ok: true };
+    },
   };
   const risposta = (dati, st) => new Response(JSON.stringify(dati), { status: st || 200, headers: { 'content-type': 'application/json' } });
   const vero = window.fetch.bind(window);

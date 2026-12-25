@@ -192,6 +192,18 @@ button.or-c{cursor:pointer}button.or-c:focus-visible{outline:2px solid #1d4ed8;o
 .or-pag{background:#dff3e6;color:#14532d;box-shadow:inset 3px 0 0 #16a34a}
 .or-att{background:#fff4cc;color:#78350f;box-shadow:inset 3px 0 0 #ea7a0c}
 .or-imp{background:#e2e8f0;color:#475569}
+.or-prop{background:#fff4cc;color:#78350f;box-shadow:inset 3px 0 0 #d97706}
+.or-ten{background:repeating-linear-gradient(135deg,#e3ecff 0 6px,#f4f7ff 6px 12px);color:#1e3a8a;box-shadow:inset 0 0 0 1.5px #b9c9f3}
+button.or-ten{cursor:pointer}
+[data-drag]{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body.or-trascina,body.or-trascina *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+body.or-trascina [data-posa]{box-shadow:inset 0 0 0 1.5px #93b4f5}
+body.or-trascina [data-solo]{box-shadow:inset 0 0 0 1.5px #b9c9f3}
+.or-c.or-sopra{background:#dbe7ff!important;box-shadow:inset 0 0 0 2.5px #1d4ed8!important;color:#1e3a8a}
+.or-orig{opacity:.35}
+.or-fant{position:fixed;z-index:80;pointer-events:none;margin:0;box-shadow:0 12px 28px rgba(15,23,42,.28),inset 3px 0 0 #1d4ed8!important;transform:rotate(-2deg);opacity:.96}
+.or-attese{display:flex;flex-direction:column;gap:6px}
+.or-attese button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .or-pas{opacity:.42}
 .or-leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12px;color:#475569;padding:4px 14px 14px}
 .or-leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-3px;margin-right:6px}
@@ -270,7 +282,7 @@ function cliente() {
   };
   let Q = null;
   const TOLTE = new Set(); // stanze appena eliminate: la ricerca del calendario le restituisce ancora per qualche secondo
-  const S = { vista: 'oggi', id: '', filtro: 'tutti', ordina: 'pagare', materia: '', studente: '', gruppiArchivio: 'attivi', tabGruppo: 'iscritti', mostra: 40, stanze: null, orSett: 0, orModo: 'griglia', orGiorno: '' };
+  const S = { vista: 'oggi', id: '', filtro: 'tutti', ordina: 'pagare', materia: '', studente: '', gruppiArchivio: 'attivi', tabGruppo: 'iscritti', mostra: 40, stanze: null, orSett: 0, orModo: 'griglia', orGiorno: '', orTr: 0 };
 
   // ---------- dati ----------
   async function api(azione, corpo) {
@@ -493,11 +505,16 @@ function cliente() {
   const oraT = (h) => String(h).padStart(2, '0') + ':00';
   const alTelefono = () => window.matchMedia('(max-width:900px)').matches;
   const nomeBreve = (x) => esc(x.nome + (x.cognome ? ' ' + x.cognome.charAt(0) + '.' : ''));
+  const oraBreve = (k) => GS_BREVI[gSett(k.slice(0, 10))] + ' ' + gNum(k.slice(0, 10)) + ', ' + oraT(Number(k.slice(11)));
+  const oraLunga = (k) => gLungo(k.slice(0, 10)) + ', ' + oraT(Number(k.slice(11))) + '–' + oraT(Number(k.slice(11)) + 1);
   function slotOr(g, h) {
     const O = Q.orario, k = kOra(g, h), gs = gSett(g);
     const s = { k, g, h, passata: k <= O.adesso };
     const pr = O.prenotate.find((x) => x.k === k);
     if (pr) return { ...s, t: 'prenotata', d: pr };
+    // ora di prima di una lezione spostata: resta dello studente finché non risponde alla proposta
+    const te = O.prenotate.find((x) => x.prima === k);
+    if (te) return { ...s, t: 'tenuta', d: te };
     const pg = O.pagate.find((x) => x.k === k);
     if (pg) return { ...s, t: pg.attesa ? 'attesa' : 'pagamento', d: pg };
     if (O.impegni.includes(k)) return { ...s, t: 'impegno' };
@@ -510,19 +527,23 @@ function cliente() {
   // chip = versione su una riga, con l'ora dentro (impaginazione «Elenco»)
   function casellaOr(s, chip) {
     const ora = chip ? '<time>' + oraT(s.h) + '</time>' : '', pas = s.passata ? ' or-pas' : '';
-    if (s.t === 'prenotata') return '<button class="or-c or-pre' + pas + '" data-act="or-pren" data-a="' + esc(s.d.id) + '" title="Prenotata da ' + esc(s.d.nome + ' ' + s.d.cognome) + ', senza pagamento">' + ora + '<b>' + nomeBreve(s.d) + '</b>'
-      + (chip ? '' : '<small>' + esc(s.d.materia || 'Individuale') + '</small>') + '</button>';
+    // Una lezione prenotata e non ancora cominciata si trascina su un'altra ora (data-drag); le ore su cui si può lasciare hanno data-posa.
+    if (s.t === 'prenotata') return '<button class="or-c ' + (s.d.prima ? 'or-prop' : 'or-pre') + pas + '" data-act="or-pren" data-a="' + esc(s.d.id) + '"' + (s.passata ? '' : ' data-drag="' + esc(s.d.id) + '"')
+      + ' title="' + (s.d.prima ? 'Spostata da te: ' + esc(s.d.nome) + ' non ha ancora risposto' : 'Prenotata da ' + esc(s.d.nome + ' ' + s.d.cognome) + ', senza pagamento') + (s.passata ? '' : '. Trascinala su un’altra ora per spostarla.') + '">' + ora + '<b>' + nomeBreve(s.d) + '</b>'
+      + (s.d.prima ? '<small>da confermare</small>' : s.d.nonConfermata ? '<small>non confermata</small>' : chip ? '' : '<small>' + esc(s.d.materia || 'Individuale') + '</small>') + '</button>';
+    if (s.t === 'tenuta') return s.passata ? '<span class="or-c or-fuo or-pas"></span>'
+      : '<button class="or-c or-ten" data-act="or-pren" data-a="' + esc(s.d.id) + '" data-posa="' + s.k + '" data-solo="' + esc(s.d.id) + '" title="Ora di prima della lezione spostata: resta di ' + esc(s.d.nome) + ' finché non risponde">' + ora + '<b>' + nomeBreve(s.d) + '</b><small>ora di prima</small></button>';
     if (s.t === 'pagamento' || s.t === 'attesa') return '<button class="or-c ' + (s.t === 'attesa' ? 'or-att' : 'or-pag') + pas + '" data-act="or-pag" data-a="' + esc(s.d.id) + '" title="Prenotata a pagamento dal sito">' + ora + '<b>' + nomeBreve(s.d) + '</b>'
       + '<small>' + (s.t === 'attesa' ? 'sta pagando' : chip ? 'a pagamento' : 'a pagamento · ' + euro(s.d.importo || Q.orario.sito.prezzo)) + '</small></button>';
     if (s.t === 'impegno') return '<span class="or-c or-imp' + pas + '" title="Impegno nel tuo Google Calendar: l’ora non è prenotabile">' + ora + '<b>Impegno</b>' + (chip ? '' : '<small>Google Calendar</small>') + '</span>';
     if (s.t === 'fuori') return s.passata || chip ? '<span class="or-c or-fuo' + pas + '"></span>'
-      : '<button class="or-c or-fuo" data-act="or-slot" data-a="' + s.k + '" data-b="aperto" title="Fuori dall’orario base. Tocca per aprirla ai tuoi studenti solo questo giorno." aria-label="Apri le ' + oraT(s.h) + ' di ' + gLungo(s.g) + '">+</button>';
+      : '<button class="or-c or-fuo" data-posa="' + s.k + '" data-act="or-slot" data-a="' + s.k + '" data-b="aperto" title="Fuori dall’orario base. Tocca per aprirla ai tuoi studenti solo questo giorno." aria-label="Apri le ' + oraT(s.h) + ' di ' + gLungo(s.g) + '">+</button>';
     const chi = s.stud && s.sito ? 'studenti e sito' : s.stud ? 'solo i tuoi studenti' : 'solo a pagamento';
     const corpo = s.t === 'chiusa' ? '<b>Tolta</b>' + (chip ? '' : '<small>non prenotabile</small>') : '<b>Libera</b><small>' + chi + '</small>';
     if (s.passata) return '<span class="or-c or-fuo or-pas"></span>'; // ore già trascorse senza lezione: vuote
     return s.t === 'chiusa'
-      ? '<button class="or-c or-chi" data-act="or-slot" data-a="' + s.k + '" data-b="" title="Tolta da te: nessuno può prenotarla. Tocca per riaprirla.">' + ora + corpo + '</button>'
-      : '<button class="or-c or-lib" data-act="or-slot" data-a="' + s.k + '" data-b="chiuso" title="Libera. Tocca per toglierla dalla disponibilità.">' + ora + corpo + '</button>';
+      ? '<button class="or-c or-chi" data-posa="' + s.k + '" data-act="or-slot" data-a="' + s.k + '" data-b="" title="Tolta da te: nessuno può prenotarla. Tocca per riaprirla.">' + ora + corpo + '</button>'
+      : '<button class="or-c or-lib" data-posa="' + s.k + '" data-act="or-slot" data-a="' + s.k + '" data-b="chiuso" title="Libera. Tocca per toglierla dalla disponibilità.">' + ora + corpo + '</button>';
   }
   function vOrario() {
     const O = Q.orario;
@@ -552,6 +573,10 @@ function cliente() {
       + (S.orSett ? '<button class="tasto chiaro p" data-act="or-sett" data-a="0">Questa settimana</button>' : '') + '</div>' + accesso + '<span style="flex:1"></span>'
       + '<div class="segm" style="align-self:center" role="group" aria-label="Impaginazione"><button class="' + (S.orModo === 'griglia' ? 'sel' : '') + '" data-act="or-modo" data-a="griglia">Settimana</button>'
       + '<button class="' + (S.orModo === 'elenco' ? 'sel' : '') + '" data-act="or-modo" data-a="elenco">Elenco</button></div></div>';
+    // spostamenti proposti da te che aspettano la risposta dello studente (tutte le settimane)
+    const attese = O.prenotate.filter((x) => x.prima && x.k > O.adesso);
+    if (attese.length) h += '<div class="avviso g or-attese"><b>' + (attese.length === 1 ? 'Uno spostamento aspetta' : attese.length + ' spostamenti aspettano') + ' la risposta dello studente</b>'
+      + attese.map((x) => '<span>' + nomeBreve(x) + ': da ' + oraBreve(x.prima) + ' a ' + oraBreve(x.k) + ' · <button data-act="or-pren" data-a="' + esc(x.id) + '">Apri</button></span>').join('') + '</div>';
     h += '<div class="or-kpi"><div class="k-b" style="background:#eff4ff"><span>Prenotate dai tuoi studenti</span><b>' + tutti.filter((s) => s.t === 'prenotata').length + '</b></div>'
       + '<div class="k-v" style="background:#e7f5ec"><span>A pagamento dal sito</span><b>' + tutti.filter((s) => s.t === 'pagamento' || s.t === 'attesa').length + '</b></div>'
       + '<div class="k-n scatola"><span>Ore ancora libere</span><b>' + futuri.filter((s) => s.t === 'libera').length + '</b></div>'
@@ -564,7 +589,9 @@ function cliente() {
       if (O.feste && O.feste[g]) return '<span class="or-festa">' + esc(O.feste[g]) + '</span>';
       return '<span style="font-size:11.5px;visibility:hidden">–</span>';
     };
-    const legenda = '<div class="or-leg"><span><i style="background:#e3ecff;box-shadow:inset 3px 0 0 #1d4ed8"></i>Prenotata da un tuo studente, senza pagamento</span>'
+    const legenda = '<div class="or-leg"><span><i style="background:#e3ecff;box-shadow:inset 3px 0 0 #1d4ed8"></i>Prenotata da un tuo studente, senza pagamento: si trascina su un’altra ora</span>'
+      + (O.prenotate.some((x) => x.prima) ? '<span><i style="background:#fff4cc;box-shadow:inset 3px 0 0 #d97706"></i>Spostata da te: aspetta la risposta</span>'
+        + '<span><i style="background:repeating-linear-gradient(135deg,#e3ecff 0 4px,#f4f7ff 4px 8px);box-shadow:inset 0 0 0 1.5px #b9c9f3"></i>Ora di prima, tenuta per lo studente</span>' : '')
       + '<span><i style="background:#dff3e6;box-shadow:inset 3px 0 0 #16a34a"></i>Prenotata a pagamento dal sito</span>'
       + '<span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #cbd5e1"></i>Libera: un tocco la toglie</span>'
       + '<span><i style="background:repeating-linear-gradient(135deg,#dfe3ea 0 4px,#f6f7f9 4px 8px)"></i>Tolta da te: un tocco la riapre</span>'
@@ -1223,6 +1250,105 @@ function cliente() {
   });
 
 
+  // ---------- Orario: spostare una lezione (25/12/2026, richiesta di Carmine) ----------
+  // Una lezione prenotata da uno studente si trascina su un'altra ora (mouse; con il dito dopo una pressione lunga) oppure si sposta
+  // dal tasto «Sposta» della sua finestra. La lezione resta fissata nella nuova ora; lo studente conferma o rifiuta dal suo account
+  // e fino alla risposta l'ora di prima resta tenuta per lui.
+  const posabile = (s, id) => !s.passata && (s.t === 'libera' || s.t === 'chiusa' || s.t === 'fuori' || (s.t === 'tenuta' && s.d.id === id));
+  function chiediSposta(id, k) {
+    const x = Q.orario.prenotate.find((p) => p.id === id);
+    if (!x || k === x.k) return;
+    const ritira = x.prima === k, da = ritira ? x.k : (x.prima || x.k), dove = slotOr(k.slice(0, 10), Number(k.slice(11)));
+    mostra('<h2>' + (ritira ? 'Rimetti la lezione dov’era' : 'Sposta la lezione') + '</h2><p style="margin:0;font-size:13px;color:#64748b">' + esc(x.nome + ' ' + x.cognome) + (x.materia ? ' · ' + esc(x.materia) : '') + '</p>'
+      + '<div class="blocco" style="margin-top:12px"><div class="kv"><span>Da</span><span>' + oraLunga(da) + '</span></div><div class="kv"><span>A</span><span><b>' + oraLunga(k) + '</b></span></div></div>'
+      + '<p style="font-size:12.5px;color:#475569;line-height:1.5;margin:10px 0 0">' + (ritira ? 'La proposta di spostamento viene ritirata. Lo studente riceve un’email.'
+        : 'La lezione resta fissata nella nuova ora. Lo studente riceve un’email e dal suo account conferma o rifiuta. Fino alla risposta l’ora di prima resta tenuta per lui: se conferma torna libera, se rifiuta la lezione torna lì.'
+          + (dove.t === 'chiusa' ? ' L’ora scelta è fra quelle tolte da te.' : dove.t === 'fuori' ? ' L’ora scelta è fuori dall’orario base.' : '')) + '</p>'
+      + '<p id="os-e" class="errore"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="tasto" id="os-ok">' + (ritira ? 'Rimetti dov’era' : 'Sposta e chiedi conferma') + '</button>' + chiudiDlg + '</div>');
+    dlg.querySelector('#os-ok').onclick = async (e) => {
+      e.target.disabled = true;
+      const d = await api('orario-sposta', { id, k });
+      if (d.errore) { dlg.querySelector('#os-e').textContent = d.errore; e.target.disabled = false; return; }
+      dlg.close(); carica();
+    };
+  }
+  // Senza trascinare (telefono, oppure un'altra settimana): giorno e ora da due menu.
+  function scegliOraSposta(id) {
+    const x = Q.orario.prenotate.find((p) => p.id === id);
+    if (!x) return;
+    const lun = gPiu(Q.oggi, -((gSett(Q.oggi) + 6) % 7)), giorni = [];
+    for (let i = 0; i < 7 * Math.max(1, Q.orario.regole.settimane); i++) {
+      const g = gPiu(lun, i), ore = [];
+      if (g < Q.oggi) continue;
+      for (let hh = 7; hh <= 21; hh++) if (posabile(slotOr(g, hh), id)) ore.push(hh);
+      if (ore.length) giorni.push({ g, ore });
+    }
+    if (!giorni.length) { alert('Nelle prossime settimane non ci sono ore in cui spostarla.'); return; }
+    const stesso = giorni.find((d) => d.g === x.k.slice(0, 10)) || giorni[0];
+    const menuOre = (d) => d.ore.map((hh) => { const s = slotOr(d.g, hh); return '<option value="' + hh + '">' + oraT(hh) + '–' + oraT(hh + 1) + (s.t === 'tenuta' ? ' · ora di prima' : s.t === 'chiusa' ? ' · tolta da te' : s.t === 'fuori' ? ' · fuori orario' : '') + '</option>'; }).join('');
+    mostra('<h2>Sposta la lezione</h2><p style="margin:0;font-size:13px;color:#64748b">' + esc(x.nome + ' ' + x.cognome) + ' · adesso ' + oraLunga(x.k) + '</p>'
+      + '<div class="griglia2"><div><label for="sp-g">Giorno</label><select id="sp-g">' + giorni.map((d) => '<option value="' + d.g + '"' + (d === stesso ? ' selected' : '') + '>' + gLungo(d.g) + '</option>').join('') + '</select></div>'
+      + '<div><label for="sp-h">Ora</label><select id="sp-h">' + menuOre(stesso) + '</select></div></div>'
+      + '<div style="display:flex;gap:8px;margin-top:14px"><button class="tasto" id="sp-ok">Continua</button>' + chiudiDlg + '</div>');
+    const sg = dlg.querySelector('#sp-g'), sh = dlg.querySelector('#sp-h');
+    sg.onchange = () => { sh.innerHTML = menuOre(giorni.find((d) => d.g === sg.value)); };
+    dlg.querySelector('#sp-ok').onclick = () => chiediSposta(id, kOra(sg.value, Number(sh.value)));
+  }
+  // Trascinamento con il puntatore (mouse, penna, dito). TR = lezione presa; attivo = il trascinamento è cominciato.
+  let TR = null;
+  const posaSotto = (x, y) => { const e = document.elementFromPoint(x, y), c = e && e.closest('[data-posa]'); return c && (!c.dataset.solo || c.dataset.solo === TR.id) ? c : null; };
+  function muoviTr(x, y) {
+    TR.fant.style.left = (x - TR.dx) + 'px'; TR.fant.style.top = (y - TR.dy) + 'px';
+    const c = posaSotto(x, y);
+    if (c === TR.sopra) return;
+    if (TR.sopra) TR.sopra.classList.remove('or-sopra');
+    if (c) c.classList.add('or-sopra');
+    TR.sopra = c;
+  }
+  function avviaTr() {
+    const r = TR.el.getBoundingClientRect(), f = TR.el.cloneNode(true);
+    TR.attivo = true; TR.dx = TR.x - r.left; TR.dy = TR.y - r.top;
+    for (const a of ['data-act', 'data-drag', 'title']) f.removeAttribute(a);
+    f.classList.add('or-fant'); f.style.width = r.width + 'px'; f.style.height = r.height + 'px';
+    document.body.appendChild(f); TR.fant = f;
+    TR.el.classList.add('or-orig'); document.body.classList.add('or-trascina');
+    muoviTr(TR.x, TR.y);
+  }
+  function fineTr() {
+    clearTimeout(TR.timer);
+    if (TR.fant) TR.fant.remove();
+    if (TR.sopra) TR.sopra.classList.remove('or-sopra');
+    TR.el.classList.remove('or-orig'); document.body.classList.remove('or-trascina');
+    TR = null;
+  }
+  document.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest && e.target.closest('[data-drag]');
+    if (!el || e.button > 0 || dlg.open || TR) return;
+    TR = { id: el.dataset.drag, el, x: e.clientX, y: e.clientY, pid: e.pointerId, attivo: false, tocco: e.pointerType === 'touch', sopra: null };
+    // con il dito il trascinamento parte dopo una pressione lunga, così uno scorrimento della pagina resta uno scorrimento
+    if (TR.tocco) TR.timer = setTimeout(() => { if (TR && !TR.attivo) avviaTr(); }, 380);
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!TR || e.pointerId !== TR.pid) return;
+    if (!TR.attivo) {
+      if (Math.hypot(e.clientX - TR.x, e.clientY - TR.y) < 7) return;
+      if (TR.tocco) { fineTr(); return; }
+      avviaTr();
+    }
+    muoviTr(e.clientX, e.clientY);
+  });
+  document.addEventListener('touchmove', (e) => { if (TR && TR.attivo) e.preventDefault(); }, { passive: false });
+  const lasciaTr = (e) => {
+    if (!TR || e.pointerId !== TR.pid) return;
+    const attivo = TR.attivo, id = TR.id, c = attivo && e.type === 'pointerup' ? posaSotto(e.clientX, e.clientY) : null, k = c ? c.dataset.posa : '';
+    fineTr();
+    if (!attivo) return;
+    S.orTr = Date.now(); // il clic che segue il rilascio non deve aprire la finestra della lezione
+    if (k) setTimeout(() => chiediSposta(id, k), 0); // dopo il clic del rilascio
+  };
+  document.addEventListener('pointerup', lasciaTr);
+  document.addEventListener('pointercancel', lasciaTr);
+
   const AZIONI = {
     // ----- Orario prenotabile (22/12/2026) -----
     'or-sett': (n) => { S.orSett = Number(n) ? S.orSett + Number(n) : 0; S.orGiorno = ''; disegna(); },
@@ -1246,11 +1372,20 @@ function cliente() {
       mostra('<h2>' + esc(x.nome + ' ' + x.cognome) + '</h2><p style="margin:0;font-size:13px;color:#64748b">Lezione individuale' + (x.materia ? ' · ' + esc(x.materia) : '') + '</p>'
         + '<div class="blocco" style="margin-top:12px"><div class="kv"><span>Quando</span><span><b>' + gLungo(g) + ', ' + oraT(hh) + '–' + oraT(hh + 1) + '</b></span></div>'
         + '<div class="kv"><span>Prenotata</span><span>' + (x.da === 'gm' ? 'da un account GM, per prova' : 'dallo studente, dal suo account') + (x.creato ? ' · ' + esc(quando(x.creato)) : '') + '</span></div>'
-        + '<div class="kv"><span>Pagamento</span><span>nessuno alla prenotazione</span></div></div>'
-        + '<p style="font-size:12px;color:#64748b;margin:10px 0 0">' + (x.studente ? 'Se non viene disdetta, quando comincia si conta come lezione fatta e si salda nell’Aula come sempre.' : 'È una prova: occupa l’ora, ma non conta lezioni.') + '</p>'
+        + '<div class="kv"><span>Pagamento</span><span>nessuno alla prenotazione</span></div>'
+        + (x.prima ? '<div class="kv"><span>Spostata da te</span><span>era ' + oraLunga(x.prima) + (x.spostataIl ? ' · ' + esc(quando(x.spostataIl)) : '') + '</span></div>'
+          + '<div class="kv"><span>Risposta</span><span><b>lo studente non ha ancora risposto</b></span></div>' : '') + '</div>'
+        + '<p style="font-size:12px;color:#64748b;margin:10px 0 0">' + (x.prima ? 'Se conferma, l’ora di prima torna libera. Se rifiuta, la lezione torna nell’ora di prima. Senza risposta la lezione in questa ora non si conta da sola: si conta se la fate davvero.'
+          : x.nonConfermata ? 'Lo studente non ha risposto alla proposta di spostamento: questa ora non si è contata da sola.'
+            : x.studente ? 'Se non viene disdetta, quando comincia si conta come lezione fatta e si salda nell’Aula come sempre.' : 'È una prova: occupa l’ora, ma non conta lezioni.') + '</p>'
         + '<p id="op-e" class="errore"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' + (x.studente ? '<button class="tasto" id="op-s">Apri la scheda</button>' : '')
+        + (passata ? '' : '<button class="tasto chiaro" id="op-m">Sposta</button>')
+        + (!passata && x.prima && x.prima > Q.orario.adesso ? '<button class="tasto chiaro" id="op-r">Rimetti dov’era</button>' : '')
         + (passata ? '' : '<button class="tasto elimina" id="op-x">Annulla la prenotazione</button>') + chiudiDlg + '</div>');
       if (x.studente) dlg.querySelector('#op-s').onclick = () => { dlg.close(); S.studente = x.studente; disegna(); };
+      const bm = dlg.querySelector('#op-m'), br = dlg.querySelector('#op-r');
+      if (bm) bm.onclick = () => scegliOraSposta(id);
+      if (br) br.onclick = () => chiediSposta(id, x.prima);
       const bx = dlg.querySelector('#op-x');
       if (bx) bx.onclick = async () => {
         if (bx.dataset.sicuro !== '1') { bx.dataset.sicuro = '1'; bx.className = 'tasto elimina-pieno'; bx.textContent = 'Confermi? L’ora torna libera e lo studente riceve un’email'; return; }
@@ -1769,6 +1904,7 @@ function cliente() {
   };
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-stop]')) return;
+    if (S.orTr && Date.now() - S.orTr < 350) { S.orTr = 0; return; } // clic che chiude un trascinamento: non apre la finestra della lezione
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const f = AZIONI[b.dataset.act];
@@ -1808,5 +1944,5 @@ function cliente() {
 
   leggiIndirizzo();
   carica();
-  setInterval(() => { if (!dlg.open && !visore.open && !['cerca'].includes(document.activeElement?.id) && !document.activeElement?.dataset?.in) carica(); }, 60000);
+  setInterval(() => { if (!TR && !dlg.open && !visore.open && !['cerca'].includes(document.activeElement?.id) && !document.activeElement?.dataset?.in) carica(); }, 60000);
 }

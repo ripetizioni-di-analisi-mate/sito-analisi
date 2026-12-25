@@ -1,11 +1,14 @@
 // Aula: orario prenotabile, parte del Worker (22/12/2026). Archivio e regole in worker/aula-orario.mjs.
 //  - quadroOrario: i dati della voce «Orario» del pannello (/admin/aula), con gli impegni di Google Calendar;
 //  - azioneOrario: le azioni di Carmine (togli o riapri un'ora, chiudi un giorno, orario base, annulla una prenotazione);
-//  - apiOrarioStudente: /api/aula/orario (ore libere e prenotazioni dello studente), /prenota, /disdici;
+//  - apiOrarioStudente: /api/aula/orario (ore libere e prenotazioni dello studente), /prenota, /disdici, /proposta;
+//  - spostamento (25/12/2026): `orario-sposta` è l'azione di Carmine (trascinamento nel pannello), `/proposta` la risposta dello
+//    studente (conferma o rifiuta), `proposteScadute` chiude nel calendario le proposte rimaste senza risposta;
 // Le ore prenotate e non disdette si contano come fatte dal cron dell'Aula (verificaLezioniMeet → /aula-orario-attiva).
 // Ogni prenotazione diventa un evento nel Google Calendar di Carmine (così la vede anche dal telefono e l'ora
 // risulta occupata per il calendario a pagamento); con la disdetta l'evento si cancella.
 import { componiEmail, inviaEmailResend } from './email.mjs';
+import { destinatariAvvisi } from './avvisi-carmine.mjs';
 import { google, occupatoGoogle, tokenGoogle } from './prenotazioni.mjs';
 import { chiaveDa, chiaveValida, istanteDa, quandoOra } from './aula-orario.mjs';
 import { materia } from '../src/data/materie.ts';
@@ -37,6 +40,35 @@ async function creaEvento(env, aDO, p, nome) {
   return ev.id || null;
 }
 const togliEvento = (env, aDO, id) => (id ? google(env, aDO, 'DELETE', `/calendars/${calendario(env)}/events/${encodeURIComponent(id)}`).catch(registra('evento')) : null);
+// Evento della lezione portato in un'altra ora. `attesa` = lo studente non ha ancora risposto alla proposta di spostamento.
+const spostaEvento = (env, aDO, x, attesa) => {
+  if (!x.evento) return null;
+  const g = x.k.slice(0, 10), h = Number(x.k.slice(11, 13)), due = (n) => String(n).padStart(2, '0');
+  return google(env, aDO, 'PATCH', `/calendars/${calendario(env)}/events/${encodeURIComponent(x.evento)}`, {
+    summary: `Lezione · ${x.titolo}${x.prova ? ' (prova GM)' : ''}${attesa ? ' · da confermare' : ''}`,
+    start: { dateTime: `${g}T${due(h)}:00:00`, timeZone: 'Europe/Rome' },
+    end: { dateTime: `${g}T${due(h + 1)}:00:00`, timeZone: 'Europe/Rome' },
+  }).catch(registra('evento'));
+};
+const ACCOUNT = ['Apri il tuo account', SITO + '/account#prenota-lezione'];
+const saluto = (x) => `Ciao${x.nome ? ' ' + x.nome : ''},`;
+// A Carmine: la risposta dello studente a uno spostamento (EMAIL_AVVISI; senza il segreto non parte nulla).
+async function avvisoRisposta(env, r) {
+  const x = r.prenotazione, chi = [x.nome, x.cognome].filter(Boolean).join(' ') || x.email || 'Lo studente';
+  const oggetto = r.accettata ? `${chi} ha confermato lo spostamento` : `${chi} ha rifiutato lo spostamento`;
+  const righe = r.accettata ? [`La lezione è confermata per ${quandoOra(x.k)}.`, `L’ora di prima, ${quandoOra(x.prima)}, è di nuovo libera.`]
+    : r.annullata ? [`La proposta era ${quandoOra(x.proposta)}.`, 'L’ora di prima era già passata, quindi la lezione è annullata.']
+      : [`La lezione resta ${quandoOra(x.k)}.`, `L’ora proposta, ${quandoOra(x.proposta)}, è di nuovo libera.`];
+  for (const a of destinatariAvvisi(env)) await email(env, a, oggetto, righe, ['Apri l’Orario', SITO + '/admin/aula#orario']);
+}
+// Giro del cron: proposte rimaste senza risposta e tornate nell'ora di prima (/aula-orario-attiva → tornate).
+export async function proposteScadute(env, aDO, tornate) {
+  for (const x of tornate || []) {
+    await spostaEvento(env, aDO, x, false);
+    await email(env, x.email, 'La lezione resta ' + quandoOra(x.k), [saluto(x), `la proposta di spostare la lezione a ${quandoOra(x.proposta)} è rimasta senza risposta.`,
+      `La lezione resta quindi ${quandoOra(x.k)}, come l’avevi prenotata.`], ACCOUNT).catch(registra('email'));
+  }
+}
 async function email(env, a, oggetto, righe, tasto) {
   if (!a) return false;
   const messaggio = componiEmail({ subject: oggetto, categoria: 'Aula', righe, pulsante: tasto });
@@ -55,6 +87,25 @@ export async function azioneOrario(env, aDO, azione, c, ctx) {
     case 'orario-slot': return aDO(env, '/aula-orario-slot', { k: String(c.k || ''), stato: c.stato === 'aperto' || c.stato === 'chiuso' ? c.stato : '' });
     case 'orario-giorno': return aDO(env, '/aula-orario-giorno', { g: String(c.g || ''), chiudi: Boolean(c.chiudi) });
     case 'orario-base': return aDO(env, '/aula-orario-base', { base: c.base, aperto: c.aperto, regole: c.regole });
+    case 'orario-sposta': { // la lezione trascinata su un'altra ora: resta fissata lì e lo studente conferma o rifiuta dal suo account
+      const k = String(c.k || '');
+      if (!chiaveValida(k)) return { errore: 'Scegli un’ora.' };
+      const impegni = await impegniGoogle(env, aDO, istanteDa(k), istanteDa(k) + ORA_MS).catch(registra('impegni'));
+      if (impegni?.includes(k)) return { errore: 'In quell’ora c’è un impegno nel tuo Google Calendar.' };
+      const r = await aDO(env, '/aula-orario-sposta', { id: String(c.id || ''), k });
+      if (!r.ok) return { errore: { tardi: 'La lezione è già cominciata: non si sposta più.', passata: 'Quell’ora è già passata.', occupata: 'Quell’ora è già occupata.',
+        uguale: 'La lezione è già in quell’ora.' }[r.motivo] || 'Prenotazione non trovata.' };
+      const x = r.prenotazione;
+      const messaggio = r.ritirata
+        ? email(env, x.email, 'La lezione resta ' + quandoOra(x.k), [saluto(x), `la proposta di spostare la lezione a ${quandoOra(x.proposta)} è stata ritirata da Carmine.`,
+          `La lezione resta ${quandoOra(x.k)}.`], ACCOUNT)
+        : email(env, x.email, 'Proposta di spostamento della lezione', [saluto(x), `Carmine propone di spostare la lezione di ${quandoOra(x.prima)} a ${quandoOra(x.k)}.`,
+          'Dal tuo account confermi o rifiuti la proposta.',
+          istanteDa(x.prima) > Date.now() ? 'Se rifiuti, la lezione resta nell’ora di prima.' : 'L’ora di prima è già passata: se rifiuti, la lezione viene annullata.'],
+        ['Rispondi alla proposta', SITO + '/account#prenota-lezione']);
+      ctx.waitUntil(Promise.all([spostaEvento(env, aDO, x, !r.ritirata), messaggio.catch(registra('email'))]));
+      return { ok: true, ritirata: Boolean(r.ritirata) };
+    }
     case 'orario-disdici': {
       const r = await aDO(env, '/aula-orario-disdici', { id: String(c.id || ''), docente: true });
       if (!r.ok) return { errore: r.motivo === 'tardi' ? 'L’ora è già cominciata: la lezione si annulla dal registro.' : 'Prenotazione non trovata.' };
@@ -102,6 +153,13 @@ export async function apiOrarioStudente(req, env, ctx, p, { aDO, json, io, id, p
       'La prenotazione si disdice dal tuo account fino all’inizio della lezione. Un’ora prenotata e non disdetta conta come lezione svolta.'],
     ['Apri il tuo account', SITO + '/account#prenota-lezione']).catch(registra('email')));
     return json({ ok: true, id: r.id, k }, 200, privato);
+  }
+  if (p === '/api/aula/orario/proposta') { // risposta alla proposta di spostamento di Carmine
+    const r = await aDO(env, '/aula-orario-proposta', { ...chi, id: String(c.id || ''), accetta: c.accetta === true });
+    if (!r.ok) return json({ errore: 'La proposta non c’è più.' }, 409, privato);
+    const x = r.prenotazione;
+    ctx.waitUntil(Promise.all([Promise.resolve(r.annullata ? togliEvento(env, aDO, x.evento) : spostaEvento(env, aDO, x, false)), avvisoRisposta(env, r).catch(registra('avviso'))]));
+    return json({ ok: true, k: x.k, esito: r.accettata ? 'accettata' : r.annullata ? 'annullata' : 'tornata' }, 200, privato);
   }
   if (p === '/api/aula/orario/disdici') {
     const r = await aDO(env, '/aula-orario-disdici', { ...chi, id: String(c.id || '') });

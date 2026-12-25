@@ -11,6 +11,7 @@
 //  - Dopo i 30 minuti la durata si continua a leggere fino alla fine delle chiamate: dà le ore della lezione
 //    (da 90 minuti 2 ore, da 150 minuti 3 ore; `oreDaMinuti` in worker/aula.mjs), salvo ore scelte a mano.
 import { tokenGoogle } from './prenotazioni.mjs';
+import { proposteScadute } from './aula-orario-api.mjs';
 
 export const MINUTI_LEZIONE = 30;
 const ATTESA_MAX = 12 * 3600e3;    // oltre, senza dati, la lezione resta contata e va controllata a mano
@@ -83,7 +84,9 @@ export const meetCollegato = async (env, aDO) => (await aDO(env, '/pren-impostaz
 // Giro del cron: controlla le lezioni in verifica. Pochissime chiamate: solo lezioni «in verifica» iniziate da almeno 30 minuti.
 export async function verificaLezioniMeet(env, aDO, adesso = Date.now()) {
   // Ore prenotate dagli studenti e non disdette che sono cominciate: la lezione si conta come fatta (worker/aula-orario.mjs).
-  await aDO(env, '/aula-orario-attiva', { adesso }).catch((e) => console.log('aula orario attiva', String(e?.message || e)));
+  const attiva = await aDO(env, '/aula-orario-attiva', { adesso }).catch((e) => console.log('aula orario attiva', String(e?.message || e)));
+  // proposte di spostamento rimaste senza risposta: la lezione è tornata nell'ora di prima, il calendario e lo studente lo vengono a sapere
+  if (attiva?.tornate?.length) await proposteScadute(env, aDO, attiva.tornate).catch((e) => console.log('aula orario proposte', String(e?.message || e)));
   const { lezioni } = await aDO(env, '/aula-da-verificare', { adesso });
   const esito = { controllate: 0, contate: 0, brevi: 0, ignote: 0 };
   const pronte = (lezioni || []).filter((l) => adesso - Date.parse(l.inizio) >= MINUTI_LEZIONE * 60e3);

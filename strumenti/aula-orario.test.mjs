@@ -274,3 +274,143 @@ test('ora 18-19: un orario già salvato dal pannello riceve le 18 una volta sola
   A.creaTabelleAula(t.o.sql);
   assert.deepEqual(q().base[1], [15, 16, 17]);
 });
+
+// Spostamento di una lezione prenotata (25/12/2026, richiesta di Carmine: trascinamento nel pannello, poi «Conferma» o «Rifiuta» sul sito).
+test('Carmine sposta una lezione: ora di prima tenuta, conferma, rifiuto, ritiro', () => {
+  const t = archivio(), giulia = conStudente(t), marco = conStudente(t, 'marco');
+  const prenota = (st, k) => t.aula('/aula-orario-prenota', { studente: st, email: 'x@x.it', k, adesso: ADESSO });
+  const sposta = (id, k, adesso = ADESSO) => t.aula('/aula-orario-sposta', { id, k, adesso });
+  const rispondi = (id, st, accetta, adesso = ADESSO) => t.aula('/aula-orario-proposta', { id, studente: st, accetta, adesso });
+  const liberi = (st) => t.aula('/aula-orario-liberi', { studente: st, adesso: ADESSO });
+  const riga = (id) => t.o.riga('SELECT k, stato, sposta_da, sposta_esito, contata FROM aula_prenotazioni WHERE id = ?', id);
+  const a = prenota(giulia, '2027-01-14T15'), b = prenota(marco, '2027-01-14T16');
+  // non si sposta su un'ora passata, sulla stessa ora, su un'ora di un altro studente
+  assert.equal(sposta(a.id, '2027-01-13T09').motivo, 'passata');
+  assert.equal(sposta(a.id, '2027-01-14T15').motivo, 'uguale');
+  assert.equal(sposta(a.id, '2027-01-14T16').motivo, 'occupata');
+  // spostata a venerdì alle 10: la lezione è lì, l'ora di prima resta tenuta per Giulia
+  const s = sposta(a.id, '2027-01-15T10');
+  assert.deepEqual([s.ok, s.prenotazione.k, s.prenotazione.prima, s.prenotazione.nome], [true, '2027-01-15T10', '2027-01-14T15', 'giulia']);
+  let q = t.aula('/aula-orario-quadro', { adesso: ADESSO });
+  assert.deepEqual(q.prenotate.filter((x) => x.id === a.id).map((x) => [x.k, x.prima]), [['2027-01-15T10', '2027-01-14T15']]);
+  assert.ok(!liberi(marco).liberi.includes('2027-01-14T15'), 'l’ora di prima non è prenotabile da un altro studente');
+  assert.ok(!liberi(marco).liberi.includes('2027-01-15T10'));
+  assert.equal(prenota(marco, '2027-01-14T15').motivo, 'occupata');
+  assert.ok(t.aula('/aula-orario-slot', { k: '2027-01-14T15', stato: 'chiuso', adesso: ADESSO }).errore, 'e Carmine non la toglie finché è tenuta');
+  assert.equal(sposta(b.id, '2027-01-14T15').motivo, 'occupata');
+  const occ = t.pren('/pren-occupate', { da: O.istanteDa('2027-01-14T00'), a: O.istanteDa('2027-01-16T00') });
+  assert.deepEqual(occ.aula.map((x) => O.chiaveDa(x.inizio)).sort(), ['2027-01-14T15', '2027-01-14T16', '2027-01-15T10'], 'e non si vende dal sito a pagamento');
+  // lo studente vede la proposta; un altro studente non può rispondere al posto suo
+  assert.deepEqual(liberi(giulia).mie.map((m) => [m.k, m.prima, m.annulla]), [['2027-01-15T10', '2027-01-14T15', false]]);
+  assert.equal(rispondi(a.id, marco, true).motivo, 'manca');
+  // conferma: l'ora di prima torna libera
+  const si = rispondi(a.id, giulia, true);
+  assert.deepEqual([si.accettata, si.prenotazione.k], [true, '2027-01-15T10']);
+  assert.deepEqual([riga(a.id).k, riga(a.id).sposta_da, riga(a.id).sposta_esito], ['2027-01-15T10', null, 'accettata']);
+  assert.ok(liberi(marco).liberi.includes('2027-01-14T15'));
+  assert.equal(rispondi(a.id, giulia, false).motivo, 'manca', 'una proposta già chiusa non si riapre');
+  // rifiuto: la lezione torna nell'ora di prima e l'ora proposta torna libera
+  sposta(b.id, '2027-01-16T11');
+  const no = rispondi(b.id, marco, false);
+  assert.deepEqual([no.tornata, no.prenotazione.k, no.prenotazione.proposta], [true, '2027-01-14T16', '2027-01-16T11']);
+  assert.deepEqual([riga(b.id).k, riga(b.id).sposta_da, riga(b.id).sposta_esito], ['2027-01-14T16', null, 'rifiutata']);
+  assert.ok(liberi(giulia).liberi.includes('2027-01-16T11'));
+  // spostata due volte prima della risposta: l'ora di prima resta quella prenotata dallo studente; rimessa lì, la proposta è ritirata
+  sposta(b.id, '2027-01-16T11');
+  assert.equal(sposta(b.id, '2027-01-16T12').prenotazione.prima, '2027-01-14T16');
+  assert.ok(liberi(giulia).liberi.includes('2027-01-16T11'));
+  const rit = sposta(b.id, '2027-01-14T16');
+  assert.deepEqual([rit.ritirata, riga(b.id).k, riga(b.id).sposta_da, riga(b.id).sposta_esito], [true, '2027-01-14T16', null, 'ritirata']);
+  // su un'ora tolta da Carmine o fuori dall'orario base si può spostare: l'ora resta com'era quando la lezione se ne va
+  t.aula('/aula-orario-slot', { k: '2027-01-18T09', stato: 'chiuso', adesso: ADESSO });
+  assert.equal(sposta(b.id, '2027-01-18T09').ok, true);
+  assert.equal(sposta(b.id, '2027-01-18T20').ok, true);
+  assert.deepEqual(t.aula('/aula-orario-quadro', { adesso: ADESSO }).chiuse, ['2027-01-18T09']);
+  // annullata da Carmine mentre aspetta la risposta: tutte e due le ore tornano libere
+  assert.equal(t.aula('/aula-orario-disdici', { id: b.id, docente: true, adesso: ADESSO }).ok, true);
+  assert.ok(liberi(giulia).liberi.includes('2027-01-14T16'));
+  // una lezione già cominciata non si sposta
+  const c = prenota(giulia, '2027-01-13T11');
+  assert.equal(sposta(c.id, '2027-01-20T11', O.istanteDa('2027-01-13T11') + 60000).motivo, 'tardi');
+});
+
+test('proposta di spostamento senza risposta: si conta solo se la lezione si fa', () => {
+  const t = archivio(), giulia = conStudente(t), marco = conStudente(t, 'marco');
+  const prenota = (st, k) => t.aula('/aula-orario-prenota', { studente: st, email: 'x@x.it', k, adesso: ADESSO });
+  const riga = (id) => t.o.riga('SELECT k, stato, sposta_da, sposta_esito, contata FROM aula_prenotazioni WHERE id = ?', id);
+  const lezioni = (corso) => t.o.righe('SELECT giorno, ore, annullata FROM aula_lezioni WHERE corso = ? ORDER BY giorno', corso);
+  // anticipata da venerdì a giovedì: giovedì alle 10 nessuna risposta, quindi la lezione torna a venerdì e giovedì non si conta
+  const a = prenota(giulia, '2027-01-15T15');
+  t.aula('/aula-orario-sposta', { id: a.id, k: '2027-01-14T10', adesso: ADESSO });
+  let r = t.aula('/aula-orario-attiva', { adesso: O.istanteDa('2027-01-14T10') + 60000, verifica: false });
+  assert.deepEqual([r.contate, r.tornate.map((x) => [x.k, x.proposta])], [0, [['2027-01-15T15', '2027-01-14T10']]]);
+  assert.deepEqual([riga(a.id).k, riga(a.id).sposta_da, riga(a.id).sposta_esito], ['2027-01-15T15', null, 'scaduta']);
+  assert.deepEqual(lezioni('c-giulia'), []);
+  // venerdì alle 15 è una prenotazione normale: si conta
+  assert.equal(t.aula('/aula-orario-attiva', { adesso: O.istanteDa('2027-01-15T15') + 60000, verifica: false }).contate, 1);
+  assert.deepEqual(lezioni('c-giulia').map((l) => l.giorno), ['2027-01-15']);
+  // posticipata da giovedì a venerdì: venerdì alle 11 nessuna risposta e l'ora di prima è passata, quindi non si conta da sola
+  const b = prenota(marco, '2027-01-14T16');
+  t.aula('/aula-orario-sposta', { id: b.id, k: '2027-01-15T11', adesso: ADESSO });
+  assert.equal(t.aula('/aula-orario-attiva', { adesso: O.istanteDa('2027-01-14T16') + 60000, verifica: false }).contate, 0, 'nell’ora di prima non c’è più lezione');
+  assert.deepEqual(t.aula('/aula-orario-liberi', { studente: marco, adesso: O.istanteDa('2027-01-14T17') }).mie.map((m) => [m.k, m.annulla]), [['2027-01-15T11', true]]);
+  r = t.aula('/aula-orario-attiva', { adesso: O.istanteDa('2027-01-15T11') + 60000, verifica: false });
+  assert.deepEqual([r.contate, r.tornate], [0, []]);
+  assert.deepEqual([riga(b.id).stato, riga(b.id).sposta_da, riga(b.id).contata], ['prenotata', null, 'non-confermata']);
+  assert.deepEqual(lezioni('c-marco'), []);
+  assert.equal(t.aula('/aula-orario-quadro', { adesso: O.istanteDa('2027-01-15T12') }).prenotate.find((x) => x.id === b.id).nonConfermata, true);
+  // se la lezione si fa davvero, la conta l'entrata come ogni lezione
+  t.aula('/aula-entra', { corso: 'c-marco', chi: marco, oggi: '2027-01-15', verifica: false });
+  assert.deepEqual(lezioni('c-marco').map((l) => [l.giorno, l.annullata]), [['2027-01-15', 0]]);
+  // un'ora prenotata e confermata lo stesso giorno conta per sé, senza l'ora non confermata
+  const c = prenota(marco, '2027-01-15T17');
+  t.aula('/aula-orario-attiva', { adesso: O.istanteDa('2027-01-15T17') + 60000, verifica: false });
+  assert.equal(t.o.riga("SELECT prenotate FROM aula_lezioni WHERE corso = 'c-marco' AND giorno = '2027-01-15'").prenotate, 1);
+  assert.ok(c.ok);
+  // rifiuto con l'ora di prima già passata: la lezione si annulla; conferma in ritardo: la lezione resta e si conta
+  const d = prenota(giulia, '2027-01-18T09'), e = prenota(marco, '2027-01-18T10');
+  t.aula('/aula-orario-sposta', { id: d.id, k: '2027-01-19T09', adesso: ADESSO });
+  t.aula('/aula-orario-sposta', { id: e.id, k: '2027-01-19T10', adesso: ADESSO });
+  const dopo = O.istanteDa('2027-01-18T12');
+  assert.equal(t.aula('/aula-orario-proposta', { id: d.id, studente: giulia, accetta: false, adesso: dopo }).annullata, true);
+  assert.equal(riga(d.id).stato, 'disdetta');
+  assert.equal(t.aula('/aula-orario-proposta', { id: e.id, studente: marco, accetta: true, adesso: dopo }).accettata, true);
+  assert.equal(t.aula('/aula-orario-attiva', { adesso: O.istanteDa('2027-01-19T10') + 60000, verifica: false }).contate, 1);
+});
+
+test('spostamento dal pannello e risposta dello studente dal sito (senza Google collegato)', async () => {
+  const t = archivio(), giulia = conStudente(t);
+  const entry3 = join(temp, 'entry3.mjs'), bundle3 = join(temp, 'bundle3.mjs');
+  writeFileSync(entry3, `export * from ${JSON.stringify(join(root, 'worker/aula-orario-api.mjs'))};`);
+  execFileSync(process.execPath, [resolve(root, 'node_modules/rolldown/bin/cli.mjs'), entry3, '--file', bundle3, '--format', 'esm', '--platform', 'node', '--logLevel', 'silent'], { cwd: root });
+  const Api = await import(pathToFileURL(bundle3));
+  const aDO = async (env, path, c = {}) => (path.startsWith('/pren-') ? t.pren(path, c) : t.aula(path, c));
+  const json = (dati, stato = 200) => ({ stato, dati });
+  const attese = [], ctx = { waitUntil: (p) => attese.push(p) };
+  const io = { email: 'giulia@x.it', nome: 'Giulia' };
+  const chiama = (p, corpo) => Api.apiOrarioStudente({ method: corpo ? 'POST' : 'GET', json: async () => corpo }, {}, ctx, p, { aDO, json, io, id: giulia, privato: {} });
+  const liberi = (await chiama('/api/aula/orario')).dati.liberi.filter((x) => x > O.chiaveDa(Date.now() + 26 * 3600e3));
+  const [k1, k2, k3] = liberi;
+  const p = (await chiama('/api/aula/orario/prenota', { k: k1 })).dati;
+  // Carmine la sposta: la lezione è nella nuova ora e lo studente trova la proposta
+  assert.ok((await Api.azioneOrario({}, aDO, 'orario-sposta', { id: p.id, k: 'x' }, ctx)).errore);
+  assert.deepEqual(await Api.azioneOrario({}, aDO, 'orario-sposta', { id: p.id, k: k2 }, ctx), { ok: true, ritirata: false });
+  let d = (await chiama('/api/aula/orario')).dati;
+  assert.deepEqual(d.mie.map((m) => [m.k, m.prima, m.annulla]), [[k2, k1, false]]);
+  assert.ok(!d.liberi.includes(k1) && !d.liberi.includes(k2));
+  assert.deepEqual((await Api.quadroOrario({}, aDO)).prenotate.map((x) => [x.k, x.prima]), [[k2, k1]]);
+  // rifiuta: la lezione torna nell'ora di prima
+  assert.deepEqual((await chiama('/api/aula/orario/proposta', { id: p.id, accetta: false })).dati, { ok: true, k: k1, esito: 'tornata' });
+  assert.equal((await chiama('/api/aula/orario/proposta', { id: p.id, accetta: false })).stato, 409, 'la proposta non c’è più');
+  // spostata di nuovo e confermata: l'ora di prima torna libera
+  await Api.azioneOrario({}, aDO, 'orario-sposta', { id: p.id, k: k3 }, ctx);
+  assert.deepEqual((await chiama('/api/aula/orario/proposta', { id: p.id, accetta: true })).dati, { ok: true, k: k3, esito: 'accettata' });
+  d = (await chiama('/api/aula/orario')).dati;
+  assert.deepEqual(d.mie.map((m) => [m.k, m.prima]), [[k3, undefined]]);
+  assert.ok(d.liberi.includes(k1));
+  // rimessa dov'era prima che lo studente risponda: proposta ritirata
+  await Api.azioneOrario({}, aDO, 'orario-sposta', { id: p.id, k: k2 }, ctx);
+  assert.deepEqual(await Api.azioneOrario({}, aDO, 'orario-sposta', { id: p.id, k: k3 }, ctx), { ok: true, ritirata: true });
+  await Api.proposteScadute({}, aDO, []);
+  await Promise.all(attese);
+});
