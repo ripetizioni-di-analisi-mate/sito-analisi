@@ -134,7 +134,7 @@ Las siguientes condiciones se mantienen en los extremos estructurales de la viga
 
 - **Extremo libre** sin carga. Se cumple $N = 0$, $T = 0$, $M = 0$. Si el extremo derecho $x = L$ lleva una fuerza hacia abajo $F$ y un par en sentido antihorario $\mathcal{M}$, entonces $T(L^-) = F$ y $M(L^-) = \mathcal{M}$. En el extremo izquierdo $x = 0$ las condiciones correspondientes son $T(0^+) = -F$ y $M(0^+) = -\mathcal{M}$.
 - **Apoyo extremo** (articulado o móvil). Se cumple $M = 0$ o, si se aplica un par, $M = \mathcal{M}$ en el extremo derecho y $M = -\mathcal{M}$ en el izquierdo. El cortante en el apoyo es desconocida y corresponde a la reacción: $T(0^+) = V_A$ a la izquierda, $T(L^-) = -V_B$ a la derecha. Un apoyo móvil con una reacción vertical no transmite fuerza horizontal. Si no actúa ninguna carga horizontal en ese extremo, $N = 0$ también se mantiene.
-- **Apoyo fijo**: no hay una condición prescrita en los resultados internos, porque el apoyo puede transmitir cualquier valor de $N$, $T$ y $M$. Sus valores en el extremo empotrado dan las reacciones de apoyo.
+- **Empotramiento**: no hay una condición prescrita en los resultados internos, porque el apoyo puede transmitir cualquier valor de $N$, $T$ y $M$. Sus valores en el extremo empotrado dan las reacciones de apoyo.
 - **Rótula interna** descargada: $M = 0$ porque la rótula no transmite ningún momento.
 
 Para una viga simplemente apoyada en $x = 0$ y $x = L$ sin pares aplicados en los apoyos, las condiciones de momento son:

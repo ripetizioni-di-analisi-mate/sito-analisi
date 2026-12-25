@@ -20,7 +20,7 @@ En un tramo modelado con barras horizontales, verticales y diagonales, el **acor
 :::
 
 :::attenzione{titolo="Fuerza aplicada entre nudos"}
-Una fuerza vertical aplicada a medio camino a lo largo de un cordón horizontal actúa directamente sobre la barra. Si el segmento de cordón se trata como una viga con extremo de espiga, una fuerza central de magnitud $P$ produce un momento de intervalo medio de magnitud $\dfrac{PL}{4}$, donde $L$ es el intervalo. Un modelo con esfuerzos axiles solamente no captura esta flexión local. Un modelo de cercha puede representar todavía la trayectoria de carga global si las barras que transportan cargas transversales entre juntas se analizan por separado para su respuesta local.
+Una fuerza vertical aplicada a medio camino a lo largo de un cordón horizontal actúa directamente sobre la barra. Si el segmento de cordón se trata como una viga biarticulada, una fuerza central de magnitud $P$ produce un momento de intervalo medio de magnitud $\dfrac{PL}{4}$, donde $L$ es el intervalo. Un modelo con esfuerzos axiles solamente no captura esta flexión local. Un modelo de cercha puede representar todavía la trayectoria de carga global si las barras que transportan cargas transversales entre juntas se analizan por separado para su respuesta local.
 :::
 
 :::esempio{titolo="Nudos y cordones de un puente ferroviario"}

@@ -141,7 +141,7 @@ Consideremos una viga con un apoyo articulado en $A$ ($x = 0$), un apoyo móvil 
 :::
 
 :::teorema{#sezione-sullo-sbalzo titolo="Sección de un tramo en voladizo o de una ménsula"}
-Sea $S$ una sección en la coordenada $s$ en un voladizo a derechas o un voladizo fijo a la izquierda, con el extremo derecho libre. Entonces
+Sea $S$ una sección en la coordenada $s$ en un voladizo a derechas o un voladizo empotrado a la izquierda, con el extremo derecho libre. Entonces
 $$
 \eta_M(\xi) =
 \begin{cases}
@@ -187,7 +187,7 @@ Para determinar $X$ por trabajo virtual, libere la restricción que proporciona 
 - Para la reacción vertical $V$ en un apoyo, retire la restricción vertical. Entonces $\delta_X$ es el desplazamiento vertical del punto, positivo hacia arriba.
 - Para el momento de reacción $M_A$ en un empotramiento, sustituir el apoyo por un apoyo articulado. Entonces $\delta_X$ es la rotación $\varphi$ del cuerpo en $A$, positiva en sentido antihorario.
 - Para el momento $M$ de flexión en $S$, introducir una rótula en $S$. Entonces $\delta_X = \Delta\varphi = \varphi_s - \varphi_d$, la rotación del segmento izquierdo menos la rotación del segmento derecho.
-- Para el cortante $T$ en $S$, introducir en $S$ un vínculo de bielas paralelas con sus enlaces paralelos al eje de viga. Esto permite solamente un deslizamiento vertical relativo. Entonces $\delta_X = \Delta v = v_d - v_s$, el desplazamiento vertical del segmento derecho menos el del segmento izquierdo.
+- Para el cortante $T$ en $S$, introducir en $S$ un vínculo de bielas paralelas con sus bielas paralelas al eje de viga. Esto permite solamente un deslizamiento vertical relativo. Entonces $\delta_X = \Delta v = v_d - v_s$, el desplazamiento vertical del segmento derecho menos el del segmento izquierdo.
 
 Las signos siguen de las convenciones para $M$ y $T$. Un momento positivo actúa en sentido antihorario en el segmento izquierdo y en sentido horario en el derecho, y, por tanto, su trabajo es $M\,\varphi_s - M\,\varphi_d$. El cortante positivo actúa hacia abajo en el segmento izquierdo y hacia arriba a la derecha, y, por tanto, su trabajo es $-T\,v_s + T\,v_d$.
 :::
@@ -239,7 +239,7 @@ Dando $\varphi_1 = \dfrac{b}{L}$ y $\varphi_2 = -\dfrac{a}{L}$. El desplazamient
 Los cuerpos en una viga Gerber están dispuestos en secuencia. El segmento de apoyo está conectado al suelo por apoyos determinados estáticamente, y el segmento suspendido descansa sobre él en una rótula interna. El principio de Müller-Breslau proporciona directamente la forma de sus líneas de influencia.
 
 :::teorema{#linee-trave-gerber titolo="Líneas de influencia para vigas Gerber"}
-Consideremos una viga Gerber compuesta de un tramo de apoyo y un tramo suspendido unidos en el nudo $C$ articulado interna. Entonces
+Consideremos una viga Gerber compuesta de un tramo de apoyo y un tramo suspendido unidos en la rótula interna $C$. Entonces
 
 - la línea de influencia para una respuesta del tramo suspendido (una de sus reacciones, o $M$ o $T$ en una de sus secciones) es cero a lo largo del tramo de apoyo;
 - sobre el tramo suspendido, la línea de influencia para una respuesta del tramo de apoyo es el segmento recto desde la ordenada en $C$ a cero en el apoyo de tierra del tramo suspendido.

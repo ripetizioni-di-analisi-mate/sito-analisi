@@ -104,7 +104,7 @@ La integral debe se anular por cada variación $w$ que es cero cerca de los extr
 :::
 
 :::esempio{titolo="Aplicación de las condiciones de contorno de flexión"}
-En un apoyo articulado, el desplazamiento virtual es cero y la rotación virtual es libre. Por tanto, impone $v=0$ y $EI v''=0$. En un extremo fijado a la flexión, $w$ y $w'$ se anulan, y, por tanto, el término límite es cero sin prescribir el momento o cortante efectiva. Las condiciones impuestas allí son $v=0$ y $v'=0$. En un extremo libre, tanto $w$ como $w'$ son libres, dando dos condiciones en las fuerzas finales. Para el voladizo comprimido, la imposición $v'''(L)=0$ en lugar de la condición de cizallamiento efectiva omitiría el componente de fuerza asociado con la pendiente. Ese componente es del mismo orden que las otras fuerzas incrementales.
+En un apoyo articulado, el desplazamiento virtual es cero y la rotación virtual es libre. Por tanto, impone $v=0$ y $EI v''=0$. En un extremo empotrado a la flexión, $w$ y $w'$ se anulan, y, por tanto, el término límite es cero sin prescribir el momento o cortante efectiva. Las condiciones impuestas allí son $v=0$ y $v'=0$. En un extremo libre, tanto $w$ como $w'$ son libres, dando dos condiciones en las fuerzas finales. Para el voladizo comprimido, la imposición $v'''(L)=0$ en lugar de la condición de cizallamiento efectiva omitiría el componente de fuerza asociado con la pendiente. Ese componente es del mismo orden que las otras fuerzas incrementales.
 :::
 
 :::osservazione{titolo="Enlace de tramos de distinta rigidez"}
@@ -129,7 +129,7 @@ Los subíndices identifican el eje alrededor del cual se dobla la sección. El v
 :::
 
 :::esempio{titolo="Sección rectangular y vínculo más rígido en el extremo"}
-Para una sección transversal rectangular de profundidad $h$ a lo largo de $y$ y anchura $b$ a lo largo de $z$, los segundos momentos son $I_y=\dfrac{hb^3}{12}$ y $I_z=\dfrac{bh^3}{12}$. Si es $h=2b$, entonces $I_z=4I_y$. Para los extremos fijados en ambos planos, doblar alrededor de $y$ gobierna. Con $K_y=\dfrac12$ y $K_z=1$ en su lugar, las dos cargas críticas coinciden. Si $I_z$ es incluso ligeramente menor que $4I_y$, la flexión respecto a $z$ se vuelve crítica.
+Para una sección transversal rectangular de profundidad $h$ a lo largo de $y$ y anchura $b$ a lo largo de $z$, los segundos momentos son $I_y=\dfrac{hb^3}{12}$ y $I_z=\dfrac{bh^3}{12}$. Si es $h=2b$, entonces $I_z=4I_y$. Para los extremos articulados en ambos planos, doblar alrededor de $y$ gobierna. Con $K_y=\dfrac12$ y $K_z=1$ en su lugar, las dos cargas críticas coinciden. Si $I_z$ es incluso ligeramente menor que $4I_y$, la flexión respecto a $z$ se vuelve crítica.
 
 ::struttura{poligoni="0,0 2,0 2,4 0,4" punti="1,2,G,baricentro" frecce="1,2,1,4.9,y;1,2,3.2,2,z" quote="0 0,2 0,b;0 0,0 4,h,-0.7" riferimento=0 titolo="Ejes principales de un rectángulo dos veces más alto que ancho"}
 :::
@@ -154,7 +154,7 @@ Para $E=200\,000\,\mathrm{MPa}$ y $\lambda=100$, la tensión de Euler es $20\pi^
 ## Interpretar un análisis de estabilidad
 
 :::esempio{titolo="Rigidez requerida en el modelo"}
-Consideremos una columna con extremos de espiga de longitud $5\,\mathrm m$. Hallar la rigidez a la flexión que daría una carga crítica de $60\pi^2\,\mathrm{kN}$ en este modelo. Resolver la fórmula de Euler para $EI$. La carga multiplicada por el cuadrado de la longitud es $1500\pi^2\,\mathrm{kN\,m^2}$. Dividir por $\pi^2$ da $EI=1500\,\mathrm{kN\,m^2}$. Las unidades son aquellas de rigidez a la flexión porque una fuerza se multiplica por una longitud al cuadrado. Para diferentes restricciones de extremo, repita el cálculo con la nueva longitud efectiva.
+Consideremos una columna biarticulada de longitud $5\,\mathrm m$. Hallar la rigidez a la flexión que daría una carga crítica de $60\pi^2\,\mathrm{kN}$ en este modelo. Resolver la fórmula de Euler para $EI$. La carga multiplicada por el cuadrado de la longitud es $1500\pi^2\,\mathrm{kN\,m^2}$. Dividir por $\pi^2$ da $EI=1500\,\mathrm{kN\,m^2}$. Las unidades son aquellas de rigidez a la flexión porque una fuerza se multiplica por una longitud al cuadrado. Para diferentes restricciones de extremo, repita el cálculo con la nueva longitud efectiva.
 :::
 
 :::osservazione{titolo="Sensibilidad a los vínculos extremos y a las dimensiones"}
@@ -184,7 +184,7 @@ Para una forma desviada $v=\alpha\varphi$ de amplitud $\alpha$, la energía de d
 ::::
 
 :::esempio{titolo="Rigideces distintas en las dos mitades"}
-Para una columna con extremo de apoyo articulado con rigidez $EI_1$ en la primera mitad y $EI_2$ en la segunda, la forma de prueba $\varphi=\sin\!\left(\dfrac{\pi x}{L}\right)$ satisface las restricciones de extremo. Su segunda derivada es proporcional al seno, cuyo cuadrado tiene integrales iguales sobre las dos mitades. La primera derivada es proporcional al coseno, cuyo cuadrado tiene la integral $\dfrac L2$ sobre toda la barra. Se tiene
+Para una columna biarticulada con rigidez $EI_1$ en la primera mitad y $EI_2$ en la segunda, la forma de prueba $\varphi=\sin\!\left(\dfrac{\pi x}{L}\right)$ satisface las restricciones de extremo. Su segunda derivada es proporcional al seno, cuyo cuadrado tiene integrales iguales sobre las dos mitades. La primera derivada es proporcional al coseno, cuyo cuadrado tiene la integral $\dfrac L2$ sobre toda la barra. Se tiene
 $$
 P_{\mathrm R}=\frac{\pi^2}{L^2}\frac{EI_1+EI_2}{2}.
 $$
@@ -196,7 +196,7 @@ La media aritmética se sigue de la forma elegida. Con la discontinuidad de rigi
 ## Imperfecciones y amplificación de la flecha
 
 :::teorema{#amplificazione-imperfezioni titolo="Imperfección inicial en el primer modo"}
-Para una columna con extremos de espiga de rigidez constante, supongamos que la forma inicial libre de tensiones es $v_0(x)=e_0\sin\!\left(\dfrac{\pi x}{L}\right)$. El coeficiente $e_0$ es la amplitud de la imperfección geométrica. Para una carga concéntrica $P<P_{\mathrm{cr}}$, la flecha total con respecto a la línea que une los apoyos articulados tiene amplitud
+Para una columna biarticulada de rigidez constante, supongamos que la forma inicial libre de tensiones es $v_0(x)=e_0\sin\!\left(\dfrac{\pi x}{L}\right)$. El coeficiente $e_0$ es la amplitud de la imperfección geométrica. Para una carga concéntrica $P<P_{\mathrm{cr}}$, la flecha total con respecto a la línea que une los apoyos articulados tiene amplitud
 $$
 v_{\max}=\frac{e_0}{1-\dfrac{P}{P_{\mathrm{cr}}}}.
 $$
@@ -219,7 +219,7 @@ La flecha del intervalo medio es $e\left[\dfrac{1}{\cos(\dfrac{kL}{2})}-1\right]
 :::
 
 :::esempio{titolo="Dos componentes de la imperfección inicial"}
-Con dos extremos fijados y rigidez constante, la forma inicial puede contener tanto el primer como el segundo modo. Considérese una forma descargada con coeficientes $e_1=2\,\mathrm{mm}$ y $e_2=1\,\mathrm{mm}$. Dado que la ecuación de la curva elástica es lineal, las dos contribuciones se pueden superponer. Para el primer término sinusoidal, la segunda derivada reproduce la función multiplicada por $-\dfrac{\pi^2}{L^2}$. Para el segundo el factor es $-\dfrac{4\pi^2}{L^2}$. Cada componente tiene su propia amplificación:
+Con dos extremos articulados y rigidez constante, la forma inicial puede contener tanto el primer como el segundo modo. Considérese una forma descargada con coeficientes $e_1=2\,\mathrm{mm}$ y $e_2=1\,\mathrm{mm}$. Dado que la ecuación de la curva elástica es lineal, las dos contribuciones se pueden superponer. Para el primer término sinusoidal, la segunda derivada reproduce la función multiplicada por $-\dfrac{\pi^2}{L^2}$. Para el segundo el factor es $-\dfrac{4\pi^2}{L^2}$. Cada componente tiene su propia amplificación:
 $$
 a_1=\frac{e_1}{1-\dfrac{P}{P_1}},\qquad
 a_2=\frac{e_2}{1-\dfrac{P}{P_2}},\qquad P_2=4P_1.

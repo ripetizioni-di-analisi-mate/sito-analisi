@@ -133,7 +133,7 @@ Un apoyo externo prescribe la dirección de desplazamiento de un punto y, por ta
 
 - **Apoyo articulado fijo** en $A$: el desplazamiento de $A$ es cero, y, por tanto, si el cuerpo gira, su centro es $A$.
 - **Apoyo móvil** en $A$: el punto $A$ se mueve a lo largo de la superficie de apoyo, y, por tanto, el centro se encuentra en la línea $A$ normal a esa superficie.
-- **Biela** en $A$ (un enlace empotrado en ambos extremos, con su otro extremo empotrado): el punto $A$ se mueve perpendicular al enlace, y, por tanto, el centro se encuentra en el eje de enlace.
+- **Biela** en $A$ (barra articulada en ambos extremos, con el otro extremo en un punto fijo). El punto $A$ se mueve en dirección perpendicular a la biela, por lo que el centro se encuentra sobre su eje.
 - **Apoyo de bielas paralelas**: el cuerpo no puede girar y solo puede trasladarse perpendicularmente a las bielas, y, por tanto, el centro se encuentra en el infinito en la dirección de las bielas.
 
 Con dos apoyos móviles, o un apoyo móvil y una biela, el centro es la intersección de las dos líneas. Con un apoyo articulado fijo en $A$ y un apoyo móvil en $B$, el centro tendría que coincidir con $A$ y estar sobre la normal a través de $B$. Si la normal a través de $B$ no pasa a través de $A$, el cuerpo permanece estacionario. Estas observaciones subyacen al análisis cinemático presentado en el capítulo sobre restricciones e inestabilidad.

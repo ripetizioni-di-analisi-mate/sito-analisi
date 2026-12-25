@@ -154,7 +154,7 @@ S = S_1 - S_2 ,
 $$
 dirigida aguas abajo desde el lado aguas arriba. Hallar su línea de acción tomando momentos sobre un punto elegido, como el fondo del canal, usando $S\,z = S_1 z_1 - S_2 z_2$. La diferencia entre los diagramas de presión es lineal por partes, y, por tanto, su área proporciona una comprobación.
 
-::schema{nodi="A,0,0;B,0,2.5;D,0,1.5,-" aste="A-B" acqua="-2.6,0 0,0 0,4 -2.6,4;0,0 2.6,0 2.6,1.5 0,1.5" solidi="-3,-0.7 3,-0.7 3,0 -3,0" pelo="-2.6,-1.2,4,upstream;1.2,2.6,1.5,downstream" pressioni="A,B,1.5,0.56,γ·h_1;D,A,0,0.56,γ·h_2" quote="0 0,0 2.5,2.50 m,-2.3" riferimento=0 titolo="El agua actúa a ambos lados de la compuerta. Los dos diagramas de presión representan fuerzas en direcciones opuestas"}
+::schema{nodi="A,0,0;B,0,2.5;D,0,1.5,-" aste="A-B" acqua="-2.6,0 0,0 0,4 -2.6,4;0,0 2.6,0 2.6,1.5 0,1.5" solidi="-3,-0.7 3,-0.7 3,0 -3,0" pelo="-2.6,-1.2,4,aguas arriba;1.2,2.6,1.5,aguas abajo" pressioni="A,B,1.5,0.56,γ·h_1;D,A,0,0.56,γ·h_2" quote="0 0,0 2.5,2.50 m,-2.3" riferimento=0 titolo="El agua actúa a ambos lados de la compuerta. Los dos diagramas de presión representan fuerzas en direcciones opuestas"}
 :::
 
 ## Fuerzas hidrostáticas en superficies curvas

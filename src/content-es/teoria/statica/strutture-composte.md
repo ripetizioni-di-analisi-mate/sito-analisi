@@ -59,14 +59,14 @@ Tomar momentos para una de las dos partes sobre la rótula en sí. Esta parte es
 ::::
 
 :::esempio{titolo="Pórtico sometido a una fuerza horizontal"}
-Un pórtico tiene apoyos de apoyo articulado $A$ y $E$ a la misma elevación, columnas de altura $3\,\mathrm{m}$, un travesaño de longitud $6\,\mathrm{m}$, y una rótula interna $C$ en el medio del tramo. En el nudo $B$ en la parte superior de la columna izquierda, una fuerza horizontal $F = 12\,\mathrm{kN}$ actúa a la derecha. Tomando momentos para toda la estructura alrededor de $A$ y escribiendo la ecuación auxiliar para la parte $CDE$ alrededor de $C$ da
+Un pórtico tiene apoyos articulados $A$ y $E$ a la misma elevación, columnas de altura $3\,\mathrm{m}$, un travesaño de longitud $6\,\mathrm{m}$, y una rótula interna $C$ en el medio del tramo. En el nudo $B$ en la parte superior de la columna izquierda, una fuerza horizontal $F = 12\,\mathrm{kN}$ actúa a la derecha. Tomando momentos para toda la estructura alrededor de $A$ y escribiendo la ecuación auxiliar para la parte $CDE$ alrededor de $C$ da
 $$
 \begin{cases}
 6\,V_E - 3\,F = 0 \\[4pt]
 3\,V_E + 3\,H_E = 0
 \end{cases}
 $$
-$V_E = 6\,\mathrm{kN}$ y $H_E = -6\,\mathrm{kN}$. El equilibrio de fuerza horizontal y vertical para toda la estructura da entonces $H_A = -F - H_E = -6\,\mathrm{kN}$ y $V_A = -V_E = -6\,\mathrm{kN}$. Ambos apoyos de apoyo articulado empujan hacia la izquierda con una fuerza de $6\,\mathrm{kN}$ y, por tanto, comparten la carga $F$.
+$V_E = 6\,\mathrm{kN}$ y $H_E = -6\,\mathrm{kN}$. El equilibrio de fuerza horizontal y vertical para toda la estructura da entonces $H_A = -F - H_E = -6\,\mathrm{kN}$ y $V_A = -V_E = -6\,\mathrm{kN}$. Ambos apoyos articulados empujan hacia la izquierda con una fuerza de $6\,\mathrm{kN}$ y, por tanto, comparten la carga $F$.
 :::
 
 ## Vigas Gerber
@@ -138,7 +138,7 @@ Consideremos una estructura en equilibrio dividida en dos partes por una sola co
 - Si dos bielas paralelos discurren en la dirección $\vec{d}$, los componentes de las fuerzas en la dirección perpendicular a $\vec{d}$ suman a cero.
 - Si la conexión es un enlace único con el eje $r$, la suma de los momentos respecto a cualquier punto en $r$ es cero.
 
-En la viga mostrada, los eslabones paralelos no transmiten fuerza vertical, y, por tanto, el apoyo móvil $B$ soporta toda la carga sobre el segmento $CB$, dando $V_B = q \cdot \overline{CB}$.
+En la viga mostrada, las bielas paralelas no transmiten fuerza vertical, y, por tanto, el apoyo móvil $B$ soporta toda la carga sobre el segmento $CB$, dando $V_B = q \cdot \overline{CB}$.
 
 :::dimostrazione
 Para el primer caso, escriba el equilibrio de la fuerza para la parte aislada en la dirección perpendicular a los eslabones. La fuerza transmitida por la conexión es paralela a $\vec{d}$, y su par no contribuye al equilibrio de la fuerza. Por tanto, solo las fuerzas externas entran en la ecuación. Para el segundo caso, tome momentos sobre un punto en $r$. La fuerza del vínculo actúa a lo largo de $r$, y, por tanto, su momento respecto a ese punto es cero.
@@ -148,7 +148,7 @@ Para el primer caso, escriba el equilibrio de la fuerza para la parte aislada en
 ## Pórticos y estructuras de varios cuerpos
 
 :::definizione{#portale-a-tre-cerniere titolo="Pórtico triarticulado"}
-Un **pórtico triarticulado** consta de dos cuerpos en forma de L, cada uno formado por una columna y parte del travesaño. Están fijados al suelo en las bases $A$ y $E$ y conectados por una rótula interna $C$ en el travesaño. El pórtico tiene $n = 2$ y $s = 2 + 2 + 2 = 6$. Está determinado siempre que las rótulas $A$, $C$ y $E$ no se encuentren en una recta.
+Un **pórtico triarticulado** consta de dos cuerpos en forma de L, cada uno formado por una columna y parte del travesaño. Están articulados al suelo en las bases $A$ y $E$ y conectados por una rótula interna $C$ en el travesaño. El pórtico tiene $n = 2$ y $s = 2 + 2 + 2 = 6$. Está determinado siempre que las rótulas $A$, $C$ y $E$ no se encuentren en una recta.
 
 Las tres ecuaciones de equilibrio global y la ecuación auxiliar en $C$ determinan las cuatro reacciones externas. Las fuerzas articuladas de la articulación siguen entonces del equilibrio de cualquiera de los cuerpos.
 :::
@@ -160,7 +160,7 @@ Cuando los apoyos de clavija están a diferentes alturas, la ecuación de moment
 :::
 
 :::definizione{#telaio-zoppo titolo="Pórtico con un pilar biarticulado"}
-Un **pórtico con un pilar biarticulado** tiene un pilar articulado tanto en la base como en su unión con el dintel. Si esta columna no lleva carga, el teorema para una barra descargada anclada en ambos extremos muestra que transmite solo un esfuerzo axil. El pórtico se reduce entonces a un cuerpo en forma de L soportado por un apoyo articulado y un enlace, y sus reacciones se derivan de las tres ecuaciones de equilibrio para el cuerpo en forma de L.
+Un **pórtico con un pilar biarticulado** tiene un pilar articulado tanto en la base como en su unión con el dintel. Si esta columna no lleva carga, el teorema para una barra descargada articulada en ambos extremos muestra que transmite solo un esfuerzo axil. El pórtico se reduce entonces a un cuerpo en forma de L soportado por un apoyo articulado y un enlace, y sus reacciones se derivan de las tres ecuaciones de equilibrio para el cuerpo en forma de L.
 
 ::struttura{nodi="A,0,0;B,0,4;C,5,4;D,5,0" aste="A-B;B-C;C-D" cerniere="C" vincoli="A,cerniera;D,cerniera" forze="B,1.3,0,F" reazioni="A,1.1,0,H_A;A,0,1.1,V_A;D,0,1.1,V_D" quote="A,B,4 m,0.8;B,C,5 m,-0.6" titolo="Pórtico con un pilar biarticulado. El pilar $CD$ está articulado en $C$ y $D$ y no tiene cargas aplicadas, por lo que la reacción en $D$ es vertical"}
 
@@ -168,7 +168,7 @@ Con $F = 10\,\mathrm{kN}$ en $B$, tomar momentos para todo el pórtico respecto 
 :::
 
 :::attenzione
-Una columna con extremo de apoyo articulado actúa como una barra de dos fuerzas solo cuando no lleva carga aplicada. Con una carga sobre la columna, tal como la presión del viento, las fuerzas de la rótula ya no necesitan actuar a lo largo de su eje. La columna $CD$ de la figura, bajo una carga horizontal de $3\,\mathrm{kN/m}$, transmite una fuerza horizontal en $C$, y, por tanto, el pórtico debe separarse en sus dos cuerpos.
+Una columna biarticulada actúa como una barra de dos fuerzas solo cuando no lleva carga aplicada. Con una carga sobre la columna, tal como la presión del viento, las fuerzas de la rótula ya no necesitan actuar a lo largo de su eje. La columna $CD$ de la figura, bajo una carga horizontal de $3\,\mathrm{kN/m}$, transmite una fuerza horizontal en $C$, y, por tanto, el pórtico debe separarse en sus dos cuerpos.
 :::
 
 ## Arcos triarticulados y empuje

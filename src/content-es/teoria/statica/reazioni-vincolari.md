@@ -100,7 +100,7 @@ Un apoyo restringe ciertos desplazamientos del cuerpo al que está unido. Ejerce
 - **Biela** (barra articulada en ambos extremos). Actúa una fuerza en la dirección del eje de la biela, con una incógnita.
 - **Apoyo articulado**: una fuerza en una dirección arbitraria que pasa por el punto soportado, con dos componentes desconocidos $H_A$ y $V_A$.
 - **Apoyo de bielas paralelas** (dos bielas paralelos): una fuerza paralela a las bielas a lo largo de una línea de acción arbitraria, equivalente a una fuerza que pasa por el punto soportado más un par. Hay dos incógnitas.
-- **Apoyo fijo**: una fuerza de dirección y línea de acción arbitrarias, representada en el punto soportado por dos componentes de fuerza y un par. Hay tres incógnitas, $H_A$, $V_A$ y $M_A$.
+- **Empotramiento**: una fuerza de dirección y línea de acción arbitrarias, representada en el punto soportado por dos componentes de fuerza y un par. Hay tres incógnitas, $H_A$, $V_A$ y $M_A$.
 
 Los apoyos se clasifican en el capítulo sobre restricciones y análisis cinemático.
 

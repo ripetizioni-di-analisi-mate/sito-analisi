@@ -258,7 +258,7 @@ La sustitución en la primera relación da $m_A=\dfrac{3EI}{L}\varphi_A$. Por ta
 ## Equilibrio de nudos y método de los desplazamientos
 
 :::definizione{#metodo-spostamenti titolo="Desplazamientos desconocidos y fuerzas en los extremos de las barras"}
-En el **método de desplazamiento**, las incógnitas son las rotaciones y traslaciones de las articulaciones libres. Las barras que se encuentran en un nudo rígida comparten el desplazamiento y la rotación de esa nudo. Expresar las fuerzas finales de cada barra en términos de los movimientos desconocidos y luego imponer el equilibrio de la articulación.
+En el **método de desplazamiento**, las incógnitas son las rotaciones y traslaciones de las articulaciones libres. Las barras que se encuentran en un nudo rígido comparten el desplazamiento y la rotación de esa nudo. Expresar las fuerzas finales de cada barra en términos de los movimientos desconocidos y luego imponer el equilibrio de la articulación.
 
 Para una barra cargada entre sus extremos, también calcule las fuerzas finales externas y los momentos necesarios para mantener a cero tanto las traslaciones finales como las rotaciones. Por superposición, estas acciones de extremo empotrado se suman a las contribuciones de los movimientos conjuntos reales. Las acciones ejercidas por las barras sobre el nudo son opuestas a las acciones ejercidas por el nudo sobre las barras individuales. Por tanto, los pares finales requeridas por todas las barras que se reúnen en la suma conjunta al par se aplican externamente a esa articulación.
 :::
@@ -288,7 +288,7 @@ La barra con mayor rigidez rotacional toma la mayor parte del par porque ambas b
 :::
 
 :::esempio{titolo="Desplazamiento lateral de un pórtico con dintel rígido"}
-Consideremos un pórtico con dos columnas idénticas de altura $H$, fijadas en la base. El travesaño es rígido en su plano, y las columnas se suponen axialmente inextensibles. Los desplazamientos verticales en la parte superior son, por tanto, cero. Debido a que el travesaño es rígido, ambos nudos superiores se trasladan horizontalmente en la misma cantidad $\Delta$ y tienen rotación cero. Por tanto, cada columna tiene rigidez transversal $\dfrac{12EI}{H^3}$.
+Consideremos un pórtico con dos columnas idénticas de altura $H$, empotradas en la base. El travesaño es rígido en su plano, y las columnas se suponen axialmente inextensibles. Los desplazamientos verticales en la parte superior son, por tanto, cero. Debido a que el travesaño es rígido, ambos nudos superiores se trasladan horizontalmente en la misma cantidad $\Delta$ y tienen rotación cero. Por tanto, cada columna tiene rigidez transversal $\dfrac{12EI}{H^3}$.
 
 Bajo una fuerza horizontal total $Q$, las dos fuerzas transversales en la parte superior deben sumar $Q$. Se tiene $\Delta=\dfrac{QH^3}{24EI}$. Si las rigideces de la columna difieren, evalúe sus coeficientes de rigidez por separado y luego agréguelos. Si el travesaño tiene rigidez de flexión finita, incluya las rotaciones del nudo superior entre las incógnitas e imponga un equilibrio de momentos en ambos nudos.
 
@@ -305,7 +305,7 @@ El valor de una coordenada prescrita contribuye a las ecuaciones para las otras 
 :::
 
 :::osservazione{titolo="Comprobación de compatibilidad y equilibrio"}
-En un nudo rígida, las formas desviadas de todas las barras conectadas deben dar la misma rotación del nudo. Comprobar la compatibilidad inspeccionando los desplazamientos asignados realmente a cada extremo de la barra. Luego, compruebe el equilibrio agregando la carga de la articulación externa a todas las acciones de la barra en la articulación. Las reacciones también se pueden comprobar contra el equilibrio general porque las fuerzas de interacción y los pares entre las barras se cancelan en pares.
+En un nudo rígido, las formas desviadas de todas las barras conectadas deben dar la misma rotación del nudo. Comprobar la compatibilidad inspeccionando los desplazamientos asignados realmente a cada extremo de la barra. Luego, compruebe el equilibrio agregando la carga de la articulación externa a todas las acciones de la barra en la articulación. Las reacciones también se pueden comprobar contra el equilibrio general porque las fuerzas de interacción y los pares entre las barras se cancelan en pares.
 
 Las unidades distinguen los coeficientes de rigidez que multiplican las traslaciones de los que multiplican las rotaciones. Por ejemplo, $\dfrac{12EI}{L^3}$ tiene unidades de $\mathrm{kN/m}$ y da una fuerza cuando se multiplica por un desplazamiento en metros. El coeficiente $\dfrac{4EI}{L}$ tiene unidades de $\mathrm{kN\,m}$ por radian y da un par cuando se multiplica por una rotación. Si los desplazamientos prescritos son en milímetros y las rigideces se basan en metros, convertir los desplazamientos antes de multiplicar. Esto evita asignar a una barra una fuerza mil veces mayor que la fuerza correspondiente a su desplazamiento real.
 :::

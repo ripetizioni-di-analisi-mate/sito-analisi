@@ -170,7 +170,7 @@ Por simetría, la pendiente es cero en el intervalo medio. En esta sección, el 
 :::definizione{#condizioni-bordo titolo="Bordes empotrados, simplemente apoyados y libres"}
 A lo largo de un borde recto, $n$ es la dirección normal hacia fuera y $t$ la dirección tangente. Se indica con $M_{nn}$ el momento flector normal al borde, $M_{nt}$ el momento torsor del borde, y $Q_n$ el cortante transversal a través del borde. Las condiciones de frontera homogéneas Kirchhoff-Amor toman diferentes formas.
 
-- En un borde sujeto, la flecha $w$ y la derivada normal $\partial_n w$ se anulan.
+- En un borde empotrado, la flecha $w$ y la derivada normal $\partial_n w$ se anulan.
 - En un borde soportado simplemente, $w$ y $M_{nn}$ se anulan.
 - En un borde libre sin cargas aplicadas y lejos de las esquinas, se anulan tanto $M_{nn}$ como el **cortante efectivo** $V_n=Q_n+\partial_t M_{nt}$.
 
@@ -184,7 +184,7 @@ En el borde derecho de una placa rectangular, tome $\boldsymbol n$ a lo largo de
 :::
 
 :::esempio{titolo="Comprobación de las condiciones de borde a partir de la deformada"}
-Consideremos el campo de flecha $w(x,y)=A x^2$ cerca de $x=0$, con $A$ constante y distinto de cero. En el borde, $w=0$ y $\partial_n w=0$ porque $\partial_x w=2Ax$ y la normal hacia fuera en los puntos izquierdos a lo largo de $-x$. Por tanto, el campo satisface las condiciones cinemáticas para un borde sujeto en este segmento. El momento flector normal, sin embargo, es $M_{nn}=-2DA$. Para un borde simplemente apoyado sin par aplicada, este mismo campo de momento dejaría un residuo distinto de cero. Comprobación de solo la flecha no distinguiría los dos apoyos.
+Consideremos el campo de flecha $w(x,y)=A x^2$ cerca de $x=0$, con $A$ constante y distinto de cero. En el borde, $w=0$ y $\partial_n w=0$ porque $\partial_x w=2Ax$ y la normal hacia fuera en los puntos izquierdos a lo largo de $-x$. Por tanto, el campo satisface las condiciones cinemáticas para un borde empotrado en este segmento. El momento flector normal, sin embargo, es $M_{nn}=-2DA$. Para un borde simplemente apoyado sin par aplicada, este mismo campo de momento dejaría un residuo distinto de cero. Comprobación de solo la flecha no distinguiría los dos apoyos.
 :::
 
 ## Placas rectangulares y solución de Navier
@@ -226,7 +226,7 @@ Para una placa cuadrada bajo una carga uniforme, los coeficientes $q_{31}$ y $q_
 :::
 
 :::attenzione{titolo="Comprobación de los supuestos para el análisis modal"}
-La base seno satisface las cuatro condiciones de apoyo simples, pero la pendiente normal en un borde es generalmente distinta de cero. En particular, en $x=0$ la expresión para $\partial_x w$ contiene $\alpha_m\sin(\beta_n y)$ en cada modo individual. La solución monomodo no puede representar por tanto un borde sujeto en $x=0$. Las suposiciones deben ser revisadas si el material o el grosor cambian. Si $D$ varía, moverlo fuera de las derivadas en la ecuación de equilibrio cambia la ecuación en sí.
+La base seno satisface las cuatro condiciones de apoyo simples, pero la pendiente normal en un borde es generalmente distinta de cero. En particular, en $x=0$ la expresión para $\partial_x w$ contiene $\alpha_m\sin(\beta_n y)$ en cada modo individual. La solución monomodo no puede representar por tanto un borde empotrado en $x=0$. Las suposiciones deben ser revisadas si el material o el grosor cambian. Si $D$ varía, moverlo fuera de las derivadas en la ecuación de equilibrio cambia la ecuación en sí.
 :::
 
 

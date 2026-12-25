@@ -139,7 +139,7 @@ Una expresión puede usar la coordenada global $x$ o una coordenada local $s$ me
 ## Extremos, rótulas y condiciones en los extremos de la viga
 
 :::osservazione{#valori-ai-vincoli titolo="Condiciones de contorno"}
-En ausencia de un par aplicado, el momento es cero en el extremo fijado o simplemente apoyado de una viga. En un extremo libre sin fuerza aplicada o sin acoplamiento, las tres secciones resultantes se aproximan a cero desde el interior de la viga. En un extremo empotrado el momento es generalmente distinto de cero porque el apoyo puede ejercer un par. Una rótula interna ideal permite la rotación relativa y transmite una fuerza con dos componentes. Si ningun par actúa directamente al final de una barra que se encuentra con la rótula, esa barra tiene un momento cero en la rótula.
+En ausencia de un par aplicado, el momento es cero en el extremo articulado o simplemente apoyado de una viga. En un extremo libre sin fuerza aplicada o sin acoplamiento, las tres secciones resultantes se aproximan a cero desde el interior de la viga. En un extremo empotrado el momento es generalmente distinto de cero porque el apoyo puede ejercer un par. Una rótula interna ideal permite la rotación relativa y transmite una fuerza con dos componentes. Si ningun par actúa directamente al final de una barra que se encuentra con la rótula, esa barra tiene un momento cero en la rótula.
 :::
 
 :::attenzione{titolo="Apoyo intermedio de una viga continua"}
@@ -167,7 +167,7 @@ La columna $AB$ tiene $3\,\mathrm{m}$ de altura y la viga $BC$ tiene $4\,\mathrm
 
 ::struttura{nodi="A,0,0;B,0,3;C,4,3" aste="A-B;B-C" diagramma="0,0,0,3,-48;0,3,4,3,-48+12*s" verso=-1 etichette="0,-0.5," titolo="Momento flector del cuadro en kilonewton-metros, representado en los lados de tensión"}
 
-En el nudo rígida $B$, el momento al final de $AB$ es igual al momento al comienzo de $BC$. Los momentos reales ejercidos por las dos barras en el nudo son opuestos porque se refieren a caras extremas con orientaciones opuestas. Los componentes axial y de cortante pueden diferir entre las barras porque sus direcciones locales cambian.
+En el nudo rígido $B$, el momento al final de $AB$ es igual al momento al comienzo de $BC$. Los momentos reales ejercidos por las dos barras en el nudo son opuestos porque se refieren a caras extremas con orientaciones opuestas. Los componentes axial y de cortante pueden diferir entre las barras porque sus direcciones locales cambian.
 :::
 
 ## Secciones críticas en los diagramas

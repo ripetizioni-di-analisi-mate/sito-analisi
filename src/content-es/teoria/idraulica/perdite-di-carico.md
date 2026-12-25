@@ -366,7 +366,7 @@ z_m - z_v = \left( \lambda\,\frac{L}{D} + \sum_i \xi_i \right)\frac{v^2}{2g} ,
 $$
 porque la velocidad en cada depósito es cero y ambas superficies libres tienen presión manométrica cero.
 
-::schema{nodi="A,1,5.2,-;B,1,1,-;C,10,1,-;D,10,3.2,-" condotte="A-B-C-D,0.4" acqua="-1.6,4.6 1.6,4.6 1.6,6.8 -1.6,6.8;8.6,2.8 11.8,2.8 11.8,4.4 8.6,4.4" pelo="-1.6,1.6,6.8,;8.6,11.8,4.4," solidi="-2.4,0.0 12.6,0.0 12.6,0.4 -2.4,0.4" linee="-1.6,7.2 -1.6,4.6 1.6,4.6 1.6,7.2;8.6,4.8 8.6,2.8 11.8,2.8 11.8,4.8" etichette="3.0,4.9,entrada;2.1,1.5,codo;8.1,1.5,codo;5.2,1.5,válvula de compuerta;7.2,3.3,salida" riferimento=0 titolo="Tubo entre dos depósitos que muestra pérdidas por fricción en longitudes rectas y pérdidas menores en la entrada, dos codos, la válvula de compuerta y la salida"}
+::schema{nodi="A,1,5.2,-;B,1,1,-;C,10,1,-;D,10,3.2,-" condotte="A-B-C-D,0.4" acqua="-1.6,4.6 1.6,4.6 1.6,6.8 -1.6,6.8;8.6,2.8 11.8,2.8 11.8,4.4 8.6,4.4" pelo="-1.6,1.6,6.8,;8.6,11.8,4.4," solidi="-2.4,0.0 12.6,0.0 12.6,0.4 -2.4,0.4" linee="-1.6,7.2 -1.6,4.6 1.6,4.6 1.6,7.2;8.6,4.8 8.6,2.8 11.8,2.8 11.8,4.8" etichette="3.0,4.9,entrada;2.1,1.5,codo;8.1,1.5,codo;5.2,1.5,válvula;7.2,3.3,salida" riferimento=0 titolo="Tubo entre dos depósitos que muestra pérdidas por fricción en longitudes rectas y pérdidas menores en la entrada, dos codos, la válvula de compuerta y la salida"}
 :::
 
 :::osservazione{#coefficienti-xi titolo="Coeficientes típicos de pérdidas localizadas"}
@@ -399,7 +399,7 @@ La expresión $\left( \lambda\dfrac{L}{D} + \sum_i \xi_i \right)\dfrac{v^2}{2g}$
 
 Para un tubo con $D = 0{,}15\,\mathrm{m}$, $\lambda = 0{,}024$ y $\sum \xi_i = 2{,}2$, la relación es $\lambda\dfrac{L}{D} = 3{,}2$ para $L = 20\,\mathrm{m}$, y las pérdidas menores representan $41\,\%$ del total. Para la relación $\lambda\dfrac{L}{D} = 80$ en $L = 500\,\mathrm{m}$, su participación cae a $2{,}7\,\%$. En las redes de transmisión de miles de diámetros de largo, se descuidan las pérdidas menores y las tuberías se tratan como *tuberías largas*. En la construcción de tuberías, estaciones de bombeo y centrales eléctricas, los dos tipos de pérdidas son de magnitud comparable y ambos deben calcularse. Consulte el capítulo sobre tuberías largas y sistemas de bombeo para el modelo de tubería larga.
 
-::schema{nodi="A,0,1,-;B,13,1,-" condotte="A-B,0.5" energia="0,5.4 2,5.06 2,4.46 7,3.61 7,3.26 13,2.24" piezometrica="0,4.9 2,4.56 2,3.96 7,3.11 7,2.76 13,1.74" tratteggi="2,1.3 2,3.9;7,1.3 7,2.7" etichette="3.4,5.55,línea de energía;10.4,1.55,línea piezométrica;2.0,0.35,codo;7.0,0.35,válvula de compuerta" riferimento=0 titolo="Líneas de gradación a lo largo de una tubería de diámetro constante: las pérdidas por fricción producen pendientes y las pérdidas menores producen caídas verticales"}
+::schema{nodi="A,0,1,-;B,13,1,-" condotte="A-B,0.5" energia="0,5.4 2,5.06 2,4.46 7,3.61 7,3.26 13,2.24" piezometrica="0,4.9 2,4.56 2,3.96 7,3.11 7,2.76 13,1.74" tratteggi="2,1.3 2,3.9;7,1.3 7,2.7" etichette="3.4,5.55,línea de energía;10.4,1.55,línea piezométrica;2.0,0.35,codo;7.0,0.35,válvula" riferimento=0 titolo="Líneas de gradación a lo largo de una tubería de diámetro constante: las pérdidas por fricción producen pendientes y las pérdidas menores producen caídas verticales"}
 :::
 
 :::esempio{titolo="Comparación de los dos tipos de pérdida en una tubería corta"}

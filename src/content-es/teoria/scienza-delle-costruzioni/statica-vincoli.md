@@ -179,7 +179,7 @@ Una rótula interna une dos partes de la estructura, mientras que un apoyo artic
 :::
 
 :::esempio{titolo="Reacciones de una viga Gerber"}
-Sea $AC$ un segmento de longitud $3\,\mathrm{m}$ fijado en $A$. El segmento $CB$, de longitud $4\,\mathrm{m}$, está articulado en $C$ y descansa en $B$ sobre un apoyo móvil sobre una superficie horizontal. Una fuerza descendente de $20\,\mathrm{kN}$ actúa a una distancia $1\,\mathrm{m}$ de $C$.
+Sea $AC$ un segmento de longitud $3\,\mathrm{m}$ empotrado en $A$. El segmento $CB$, de longitud $4\,\mathrm{m}$, está articulado en $C$ y descansa en $B$ sobre un apoyo móvil sobre una superficie horizontal. Una fuerza descendente de $20\,\mathrm{kN}$ actúa a una distancia $1\,\mathrm{m}$ de $C$.
 
 ::struttura{nodi="A,0,0;C,3,0;B,7,0" aste="A-C;C-B" vincoli="A,incastro,180;B,carrello" cerniere="C" forze="4 0,0,-1.15,P" quote="A,C,3 m;C,4 0,1 m;4 0,B,3 m" titolo="Viga de Gerber con una fuerza en el tramo suspendido"}
 
@@ -215,7 +215,7 @@ Tomando momentos respecto a $A$ da $4V_B-6\cdot10$, y, por tanto, $V_B=15\,\math
 ## Fuerzas horizontales en pórticos
 
 :::esempio{titolo="Brazo vertical de una fuerza horizontal"}
-El pórtico de pórtico rígido mostrado tiene altura $3\,\mathrm{m}$ y anchura $6\,\mathrm{m}$. Una fuerza $P=12\,\mathrm{kN}$ actúa a la derecha en la altura $3\,\mathrm{m}$. Hay un apoyo articulado en $A$ y un apoyo móvil en una superficie horizontal en $B$. La fuerza aplicada es horizontal, pero su línea de acción se encuentra por encima de los apoyos. Por tanto, produce un momento en sentido horario alrededor de $A$.
+El pórtico rígido mostrado tiene altura $3\,\mathrm{m}$ y anchura $6\,\mathrm{m}$. Una fuerza $P=12\,\mathrm{kN}$ actúa a la derecha en la altura $3\,\mathrm{m}$. Hay un apoyo articulado en $A$ y un apoyo móvil en una superficie horizontal en $B$. La fuerza aplicada es horizontal, pero su línea de acción se encuentra por encima de los apoyos. Por tanto, produce un momento en sentido horario alrededor de $A$.
 
 ::struttura{nodi="A,0,0;C,0,3;D,6,3;B,6,0" aste="A-C;C-D;D-B" vincoli="A,cerniera;B,carrello" forze="C,1.1,0,P" quote="A,C,3 m;C,D,6 m,-0.65" titolo="Fuerza horizontal aplicada en la parte superior del pórtico"}
 

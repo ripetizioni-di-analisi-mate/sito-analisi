@@ -75,7 +75,7 @@ Un flujo de canal abierto está en **flujo uniforme** cuando el caudal es consta
 
 El flujo en un canal regular largo tiende hacia condiciones uniformes. El calado $h_0$ es, por tanto, una referencia en el diseño de canal. Se calcula a partir del caudal de diseño y se compara con la altura de los bancos.
 
-::schema{nodi="M,0,1.6;N,10,1.0" nomi=0 acqua="0,0.6 10,0 10,1.0 0,1.6" solidi="0,0.6 10,0 10,-0.8 0,-0.8" linee="0,1.6 10,1.0" piezometrica="0,1.6 10,1.0" energia="0,2.2 10,1.6" quote="5.5 0.27,5.5 1.27,h_0,0.45;7.5 1.15,7.5 1.75,,0.35" etichette="2.4,2.4,línea de energía;2.1,1.15,superficie libre y línea piezométrica;8.3,1.25,altura de velocidad;6.6,-0.5,pendiente del lecho i" riferimento=0 titolo="Flujo uniforme: el lecho, la superficie libre y la línea de energía son paralelos, por lo que la pendiente de energía $J$ es igual a la pendiente del lecho $i$"}
+::schema{nodi="M,0,1.6;N,10,1.0" nomi=0 acqua="0,0.6 10,0 10,1.0 0,1.6" solidi="0,0.6 10,0 10,-0.8 0,-0.8" linee="0,1.6 10,1.0" piezometrica="0,1.6 10,1.0" energia="0,2.2 10,1.6" quote="5.5 0.27,5.5 1.27,h_0,0.45;7.5 1.15,7.5 1.75,,0.35" etichette="2.4,2.4,línea de energía;2.1,1.15,superficie libre;8.3,1.25,altura de velocidad;6.6,-0.5,pendiente del lecho i" riferimento=0 titolo="Flujo uniforme: el lecho, la superficie libre y la línea de energía son paralelos, por lo que la pendiente de energía $J$ es igual a la pendiente del lecho $i$. La línea piezométrica coincide con la superficie libre."}
 :::
 
 :::richiamo{titolo="Ecuación integral de la cantidad de movimiento en régimen permanente"}

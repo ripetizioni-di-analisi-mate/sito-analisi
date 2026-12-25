@@ -172,7 +172,7 @@ Sea $X$ una reacción escalar o una fuerza interna o momento en una sección. Li
 - para la reacción $R_B$ de un enlace de apoyo móvil o de dos fuerzas, retirar el apoyo y tomar $\delta_X$ como el desplazamiento de $B$ en la dirección positiva de $R_B$. Para una reacción vertical, $\delta_X = \delta v_B$;
 - para el componente $V_A$ de un apoyo articulado, sustituir el apoyo articulado por un apoyo móvil que se mueve verticalmente, dando $\delta_X = \delta v_A$. Para $H_A$, use un apoyo móvil que se mueva horizontalmente, dando $\delta_X = \delta u_A$;
 - para el momento $M_A$ de un empotramiento, sustituir el empotramiento por un apoyo articulado. Entonces $\delta_X = \delta\varphi_1$, la rotación del cuerpo anteriormente fijo;
-- para el componente $V_A$ ó $H_A$ de un empotramiento, sustituir el apoyo por eslabones paralelos que permitan la traslación a lo largo del componente. Entonces $\delta_X$ es el desplazamiento de $A$ en esa dirección.
+- para el componente $V_A$ ó $H_A$ de un empotramiento, sustituir el apoyo por bielas paralelas que permitan la traslación a lo largo del componente. Entonces $\delta_X$ es el desplazamiento de $A$ en esa dirección.
 :::
 
 ::::teorema{#calcolo-reazione titolo="Reacción de apoyo mediante el trabajo virtual"}
@@ -248,7 +248,7 @@ y las fibras inferiores están a tracción. El equilibrio del segmento $AS$ da e
 :::
 
 ::::teorema{#taglio-plv titolo="Esfuerzo cortante mediante el trabajo virtual"}
-Sea $S$ una sección de una viga isostática horizontal. Insertar un vínculo de bielas paralelas en $S$ con sus enlaces paralelos al eje de viga. Ambos segmentos giran en el mismo ángulo y experimentan un desplazamiento vertical relativo. Entonces
+Sea $S$ una sección de una viga isostática horizontal. Insertar un vínculo de bielas paralelas en $S$ con sus bielas paralelas al eje de viga. Ambos segmentos giran en el mismo ángulo y experimentan un desplazamiento vertical relativo. Entonces
 $$
 T\,\Delta v + \delta L = 0 ,
 \qquad

@@ -72,7 +72,7 @@ Comparando esta expresión con $\Delta H = r_{\mathrm{eq}} Q^2$, válida para cu
 :::
 ::::
 
-::schema{nodi="A,3.5,17;N,15,12,-;V,28,0,-;P,30.5,20,-;Q,30.5,3,-" etichette="15.95,12.95,N;28.95,-0.95,V" condotte="A-N,0.7,tramo 1;N-V,0.6,tramo 2" acqua="0,13 3.5,13 3.5,20 0,20;26,-2 30.5,-2 30.5,3 26,3" solidi="0,12 3.5,12 3.5,13 0,13;26,-3 30.5,-3 30.5,-2 26,-2" pelo="0,3.5,20,upstream;26,30.5,3,downstream" piezometrica="3.5,20 15,14.07 28,3" quote="Q,P,18.00 m,1.2" titolo="Dos tuberías en serie: la línea piezométrica desciende de una superficie de depósito a la otra en dos pendientes diferentes"}
+::schema{nodi="A,3.5,17;N,15,12,-;V,28,0,-;P,30.5,20,-;Q,30.5,3,-" etichette="15.95,12.95,N;28.95,-0.95,V" condotte="A-N,0.7,tramo 1;N-V,0.6,tramo 2" acqua="0,13 3.5,13 3.5,20 0,20;26,-2 30.5,-2 30.5,3 26,3" solidi="0,12 3.5,12 3.5,13 0,13;26,-3 30.5,-3 30.5,-2 26,-2" pelo="0,3.5,20,aguas arriba;26,30.5,3,aguas abajo" piezometrica="3.5,20 15,14.07 28,3" quote="Q,P,18.00 m,1.2" titolo="Dos tuberías en serie: la línea piezométrica desciende de una superficie de depósito a la otra en dos pendientes diferentes"}
 
 :::osservazione{#pendenza-della-piezometrica titolo="Lectura de la línea piezométrica"}
 En el modelo de tubería larga, cada sección de tubería tiene un gradiente de energía $J_i = \dfrac{r_i Q^2}{L_i}$. La línea piezométrica es por tanto lineal a trozos, con un segmento recto para cada tubería y un cambio de pendiente en cada unión. La tubería más pequeña tiene el gradiente más grande y, por tanto, el segmento más empinado. Para obtener la carga piezométrica en un nodo intermedio, resta las pérdidas en todas las tuberías precedentes de la carga aguas arriba. La presión del nodo es $\dfrac{p}{\gamma} = h - z$, donde $z$ es la elevación de la línea central de la tubería.
@@ -276,7 +276,7 @@ Una vez que se conocen las direcciones de flujo, escriba las tres caudales con l
 Una **red de tuberías ramificadas** no contiene bucles cerrados. Cada nodo está conectado a la fuente por una sola ruta. Los caudales de ramificación se derivan de la continuidad sola, comenzando en los nodos terminales y volviendo a trabajar hacia la fuente. Cada rama lleva las demandas combinadas de todos los nodos aguas abajo. Una vez conocidas los caudales, calcular la pérdida de carga en cada rama y seguir las trayectorias aguas abajo del depósito para obtener la carga piezométrica en cada nodo.
 :::
 
-::schema{nodi="S,2,10;A,10,10;B,18,14;C,18,6,-;D,26,14" etichette="18.85,5.15,C" condotte="S-A,0.5,0;A-B,0.4,1;A-C,0.4,2;B-D,0.33,3" acqua="0,7 2,7 2,12 0,12" solidi="0,6 2,6 2,7 0,7" pelo="0,2,12,reservoir" frecce="18.9,14,20.2,14,;18.9,6,20.2,6,;26.9,14,28.2,14," titolo="Red ramificada: una única ruta conduce desde cada nodo de vuelta al depósito"}
+::schema{nodi="S,2,10;A,10,10;B,18,14;C,18,6,-;D,26,14" etichette="18.85,5.15,C" condotte="S-A,0.5,0;A-B,0.4,1;A-C,0.4,2;B-D,0.33,3" acqua="0,7 2,7 2,12 0,12" solidi="0,6 2,6 2,7 0,7" pelo="0,2,12,depósito" frecce="18.9,14,20.2,14,;18.9,6,20.2,6,;26.9,14,28.2,14," titolo="Red ramificada: una única ruta conduce desde cada nodo de vuelta al depósito"}
 
 :::osservazione{#dimensionamento-rami titolo="Dimensionamiento de un ramal"}
 Los datos de diseño incluyen la retirada de cada nodo y la presión mínima requerida $\dfrac{p_{\min}}{\gamma}$. Para una rama que se extiende desde el nodo $M$, de la carga $h_M$ conocida, al nodo $V$ terminal en la elevación $z_V$, la pérdida de carga disponible es
@@ -389,7 +389,7 @@ $$
 y el término $-H_p$ representa la altura de la bomba en la ecuación de bucle, con $H_p$ positivo si la bomba actúa en la dirección de bucle y negativo si actúa en la dirección opuesta. La potencia de entrada de la bomba es $P = \dfrac{\gamma\,Q\,H_p}{\eta}$, donde $\eta$ es la eficiencia del sistema de bombeo. Si la carga varía, utilice la curva de bomba $H_p = H_p(Q)$. El equilibrio de la rama entonces tiene un desconocido $Q$. Consulte el capítulo sobre tuberías largas y sistemas de bombeo para conocer la curva de la bomba y el punto de operación.
 :::
 
-::schema{nodi="A,3.5,3;N,15,10;V,28,16" condotte="A-N,0.6,tramo 1;N-V,0.5,tramo 2" pompa="9,6.3,P" acqua="0,0 3.5,0 3.5,5 0,5;28,13 32,13 32,18 28,18" solidi="0,-1 3.5,-1 3.5,0 0,0;28,12 32,12 32,13 28,13" pelo="0,3.5,5,suction;28,32,18,discharge" titolo="Bomba en una rama: la carga total aumenta en $H_p$ a través de la bomba"}
+::schema{nodi="A,3.5,3;N,15,10;V,28,16" condotte="A-N,0.6,tramo 1;N-V,0.5,tramo 2" pompa="9,6.3,P" acqua="0,0 3.5,0 3.5,5 0,5;28,13 32,13 32,18 28,18" solidi="0,-1 3.5,-1 3.5,0 0,0;28,12 32,12 32,13 28,13" pelo="0,3.5,5,aspiración;28,32,18,impulsión" titolo="Bomba en una rama: la carga total aumenta en $H_p$ a través de la bomba"}
 
 :::esempio{titolo="Altura manométrica de la bomba en un sistema en serie y paralelo"}
 Una bomba se eleva $100\,\mathrm{L/s}$ desde un depósito con superficie libre en $10{,}00\,\mathrm{m}$ a otro con superficie libre en $50{,}00\,\mathrm{m}$. El tubo común tiene $r_0 = 714\,\mathrm{s^2/m^5}$ y las dos ramas aguas abajo en paralelo tienen una resistencia equivalente $r_p = 549\,\mathrm{s^2/m^5}$. Las pérdidas son $714 \cdot 0{,}100^2 = 7{,}14\,\mathrm{m}$ y $549 \cdot 0{,}100^2 = 5{,}49\,\mathrm{m}$, por lo que

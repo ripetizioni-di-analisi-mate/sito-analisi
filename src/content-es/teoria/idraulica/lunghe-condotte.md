@@ -14,7 +14,7 @@ H = z + \frac{p}{\gamma} + \frac{v^2}{2g} \simeq z + \frac{p}{\gamma} = h ,
 $$
 así que la línea de energía y la línea piezométrica coinciden a lo largo de una recta de pendiente $J$. El modelo utiliza solo dos variables, descarga $Q$ y diámetro $D$, para analizar la red de agua, las tuberías de transmisión y las líneas de descarga de la bomba que se extienden por cientos o miles de metros.
 
-::schema{acqua="0,4.4 1.8,4.4 1.8,2.6 0,2.6;10.2,1.4 12,1.4 12,-0.2 10.2,-0.2" solidi="0,2.3 1.8,2.3 1.8,2.6 0,2.6;10.2,-0.5 12,-0.5 12,-0.2 10.2,-0.2" nodi="A,1.8,3,-;U,10.2,0.6,-" condotte="A-U,0.18,D" pelo="0,1.8,4.4,upstream;10.2,12,1.4,downstream" piezometrica="1.8,4.4 10.2,1.4" tratteggi="1.8,4.4 13,4.4;10.2,1.4 13,1.4" quote="13 4.4,13 1.4,Δz" etichette="5.3,3.75,línea piezométrica;6,0.95,L" titolo="Tubería larga entre dos depósitos: la línea piezométrica une las superficies libres y su pendiente es el gradiente de energía $J$"}
+::schema{acqua="0,4.4 1.8,4.4 1.8,2.6 0,2.6;10.2,1.4 12,1.4 12,-0.2 10.2,-0.2" solidi="0,2.3 1.8,2.3 1.8,2.6 0,2.6;10.2,-0.5 12,-0.5 12,-0.2 10.2,-0.2" nodi="A,1.8,3,-;U,10.2,0.6,-" condotte="A-U,0.18,D" pelo="0,1.8,4.4,aguas arriba;10.2,12,1.4,aguas abajo" piezometrica="1.8,4.4 10.2,1.4" tratteggi="1.8,4.4 13,4.4;10.2,1.4 13,1.4" quote="13 4.4,13 1.4,Δz" etichette="5.3,3.75,línea piezométrica;6,0.95,L" titolo="Tubería larga entre dos depósitos: la línea piezométrica une las superficies libres y su pendiente es el gradiente de energía $J$"}
 :::
 
 :::osservazione{#quando-vale-lo-schema titolo="Cuando se aplica el modelo"}
@@ -201,7 +201,7 @@ Aplicar el equilibrio de carga entre la superficie del depósito y la sección a
 :::osservazione{#lettura-del-disegno titolo="Lectura de un perfil de tubería"}
 La línea piezométrica es recta. Se extiende desde la superficie libre aguas arriba hasta la superficie libre aguas abajo, o hasta la línea central de la tubería en la salida cuando la tubería se descarga a la atmósfera, dado que la presión manométrica es cero. Cuando la línea de grado se encuentra por encima de la línea central de la tubería, la presión manométrica es positiva. Donde se encuentra por debajo de la línea central, la tubería opera por debajo de la presión atmosférica. El perfil de la tubería sigue el terreno y puede subir y bajar varias veces, y, por tanto, la separación vertical varía a lo largo de la tubería.
 
-::schema{nodi="A,1.6,4.2,-;C,5,5,-;E,8.2,2.2,-;U,11.4,1,-" acqua="0,5.8 1.6,5.8 1.6,3.9 0,3.9;11.4,1 13,1 13,-0.6 11.4,-0.6" solidi="0,3.6 1.6,3.6 1.6,3.9 0,3.9;11.4,-0.9 13,-0.9 13,-0.6 11.4,-0.6" condotte="A-C-E-U,0.16,D" pelo="0,1.6,5.8,upstream;11.4,13,1,downstream" piezometrica="1.6,5.8 11.4,1" etichette="7.6,4.6,línea piezométrica;5,5.6,p<0;8.7,1.45,p>0" titolo="La presión manométrica es negativa cuando el perfil de la tubería se eleva por encima de la línea piezométrica"}
+::schema{nodi="A,1.6,4.2,-;C,5,5,-;E,8.2,2.2,-;U,11.4,1,-" acqua="0,5.8 1.6,5.8 1.6,3.9 0,3.9;11.4,1 13,1 13,-0.6 11.4,-0.6" solidi="0,3.6 1.6,3.6 1.6,3.9 0,3.9;11.4,-0.9 13,-0.9 13,-0.6 11.4,-0.6" condotte="A-C-E-U,0.16,D" pelo="0,1.6,5.8,1;11.4,13,1,2" piezometrica="1.6,5.8 11.4,1" etichette="7.6,4.6,línea piezométrica;5,5.6,p<0;8.7,1.45,p>0" titolo="La presión manométrica es negativa cuando el perfil de la tubería se eleva por encima de la línea piezométrica. 1 indica aguas arriba y 2, aguas abajo."}
 :::
 
 ## Puntos críticos y conducciones próximas al nivel de carga disponible
@@ -235,7 +235,7 @@ J_{\mathrm{adm}} = \frac{z_1 - z_c - \dfrac{p_{\min}}{\gamma}}{x_c} ,
 $$
 Esto determina el caudal. La carga que queda tras las pérdidas por rozamiento, $(z_1 - z_2) - J_{\mathrm{adm}} L$, debe disiparse mediante una válvula de compuerta de coeficiente $\xi$ situada **aguas abajo del punto crítico**, ya que una pérdida localizada solo hace descender la línea piezométrica a partir del accesorio.
 
-::schema{nodi="A,1.6,4.5,-;C,5,5.1,-;U,11.6,1.3,-" acqua="0,5.9 1.6,5.9 1.6,4.2 0,4.2;11.6,1.3 13,1.3 13,-0.3 11.6,-0.3" solidi="0,3.9 1.6,3.9 1.6,4.2 0,4.2;11.6,-0.6 13,-0.6 13,-0.3 11.6,-0.3" condotte="A-C-U,0.16,D" pelo="0,1.6,5.9,upstream;11.6,13,1.3,downstream" piezometrica="1.6,5.9 11.6,3.3;11.6,3.3 11.6,1.3" etichette="7.4,4.9,línea piezométrica;12.2,2.6,válvula de compuerta;4.3,5.7,punto crítico" titolo="La válvula de compuerta aguas abajo produce una caída local en la línea de pendiente solo más allá de la válvula, lo que permite que la presión aguas arriba aumente"}
+::schema{nodi="A,1.6,4.5,-;C,5,5.1,-;U,11.6,1.3,-" acqua="0,5.9 1.6,5.9 1.6,4.2 0,4.2;11.6,1.3 13,1.3 13,-0.3 11.6,-0.3" solidi="0,3.9 1.6,3.9 1.6,4.2 0,4.2;11.6,-0.6 13,-0.6 13,-0.3 11.6,-0.3" condotte="A-C-U,0.16,D" pelo="0,1.6,5.9,1;11.6,13,1.3,2" piezometrica="1.6,5.9 11.6,3.3;11.6,3.3 11.6,1.3" etichette="7.4,4.9,línea piezométrica;12.2,2.6,válvula;4.3,5.7,punto crítico" titolo="La válvula de compuerta aguas abajo produce una caída local en la línea de pendiente solo más allá de la válvula, lo que permite que la presión aguas arriba aumente. 1 indica aguas arriba y 2, aguas abajo."}
 :::
 
 ## Altura manométrica y potencia de los sistemas de bombeo
@@ -271,7 +271,7 @@ P = \frac{\gamma\,Q\,H_p}{\eta} .
 $$
 Con $\gamma$ en $\mathrm{kN/m^3}$, $Q$ en $\mathrm{m^3/s}$ y $H_p$ en $\mathrm{m}$, la potencia resultante es $\mathrm{kW}$. Para $Q = 40\,\mathrm{L/s}$, $H_p = 50{,}6\,\mathrm{m}$ y $\eta = 0{,}72$, es $P = \dfrac{9{,}81 \cdot 0{,}040 \cdot 50{,}6}{0{,}72} = 27{,}6\,\mathrm{kW}$. La potencia de entrada multiplicada por las horas de funcionamiento anuales proporciona el consumo anual de energía, el principal coste operativo de un sistema de bombeo.
 
-::schema{nodi="A,1.6,1.2,-;P,4,1.2,-;C,7,4.4,-;U,10.4,4.4,-" acqua="0,1.5 1.6,1.5 1.6,-0.2 0,-0.2;10.4,5.6 12,5.6 12,4 10.4,4" solidi="0,-0.5 1.6,-0.5 1.6,-0.2 0,-0.2;10.4,3.7 12,3.7 12,4 10.4,4" condotte="A-P-C-U,0.16,D" pompa="4,1.2,P" pelo="0,1.6,1.5,upstream;10.4,12,5.6,downstream" piezometrica="1.6,1.5 4,1.5;4,7.2 10.4,5.6" quote="4.6 1.5,4.6 7.2,H_p,-0.8" etichette="7.5,6.9,línea piezométrica" titolo="La bomba eleva la línea piezométrica en $H_p$. Aguas abajo, la línea cae en el gradiente de energía a la superficie del depósito de suministro"}
+::schema{nodi="A,1.6,1.2,-;P,4,1.2,-;C,7,4.4,-;U,10.4,4.4,-" acqua="0,1.5 1.6,1.5 1.6,-0.2 0,-0.2;10.4,5.6 12,5.6 12,4 10.4,4" solidi="0,-0.5 1.6,-0.5 1.6,-0.2 0,-0.2;10.4,3.7 12,3.7 12,4 10.4,4" condotte="A-P-C-U,0.16,D" pompa="4,1.2,P" pelo="0,1.6,1.5,1;10.4,12,5.6,2" piezometrica="1.6,1.5 4,1.5;4,7.2 10.4,5.6" quote="4.6 1.5,4.6 7.2,H_p,-0.8" etichette="7.5,6.9,línea piezométrica" titolo="La bomba eleva la línea piezométrica en $H_p$. Aguas abajo, la línea cae en el gradiente de energía a la superficie del depósito de suministro. 1 indica aguas arriba y 2, aguas abajo."}
 :::
 
 ## Curvas características y punto de funcionamiento
@@ -335,7 +335,7 @@ z_a \leq \frac{p_{\mathrm{atm}} - p_v}{\gamma} - \Delta H_a - \mathrm{NPSH}_r .
 $$
 Para el agua a los $20\,^\circ\mathrm{C}$, el primer término es $\dfrac{101{,}3 - 2{,}34}{9{,}81} = 10{,}09\,\mathrm{m}$. La elevación utilizable se reduce tanto por la pérdida en la línea de succión como por la carga de succión requerida por la bomba. Con $\Delta H_a = 0{,}38\,\mathrm{m}$ y $\mathrm{NPSH}_r = 3{,}5\,\mathrm{m}$, es $z_a \leq 6{,}21\,\mathrm{m}$. La línea de succión debe ser por tanto corta, con un diámetro grande y pocas curvas, y su equilibrio de carga siempre incluye todas las pérdidas menores.
 
-::schema{nodi="S,1.6,0.4,-;G,1.6,2.6,-;P,5.2,3.4,-" acqua="0,1.6 3,1.6 3,-0.8 0,-0.8" solidi="0,-1.1 3,-1.1 3,-0.8 0,-0.8" condotte="S-G-P,0.14,D_a" pompa="5.2,3.4,P" pelo="0,3,1.6,suction" tratteggi="1.6,1.6 6.6,1.6;5.2,3.4 6.6,3.4" quote="6.4 1.6,6.4 3.4,z_a,-0.7" etichette="2.3,3.7,tubería de aspiración" titolo="Bomba sobre una superficie de depósito: la presión atmosférica y el cargal de succión requerido limitan la elevación $z_a$"}
+::schema{nodi="S,1.6,0.4,-;G,1.6,2.6,-;P,5.2,3.4,-" acqua="0,1.6 3,1.6 3,-0.8 0,-0.8" solidi="0,-1.1 3,-1.1 3,-0.8 0,-0.8" condotte="S-G-P,0.14,D_a" pompa="5.2,3.4,P" pelo="0,3,1.6,aspiración" tratteggi="1.6,1.6 6.6,1.6;5.2,3.4 6.6,3.4" quote="6.4 1.6,6.4 3.4,z_a,-0.7" etichette="2.3,3.7,tubería de aspiración" titolo="Bomba sobre una superficie de depósito: la presión atmosférica y el cargal de succión requerido limitan la elevación $z_a$"}
 :::
 
 :::osservazione{#diametro-economico titolo="Diámetro económico de la tubería"}
