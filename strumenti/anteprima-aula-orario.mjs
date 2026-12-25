@@ -158,7 +158,7 @@ function finto(QUADRO, STUD) {
 const pagina = P.paginaPannello();
 const segno = '<script>var __name';
 if (!pagina.includes(segno)) throw new Error('pagina del pannello cambiata');
-const html = pagina.replace('<title>Aula · Ripetizioni di Analisi</title>', '<title>Aula · Orario prenotabile (anteprima)</title>\n<meta name="claude:search" content="Anteprima della voce Orario nel pannello Aula di un docente: agenda settimanale delle lezioni con ore libere, ore tolte dalla disponibilità, prenotazioni degli studenti senza pagamento e lezioni a pagamento dal sito. Si tocca una casella per togliere o riaprire un’ora; due impaginazioni, Settimana ed Elenco. Dati di esempio. Calendario prenotazioni, gestionale lezioni.">')
+const html = pagina.replace('<title>Aula · Ripetizioni di Analisi</title>', '<title>Aula · Orario prenotabile (anteprima)</title>\n<meta name="claude:search" content="Anteprima della voce Orario nel pannello Aula di un docente: agenda settimanale delle lezioni con ore libere, ore tolte dalla disponibilità, prenotazioni degli studenti senza pagamento e lezioni a pagamento dal sito. Si tocca una casella per togliere o riaprire un’ora e si trascina una lezione prenotata su un’altra ora per spostarla, in attesa della conferma dello studente; due impaginazioni, Settimana ed Elenco. Dati di esempio. Calendario prenotazioni, gestionale lezioni.">')
   .replace(segno, `<script>var __name = function (f) { return f; };(${finto.toString()})(${JSON.stringify(quadro).replace(/</g, '\\u003c')}, ${JSON.stringify(ids)});</script>\n${segno}`);
 writeFileSync(join(out, 'index.html'), html);
 console.log('scritto', join(out, 'index.html'), html.length, 'caratteri;', quadro.righe.length, 'iscrizioni');
