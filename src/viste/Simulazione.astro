@@ -78,7 +78,12 @@ if (superiori) {
   T.nuova = en ? 'New class test simulation' : 'Nuova simulazione di verifica';
   T.storico = en ? 'Previous class test simulations' : 'Simulazioni di verifiche precedenti';
 }
-if (semestreFiltro) {
+if (semestreFiltro && es) {
+  T.sommario = `Prueba cronometrada con ejercicios de distintas unidades de ${m.titolo}. Al entregar la prueba, verás las soluciones disponibles y podrás marcar cada ejercicio como correcto, parcialmente correcto o incorrecto. La puntuación te sirve para orientar el repaso.`;
+  T.inizia = 'Empezar la práctica';
+  T.nuova = 'Nueva práctica';
+  T.storico = 'Prácticas anteriores';
+} else if (semestreFiltro) {
   T.titolo = en ? 'Exercise practice' : 'Allenamento con esercizi';
   T.sopra = en ? 'Practice and review' : 'Allenamento e ripasso';
   T.sommario = en ? `A timed practice paper with exercises from different units of ${m.titolo}. At the end the available solutions appear and you mark each exercise as correct, partly correct or wrong. The self-assessed score is for practice only.` : `Un compito di allenamento a tempo con esercizi di unità diverse di ${m.titolo}. Alla consegna compaiono le soluzioni disponibili e ogni esercizio si valuta come corretto, parziale o sbagliato. Il punteggio di autovalutazione serve per il ripasso.`;
@@ -93,8 +98,10 @@ if (semestreFiltro) {
     <h1>{T.titolo}</h1>
     <p class="sommario">{T.sommario}</p>
     {semestreFiltro && materia !== 'matematica-semestre-filtro' && <NotaSemestreFiltro lingua={lingua} materia={materia} />}
-    {materia === 'matematica-semestre-filtro' && <p>{en ? 'A preparatory mathematics practice paper for the filter semester.' : 'Compito di matematica preparatoria per il semestre filtro.'}</p>}
+    {materia === 'matematica-semestre-filtro' && <p>{es ? 'Ejercicios de matemáticas para preparar el semestre de selección.' : en ? 'A preparatory mathematics practice paper for the filter semester.' : 'Compito di matematica preparatoria per il semestre filtro.'}</p>}
 
+    {es && materia === 'tiec' && <p>En esta práctica puedes elegir el número de ejercicios y la duración. También tienes el <a href="/tiec/simulazione?lingua=it" hreflang="it">simulacro completo del TIEC en italiano</a>, con 48 preguntas en 60 minutos.</p>}
+    {es && materia.endsWith('-concorsi') && <p>Para practicar las dos asignaturas a la vez, abre el <a href="/concorsi/simulazione?lingua=it" hreflang="it">simulacro conjunto de matemáticas y lógica en italiano</a>.</p>}
     <form class="sim-impostazioni">
       <div class="sim-scelte">
         <label>{T.quanti}

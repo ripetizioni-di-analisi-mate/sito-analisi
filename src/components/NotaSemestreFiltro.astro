@@ -1,13 +1,15 @@
 ---
 import { PROGRAMMI_SEMESTRE_FILTRO } from '../data/semestre-filtro.mjs';
-interface Props { lingua?: 'it' | 'en'; materia: string }
+import type { Lingua } from '../i18n';
+interface Props { lingua?: Lingua; materia: string }
 const { lingua = 'it', materia } = Astro.props;
 const en = lingua === 'en';
+const es = lingua === 'es';
 const programma = PROGRAMMI_SEMESTRE_FILTRO[materia];
 ---
 <p class="nota-programma">
-  {en ? 'The course topics are based on the ' : 'Gli argomenti del corso prendono come riferimento il '}
-  <a href={programma.url} target="_blank" rel="noopener">{en ? `2026/2027 ${programma.nomeEn} programme for the filter semester published by the MUR` : `programma di ${programma.nome} per il semestre filtro pubblicato dal MUR per il 2026/2027`}</a>.
+  {es ? 'El temario del curso se basa en el ' : en ? 'The course topics are based on the ' : 'Gli argomenti del corso prendono come riferimento il '}
+  <a href={programma.url} target="_blank" rel="noopener">{es ? 'programa de Física del semestre de selección publicado por el Ministerio de Universidades e Investigación italiano (MUR) para el curso 2026/2027' : en ? `2026/2027 ${programma.nomeEn} programme for the filter semester published by the MUR` : `programma di ${programma.nome} per il semestre filtro pubblicato dal MUR per il 2026/2027`}</a>.
 </p>
 
 <style>

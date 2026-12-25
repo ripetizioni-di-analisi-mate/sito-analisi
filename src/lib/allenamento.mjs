@@ -6,6 +6,8 @@ import { MATERIE_ES_COMPLETE } from '../data/materiali-es.mjs';
 export function nomiAllenamento(materia, lingua = 'it') {
   const en = lingua === 'en';
   if (lingua === 'es' && MATERIE_ES_COMPLETE.includes(materia?.slug)) {
+    if (materia.slug === 'tiec') return { ripasso: 'Práctica del TIEC', simulazione: 'Simulacro de práctica del TIEC' };
+    if (materia.slug.endsWith('-semestre-filtro')) return { ripasso: 'Repaso de todas las unidades', simulazione: 'Práctica con ejercicios' };
     return { ripasso: 'Práctica de examen', simulazione: 'Simulacro de examen' };
   }
   if (materia?.slug === BOCCONI.slug) {
