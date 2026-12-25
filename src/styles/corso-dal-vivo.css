@@ -130,7 +130,8 @@
 }
 
 /* 16/12/2026: corso intero già aperto nell'Account, saldo grande con il bollino, pagamento con Stripe.
-   Bollino dei gruppi: verde sotto le 5 lezioni non pagate, arancione («giallo» nel codice) a 5, rosso oltre. */
+   Bollino (dal 25/12/2026): verde solo senza lezioni da saldare, arancione («giallo» nel codice) da una lezione non saldata,
+   rosso nei gruppi oltre le 5. */
 .cdv-testa .cdv-apri { font-size: 0.82rem; color: var(--inchiostro-2); text-decoration: underline; text-underline-offset: 0.2em; }
 .cdv-riquadro { padding-bottom: 0.4rem; }
 .cdv-riquadro .cdv-orari { margin-top: 0.2rem; }
@@ -150,6 +151,12 @@
 .cdv-saldo-cifra { display: flex; align-items: baseline; gap: 0.6rem; margin: 0.35rem 0 0; }
 .cdv-saldo-cifra small { font-size: 0.86rem; color: var(--inchiostro-2); }
 .cdv-saldo-cifra strong { font-family: var(--titoli); font-size: 2.6rem; line-height: 1.05; color: var(--inchiostro); }
+/* I due numeri del saldo (25/12/2026): lezioni da saldare e saldo, uno accanto all'altro, etichetta sopra e cifra sotto. */
+.cdv-saldo-cifre { display: flex; align-items: flex-end; gap: 0.4rem 1.8rem; flex-wrap: wrap; }
+.cdv-saldo-cifre .cdv-saldo-cifra { flex-direction: column; align-items: flex-start; gap: 0.1rem; margin-top: 0.5rem; }
+.cdv-saldo-cifra em { font-style: normal; font-size: 0.82rem; color: var(--inchiostro-2); }
+.cdv-saldo.giallo .cdv-saldo-cifra strong { color: #8a4300; }
+.cdv-saldo.rosso .cdv-saldo-cifra strong { color: #9c3122; }
 .cdv-saldo .cdv-tacche { margin-top: 0.6rem; }
 .cdv-saldo .cdv-tacche span { height: 8px; background: color-mix(in srgb, var(--inchiostro) 12%, transparent); }
 .cdv-saldo .cdv-tacche.verde span.piena { background: #2e9d57; }

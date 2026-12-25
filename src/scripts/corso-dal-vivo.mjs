@@ -21,35 +21,33 @@ export async function leggi(sessione, gm) {
 // Un corso compare finché lo studente è iscritto, oppure se lo ha lasciato con lezioni ancora da pagare.
 export const visibili = (d) => (d.iscrizioni || []).filter((i) => i.stato === 'attivo' || i.quadro.daPagare > 0);
 
-// Stato del pagamento (16/12/2026): nei gruppi verde sotto le 5 lezioni non pagate, arancione a 5, rosso oltre.
-// Il colore lo calcola il sito (worker/aula.mjs); «giallo» nel codice si vede arancione.
+// Stato del pagamento. Dal 25/12/2026 (Carmine: «poterle vedere non significa regolare»): le lezioni si vedono tutte anche
+// senza pagare, ma appena c'è una lezione svolta e non saldata lo stato è «Da saldare» (arancione), con il numero delle
+// lezioni, il saldo e il tasto per pagare. «In regola» resta solo a chi non deve nulla. Il rosso («In ritardo») lo calcola
+// il sito (worker/aula.mjs): nei gruppi oltre le 5 lezioni non pagate. «giallo» nel codice si vede arancione.
+const deve = (q) => (q.nonPagate || 0) > 0 || (q.dovuto || 0) > 0 || (q.arretrate?.daPagare || 0) > 0;
 function stato(i) {
-  const q = i.quadro, c = i.corso, attivo = i.stato === 'attivo';
+  const q = i.quadro, attivo = i.stato === 'attivo';
   if (q.colore === 'rosso') return { colore: 'rosso', etichetta: 'In ritardo' };
-  if (q.colore === 'giallo' || q.arretrate?.daPagare > 0) return { colore: 'giallo', etichetta: 'Da pagare' };
-  if (!attivo) return { colore: q.daPagare > 0 ? 'giallo' : 'uscito', etichetta: q.daPagare > 0 ? 'Da pagare' : 'Corso lasciato' };
+  if (q.colore === 'giallo' || deve(q)) return { colore: 'giallo', etichetta: 'Da saldare' };
+  if (!attivo) return { colore: 'uscito', etichetta: 'Corso lasciato' };
   if (q.credito) return { colore: 'verde', etichetta: 'Pagato in anticipo' };
   return { colore: 'verde', etichetta: 'In regola' };
 }
-// Tacche dei gruppi: una per ogni lezione non pagata fino alla soglia (5); oltre la soglia tutte rosse.
-function tacche(i, colore) {
-  const c = i.corso, q = i.quadro;
-  if (c.tipo !== 'gruppo') return '';
-  const piene = Math.min(q.nonPagate, c.ogni);
-  return `<div class="cdv-tacche ${colore}" role="img" aria-label="${q.nonPagate} lezioni non pagate su ${c.ogni}">${Array.from({ length: c.ogni }, (_, k) => `<span${k < piene ? ' class="piena"' : ''}></span>`).join('')}</div>`;
-}
+// Lezioni svolte e non saldate: `lez` le lezioni, `ore` le loro ore (il saldo si conta a ore: una lezione di 2 ore vale 2).
+const daSaldare = (q) => ({ lez: q.lezioniNonPagate ?? q.nonPagate ?? 0, ore: q.nonPagate || 0 });
 const maiuscola = (t) => t ? t[0].toUpperCase() + t.slice(1) : t;
 function spiega(i) {
-  const c = i.corso, q = i.quadro, parti = [];
-  if (q.nonPagate) parti.push(`${lezioni(q.nonPagate)} da ${euro(q.prezzo)} non ancora ${q.nonPagate === 1 ? 'pagata' : 'pagate'}`);
+  const q = i.quadro, parti = [], s = daSaldare(q);
+  if (s.ore) {
+    const n = s.lez || s.ore, aOre = s.ore !== n;
+    parti.push(`hai ${lezioni(n)} ${n === 1 ? 'svolta' : 'svolte'}${aOre ? ` (${s.ore} ore)` : ''} da saldare${aOre ? `, ${euro(q.prezzo)} l’ora` : n > 1 ? `, ${euro(q.prezzo)} l’una` : ''}`);
+  }
   const att = q.arretrate?.daPagare || 0;
   if (att) { const n = Math.round(att / (q.arretrate.prezzo || 12)); parti.push(`${n} ${n === 1 ? 'lezione precedente' : 'lezioni precedenti'} da sbloccare`); }
-  if (!parti.length) return q.credito ? `Hai ${lezioni(q.credito)} già ${q.credito === 1 ? 'pagata' : 'pagate'}: a ogni lezione ne scala una.` : 'Nessuna lezione da pagare.';
+  if (!parti.length) return q.credito ? `Hai ${lezioni(q.credito)} già ${q.credito === 1 ? 'pagata' : 'pagate'}: a ogni lezione ne scala una.` : `Nessuna lezione da saldare. ${euro(i.corso.prezzo)} a lezione.`;
   return maiuscola(parti.join(' e ')) + '.';
 }
-const regola = (c) => c.tipo === 'gruppo'
-  ? `Il bollino resta verde fino a ${lezioni(c.ogni - 1)} non pagate, diventa arancione a ${c.ogni} (${euro(c.ogni * c.prezzo)}) e rosso oltre.`
-  : `${euro(c.prezzo)} a lezione.`;
 const titolo = (c) => esc(c.nome) + (c.materia && !c.nome.includes(c.materia) ? ' · ' + esc(c.materia) : '');
 
 function confermaLascia(contenitore, corso, dopo) {
@@ -72,25 +70,29 @@ function confermaLascia(contenitore, corso, dopo) {
 }
 
 // ---------- saldo e pagamento ----------
-// Scelte di Carmine del 16/12/2026: si capisce subito quanto pagare. Quando il saldo arriva alla soglia (gruppi: 5 lezioni)
-// il riquadro del saldo mostra «Paga X €»; solo dopo il tocco compare, come opzione in più, il pagamento di più lezioni
-// insieme a multipli di 5. Finché il saldo è verde c'è soltanto il link discreto «Paga in anticipo».
+// Si capisce subito quanto pagare (16/12/2026) e quante lezioni corrispondono (25/12/2026): nel riquadro del saldo ci sono
+// sempre i due numeri «Lezioni da saldare» e «Saldo», gli stessi del pannello di Carmine. Con una lezione da saldare compare
+// il tasto «Paga X €»; solo dopo il tocco compare, come opzione in più, il pagamento di più lezioni insieme a multipli di 5.
+// A chi non deve nulla resta soltanto il link discreto «Paga in anticipo».
 function dovuto(i) {
   const q = i.quadro, att = q.arretrate?.daPagare || 0;
   return { n: q.nonPagate || 0, att, lez: Math.max(0, q.dovuto || 0), totale: Math.round((Math.max(0, q.dovuto || 0) + att) * 100) / 100 };
 }
 const urgente = (i) => { const s = stato(i); return (s.colore === 'giallo' || s.colore === 'rosso') && dovuto(i).totale > 0; };
 function saldo(d, i) {
-  const c = i.corso, q = i.quadro, s = stato(i), du = dovuto(i), attivo = i.stato === 'attivo';
+  const q = i.quadro, s = stato(i), du = dovuto(i), attivo = i.stato === 'attivo', ds = daSaldare(q);
   const puoPagare = d.pagaOnline && (attivo || du.totale > 0);
   const azione = !puoPagare ? '' : urgente(i)
     ? `<button type="button" class="cdv-paga-ora" data-paga-apri>Paga ${euro(du.totale)}</button>`
     : attivo ? `<button type="button" class="cdv-anticipo" data-paga-apri>Paga in anticipo</button>` : '';
+  const n = ds.lez || ds.ore;
   return `<div class="cdv-saldo ${s.colore}">
     <div class="cdv-saldo-testa"><span class="cdv-bollino ${s.colore}" aria-hidden="true"></span><b>${esc(s.etichetta)}</b></div>
-    <div class="cdv-saldo-riga"><div class="cdv-saldo-cifra"><small>Saldo</small><strong>${euro(du.totale)}</strong></div>${azione}</div>
-    ${tacche(i, s.colore)}
-    <p class="cdv-nota">${esc(spiega(i))} ${esc(regola(c))}</p>
+    <div class="cdv-saldo-riga"><div class="cdv-saldo-cifre">
+      <div class="cdv-saldo-cifra"><small>Lezioni da saldare</small><strong>${n}</strong>${ds.ore !== n ? `<em>${ds.ore} ore</em>` : ''}</div>
+      <div class="cdv-saldo-cifra"><small>Saldo</small><strong>${euro(du.totale)}</strong></div>
+    </div>${azione}</div>
+    <p class="cdv-nota">${esc(spiega(i))}</p>
   </div>${puoPagare ? opzioni(d, i) : !d.pagaOnline && du.totale > 0 ? `<p class="cdv-nota">Per pagare scrivi a Carmine su <a href="https://wa.me/${esc(d.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>.</p>` : ''}`;
 }
 function attesa(d, i) {
@@ -110,7 +112,7 @@ function opzioni(d, i) {
     ? `<button type="button" class="cdv-opz-primo" data-paga-n="${du.n}"><span>Paga il saldo</span><b>${euro(du.totale)}</b><small>${[fatte, du.att ? 'lezioni precedenti scelte' : ''].filter(Boolean).join(' e ')}</small></button>`
     : '';
   const altre = piu.map((n) => `<button type="button" data-paga-n="${n}"><b>${lezioni(n)}</b><span>${prezzo(n)}</span>${du.n ? `<small>${du.n} ${du.n === 1 ? 'fatta' : 'fatte'} + ${n - du.n} in anticipo</small>` : ''}</button>`).join('');
-  const perche = c.tipo === 'gruppo' ? `così non ci pensi ogni ${c.ogni} lezioni` : 'così non ci pensi a ogni lezione';
+  const perche = 'così non ci pensi a ogni lezione';
   return `<div class="cdv-opz" data-corso="${esc(c.id)}" data-arretrate="${du.att ? 1 : 0}" hidden>
     ${primo}
     ${altre ? `<p class="cdv-opz-su">${du.totale > 0 ? 'Oppure paga più lezioni insieme' : 'Quante lezioni vuoi pagare in anticipo?'}, ${perche}:</p><div class="cdv-opz-altre">${altre}</div>` : ''}
