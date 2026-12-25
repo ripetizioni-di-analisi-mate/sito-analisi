@@ -8,6 +8,7 @@ import ETICHETTE_ESERCIZI_FISICA_2_ES from '../content-es/etichette-esercizi/fis
 import { ETICHETTE_ESERCIZI_FISICA_1_ES } from '../data/etichette-esercizi-fisica-1-es';
 import { ETICHETTE_ESERCIZI_PRECORSO_ES } from '../data/etichette-esercizi-precorso-es';
 import { ETICHETTE_ESERCIZI_FISICA_ZERO_ES } from '../data/etichette-esercizi-fisica-zero-es';
+import { ETICHETTE_ESERCIZI_MATEMATICA_DA_ZERO_ES } from '../data/etichette-esercizi-matematica-da-zero-es';
 import { ETICHETTE_ESERCIZI_ANALISI_3_ES } from '../data/etichette-esercizi-analisi-3-es';
 import { ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_1_ES } from '../data/etichette-esercizi-matematica-superiori-1-es';
 import { ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_2_ES } from '../data/etichette-esercizi-matematica-superiori-2-es';
@@ -61,10 +62,11 @@ const etichette: Readonly<Record<string, string>> | undefined = en ? etichettePe
   : es && materia === 'analisi-2' ? ETICHETTE_ESERCIZI_ANALISI_2_ES
   : es && materia === 'precorso' ? ETICHETTE_ESERCIZI_PRECORSO_ES
   : es && materia === 'fisica-zero' ? ETICHETTE_ESERCIZI_FISICA_ZERO_ES
+  : es && materia === 'matematica-da-zero' ? ETICHETTE_ESERCIZI_MATEMATICA_DA_ZERO_ES
   : es && materia === 'analisi-1' ? ETICHETTE_ESERCIZI_ANALISI_1_ES : undefined;
 const testoCasella = (testo: string) => etichette?.[testo] ?? testo;
 // Traduce le unità della chiave italiana solo per la visualizzazione.
-const leggibile = (u?: string) => u && (es && materia === 'matematica-generale' ? testoCasella(u) : u).replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\^-1/g, '⁻¹').replace(/\^-2/g, '⁻²');
+const leggibile = (u?: string) => u && (es && (materia === 'matematica-generale' || materia === 'matematica-da-zero') ? testoCasella(u) : u).replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\^-1/g, '⁻¹').replace(/\^-2/g, '⁻²');
 const unitaLeggibile = leggibile(unita);
 const campo = `verifica-${id.replace(/[^a-z0-9]+/gi, '-')}`;
 const esempio = tipo === 'numero'
