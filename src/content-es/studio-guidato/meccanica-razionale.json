@@ -1,0 +1,2044 @@
+{
+  "abilita": {
+    "meccanica-razionale/vettori-applicati": [
+      "Momento respecto a un punto y a un eje",
+      "Momento resultante y cambio del punto de referencia",
+      "Pares, traslado y reducción de fuerzas",
+      "Invariante escalar y eje central",
+      "Recta de acción de la resultante en el plano",
+      "Centro de un sistema de vectores paralelos",
+      "Resultante de una carga distribuida",
+      "Sistemas en equilibrio"
+    ],
+    "meccanica-razionale/geometria-delle-masse": [
+      "Densidad y definición de centro de masas",
+      "Centros de gravedad de figuras y sólidos habituales",
+      "Centros de gravedad de sistemas compuestos y perforados",
+      "Momentos de inercia de cuerpos homogéneos",
+      "Tensor y productos de inercia",
+      "Momento de inercia respecto a un eje arbitrario",
+      "Teorema de Huygens-Steiner",
+      "Ejes y momentos principales de inercia"
+    ],
+    "meccanica-razionale/cinematica-del-punto": [
+      "Trayectoria, ley horaria y abscisa curvilínea",
+      "Aceleraciones tangencial y normal",
+      "Coordenadas polares y velocidad areolar",
+      "Movimientos rectilíneos, armónicos y circulares",
+      "Derivada de un vector en un sistema de referencia móvil",
+      "Composición de velocidades",
+      "Aceleración de Coriolis y composición de aceleraciones",
+      "Sistemas de referencia en traslación y trayectorias relativas"
+    ],
+    "meccanica-razionale/cinematica-del-rigido": [
+      "Condición de rigidez y fórmula fundamental",
+      "Aceleraciones de los puntos de un sólido rígido",
+      "Invariante cinemático y eje de Mozzi",
+      "Centro instantáneo de rotación",
+      "Base y ruleta",
+      "Rodadura sin deslizamiento",
+      "Ángulos de Euler y fórmulas de Poisson",
+      "Sistemas de sólidos rígidos conectados"
+    ],
+    "meccanica-razionale/vincoli-e-coordinate-lagrangiane": [
+      "Clasificación de los vínculos",
+      "Vínculos unilaterales y pérdida de contacto",
+      "Recuento de grados de libertad",
+      "Posiciones y velocidades en coordenadas lagrangianas",
+      "Rodadura pura y vínculos no holónomos",
+      "Desplazamientos posibles y virtuales",
+      "Vínculos ideales y reacciones",
+      "Rozamiento estático y ley de Coulomb-Morin"
+    ],
+    "meccanica-razionale/statica-dei-sistemi": [
+      "Equilibrio de una partícula",
+      "Vínculos unilaterales y pérdida de contacto",
+      "Equilibrio con rozamiento",
+      "Ecuaciones fundamentales y condiciones de suficiencia",
+      "Reacciones de un sólido rígido con vínculos",
+      "Fuerzas de muelles e hilos",
+      "Sistemas de varios sólidos rígidos",
+      "Equilibrio de un sistema con un grado de libertad"
+    ],
+    "meccanica-razionale/lavori-virtuali": [
+      "Trabajo y fuerzas conservativas",
+      "Potencial de pesos, muelles y pares",
+      "Desplazamientos virtuales y componentes lagrangianas",
+      "Vínculos ideales",
+      "Principio de los trabajos virtuales",
+      "Equilibrio a partir de los puntos estacionarios del potencial",
+      "Reacciones de los vínculos mediante el trabajo virtual",
+      "Equilibrio con vínculos unilaterales"
+    ],
+    "meccanica-razionale/dinamica-del-punto": [
+      "Ecuación del movimiento con fuerzas dadas",
+      "Oscilador armónico y muelles",
+      "Oscilaciones amortiguadas y forzadas",
+      "Trabajo, potencia y energía",
+      "Movimientos unidimensionales y potencial",
+      "Partícula con vínculos y reacción del vínculo",
+      "Movimientos centrales y órbitas",
+      "Fuerzas aparentes y movimiento relativo"
+    ],
+    "meccanica-razionale/dinamica-dei-sistemi": [
+      "Fuerzas internas y externas",
+      "Cantidad de movimiento y centro de masas",
+      "Momento angular y segunda ecuación fundamental",
+      "Conservación del momento angular",
+      "Teorema de König",
+      "Energía cinética de un sólido rígido",
+      "Trabajo, potencia y conservación de la energía",
+      "Choques"
+    ],
+    "meccanica-razionale/dinamica-del-rigido": [
+      "Energía cinética y momento angular",
+      "Rotación alrededor de un eje fijo",
+      "Reacciones del eje y equilibrado",
+      "Péndulo compuesto",
+      "Movimiento plano de barras y cuerpos libres",
+      "Rodadura sin deslizamiento",
+      "Ecuaciones de Euler y movimientos por inercia",
+      "Precesión regular y efecto giroscópico"
+    ],
+    "meccanica-razionale/equazioni-di-lagrange": [
+      "Vínculos ideales y grados de libertad",
+      "Energía cinética y matriz de masas",
+      "Componentes lagrangianas y potencial",
+      "Formulación de las ecuaciones del movimiento",
+      "Vínculos móviles y guías giratorias",
+      "Resistencias viscosas y rozamiento",
+      "Integrales primeras y coordenadas cíclicas",
+      "Reacciones de los vínculos y ecuaciones fundamentales"
+    ],
+    "meccanica-razionale/stabilita-e-oscillazioni": [
+      "Configuraciones de equilibrio",
+      "Estabilidad según Lyapunov y teorema de Lagrange-Dirichlet",
+      "Estabilidad con un grado de libertad",
+      "Estabilidad con varios grados de libertad",
+      "Estabilidad al variar un parámetro",
+      "Pequeñas oscilaciones con un grado de libertad",
+      "Frecuencias angulares propias y modos normales",
+      "Pequeñas oscilaciones amortiguadas"
+    ]
+  },
+  "rimandi": {
+    "meccanica-razionale/vettori-applicati": [
+      {
+        "t": [
+          {
+            "id": "vectores-aplicados-y-momento-respecto-a-un-polo",
+            "titolo": "Vectores aplicados y momento respecto a un polo"
+          },
+          {
+            "id": "momento-alrededor-de-un-eje",
+            "titolo": "Momento alrededor de un eje"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Momentos respecto a un polo y a un eje"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6",
+          "fisica-1/grandezze-e-vettori#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "resultante-momento-resultante-e-invariante-escalar",
+            "titolo": "Resultante, momento resultante e invariante escalar"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Reducción de sistemas planos de vectores aplicados"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6",
+          "fisica-1/grandezze-e-vettori#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "pares",
+            "titolo": "Pares"
+          },
+          {
+            "id": "sistemas-equivalentes-transferencia-y-reducción",
+            "titolo": "Sistemas equivalentes, transferencia y reducción"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Pares y traslado de vectores aplicados"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "eje-central",
+            "titolo": "Eje central"
+          },
+          {
+            "id": "resultante-momento-resultante-e-invariante-escalar",
+            "titolo": "Resultante, momento resultante e invariante escalar"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Eje central e invariante escalar"
+          },
+          {
+            "n": 5,
+            "titolo": "Clasificación y reducción de sistemas en el espacio"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "vectores-concurrentes-y-sistemas-planos",
+            "titolo": "Vectores concurrentes y sistemas planos"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Reducción de sistemas planos de vectores aplicados"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1",
+          "precorso/geometria-analitica#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-de-vectores-paralelos-y-su-centro",
+            "titolo": "Sistemas de vectores paralelos y su centro"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Centro de sistemas de vectores paralelos"
+          }
+        ],
+        "b": [
+          "fisica-1/quantita-di-moto#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cargas-distribuidas-en-una-barra",
+            "titolo": "Cargas distribuidas en una barra"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Cargas distribuidas en una barra"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-equilibrados",
+            "titolo": "Sistemas equilibrados"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Sistemas equilibrados y vectores desconocidos"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#6"
+        ]
+      }
+    ],
+    "meccanica-razionale/geometria-delle-masse": [
+      {
+        "t": [
+          {
+            "id": "sistemas-materiales-y-densidad",
+            "titolo": "Sistemas materiales y densidad"
+          },
+          {
+            "id": "centro-de-masas",
+            "titolo": "Centro de masas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Centros de masas de los sistemas de barras"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4",
+          "meccanica-razionale/vettori-applicati#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "centros-de-masas-de-barras-placas-arcos-y-sólidos-de-revolución",
+            "titolo": "Centros de masas de barras, placas, arcos y sólidos de revolución"
+          },
+          {
+            "id": "centro-de-masas",
+            "titolo": "Centro de masas"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Centros de masas de placas planas"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#3",
+          "analisi-2/integrali-doppi-e-tripli#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cuerpos-compuestos-y-cuerpos-con-agujeros",
+            "titolo": "Cuerpos compuestos y cuerpos con agujeros"
+          },
+          {
+            "id": "centro-de-masas",
+            "titolo": "Centro de masas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Centros de masas de los sistemas de barras"
+          },
+          {
+            "n": 2,
+            "titolo": "Centros de masas de placas planas"
+          }
+        ],
+        "b": [
+          "fisica-1/quantita-di-moto#1",
+          "meccanica-razionale/vettori-applicati#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "momentos-de-inercia-radio-de-giro-y-productos-de-inercia",
+            "titolo": "Momentos de inercia, radio de giro y productos de inercia"
+          },
+          {
+            "id": "momentos-de-inercia-de-los-cuerpos-homogéneos-estándar",
+            "titolo": "Momentos de inercia de los cuerpos homogéneos estándar"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Momentos de inercia de placas y cuerpos con agujeros"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#3",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-tensor-de-inercia",
+            "titolo": "El tensor de inercia"
+          },
+          {
+            "id": "momentos-de-inercia-radio-de-giro-y-productos-de-inercia",
+            "titolo": "Momentos de inercia, radio de giro y productos de inercia"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Tensor de inercia de los sistemas de puntos materiales"
+          },
+          {
+            "n": 6,
+            "titolo": "Tensores de inercia de barras y placas"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#1",
+          "analisi-2/integrali-doppi-e-tripli#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-tensor-de-inercia",
+            "titolo": "El tensor de inercia"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Momentos de inercia alrededor de un eje general y radios de giro"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#5",
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-teorema-de-huygens-steiner",
+            "titolo": "El teorema de Huygens-Steiner"
+          },
+          {
+            "id": "cuerpos-compuestos-y-cuerpos-con-agujeros",
+            "titolo": "Cuerpos compuestos y cuerpos con agujeros"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Momentos de inercia con el teorema de Huygens-Steiner"
+          },
+          {
+            "n": 4,
+            "titolo": "Momentos de inercia de placas y cuerpos con agujeros"
+          }
+        ],
+        "b": [
+          "fisica-1/quantita-di-moto#1",
+          "precorso/geometria-analitica#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ejes-y-momentos-principales-de-inercia",
+            "titolo": "Ejes y momentos principales de inercia"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Ejes y momentos principales de inercia de placas planas"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#1",
+          "analisi-2/massimi-e-minimi#1"
+        ]
+      }
+    ],
+    "meccanica-razionale/cinematica-del-punto": [
+      {
+        "t": [
+          {
+            "id": "movimiento-trayectoria-y-ley-horaria",
+            "titolo": "Movimiento, trayectoria y ley horaria"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Trayectoria, velocidad y aceleración de movimientos dados"
+          },
+          {
+            "n": 5,
+            "titolo": "Movimientos sobre curvas dadas y coordenadas curvilíneas"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#7",
+          "analisi-2/curve-e-integrali-di-linea#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "triedro-intrínseco-y-componentes-de-la-aceleración",
+            "titolo": "Triedro intrínseco y componentes de la aceleración"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Componentes intrínsecas de la aceleración y radio de curvatura"
+          },
+          {
+            "n": 5,
+            "titolo": "Movimientos sobre curvas dadas y coordenadas curvilíneas"
+          }
+        ],
+        "b": [
+          "fisica-1/moto-nel-piano#3",
+          "fisica-1/grandezze-e-vettori#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimientos-planos-en-coordenadas-polares",
+            "titolo": "Movimientos planos en coordenadas polares"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Movimientos planos en coordenadas polares y velocidad areolar"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#7",
+          "precorso/goniometriche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimientos-notables",
+            "titolo": "Movimientos notables"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Movimientos armónicos y movimientos circulares"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#1",
+          "precorso/goniometriche#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sistema-de-referencia-móvil-y-derivada-de-un-vector",
+            "titolo": "Sistema de referencia móvil y derivada de un vector"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6",
+          "fisica-1/grandezze-e-vettori#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "composición-de-las-velocidades",
+            "titolo": "Composición de las velocidades"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Composición de velocidades con sistemas de referencia móviles"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6",
+          "fisica-1/grandezze-e-vettori#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "composición-de-aceleraciones-y-aceleración-de-coriolis",
+            "titolo": "Composición de aceleraciones y aceleración de Coriolis"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Aceleración de Coriolis y composición de aceleraciones"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6",
+          "fisica-1/moto-nel-piano#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "casos-notables-de-movimiento-relativo",
+            "titolo": "Casos notables de movimiento relativo"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Trayectorias relativas y movimiento relativo en el espacio"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#4",
+          "fisica-1/moto-nel-piano#0"
+        ]
+      }
+    ],
+    "meccanica-razionale/cinematica-del-rigido": [
+      {
+        "t": [
+          {
+            "id": "condición-de-rigidez-y-estado-de-movimiento",
+            "titolo": "Condición de rigidez y estado de movimiento"
+          },
+          {
+            "id": "fórmula-fundamental-de-la-cinemática-del-sólido-rígido",
+            "titolo": "Fórmula fundamental de la cinemática del sólido rígido"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Velocidades y aceleraciones de los puntos de un sólido rígido"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6",
+          "fisica-1/grandezze-e-vettori#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-campo-de-aceleración",
+            "titolo": "El campo de aceleración"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Velocidades y aceleraciones de los puntos de un sólido rígido"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/cinematica-del-punto#1",
+          "fisica-1/moto-nel-piano#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "invariante-cinemático-y-teorema-de-mozzi",
+            "titolo": "Invariante cinemático y teorema de Mozzi"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Estados de movimiento en el espacio, invariante cinemático y eje de Mozzi"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/vettori-applicati#3",
+          "fisica-1/grandezze-e-vettori#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimiento-plano-de-un-sólido-rígido-y-centro-instantáneo-de-rotación",
+            "titolo": "Movimiento plano de un sólido rígido y centro instantáneo de rotación"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Centro instantáneo de rotación en sistemas planos"
+          }
+        ],
+        "b": [
+          "fisica-1/moto-nel-piano#3",
+          "precorso/geometria-analitica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "centroides-fija-y-móvil",
+            "titolo": "Centroides fija y móvil"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Centroides fija y móvil de los movimientos planos de un sólido rígido"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#5",
+          "precorso/geometria-analitica#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "rodadura-sin-deslizamiento",
+            "titolo": "Rodadura sin deslizamiento"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Discos que ruedan sin deslizar"
+          }
+        ],
+        "b": [
+          "fisica-1/moto-nel-piano#3",
+          "fisica-1/corpo-rigido#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ángulos-de-euler-y-fórmulas-de-poisson",
+            "titolo": "Ángulos de Euler y fórmulas de Poisson"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Ángulos de Euler, fórmulas de Poisson y precesiones regulares"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/cinematica-del-punto#4",
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-de-varios-sólidos-rígidos-conectados",
+            "titolo": "Sistemas de varios sólidos rígidos conectados"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Barras articuladas y relaciones entre las velocidades angulares"
+          },
+          {
+            "n": 8,
+            "titolo": "Sistemas articulados con discos, barras y cuerdas"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/cinematica-del-punto#5",
+          "fisica-1/moto-nel-piano#3"
+        ]
+      }
+    ],
+    "meccanica-razionale/vincoli-e-coordinate-lagrangiane": [
+      {
+        "t": [
+          {
+            "id": "clasificación-de-las-restricciones",
+            "titolo": "Clasificación de las restricciones"
+          },
+          {
+            "id": "configuraciones-y-restricciones",
+            "titolo": "Configuraciones y restricciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Posibles desplazamientos y desplazamientos virtuales"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1",
+          "precorso/geometria-analitica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "clasificación-de-las-restricciones",
+            "titolo": "Clasificación de las restricciones"
+          },
+          {
+            "id": "vínculos-ideales-y-reacciones-vinculares",
+            "titolo": "Vínculos ideales y reacciones vinculares"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Vínculos unilaterales, configuraciones admisibles y separación"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#1",
+          "precorso/goniometriche#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "grados-de-libertad-y-coordenadas-lagrangianas",
+            "titolo": "Grados de libertad y coordenadas lagrangianas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Grados de libertad de los sistemas planos de barras y discos"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/cinematica-del-rigido#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-planos-notables",
+            "titolo": "Sistemas planos notables"
+          },
+          {
+            "id": "grados-de-libertad-y-coordenadas-lagrangianas",
+            "titolo": "Grados de libertad y coordenadas lagrangianas"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Ecuaciones de vínculo y elección de las coordenadas lagrangianas"
+          },
+          {
+            "n": 3,
+            "titolo": "Partículas sobre curvas y superficies lisas"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#7",
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "rodadura-pura-y-vínculos-no-holónomos",
+            "titolo": "Rodadura pura y vínculos no holónomos"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Rodadura sin deslizamiento de discos y cilindros"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/cinematica-del-rigido#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "posibles-desplazamientos-y-desplazamientos-virtuales",
+            "titolo": "Posibles desplazamientos y desplazamientos virtuales"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Posibles desplazamientos y desplazamientos virtuales"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "meccanica-razionale/cinematica-del-rigido#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "vínculos-ideales-y-reacciones-vinculares",
+            "titolo": "Vínculos ideales y reacciones vinculares"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Vínculos ideales y trabajo virtual de las reacciones"
+          },
+          {
+            "n": 3,
+            "titolo": "Partículas sobre curvas y superficies lisas"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#5",
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "rozamiento-estático-y-ley-de-coulomb-morin",
+            "titolo": "Rozamiento estático y ley de Coulomb-Morin"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Equilibrio con rozamiento, ley de Coulomb-Morin y cono de rozamiento"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#4",
+          "fisica-1/corpo-rigido#6"
+        ]
+      }
+    ],
+    "meccanica-razionale/statica-dei-sistemi": [
+      {
+        "t": [
+          {
+            "id": "equilibrio-de-una-partícula",
+            "titolo": "Equilibrio de una partícula"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Equilibrio de una partícula con vínculos"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#3",
+          "fisica-1/leggi-di-newton#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "vínculos-unilaterales-y-separación",
+            "titolo": "Vínculos unilaterales y separación"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Vínculos unilaterales y condiciones de separación"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "vínculos-unilaterales-y-separación",
+            "titolo": "Vínculos unilaterales y separación"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Equilibrio con rozamiento de barras y discos apoyados"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#3",
+          "fisica-1/leggi-di-newton#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "las-ecuaciones-cardinales-de-la-estática",
+            "titolo": "Las ecuaciones cardinales de la estática"
+          },
+          {
+            "id": "suficiencia-para-el-sólido-rígido",
+            "titolo": "Suficiencia para el sólido rígido"
+          }
+        ],
+        "s": [],
+        "b": [
+          "meccanica-razionale/vettori-applicati#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sólidos-rígidos-con-vínculos-y-diagrama-de-sólido-libre",
+            "titolo": "Sólidos rígidos con vínculos y diagrama de sólido libre"
+          },
+          {
+            "id": "las-ecuaciones-cardinales-de-la-estática",
+            "titolo": "Las ecuaciones cardinales de la estática"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Reacciones vinculares de una barra con dos vínculos"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#6",
+          "meccanica-razionale/vincoli-e-coordinate-lagrangiane#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "resortes-y-cuerdas",
+            "titolo": "Resortes y cuerdas"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Sistemas con resortes y cuerdas en equilibrio"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#5",
+          "fisica-1/leggi-di-newton#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-de-varios-sólidos-rígidos",
+            "titolo": "Sistemas de varios sólidos rígidos"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Sistemas de dos barras con articulación interna"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/vincoli-e-coordinate-lagrangiane#2",
+          "fisica-1/corpo-rigido#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-equilibrio-de-un-sistema-con-un-grado-de-libertad",
+            "titolo": "El equilibrio de un sistema con un grado de libertad"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Configuraciones de equilibrio de sistemas con un grado de libertad"
+          },
+          {
+            "n": 2,
+            "titolo": "Barras articuladas en un extremo"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/vincoli-e-coordinate-lagrangiane#3",
+          "precorso/goniometriche#6"
+        ]
+      }
+    ],
+    "meccanica-razionale/lavori-virtuali": [
+      {
+        "t": [
+          {
+            "id": "el-trabajo-de-una-fuerza",
+            "titolo": "El trabajo de una fuerza"
+          },
+          {
+            "id": "fuerzas-conservativas-y-potencial",
+            "titolo": "Fuerzas conservativas y potencial"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Trabajo de fuerzas constantes, elásticas y dependientes de la posición"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#5",
+          "analisi-2/campi-vettoriali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "potenciales-estándar",
+            "titolo": "Potenciales estándar"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Potencial de sistemas con pesos, resortes y pares"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/geometria-delle-masse#0",
+          "precorso/geometria-analitica#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "desplazamientos-virtuales-y-trabajo-virtual",
+            "titolo": "Desplazamientos virtuales y trabajo virtual"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Componentes lagrangianas de un sistema de fuerzas"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/vincoli-e-coordinate-lagrangiane#5",
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "vínculos-ideales",
+            "titolo": "Vínculos ideales"
+          }
+        ],
+        "s": [],
+        "b": [
+          "meccanica-razionale/vincoli-e-coordinate-lagrangiane#0",
+          "fisica-1/leggi-di-newton#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-principio-del-trabajo-virtual",
+            "titolo": "El principio del trabajo virtual"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Equilibrio de discos rodantes con resortes, cuerdas y pares"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/cinematica-del-rigido#3",
+          "fisica-1/leggi-di-newton#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "configuraciones-de-equilibrio",
+            "titolo": "Configuraciones de equilibrio"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Configuraciones de equilibrio de barras con vínculos y resortes"
+          },
+          {
+            "n": 6,
+            "titolo": "Equilibrio de sistemas con dos grados de libertad a partir del potencial"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#4",
+          "analisi-2/massimi-e-minimi#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reacciones-vinculares-mediante-el-trabajo-virtual",
+            "titolo": "Reacciones vinculares mediante el trabajo virtual"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Reacciones vinculares mediante el principio de los trabajos virtuales"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/statica-dei-sistemi#4",
+          "meccanica-razionale/cinematica-del-rigido#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "equilibrio-con-restricciones-unilaterales",
+            "titolo": "Equilibrio con restricciones unilaterales"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Vínculos unilaterales, equilibrio y condiciones de separación"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/statica-dei-sistemi#1",
+          "meccanica-razionale/vincoli-e-coordinate-lagrangiane#1"
+        ]
+      }
+    ],
+    "meccanica-razionale/dinamica-del-punto": [
+      {
+        "t": [
+          {
+            "id": "la-ley-fundamental-y-el-problema-del-movimiento",
+            "titolo": "La ley fundamental y el problema del movimiento"
+          },
+          {
+            "id": "fuerzas-dependientes-del-tiempo-y-de-la-velocidad",
+            "titolo": "Fuerzas dependientes del tiempo y de la velocidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Movimientos rectilíneos con una fuerza asignada"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#0",
+          "analisi-1/equazioni-differenziali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-oscilador-armónico",
+            "titolo": "El oscilador armónico"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Osciladores armónicos con uno o más resortes"
+          }
+        ],
+        "b": [
+          "fisica-1/oscillazioni#1",
+          "analisi-1/equazioni-differenziali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-oscilador-armónico",
+            "titolo": "El oscilador armónico"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Oscilaciones amortiguadas y forzadas"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#5",
+          "fisica-1/oscillazioni#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "trabajo-energía-cinética-y-potencial",
+            "titolo": "Trabajo, energía cinética y potencial"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-1/lavoro-ed-energia#2",
+          "meccanica-razionale/lavori-virtuali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimientos-conservativos-unidimensionales",
+            "titolo": "Movimientos conservativos unidimensionales"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Análisis del movimiento unidimensional mediante la gráfica del potencial"
+          }
+        ],
+        "b": [
+          "analisi-1/studio-di-funzione#3",
+          "fisica-1/lavoro-ed-energia#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "partícula-sobre-una-curva-o-una-superficie-lisa",
+            "titolo": "Partícula sobre una curva o una superficie lisa"
+          },
+          {
+            "id": "el-péndulo-simple-y-el-plano-inclinado",
+            "titolo": "El péndulo simple y el plano inclinado"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Partículas sobre guías circulares lisas, reacción vincular y separación"
+          },
+          {
+            "n": 3,
+            "titolo": "Partículas en un plano inclinado y péndulos simples"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/cinematica-del-punto#1",
+          "fisica-1/leggi-di-newton#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimientos-centrales",
+            "titolo": "Movimientos centrales"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Movimientos centrales, fórmula de Binet y órbitas"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/cinematica-del-punto#2",
+          "fisica-1/gravitazione#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "dinámica-relativa-y-fuerzas-aparentes",
+            "titolo": "Dinámica relativa y fuerzas aparentes"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Partículas en guías giratorias y fuerzas aparentes"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/cinematica-del-punto#6",
+          "fisica-1/moto-nel-piano#5"
+        ]
+      }
+    ],
+    "meccanica-razionale/dinamica-dei-sistemi": [
+      {
+        "t": [
+          {
+            "id": "fuerzas-internas-y-fuerzas-externas",
+            "titolo": "Fuerzas internas y fuerzas externas"
+          },
+          {
+            "id": "trabajo-potencia-y-teorema-de-la-energía-cinética",
+            "titolo": "Trabajo, potencia y teorema de la energía cinética"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Conservación de la cantidad de movimiento en sistemas libres"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/vettori-applicati#1",
+          "fisica-1/leggi-di-newton#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "momento-lineal-y-movimiento-del-centro-de-masas",
+            "titolo": "Momento lineal y movimiento del centro de masas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Centro de masas y cantidad de movimiento de sistemas de partículas"
+          },
+          {
+            "n": 4,
+            "titolo": "Conservación de la cantidad de movimiento en sistemas libres"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/geometria-delle-masse#0",
+          "fisica-1/leggi-di-newton#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "momento-angular-y-segunda-ecuación-cardinal",
+            "titolo": "Momento angular y segunda ecuación cardinal"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Momento angular de sistemas de partículas y sólidos rígidos"
+          },
+          {
+            "n": 7,
+            "titolo": "Reacciones vinculares mediante las ecuaciones fundamentales de la dinámica"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/geometria-delle-masse#6",
+          "fisica-1/grandezze-e-vettori#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "momento-angular-y-segunda-ecuación-cardinal",
+            "titolo": "Momento angular y segunda ecuación cardinal"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Conservación del momento angular alrededor de un eje fijo"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/geometria-delle-masse#6",
+          "fisica-1/grandezze-e-vettori#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teorema-de-könig",
+            "titolo": "Teorema de König"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Energía cinética mediante el teorema de König"
+          },
+          {
+            "n": 2,
+            "titolo": "Momento angular de sistemas de partículas y sólidos rígidos"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/cinematica-del-rigido#0",
+          "meccanica-razionale/geometria-delle-masse#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-cinética-de-un-sólido-rígido",
+            "titolo": "Energía cinética de un sólido rígido"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Energía cinética mediante el teorema de König"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/cinematica-del-rigido#5",
+          "meccanica-razionale/geometria-delle-masse#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "trabajo-potencia-y-teorema-de-la-energía-cinética",
+            "titolo": "Trabajo, potencia y teorema de la energía cinética"
+          },
+          {
+            "id": "conservación-de-la-energía-mecánica",
+            "titolo": "Conservación de la energía mecánica"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Velocidad a partir de la conservación de la energía mecánica"
+          }
+        ],
+        "b": [
+          "fisica-1/lavoro-ed-energia#3",
+          "meccanica-razionale/dinamica-del-punto#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "impactos",
+            "titolo": "Impactos"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Choques entre partículas y entre una partícula y un sólido rígido"
+          }
+        ],
+        "b": [
+          "fisica-1/quantita-di-moto#0",
+          "meccanica-razionale/geometria-delle-masse#6"
+        ]
+      }
+    ],
+    "meccanica-razionale/dinamica-del-rigido": [
+      {
+        "t": [
+          {
+            "id": "ecuaciones-cardinales-para-un-sólido-rígido",
+            "titolo": "Ecuaciones cardinales para un sólido rígido"
+          }
+        ],
+        "s": [],
+        "b": [
+          "meccanica-razionale/geometria-delle-masse#6",
+          "fisica-1/corpo-rigido#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-sólido-rígido-con-un-eje-fijo",
+            "titolo": "El sólido rígido con un eje fijo"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Cuerpos con eje fijo y péndulos compuestos"
+          },
+          {
+            "n": 2,
+            "titolo": "Poleas, cuerdas y cuerpos suspendidos"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#2",
+          "fisica-1/leggi-di-newton#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reacciones-del-eje-y-equilibrado",
+            "titolo": "Reacciones del eje y equilibrado"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Reacciones del eje de rotación y equilibrado"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/geometria-delle-masse#7",
+          "fisica-1/leggi-di-newton#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-péndulo-compuesto",
+            "titolo": "El péndulo compuesto"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Cuerpos con eje fijo y péndulos compuestos"
+          }
+        ],
+        "b": [
+          "fisica-1/oscillazioni#4",
+          "fisica-1/corpo-rigido#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimiento-rígido-plano",
+            "titolo": "Movimiento rígido plano"
+          },
+          {
+            "id": "ecuaciones-cardinales-para-un-sólido-rígido",
+            "titolo": "Ecuaciones cardinales para un sólido rígido"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Barras deslizantes sobre guías lisas"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/dinamica-dei-sistemi#1",
+          "fisica-1/lavoro-ed-energia#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimiento-rígido-plano",
+            "titolo": "Movimiento rígido plano"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Rodadura de discos, aros y esferas sobre un plano"
+          },
+          {
+            "n": 6,
+            "titolo": "Sistemas de discos, poleas y cuerpos conectados por cables"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#5",
+          "meccanica-razionale/cinematica-del-rigido#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-de-euler-para-el-sólido-rígido-con-un-punto-fijo",
+            "titolo": "Ecuaciones de Euler para el sólido rígido con un punto fijo"
+          },
+          {
+            "id": "movimientos-libres-de-par-y-rotaciones-permanentes",
+            "titolo": "Movimientos libres de par y rotaciones permanentes"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Ecuaciones de Euler y movimientos sin par"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/geometria-delle-masse#7",
+          "meccanica-razionale/dinamica-dei-sistemi#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "precesiones-regulares-y-efecto-giroscópico",
+            "titolo": "Precesiones regulares y efecto giroscópico"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Precesiones regulares y efecto giroscópico"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/cinematica-del-rigido#6",
+          "fisica-1/corpo-rigido#4"
+        ]
+      }
+    ],
+    "meccanica-razionale/equazioni-di-lagrange": [
+      {
+        "t": [
+          {
+            "id": "sistemas-holónomos-con-vínculos-ideales",
+            "titolo": "Sistemas holónomos con vínculos ideales"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Poleas y cuerpos conectados por cuerdas inextensibles"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/vincoli-e-coordinate-lagrangiane#2",
+          "meccanica-razionale/lavori-virtuali#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-cinética-en-coordenadas-lagrangianas",
+            "titolo": "Energía cinética en coordenadas lagrangianas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Sistemas de dos grados de libertad con correderas y péndulos"
+          },
+          {
+            "n": 2,
+            "titolo": "Discos que ruedan sin deslizar"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/dinamica-dei-sistemi#4",
+          "meccanica-razionale/cinematica-del-rigido#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-de-lagrange",
+            "titolo": "Ecuaciones de Lagrange"
+          },
+          {
+            "id": "cargas-conservativas-y-lagrangiano",
+            "titolo": "Cargas conservativas y lagrangiano"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Partículas sobre guías lisas con resortes y cuerdas"
+          },
+          {
+            "n": 5,
+            "titolo": "Barras con los extremos en dos guías ortogonales"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/lavori-virtuali#1",
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-de-lagrange",
+            "titolo": "Ecuaciones de Lagrange"
+          },
+          {
+            "id": "ejemplos-con-uno-y-con-dos-grados-de-libertad",
+            "titolo": "Ejemplos con uno y con dos grados de libertad"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Barras y escuadras articuladas a un eje fijo"
+          },
+          {
+            "n": 6,
+            "titolo": "Sistemas de dos grados de libertad con correderas y péndulos"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-cinética-en-coordenadas-lagrangianas",
+            "titolo": "Energía cinética en coordenadas lagrangianas"
+          },
+          {
+            "id": "integrales-primeras-del-movimiento",
+            "titolo": "Integrales primeras del movimiento"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Guías giratorias y vínculos móviles"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/cinematica-del-punto#6",
+          "fisica-1/moto-nel-piano#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cargas-no-conservativas-y-rozamiento-viscoso",
+            "titolo": "Cargas no conservativas y rozamiento viscoso"
+          },
+          {
+            "id": "cargas-conservativas-y-lagrangiano",
+            "titolo": "Cargas conservativas y lagrangiano"
+          }
+        ],
+        "s": [],
+        "b": [
+          "meccanica-razionale/dinamica-del-punto#0",
+          "fisica-1/oscillazioni#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "integrales-primeras-del-movimiento",
+            "titolo": "Integrales primeras del movimiento"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Integrales primeras con coordenadas cíclicas"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/dinamica-dei-sistemi#6",
+          "fisica-1/lavoro-ed-energia#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "resultados-del-método-de-lagrange",
+            "titolo": "Resultados del método de Lagrange"
+          },
+          {
+            "id": "sistemas-holónomos-con-vínculos-ideales",
+            "titolo": "Sistemas holónomos con vínculos ideales"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Poleas y cuerpos conectados por cuerdas inextensibles"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/dinamica-dei-sistemi#1",
+          "fisica-1/corpo-rigido#2"
+        ]
+      }
+    ],
+    "meccanica-razionale/stabilita-e-oscillazioni": [
+      {
+        "t": [
+          {
+            "id": "equilibrio-de-un-sistema-holónomo-conservativo",
+            "titolo": "Equilibrio de un sistema holónomo conservativo"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Configuraciones de equilibrio de sistemas con un grado de libertad"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/lavori-virtuali#5",
+          "fisica-1/lavoro-ed-energia#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "estabilidad-en-el-sentido-de-lyapunov",
+            "titolo": "Estabilidad en el sentido de Lyapunov"
+          },
+          {
+            "id": "el-teorema-de-lagrange-dirichlet",
+            "titolo": "El teorema de Lagrange-Dirichlet"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Estabilidad de las configuraciones de equilibrio con un grado de libertad"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/dinamica-dei-sistemi#6",
+          "analisi-1/studio-di-funzione#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "estabilidad-con-un-grado-de-libertad",
+            "titolo": "Estabilidad con un grado de libertad"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Estabilidad de las configuraciones de equilibrio con un grado de libertad"
+          }
+        ],
+        "b": [
+          "analisi-1/studio-di-funzione#3",
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "estabilidad-con-varios-grados-de-libertad",
+            "titolo": "Estabilidad con varios grados de libertad"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Estabilidad de las configuraciones de equilibrio con dos grados de libertad"
+          }
+        ],
+        "b": [
+          "analisi-2/massimi-e-minimi#1",
+          "analisi-2/massimi-e-minimi#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "equilibrio-al-variar-un-parámetro",
+            "titolo": "Equilibrio al variar un parámetro"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Equilibrio y estabilidad al variar un parámetro"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#3",
+          "analisi-1/studio-di-funzione#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-de-las-pequeñas-oscilaciones",
+            "titolo": "Ecuaciones de las pequeñas oscilaciones"
+          },
+          {
+            "id": "estabilidad-con-un-grado-de-libertad",
+            "titolo": "Estabilidad con un grado de libertad"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Pequeñas oscilaciones y período de sistemas con un grado de libertad"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/dinamica-dei-sistemi#5",
+          "fisica-1/corpo-rigido#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-de-las-pequeñas-oscilaciones",
+            "titolo": "Ecuaciones de las pequeñas oscilaciones"
+          },
+          {
+            "id": "modos-normales-y-coordenadas-normales",
+            "titolo": "Modos normales y coordenadas normales"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Frecuencias angulares naturales de sistemas con dos grados de libertad"
+          },
+          {
+            "n": 7,
+            "titolo": "Modos normales, coordenadas normales y movimiento del sistema"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/equazioni-di-lagrange#1",
+          "analisi-1/equazioni-differenziali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "pequeñas-oscilaciones-amortiguadas",
+            "titolo": "Pequeñas oscilaciones amortiguadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Oscilaciones amortiguadas alrededor de una configuración de equilibrio"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#4"
+        ]
+      }
+    ]
+  },
+  "errori": {}
+}

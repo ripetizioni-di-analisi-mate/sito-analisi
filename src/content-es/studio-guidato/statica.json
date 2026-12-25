@@ -1,0 +1,1823 @@
+{
+  "abilita": {
+    "statica/sistemi-di-forze": [
+      "Componentes y resultante de un sistema de fuerzas",
+      "Momento de una fuerza respecto a un punto",
+      "Pares de fuerzas y cambio del punto de referencia",
+      "Traslado de fuerzas y sistemas equivalentes",
+      "Reducción a una fuerza o a un par",
+      "Fuerzas paralelas y su centro",
+      "Sistemas de fuerzas en equilibrio",
+      "Resultante de cargas distribuidas"
+    ],
+    "statica/geometria-delle-masse": [
+      "Momento estático y simetrías",
+      "Centroide de secciones compuestas",
+      "Cálculo del centroide y de los momentos por integración",
+      "Momentos de inercia de figuras elementales",
+      "Teorema de Huygens-Steiner",
+      "Momentos de inercia de secciones compuestas",
+      "Producto de inercia y rotación de ejes",
+      "Ejes principales y círculo de Mohr"
+    ],
+    "statica/cinematica-dei-rigidi": [
+      "Grados de libertad y desplazamiento rígido",
+      "Desplazamientos rígidos infinitesimales",
+      "Centro de rotación y desplazamientos",
+      "Centro de rotación de un sólido con vínculos",
+      "Centros relativos y vínculos internos",
+      "Cadenas de dos cuerpos",
+      "Cadenas de tres cuerpos",
+      "Diagramas de desplazamientos"
+    ],
+    "statica/analisi-cinematica": [
+      "Vínculos externos y sus reacciones",
+      "Vínculos internos y articulaciones entre varios cuerpos",
+      "Recuento de vínculos y grados de movilidad e hiperestaticidad",
+      "Matriz cinemática y reacciones autoequilibradas",
+      "Centro de rotación de un sólido con vínculos",
+      "Disposiciones inadecuadas de los vínculos",
+      "Cadenas de cuerpos y método de los centros",
+      "Arcos triarticulados y vigas Gerber"
+    ],
+    "statica/reazioni-vincolari": [
+      "Ecuaciones de equilibrio y elección del punto de referencia",
+      "Reacciones de los apoyos y diagrama de cuerpo libre",
+      "Vigas simplemente apoyadas con fuerzas puntuales",
+      "Cargas distribuidas y pares",
+      "Vigas en voladizo y vigas con voladizos",
+      "Apoyos inclinados, bielas y cables",
+      "Vigas acodadas, pórticos y barras inclinadas",
+      "Estructuras inestables e hiperestáticas"
+    ],
+    "statica/strutture-composte": [
+      "Recuento de vínculos y clasificación",
+      "Tramos sustentados y sustentantes de las vigas Gerber",
+      "Barras sin carga y fuerzas en las articulaciones",
+      "Pórtico triarticulado y ecuación auxiliar",
+      "Bielas simples y dobles internas",
+      "Arco triarticulado y empuje"
+    ],
+    "statica/travature-reticolari": [
+      "Hipótesis del modelo de cercha",
+      "Recuento mediante la relación 2n = a + v",
+      "Reacciones en los apoyos de la cercha",
+      "Método de los nudos",
+      "Barras sin carga",
+      "Método de las secciones de Ritter",
+      "Diagonales en cerchas de cordones paralelos",
+      "Cerchas Pratt, Howe y Warren"
+    ],
+    "statica/caratteristiche-della-sollecitazione": [
+      "Esfuerzos internos y convenio de signos",
+      "Fuerzas puntuales y diagramas",
+      "Cargas distribuidas y momento máximo",
+      "Vigas en voladizo y vigas con voladizos",
+      "Pares concentrados",
+      "Vigas Gerber y vínculos internos",
+      "Pilares y nudos rígidos de los pórticos",
+      "Barras inclinadas y arcos triarticulados"
+    ],
+    "statica/equazioni-indefinite": [
+      "Cargas axiales y pares distribuidos",
+      "Ecuaciones diferenciales de equilibrio y forma integral",
+      "Saltos debidos a fuerzas puntuales y pares concentrados",
+      "Condiciones de contorno",
+      "Cargas uniformes y triangulares",
+      "Cargas trapezoidales, parabólicas y sinusoidales",
+      "Momento flector máximo",
+      "Trazado y comprobación de diagramas"
+    ],
+    "statica/lavori-virtuali": [
+      "Desplazamientos virtuales de un sólido rígido",
+      "Trabajo virtual de fuerzas y pares",
+      "Principio de los trabajos virtuales para un sólido rígido",
+      "Desplazamientos de los mecanismos",
+      "Cálculo de reacciones mediante el trabajo virtual",
+      "Cálculo del momento flector mediante el trabajo virtual",
+      "Cálculo de los esfuerzos cortante y axil mediante el trabajo virtual",
+      "Equilibrio de estructuras inestables"
+    ],
+    "statica/linee-di-influenza": [
+      "Líneas de influencia de las reacciones",
+      "Línea de influencia del momento flector",
+      "Línea de influencia del esfuerzo cortante",
+      "Teorema de Müller-Breslau",
+      "Líneas de influencia en vigas Gerber",
+      "Cálculo de valores para cargas dadas",
+      "Posición más desfavorable de las cargas"
+    ]
+  },
+  "rimandi": {
+    "statica/sistemi-di-forze": [
+      {
+        "t": [
+          {
+            "id": "fuerzas-y-vectores-aplicados",
+            "titolo": "Fuerzas y vectores aplicados"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Fuerza resultante y momento de un sistema de fuerzas y pares"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#3",
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "momento-de-una-fuerza-respecto-a-un-punto",
+            "titolo": "Momento de una fuerza respecto a un punto"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Momentos de fuerzas respecto a un punto"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#3",
+          "precorso/geometria-analitica#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "pares",
+            "titolo": "Pares"
+          },
+          {
+            "id": "fuerza-resultante-momento-resultante-y-cambio-de-punto-de-referencia",
+            "titolo": "Fuerza resultante, momento resultante y cambio de punto de referencia"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Fuerza resultante y momento de un sistema de fuerzas y pares"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-equivalentes-y-traslado-de-una-fuerza",
+            "titolo": "Sistemas equivalentes y traslado de una fuerza"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Traslado de fuerzas y construcción de sistemas equivalentes"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reducción-de-un-sistema-plano-de-fuerzas",
+            "titolo": "Reducción de un sistema plano de fuerzas"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Reducción de un sistema plano de fuerzas a una fuerza o a un par"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1",
+          "fisica-1/grandezze-e-vettori#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerzas-paralelas",
+            "titolo": "Fuerzas paralelas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Las fuerzas paralelas y su centro"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-de-fuerzas-en-equilibrio",
+            "titolo": "Sistemas de fuerzas en equilibrio"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Encontrar las fuerzas necesarias para el equilibrio"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#0",
+          "precorso/equazioni-polinomiali#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cargas-distribuidas",
+            "titolo": "Cargas distribuidas"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Resultantes de cargas uniformes, triangulares y trapezoidales"
+          },
+          {
+            "n": 7,
+            "titolo": "Resultantes de cargas distribuidas variables y cargas sobre barras inclinadas"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4"
+        ]
+      }
+    ],
+    "statica/geometria-delle-masse": [
+      {
+        "t": [
+          {
+            "id": "áreas-planas-y-momentos-estáticos",
+            "titolo": "Áreas planas y momentos estáticos"
+          },
+          {
+            "id": "centroide",
+            "titolo": "Centroide"
+          }
+        ],
+        "s": [],
+        "b": [
+          "statica/sistemi-di-forze#5",
+          "precorso/geometria-analitica#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "centroide",
+            "titolo": "Centroide"
+          },
+          {
+            "id": "secciones-compuestas-en-t-l-i-y-u",
+            "titolo": "Secciones compuestas en T, L, I y U"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Centroides de secciones ensambladas a partir de rectángulos"
+          },
+          {
+            "n": 2,
+            "titolo": "Centroides de secciones con agujeros, triángulos y semicírculos"
+          }
+        ],
+        "b": [
+          "statica/sistemi-di-forze#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "áreas-planas-y-momentos-estáticos",
+            "titolo": "Áreas planas y momentos estáticos"
+          },
+          {
+            "id": "momentos-de-inercia-de-área",
+            "titolo": "Momentos de inercia de área"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Cálculo de centroides y momentos de inercia de área por integración"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "momentos-de-inercia-de-área",
+            "titolo": "Momentos de inercia de área"
+          },
+          {
+            "id": "momentos-de-inercia-de-figuras-elementales",
+            "titolo": "Momentos de inercia de figuras elementales"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Momentos de inercia de área de secciones con huecos y partes circulares o triangulares"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "teorema-del-eje-paralelo",
+            "titolo": "Teorema del eje paralelo"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Momentos de inercia centroidales de secciones en T, I y U"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "secciones-compuestas-en-t-l-i-y-u",
+            "titolo": "Secciones compuestas en T, L, I y U"
+          },
+          {
+            "id": "teorema-del-eje-paralelo",
+            "titolo": "Teorema del eje paralelo"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Momentos de inercia centroidales de secciones en T, I y U"
+          },
+          {
+            "n": 4,
+            "titolo": "Momentos de inercia de área de secciones con huecos y partes circulares o triangulares"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "rotación-de-ejes",
+            "titolo": "Rotación de ejes"
+          },
+          {
+            "id": "momentos-de-inercia-de-área",
+            "titolo": "Momentos de inercia de área"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Productos de inercia de secciones en forma de L, Z y trapezoidales"
+          },
+          {
+            "n": 7,
+            "titolo": "Giro de ejes y círculo de Mohr para momentos de inercia de área"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ejes-principales-y-momentos-principales-de-inercia-de-área",
+            "titolo": "Ejes principales y momentos principales de inercia de área"
+          },
+          {
+            "id": "círculo-de-mohr-para-momentos-de-inercia-de-área",
+            "titolo": "Círculo de Mohr para momentos de inercia de área"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Ejes y momentos principales de inercia"
+          },
+          {
+            "n": 7,
+            "titolo": "Giro de ejes y círculo de Mohr para momentos de inercia de área"
+          }
+        ],
+        "b": [
+          "algebra-lineare/autovalori#3",
+          "precorso/goniometriche#3"
+        ]
+      }
+    ],
+    "statica/cinematica-dei-rigidi": [
+      {
+        "t": [
+          {
+            "id": "grados-de-libertad-de-un-sólido-rígido-plano",
+            "titolo": "Grados de libertad de un sólido rígido plano"
+          }
+        ],
+        "s": [],
+        "b": [
+          "algebra-lineare/applicazioni-lineari#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "desplazamientos-infinitesimales-de-un-sólido-rígido",
+            "titolo": "Desplazamientos infinitesimales de un sólido rígido"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Desplazamientos infinitesimales de sólidos rígidos"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6",
+          "analisi-1/derivate#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "centro-de-rotación",
+            "titolo": "Centro de rotación"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Desplazamientos infinitesimales de sólidos rígidos"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6",
+          "precorso/geometria-analitica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "localizar-el-centro-de-rotación",
+            "titolo": "Localizar el centro de rotación"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Centros de rotación de cuerpos sujetos mediante apoyos móviles y bielas"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#2",
+          "precorso/geometria-analitica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-de-sólidos-rígidos-y-centros-relativos",
+            "titolo": "Sistemas de sólidos rígidos y centros relativos"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Cuerpos en traslación y centros en el infinito en cadenas cinemáticas"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "teoremas-de-cadena-cinemática",
+            "titolo": "Teoremas de cadena cinemática"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Cadenas cinemáticas de dos cuerpos con rótula interna"
+          },
+          {
+            "n": 4,
+            "titolo": "Cuerpos en traslación y centros en el infinito en cadenas cinemáticas"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teoremas-de-cadena-cinemática",
+            "titolo": "Teoremas de cadena cinemática"
+          },
+          {
+            "id": "sistemas-de-sólidos-rígidos-y-centros-relativos",
+            "titolo": "Sistemas de sólidos rígidos y centros relativos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Cadenas cinemáticas de tres cuerpos y centros de rotación relativos"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "diagramas-de-desplazamiento",
+            "titolo": "Diagramas de desplazamiento"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Diagramas de desplazamiento vertical para vigas de varios cuerpos"
+          },
+          {
+            "n": 7,
+            "titolo": "Diagramas de desplazamientos de pórticos y otras estructuras de barras"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1"
+        ]
+      }
+    ],
+    "statica/analisi-cinematica": [
+      {
+        "t": [
+          {
+            "id": "apoyos-exteriores",
+            "titolo": "Apoyos exteriores"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vigas y pórticos de un solo cuerpo"
+          }
+        ],
+        "b": [
+          "statica/cinematica-dei-rigidi#1",
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "vínculos-internos",
+            "titolo": "Vínculos internos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Análisis cinemático de estructuras con bielas internas y uniones de bielas paralelas"
+          },
+          {
+            "n": 6,
+            "titolo": "Rótulas que unen varios cuerpos"
+          }
+        ],
+        "b": [
+          "statica/cinematica-dei-rigidi#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "contar-restricciones-y-clasificar-estructuras",
+            "titolo": "Contar restricciones y clasificar estructuras"
+          },
+          {
+            "id": "matriz-cinemática-y-relación-entre-inestabilidad-e-hiperestaticidad",
+            "titolo": "Matriz cinemática y relación entre inestabilidad e hiperestaticidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vigas y pórticos de un solo cuerpo"
+          },
+          {
+            "n": 8,
+            "titolo": "Grados de inestabilidad cinemática e hiperestaticidad en estructuras compuestas"
+          }
+        ],
+        "b": [
+          "statica/cinematica-dei-rigidi#0",
+          "meccanica-razionale/vincoli-e-coordinate-lagrangiane#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "matriz-cinemática-y-relación-entre-inestabilidad-e-hiperestaticidad",
+            "titolo": "Matriz cinemática y relación entre inestabilidad e hiperestaticidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Matrices cinemáticas para restricciones que dependen de un parámetro"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#4",
+          "statica/cinematica-dei-rigidi#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "centro-de-rotación-impuesto-por-las-restricciones",
+            "titolo": "Centro de rotación impuesto por las restricciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vigas y pórticos de un solo cuerpo"
+          }
+        ],
+        "b": [
+          "statica/cinematica-dei-rigidi#2",
+          "precorso/geometria-analitica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "vínculos-mal-dispuestos",
+            "titolo": "Vínculos mal dispuestos"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Restricciones geométricamente dependientes en un solo cuerpo"
+          },
+          {
+            "n": 7,
+            "titolo": "Matrices cinemáticas para restricciones que dependen de un parámetro"
+          }
+        ],
+        "b": [
+          "statica/cinematica-dei-rigidi#2",
+          "precorso/geometria-analitica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cadenas-de-sólidos-rígidos-y-método-de-los-centros",
+            "titolo": "Cadenas de sólidos rígidos y método de los centros"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Grados de inestabilidad cinemática e hiperestaticidad en estructuras compuestas"
+          },
+          {
+            "n": 5,
+            "titolo": "Análisis cinemático de estructuras con bielas internas y uniones de bielas paralelas"
+          }
+        ],
+        "b": [
+          "statica/cinematica-dei-rigidi#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "arcos-triarticulados-vigas-gerber-y-pórticos",
+            "titolo": "Arcos triarticulados, vigas Gerber y pórticos"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Arcos y pórticos triarticulados"
+          },
+          {
+            "n": 3,
+            "titolo": "Inestabilidad cinemática e isostaticidad de vigas Gerber"
+          }
+        ],
+        "b": [
+          "statica/cinematica-dei-rigidi#5",
+          "precorso/geometria-analitica#1"
+        ]
+      }
+    ],
+    "statica/reazioni-vincolari": [
+      {
+        "t": [
+          {
+            "id": "formas-equivalentes-de-las-ecuaciones-de-equilibrio",
+            "titolo": "Formas equivalentes de las ecuaciones de equilibrio"
+          },
+          {
+            "id": "elección-de-ecuaciones-y-centros-de-momentos",
+            "titolo": "Elección de ecuaciones y centros de momentos"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vigas biapoyadas bajo fuerzas puntuales y cargas uniformes"
+          }
+        ],
+        "b": [
+          "statica/sistemi-di-forze#2",
+          "meccanica-razionale/vettori-applicati#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reacciones-de-apoyo-y-diagramas-de-cuerpo-libre",
+            "titolo": "Reacciones de apoyo y diagramas de cuerpo libre"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Estructuras vinculadas mediante bielas y apoyos de bielas paralelas"
+          }
+        ],
+        "b": [
+          "statica/cinematica-dei-rigidi#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reacciones-de-apoyo-y-diagramas-de-cuerpo-libre",
+            "titolo": "Reacciones de apoyo y diagramas de cuerpo libre"
+          },
+          {
+            "id": "elección-de-ecuaciones-y-centros-de-momentos",
+            "titolo": "Elección de ecuaciones y centros de momentos"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vigas biapoyadas bajo fuerzas puntuales y cargas uniformes"
+          }
+        ],
+        "b": [
+          "statica/sistemi-di-forze#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cargas-distribuidas-y-pares-concentrados",
+            "titolo": "Cargas distribuidas y pares concentrados"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Vigas con pares concentrados y cargas triangulares o trapezoidales"
+          },
+          {
+            "n": 1,
+            "titolo": "Vigas biapoyadas bajo fuerzas puntuales y cargas uniformes"
+          }
+        ],
+        "b": [
+          "statica/sistemi-di-forze#7",
+          "statica/geometria-delle-masse#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "vigas-en-voladizo-y-vigas-con-tramos-en-voladizo",
+            "titolo": "Vigas en voladizo y vigas con tramos en voladizo"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Voladizos sometidos a fuerzas, cargas distribuidas y pares"
+          },
+          {
+            "n": 3,
+            "titolo": "Vigas biapoyadas con voladizos"
+          }
+        ],
+        "b": [
+          "statica/sistemi-di-forze#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "apoyos-inclinados-y-vigas-acodadas",
+            "titolo": "Apoyos inclinados y vigas acodadas"
+          },
+          {
+            "id": "reacciones-de-apoyo-y-diagramas-de-cuerpo-libre",
+            "titolo": "Reacciones de apoyo y diagramas de cuerpo libre"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Vigas con apoyos y fuerzas inclinados"
+          },
+          {
+            "n": 8,
+            "titolo": "Estructuras vinculadas mediante bielas y apoyos de bielas paralelas"
+          }
+        ],
+        "b": [
+          "statica/sistemi-di-forze#0",
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "apoyos-inclinados-y-vigas-acodadas",
+            "titolo": "Apoyos inclinados y vigas acodadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Vigas en L y pórticos de un solo cuerpo"
+          },
+          {
+            "n": 6,
+            "titolo": "Barras inclinadas bajo cargas distribuidas"
+          }
+        ],
+        "b": [
+          "statica/sistemi-di-forze#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "estructuras-inestables-e-hiperestáticas",
+            "titolo": "Estructuras inestables e hiperestáticas"
+          }
+        ],
+        "s": [],
+        "b": [
+          "statica/analisi-cinematica#2"
+        ]
+      }
+    ],
+    "statica/strutture-composte": [
+      {
+        "t": [
+          {
+            "id": "estructuras-compuestas-y-fuerzas-en-las-rótulas-internas",
+            "titolo": "Estructuras compuestas y fuerzas en las rótulas internas"
+          },
+          {
+            "id": "procedimiento-de-solución-y-comprobación",
+            "titolo": "Procedimiento de solución y comprobación"
+          }
+        ],
+        "s": [],
+        "b": [
+          "statica/analisi-cinematica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "vigas-gerber",
+            "titolo": "Vigas Gerber"
+          },
+          {
+            "id": "cargas-aplicadas-en-las-rótulas",
+            "titolo": "Cargas aplicadas en las rótulas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vigas Gerber de dos segmentos"
+          },
+          {
+            "n": 4,
+            "titolo": "Vigas Gerber de tres tramos"
+          }
+        ],
+        "b": [
+          "statica/reazioni-vincolari#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "pórticos-y-estructuras-de-varios-cuerpos",
+            "titolo": "Pórticos y estructuras de varios cuerpos"
+          },
+          {
+            "id": "estructuras-compuestas-y-fuerzas-en-las-rótulas-internas",
+            "titolo": "Estructuras compuestas y fuerzas en las rótulas internas"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Pórticos con pilares biarticulados y estructuras con barras biarticuladas"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/vettori-applicati#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuación-auxiliar-en-una-rótula",
+            "titolo": "Ecuación auxiliar en una rótula"
+          },
+          {
+            "id": "pórticos-y-estructuras-de-varios-cuerpos",
+            "titolo": "Pórticos y estructuras de varios cuerpos"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Pórticos triarticulados"
+          },
+          {
+            "n": 8,
+            "titolo": "Cargas en las rótulas de estructuras compuestas y pórticos de tres cuerpos"
+          }
+        ],
+        "b": [
+          "statica/reazioni-vincolari#0",
+          "meccanica-razionale/vettori-applicati#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "bielas-internas-y-uniones-de-bielas-paralelas",
+            "titolo": "Bielas internas y uniones de bielas paralelas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Estructuras con bielas internas y uniones de bielas paralelas"
+          }
+        ],
+        "b": [
+          "statica/reazioni-vincolari#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "arcos-triarticulados-y-empuje",
+            "titolo": "Arcos triarticulados y empuje"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Arcos triarticulados bajo cargas verticales"
+          },
+          {
+            "n": 7,
+            "titolo": "Arcos y pórticos con desniveles o cargas horizontales"
+          }
+        ],
+        "b": [
+          "statica/reazioni-vincolari#2",
+          "meccanica-razionale/vettori-applicati#6"
+        ]
+      }
+    ],
+    "statica/travature-reticolari": [
+      {
+        "t": [
+          {
+            "id": "el-modelo-de-cercha",
+            "titolo": "El modelo de cercha"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-1/corpo-rigido#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "recuento-de-barras-y-restricciones",
+            "titolo": "Recuento de barras y restricciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Clasificación de cerchas mediante 2n = a + v"
+          }
+        ],
+        "b": [
+          "statica/analisi-cinematica#5",
+          "meccanica-razionale/vincoli-e-coordinate-lagrangiane#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reacciones-de-apoyo-de-una-cercha",
+            "titolo": "Reacciones de apoyo de una cercha"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Cerchas con apoyos y fuerzas inclinados"
+          },
+          {
+            "n": 4,
+            "titolo": "Cerchas en voladizo"
+          }
+        ],
+        "b": [
+          "statica/reazioni-vincolari#0",
+          "fisica-1/corpo-rigido#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "método-de-los-nudos",
+            "titolo": "Método de los nudos"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Cerchas triangulares por el método de los nudos"
+          },
+          {
+            "n": 5,
+            "titolo": "Cerchas Warren por el método de los nudos"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/statica-dei-sistemi#0",
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "barras-de-esfuerzo-nulo",
+            "titolo": "Barras de esfuerzo nulo"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Barras de esfuerzo nulo y esfuerzos axiles en cerchas"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/statica-dei-sistemi#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "método-de-las-secciones-de-ritter",
+            "titolo": "Método de las secciones de Ritter"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Cerchas de cubierta y cerchas de cordones no paralelos"
+          },
+          {
+            "n": 3,
+            "titolo": "Secciones de Ritter en cerchas de cordones paralelos"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/vettori-applicati#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cerchas-de-cordones-paralelos",
+            "titolo": "Cerchas de cordones paralelos"
+          },
+          {
+            "id": "método-de-las-secciones-de-ritter",
+            "titolo": "Método de las secciones de Ritter"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Secciones de Ritter en cerchas de cordones paralelos"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "configuraciones-habituales-de-cerchas",
+            "titolo": "Configuraciones habituales de cerchas"
+          },
+          {
+            "id": "cerchas-de-cordones-paralelos",
+            "titolo": "Cerchas de cordones paralelos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Cerchas Warren por el método de los nudos"
+          }
+        ],
+        "b": []
+      }
+    ],
+    "statica/caratteristiche-della-sollecitazione": [
+      {
+        "t": [
+          {
+            "id": "esfuerzos-y-momentos-internos-en-una-viga",
+            "titolo": "Esfuerzos y momentos internos en una viga"
+          },
+          {
+            "id": "convenio-de-signos",
+            "titolo": "Convenio de signos"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vigas biapoyadas bajo cargas puntuales"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/vettori-applicati#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "análisis-por-secciones",
+            "titolo": "Análisis por secciones"
+          },
+          {
+            "id": "fuerzas-concentradas",
+            "titolo": "Fuerzas concentradas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vigas biapoyadas bajo cargas puntuales"
+          }
+        ],
+        "b": [
+          "statica/reazioni-vincolari#2",
+          "meccanica-razionale/vettori-applicati#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cargas-distribuidas",
+            "titolo": "Cargas distribuidas"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Vigas biapoyadas bajo carga distribuida"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/vettori-applicati#6",
+          "analisi-1/studio-di-funzione#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "pares-concentrados-y-voladizos",
+            "titolo": "Pares concentrados y voladizos"
+          },
+          {
+            "id": "análisis-por-secciones",
+            "titolo": "Análisis por secciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Vigas en voladizo"
+          },
+          {
+            "n": 4,
+            "titolo": "Vigas con voladizos"
+          }
+        ],
+        "b": [
+          "statica/reazioni-vincolari#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "pares-concentrados-y-voladizos",
+            "titolo": "Pares concentrados y voladizos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Vigas sometidas a pares concentrados"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/vettori-applicati#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "vigas-gerber",
+            "titolo": "Vigas Gerber"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Vigas Gerber"
+          }
+        ],
+        "b": [
+          "statica/strutture-composte#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "pórticos-con-barras-verticales-e-inclinadas",
+            "titolo": "Pórticos con barras verticales e inclinadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Pórticos y otras estructuras de barras"
+          }
+        ],
+        "b": [
+          "statica/reazioni-vincolari#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "pórticos-con-barras-verticales-e-inclinadas",
+            "titolo": "Pórticos con barras verticales e inclinadas"
+          },
+          {
+            "id": "arco-triarticulado",
+            "titolo": "Arco triarticulado"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Barras inclinadas y arcos triarticulados"
+          }
+        ],
+        "b": [
+          "statica/strutture-composte#5",
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      }
+    ],
+    "statica/equazioni-indefinite": [
+      {
+        "t": [
+          {
+            "id": "cargas-distribuidas-y-el-elemento-de-viga",
+            "titolo": "Cargas distribuidas y el elemento de viga"
+          },
+          {
+            "id": "ecuaciones-diferenciales-de-equilibrio",
+            "titolo": "Ecuaciones diferenciales de equilibrio"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Vigas bajo cargas axiales distribuidas y pares"
+          }
+        ],
+        "b": [
+          "statica/sistemi-di-forze#3",
+          "statica/caratteristiche-della-sollecitazione#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-diferenciales-de-equilibrio",
+            "titolo": "Ecuaciones diferenciales de equilibrio"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Voladizos bajo carga distribuida"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4",
+          "statica/caratteristiche-della-sollecitazione#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerzas-concentradas-y-pares",
+            "titolo": "Fuerzas concentradas y pares"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Vigas biapoyadas bajo cargas puntuales y carga uniforme"
+          },
+          {
+            "n": 4,
+            "titolo": "Ecuaciones diferenciales de equilibrio con pares concentrados"
+          }
+        ],
+        "b": [
+          "statica/reazioni-vincolari#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "condiciones-de-contorno",
+            "titolo": "Condiciones de contorno"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Vigas Gerber con rótula interna"
+          },
+          {
+            "n": 2,
+            "titolo": "Voladizos bajo carga distribuida"
+          }
+        ],
+        "b": [
+          "statica/reazioni-vincolari#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cargas-uniformes-y-triangulares",
+            "titolo": "Cargas uniformes y triangulares"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vigas biapoyadas bajo cargas uniformes y triangulares"
+          },
+          {
+            "n": 2,
+            "titolo": "Voladizos bajo carga distribuida"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0",
+          "statica/geometria-delle-masse#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cargas-trapezoidales-parabólicas-y-sinusoidales",
+            "titolo": "Cargas trapezoidales, parabólicas y sinusoidales"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Vigas bajo cargas trapezoidales, parabólicas y sinusoidales"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#0",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "momento-flector-máximo",
+            "titolo": "Momento flector máximo"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vigas biapoyadas bajo cargas uniformes y triangulares"
+          },
+          {
+            "n": 6,
+            "titolo": "Vigas con voladizos bajo carga uniforme"
+          }
+        ],
+        "b": [
+          "analisi-1/studio-di-funzione#3",
+          "precorso/equazioni-polinomiali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "dibujar-y-comprobar-los-diagramas",
+            "titolo": "Dibujar y comprobar los diagramas"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Vigas biapoyadas bajo cargas puntuales y carga uniforme"
+          },
+          {
+            "n": 6,
+            "titolo": "Vigas con voladizos bajo carga uniforme"
+          }
+        ],
+        "b": [
+          "statica/caratteristiche-della-sollecitazione#1",
+          "analisi-1/studio-di-funzione#5"
+        ]
+      }
+    ],
+    "statica/lavori-virtuali": [
+      {
+        "t": [
+          {
+            "id": "desplazamientos-virtuales",
+            "titolo": "Desplazamientos virtuales"
+          }
+        ],
+        "s": [],
+        "b": [
+          "statica/cinematica-dei-rigidi#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "trabajo-virtual-de-fuerzas-y-pares",
+            "titolo": "Trabajo virtual de fuerzas y pares"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Reacciones de vigas biapoyadas y vigas con voladizos"
+          }
+        ],
+        "b": [
+          "fisica-1/lavoro-ed-energia#0",
+          "statica/sistemi-di-forze#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "principio-de-trabajo-virtual-para-un-sólido-rígido",
+            "titolo": "Principio de trabajo virtual para un sólido rígido"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Reacciones de vigas biapoyadas y vigas con voladizos"
+          }
+        ],
+        "b": [
+          "statica/reazioni-vincolari#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-de-sólidos-rígidos-y-mecanismos",
+            "titolo": "Sistemas de sólidos rígidos y mecanismos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Reacciones de vigas Gerber"
+          },
+          {
+            "n": 6,
+            "titolo": "Reacciones de pórticos y arcos triarticulados"
+          }
+        ],
+        "b": [
+          "statica/analisi-cinematica#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "determinar-una-reacción-de-apoyo",
+            "titolo": "Determinar una reacción de apoyo"
+          },
+          {
+            "id": "sistemas-de-sólidos-rígidos-y-mecanismos",
+            "titolo": "Sistemas de sólidos rígidos y mecanismos"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Reacciones de vigas biapoyadas y vigas con voladizos"
+          },
+          {
+            "n": 5,
+            "titolo": "Reacciones de vigas Gerber"
+          }
+        ],
+        "b": [
+          "statica/reazioni-vincolari#1",
+          "statica/analisi-cinematica#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "esfuerzos-y-momentos-internos-en-una-sección",
+            "titolo": "Esfuerzos y momentos internos en una sección"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Momento flector en una sección liberada mediante una rótula"
+          },
+          {
+            "n": 7,
+            "titolo": "Esfuerzo axil y momento flector en pórticos y vigas inclinadas"
+          }
+        ],
+        "b": [
+          "statica/caratteristiche-della-sollecitazione#0",
+          "statica/sistemi-di-forze#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "esfuerzos-y-momentos-internos-en-una-sección",
+            "titolo": "Esfuerzos y momentos internos en una sección"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Esfuerzo cortante en una sección liberada mediante una unión de bielas paralelas"
+          },
+          {
+            "n": 7,
+            "titolo": "Esfuerzo axil y momento flector en pórticos y vigas inclinadas"
+          }
+        ],
+        "b": [
+          "statica/caratteristiche-della-sollecitazione#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "equilibrio-de-estructuras-inestables",
+            "titolo": "Equilibrio de estructuras inestables"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Cargas que mantienen las estructuras inestables en equilibrio"
+          }
+        ],
+        "b": [
+          "statica/analisi-cinematica#5"
+        ]
+      }
+    ],
+    "statica/linee-di-influenza": [
+      {
+        "t": [
+          {
+            "id": "carga-móvil-y-línea-de-influencia",
+            "titolo": "Carga móvil y línea de influencia"
+          },
+          {
+            "id": "método-de-equilibrio",
+            "titolo": "Método de equilibrio"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Líneas de influencia para las reacciones de apoyo"
+          }
+        ],
+        "b": [
+          "statica/reazioni-vincolari#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "momento-y-cortante-en-una-sección-de-una-viga-biapoyada",
+            "titolo": "Momento y cortante en una sección de una viga biapoyada"
+          },
+          {
+            "id": "vigas-con-tramos-en-voladizo-y-vigas-en-ménsula",
+            "titolo": "Vigas con tramos en voladizo y vigas en ménsula"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Líneas de influencia del momento flector y del esfuerzo cortante"
+          }
+        ],
+        "b": [
+          "statica/caratteristiche-della-sollecitazione#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "momento-y-cortante-en-una-sección-de-una-viga-biapoyada",
+            "titolo": "Momento y cortante en una sección de una viga biapoyada"
+          },
+          {
+            "id": "vigas-con-tramos-en-voladizo-y-vigas-en-ménsula",
+            "titolo": "Vigas con tramos en voladizo y vigas en ménsula"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Líneas de influencia del momento flector y del esfuerzo cortante"
+          }
+        ],
+        "b": [
+          "statica/caratteristiche-della-sollecitazione#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "método-cinemático-y-principio-de-müller-breslau",
+            "titolo": "Método cinemático y principio de Müller-Breslau"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Líneas de influencia mediante el principio de Müller-Breslau"
+          }
+        ],
+        "b": [
+          "statica/lavori-virtuali#4",
+          "statica/analisi-cinematica#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "vigas-gerber",
+            "titolo": "Vigas Gerber"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Líneas de influencia para vigas Gerber"
+          }
+        ],
+        "b": [
+          "statica/strutture-composte#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "evaluación-de-respuestas-a-cargas-especificadas-utilizando-líneas-de-influencia",
+            "titolo": "Evaluación de respuestas a cargas especificadas utilizando líneas de influencia"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Reacciones y esfuerzos internos a partir de las líneas de influencia"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4",
+          "statica/sistemi-di-forze#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "posiciones-críticas-de-las-cargas-en-movimiento",
+            "titolo": "Posiciones críticas de las cargas en movimiento"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Respuestas extremas bajo carga puntual y carga de longitud variable"
+          },
+          {
+            "n": 7,
+            "titolo": "Cargas de longitud fija y trenes de cargas móviles"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#3"
+        ]
+      }
+    ]
+  },
+  "errori": {}
+}

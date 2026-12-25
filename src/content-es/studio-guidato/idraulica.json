@@ -1,0 +1,1863 @@
+{
+  "abilita": {
+    "idraulica/idrostatica": [
+      "Densidad, peso específico y compresibilidad",
+      "Viscosidad y ley de Newton",
+      "Tensión superficial y capilaridad",
+      "Ley de Stevin y transmisión de la presión",
+      "Plano de carga hidrostática",
+      "Presiones absolutas, relativas y negativas respecto a la atmosférica",
+      "Piezómetros, manómetros y líquidos superpuestos",
+      "Líquidos en traslación y rotación"
+    ],
+    "idraulica/spinte-idrostatiche": [
+      "Empuje sobre una superficie plana",
+      "Centro de presión",
+      "Diagrama de presiones",
+      "Compuertas articuladas y empuje neto",
+      "Empujes sobre superficies curvas",
+      "Muros de ribera y presas",
+      "Principio de Arquímedes y flotación",
+      "Estabilidad de un cuerpo flotante"
+    ],
+    "idraulica/cinematica-dei-fluidi": [
+      "Campo de velocidades y líneas de corriente",
+      "Flujo permanente, no permanente y uniforme",
+      "Tubos de corriente y flujos unidimensionales",
+      "Caudal y velocidad media",
+      "Ecuación de continuidad",
+      "Coeficientes de corrección",
+      "Número de Reynolds y régimen de flujo",
+      "Ecuación de continuidad en forma local"
+    ],
+    "idraulica/teorema-di-bernoulli": [
+      "Carga total y carga piezométrica",
+      "Teorema de Bernoulli entre dos secciones",
+      "Línea piezométrica y flujos unidimensionales",
+      "Pérdidas de carga en flujos reales",
+      "Piezómetros y tubo de Pitot",
+      "Venturímetro y placa de orificio",
+      "Descarga y tuberías entre depósitos",
+      "Cavitación y límite de aspiración"
+    ],
+    "idraulica/equazione-globale": [
+      "Volumen de control y flujo de cantidad de movimiento",
+      "Empujes en las secciones y signos de las fuerzas",
+      "Empuje sobre codos, curvas y nudos",
+      "Reducciones, boquillas y difusores",
+      "Chorros sobre placas planas",
+      "Chorros desviados por álabes y cuerpos en movimiento",
+      "Empuje sobre compuertas en canales",
+      "Balance de energía y de cantidad de movimiento"
+    ],
+    "idraulica/perdite-di-carico": [
+      "Pérdida de carga y pendiente hidráulica",
+      "Tensión tangencial en la pared",
+      "Número de Reynolds y ecuación de Darcy-Weisbach",
+      "Flujo laminar y ley de Hagen-Poiseuille",
+      "Rugosidad, ecuación de Colebrook-White y diagrama de Moody",
+      "Fórmulas de Chézy y Strickler",
+      "Pérdidas localizadas y pérdida de Borda",
+      "Tuberías con pérdidas continuas y localizadas"
+    ],
+    "idraulica/lunghe-condotte": [
+      "Modelo y ecuación de una tubería larga",
+      "Pendiente hidráulica y factor de fricción",
+      "Cálculo del caudal en una tubería existente",
+      "Dimensionamiento del diámetro",
+      "Línea piezométrica y presión a lo largo del perfil",
+      "Puntos críticos y presiones inferiores a la atmosférica",
+      "Altura manométrica, potencia y punto de funcionamiento",
+      "Aspiración, cavitación y diámetro económico"
+    ],
+    "idraulica/sistemi-di-condotte": [
+      "Resistencia hidráulica de un ramal",
+      "Tuberías en serie y tubería equivalente",
+      "Tuberías en paralelo y duplicación de tuberías",
+      "Suministro uniforme a lo largo de la tubería",
+      "Problema de los tres depósitos",
+      "Comprobación y dimensionamiento de redes ramificadas",
+      "Redes malladas y método de Hardy Cross",
+      "Bomba instalada en un ramal"
+    ],
+    "idraulica/foronomia": [
+      "Vena contracta y coeficientes de descarga",
+      "Caudal de un orificio pequeño",
+      "Orificios de grandes dimensiones",
+      "Compuertas y orificios sumergidos",
+      "Vaciado de depósitos y trasvase entre depósitos",
+      "Vertederos de pared delgada",
+      "Vertederos de pared gruesa",
+      "Boquillas y potencia del chorro"
+    ],
+    "idraulica/correnti-a-pelo-libero": [
+      "Geometría de la sección y presiones",
+      "Flujo uniforme y fórmula de Gauckler-Strickler",
+      "Calado normal",
+      "Sección de máxima eficiencia",
+      "Energía específica y estado crítico",
+      "Número de Froude y perturbaciones",
+      "Calados alternativos y transiciones",
+      "Pendiente crítica y tipo de cauce"
+    ],
+    "idraulica/profili-e-risalto": [
+      "Calado normal, calado crítico y número de Froude",
+      "Ecuación del perfil e hipótesis de aplicación",
+      "Clasificación de los perfiles",
+      "Secciones de control y sucesión de perfiles",
+      "Calados conjugados y empuje total",
+      "Pérdida de carga, longitud y forma del resalto",
+      "Posición del resalto y cuencos de disipación",
+      "Método de cálculo por pasos"
+    ]
+  },
+  "rimandi": {
+    "idraulica/idrostatica": [
+      {
+        "t": [
+          {
+            "id": "propiedades-de-los-fluidos",
+            "titolo": "Propiedades de los fluidos"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Cálculo de las propiedades físicas de los fluidos"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#0",
+          "fisica-1/grandezze-e-vettori#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "viscosidad",
+            "titolo": "Viscosidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Tensiones viscosas en películas de fluido y cojinetes"
+          },
+          {
+            "n": 2,
+            "titolo": "Cálculo de las propiedades físicas de los fluidos"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#0",
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tensión-superficial-y-capilaridad",
+            "titolo": "Tensión superficial y capilaridad"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Cálculo de las propiedades físicas de los fluidos"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#0",
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-ecuación-hidrostática-y-la-ley-de-stevin",
+            "titolo": "La ecuación hidrostática y la ley de Stevin"
+          },
+          {
+            "id": "presión-en-un-fluido-en-reposo",
+            "titolo": "Presión en un fluido en reposo"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Presiones y alturas piezométricas"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "plano-de-carga-hidrostática",
+            "titolo": "Plano de carga hidrostática"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Presiones y alturas piezométricas"
+          },
+          {
+            "n": 6,
+            "titolo": "Presión subatmosférica y límite de aspiración"
+          }
+        ],
+        "b": [
+          "fisica-1/fluidi#0",
+          "fisica-1/fluidi#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "presiones-absolutas-y-manométricas",
+            "titolo": "Presiones absolutas y manométricas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Presión subatmosférica y límite de aspiración"
+          }
+        ],
+        "b": [
+          "fisica-1/fluidi#0",
+          "fisica-1/grandezze-e-vettori#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "medición-de-presión",
+            "titolo": "Medición de presión"
+          },
+          {
+            "id": "capas-de-líquidos-inmiscibles",
+            "titolo": "Capas de líquidos inmiscibles"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Piezómetros y manómetros simples de columna líquida"
+          },
+          {
+            "n": 5,
+            "titolo": "Líquidos estratificados y vasos comunicantes"
+          }
+        ],
+        "b": [
+          "fisica-1/fluidi#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "líquidos-en-movimiento-como-sólidos-rígidos",
+            "titolo": "Líquidos en movimiento como sólidos rígidos"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Líquido en recipientes en traslación y rotación"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#1",
+          "fisica-1/moto-nel-piano#3"
+        ]
+      }
+    ],
+    "idraulica/spinte-idrostatiche": [
+      {
+        "t": [
+          {
+            "id": "fuerza-hidrostática-sobre-una-superficie-plana",
+            "titolo": "Fuerza hidrostática sobre una superficie plana"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Fuerzas hidrostáticas sobre compuertas planas verticales"
+          },
+          {
+            "n": 2,
+            "titolo": "Fuerzas hidrostáticas sobre superficies planas inclinadas"
+          }
+        ],
+        "b": [
+          "idraulica/idrostatica#4",
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-centro-de-presiones",
+            "titolo": "El centro de presiones"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Fuerzas hidrostáticas sobre compuertas circulares"
+          },
+          {
+            "n": 2,
+            "titolo": "Fuerzas hidrostáticas sobre superficies planas inclinadas"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#1",
+          "analisi-2/integrali-doppi-e-tripli#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-diagrama-de-presión",
+            "titolo": "El diagrama de presión"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Fuerzas hidrostáticas sobre compuertas planas verticales"
+          }
+        ],
+        "b": [
+          "idraulica/idrostatica#4",
+          "idraulica/idrostatica#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "compuertas-planas",
+            "titolo": "Compuertas planas"
+          },
+          {
+            "id": "el-centro-de-presiones",
+            "titolo": "El centro de presiones"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Compuertas articuladas y momentos de apertura"
+          },
+          {
+            "n": 1,
+            "titolo": "Fuerzas hidrostáticas sobre compuertas planas verticales"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#6",
+          "fisica-1/corpo-rigido#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerzas-hidrostáticas-en-superficies-curvas",
+            "titolo": "Fuerzas hidrostáticas en superficies curvas"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Fuerzas hidrostáticas sobre superficies curvas y compuertas radiales"
+          }
+        ],
+        "b": [
+          "idraulica/idrostatica#4",
+          "analisi-2/integrali-doppi-e-tripli#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "equilibrio-de-muros-de-contención-y-presas",
+            "titolo": "Equilibrio de muros de contención y presas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Estabilidad de muros de contención y presas"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#6",
+          "fisica-1/leggi-di-newton#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "principio-de-arquímedes-y-flotación",
+            "titolo": "Principio de Arquímedes y flotación"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Principio de Arquímedes y cuerpos sumergidos"
+          },
+          {
+            "n": 8,
+            "titolo": "Flotación y estabilidad de los cuerpos flotantes"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#0",
+          "idraulica/idrostatica#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "estabilidad-de-un-cuerpo-flotante",
+            "titolo": "Estabilidad de un cuerpo flotante"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Flotación y estabilidad de los cuerpos flotantes"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#1",
+          "fisica-1/corpo-rigido#0"
+        ]
+      }
+    ],
+    "idraulica/cinematica-dei-fluidi": [
+      {
+        "t": [
+          {
+            "id": "el-campo-de-velocidades",
+            "titolo": "El campo de velocidades"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Campos de velocidades y líneas de corriente"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#0",
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "flujo-permanente-no-permanente-y-uniforme",
+            "titolo": "Flujo permanente, no permanente y uniforme"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Campos de velocidades y líneas de corriente"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tubos-de-corriente-y-flujo-unidimensional",
+            "titolo": "Tubos de corriente y flujo unidimensional"
+          }
+        ],
+        "s": [],
+        "b": [
+          "idraulica/idrostatica#3",
+          "fisica-1/fluidi#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "caudal-y-velocidad-media",
+            "titolo": "Caudal y velocidad media"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Caudal, velocidad media y diámetro"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#0",
+          "analisi-2/superfici-e-flussi#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuación-de-continuidad",
+            "titolo": "Ecuación de continuidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Continuidad en tuberías de sección variable"
+          },
+          {
+            "n": 4,
+            "titolo": "Balances de caudal en los nudos"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "distribuciones-de-velocidad-y-factores-de-corrección",
+            "titolo": "Distribuciones de velocidad y factores de corrección"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Velocidad media y coeficientes de corrección"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4",
+          "analisi-2/integrali-doppi-e-tripli#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "flujo-laminar-y-turbulento",
+            "titolo": "Flujo laminar y turbulento"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Número de Reynolds y régimen de flujo"
+          }
+        ],
+        "b": [
+          "fisica-1/fluidi#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-forma-local-de-la-ecuación-de-continuidad",
+            "titolo": "La forma local de la ecuación de continuidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Campos de velocidades y líneas de corriente"
+          }
+        ],
+        "b": [
+          "analisi-2/superfici-e-flussi#5",
+          "analisi-2/superfici-e-flussi#6"
+        ]
+      }
+    ],
+    "idraulica/teorema-di-bernoulli": [
+      {
+        "t": [
+          {
+            "id": "las-tres-componentes-de-la-carga-total",
+            "titolo": "Las tres componentes de la carga total"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Carga total en distintas secciones de una tubería"
+          }
+        ],
+        "b": [
+          "idraulica/idrostatica#3",
+          "fisica-1/grandezze-e-vettori#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-ecuación-de-bernoulli",
+            "titolo": "La ecuación de Bernoulli"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Presión en tuberías de sección variable"
+          }
+        ],
+        "b": [
+          "idraulica/cinematica-dei-fluidi#4",
+          "fisica-1/lavoro-ed-energia#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "líneas-piezométrica-y-de-energía",
+            "titolo": "Líneas piezométrica y de energía"
+          },
+          {
+            "id": "flujo-unidimensional-y-su-factor-de-corrección",
+            "titolo": "Flujo unidimensional y su factor de corrección"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Líneas piezométrica y de energía"
+          }
+        ],
+        "b": [
+          "idraulica/idrostatica#4",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "flujos-reales-y-pérdida-de-carga",
+            "titolo": "Flujos reales y pérdida de carga"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Carga total en distintas secciones de una tubería"
+          },
+          {
+            "n": 7,
+            "titolo": "Líneas piezométrica y de energía"
+          }
+        ],
+        "b": [
+          "fisica-1/lavoro-ed-energia#5",
+          "fisica-1/fluidi#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "piezómetros-y-tubo-de-pitot",
+            "titolo": "Piezómetros y tubo de Pitot"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Medición de velocidad con un tubo de Pitot"
+          }
+        ],
+        "b": [
+          "idraulica/idrostatica#6",
+          "fisica-1/fluidi#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "caudalímetros-de-presión-diferencial",
+            "titolo": "Caudalímetros de presión diferencial"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Medición de caudal con un venturímetro"
+          }
+        ],
+        "b": [
+          "idraulica/cinematica-dei-fluidi#4",
+          "idraulica/idrostatica#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "descarga-del-depósito-y-tuberías-que-conectan-los-depósitos",
+            "titolo": "Descarga del depósito y tuberías que conectan los depósitos"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Caudal de salida de depósitos de carga constante"
+          },
+          {
+            "n": 6,
+            "titolo": "Pérdida de carga en tuberías que conectan depósitos"
+          }
+        ],
+        "b": [
+          "idraulica/cinematica-dei-fluidi#3",
+          "fisica-1/moto-nel-piano#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cavitación-y-el-límite-de-aspiración",
+            "titolo": "Cavitación y el límite de aspiración"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Límites de aspiración y cavitación"
+          }
+        ],
+        "b": [
+          "idraulica/idrostatica#5"
+        ]
+      }
+    ],
+    "idraulica/equazione-globale": [
+      {
+        "t": [
+          {
+            "id": "el-volumen-de-control",
+            "titolo": "El volumen de control"
+          },
+          {
+            "id": "flujo-de-cantidad-de-movimiento",
+            "titolo": "Flujo de cantidad de movimiento"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-1/quantita-di-moto#0",
+          "idraulica/cinematica-dei-fluidi#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuación-integral-de-la-cantidad-de-movimiento",
+            "titolo": "Ecuación integral de la cantidad de movimiento"
+          },
+          {
+            "id": "descomposición-de-fuerzas",
+            "titolo": "Descomposición de fuerzas"
+          }
+        ],
+        "s": [],
+        "b": [
+          "idraulica/spinte-idrostatiche#0",
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerza-sobre-un-codo-de-tubería",
+            "titolo": "Fuerza sobre un codo de tubería"
+          },
+          {
+            "id": "descomposición-de-fuerzas",
+            "titolo": "Descomposición de fuerzas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Fuerzas sobre codos de tuberías"
+          },
+          {
+            "n": 7,
+            "titolo": "Fuerzas en uniones y bifurcaciones"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#4",
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reducciones-toberas-y-difusores",
+            "titolo": "Reducciones, toberas y difusores"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Fuerzas sobre reducciones y toberas"
+          },
+          {
+            "n": 6,
+            "titolo": "Fuerzas sobre difusores y ensanchamientos de tuberías"
+          }
+        ],
+        "b": [
+          "idraulica/teorema-di-bernoulli#1",
+          "idraulica/cinematica-dei-fluidi#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "chorros-libres",
+            "titolo": "Chorros libres"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Impacto de chorros sobre placas planas fijas"
+          }
+        ],
+        "b": [
+          "fisica-1/quantita-di-moto#0",
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "chorros-libres",
+            "titolo": "Chorros libres"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Fuerzas sobre curvas de 180° y álabes deflectores"
+          }
+        ],
+        "b": [
+          "fisica-1/moto-nel-piano#5",
+          "fisica-1/quantita-di-moto#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerza-sobre-una-compuerta-en-lámina-libre",
+            "titolo": "Fuerza sobre una compuerta en lámina libre"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Fuerzas sobre compuertas planas en canales"
+          }
+        ],
+        "b": [
+          "idraulica/spinte-idrostatiche#0",
+          "idraulica/teorema-di-bernoulli#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-y-cantidad-de-movimiento",
+            "titolo": "Energía y cantidad de movimiento"
+          },
+          {
+            "id": "reducciones-toberas-y-difusores",
+            "titolo": "Reducciones, toberas y difusores"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Balances de energía y cantidad de movimiento"
+          }
+        ],
+        "b": [
+          "idraulica/teorema-di-bernoulli#3",
+          "fisica-1/fluidi#6"
+        ]
+      }
+    ],
+    "idraulica/perdite-di-carico": [
+      {
+        "t": [
+          {
+            "id": "pérdida-de-carga-en-tuberías-presurizadas",
+            "titolo": "Pérdida de carga en tuberías presurizadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Pérdida de carga mediante la ecuación de Darcy–Weisbach"
+          }
+        ],
+        "b": [
+          "idraulica/teorema-di-bernoulli#0",
+          "idraulica/idrostatica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tensión-tangencial-en-la-pared",
+            "titolo": "Tensión tangencial en la pared"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Tensión tangencial en la pared y fuerza sobre una tubería"
+          }
+        ],
+        "b": [
+          "idraulica/equazione-globale#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-ecuación-de-darcy-weisbach",
+            "titolo": "La ecuación de Darcy-Weisbach"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Pérdida de carga mediante la ecuación de Darcy–Weisbach"
+          }
+        ],
+        "b": [
+          "idraulica/cinematica-dei-fluidi#6",
+          "precorso/potenze-e-radici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "flujo-laminar",
+            "titolo": "Flujo laminar"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Pérdida de carga en régimen laminar"
+          }
+        ],
+        "b": [
+          "fisica-1/fluidi#7",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "flujo-turbulento-rugosidad-ecuación-de-colebrookwhite-y-diagrama-de-moody",
+            "titolo": "Flujo turbulento, rugosidad, ecuación de Colebrook–White y diagrama de Moody"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Caudal y diámetro a partir del diagrama de Moody"
+          },
+          {
+            "n": 1,
+            "titolo": "Pérdida de carga mediante la ecuación de Darcy–Weisbach"
+          }
+        ],
+        "b": [
+          "precorso/logaritmiche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fórmulas-potenciales-para-cálculos-de-ingeniería",
+            "titolo": "Fórmulas potenciales para cálculos de ingeniería"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Leyes potenciales de Chézy y Strickler"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "pérdidas-localizadas",
+            "titolo": "Pérdidas localizadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Ensanchamientos y contracciones bruscos"
+          },
+          {
+            "n": 3,
+            "titolo": "Pérdidas localizadas en los accesorios de una tubería"
+          }
+        ],
+        "b": [
+          "idraulica/cinematica-dei-fluidi#4",
+          "idraulica/equazione-globale#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "longitud-equivalente-y-contribución-relativa-de-las-pérdidas",
+            "titolo": "Longitud equivalente y contribución relativa de las pérdidas"
+          },
+          {
+            "id": "pérdida-de-carga-en-tuberías-presurizadas",
+            "titolo": "Pérdida de carga en tuberías presurizadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Longitud equivalente y pérdidas relativas"
+          },
+          {
+            "n": 3,
+            "titolo": "Pérdidas localizadas en los accesorios de una tubería"
+          }
+        ],
+        "b": [
+          "idraulica/teorema-di-bernoulli#3"
+        ]
+      }
+    ],
+    "idraulica/lunghe-condotte": [
+      {
+        "t": [
+          {
+            "id": "modelo-de-las-conducciones-largas",
+            "titolo": "Modelo de las conducciones largas"
+          },
+          {
+            "id": "ecuación-de-las-conducciones-largas",
+            "titolo": "Ecuación de las conducciones largas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Caudal entre dos depósitos"
+          }
+        ],
+        "b": [
+          "idraulica/teorema-di-bernoulli#3",
+          "idraulica/perdite-di-carico#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "relaciones-de-resistencia-al-flujo",
+            "titolo": "Relaciones de resistencia al flujo"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Flujo en tuberías mediante la ecuación de Colebrook–White"
+          }
+        ],
+        "b": [
+          "idraulica/perdite-di-carico#4",
+          "idraulica/cinematica-dei-fluidi#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cálculo-del-caudal-de-una-conducción",
+            "titolo": "Cálculo del caudal de una conducción"
+          },
+          {
+            "id": "ecuación-de-las-conducciones-largas",
+            "titolo": "Ecuación de las conducciones largas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Caudal entre dos depósitos"
+          },
+          {
+            "n": 2,
+            "titolo": "Flujo en tuberías mediante la ecuación de Colebrook–White"
+          }
+        ],
+        "b": [
+          "idraulica/perdite-di-carico#2",
+          "idraulica/cinematica-dei-fluidi#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "selección-del-diámetro-de-una-tubería",
+            "titolo": "Selección del diámetro de una tubería"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Dimensionamiento de una conducción larga"
+          }
+        ],
+        "b": [
+          "idraulica/perdite-di-carico#5",
+          "precorso/potenze-e-radici#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "línea-piezométrica-y-presión-a-lo-largo-del-trazado",
+            "titolo": "Línea piezométrica y presión a lo largo del trazado"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Línea piezométrica y presiones a lo largo de una conducción"
+          }
+        ],
+        "b": [
+          "idraulica/teorema-di-bernoulli#2",
+          "idraulica/idrostatica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "puntos-críticos-y-conducciones-próximas-al-nivel-de-carga-disponible",
+            "titolo": "Puntos críticos y conducciones próximas al nivel de carga disponible"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Regulación del caudal con una válvula de compuerta"
+          }
+        ],
+        "b": [
+          "idraulica/idrostatica#5",
+          "idraulica/teorema-di-bernoulli#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "altura-manométrica-y-potencia-de-los-sistemas-de-bombeo",
+            "titolo": "Altura manométrica y potencia de los sistemas de bombeo"
+          },
+          {
+            "id": "curvas-características-y-punto-de-funcionamiento",
+            "titolo": "Curvas características y punto de funcionamiento"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Altura manométrica y potencia de una bomba"
+          },
+          {
+            "n": 7,
+            "titolo": "Punto de funcionamiento de una bomba"
+          }
+        ],
+        "b": [
+          "idraulica/teorema-di-bernoulli#3",
+          "fisica-1/lavoro-ed-energia#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "aspiración-cavitación-y-diámetro-económico-de-la-tubería",
+            "titolo": "Aspiración, cavitación y diámetro económico de la tubería"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Cavitación y diámetro económico de una tubería"
+          }
+        ],
+        "b": [
+          "idraulica/teorema-di-bernoulli#7",
+          "analisi-1/studio-di-funzione#3"
+        ]
+      }
+    ],
+    "idraulica/sistemi-di-condotte": [
+      {
+        "t": [
+          {
+            "id": "resistencia-hidráulica-de-un-ramal",
+            "titolo": "Resistencia hidráulica de un ramal"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Tuberías en serie y tuberías equivalentes"
+          }
+        ],
+        "b": [
+          "idraulica/perdite-di-carico#2",
+          "precorso/potenze-e-radici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tuberías-en-serie",
+            "titolo": "Tuberías en serie"
+          },
+          {
+            "id": "la-tubería-equivalente",
+            "titolo": "La tubería equivalente"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Tuberías en serie y tuberías equivalentes"
+          }
+        ],
+        "b": [
+          "idraulica/lunghe-condotte#2",
+          "precorso/potenze-e-radici#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tuberías-en-paralelo",
+            "titolo": "Tuberías en paralelo"
+          },
+          {
+            "id": "la-tubería-equivalente",
+            "titolo": "La tubería equivalente"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Reparto del caudal entre tuberías en paralelo"
+          },
+          {
+            "n": 3,
+            "titolo": "Sistemas en serie y paralelo y adición de tramos en paralelo"
+          }
+        ],
+        "b": [
+          "idraulica/lunghe-condotte#2",
+          "fisica-1/fluidi#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "extracción-distribuida-a-lo-largo-de-una-tubería",
+            "titolo": "Extracción distribuida a lo largo de una tubería"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Tuberías con extracción uniforme"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4",
+          "idraulica/perdite-di-carico#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-problema-de-los-tres-depósitos",
+            "titolo": "El problema de los tres depósitos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "El problema de los tres depósitos"
+          }
+        ],
+        "b": [
+          "idraulica/lunghe-condotte#2",
+          "analisi-1/limiti#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "redes-ramificadas",
+            "titolo": "Redes ramificadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Análisis y dimensionamiento de redes ramificadas"
+          }
+        ],
+        "b": [
+          "idraulica/lunghe-condotte#4",
+          "idraulica/lunghe-condotte#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "redes-malladas-de-tuberías",
+            "titolo": "Redes malladas de tuberías"
+          },
+          {
+            "id": "el-método-de-hardy-cross",
+            "titolo": "El método de Hardy Cross"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Redes malladas y método de Hardy Cross"
+          }
+        ],
+        "b": [
+          "idraulica/cinematica-dei-fluidi#4",
+          "analisi-1/derivate#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "una-bomba-en-un-ramal",
+            "titolo": "Una bomba en un ramal"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Redes de tuberías con bomba en un ramal"
+          }
+        ],
+        "b": [
+          "idraulica/lunghe-condotte#6"
+        ]
+      }
+    ],
+    "idraulica/foronomia": [
+      {
+        "t": [
+          {
+            "id": "orificios-y-la-vena-contracta",
+            "titolo": "Orificios y la vena contracta"
+          },
+          {
+            "id": "descarga-a-través-de-un-pequeño-orificio",
+            "titolo": "Descarga a través de un pequeño orificio"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Coeficientes de flujo de un orificio"
+          }
+        ],
+        "b": [
+          "fisica-1/moto-nel-piano#1",
+          "idraulica/teorema-di-bernoulli#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "descarga-a-través-de-un-pequeño-orificio",
+            "titolo": "Descarga a través de un pequeño orificio"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Pequeños orificios en carga"
+          }
+        ],
+        "b": [
+          "idraulica/teorema-di-bernoulli#6",
+          "idraulica/idrostatica#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "orificios-grandes",
+            "titolo": "Orificios grandes"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Grandes orificios en carga"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "flujo-bajo-compuertas-y-a-través-de-orificios-sumergidos",
+            "titolo": "Flujo bajo compuertas y a través de orificios sumergidos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Compuertas planas y orificios sumergidos"
+          }
+        ],
+        "b": [
+          "idraulica/teorema-di-bernoulli#3",
+          "idraulica/idrostatica#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "vaciado-de-un-depósito-con-nivel-de-agua-decreciente",
+            "titolo": "Vaciado de un depósito con nivel de agua decreciente"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Vaciado de depósitos con nivel de agua decreciente"
+          },
+          {
+            "n": 7,
+            "titolo": "Trasvase entre depósitos comunicantes"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#0",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "vertederos-de-pared-delgada",
+            "titolo": "Vertederos de pared delgada"
+          },
+          {
+            "id": "medición-de-caudales-con-vertederos",
+            "titolo": "Medición de caudales con vertederos"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Vertederos rectangulares y triangulares"
+          }
+        ],
+        "b": [
+          "precorso/esponenziali#0",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "vertederos-de-pared-gruesa-y-umbrales",
+            "titolo": "Vertederos de pared gruesa y umbrales"
+          }
+        ],
+        "s": [],
+        "b": [
+          "idraulica/teorema-di-bernoulli#1",
+          "precorso/esponenziali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "toberas-y-potencia-de-los-chorros",
+            "titolo": "Toberas y potencia de los chorros"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Toberas y potencia de los chorros"
+          }
+        ],
+        "b": [
+          "idraulica/lunghe-condotte#0",
+          "fisica-1/lavoro-ed-energia#0"
+        ]
+      }
+    ],
+    "idraulica/correnti-a-pelo-libero": [
+      {
+        "t": [
+          {
+            "id": "canales-y-flujo-en-lámina-libre",
+            "titolo": "Canales y flujo en lámina libre"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Geometría de la sección transversal de un canal"
+          }
+        ],
+        "b": [
+          "fisica-1/fluidi#0",
+          "precorso/goniometriche#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "flujo-uniforme",
+            "titolo": "Flujo uniforme"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Caudal en régimen uniforme"
+          }
+        ],
+        "b": [
+          "idraulica/perdite-di-carico#5",
+          "precorso/potenze-e-radici#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "curva-de-gasto-y-calado-normal",
+            "titolo": "Curva de gasto y calado normal"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Cálculo iterativo del calado normal"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sección-de-canal-hidráulicamente-óptima",
+            "titolo": "Sección de canal hidráulicamente óptima"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Secciones de canal hidráulicamente óptimas"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-específica",
+            "titolo": "Energía específica"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Calado crítico y energía específica mínima"
+          }
+        ],
+        "b": [
+          "idraulica/teorema-di-bernoulli#0",
+          "fisica-1/fluidi#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "flujo-subcrítico-y-supercrítico",
+            "titolo": "Flujo subcrítico y supercrítico"
+          },
+          {
+            "id": "celeridad-de-pequeñas-perturbaciones-superficiales",
+            "titolo": "Celeridad de pequeñas perturbaciones superficiales"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Régimen de flujo y calados alternos"
+          }
+        ],
+        "b": [
+          "fisica-1/moto-nel-piano#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "flujo-subcrítico-y-supercrítico",
+            "titolo": "Flujo subcrítico y supercrítico"
+          },
+          {
+            "id": "energía-específica",
+            "titolo": "Energía específica"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Régimen de flujo y calados alternos"
+          },
+          {
+            "n": 8,
+            "titolo": "Escalones de fondo y estrechamientos"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#2",
+          "idraulica/teorema-di-bernoulli#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "pendiente-crítica-y-clasificación-de-los-canales",
+            "titolo": "Pendiente crítica y clasificación de los canales"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Pendiente crítica y clasificación de los canales"
+          }
+        ],
+        "b": []
+      }
+    ],
+    "idraulica/profili-e-risalto": [
+      {
+        "t": [
+          {
+            "id": "flujo-permanente-gradualmente-variado",
+            "titolo": "Flujo permanente gradualmente variado"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Perfiles de la lámina de agua en pendientes suaves"
+          }
+        ],
+        "b": [
+          "idraulica/correnti-a-pelo-libero#2",
+          "idraulica/correnti-a-pelo-libero#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-ecuación-del-perfil",
+            "titolo": "La ecuación del perfil"
+          },
+          {
+            "id": "flujo-permanente-gradualmente-variado",
+            "titolo": "Flujo permanente gradualmente variado"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Perfiles de la lámina de agua en pendientes suaves"
+          }
+        ],
+        "b": [
+          "idraulica/teorema-di-bernoulli#0",
+          "analisi-1/derivate#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "clasificación-de-los-perfiles",
+            "titolo": "Clasificación de los perfiles"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Perfiles de la lámina de agua en pendientes suaves"
+          },
+          {
+            "n": 4,
+            "titolo": "Perfiles de la lámina de agua en pendientes fuertes"
+          }
+        ],
+        "b": [
+          "idraulica/correnti-a-pelo-libero#7",
+          "idraulica/correnti-a-pelo-libero#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "secciones-de-control-y-sentido-de-cálculo-del-perfil",
+            "titolo": "Secciones de control y sentido de cálculo del perfil"
+          },
+          {
+            "id": "clasificación-de-los-perfiles",
+            "titolo": "Clasificación de los perfiles"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Perfiles y resaltos en cambios de pendiente"
+          },
+          {
+            "n": 4,
+            "titolo": "Perfiles de la lámina de agua en pendientes fuertes"
+          }
+        ],
+        "b": [
+          "idraulica/correnti-a-pelo-libero#5",
+          "idraulica/correnti-a-pelo-libero#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-resalto-hidráulico",
+            "titolo": "El resalto hidráulico"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Calados conjugados de un resalto hidráulico"
+          },
+          {
+            "n": 8,
+            "titolo": "Resaltos hidráulicos en canales trapezoidales y triangulares"
+          }
+        ],
+        "b": [
+          "idraulica/equazione-globale#1",
+          "fisica-1/quantita-di-moto#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-resalto-hidráulico",
+            "titolo": "El resalto hidráulico"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Disipación de energía y longitud del resalto hidráulico"
+          }
+        ],
+        "b": [
+          "idraulica/correnti-a-pelo-libero#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ubicación-del-resalto-hidráulico",
+            "titolo": "Ubicación del resalto hidráulico"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Posición del resalto aguas abajo de una compuerta"
+          },
+          {
+            "n": 6,
+            "titolo": "Perfiles y resaltos en cambios de pendiente"
+          }
+        ],
+        "b": [
+          "idraulica/profili-e-risalto#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cálculo-de-perfiles-por-tramos",
+            "titolo": "Cálculo de perfiles por tramos"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Cálculo de perfiles por el método del paso directo"
+          }
+        ],
+        "b": [
+          "idraulica/correnti-a-pelo-libero#1",
+          "idraulica/teorema-di-bernoulli#3"
+        ]
+      }
+    ]
+  },
+  "errori": {}
+}

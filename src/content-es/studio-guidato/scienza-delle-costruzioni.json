@@ -1,0 +1,1953 @@
+{
+  "abilita": {
+    "scienza-delle-costruzioni/statica-vincoli": [
+      "Vínculos y diagrama de cuerpo libre",
+      "Momentos, pares y cambio del punto de referencia",
+      "Reacciones en vigas y voladizos",
+      "Resultantes de cargas distribuidas",
+      "Clasificación de los esquemas de apoyo",
+      "Rótulas internas y vigas Gerber",
+      "Reacciones negativas y apoyos unilaterales",
+      "Fuerzas horizontales en pórticos"
+    ],
+    "scienza-delle-costruzioni/sollecitazioni": [
+      "Convenios de signos y fibras traccionadas",
+      "Cortante y momento en vigas simplemente apoyadas",
+      "Vigas en voladizo y tramos en voladizo",
+      "Esfuerzo axil y cargas axiales",
+      "Relaciones entre carga, cortante y momento",
+      "Saltos debidos a fuerzas puntuales y pares concentrados",
+      "Pórticos, barras inclinadas y rótulas internas",
+      "Secciones más solicitadas"
+    ],
+    "scienza-delle-costruzioni/reticolari": [
+      "Modelo de cercha y barras sometidas a dos fuerzas",
+      "Recuento, inestabilidad e hiperestaticidad",
+      "Reacciones en los apoyos de la cercha",
+      "Método de los nudos",
+      "Barras sin carga",
+      "Método de las secciones de Ritter",
+      "Tensiones y variaciones de longitud",
+      "Desplazamientos de los nudos"
+    ],
+    "scienza-delle-costruzioni/geometria-sezioni": [
+      "Momento estático de un área",
+      "Centroide de secciones compuestas",
+      "Momentos de inercia de figuras elementales",
+      "Traslación de ejes y teorema de Steiner",
+      "Producto de inercia",
+      "Rotación de ejes y ejes principales",
+      "Momento polar y radios de giro",
+      "Módulo resistente y unidades"
+    ],
+    "scienza-delle-costruzioni/tensioni-deformazioni": [
+      "Vector tensión y fórmula de Cauchy",
+      "Equilibrio local y condiciones de contorno",
+      "Deformaciones a partir de desplazamientos y condiciones de compatibilidad",
+      "Planos girados y círculo de Mohr",
+      "Ley de Hooke y constantes elásticas",
+      "Estado de deformación plana",
+      "Rosetas extensométricas y deformaciones principales",
+      "Tensiones equivalentes de von Mises y Tresca"
+    ],
+    "scienza-delle-costruzioni/de-saint-venant": [
+      "Resultantes de las tensiones y principio de Saint-Venant",
+      "Tracción y compresión centradas",
+      "Flexión recta y fórmula de Navier",
+      "Flexión desviada, flexocompresión y núcleo central",
+      "Esfuerzo cortante y fórmula de Jourawski",
+      "Torsión de secciones circulares",
+      "Torsión de perfiles de pared delgada",
+      "Tensiones combinadas y criterio de von Mises"
+    ],
+    "scienza-delle-costruzioni/criteri-resistenza": [
+      "Tensiones principales en un estado plano",
+      "Círculos de Mohr y cortante máximo",
+      "Tensión equivalente de Tresca",
+      "Tensión equivalente de von Mises",
+      "Componente hidrostática y comparación de criterios para materiales dúctiles",
+      "Criterio de Rankine",
+      "Criterio de Coulomb-Mohr",
+      "Coeficiente de seguridad con carga proporcional"
+    ],
+    "scienza-delle-costruzioni/linea-elastica": [
+      "Deformada, desplazamientos y giros",
+      "Curvatura y momento flector",
+      "Condiciones en los apoyos",
+      "Continuidad, rótulas y discontinuidades",
+      "De la carga a la deformada",
+      "Flechas y giros en casos habituales",
+      "Rigidez a flexión variable",
+      "Superposición y flecha máxima"
+    ],
+    "scienza-delle-costruzioni/iperstatiche": [
+      "Grado de hiperestaticidad y sistema principal",
+      "Desplazamientos por el método de la carga unitaria",
+      "Voladizo apuntalado con una incógnita hiperestática",
+      "Vigas continuas, pórticos y arcos",
+      "Dos incógnitas hiperestáticas y matriz de flexibilidad",
+      "Asientos de los apoyos",
+      "Variaciones uniformes de temperatura",
+      "Curvatura térmica"
+    ],
+    "scienza-delle-costruzioni/metodi-energetici-spostamenti": [
+      "Energía elástica de deformación",
+      "Trabajo externo y teorema de Clapeyron",
+      "Reciprocidad de Betti y Maxwell",
+      "Desplazamientos por el teorema de Castigliano",
+      "Teorema de Menabrea e incógnitas hiperestáticas",
+      "Rigidez al giro en los extremos",
+      "Traslaciones impuestas y pórticos",
+      "Equilibrio de los nudos y método de los desplazamientos"
+    ],
+    "scienza-delle-costruzioni/stabilita": [
+      "Carga crítica y modos de pandeo de una barra biarticulada",
+      "Apoyos y longitud de pandeo",
+      "Ecuación general y condiciones de contorno",
+      "Pandeo en los dos planos principales",
+      "Esbeltez y tensión crítica",
+      "Equilibrio en la posición deformada e interpretación de resultados",
+      "Estimación de Rayleigh",
+      "Imperfecciones y excentricidad de la carga"
+    ],
+    "scienza-delle-costruzioni/lastre-piane": [
+      "Esfuerzos de membrana y equilibrio en el plano",
+      "Cinemática de Kirchhoff-Love",
+      "Rigidez a flexión y momentos",
+      "Esfuerzos cortantes y equilibrio transversal",
+      "Flexión cilíndrica",
+      "Condiciones en bordes y esquinas",
+      "Solución de Navier",
+      "Elección del modelo de placa"
+    ]
+  },
+  "rimandi": {
+    "scienza-delle-costruzioni/statica-vincoli": [
+      {
+        "t": [
+          {
+            "id": "apoyos-exteriores-y-diagramas-de-sólido-libre",
+            "titolo": "Apoyos exteriores y diagramas de sólido libre"
+          },
+          {
+            "id": "de-la-estructura-física-a-un-modelo-plano",
+            "titolo": "De la estructura física a un modelo plano"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Apoyos móviles sobre superficies inclinadas"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#3",
+          "fisica-1/leggi-di-newton#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-de-equilibrio-y-elección-del-centro-de-momentos",
+            "titolo": "Ecuaciones de equilibrio y elección del centro de momentos"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Vigas sometidas a pares concentrados"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6",
+          "fisica-1/corpo-rigido#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-de-equilibrio-y-elección-del-centro-de-momentos",
+            "titolo": "Ecuaciones de equilibrio y elección del centro de momentos"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vigas biapoyadas con cargas puntuales"
+          },
+          {
+            "n": 3,
+            "titolo": "Voladizos sometidos a fuerzas y pares"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#6",
+          "meccanica-razionale/statica-dei-sistemi#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cargas-distribuidas-y-resultantes-equivalentes",
+            "titolo": "Cargas distribuidas y resultantes equivalentes"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Vigas con cargas que varían linealmente"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/vettori-applicati#5",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "clasificación-de-las-disposiciones-de-apoyo",
+            "titolo": "Clasificación de las disposiciones de apoyo"
+          }
+        ],
+        "s": [],
+        "b": [
+          "meccanica-razionale/vincoli-e-coordinate-lagrangiane#2",
+          "statica/cinematica-dei-rigidi#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "rótulas-internas-y-vanos-suspendidos",
+            "titolo": "Rótulas internas y vanos suspendidos"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Vigas Gerber y vanos suspendidos"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/statica-dei-sistemi#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reacciones-negativas-y-apoyo-unilateral",
+            "titolo": "Reacciones negativas y apoyo unilateral"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Vigas con voladizos"
+          }
+        ],
+        "b": [
+          "fisica-1/corpo-rigido#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerzas-horizontales-en-pórticos",
+            "titolo": "Fuerzas horizontales en pórticos"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Pórticos con cargas excéntricas"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#6"
+        ]
+      }
+    ],
+    "scienza-delle-costruzioni/sollecitazioni": [
+      {
+        "t": [
+          {
+            "id": "esfuerzos-y-momentos-internos-y-sus-sentidos-positivos",
+            "titolo": "Esfuerzos y momentos internos y sus sentidos positivos"
+          }
+        ],
+        "s": [],
+        "b": [
+          "meccanica-razionale/vettori-applicati#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "método-de-las-secciones",
+            "titolo": "Método de las secciones"
+          },
+          {
+            "id": "lectura-conjunta-de-los-diagramas",
+            "titolo": "Lectura conjunta de los diagramas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Vigas bajo cargas puntuales"
+          },
+          {
+            "n": 2,
+            "titolo": "Vigas bajo carga uniforme"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/statica-vincoli#2",
+          "meccanica-razionale/vettori-applicati#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "método-de-las-secciones",
+            "titolo": "Método de las secciones"
+          },
+          {
+            "id": "extremos-rótulas-y-condiciones-en-los-extremos-de-la-viga",
+            "titolo": "Extremos, rótulas y condiciones en los extremos de la viga"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Voladizos sometidos a varias cargas"
+          },
+          {
+            "n": 6,
+            "titolo": "Vigas con voladizos"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/statica-vincoli#2",
+          "meccanica-razionale/vettori-applicati#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "esfuerzos-y-momentos-internos-y-sus-sentidos-positivos",
+            "titolo": "Esfuerzos y momentos internos y sus sentidos positivos"
+          },
+          {
+            "id": "método-de-las-secciones",
+            "titolo": "Método de las secciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Vigas bajo cargas axiales y transversales"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuaciones-locales-y-áreas-con-signo",
+            "titolo": "Ecuaciones locales y áreas con signo"
+          },
+          {
+            "id": "lectura-conjunta-de-los-diagramas",
+            "titolo": "Lectura conjunta de los diagramas"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Vigas bajo carga uniforme"
+          },
+          {
+            "n": 4,
+            "titolo": "Vigas con cargas que varían linealmente"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4",
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "saltos-y-límites-unilaterales",
+            "titolo": "Saltos y límites unilaterales"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Vigas sometidas a pares concentrados"
+          },
+          {
+            "n": 1,
+            "titolo": "Vigas bajo cargas puntuales"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/vettori-applicati#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ejes-locales-en-pórticos",
+            "titolo": "Ejes locales en pórticos"
+          },
+          {
+            "id": "extremos-rótulas-y-condiciones-en-los-extremos-de-la-viga",
+            "titolo": "Extremos, rótulas y condiciones en los extremos de la viga"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Pórticos en voladizo y ejes locales"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/statica-vincoli#5",
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "secciones-críticas-en-los-diagramas",
+            "titolo": "Secciones críticas en los diagramas"
+          },
+          {
+            "id": "extremos-rótulas-y-condiciones-en-los-extremos-de-la-viga",
+            "titolo": "Extremos, rótulas y condiciones en los extremos de la viga"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Vigas bajo carga uniforme"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#3"
+        ]
+      }
+    ],
+    "scienza-delle-costruzioni/reticolari": [
+      {
+        "t": [
+          {
+            "id": "de-la-estructura-a-las-barras-articuladas",
+            "titolo": "De la estructura a las barras articuladas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Cerchas triangulares bajo cargas verticales"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/vettori-applicati#7",
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "estabilidad-apoyos-y-número-de-barras",
+            "titolo": "Estabilidad, apoyos y número de barras"
+          },
+          {
+            "id": "equilibrio-y-desplazamiento-admisible",
+            "titolo": "Equilibrio y desplazamiento admisible"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Paneles y direcciones de las reacciones de apoyo"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/statica-vincoli#4",
+          "algebra-lineare/sistemi-lineari#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reacciones-de-apoyo-y-método-de-los-nudos",
+            "titolo": "Reacciones de apoyo y método de los nudos"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Cerchas triangulares bajo cargas horizontales"
+          },
+          {
+            "n": 7,
+            "titolo": "Secciones bajo cargas horizontales"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/statica-vincoli#1",
+          "meccanica-razionale/vettori-applicati#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reacciones-de-apoyo-y-método-de-los-nudos",
+            "titolo": "Reacciones de apoyo y método de los nudos"
+          },
+          {
+            "id": "comprobación-de-los-esfuerzos-calculados-en-las-barras",
+            "titolo": "Comprobación de los esfuerzos calculados en las barras"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Cerchas triangulares bajo cargas verticales"
+          },
+          {
+            "n": 2,
+            "titolo": "Cerchas triangulares bajo cargas horizontales"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/statica-dei-sistemi#0",
+          "fisica-1/grandezze-e-vettori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "barras-de-esfuerzo-nulo-y-transmisión-de-cargas",
+            "titolo": "Barras de esfuerzo nulo y transmisión de cargas"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Barras de esfuerzo nulo en nudos sin carga"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/statica-dei-sistemi#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "secciones-de-ritter-y-elección-del-centro-de-momentos",
+            "titolo": "Secciones de Ritter y elección del centro de momentos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Cálculo de momentos por el método de Ritter"
+          },
+          {
+            "n": 6,
+            "titolo": "Diagonales entre cordones paralelos"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/vettori-applicati#0",
+          "scienza-delle-costruzioni/statica-vincoli#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tensiones-y-variaciones-de-longitud",
+            "titolo": "Tensiones y variaciones de longitud"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Deformación de tirantes y puntales"
+          }
+        ],
+        "b": [
+          "fisica-1/leggi-di-newton#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "equilibrio-y-desplazamiento-admisible",
+            "titolo": "Equilibrio y desplazamiento admisible"
+          },
+          {
+            "id": "tensiones-y-variaciones-de-longitud",
+            "titolo": "Tensiones y variaciones de longitud"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Paneles y direcciones de las reacciones de apoyo"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/cinematica-del-rigido#3",
+          "fisica-1/grandezze-e-vettori#5"
+        ]
+      }
+    ],
+    "scienza-delle-costruzioni/geometria-sezioni": [
+      {
+        "t": [
+          {
+            "id": "área-y-momentos-estáticos-de-área",
+            "titolo": "Área y momentos estáticos de área"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Momentos estáticos de áreas completas y parciales"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "centroide-y-simetría",
+            "titolo": "Centroide y simetría"
+          },
+          {
+            "id": "sumar-y-restar-áreas",
+            "titolo": "Sumar y restar áreas"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Centroides de secciones con recortes"
+          },
+          {
+            "n": 1,
+            "titolo": "Sección en T y sección rectangular hueca"
+          }
+        ],
+        "b": [
+          "meccanica-razionale/geometria-delle-masse#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "momentos-de-inercia-de-área",
+            "titolo": "Momentos de inercia de área"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Momentos de inercia de secciones huecas"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "traslado-a-un-eje-paralelo",
+            "titolo": "Traslado a un eje paralelo"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Momentos de inercia respecto a ejes trasladados"
+          },
+          {
+            "n": 1,
+            "titolo": "Sección en T y sección rectangular hueca"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "producto-de-inercia",
+            "titolo": "Producto de inercia"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Productos de inercia de secciones asimétricas"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "rotación-y-ejes-principales",
+            "titolo": "Rotación y ejes principales"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Momentos de inercia respecto a ejes girados y principales"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#1",
+          "algebra-lineare/autovalori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "momento-polar-y-radios-de-giro",
+            "titolo": "Momento polar y radios de giro"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Radios de giro de las secciones simétricas"
+          },
+          {
+            "n": 5,
+            "titolo": "Momentos de inercia de secciones huecas"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "módulos-resistentes-en-las-fibras-extremas-y-comprobación-de-unidades",
+            "titolo": "Módulos resistentes en las fibras extremas y comprobación de unidades"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Sección en T y sección rectangular hueca"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
+      }
+    ],
+    "scienza-delle-costruzioni/tensioni-deformazioni": [
+      {
+        "t": [
+          {
+            "id": "vector-de-tensión-y-tensor-de-tensiones-de-cauchy",
+            "titolo": "Vector de tensión y tensor de tensiones de Cauchy"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Descomposición de los vectores de tensión"
+          }
+        ],
+        "b": [
+          "fisica-1/grandezze-e-vettori#5",
+          "algebra-lineare/matrici#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "equilibrio-en-un-continuo",
+            "titolo": "Equilibrio en un continuo"
+          },
+          {
+            "id": "vector-de-tensión-y-tensor-de-tensiones-de-cauchy",
+            "titolo": "Vector de tensión y tensor de tensiones de Cauchy"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Equilibrio de campos de tensión plana"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "desplazamientos-deformaciones-y-compatibilidad",
+            "titolo": "Desplazamientos, deformaciones y compatibilidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Deformaciones a partir de campos de desplazamiento"
+          },
+          {
+            "n": 8,
+            "titolo": "Compatibilidad y cambios de volumen"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "analisi-2/calcolo-differenziale#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tensiones-sobre-un-plano-inclinado",
+            "titolo": "Tensiones sobre un plano inclinado"
+          },
+          {
+            "id": "círculo-de-mohr-y-direcciones-principales",
+            "titolo": "Círculo de Mohr y direcciones principales"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Círculos de Mohr y tensiones tangenciales máximas"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#1",
+          "algebra-lineare/autovalori#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "elasticidad-lineal-y-tensión-plana",
+            "titolo": "Elasticidad lineal y tensión plana"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Problemas de tensión plana"
+          },
+          {
+            "n": 8,
+            "titolo": "Compatibilidad y cambios de volumen"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "deformación-plana",
+            "titolo": "Deformación plana"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Problemas de deformación plana"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "deformaciones-principales-y-roseta-de-galgas-extensométricas",
+            "titolo": "Deformaciones principales y roseta de galgas extensométricas"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Lecturas de rosetas rectangulares de galgas extensométricas"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "de-las-tensiones-a-un-control-de-resistencia",
+            "titolo": "De las tensiones a un control de resistencia"
+          },
+          {
+            "id": "círculo-de-mohr-y-direcciones-principales",
+            "titolo": "Círculo de Mohr y direcciones principales"
+          }
+        ],
+        "s": [],
+        "b": []
+      }
+    ],
+    "scienza-delle-costruzioni/de-saint-venant": [
+      {
+        "t": [
+          {
+            "id": "de-los-esfuerzos-y-momentos-internos-a-las-tensiones",
+            "titolo": "De los esfuerzos y momentos internos a las tensiones"
+          }
+        ],
+        "s": [],
+        "b": [
+          "meccanica-razionale/vettori-applicati#2",
+          "scienza-delle-costruzioni/sollecitazioni#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tracción-y-compresión-centradas",
+            "titolo": "Tracción y compresión centradas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Tirantes y puntales sometidos a carga axial centrada"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/tensioni-deformazioni#4",
+          "scienza-delle-costruzioni/sollecitazioni#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "flexión-respecto-a-un-eje-principal-y-fórmula-de-la-flexión",
+            "titolo": "Flexión respecto a un eje principal y fórmula de la flexión"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Tensiones en las fibras extremas en flexión uniaxial"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/geometria-sezioni#1",
+          "scienza-delle-costruzioni/sollecitazioni#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "flexión-asimétrica-y-compresión-excéntrica",
+            "titolo": "Flexión asimétrica y compresión excéntrica"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Flexión biaxial y cargas excéntricas"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/geometria-sezioni#5",
+          "meccanica-razionale/vettori-applicati#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cortante-transversal-y-fórmula-de-jourawski",
+            "titolo": "Cortante transversal y fórmula de Jourawski"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Cortante transversal en secciones rectangulares y en I"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/geometria-sezioni#0",
+          "scienza-delle-costruzioni/geometria-sezioni#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "torsión-de-secciones-circulares",
+            "titolo": "Torsión de secciones circulares"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Torsión de ejes macizos y huecos"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/geometria-sezioni#6",
+          "scienza-delle-costruzioni/tensioni-deformazioni#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "secciones-cerradas-de-pared-delgada",
+            "titolo": "Secciones cerradas de pared delgada"
+          },
+          {
+            "id": "secciones-abiertas-de-pared-delgada",
+            "titolo": "Secciones abiertas de pared delgada"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Torsión de secciones cerradas de una sola celda"
+          },
+          {
+            "n": 7,
+            "titolo": "Torsión de secciones abiertas de pared delgada"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/tensioni-deformazioni#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "combinación-de-tensiones-en-un-punto",
+            "titolo": "Combinación de tensiones en un punto"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Tensiones combinadas en una sección transversal"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/tensioni-deformazioni#3"
+        ]
+      }
+    ],
+    "scienza-delle-costruzioni/criteri-resistenza": [
+      {
+        "t": [
+          {
+            "id": "del-tensor-de-tensiones-a-las-tensiones-principales",
+            "titolo": "Del tensor de tensiones a las tensiones principales"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Estados de tensión plana y tensiones principales"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/tensioni-deformazioni#3",
+          "algebra-lineare/autovalori#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "los-tres-círculos-de-mohr",
+            "titolo": "Los tres círculos de Mohr"
+          }
+        ],
+        "s": [],
+        "b": [
+          "scienza-delle-costruzioni/tensioni-deformazioni#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-criterio-de-tresca",
+            "titolo": "El criterio de Tresca"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Tensiones equivalentes de Tresca"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/tensioni-deformazioni#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-criterio-de-von-mises",
+            "titolo": "El criterio de von Mises"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Tensiones equivalentes de Von Mises"
+          },
+          {
+            "n": 3,
+            "titolo": "Estados de tensión plana y tensiones principales"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/de-saint-venant#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tensión-hidrostática-y-comparación-de-criterios-de-plastificación-de-materiales-dúctiles",
+            "titolo": "Tensión hidrostática y comparación de criterios de plastificación de materiales dúctiles"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Variación hidrostática de un estado tensional"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "el-criterio-de-rankine",
+            "titolo": "El criterio de Rankine"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Índices de aprovechamiento según Rankine"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/tensioni-deformazioni#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-criterio-de-coulomb-mohr",
+            "titolo": "El criterio de Coulomb-Mohr"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Estados tensionales mixtos según Coulomb–Mohr"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "factor-de-seguridad-y-limitaciones-de-la-comparación",
+            "titolo": "Factor de seguridad y limitaciones de la comparación"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Factores de seguridad bajo carga proporcional"
+          },
+          {
+            "n": 8,
+            "titolo": "Combinación de tracción y cortante"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/tensioni-deformazioni#7"
+        ]
+      }
+    ],
+    "scienza-delle-costruzioni/linea-elastica": [
+      {
+        "t": [
+          {
+            "id": "geometría-de-la-viga-deformada",
+            "titolo": "Geometría de la viga deformada"
+          }
+        ],
+        "s": [],
+        "b": [
+          "analisi-1/derivate#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "curvatura-momento-y-rigidez",
+            "titolo": "Curvatura, momento y rigidez"
+          }
+        ],
+        "s": [],
+        "b": [
+          "scienza-delle-costruzioni/sollecitazioni#1",
+          "scienza-delle-costruzioni/geometria-sezioni#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "condiciones-en-apoyos-y-extremos-de-la-viga",
+            "titolo": "Condiciones en apoyos y extremos de la viga"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Voladizos con cargas puntuales"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/statica-vincoli#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "continuidad-rótulas-y-saltos",
+            "titolo": "Continuidad, rótulas y saltos"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Saltos y condiciones de continuidad en una rótula"
+          },
+          {
+            "n": 4,
+            "titolo": "Vigas biapoyadas bajo carga asimétrica"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/sollecitazioni#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "de-la-intensidad-de-la-carga-a-la-deformada",
+            "titolo": "De la intensidad de la carga a la deformada"
+          },
+          {
+            "id": "condiciones-en-apoyos-y-extremos-de-la-viga",
+            "titolo": "Condiciones en apoyos y extremos de la viga"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Voladizos con cargas distribuidas"
+          }
+        ],
+        "b": [
+          "statica/equazioni-indefinite#1",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cuatro-configuraciones-de-viga-comunes",
+            "titolo": "Cuatro configuraciones de viga comunes"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Voladizos con cargas puntuales"
+          },
+          {
+            "n": 3,
+            "titolo": "Vigas biapoyadas bajo carga simétrica"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/sollecitazioni#1",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "rigidez-a-flexión-variable",
+            "titolo": "Rigidez a flexión variable"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Vigas con rigidez a la flexión variable"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "superposición-simetría-y-posición-de-la-flecha-máxima",
+            "titolo": "Superposición, simetría y posición de la flecha máxima"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Superposición de cargas y asientos de los apoyos"
+          },
+          {
+            "n": 8,
+            "titolo": "Flecha máxima fuera del centro del vano"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#3"
+        ]
+      }
+    ],
+    "scienza-delle-costruzioni/iperstatiche": [
+      {
+        "t": [
+          {
+            "id": "equilibrio-y-compatibilidad",
+            "titolo": "Equilibrio y compatibilidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Reacciones en vigas empotradas y apoyadas"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/statica-vincoli#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "trabajo-virtual-y-cargas-unitarias",
+            "titolo": "Trabajo virtual y cargas unitarias"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Flechas y giros por el método de la carga unitaria"
+          },
+          {
+            "n": 2,
+            "titolo": "Desplazamientos axiales y componentes de desplazamiento"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/sollecitazioni#1",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "una-fuerza-hiperestática",
+            "titolo": "Una fuerza hiperestática"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Reacciones en vigas empotradas y apoyadas"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/linea-elastica#5",
+          "scienza-delle-costruzioni/statica-vincoli#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "una-fuerza-hiperestática",
+            "titolo": "Una fuerza hiperestática"
+          },
+          {
+            "id": "equilibrio-y-compatibilidad",
+            "titolo": "Equilibrio y compatibilidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Apoyos intermedios y rigidez por tramos"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/linea-elastica#5",
+          "scienza-delle-costruzioni/sollecitazioni#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "dos-incógnitas-hiperestáticas-y-matriz-de-flexibilidad",
+            "titolo": "Dos incógnitas hiperestáticas y matriz de flexibilidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Vigas con dos incógnitas hiperestáticas"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#1",
+          "scienza-delle-costruzioni/linea-elastica#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "asientos-prescritos-de-los-apoyos",
+            "titolo": "Asientos prescritos de los apoyos"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Reacciones debidas a asientos prescritos"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/linea-elastica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cambios-de-temperatura-y-expansión-restringida",
+            "titolo": "Cambios de temperatura y expansión restringida"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Barras con dilatación axial impedida"
+          }
+        ],
+        "b": [
+          "fisica-1/primo-principio#0",
+          "scienza-delle-costruzioni/tensioni-deformazioni#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "curvatura-térmica-y-verificación-de-resultados",
+            "titolo": "Curvatura térmica y verificación de resultados"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Apoyos y gradientes de temperatura"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/linea-elastica#1"
+        ]
+      }
+    ],
+    "scienza-delle-costruzioni/metodi-energetici-spostamenti": [
+      {
+        "t": [
+          {
+            "id": "energía-de-deformación-en-las-barras",
+            "titolo": "Energía de deformación en las barras"
+          },
+          {
+            "id": "energía-de-deformación-por-flexión-y-trabajo-externo",
+            "titolo": "Energía de deformación por flexión y trabajo externo"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Energía de deformación en barras y vigas"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/sollecitazioni#1",
+          "analisi-1/integrali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-de-deformación-por-flexión-y-trabajo-externo",
+            "titolo": "Energía de deformación por flexión y trabajo externo"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Trabajo externo y reciprocidad"
+          }
+        ],
+        "b": [
+          "fisica-1/lavoro-ed-energia#1",
+          "meccanica-razionale/lavori-virtuali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "los-teoremas-de-reciprocidad-de-betti-y-maxwell",
+            "titolo": "Los teoremas de reciprocidad de Betti y Maxwell"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Trabajo externo y reciprocidad"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/linea-elastica#5",
+          "fisica-1/lavoro-ed-energia#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "derivadas-de-la-energía-y-cargas-auxiliares",
+            "titolo": "Derivadas de la energía y cargas auxiliares"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Desplazamientos y giros debidos a cargas en el extremo"
+          },
+          {
+            "n": 4,
+            "titolo": "Flechas a partir de fuerzas auxiliares"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/sollecitazioni#6",
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teorema-de-menabrea-y-fuerzas-hiperestáticas",
+            "titolo": "Teorema de Menabrea y fuerzas hiperestáticas"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Reacciones en vigas con apoyos adicionales"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/iperstatiche#0",
+          "scienza-delle-costruzioni/statica-vincoli#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "rigidez-en-los-extremos-de-una-viga",
+            "titolo": "Rigidez en los extremos de una viga"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Momentos debidos a giros prescritos"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/linea-elastica#2",
+          "scienza-delle-costruzioni/sollecitazioni#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "traslaciones-y-rótulas",
+            "titolo": "Traslaciones y rótulas"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Traslaciones de vigas y pórticos"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/linea-elastica#2",
+          "scienza-delle-costruzioni/statica-vincoli#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "equilibrio-de-nudos-y-método-de-los-desplazamientos",
+            "titolo": "Equilibrio de nudos y método de los desplazamientos"
+          },
+          {
+            "id": "comprobación-de-las-ecuaciones-del-sistema",
+            "titolo": "Comprobación de las ecuaciones del sistema"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Giros de los nudos de vigas continuas"
+          }
+        ],
+        "b": [
+          "algebra-lineare/sistemi-lineari#1",
+          "scienza-delle-costruzioni/statica-vincoli#1"
+        ]
+      }
+    ],
+    "scienza-delle-costruzioni/stabilita": [
+      {
+        "t": [
+          {
+            "id": "columnas-biarticuladas-y-fórmula-de-euler",
+            "titolo": "Columnas biarticuladas y fórmula de Euler"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Cargas críticas de columnas biarticuladas"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#4",
+          "scienza-delle-costruzioni/linea-elastica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "condiciones-en-los-extremos-y-longitud-efectiva-de-pandeo",
+            "titolo": "Condiciones en los extremos y longitud efectiva de pandeo"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Cargas críticas con empotramientos y apoyos guiados"
+          },
+          {
+            "n": 3,
+            "titolo": "Modos superiores y arriostramientos intermedios"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/statica-vincoli#0",
+          "scienza-delle-costruzioni/linea-elastica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ecuación-general-y-fuerzas-en-los-extremos",
+            "titolo": "Ecuación general y fuerzas en los extremos"
+          }
+        ],
+        "s": [],
+        "b": [
+          "scienza-delle-costruzioni/linea-elastica#4",
+          "analisi-1/equazioni-differenziali#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "dos-planos-de-pandeo",
+            "titolo": "Dos planos de pandeo"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "El pandeo en los dos planos principales"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/geometria-sezioni#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "esbeltez-y-régimen-elástico",
+            "titolo": "Esbeltez y régimen elástico"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Esbeltez y límites del comportamiento elástico"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/geometria-sezioni#6",
+          "scienza-delle-costruzioni/tensioni-deformazioni#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "de-la-compresión-axial-al-equilibrio-en-la-configuración-deformada",
+            "titolo": "De la compresión axial al equilibrio en la configuración deformada"
+          },
+          {
+            "id": "interpretar-un-análisis-de-estabilidad",
+            "titolo": "Interpretar un análisis de estabilidad"
+          }
+        ],
+        "s": [],
+        "b": [
+          "meccanica-razionale/stabilita-e-oscillazioni#2",
+          "meccanica-razionale/stabilita-e-oscillazioni#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-y-estimación-de-rayleigh",
+            "titolo": "Energía y estimación de Rayleigh"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Estimaciones de Rayleigh para barras comprimidas"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/metodi-energetici-spostamenti#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "imperfecciones-y-amplificación-de-la-flecha",
+            "titolo": "Imperfecciones y amplificación de la flecha"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Amplificación de las imperfecciones iniciales"
+          },
+          {
+            "n": 8,
+            "titolo": "Barras sometidas a cargas de excentricidad constante"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/de-saint-venant#3",
+          "scienza-delle-costruzioni/linea-elastica#1"
+        ]
+      }
+    ],
+    "scienza-delle-costruzioni/lastre-piane": [
+      {
+        "t": [
+          {
+            "id": "plano-medio-y-comportamiento-de-membrana",
+            "titolo": "Plano medio y comportamiento de membrana"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Fuerza de membrana resultante en placas planas"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4",
+          "scienza-delle-costruzioni/tensioni-deformazioni#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "hipótesis-de-kirchhofflove",
+            "titolo": "Hipótesis de Kirchhoff–Love"
+          }
+        ],
+        "s": [],
+        "b": [
+          "scienza-delle-costruzioni/tensioni-deformazioni#2",
+          "analisi-2/calcolo-differenziale#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "rigidez-de-la-placa-y-momentos-resultantes",
+            "titolo": "Rigidez de la placa y momentos resultantes"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Rigidez a flexión de placas isótropas"
+          },
+          {
+            "n": 3,
+            "titolo": "Momentos de placa y curvaturas"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/tensioni-deformazioni#4",
+          "scienza-delle-costruzioni/geometria-sezioni#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "equilibrio-transversal-y-esfuerzos-cortantes",
+            "titolo": "Equilibrio transversal y esfuerzos cortantes"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Esfuerzos cortantes a partir de campos de momentos"
+          }
+        ],
+        "b": [
+          "analisi-2/calcolo-differenziale#0",
+          "scienza-delle-costruzioni/sollecitazioni#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "flexión-cilíndrica",
+            "titolo": "Flexión cilíndrica"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Franjas simplemente apoyadas y empotradas"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/linea-elastica#2",
+          "scienza-delle-costruzioni/sollecitazioni#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "condiciones-en-bordes-y-esquinas",
+            "titolo": "Condiciones en bordes y esquinas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Bordes empotrados y libres"
+          }
+        ],
+        "b": [
+          "scienza-delle-costruzioni/linea-elastica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "placas-rectangulares-y-solución-de-navier",
+            "titolo": "Placas rectangulares y solución de Navier"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Placas bajo carga sinusoidal"
+          },
+          {
+            "n": 8,
+            "titolo": "Cargas uniformes en la serie de Navier"
+          }
+        ],
+        "b": [
+          "analisi-2/integrali-doppi-e-tripli#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "elegir-un-modelo-y-comprobar-los-resultados",
+            "titolo": "Elegir un modelo y comprobar los resultados"
+          },
+          {
+            "id": "hipótesis-de-kirchhofflove",
+            "titolo": "Hipótesis de Kirchhoff–Love"
+          }
+        ],
+        "s": [],
+        "b": [
+          "scienza-delle-costruzioni/linea-elastica#1"
+        ]
+      }
+    ]
+  },
+  "errori": {}
+}
