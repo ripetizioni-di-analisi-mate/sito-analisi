@@ -86,7 +86,7 @@ export function venn(attr) {
     return c ? `<text class="elementi" x="${c[0]}" y="${c[1] + 6}" text-anchor="middle">${esc(el.trim().replace(/,/g, ', '))}</text>` : '';
   }).join('');
 
-  const descr = attr.titolo || (attr.inglese ? 'Venn diagram' : 'Diagramma di Venn');
+  const descr = attr.titolo || (attr.inglese ? 'Venn diagram' : attr.spagnolo ? 'Diagrama de Venn' : 'Diagramma di Venn');
   return `<figure class="grafico venn"><svg viewBox="0 0 ${S.W} ${S.H}" style="max-width: 480px" role="img" aria-label="${esc(testoSemplice(descr))}">
 <defs>${clip}${maschere}</defs>
 ${universo}${colori}${contorni}${etichette}${elementi}

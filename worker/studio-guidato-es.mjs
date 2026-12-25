@@ -1,3 +1,4 @@
+import SG_LOGICA_CONCORSI from '../src/content-es/studio-guidato/logica-concorsi.json' with { type: 'json' };
 import SG_STATICA from '../src/content-es/studio-guidato/statica.json' with { type: 'json' };
 import SG_MECCANICA_RAZIONALE from '../src/content-es/studio-guidato/meccanica-razionale.json' with { type: 'json' };
 import SG_SCIENZA_DELLE_COSTRUZIONI from '../src/content-es/studio-guidato/scienza-delle-costruzioni.json' with { type: 'json' };
@@ -21,9 +22,9 @@ import { ARGOMENTI_ES, MATERIE_ES } from '../src/data/materie-es.ts';
 
 // I dati del corso completo hanno precedenza sulle traduzioni delle sole basi.
 export const DATI_ES = {
-  abilita: { ...SG_STATICA.abilita, ...SG_MECCANICA_RAZIONALE.abilita, ...SG_SCIENZA_DELLE_COSTRUZIONI.abilita, ...SG_IDRAULICA.abilita, ...SG_MATEMATICA_GENERALE.abilita, ...SG_ALGEBRA_LINEARE.abilita, ...BASES_FISICA_II.abilita, ...FISICA_II.abilita, ...FISICA.abilita, ...BASES_III.abilita, ...ANALISIS_III.abilita, ...CALCULO_II.abilita, ...CALCULO.abilita, ...BASES.abilita },
+  abilita: { ...SG_LOGICA_CONCORSI.abilita, ...SG_STATICA.abilita, ...SG_MECCANICA_RAZIONALE.abilita, ...SG_SCIENZA_DELLE_COSTRUZIONI.abilita, ...SG_IDRAULICA.abilita, ...SG_MATEMATICA_GENERALE.abilita, ...SG_ALGEBRA_LINEARE.abilita, ...BASES_FISICA_II.abilita, ...FISICA_II.abilita, ...FISICA.abilita, ...BASES_III.abilita, ...ANALISIS_III.abilita, ...CALCULO_II.abilita, ...CALCULO.abilita, ...BASES.abilita },
   errori: { ...SG_MATEMATICA_GENERALE.errori, ...SG_ALGEBRA_LINEARE.errori, ...FISICA_II.errori, ...FISICA.errori, ...ANALISIS_III.errori, ...CALCULO_II.errori, ...CALCULO.errori, ...BASES.errori },
-  rimandi: { ...SG_STATICA.rimandi, ...SG_MECCANICA_RAZIONALE.rimandi, ...SG_SCIENZA_DELLE_COSTRUZIONI.rimandi, ...SG_IDRAULICA.rimandi, ...SG_MATEMATICA_GENERALE.rimandi, ...SG_ALGEBRA_LINEARE.rimandi, ...BASES_FISICA_II.rimandi, ...FISICA_II.rimandi, ...FISICA.rimandi, ...BASES_III.rimandi, ...ANALISIS_III.rimandi, ...CALCULO_II.rimandi, ...CALCULO.rimandi, ...BASES.rimandi },
+  rimandi: { ...SG_LOGICA_CONCORSI.rimandi, ...SG_STATICA.rimandi, ...SG_MECCANICA_RAZIONALE.rimandi, ...SG_SCIENZA_DELLE_COSTRUZIONI.rimandi, ...SG_IDRAULICA.rimandi, ...SG_MATEMATICA_GENERALE.rimandi, ...SG_ALGEBRA_LINEARE.rimandi, ...BASES_FISICA_II.rimandi, ...FISICA_II.rimandi, ...FISICA.rimandi, ...BASES_III.rimandi, ...ANALISIS_III.rimandi, ...CALCULO_II.rimandi, ...CALCULO.rimandi, ...BASES.rimandi },
 };
 for (const basi of [BASES_II, BASES_MATEMATICA_GENERALE, BASES_ALGEBRA_LINEARE, BASES_FISICA, BASES_III, BASES_FISICA_II]) {
   for (const [ma, integrazioni] of Object.entries(basi.errori)) {

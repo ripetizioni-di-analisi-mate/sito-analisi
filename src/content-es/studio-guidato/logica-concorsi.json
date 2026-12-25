@@ -1,0 +1,1220 @@
+{
+  "abilita": {
+    "logica-concorsi/insiemi-e-venn": [
+      "Conjuntos, elementos y subconjuntos",
+      "Unión, intersección y diferencia",
+      "Complemento de un conjunto y leyes de De Morgan",
+      "Relaciones entre categorías",
+      "Recuento de elementos en dos conjuntos",
+      "Fórmula de inclusión y exclusión para tres conjuntos",
+      "Elementos que pertenecen exactamente a uno o a dos conjuntos",
+      "Mínimo y máximo de elementos en la intersección"
+    ],
+    "logica-concorsi/connettivi-e-negazioni": [
+      "Valor de verdad de las proposiciones compuestas",
+      "Disyunción inclusiva y exclusiva",
+      "Leyes de De Morgan y proposiciones equivalentes",
+      "Implicación y doble implicación",
+      "Negación de la implicación y de la doble implicación",
+      "Proposiciones equivalentes a una implicación",
+      "Del lenguaje natural a los conectores lógicos",
+      "Tautologías y contradicciones"
+    ],
+    "logica-concorsi/condizioni-necessarie-e-sufficienti": [
+      "Cómo distinguir una condición suficiente de una necesaria",
+      "Situaciones que incumplen una regla",
+      "Condición necesaria y suficiente",
+      "Cómo expresar enunciados mediante implicaciones",
+      "Modus ponens y modus tollens",
+      "Deducciones inválidas",
+      "Cadenas de implicaciones",
+      "Reglamentos y convocatorias"
+    ],
+    "logica-concorsi/sillogismi": [
+      "Qué significan «algunos» y «todos»",
+      "Las cuatro formas de las proposiciones categóricas y sus equivalencias",
+      "Negación de proposiciones con cuantificadores",
+      "Cuadro de oposición",
+      "Silogismos con premisas universales",
+      "Silogismos con una premisa particular",
+      "Validez y contraejemplos"
+    ],
+    "logica-concorsi/ragionamento-numerico": [
+      "Ángulo entre las agujas del reloj",
+      "Relojes que se adelantan o se atrasan",
+      "Duraciones, paso por la medianoche y husos horarios",
+      "Meses y años bisiestos",
+      "Día de la semana al cabo de n días",
+      "Posiciones en una fila y ordenaciones",
+      "Principio del palomar y análisis del peor caso",
+      "Parentescos y diferencias de edad"
+    ],
+    "logica-concorsi/problemi-di-deduzione": [
+      "Tablas de deducción",
+      "Disposiciones en fila",
+      "Disposiciones alrededor de una mesa",
+      "Turnos y calendarios",
+      "Personas que dicen la verdad y personas que mienten",
+      "Cómo identificar al responsable a partir de afirmaciones verdaderas",
+      "Preguntas sobre las opciones de respuesta"
+    ],
+    "logica-concorsi/logica-verbale": [
+      "Cómo resolver analogías con una frase que relacione los términos",
+      "Analogías entre pares de palabras",
+      "Identificación de la palabra que no encaja",
+      "Conectores y palabras que faltan",
+      "Comprensión lectora con enunciados verdaderos, falsos o que no se pueden deducir",
+      "Cuantificadores y palabras clave en un texto",
+      "Conclusión y supuesto implícito",
+      "Cómo reforzar o debilitar un argumento"
+    ],
+    "logica-concorsi/ragionamento-figurale": [
+      "Rotación y reflexión de una figura",
+      "Series de figuras",
+      "Matrices por filas y por columnas",
+      "Matrices con superposición de figuras",
+      "Identificación de la figura que no encaja",
+      "Figuras giradas o reflejadas",
+      "Desarrollos planos del cubo",
+      "Recuento de figuras y cubos pequeños"
+    ]
+  },
+  "rimandi": {
+    "logica-concorsi/insiemi-e-venn": [
+      {
+        "t": [
+          {
+            "id": "conjuntos-y-elementos",
+            "titolo": "Conjuntos y elementos"
+          },
+          {
+            "id": "subconjuntos-el-conjunto-vacío-y-el-conjunto-universal",
+            "titolo": "Subconjuntos, el conjunto vacío y el conjunto universal"
+          }
+        ],
+        "s": [],
+        "b": [
+          "precorso/logica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "operaciones-con-conjuntos",
+            "titolo": "Operaciones con conjuntos"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Operaciones con conjuntos definidos por extensión"
+          }
+        ],
+        "b": [
+          "precorso/logica#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "operaciones-con-conjuntos",
+            "titolo": "Operaciones con conjuntos"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Complementarios y leyes de De Morgan"
+          }
+        ],
+        "b": [
+          "precorso/logica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "relaciones-entre-categorías",
+            "titolo": "Relaciones entre categorías"
+          },
+          {
+            "id": "métodos-rápidos-para-preguntas-de-examen",
+            "titolo": "Métodos rápidos para preguntas de examen"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Elegir un diagrama para tres categorías"
+          }
+        ],
+        "b": [
+          "precorso/logica#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "recuento-de-los-elementos-de-dos-conjuntos",
+            "titolo": "Recuento de los elementos de dos conjuntos"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Recuento con dos conjuntos"
+          },
+          {
+            "n": 4,
+            "titolo": "Tablas de doble entrada"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "recuento-de-los-elementos-de-tres-conjuntos",
+            "titolo": "Recuento de los elementos de tres conjuntos"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Recuento con tres conjuntos"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "recuento-de-los-elementos-de-tres-conjuntos",
+            "titolo": "Recuento de los elementos de tres conjuntos"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Exactamente uno, exactamente dos, los tres"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "tamaño-mínimo-y-máximo-de-una-intersección",
+            "titolo": "Tamaño mínimo y máximo de una intersección"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Número mínimo y máximo de elementos en común"
+          }
+        ],
+        "b": []
+      }
+    ],
+    "logica-concorsi/connettivi-e-negazioni": [
+      {
+        "t": [
+          {
+            "id": "proposiciones-y-valores-de-verdad",
+            "titolo": "Proposiciones y valores de verdad"
+          },
+          {
+            "id": "negación-conjunción-y-disyunción",
+            "titolo": "Negación, conjunción y disyunción"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Valores de verdad de las proposiciones compuestas"
+          }
+        ],
+        "b": [
+          "precorso/logica#1",
+          "precorso/logica#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "negación-conjunción-y-disyunción",
+            "titolo": "Negación, conjunción y disyunción"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Disyunción inclusiva y exclusiva"
+          }
+        ],
+        "b": [
+          "precorso/logica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "enunciados-equivalentes-y-leyes-de-de-morgan",
+            "titolo": "Enunciados equivalentes y leyes de De Morgan"
+          },
+          {
+            "id": "negación-conjunción-y-disyunción",
+            "titolo": "Negación, conjunción y disyunción"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Negación de conjunciones y disyunciones"
+          }
+        ],
+        "b": [
+          "precorso/logica#1",
+          "logica-concorsi/insiemi-e-venn#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "implicaciones-y-bicondicionales",
+            "titolo": "Implicaciones y bicondicionales"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Valores de verdad de las proposiciones compuestas"
+          }
+        ],
+        "b": [
+          "precorso/logica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "negación-de-una-implicación",
+            "titolo": "Negación de una implicación"
+          },
+          {
+            "id": "métodos-rápidos-para-pruebas-de-lógica",
+            "titolo": "Métodos rápidos para pruebas de lógica"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Negación de una implicación"
+          }
+        ],
+        "b": [
+          "precorso/logica#2",
+          "precorso/logica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "recíproca-inversa-y-contrarrecíproca",
+            "titolo": "Recíproca, inversa y contrarrecíproca"
+          },
+          {
+            "id": "negación-de-una-implicación",
+            "titolo": "Negación de una implicación"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Enunciados equivalentes a una implicación"
+          }
+        ],
+        "b": [
+          "precorso/logica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "del-lenguaje-corriente-a-los-conectores-lógicos",
+            "titolo": "Del lenguaje corriente a los conectores lógicos"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Traducción de enunciados del lenguaje corriente al lenguaje lógico"
+          }
+        ],
+        "b": [
+          "precorso/logica#3",
+          "precorso/logica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tautologías-y-contradicciones",
+            "titolo": "Tautologías y contradicciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Tautologías y contradicciones"
+          }
+        ],
+        "b": [
+          "precorso/logica#1"
+        ]
+      }
+    ],
+    "logica-concorsi/condizioni-necessarie-e-sufficienti": [
+      {
+        "t": [
+          {
+            "id": "condiciones-suficientes",
+            "titolo": "Condiciones suficientes"
+          },
+          {
+            "id": "condiciones-necesarias",
+            "titolo": "Condiciones necesarias"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Identificación de condiciones suficientes y necesarias"
+          }
+        ],
+        "b": [
+          "precorso/logica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "condiciones-suficientes",
+            "titolo": "Condiciones suficientes"
+          },
+          {
+            "id": "métodos-rápidos-para-preguntas-de-examen",
+            "titolo": "Métodos rápidos para preguntas de examen"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Enunciados que no pueden ser verdaderos"
+          }
+        ],
+        "b": [
+          "precorso/logica#2",
+          "logica-concorsi/connettivi-e-negazioni#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "condiciones-necesarias-y-suficientes",
+            "titolo": "Condiciones necesarias y suficientes"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Condiciones necesarias y suficientes"
+          }
+        ],
+        "b": [
+          "precorso/logica#5",
+          "precorso/logica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "traducción-de-enunciados-a-implicaciones",
+            "titolo": "Traducción de enunciados a implicaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Enunciados equivalentes a una implicación"
+          },
+          {
+            "n": 2,
+            "titolo": "La contrarrecíproca y las consecuencias de una implicación"
+          }
+        ],
+        "b": [
+          "precorso/logica#2",
+          "precorso/logica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "deducciones-válidas",
+            "titolo": "Deducciones válidas"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Deducciones válidas e inválidas"
+          }
+        ],
+        "b": [
+          "precorso/logica#2",
+          "logica-concorsi/connettivi-e-negazioni#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "deducciones-no-válidas",
+            "titolo": "Deducciones no válidas"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Deducciones válidas e inválidas"
+          }
+        ],
+        "b": [
+          "precorso/logica#5",
+          "precorso/logica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cadenas-de-implicaciones",
+            "titolo": "Cadenas de implicaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Cadenas de implicaciones"
+          }
+        ],
+        "b": [
+          "precorso/logica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "reglas-y-requisitos-de-admisión",
+            "titolo": "Reglas y requisitos de admisión"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Reglas y requisitos de admisión"
+          }
+        ],
+        "b": [
+          "logica-concorsi/connettivi-e-negazioni#2",
+          "precorso/logica#1"
+        ]
+      }
+    ],
+    "logica-concorsi/sillogismi": [
+      {
+        "t": [
+          {
+            "id": "cuantificadores",
+            "titolo": "Cuantificadores"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "las-cuatro-formas",
+            "titolo": "Las cuatro formas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Enunciados equivalentes con cuantificadores"
+          }
+        ],
+        "b": [
+          "logica-concorsi/insiemi-e-venn#3",
+          "precorso/logica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "negación-de-enunciados-cuantificados",
+            "titolo": "Negación de enunciados cuantificados"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Negación de enunciados cuantificados"
+          }
+        ],
+        "b": [
+          "logica-concorsi/connettivi-e-negazioni#2",
+          "precorso/logica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-cuadro-de-oposición",
+            "titolo": "El cuadro de oposición"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "El cuadro de oposición y los valores de verdad"
+          }
+        ],
+        "b": [
+          "precorso/logica#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "silogismos-válidos",
+            "titolo": "Silogismos válidos"
+          },
+          {
+            "id": "comprobar-la-validez-con-diagramas-y-contraejemplos",
+            "titolo": "Comprobar la validez con diagramas y contraejemplos"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Silogismos con premisas universales"
+          },
+          {
+            "n": 8,
+            "titolo": "Personas, conjuntos y cadenas de premisas"
+          }
+        ],
+        "b": [
+          "logica-concorsi/insiemi-e-venn#3",
+          "precorso/logica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "silogismos-válidos",
+            "titolo": "Silogismos válidos"
+          },
+          {
+            "id": "comprobar-la-validez-con-diagramas-y-contraejemplos",
+            "titolo": "Comprobar la validez con diagramas y contraejemplos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Silogismos con una premisa particular"
+          }
+        ],
+        "b": [
+          "logica-concorsi/insiemi-e-venn#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-silogismo",
+            "titolo": "El silogismo"
+          },
+          {
+            "id": "comprobar-la-validez-con-diagramas-y-contraejemplos",
+            "titolo": "Comprobar la validez con diagramas y contraejemplos"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Silogismos inválidos y contraejemplos"
+          },
+          {
+            "n": 7,
+            "titolo": "Conclusiones que no pueden ser verdaderas"
+          }
+        ],
+        "b": [
+          "precorso/logica#5",
+          "logica-concorsi/condizioni-necessarie-e-sufficienti#5"
+        ]
+      }
+    ],
+    "logica-concorsi/ragionamento-numerico": [
+      {
+        "t": [
+          {
+            "id": "relojes-y-ángulo-entre-las-agujas",
+            "titolo": "Relojes y ángulo entre las agujas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Ángulos entre las agujas del reloj"
+          }
+        ],
+        "b": [
+          "precorso/valore-assoluto#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "relojes-que-adelantan-o-atrasan",
+            "titolo": "Relojes que adelantan o atrasan"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Relojes que adelantan o atrasan"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "tiempo-transcurrido-medianoche-y-husos-horarios",
+            "titolo": "Tiempo transcurrido, medianoche y husos horarios"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Tiempo transcurrido y husos horarios"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "calendarios-meses-y-años-bisiestos",
+            "titolo": "Calendarios, meses y años bisiestos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Calendarios y años bisiestos"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "el-día-de-la-semana-al-cabo-de-n-días",
+            "titolo": "El día de la semana al cabo de n días"
+          },
+          {
+            "id": "calendarios-meses-y-años-bisiestos",
+            "titolo": "Calendarios, meses y años bisiestos"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Día de la semana al cabo de cierto número de días"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "ordenaciones-y-comparaciones",
+            "titolo": "Ordenaciones y comparaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Ordenación de personas y cálculo de posiciones en una fila"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "el-principio-del-palomar-y-el-peor-de-los-casos",
+            "titolo": "El principio del palomar y el peor de los casos"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "El principio del palomar y el peor de los casos"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "relaciones-de-parentesco",
+            "titolo": "Relaciones de parentesco"
+          },
+          {
+            "id": "ordenaciones-y-comparaciones",
+            "titolo": "Ordenaciones y comparaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Relaciones de parentesco y edades"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
+      }
+    ],
+    "logica-concorsi/problemi-di-deduzione": [
+      {
+        "t": [
+          {
+            "id": "tablas-de-deducción-lógica",
+            "titolo": "Tablas de deducción lógica"
+          },
+          {
+            "id": "qué-es-un-problema-de-deducción",
+            "titolo": "¿Qué es un problema de deducción?"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Tablas de deducción lógica con tres personas"
+          },
+          {
+            "n": 3,
+            "titolo": "Tablas con cuatro personas y dos características"
+          }
+        ],
+        "b": [
+          "precorso/logica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "ordenaciones-en-fila",
+            "titolo": "Ordenaciones en fila"
+          },
+          {
+            "id": "métodos-rápidos-para-preguntas-cronometradas",
+            "titolo": "Métodos rápidos para preguntas cronometradas"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Ordenaciones en filas y colas de espera"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "distribución-de-asientos-alrededor-de-una-mesa",
+            "titolo": "Distribución de asientos alrededor de una mesa"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Distribución de asientos alrededor de una mesa redonda"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "horarios-y-turnos-de-trabajo",
+            "titolo": "Horarios y turnos de trabajo"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Horarios y turnos de trabajo"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "veraces-y-mentirosos",
+            "titolo": "Veraces y mentirosos"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Veraces y mentirosos"
+          }
+        ],
+        "b": [
+          "precorso/logica#1",
+          "logica-concorsi/connettivi-e-negazioni#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "quién-lo-hizo-afirmaciones-contradictorias",
+            "titolo": "¿Quién lo hizo? Afirmaciones contradictorias"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Identificación del culpable con un número fijo de afirmaciones verdaderas"
+          }
+        ],
+        "b": [
+          "precorso/logica#1",
+          "logica-concorsi/connettivi-e-negazioni#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "preguntas-sobre-las-opciones-de-respuesta",
+            "titolo": "Preguntas sobre las opciones de respuesta"
+          },
+          {
+            "id": "métodos-rápidos-para-preguntas-cronometradas",
+            "titolo": "Métodos rápidos para preguntas cronometradas"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Verdades necesarias, imposibilidades e información adicional"
+          }
+        ],
+        "b": [
+          "precorso/logica#5",
+          "precorso/logica#4"
+        ]
+      }
+    ],
+    "logica-concorsi/logica-verbale": [
+      {
+        "t": [
+          {
+            "id": "analogías-verbales",
+            "titolo": "Analogías verbales"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Analogías verbales mediante una frase de enlace"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "analogías-verbales",
+            "titolo": "Analogías verbales"
+          },
+          {
+            "id": "métodos-rápidos-para-preguntas-de-test",
+            "titolo": "Métodos rápidos para preguntas de test"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Sentido de las relaciones y analogías con dos palabras que faltan"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "clasificación-e-identificación-del-elemento-que-no-encaja",
+            "titolo": "Clasificación e identificación del elemento que no encaja"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "El elemento que no encaja en grupos de palabras y pares de palabras"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "cómo-completar-oraciones-y-usar-conectores",
+            "titolo": "Cómo completar oraciones y usar conectores"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Conectores textuales"
+          },
+          {
+            "n": 5,
+            "titolo": "Completar oraciones con la palabra que falta"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "textos-y-afirmaciones",
+            "titolo": "Textos y afirmaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Textos con afirmaciones verdaderas, falsas o que no se pueden deducir"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "textos-y-afirmaciones",
+            "titolo": "Textos y afirmaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Textos con afirmaciones verdaderas, falsas o que no se pueden deducir"
+          }
+        ],
+        "b": [
+          "logica-concorsi/sillogismi#0",
+          "logica-concorsi/condizioni-necessarie-e-sufficienti#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-estructura-de-un-argumento",
+            "titolo": "La estructura de un argumento"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Conclusión y supuesto implícito de un argumento"
+          }
+        ],
+        "b": [
+          "logica-concorsi/condizioni-necessarie-e-sufficienti#0",
+          "logica-concorsi/connettivi-e-negazioni#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cómo-reforzar-o-debilitar-un-argumento",
+            "titolo": "Cómo reforzar o debilitar un argumento"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Cómo reforzar o debilitar un argumento"
+          }
+        ],
+        "b": [
+          "logica-concorsi/condizioni-necessarie-e-sufficienti#5"
+        ]
+      }
+    ],
+    "logica-concorsi/ragionamento-figurale": [
+      {
+        "t": [
+          {
+            "id": "transformaciones-de-una-figura",
+            "titolo": "Transformaciones de una figura"
+          },
+          {
+            "id": "giros-y-reflexiones-de-figuras-planas",
+            "titolo": "Giros y reflexiones de figuras planas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Figuras giradas e imágenes especulares"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "series-de-figuras",
+            "titolo": "Series de figuras"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Series de figuras con una sola regla"
+          },
+          {
+            "n": 3,
+            "titolo": "Series de figuras con varias reglas simultáneas"
+          }
+        ],
+        "b": [
+          "logica-concorsi/ragionamento-numerico#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "matrices-de-figuras",
+            "titolo": "Matrices de figuras"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Matrices de figuras con reglas por filas y columnas"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "matrices-de-figuras",
+            "titolo": "Matrices de figuras"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Matrices de superposición"
+          }
+        ],
+        "b": [
+          "logica-concorsi/insiemi-e-venn#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-figura-que-no-encaja",
+            "titolo": "La figura que no encaja"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "La figura que no encaja"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "giros-y-reflexiones-de-figuras-planas",
+            "titolo": "Giros y reflexiones de figuras planas"
+          },
+          {
+            "id": "transformaciones-de-una-figura",
+            "titolo": "Transformaciones de una figura"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Figuras giradas e imágenes especulares"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "desarrollos-planos-del-cubo",
+            "titolo": "Desarrollos planos del cubo"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Desarrollos planos del cubo"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "recuento-de-figuras",
+            "titolo": "Recuento de figuras"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Recuento de triángulos, cuadrados y cubos unitarios"
+          }
+        ],
+        "b": []
+      }
+    ]
+  },
+  "errori": {}
+}

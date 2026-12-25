@@ -85,6 +85,11 @@ const ASSI_FINANZIARIA_ES = new Map([
   ['tasso (%)', 'tipo (%)'], ['rate', 'cuotas'],
 ]);
 
+const ASSI_CONCORSI_SEMESTRE_TIEC_ES = new Map([
+  ['euro', 'EUR'], ['ore', 'horas'], ['fattore', 'factor'],
+  ['casi', 'casos'], ['voto', 'nota'], ['età', 'edad'],
+]);
+
 const NUMERATI = new Set(['definizione', 'teorema', 'proposizione']);
 const testo = (n) => (n.value ?? '') + (n.children || []).map(testo).join('');
 const norma = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -129,6 +134,9 @@ export default function remarkBlocchi() {
         }
         if (E === ES && node.name === 'grafico' && attr.nomi && /[\\/]matematica-finanziaria[\\/]/.test(percorso)) {
           attr.nomi = String(attr.nomi).split(',').map((nome) => ASSI_FINANZIARIA_ES.get(nome.trim()) ?? nome).join(',');
+        }
+        if (E === ES && node.name === 'grafico' && attr.nomi && /[\\/](matematica-concorsi|logica-concorsi|matematica-semestre-filtro|fisica-semestre-filtro|tiec)[\\/]/.test(percorso)) {
+          attr.nomi = String(attr.nomi).split(',').map((nome) => ASSI_CONCORSI_SEMESTRE_TIEC_ES.get(nome.trim()) ?? nome).join(',');
         }
         node.value = node.name === 'grafico' ? grafico(attr) : node.name === 'struttura' || node.name === 'schema' ? struttura(node.attributes || {}, schemaInglese) : node.name === 'cursore' ? cursore(attr) : node.name === 'simboli' ? simboli(attr) : node.name === 'figura' ? figura(attr) : venn(attr);
         return;

@@ -1,5 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import BasiSemestreFiltro from '../components/BasiSemestreFiltro.astro';
+import NotaSemestreFiltro from '../components/NotaSemestreFiltro.astro';
 import NotaSuperiori from '../components/NotaSuperiori.astro';
 import NotaAnalisi3 from '../components/NotaAnalisi3.astro';
 import { FORMULARI_ES } from '../data/formulari';
@@ -47,6 +49,8 @@ const incluso = ['Teoría de todos los temas', 'Ejercicios resueltos paso a paso
   <p class="sommario">{m.descrizione}</p>
   {materia.startsWith('fisica-superiori-') && <NotaSuperiori lingua="es" />}
   {materia === 'analisi-3' && <NotaAnalisi3 lingua="es" />}
+  {materia === 'fisica-semestre-filtro' && <NotaSemestreFiltro lingua="es" materia={materia} />}
+  {materia.endsWith('-semestre-filtro') && <BasiSemestreFiltro lingua="es" materia={materia} />}
   <ProgrammaMateria materia={materia} titolo={m.titolo} prezzo={m.prezzo} lingua="es" studioGuidato={guidata}
     anteprima={url(`/${materia}/${argomenti[0].slug}/teoria`)} sblocca={link('it', `/${materia}/sblocca`) + '?lingua=it'}
     incluso={incluso} argomenti={argomenti}
@@ -55,6 +59,8 @@ const incluso = ['Teoría de todos los temas', 'Ejercicios resueltos paso a paso
       simulazione: { href: url(`/${materia}/simulazione`), titolo: titoli.simulazione }, oggi: url(`/${materia}/${RIPASSO_OGGI}/domande`) }}
     teoremi={{ href: url(`/${materia}/teoremi`), teoremi: nTeoremi, definizioni: nDefinizioni }} />
   <nav class="materiales" aria-label="Material complementario">
+    {materia === 'tiec' && <a href="/tiec/simulazione?lingua=it" hreflang="it">Simulacro completo del TIEC en italiano (48 preguntas en 60 minutos)</a>}
+    {materia.endsWith('-concorsi') && <a href="/concorsi/simulazione?lingua=it" hreflang="it">Simulacro conjunto de matemáticas y lógica en italiano</a>}
     {FORMULARI_ES.includes(materia) && <a href={url(`/formulari/${materia}`)}>Formulario de {m.titolo}</a>}
     <a href={url(`/${materia}/esercizi-svolti-gratuiti`)}>Ejercicios resueltos gratuitos</a>
   </nav>
