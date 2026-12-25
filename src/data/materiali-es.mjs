@@ -1,5 +1,5 @@
 // Soli corsi pubblicati con tutte le sezioni in spagnolo.
-export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-2', 'analisi-3', 'fisica-1', 'fisica-2', 'matematica-superiori-1', 'matematica-superiori-2', 'matematica-superiori-3', 'fisica-superiori-1', 'fisica-superiori-2', 'fisica-superiori-3', 'fisica-superiori-4', 'fisica-superiori-5', 'matematica-superiori-4', 'matematica-superiori-5', 'algebra-lineare', 'statistica', 'matematica-generale', 'precorso', 'fisica-zero'];
+export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-2', 'analisi-3', 'fisica-1', 'fisica-2', 'matematica-superiori-1', 'matematica-superiori-2', 'matematica-superiori-3', 'fisica-superiori-1', 'fisica-superiori-2', 'fisica-superiori-3', 'fisica-superiori-4', 'fisica-superiori-5', 'matematica-superiori-4', 'matematica-superiori-5', 'algebra-lineare', 'statistica', 'matematica-generale', 'precorso', 'fisica-zero', 'matematica-da-zero'];
 
 const numeri = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const capitolo = (svolti, esercizi, quiz) => ({
@@ -222,6 +222,18 @@ export const MATERIALI_ES = {
   'precorso/polinomi': capitolo(8, 14, 90),
   'precorso/potenze-e-radici': capitolo(8, 14, 90),
   'precorso/valore-assoluto': capitolo(8, 14, 90),
+  'matematica-da-zero/numeri-naturali': capitolo(8, 14, 96),
+  'matematica-da-zero/divisibilita': capitolo(8, 15, 94),
+  'matematica-da-zero/numeri-relativi': capitolo(9, 14, 96),
+  'matematica-da-zero/frazioni': capitolo(9, 14, 96),
+  'matematica-da-zero/decimali-e-percentuali': capitolo(10, 15, 93),
+  'matematica-da-zero/potenze-e-radici': capitolo(8, 14, 95),
+  'matematica-da-zero/monomi-e-polinomi': capitolo(9, 14, 99),
+  'matematica-da-zero/scomposizione': capitolo(9, 15, 92),
+  'matematica-da-zero/equazioni-primo-grado': capitolo(9, 14, 92),
+  'matematica-da-zero/disequazioni-primo-grado': capitolo(9, 14, 92),
+  'matematica-da-zero/piano-cartesiano-e-retta': capitolo(8, 14, 92),
+  'matematica-da-zero/geometria-di-base': capitolo(9, 16, 90),
   'fisica-zero/accelerazione-e-caduta': capitolo(8, 14, 90),
   'fisica-zero/dinamica-ed-equilibrio': capitolo(8, 14, 90),
   'fisica-zero/elettricita-e-circuiti': capitolo(8, 14, 90),
