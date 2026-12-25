@@ -6,7 +6,7 @@ sommario: "Qué son los múltiplos y los divisores, cómo comprobar la divisibil
 ## Múltiplos y divisores
 
 :::definizione{#multipli-e-divisori titolo="Múltiplos y divisores"}
-Sean $a$ y $b$ dos números naturales, con $b$ distinto de $0$. El número $a$ es **múltiplo** de $b$ si se obtiene al multiplicar $b$ por un número natural, es decir, si $a = b \cdot k$ para algún número natural $k$. En este caso también decimos que $b$ es un **divisor** de $a$, o que $a$ es **divisible** por $b$.
+Sean $a$ y $b$ dos números naturales, con $b$ distinto de $0$. El número $a$ es **múltiplo** de $b$ si se obtiene al multiplicar $b$ por un número natural, es decir, si $a = b \cdot k$ para algún número natural $k$. En este caso también se dice que $b$ es un **divisor** de $a$ o que $a$ es **divisible** por $b$.
 
 En otras palabras, $b$ es un divisor de $a$ cuando la división $a : b$ tiene el resto $0$. Por ejemplo, $35 = 7 \cdot 5$, por lo que $35$ es un múltiplo de $7$, y $7$ es un divisor de $35$. Por el contrario, $35$ no es un múltiplo de $4$ porque $35 : 4$ da el cociente $8$ y el resto $3$, dado que $4 \cdot 8 + 3 = 35$.
 :::
@@ -80,7 +80,7 @@ Un número natural es divisible por $3$ si la suma de sus cifras es divisible po
 Por ejemplo, las cifras de $5\,742$ suman $5 + 7 + 4 + 2 = 18$. Dado que $18$ es un múltiplo de $9$, el número $5\,742$ es **divisible** por $9$ por lo que también por $3$. Las cifras de $1\,204$ tienen la suma $7$, que no es un múltiplo de $3$, por lo que $1\,204$ no es divisible por $3$.
 
 :::dimostrazione
-La idea es escribir el número en términos de sus cifras individuales. Para $5\,742$ tenemos
+La idea es escribir el número en términos de sus cifras individuales. Para $5\,742$ se tiene
 $$
 \begin{aligned}
 5\,742 &= 5 \cdot 1000 + 7 \cdot 100 + 4 \cdot 10 + 2 \\[6pt]
@@ -103,7 +103,7 @@ Por ejemplo, en $8\,294$ las cifras que ocupan posiciones impares son $4$ y $2$ 
 :::definizione{#numeri-primi titolo="Números primos y compuestos"}
 Un número natural mayor que $1$ se llama **primo** si tiene exactamente dos divisores, a saber, $1$ y él mismo. Un número mayor que $1$ que tiene otros divisores se llama **compuesto**.
 
-Por ejemplo, $7$ es primo porque sus únicos divisores son $1$ y $7$. El número $15$ es compuesto porque también es divisible por $3$ y $5$. El número $1$ no es primo ni compuesto porque tiene un solo divisor. Los números primos se utilizan para construir todos los demás números por multiplicación, como vemos en la descomposición en factores primos.
+Por ejemplo, $7$ es primo porque sus únicos divisores son $1$ y $7$. El número $15$ es compuesto porque también es divisible por $3$ y $5$. El número $1$ no es primo ni compuesto porque tiene un solo divisor. Todos los demás números se obtienen multiplicando números primos, como se aprecia en la descomposición en factores primos.
 :::
 
 :::teorema{#crivello-di-eratostene titolo="Criba de Eratóstenes"}
@@ -124,7 +124,7 @@ $$
 :::teorema{#riconoscere-un-primo titolo="Cómo reconocer un número primo"}
 Para determinar si $n$ es primo, se divide $n$ sucesivamente entre los primos $2$, $3$, $5$, $7$, $11$, … El proceso termina al llegar a un primo cuyo cuadrado supera $n$, sin necesidad de probar ese primo. Si ninguna de las divisiones realizadas tiene el resto $0$, el número $n$ es primo.
 
-La prueba se detiene allí por la siguiente razón. Si $n$ es compuesto, puede escribirse como el producto de dos factores mayores que $1$, a saber $n = a \cdot b$ con $a$ menor o igual que $b$. Entonces $a \cdot a$ no excede $a \cdot b = n$. Un factor primo $p$ de $a$ no excede $a$, por lo que $p \cdot p$ tampoco excede $n$. Por tanto, $p$ está *entre* los números que se han probado. Dado que $p$ divide $a$ y $a$ divide $n$, la división de $n$ por $p$ tiene el resto $0$. Por ejemplo, para $89$ probamos $2$, $3$, $5$ y $7$ dado que $11 \cdot 11 = 121$ excede $89$. Ninguna de estas divisiones tiene el resto $0$, por lo que $89$ es **primo**. Para $91$, al probar con $7$ se obtiene $91 = 7 \cdot 13$, por lo que $91$ es compuesto.
+La prueba se detiene allí por la siguiente razón. Si $n$ es compuesto, puede escribirse como el producto de dos factores mayores que $1$, a saber $n = a \cdot b$ con $a$ menor o igual que $b$. Entonces $a \cdot a$ no excede $a \cdot b = n$. Un factor primo $p$ de $a$ no excede $a$, por lo que $p \cdot p$ tampoco excede $n$. Por tanto, $p$ está *entre* los números que se han probado. Dado que $p$ divide $a$ y $a$ divide $n$, la división de $n$ por $p$ tiene el resto $0$. Por ejemplo, para $89$ se prueban $2$, $3$, $5$ y $7$, ya que $11 \cdot 11 = 121$ supera a $89$. Ninguna de estas divisiones tiene el resto $0$, por lo que $89$ es **primo**. Para $91$, al probar con $7$ se obtiene $91 = 7 \cdot 13$, por lo que $91$ es compuesto.
 :::
 
 ## Descomposición en factores primos
@@ -136,7 +136,7 @@ Factorizar un número en números primos significa escribirlo en esta forma. Por
 :::
 
 :::definizione{#schema-in-colonna titolo="Descomposición en factores primos por divisiones sucesivas en columna"}
-Para factorizar un número, podemos usar una **tabla de división de dos columnas**. Se escribe el número a la izquierda de una línea vertical. A la derecha se escribe el menor número primo que lo divide y, debajo del número inicial, el cociente. Se repite el procedimiento con el cociente hasta llegar a $1$. Para $360$:
+Para descomponer un número en factores se puede utilizar una **tabla de divisiones de dos columnas**. Se escribe el número a la izquierda de una línea vertical. A la derecha se escribe el menor número primo que lo divide y, debajo del número inicial, el cociente. Se repite el procedimiento con el cociente hasta llegar a $1$. Para $360$:
 $$
 \begin{array}{r|l}
 360 & 2 \\
@@ -188,7 +188,7 @@ Un divisor de $60$ se obtiene multiplicando *algunos* de los factores primos de 
 ::::
 
 :::esempio{titolo="MCD de tres números"}
-Calculamos $\operatorname{MCD}(90, 150, 210)$. Las descomposiciones en factores primos son
+Se calcula $\operatorname{MCD}(90, 150, 210)$. Las descomposiciones en factores primos son
 $$
 90 = 2 \cdot 3^2 \cdot 5, \qquad 150 = 2 \cdot 3 \cdot 5^2, \qquad 210 = 2 \cdot 3 \cdot 5 \cdot 7 .
 $$
@@ -200,7 +200,7 @@ Los factores comunes a los tres son $2$, $3$ y $5$. El factor $7$ aparece solo e
 :::definizione{#minimo-comune-multiplo titolo="Mínimo común múltiplo"}
 Un **múltiplo común** de dos o más números es un número que es múltiplo de todos ellos. El **mínimo común múltiplo** de dos o más números distintos de $0$ es el más pequeño de sus múltiplos comunes distintos de $0$. El mínimo común múltiplo de $a$ y $b$ se denota por $\operatorname{mcm}(a, b)$.
 
-Por ejemplo, los múltiplos de $4$ son $0, 4, 8, 12, 16, 20, 24, \dots$, y los múltiplos de $6$ son $0, 6, 12, 18, 24, \dots$. Los múltiplos comunes distintos de $0$ son $12, 24, 36, \dots$, por lo que $\operatorname{mcm}(4, 6) = 12$. Excluimos $0$ porque es un múltiplo de cada número. Los múltiplos comunes que encontramos son precisamente los múltiplos de $12$, y en general los múltiplos comunes de dos o más números son los múltiplos de su mínimo común múltiplo. El mínimo común múltiplo se usa para eventos que se repiten a intervalos regulares y para sumar fracciones, como se explica en el capítulo sobre fracciones.
+Por ejemplo, los múltiplos de $4$ son $0, 4, 8, 12, 16, 20, 24, \dots$, y los múltiplos de $6$ son $0, 6, 12, 18, 24, \dots$. Los múltiplos comunes distintos de $0$ son $12, 24, 36, \dots$, por lo que $\operatorname{mcm}(4, 6) = 12$. Se excluye $0$ porque es múltiplo de todos los números. Los múltiplos comunes obtenidos son precisamente los múltiplos de $12$. En general, los múltiplos comunes de dos o más números son los múltiplos de su mínimo común múltiplo. El mínimo común múltiplo se usa para eventos que se repiten a intervalos regulares y para sumar fracciones, como se explica en el capítulo sobre fracciones.
 
 ::grafico{assi=0 uguale=1 linee="0,2 25.5,2;25,2.3 25.5,2 25,1.7;0,0 25.5,0;25,0.3 25.5,0 25,-0.3" punti="0,2,pieno;4,2,pieno;8,2,pieno;12,2,pieno;16,2,pieno;20,2,pieno;24,2,pieno;0,0,pieno;6,0,pieno;12,0,pieno;18,0,pieno;24,0,pieno" segmenti="0,0,0,2;12,0,12,2;24,0,24,2" etichette="-0.3,2.6,0;3.7,2.6,4;7.7,2.6,8;11.4,2.6,12;15.4,2.6,16;19.4,2.6,20;23.4,2.6,24;-0.3,-0.9,0;5.7,-0.9,6;11.4,-0.9,12;17.4,-0.9,18;23.4,-0.9,24;-8,1.8,múltiplos de 4;-8,-0.2,múltiplos de 6" xmin=-8.5 xmax=26 ymin=-1.8 ymax=3.4 titolo="Múltiplos de $4$ (arriba) y de $6$ (abajo). Los primeros múltiplos comunes distintos de $0$ son $12$ y $24$, y el menor es $\operatorname{mcm}(4, 6) = 12$"}
 
@@ -220,7 +220,7 @@ La descomposición en factores primos de un múltiplo de $60$ debe contener todo
 ::::
 
 :::teorema{#prodotto-mcd-mcm titolo="Producto del MCD por el mcm"}
-Para dos números naturales $a$ y $b$ distintos de $0$, tenemos
+Para dos números naturales $a$ y $b$ distintos de $0$ se tiene
 $$
 \operatorname{MCD}(a, b) \cdot \operatorname{mcm}(a, b) = a \cdot b .
 $$
@@ -252,7 +252,7 @@ Dos números consecutivos, como $27$ y $28$, siempre son primos entre sí. Un di
 :::osservazione{#problemi-con-il-mcd titolo="Problemas con el MCD"}
 El máximo común divisor permite repartir distintas cantidades en partes *iguales* del mayor tamaño posible sin que sobre nada.
 
-Un suelo rectangular mide $480$ cm por $360$ cm y debe cubrirse con las baldosas cuadradas idénticas más grandes posibles sin cortar ninguna de ellas. La longitud del lado de una baldosa debe ser divisor de $480$ para que quepa un número entero de baldosas a lo largo del lado mayor. Por la misma razón, debe ser divisor de $360$ para el lado menor. Por tanto, la mayor longitud posible del lado es $\operatorname{MCD}(480, 360)$. Dado que $480 = 2^5 \cdot 3 \cdot 5$ y $360 = 2^3 \cdot 3^2 \cdot 5$, tenemos
+Un suelo rectangular mide $480$ cm por $360$ cm y debe cubrirse con las baldosas cuadradas idénticas más grandes posibles sin cortar ninguna de ellas. La longitud del lado de una baldosa debe ser divisor de $480$ para que quepa un número entero de baldosas a lo largo del lado mayor. Por la misma razón, debe ser divisor de $360$ para el lado menor. Por tanto, la mayor longitud posible del lado es $\operatorname{MCD}(480, 360)$. Como $480 = 2^5 \cdot 3 \cdot 5$ y $360 = 2^3 \cdot 3^2 \cdot 5$, se tiene
 $$
 \operatorname{MCD}(480, 360) = 2^3 \cdot 3 \cdot 5 = 120 .
 $$
@@ -264,7 +264,7 @@ De manera similar, $36$ bolígrafos y $48$ lápices se pueden dividir entre $\op
 :::
 
 :::osservazione{#problemi-con-il-mcm titolo="Problemas con el mcm"}
-El mínimo común múltiplo resuelve problemas en los que dos o más eventos se repiten a intervalos regulares y queremos saber cuándo volverán a ocurrir *juntos*, o problemas que piden la menor cantidad que se puede obtener usando diferentes tamaños de paquetes.
+El mínimo común múltiplo permite determinar cuándo volverán a ocurrir *juntos* dos o más sucesos que se repiten a intervalos regulares. También permite hallar la menor cantidad que se puede obtener con paquetes de distintos tamaños.
 
 Luca trabaja el turno de noche cada $6$ días y Sara cada $10$ días, y ambos están trabajando esta noche. Los turnos de Luca son dentro de $6, 12, 18, 24, 30, \dots$ días, es decir, cada múltiplo de $6$ días. Los turnos de Sara se repiten cada $10$ días y corresponden a sus múltiplos. El primer día que vuelven a trabajar juntos, por tanto, corresponde al múltiplo común más pequeño. Dado que $6 = 2 \cdot 3$ y $10 = 2 \cdot 5$, se deduce que $\operatorname{mcm}(6, 10) = 2 \cdot 3 \cdot 5 = 30$, y su próximo turno compartido es en $30$ días.
 

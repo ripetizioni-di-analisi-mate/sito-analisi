@@ -6,9 +6,9 @@ sommario: "Cómo factorizar un polinomio mediante factores comunes, productos no
 ## Qué significa factorizar
 
 :::definizione{#scomposizione-in-fattori titolo="Factorización"}
-**Factorizar** un polinomio significa escribirlo como producto de polinomios de menor grado. Cada polinomio en el producto se llama **factor**. El grado de un polinomio en $x$ es el máximo exponente de $x$, como vimos en el capítulo sobre monomios y polinomios.
+**Factorizar** un polinomio significa escribirlo como producto de polinomios de menor grado. Cada polinomio en el producto se llama **factor**. El grado de un polinomio en $x$ es el mayor exponente de $x$, como se vio en el capítulo sobre monomios y polinomios.
 
-En términos simples, convertimos una suma en un producto, al igual que factorizamos un número cuando escribimos $12 = 2^2 \cdot 3$. Por ejemplo,
+En otras palabras, se transforma una suma en un producto, igual que se descompone un número en factores al escribir $12 = 2^2 \cdot 3$. Por ejemplo,
 $$
 x^2 + 3x = x\,(x + 3) .
 $$
@@ -39,7 +39,7 @@ Cada polinomio lineal es cero en exactamente un valor de su variable. Por ejempl
 ## Extracción de un factor común y factorización por agrupación
 
 :::richiamo{titolo="Propiedad distributiva"}
-Para todos los números $a$, $b$ y $c$, tenemos
+Para tres números cualesquiera $a$, $b$ y $c$ se tiene
 $$
 a \cdot (b + c) = a \cdot b + a \cdot c .
 $$
@@ -171,7 +171,7 @@ El trinomio $x^2 + 2x + 4$ difiere de $(x + 2)^2$. Los términos $x^2$ y $4$ son
 ## Factorización de un trinomio mediante una suma y un producto
 
 :::teorema{#trinomio-somma-prodotto titolo="Factorización de un trinomio de segundo grado mediante una suma y un producto"}
-Consideremos un trinomio $x^2 + sx + p$, en el que el coeficiente de $x^2$ es $1$. Si dos números $a$ y $b$ satisfacen
+Sea $x^2 + sx + p$ un trinomio en el que el coeficiente de $x^2$ es $1$. Si dos números $a$ y $b$ satisfacen
 $$
 \begin{cases}
 a + b = s \\
@@ -278,7 +278,7 @@ El **máximo común divisor** y el **mínimo común múltiplo** de dos o más po
 - El $\operatorname{MCD}$ es el producto de los factores comunes a todos los polinomios, cada uno elevado a su exponente más pequeño.
 - El $\operatorname{mcm}$ es el producto de todos los factores, comunes o no, cada uno elevado a su máximo exponente.
 
-Para los números $12 = 2^2 \cdot 3$ y $18 = 2 \cdot 3^2$, el resultado es $\operatorname{MCD}(12, 18) = 2 \cdot 3 = 6$ y $\operatorname{mcm}(12, 18) = 2^2 \cdot 3^2 = 36$. Para los polinomios $x^2 - 4 = (x + 2)(x - 2)$ y $x^2 + 4x + 4 = (x + 2)^2$, obtenemos
+Para los números $12 = 2^2 \cdot 3$ y $18 = 2 \cdot 3^2$, el resultado es $\operatorname{MCD}(12, 18) = 2 \cdot 3 = 6$ y $\operatorname{mcm}(12, 18) = 2^2 \cdot 3^2 = 36$. Para los polinomios $x^2 - 4 = (x + 2)(x - 2)$ y $x^2 + 4x + 4 = (x + 2)^2$ se obtiene
 $$
 \operatorname{MCD} = x + 2 ,
 \qquad
@@ -308,7 +308,7 @@ Es una expresión racional. Al sustituir la variable $x$ por un número se obtie
 :::
 
 :::definizione{#condizioni-di-esistenza titolo="Restricciones del dominio"}
-La división por cero no está definida, por lo que excluimos de una expresión racional los números que hacen que el denominador sea cero. Las **restricciones del dominio** son las condiciones que $x$ debe cumplir para que el denominador sea distinto de cero. En otras palabras, indican qué números pueden ocupar el lugar de $x$.
+La división por cero no está definida, por lo que en una fracción algebraica se excluyen los valores que anulan el denominador. Las **restricciones del dominio** son las condiciones que $x$ debe cumplir para que el denominador sea distinto de cero. En otras palabras, indican qué números pueden ocupar el lugar de $x$.
 
 En la fracción $\dfrac{2x + 1}{x^2 - 4x}$, cuando $x = 4$ el denominador es igual a $16 - 16 = 0$ y el resultado es $\dfrac{9}{0}$, que no está definido. Por tanto, se excluye el valor $x = 4$.
 :::
@@ -360,7 +360,7 @@ Solo los *factores* comunes al numerador y al denominador pueden ser cancelados,
 ## Operaciones con fracciones algebraicas
 
 :::teorema{#somma-frazioni-algebriche titolo="Suma y diferencia de fracciones algebraicas"}
-Dos expresiones racionales se suman o restan como fracciones numéricas. El denominador común es el $\operatorname{mcm}$ de los denominadores. Multiplicar cada numerador por el cociente del denominador común y su propio denominador. Para los números, tenemos
+Dos expresiones racionales se suman o restan como fracciones numéricas. El denominador común es el $\operatorname{mcm}$ de los denominadores. Multiplicar cada numerador por el cociente del denominador común y su propio denominador. Para los números se tiene
 $$
 \frac{1}{2} + \frac{1}{3} = \frac{3}{6} + \frac{2}{6} = \frac{5}{6} .
 $$

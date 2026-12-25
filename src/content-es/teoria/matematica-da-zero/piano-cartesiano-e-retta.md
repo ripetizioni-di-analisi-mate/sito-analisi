@@ -48,7 +48,7 @@ En general, un segmento horizontal tiene una longitud $|x_B - x_A|$, donde $|\ |
 :::
 
 :::richiamo{titolo="Teorema de Pitágoras"}
-En un triángulo rectángulo con catetos $a$, $b$ e hipotenusa $c$, tenemos
+En un triángulo rectángulo de catetos $a$ y $b$ e hipotenusa $c$ se tiene
 $$
 c^2 = a^2 + b^2 .
 $$
@@ -70,7 +70,7 @@ $$
 Esta fórmula permite calcular la longitud de un segmento conociendo únicamente las coordenadas de sus extremos. Las diferencias se elevan al cuadrado y un número y su opuesto tienen el mismo cuadrado, por lo que intercambiar $A$ y $B$ no cambia el resultado. Por ejemplo, $(1 - 7)^2 = 36$ y $(7 - 1)^2 = 36$.
 
 :::dimostrazione
-La idea es construir un triángulo rectángulo con el segmento $AB$ como su hipotenusa. Tomemos el punto $H(x_B, y_A)$, que tiene la misma ordenada que $A$ y la misma abscisa que $B$. El segmento $AH$ es horizontal y tiene una longitud $|x_B - x_A|$. El segmento $HB$ es vertical y tiene una longitud $|y_B - y_A|$. Un segmento horizontal y un segmento vertical son perpendiculares, por lo que el triángulo $AHB$ tiene un ángulo recto en $H$, con los catetos $AH$ y $HB$ y la hipotenusa $AB$. Por el **teorema de Pitágoras**,
+La idea es construir un triángulo rectángulo con el segmento $AB$ como su hipotenusa. Sea $H(x_B, y_A)$ el punto que tiene la misma ordenada que $A$ y la misma abscisa que $B$. El segmento $AH$ es horizontal y tiene una longitud $|x_B - x_A|$. El segmento $HB$ es vertical y tiene una longitud $|y_B - y_A|$. Un segmento horizontal y un segmento vertical son perpendiculares, por lo que el triángulo $AHB$ tiene un ángulo recto en $H$, con los catetos $AH$ y $HB$ y la hipotenusa $AB$. Por el **teorema de Pitágoras**,
 $$
 \overline{AB}^2 = \overline{AH}^2 + \overline{HB}^2 = (x_B - x_A)^2 + (y_B - y_A)^2 ,
 $$
@@ -110,7 +110,7 @@ y de manera similar su ordenada es $\dfrac{y_A + y_B}{2}$. En el ejemplo, pasar 
 ::::
 
 :::esempio{titolo="Punto medio con coordenadas negativas"}
-En el caso de $A(-5, 3)$ y $B(2, -1)$, tenemos
+En el caso de $A(-5, 3)$ y $B(2, -1)$ se tiene
 $$
 M\left( \frac{-5 + 2}{2}, \frac{3 + (-1)}{2} \right) = M\left( -\frac{3}{2}, 1 \right) .
 $$
@@ -122,7 +122,7 @@ Las coordenadas del punto medio pueden ser fracciones incluso cuando los extremo
 :::definizione{#funzione titolo="Función"}
 Una **función** es una regla que asigna a cada número $x$ de un conjunto dado *un único* número $y$. El número $x$ se llama variable independiente porque su valor se elige libremente. El número $y$ se llama variable dependiente porque se calcula a partir de $x$. Se escribe $y = f(x)$, que se lee «$y$ es igual a f de $x$».
 
-En términos simples, la regla para muchas funciones es una secuencia de cálculos. Elegimos $x$, realizamos las operaciones indicadas y obtenemos un único resultado. Para $f(x) = 2x + 1$, se obtiene $f(3) = 2 \cdot 3 + 1 = 7$ y $f(-2) = 2 \cdot (-2) + 1 = -3$. Los valores se pueden registrar en una tabla.
+En términos simples, la regla para muchas funciones es una secuencia de cálculos. Se elige $x$, se realizan las operaciones indicadas y se obtiene un único resultado. Para $f(x) = 2x + 1$, se obtiene $f(3) = 2 \cdot 3 + 1 = 7$ y $f(-2) = 2 \cdot (-2) + 1 = -3$. Los valores se pueden registrar en una tabla.
 
 | $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
 | --- | --- | --- | --- | --- | --- |
@@ -245,7 +245,7 @@ m = \frac{y_B - y_A}{x_B - x_A} ,
 $$
 y su ecuación se obtiene mediante la fórmula punto-pendiente, usando $A$ y este valor de $m$. Si, en cambio, $x_A = x_B$, la recta es vertical y su ecuación es $x = x_A$.
 
-En el caso de $A(-1, 4)$ y $B(3, -4)$, tenemos
+En el caso de $A(-1, 4)$ y $B(3, -4)$ se tiene
 $$
 m = \frac{-4 - 4}{3 - (-1)} = \frac{-8}{4} = -2 .
 $$
@@ -256,7 +256,7 @@ Dado que $x_A \neq x_B$, la recta no es vertical y tiene una ecuación $y = mx +
 $$
 y_B - y_A = mx_B - mx_A = m\,(x_B - x_A) .
 $$
-Dado que $x_B - x_A \neq 0$, podemos dividir por $x_B - x_A$ para obtener la fórmula de $m$. En otras palabras, la pendiente es el desplazamiento vertical dividido por el desplazamiento horizontal. Para pasar de $A(-1, 4)$ a $B(3, -4)$ se recorren $4$ unidades hacia la derecha y $8$ hacia abajo, por lo que $m = \dfrac{-8}{4} = -2$.
+Dado que $x_B - x_A \neq 0$, se puede dividir por $x_B - x_A$ para obtener la fórmula de $m$. En otras palabras, la pendiente es el desplazamiento vertical dividido por el desplazamiento horizontal. Para pasar de $A(-1, 4)$ a $B(3, -4)$ se recorren $4$ unidades hacia la derecha y $8$ hacia abajo, por lo que $m = \dfrac{-8}{4} = -2$.
 
 ::grafico{f="-2*x+2" xmin=-4 xmax=6 ymin=-5 ymax=6 uguale=1 punti="-1,4,pieno,A;3,-4,pieno,B" segmenti="-1,4,3,4;3,4,3,-4" etichette="0.8,4.4,4;3.2,0.2,8" legenda="y = -2x + 2" titolo="Para pasar de $A(-1, 4)$ a $B(3, -4)$ se avanza $4$ unidades hacia la derecha y se baja $8$ unidades, por lo que la pendiente es $m = \dfrac{-8}{4} = -2$"}
 
@@ -266,7 +266,7 @@ Dado que $x_B - x_A \neq 0$, podemos dividir por $x_B - x_A$ para obtener la fó
 ## Rectas paralelas y perpendiculares
 
 :::teorema{#rette-parallele titolo="Rectas paralelas"}
-Dos rectas $y = mx + q$ y $y = m'x + q'$ son **paralelas** cuando tienen la misma pendiente, es decir, cuando $m = m'$. Si, además de $m = m'$, también tenemos $q = q'$, las rectas coinciden. Dos rectas verticales siempre son paralelas entre sí.
+Dos rectas $y = mx + q$ y $y = m'x + q'$ son **paralelas** cuando tienen la misma pendiente, es decir, cuando $m = m'$. Si, además de $m = m'$, se cumple $q = q'$, las rectas coinciden. Dos rectas verticales siempre son paralelas entre sí.
 
 La segunda recta se obtiene a partir de la primera desplazando cada punto $q' - q$ unidades verticalmente, y un desplazamiento vertical no cambia la inclinación. Por tanto, las rectas $y = 2x + 1$ y $y = 2x - 3$ son paralelas. La recta paralela a $y = 2x + 1$ que pasa por $P(1, 5)$ tiene pendiente $2$, por lo que su ecuación es $y - 5 = 2\,(x - 1)$, es decir, $y = 2x + 3$.
 

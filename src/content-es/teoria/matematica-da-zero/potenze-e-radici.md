@@ -10,13 +10,13 @@ Una potencia es una forma corta de escribir un producto de factores iguales. Si 
 $$
 a^n = \underbrace{a \cdot a \cdot \ldots \cdot a}_{n \text{ factores}} .
 $$
-El número $a$ se llama **base**, y el $n$ se llama **exponente**. El exponente indica cuántas veces aparece la base como factor. También definimos $a^1 = a$. Por ejemplo,
+El número $a$ se llama **base**, y el $n$ se llama **exponente**. El exponente indica cuántas veces aparece la base como factor. También se define $a^1 = a$. Por ejemplo,
 $$
 2^5 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32 ,
 \qquad
 10^3 = 10 \cdot 10 \cdot 10 = 1000 .
 $$
-Una potencia de exponente $2$ se lee «al cuadrado» y una de exponente $3$ se lee «al cubo». Por ejemplo, la potencia $7^2 = 49$ se lee «siete al cuadrado». Esta definición se introdujo en el capítulo sobre los números naturales. Aquí estudiamos las reglas para calcular con potencias sin escribir todos los factores.
+Una potencia de exponente $2$ se lee «al cuadrado» y una de exponente $3$ se lee «al cubo». Por ejemplo, la potencia $7^2 = 49$ se lee «siete al cuadrado». Esta definición se introdujo en el capítulo sobre los números naturales. En este apartado se estudian las reglas para operar con potencias sin escribir todos los factores.
 :::
 
 :::esempio{titolo="Potencias de base negativa o fraccionaria"}
@@ -74,7 +74,7 @@ $$
 Por ejemplo, $\left( 2^3 \right)^2 = 2^{3 \cdot 2} = 2^6 = 64$. Esta regla también se puede usar para escribir una potencia con una base más pequeña. Dado que $8 = 2^3$, se deduce que $8^4 = \left( 2^3 \right)^4 = 2^{12}$.
 
 :::dimostrazione
-Elevar $2^3$ al cuadrado significa multiplicar $2^3$ por sí mismo. Por la regla del producto para potencias con la misma base, tenemos
+Elevar $2^3$ al cuadrado significa multiplicar $2^3$ por sí mismo. Por la regla del producto de potencias de la misma base, se tiene
 $$
 \left( 2^3 \right)^2 = 2^3 \cdot 2^3 = 2^{3+3} = 2^6 .
 $$
@@ -83,7 +83,7 @@ El exponente $3$ aparece $2$ veces en la suma, por lo que la suma es $3 \cdot 2 
 ::::
 
 ::::teorema{#potenza-prodotto-quoziente titolo="Potencia de un producto y de un cociente"}
-Una potencia de un producto es igual al producto de las potencias de sus factores, y una potencia de un cociente es igual al cociente de las potencias. Para dos números cualquiera $a$ y $b$ y cualquier número natural distinto de cero $n$, tenemos
+Una potencia de un producto es igual al producto de las potencias de sus factores, y una potencia de un cociente es igual al cociente de las potencias. Para dos números cualesquiera $a$ y $b$ y cualquier número natural distinto de cero $n$ se tiene
 $$
 (a \cdot b)^n = a^n \cdot b^n ,
 \qquad
@@ -135,15 +135,15 @@ Primero se aplica en el numerador la regla del producto de potencias de la misma
 ## Exponentes nulos y negativos
 
 :::definizione{#esponente-zero titolo="Exponente cero"}
-Para cualquier número $a \neq 0$, definimos
+Para cualquier número $a \neq 0$ se define
 $$
 a^0 = 1 .
 $$
-Esta elección mantiene la regla del cociente válida incluso cuando los dos exponentes son iguales. Un número distinto de cero dividido por sí mismo es igual a $1$, por lo que $\dfrac{5^3}{5^3} = 1$. La regla del cociente daría $5^{3-3} = 5^0$, por lo que definimos $5^0 = 1$. Por ejemplo, $7^0 = 1$, $(-4)^0 = 1$ y $\left( \dfrac{2}{9} \right)^0 = 1$. La expresión $0^0$ no está definida porque no se puede realizar la división $\dfrac{0^3}{0^3}$.
+Esta elección mantiene la regla del cociente válida incluso cuando los dos exponentes son iguales. Un número distinto de cero dividido por sí mismo es igual a $1$, por lo que $\dfrac{5^3}{5^3} = 1$. La regla del cociente daría $5^{3-3} = 5^0$, por lo que se define $5^0 = 1$. Por ejemplo, $7^0 = 1$, $(-4)^0 = 1$ y $\left( \dfrac{2}{9} \right)^0 = 1$. La expresión $0^0$ no está definida porque no se puede realizar la división $\dfrac{0^3}{0^3}$.
 :::
 
 :::definizione{#esponente-negativo titolo="Exponente negativo"}
-Para cualquier número $a \neq 0$ y cualquier número natural $n$, definimos
+Para cualquier número $a \neq 0$ y cualquier número natural $n$ se define
 $$
 a^{-n} = \frac{1}{a^n} .
 $$
@@ -151,7 +151,7 @@ En otras palabras, una potencia con un exponente negativo es el **inverso** de l
 $$
 \frac{2^3}{2^5} = \frac{2 \cdot 2 \cdot 2}{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2} = \frac{1}{2 \cdot 2} = \frac{1}{2^2} ,
 $$
-mientras que la regla del cociente daría $2^{3-5} = 2^{-2}$. Por tanto definimos $2^{-2} = \dfrac{1}{2^2} = \dfrac{1}{4}$. El inverso de una fracción se obtiene mediante el intercambio de su numerador y denominador, por lo que
+mientras que la regla del cociente daría $2^{3-5} = 2^{-2}$. Por tanto, se define $2^{-2} = \dfrac{1}{2^2} = \dfrac{1}{4}$. El inverso de una fracción se obtiene mediante el intercambio de su numerador y denominador, por lo que
 $$
 \left( \frac{2}{3} \right)^{-2} = \left( \frac{3}{2} \right)^2 = \frac{9}{4} .
 $$
@@ -279,7 +279,7 @@ El número $12 = 2^2 \cdot 3$ no es un cuadrado perfecto porque el factor $3$ ti
 :::
 
 :::esempio{#stima-radice titolo="Estimación de una raíz cuadrada"}
-Si el radicando no es un cuadrado perfecto, podemos localizar la raíz entre dos números cercanos comparando cuadrados. De dos números positivos, el que tiene el cuadrado más grande es más grande. Dado que $4^2 = 16$ y $5^2 = 25$, se deduce que $4^2 < 20 < 5^2$, por lo que $4 < \sqrt{20} < 5$. Para hallar la primera cifra decimal se prueba el valor intermedio $4{,}5$. Dado que $4{,}5^2 = 20{,}25$ es mayor que $20$, se deduce que $\sqrt{20} < 4{,}5$. Otros ensayos de la misma clase dan $\sqrt{20} \approx 4{,}47$.
+Si el radicando no es un cuadrado perfecto, se puede situar la raíz entre dos números cercanos comparando sus cuadrados. De dos números positivos, el que tiene el cuadrado más grande es más grande. Dado que $4^2 = 16$ y $5^2 = 25$, se deduce que $4^2 < 20 < 5^2$, por lo que $4 < \sqrt{20} < 5$. Para hallar la primera cifra decimal se prueba el valor intermedio $4{,}5$. Dado que $4{,}5^2 = 20{,}25$ es mayor que $20$, se deduce que $\sqrt{20} < 4{,}5$. Otros ensayos de la misma clase dan $\sqrt{20} \approx 4{,}47$.
 
 ::grafico{assi=0 uguale=1 linee="3.75,0 5.25,0;4,-0.05 4,0.05;4.5,-0.05 4.5,0.05;5,-0.05 5,0.05" punti="4.472,0,pieno" etichette="3.97,-0.17,4;4.43,-0.17,4,5;4.97,-0.17,5;3.88,0.12,16;4.36,0.12,20,25;4.88,0.12,25;4.36,0.24,√20 ≈ 4,47" xmin=3.7 xmax=5.3 ymin=-0.28 ymax=0.32 titolo="Debajo de la recta aparecen los números $4$, $4{,}5$ y $5$, y encima, sus cuadrados $16$, $20{,}25$ y $25$. El número $\sqrt{20} \approx 4{,}47$ está entre $4$ y $4{,}5$ porque $16 < 20 < 20{,}25$"}
 
@@ -313,7 +313,7 @@ Un número natural es un **cubo perfecto** si es el cubo de un número natural, 
 ## Propiedades de las raíces
 
 ::::teorema{#prodotto-quoziente-radici titolo="Raíz de un producto y de un cociente"}
-En el caso de $a \geq 0$ y $b \geq 0$, tenemos
+En el caso de $a \geq 0$ y $b \geq 0$ se tiene
 $$
 \sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b} ,
 \qquad
@@ -341,7 +341,7 @@ Del mismo modo, $\sqrt{2} + \sqrt{3}$ difiere de $\sqrt{5}$ porque $\sqrt{2} + \
 :::
 
 :::teorema{#portare-fuori titolo="Extracción de un factor de un radical"}
-En el caso de $a \geq 0$ y $b \geq 0$, tenemos
+En el caso de $a \geq 0$ y $b \geq 0$ se tiene
 $$
 \sqrt{a^2 \cdot b} = a \sqrt{b} .
 $$
@@ -383,7 +383,7 @@ Para la fracción $\dfrac{10}{\sqrt{5}}$ se multiplican el numerador y el denomi
 $$
 \frac{10}{\sqrt{5}} = \frac{10\sqrt{5}}{5} = 2\sqrt{5} .
 $$
-Para la fracción $\dfrac{3}{2\sqrt{6}}$, el radical en el denominador es $\sqrt{6}$ y, por tanto, solo necesitamos multiplicar por $\sqrt{6}$. El denominador se convierte en $2 \cdot \sqrt{6} \cdot \sqrt{6} = 2 \cdot 6 = 12$, y la fracción se puede reducir dividiendo por $3$.
+En la fracción $\dfrac{3}{2\sqrt{6}}$, el radical del denominador es $\sqrt{6}$, por lo que basta con multiplicar por $\sqrt{6}$. El denominador se convierte en $2 \cdot \sqrt{6} \cdot \sqrt{6} = 2 \cdot 6 = 12$, y la fracción se puede reducir dividiendo por $3$.
 $$
 \frac{3}{2\sqrt{6}} = \frac{3\sqrt{6}}{2 \cdot 6} = \frac{3\sqrt{6}}{12} = \frac{\sqrt{6}}{4} .
 $$
@@ -406,7 +406,7 @@ Dado que $1{,}41^2 < 2 < 1{,}42^2$, se deduce que $1{,}41 < \sqrt{2} < 1{,}42$.
 El número $\sqrt{2}$ no puede escribirse como una fracción $\dfrac{m}{n}$ con $m$ y $n$ números naturales. Todo decimal exacto o periódico se puede escribir como fracción, como se explica en el capítulo sobre decimales. Por tanto, $\sqrt{2} = 1{,}41421\ldots$ tiene infinitas cifras decimales sin que se repita un bloque de forma periódica.
 
 :::dimostrazione
-La idea es contar cuántas veces aparece el factor $2$ en una descomposición en factores primos. Supongamos que $\sqrt{2} = \dfrac{m}{n}$, con $m$ y $n$ números naturales distintos de cero. Al elevar al cuadrado se obtiene $2 = \dfrac{m^2}{n^2}$, es decir,
+La idea es contar cuántas veces aparece el factor $2$ en una descomposición en factores primos. Supóngase que $\sqrt{2} = \dfrac{m}{n}$, donde $m$ y $n$ son números naturales distintos de cero. Al elevar al cuadrado se obtiene $2 = \dfrac{m^2}{n^2}$, es decir,
 $$
 m^2 = 2 \cdot n^2 .
 $$

@@ -41,9 +41,9 @@ Las mismas propiedades se mantienen para los símbolos $>$, $\leq$ y $\geq$. Inv
 :::dimostrazione
 La idea es examinar la diferencia entre el número más grande y el más pequeño. Dado que $a < b$, la diferencia $b - a$ es positiva.
 
-Por otra parte, calculamos $(b + c) - (a + c) = b - a$. La diferencia es positiva, por lo que $a + c < b + c$. Usando números, $(5 + 10) - (2 + 10) = 15 - 12 = 3$, que es precisamente $5 - 2$.
+Por otra parte, se calcula $(b + c) - (a + c) = b - a$. La diferencia es positiva, por lo que $a + c < b + c$. Usando números, $(5 + 10) - (2 + 10) = 15 - 12 = 3$, que es precisamente $5 - 2$.
 
-Para la multiplicación, calculamos $b \cdot c - a \cdot c = c \cdot (b - a)$, factorizando $c$ por la propiedad distributiva. El factor $b - a$ es positivo.
+En el caso de la multiplicación se calcula $b \cdot c - a \cdot c = c \cdot (b - a)$, donde se ha extraído el factor común $c$ mediante la propiedad distributiva. El factor $b - a$ es positivo.
 
 - Si $c$ es positivo, el producto $c \cdot (b - a)$ tiene dos factores positivos y es positivo por la regla de los signos. Por tanto $a \cdot c < b \cdot c$. Con $a = 2$, $b = 5$ y $c = 3$, se deduce que $15 - 6 = 9 = 3 \cdot 3$, que es positivo.
 - Si $c$ es negativo, el producto $c \cdot (b - a)$ tiene un factor negativo y un factor positivo, por lo que es negativo por la regla de los signos. La diferencia $b \cdot c - a \cdot c$ es por tanto negativa, por lo que $b \cdot c < a \cdot c$, es decir, $a \cdot c > b \cdot c$. Con $a = 2$, $b = 5$ y $c = -3$, se obtiene $-15 - (-6) = -9 = -3 \cdot 3$, que es negativo.
@@ -91,7 +91,7 @@ Por ejemplo, las soluciones de $2x - 1 > 5$ son $x > 3$, es decir, el intervalo 
 :::
 
 :::esempio{titolo="Intervalos en la recta numérica"}
-Las soluciones $x > 2$ forman el intervalo $(2, +\infty)$. Sombreamos la parte de la recta a la derecha de $2$ y marcamos $2$ con un círculo abierto porque $2 > 2$ es falso.
+Las soluciones $x > 2$ forman el intervalo $(2, +\infty)$. Se sombrea la parte de la recta situada a la derecha de $2$ y se marca $2$ con un círculo abierto porque $2 > 2$ es falso.
 
 ::grafico{assi=0 uguale=1 linee="-4.6,0 6.6,0;6.3,0.15 6.6,0 6.3,-0.15;-4,-0.1 -4,0.1;-3,-0.1 -3,0.1;-2,-0.1 -2,0.1;-1,-0.1 -1,0.1;0,-0.1 0,0.1;1,-0.1 1,0.1;2,-0.1 2,0.1;3,-0.1 3,0.1;4,-0.1 4,0.1;5,-0.1 5,0.1;6,-0.1 6,0.1" area="0.18;0;2;6.5" punti="2,0,vuoto" etichette="-4.16,-0.5,−4;-3.16,-0.5,−3;-2.16,-0.5,−2;-1.16,-0.5,−1;-0.08,-0.5,0;0.92,-0.5,1;1.92,-0.5,2;2.92,-0.5,3;3.92,-0.5,4;4.92,-0.5,5;5.92,-0.5,6" xmin=-5 xmax=7 ymin=-0.8 ymax=0.6 titolo="Las soluciones de $x > 2$ forman el intervalo $(2, +\infty)$. El círculo abierto indica que $2$ está excluido"}
 
@@ -104,7 +104,7 @@ La doble desigualdad $-1 < x \leq 3$ corresponde al intervalo $(-1, 3]$. El núm
 ## Principios de equivalencia
 
 :::definizione{#disequazioni-equivalenti titolo="Inecuaciones equivalentes"}
-Dos inecuaciones son **equivalentes** si tienen las mismas soluciones. Por ejemplo, $2x > 6$ y $x > 3$ son equivalentes. Para resolver una inecuación, la transformamos en una secuencia de inecuaciones equivalentes más simples hasta que alcanzamos una forma como $x > 3$, desde la cual podemos leer las soluciones.
+Dos inecuaciones son **equivalentes** si tienen las mismas soluciones. Por ejemplo, $2x > 6$ y $x > 3$ son equivalentes. Una inecuación se resuelve transformándola sucesivamente en inecuaciones equivalentes más sencillas hasta llegar a una expresión como $x > 3$, que permite leer directamente las soluciones.
 :::
 
 :::richiamo{titolo="Principios de equivalencia de las ecuaciones"}
@@ -139,7 +139,7 @@ o con $<$, $\geq$ o $\leq$, donde $a$ y $b$ son números y $a$ es distinto de ce
 :::
 
 :::osservazione{#metodo-risoluzione titolo="Cómo resolver una inecuación de primer grado"}
-Resolvemos una inecuación polinómica lineal en los siguientes pasos, cada uno de los cuales da una inecuación equivalente.
+Para resolver una inecuación polinómica de primer grado se siguen los pasos que se indican a continuación. En cada paso se obtiene una inecuación equivalente.
 
 1. Desarrollar los productos mediante la propiedad distributiva y las identidades notables.
 2. Si hay fracciones con denominadores numéricos, multiplicar ambos miembros por el mínimo común múltiplo de los denominadores. Este número es positivo y, por tanto, el sentido se mantiene.
@@ -151,9 +151,9 @@ Por último, escribir las soluciones como una desigualdad y en notación de inte
 :::
 
 :::esempio{titolo="Dos inecuaciones con productos"}
-Resolvemos $3(x - 1) > x + 5$. El desarrollo del producto da $3x - 3 > x + 5$. Trasladar $x$ al primer miembro y $-3$ al segundo miembro da $3x - x > 5 + 3$, es decir, $2x > 8$. El coeficiente $2$ es positivo, por lo que al dividir entre $2$ se conserva el sentido, y las soluciones son $x > 4$, es decir, $(4, +\infty)$.
+Se resuelve $3(x - 1) > x + 5$. El desarrollo del producto da $3x - 3 > x + 5$. Trasladar $x$ al primer miembro y $-3$ al segundo miembro da $3x - x > 5 + 3$, es decir, $2x > 8$. El coeficiente $2$ es positivo, por lo que al dividir entre $2$ se conserva el sentido, y las soluciones son $x > 4$, es decir, $(4, +\infty)$.
 
-Resolvemos $5 - 3x \geq x - 7$. Al transponer los términos se obtiene $-3x - x \geq -7 - 5$, es decir, $-4x \geq -12$. El coeficiente $-4$ es negativo, por lo que al dividir entre $-4$ se invierte el sentido de la desigualdad:
+Se resuelve $5 - 3x \geq x - 7$. Al transponer los términos se obtiene $-3x - x \geq -7 - 5$, es decir, $-4x \geq -12$. El coeficiente $-4$ es negativo, por lo que al dividir entre $-4$ se invierte el sentido de la desigualdad:
 $$
 x \leq \frac{-12}{-4} , \qquad \text{es decir} \qquad x \leq 3 .
 $$
@@ -161,7 +161,7 @@ Las soluciones son $x \leq 3$, es decir, el intervalo $(-\infty, 3]$. Como compr
 :::
 
 :::esempio{#disequazioni-con-frazioni titolo="Inecuación con fracciones"}
-Resolvemos
+Se resuelve
 $$
 \frac{x}{3} - \frac{x - 1}{2} < \frac{1}{6} .
 $$
@@ -214,7 +214,7 @@ Las soluciones del sistema son los números que satisfacen *todas* las inecuacio
 :::
 
 :::osservazione{#schema-sistema titolo="Representación gráfica de un sistema"}
-Para resolver un sistema, resolvemos cada inecuación por separado y luego encontramos los números que las soluciones tienen en común. En el sistema anterior, la primera inecuación da $x > 2$, y dividir la segunda por $2$ da $x \leq 5$. Por encima de la recta numérica, dibujamos una línea para cada inecuación sobre su conjunto de soluciones. Las soluciones del sistema corresponden al tramo donde coinciden *todas* las líneas, por lo que se obtiene $2 < x \leq 5$, es decir, el intervalo $(2, 5]$.
+Para resolver un sistema se resuelve cada inecuación por separado y después se buscan los números comunes a todos los conjuntos de soluciones. En el sistema anterior, la primera inecuación da $x > 2$, y dividir la segunda por $2$ da $x \leq 5$. Por encima de la recta numérica se traza una línea por cada inecuación, sobre su conjunto de soluciones. Las soluciones del sistema corresponden al tramo donde coinciden *todas* las líneas, por lo que se obtiene $2 < x \leq 5$, es decir, el intervalo $(2, 5]$.
 
 ::grafico{assi=0 uguale=1 linee="-5.6,0 7.6,0;7.3,0.15 7.6,0 7.3,-0.15;2,0.5 7.6,0.5;-3,0.9 5,0.9;-2,-0.1 -2,0.1;-1,-0.1 -1,0.1;0,-0.1 0,0.1;1,-0.1 1,0.1;2,-0.1 2,0.1;3,-0.1 3,0.1;4,-0.1 4,0.1;5,-0.1 5,0.1;6,-0.1 6,0.1;7,-0.1 7,0.1" area="1.1;0;2;5" segmenti="2,0,2,0.5;5,0,5,0.9" punti="2,0.5,vuoto;5,0.9,pieno;2,0,vuoto;5,0,pieno" etichette="-5.6,0.42,x > 2;-5.6,0.82,x ≤ 5;-2.16,-0.5,−2;-1.16,-0.5,−1;-0.08,-0.5,0;0.92,-0.5,1;1.92,-0.5,2;2.92,-0.5,3;3.92,-0.5,4;4.92,-0.5,5;5.92,-0.5,6;6.92,-0.5,7" xmin=-6 xmax=8 ymin=-0.8 ymax=1.4 titolo="La representación gráfica del sistema muestra que las soluciones de $x > 2$ y las de $x \leq 5$ tienen en común el intervalo $(2, 5]$"}
 
@@ -260,7 +260,7 @@ Esta regla permite resolver inecuaciones como $(x - 1)(x + 3) > 0$ sin desarroll
 :::
 
 :::definizione{#schema-dei-segni titolo="Tabla de signos"}
-Una **tabla de signos** indica el signo de cada factor y el del producto. Encontramos los números donde cada factor es cero. Estos números dividen la recta numérica en intervalos. La tabla tiene una fila para cada factor y una columna para cada intervalo. La última fila muestra el signo del producto, obtenido usando la regla de los signos.
+Una **tabla de signos** indica el signo de cada factor y el del producto. Se hallan los valores que anulan cada factor. Estos números dividen la recta numérica en intervalos. La tabla tiene una fila para cada factor y una columna para cada intervalo. La última fila muestra el signo del producto, obtenido usando la regla de los signos.
 
 Para $(x - 1)(x + 3) > 0$, el factor $x - 1$ es positivo para $x > 1$ y el factor $x + 3$ es positivo para $x > -3$. Los números $-3$ y $1$ dividen la recta numérica en tres intervalos:
 $$
@@ -282,7 +282,7 @@ En este capítulo, una inecuación se denomina **racional** si la incógnita apa
 $$
 \frac{x - 2}{x + 1} \geq 0 .
 $$
-Una fracción se define solo si su denominador es distinto de cero. La **restricción del dominio** es, por tanto, $x + 1 \neq 0$, es decir, $x \neq -1$. El signo de un cociente sigue la misma regla que el signo de un producto, por lo que usamos una tabla de signos con una fila para el numerador y una para el denominador.
+Una fracción se define solo si su denominador es distinto de cero. La **restricción del dominio** es, por tanto, $x + 1 \neq 0$, es decir, $x \neq -1$. El signo de un cociente sigue la misma regla que el de un producto, por lo que se utiliza una tabla de signos con una fila para el numerador y otra para el denominador.
 
 El numerador $x - 2$ es positivo para $x > 2$ y el denominador $x + 1$ es positivo para $x > -1$:
 $$
@@ -315,17 +315,17 @@ Muchos problemas piden un número mínimo o un límite superior, o emplean expre
 | at least, no less than | $\geq$ |
 | at most, no more than | $\leq$ |
 
-Por último, comprobamos que la respuesta tiene sentido. Si la incógnita cuenta objetos o personas, solo los enteros en el intervalo resultante son soluciones.
+Por último se comprueba que la respuesta tenga sentido. Si la incógnita cuenta objetos o personas, solo los enteros en el intervalo resultante son soluciones.
 :::
 
 :::esempio{titolo="Pago por lavado o compra de un bono de lavandería"}
-En una lavandería, cada lavado cuesta $4{,}50$ euros. Alternativamente, los clientes pueden comprar una tarjeta por $10$ euros y luego pagar $3$ euros por lavado. Buscamos el número mínimo de lavados para los que la tarjeta cuesta menos.
+En una lavandería, cada lavado cuesta $4{,}50$ euros. Alternativamente, los clientes pueden comprar una tarjeta por $10$ euros y luego pagar $3$ euros por lavado. Se busca el número mínimo de lavados a partir del cual resulta más económico usar la tarjeta.
 
 Sea $x$ el número de lavados. Sin la tarjeta el coste es de $4{,}5\,x$ euros, y con la tarjeta es de $10 + 3x$ euros. La tarjeta cuesta menos si
 $$
 10 + 3x < 4{,}5\,x .
 $$
-Al transponer los términos se obtiene $3x - 4{,}5\,x < -10$, es decir, $-1{,}5\,x < -10$. Dividir entre $-1{,}5$ invierte el sentido de la desigualdad, y el cociente $\dfrac{-10}{-1{,}5}$ es positivo porque ambos números son negativos. Dado que $\dfrac{10}{1{,}5} = \dfrac{100}{15} = \dfrac{20}{3}$, obtenemos
+Al transponer los términos se obtiene $3x - 4{,}5\,x < -10$, es decir, $-1{,}5\,x < -10$. Dividir entre $-1{,}5$ invierte el sentido de la desigualdad, y el cociente $\dfrac{-10}{-1{,}5}$ es positivo porque ambos números son negativos. Como $\dfrac{10}{1{,}5} = \dfrac{100}{15} = \dfrac{20}{3}$, se obtiene
 $$
 x > \frac{20}{3} .
 $$
@@ -338,14 +338,14 @@ El gráfico muestra el coste en euros en función del número $x$ de lavados. La
 :::
 
 :::esempio{titolo="Un problema con dos condiciones"}
-Se buscan los números para los que, al restar $4$ a su triple, se obtiene más de $11$ y cuyo doble no supera $16$. Ambas condiciones se aplican a la vez, por lo que escribimos un sistema:
+Se buscan los números para los que, al restar $4$ a su triple, se obtiene más de $11$ y cuyo doble no supera $16$. Las dos condiciones deben cumplirse a la vez, por lo que se plantea un sistema:
 $$
 \begin{cases}
 3x - 4 > 11 \\
 2x \leq 16
 \end{cases}
 $$
-La primera inecuación da $3x > 15$, es decir, $x > 5$. De la segunda se obtiene $x \leq 8$. Las soluciones son $5 < x \leq 8$, es decir, el intervalo $(5, 8]$. Si buscamos solo enteros, las soluciones son $6$, $7$ y $8$.
+La primera inecuación da $3x > 15$, es decir, $x > 5$. De la segunda se obtiene $x \leq 8$. Las soluciones son $5 < x \leq 8$, es decir, el intervalo $(5, 8]$. Si solo se buscan números enteros, las soluciones son $6$, $7$ y $8$.
 
 ::grafico{assi=0 uguale=1 linee="2.4,0 10.6,0;10.3,0.15 10.6,0 10.3,-0.15;3,-0.1 3,0.1;4,-0.1 4,0.1;5,-0.1 5,0.1;6,-0.1 6,0.1;7,-0.1 7,0.1;8,-0.1 8,0.1;9,-0.1 9,0.1;10,-0.1 10,0.1" area="0.18;0;5;8" punti="5,0,vuoto;6,0,pieno;7,0,pieno;8,0,pieno" etichette="2.92,-0.5,3;3.92,-0.5,4;4.92,-0.5,5;5.92,-0.5,6;6.92,-0.5,7;7.92,-0.5,8;8.92,-0.5,9;9.82,-0.5,10" xmin=2 xmax=11 ymin=-0.8 ymax=0.6 titolo="Las soluciones del sistema forman el intervalo $(5, 8]$. Los números enteros de este intervalo son $6$, $7$ y $8$"}
 

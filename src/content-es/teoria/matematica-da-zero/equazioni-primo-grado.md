@@ -8,11 +8,11 @@ sommario: "Qué es una ecuación y cómo se comprueba una solución, cómo se ap
 :::definizione{#uguaglianza-e-identita titolo="Igualdad e identidad"}
 Una **igualdad** consiste en dos expresiones separadas por el signo $=$. La expresión situada a la izquierda del signo se denomina **primer miembro** y la situada a la derecha, segundo miembro. La igualdad entre los números puede ser verdadera o falsa. Por ejemplo, $3 + 4 = 7$ es verdadero, mientras que $2 \cdot 5 = 12$ es falso porque $2 \cdot 5 = 10$.
 
-Una igualdad entre expresiones con letras que es verdadera para *cada* valor de las letras se llama **identidad**. En otras palabras, una identidad sigue siendo verdadera independientemente de los números que sustituyamos por las letras. Por ejemplo, $2\,(x + 1) = 2x + 2$ es una identidad por la propiedad distributiva. Cuando $x = 5$, ambos miembros son iguales a $12$, y cuando $x = -3$, ambos miembros son iguales a $-4$.
+Una igualdad entre expresiones con letras que es verdadera para *cada* valor de las letras se llama **identidad**. En otras palabras, una identidad se cumple para cualesquiera números que se sustituyan en lugar de las letras. Por ejemplo, $2\,(x + 1) = 2x + 2$ es una identidad por la propiedad distributiva. Cuando $x = 5$, ambos miembros son iguales a $12$, y cuando $x = -3$, ambos miembros son iguales a $-4$.
 :::
 
 :::definizione{#equazione titolo="Ecuación"}
-Una **ecuación** es una igualdad entre dos expresiones que involucran un número desconocido. El número desconocido se denomina **incógnita** y suele representarse con la letra $x$. En otras palabras, una ecuación es una igualdad en la que buscamos el número que sustituye a $x$ para hacer que la igualdad sea verdadera.
+Una **ecuación** es una igualdad entre dos expresiones que involucran un número desconocido. El número desconocido se denomina **incógnita** y suele representarse con la letra $x$. En otras palabras, una ecuación es una igualdad en la que se busca el número que, al sustituir a $x$, hace que la igualdad se cumpla.
 
 En la ecuación $2x + 3 = 9$, el primer miembro es $2x + 3$ y el segundo miembro es $9$. Cuando $x = 1$, el primer miembro es igual a $2 \cdot 1 + 3 = 5$, por lo que la igualdad $5 = 9$ es falsa. Cuando $x = 3$, el primer miembro es igual a $2 \cdot 3 + 3 = 9$, por lo que la igualdad $9 = 9$ es verdadera.
 :::
@@ -24,7 +24,7 @@ Para la ecuación $2x + 3 = 9$, el número $3$ es una solución porque $2 \cdot 
 :::
 
 :::esempio{titolo="Comprobación de una solución con la incógnita en ambos miembros"}
-Comprobamos si $x = 3$ es una solución de la ecuación $5x - 4 = 3x + 2$. El primer miembro es igual a $5 \cdot 3 - 4 = 15 - 4 = 11$. El segundo miembro es igual a $3 \cdot 3 + 2 = 9 + 2 = 11$. Los dos valores son iguales, por lo que $x = 3$ es una solución.
+Se comprueba si $x = 3$ es solución de la ecuación $5x - 4 = 3x + 2$. El primer miembro es igual a $5 \cdot 3 - 4 = 15 - 4 = 11$. El segundo miembro es igual a $3 \cdot 3 + 2 = 9 + 2 = 11$. Los dos valores son iguales, por lo que $x = 3$ es una solución.
 
 Cuando $x = 2$, el primer miembro es igual a $10 - 4 = 6$ y el segundo miembro es igual a $6 + 2 = 8$. Los dos valores difieren, por lo que $x = 2$ no es una solución.
 :::
@@ -34,7 +34,7 @@ Cuando $x = 2$, el primer miembro es igual a $10 - 4 = 6$ y el segundo miembro e
 :::definizione{#equazioni-equivalenti titolo="Ecuaciones equivalentes"}
 Dos ecuaciones son **equivalentes** si tienen las mismas soluciones. Por ejemplo, $2x + 3 = 9$ y $x = 3$ son equivalentes porque ambas tienen como única solución el número $3$.
 
-Para resolver una ecuación, la transformamos en una secuencia de ecuaciones equivalentes más simples. Esto da una forma tal como $x = 3$, de la cual podemos leer la solución. Los dos principios de equivalencia describen las transformaciones que podemos usar.
+Para resolver una ecuación se transforma sucesivamente en ecuaciones equivalentes más sencillas. Se llega así a una expresión como $x = 3$, que permite leer directamente la solución. Los dos principios de equivalencia indican qué transformaciones se pueden aplicar.
 :::
 
 :::osservazione{#bilancia titolo="Una balanza de dos platillos"}
@@ -52,19 +52,19 @@ Ahora se puede reducir a la mitad el contenido de ambos platillos. Una caja perm
 ::::teorema{#primo-principio titolo="Primer principio de equivalencia"}
 Sumar o restar el mismo número, o la misma expresión que involucra $x$, en ambos miembros de una ecuación da una ecuación equivalente.
 
-Podemos usar este principio para eliminar un número de un lado. En la ecuación $x - 5 = 2$, sumar $5$ a ambos miembros da $x - 5 + 5 = 2 + 5$, es decir, $x = 7$.
+Este principio permite eliminar un número de uno de los miembros. En la ecuación $x - 5 = 2$, sumar $5$ a ambos miembros da $x - 5 + 5 = 2 + 5$, es decir, $x = 7$.
 
 :::dimostrazione
 Considerar la ecuación $x - 5 = 2$ y su solución $x = 7$. Cuando $x = 7$, los dos miembros tienen el mismo valor que $7 - 5 = 2$. Sumar $5$ a dos números iguales da todavía dos números iguales, por lo que $7$ es también una solución de $x - 5 + 5 = 2 + 5$. Este razonamiento se aplica a cualquier solución y cualquier número añadido.
 
-También podemos invertir la operación porque restar $5$ de ambos miembros de la nueva ecuación da la ecuación original. Por tanto, cada solución de la nueva ecuación también resuelve la original, y las dos ecuaciones son equivalentes.
+La operación también se puede invertir, ya que al restar $5$ de ambos miembros de la nueva ecuación se recupera la ecuación original. Por tanto, cada solución de la nueva ecuación también resuelve la original, y las dos ecuaciones son equivalentes.
 :::
 ::::
 
 :::teorema{#regola-del-trasporto titolo="Regla de transposición de términos"}
-En una ecuación, podemos mover un término de un lado al otro cambiando su signo. En otras palabras, un término cambia de signo cuando se mueve a través del signo $=$.
+En una ecuación se puede pasar un término de un miembro al otro cambiándole el signo. En otras palabras, un término cambia de signo cuando se mueve a través del signo $=$.
 
-La regla se deduce del primer principio. En la ecuación $5x - 4 = 3x + 2$, sumamos $4$ a ambos miembros y restamos $3x$ a ambos miembros:
+La regla se deduce del primer principio. En la ecuación $5x - 4 = 3x + 2$ se suma $4$ a ambos miembros y se resta $3x$ de ambos miembros:
 $$
 \begin{aligned}
 5x - 4 + 4 - 3x &= 3x + 2 + 4 - 3x \\[6pt]
@@ -82,7 +82,7 @@ El principio se sostiene porque multiplicar dos números iguales por el mismo n�
 :::
 
 :::esempio{titolo="Cuatro ecuaciones resueltas mediante los principios de equivalencia"}
-- En la ecuación $x + 7 = 12$, restamos $7$ de ambos miembros, por lo que $x = 12 - 7 = 5$.
+- En la ecuación $x + 7 = 12$ se resta $7$ de ambos miembros, por lo que $x = 12 - 7 = 5$.
 - En la ecuación $4x = 20$, se dividen ambos miembros entre $4$, por lo que $x = \dfrac{20}{4} = 5$.
 - En la ecuación $\dfrac{x}{2} = 6$, se multiplican ambos miembros por $2$, por lo que $x = 12$.
 - En la ecuación $-3x = 12$, se dividen ambos miembros entre $-3$, por lo que $x = \dfrac{12}{-3} = -4$. Al comprobarlo se obtiene $-3 \cdot (-4) = 12$ por la regla de los signos.
@@ -105,14 +105,14 @@ Por ejemplo, $5\,(x - 2) = 2\,(x + 4) + 3$ es una ecuación polinómica lineal. 
 :::
 
 :::teorema{#risoluzione-equazione-intera titolo="Resolución de una ecuación polinómica"}
-Resolvemos una ecuación polinómica lineal en cuatro pasos.
+Una ecuación polinómica de primer grado se resuelve en cuatro pasos.
 
 1. Desarrollar los productos mediante la propiedad distributiva y las identidades notables.
 2. Usar la regla de transposición para mover los términos que contienen $x$ al primer miembro y los números al segundo miembro.
 3. Reducir los términos semejantes para obtener la forma $a\,x = b$.
 4. Si $a \neq 0$, dividir ambos miembros entre $a$ por el segundo principio para obtener $x = \dfrac{b}{a}$.
 
-Por ejemplo, para la ecuación $7x - 5 = 4x + 10$ tenemos
+Por ejemplo, para la ecuación $7x - 5 = 4x + 10$ se tiene
 $$
 \begin{aligned}
 7x - 4x &= 10 + 5 \\[6pt]
@@ -124,7 +124,7 @@ La comprobación da $7 \cdot 5 - 5 = 30$ y $4 \cdot 5 + 10 = 30$, por lo que la 
 :::
 
 :::esempio{titolo="Ecuación con productos"}
-Resolvemos $5\,(x - 2) = 2\,(x + 4) + 3$. Se desarrollan los productos utilizando la propiedad distributiva y luego movemos los términos:
+Se resuelve $5\,(x - 2) = 2\,(x + 4) + 3$. Se desarrollan los productos mediante la propiedad distributiva y después se transponen los términos:
 $$
 \begin{aligned}
 5x - 10 &= 2x + 8 + 3 \\[6pt]
@@ -137,7 +137,7 @@ La comprobación da $5 \cdot (7 - 2) = 25$ en el primer miembro y $2 \cdot (7 + 
 :::
 
 :::esempio{titolo="Ecuación con un producto notable"}
-Resolvemos $(x + 3)^2 = x^2 + 21$. El cuadrado de un binomio es $(x + 3)^2 = x^2 + 6x + 9$, como vimos en el capítulo sobre monomios y polinomios. Por tanto
+Se resuelve $(x + 3)^2 = x^2 + 21$. El cuadrado de un binomio es $(x + 3)^2 = x^2 + 6x + 9$, como se explica en el capítulo sobre monomios y polinomios. Por tanto
 $$
 \begin{aligned}
 x^2 + 6x + 9 &= x^2 + 21 \\[6pt]
@@ -146,11 +146,11 @@ x^2 + 6x + 9 &= x^2 + 21 \\[6pt]
 x &= 2 .
 \end{aligned}
 $$
-En el segundo paso, restamos el término $x^2$ de ambos miembros usando el primer principio. La comprobación da $(2 + 3)^2 = 25$ y $4 + 21 = 25$.
+En el segundo paso se aplica el primer principio para restar el término $x^2$ de ambos miembros. La comprobación da $(2 + 3)^2 = 25$ y $4 + 21 = 25$.
 :::
 
 :::esempio{titolo="Una solución negativa o fraccionaria"}
-La solución puede ser un número negativo o una fracción. Resolvemos $2x + 9 = 5x + 7$:
+La solución puede ser un número negativo o una fracción. Se resuelve $2x + 9 = 5x + 7$:
 $$
 \begin{aligned}
 2x - 5x &= 7 - 9 \\[6pt]
@@ -184,7 +184,7 @@ Por ejemplo, en la ecuación
 $$
 \frac{x}{2} + \frac{x}{3} = 5
 $$
-el mínimo común múltiplo de los denominadores es $\operatorname{mcm}(2, 3) = 6$. Dado que $6 \cdot \dfrac{x}{2} = 3x$ y $6 \cdot \dfrac{x}{3} = 2x$, obtenemos
+el mínimo común múltiplo de los denominadores es $\operatorname{mcm}(2, 3) = 6$. Como $6 \cdot \dfrac{x}{2} = 3x$ y $6 \cdot \dfrac{x}{3} = 2x$, se obtiene
 $$
 \begin{aligned}
 3x + 2x &= 30 \\[6pt]
@@ -196,7 +196,7 @@ La comprobación da $\dfrac{6}{2} + \dfrac{6}{3} = 3 + 2 = 5$.
 :::
 
 :::esempio{titolo="Numeradores con varios términos"}
-Resolvemos
+Se resuelve
 $$
 \frac{x + 4}{3} - \frac{x - 1}{2} = 1 .
 $$
@@ -230,7 +230,7 @@ Por ejemplo, $4x = 8$ es determinada y tiene la solución $x = 2$, la ecuación 
 :::
 
 :::esempio{titolo="Una ecuación incompatible"}
-Resolvemos $3\,(x + 2) - x = 2x + 1$:
+Se resuelve $3\,(x + 2) - x = 2x + 1$:
 $$
 \begin{aligned}
 3x + 6 - x &= 2x + 1 \\[6pt]
@@ -246,7 +246,7 @@ La ecuación es **incompatible**. Cuando $x = 0$, el primer miembro es igual a $
 :::
 
 :::esempio{titolo="Una identidad"}
-Resolvemos $4\,(x - 1) + 6 = 2\,(2x + 1)$:
+Se resuelve $4\,(x - 1) + 6 = 2\,(2x + 1)$:
 $$
 \begin{aligned}
 4x - 4 + 6 &= 4x + 2 \\[6pt]
@@ -268,11 +268,11 @@ Una ecuación se llama **racional** si la incógnita aparece en al menos un deno
 $$
 \frac{3}{x} = \frac{1}{x - 2}
 $$
-Es una ecuación racional. Una fracción con cero en su denominador no está definida. Por tanto, como vimos en el capítulo sobre factorización, escribimos las **restricciones del dominio**, es decir, las condiciones que hacen que todos los denominadores no sean cero. En otras palabras, las restricciones del dominio nos dicen qué números podemos sustituir por $x$.
+Es una ecuación racional. Una fracción con cero en su denominador no está definida. Por tanto, como se explica en el capítulo sobre factorización, se escriben las **restricciones del dominio**, es decir, las condiciones que garantizan que todos los denominadores sean distintos de cero. En otras palabras, las restricciones del dominio indican qué números pueden sustituir a $x$.
 :::
 
 :::teorema{#risoluzione-equazione-fratta titolo="Resolución de una ecuación racional"}
-Resolvemos una ecuación racional en cuatro pasos.
+Una ecuación racional se resuelve en cuatro pasos.
 
 1. Escribir las restricciones del dominio.
 2. Multiplicar ambos miembros por el mínimo común múltiplo de los denominadores, que es distinto de cero bajo las restricciones del dominio. Esto da una ecuación polinómica.
@@ -310,7 +310,7 @@ Para todos los valores de $a$ y $b$, se deduce que $a^2 - b^2 = (a + b)(a - b)$.
 :::
 
 :::esempio{titolo="Un denominador que hay que factorizar"}
-Resolvemos
+Se resuelve
 $$
 \frac{1}{x - 1} + \frac{1}{x + 1} = \frac{6}{x^2 - 1} .
 $$
@@ -374,7 +374,7 @@ Muchos problemas cotidianos se pueden resolver con una ecuación lineal. El proc
 4. Resolver la ecuación.
 5. Comprobar que la solución tenga sentido en el contexto del problema y escribir la respuesta con una frase. Un recuento de personas u objetos es un número natural, una edad es positiva y los precios y la duración son positivos.
 
-Por ejemplo, si tres veces un número más $8$ es igual a $35$, denotamos el número por $x$ y escribimos $3x + 8 = 35$. Por tanto, $3x = 27$ y $x = 9$. La comprobación da $3 \cdot 9 + 8 = 35$.
+Por ejemplo, si el triple de un número más $8$ es igual a $35$, se representa el número mediante $x$ y se escribe $3x + 8 = 35$. Por tanto, $3x = 27$ y $x = 9$. La comprobación da $3 \cdot 9 + 8 = 35$.
 :::
 
 :::esempio{#traduzione-del-testo titolo="De las palabras a los símbolos"}
@@ -383,13 +383,13 @@ Ciertas expresiones aparecen con frecuencia en los enunciados de los problemas.
 - Dos veces un número $x$, tres veces el número, y la mitad del número son $2x$, $3x$ y $\dfrac{x}{2}$.
 - Un número aumentado en $5$ es $x + 5$, y un número disminuido en $4$ es $x - 4$.
 - La frase «Anna tiene $7$ años más que Bruno» se traduce como $A = B + 7$ y la frase «Anna tiene el triple de edad que Bruno» se traduce como $A = 3B$.
-- $30\%$ de un número $x$ es $\dfrac{30}{100}\,x$, como vimos en el capítulo sobre decimales y porcentajes.
+- $30\%$ de un número $x$ es $\dfrac{30}{100}\,x$, como se explica en el capítulo sobre decimales y porcentajes.
 :::
 
 :::esempio{#numeri-consecutivi titolo="Números consecutivos"}
-Dos números naturales se llaman **consecutivos** si el segundo es el primero aumentado en $1$, como en $15$ y $16$. Por tanto, podemos escribir tres números consecutivos como $x$, $x + 1$ y $x + 2$.
+Dos números naturales se llaman **consecutivos** si el segundo es el primero aumentado en $1$, como en $15$ y $16$. Por tanto, tres números consecutivos se pueden escribir como $x$, $x + 1$ y $x + 2$.
 
-Buscamos tres números consecutivos con la suma $48$. La ecuación es
+Se buscan tres números consecutivos cuya suma sea $48$. La ecuación es
 $$
 \begin{aligned}
 x + (x + 1) + (x + 2) &= 48 \\[6pt]
@@ -398,7 +398,7 @@ x + (x + 1) + (x + 2) &= 48 \\[6pt]
 x &= 15 .
 \end{aligned}
 $$
-Los números son $15$, $16$ y $17$, y de hecho $15 + 16 + 17 = 48$. Con una suma de $50$, obtendríamos $3x = 47$, por lo que $x = \dfrac{47}{3}$, que no es un número natural. Por tanto, no hay tres números naturales consecutivos que tengan la suma $50$.
+Los números son $15$, $16$ y $17$, y de hecho $15 + 16 + 17 = 48$. Con una suma de $50$ se obtendría $3x = 47$, por lo que $x = \dfrac{47}{3}$, que no es un número natural. Por tanto, no hay tres números naturales consecutivos que tengan la suma $50$.
 :::
 
 ## Problemas de edades, precios y desplazamientos
@@ -429,11 +429,11 @@ x &= 7 .
 $$
 El número $7$ es un número natural entre $0$ y $12$, por lo que la solución tiene sentido. Hay $7$ entradas de tarifa general y $5$ de tarifa reducida. En efecto, $56 + 25 = 81$. Si se elige como incógnita el número de entradas de tarifa reducida, se obtiene una ecuación distinta con la misma respuesta.
 
-Podemos resolver problemas de descuento por el mismo método. Después de un descuento de $30\%$, un par de zapatos cuesta $56$ euros. Si $x$ es el precio original, el descuento es $\dfrac{30}{100}\,x$ y el precio con descuento es $x - \dfrac{30}{100}\,x = \dfrac{70}{100}\,x$. De la ecuación $\dfrac{70}{100}\,x = 56$ el resultado es $x = 56 \cdot \dfrac{100}{70} = 80$ euros.
+Los problemas de descuentos se resuelven con el mismo método. Después de un descuento de $30\%$, un par de zapatos cuesta $56$ euros. Si $x$ es el precio original, el descuento es $\dfrac{30}{100}\,x$ y el precio con descuento es $x - \dfrac{30}{100}\,x = \dfrac{70}{100}\,x$. De la ecuación $\dfrac{70}{100}\,x = 56$ el resultado es $x = 56 \cdot \dfrac{100}{70} = 80$ euros.
 :::
 
 :::esempio{#problemi-percorsi titolo="Problemas de desplazamientos"}
-Dos ciudades A y B están a $15$ km de distancia. Anna sale de A a pie en dirección a B a $4$ km/h. Al mismo tiempo, Bruno sale de B en bicicleta en dirección a A a $16$ km/h. Buscamos el tiempo hasta que se encuentren. Sea $x$ el tiempo en horas. Por la fórmula $s = v \cdot t$, en $x$ horas Anna viaja $4x$ km y Bruno viaja $16x$ km. Cuando se encuentran, la suma de las distancias que han recorrido es igual a la distancia entre las ciudades, por lo que
+Dos ciudades A y B están a $15$ km de distancia. Anna sale de A a pie en dirección a B a $4$ km/h. Al mismo tiempo, Bruno sale de B en bicicleta en dirección a A a $16$ km/h. Se busca el tiempo que transcurre hasta que se encuentran. Sea $x$ el tiempo en horas. Por la fórmula $s = v \cdot t$, en $x$ horas Anna viaja $4x$ km y Bruno viaja $16x$ km. Cuando se encuentran, la suma de las distancias que han recorrido es igual a la distancia entre las ciudades, por lo que
 $$
 \begin{aligned}
 4x + 16x &= 15 \\[6pt]

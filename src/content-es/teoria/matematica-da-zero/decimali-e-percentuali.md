@@ -172,7 +172,7 @@ $$
 Las fracciones generatrices permiten operar con decimales periódicos, cuyas infinitas cifras impiden escribirlos completos en columnas. Por ejemplo, $0.\overline{3} + 0.\overline{6} = \dfrac{3}{9} + \dfrac{6}{9} = 1$.
 
 :::dimostrazione
-Sea $x = 0.\overline{45}$, es decir, $x = 0{,}4545\ldots$. El período tiene dos cifras, por lo que multiplicamos por $100$ para mover la coma decimal dos lugares.
+Sea $x = 0.\overline{45}$, es decir, $x = 0{,}4545\ldots$. El período tiene dos cifras, por lo que se multiplica por $100$ para desplazar la coma decimal dos posiciones.
 $$
 100 \cdot x = 45{,}4545\ldots
 $$
@@ -207,7 +207,7 @@ Si las magnitudes son del mismo tipo, como dos longitudes, se expresan primero e
 :::
 
 :::definizione{#scala titolo="Escala de un mapa"}
-La **escala** de un mapa o dibujo es la razón de una longitud en el dibujo a la longitud real correspondiente. Una escala de $1 : 50\,000$ indica que $1$ cm en el mapa representan $50\,000$ cm en la realidad. Dado que $1$ m $= 100$ cm, tenemos
+La **escala** de un mapa o dibujo es la razón de una longitud en el dibujo a la longitud real correspondiente. Una escala de $1 : 50\,000$ indica que $1$ cm en el mapa representan $50\,000$ cm en la realidad. Como $1$ m $= 100$ cm, se tiene
 $$
 50\,000 \text{ cm} = \frac{50\,000}{100} \text{ m} = 500 \text{ m} .
 $$

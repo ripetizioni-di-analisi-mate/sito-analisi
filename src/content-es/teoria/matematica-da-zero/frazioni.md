@@ -8,7 +8,7 @@ sommario: "Qué representan las fracciones, cuándo son equivalentes, cómo se s
 :::definizione{#frazione titolo="Fracción"}
 Una fracción describe parte de una unidad, como un pastel, un rectángulo o una hora. La **fracción** $\dfrac{a}{b}$, con $b \neq 0$, indica que la unidad se divide en $b$ partes iguales y se toman $a$ de ellas. El número debajo de la barra de fracción, $b$, se llama **denominador** y nos dice en cuántas partes se divide el todo. El número de arriba de la barra, $a$, se llama **numerador** y nos dice cuántas partes se toman.
 
-Por ejemplo, para encontrar $\dfrac{3}{5}$ de un rectángulo, dividimos el rectángulo en $5$ partes iguales y tomamos $3$ de ellas.
+Por ejemplo, para hallar $\dfrac{3}{5}$ de un rectángulo, se divide el rectángulo en $5$ partes iguales y se toman $3$ de ellas.
 
 ::grafico{assi=0 uguale=1 poligoni="0,0 3,0 3,1.5 0,1.5" linee="0,0 5,0 5,1.5 0,1.5 0,0;1,0 1,1.5;2,0 2,1.5;3,0 3,1.5;4,0 4,1.5" xmin=-0.3 xmax=5.3 ymin=-0.3 ymax=1.8 titolo="El rectángulo se divide en $5$ partes iguales, de las que $3$ están sombreadas, por lo que la región sombreada representa $\dfrac{3}{5}$ del rectángulo"}
 
@@ -55,7 +55,7 @@ Este resultado se puede calcular mediante una división con resto. La división 
 :::
 
 :::osservazione{#frazioni-sulla-retta titolo="Fracciones en la recta numérica"}
-En la recta numérica, el segmento de $0$ a $1$ representa una unidad. Para marcar $\dfrac{3}{4}$, dividimos este segmento en $4$ partes iguales y contamos $3$ partes comenzando en $0$. Para marcar $\dfrac{7}{4}$, continuamos contando partes del tamaño $\dfrac{1}{4}$ más allá de $1$ hasta que alcancemos $7$ partes.
+En la recta numérica, el segmento de $0$ a $1$ representa una unidad. Para marcar $\dfrac{3}{4}$, se divide este segmento en $4$ partes iguales y se cuentan $3$ partes a partir de $0$. Para marcar $\dfrac{7}{4}$, se siguen contando partes de tamaño $\dfrac{1}{4}$ más allá de $1$ hasta completar $7$ partes.
 
 ::grafico{assi=0 uguale=1 linee="-0.2,0 2.32,0;2.24,0.05 2.32,0 2.24,-0.05;0,-0.08 0,0.08;0.25,-0.045 0.25,0.045;0.5,-0.045 0.5,0.045;0.75,-0.045 0.75,0.045;1,-0.08 1,0.08;1.25,-0.045 1.25,0.045;1.5,-0.045 1.5,0.045;1.75,-0.045 1.75,0.045;2,-0.08 2,0.08" punti="0.75,0,pieno,A;1.75,0,pieno,B;2,0,pieno,C" etichette="-0.025,-0.24,0;0.975,-0.24,1;1.975,-0.24,2" xmin=-0.3 xmax=2.4 ymin=-0.35 ymax=0.3 titolo="En la recta numérica graduada en cuartos, $A = \dfrac{3}{4}$ está entre $0$ y $1$, y $B = \dfrac{7}{4}$ está entre $1$ y $2$. También se ha marcado $C = \dfrac{8}{4} = 2$"}
 
@@ -71,7 +71,7 @@ Las fracciones equivalentes nos permiten cambiar el denominador de una fracción
 :::
 
 ::::teorema{#proprieta-invariantiva titolo="Propiedad de invariancia"}
-Multiplicar el numerador y el denominador de una fracción por el mismo número distinto de cero da una fracción equivalente. Lo mismo ocurre si dividimos el numerador y el denominador por el mismo divisor común. Para $b \neq 0$ y $n \neq 0$ se tiene
+Multiplicar el numerador y el denominador de una fracción por el mismo número distinto de cero da una fracción equivalente. Lo mismo ocurre si se dividen el numerador y el denominador por un mismo divisor común. Para $b \neq 0$ y $n \neq 0$ se tiene
 $$
 \frac{a}{b} = \frac{a \cdot n}{b \cdot n} .
 $$
@@ -81,10 +81,10 @@ $$
 \qquad
 \frac{10}{15} = \frac{10 : 5}{15 : 5} = \frac{2}{3} .
 $$
-Multiplicando por $2$, por $3$, por $4$, y así sucesivamente, podemos obtener tantas fracciones equivalentes como queramos, como en $\dfrac{2}{3} = \dfrac{4}{6} = \dfrac{6}{9} = \dfrac{8}{12}$.
+Al multiplicar por $2$, por $3$, por $4$ y así sucesivamente, se pueden obtener tantas fracciones equivalentes como se desee, como en $\dfrac{2}{3} = \dfrac{4}{6} = \dfrac{6}{9} = \dfrac{8}{12}$.
 
 :::dimostrazione
-Dividimos un rectángulo en $3$ partes iguales y sombreamos $2$ de ellas, por lo que la región sombreada es $\dfrac{2}{3}$ del rectángulo. Luego cortamos cada parte por la mitad. Ahora hay $3 \cdot 2 = 6$ partes, de las cuales $2 \cdot 2 = 4$ están sombreadas, pero la región sombreada sigue siendo la misma. Por tanto $\dfrac{2}{3} = \dfrac{4}{6}$.
+Se divide un rectángulo en $3$ partes iguales y se sombrean $2$ de ellas, de modo que la zona sombreada representa $\dfrac{2}{3}$ del rectángulo. A continuación, se divide cada parte por la mitad. Ahora hay $3 \cdot 2 = 6$ partes, de las cuales $2 \cdot 2 = 4$ están sombreadas, pero la región sombreada sigue siendo la misma. Por tanto $\dfrac{2}{3} = \dfrac{4}{6}$.
 
 ::grafico{assi=0 uguale=1 poligoni="0,1.6 4,1.6 4,2.6 0,2.6;0,0 4,0 4,1 0,1" linee="0,1.6 6,1.6 6,2.6 0,2.6 0,1.6;2,1.6 2,2.6;4,1.6 4,2.6;0,0 6,0 6,1 0,1 0,0;1,0 1,1;2,0 2,1;3,0 3,1;4,0 4,1;5,0 5,1" etichette="6.3,2.0,2 partes de 3;6.3,0.4,4 partes de 6" xmin=-0.3 xmax=9.2 ymin=-0.3 ymax=2.9 titolo="Al dividir cada tercio por la mitad, $\dfrac{2}{3}$ del rectángulo se convierte en $\dfrac{4}{6}$ y la región sombreada sigue siendo la misma"}
 
@@ -103,7 +103,7 @@ El único divisor común de $3$ y $4$ es $1$, por lo que $\dfrac{3}{4}$ es irred
 :::
 
 :::richiamo{titolo="Máximo común divisor"}
-El máximo común divisor $\operatorname{MCD}(a, b)$ es el número más grande que divide tanto $a$ como $b$. Para encontrarlo, factorizamos $a$ y $b$ en números primos y multiplicamos los factores primos comunes, cada uno elevado al exponente más pequeño.
+El máximo común divisor $\operatorname{MCD}(a, b)$ es el número más grande que divide tanto $a$ como $b$. Para hallarlo, se descomponen $a$ y $b$ en factores primos y se multiplican los factores primos comunes, cada uno elevado al menor exponente con el que aparece.
 :::
 
 :::teorema{#semplificazione titolo="Reducción a la forma irreducible mediante el MCD"}
@@ -113,7 +113,7 @@ Por ejemplo, $84 = 2^2 \cdot 3 \cdot 7$ y $126 = 2 \cdot 3^2 \cdot 7$, por lo qu
 $$
 \frac{84}{126} = \frac{84 : 42}{126 : 42} = \frac{2}{3} .
 $$
-Este método es útil cuando los números son grandes y sus divisores comunes no son inmediatamente evidentes. Con números pequeños, podemos obtener el mismo resultado dividiendo varias veces consecutivas, como con $\dfrac{18}{24}$.
+Este método es útil cuando los números son grandes y sus divisores comunes no son inmediatamente evidentes. Si los números son pequeños, se puede obtener el mismo resultado mediante divisiones sucesivas, como en $\dfrac{18}{24}$.
 :::
 
 :::attenzione
@@ -129,13 +129,13 @@ De dos fracciones con el mismo numerador, la que tiene el denominador más peque
 :::
 
 :::richiamo{titolo="Mínimo común múltiplo"}
-El mínimo común múltiplo $\operatorname{mcm}(a, b)$ es el menor número distinto de cero que es un múltiplo de $a$ y $b$. Para encontrarlo, multiplicamos todos los factores primos que ocurren en $a$ o $b$, ya sean compartidos o no, cada uno elevado al exponente mayor.
+El mínimo común múltiplo $\operatorname{mcm}(a, b)$ es el menor número distinto de cero que es un múltiplo de $a$ y $b$. Para hallarlo, se multiplican todos los factores primos que aparecen en $a$ o en $b$, comunes y no comunes, cada uno elevado al mayor exponente con el que aparece.
 :::
 
 :::definizione{#minimo-comune-denominatore titolo="Mínimo común denominador"}
-Para comparar, sumar o restar fracciones con diferentes denominadores, las reescribimos como fracciones equivalentes que tienen el mismo denominador. El denominador más pequeño que podemos usar es el mínimo común múltiplo de los denominadores y se llama el **mínimo común denominador**.
+Para comparar, sumar o restar fracciones con distinto denominador, se sustituyen por fracciones equivalentes que tengan el mismo denominador. El menor denominador que se puede utilizar es el mínimo común múltiplo de los denominadores y se llama **mínimo común denominador**.
 
-Para escribir de nuevo cada fracción se utiliza la propiedad de invariancia. Dividimos el denominador común por el denominador de la fracción y luego multiplicamos su numerador y denominador por el cociente. Para $\dfrac{5}{6}$ y $\dfrac{3}{4}$ se obtiene $\operatorname{mcm}(6, 4) = 12$. Dado que $12 : 6 = 2$ y $12 : 4 = 3$, obtenemos
+Para escribir de nuevo cada fracción se utiliza la propiedad de invariancia. Se divide el denominador común por el denominador de la fracción y se multiplican el numerador y el denominador de la fracción por el cociente obtenido. Para $\dfrac{5}{6}$ y $\dfrac{3}{4}$ se obtiene $\operatorname{mcm}(6, 4) = 12$. Como $12 : 6 = 2$ y $12 : 4 = 3$, se obtiene
 $$
 \frac{5}{6} = \frac{5 \cdot 2}{6 \cdot 2} = \frac{10}{12} ,
 \qquad
@@ -144,17 +144,17 @@ $$
 :::
 
 :::teorema{#confronto-frazioni titolo="Comparación de fracciones con distinto denominador"}
-Para comparar dos fracciones con denominadores diferentes, las reescribimos con su mínimo común denominador y comparamos los numeradores. Las fracciones $\dfrac{5}{6}$ y $\dfrac{3}{4}$ se convierten en $\dfrac{10}{12}$ y $\dfrac{9}{12}$, y $10 > 9$, por lo que $\dfrac{5}{6} > \dfrac{3}{4}$. La mayor fracción se encuentra más a la derecha en la recta numérica.
+Para comparar dos fracciones con distinto denominador, se reducen al mínimo común denominador y se comparan los numeradores. Las fracciones $\dfrac{5}{6}$ y $\dfrac{3}{4}$ se convierten en $\dfrac{10}{12}$ y $\dfrac{9}{12}$, y $10 > 9$, por lo que $\dfrac{5}{6} > \dfrac{3}{4}$. La mayor fracción se encuentra más a la derecha en la recta numérica.
 
 ::grafico{assi=0 uguale=1 poligoni="0,1.6 10,1.6 10,2.6 0,2.6;0,0 9,0 9,1 0,1" linee="0,1.6 12,1.6 12,2.6 0,2.6 0,1.6;2,1.6 2,2.6;4,1.6 4,2.6;6,1.6 6,2.6;8,1.6 8,2.6;10,1.6 10,2.6;0,0 12,0 12,1 0,1 0,0;3,0 3,1;6,0 6,1;9,0 9,1" etichette="12.6,2.1,5 sextos = 10 de 12;12.6,0.5,3 cuartos = 9 de 12" xmin=-0.3 xmax=22 ymin=-0.3 ymax=2.9 titolo="Al dividir la misma unidad en $12$ partes, $\dfrac{5}{6}$ ocupa $10$ partes y $\dfrac{3}{4}$ ocupa $9$"}
 
-Con los denominadores positivos también podemos comparar los **productos cruzados**: $\dfrac{a}{b} > \dfrac{c}{d}$ cuando $a \cdot d > b \cdot c$. Esta regla se deduce de la comparación de las fracciones con denominador común $b \cdot d$, ya que $\dfrac{a}{b} = \dfrac{a \cdot d}{b \cdot d}$ y $\dfrac{c}{d} = \dfrac{b \cdot c}{b \cdot d}$. Por ejemplo, $\dfrac{4}{7} > \dfrac{5}{9}$ porque $4 \cdot 9 = 36$ es mayor que $7 \cdot 5 = 35$.
+Si los denominadores son positivos, también se pueden comparar los **productos cruzados**: $\dfrac{a}{b} > \dfrac{c}{d}$ cuando $a \cdot d > b \cdot c$. Esta regla se deduce de la comparación de las fracciones con denominador común $b \cdot d$, ya que $\dfrac{a}{b} = \dfrac{a \cdot d}{b \cdot d}$ y $\dfrac{c}{d} = \dfrac{b \cdot c}{b \cdot d}$. Por ejemplo, $\dfrac{4}{7} > \dfrac{5}{9}$ porque $4 \cdot 9 = 36$ es mayor que $7 \cdot 5 = 35$.
 :::
 
 ## Suma y resta
 
 :::teorema{#addizione-sottrazione titolo="Suma y resta de fracciones"}
-Para sumar o restar dos fracciones con el mismo denominador, realizamos la operación en los numeradores y mantenemos el denominador:
+Para sumar o restar dos fracciones con el mismo denominador, se suman o se restan los numeradores y se conserva el denominador:
 $$
 \frac{a}{b} + \frac{c}{b} = \frac{a + c}{b} ,
 \qquad
@@ -162,7 +162,7 @@ $$
 $$
 Por ejemplo, $\dfrac{2}{7} + \dfrac{3}{7} = \dfrac{5}{7}$ porque dos partes de tamaño un séptimo más tres partes de tamaño un séptimo dan cinco partes de tamaño un séptimo.
 
-Si los denominadores son diferentes, primero reescribimos las fracciones con su mínimo común denominador. Las partes son entonces del mismo tamaño y se pueden contar juntas. Por ejemplo,
+Si los denominadores son distintos, primero se reducen las fracciones al mínimo común denominador. Las partes son entonces del mismo tamaño y se pueden contar juntas. Por ejemplo,
 $$
 \frac{1}{2} + \frac{1}{3} = \frac{3}{6} + \frac{2}{6} = \frac{5}{6} ,
 \qquad
@@ -171,7 +171,7 @@ $$
 
 ::grafico{assi=0 uguale=1 poligoni="0,2.4 3,2.4 3,3.2 0,3.2;0,1.2 2,1.2 2,2 0,2;0,0 5,0 5,0.8 0,0.8" linee="0,2.4 6,2.4 6,3.2 0,3.2 0,2.4;3,2.4 3,3.2;0,1.2 6,1.2 6,2 0,2 0,1.2;2,1.2 2,2;4,1.2 4,2;0,0 6,0 6,0.8 0,0.8 0,0;1,0 1,0.8;2,0 2,0.8;3,0 3,0.8;4,0 4,0.8;5,0 5,0.8" etichette="6.3,2.65,un medio;6.3,1.45,un tercio;6.3,0.25,cinco sextos" xmin=-0.3 xmax=9.3 ymin=-0.3 ymax=3.5 titolo="La mitad del rectángulo equivale a $3$ sextos y un tercio equivale a $2$ sextos, por lo que $\dfrac{1}{2} + \dfrac{1}{3} = \dfrac{5}{6}$"}
 
-Un entero puede escribirse como una fracción con el denominador $1$. Por ejemplo, $2 = \dfrac{2}{1} = \dfrac{10}{5}$, por lo que $2 - \dfrac{3}{5} = \dfrac{10}{5} - \dfrac{3}{5} = \dfrac{7}{5}$. Luego reducimos el resultado a su forma irreducible si es posible.
+Un entero puede escribirse como una fracción con el denominador $1$. Por ejemplo, $2 = \dfrac{2}{1} = \dfrac{10}{5}$, por lo que $2 - \dfrac{3}{5} = \dfrac{10}{5} - \dfrac{3}{5} = \dfrac{7}{5}$. A continuación, se simplifica el resultado hasta obtener una fracción irreducible, si es posible.
 :::
 
 :::attenzione
@@ -202,14 +202,14 @@ Para $b \neq 0$ y $d \neq 0$, el producto de dos fracciones es la fracción cuyo
 $$
 \frac{a}{b} \cdot \frac{c}{d} = \frac{a \cdot c}{b \cdot d} .
 $$
-Multiplicar por una fracción significa tomar esa fracción de una cantidad, por lo que $\dfrac{2}{3} \cdot \dfrac{3}{4}$ es $\dfrac{2}{3}$ de $\dfrac{3}{4}$. Antes de multiplicar, podemos cancelar un factor común del numerador de una fracción y el denominador de la otra porque el producto es una sola fracción con todos estos factores por encima y por debajo de la barra. Esta operación se llama **simplificación cruzada**. Por ejemplo, $6$ y $9$ son divisibles por $3$, y $10$ y $25$ son divisibles por $5$, así que
+Multiplicar por una fracción significa tomar esa fracción de una cantidad, por lo que $\dfrac{2}{3} \cdot \dfrac{3}{4}$ es $\dfrac{2}{3}$ de $\dfrac{3}{4}$. Antes de multiplicar, se puede simplificar un factor común al numerador de una fracción y al denominador de la otra, ya que el producto es una sola fracción con todos estos factores por encima y por debajo de la barra. Esta operación se llama **simplificación cruzada**. Por ejemplo, $6$ y $9$ son divisibles por $3$, y $10$ y $25$ son divisibles por $5$, así que
 $$
 \frac{6}{25} \cdot \frac{10}{9} = \frac{2 \cdot 2}{5 \cdot 3} = \frac{4}{15} .
 $$
-Para multiplicar un entero por una fracción, escribimos el entero con el denominador $1$. Por ejemplo, $3 \cdot \dfrac{2}{7} = \dfrac{3}{1} \cdot \dfrac{2}{7} = \dfrac{6}{7}$.
+Para multiplicar un entero por una fracción, se escribe el entero como una fracción de denominador $1$. Por ejemplo, $3 \cdot \dfrac{2}{7} = \dfrac{3}{1} \cdot \dfrac{2}{7} = \dfrac{6}{7}$.
 
 :::dimostrazione
-Dividimos un rectángulo en $4$ columnas iguales y tomamos $3$ de ellas, es decir, $\dfrac{3}{4}$ del rectángulo. Luego dividimos el rectángulo en $3$ filas iguales y sombreamos $2$ filas dentro de las columnas seleccionadas. La región sombreada es, por tanto, $\dfrac{2}{3}$ de $\dfrac{3}{4}$ del rectángulo.
+Se divide un rectángulo en $4$ columnas iguales y se toman $3$ de ellas, es decir, $\dfrac{3}{4}$ del rectángulo. A continuación, se divide el rectángulo en $3$ filas iguales y se sombrean $2$ filas dentro de las columnas elegidas. La región sombreada es, por tanto, $\dfrac{2}{3}$ de $\dfrac{3}{4}$ del rectángulo.
 
 ::grafico{assi=0 uguale=1 poligoni="0,0 3,0 3,2 0,2" linee="0,0 4,0 4,3 0,3 0,0;1,0 1,3;2,0 2,3;3,0 3,3;0,1 4,1;0,2 4,2" xmin=-0.3 xmax=4.3 ymin=-0.3 ymax=3.3 titolo="Al tomar $\dfrac{2}{3}$ de $\dfrac{3}{4}$ del rectángulo se obtienen $2 \cdot 3 = 6$ cuadrados pequeños de un total de $3 \cdot 4 = 12$, es decir, $\dfrac{6}{12} = \dfrac{1}{2}$ del rectángulo"}
 
@@ -224,7 +224,7 @@ Por ejemplo, el inverso de $\dfrac{2}{5}$ es $\dfrac{5}{2}$, y el inverso de $3 
 :::
 
 ::::teorema{#divisione-frazioni titolo="División de fracciones"}
-El cociente de dos fracciones se calcula multiplicando la primera por la inversa de la segunda. Para $b \neq 0$, $c \neq 0$ y $d \neq 0$ tenemos
+El cociente de dos fracciones se calcula multiplicando la primera por la inversa de la segunda. Para $b \neq 0$, $c \neq 0$ y $d \neq 0$ se tiene
 $$
 \frac{a}{b} : \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c} .
 $$
@@ -246,7 +246,7 @@ El primer paso utiliza la propiedad asociativa de la multiplicación. El segundo
 ::::
 
 :::definizione{#potenza-di-una-frazione titolo="Potencia de una fracción"}
-Para $b \neq 0$ y un número natural $n \geq 1$, la potencia $\left( \dfrac{a}{b} \right)^n$ es el producto de $n$ factores iguales a $\dfrac{a}{b}$, al igual que para los números naturales. Por la regla de multiplicación, multiplicamos $n$ numeradores iguales a $a$ y $n$ denominadores iguales a $b$, así que
+Para $b \neq 0$ y un número natural $n \geq 1$, la potencia $\left( \dfrac{a}{b} \right)^n$ es el producto de $n$ factores iguales a $\dfrac{a}{b}$, al igual que para los números naturales. Según la regla de la multiplicación, se multiplican entre sí $n$ numeradores iguales a $a$ y, por separado, $n$ denominadores iguales a $b$, por lo que
 $$
 \left( \frac{a}{b} \right)^n = \frac{a^n}{b^n} .
 $$
@@ -260,9 +260,9 @@ Cuando un exponente se aplica a toda la fracción, se encierra la fracción entr
 ## Fracción de una cantidad
 
 :::definizione{#frazione-di-un-numero titolo="Fracción de una cantidad"}
-Encontrar $\dfrac{a}{b}$ de una cantidad $N$ significa dividir $N$ en $b$ partes iguales y tomar $a$ de ellas. El resultado es el producto $\dfrac{a}{b} \cdot N$, que calculamos en dos pasos. La división $\dfrac{N}{b}$ da el valor de una parte y al multiplicar ese valor por $a$ se obtiene la cantidad buscada.
+Encontrar $\dfrac{a}{b}$ de una cantidad $N$ significa dividir $N$ en $b$ partes iguales y tomar $a$ de ellas. El resultado es el producto $\dfrac{a}{b} \cdot N$, que se calcula en dos pasos. La división $\dfrac{N}{b}$ da el valor de una parte y al multiplicar ese valor por $a$ se obtiene la cantidad buscada.
 
-Por ejemplo, podemos encontrar $\dfrac{2}{5}$ de $350$ euros de la siguiente manera. Una parte vale $\dfrac{350}{5} = 70$ euros y dos partes $70 \cdot 2 = 140$ euros. Una fracción propia de una cantidad es menor que esa cantidad, y una fracción impropia es mayor.
+Por ejemplo, para calcular $\dfrac{2}{5}$ de $350$ euros se procede de la siguiente manera. Una parte vale $\dfrac{350}{5} = 70$ euros y dos partes $70 \cdot 2 = 140$ euros. Una fracción propia de una cantidad es menor que esa cantidad, y una fracción impropia es mayor.
 
 ::grafico{assi=0 uguale=1 poligoni="0,0 2,0 2,1 0,1" linee="0,0 5,0 5,1 0,1 0,0;1,0 1,1;2,0 2,1;3,0 3,1;4,0 4,1" etichette="0.1,-0.55,2 partes = 140 euros;0.1,-1.15,5 partes = 350 euros" xmin=-0.3 xmax=11 ymin=-1.5 ymax=1.4 titolo="Las $5$ partes valen en total $350$ euros y cada una vale $70$ euros, por lo que las $2$ partes sombreadas valen $140$ euros"}
 :::
@@ -274,7 +274,7 @@ Se obtiene el mismo resultado al observar que se paga la fracción restante del 
 :::
 
 :::teorema{#problema-inverso titolo="Cálculo del total a partir de una parte"}
-Si conocemos la parte y queremos encontrar el todo, revertimos las operaciones. Dividir la parte por el numerador da el valor de una parte del tamaño $\dfrac{1}{b}$. Multiplicamos este valor por el denominador. Este cálculo es equivalente a dividir la parte por la fracción.
+Si se conoce la parte y se quiere hallar el total, se realizan las operaciones inversas en orden inverso. Dividir la parte por el numerador da el valor de una parte del tamaño $\dfrac{1}{b}$. Se multiplica este valor por el denominador. Este cálculo es equivalente a dividir la parte por la fracción.
 
 Por ejemplo, $\dfrac{2}{7}$ de una ruta mide $18$ km. Una séptima parte de la ruta mide $\dfrac{18}{2} = 9$ km, por lo que toda la ruta mide $9 \cdot 7 = 63$ km. Al dividir entre la fracción se obtiene el mismo número, ya que $18 : \dfrac{2}{7} = 18 \cdot \dfrac{7}{2} = 63$.
 
@@ -305,7 +305,7 @@ Cada número racional corresponde a un punto en la recta numérica. Los números
 :::
 
 :::teorema{#espressioni-con-frazioni titolo="Expresiones con fracciones"}
-Las expresiones con fracciones siguen el mismo orden de operaciones que las expresiones con enteros. Primero evaluamos expresiones dentro de paréntesis, luego dentro de corchetes y finalmente dentro de llaves. En una expresión sin símbolos de agrupación, primero evaluamos las potencias, luego multiplicamos y dividimos en el orden en que aparecen las operaciones, y finalmente sumamos y restamos. Reducimos cada resultado intermedio a su forma irreducible para mantener los números pequeños.
+Las expresiones con fracciones siguen el mismo orden de operaciones que las expresiones con enteros. Primero se calculan las expresiones entre paréntesis, luego las que están entre corchetes y, por último, las que están entre llaves. En una expresión sin signos de agrupación, primero se calculan las potencias, luego se realizan las multiplicaciones y las divisiones en el orden en que aparecen y, por último, las sumas y las restas. Cada resultado intermedio se reduce a una fracción irreducible para trabajar con números pequeños.
 
 Por ejemplo,
 $$
@@ -329,11 +329,11 @@ $$
 &= \frac{1}{2} \cdot \frac{4}{5} = \frac{2}{5} .
 \end{aligned}
 $$
-Dentro de los corchetes, primero evaluamos la potencia, $\left( \dfrac{2}{3} \right)^2 = \dfrac{4}{9}$, luego el producto $\dfrac{4}{9} \cdot \dfrac{3}{2} = \dfrac{12}{18} = \dfrac{2}{3}$ y finalmente la diferencia $\dfrac{4}{6} - \dfrac{1}{6} = \dfrac{3}{6} = \dfrac{1}{2}$. Dividir entre $\dfrac{5}{4}$ equivale a multiplicar por su inverso $\dfrac{4}{5}$.
+Dentro de los corchetes se calcula primero la potencia $\left( \dfrac{2}{3} \right)^2 = \dfrac{4}{9}$, luego el producto $\dfrac{4}{9} \cdot \dfrac{3}{2} = \dfrac{12}{18} = \dfrac{2}{3}$ y, por último, la diferencia $\dfrac{4}{6} - \dfrac{1}{6} = \dfrac{3}{6} = \dfrac{1}{2}$. Dividir entre $\dfrac{5}{4}$ equivale a multiplicar por su inverso $\dfrac{4}{5}$.
 :::
 
 :::attenzione
-Realizamos divisiones consecutivas de izquierda a derecha. Cambiar el orden cambia el resultado. Por ejemplo,
+Las divisiones consecutivas se realizan de izquierda a derecha. Cambiar el orden cambia el resultado. Por ejemplo,
 $$
 \frac{1}{2} : \frac{1}{4} : 2 = 2 : 2 = 1 ,
 $$

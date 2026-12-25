@@ -8,7 +8,7 @@ sommario: "Qué son los números enteros y dónde se utilizan, cómo se represen
 :::definizione{#numeri-relativi titolo="Números enteros"}
 En el conjunto de los números naturales $0, 1, 2, 3, \ldots$ no es posible efectuar la resta $3 - 5$ porque de un grupo de $3$ objetos no se pueden retirar $5$ objetos. En cambio, algunas magnitudes, como la temperatura, pueden tomar valores por debajo de cero. Para describir estas situaciones se utilizan números con signo.
 
-Un **entero** es un número natural distinto de cero precedido por el signo $+$ o el signo $-$. Cero es también un número entero. Los números que llevan el signo $+$ se llaman **positivos** y los que llevan el signo $-$ se llaman **negativos**. El cero no tiene signo. Un entero nos dice qué tan lejos estamos de un nivel de referencia y de qué lado.
+Un **entero** es un número natural distinto de cero precedido por el signo $+$ o el signo $-$. Cero es también un número entero. Los números que llevan el signo $+$ se llaman **positivos** y los que llevan el signo $-$ se llaman **negativos**. El cero no tiene signo. Un número entero indica la distancia a un nivel de referencia y el lado en el que se encuentra respecto a ese nivel.
 
 El conjunto de enteros se denota por $\mathbb{Z}$:
 $$
@@ -25,13 +25,13 @@ El número $+5$ se lee como "más cinco" y el número $-5$ como "menos cinco". E
 
 ::grafico{assi=0 uguale=1 linee="-6.7,0 13.9,0;13.55,0.16 13.9,0 13.55,-0.16;-6,-0.12 -6,0.12;-5,-0.12 -5,0.12;-4,-0.12 -4,0.12;-3,-0.12 -3,0.12;-2,-0.12 -2,0.12;-1,-0.12 -1,0.12;0,-0.22 0,0.22;1,-0.12 1,0.12;2,-0.12 2,0.12;3,-0.12 3,0.12;4,-0.12 4,0.12;5,-0.12 5,0.12;6,-0.12 6,0.12;7,-0.12 7,0.12;8,-0.12 8,0.12;9,-0.12 9,0.12;10,-0.12 10,0.12;11,-0.12 11,0.12;12,-0.12 12,0.12;13,-0.12 13,0.12" punti="-4,0,pieno;12,0,pieno" etichette="-6.26,-0.6,−6;-4.26,-0.6,−4;-2.26,-0.6,−2;-0.1,-0.6,0;1.9,-0.6,+2;3.9,-0.6,+4;5.9,-0.6,+6;7.9,-0.6,+8;9.9,-0.6,+10;11.9,-0.6,+12;-5.0,0.65,−4 °C;10.9,0.65,+12 °C" xmin=-7 xmax=14.2 ymin=-1 ymax=1.4 titolo="Las temperaturas $-4$ °C y $+12$ °C en la recta numérica. La primera está a la izquierda del cero y la segunda, a la derecha"}
 
-En todos estos casos, cero es el nivel de referencia, y el signo indica en qué lado de cero estamos.
+En todos estos casos, el cero es el nivel de referencia y el signo indica a qué lado del cero se encuentra el valor.
 :::
 
 ## La recta numérica
 
 :::definizione{#retta-orientata titolo="Recta numérica"}
-Los números enteros se pueden representar mediante puntos de una recta. Elegimos un punto en la recta que corresponde a $0$ y se llama **origen**. Luego elegimos una dirección, indicada por una flecha, y una longitud para servir como unidad de medida. Una recta con estas tres características se llama **recta numérica**.
+Los números enteros se pueden representar mediante puntos de una recta. Se elige un punto de la recta que corresponde a $0$ y se llama **origen**. A continuación, se eligen un sentido, que se indica con una flecha, y una longitud que sirve como unidad de medida. Una recta con estas tres características se llama **recta numérica**.
 
 A partir del origen se trazan marcas sucesivas, cada una a una unidad de la anterior. En la dirección de la flecha, a la derecha de cero, están los números positivos $+1, +2, +3, \ldots$. En el lado opuesto, a la izquierda de cero, están los números negativos $-1, -2, -3, \ldots$. Por ejemplo, el número $-4$ corresponde al punto $4$ unidades a la izquierda de cero.
 
@@ -43,7 +43,7 @@ Cada número entero corresponde a un punto en la recta numérica, por lo que la 
 ## Valor absoluto y números opuestos
 
 :::definizione{#valore-assoluto titolo="Valor absoluto"}
-El **valor absoluto** de un entero es el número escrito sin su signo. Lo denotamos escribiendo el número entre dos barras verticales:
+El **valor absoluto** de un entero es el número escrito sin su signo. Se representa escribiendo el número entre dos barras verticales:
 $$
 |-7| = 7 ,
 \qquad
@@ -51,7 +51,7 @@ $$
 \qquad
 |0| = 0 .
 $$
-En la recta numérica, el valor absoluto de un número es su **distancia desde cero**, medida en unidades. Por ejemplo, $-7$ y $+7$ están a $7$ unidades del cero, por lo que tienen el mismo valor absoluto. El valor absoluto se usa en todas las reglas para calcular con enteros, porque para cada operación calculamos con los valores absolutos y luego determinamos el signo del resultado.
+En la recta numérica, el valor absoluto de un número es su **distancia desde cero**, medida en unidades. Por ejemplo, $-7$ y $+7$ están a $7$ unidades del cero, por lo que tienen el mismo valor absoluto. El valor absoluto interviene en todas las reglas de cálculo con números enteros, ya que en cada operación se trabaja con los valores absolutos y después se determina el signo del resultado.
 :::
 
 :::definizione{#concordi-discordi titolo="Números del mismo signo y de distinto signo"}
@@ -75,7 +75,7 @@ Dados dos enteros, el mayor es el que está **más a la derecha** en la recta nu
 - De dos números positivos, el mayor tiene el valor absoluto mayor. Por ejemplo, $+8 > +3$.
 - De dos números negativos, el mayor tiene el valor absoluto *más pequeño*. Por ejemplo, $-2 > -5$ porque $|-2| = 2$ es menor que $|-5| = 5$.
 
-El símbolo $>$ se lee como "es mayor que" y el símbolo $<$ como "es menor que". Podemos usar comparaciones para poner enteros en orden, como las bajas temperaturas diarias durante una semana o los saldos de varias cuentas.
+El símbolo $>$ se lee «es mayor que» y el símbolo $<$, «es menor que». Estas comparaciones permiten ordenar números enteros, como las temperaturas mínimas diarias de una semana o los saldos de varias cuentas.
 :::
 
 :::esempio{titolo="Dos mañanas de invierno"}
@@ -83,7 +83,7 @@ Una mañana el termómetro dice $-5$ °C, y a la mañana siguiente dice $-2$ °C
 
 ::grafico{assi=0 uguale=1 linee="-6.7,0 6.9,0;6.55,0.16 6.9,0 6.55,-0.16;-6,-0.12 -6,0.12;-5,-0.12 -5,0.12;-4,-0.12 -4,0.12;-3,-0.12 -3,0.12;-2,-0.12 -2,0.12;-1,-0.12 -1,0.12;0,-0.22 0,0.22;1,-0.12 1,0.12;2,-0.12 2,0.12;3,-0.12 3,0.12;4,-0.12 4,0.12;5,-0.12 5,0.12;6,-0.12 6,0.12" punti="-5,0,pieno;-2,0,pieno" vettori="-5,0.5,-2.1,0.5" unicolore=1 etichette="-6.26,-0.6,−6;-5.26,-0.6,−5;-4.26,-0.6,−4;-3.26,-0.6,−3;-2.26,-0.6,−2;-1.26,-0.6,−1;-0.1,-0.6,0;0.8,-0.6,+1;1.8,-0.6,+2;2.8,-0.6,+3;3.8,-0.6,+4;4.8,-0.6,+5;5.8,-0.6,+6;-4.6,0.7,a la derecha" xmin=-7 xmax=7.2 ymin=-1 ymax=1.2 titolo="El número $-2$ se sitúa a la derecha de $-5$, por lo que $-2 > -5$, aunque $|-2| < |-5|$"}
 
-Para poner los números $+3$, $-7$, $0$, $-1$, $+5$ en **orden creciente**, es decir, de menor a mayor, comenzamos con el número más a la izquierda en la línea:
+Para colocar los números $+3$, $-7$, $0$, $-1$, $+5$ en **orden creciente**, es decir, de menor a mayor, se empieza por el número situado más a la izquierda en la recta:
 $$
 -7 < -1 < 0 < +3 < +5 .
 $$
@@ -103,13 +103,13 @@ Al sumar dos enteros distintos de cero se distinguen dos casos.
 
 Si un sumando es $0$, la suma es igual al otro sumando, como en $(-6) + 0 = -6$. La suma de dos opuestos es $0$, como en $(+9) + (-9) = 0$.
 
-En la recta numérica, agregar un número positivo significa moverse hacia la derecha, y agregar un número negativo significa moverse hacia la izquierda. El valor absoluto nos dice cuántas unidades mover. Para calcular $(+5) + (-8)$, comenzamos en $+5$ y movemos $8$ unidades a la izquierda. Las primeras $5$ unidades nos llevan a $0$, y las $3$ restantes nos llevan a $-3$.
+En la recta numérica, agregar un número positivo significa moverse hacia la derecha, y agregar un número negativo significa moverse hacia la izquierda. El valor absoluto nos dice cuántas unidades mover. Para calcular $(+5) + (-8)$, se parte de $+5$ y se avanza $8$ unidades hacia la izquierda. Las primeras $5$ unidades nos llevan a $0$, y las $3$ restantes nos llevan a $-3$.
 
 ::grafico{assi=0 uguale=1 linee="-6.7,0 6.9,0;6.55,0.16 6.9,0 6.55,-0.16;-6,-0.12 -6,0.12;-5,-0.12 -5,0.12;-4,-0.12 -4,0.12;-3,-0.12 -3,0.12;-2,-0.12 -2,0.12;-1,-0.12 -1,0.12;0,-0.22 0,0.22;1,-0.12 1,0.12;2,-0.12 2,0.12;3,-0.12 3,0.12;4,-0.12 4,0.12;5,-0.12 5,0.12;6,-0.12 6,0.12" punti="5,0,pieno;-3,0,pieno" vettori="5,0.45,-2.9,0.45" unicolore=1 etichette="-6.26,-0.6,−6;-5.26,-0.6,−5;-4.26,-0.6,−4;-3.26,-0.6,−3;-2.26,-0.6,−2;-1.26,-0.6,−1;-0.1,-0.6,0;0.8,-0.6,+1;1.8,-0.6,+2;2.8,-0.6,+3;3.8,-0.6,+4;4.8,-0.6,+5;5.8,-0.6,+6;-0.6,0.65,8 unidades a la izquierda" xmin=-7 xmax=7.2 ymin=-1 ymax=1.2 titolo="Para calcular $(+5) + (-8)$ se parte de $+5$ y se avanza $8$ unidades hacia la izquierda hasta llegar a $-3$"}
 :::
 
 :::osservazione{#parentesi-e-segni titolo="Números enteros y paréntesis"}
-Cuando un entero sigue a un símbolo de operación, lo encerramos entre paréntesis para mantener los dos signos separados. Por tanto, escribimos $(+5) + (-8)$ y $3 \cdot (-2)$. El primer número de una expresión también puede escribirse sin paréntesis, por lo que $(+5) + (-8)$ también puede escribirse como $5 + (-8)$.
+Cuando un número entero va precedido de un signo de operación, se escribe entre paréntesis para separar los dos signos. Por tanto, las dos expresiones se escriben así: $(+5) + (-8)$ y $3 \cdot (-2)$. El primer número de una expresión también puede escribirse sin paréntesis, por lo que $(+5) + (-8)$ también puede escribirse como $5 + (-8)$.
 :::
 
 :::esempio{titolo="Un descenso de temperatura"}
@@ -117,7 +117,7 @@ A las $6$ de la mañana la temperatura es de $-3$ °C, y en las dos horas siguie
 $$
 (-3) + (-4) = -7 .
 $$
-Los dos números tienen el mismo signo, por lo que sumamos sus valores absolutos, $3 + 4 = 7$, y mantenemos el signo $-$. A $8$ la temperatura es por tanto $-7$ °C.
+Los dos números tienen el mismo signo, por lo que se suman sus valores absolutos, $3 + 4 = 7$, y se conserva el signo $-$. A $8$ la temperatura es por tanto $-7$ °C.
 
 ::grafico{assi=0 uguale=1 linee="-8.7,0 4.9,0;4.55,0.16 4.9,0 4.55,-0.16;-8,-0.12 -8,0.12;-7,-0.12 -7,0.12;-6,-0.12 -6,0.12;-5,-0.12 -5,0.12;-4,-0.12 -4,0.12;-3,-0.12 -3,0.12;-2,-0.12 -2,0.12;-1,-0.12 -1,0.12;0,-0.22 0,0.22;1,-0.12 1,0.12;2,-0.12 2,0.12;3,-0.12 3,0.12;4,-0.12 4,0.12" punti="-3,0,pieno;-7,0,pieno" vettori="-3,0.45,-6.9,0.45" unicolore=1 etichette="-8.26,-0.6,−8;-7.26,-0.6,−7;-6.26,-0.6,−6;-5.26,-0.6,−5;-4.26,-0.6,−4;-3.26,-0.6,−3;-2.26,-0.6,−2;-1.26,-0.6,−1;-0.1,-0.6,0;0.8,-0.6,+1;1.8,-0.6,+2;2.8,-0.6,+3;3.8,-0.6,+4;-6.3,0.65,4 unidades a la izquierda" xmin=-9 xmax=5.2 ymin=-1 ymax=1.2 titolo="Para calcular $(-3) + (-4)$ se parte de $-3$ y se avanza $4$ unidades hacia la izquierda hasta llegar a $-7$"}
 :::
@@ -128,7 +128,7 @@ Las propiedades de suma para los números naturales también se mantienen para l
 - **Propiedad conmutativa**. El orden de los sumandos no altera la suma. Por ejemplo, $(-7) + (+2) = -5$ y también $(+2) + (-7) = -5$.
 - **Propiedad asociativa**. En una suma de tres o más sumandos se pueden sumar primero dos de ellos sin alterar el resultado.
 
-Por estas propiedades, en una suma con muchos sumandos podemos sumar todos los números positivos primero y luego todos los números negativos:
+Gracias a estas propiedades, en una suma con muchos sumandos se pueden sumar primero todos los números positivos y después todos los negativos:
 $$
 (+3) + (-5) + (+4) + (-6) = (+7) + (-11) = -4 .
 $$
@@ -138,7 +138,7 @@ Los números positivos dan $3 + 4 = 7$ y los negativos $-(5 + 6) = -11$. Dado qu
 ## Resta y sumas algebraicas
 
 ::::teorema{#sottrazione titolo="Resta de números enteros"}
-Para restar dos enteros, sumamos el **opuesto** del segundo número al primero. Por ejemplo,
+Para restar dos enteros, se suma al primero el **opuesto** del segundo. Por ejemplo,
 $$
 (+3) - (-5) = (+3) + (+5) = +8 ,
 \qquad
@@ -149,11 +149,11 @@ Con esta regla, cada resta se convierte en una suma. Por tanto, restar enteros s
 :::dimostrazione
 Un ejemplo explica la regla. Al igual que con los números naturales, la diferencia $(+3) - (-5)$ es el número que, cuando se suma a $-5$, da $+3$. Por ejemplo, $9 - 4 = 5$ porque $4 + 5 = 9$.
 
-En la recta numérica comenzamos en $-5$ y buscamos el desplazamiento que nos lleva a $+3$. Movemos $5$ unidades a la derecha para llegar a $0$, y otras $3$ unidades para llegar a $+3$. Por tanto, el desplazamiento es de $8$ unidades a la derecha, lo que da $(-5) + (+8) = +3$, por lo que la diferencia $(+3) - (-5)$ es igual a $+8$.
+En la recta numérica se parte de $-5$ y se busca el desplazamiento necesario para llegar a $+3$. Se avanza $5$ unidades hacia la derecha hasta llegar a $0$ y otras $3$ unidades hasta llegar a $+3$. Por tanto, el desplazamiento es de $8$ unidades a la derecha, lo que da $(-5) + (+8) = +3$, por lo que la diferencia $(+3) - (-5)$ es igual a $+8$.
 
 ::grafico{assi=0 uguale=1 linee="-6.7,0 6.9,0;6.55,0.16 6.9,0 6.55,-0.16;-6,-0.12 -6,0.12;-5,-0.12 -5,0.12;-4,-0.12 -4,0.12;-3,-0.12 -3,0.12;-2,-0.12 -2,0.12;-1,-0.12 -1,0.12;0,-0.22 0,0.22;1,-0.12 1,0.12;2,-0.12 2,0.12;3,-0.12 3,0.12;4,-0.12 4,0.12;5,-0.12 5,0.12;6,-0.12 6,0.12" punti="-5,0,pieno;3,0,pieno" vettori="-5,0.45,2.9,0.45" unicolore=1 etichette="-6.26,-0.6,−6;-5.26,-0.6,−5;-4.26,-0.6,−4;-3.26,-0.6,−3;-2.26,-0.6,−2;-1.26,-0.6,−1;-0.1,-0.6,0;0.8,-0.6,+1;1.8,-0.6,+2;2.8,-0.6,+3;3.8,-0.6,+4;4.8,-0.6,+5;5.8,-0.6,+6;-2.8,0.65,8 unidades a la derecha" xmin=-7 xmax=7.2 ymin=-1 ymax=1.2 titolo="El desplazamiento de $-5$ a $+3$ es de $8$ unidades hacia la derecha. Se recorren $5$ unidades hasta llegar a $0$ y otras $3$ hasta llegar a $+3$"}
 
-El resultado es el mismo número si empezamos con $+3$ y sumamos el opuesto de $-5$, porque $(+3) + (+5) = +8$.
+Se obtiene el mismo resultado si se parte de $+3$ y se suma el opuesto de $-5$, porque $(+3) + (+5) = +8$.
 :::
 ::::
 
@@ -166,7 +166,7 @@ El resultado es positivo, por lo que el buceador ha subido $9$ m.
 :::
 
 :::definizione{#somma-algebrica titolo="Suma algebraica"}
-Dado que restar un número es equivalente a sumar su opuesto, una secuencia de sumas y restas de enteros puede escribirse como una lista de números con signo sin paréntesis. Esto se llama una **suma algebraica**, y los números en ella se llaman **términos**. Usamos cuatro igualdades para eliminar paréntesis:
+Dado que restar un número es equivalente a sumar su opuesto, una secuencia de sumas y restas de enteros puede escribirse como una lista de números con signo sin paréntesis. Esto se llama una **suma algebraica**, y los números en ella se llaman **términos**. Para eliminar paréntesis se utilizan cuatro igualdades:
 $$
 +(+3) = +3 ,
 \qquad
@@ -180,11 +180,11 @@ Con un signo $+$ delante, el número mantiene su signo. Con un signo $-$ al fren
 $$
 7 - (-2) + (-5) - (+1) = 7 + 2 - 5 - 1 = 3 .
 $$
-Podemos evaluar la suma algebraica de izquierda a derecha, o sumar los términos positivos y los negativos. En este ejemplo, los términos positivos dan $7 + 2 = 9$, los términos negativos dan $-5 - 1 = -6$ y $9 - 6 = 3$.
+La suma algebraica se puede calcular de izquierda a derecha o agrupando por separado los términos positivos y los negativos. En este ejemplo, los términos positivos dan $7 + 2 = 9$, los términos negativos dan $-5 - 1 = -6$ y $9 - 6 = 3$.
 :::
 
 :::teorema{#meno-davanti-alla-parentesi titolo="Signo menos delante de una suma algebraica"}
-Cuando un signo $-$ precede a una suma algebraica entre paréntesis, eliminamos los paréntesis y cambiamos el signo de *cada* término en la expresión. Cuando un signo $+$ precede a la suma, eliminamos los paréntesis y cada término mantiene su signo. Por ejemplo,
+Cuando un signo $-$ precede a una suma algebraica entre paréntesis, se eliminan los paréntesis y se cambia el signo de *cada* término de la expresión. Cuando un signo $+$ precede a la suma, se eliminan los paréntesis y cada término conserva su signo. Por ejemplo,
 $$
 10 - (4 - 9) = 10 - 4 + 9 = 15 .
 $$
@@ -214,7 +214,7 @@ $$
 Por ejemplo, $(+3) \cdot (+4) = +12$ y $(-3) \cdot (-4) = +12$, mientras que $(+3) \cdot (-4) = -12$ y $(-3) \cdot (+4) = -12$. Si un factor es $0$, el producto es $0$. Por ejemplo, $(-5) \cdot 0 = 0$.
 
 :::dimostrazione
-Podemos explicar la regla considerando algunos productos en los casos que involucran un número negativo.
+La regla se puede explicar mediante algunos productos en los que interviene un número negativo.
 
 La multiplicación por un número positivo es suma repetida, al igual que con los números naturales. Por tanto,
 $$
@@ -222,7 +222,7 @@ $$
 $$
 Por la propiedad conmutativa, $(-2) \cdot (+3) = -6$ también. Por tanto, el producto de dos números con signos opuestos es negativo.
 
-Para el producto $(-3) \cdot (-2)$, requerimos que la propiedad distributiva continúe manteniéndose para enteros. Dado que $(+2) + (-2) = 0$ y cada número multiplicado por $0$ da $0$, tenemos
+Para calcular el producto $(-3) \cdot (-2)$, se exige que la propiedad distributiva siga siendo válida para los números enteros. Dado que $(+2) + (-2) = 0$ y que cualquier número multiplicado por $0$ da $0$, se tiene
 $$
 (-3) \cdot [(+2) + (-2)] = (-3) \cdot 0 = 0 .
 $$
@@ -297,11 +297,11 @@ Con un exponente impar, sin embargo, los dos números coinciden, porque $-2^3 = 
 ## Expresiones con números enteros
 
 :::richiamo{titolo="Jerarquía de las operaciones"}
-En una expresión, primero evaluamos las potencias, luego multiplicamos y dividimos en el orden en que aparecen las operaciones de izquierda a derecha, y finalmente sumamos y restamos. Si los símbolos de agrupación están presentes, evaluamos las expresiones entre paréntesis primero, luego las que están entre corchetes y finalmente las que están entre llaves.
+En una expresión, primero se calculan las potencias, luego se realizan las multiplicaciones y divisiones en el orden en que aparecen, de izquierda a derecha, y, por último, las sumas y restas. Si hay signos de agrupación, primero se calculan las expresiones entre paréntesis, luego las que están entre corchetes y, por último, las que están entre llaves.
 :::
 
 :::definizione{#espressioni titolo="Expresiones con números enteros"}
-Una **expresión con enteros** es una secuencia de enteros unidos por signos de operación y símbolos de agrupación. Para evaluarlo, utilizamos el mismo jerarquía de las operaciones que para los números naturales, aplicando la regla de signos correspondiente en cada paso. Por ejemplo,
+Una **expresión con enteros** es una secuencia de enteros unidos por signos de operación y símbolos de agrupación. Para calcular su valor, se sigue la misma jerarquía de las operaciones que con los números naturales y en cada paso se aplica la regla de los signos correspondiente. Por ejemplo,
 $$
 \begin{aligned}
 (-3) \cdot (+4) - (-10) : (+2)
@@ -310,7 +310,7 @@ $$
 &= -7 .
 \end{aligned}
 $$
-Multiplicamos y dividimos antes de restar. El producto $(-3) \cdot (+4)$ tiene factores con signos opuestos y es igual a $-12$. El cociente $(-10) : (+2)$ también implica números con signos opuestos e igual a $-5$. Finalmente, restar $-5$ se convierte en sumar $+5$.
+La multiplicación y la división se realizan antes que la resta. El producto $(-3) \cdot (+4)$ tiene factores con signos opuestos y es igual a $-12$. El cociente $(-10) : (+2)$ también implica números con signos opuestos e igual a $-5$. Finalmente, restar $-5$ se convierte en sumar $+5$.
 :::
 
 :::esempio{titolo="Expresión con tres tipos de signos de agrupación"}
@@ -324,5 +324,5 @@ $$
 ={} & -1
 \end{aligned}
 $$
-Primero, evaluamos las potencias. La base $-2$ tiene un exponente impar, por lo que $(-2)^3 = -8$. La base $-3$ tiene un exponente par, por lo que $(-3)^2 = +9$, y el signo $-$ antes de $(-3)^2$ da $-9$. Luego, $-8 + 5 = -3$ porque los números tienen signos opuestos y $8 - 5 = 3$. El producto $(-3) \cdot (-4)$ tiene factores con el mismo signo y es igual a $+12$, y luego $12 - 9 = 3$. Finalmente, el cociente $(+3) : (-3)$ implica números con signos opuestos, por lo que la expresión es igual a $-1$.
+Primero se calculan las potencias. La base $-2$ tiene un exponente impar, por lo que $(-2)^3 = -8$. La base $-3$ tiene un exponente par, por lo que $(-3)^2 = +9$, y el signo $-$ antes de $(-3)^2$ da $-9$. Luego, $-8 + 5 = -3$ porque los números tienen signos opuestos y $8 - 5 = 3$. El producto $(-3) \cdot (-4)$ tiene factores con el mismo signo y es igual a $+12$, y luego $12 - 9 = 3$. Finalmente, el cociente $(+3) : (-3)$ implica números con signos opuestos, por lo que la expresión es igual a $-1$.
 :::

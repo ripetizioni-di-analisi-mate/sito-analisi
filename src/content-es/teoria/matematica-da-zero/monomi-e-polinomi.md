@@ -19,11 +19,11 @@ Cuando se sustituye cada letra por un número, una expresión algebraica se conv
 $$
 2p = 2 \cdot 5 + 2 \cdot 3 = 10 + 6 = 16 \text{ cm} .
 $$
-El signo de multiplicación generalmente se omite entre un número y una letra o entre dos letras. Así, $2a$ significa $2 \cdot a$, y $ab$ significa $a \cdot b$. Cuando sustituimos números, escribimos el punto $\cdot$ de nuevo.
+El signo de multiplicación generalmente se omite entre un número y una letra o entre dos letras. Así, $2a$ significa $2 \cdot a$, y $ab$ significa $a \cdot b$. Al sustituir las letras por números, se vuelve a escribir el punto de multiplicación $\cdot$.
 :::
 
 :::esempio{titolo="Valor numérico de una expresión con un número negativo"}
-Se calcula el valor de $3x^2 - x$ para $x = -2$. En lugar de $x$ escribimos $(-2)$, por lo que el signo menos está incluido en la base de la potencia:
+Se calcula el valor de $3x^2 - x$ para $x = -2$. En lugar de $x$ se escribe $(-2)$, de modo que el signo menos forma parte de la base de la potencia:
 $$
 \begin{aligned}
 3 \cdot (-2)^2 - (-2) &= 3 \cdot 4 + 2 \\[6pt]
@@ -38,7 +38,7 @@ Para $x = -2$, el valor de $x^2$ es $(-2)^2 = 4$. La notación $-2^2$ indica un 
 :::
 
 :::osservazione{#lettere-al-denominatore titolo="Variables en el denominador"}
-La división por cero no está definida. Por tanto, cuando una variable aparece en el denominador de una fracción, excluimos los valores que hacen que el denominador sea cero. Para $\dfrac{5}{x - 3}$, necesitamos $x - 3 \neq 0$, es decir, $x \neq 3$. Para $x = 4$, la expresión es igual a $\dfrac{5}{4 - 3} = \dfrac{5}{1} = 5$, mientras que para $x = 3$ no está definida.
+La división por cero no está definida. Por tanto, cuando una variable aparece en el denominador de una fracción, se excluyen los valores que anulan el denominador. Para $\dfrac{5}{x - 3}$ se requiere que $x - 3 \neq 0$, es decir, $x \neq 3$. Para $x = 4$, la expresión es igual a $\dfrac{5}{4 - 3} = \dfrac{5}{1} = 5$, mientras que para $x = 3$ no está definida.
 :::
 
 ## Monomios
@@ -46,7 +46,7 @@ La división por cero no está definida. Por tanto, cuando una variable aparece 
 :::definizione{#monomio titolo="Monomio"}
 Un **monomio** es una expresión algebraica formada únicamente multiplicando números y variables, con números naturales como exponentes de las variables. Ejemplos de monomios son $5x$, $-3a^2b$ y $\dfrac{1}{2}xy^3$. En otras palabras, un monomio contiene solo productos y potencias de variables, sin suma, resta o variables en el denominador. Por esta razón, $x + y$ y $\dfrac{3}{x}$ son expresiones algebraicas que no son monomios.
 
-Los polinomios, que estudiamos después de los monomios, son sumas de monomios. El monomio $4a$, por ejemplo, es el perímetro de un cuadrado de lado $a$, y para $a = 6$ cm su valor es $24$ cm.
+Los polinomios, que se estudian después de los monomios, son sumas de monomios. El monomio $4a$, por ejemplo, es el perímetro de un cuadrado de lado $a$, y para $a = 6$ cm su valor es $24$ cm.
 :::
 
 :::definizione{#forma-normale titolo="Forma reducida, coeficiente y parte literal"}
@@ -62,7 +62,7 @@ El grado de un monomio en una variable es el exponente de esa variable. El **gra
 - el grado en $y$ es $2$;
 - El grado total es $3 + 2 = 5$ porque $x^3y^2 = x \cdot x \cdot x \cdot y \cdot y$ contiene cinco factores variables.
 
-Una variable escrita sin exponente tiene exponente $1$, por lo que $7ab$ tiene grado $2$. Un número distinto de cero, como $9$, es un monomio de grado $0$. El grado se utiliza para ordenar los términos de un polinomio y para distinguir entre tipos de ecuaciones, como veremos en el capítulo sobre ecuaciones lineales.
+Una variable escrita sin exponente tiene exponente $1$, por lo que $7ab$ tiene grado $2$. Un número distinto de cero, como $9$, es un monomio de grado $0$. El grado permite ordenar los términos de un polinomio y distinguir entre distintos tipos de ecuaciones, como se verá en el capítulo sobre ecuaciones de primer grado.
 :::
 
 :::definizione{#monomi-simili titolo="Monomios semejantes"}
@@ -134,7 +134,7 @@ Una variable con el mismo exponente en ambos monomios no aparece en el cociente 
 :::
 
 :::esempio{titolo="Expresión con monomios"}
-Para $x \neq 0$ y $y \neq 0$, simplificamos la expresión $\dfrac{\left( 2x^2y \right)^3}{4x^4y} - 3x^2y^2$.
+Para $x \neq 0$ y $y \neq 0$ se simplifica la expresión $\dfrac{\left( 2x^2y \right)^3}{4x^4y} - 3x^2y^2$.
 $$
 \begin{aligned}
 \frac{\left( 2x^2y \right)^3}{4x^4y} - 3x^2y^2 &= \frac{8x^6y^3}{4x^4y} - 3x^2y^2 \\[6pt]
@@ -142,7 +142,7 @@ $$
 &= -x^2y^2 .
 \end{aligned}
 $$
-Al igual que en las expresiones numéricas, primero evaluamos la potencia, luego dividimos y finalmente restamos. Los monomios $2x^2y^2$ y $3x^2y^2$ son términos semejantes, por lo que su diferencia es el monomio con coeficiente $2 - 3 = -1$.
+Al igual que en las expresiones numéricas, primero se calcula la potencia, luego se divide y, por último, se resta. Los monomios $2x^2y^2$ y $3x^2y^2$ son términos semejantes, por lo que su diferencia es el monomio con coeficiente $2 - 3 = -1$.
 :::
 
 ## Polinomios
@@ -150,7 +150,7 @@ Al igual que en las expresiones numéricas, primero evaluamos la potencia, luego
 :::definizione{#polinomio titolo="Polinomio"}
 Un **polinomio** es una suma de monomios, llamados **términos** del polinomio. Los signos menos son parte de los coeficientes, por lo que $2x^2 - 3x + 1$ es la suma de los monomios $2x^2$, $-3x$ y $1$. Un polinomio con dos términos se llama un binomio, uno con tres términos un trinomio, y uno con cuatro términos un cuadrinomio. Un monomio es también un polinomio, con un solo término.
 
-Evaluamos un polinomio de la misma manera que cualquier expresión algebraica. Para $x = 2$, el trinomio $2x^2 - 3x + 1$ es igual a $2 \cdot 4 - 3 \cdot 2 + 1 = 8 - 6 + 1 = 3$.
+El valor numérico de un polinomio se calcula del mismo modo que el de cualquier expresión algebraica. Para $x = 2$, el trinomio $2x^2 - 3x + 1$ es igual a $2 \cdot 4 - 3 \cdot 2 + 1 = 8 - 6 + 1 = 3$.
 :::
 
 :::definizione{#riduzione-dei-termini-simili titolo="Reducción de términos semejantes"}
@@ -182,7 +182,7 @@ En un polinomio ordenado de mayor a menor grado, el primer término indica el gr
 ## Sumas y productos de polinomios
 
 :::teorema{#somma-di-polinomi titolo="Suma y diferencia de polinomios"}
-Para sumar dos polinomios se escriben todos sus términos uno a continuación de otro y se reducen los términos semejantes. Para restar un polinomio se cambia el signo de *cada* uno de sus términos y se suma el polinomio resultante. En otras palabras, un signo más antes de un polinomio deja los signos de sus términos sin cambios, y un signo menos los invierte todos. Con $A = 3x^2 - 2x + 1$ y $B = x^2 + 5x - 4$, tenemos
+Para sumar dos polinomios se escriben todos sus términos uno a continuación de otro y se reducen los términos semejantes. Para restar un polinomio se cambia el signo de *cada* uno de sus términos y se suma el polinomio resultante. En otras palabras, un signo más antes de un polinomio deja los signos de sus términos sin cambios, y un signo menos los invierte todos. Con $A = 3x^2 - 2x + 1$ y $B = x^2 + 5x - 4$ se tiene
 $$
 \begin{aligned}
 A + B &= 3x^2 - 2x + 1 + x^2 + 5x - 4 \\[6pt]
@@ -356,7 +356,7 @@ $$
 La misma fórmula da $11^3 = (10 + 1)^3 = 1000 + 300 + 30 + 1 = 1331$.
 
 :::dimostrazione
-El cubo de un binomio es su cuadrado multiplicado por el binomio una vez más. Por tanto, usamos la fórmula para el cuadrado de un binomio y luego la regla para multiplicar polinomios:
+El cubo de un binomio es su cuadrado multiplicado por el binomio una vez más. Por tanto, se aplica primero la fórmula del cuadrado de un binomio y luego la regla de multiplicación de polinomios:
 $$
 \begin{aligned}
 (a + b)^3 &= (a + b)^2 (a + b) \\[6pt]
@@ -387,7 +387,7 @@ Dividir por $3x$ equivale a multiplicar por $\dfrac{1}{3x}$, por lo que la regla
 :::
 
 :::esempio{titolo="División con dos variables"}
-Para $a \neq 0$ y $b \neq 0$, dividimos $8a^3b^2 - 12a^2b^3 + 4a^2b^2$ por $4a^2b$.
+Para $a \neq 0$ y $b \neq 0$ se divide $8a^3b^2 - 12a^2b^3 + 4a^2b^2$ por $4a^2b$.
 $$
 \begin{aligned}
 &\frac{8a^3b^2 - 12a^2b^3 + 4a^2b^2}{4a^2b} \\[6pt]

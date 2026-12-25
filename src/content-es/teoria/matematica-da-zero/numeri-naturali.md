@@ -35,7 +35,7 @@ En esta **recta numérica**, el número más pequeño siempre está a la izquier
 ## El sistema de numeración decimal posicional
 
 :::definizione{#sistema-decimale titolo="Sistema de numeración decimal posicional"}
-Escribimos números usando diez símbolos llamados **cifras**:
+Para escribir los números se utilizan diez símbolos llamados **cifras**:
 $$
 0, \ 1, \ 2, \ 3, \ 4, \ 5, \ 6, \ 7, \ 8, \ 9 .
 $$
@@ -91,7 +91,7 @@ En la recta numérica, restar $4$ significa mover $4$ pasos hacia la izquierda. 
 :::
 
 :::esempio{titolo="Comprobación de la resta"}
-La definición también da una manera de verificar el resultado, llamado una **comprobación**. Calculamos $52 - 17 = 35$. Para comprobar el resultado, se suma la diferencia al sustraendo. Esto da $17 + 35 = 52$, el minuendo. Si la suma no hubiera sido $52$, la resta habría sido incorrecta.
+La definición también da una manera de verificar el resultado, llamado una **comprobación**. Se calcula $52 - 17 = 35$. Para comprobar el resultado, se suma la diferencia al sustraendo. Esto da $17 + 35 = 52$, el minuendo. Si la suma no hubiera sido $52$, la resta habría sido incorrecta.
 :::
 
 :::attenzione
@@ -122,7 +122,7 @@ El signo $:$ se lee como “dividido por”. La división nos permite dividir un
 :::
 
 :::teorema{#divisione-con-resto titolo="División con resto"}
-La división de los números naturales no siempre es exacta. Por ejemplo, no es posible repartir $17$ caramelos a partes iguales entre $5$ niños porque ningún número natural multiplicado por $5$ da $17$. En este caso encontramos cuántas veces el divisor encaja en el dividendo y cuánto queda.
+La división de los números naturales no siempre es exacta. Por ejemplo, no es posible repartir $17$ caramelos a partes iguales entre $5$ niños porque ningún número natural multiplicado por $5$ da $17$. En este caso se determina cuántas veces cabe el divisor en el dividendo y cuánto sobra.
 
 Dados dos números naturales $a$ y $b$ con $b \neq 0$, hay un par único de números naturales $q$ y $r$ tales que
 $$
@@ -143,7 +143,7 @@ y cada niño recibe $3$ caramelos y sobran $2$.
 :::
 
 :::esempio{titolo="La división con resto en la vida cotidiana"}
-Un grupo de $58$ personas necesita viajar en furgonetas con $8$ asientos cada una. Calculamos $58 : 8$. Dado que $8 \cdot 7 = 56$ y $8 \cdot 8 = 64$, el cociente es $7$ y el resto es $58 - 56 = 2$, por lo que
+Un grupo de $58$ personas necesita viajar en furgonetas con $8$ asientos cada una. Se calcula $58 : 8$. Dado que $8 \cdot 7 = 56$ y $8 \cdot 8 = 64$, el cociente es $7$ y el resto es $58 - 56 = 2$, por lo que
 $$
 58 = 8 \cdot 7 + 2 .
 $$
@@ -153,13 +153,13 @@ Se llenan siete furgonetas y quedan $2$ personas por transportar. Se necesita un
 ## Propiedades de las operaciones
 
 :::teorema{#proprieta-commutativa titolo="Propiedad conmutativa"}
-En la suma y en la multiplicación, el orden de los términos no altera el resultado. Para todos los números naturales $a$ y $b$, tenemos
+En la suma y en la multiplicación, el orden de los términos no altera el resultado. Para dos números naturales cualesquiera $a$ y $b$ se tiene
 $$
 a + b = b + a ,
 \qquad
 a \cdot b = b \cdot a .
 $$
-Por ejemplo, $3 + 4 = 4 + 3 = 7$ y $3 \cdot 4 = 4 \cdot 3 = 12$. Para ver esto para la multiplicación, considere el rectángulo de pequeños cuadrados por filas o por columnas. Tiene $3$ filas de $4$ cuadrados, o $4$ columnas de $3$ cuadrados, por lo que $3 \cdot 4$ y $4 \cdot 3$ cuentan los mismos cuadrados. Esta propiedad nos permite elegir el pedido que sea más conveniente. Podemos calcular $2 \cdot 37$ como $37 \cdot 2$, es decir, $37 + 37 = 74$.
+Por ejemplo, $3 + 4 = 4 + 3 = 7$ y $3 \cdot 4 = 4 \cdot 3 = 12$. Para ver esto para la multiplicación, considere el rectángulo de pequeños cuadrados por filas o por columnas. Tiene $3$ filas de $4$ cuadrados, o $4$ columnas de $3$ cuadrados, por lo que $3 \cdot 4$ y $4 \cdot 3$ cuentan los mismos cuadrados. Esta propiedad nos permite elegir el pedido que sea más conveniente. Se puede calcular $2 \cdot 37$ como $37 \cdot 2$, es decir, $37 + 37 = 74$.
 :::
 
 :::attenzione
@@ -167,7 +167,7 @@ La resta y la división no son conmutativas. Por ejemplo, $8 - 2 = 6$, mientras 
 :::
 
 :::teorema{#proprieta-associativa titolo="Propiedad asociativa"}
-En una suma de tres o más sumandos se pueden sustituir dos sumandos consecutivos por su suma sin alterar el resultado. Lo mismo ocurre con los factores de un producto. Para todos los números naturales $a$, $b$ y $c$, tenemos
+En una suma de tres o más sumandos se pueden sustituir dos sumandos consecutivos por su suma sin alterar el resultado. Lo mismo ocurre con los factores de un producto. Para tres números naturales cualesquiera $a$, $b$ y $c$ se tiene
 $$
 (a + b) + c = a + (b + c) ,
 \qquad
@@ -177,15 +177,15 @@ Junto con la propiedad conmutativa, esta propiedad nos permite agrupar los térm
 $$
 25 \cdot 7 \cdot 4 = 7 \cdot (25 \cdot 4) = 7 \cdot 100 = 700 ,
 $$
-donde cambiamos $25$ y $7$ y luego calculamos el producto $25 \cdot 4 = 100$ primero.
+donde se intercambian $25$ y $7$ y luego se calcula en primer lugar el producto $25 \cdot 4 = 100$.
 :::
 
 ::::teorema{#proprieta-distributiva titolo="Propiedad distributiva"}
-Para multiplicar un número por una suma, se multiplica el número por cada sumando y se suman los productos obtenidos. Para todos los números naturales $a$, $b$ y $c$, tenemos
+Para multiplicar un número por una suma, se multiplica el número por cada sumando y se suman los productos obtenidos. Para tres números naturales cualesquiera $a$, $b$ y $c$ se tiene
 $$
 a \cdot (b + c) = a \cdot b + a \cdot c ,
 $$
-Y cuando $b \geq c$, también tenemos $a \cdot (b - c) = a \cdot b - a \cdot c$. Se dice que la multiplicación es distributiva respecto de la suma y de la resta.
+Cuando $b \geq c$, también se cumple $a \cdot (b - c) = a \cdot b - a \cdot c$. Se dice que la multiplicación es distributiva respecto de la suma y de la resta.
 
 Esta propiedad se puede usar para multiplicar mentalmente dividiendo un factor en una suma o una diferencia. Por ejemplo,
 $$
@@ -213,7 +213,7 @@ a + 0 = a ,
 \qquad
 a \cdot 1 = a .
 $$
-La adición de cero objetos deja la cantidad sin cambios, y $a$ grupos de un objeto contienen $a$ objetos. Por ejemplo, $45 + 0 = 45$ y $45 \cdot 1 = 45$. También tenemos $a - 0 = a$ y $a : 1 = a$, como en $45 - 0 = 45$ y $45 : 1 = 45$.
+La adición de cero objetos deja la cantidad sin cambios, y $a$ grupos de un objeto contienen $a$ objetos. Por ejemplo, $45 + 0 = 45$ y $45 \cdot 1 = 45$. También se cumplen $a - 0 = a$ y $a : 1 = a$, como en $45 - 0 = 45$ y $45 : 1 = 45$.
 :::
 
 :::teorema{#zero-moltiplicazione-divisione titolo="El cero en la multiplicación y la división"}
@@ -231,7 +231,7 @@ Una **potencia** es una forma abreviada de escribir un producto de factores igua
 $$
 a^n = \underbrace{a \cdot a \cdot \ldots \cdot a}_{n \text{ factores}} .
 $$
-El número $a$ se llama la **base**, y el número $n$, escrito más pequeño y elevado por encima de la línea, se llama el **exponente**. El exponente nos dice cuántas veces la base aparece como factor. También hemos establecido $a^1 = a$. Por ejemplo,
+El número $a$ se llama la **base**, y el número $n$, escrito más pequeño y elevado por encima de la línea, se llama el **exponente**. El exponente nos dice cuántas veces la base aparece como factor. También se ha establecido que $a^1 = a$. Por ejemplo,
 $$
 2^3 = 2 \cdot 2 \cdot 2 = 8 ,
 \qquad
@@ -273,7 +273,7 @@ En una expresión sin paréntesis, las operaciones se realizan en este orden:
 2. multiplicación y división, en el orden en que aparecen de izquierda a derecha;
 3. Suma y resta, en el orden en que aparecen de izquierda a derecha.
 
-Esta regla es una convención. Todo el mundo lo usa y, por tanto, cada expresión tiene un solo valor, el mismo para cualquiera que lo evalúe. Por ejemplo, en la expresión $3 + 5 \cdot 2$, primero encontramos el producto, $5 \cdot 2 = 10$, y luego agregamos, por lo que el valor es $3 + 10 = 13$. En la siguiente expresión primero evaluamos la potencia $3^2 = 9$, luego la multiplicación $2 \cdot 9 = 18$ y la división $8 : 4 = 2$, y finalmente la resta y la suma de izquierda a derecha:
+Esta regla es una convención. Todo el mundo lo usa y, por tanto, cada expresión tiene un solo valor, el mismo para cualquiera que lo evalúe. Por ejemplo, en la expresión $3 + 5 \cdot 2$ se calcula primero el producto $5 \cdot 2 = 10$ y luego se realiza la suma, de modo que el resultado es $3 + 10 = 13$. En la siguiente expresión se calcula primero la potencia $3^2 = 9$, luego la multiplicación $2 \cdot 9 = 18$ y la división $8 : 4 = 2$ y, por último, la resta y la suma de izquierda a derecha:
 $$
 \begin{aligned}
 20 - 2 \cdot 3^2 + 8 : 4
@@ -304,7 +304,7 @@ Sigue el orden de las operaciones dentro de cada una de estas expresiones. Una v
 :::
 
 :::esempio{titolo="Expresión con paréntesis, corchetes y llaves"}
-Evaluamos
+Se calcula
 $$
 \{ 30 - [ 2 \cdot (7 - 3) + 6 ] : 7 \} \cdot 2 .
 $$
@@ -329,5 +329,5 @@ El cambio es de $12$ euros. Sin paréntesis, la expresión $20 - 3 \cdot 2 + 2 \
 :::
 
 :::osservazione{#proprieta-ed-espressioni titolo="Cálculo de expresiones mediante las propiedades de las operaciones"}
-Las propiedades de las operaciones pueden simplificar la evaluación de una expresión, dando el mismo resultado que el orden de las operaciones. Por ejemplo, en la expresión $4 \cdot (25 + 3)$ podemos calcular primero $25 + 3 = 28$ y luego $4 \cdot 28 = 112$, o podemos aplicar la propiedad distributiva, $4 \cdot 25 + 4 \cdot 3 = 100 + 12 = 112$. En la expresión $36 + 58 + 64$, las propiedades conmutativas y asociativas nos permiten primero sumar $36$ y $64$ para obtener $100$, y luego calcular $100 + 58 = 158$.
+Las propiedades de las operaciones pueden simplificar la evaluación de una expresión, dando el mismo resultado que el orden de las operaciones. Por ejemplo, en la expresión $4 \cdot (25 + 3)$ se puede calcular primero $25 + 3 = 28$ y luego $4 \cdot 28 = 112$, o bien aplicar la propiedad distributiva, $4 \cdot 25 + 4 \cdot 3 = 100 + 12 = 112$. En la expresión $36 + 58 + 64$, las propiedades conmutativas y asociativas nos permiten primero sumar $36$ y $64$ para obtener $100$, y luego calcular $100 + 58 = 158$.
 :::
