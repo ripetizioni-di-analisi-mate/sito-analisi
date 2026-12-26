@@ -3,7 +3,8 @@
 // posto="studente": dentro il grafico delle abilità (RadarStudente.astro), quindi nella colonna destra sugli schermi larghi
 // e sotto il grafico sugli altri. posto="ospite": nella colonna destra accanto alla presentazione; sugli schermi stretti
 // lo script lo sposta prima della ricerca. Solo in italiano.
-// Per ora compare soltanto agli account GM (SOLO_GM in src/scripts/lezioni-home.mjs): per gli altri resta vuoto e nascosto.
+// Compare soltanto a chi ha un'aula individuale con Carmine (PER_CHI in src/scripts/lezioni-home.mjs): per gli altri resta
+// vuoto e nascosto. Il posto degli ospiti serve solo se un giorno si apre a tutti.
 import { LEZIONI } from '../data/lezioni';
 interface Props { posto: 'studente' | 'ospite' }
 const { posto } = Astro.props;
