@@ -380,6 +380,7 @@ export function confronta(scritta, giusta) {
     return /^[A-E]$/.test(l) ? (l === giusta.v ? 'giusta' : 'sbagliata') : 'illeggibile';
   }
   if (giusta.tipo !== 'funzione') scritta = senzaUnitaScritta(scritta);
+  else if (giusta.primitiva) scritta = senzaCostante(scritta);
   const n = leggi(scritta);
   if (!n) return 'illeggibile';
   const conX = /(^|[^a-z])x/i.test(String(scritta).replace(/\b(exp|max)\b/gi, ''));
@@ -626,7 +627,10 @@ export function chiavePubblica(r) {
     return o;
   });
 }
+// Una primitiva si può scrivere con la costante in fondo («… + c», «… + k»): la costante non fa parte del confronto.
+export const senzaCostante = (scritta) => String(scritta).replace(/\+\s*[cCkK]\s*$/, '').trim();
 function confrontaEspressione(scritta, e2, vars, { primitiva = false, forma } = {}) {
+  if (primitiva) scritta = senzaCostante(scritta);
   const n = leggi(scritta, vars);
   if (!n) return 'illeggibile';
   const g = leggi(e2, vars);

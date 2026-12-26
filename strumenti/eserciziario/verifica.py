@@ -80,6 +80,17 @@ for P in B.PARAGRAFI:
                     if ex['d']: a_occhio.append(('risultato', P['slug'], ex['d_tex'], ex['d']))
                     else: err += 1; print('RISULTATO NON LETTO', P['slug'], ex['d_tex'], str(er)[:60])
                 continue
+            if ex['tipo'] == 'primitiva':
+                # La derivata della primitiva dichiarata deve coincidere con la funzione integranda.
+                loc = {'x': x, 'cbrt': sp.cbrt, 'e': sp.E}
+                f = sp.sympify(ex['f'], locals=loc); F = sp.sympify(ex['F'], locals=loc)
+                if not uguali(sp.diff(F, x), f): err += 1; print('ERRORE primitiva', P['slug'], ex['f_tex'], '→', ex['F'])
+                for nome, tex, vera in (('traccia', ex['f_tex'], f), ('risultato', ex['F_tex'], F)):
+                    try:
+                        if uguali(da_tex(tex), vera): letti += 1
+                        else: a_occhio.append((nome, P['slug'], tex, str(vera)))
+                    except Exception: a_occhio.append((nome, P['slug'], tex, str(vera)))
+                continue
             if ex['tipo'] == 'generico':
                 try: ok = ex['prova']()
                 except Exception as e: ok = f'ECCEZIONE {e!r}'

@@ -1,0 +1,3666 @@
+{
+ "paragrafi": [
+  {
+   "slug": "integrali-immediati",
+   "titolo": "Integrali immediati",
+   "teoria": [
+    "primitiva",
+    "integrali-elementari"
+   ],
+   "scheda": 1,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti integrali indefiniti.",
+     "esercizi": [
+      {
+       "n": 1,
+       "l": 1,
+       "t": "$$\\int \\left( x^{4} - 3x^{2} + 2 \\right) \\, dx$$",
+       "r": "\\frac{x^{5}}{5} - x^{3} + 2x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x^5/5 - x^3 + 2*x",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 2,
+       "l": 1,
+       "t": "$$\\int \\frac{1}{x^{3}} \\, dx$$",
+       "r": "-\\frac{1}{2x^{2}} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-1/(2*x^2)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 3,
+       "l": 1,
+       "t": "$$\\int \\sqrt{x} \\, dx$$",
+       "r": "\\frac{2}{3}x\\sqrt{x} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "2*x^(3/2)/3",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 4,
+       "l": 1,
+       "t": "$$\\int \\left( 3e^{x} - 2\\sin x \\right) \\, dx$$",
+       "r": "3e^{x} + 2\\cos x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "3*exp(x) + 2*cos(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 5,
+       "l": 1,
+       "t": "$$\\int \\frac{5}{x} \\, dx$$",
+       "r": "5\\ln|x| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "5*ln(abs(x))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 6,
+       "l": 1,
+       "t": "$$\\int \\left( \\cos x + \\frac{1}{\\cos^{2} x} \\right) \\, dx$$",
+       "r": "\\sin x + \\tan x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "sin(x) + tan(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 7,
+       "l": 1,
+       "t": "$$\\int (x + 1)^{2} \\, dx$$",
+       "r": "\\frac{x^{3}}{3} + x^{2} + x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x^3/3 + x^2 + x",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 8,
+       "l": 2,
+       "t": "$$\\int \\frac{x^{2} + 1}{x} \\, dx$$",
+       "r": "\\frac{x^{2}}{2} + \\ln|x| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x^2/2 + ln(abs(x))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 9,
+       "l": 2,
+       "t": "$$\\int \\left( \\frac{1}{\\sqrt{x}} + \\sqrt[3]{x} \\right) \\, dx$$",
+       "r": "2\\sqrt{x} + \\frac{3}{4}x\\sqrt[3]{x} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "3*x^(4/3)/4 + 2*sqrt(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 10,
+       "l": 2,
+       "t": "$$\\int \\frac{\\left( \\sqrt{x} + 1 \\right)^{2}}{x} \\, dx$$",
+       "r": "x + 4\\sqrt{x} + \\ln x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "4*sqrt(x) + x + ln(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 11,
+       "l": 2,
+       "t": "$$\\int 2^{x} \\, dx$$",
+       "r": "\\frac{2^{x}}{\\ln 2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "2^x/ln(2)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 12,
+       "l": 2,
+       "t": "$$\\int \\left( \\frac{1}{1 + x^{2}} + \\frac{1}{\\sqrt{1 - x^{2}}} \\right) \\, dx$$",
+       "r": "\\arctan x + \\arcsin x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "arcsin(x) + arctan(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 13,
+       "l": 2,
+       "t": "$$\\int \\frac{x^{3} - 8}{x - 2} \\, dx$$",
+       "r": "\\frac{x^{3}}{3} + x^{2} + 4x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x^3/3 + x^2 + 4*x",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 14,
+       "l": 2,
+       "t": "$$\\int \\tan^{2} x \\, dx$$",
+       "r": "\\tan x - x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-x + tan(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 15,
+       "l": 2,
+       "t": "$$\\int \\frac{e^{2x} - 1}{e^{x} + 1} \\, dx$$",
+       "r": "e^{x} - x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-x + exp(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 16,
+       "l": 3,
+       "t": "$$\\int \\frac{x^{2}}{1 + x^{2}} \\, dx$$",
+       "r": "x - \\arctan x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x - arctan(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 17,
+       "l": 3,
+       "t": "$$\\int \\frac{1}{\\sin^{2} x \\cos^{2} x} \\, dx$$",
+       "r": "\\tan x - \\frac{1}{\\tan x} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "tan(x) - 1/tan(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 18,
+       "l": 3,
+       "t": "$$\\int \\frac{(1 - x)^{2}}{x\\sqrt{x}} \\, dx$$",
+       "r": "-\\frac{2}{\\sqrt{x}} - 4\\sqrt{x} + \\frac{2}{3}x\\sqrt{x} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "2*x^(3/2)/3 - 4*sqrt(x) - 2/sqrt(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 19,
+       "l": 3,
+       "t": "$$\\int \\frac{\\cos(2x)}{\\cos x - \\sin x} \\, dx$$",
+       "r": "\\sin x - \\cos x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "sin(x) - cos(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "quasi-immediati",
+   "titolo": "Integrali quasi immediati",
+   "teoria": [
+    "integrali-quasi-immediati",
+    "integrali-elementari"
+   ],
+   "scheda": 1,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti integrali indefiniti.",
+     "esercizi": [
+      {
+       "n": 20,
+       "l": 1,
+       "t": "$$\\int \\cos(3x) \\, dx$$",
+       "r": "\\frac{\\sin(3x)}{3} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "sin(3*x)/3",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 21,
+       "l": 1,
+       "t": "$$\\int e^{-2x} \\, dx$$",
+       "r": "-\\frac{e^{-2x}}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-exp(-2*x)/2",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 22,
+       "l": 1,
+       "t": "$$\\int (2x + 1)^{4} \\, dx$$",
+       "r": "\\frac{(2x + 1)^{5}}{10} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(2*x + 1)^5/10",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 23,
+       "l": 1,
+       "t": "$$\\int \\frac{1}{3x + 2} \\, dx$$",
+       "r": "\\frac{\\ln|3x + 2|}{3} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(abs(3*x + 2))/3",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 24,
+       "l": 1,
+       "t": "$$\\int \\frac{2x}{x^{2} + 1} \\, dx$$",
+       "r": "\\ln\\left( x^{2} + 1 \\right) + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(x^2 + 1)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 25,
+       "l": 1,
+       "t": "$$\\int \\sin x \\cos x \\, dx$$",
+       "r": "\\frac{\\sin^{2} x}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "sin(x)^2/2",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 26,
+       "l": 1,
+       "t": "$$\\int \\sqrt{2x + 1} \\, dx$$",
+       "r": "\\frac{(2x + 1)\\sqrt{2x + 1}}{3} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(2*x + 1)^(3/2)/3",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 27,
+       "l": 2,
+       "t": "$$\\int x\\sqrt{x^{2} + 1} \\, dx$$",
+       "r": "\\frac{\\left( x^{2} + 1 \\right)\\sqrt{x^{2} + 1}}{3} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(x^2 + 1)^(3/2)/3",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 28,
+       "l": 2,
+       "t": "$$\\int x^{2} e^{x^{3}} \\, dx$$",
+       "r": "\\frac{e^{x^{3}}}{3} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "exp(x^3)/3",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 29,
+       "l": 2,
+       "t": "$$\\int \\frac{\\ln x}{x} \\, dx$$",
+       "r": "\\frac{\\ln^{2} x}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(x)^2/2",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 30,
+       "l": 2,
+       "t": "$$\\int \\frac{\\cos x}{1 + \\sin x} \\, dx$$",
+       "r": "\\ln(1 + \\sin x) + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(sin(x) + 1)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 31,
+       "l": 2,
+       "t": "$$\\int \\tan x \\, dx$$",
+       "r": "-\\ln|\\cos x| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-ln(abs(cos(x)))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 32,
+       "l": 2,
+       "t": "$$\\int \\frac{e^{x}}{e^{x} + 1} \\, dx$$",
+       "r": "\\ln\\left( e^{x} + 1 \\right) + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(exp(x) + 1)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 33,
+       "l": 2,
+       "t": "$$\\int \\frac{1}{x \\ln x} \\, dx$$",
+       "r": "\\ln|\\ln x| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(abs(ln(x)))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 34,
+       "l": 2,
+       "t": "$$\\int \\frac{x}{1 + x^{4}} \\, dx$$",
+       "r": "\\frac{\\arctan\\left( x^{2} \\right)}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "arctan(x^2)/2",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 35,
+       "l": 2,
+       "t": "$$\\int \\frac{\\sin x}{\\cos^{2} x} \\, dx$$",
+       "r": "\\frac{1}{\\cos x} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "1/cos(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 36,
+       "l": 2,
+       "t": "$$\\int \\frac{1}{4 + x^{2}} \\, dx$$",
+       "r": "\\frac{1}{2}\\arctan\\frac{x}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "arctan(x/2)/2",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 37,
+       "l": 3,
+       "t": "$$\\int \\frac{1}{\\sqrt{9 - x^{2}}} \\, dx$$",
+       "r": "\\arcsin\\frac{x}{3} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "arcsin(x/3)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 38,
+       "l": 3,
+       "t": "$$\\int \\frac{x}{\\sqrt{1 - x^{4}}} \\, dx$$",
+       "r": "\\frac{\\arcsin\\left( x^{2} \\right)}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "arcsin(x^2)/2",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 39,
+       "l": 3,
+       "t": "$$\\int \\frac{1}{x\\left( 1 + \\ln^{2} x \\right)} \\, dx$$",
+       "r": "\\arctan(\\ln x) + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "arctan(ln(x))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 40,
+       "l": 3,
+       "t": "$$\\int \\frac{e^{x}}{\\sqrt{1 - e^{2x}}} \\, dx$$",
+       "r": "\\arcsin\\left( e^{x} \\right) + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "arcsin(exp(x))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 41,
+       "l": 3,
+       "t": "$$\\int \\frac{\\cos(\\ln x)}{x} \\, dx$$",
+       "r": "\\sin(\\ln x) + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "sin(ln(x))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 42,
+       "l": 3,
+       "t": "$$\\int \\frac{1}{\\sqrt{x}\\left( 1 + \\sqrt{x} \\right)} \\, dx$$",
+       "r": "2\\ln\\left( 1 + \\sqrt{x} \\right) + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "2*ln(sqrt(x) + 1)",
+          "primitiva": true
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "per-parti",
+   "titolo": "Integrazione per parti",
+   "teoria": [
+    "per-parti"
+   ],
+   "scheda": 2,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti integrali indefiniti.",
+     "esercizi": [
+      {
+       "n": 43,
+       "l": 1,
+       "t": "$$\\int x \\sin x \\, dx$$",
+       "r": "\\sin x - x\\cos x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-x*cos(x) + sin(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 44,
+       "l": 1,
+       "t": "$$\\int x\\, e^{2x} \\, dx$$",
+       "r": "\\frac{(2x - 1)\\, e^{2x}}{4} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(2*x - 1)*exp(2*x)/4",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 45,
+       "l": 1,
+       "t": "$$\\int \\ln x \\, dx$$",
+       "r": "x\\ln x - x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x*ln(x) - x",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 46,
+       "l": 1,
+       "t": "$$\\int x\\, e^{-x} \\, dx$$",
+       "r": "-(x + 1)\\, e^{-x} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(-x - 1)*exp(-x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 47,
+       "l": 1,
+       "t": "$$\\int (x + 1)\\cos x \\, dx$$",
+       "r": "(x + 1)\\sin x + \\cos x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(x + 1)*sin(x) + cos(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 48,
+       "l": 2,
+       "t": "$$\\int x^{2} e^{x} \\, dx$$",
+       "r": "\\left( x^{2} - 2x + 2 \\right) e^{x} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(x^2 - 2*x + 2)*exp(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 49,
+       "l": 2,
+       "t": "$$\\int x^{2} \\ln x \\, dx$$",
+       "r": "\\frac{x^{3}\\ln x}{3} - \\frac{x^{3}}{9} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x^3*ln(x)/3 - x^3/9",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 50,
+       "l": 2,
+       "t": "$$\\int x\\cos(2x) \\, dx$$",
+       "r": "\\frac{x\\sin(2x)}{2} + \\frac{\\cos(2x)}{4} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x*sin(2*x)/2 + cos(2*x)/4",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 51,
+       "l": 2,
+       "t": "$$\\int \\frac{\\ln x}{x^{2}} \\, dx$$",
+       "r": "-\\frac{\\ln x + 1}{x} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(-ln(x) - 1)/x",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 52,
+       "l": 2,
+       "t": "$$\\int \\sqrt{x}\\,\\ln x \\, dx$$",
+       "r": "\\frac{2}{3}x\\sqrt{x}\\,\\ln x - \\frac{4}{9}x\\sqrt{x} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "2*x^(3/2)*ln(x)/3 - 4*x^(3/2)/9",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 53,
+       "l": 2,
+       "t": "$$\\int x^{2}\\sin x \\, dx$$",
+       "r": "-x^{2}\\cos x + 2x\\sin x + 2\\cos x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-x^2*cos(x) + 2*x*sin(x) + 2*cos(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 54,
+       "l": 2,
+       "t": "$$\\int \\arcsin x \\, dx$$",
+       "r": "x\\arcsin x + \\sqrt{1 - x^{2}} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x*arcsin(x) + sqrt(1 - x^2)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 55,
+       "l": 2,
+       "t": "$$\\int x\\arctan x \\, dx$$",
+       "r": "\\frac{\\left( x^{2} + 1 \\right)\\arctan x}{2} - \\frac{x}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-x/2 + (x^2 + 1)*arctan(x)/2",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 56,
+       "l": 3,
+       "t": "$$\\int \\ln^{2} x \\, dx$$",
+       "r": "x\\ln^{2} x - 2x\\ln x + 2x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x*ln(x)^2 - 2*x*ln(x) + 2*x",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 57,
+       "l": 3,
+       "t": "$$\\int e^{x}\\cos x \\, dx$$",
+       "r": "\\frac{e^{x}\\left( \\sin x + \\cos x \\right)}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(sin(x) + cos(x))*exp(x)/2",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 58,
+       "l": 3,
+       "t": "$$\\int e^{2x}\\sin x \\, dx$$",
+       "r": "\\frac{e^{2x}\\left( 2\\sin x - \\cos x \\right)}{5} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(2*sin(x) - cos(x))*exp(2*x)/5",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 59,
+       "l": 3,
+       "t": "$$\\int \\frac{x}{\\cos^{2} x} \\, dx$$",
+       "r": "x\\tan x + \\ln|\\cos x| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x*tan(x) + ln(abs(cos(x)))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 60,
+       "l": 3,
+       "t": "$$\\int \\ln\\left( x^{2} + 1 \\right) \\, dx$$",
+       "r": "x\\ln\\left( x^{2} + 1 \\right) - 2x + 2\\arctan x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x*ln(x^2 + 1) - 2*x + 2*arctan(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 61,
+       "l": 3,
+       "t": "$$\\int x^{3} e^{x^{2}} \\, dx$$",
+       "r": "\\frac{\\left( x^{2} - 1 \\right) e^{x^{2}}}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(x^2 - 1)*exp(x^2)/2",
+          "primitiva": true
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "per-sostituzione",
+   "titolo": "Integrazione per sostituzione",
+   "teoria": [
+    "per-sostituzione"
+   ],
+   "scheda": 3,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti integrali indefiniti.",
+     "esercizi": [
+      {
+       "n": 62,
+       "l": 1,
+       "t": "$$\\int \\frac{x}{\\sqrt{2x + 1}} \\, dx$$",
+       "r": "\\frac{(x - 1)\\sqrt{2x + 1}}{3} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(x - 1)*sqrt(2*x + 1)/3",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 63,
+       "l": 1,
+       "t": "$$\\int e^{x}\\sqrt{e^{x} + 1} \\, dx$$",
+       "r": "\\frac{2}{3}\\left( e^{x} + 1 \\right)\\sqrt{e^{x} + 1} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "sqrt(exp(x) + 1)*(2*exp(x) + 2)/3",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 64,
+       "l": 1,
+       "t": "$$\\int \\frac{1}{x\\ln^{2} x} \\, dx$$",
+       "r": "-\\frac{1}{\\ln x} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-1/ln(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 65,
+       "l": 1,
+       "t": "$$\\int \\frac{\\cos\\sqrt{x}}{\\sqrt{x}} \\, dx$$",
+       "r": "2\\sin\\sqrt{x} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "2*sin(sqrt(x))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 66,
+       "l": 2,
+       "t": "$$\\int x\\sqrt{x - 1} \\, dx$$",
+       "r": "\\frac{2}{5}(x - 1)^{2}\\sqrt{x - 1} + \\frac{2}{3}(x - 1)\\sqrt{x - 1} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "2*(x - 1)^(5/2)/5 + sqrt(x - 1)*(2*x - 2)/3",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 67,
+       "l": 2,
+       "t": "$$\\int \\frac{\\sqrt{x}}{1 + x} \\, dx$$",
+       "r": "2\\sqrt{x} - 2\\arctan\\sqrt{x} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "2*sqrt(x) - 2*arctan(sqrt(x))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 68,
+       "l": 2,
+       "t": "$$\\int \\frac{1}{e^{x} + 1} \\, dx$$",
+       "r": "x - \\ln\\left( e^{x} + 1 \\right) + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x - ln(exp(x) + 1)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 69,
+       "l": 2,
+       "t": "$$\\int \\frac{e^{3x}}{e^{2x} + 1} \\, dx$$",
+       "r": "e^{x} - \\arctan\\left( e^{x} \\right) + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "exp(x) - arctan(exp(x))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 70,
+       "l": 2,
+       "t": "$$\\int e^{\\sqrt{x}} \\, dx$$",
+       "r": "2\\left( \\sqrt{x} - 1 \\right) e^{\\sqrt{x}} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(2*sqrt(x) - 2)*exp(sqrt(x))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 71,
+       "l": 2,
+       "t": "$$\\int \\frac{1}{x\\sqrt{x - 1}} \\, dx$$",
+       "r": "2\\arctan\\sqrt{x - 1} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "2*arctan(sqrt(x - 1))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 72,
+       "l": 2,
+       "t": "$$\\int \\frac{\\ln x}{x\\left( 1 + \\ln x \\right)} \\, dx$$",
+       "r": "\\ln x - \\ln|1 + \\ln x| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(x) - ln(abs(ln(x) + 1))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 73,
+       "l": 2,
+       "t": "$$\\int x(2x + 1)^{5} \\, dx$$",
+       "r": "\\frac{(2x + 1)^{7}}{28} - \\frac{(2x + 1)^{6}}{24} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(2*x + 1)^7/28 - (2*x + 1)^6/24",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 74,
+       "l": 3,
+       "t": "$$\\int \\sin\\sqrt{x} \\, dx$$",
+       "r": "2\\sin\\sqrt{x} - 2\\sqrt{x}\\cos\\sqrt{x} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-2*sqrt(x)*cos(sqrt(x)) + 2*sin(sqrt(x))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 75,
+       "l": 3,
+       "t": "$$\\int x^{3}\\sqrt{1 + x^{2}} \\, dx$$",
+       "r": "\\frac{\\left( 1 + x^{2} \\right)^{2}\\sqrt{1 + x^{2}}}{5} - \\frac{\\left( 1 + x^{2} \\right)\\sqrt{1 + x^{2}}}{3} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(x^2 + 1)^(5/2)/5 - (x^2 + 1)^(3/2)/3",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 76,
+       "l": 3,
+       "t": "$$\\int \\frac{1}{\\sqrt{e^{x} - 1}} \\, dx$$",
+       "r": "2\\arctan\\sqrt{e^{x} - 1} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "2*arctan(sqrt(exp(x) - 1))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 77,
+       "l": 3,
+       "t": "$$\\int \\sqrt{4 - x^{2}} \\, dx$$",
+       "r": "\\frac{x\\sqrt{4 - x^{2}}}{2} + 2\\arcsin\\frac{x}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x*sqrt(4 - x^2)/2 + 2*arcsin(x/2)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 78,
+       "l": 3,
+       "t": "$$\\int \\frac{x^{2}}{\\sqrt{1 - x^{2}}} \\, dx$$",
+       "r": "\\frac{\\arcsin x}{2} - \\frac{x\\sqrt{1 - x^{2}}}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-x*sqrt(1 - x^2)/2 + arcsin(x)/2",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 79,
+       "l": 3,
+       "t": "$$\\int x^{5} e^{x^{3}} \\, dx$$",
+       "r": "\\frac{\\left( x^{3} - 1 \\right) e^{x^{3}}}{3} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "(x^3 - 1)*exp(x^3)/3",
+          "primitiva": true
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "funzioni-razionali",
+   "titolo": "Integrali di funzioni razionali",
+   "teoria": [
+    "funzioni-razionali"
+   ],
+   "scheda": 4,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti integrali indefiniti.",
+     "esercizi": [
+      {
+       "n": 80,
+       "l": 1,
+       "t": "$$\\int \\frac{x + 1}{x - 1} \\, dx$$",
+       "r": "x + 2\\ln|x - 1| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x + 2*ln(abs(x - 1))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 81,
+       "l": 1,
+       "t": "$$\\int \\frac{1}{(x + 2)^{2}} \\, dx$$",
+       "r": "-\\frac{1}{x + 2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-1/(x + 2)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 82,
+       "l": 1,
+       "t": "$$\\int \\frac{x}{x + 1} \\, dx$$",
+       "r": "x - \\ln|x + 1| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x - ln(abs(x + 1))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 83,
+       "l": 1,
+       "t": "$$\\int \\frac{2x + 1}{x^{2} + x - 2} \\, dx$$",
+       "r": "\\ln\\left| x^{2} + x - 2 \\right| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(abs(x^2 + x - 2))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 84,
+       "l": 1,
+       "t": "$$\\int \\frac{1}{x^{2} - 1} \\, dx$$",
+       "r": "\\frac{1}{2}\\ln|x - 1| - \\frac{1}{2}\\ln|x + 1| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(abs(x - 1))/2 - ln(abs(x + 1))/2",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 85,
+       "l": 2,
+       "t": "$$\\int \\frac{1}{x^{2} - 5x + 6} \\, dx$$",
+       "r": "\\ln|x - 3| - \\ln|x - 2| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(abs(x - 3)) - ln(abs(x - 2))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 86,
+       "l": 2,
+       "t": "$$\\int \\frac{3x + 1}{x^{2} - x - 6} \\, dx$$",
+       "r": "2\\ln|x - 3| + \\ln|x + 2| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "2*ln(abs(x - 3)) + ln(abs(x + 2))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 87,
+       "l": 2,
+       "t": "$$\\int \\frac{1}{x^{2} + 2x + 2} \\, dx$$",
+       "r": "\\arctan(x + 1) + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "arctan(x + 1)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 88,
+       "l": 2,
+       "t": "$$\\int \\frac{1}{4x^{2} + 1} \\, dx$$",
+       "r": "\\frac{\\arctan(2x)}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "arctan(2*x)/2",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 89,
+       "l": 2,
+       "t": "$$\\int \\frac{x^{2}}{x^{2} - 4} \\, dx$$",
+       "r": "x + \\ln|x - 2| - \\ln|x + 2| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x + ln(abs(x - 2)) - ln(abs(x + 2))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 90,
+       "l": 2,
+       "t": "$$\\int \\frac{x^{3}}{x - 1} \\, dx$$",
+       "r": "\\frac{x^{3}}{3} + \\frac{x^{2}}{2} + x + \\ln|x - 1| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x^3/3 + x^2/2 + x + ln(abs(x - 1))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 91,
+       "l": 2,
+       "t": "$$\\int \\frac{x + 1}{x^{2} + 1} \\, dx$$",
+       "r": "\\frac{\\ln\\left( x^{2} + 1 \\right)}{2} + \\arctan x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(x^2 + 1)/2 + arctan(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 92,
+       "l": 2,
+       "t": "$$\\int \\frac{x}{(x + 1)^{2}} \\, dx$$",
+       "r": "\\ln|x + 1| + \\frac{1}{x + 1} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(abs(x + 1)) + 1/(x + 1)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 93,
+       "l": 2,
+       "t": "$$\\int \\frac{1}{x(x + 1)} \\, dx$$",
+       "r": "\\ln|x| - \\ln|x + 1| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(abs(x)) - ln(abs(x + 1))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 94,
+       "l": 2,
+       "t": "$$\\int \\frac{2x - 1}{(x - 1)^{2}} \\, dx$$",
+       "r": "2\\ln|x - 1| - \\frac{1}{x - 1} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "2*ln(abs(x - 1)) - 1/(x - 1)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 95,
+       "l": 3,
+       "t": "$$\\int \\frac{1}{x^{3} + x} \\, dx$$",
+       "r": "\\ln|x| - \\frac{\\ln\\left( x^{2} + 1 \\right)}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-ln(x^2 + 1)/2 + ln(abs(x))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 96,
+       "l": 3,
+       "t": "$$\\int \\frac{x + 4}{x^{2} + 4x + 5} \\, dx$$",
+       "r": "\\frac{\\ln\\left( x^{2} + 4x + 5 \\right)}{2} + 2\\arctan(x + 2) + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(x^2 + 4*x + 5)/2 + 2*arctan(x + 2)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 97,
+       "l": 3,
+       "t": "$$\\int \\frac{1}{x^{2}(x + 1)} \\, dx$$",
+       "r": "\\ln|x + 1| - \\ln|x| - \\frac{1}{x} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-ln(abs(x)) + ln(abs(x + 1)) - 1/x",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 98,
+       "l": 3,
+       "t": "$$\\int \\frac{x^{2} + x + 1}{x^{3} - x} \\, dx$$",
+       "r": "\\frac{3}{2}\\ln|x - 1| + \\frac{1}{2}\\ln|x + 1| - \\ln|x| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-ln(abs(x)) + 3*ln(abs(x - 1))/2 + ln(abs(x + 1))/2",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 99,
+       "l": 3,
+       "t": "$$\\int \\frac{x}{x^{2} + 2x + 5} \\, dx$$",
+       "r": "\\frac{\\ln\\left( x^{2} + 2x + 5 \\right)}{2} - \\frac{1}{2}\\arctan\\frac{x + 1}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(x^2 + 2*x + 5)/2 - arctan(x/2 + 1/2)/2",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 100,
+       "l": 3,
+       "t": "$$\\int \\frac{x^{4}}{x^{2} + 1} \\, dx$$",
+       "r": "\\frac{x^{3}}{3} - x + \\arctan x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x^3/3 - x + arctan(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 101,
+       "l": 3,
+       "t": "$$\\int \\frac{1}{x^{4} - 1} \\, dx$$",
+       "r": "\\frac{1}{4}\\ln|x - 1| - \\frac{1}{4}\\ln|x + 1| - \\frac{\\arctan x}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(abs(x - 1))/4 - ln(abs(x + 1))/4 - arctan(x)/2",
+          "primitiva": true
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "funzioni-goniometriche",
+   "titolo": "Integrali di funzioni goniometriche",
+   "teoria": [
+    "integrali-quasi-immediati",
+    "per-sostituzione"
+   ],
+   "scheda": null,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti integrali indefiniti.",
+     "esercizi": [
+      {
+       "n": 102,
+       "l": 1,
+       "t": "$$\\int \\sin^{2} x \\, dx$$",
+       "r": "\\frac{x}{2} - \\frac{\\sin(2x)}{4} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x/2 - sin(2*x)/4",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 103,
+       "l": 1,
+       "t": "$$\\int \\cos^{2} x \\, dx$$",
+       "r": "\\frac{x}{2} + \\frac{\\sin(2x)}{4} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x/2 + sin(2*x)/4",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 104,
+       "l": 1,
+       "t": "$$\\int \\sin^{2} x \\cos x \\, dx$$",
+       "r": "\\frac{\\sin^{3} x}{3} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "sin(x)^3/3",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 105,
+       "l": 1,
+       "t": "$$\\int \\frac{\\sin x}{1 + \\cos x} \\, dx$$",
+       "r": "-\\ln(1 + \\cos x) + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-ln(cos(x) + 1)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 106,
+       "l": 2,
+       "t": "$$\\int \\sin^{3} x \\, dx$$",
+       "r": "\\frac{\\cos^{3} x}{3} - \\cos x + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "cos(x)^3/3 - cos(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 107,
+       "l": 2,
+       "t": "$$\\int \\cos^{3} x \\, dx$$",
+       "r": "\\sin x - \\frac{\\sin^{3} x}{3} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-sin(x)^3/3 + sin(x)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 108,
+       "l": 2,
+       "t": "$$\\int \\sin(3x)\\cos x \\, dx$$",
+       "r": "-\\frac{\\cos(4x)}{8} - \\frac{\\cos(2x)}{4} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "-cos(2*x)/4 - cos(4*x)/8",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 109,
+       "l": 2,
+       "t": "$$\\int \\sin^{2} x \\cos^{2} x \\, dx$$",
+       "r": "\\frac{x}{8} - \\frac{\\sin(4x)}{32} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "x/8 - sin(4*x)/32",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 110,
+       "l": 2,
+       "t": "$$\\int \\frac{\\cos x}{1 + \\sin^{2} x} \\, dx$$",
+       "r": "\\arctan(\\sin x) + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "arctan(sin(x))",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 111,
+       "l": 2,
+       "t": "$$\\int \\frac{\\sin(2x)}{1 + \\sin^{2} x} \\, dx$$",
+       "r": "\\ln\\left( 1 + \\sin^{2} x \\right) + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(sin(x)^2 + 1)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 112,
+       "l": 3,
+       "t": "$$\\int \\sin^{3} x \\cos^{2} x \\, dx$$",
+       "r": "\\frac{\\cos^{5} x}{5} - \\frac{\\cos^{3} x}{3} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "cos(x)^5/5 - cos(x)^3/3",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 113,
+       "l": 3,
+       "t": "$$\\int \\cos^{4} x \\, dx$$",
+       "r": "\\frac{3x}{8} + \\frac{\\sin(2x)}{4} + \\frac{\\sin(4x)}{32} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "3*x/8 + sin(2*x)/4 + sin(4*x)/32",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 114,
+       "l": 3,
+       "t": "$$\\int \\tan^{3} x \\, dx$$",
+       "r": "\\frac{\\tan^{2} x}{2} + \\ln|\\cos x| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(abs(cos(x))) + tan(x)^2/2",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 115,
+       "l": 3,
+       "t": "$$\\int \\frac{1}{1 + \\cos x} \\, dx$$",
+       "r": "\\tan\\frac{x}{2} + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "tan(x/2)",
+          "primitiva": true
+         }
+        ]
+       }
+      },
+      {
+       "n": 116,
+       "l": 3,
+       "t": "$$\\int \\frac{1}{\\sin x} \\, dx$$",
+       "r": "\\ln\\left| \\tan\\frac{x}{2} \\right| + c",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Primitiva",
+          "t": "funzione",
+          "v": "ln(abs(tan(x/2)))",
+          "primitiva": true
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "integrali-definiti",
+   "titolo": "Integrali definiti",
+   "teoria": [
+    "formula-fondamentale",
+    "integrali-elementari"
+   ],
+   "scheda": null,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti integrali definiti.",
+     "esercizi": [
+      {
+       "n": 117,
+       "l": 1,
+       "t": "$$\\int_{0}^{2} \\left( 3x^{2} - 2x + 1 \\right) \\, dx$$",
+       "r": "6",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "6"
+         }
+        ]
+       }
+      },
+      {
+       "n": 118,
+       "l": 1,
+       "t": "$$\\int_{1}^{4} \\sqrt{x} \\, dx$$",
+       "r": "\\frac{14}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{14}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 119,
+       "l": 1,
+       "t": "$$\\int_{0}^{\\pi} \\sin x \\, dx$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 120,
+       "l": 1,
+       "t": "$$\\int_{0}^{1} e^{2x} \\, dx$$",
+       "r": "\\frac{e^{2} - 1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{e^{2} - 1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 121,
+       "l": 1,
+       "t": "$$\\int_{1}^{e} \\frac{1}{x} \\, dx$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 122,
+       "l": 1,
+       "t": "$$\\int_{0}^{1} \\frac{1}{1 + x^{2}} \\, dx$$",
+       "r": "\\frac{\\pi}{4}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{\\pi}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 123,
+       "l": 1,
+       "t": "$$\\int_{1}^{2} \\left( x + \\frac{1}{x^{2}} \\right) \\, dx$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 124,
+       "l": 2,
+       "t": "$$\\int_{0}^{\\frac{\\pi}{4}} \\frac{1}{\\cos^{2} x} \\, dx$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 125,
+       "l": 2,
+       "t": "$$\\int_{0}^{1} \\frac{x}{x^{2} + 1} \\, dx$$",
+       "r": "\\frac{\\ln 2}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{\\ln 2}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 126,
+       "l": 2,
+       "t": "$$\\int_{0}^{\\frac{\\pi}{2}} \\sin x \\cos x \\, dx$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 127,
+       "l": 2,
+       "t": "$$\\int_{0}^{1} x\\sqrt{1 - x^{2}} \\, dx$$",
+       "r": "\\frac{1}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{1}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 128,
+       "l": 2,
+       "t": "$$\\int_{0}^{\\ln 2} \\frac{e^{x}}{e^{x} + 1} \\, dx$$",
+       "r": "\\ln\\frac{3}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\ln\\frac{3}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 129,
+       "l": 2,
+       "t": "$$\\int_{1}^{2} \\frac{1}{x(x + 1)} \\, dx$$",
+       "r": "\\ln\\frac{4}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\ln\\frac{4}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 130,
+       "l": 2,
+       "t": "$$\\int_{0}^{\\frac{1}{2}} \\frac{1}{\\sqrt{1 - x^{2}}} \\, dx$$",
+       "r": "\\frac{\\pi}{6}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{\\pi}{6}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 131,
+       "l": 2,
+       "t": "$$\\int_{0}^{\\frac{\\pi}{2}} \\cos^{2} x \\, dx$$",
+       "r": "\\frac{\\pi}{4}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{\\pi}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 132,
+       "l": 2,
+       "t": "$$\\int_{0}^{\\sqrt{3}} \\frac{x}{\\sqrt{x^{2} + 1}} \\, dx$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 133,
+       "l": 2,
+       "t": "$$\\int_{1}^{e^{2}} \\frac{\\ln x}{x} \\, dx$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 134,
+       "l": 2,
+       "t": "$$\\int_{0}^{2} \\frac{1}{x^{2} + 4} \\, dx$$",
+       "r": "\\frac{\\pi}{8}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{\\pi}{8}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 135,
+       "l": 3,
+       "t": "$$\\int_{0}^{1} \\frac{x^{2}}{1 + x^{2}} \\, dx$$",
+       "r": "1 - \\frac{\\pi}{4}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "1 - \\frac{\\pi}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 136,
+       "l": 3,
+       "t": "$$\\int_{0}^{\\frac{\\pi}{3}} \\tan x \\, dx$$",
+       "r": "\\ln 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\ln 2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 137,
+       "l": 3,
+       "t": "$$\\int_{0}^{1} \\frac{1}{x^{2} + 4x + 3} \\, dx$$",
+       "r": "\\frac{1}{2}\\ln\\frac{3}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{1}{2}\\ln\\frac{3}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 138,
+       "l": 3,
+       "t": "$$\\int_{0}^{\\pi} \\sin^{3} x \\, dx$$",
+       "r": "\\frac{4}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{4}{3}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "definiti-parti-sostituzione",
+   "titolo": "Integrali definiti per parti e per sostituzione",
+   "teoria": [
+    "per-parti",
+    "per-sostituzione",
+    "formula-fondamentale"
+   ],
+   "scheda": 5,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti integrali definiti.",
+     "esercizi": [
+      {
+       "n": 139,
+       "l": 1,
+       "t": "$$\\int_{0}^{1} x\\, e^{x} \\, dx$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 140,
+       "l": 1,
+       "t": "$$\\int_{1}^{e} \\ln x \\, dx$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 141,
+       "l": 1,
+       "t": "$$\\int_{0}^{\\pi} x\\sin x \\, dx$$",
+       "r": "\\pi",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\pi"
+         }
+        ]
+       }
+      },
+      {
+       "n": 142,
+       "l": 2,
+       "t": "$$\\int_{0}^{\\frac{\\pi}{2}} x\\cos x \\, dx$$",
+       "r": "\\frac{\\pi}{2} - 1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{\\pi}{2} - 1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 143,
+       "l": 2,
+       "t": "$$\\int_{1}^{e} x\\ln x \\, dx$$",
+       "r": "\\frac{e^{2} + 1}{4}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{e^{2} + 1}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 144,
+       "l": 2,
+       "t": "$$\\int_{0}^{1} x\\, e^{-x} \\, dx$$",
+       "r": "1 - \\frac{2}{e}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "1 - \\frac{2}{e}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 145,
+       "l": 2,
+       "t": "$$\\int_{0}^{1} x^{2} e^{x} \\, dx$$",
+       "r": "e - 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "e - 2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 146,
+       "l": 2,
+       "t": "$$\\int_{1}^{4} \\frac{e^{\\sqrt{x}}}{\\sqrt{x}} \\, dx$$",
+       "r": "2e^{2} - 2e",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "2e^{2} - 2e"
+         }
+        ]
+       }
+      },
+      {
+       "n": 147,
+       "l": 2,
+       "t": "$$\\int_{0}^{3} x\\sqrt{x + 1} \\, dx$$",
+       "r": "\\frac{116}{15}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{116}{15}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 148,
+       "l": 2,
+       "t": "$$\\int_{0}^{2} \\sqrt{4 - x^{2}} \\, dx$$",
+       "r": "\\pi",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\pi"
+         }
+        ]
+       }
+      },
+      {
+       "n": 149,
+       "l": 3,
+       "t": "$$\\int_{0}^{1} \\arctan x \\, dx$$",
+       "r": "\\frac{\\pi}{4} - \\frac{\\ln 2}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{\\pi}{4} - \\frac{\\ln 2}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 150,
+       "l": 3,
+       "t": "$$\\int_{1}^{e} \\ln^{2} x \\, dx$$",
+       "r": "e - 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "e - 2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 151,
+       "l": 3,
+       "t": "$$\\int_{0}^{\\pi} e^{x}\\sin x \\, dx$$",
+       "r": "\\frac{e^{\\pi} + 1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{e^{\\pi} + 1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 152,
+       "l": 3,
+       "t": "$$\\int_{0}^{4} \\frac{\\sqrt{x}}{1 + x} \\, dx$$",
+       "r": "4 - 2\\arctan 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "4 - 2\\arctan 2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 153,
+       "l": 3,
+       "t": "$$\\int_{0}^{\\ln 2} \\sqrt{e^{x} - 1} \\, dx$$",
+       "r": "2 - \\frac{\\pi}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "2 - \\frac{\\pi}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 154,
+       "l": 3,
+       "t": "$$\\int_{0}^{1} \\frac{1}{e^{x} + 1} \\, dx$$",
+       "r": "1 + \\ln 2 - \\ln(e + 1)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "1 + \\ln 2 - \\ln(e + 1)"
+         }
+        ]
+       }
+      },
+      {
+       "n": 155,
+       "l": 3,
+       "t": "$$\\int_{0}^{\\frac{\\pi^{2}}{4}} \\sin\\sqrt{x} \\, dx$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "valore-assoluto-e-simmetrie",
+   "titolo": "Integrali con valore assoluto e simmetrie",
+   "teoria": [
+    "proprieta-integrale",
+    "formula-fondamentale"
+   ],
+   "scheda": 8,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti integrali definiti.",
+     "esercizi": [
+      {
+       "n": 156,
+       "l": 1,
+       "t": "$$\\int_{-1}^{3} |x - 1| \\, dx$$",
+       "r": "4",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "4"
+         }
+        ]
+       }
+      },
+      {
+       "n": 157,
+       "l": 1,
+       "t": "$$\\int_{0}^{3} |x - 2| \\, dx$$",
+       "r": "\\frac{5}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{5}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 158,
+       "l": 1,
+       "t": "$$\\int_{0}^{2\\pi} |\\sin x| \\, dx$$",
+       "r": "4",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "4"
+         }
+        ]
+       }
+      },
+      {
+       "n": 159,
+       "l": 1,
+       "t": "$$\\int_{-\\pi}^{\\pi} x\\cos x \\, dx$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 160,
+       "l": 1,
+       "t": "$$\\int_{-1}^{1} \\left( x^{5} - 2x^{3} + 4 \\right) \\, dx$$",
+       "r": "8",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "8"
+         }
+        ]
+       }
+      },
+      {
+       "n": 161,
+       "l": 2,
+       "t": "$$\\int_{0}^{3} \\left| x^{2} - 4 \\right| \\, dx$$",
+       "r": "\\frac{23}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{23}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 162,
+       "l": 2,
+       "t": "$$\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}} \\left( x^{2}\\sin x + \\cos x \\right) \\, dx$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 163,
+       "l": 2,
+       "t": "$$\\int_{-1}^{1} \\frac{\\sin x}{1 + x^{2}} \\, dx$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 164,
+       "l": 2,
+       "t": "$$\\int_{-1}^{2} x\\,|x| \\, dx$$",
+       "r": "\\frac{7}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{7}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 165,
+       "l": 3,
+       "t": "$$\\int_{-1}^{1} |x|\\, e^{x} \\, dx$$",
+       "r": "2 - \\frac{2}{e}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "2 - \\frac{2}{e}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 166,
+       "l": 3,
+       "t": "$$\\int_{\\frac{1}{e}}^{e} |\\ln x| \\, dx$$",
+       "r": "2 - \\frac{2}{e}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "2 - \\frac{2}{e}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 167,
+       "l": 3,
+       "t": "$$\\int_{-2}^{1} \\left| x^{2} + x \\right| \\, dx$$",
+       "r": "\\frac{11}{6}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "\\frac{11}{6}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 168,
+       "l": 3,
+       "t": "$$\\int_{0}^{2} \\left| e^{x} - 2 \\right| \\, dx$$",
+       "r": "e^{2} + 4\\ln 2 - 7",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "e^{2} + 4\\ln 2 - 7"
+         }
+        ]
+       }
+      },
+      {
+       "n": 169,
+       "l": 3,
+       "t": "$$\\int_{0}^{\\pi} |\\sin x - \\cos x| \\, dx$$",
+       "r": "2\\sqrt{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore dell'integrale",
+          "t": "numero",
+          "v": "2\\sqrt{2}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "aree",
+   "titolo": "Aree di regioni piane",
+   "teoria": [
+    "aree",
+    "formula-fondamentale"
+   ],
+   "scheda": 6,
+   "gruppi": [
+    {
+     "consegna": "Calcolare l'area della regione limitata compresa tra le curve indicate.",
+     "esercizi": [
+      {
+       "n": 170,
+       "l": 1,
+       "t": "$$y = x^{2} - 4x, \\qquad y = 0$$",
+       "r": "\\frac{32}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "\\frac{32}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 171,
+       "l": 1,
+       "t": "$$y = x^{2}, \\qquad y = x$$",
+       "r": "\\frac{1}{6}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "\\frac{1}{6}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 172,
+       "l": 1,
+       "t": "$$y = x^{2}, \\qquad y = 2 - x^{2}$$",
+       "r": "\\frac{8}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "\\frac{8}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 173,
+       "l": 1,
+       "t": "$$y = x^{2}, \\qquad y = x + 2$$",
+       "r": "\\frac{9}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "\\frac{9}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 174,
+       "l": 1,
+       "t": "$$y = x^{2}, \\qquad y = \\sqrt{x}$$",
+       "r": "\\frac{1}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "\\frac{1}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 175,
+       "l": 2,
+       "t": "$$y = \\sqrt{x}, \\qquad y = \\frac{x}{2}$$",
+       "r": "\\frac{4}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "\\frac{4}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 176,
+       "l": 2,
+       "t": "$$y = x^{3} - x, \\qquad y = 0$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 177,
+       "l": 2,
+       "t": "$$y = x^{3}, \\qquad y = 4x$$",
+       "r": "8",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "8"
+         }
+        ]
+       }
+      },
+      {
+       "n": 178,
+       "l": 2,
+       "t": "$$y = 6x - x^{2}, \\qquad y = x^{2}$$",
+       "r": "9",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "9"
+         }
+        ]
+       }
+      },
+      {
+       "n": 179,
+       "l": 3,
+       "t": "$$y = \\frac{4}{x}, \\qquad y = 5 - x$$",
+       "r": "\\frac{15}{2} - 8\\ln 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "\\frac{15}{2} - 8\\ln 2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 180,
+       "l": 3,
+       "t": "$$y = |x|, \\qquad y = 2 - x^{2}$$",
+       "r": "\\frac{7}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "\\frac{7}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 181,
+       "l": 3,
+       "t": "$$y = \\sin x, \\qquad y = \\frac{2}{\\pi}x, \\qquad 0 \\leq x \\leq \\frac{\\pi}{2}$$",
+       "r": "1 - \\frac{\\pi}{4}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "1 - \\frac{\\pi}{4}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "consegna": "Calcolare l'area della regione delimitata dalle curve e dalle rette indicate.",
+     "esercizi": [
+      {
+       "n": 182,
+       "l": 1,
+       "t": "$$y = \\frac{1}{x}, \\qquad y = 0, \\qquad x = 1, \\qquad x = e$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 183,
+       "l": 2,
+       "t": "$$y = e^{x}, \\qquad y = e^{-x}, \\qquad x = 1$$",
+       "r": "e + \\frac{1}{e} - 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "e + \\frac{1}{e} - 2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 184,
+       "l": 2,
+       "t": "$$y = \\ln x, \\qquad y = 0, \\qquad x = e$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 185,
+       "l": 2,
+       "t": "$$y = \\frac{1}{1 + x^{2}}, \\qquad y = 0, \\qquad x = -1, \\qquad x = 1$$",
+       "r": "\\frac{\\pi}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "\\frac{\\pi}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 186,
+       "l": 2,
+       "t": "$$y = \\sin x, \\qquad y = \\cos x, \\qquad x = \\frac{\\pi}{4}, \\qquad x = \\frac{5\\pi}{4}$$",
+       "r": "2\\sqrt{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Area",
+          "t": "numero",
+          "v": "2\\sqrt{2}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "media-integrale",
+   "titolo": "Media integrale",
+   "teoria": [
+    "teorema-della-media",
+    "formula-fondamentale"
+   ],
+   "scheda": null,
+   "gruppi": [
+    {
+     "consegna": "Calcolare la media integrale della funzione nell'intervallo indicato.",
+     "esercizi": [
+      {
+       "n": 187,
+       "l": 1,
+       "t": "$$f(x) = x^{2}, \\qquad [0, 3]$$",
+       "r": "3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Media integrale",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 188,
+       "l": 1,
+       "t": "$$f(x) = \\sin x, \\qquad [0, \\pi]$$",
+       "r": "\\frac{2}{\\pi}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Media integrale",
+          "t": "numero",
+          "v": "\\frac{2}{\\pi}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 189,
+       "l": 1,
+       "t": "$$f(x) = \\sqrt{x}, \\qquad [0, 4]$$",
+       "r": "\\frac{4}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Media integrale",
+          "t": "numero",
+          "v": "\\frac{4}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 190,
+       "l": 1,
+       "t": "$$f(x) = e^{x}, \\qquad [0, 2]$$",
+       "r": "\\frac{e^{2} - 1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Media integrale",
+          "t": "numero",
+          "v": "\\frac{e^{2} - 1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 191,
+       "l": 2,
+       "t": "$$f(x) = \\frac{1}{x}, \\qquad [1, e]$$",
+       "r": "\\frac{1}{e - 1}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Media integrale",
+          "t": "numero",
+          "v": "\\frac{1}{e - 1}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 192,
+       "l": 2,
+       "t": "$$f(x) = \\cos^{2} x, \\qquad [0, \\pi]$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Media integrale",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 193,
+       "l": 2,
+       "t": "$$f(x) = x\\, e^{x}, \\qquad [0, 1]$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Media integrale",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 194,
+       "l": 2,
+       "t": "$$f(x) = \\frac{1}{1 + x^{2}}, \\qquad [-1, 1]$$",
+       "r": "\\frac{\\pi}{4}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Media integrale",
+          "t": "numero",
+          "v": "\\frac{\\pi}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 195,
+       "l": 3,
+       "t": "$$f(x) = \\ln x, \\qquad \\left[ 1, e^{2} \\right]$$",
+       "r": "\\frac{e^{2} + 1}{e^{2} - 1}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Media integrale",
+          "t": "numero",
+          "v": "\\frac{e^{2} + 1}{e^{2} - 1}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "consegna": "Determinare il punto $c$ dell'intervallo in cui la funzione assume il valore della sua media integrale.",
+     "esercizi": [
+      {
+       "n": 196,
+       "l": 2,
+       "t": "$$f(x) = x^{2}, \\qquad [0, 3]$$",
+       "r": "c = \\sqrt{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$c$",
+          "t": "numero",
+          "v": "\\sqrt{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 197,
+       "l": 2,
+       "t": "$$f(x) = \\sqrt{x}, \\qquad [0, 9]$$",
+       "r": "c = 4",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$c$",
+          "t": "numero",
+          "v": "4"
+         }
+        ]
+       }
+      },
+      {
+       "n": 198,
+       "l": 3,
+       "t": "$$f(x) = 3x^{2} - 2x, \\qquad [0, 2]$$",
+       "r": "c = \\frac{1 + \\sqrt{7}}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$c$",
+          "t": "numero",
+          "v": "\\frac{1 + \\sqrt{7}}{3}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "funzioni-integrali",
+   "titolo": "Funzioni integrali",
+   "teoria": [
+    "funzione-integrale",
+    "teorema-fondamentale",
+    "estremi-variabili"
+   ],
+   "scheda": 7,
+   "gruppi": [
+    {
+     "consegna": "Calcolare la derivata delle seguenti funzioni integrali.",
+     "esercizi": [
+      {
+       "n": 199,
+       "l": 1,
+       "t": "$$F(x) = \\int_{0}^{x} \\sqrt{1 + t^{2}} \\, dt$$",
+       "r": "F'(x) = \\sqrt{1 + x^{2}}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$F'(x)$",
+          "t": "funzione",
+          "v": "sqrt(x^2 + 1)"
+         }
+        ]
+       }
+      },
+      {
+       "n": 200,
+       "l": 1,
+       "t": "$$F(x) = \\int_{1}^{x} \\frac{\\ln t}{1 + t} \\, dt$$",
+       "r": "F'(x) = \\frac{\\ln x}{1 + x}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$F'(x)$",
+          "t": "funzione",
+          "v": "ln(x)/(x + 1)"
+         }
+        ]
+       }
+      },
+      {
+       "n": 201,
+       "l": 2,
+       "t": "$$F(x) = \\int_{0}^{2x} \\cos\\left( t^{2} \\right) \\, dt$$",
+       "r": "F'(x) = 2\\cos\\left( 4x^{2} \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$F'(x)$",
+          "t": "funzione",
+          "v": "2*cos(4*x^2)"
+         }
+        ]
+       }
+      },
+      {
+       "n": 202,
+       "l": 2,
+       "t": "$$F(x) = \\int_{0}^{x^{2}} \\frac{\\sin t}{1 + t} \\, dt$$",
+       "r": "F'(x) = \\frac{2x\\sin\\left( x^{2} \\right)}{1 + x^{2}}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$F'(x)$",
+          "t": "funzione",
+          "v": "2*x*sin(x^2)/(x^2 + 1)"
+         }
+        ]
+       }
+      },
+      {
+       "n": 203,
+       "l": 2,
+       "t": "$$F(x) = \\int_{x}^{1} e^{t^{2}} \\, dt$$",
+       "r": "F'(x) = -e^{x^{2}}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$F'(x)$",
+          "t": "funzione",
+          "v": "-exp(x^2)"
+         }
+        ]
+       }
+      },
+      {
+       "n": 204,
+       "l": 2,
+       "t": "$$F(x) = \\int_{0}^{\\sin x} \\sqrt{1 + t^{3}} \\, dt$$",
+       "r": "F'(x) = \\cos x\\sqrt{1 + \\sin^{3} x}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$F'(x)$",
+          "t": "funzione",
+          "v": "sqrt(sin(x)^3 + 1)*cos(x)"
+         }
+        ]
+       }
+      },
+      {
+       "n": 205,
+       "l": 2,
+       "t": "$$F(x) = \\int_{0}^{e^{x}} \\frac{1}{1 + t^{2}} \\, dt$$",
+       "r": "F'(x) = \\frac{e^{x}}{1 + e^{2x}}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$F'(x)$",
+          "t": "funzione",
+          "v": "exp(x)/(exp(2*x) + 1)"
+         }
+        ]
+       }
+      },
+      {
+       "n": 206,
+       "l": 3,
+       "t": "$$F(x) = \\int_{x}^{2x} e^{-t^{2}} \\, dt$$",
+       "r": "F'(x) = 2e^{-4x^{2}} - e^{-x^{2}}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$F'(x)$",
+          "t": "funzione",
+          "v": "-exp(-x^2) + 2*exp(-4*x^2)"
+         }
+        ]
+       }
+      },
+      {
+       "n": 207,
+       "l": 3,
+       "t": "$$F(x) = \\int_{x^{2}}^{x^{3}} \\ln\\left( 1 + t^{2} \\right) \\, dt$$",
+       "r": "F'(x) = 3x^{2}\\ln\\left( 1 + x^{6} \\right) - 2x\\ln\\left( 1 + x^{4} \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$F'(x)$",
+          "t": "funzione",
+          "v": "3*x^2*ln(x^6 + 1) - 2*x*ln(x^4 + 1)"
+         }
+        ]
+       }
+      },
+      {
+       "n": 208,
+       "l": 3,
+       "t": "$$F(x) = \\int_{-x}^{x} \\cos\\left( t^{2} \\right) \\, dt$$",
+       "r": "F'(x) = 2\\cos\\left( x^{2} \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$F'(x)$",
+          "t": "funzione",
+          "v": "2*cos(x^2)"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "consegna": "Calcolare i seguenti limiti.",
+     "esercizi": [
+      {
+       "n": 209,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\displaystyle\\int_{0}^{x} e^{t^{2}} \\, dt}{x}$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 210,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\displaystyle\\int_{0}^{x} (1 - \\cos t) \\, dt}{x^{3}}$$",
+       "r": "\\frac{1}{6}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{6}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 211,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\displaystyle\\int_{0}^{x} \\arctan t \\, dt}{x^{2}}$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 212,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\displaystyle\\int_{0}^{x^{2}} \\sin t \\, dt}{x^{4}}$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 213,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\displaystyle\\int_{0}^{x} t\\, e^{t} \\, dt}{1 - \\cos x}$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 214,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{x - \\displaystyle\\int_{0}^{x} \\cos\\left( t^{2} \\right) dt}{x^{5}}$$",
+       "r": "\\frac{1}{10}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{10}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "consegna": "Determinare i punti di massimo locale e i punti di minimo locale della funzione integrale.",
+     "esercizi": [
+      {
+       "n": 215,
+       "l": 2,
+       "t": "$$F(x) = \\int_{0}^{x} \\left( t^{2} - 4 \\right) dt$$",
+       "r": "\\text{massimo locale in } x = -2, \\qquad \\text{minimo locale in } x = 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Punti di massimo locale",
+          "t": "valori",
+          "v": [
+           "-2"
+          ]
+         },
+         {
+          "e": "Punti di minimo locale",
+          "t": "valori",
+          "v": [
+           "2"
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "n": 216,
+       "l": 3,
+       "t": "$$F(x) = \\int_{0}^{x} t\\,(t - 3)\\, e^{-t^{2}} \\, dt$$",
+       "r": "\\text{massimo locale in } x = 0, \\qquad \\text{minimo locale in } x = 3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Punti di massimo locale",
+          "t": "valori",
+          "v": [
+           "0"
+          ]
+         },
+         {
+          "e": "Punti di minimo locale",
+          "t": "valori",
+          "v": [
+           "3"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "consegna": "La funzione integrale ha un solo punto di estremo locale. Determinarlo e stabilirne la natura.",
+     "esercizi": [
+      {
+       "n": 217,
+       "l": 2,
+       "t": "$$F(x) = \\int_{0}^{x} (t - 1)\\, e^{t} \\, dt$$",
+       "r": "x = 1, \\ \\text{punto di minimo locale}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Punto di estremo",
+          "t": "numero",
+          "v": "1"
+         },
+         {
+          "e": "Il punto è",
+          "t": "scelta",
+          "opzioni": [
+           "un punto di massimo locale",
+           "un punto di minimo locale"
+          ],
+          "v": "un punto di minimo locale"
+         }
+        ]
+       }
+      },
+      {
+       "n": 218,
+       "l": 3,
+       "t": "$$F(x) = \\int_{1}^{x} \\frac{\\ln t}{1 + t^{2}} \\, dt, \\qquad x > 0$$",
+       "r": "x = 1, \\ \\text{punto di minimo locale}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Punto di estremo",
+          "t": "numero",
+          "v": "1"
+         },
+         {
+          "e": "Il punto è",
+          "t": "scelta",
+          "opzioni": [
+           "un punto di massimo locale",
+           "un punto di minimo locale"
+          ],
+          "v": "un punto di minimo locale"
+         }
+        ]
+       }
+      },
+      {
+       "n": 219,
+       "l": 3,
+       "t": "$$F(x) = \\int_{0}^{x} \\frac{2 - t}{1 + t^{2}} \\, dt$$",
+       "r": "x = 2, \\ \\text{punto di massimo locale}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Punto di estremo",
+          "t": "numero",
+          "v": "2"
+         },
+         {
+          "e": "Il punto è",
+          "t": "scelta",
+          "opzioni": [
+           "un punto di massimo locale",
+           "un punto di minimo locale"
+          ],
+          "v": "un punto di massimo locale"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
