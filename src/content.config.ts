@@ -42,6 +42,14 @@ const dafare = defineCollection({
   }),
 });
 
+// Eserciziario (26/12/2026, richiesta di Carmine: centinaia di esercizi per ogni parte del programma, come in un libro di testo).
+// Qui stanno gli esercizi guida svolti: src/content/eserciziario/<materia>/<argomento>/<paragrafo>/<n>.md.
+// Gli esercizi con il risultato sono dati: src/data/eserciziario/<materia>/<argomento>.json (vedi src/lib/eserciziario.ts).
+const eserciziario = defineCollection({
+  loader: glob({ pattern: ['*/*/*/*.md', ...escludi], base: './src/content/eserciziario' }),
+  schema: z.object({ titolo: z.string() }),
+});
+
 // Le domande a tempo sono più di trentaseimila file. Astro le rendeva tutte in HTML (KaTeX compreso)
 // durante la sincronizzazione dei contenuti, e il risultato veniva poi buttato via: la versione già resa
 // faceva superare la lunghezza massima di una stringa nel deposito dei contenuti (build fallita l'01/11),
@@ -136,4 +144,4 @@ const svolti_es = defineCollection({ loader: senzaHtml('./src/content-es/svolti'
 const dafare_es = defineCollection({ loader: glob({ pattern: ['*/*/*.md', ...escludi], base: './src/content-es/dafare' }), schema: dafare.schema });
 const domande_es = defineCollection({ loader: senzaHtml('./src/content-es/domande'), schema: domande.schema });
 
-export const collections = { teoria, svolti, dafare, domande, domande_en, teoria_en, svolti_en, dafare_en, teoria_es, svolti_es, dafare_es, domande_es, teoria_us, svolti_us, dafare_us, domande_us, formulari, formulari_en, formulari_es };
+export const collections = { teoria, svolti, dafare, eserciziario, domande, domande_en, teoria_en, svolti_en, dafare_en, teoria_es, svolti_es, dafare_es, domande_es, teoria_us, svolti_us, dafare_us, domande_us, formulari, formulari_en, formulari_es };

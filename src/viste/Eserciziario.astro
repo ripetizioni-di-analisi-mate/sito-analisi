@@ -1,0 +1,302 @@
+---
+// Eserciziario del capitolo (26/12/2026, richiesta di Carmine: «come il libro delle superiori, centinaia di esercizi
+// per ogni parte del programma»). Scelte fatte da lui: misto come il libro (per ogni parte due esercizi guida svolti
+// passo per passo, poi decine di esercizi con il risultato e la verifica della risposta), quinta linguetta del capitolo,
+// circa 200 esercizi per capitolo, prima un capitolo di prova (Analisi 1 · Limiti e continuità).
+import katex from 'katex';
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { argomentoL, materiaL, link } from '../i18n';
+import { eserciziarioDi, esercizi as tuttiGliEsercizi, parteLibera } from '../lib/eserciziario';
+import { compilaChiave, chiavePubblica } from '../../worker/valuta.mjs';
+import VerificaRisposta from '../components/VerificaRisposta.astro';
+import FiltroLivelli from '../components/FiltroLivelli.astro';
+import TeoriaEsercizio from '../components/TeoriaEsercizio.astro';
+import { nomiLivelli, tacche, type Livello } from '../lib/livelli-esercizi';
+
+interface Props { materia: string; argomento: string }
+const { materia, argomento } = Astro.props;
+const lingua = 'it';
+const arg = argomentoL(lingua, materia, argomento);
+const dati = eserciziarioDi(materia, argomento)!;
+const base = `/${materia}/${argomento}`;
+
+// Testo con formule: $$…$$ in riga propria, $…$ nel testo.
+const formula = (tex: string, display: boolean) => katex.renderToString(tex, { throwOnError: false, strict: false, output: 'html', displayMode: display });
+const protetto = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+const conFormule = (t: string) => t.split(/(\$\$[\s\S]+?\$\$|\$[^$]+\$)/g).map((x) =>
+  /^\$\$[\s\S]+\$\$$/.test(x) ? formula(x.slice(2, -2), true) : /^\$[^$]+\$$/.test(x) ? formula(x.slice(1, -1), false) : protetto(x)).join('');
+
+// Esercizi guida: due per paragrafo, resi con gli stessi blocchi delle schede svolte.
+const guide = (await getCollection('eserciziario')).filter((v) => v.id.startsWith(`${materia}/${argomento}/`));
+const guidePer: Record<string, { n: number; Content: any }[]> = {};
+for (const v of guide) {
+  const [, , paragrafo, n] = v.id.split('/');
+  (guidePer[paragrafo] ??= []).push({ n: Number(n), Content: (await render(v)).Content });
+}
+for (const elenco of Object.values(guidePer)) elenco.sort((a, b) => a.n - b.n);
+
+const tutti = tuttiGliEsercizi(dati);
+const nGuide = guide.length;
+const conteggi = { 1: 0, 2: 0, 3: 0 } as Record<Livello, number>;
+for (const e of tutti) conteggi[e.l]++;
+const nomiLiv = nomiLivelli(materia, lingua);
+const caselle = (e: (typeof tutti)[number]) => (e.chiave ? chiavePubblica(compilaChiave(e.chiave)) : undefined);
+const icona = (d: string, sw = 1.5) => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = {
+  giu: icona('<path d="M5 7.500l5 5 5-5"/>', 1.8),
+  foglio: icona('<rect x="3" y="3.500" width="14" height="13" rx="2.500"/><path d="M6.500 8h7M6.500 12h4.500"/>'),
+  occhio: icona('<path d="M2.500 10S5.300 5 10 5s7.500 5 7.500 5-2.800 5-7.500 5S2.500 10 2.500 10z"/><circle cx="10" cy="10" r="2.200"/>'),
+  spunta: icona('<path d="M4.500 10.500l3.500 3.500 7.500-8"/>', 2),
+};
+const due = (n: number) => String(n).padStart(2, '0');
+---
+<Base
+  titolo={`${arg.titolo} · Eserciziario`}
+  descrizione={`${tutti.length} esercizi con il risultato e ${nGuide} esercizi guida svolti su ${arg.titolo}, ${materiaL(lingua, materia).titolo}: divisi per parte del programma e per livello.`}
+  seo={{ soloQuestaLingua: true, noindex: true }}
+  percorso={[{ titolo: arg.breve, href: link(lingua, `${base}/teoria`) }, { titolo: 'Eserciziario' }]}
+  materia={materia} argomento={argomento} sezione="eserciziario"
+  lingua={lingua}
+>
+  <h1 class="ez-lettori">{arg.titolo} · Eserciziario</h1>
+  <div class="ez" data-materia={materia} data-argomento={argomento} data-spunta={I.spunta}>
+    <div class="ez-conta">
+      <p><b><span class="ez-fatti">0</span> di {tutti.length}</b> risolti</p>
+      <div class="ez-barra" aria-hidden="true"><i></i></div>
+    </div>
+    <FiltroLivelli materia={materia} lingua={lingua} conteggi={conteggi} modo="filtra" contenitore=".ez" />
+
+    {/* Casella numerica: una sola copia nella pagina (nascosta); lo script ne mette una copia nell'esercizio che si apre,
+        con il suo identificativo. Non sta in un <template>: lì dentro lo script del componente non verrebbe eseguito. */}
+    <div id="ez-modulo-numero" hidden><VerificaRisposta id={`${materia}/${argomento}/e0`} tipo="numero" lingua={lingua} mostraIndizio={false} /></div>
+
+    {dati.paragrafi.map((p, k) => {
+      const nPar = p.gruppi.reduce((s, g) => s + g.esercizi.length, 0);
+      const primo = p.gruppi[0].esercizi[0].n, ultimo = p.gruppi.at(-1)!.esercizi.at(-1)!.n;
+      const libera = parteLibera(k);
+      return (
+        <section class="ez-par" id={p.slug} data-da={primo} data-a={ultimo}>
+          <details open={k === 0}>
+            <summary class="ez-par-riga">
+              <span class="ez-par-num">{due(k + 1)}</span>
+              <h2>{p.titolo}</h2>
+              <span class="ez-par-conta"><span class="ez-par-fatti">0</span>/{nPar}</span>
+              <span class="ez-frec" set:html={I.giu} />
+            </summary>
+            <div class="ez-par-corpo">
+              <TeoriaEsercizio lingua={lingua} materia={materia} argomento={argomento} riferimenti={p.teoria} />
+
+              {guidePer[p.slug]?.length > 0 && (
+                <div class="ez-guide" id={`guida-${p.slug}`}>
+                  <p class="ez-et">Esercizi guida</p>
+                  {guidePer[p.slug].map(({ n, Content }) => (
+                    <details class="ez-guida">
+                      <summary><span class="ez-guida-ic" set:html={I.foglio} />Esercizio guida {n}<small>svolto passo per passo</small><span class="ez-frec" set:html={I.giu} /></summary>
+                      <div class="testo-studio">{libera ? <Content /> : <ez-riservato><Content /></ez-riservato>}</div>
+                    </details>
+                  ))}
+                </div>
+              )}
+
+              {p.gruppi.map((g) => (
+                <div class="ez-gruppo">
+                  <p class="ez-consegna" set:html={conFormule(g.consegna)} />
+                  <ol class="ez-lista">
+                    {g.esercizi.map((e) => {
+                      const campi = caselle(e);
+                      return (
+                        <li class="ez-es" id={`esercizio-${e.n}`} data-n={e.n} data-livello={e.l}>
+                          <details name={`ez-${p.slug}`}>
+                            <summary class="ez-riga">
+                              <span class="ez-num">{e.n}</span>
+                              <span class="ez-testo" set:html={conFormule(e.t)} />
+                              <span class="lv-et"><Fragment set:html={tacche(e.l)} /><span>{nomiLiv[e.l - 1]}</span></span>
+                              <span class="ez-stato"></span>
+                              <span class="ez-frec" set:html={I.giu} />
+                            </summary>
+                            <div class="ez-corpo" data-modulo={campi ? (campi.length === 1 && campi[0].t === 'numero' ? 'numero' : 'multi') : undefined}>
+                              {campi && !(campi.length === 1 && campi[0].t === 'numero') && (
+                                <template class="ez-modulo"><VerificaRisposta id={`${materia}/${argomento}/e${e.n}`} tipo="multi" campi={campi} lingua={lingua} mostraIndizio={false} /></template>
+                              )}
+                              <div class="ez-aiuti">
+                                {guidePer[p.slug]?.length > 0 && <a class="ez-aiuto" href={`#guida-${p.slug}`}><Fragment set:html={I.foglio} />Esercizi guida</a>}
+                                <button type="button" class="ez-aiuto" data-aiuto="risultato" aria-expanded="false"><Fragment set:html={I.occhio} />Risultato</button>
+                              </div>
+                              <div class="ez-ris" hidden>{libera ? <Fragment set:html={formula(e.r, true)} /> : <ez-riservato><Fragment set:html={formula(e.r, true)} /></ez-riservato>}</div>
+                            </div>
+                          </details>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              ))}
+            </div>
+          </details>
+        </section>
+      );
+    })}
+  </div>
+</Base>
+
+<style is:global>
+  /* Eserciziario: tutto sotto .ez. Stesso carattere e stessi colori degli esercizi da fare. */
+  .ez { --ez-ocra: #8a5f1f; font-family: var(--ui); }
+  main:has(.ez) nav.passi, main:has(.ez) .cerca-capitolo-mobile { display: none; }
+  .ez-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ez svg { flex: none; }
+  .ez-conta { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem; margin: 0.5rem 0 0.9rem; }
+  .ez-conta p { margin: 0; font-size: 0.95rem; color: var(--inchiostro-2); }
+  .ez-conta p b { color: var(--inchiostro); }
+  .ez-barra { height: 6px; border-radius: 3px; background: var(--riga); overflow: hidden; }
+  .ez-barra i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--verde); transition: width 0.25s; }
+
+  /* Parti del programma: una riga numerata che si apre. */
+  .ez-par { border-bottom: 1px solid var(--riga); scroll-margin-top: 5rem; }
+  .ez .lvf + .ez-par { border-top: 1px solid var(--riga); }
+  .ez-par-riga { display: flex; align-items: center; gap: 0.9rem; padding: 0.95rem 0.2rem; list-style: none; cursor: pointer; color: var(--inchiostro); }
+  .ez-par-riga::-webkit-details-marker, .ez-riga::-webkit-details-marker, .ez-guida > summary::-webkit-details-marker { display: none; }
+  .ez-par-riga h2 { flex: 1; min-width: 0; margin: 0; font: 600 1.15rem/1.3 var(--titoli); color: inherit; }
+  .ez-par-riga:hover h2 { color: var(--verde); }
+  .ez-par-num { flex: none; min-width: 1.9rem; font: 700 0.95rem var(--ui); color: var(--verde); font-variant-numeric: tabular-nums; }
+  .ez-par-conta { flex: none; font: 500 0.82rem var(--ui); color: var(--inchiostro-2); font-variant-numeric: tabular-nums; }
+  .ez-frec { display: grid; color: var(--inchiostro-2); transition: rotate 0.15s; }
+  .ez-frec svg { width: 1.05rem; height: 1.05rem; }
+  details[open] > summary > .ez-frec { rotate: 180deg; }
+  .ez-par-corpo { padding: 0 0.2rem 1.6rem 2.8rem; }
+  .ez-par-corpo > .collegamenti { margin: 0 0 1rem; font-size: 0.86rem; }
+
+  /* Esercizi guida. */
+  .ez-et { margin: 0 0 0.45rem; font: 700 0.72rem var(--ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ez-ocra); }
+  .ez-guide { margin: 0 0 1.4rem; scroll-margin-top: 5rem; }
+  .ez-guida { border: 1px solid var(--riga); border-radius: 12px; background: color-mix(in srgb, var(--carta-2) 55%, #fff); }
+  .ez-guida + .ez-guida { margin-top: 0.5rem; }
+  .ez-guida > summary { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.9rem; list-style: none; cursor: pointer; font: 600 0.95rem var(--ui); color: var(--inchiostro); }
+  .ez-guida > summary small { flex: 1; font: 400 0.84rem var(--ui); color: var(--inchiostro-2); }
+  .ez-guida > summary .ez-frec { margin-left: auto; }
+  .ez-guida-ic { display: grid; color: var(--verde); }
+  .ez-guida-ic svg { width: 1.1rem; height: 1.1rem; }
+  .ez-guida > .testo-studio { padding: 0.2rem 1.1rem 1rem; border-top: 1px solid var(--riga); background: #fff; border-radius: 0 0 12px 12px; }
+
+  /* Esercizi con il risultato. */
+  .ez-gruppo + .ez-gruppo { margin-top: 1.5rem; }
+  .ez-consegna { margin: 0 0 0.5rem; font: 600 0.98rem/1.45 var(--ui); color: var(--inchiostro); }
+  .ez-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--riga) 75%, transparent); }
+  .ez-es { margin: 0; border-bottom: 1px solid color-mix(in srgb, var(--riga) 75%, transparent); scroll-margin-top: 5rem; }
+  .ez-riga { display: flex; align-items: center; gap: 0.8rem; padding: 0.35rem 0.1rem; list-style: none; cursor: pointer; }
+  .ez-num { flex: none; min-width: 2.1rem; font: 700 0.85rem var(--ui); color: var(--verde); font-variant-numeric: tabular-nums; text-align: right; }
+  .ez-testo { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; font-size: 0.95rem; }
+  .ez .ez-testo .katex-display { margin: 0.3rem 0; text-align: left; }
+  .ez .ez-testo .katex-display > .katex { display: inline-block; text-align: left; }
+  .ez-riga:hover .ez-num { text-decoration: underline; text-underline-offset: 3px; }
+  details[open] > .ez-riga { background: color-mix(in srgb, var(--verde) 4%, transparent); }
+  .ez-pill { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.6rem 0.2rem 0.45rem; border-radius: 999px; font: 600 0.78rem var(--ui); white-space: nowrap; }
+  .ez-pill svg { width: 0.9rem; height: 0.9rem; }
+  .ez-pill.ok { background: color-mix(in srgb, var(--verde) 10%, transparent); color: var(--verde); }
+  .ez-pill.vista { background: color-mix(in srgb, var(--c-esempio) 13%, transparent); color: var(--ez-ocra); padding-left: 0.6rem; }
+  .ez-corpo { padding: 0.2rem 0.2rem 1.1rem 2.9rem; }
+  .ez form.verifica { margin: 0.6rem 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+  .ez-aiuti { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-top: 0.9rem; }
+  .ez-aiuto { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0; border: 0; background: none; font: 600 0.88rem var(--ui); color: var(--verde); text-decoration: none; cursor: pointer; }
+  .ez-aiuto svg { width: 1.05rem; height: 1.05rem; }
+  .ez-aiuto:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .ez-ris { margin: 0.8rem 0 0; padding: 0.15rem 1.1rem; border-radius: 12px; background: color-mix(in srgb, var(--carta-2) 60%, #fff); box-shadow: inset 3px 0 var(--verde); overflow-x: auto; }
+  .ez-ris[hidden] { display: none; }
+  ez-riservato { display: contents; }
+  .ez .soluzione-riservata { margin: 0.6rem 0; }
+  .ez-ris:has(.soluzione-riservata) { padding: 0; background: none; box-shadow: none; }
+  .ez .ez-ris .katex-display { margin: 0.7rem 0; text-align: left; }
+  .ez .ez-ris .katex-display > .katex { display: inline-block; text-align: left; }
+  @media (max-width: 720px) {
+    .ez-par-corpo { padding-left: 0.2rem; }
+    .ez-corpo { padding-left: 0.2rem; }
+    .ez-riga { gap: 0.55rem; }
+    .ez-num { min-width: 1.6rem; }
+    .ez-guida > summary small { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ez-frec, .ez-barra i { transition: none; } }
+</style>
+
+<script>
+  const ez = document.querySelector<HTMLElement>('.ez');
+  if (ez) {
+    const { materia, argomento } = ez.dataset as { materia: string; argomento: string };
+    const voci = [...ez.querySelectorAll<HTMLElement>('.ez-es')];
+    // Stato di ogni esercizio: «ok» risolto, «vista» risultato visto. Sta nel browser.
+    const chiave = `eserciziario-stato-${materia}-${argomento}`;
+    let stato: Record<string, 'ok' | 'vista'> = {};
+    try { stato = JSON.parse(localStorage.getItem(chiave) || '{}'); } catch { /* niente memoria */ }
+    const salva = () => { try { localStorage.setItem(chiave, JSON.stringify(stato)); } catch { /* niente memoria */ } };
+    const disegna = () => {
+      for (const v of voci) {
+        const s = stato[v.dataset.n!];
+        v.querySelector('.ez-stato')!.innerHTML = s === 'ok' ? `<span class="ez-pill ok">${ez.dataset.spunta}Risolto</span>` : s === 'vista' ? '<span class="ez-pill vista">Risultato visto</span>' : '';
+      }
+      const fatti = voci.filter((v) => stato[v.dataset.n!] === 'ok').length;
+      ez.querySelector('.ez-fatti')!.textContent = String(fatti);
+      ez.querySelector<HTMLElement>('.ez-barra i')!.style.width = `${(100 * fatti) / voci.length}%`;
+      for (const p of ez.querySelectorAll<HTMLElement>('.ez-par')) {
+        p.querySelector('.ez-par-fatti')!.textContent = String([...p.querySelectorAll<HTMLElement>('.ez-es')].filter((v) => stato[v.dataset.n!] === 'ok').length);
+      }
+    };
+    const segna = (n: string, s: 'ok' | 'vista') => { if (stato[n] === 'ok' || stato[n] === s) return; stato[n] = s; salva(); disegna(); };
+    disegna();
+    // Con l'account gli esercizi risolti arrivano dal sito (stessi dati su ogni dispositivo).
+    if (document.documentElement.classList.contains('collegato')) {
+      fetch(`/api/progressi?materia=${encodeURIComponent(materia)}&argomento=${encodeURIComponent(argomento)}`).then((r) => (r.ok ? r.json() : null)).then((d) => {
+        const risolti: number[] = d?.dettaglio?.eserciziario || [];
+        if (!risolti.length) return;
+        risolti.forEach((n) => { stato[String(n)] = 'ok'; });
+        salva(); disegna();
+      }).catch(() => { /* resta lo stato del browser */ });
+    }
+    const modelloNumero = document.querySelector<HTMLElement>('#ez-modulo-numero');
+    for (const v of voci) {
+      const n = v.dataset.n!;
+      const corpo = v.querySelector<HTMLElement>('.ez-corpo')!;
+      const tasto = v.querySelector<HTMLButtonElement>('[data-aiuto="risultato"]')!;
+      const ris = v.querySelector<HTMLElement>('.ez-ris')!;
+      // Senza la materia, fuori dalla prima parte, al posto del risultato c'è l'invito: niente casella della risposta.
+      const riservato = Boolean(ris.querySelector('.soluzione-riservata'));
+      // La casella della risposta si crea alla prima apertura dell'esercizio (247 caselle pronte appesantivano la pagina).
+      v.querySelector('details')!.addEventListener('toggle', () => {
+        if (corpo.dataset.fatto || riservato || !corpo.dataset.modulo) return;
+        corpo.dataset.fatto = '1';
+        if (corpo.dataset.modulo === 'numero' && modelloNumero) {
+          const pezzo = document.createElement('div');
+          pezzo.innerHTML = modelloNumero.innerHTML.replaceAll(`${argomento}/e0"`, `${argomento}/e${n}"`).replaceAll(`${argomento}-e0`, `${argomento}-e${n}`).replace(/ data-pronto="[^"]*"/, '');
+          corpo.prepend(...pezzo.childNodes);
+        } else {
+          const t = corpo.querySelector<HTMLTemplateElement>('template.ez-modulo');
+          if (t) corpo.prepend(t.content.cloneNode(true));
+        }
+        dispatchEvent(new Event('verifica-prepara'));
+        const modulo = corpo.querySelector<HTMLElement>('form.verifica');
+        if (modulo) new MutationObserver(() => { if (modulo.dataset.esito === 'giusta') segna(n, 'ok'); }).observe(modulo, { attributes: true, attributeFilter: ['data-esito'] });
+      });
+      if (riservato) { ris.hidden = false; tasto.hidden = true; }
+      tasto.addEventListener('click', () => {
+        ris.hidden = !ris.hidden;
+        tasto.setAttribute('aria-expanded', String(!ris.hidden));
+        if (!ris.hidden) segna(n, 'vista');
+      });
+    }
+    // «Esercizi guida» apre il primo esercizio guida della parte; un link a #esercizio-N apre la parte e l'esercizio.
+    ez.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.ez-aiuto[href^="#guida-"]');
+      const d = a && ez.querySelector<HTMLDetailsElement>(`${a.getAttribute('href')} details`);
+      if (d) d.open = true;
+    });
+    const daIndirizzo = () => {
+      const v = /^#esercizio-\d+$/.test(location.hash) ? ez.querySelector<HTMLElement>(location.hash) : null;
+      if (!v) return;
+      const parte = v.closest('.ez-par')?.querySelector<HTMLDetailsElement>(':scope > details');
+      if (parte) parte.open = true;
+      v.querySelector('details')!.open = true;
+      v.scrollIntoView({ block: 'start' });
+    };
+    daIndirizzo();
+    addEventListener('hashchange', daIndirizzo);
+  }
+</script>

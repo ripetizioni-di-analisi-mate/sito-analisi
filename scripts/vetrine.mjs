@@ -230,7 +230,7 @@ function invitoHtml(materia, cosa, T = L, pagina = '') {
   return `<div class="velo-blocco"><p>${cosa}</p><a class="bottone-sblocca" href="${linkSblocca(materia, T, pagina)}">${T.sblocca}</a>${giaAccount(T, pagina)}</div>`;
 }
 
-let teorie = 0, esercizi = 0, schedeVetrina = 0, voci = 0;
+let teorie = 0, esercizi = 0, schedeVetrina = 0, voci = 0, eserciziari = 0;
 const problemi = [];
 for (L of LINGUE) for (const materia of [...A_PAGAMENTO, ...MATERIE_CON_ACCOUNT]) {
   if (conAccount(materia) && !L.acc) continue;
@@ -345,6 +345,16 @@ for (L of LINGUE) for (const materia of [...A_PAGAMENTO, ...MATERIE_CON_ACCOUNT]
       writeFileSync(join(dest, 'esercizi.html'), senzaSoluzioni(el, `<p class="soluzione-riservata">${T.riservata} <a href="${linkSblocca(materia, T, `${T.pref}/${materia}/${argomento}/esercizi`)}">${T.sblocca}</a></p>`));
     }
 
+    // --- eserciziario: tracce visibili; esercizi guida e risultati restano solo nella prima parte del capitolo ---
+    // La pagina racchiude ogni svolgimento e ogni risultato riservato in <ez-riservato>…</ez-riservato> (src/viste/Eserciziario.astro).
+    if (existsSync(join(cartella, 'eserciziario.html'))) {
+      const el = readFileSync(join(cartella, 'eserciziario.html'), 'utf8');
+      const invito = `<p class="soluzione-riservata">${T.riservata} <a href="${linkSblocca(materia, T, `${T.pref}/${materia}/${argomento}/eserciziario`)}">${T.sblocca}</a></p>`;
+      const vetrina = el.replace(/<ez-riservato[^>]*>[\s\S]*?<\/ez-riservato>/g, invito);
+      if (vetrina.includes('ez-riservato')) problemi.push(`${T.pref}/${materia}/${argomento}/eserciziario: contenuto riservato non tolto`);
+      else { writeFileSync(join(dest, 'eserciziario.html'), vetrina); eserciziari++; }
+    }
+
     // --- esercizi da fare: soluzioni oscurate ---
     const cartellaEs = join(cartella, 'esercizi');
     if (existsSync(cartellaEs)) {
@@ -396,5 +406,5 @@ for (const [pref, F] of Object.entries(TESTI_FORMULARIO)) {
     formulari++;
   }
 }
-console.log(`vetrine: ${teorie} teorie, ${voci} voci singole, ${schedeVetrina} schede svolte, ${esercizi} esercizi, ${formulari} formulari`);
+console.log(`vetrine: ${teorie} teorie, ${voci} voci singole, ${schedeVetrina} schede svolte, ${esercizi} esercizi, ${eserciziari} eserciziari, ${formulari} formulari`);
 for (const p of problemi) console.warn(`vetrine: ${p}`);
