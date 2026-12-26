@@ -1,0 +1,400 @@
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{2b791dd com.android.systemui.emulation.pixel_3/10025} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{488a152 com.android.systemui.emulation.pixel_4/10034} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{6bfdc23 com.android.systemui.emulation.pixel_5/10069} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{ad59520 com.android.systemui.emulation.pixel_6/10040} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{7206ed9 com.android.systemui.emulation.pixel_7/10032} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{f6b809e com.android.systemui.emulation.pixel_8/10052} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{a2a177f com.android.systemui.emulation.pixel_9/10037} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{24ee34c com.android.printspooler/10127} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{da01f95 com.google.android.connectivity.resources.goldfish.overlay/10086} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{90b08aa com.android.dreams.basic/10113} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{3d2ac9b com.google.android.networkstack.tethering.emulator/10033} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{c2ce838 com.android.providers.settings.auto_generated_rro_product__/10081} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{1302011 com.google.android.as.oss/10131} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{9690576 com.android.traceur.auto_generated_rro_product__/10028} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{a57777 com.android.internal.emulation.pixel_9_pro_fold/10053} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{af0ff6 com.google.android.devicelockcontroller/10195} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{8e5ac4d com.google.android.dialer/10129} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{4d80302 com.android.internal.emulation.pixel_3/10018} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{6701413 com.android.internal.emulation.pixel_4/10055} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{d888650 com.android.internal.emulation.pixel_5/10058} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{dedc049 com.android.internal.emulation.pixel_6/10023} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{474d4e com.android.internal.emulation.pixel_7/10015} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{3dde6f com.android.internal.emulation.pixel_8/10031} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{cf7b77c com.android.internal.emulation.pixel_9/10056} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{5491805 com.google.android.captiveportallogin/10120} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{e4ef05a android.auto_generated_characteristics_rro/10050} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{473f28b com.google.android.appsearch.apk/10190} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{bc6cf68 com.android.musicfx/10093} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{9482f81 com.google.android.apps.docs/10158} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{c576679 com.google.android.apps.maps/10152} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{fbb826 com.google.android.markup/10150} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{faaeff7 com.google.android.rkpdapp/10192} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{ad2c67 com.google.android.contacts/10162} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{bed7a14 com.android.server.telecom.auto_generated_rro_product__/10041} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{ec742bd com.android.phone.auto_generated_characteristics_rro/10029} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{c5b30b2 com.google.android.overlay.googleconfig/10076} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{7562803 com.android.chrome/10145} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{5322380 com.android.bips.auto_generated_rro_product__/10046} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{22a4db9 com.google.android.apps.customization.pixel/10149} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{5c7a5fe com.google.android.tag/10099} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{b09415f com.google.android.overlay.permissioncontroller/10061} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{9072921 com.google.android.partnersetup/10132} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{355f7ac com.google.android.apps.wallpaper.nexus/10161} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{8190c75 com.google.android.apps.nexuslauncher/10179} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{bf4240a com.android.theme.font.notoserifsource/10044} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{3aa947b com.google.android.safetycenter.resources/10203} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{b00e298 com.android.internal.display.cutout.emulation.waterfall/10030} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{dfafaf1 com.android.internal.systemui.navbar.transparent/10066} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{3b876d6 com.google.android.connectivity.resources/10196} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{943fd57 com.android.providers.contacts.auto_generated_rro_product__/10016} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{16d9044 com.google.android.feedback/10172} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{633552d com.google.android.printservice.recommendation/10118} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{59d2a62 com.google.android.apps.photos/10168} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{6fa5bfd com.google.android.calendar/10164} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{d45d1dd com.google.android.documentsui/10096} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{a117f3 com.android.systemui.emulation.pixel_3a_xl/10078} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{2d56cb0 com.android.systemui.emulation.pixel_6_pro/10036} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{c1d1729 com.android.systemui.emulation.pixel_7_pro/10060} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{8278aae com.android.systemui.emulation.pixel_8_pro/10075} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{5ab404f com.android.systemui.emulation.pixel_9_pro/10035} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{39ca3dc com.android.carrierconfig.auto_generated_rro_product__/10013} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{bc6fce5 com.android.devicediagnostics.auto_generated_rro_product__/10062} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{2e5a3ba com.android.providers.partnerbookmarks/10114} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{f85926b com.android.wallpaper.livepicker/10097} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{83e21c8 com.android.providers.telephony.auto_generated_rro_product__/10038} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{96f8261 com.android.phone.auto_generated_rro_vendor__/10088} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{63a4186 com.android.imsserviceentitlement/10137} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{a68ea47 com.android.internal.emulation.pixel_9_pro_xl/10010} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{3e0b3c5 com.google.android.healthconnect.controller/10198} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{ff79274 com.android.internal.emulation.pixel_2_xl/10000} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{4c0e39d com.android.internal.emulation.pixel_3_xl/10080} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{3e8f012 com.android.internal.emulation.pixel_4_xl/10054} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{33fe3e3 com.android.internal.emulation.pixel_fold/10014} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{e3561e0 com.android.bookmarkprovider/10112} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{3cd1c99 com.google.android.overlay.pixelconfigcommon/10011} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{461fb5e com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10042} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{102db3f com.android.systemui.emulation.pixel_3a/10074} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{ebebc0c com.android.systemui.emulation.pixel_4a/10047} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{1c9e955 com.android.systemui.emulation.pixel_6a/10084} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{4ce6f6a com.android.systemui.emulation.pixel_7a/10082} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{7d3ec5b com.android.systemui.emulation.pixel_8a/10070} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{cdd055f com.google.android.settings.intelligence/10140} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{df99cdd com.google.android.projection.gearhead/10135} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{1daf337 com.google.android.uwb.resources/10197} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{1015052 com.android.cts.ctsshim/10185} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{3de80a4 com.google.android.wifi.resources/10186} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{3c6ee0d com.google.android.wifi.dialog/10188} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{34981c2 com.android.wallpaper/10177} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{427afbf com.android.microdroid.empty_payload/10207} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{9e18bd3 com.google.android.apps.wallpaper/10176} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{5d50310 com.google.android.odad/10133} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{1015e09 com.android.settings.auto_generated_rro_product__/10059} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{c31f80e com.android.systemui.emulation.pixel_9_pro_xl/10027} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{3af122f com.android.companiondevicemanager.auto_generated_characteristics_rro/10063} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{86f403c com.android.internal.systemui.navbar.gestural/10022} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{758d1c5 com.google.android.apps.youtube.music/10157} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{419871a com.android.bluetoothmidiservice/10116} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{e24a24b com.android.storagemanager.auto_generated_rro_product__/10024} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{f6bcf07 com.google.android.cellbroadcastreceiver/10202} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{e2428 com.android.phone.auto_generated_rro_product__/10008} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{3f9c541 com.android.systemui.emulation.pixel_9_pro_fold/10026} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{cb8fae6 android.auto_generated_rro_product__/10005} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{db188db com.google.android.inputmethod.latin/10154} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{b191827 android.auto_generated_rro_vendor__/10089} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{f21c1a8 com.ripetizionidianalisi.app/10209} -> PackageSetting{4355ad4 com.google.android.apps.restore/10139} BLOCKED
+D/nativeloader( 3920): Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~fk4OkF32StzvXneQqY3UeQ==/com.google.android.webview-OHdvDd8v-NnhmVPhA1-wZg==/WebViewGoogle.apk): ok
+I/chromium( 3920): [1226/120422.534869:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+I/cr_VariationsUtils( 3920): Failed reading seed file "/data/user/0/com.ripetizionidianalisi.app/app_webview/variations_seed_new"
+I/chromium( 3920): [1226/120422.539901:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+I/cr_VariationsUtils( 3920): Failed reading seed file "/data/user/0/com.ripetizionidianalisi.app/app_webview/variations_seed"
+I/ActivityManager(  560): Start proc 3965:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.ripetizionidianalisi.app/org.chromium.content.app.SandboxedProcessService0:0}
+W/ProcessStats(  560): Tracking association SourceState{8af8773 com.ripetizionidianalisi.app/10209 BTop #4006} whose proc state 2 is better than process ProcessState{6d2399c com.google.android.webview:webview_service/10151 pkg=com.google.android.webview} proc state 14 (0 skipped)
+I/cr_WebViewApkApp( 3965): Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+D/ConnectivityService(  560): requestNetwork for uid/pid:10209/3920 activeRequest: null callbackRequest: 130 [NetworkRequest [ REQUEST id=131, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.ripetizionidianalisi.app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false
+D/OemPaidWifiNetworkFactory(  560): got request NetworkRequest [ REQUEST id=131, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.ripetizionidianalisi.app UnderlyingNetworks: Null] ]
+D/MultiInternetWifiNetworkFactory(  560): got request NetworkRequest [ REQUEST id=131, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.ripetizionidianalisi.app UnderlyingNetworks: Null] ]
+D/WifiNetworkFactory(  560): got request NetworkRequest [ REQUEST id=131, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.ripetizionidianalisi.app UnderlyingNetworks: Null] ]
+D/UntrustedWifiNetworkFactory(  560): got request NetworkRequest [ REQUEST id=131, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.ripetizionidianalisi.app UnderlyingNetworks: Null] ]
+D/Capacitor( 3920): Starting BridgeActivity
+D/Capacitor( 3920): Registering plugin instance: CapacitorCookies
+D/Capacitor( 3920): Registering plugin instance: WebView
+D/Capacitor( 3920): Registering plugin instance: CapacitorHttp
+D/Capacitor( 3920): Registering plugin instance: SystemBars
+D/Capacitor( 3920): Registering plugin instance: App
+D/Capacitor( 3920): Registering plugin instance: SplashScreen
+W/Capacitor( 3920): Unable to read file at path public/plugins
+D/Capacitor( 3920): Loading app at https://ripetizionidianalisi.com
+D/Capacitor( 3920): App started
+D/Capacitor/AppPlugin( 3920): Firing change: true
+V/Capacitor/AppPlugin( 3920): Notifying listeners for event appStateChange
+D/Capacitor/AppPlugin( 3920): No listeners found for event appStateChange
+D/Capacitor( 3920): App resumed
+W/chromium( 3965): [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+W/chromium( 3965): [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+D/CoreBackPreview(  560): Window{7b1f6cf u0 com.ripetizionidianalisi.app/com.ripetizionidianalisi.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1b27aa1, mPriority=0, mIsAnimationCallback=false}
+W/ndroid.settings( 1090): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~f13Jjv9P9rywGTY72oHOug==/com.ripetizionidianalisi.app-zos-WCVPIAHTAgcf5XK6rQ==/base.apk' with 1 weak references
+I/chromium( 3965): [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+I/chromium( 3965): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+W/ziparchive(  560): Unable to open '/data/app/~~f13Jjv9P9rywGTY72oHOug==/com.ripetizionidianalisi.app-zos-WCVPIAHTAgcf5XK6rQ==/base.dm': No such file or directory
+I/ImeTracker(  560): com.ripetizionidianalisi.app:d562df85: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+I/ImeTracker(  560): com.ripetizionidianalisi.app:d562df85: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/ActivityTaskManager(  560): Displayed com.ripetizionidianalisi.app/.MainActivity for user 0: +4s462ms
+I/GoogleInputMethodService( 1334): GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.ripetizionidianalisi.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+W/PackageConfigPersister(  560): App-specific configuration not found for packageName: com.ripetizionidianalisi.app and userId: 0
+W/InputManager-JNI(  560): Input channel object '865889a Splash Screen com.ripetizionidianalisi.app (client)' was disposed without first being removed with the input manager!
+I/chromium( 3965): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+D/ProfileInstaller( 3920): Installing profile for com.ripetizionidianalisi.app
+W/.apps.wellbeing( 1371): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~f13Jjv9P9rywGTY72oHOug==/com.ripetizionidianalisi.app-zos-WCVPIAHTAgcf5XK6rQ==/base.apk' with 1 weak references
+W/gle.android.gms( 1486): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~f13Jjv9P9rywGTY72oHOug==/com.ripetizionidianalisi.app-zos-WCVPIAHTAgcf5XK6rQ==/base.apk' with 1 weak references
+W/.apps.wellbeing( 1371): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~f13Jjv9P9rywGTY72oHOug==/com.ripetizionidianalisi.app-zos-WCVPIAHTAgcf5XK6rQ==/base.apk' with 1 weak references
+I/chromium( 3965): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+D/ActivityManager(  560): freezing 3656 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+I/chromium( 3965): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+I/chromium( 3965): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+I/chromium( 3965): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+I/ActivityManager(  560): Force stopping com.ripetizionidianalisi.app appid=10209 user=0: from pid 4309
+I/ActivityManager(  560): Killing 3920:com.ripetizionidianalisi.app/u0a209 (adj 0): stop com.ripetizionidianalisi.app due to from pid 4309
+W/ActivityTaskManager(  560): Force removing ActivityRecord{51f66bf u0 com.ripetizionidianalisi.app/.MainActivity t8 f}}: app died, no saved state
+I/AndroidRuntime( 3965): VM exiting with result code 0, cleanup skipped.
+V/WindowManagerShell(  921): Transition requested (#26): android.os.BinderProxy@a46cfd6 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.ripetizionidianalisi.app/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.ripetizionidianalisi.app/com.ripetizionidianalisi.app.MainActivity} numActivities=0 lastActiveTime=93781 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@8fde257} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 26 }
+I/ImeTracker(  560): com.ripetizionidianalisi.app:3288bd8c: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+I/WindowManager(  560): WIN DEATH: Window{7b1f6cf u0 com.ripetizionidianalisi.app/com.ripetizionidianalisi.app.MainActivity}
+W/InputManager-JNI(  560): Input channel object '7b1f6cf com.ripetizionidianalisi.app/com.ripetizionidianalisi.app.MainActivity (client)' was disposed without first being removed with the input manager!
+I/ImeTracker(  560): com.ripetizionidianalisi.app:3288bd8c: onFailed at PHASE_SERVER_APPLY_IME_VISIBILITY
+D/ConnectivityService(  560): releasing NetworkRequest [ REQUEST id=131, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.ripetizionidianalisi.app UnderlyingNetworks: Null] ] (release request)
+I/ActivityManager(  560): Killing 3965:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a209i1 (adj 0): isolated not needed
+W/ActivityTaskManager(  560): Unable to send transaction to client proc com.ripetizionidianalisi.app: no app thread
+W/ActivityTaskManager(  560): Unable to send transaction to client proc com.ripetizionidianalisi.app: no app thread
+I/AppsFilter(  560): interaction: PackageSetting{427afbf com.android.microdroid.empty_payload/10207} -> PackageSetting{2cc24f0 com.ripetizionidianalisi.app/10209} BLOCKED
+V/ActivityManager(  560): Got obituary of 3920:com.ripetizionidianalisi.app
+D/ActivityManager(  560): sync unfroze 3656 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 6
+I/AppWidgetServiceImpl(  560): Updating package stopped masked state for uid 10209 package com.ripetizionidianalisi.app isStopped true
+V/WindowManager(  560): Sent Transition (#26) createdAt=12-26 12:05:02.598 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.ripetizionidianalisi.app/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.ripetizionidianalisi.app/com.ripetizionidianalisi.app.MainActivity} numActivities=0 lastActiveTime=93781 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{9c13962 Task{667218c #8 type=standard A=10209:com.ripetizionidianalisi.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 26 }
+V/WindowManager(  560):         {WCT{RemoteToken{9c13962 Task{667218c #8 type=standard A=10209:com.ripetizionidianalisi.app}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0xc55668 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+D/CarrierSvcBindHelper( 1066): onHandleForceStop: [com.ripetizionidianalisi.app]
+W/ActivityTaskManager(  560): Unable to send transaction to client proc com.ripetizionidianalisi.app: no app thread
+W/WindowManager(  560): Exception thrown during dispatchAppVisibility Window{7b1f6cf u0 com.ripetizionidianalisi.app/com.ripetizionidianalisi.app.MainActivity EXITING}
+W/ndroid.systemui(  921): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~f13Jjv9P9rywGTY72oHOug==/com.ripetizionidianalisi.app-zos-WCVPIAHTAgcf5XK6rQ==/base.apk' with 2 weak references
+W/gle.android.gms( 1486): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~f13Jjv9P9rywGTY72oHOug==/com.ripetizionidianalisi.app-zos-WCVPIAHTAgcf5XK6rQ==/base.apk' with 1 weak references
+I/ActivityTaskManager(  560): START u0 {flg=0x10000000 cmp=com.ripetizionidianalisi.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+V/WindowManagerShell(  921): Transition requested (#27): android.os.BinderProxy@f4df2c4 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ripetizionidianalisi.app/.MainActivity } baseActivity=ComponentInfo{com.ripetizionidianalisi.app/com.ripetizionidianalisi.app.MainActivity} topActivity=ComponentInfo{com.ripetizionidianalisi.app/com.ripetizionidianalisi.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.ripetizionidianalisi.app/com.ripetizionidianalisi.app.MainActivity} numActivities=1 lastActiveTime=138967 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@bc045ad} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{6e690e2 com.ripetizionidianalisi.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 27 }
+I/AppsFilter(  560): interaction: PackageSetting{427afbf com.android.microdroid.empty_payload/10207} -> PackageSetting{c402885 com.ripetizionidianalisi.app/10209} BLOCKED
+D/CoreBackPreview(  560): Window{a455aef u0 Splash Screen com.ripetizionidianalisi.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6fea6a6, mPriority=0, mIsAnimationCallback=false}
+I/AppWidgetServiceImpl(  560): Updating package stopped masked state for uid 10209 package com.ripetizionidianalisi.app isStopped false
+I/TopTaskTracker( 1206): onTaskMovedToFront: (moved taskInfo to front) taskId=9, baseIntent=Intent { flg=0x10000000 cmp=com.ripetizionidianalisi.app/.MainActivity }
+I/ActivityManager(  560): Start proc 4370:com.ripetizionidianalisi.app/u0a209 for next-top-activity {com.ripetizionidianalisi.app/com.ripetizionidianalisi.app.MainActivity}
+V/WindowManager(  560): Sent Transition (#27) createdAt=12-26 12:05:07.332 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.ripetizionidianalisi.app/.MainActivity } baseActivity=ComponentInfo{com.ripetizionidianalisi.app/com.ripetizionidianalisi.app.MainActivity} topActivity=ComponentInfo{com.ripetizionidianalisi.app/com.ripetizionidianalisi.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.ripetizionidianalisi.app/com.ripetizionidianalisi.app.MainActivity} numActivities=1 lastActiveTime=138967 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{47a9a2c Task{d80b982 #9 type=standard A=10209:com.ripetizionidianalisi.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{d353cf5 com.ripetizionidianalisi.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 27 }
+V/WindowManager(  560):         {WCT{RemoteToken{47a9a2c Task{d80b982 #9 type=standard A=10209:com.ripetizionidianalisi.app}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0xdde8732 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+W/ziparchive( 4370): Unable to open '/data/app/~~f13Jjv9P9rywGTY72oHOug==/com.ripetizionidianalisi.app-zos-WCVPIAHTAgcf5XK6rQ==/base.dm': No such file or directory
+W/ziparchive( 4370): Unable to open '/data/app/~~f13Jjv9P9rywGTY72oHOug==/com.ripetizionidianalisi.app-zos-WCVPIAHTAgcf5XK6rQ==/base.dm': No such file or directory
+D/nativeloader( 4370): Configuring clns-7 for other apk /data/app/~~f13Jjv9P9rywGTY72oHOug==/com.ripetizionidianalisi.app-zos-WCVPIAHTAgcf5XK6rQ==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~f13Jjv9P9rywGTY72oHOug==/com.ripetizionidianalisi.app-zos-WCVPIAHTAgcf5XK6rQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.ripetizionidianalisi.app
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{b466aaf com.android.cts.priv.ctsshim/10184} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{a199d1b com.google.android.youtube/10167} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{3d6eebc com.android.internal.display.cutout.emulation.corner/10002} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{a91e45 com.android.internal.display.cutout.emulation.double/10083} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{8d014cd com.google.android.googlequicksearchbox/10144} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{d99199a com.google.android.onetimeinitializer/10128} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{71902cb com.google.android.ext.shared/10117} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{8823aa8 com.android.virtualmachine.res/10206} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{34259c1 com.android.managedprovisioning.auto_generated_rro_product__/10021} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{6df3566 com.android.carrierconfig.auto_generated_rro_vendor__/10087} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{23300a7 com.google.android.server.deviceconfig.resources/10189} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{2145954 com.android.systemui.emulation.pixel_3_xl/10045} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{d9d0fd com.android.systemui.emulation.pixel_4_xl/10071} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{b1941f2 com.android.systemui.emulation.pixel_fold/10019} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{f050043 com.android.providers.telephony.auto_generated_characteristics_rro/10017} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{207b6c0 com.android.simappdialog.auto_generated_rro_product__/10009} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{f777ff9 com.android.htmlviewer/10115} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{2758b3e com.google.android.health.connect.backuprestore/10199} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{c6d5d9f com.android.systemui.auto_generated_rro_product__/10043} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{a7d8182 com.google.android.apps.messaging/10134} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{5117eec com.google.android.soundpicker/10163} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{3a722b5 com.google.android.marvin.talkbackoverlay/10085} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{7bb1d4a com.google.android.configupdater/10136} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{ed434bb com.android.internal.emulation.pixel_3a_xl/10020} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{c0d9dd8 com.android.internal.emulation.pixel_6_pro/10064} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{4f43531 com.android.internal.emulation.pixel_7_pro/10073} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{915c416 com.android.internal.emulation.pixel_8_pro/10057} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{f076197 com.android.internal.emulation.pixel_9_pro/10012} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{7aabf84 com.android.internal.emulation.pixel_3a/10007} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{e25f36d com.android.internal.emulation.pixel_4a/10039} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{9a20ba2 com.android.internal.emulation.pixel_6a/10077} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{ad68033 com.android.internal.emulation.pixel_7a/10079} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{2d64ff0 com.android.internal.emulation.pixel_8a/10006} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{53b5969 com.google.android.overlay.googlewebview/10051} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{9b4f460 com.google.android.apps.safetyhub/10130} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{fb93fee com.google.android.hotspot2.osulogin/10187} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{36eec8f com.android.simappdialog/10121} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{7e87b1c com.android.internal.display.cutout.emulation.hole/10049} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{7272325 com.android.internal.display.cutout.emulation.tall/10004} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{bfd6cfa com.android.internal.systemui.navbar.threebutton/10065} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{1f5c491 com.android.camera2/10156} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{577c2ab com.android.internal.ranchu.commonoverlay/10072} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{c902d08 com.android.systemui.auto_generated_rro_vendor__/10090} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{34bcca1 com.google.android.deskclock/10148} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{5255ec6 com.android.internal.systemui.navbar.twobutton/10001} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{171f093 com.google.android.as/10138} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{6edde87 com.google.android.gm/10159} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{7f11b4 com.android.compos.payload/10208} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{2b791dd com.android.systemui.emulation.pixel_3/10025} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{488a152 com.android.systemui.emulation.pixel_4/10034} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{6bfdc23 com.android.systemui.emulation.pixel_5/10069} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{ad59520 com.android.systemui.emulation.pixel_6/10040} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{7206ed9 com.android.systemui.emulation.pixel_7/10032} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{f6b809e com.android.systemui.emulation.pixel_8/10052} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{a2a177f com.android.systemui.emulation.pixel_9/10037} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{24ee34c com.android.printspooler/10127} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{da01f95 com.google.android.connectivity.resources.goldfish.overlay/10086} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{90b08aa com.android.dreams.basic/10113} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{3d2ac9b com.google.android.networkstack.tethering.emulator/10033} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{c2ce838 com.android.providers.settings.auto_generated_rro_product__/10081} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{1302011 com.google.android.as.oss/10131} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{9690576 com.android.traceur.auto_generated_rro_product__/10028} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{a57777 com.android.internal.emulation.pixel_9_pro_fold/10053} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{af0ff6 com.google.android.devicelockcontroller/10195} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{8e5ac4d com.google.android.dialer/10129} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{4d80302 com.android.internal.emulation.pixel_3/10018} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{6701413 com.android.internal.emulation.pixel_4/10055} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{d888650 com.android.internal.emulation.pixel_5/10058} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{dedc049 com.android.internal.emulation.pixel_6/10023} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{474d4e com.android.internal.emulation.pixel_7/10015} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{3dde6f com.android.internal.emulation.pixel_8/10031} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{cf7b77c com.android.internal.emulation.pixel_9/10056} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{5491805 com.google.android.captiveportallogin/10120} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{e4ef05a android.auto_generated_characteristics_rro/10050} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{473f28b com.google.android.appsearch.apk/10190} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{bc6cf68 com.android.musicfx/10093} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{9482f81 com.google.android.apps.docs/10158} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{c576679 com.google.android.apps.maps/10152} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{fbb826 com.google.android.markup/10150} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{faaeff7 com.google.android.rkpdapp/10192} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{ad2c67 com.google.android.contacts/10162} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{bed7a14 com.android.server.telecom.auto_generated_rro_product__/10041} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{ec742bd com.android.phone.auto_generated_characteristics_rro/10029} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{c5b30b2 com.google.android.overlay.googleconfig/10076} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{7562803 com.android.chrome/10145} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{5322380 com.android.bips.auto_generated_rro_product__/10046} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{22a4db9 com.google.android.apps.customization.pixel/10149} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{5c7a5fe com.google.android.tag/10099} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{b09415f com.google.android.overlay.permissioncontroller/10061} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{9072921 com.google.android.partnersetup/10132} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{355f7ac com.google.android.apps.wallpaper.nexus/10161} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{8190c75 com.google.android.apps.nexuslauncher/10179} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{bf4240a com.android.theme.font.notoserifsource/10044} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{3aa947b com.google.android.safetycenter.resources/10203} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{b00e298 com.android.internal.display.cutout.emulation.waterfall/10030} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{dfafaf1 com.android.internal.systemui.navbar.transparent/10066} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{3b876d6 com.google.android.connectivity.resources/10196} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{943fd57 com.android.providers.contacts.auto_generated_rro_product__/10016} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{16d9044 com.google.android.feedback/10172} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{633552d com.google.android.printservice.recommendation/10118} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{59d2a62 com.google.android.apps.photos/10168} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{6fa5bfd com.google.android.calendar/10164} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{d45d1dd com.google.android.documentsui/10096} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{a117f3 com.android.systemui.emulation.pixel_3a_xl/10078} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{2d56cb0 com.android.systemui.emulation.pixel_6_pro/10036} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{c1d1729 com.android.systemui.emulation.pixel_7_pro/10060} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{8278aae com.android.systemui.emulation.pixel_8_pro/10075} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{5ab404f com.android.systemui.emulation.pixel_9_pro/10035} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{39ca3dc com.android.carrierconfig.auto_generated_rro_product__/10013} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{bc6fce5 com.android.devicediagnostics.auto_generated_rro_product__/10062} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{2e5a3ba com.android.providers.partnerbookmarks/10114} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{f85926b com.android.wallpaper.livepicker/10097} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{83e21c8 com.android.providers.telephony.auto_generated_rro_product__/10038} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{96f8261 com.android.phone.auto_generated_rro_vendor__/10088} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{63a4186 com.android.imsserviceentitlement/10137} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{a68ea47 com.android.internal.emulation.pixel_9_pro_xl/10010} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{3e0b3c5 com.google.android.healthconnect.controller/10198} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{ff79274 com.android.internal.emulation.pixel_2_xl/10000} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{4c0e39d com.android.internal.emulation.pixel_3_xl/10080} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{3e8f012 com.android.internal.emulation.pixel_4_xl/10054} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{33fe3e3 com.android.internal.emulation.pixel_fold/10014} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{e3561e0 com.android.bookmarkprovider/10112} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{3cd1c99 com.google.android.overlay.pixelconfigcommon/10011} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{461fb5e com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10042} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{102db3f com.android.systemui.emulation.pixel_3a/10074} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{ebebc0c com.android.systemui.emulation.pixel_4a/10047} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{1c9e955 com.android.systemui.emulation.pixel_6a/10084} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{4ce6f6a com.android.systemui.emulation.pixel_7a/10082} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{7d3ec5b com.android.systemui.emulation.pixel_8a/10070} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{cdd055f com.google.android.settings.intelligence/10140} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{df99cdd com.google.android.projection.gearhead/10135} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{1daf337 com.google.android.uwb.resources/10197} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{1015052 com.android.cts.ctsshim/10185} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{3de80a4 com.google.android.wifi.resources/10186} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{3c6ee0d com.google.android.wifi.dialog/10188} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{34981c2 com.android.wallpaper/10177} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{427afbf com.android.microdroid.empty_payload/10207} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{9e18bd3 com.google.android.apps.wallpaper/10176} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{5d50310 com.google.android.odad/10133} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{1015e09 com.android.settings.auto_generated_rro_product__/10059} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{c31f80e com.android.systemui.emulation.pixel_9_pro_xl/10027} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{3af122f com.android.companiondevicemanager.auto_generated_characteristics_rro/10063} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{86f403c com.android.internal.systemui.navbar.gestural/10022} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{758d1c5 com.google.android.apps.youtube.music/10157} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{419871a com.android.bluetoothmidiservice/10116} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{e24a24b com.android.storagemanager.auto_generated_rro_product__/10024} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{f6bcf07 com.google.android.cellbroadcastreceiver/10202} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{e2428 com.android.phone.auto_generated_rro_product__/10008} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{3f9c541 com.android.systemui.emulation.pixel_9_pro_fold/10026} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{cb8fae6 android.auto_generated_rro_product__/10005} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{db188db com.google.android.inputmethod.latin/10154} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{b191827 android.auto_generated_rro_vendor__/10089} BLOCKED
+I/AppsFilter(  560): interaction: PackageSetting{c402885 com.ripetizionidianalisi.app/10209} -> PackageSetting{4355ad4 com.google.android.apps.restore/10139} BLOCKED
+D/nativeloader( 4370): Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~fk4OkF32StzvXneQqY3UeQ==/com.google.android.webview-OHdvDd8v-NnhmVPhA1-wZg==/WebViewGoogle.apk): ok
+I/ActivityManager(  560): Start proc 4396:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.ripetizionidianalisi.app/org.chromium.content.app.SandboxedProcessService0:0}
+I/cr_WebViewApkApp( 4396): Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+W/chromium( 4370): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+E/chromium( 4370): [ERROR:simple_backend_impl.cc(762)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/com.ripetizionidianalisi.app/cache/WebView/Default/HTTP Cache/Code Cache/js
+E/chromium( 4370): [ERROR:disk_cache.cc(208)] Unable to create cache
+D/ConnectivityService(  560): requestNetwork for uid/pid:10209/4370 activeRequest: null callbackRequest: 142 [NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.ripetizionidianalisi.app UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false
+D/OemPaidWifiNetworkFactory(  560): got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.ripetizionidianalisi.app UnderlyingNetworks: Null] ]
+D/MultiInternetWifiNetworkFactory(  560): got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.ripetizionidianalisi.app UnderlyingNetworks: Null] ]
+D/WifiNetworkFactory(  560): got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.ripetizionidianalisi.app UnderlyingNetworks: Null] ]
+D/UntrustedWifiNetworkFactory(  560): got request NetworkRequest [ REQUEST id=143, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.ripetizionidianalisi.app UnderlyingNetworks: Null] ]
+D/Capacitor( 4370): Starting BridgeActivity
+D/Capacitor( 4370): Registering plugin instance: CapacitorCookies
+D/Capacitor( 4370): Registering plugin instance: WebView
+D/Capacitor( 4370): Registering plugin instance: CapacitorHttp
+D/Capacitor( 4370): Registering plugin instance: SystemBars
+D/Capacitor( 4370): Registering plugin instance: App
+D/Capacitor( 4370): Registering plugin instance: SplashScreen
+W/Capacitor( 4370): Unable to read file at path public/plugins
+D/Capacitor( 4370): Loading app at https://ripetizionidianalisi.com
+W/chromium( 4396): [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+D/Capacitor( 4370): App started
+D/Capacitor/AppPlugin( 4370): Firing change: true
+V/Capacitor/AppPlugin( 4370): Notifying listeners for event appStateChange
+D/Capacitor/AppPlugin( 4370): No listeners found for event appStateChange
+D/Capacitor( 4370): App resumed
+D/CoreBackPreview(  560): Window{d5d65b4 u0 com.ripetizionidianalisi.app/com.ripetizionidianalisi.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@eddfcaa, mPriority=0, mIsAnimationCallback=false}
+W/RipetizioniApp( 4370): Errore -2 (net::ERR_INTERNET_DISCONNECTED) su https://ripetizionidianalisi.com/
+D/Capacitor( 4370): Handling local request: https://localhost/senza-rete.html
+E/chromium( 4396): [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+E/chromium( 4396): [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+I/chromium( 4396): [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+E/chromium( 4396): [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+E/chromium( 4396): [ERROR:tile_manager.cc(982)] WARNING: tile memory limits exceeded, some content may not draw
+W/ziparchive(  560): Unable to open '/data/app/~~f13Jjv9P9rywGTY72oHOug==/com.ripetizionidianalisi.app-zos-WCVPIAHTAgcf5XK6rQ==/base.dm': No such file or directory
+I/ActivityTaskManager(  560): Displayed com.ripetizionidianalisi.app/.MainActivity for user 0: +3s64ms
+I/ImeTracker(  560): com.ripetizionidianalisi.app:d1037e32: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+I/ImeTracker(  560): com.ripetizionidianalisi.app:d1037e32: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/GoogleInputMethodService( 1334): GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.ripetizionidianalisi.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+W/PackageConfigPersister(  560): App-specific configuration not found for packageName: com.ripetizionidianalisi.app and userId: 0
+D/CoreBackPreview(  560): Window{a455aef u0 Splash Screen com.ripetizionidianalisi.app}: Setting back callback null
+W/InputManager-JNI(  560): Input channel object 'a455aef Splash Screen com.ripetizionidianalisi.app (client)' was disposed without first being removed with the input manager!
+D/ProfileInstaller( 4370): Installing profile for com.ripetizionidianalisi.app
+D/ActivityManager(  560): freezing 3656 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+I/chromium( 4396): [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+I/chromium( 4396): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+I/chromium( 4396): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+D/ActivityManager(  560): sync unfroze 3656 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 6
+D/ActivityManager(  560): freezing 3656 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+I/GoogleInputMethodService( 1334): GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.ripetizionidianalisi.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+W/PackageConfigPersister(  560): App-specific configuration not found for packageName: com.ripetizionidianalisi.app and userId: 0
+I/GoogleInputMethodService( 1334): GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.ripetizionidianalisi.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+W/PackageConfigPersister(  560): App-specific configuration not found for packageName: com.ripetizionidianalisi.app and userId: 0
+I/chromium( 4396): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+I/chromium( 4396): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+I/chromium( 4396): [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom

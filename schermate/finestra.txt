@@ -1,0 +1,1 @@
+  mCurrentFocus=Window{d5d65b4 u0 com.ripetizionidianalisi.app/com.ripetizionidianalisi.app.MainActivity}
