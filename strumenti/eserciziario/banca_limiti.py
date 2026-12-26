@@ -1,26 +1,10 @@
-# Eserciziario di prova: Analisi 1 · Limiti e continuità.
+# Eserciziario: Analisi 1 · Limiti e continuità.
 # Ogni esercizio ha il testo in LaTeX e il risultato dichiarato; verifica.py ricalcola tutto da zero.
-# L(livello, corpo LaTeX del limite, punto, risultato, expr=…)   expr serve solo se il LaTeX non si legge da solo.
-# Livelli: 1 base, 2 intermedio, 3 livello esame.
+from attrezzi import *
+from attrezzi import _sp, _x
 
-PARAGRAFI = []
-
-def par(slug, titolo, teoria, scheda=None):
-    p = dict(slug=slug, titolo=titolo, teoria=teoria, scheda=scheda, gruppi=[])
-    PARAGRAFI.append(p)
-    return p
-
-def gruppo(p, consegna):
-    g = dict(consegna=consegna, esercizi=[])
-    p['gruppi'].append(g)
-    return g
-
-def L(g, liv, tex, punto, ris, expr=None, confronto=None):
-    g['esercizi'].append(dict(tipo='limite', liv=liv, tex=tex, punto=punto, ris=ris, expr=expr, confronto=confronto))
-
-def E(g, liv, testo, ris_tex, prova, chiave=None):
-    """Esercizio generico: testo e risultato in Markdown/LaTeX, prova = funzione che ricalcola e restituisce True."""
-    g['esercizi'].append(dict(tipo='generico', liv=liv, testo=testo, ris_tex=ris_tex, prova=prova, chiave=chiave))
+MATERIA, ARGOMENTO = 'analisi-1', 'limiti'
+PARAGRAFI = nuova_banca()
 
 CALC = 'Calcolare i seguenti limiti.'
 
@@ -271,8 +255,6 @@ L(g, 3, r'\left( \sqrt{x + \sin x} - \sqrt{x} \right)', '+oo', '0', expr='sqrt(x
 L(g, 3, r'\sin \frac{1}{x}', '0', 'NE', expr='sin(1/x)')
 
 # ───────────────────────── 12. Asintoti
-import sympy as _sp
-_x = _sp.symbols('x', real=True)
 
 def asintoti(f, verticali=(), orizz=None, obliqui=None, candidati=(), dominio_dx=True, dominio_sx=True):
     """Ricalcola gli asintoti di f e li confronta con quelli dichiarati.
@@ -310,10 +292,6 @@ def asintoti(f, verticali=(), orizz=None, obliqui=None, candidati=(), dominio_dx
         return True
     return prova
 
-def eq(e, v): return dict(e=e, t='equazione', v=v)
-def val(e, v): return dict(e=e, t='valori', v=v)
-def num(e, v): return dict(e=e, t='numero', v=v)
-def scelta(e, opzioni, v): return dict(e=e, t='scelta', opzioni=opzioni, v=v)
 
 p = par('asintoti', 'Ricerca degli asintoti', ['definizione-asintoti', 'limite-infinito'], scheda=8)
 g = gruppo(p, 'Determinare gli asintoti del grafico delle seguenti funzioni.')

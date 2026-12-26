@@ -7,7 +7,7 @@ import katex from 'katex';
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { argomentoL, materiaL, link } from '../i18n';
-import { eserciziarioDi, esercizi as tuttiGliEsercizi, parteLibera } from '../lib/eserciziario';
+import { eserciziarioDi, esercizi as tuttiGliEsercizi, parteLibera, moduloEsercizio } from '../lib/eserciziario';
 import { compilaChiave, chiavePubblica } from '../../worker/valuta.mjs';
 import VerificaRisposta from '../components/VerificaRisposta.astro';
 import FiltroLivelli from '../components/FiltroLivelli.astro';
@@ -70,6 +70,7 @@ const due = (n: number) => String(n).padStart(2, '0');
     {/* Casella numerica: una sola copia nella pagina (nascosta); lo script ne mette una copia nell'esercizio che si apre,
         con il suo identificativo. Non sta in un <template>: lì dentro lo script del componente non verrebbe eseguito. */}
     <div id="ez-modulo-numero" hidden><VerificaRisposta id={`${materia}/${argomento}/e0`} tipo="numero" lingua={lingua} mostraIndizio={false} /></div>
+    {tutti.some((e) => moduloEsercizio(e) === 'funzione') && <div id="ez-modulo-funzione" hidden><VerificaRisposta id={`${materia}/${argomento}/e0`} tipo="funzione" lingua={lingua} mostraIndizio={false} /></div>}
 
     {dati.paragrafi.map((p, k) => {
       const nPar = p.gruppi.reduce((s, g) => s + g.esercizi.length, 0);
@@ -105,6 +106,7 @@ const due = (n: number) => String(n).padStart(2, '0');
                   <ol class="ez-lista">
                     {g.esercizi.map((e) => {
                       const campi = caselle(e);
+                      const modulo = moduloEsercizio(e);
                       return (
                         <li class="ez-es" id={`esercizio-${e.n}`} data-n={e.n} data-livello={e.l}>
                           <details name={`ez-${p.slug}`}>
@@ -115,8 +117,8 @@ const due = (n: number) => String(n).padStart(2, '0');
                               <span class="ez-stato"></span>
                               <span class="ez-frec" set:html={I.giu} />
                             </summary>
-                            <div class="ez-corpo" data-modulo={campi ? (campi.length === 1 && campi[0].t === 'numero' ? 'numero' : 'multi') : undefined}>
-                              {campi && !(campi.length === 1 && campi[0].t === 'numero') && (
+                            <div class="ez-corpo" data-modulo={modulo}>
+                              {campi && modulo === 'multi' && (
                                 <template class="ez-modulo"><VerificaRisposta id={`${materia}/${argomento}/e${e.n}`} tipo="multi" campi={campi} lingua={lingua} mostraIndizio={false} /></template>
                               )}
                               <div class="ez-aiuti">
@@ -251,7 +253,7 @@ const due = (n: number) => String(n).padStart(2, '0');
         salva(); disegna();
       }).catch(() => { /* resta lo stato del browser */ });
     }
-    const modelloNumero = document.querySelector<HTMLElement>('#ez-modulo-numero');
+
     for (const v of voci) {
       const n = v.dataset.n!;
       const corpo = v.querySelector<HTMLElement>('.ez-corpo')!;
@@ -263,9 +265,11 @@ const due = (n: number) => String(n).padStart(2, '0');
       v.querySelector('details')!.addEventListener('toggle', () => {
         if (corpo.dataset.fatto || riservato || !corpo.dataset.modulo) return;
         corpo.dataset.fatto = '1';
-        if (corpo.dataset.modulo === 'numero' && modelloNumero) {
+        // Una sola risposta scritta (numero o funzione): copia del modello nascosto, con l'identificativo dell'esercizio.
+        const modello = corpo.dataset.modulo === 'multi' ? null : document.querySelector<HTMLElement>(`#ez-modulo-${corpo.dataset.modulo}`);
+        if (modello) {
           const pezzo = document.createElement('div');
-          pezzo.innerHTML = modelloNumero.innerHTML.replaceAll(`${argomento}/e0"`, `${argomento}/e${n}"`).replaceAll(`${argomento}-e0`, `${argomento}-e${n}`).replace(/ data-pronto="[^"]*"/, '');
+          pezzo.innerHTML = modello.innerHTML.replaceAll(`${argomento}/e0"`, `${argomento}/e${n}"`).replaceAll(`${argomento}-e0`, `${argomento}-e${n}`).replace(/ data-pronto="[^"]*"/, '');
           corpo.prepend(...pezzo.childNodes);
         } else {
           const t = corpo.querySelector<HTMLTemplateElement>('template.ez-modulo');

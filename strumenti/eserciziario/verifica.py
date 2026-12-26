@@ -5,7 +5,8 @@ warnings.filterwarnings('ignore')
 import sympy as sp, mpmath as mp
 from sympy.parsing.latex import parse_latex
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
-import banca_limiti as B
+import importlib
+B = importlib.import_module(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else 'banca_limiti')
 x = sp.symbols('x', real=True)
 
 def da_tex(tex):
@@ -38,11 +39,47 @@ def numerico(e, a, d):
             except Exception: out.append(None)
     return out
 
+PUNTI_PROVA = [0.37, 0.83, 1.29, 1.87, 2.43, 3.19, -0.61, -1.17, -2.31, 0.21, 0.55]
+def uguali(a, b):
+    """Due espressioni coincidono in tutti i punti di prova in cui sono entrambe definite (almeno tre)."""
+    buoni = 0
+    for t in PUNTI_PROVA:
+        try:
+            va, vb = complex(sp.N(a.subs(x, t), 30)), complex(sp.N(b.subs(x, t), 30))
+        except Exception: continue
+        if abs(va.imag) > 1e-12 or abs(vb.imag) > 1e-12 or va != va or vb != vb: continue
+        if abs(va.real - vb.real) > 1e-9 * max(1, abs(vb.real)): return False
+        buoni += 1
+    return buoni >= 3
+
+a_occhio = []
 err = 0; tot = 0; letti = 0
 for P in B.PARAGRAFI:
     for G in P['gruppi']:
         for ex in G['esercizi']:
             tot += 1
+            if ex['tipo'] == 'derivata':
+                # La verità è la derivata di f (sympy); il LaTeX della traccia e quello del risultato devono coincidere con essa.
+                f = sp.sympify(ex['f'], locals={'x': x, 'cbrt': sp.cbrt, 'e': sp.E})
+                vera = sp.diff(f, x, ex['ordine'])
+                try:
+                    ft = da_tex(ex['f_tex']); letti += 1
+                    if not uguali(ft, f): err += 1; print('ERRORE traccia diversa dalla funzione', P['slug'], ex['f_tex'], '|', ex['f'])
+                except Exception:
+                    a_occhio.append(('traccia', P['slug'], ex['f_tex'], ex['f']))
+                # Risultato: se è dichiarato anche in forma sympy (d=) conta quello; il LaTeX mostrato si prova comunque a leggere.
+                if ex['d']:
+                    d = sp.sympify(ex['d'], locals={'x': x, 'cbrt': sp.cbrt, 'e': sp.E})
+                    if not uguali(d, vera): err += 1; print('ERRORE derivata', P['slug'], ex['f_tex'], '→ dichiarata', ex['d'], '| vera', vera)
+                try:
+                    dt = da_tex(ex['d_tex'])
+                    if uguali(dt, vera): letti += 1
+                    elif ex['d']: a_occhio.append(('risultato', P['slug'], ex['d_tex'], ex['d']))
+                    else: err += 1; print('ERRORE derivata', P['slug'], ex['f_tex'], '→ dichiarata', ex['d_tex'], '| vera', vera)
+                except Exception as er:
+                    if ex['d']: a_occhio.append(('risultato', P['slug'], ex['d_tex'], ex['d']))
+                    else: err += 1; print('RISULTATO NON LETTO', P['slug'], ex['d_tex'], str(er)[:60])
+                continue
             if ex['tipo'] == 'generico':
                 try: ok = ex['prova']()
                 except Exception as e: ok = f'ECCEZIONE {e!r}'
@@ -86,7 +123,9 @@ for P in B.PARAGRAFI:
                     num_ok = min(dist) < mp.mpf('2e-2') * max(1, abs(t)) or (len(dist) >= 2 and dist[-1] < dist[0] * mp.mpf('0.5'))
             if not simb or num_ok is False:
                 err += 1; print('ERRORE', P['slug'], ex['tex'], '->', ex['punto'], 'dichiarato', ex['ris'], 'sympy', l, 'numerico', [mp.nstr(v, 6) if v is not None else None for v in vals])
-print(f'esercizi {tot}, limiti letti dal LaTeX {letti}, problemi {err}')
+if '--occhio' in sys.argv:
+    for r in a_occhio: print('DA GUARDARE', *r)
+print(f'esercizi {tot}, formule lette dal LaTeX {letti}, da guardare a occhio {len(a_occhio)}, problemi {err}')
 for P in B.PARAGRAFI:
     n = sum(len(G['esercizi']) for G in P['gruppi'])
     liv = [sum(1 for G in P['gruppi'] for e in G['esercizi'] if e['liv'] == k) for k in (1, 2, 3)]
