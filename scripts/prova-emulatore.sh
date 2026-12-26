@@ -8,12 +8,8 @@ scatta() { adb exec-out screencap -p > "$USCITA/$1.png"; echo "schermata: $1"; }
 
 adb install -r "$APK" || exit 1
 
-# Il telefono simulato appena acceso non ha ancora la rete: si aspetta che il sito risponda.
-for i in $(seq 1 30); do
-  if adb shell ping -c 1 -W 3 ripetizionidianalisi.com > /dev/null 2>&1; then echo "rete pronta dopo $i tentativi"; break; fi
-  sleep 4
-done
-adb shell ping -c 2 -W 3 ripetizionidianalisi.com > "$USCITA/rete.txt" 2>&1 || true
+# Il telefono simulato appena acceso non ha ancora la rete: si aspetta che si colleghi.
+sleep 45
 adb logcat -c
 adb shell am start -W -n "$PACCHETTO/.MainActivity"
 sleep 1; scatta 01-avvio
