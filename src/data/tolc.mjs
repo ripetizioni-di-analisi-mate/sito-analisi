@@ -22,9 +22,20 @@ export const TIEC_SEZIONI = [
   { slug: 'inglese', titolo: 'Inglese', numero: 12, minuti: 15, soglia: 6, argomenti: ['inglese'] },
 ];
 
+// TOLC-E (Economia): struttura CISIA 2026 verificata il 26/12/2026. Logica 13 quesiti in 30 minuti, Comprensione verbale 10 in 30,
+// Matematica 13 in 30, più Inglese 30 in 15. Cinque risposte, +1 corretta, −0,25 errata, 0 omessa (inglese senza penalità).
+export const TOLC_E_FONTE = 'https://www.cisiaonline.it/tolc/tolc-e/struttura-della-prova-e-sillabo';
+export const TOLC_E_SEZIONI = [
+  { slug: 'logica', titolo: 'Logica', numero: 13, minuti: 30, argomenti: ['logica'] },
+  { slug: 'comprensione', titolo: 'Comprensione verbale', numero: 10, minuti: 30, argomenti: ['comprensione-verbale'] },
+  { slug: 'matematica', titolo: 'Matematica', numero: 13, minuti: 30, argomenti: ['numeri-percentuali-potenze-e-radici', 'polinomi-e-calcolo-letterale', 'equazioni-disequazioni-e-sistemi', 'esponenziali-e-logaritmi', 'geometria-analitica', 'geometria-piana-e-solida', 'funzioni-e-grafici'] },
+  { slug: 'inglese', titolo: 'Inglese', numero: 30, minuti: 15, argomenti: ['inglese'] },
+];
+
 export const TOLC = {
   'tolc-i': { nome: 'TOLC-I', area: 'Ingegneria', sezioni: TOLC_I_SEZIONI, fonte: TOLC_I_FONTE, quesiti: 50, minuti: 110 },
   'tolc-s': { nome: 'TOLC-S', area: 'Scienze', sezioni: TOLC_S_SEZIONI, fonte: 'https://www.cisiaonline.it/tolc/tolc-s/struttura-della-prova-e-sillabo', quesiti: 55, minuti: 120 },
+  'tolc-e': { nome: 'TOLC-E', area: 'Economia', sezioni: TOLC_E_SEZIONI, fonte: TOLC_E_FONTE, quesiti: 36, minuti: 90 },
   tiec: { nome: 'TIEC', area: 'Economia in Cattolica', sezioni: TIEC_SEZIONI, fonte: TIEC_FONTE, quesiti: 48, minuti: 60, tempoUnico: true, scelte: 4 },
 };
 
@@ -60,6 +71,7 @@ export function esitoTiec(sezioni) {
 export function demoTolc(materia, argomenti) {
   if (materia === 'tolc-i') return anteprimaTolc(argomenti);
   if (materia === 'tiec') return anteprimaTolc(argomenti, { 'insiemi-numeri-e-percentuali': 1, 'potenze-esponenziali-e-logaritmi': 1, 'calcolo-letterale-e-frazioni-algebriche': 1, 'equazioni-disequazioni-e-sistemi': 1, 'geometria-analitica-e-trigonometria': 1, logica: 2, 'comprensione-del-testo': 1, inglese: 2 });
+  if (materia === 'tolc-e') return anteprimaTolc(argomenti, { 'numeri-percentuali-potenze-e-radici': 1, 'polinomi-e-calcolo-letterale': 1, 'equazioni-disequazioni-e-sistemi': 1, 'esponenziali-e-logaritmi': 1, 'geometria-analitica': 1, 'geometria-piana-e-solida': 1, 'funzioni-e-grafici': 1, logica: 1, 'comprensione-verbale': 1, inglese: 1 });
   if (materia !== 'tolc-s') return {};
   return anteprimaTolc(argomenti, { 'aritmetica-e-algebra': 1, geometria: 1, 'probabilita-e-dati': 1, logica: 1, 'comprensione-verbale': 1, biologia: 1, chimica: 1, fisica: 1, 'scienze-della-terra': 1, inglese: 1 });
 }

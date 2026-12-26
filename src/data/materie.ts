@@ -751,7 +751,20 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     coloreHome: '#15803d',
     gruppo: 'TOLC, OFA e test di ingresso',
     attiva: false,
-    argomenti: [],
+    // Programma approvato da Carmine il 26/12/2026 (sillabo CISIA 2026): sette capitoli di matematica, poi logica,
+    // comprensione verbale e inglese. La materia resta in preparazione finché i capitoli non sono scritti e verificati.
+    argomenti: [
+      { slug: 'numeri-percentuali-potenze-e-radici', titolo: 'Matematica · Numeri, percentuali, potenze e radici', breve: 'Numeri e percentuali' },
+      { slug: 'polinomi-e-calcolo-letterale', titolo: 'Matematica · Polinomi e calcolo letterale', breve: 'Polinomi' },
+      { slug: 'equazioni-disequazioni-e-sistemi', titolo: 'Matematica · Equazioni, disequazioni e sistemi', breve: 'Equazioni e disequazioni' },
+      { slug: 'esponenziali-e-logaritmi', titolo: 'Matematica · Esponenziali e logaritmi', breve: 'Esponenziali e logaritmi' },
+      { slug: 'geometria-analitica', titolo: 'Matematica · Geometria analitica', breve: 'Geometria analitica' },
+      { slug: 'geometria-piana-e-solida', titolo: 'Matematica · Geometria piana e solida', breve: 'Geometria piana e solida' },
+      { slug: 'funzioni-e-grafici', titolo: 'Matematica · Funzioni e grafici', breve: 'Funzioni e grafici' },
+      { slug: 'logica', titolo: 'Logica', breve: 'Logica' },
+      { slug: 'comprensione-verbale', titolo: 'Comprensione verbale', breve: 'Comprensione verbale' },
+      { slug: 'inglese', titolo: 'Inglese', breve: 'Inglese' },
+    ],
   },
   {
     slug: 'tiec',

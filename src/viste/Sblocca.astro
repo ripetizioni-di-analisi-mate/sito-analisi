@@ -43,7 +43,7 @@ if (tabella) {
   const nDim = conta(/^\s*:{3,4}dimostrazione\b/gm);
   const nDomande = (await getCollection(es ? 'domande_es' : en ? 'domande_en' : 'domande')).filter((v) => v.id.startsWith(`${materia}/`)).length;
   const nCap = m.argomenti.length;
-  const testIngresso = ['tiec', 'tolc-i', 'tolc-s'].includes(materia);
+  const testIngresso = ['tiec', 'tolc-i', 'tolc-s', 'tolc-e'].includes(materia);
   const conSimulazione = nDomande > 0 && dafare > 0 && m.gruppo !== 'Concorsi' && !testIngresso;
   // Nell'anteprima di questi corsi il Worker offre dieci domande in totale.
   const mostraCampione = es && (testIngresso || ['matematica-finanziaria', 'statistica', 'analisi-3'].includes(materia));
