@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { materieL, link, T, type Lingua } from '../i18n';
 import SchedaVideocorso from '../components/SchedaVideocorso.astro';
+import { videocorsoEs } from '../data/videocorsi-es';
 import { VIDEOCORSI } from '../data/videocorsi';
 import { paginaLocalizzata } from '../lib/lingue-sito';
 interface Props { lingua: Lingua }
@@ -22,7 +23,7 @@ const domande: { d: string; r: string }[] = fr ? [
   { d: '¿Qué puedo consultar gratis antes de comprar?', r: 'La ficha de cada asignatura indica qué material puedes consultar gratis. Los cursos de <a href="/es/matematica-da-zero">Matemáticas desde cero</a> y <a href="/es/fisica-zero">Física desde cero</a> son totalmente gratuitos.' },
   { d: '¿Durante cuánto tiempo tendré acceso?', r: 'Al comprar una asignatura, queda disponible en tu cuenta sin fecha de caducidad. Se paga una sola vez, sin suscripción ni renovaciones.' },
   { d: '¿En cuántos dispositivos puedo usar mi cuenta?', r: 'Puedes tener hasta tres dispositivos conectados. Para liberar una plaza, desconecta un dispositivo desde los ajustes de tu cuenta.' },
-  { d: '¿Cómo puedo pagar?', r: 'Puedes introducir los datos de facturación en español. La página de pago de Stripe, las condiciones de venta y el correo de confirmación están en italiano.' },
+  { d: '¿Cómo puedo pagar?', r: 'Introduce tus datos de facturación y elige uno de los métodos de pago disponibles en Stripe. Recibirás la confirmación en español por correo electrónico, con las condiciones de venta en italiano.' },
   { d: '¿En qué idiomas está el material de estudio?', r: 'La teoría, los ejercicios y las preguntas cronometradas están disponibles en español, italiano e inglés. El idioma de los simulacros completos depende del curso.' },
   { d: '¿Con quién puedo hablar si tengo dudas sobre una compra?', r: 'Escribe a Carmine desde la página de <a href="/es/contatti">Contacto y ayuda</a>.' },
 ] : de ? [
@@ -58,6 +59,12 @@ const schemaFaq = { '@type': 'FAQPage', mainEntity: domande.map((x) => ({ '@type
   <h1>{t.prezzi}</h1>
   <p class="sommario">{t.prezziSommario}</p>
 
+  {es && <section id="pacchetti">
+    <h2>Paquetes y descuentos</h2>
+    <p>2 asignaturas −15 % · 3 asignaturas −20 % · 4 o más −25 %.</p>
+    <p><a class="bottone-primario" href="/es/pacchetti">Elige tu paquete →</a></p>
+    <h2>Asignaturas individuales</h2>
+  </section>}
   {lingua === 'it' && <section id="pacchetti"><h2>Pacchetti e sconti</h2><p>2 materie −15% · 3 materie −20% · 4 o più −25%.</p><p><a class="bottone-primario" href="/pacchetti">Scegli il tuo pacchetto →</a></p><p class="nota-accesso">Trovi anche i pacchetti di videocorsi con video, PDF e materiale incluso.</p><h2>Singole materie</h2></section>}
 
   <ul class="griglia-materie">
@@ -72,12 +79,12 @@ const schemaFaq = { '@type': 'FAQPage', mainEntity: domande.map((x) => ({ '@type
     ))}
   </ul>
 
-  {lingua === 'it' && (
+  {(lingua === 'it' || es) && (
     <>
-      <h2>Videocorsi singoli</h2>
-      <p>Video, PDF e materie del sito incluse.</p>
+      <h2>{es ? 'Cursos en vídeo individuales' : 'Videocorsi singoli'}</h2>
+      <p>{es ? 'Vídeos y PDF en italiano, con acceso al material de estudio de la web en español.' : 'Video, PDF e materie del sito incluse.'}</p>
       <ul class="elenco-video-prezzi">
-        {VIDEOCORSI.filter((v) => !v.pacchettoDi).map((v) => <li><SchedaVideocorso v={v} compatta /></li>)}
+        {VIDEOCORSI.filter((v) => !v.pacchettoDi).map((v) => <li><SchedaVideocorso v={es ? videocorsoEs(v) : v} es={es} compatta /></li>)}
       </ul>
     </>
   )}

@@ -1,6 +1,6 @@
 // Avvisi di sorpasso: coda SQLite persistente, invio con alarm anche a sito chiuso.
 // Ogni tentativo riusa lo stesso payload e la stessa chiave di idempotenza Resend.
-import { LEGHE, LEGHE_EN } from '../src/data/sfide.ts';
+import { LEGHE, LEGHE_EN, LEGHE_ES } from '../src/data/sfide.ts';
 import { settimanaDi } from './livelli.mjs';
 import { fotografiaLega } from './sfide.mjs';
 import { componiEmail } from './email.mjs';
@@ -48,6 +48,21 @@ export function accodaSorpassi(ar, email, prima, dopo) {
 }
 
 export function componiAvvisoLega(r, linkNo) {
+  if (r.lingua === 'es') {
+    const lega = LEGHE_ES[r.lega];
+    return componiEmail({
+      lingua: 'es', subject: `Liga ${lega} · Ahora ocupas el puesto ${r.a}`,
+      anteprima: 'Otro estudiante te ha adelantado en la clasificación semanal.',
+      titolo: 'Tu posición en la liga ha cambiado', categoria: 'Liga semanal',
+      righe: [r.nome?.trim() ? `Hola, ${r.nome.trim()}:` : 'Hola:',
+        `Otro estudiante te ha adelantado. Has pasado del puesto ${r.da} al ${r.a}.`],
+      scheda: { etichetta: `Liga ${lega}`, valore: `${r.da}.º → ${r.a}.º`, nota: 'Clasificación semanal' },
+      dopo: ['Puedes ganar más XP con las preguntas cronometradas, los ejercicios y el estudio activo.'],
+      pulsante: ['Ver la clasificación', `${SITO}/es/lega`],
+      motivo: 'Recibes este correo porque participas en la liga semanal.',
+      disattiva: ['Desactivar los avisos de la liga', linkNo],
+    });
+  }
   const en = r.lingua === 'en';
   const lega = (en ? LEGHE_EN : LEGHE)[r.lega];
   const saluto = r.nome?.trim() ? `${en ? 'Hi' : 'Ciao'} ${r.nome.trim()},` : (en ? 'Hi,' : 'Ciao,');
@@ -111,7 +126,7 @@ export async function inviaAvvisoLega(ar, env, firmaToken) {
   ar.sql.exec('UPDATE leghe_avvisi SET tentativi = tentativi + 1, prossimo = ? WHERE id = ?', ora + Math.min(3600000, 60000 * 2 ** Math.min(r.tentativi, 6)), r.id);
   let payload = r.payload;
   if (!payload) {
-    const token = await firmaToken(env, { scopo: 'avvisi-lega', r: r.email });
+    const token = await firmaToken(env, { scopo: 'avvisi-lega', r: r.email, l: u.lingua });
     const linkNo = `${SITO}/lega/avvisi/disattiva?t=${encodeURIComponent(token)}`;
     payload = JSON.stringify({
       from: env.MITTENTE || 'Ripetizioni di Analisi <account@ripetizionidianalisi.com>', to: [r.email],
@@ -141,7 +156,13 @@ export async function inviaAvvisoLega(ar, env, firmaToken) {
   } catch { console.log('avvisi lega: invio da ritentare'); }
 }
 
-export function paginaAvvisiDisattivati(ok, fatto) {
-  return `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Avvisi della lega</title></head><body style="max-width:32rem;margin:12vh auto;padding:20px;font:18px/1.6 Georgia,serif;color:#22302f;background:#faf8f2">
-<h1>Avvisi della lega</h1>${!ok ? '<p>Il link non è valido.</p>' : fatto ? '<p>Gli avvisi email sui sorpassi sono disattivati. Puoi riattivarli dalla pagina della lega.</p>' : '<p>Vuoi disattivare le email che ti avvisano quando scendi in classifica?</p><form method="post"><button type="submit">Disattiva gli avvisi</button></form>'}<p><a href="/lega">Apri la lega</a></p></body></html>`;
+export function paginaAvvisiDisattivati(ok, fatto, lingua) {
+  const es = lingua === 'es', titolo = es ? 'Avisos de la liga' : 'Avvisi della lega';
+  return `<!doctype html><html lang="${es ? 'es' : 'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${titolo}</title></head><body style="max-width:32rem;margin:12vh auto;padding:20px;font:18px/1.6 Georgia,serif;color:#22302f;background:#faf8f2">
+<h1>${titolo}</h1>${es ? (!ok
+  ? '<p>Este enlace no es válido.</p>'
+  : fatto
+    ? '<p>Ya no recibirás correos cuando bajes en la clasificación. Puedes reactivarlos en la página de la liga.</p>'
+    : '<p>¿Quieres dejar de recibir correos cuando bajes en la clasificación?</p><form method="post"><button type="submit">Desactivar los avisos</button></form>')
+: !ok ? '<p>Il link non è valido.</p>' : fatto ? '<p>Gli avvisi email sui sorpassi sono disattivati. Puoi riattivarli dalla pagina della lega.</p>' : '<p>Vuoi disattivare le email che ti avvisano quando scendi in classifica?</p><form method="post"><button type="submit">Disattiva gli avvisi</button></form>'}<p><a href="${es ? '/es/lega' : '/lega'}">${es ? 'Ver la liga' : 'Apri la lega'}</a></p></body></html>`;
 }

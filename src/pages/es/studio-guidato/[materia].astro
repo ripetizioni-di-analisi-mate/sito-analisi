@@ -225,13 +225,14 @@ const nome = m.breve || m.titolo;
     const esc = (t: string) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' } as any)[c]);
     // Gli esiti precedenti possono contenere percorsi italiani. Mantieni i rinvii ai corsi non ancora tradotti.
     const destinazione = (href: string) => esc(href.startsWith('/') && corsiEs.has(href.split('/')[1]) ? '/es' + href : href);
+    const titolo = (v: { href: string; titolo: string }) => esc(destinazione(v.href).startsWith('/es/') ? v.titolo.replace(/ \(en italiano\)$/, '') : v.titolo);
     const domande = (n: number) => n === 1 ? '1 pregunta' : `${n} preguntas`;
     async function chiama(percorso: string, corpo?: Record<string, unknown>) {
       const r = await fetch(percorso, corpo === undefined ? { credentials: 'same-origin', cache: 'no-store' }
         : { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...corpo, lingua: 'es' }) })
         .catch(() => { throw new Error('Error de conexión. Vuelve a intentarlo.'); });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw Object.assign(new Error(d.errore || 'Error de conexión. Vuelve a intentarlo.'), { codice: d.codice });
+      const d = await r.json().catch(() => null);
+      if (!r.ok || !d) throw Object.assign(new Error(d?.errore || 'Error de conexión. Vuelve a intentarlo.'), { codice: d?.codice });
       return d;
     }
 
@@ -264,6 +265,7 @@ const nome = m.breve || m.titolo;
       if (occupato) return;
       occupato = true;
       errore.textContent = '';
+      for (const zona of [test, ris]) zona.querySelector('.sg-errore')?.remove();
       if (!test.hidden) {
         test.classList.add('sg-attesa');
         $('[data-sg-pi-testo]').textContent = 'Pi está eligiendo la siguiente pregunta';
@@ -275,13 +277,15 @@ const nome = m.breve || m.titolo;
         else if (d.fine) mostraEsito(d.esito, d.progresso);
         else { token = d.token; mostraDomanda(d.domanda); }
       } catch (e: any) {
-        if (test.hidden) errore.textContent = e.message;
+        $('[data-sg-pi]').hidden = true;
+        if (!intro.hidden) errore.textContent = e.message;
         else alertInline(e.message);
       } finally { occupato = false; test.classList.remove('sg-attesa'); }
     }
     function alertInline(msg: string) {
-      let p = test.querySelector<HTMLElement>('.sg-errore');
-      if (!p) { p = document.createElement('p'); p.className = 'sg-errore'; p.setAttribute('role', 'alert'); test.append(p); }
+      const zona = test.hidden ? ris : test;
+      let p = zona.querySelector<HTMLElement>('.sg-errore');
+      if (!p) { p = document.createElement('p'); p.className = 'sg-errore'; p.setAttribute('role', 'alert'); zona.append(p); }
       p.textContent = msg;
     }
 
@@ -360,8 +364,8 @@ const nome = m.breve || m.titolo;
           l.per?.length ? `Es la base de ${l.per.map((x: string) => `«${minuscola(x)}»`).join(', ')}.` : '',
         ].filter(Boolean).join(' ');
         const vai = [
-          ...l.teoria.map((t: any) => `<a href="${destinazione(t.href)}"><small>Teoría</small>${esc(t.titolo)}</a>`),
-          ...l.schede.map((x: any) => `<a href="${destinazione(x.href)}"><small>Ficha de ejercicios resueltos</small>${esc(x.titolo)}</a>`),
+          ...l.teoria.map((t: any) => `<a href="${destinazione(t.href)}"><small>Teoría</small>${titolo(t)}</a>`),
+          ...l.schede.map((x: any) => `<a href="${destinazione(x.href)}"><small>Ficha de ejercicios resueltos</small>${titolo(x)}</a>`),
         ].join('') || `<a href="${destinazione(l.domande)}"><small>Práctica</small>Preguntas cronometradas del capítulo</a>`;
         return `<li><div class="sg-filo"><b>${k + 1}</b></div><div class="sg-tappa">
           ${k === 0 ? '<span class="sg-qui">EMPIEZA AQUÍ</span>' : ''}

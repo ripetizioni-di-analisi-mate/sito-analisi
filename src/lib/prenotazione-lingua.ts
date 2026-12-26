@@ -1,0 +1,58 @@
+// Solo le due varianti della stessa pagina possono ricevere il riferimento alla prenotazione.
+// Il token di gestione resta nel frammento, mai nei parametri inviati al server.
+export function conservaRiferimento(pagina: 'confermata' | 'gestisci', valore: string) {
+  if (!valore) return;
+  const es = document.documentElement.lang === 'es';
+  const destinazione = (es ? '' : '/es') + '/prenota/' + pagina;
+  for (const a of document.querySelectorAll<HTMLAnchorElement>(`a[data-lingua="${es ? 'it' : 'es'}"]`)) {
+    const link = new URL(a.href);
+    if (link.origin !== location.origin || link.pathname.replace(/(?:\.html|\/)$/, '') !== destinazione) continue;
+    if (pagina === 'confermata') link.searchParams.set('s', valore);
+    else link.hash = new URLSearchParams({ t: valore }).toString();
+    a.setAttribute('href', link.pathname + link.search + link.hash);
+    a.referrerPolicy = 'no-referrer';
+  }
+}
+
+export function linkGestioneEs(link: string) {
+  const destinazione = new URL(link, location.origin);
+  const t = new URLSearchParams(destinazione.hash.slice(1)).get('t');
+  if (destinazione.origin !== location.origin || destinazione.pathname !== '/prenota/gestisci' || !t) return '/es/prenota/gestisci';
+  return '/es/prenota/gestisci#' + new URLSearchParams({ t }).toString();
+}
+
+export function orarioEs(inizio: number, durata: number, timeZone: string) {
+  const giorno = new Intl.DateTimeFormat('es-ES', { timeZone, dateStyle: 'full' }).format(inizio);
+  const ore = new Intl.DateTimeFormat('es-ES', { timeZone, hour: '2-digit', minute: '2-digit' });
+  return `${giorno}, de ${ore.format(inizio)} a ${ore.format(inizio + durata * 60000)} (hora de Italia)`;
+}
+
+// Errori restituiti dai servizi di prenotazione e fatturazione, che continuano a operare in italiano.
+const messaggi: Record<string, string> = {
+  'Le prenotazioni online non sono ancora attive.': 'Las reservas en línea aún no están disponibles.',
+  'Il calendario non risponde. Riprova tra poco.': 'El calendario no responde. Vuelve a intentarlo en unos minutos.',
+  'Scegli la materia.': 'Elige una asignatura.',
+  'Scrivi nome e cognome.': 'Introduce el nombre y los apellidos.',
+  'Scrivi un indirizzo email valido.': 'Introduce una dirección de correo electrónico válida.',
+  'Scrivi un numero di telefono valido.': 'Introduce un número de teléfono válido.',
+  'Controlla i dati di fatturazione inseriti.': 'Revisa los datos de facturación.',
+  'Seleziona il Paese di residenza dell’intestatario.': 'Selecciona el país de residencia del titular de la factura.',
+  'Completa nome, cognome, indirizzo e comune di residenza dell’intestatario.': 'Indica el nombre, los apellidos, la dirección y el municipio del titular de la factura.',
+  'Il CAP italiano deve avere cinque cifre.': 'El código postal italiano debe tener cinco cifras.',
+  'Inserisci la sigla della provincia (due lettere).': 'Introduce el código de provincia de dos letras.',
+  'Controlla il codice fiscale dell’intestatario della fattura.': 'Revisa el código fiscal italiano del titular de la factura.',
+  'Per prenotare servono le condizioni accettate.': 'Acepta las condiciones para reservar.',
+  'Questo orario non è più libero. Scegline un altro.': 'Este horario ya no está disponible. Elige otro.',
+  'Ci sono già prenotazioni in attesa di pagamento da questo indirizzo. Completa quelle o riprova tra mezz’ora.': 'Ya hay reservas pendientes de pago desde esta dirección. Completa el pago o vuelve a intentarlo dentro de media hora.',
+  'Il pagamento non si è aperto. Riprova tra poco.': 'No se pudo abrir la página de pago. Vuelve a intentarlo en unos minutos.',
+  'Prenotazione non trovata.': 'No se ha encontrado la reserva.',
+  'Il rimborso non è andato a buon fine. Scrivimi su WhatsApp e lo sistemo io.': 'No se ha podido tramitar el reembolso. Escríbeme por WhatsApp para solucionarlo.',
+};
+
+export function errorePrenotazioneEs(messaggio: string, ore?: number) {
+  if (ore && messaggio === `Mancano meno di ${ore} ore alla lezione: non si può più spostare dal sito.`)
+    return `Faltan menos de ${ore} horas para la clase. Ya no puedes cambiar la fecha desde la web.`;
+  if (ore && messaggio === `Mancano meno di ${ore} ore alla lezione: il rimborso non è più previsto.`)
+    return `Faltan menos de ${ore} horas para la clase. Ya no se puede solicitar el reembolso.`;
+  return Object.hasOwn(messaggi, messaggio) ? messaggi[messaggio] : 'No se ha podido completar la solicitud. Vuelve a intentarlo en unos minutos.';
+}

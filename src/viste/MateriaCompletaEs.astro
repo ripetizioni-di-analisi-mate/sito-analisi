@@ -143,9 +143,13 @@ const incluso = ['Teoría de todos los temas', 'Ejercicios resueltos paso a paso
     };
     const invia = async (data) => {
       salva.disabled = togli.disabled = true;
-      const r = await fetch('/api/esame', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ materia, data }) }).catch(() => null);
+      const r = await fetch('/api/esame', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ materia, data, lingua: 'es' }) }).catch(() => null);
       salva.disabled = togli.disabled = false;
       if (r && r.ok) mostraEsame(data);
+      else {
+        errore.textContent = r?.status === 401 ? 'Tu sesión ha caducado. Vuelve a iniciar sesión.' : 'No se ha podido guardar el cambio. Vuelve a intentarlo.';
+        errore.hidden = false;
+      }
     };
     salva.addEventListener('click', () => {
       const g = Number(selG.value), m = Number(selM.value), a = Number(selA.value);

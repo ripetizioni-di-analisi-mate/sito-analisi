@@ -67,6 +67,17 @@ test('Materia e contenuto si combinano e riconoscono anche i percorsi inglesi', 
   assert.equal(cercaVoci(indice, '', { materia: 'analisi-2' }).length, 1);
 });
 
+test('La ricerca spagnola per materia include studio guidato e formulari', () => {
+  const es = preparaIndice([
+    voce('Estudio guiado · Cálculo I', '/es/studio-guidato/analisi-1', 'esercizi'),
+    voce('Formulario de Cálculo I', '/es/formulari/analisi-1'),
+    voce('Estudio guiado · Cálculo II', '/es/studio-guidato/analisi-2', 'esercizi'),
+  ]);
+  assert.equal(cercaVoci(es, 'calculo', { materia: 'analisi-1' }).length, 2);
+  assert.equal(cercaVoci(es, 'guiado', { materia: 'analisi-1', tipo: 'esercizi' })[0].voce.h, '/es/studio-guidato/analisi-1');
+  assert.equal(cercaVoci(es, 'formulario', { materia: 'analisi-2' }).length, 0);
+});
+
 test('Il filtro materia include i videocorsi che sbloccano quella materia', () => {
   assert.equal(cercaVoci(indice, '', { materia: 'precorso', tipo: 'videocorsi' }).length, 1);
   assert.equal(cercaVoci(indice, '', { materia: 'analisi-2', tipo: 'videocorsi' }).length, 0);

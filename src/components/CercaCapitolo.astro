@@ -159,8 +159,23 @@ const testi = es ? {
     inp.addEventListener('input', () => { clearTimeout(ritardo); ritardo = window.setTimeout(aggiorna, 120); });
     inp.addEventListener('focus', () => { if (inp.value.trim().length > 1) ris.hidden = false; });
     inp.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { ris.hidden = true; inp.blur(); }
-      if (e.key === 'Enter') { e.preventDefault(); (ris.querySelector<HTMLElement>('.cc-v'))?.click(); }
+      if (e.isComposing) return;
+      if (e.key === 'Escape') { clearTimeout(ritardo); ris.hidden = true; inp.blur(); }
+      if (e.key === 'Enter' || e.key === 'ArrowDown') {
+        // Anche subito dopo aver scritto, non aprire i risultati della ricerca precedente.
+        e.preventDefault(); clearTimeout(ritardo); aggiorna();
+        const primo = ris.querySelector<HTMLElement>('.cc-v');
+        if (e.key === 'Enter') primo?.click(); else primo?.focus();
+      }
+    });
+    ris.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); inp.focus(); ris.hidden = true; return; }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      const voci = [...ris.querySelectorAll<HTMLElement>('.cc-v')];
+      const i = voci.indexOf(document.activeElement as HTMLElement);
+      if (e.key === 'ArrowUp' && i <= 0) inp.focus();
+      else voci[i + (e.key === 'ArrowDown' ? 1 : -1)]?.focus();
     });
     inp.addEventListener('search', () => { if (!inp.value) { pulisci(); ris.hidden = true; } });
     ris.addEventListener('click', (e) => {
@@ -168,7 +183,7 @@ const testi = es ? {
       if (!a) return;
       e.preventDefault(); ris.hidden = true; inp.blur(); vai(Number(a.dataset.segno));
     });
-    document.addEventListener('click', (e) => { if (!c.contains(e.target as Node)) ris.hidden = true; });
+    document.addEventListener('click', (e) => { if (!c.contains(e.target as Node)) { clearTimeout(ritardo); ris.hidden = true; } });
   }
 </script>
 

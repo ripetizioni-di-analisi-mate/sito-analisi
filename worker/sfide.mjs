@@ -6,9 +6,10 @@
 // Nomi mostrati agli altri studenti: il nome scelto per le classifiche, altrimenti il nome dell'account (solo la
 // prima parola); chi sceglie di non comparire risulta «Studente». Le email non escono mai dall'archivio.
 import { hasUsStudyPages } from '../src/data/stem-usa/catalog.mjs';
-import { LEGHE, LEGHE_EN, LEGA_GRUPPO, quoteLega, DUELLO, PERCENTILE_MINIMO } from '../src/data/sfide.ts';
+import { LEGHE, LEGHE_EN, LEGHE_ES, LEGA_GRUPPO, quoteLega, DUELLO, PERCENTILE_MINIMO } from '../src/data/sfide.ts';
 import { livelloDa, PUNTI } from '../src/data/livelli.ts';
 import { MATERIE } from '../src/data/materie.ts';
+import { MATERIE_ES, ARGOMENTI_ES } from '../src/data/materie-es.ts';
 import { MATERIE_EN } from '../src/data/materie-en.ts';
 import { nomeDallEmail } from './nomi.mjs';
 import { aggiungi, risposta, settimanaDi, giornoRoma } from './livelli.mjs';
@@ -18,8 +19,8 @@ import { classificaConBot, minutoLega } from './bot-lega.mjs';
 const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const casuale = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => ALFABETO[b % ALFABETO.length]).join('');
 const titoloMateria = (m, l = 'it') => (l === 'en' && MATERIE_EN[m]?.titolo) || MATERIE.find((x) => x.slug === m)?.titolo || m;
-const brevMateria = (m, l = 'it') => (l === 'en' && MATERIE_EN[m]?.breve) || MATERIE.find((x) => x.slug === m)?.breve || titoloMateria(m, l);
-const titoloArgomento = (m, a, l = 'it') => (l === 'en' && MATERIE_EN[m]?.argomenti?.[a]?.titolo) || MATERIE.find((x) => x.slug === m)?.argomenti.find((x) => x.slug === a)?.titolo || a;
+const brevMateria = (m, l = 'it') => (l === 'es' && MATERIE_ES[m]?.[0]) || (l === 'en' && MATERIE_EN[m]?.breve) || MATERIE.find((x) => x.slug === m)?.breve || titoloMateria(m, l);
+const titoloArgomento = (m, a, l = 'it') => (l === 'es' && (ARGOMENTI_ES[m + '/' + a] || ARGOMENTI_ES[a])) || (l === 'en' && MATERIE_EN[m]?.argomenti?.[a]?.titolo) || MATERIE.find((x) => x.slug === m)?.argomenti.find((x) => x.slug === a)?.titolo || a;
 
 // Inizio (in millisecondi) di un giorno 'AAAA-MM-GG' nel fuso di Roma: ora solare +01:00, ora legale +02:00.
 function inizioGiorno(g) {
@@ -32,12 +33,13 @@ function inizioGiorno(g) {
 const spostaGiorno = (g, n) => new Date(Date.parse(`${g}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 
 // Nome che vedono gli altri studenti.
-export function nomePubblico(u) {
-  if (!u || u.pubblico === 0) return 'Studente';
+export function nomePubblico(u, lingua = 'it') {
+  const anonimo = lingua === 'es' ? 'Estudiante' : 'Studente';
+  if (!u || u.pubblico === 0) return anonimo;
   const s = String(u.soprannome || '').trim();
   if (s) return s;
   const n = String(u.nome || '').trim().split(/\s+/)[0] || '';
-  return n ? n[0].toUpperCase() + n.slice(1) : (nomeDallEmail(u.email) || 'Studente');
+  return n ? n[0].toUpperCase() + n.slice(1) : (nomeDallEmail(u.email) || anonimo);
 }
 
 // ---------- tabelle ----------
@@ -138,11 +140,12 @@ export function entraInLega(ar, email) {
 }
 
 // La classifica di gioco include i concorrenti simulati. Esiti e sorpassi usano le sole righe di archivio.
-function gruppoDiGioco(ar, email, settimana, io, oggi, ora) {
+const nomiLeghe = (lingua) => lingua === 'es' ? LEGHE_ES : lingua === 'en' ? LEGHE_EN : LEGHE;
+function gruppoDiGioco(ar, email, settimana, io, oggi, ora, lingua) {
   const cl = classifiche(ar, settimana, io.lega, io.gruppo);
   const quote = quoteLega(cl.length, io.lega);
   const studenti = cl.map((m, i) => ({
-    nome: nomePubblico(m), io: m.email === email, exp: m.settimanali, livello: livelloDa(m.tot).livello,
+    nome: nomePubblico(m, lingua), io: m.email === email, exp: m.settimanali, livello: livelloDa(m.tot).livello,
     posizioneStudente: i + 1, zona: zonaLega(i, m.settimanali, cl.length, quote),
   }));
   const gruppo = classificaConBot(studenti, { settimana, lega: io.lega, gruppo: io.gruppo, oggi, minuto: minutoLega(ora) });
@@ -151,21 +154,20 @@ function gruppoDiGioco(ar, email, settimana, io, oggi, ora) {
 
 function statoLega(ar, c) {
   const { email } = c;
-  const l = c.lingua === 'en' ? 'en' : 'it';
-  const nomi = l === 'en' ? LEGHE_EN : LEGHE;
+  const nomi = nomiLeghe(c.lingua);
   const ora = Date.now(), oggi = giornoRoma(ora);
   const sett = settimanaDi(oggi)[0];
   const fine = inizioGiorno(spostaGiorno(sett, 7));
   const u = ar.riga('SELECT email, nome, soprannome, COALESCE(pubblico, 1) AS pubblico, COALESCE(lega, 0) AS lega, COALESCE(avvisi_lega, promemoria, 1) AS avvisi_lega, gm_manuale FROM utenti WHERE email = ?', email);
-  if (!u) return { errore: 'utente' };
+  if (!u) return { errore: c.lingua === 'es' ? 'Usuario no disponible.' : 'utente' };
   const io = ar.riga('SELECT * FROM leghe WHERE email = ? AND settimana = ?', email, sett);
   const esitoRiga = ar.riga('SELECT * FROM leghe_esiti WHERE email = ? AND settimana = ?', email, spostaGiorno(sett, -7));
   const esito = esitoRiga ? { posizione: esitoRiga.posizione, membri: esitoRiga.membri, da: esitoRiga.da, a: esitoRiga.a, nomeDa: nomi[esitoRiga.da], nomeA: nomi[esitoRiga.a] } : null;
   const base = {
-    leghe: nomi, fine, settimana: sett, nome: nomePubblico(u), soprannome: u.soprannome || '', pubblico: u.pubblico !== 0, avvisiLega: u.avvisi_lega !== 0, esito, gm: Boolean(u.gm_manuale),
+    leghe: nomi, fine, settimana: sett, nome: nomePubblico(u, c.lingua), soprannome: u.soprannome || '', pubblico: u.pubblico !== 0, avvisiLega: u.avvisi_lega !== 0, esito, gm: Boolean(u.gm_manuale),
   };
   if (!io) return { ...base, lega: u.lega, nomeLega: nomi[u.lega], attesa: true };
-  const { gruppo, conSimulati, quote } = gruppoDiGioco(ar, email, sett, io, oggi, ora);
+  const { gruppo, conSimulati, quote } = gruppoDiGioco(ar, email, sett, io, oggi, ora, c.lingua);
   return {
     ...base, lega: io.lega, nomeLega: nomi[io.lega], ...quote, conSimulati,
     gruppo: gruppo.map((m) => ({
@@ -180,24 +182,24 @@ function statoLega(ar, c) {
 // La lettura usa gli stessi nomi pubblici e gli stessi avversari della pagina studente.
 function osservaLega(ar, c) {
   const u = ar.riga('SELECT gm_manuale FROM utenti WHERE email = ? AND hash IS NOT NULL', c.email);
-  if (!u?.gm_manuale) return { errore: 'Il permesso GM non è attivo.', status: 403 };
+  if (!u?.gm_manuale) return { errore: c.lingua === 'es' ? 'El permiso de GM no está activo.' : 'Il permesso GM non è attivo.', status: 403 };
   if (!Number.isSafeInteger(c.lega) || c.lega < 0 || c.lega >= LEGHE.length ||
       (c.gruppo !== undefined && (!Number.isSafeInteger(c.gruppo) || c.gruppo < 1))) {
-    return { errore: 'Lega o gruppo non valido.', status: 400 };
+    return { errore: c.lingua === 'es' ? 'Liga o grupo no válido.' : 'Lega o gruppo non valido.', status: 400 };
   }
-  const nomi = c.lingua === 'en' ? LEGHE_EN : LEGHE;
+  const nomi = nomiLeghe(c.lingua);
   const ora = Date.now(), oggi = giornoRoma(ora), settimana = settimanaDi(oggi)[0];
   const gruppi = ar.righe(`SELECT l.gruppo AS numero, COUNT(*) AS membri
     FROM leghe l JOIN utenti u ON u.email = l.email
     WHERE l.settimana = ? AND l.lega = ? GROUP BY l.gruppo ORDER BY l.gruppo`, settimana, c.lega);
   const scelto = c.gruppo === undefined ? gruppi[0] : gruppi.find((g) => g.numero === c.gruppo);
-  if (c.gruppo !== undefined && !scelto) return { errore: 'Gruppo non disponibile.', status: 404 };
+  if (c.gruppo !== undefined && !scelto) return { errore: c.lingua === 'es' ? 'Grupo no disponible.' : 'Gruppo non disponibile.', status: 404 };
   const base = {
     gm: true, osservazione: true, leghe: nomi, lega: c.lega, nomeLega: nomi[c.lega], settimana,
     fine: inizioGiorno(spostaGiorno(settimana, 7)), gruppi, gruppoNumero: scelto?.numero ?? null, esito: null,
   };
   if (!scelto) return { ...base, attesa: true, gruppo: [], conSimulati: false, sale: 0, scende: 0 };
-  const { gruppo, conSimulati, quote } = gruppoDiGioco(ar, null, settimana, { lega: c.lega, gruppo: scelto.numero }, oggi, ora);
+  const { gruppo, conSimulati, quote } = gruppoDiGioco(ar, null, settimana, { lega: c.lega, gruppo: scelto.numero }, oggi, ora, c.lingua);
   return {
     ...base, attesa: false, ...quote, conSimulati,
     gruppo: gruppo.map((m) => ({
@@ -208,7 +210,7 @@ function osservaLega(ar, c) {
 
 // Il pannello del livello mostra la stessa posizione della classifica di gioco.
 export function riassuntoLega(ar, email, l = 'it') {
-  const nomi = l === 'en' ? LEGHE_EN : LEGHE;
+  const nomi = nomiLeghe(l);
   const ora = Date.now(), oggi = giornoRoma(ora);
   const sett = settimanaDi(oggi)[0];
   const io = ar.riga('SELECT lega, gruppo FROM leghe WHERE email = ? AND settimana = ?', email, sett);
@@ -216,7 +218,7 @@ export function riassuntoLega(ar, email, l = 'it') {
     const lega = ar.riga('SELECT COALESCE(lega, 0) AS l FROM utenti WHERE email = ?', email)?.l ?? 0;
     return { lega, nome: nomi[lega], posizione: null, membri: 0 };
   }
-  const { gruppo } = gruppoDiGioco(ar, email, sett, io, oggi, ora);
+  const { gruppo } = gruppoDiGioco(ar, email, sett, io, oggi, ora, l);
   return { lega: io.lega, nome: nomi[io.lega], posizione: gruppo.find((m) => m.io)?.pos ?? null, membri: gruppo.length };
 }
 
@@ -299,7 +301,7 @@ function onlineOra(ar) {
 function invitiPer(ar, email, l = 'it') {
   const ora = Date.now();
   return ar.righe("SELECT codice, a, materia, argomento FROM duelli WHERE b = ? AND stato = 'invito' AND scade > ? ORDER BY creato DESC LIMIT 3", email, ora)
-    .map((d) => ({ codice: d.codice, da: nomePubblico(utente(ar, d.a)), materia: brevMateria(d.materia, l), argomento: d.argomento ? titoloArgomento(d.materia, d.argomento, l) : null }));
+    .map((d) => ({ codice: d.codice, da: nomePubblico(utente(ar, d.a), l), materia: brevMateria(d.materia, l), argomento: d.argomento ? titoloArgomento(d.materia, d.argomento, l) : null }));
 }
 
 function lobby(ar, c) {
@@ -516,10 +518,13 @@ export async function gestisciSfide(req, env, ctx, p, h) {
   const POST = req.method === 'POST';
   const { json, aDO, utenteCollegato, catalogoDomande, domandeDi, linguaDi } = h;
   const corpo = POST ? await req.clone().json().catch(() => ({})) : {};
-  const l = linguaDi(corpo.lingua || new URL(req.url).searchParams.get('l'));
+  const parametri = new URL(req.url).searchParams;
+  const lingua = corpo.lingua || parametri.get('l') || parametri.get('lingua');
+  const es = lingua === 'es' && (p.startsWith('/api/lega') || p === '/api/simulazione/esito');
+  const l = es ? 'es' : linguaDi(lingua);
   const headersGM = { 'cache-control': 'private, no-store' };
   if (p === '/api/lega/gm' && req.method !== 'GET') {
-    return json({ errore: 'Metodo non consentito.' }, 405, { ...headersGM, allow: 'GET' });
+    return json({ errore: es ? 'Método no permitido.' : 'Metodo non consentito.' }, 405, { ...headersGM, allow: 'GET' });
   }
 
   // ----- percentile delle simulazioni (anche senza account) -----
@@ -528,23 +533,23 @@ export async function gestisciSfide(req, env, ctx, p, h) {
     const chi = await sha(`c|${await impronta(req, io)}`); // solo un'impronta: nessun dato personale nell'archivio
     const { materia, inizio, voto, n } = corpo;
     const materiaConSimulazione = MATERIE.some((m) => m.slug === materia) || hasUsStudyPages(materia);
-    if (!materiaConSimulazione || !Number.isFinite(voto) || voto < 0 || voto > 30 || !Number.isFinite(inizio) || !(n >= 3 && n <= 6)) return json({ errore: 'dati' }, 400);
+    if (!materiaConSimulazione || !Number.isFinite(voto) || voto < 0 || voto > 30 || !Number.isFinite(inizio) || !(n >= 3 && n <= 6)) return json({ errore: es ? 'Datos del simulacro no válidos.' : 'dati' }, 400);
     const id = await sha(`t|${chi}|${materia}|${inizio}`);
     return json(await aDO(env, '/sfi-percentile', { tipo: 'trentesimi', chiave: materia, id, valore: Math.round(voto * 2) / 2, chi, aggiorna: true }), 200, { 'cache-control': 'no-store' });
   }
 
   // ----- da qui serve l'account -----
   const io = await utenteCollegato(env, req).catch(() => null);
-  if (!io) return json({ errore: l === 'en' ? 'Log in to take part.' : 'Accedi per partecipare.', ospite: true }, 401, p === '/api/lega/gm' ? headersGM : {});
+  if (!io) return json({ errore: es ? 'Inicia sesión para participar.' : l === 'en' ? 'Log in to take part.' : 'Accedi per partecipare.', ospite: true }, 401, p === '/api/lega/gm' ? headersGM : {});
   const materieQuizBloccate = (h.materieQuizRiservate ?? []).filter((materia) => !io.materie?.includes(materia));
 
   if (p === '/api/lega/gm') {
-    if (!io.gm) return json({ errore: 'Il permesso GM non è attivo.' }, 403, headersGM);
+    if (!io.gm) return json({ errore: es ? 'El permiso de GM no está activo.' : 'Il permesso GM non è attivo.' }, 403, headersGM);
     const params = new URL(req.url).searchParams;
     const lega = params.get('lega'), gruppo = params.get('gruppo');
     if (params.getAll('lega').length !== 1 || !/^[0-9]$/.test(lega || '') || Number(lega) >= LEGHE.length ||
         (params.has('gruppo') && (params.getAll('gruppo').length !== 1 || !/^[1-9][0-9]*$/.test(gruppo || '') || !Number.isSafeInteger(Number(gruppo))))) {
-      return json({ errore: 'Lega o gruppo non valido.' }, 400, headersGM);
+      return json({ errore: es ? 'Liga o grupo no válido.' : 'Lega o gruppo non valido.' }, 400, headersGM);
     }
     const dati = await aDO(env, '/sfi-lega-gm', { email: io.email, lingua: l, lega: Number(lega), ...(gruppo === null ? {} : { gruppo: Number(gruppo) }) });
     return json(dati, dati.status || 200, headersGM);

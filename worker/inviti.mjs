@@ -80,8 +80,10 @@ export function archivioInviti(o, pathname, c) {
       if (nuovo) {
         const id = 'GRAZIE-' + crypto.randomUUID();
         o.sql.exec("INSERT INTO sconti_invito (id,email,tipo,amico,codice,creato) VALUES (?,?,'premio',?,?,?)", id, invitante, c.email, id, ora);
+        const lingua = o.riga('SELECT lingua FROM utenti WHERE email = ?', invitante)?.lingua;
+        return { invitante, lingua };
       }
-      return { invitante: nuovo ? invitante : null };
+      return { invitante: null };
     }
     case '/inv-elenco': // per la dashboard
       return {
@@ -100,8 +102,18 @@ export async function scontoInvito(env, aDO, io, materia) {
 }
 
 // ---------- email a chi ha invitato ----------
-async function avvisaPremio(env, a, origine) {
-  const messaggio = componiEmail({
+async function avvisaPremio(env, a, origine, lingua) {
+  const messaggio = componiEmail(lingua === 'es' ? {
+    lingua: 'es',
+    subject: `Tu recompensa por invitar a un amigo · ${SCONTO_INVITO} % de descuento`,
+    titolo: 'Ya tienes tu recompensa', categoria: 'Invita a un amigo', bronzo: true,
+    anteprima: 'Tienes un descuento en la próxima asignatura que compres.',
+    righe: ['Hola,', 'Una persona a la que invitaste acaba de desbloquear una asignatura. Ya tienes la recompensa en tu cuenta.'],
+    scheda: { valore: `−${SCONTO_INVITO} %`, nota: 'En la próxima asignatura que compres' },
+    dopo: ['Inicia sesión con esta cuenta y el descuento se aplicará al pagar.'],
+    pulsante: ['Elige una asignatura', `${origine}/es/prezzi`],
+    motivo: 'Recibes este correo porque has conseguido una recompensa por una invitación.',
+  } : {
     subject: `Il tuo premio Invita un amico · ${SCONTO_INVITO}% di sconto`,
     titolo: 'Hai ricevuto il premio invito', categoria: 'Invita un amico', bronzo: true,
     anteprima: 'Lo sconto è disponibile sul tuo prossimo acquisto di una materia.',
@@ -125,7 +137,7 @@ export async function registraInvitato(env, aDO, email, codiceCookie) {
 // Registra il premio prima di inviare la notifica. Una seconda conferma dello stesso ordine non lo duplica.
 export async function dopoAcquistoMateria(env, aDO, origine, { email, transazione, sconto }) {
   const r = await aDO(env, '/inv-acquisto', { email, transazione, sconto: sconto || null, premia: invitiAttivi(env) });
-  if (r.invitante) await avvisaPremio(env, r.invitante, origine);
+  if (r.invitante) await avvisaPremio(env, r.invitante, origine, r.lingua);
 }
 
 // ---------- percorsi del Worker ----------
@@ -133,23 +145,24 @@ export async function dopoAcquistoMateria(env, aDO, origine, { email, transazion
 export async function gestisciInviti(req, env, ctx, p, h) {
   const { aDO, json } = h;
   const url = new URL(req.url);
+  const es = url.searchParams.get('lingua') === 'es';
 
   // /invito/<CODICE>: il cookie dell'invito e poi la pagina che spiega lo sconto
   const m = p.match(/^\/invito\/([A-Za-z0-9]{4,12})\/?$/);
   if (m && req.method === 'GET') {
     const codice = m[1].toUpperCase();
-    const head = new Headers({ location: '/invito', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
+    const head = new Headers({ location: es ? '/es/invito' : '/invito', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
     if (FORMATO_INVITO.test(codice)) head.append('set-cookie', `invito=${codice}; Path=/; Max-Age=${GIORNI_COOKIE_INVITO * 86400}; Secure; SameSite=Lax`);
     return new Response(null, { status: 302, headers: head });
   }
 
   if (p === '/api/invito' && req.method === 'GET') {
     const io = await h.utenteCollegato(env, req).catch(() => null);
-    if (!io) return json({ errore: 'non collegato' }, 401);
+    if (!io) return json({ errore: es ? 'Inicia sesión.' : 'non collegato' }, 401);
     if (!invitiAttivi(env)) return json({ attivo: false });
     const { codice } = await aDO(env, '/inv-codice', { email: io.email });
     const stato = await aDO(env, '/inv-stato', { email: io.email });
-    return json({ attivo: true, percentuale: SCONTO_INVITO, ...stato, codice, link: codice ? `${url.origin}/invito/${codice}` : null });
+    return json({ attivo: true, percentuale: SCONTO_INVITO, ...stato, codice, link: codice ? `${url.origin}/invito/${codice}${es ? '?lingua=es' : ''}` : null });
   }
 
   if (p === '/api/sconto' && req.method === 'GET') {

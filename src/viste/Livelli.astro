@@ -1,5 +1,5 @@
 ---
-// Regole di livelli e punti esperienza, scritte a partire da src/data/livelli.ts (italiano e inglese).
+// Regole di livelli e punti esperienza, scritte a partire da src/data/livelli.ts (italiano, inglese e spagnolo).
 import Base from '../layouts/Base.astro';
 import { link, type Lingua } from '../i18n';
 import { stemmaSVG, RANGHI, ROMANI } from '../../worker/stemmi.mjs';
@@ -8,43 +8,52 @@ import { FASCE, sogliaLivello, PUNTI, OBIETTIVI, TRAGUARDI_FISSI, PUNTI_MATERIA_
 interface Props { lingua: Lingua }
 const { lingua } = Astro.props;
 const en = lingua === 'en';
-const XP = en ? 'XP' : 'EXP';
-const num = (x: number) => x.toLocaleString(en ? 'en-US' : 'it-IT');
+const es = lingua === 'es';
+const XP = en || es ? 'XP' : 'EXP';
+const num = (x: number) => x.toLocaleString(es ? 'es-ES' : en ? 'en-US' : 'it-IT');
 const puntiObiettivi = Object.values(OBIETTIVI).map((o) => o.punti);
 // EXP dei blocchi di 10 minuti nella prima ora di studio di fila (10, 10, 20, 30, 40, 50)
 const blocchi = Array.from({ length: 6 }, (_, b) => Array.from({ length: 10 }, (_, k) => puntiMinuto(b * 10 + k + 1)).reduce((x, y) => x + y, 0));
 const primaOra = blocchi.reduce((x, y) => x + y, 0);
 const [prima, cento, ore] = TRAGUARDI_FISSI;
-const titolo = en ? 'Levels and points' : 'Livelli e punti';
+const titolo = es ? 'Niveles y puntos' : en ? 'Levels and points' : 'Livelli e punti';
 ---
 <Base titolo={titolo} percorso={[{ titolo }]} lingua={lingua}
-  descrizione={en ? 'How you earn experience points (XP) studying on the site, the 100 levels, weekly goals and milestones.' : 'Come si guadagnano i punti esperienza (EXP) studiando sul sito, i 100 livelli, gli obiettivi della settimana e i traguardi.'}>
+  descrizione={es ? 'Cómo ganar puntos de experiencia (XP) mientras estudias, avanzar por los 100 niveles y alcanzar los objetivos semanales y los logros.' : en ? 'How you earn experience points (XP) studying on the site, the 100 levels, weekly goals and milestones.' : 'Come si guadagnano i punti esperienza (EXP) studiando sul sito, i 100 livelli, gli obiettivi della settimana e i traguardi.'}>
   <article class="pagina-livelli">
     <h1>{titolo}</h1>
-    {en ? (
+    {es ? (
+      <p class="sommario">Con una cuenta, ganas puntos de experiencia (XP) al estudiar la teoría, practicar con los ejercicios y responder a las preguntas cronometradas. Tus puntos se guardan en la cuenta y te permiten subir de nivel. Las respuestas incorrectas valen cero puntos.</p>
+    ) : en ? (
       <p class="sommario">With an account you earn experience points (XP) while you study on the site: reading the theory and the exercises and answering the timed questions. Points raise your level and stay saved in your account. A wrong answer is worth zero points.</p>
     ) : (
       <p class="sommario">Chi ha un account accumula punti esperienza (EXP) mentre studia sul sito: leggendo la teoria e gli esercizi e rispondendo alle domande a tempo. I punti fanno salire di livello e restano salvati nell’account. Una risposta sbagliata vale zero punti.</p>
     )}
 
-    <h2>{en ? 'How you earn points' : 'Come si guadagnano i punti'}</h2>
+    <h2>{es ? 'Cómo ganar puntos' : en ? 'How you earn points' : 'Come si guadagnano i punti'}</h2>
     <dl class="tabella-punti">
-      <div><dt>{en ? 'Correct answer to a timed question' : 'Risposta corretta a una domanda a tempo'}</dt><dd>{PUNTI.corretta} {XP}</dd></div>
-      <div><dt>{en ? 'Correct answer given within the first minute' : 'Risposta corretta data nel primo minuto'}</dt><dd>+{PUNTI.veloce} {XP}</dd></div>
-      <div><dt>{en ? 'Exercise to do solved, with the answer checked by the site (once per exercise)' : 'Esercizio da fare risolto, con la risposta verificata dal sito (una volta per esercizio)'}</dt><dd>{PUNTI.esercizio} {XP}</dd></div>
-      <div><dt>{en ? `Each of the first ${STUDIO.primiMinuti} minutes of active study in a row` : `Ogni minuto dei primi ${STUDIO.primiMinuti} di studio attivo di fila`}</dt><dd>1 {XP}</dd></div>
-      <div><dt>{en ? `Each minute after that: one more point every ${STUDIO.ogniMinuti} minutes` : `Ogni minuto successivo: un punto in più ogni ${STUDIO.ogniMinuti} minuti`}</dt><dd>{en ? `up to ${STUDIO.maxMinuto}` : `fino a ${STUDIO.maxMinuto}`} {XP}</dd></div>
-      <div><dt>{en ? 'Every hour of study in a row' : 'Ogni ora di studio di fila'}</dt><dd>+{STUDIO.premioOra} {XP}</dd></div>
-      <div><dt>{en ? `Duel won (first ${DUELLO.premiAlGiorno} duels of the day; ${DUELLO.pareggio} XP each for a draw)` : <>Duello vinto (primi {DUELLO.premiAlGiorno} duelli del giorno; {DUELLO.pareggio} EXP a testa in caso di parità)</>}</dt><dd>+{DUELLO.vittoria} {XP}</dd></div>
-      <div><dt>{en ? 'Weekly goal completed' : 'Obiettivo della settimana completato'}</dt><dd>{Math.min(...puntiObiettivi)}–{Math.max(...puntiObiettivi)} {XP}</dd></div>
+      <div><dt>{es ? 'Respuesta correcta a una pregunta cronometrada' : en ? 'Correct answer to a timed question' : 'Risposta corretta a una domanda a tempo'}</dt><dd>{PUNTI.corretta} {XP}</dd></div>
+      <div><dt>{es ? 'Puntos extra por acertar en el primer minuto' : en ? 'Correct answer given within the first minute' : 'Risposta corretta data nel primo minuto'}</dt><dd>+{PUNTI.veloce} {XP}</dd></div>
+      <div><dt>{es ? 'Ejercicio resuelto con verificación automática de la respuesta (una vez por ejercicio)' : en ? 'Exercise to do solved, with the answer checked by the site (once per exercise)' : 'Esercizio da fare risolto, con la risposta verificata dal sito (una volta per esercizio)'}</dt><dd>{PUNTI.esercizio} {XP}</dd></div>
+      <div><dt>{es ? `Cada uno de los primeros ${STUDIO.primiMinuti} minutos consecutivos de estudio activo` : en ? `Each of the first ${STUDIO.primiMinuti} minutes of active study in a row` : `Ogni minuto dei primi ${STUDIO.primiMinuti} di studio attivo di fila`}</dt><dd>1 {XP}</dd></div>
+      <div><dt>{es ? `Cada minuto adicional. Ganas un punto más por minuto cada ${STUDIO.ogniMinuti} minutos` : en ? `Each minute after that: one more point every ${STUDIO.ogniMinuti} minutes` : `Ogni minuto successivo: un punto in più ogni ${STUDIO.ogniMinuti} minuti`}</dt><dd>{es ? `hasta ${STUDIO.maxMinuto}` : en ? `up to ${STUDIO.maxMinuto}` : `fino a ${STUDIO.maxMinuto}`} {XP}</dd></div>
+      <div><dt>{es ? 'Cada hora de estudio sin interrupción' : en ? 'Every hour of study in a row' : 'Ogni ora di studio di fila'}</dt><dd>+{STUDIO.premioOra} {XP}</dd></div>
+      <div><dt>{es ? `Victoria en uno de los primeros ${DUELLO.premiAlGiorno} duelos del día (en caso de empate, ${DUELLO.pareggio} XP para cada participante)` : en ? `Duel won (first ${DUELLO.premiAlGiorno} duels of the day; ${DUELLO.pareggio} XP each for a draw)` : <>Duello vinto (primi {DUELLO.premiAlGiorno} duelli del giorno; {DUELLO.pareggio} EXP a testa in caso di parità)</>}</dt><dd>+{DUELLO.vittoria} {XP}</dd></div>
+      <div><dt>{es ? 'Objetivo semanal cumplido' : en ? 'Weekly goal completed' : 'Obiettivo della settimana completato'}</dt><dd>{Math.min(...puntiObiettivi)}–{Math.max(...puntiObiettivi)} {XP}</dd></div>
     </dl>
-    <p>{en
-      ? `Study in a row is worth more and more: in an hour the blocks of ten minutes are worth ${blocchi.join(', ')} XP, that is ${primaOra} XP, plus the ${STUDIO.premioOra} XP reward for the hour. From then on every ten minutes are worth ${10 * STUDIO.maxMinuto} XP. After ${STUDIO.pausaMinuti} minutes without study the count starts again from 1 XP per minute. There is no daily limit.`
+    <p>{es
+      ? `Cuanto más tiempo estudies seguido, más puntos ganas. Durante la primera hora, cada bloque de diez minutos suma, por orden, ${blocchi.join(', ')} XP. En total son ${primaOra} XP, más ${STUDIO.premioOra} XP por completar la hora. A partir de entonces, cada diez minutos ganas ${10 * STUDIO.maxMinuto} XP. Tras ${STUDIO.pausaMinuti} minutos sin estudiar, vuelves a ganar 1 XP por minuto. No hay límite diario.`
+      : en ? `Study in a row is worth more and more: in an hour the blocks of ten minutes are worth ${blocchi.join(', ')} XP, that is ${primaOra} XP, plus the ${STUDIO.premioOra} XP reward for the hour. From then on every ten minutes are worth ${10 * STUDIO.maxMinuto} XP. After ${STUDIO.pausaMinuti} minutes without study the count starts again from 1 XP per minute. There is no daily limit.`
       : `Lo studio di fila vale sempre di più: in un'ora i blocchi da dieci minuti valgono ${blocchi.join(', ')} EXP, cioè ${primaOra} EXP, più il premio di ${STUDIO.premioOra} EXP per l'ora. Da lì in avanti ogni dieci minuti valgono ${10 * STUDIO.maxMinuto} EXP. Dopo ${STUDIO.pausaMinuti} minuti senza studio il conteggio riparte da 1 EXP al minuto. Non c'è un limite giornaliero.`}</p>
-    <p>{en ? 'Each question has two minutes. As soon as you confirm the answer, the full explanation appears with the points earned. When you end the session, the summary shows the active study time, the correct answers and the points earned.' : 'Ogni domanda ha due minuti di tempo. Dopo la conferma della risposta compare subito la spiegazione completa, con i punti ottenuti. Quando si termina la sessione, il riepilogo mostra il tempo di studio attivo, le risposte corrette e i punti guadagnati.'}</p>
+    <p>{es ? 'Tienes dos minutos para responder a cada pregunta. Al confirmar la respuesta, verás la explicación completa y los puntos obtenidos. Al terminar la sesión, el resumen muestra el tiempo de estudio activo, los aciertos y los puntos que has ganado.' : en ? 'Each question has two minutes. As soon as you confirm the answer, the full explanation appears with the points earned. When you end the session, the summary shows the active study time, the correct answers and the points earned.' : 'Ogni domanda ha due minuti di tempo. Dopo la conferma della risposta compare subito la spiegazione completa, con i punti ottenuti. Quando si termina la sessione, il riepilogo mostra il tempo di studio attivo, le risposte corrette e i punti guadagnati.'}</p>
 
-    <h2>{en ? 'Points only for those who are studying' : 'Punti solo a chi sta studiando'}</h2>
-    {en ? (
+    <h2>{es ? 'Qué cuenta como estudio activo' : en ? 'Points only for those who are studying' : 'Punti solo a chi sta studiando'}</h2>
+    {es ? (
+      <>
+        <p>El tiempo de estudio solo cuenta mientras utilizas una página de teoría, ejercicios resueltos, ejercicios para practicar o preguntas cronometradas en primer plano. Puedes desplazarte por el texto, tocar la pantalla o abrir una solución. Tras dos minutos de inactividad, el contador se detiene hasta que vuelvas a interactuar con la página. Las pestañas en segundo plano no acumulan tiempo.</p>
+        <p>Las preguntas que ya hayas acertado en los últimos {PUNTI.giorniDimezzati} días valen la mitad de los puntos. El sitio verifica las respuestas en el servidor.</p>
+      </>
+    ) : en ? (
       <>
         <p>Study time counts only while a theory, worked-example, exercise or timed-question page is open in the foreground and you are using it: scrolling the text, tapping the screen, opening a solution. After two minutes without activity the count stops, and it restarts with the next action. A page left open in another tab does not collect time.</p>
         <p>A question already answered correctly in the previous {PUNTI.giorniDimezzati} days is worth half the points. Answers are checked by the site, not by the browser.</p>
@@ -56,8 +65,10 @@ const titolo = en ? 'Levels and points' : 'Livelli e punti';
       </>
     )}
 
-    <h2>{en ? 'The levels' : 'I livelli'}</h2>
-    {en ? (
+    <h2>{es ? 'Los niveles' : en ? 'The levels' : 'I livelli'}</h2>
+    {es ? (
+      <p>Hay 100 niveles. Para pasar del nivel <i>n</i> al nivel <i>n</i> + 1 necesitas 60 + 10 · (<i>n</i> − 1) XP. Para el primer ascenso necesitas 60 XP y para cada ascenso posterior, 10 XP más. Cada diez niveles cambia el título y el material del escudo, del bronce al diamante. Cada título tiene tres grados, I, II y III. Al subir de grado, el escudo gana un galón.</p>
+    ) : en ? (
       <p>There are 100 levels. Going from level <i>n</i> to level <i>n</i> + 1 takes 60 + 10 · (<i>n</i> − 1) XP: the first step takes 60 XP and each following level takes 10 more. The title changes every ten levels and the crest moves to a more precious material, from bronze to diamond. Each title has three grades, I, II and III, one every three levels: at each grade the crest gets one more chevron.</p>
     ) : (
       <p>I livelli sono 100. Per passare dal livello <i>n</i> al livello <i>n</i> + 1 servono 60 + 10 · (<i>n</i> − 1) EXP: il primo passaggio richiede 60 EXP e ogni livello successivo ne richiede 10 in più. Ogni dieci livelli cambia il titolo e lo stemma passa a un materiale più prezioso, dal bronzo al diamante. Ogni titolo ha tre gradi, I, II e III, uno ogni tre livelli: a ogni grado lo stemma riceve un gallone in più.</p>
@@ -67,12 +78,12 @@ const titolo = en ? 'Levels and points' : 'Livelli e punti';
         const gradi = [[f.da, f.da + 2], [f.da + 3, f.da + 5], [f.da + 6, f.a]];
         return (
           <li>
-            <strong>{en ? f.nomeEn : f.nome} · {en ? RANGHI[i].en : RANGHI[i].it}</strong>
-            <em>{en ? f.fraseEn : f.frase}</em>
-            <span>{en ? `from ${num(sogliaLivello(f.da))} XP` : `da ${num(sogliaLivello(f.da))} EXP`}</span>
+            <strong>{es ? f.nomeEs : en ? f.nomeEn : f.nome} · {es ? RANGHI[i].es : en ? RANGHI[i].en : RANGHI[i].it}</strong>
+            <em>{es ? f.fraseEs : en ? f.fraseEn : f.frase}</em>
+            <span>{es ? `desde ${num(sogliaLivello(f.da))} XP` : en ? `from ${num(sogliaLivello(f.da))} XP` : `da ${num(sogliaLivello(f.da))} EXP`}</span>
             <span class="gradi-fascia">
               {gradi.map(([da, a], g) => (
-                <span class="grado-fascia"><span class="fascia-stemma" set:html={stemmaSVG(i + 1, { perc: 100, id: `r${i}g${g}`, grado: g + 1 })} /><b>{ROMANI[g]}</b><small>{en ? `levels ${da}–${a}` : `livelli ${da}–${a}`}</small></span>
+                <span class="grado-fascia"><span class="fascia-stemma" set:html={stemmaSVG(i + 1, { perc: 100, id: `r${i}g${g}`, grado: g + 1 })} /><b>{ROMANI[g]}</b><small>{es ? `niveles ${da}–${a}` : en ? `levels ${da}–${a}` : `livelli ${da}–${a}`}</small></span>
               ))}
             </span>
           </li>
@@ -80,8 +91,14 @@ const titolo = en ? 'Levels and points' : 'Livelli e punti';
       })}
     </ul>
 
-    <h2>{en ? 'Goals and milestones' : 'Obiettivi e traguardi'}</h2>
-    {en ? (
+    <h2>{es ? 'Objetivos y logros' : en ? 'Goals and milestones' : 'Obiettivi e traguardi'}</h2>
+    {es ? (
+      <>
+        <p>Cada lunes recibes tres objetivos semanales relacionados con los temas que estudias. Al completar un objetivo, sus puntos se suman a tu total.</p>
+        <p>Los logros se guardan en tu cuenta y también dan puntos. Tu primer acierto vale {prima.punti} XP. Al llegar a cien aciertos ganas {cento.punti} XP, y al completar diez horas de estudio, {ore.punti} XP. Si practicas todos los temas de una asignatura al menos una vez, ganas {PUNTI_MATERIA_COMPLETA} XP.</p>
+        <p>Cada diez niveles obtienes un logro que vale 5 XP por cada nivel alcanzado. Ganas 50 XP en el nivel 10, 100 XP en el nivel 20 y así sucesivamente hasta los 500 XP del nivel 100.</p>
+      </>
+    ) : en ? (
       <>
         <p>Every Monday your account receives three goals for the week, tied to the topics you are working on. A completed goal adds its points to your total.</p>
         <p>Milestones stay in your account and also give points: the first correct answer {prima.punti} XP, one hundred correct answers {cento.punti} XP, ten hours of study {ore.punti} XP, every topic of a subject tried at least once {PUNTI_MATERIA_COMPLETA} XP. Every ten levels you reach a milestone worth 5 XP per level: 50 XP at level 10, 100 at level 20, up to 500 at level 100.</p>
@@ -92,6 +109,6 @@ const titolo = en ? 'Levels and points' : 'Livelli e punti';
         <p>I traguardi restano nell’account e danno anch’essi punti: la prima risposta corretta {prima.punti} EXP, cento risposte corrette {cento.punti} EXP, dieci ore di studio {ore.punti} EXP, ogni argomento di una materia provato almeno una volta {PUNTI_MATERIA_COMPLETA} EXP. Ogni dieci livelli si ottiene un traguardo che vale 5 EXP per livello raggiunto: 50 EXP al livello 10, 100 al livello 20, fino a 500 al livello 100.</p>
       </>
     )}
-    <p class="ingresso-azioni"><a class="bottone-primario" href={link(lingua, '/account') + '#percorso'}>{en ? 'Your progress' : 'Il tuo percorso'}</a></p>
+    <p class="ingresso-azioni"><a class="bottone-primario" href={link(lingua, '/account') + '#percorso'}>{es ? 'Tu progreso' : en ? 'Your progress' : 'Il tuo percorso'}</a></p>
   </article>
 </Base>

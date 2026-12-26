@@ -69,6 +69,7 @@ const configurazione = JSON.stringify({ lingua, pref, materie, js }).replace(/</
             <div><strong id="exp-accumulata"></strong><span>{fr ? 'Expérience' : es ? 'Experiencia' : de ? 'Erfahrung' : en ? 'Experience' : 'Esperienza'}</span></div>
             <div><strong id="giorni-esame"></strong><span id="esame-etichetta"></span></div>
           </div>
+          {es && <p class="account-nota"><a href="/es/lega">Liga semanal</a> · <a href="/es/livelli-e-punti">Niveles y puntos</a></p>}
         </div>
       </section>
 
@@ -88,7 +89,7 @@ const configurazione = JSON.stringify({ lingua, pref, materie, js }).replace(/</
             <button class="bottone-secondario" type="submit">{t.aggiornaPassword}</button>
           </form></details>
           <form class="ac-riga ac-preferenze" id="form-preferenze-email">
-            <label class="account-email-spunta"><span>{fr ? 'Rappels de révision par e-mail (en anglais)' : es ? 'Recordatorios de estudio por correo (en inglés)' : de ? 'Lernerinnerungen per E-Mail (Englisch)' : en ? 'Reminders to pick up where I left off' : 'Promemoria per riprendere da dove ero'}</span><input name="studio" type="checkbox" role="switch" disabled /></label>
+            <label class="account-email-spunta"><span>{fr ? 'Rappels de révision par e-mail (en anglais)' : es ? 'Recordatorios de estudio por correo electrónico' : de ? 'Lernerinnerungen per E-Mail (Englisch)' : en ? 'Reminders to pick up where I left off' : 'Promemoria per riprendere da dove ero'}</span><input name="studio" type="checkbox" role="switch" disabled /></label>
             <button type="submit" hidden disabled>{t.salva}</button>
             <p class="esito-modulo" id="esito-email" role="status"></p>
           </form>

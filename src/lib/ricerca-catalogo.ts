@@ -2,6 +2,7 @@ import { getCollection } from 'astro:content';
 import { MATERIE_ES_COMPLETE } from '../data/materiali-es.mjs';
 import { RIPASSO, RIPASSO_OGGI } from '../data/livelli';
 import { link, materieL } from '../i18n';
+import { nomiAllenamento } from './allenamento.mjs';
 import { paginaLocalizzata, type LinguaCatalogo } from './lingue-sito';
 
 export async function indiceRicercaCatalogo(lingua: LinguaCatalogo) {
@@ -39,8 +40,9 @@ export async function indiceRicercaCatalogo(lingua: LinguaCatalogo) {
       if (paginaLocalizzata('es', '/studio-guidato' + base)) aggiungi('Estudio guiado · ' + m, m, '/studio-guidato' + base);
       if (paginaLocalizzata('es', '/formulari' + base)) aggiungi('Formulario de ' + m, m, '/formulari' + base, 'fórmulas pdf', 'argomenti');
       aggiungi('Teoremas y definiciones · ' + m, m, base + '/teoremi', '', 'argomenti');
-      aggiungi('Simulacro de examen · ' + m, m, base + '/simulazione');
-      aggiungi('Práctica de examen · ' + m, m, base + '/' + RIPASSO + '/domande');
+      const nomi = nomiAllenamento(corso, 'es');
+      aggiungi(nomi.simulazione + ' · ' + m, m, base + '/simulazione', 'simulacro de examen');
+      aggiungi(nomi.ripasso + ' · ' + m, m, base + '/' + RIPASSO + '/domande', 'práctica de examen');
       aggiungi('Repaso de hoy · ' + m, m, base + '/' + RIPASSO_OGGI + '/domande');
     }
   }

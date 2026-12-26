@@ -1,0 +1,74 @@
+---
+// «Invita un amico»: pagina d'arrivo del link /invito/<CODICE> (il Worker mette il cookie e porta qui)
+// e regole dello sconto del 15% a entrambi (src/data/inviti.ts, worker/inviti.mjs).
+import Base from '../layouts/Base.astro';
+import { materieL, link } from '../i18n';
+import PREZZI from '../data/prezzi.json';
+import { SCONTO_INVITO, GIORNI_COOKIE_INVITO } from '../data/inviti';
+
+interface Props { lingua: 'it' | 'es' }
+const { lingua } = Astro.props;
+const es = lingua === 'es';
+const catalogo = materieL(lingua);
+const materie = Object.entries(PREZZI as Record<string, number>)
+  .map(([slug, prezzo]) => ({ m: catalogo.find((x) => x.slug === slug && x.attiva), prezzo }))
+  .filter((x) => x.m)
+  .map(({ m, prezzo }) => ({ slug: m!.slug, titolo: m!.titolo, prezzo, scontato: Math.round(prezzo * (100 - SCONTO_INVITO)) / 100 }));
+const euro = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(2).replace('.', ','));
+---
+<Base
+  titolo={es ? `Invita a un amigo y consigue un ${SCONTO_INVITO} % de descuento para los dos` : `Invita un amico: ${SCONTO_INVITO}% di sconto a entrambi`}
+  descrizione={es ? `Quien se registre con tu enlace tendrá un ${SCONTO_INVITO} % de descuento en su primera asignatura y tú recibirás un ${SCONTO_INVITO} % en la próxima.` : `Con il link personale del tuo account, chi si iscrive ha il ${SCONTO_INVITO}% di sconto sul primo acquisto di una materia e tu ricevi il ${SCONTO_INVITO}% sul prossimo.`}
+  seo={{ noindex: true, soloQuestaLingua: true, senzaInglese: true }}
+  lingua={lingua}
+>
+  <p class="sopratitolo">{es ? 'Invita a un amigo' : 'Invita un amico'}</p>
+  <h1>{es ? `Un ${SCONTO_INVITO} % de descuento para ti y para quien invites` : `${SCONTO_INVITO}% di sconto a chi inviti e a te`}</h1>
+
+  <div class="invito-arrivo" id="invito-arrivo" hidden>
+    <p class="invito-arrivo-titolo">{es ? 'Has recibido la invitación de un amigo' : "Sei arrivato con l'invito di un amico"}</p>
+    <p>{es ? `Tienes un ${SCONTO_INVITO} % de descuento en la primera asignatura que compres. Crea tu cuenta y el descuento se aplicará automáticamente al pagar.` : `Sul primo acquisto di una materia del sito hai il ${SCONTO_INVITO}% di sconto. Lo sconto si applica da solo al pagamento, dopo la creazione dell'account.`}</p>
+  </div>
+
+  <h2>{es ? 'Cómo funciona' : 'Come funziona'}</h2>
+  <ol class="invito-passi">
+    {es ? <>
+      <li>Cada estudiante tiene un enlace personal en <a href={link(lingua, '/account')}>su cuenta</a>.</li>
+      <li>Quien abra el enlace y cree una cuenta nueva en un plazo de {GIORNI_COOKIE_INVITO} días tendrá un <strong>{SCONTO_INVITO} % de descuento</strong> en la primera asignatura que compre.</li>
+      <li>Cuando tu amigo desbloquee una asignatura, recibirás un descuento del {SCONTO_INVITO} % para la siguiente asignatura que compres. Te avisaremos por correo electrónico. Recibirás un descuento por cada amigo que compre y se aplicará automáticamente al pagar.</li>
+    </> : <>
+      <li>Ogni studente con un account ha un link personale, nella pagina <a href="/account">Account</a>.</li>
+      <li>Chi apre il link e crea un account nuovo entro {GIORNI_COOKIE_INVITO} giorni ha il <strong>{SCONTO_INVITO}% di sconto</strong> sul primo acquisto di una materia.</li>
+      <li>Quando l'amico sblocca una materia, chi lo ha invitato riceve uno sconto del {SCONTO_INVITO}% sul prossimo acquisto di una materia, con un'email di avviso. Gli sconti sono uno per ogni amico che compra e si applicano da soli al pagamento.</li>
+    </>}
+  </ol>
+
+  <h2>{es ? 'Asignaturas y precios con descuento' : 'Le materie e il prezzo con lo sconto'}</h2>
+  <ul class="invito-materie">
+    {materie.map((x) => (
+      <li><a href={link(lingua, '/' + x.slug)}>{x.titolo}</a><span>{x.prezzo} € · {es ? 'con la invitación' : "con l'invito"} {euro(x.scontato)} €</span></li>
+    ))}
+  </ul>
+  <p class="invito-cta"><a class="bottone-primario" href={link(lingua, '/')}>{es ? 'Elige una asignatura' : 'Scegli la materia'}</a></p>
+
+  <h2>{es ? 'Condiciones' : 'Condizioni'}</h2>
+  <ul class="invito-condizioni">
+    {es ? <>
+      <li>El descuento se aplica a las asignaturas de la web (teoría y ejercicios). Quedan excluidos los videocursos, los cursos en grupo y las clases particulares.</li>
+      <li>La persona invitada solo puede usar el descuento una vez, en la primera asignatura que compre con una cuenta creada después de abrir el enlace.</li>
+      <li>Solo se admite un descuento por compra. Los descuentos por invitación no son acumulables.</li>
+      <li>Invitarte a ti mismo con otra dirección de correo electrónico no da derecho a la recompensa.</li>
+      <li>Los descuentos no se pueden canjear por dinero. Si tienes algún problema, escribe a Carmine desde la página de <a href={link(lingua, '/contatti')}>Contacto y ayuda</a>.</li>
+    </> : <>
+      <li>Lo sconto vale sulle materie del sito (teoria ed esercizi). Videocorsi, corsi di gruppo e lezioni individuali sono esclusi.</li>
+      <li>Lo sconto di chi è invitato vale una volta sola, sul primo acquisto di una materia, con un account creato dopo aver aperto il link.</li>
+      <li>Ogni acquisto ammette un solo sconto: gli sconti dell'invito non si sommano tra loro.</li>
+      <li>Un invito a sé stessi, con un secondo indirizzo email, non dà diritto al premio.</li>
+      <li>Gli sconti non si convertono in denaro. Per qualsiasi problema si scrive a Carmine dalla pagina <a href="/contatti">Contatti e assistenza</a>.</li>
+    </>}
+  </ul>
+
+  <script is:inline>
+    if (/(?:^|;\s*)invito=[A-Z0-9]{7}/.test(document.cookie)) document.getElementById('invito-arrivo').hidden = false;
+  </script>
+</Base>

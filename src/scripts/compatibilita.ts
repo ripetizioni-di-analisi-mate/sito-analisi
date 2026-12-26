@@ -6,6 +6,8 @@
 import katex from 'katex';
 import { analizzaDocumento } from '../../worker/programma.mjs';
 
+const es = document.documentElement.lang === 'es';
+const ui = (it: string, castellano: string) => es ? castellano : it;
 const MAX_LATO = 2200;
 const MAX_DATI = 1400000; // caratteri del data URL di una pagina (il Worker accetta fino a 1,5 milioni)
 const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
@@ -58,10 +60,10 @@ function suTela(sorgente: CanvasImageSource, w: number, h: number): string {
       if (dati.length <= MAX_DATI) return dati;
     }
   }
-  throw new Error('Una pagina è troppo grande per essere letta. Prova a caricarla come PDF o come foto ritagliata.');
+  throw new Error(ui("Una pagina è troppo grande per essere letta. Prova a caricarla come PDF o come foto ritagliata.", "Una página es demasiado grande. Prueba a subirla como PDF o como foto recortada."));
 }
 async function daFoto(f: File): Promise<string> {
-  const img = await createImageBitmap(f).catch(() => { throw new Error(`Non riesco ad aprire «${f.name}». Usa una foto in JPG o PNG.`); });
+  const img = await createImageBitmap(f).catch(() => { throw new Error(ui(`Non riesco ad aprire «${f.name}». Usa una foto in JPG o PNG.`, `No se puede abrir «${f.name}». Utiliza una foto JPG o PNG.`)); });
   try { return suTela(img, img.width, img.height); } finally { img.close(); }
 }
 async function daPdf(f: File, quante: number): Promise<string[]> {
@@ -69,7 +71,7 @@ async function daPdf(f: File, quante: number): Promise<string[]> {
   pdfjs.GlobalWorkerOptions.workerSrc = `${PDFJS}pdf.worker.min.mjs`;
   const doc = await pdfjs.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
   try {
-    if (doc.numPages > quante) throw new Error(`«${f.name}» supera ${quante} pagine. Carica una sezione alla volta per confrontarla per intero.`);
+    if (doc.numPages > quante) throw new Error(ui(`«${f.name}» supera ${quante} pagine. Carica una sezione alla volta per confrontarla per intero.`, `«${f.name}» tiene más de ${quante} páginas. Sube una sección cada vez.`));
     const pagine: string[] = [];
     for (let i = 1; i <= doc.numPages; i++) {
       const p = await doc.getPage(i);
@@ -126,6 +128,15 @@ export function avviaCompatibilita() {
   const box = document.getElementById('compat');
   const form = document.getElementById('compat-modulo') as HTMLFormElement | null;
   if (!box || !form) return;
+  const titulos: Record<string, string> = JSON.parse(box.dataset.titulos || '{}');
+  const nombre = (m: string, it: string) => es ? titulos[m] || it : it;
+  const enlace = (url: string) => esc(es && /^\/[a-z0-9-]+\//.test(url) ? '/es' + url : url);
+  const tema = (url: string, it: string, etiqueta: string) => {
+    if (!es) return conFormule(it);
+    const clave = url.split('/').slice(1, 3).join('/');
+    const titulo = titulos[clave];
+    return esc(titulo ? etiqueta + ' · ' + titulo : etiqueta);
+  };
   const prezzi: Record<string, number> = JSON.parse(box.dataset.prezzi || '{}');
   const MAX_PAGINE = Number(box.dataset.maxPagine) || 4;
   const SOGLIA = Number(box.dataset.soglia) || 80;
@@ -158,14 +169,14 @@ export function avviaCompatibilita() {
     percentualeAttesa.textContent = `${percentuale}%`;
     riempimentoAttesa.style.width = `${percentuale}%`;
     barraAttesa.setAttribute('aria-valuenow', String(percentuale));
-    barraAttesa.setAttribute('aria-valuetext', finale ? 'Verifica completata: 100%' : `${percentuale}% stimato`);
+    barraAttesa.setAttribute('aria-valuetext', finale ? ui("Verifica completata: 100%", "Análisis completado al 100 %") : ui(`${percentuale}% stimato`, `${percentuale} % estimado`));
   };
   const aggiornaFase = (nome: 'lettura' | 'confronto' | 'risultato', messaggio: string) => {
     fase.textContent = messaggio;
     if (nome === 'confronto') { limiteStima = 95; aggiornaAvanzamento(50); }
     const indice = passaggi.findIndex((p) => p.dataset.fase === nome);
     passaggi.forEach((p, i) => {
-      p.classList.toggle('completato', i < indice);
+      p.classList.toggle(ui("completato", "completado"), i < indice);
       if (i === indice) p.setAttribute('aria-current', 'step');
       else p.removeAttribute('aria-current');
     });
@@ -176,10 +187,10 @@ export function avviaCompatibilita() {
     completata = true;
     // evento secondario per Google Ads (src/data/misurazione.ts)
     try { (window as any).misura?.('compatibilita'); } catch {}
-    attesa.dataset.stato = 'completato';
-    titoloAttesa.textContent = 'Verifica completata';
-    etichettaPercentuale.textContent = 'completato';
-    aggiornaFase('risultato', 'Il risultato è pronto qui sotto.');
+    attesa.dataset.stato = ui("completato", "completado");
+    titoloAttesa.textContent = ui("Verifica completata", "Análisis completado");
+    etichettaPercentuale.textContent = ui("completato", "completado");
+    aggiornaFase('risultato', ui("Il risultato è pronto qui sotto.", "El resultado aparece a continuación."));
     aggiornaAvanzamento(100, true);
   };
   const elencoFile = document.getElementById('compat-file')!;
@@ -208,17 +219,17 @@ export function avviaCompatibilita() {
   const materiaScelta = () => form.querySelector<HTMLInputElement>('input[name=materia]:checked')?.value || '';
 
   const mostraFile = () => {
-    elencoFile.innerHTML = files.map((f, i) => `<li>${esc(f.name)} <button type="button" data-togli="${i}" aria-label="Togli ${esc(f.name)}">×</button></li>`).join('');
+    elencoFile.innerHTML = files.map((f, i) => `<li>${esc(f.name)} <button type="button" data-togli="${i}" aria-label="${ui(`Togli `, `Quitar `)}${esc(f.name)}">×</button></li>`).join('');
     zona.classList.toggle('con-file', files.length > 0);
-    document.getElementById('compat-carica-titolo')!.textContent = files.length ? `${files.length} ${files.length === 1 ? 'file pronto' : 'file pronti'}` : 'Carica il compito o il programma del corso';
-    document.getElementById('compat-carica-dettaglio')!.textContent = files.length ? 'Puoi aggiungere altre pagine o togliere i file qui sotto' : 'Trascina qui i file oppure scegli dal dispositivo';
+    document.getElementById('compat-carica-titolo')!.textContent = files.length ? `${files.length} ${files.length === 1 ? ui("file pronto", "archivo listo") : ui("file pronti", "archivos listos")}` : ui("Carica il compito o il programma del corso", "Sube el examen o el programa de la asignatura");
+    document.getElementById('compat-carica-dettaglio')!.textContent = files.length ? ui("Puoi aggiungere altre pagine o togliere i file qui sotto", "Puedes añadir otras páginas o quitar archivos de la lista") : ui("Trascina qui i file oppure scegli dal dispositivo", "Arrastra los archivos aquí o elígelos en tu dispositivo");
   };
   const aggiungi = (nuovi: FileList | File[], sostituisci = false) => {
     if (inAttesa || !nuovi.length) return;
-    if ((sostituisci ? 0 : files.length) + nuovi.length > MAX_PAGINE) { stato.textContent = `Puoi aggiungere al massimo ${MAX_PAGINE} file. Carica una sezione alla volta.`; return; }
+    if ((sostituisci ? 0 : files.length) + nuovi.length > MAX_PAGINE) { stato.textContent = ui(`Puoi aggiungere al massimo ${MAX_PAGINE} file. Carica una sezione alla volta.`, `Puedes añadir un máximo de ${MAX_PAGINE} archivos. Sube una sección cada vez.`); return; }
     const elenco = Array.from(nuovi);
     const nonValido = elenco.find((f) => !(f.type.startsWith('image/') || f.type === 'application/pdf'));
-    if (nonValido) { stato.textContent = `«${nonValido.name}» non è una foto né un PDF.`; return; }
+    if (nonValido) { stato.textContent = ui(`«${nonValido.name}» non è una foto né un PDF.`, `«${nonValido.name}» no es una foto ni un PDF.`); return; }
     if (sostituisci) {
       files = [];
       area.value = '';
@@ -248,12 +259,12 @@ export function avviaCompatibilita() {
 
   const riquadroVerifica = (documento: string, errore = '') => `
     <div class="compat-verifica">
-      <strong>${errore ? 'Riprova la lettura' : 'Stima da ricontrollare'}</strong>
+      <strong>${errore ? ui("Riprova la lettura", "Vuelve a escanear el documento") : ui("Stima da ricontrollare", "Revisa la estimación")}</strong>
       ${errore ? `<p>${esc(errore)}</p>` : ''}
-      <p>La verifica automatica può leggere solo in parte alcune pagine o formule. Ricarica ${documento} con foto più nitide o un PDF, oppure mandamelo su WhatsApp: lo esamino io personalmente.</p>
+      <p>${ui(`La verifica automatica può leggere solo in parte alcune pagine o formule. Ricarica ${documento} con foto più nitide o un PDF, oppure mandamelo su WhatsApp: lo esamino io personalmente.`, `Puede que algunas páginas o fórmulas no se hayan leído por completo. Vuelve a subir ${documento} en fotos más nítidas o en PDF. También puedes enviárselo a Carmine por WhatsApp para que lo revise.`)}</p>
       <div class="compat-verifica-azioni">
-        <button type="button" class="bottone-secondario" data-compat-ricarica>Carica di nuovo</button>
-        <a href="https://wa.me/393885680393?text=${encodeURIComponent(`Ciao Carmine, ti mando ${documento} per la verifica personale della compatibilità con il sito.`)}" target="_blank" rel="noopener">Mandalo a Carmine su WhatsApp</a>
+        <button type="button" class="bottone-secondario" data-compat-ricarica>${ui(`Carica di nuovo`, `Volver a subir`)}</button>
+        <a href="https://wa.me/393885680393?text=${encodeURIComponent(ui(`Ciao Carmine, ti mando ${documento} per la verifica personale della compatibilità con il sito.`, `Hola, Carmine. Te envío ${documento} para que compruebes si coincide con el contenido del sitio.`))}" target="_blank" rel="noopener">${ui(`Mandalo a Carmine su WhatsApp`, `Enviar a Carmine por WhatsApp`)}</a>
       </div>
     </div>`;
   esitoBox.addEventListener('click', (e) => {
@@ -262,12 +273,29 @@ export function avviaCompatibilita() {
     scorri(zona);
     inputFile.click();
   });
-  const erroreVerifica = (messaggio: string, verificaPersonale = false) => Object.assign(new Error(messaggio), { verificaPersonale });
+  const erroreVerifica = (messaggio: string, verificaPersonale = false) => {
+    if (es) {
+      const traducciones: [RegExp, string][] = [
+        [/senza account/i, 'Has alcanzado el límite diario sin iniciar sesión. Una cuenta gratuita te permite hacer más comparaciones.'],
+        [/limite|numero di controlli/i, 'Se ha alcanzado el límite de hoy. Vuelve a intentarlo mañana.'],
+        [/troppo breve/i, 'El texto es demasiado breve. Escribe o pega los ejercicios o los temas del programa.'],
+        [/non sembra un compito/i, 'El texto no parece un examen o programa universitario. Para las oposiciones y pruebas de acceso, consulta los simulacros.'],
+        [/troppo lungo|caratteri|troppo grande|al massimo/i, 'El documento excede el límite. Sube una sección cada vez.'],
+        [/foto|pagin|leggere|format/i, 'No se ha podido leer el documento completo. Usa fotos nítidas, un PDF o pega el texto.'],
+        [/non è ancora disponibile/i, 'La comparación aún no está disponible para esta asignatura.'],
+        [/non ho riconosciuto/i, 'No se han detectado ejercicios ni temas. Revisa el texto y vuelve a intentarlo.'],
+        [/non è stato conteggiato/i, 'No se ha podido completar la comparación. Este intento no cuenta para tu límite diario.'],
+      ];
+      messaggio = traducciones.find(([re]) => re.test(messaggio))?.[1] || 'No se ha podido completar la comparación. Vuelve a intentarlo en unos instantes.';
+    }
+    return Object.assign(new Error(messaggio), { verificaPersonale });
+  };
   const mostraErrore = (err: unknown) => {
     const errore = err as Error & { verificaPersonale?: boolean };
-    stato.textContent = errore.verificaPersonale ? '' : errore.message;
+    stato.textContent = errore.verificaPersonale ? '' : es && !/^(?:No |El |Los |Una |«|Has |Se |La |Sube )/.test(errore.message)
+      ? 'No se ha podido procesar el documento. Comprueba el archivo y la conexión.' : errore.message;
     esitoBox.hidden = !errore.verificaPersonale;
-    if (errore.verificaPersonale) { esitoBox.innerHTML = riquadroVerifica('il documento', errore.message); scorri(esitoBox); }
+    if (errore.verificaPersonale) { esitoBox.innerHTML = riquadroVerifica(ui("il documento", "el documento"), errore.message); scorri(esitoBox); }
   };
 
   const chiama = async (percorso: string, dati: unknown) => {
@@ -279,7 +307,7 @@ export function avviaCompatibilita() {
   const occupato = (si: boolean) => {
     inAttesa = si;
     invia.disabled = si;
-    invia.textContent = si ? 'Verifica in corso…' : 'Controlla la compatibilità';
+    invia.textContent = si ? ui("Verifica in corso…", "Comparando…") : ui("Controlla la compatibilità", "Comparar con el material");
     invia.setAttribute('aria-busy', String(si));
     form.setAttribute('aria-busy', String(si));
     form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLButtonElement>('input, textarea, [data-togli]').forEach((el) => { el.disabled = si; });
@@ -291,8 +319,8 @@ export function avviaCompatibilita() {
       avanzamento = 0;
       limiteStima = 44;
       attesa.dataset.stato = 'in-corso';
-      titoloAttesa.textContent = 'Verifica compatibilità in corso';
-      etichettaPercentuale.textContent = 'stimato';
+      titoloAttesa.textContent = ui("Verifica compatibilità in corso", "Comparación en curso");
+      etichettaPercentuale.textContent = ui("stimato", "estimado");
       riempimentoAttesa.style.transition = 'none';
       aggiornaAvanzamento(3);
       // Una nuova verifica riparte subito: non animare all'indietro dal 100% precedente.
@@ -303,10 +331,10 @@ export function avviaCompatibilita() {
       }, 700);
       stato.textContent = '';
       esitoBox.hidden = true;
-      aggiornaFase('lettura', 'Preparazione del documento…');
-      notaAttesa.textContent = 'Può richiedere qualche istante. Attendi qui: il risultato apparirà automaticamente.';
+      aggiornaFase('lettura', ui("Preparazione del documento…", "Preparando el documento…"));
+      notaAttesa.textContent = ui("Può richiedere qualche istante. Attendi qui: il risultato apparirà automaticamente.", "El proceso puede tardar un momento. El resultado aparecerá automáticamente en esta página.");
       timerAttesa = setTimeout(() => {
-        notaAttesa.textContent = 'La verifica sta continuando e può richiedere ancora un po’ di tempo. Mantieni aperta questa pagina.';
+        notaAttesa.textContent = ui("La verifica sta continuando e può richiedere ancora un po’ di tempo. Mantieni aperta questa pagina.", "El análisis sigue en curso y puede tardar un poco más. Mantén abierta esta página.");
       }, 20000);
       scorri(attesa);
     }
@@ -319,7 +347,7 @@ export function avviaCompatibilita() {
     let tipoDocumento: 'esame' | 'programma' = 'esame';
     esitoBox.hidden = true;
     esitoBox.innerHTML = '';
-    aggiornaFase('confronto', 'Riconosco il documento e confronto i contenuti con il materiale della materia…');
+    aggiornaFase('confronto', ui("Riconosco il documento e confronto i contenuti con il materiale della materia…", "Identificando el documento y comparándolo con el material…"));
     const r = await fetch('/api/compatibilita/confronta', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ materia, testo, id: idCompito || undefined }) });
     if (!r.ok || !/ndjson/.test(r.headers.get('content-type') || '')) {
       const d = await r.json().catch(() => ({}));
@@ -339,21 +367,21 @@ export function avviaCompatibilita() {
       if (d.errore) throw erroreVerifica(d.errore, d.verificaPersonale);
       if (d.materiaCorretta) {
         materiaConfronto = d.materiaCorretta.materia;
-        aggiornaFase('confronto', `Materia riconosciuta: ${d.materiaCorretta.titolo}. Confronto il documento con il materiale corretto…`);
+        aggiornaFase('confronto', ui(`Materia riconosciuta: ${d.materiaCorretta.titolo}. Confronto il documento con il materiale corretto…`, `Asignatura identificada: ${nombre(materiaConfronto, d.materiaCorretta.titolo)}. Comparando el material…`));
         return;
       }
       if (d.tipoDocumento) {
         tipoDocumento = d.tipoDocumento === 'programma' ? 'programma' : 'esame';
-        aggiornaFase('confronto', tipoDocumento === 'programma' ? 'Programma riconosciuto. Confronto gli argomenti con il materiale…' : 'Compito riconosciuto. Confronto le richieste con il materiale…');
+        aggiornaFase('confronto', tipoDocumento === 'programma' ? ui("Programma riconosciuto. Confronto gli argomenti con il materiale…", "Programa identificado. Comparando los temas…") : ui("Compito riconosciuto. Confronto le richieste con il materiale…", "Examen identificado. Comparando los ejercicios…"));
         return;
       }
-      if (d.fase === 'altre-materie') { aggiornaFase('confronto', 'Cerco gli argomenti scoperti nelle altre materie del sito…'); return; }
-      if (d.fase === 'ricontrollo') { aggiornaFase('confronto', 'Ricontrollo gli argomenti rimasti senza un riferimento…'); return; }
+      if (d.fase === 'altre-materie') { aggiornaFase('confronto', ui("Cerco gli argomenti scoperti nelle altre materie del sito…", "Buscando los temas pendientes en otras asignaturas…")); return; }
+      if (d.fase === 'ricontrollo') { aggiornaFase('confronto', ui("Ricontrollo gli argomenti rimasti senza un riferimento…", "Revisando los temas sin referencias…")); return; }
       if (d.ricomincia) {
         arrivate.length = 0;
         esitoBox.innerHTML = '';
         esitoBox.hidden = true;
-        aggiornaFase('confronto', 'Completo il confronto con una seconda analisi…');
+        aggiornaFase('confronto', ui("Completo il confronto con una seconda analisi…", "Comprobando el resultado con un segundo análisis…"));
         return;
       }
       if (d.fine) { esito = d.fine; return; }
@@ -361,7 +389,7 @@ export function avviaCompatibilita() {
         arrivate.push(d.r);
         inCorso(materiaConfronto, arrivate, tipoDocumento);
         aggiornaAvanzamento(Math.min(90, 60 + arrivate.length * 3));
-        aggiornaFase('confronto', `${arrivate.length} ${tipoDocumento === 'programma' ? (arrivate.length === 1 ? 'argomento analizzato' : 'argomenti analizzati') : (arrivate.length === 1 ? 'richiesta analizzata' : 'richieste analizzate')}. Il confronto continua…`);
+        aggiornaFase('confronto', `${arrivate.length} ${tipoDocumento === 'programma' ? (arrivate.length === 1 ? ui("argomento analizzato", "tema analizado") : ui("argomenti analizzati", "temas analizados")) : (arrivate.length === 1 ? ui("richiesta analizzata", "pregunta analizada") : ui("richieste analizzate", "preguntas analizadas"))}. ${ui(`Il confronto continua…`, `La comparación continúa…`)}`);
       }
     };
     const lettore = r.body!.pipeThrough(new TextDecoderStream()).getReader();
@@ -390,24 +418,24 @@ export function avviaCompatibilita() {
     e.preventDefault();
     if (inAttesa) return;
     const materia = materiaScelta();
-    if (!materia) { stato.textContent = 'Scegli la materia.'; return; }
-    if (!area.value.trim() && !files.length) { stato.textContent = 'Carica il compito, il programma o incolla il testo.'; return; }
+    if (!materia) { stato.textContent = ui("Scegli la materia.", "Elige la asignatura."); return; }
+    if (!area.value.trim() && !files.length) { stato.textContent = ui("Carica il compito, il programma o incolla il testo.", "Sube el examen o el programa, o pega el texto."); return; }
     occupato(true);
     try {
       let testo = area.value.trim();
       idCompito = '';
       if (!testo && files.length && files.every((f) => f.type === 'application/pdf')) {
-        aggiornaFase('lettura', 'Lettura del testo del PDF…');
+        aggiornaFase('lettura', ui("Lettura del testo del PDF…", "Leyendo el texto del PDF…"));
         const testi = await Promise.all(files.map((f) => testoDaPdf(f).catch(() => '')));
         if (testi.every(programmaLeggibile)) { testo = testi.join('\n\n').slice(0, area.maxLength); aggiornaAvanzamento(44); }
       }
       if (!testo) {
-        if (!files.length) throw new Error('Carica il compito, il programma o incolla il testo.');
-        aggiornaFase('lettura', 'Preparazione delle foto o delle pagine del PDF…');
+        if (!files.length) throw new Error(ui("Carica il compito, il programma o incolla il testo.", "Sube el examen o el programa, o pega el texto."));
+        aggiornaFase('lettura', ui("Preparazione delle foto o delle pagine del PDF…", "Preparando las fotos o las páginas del PDF…"));
         const pagine = (await Promise.all(files.map(prepara))).flat();
-        if (pagine.length > MAX_PAGINE) throw new Error(`I file superano ${MAX_PAGINE} pagine complessive. Carica una sezione alla volta per confrontarla per intero.`);
+        if (pagine.length > MAX_PAGINE) throw new Error(ui(`I file superano ${MAX_PAGINE} pagine complessive. Carica una sezione alla volta per confrontarla per intero.`, `Los archivos suman más de ${MAX_PAGINE} páginas. Sube una sección cada vez.`));
         aggiornaAvanzamento(18);
-        aggiornaFase('lettura', 'Lettura degli esercizi o degli argomenti del programma…');
+        aggiornaFase('lettura', ui("Lettura degli esercizi o degli argomenti del programma…", "Leyendo los ejercicios o los temas del programa…"));
         const letto = await chiama('/api/compatibilita/leggi', { materia, pagine });
         testo = letto.testo; idCompito = letto.id || '';
         aggiornaAvanzamento(44);
@@ -420,19 +448,19 @@ export function avviaCompatibilita() {
 
   // ---------- risultato ----------
   const possiede = (m: string) => (document.documentElement.dataset.materie || '').split(/\s+/).includes(m);
-  const ETICHETTE = { stesso: 'Coperto', argomento: 'In parte', nessuno: 'Non coperto' };
+  const ETICHETTE = { stesso: ui("Coperto", "Cubierto"), argomento: ui("In parte", "Parcialmente"), nessuno: ui("Non coperto", "Sin cubrir") };
   const rigaHtml = (materia: string, r: Richiesta) => {
     const link: string[] = [];
     if (r.livello === 'nessuno' && r.altrove) {
       return `<li><span class="compat-n">${esc(r.esercizio)}${r.parte ? esc(r.parte) : ''}</span><div class="compat-r">
         <div class="testo-richiesta">${conFormule(r.testo)}</div>
-        <p class="compat-link"><span class="compat-et altrove">In ${esc(r.altrove.titolo)}</span><a href="${esc(r.altrove.link)}">${conFormule(r.altrove.cosa)}</a></p></div></li>`;
+        <p class="compat-link"><span class="compat-et altrove">${ui(`In ${esc(r.altrove.titolo)}`, `En ${esc(nombre(r.altrove.materia, r.altrove.titolo))}`)}</span><a href="${enlace(r.altrove.link)}">${tema(r.altrove.link, r.altrove.cosa, "Ver el tema")}</a></p></div></li>`;
     }
-    if (r.scheda) link.push(`<a href="${esc(r.scheda.link)}">${conFormule(r.scheda.titolo)}</a>${r.scheda.libera && !possiede(materia) ? ' (gratuita)' : ''}`);
-    else if (r.riferimenti?.length) link.push(...r.riferimenti.map((v) => `<a href="${esc(v.link)}">${conFormule(v.titolo)}</a>`));
-    else if (r.voce) link.push(`<a href="${esc(r.voce.link)}">${conFormule(r.voce.titolo)}</a>`);
-    else if (r.argomento && r.teoriaLink) link.push(`<a href="${esc(r.teoriaLink)}">${esc(r.argomento.titolo)}</a>`);
-    if (r.domandeLink) link.push(`<a href="${esc(r.domandeLink)}">Domande a tempo</a>${r.successo ? ` ${r.successo.corrette}/${r.successo.risposte}` : ''}`);
+    if (r.scheda) link.push(`<a href="${enlace(r.scheda.link)}">${tema(r.scheda.link, r.scheda.titolo, "Ejercicio resuelto " + r.scheda.n)}</a>${r.scheda.libera && !possiede(materia) ? ui(" (gratuita)", " (gratis)") : ''}`);
+    else if (r.riferimenti?.length) link.push(...r.riferimenti.map((v) => `<a href="${enlace(v.link)}">${tema(v.link, v.titolo, "Teoría")}</a>`));
+    else if (r.voce) link.push(`<a href="${enlace(r.voce.link)}">${tema(r.voce.link, r.voce.titolo, "Teoría")}</a>`);
+    else if (r.argomento && r.teoriaLink) link.push(`<a href="${enlace(r.teoriaLink)}">${tema(r.teoriaLink, r.argomento.titolo, 'Teoría')}</a>`);
+    if (r.domandeLink) link.push(`<a href="${enlace(r.domandeLink)}">${ui(`Domande a tempo`, `Preguntas cronometradas`)}</a>${r.successo ? ` ${r.successo.corrette}/${r.successo.risposte}` : ''}`);
     return `<li><span class="compat-n">${esc(r.esercizio)}${r.parte ? esc(r.parte) : ''}</span><div class="compat-r">
         <div class="testo-richiesta">${conFormule(r.testo)}</div>
         <p class="compat-link"><span class="compat-et ${r.livello}">${ETICHETTE[r.livello]}</span>${link.join(' · ')}</p></div></li>`;
@@ -442,24 +470,24 @@ export function avviaCompatibilita() {
     if (richieste.length === 1) esitoBox.innerHTML = `
       <div class="compat-sintesi"><p class="compat-righe-sintesi"></p></div>
       <ol class="compat-richieste"></ol>`;
-    esitoBox.querySelector('.compat-righe-sintesi')!.textContent = `Confronto in corso · ${richieste.length} ${tipoDocumento === 'programma' ? (richieste.length === 1 ? 'argomento analizzato' : 'argomenti analizzati') : (richieste.length === 1 ? 'richiesta analizzata' : 'richieste analizzate')}`;
+    esitoBox.querySelector('.compat-righe-sintesi')!.textContent = `${ui(`Confronto in corso · `, `Comparación en curso · `)}${richieste.length} ${tipoDocumento === 'programma' ? (richieste.length === 1 ? ui("argomento analizzato", "tema analizado") : ui("argomenti analizzati", "temas analizados")) : (richieste.length === 1 ? ui("richiesta analizzata", "pregunta analizada") : ui("richieste analizzate", "preguntas analizadas"))}`;
     esitoBox.querySelector('.compat-richieste')!.insertAdjacentHTML('beforeend', rigaHtml(materia, richieste[richieste.length - 1]));
     esitoBox.hidden = false;
   }
   function mostra(e: Esito, testo: string) {
     const programma = e.tipoDocumento === 'programma';
-    const documento = programma ? 'programma' : 'compito';
+    const documento = programma ? ui('programma', 'programa') : ui('compito', 'examen');
     const selezione = Array.from(form!.querySelectorAll<HTMLInputElement>('input[name="materia"]')).find((input) => input.value === e.materia);
     if (selezione) selezione.checked = true;
     const correzione = e.correzioneMateria;
     const notaMateria = correzione
-      ? `<p class="compat-nota-materia">Avevi selezionato ${esc(correzione.titoloScelto)}. <strong>Il ${documento} è stato valutato secondo ${esc(correzione.titolo)}</strong>, riconosciuta dal testo.</p>`
+      ? `<p class="compat-nota-materia">${es ? `Habías elegido ${esc(nombre(correzione.materiaScelta, correzione.titoloScelto))}. <strong>Se ha comparado el ${documento} con ${esc(nombre(correzione.materia, correzione.titolo))}</strong>, la asignatura identificada en el texto.` : `Avevi selezionato ${esc(correzione.titoloScelto)}. <strong>Il ${documento} è stato valutato secondo ${esc(correzione.titolo)}</strong>, riconosciuta dal testo.`}</p>`
       : '';
     const tot = Math.max(e.richieste.length, 1);
     const quota = (k: 'stesso' | 'argomento') => e.quote?.[k] ?? (100 * e.conteggi[k] * (k === 'stesso' ? 1 : PESO_PARZIALE)) / tot;
     const successo = e.collegato && e.successo?.percentuale != null
-      ? `<p class="compat-righe-sintesi">Successo nelle domande a tempo sugli stessi argomenti: <b>${e.successo.percentuale}%</b></p>`
-      : !e.collegato ? `<p class="compat-righe-sintesi">Con l’account vedi anche il successo nelle domande a tempo sugli argomenti del ${documento}.</p>` : '';
+      ? `<p class="compat-righe-sintesi">${ui("Successo nelle domande a tempo sugli stessi argomenti: ", "Aciertos en preguntas cronometradas sobre los mismos temas: ")}<b>${e.successo.percentuale}%</b></p>`
+      : !e.collegato ? `<p class="compat-righe-sintesi">${es ? `Si inicias sesión, también podrás ver tu porcentaje de aciertos en las preguntas cronometradas sobre los temas del ${documento}.` : `Con l’account vedi anche il successo nelle domande a tempo sugli argomenti del ${documento}.`}</p>` : '';
     const daComprare = !possiede(e.materia) && prezzi[e.materia];
     // Alternativa C scelta da Carmine il 18/11: se una parte del documento sta in altre materie del sito, due barre
     // mostrano la copertura della materia scelta e quella delle materie insieme.
@@ -469,12 +497,12 @@ export function avviaCompatibilita() {
     const insieme = e.insieme ?? e.compatibilita;
     const riquadroMaterie = dueMaterie ? `
         <div class="compat-due">
-          <p class="cd-titolo"><strong>Il tuo ${documento} comprende ${altre.length === 1 ? 'due' : 'più'} materie del sito</strong></p>
+          <p class="cd-titolo"><strong>${es ? `Tu ${documento} incluye temas de varias asignaturas del sitio` : `Il tuo ${documento} comprende ${altre.length === 1 ? 'due' : 'più'} materie del sito`}</strong></p>
           <div class="cd-barre">
-            <div class="cd-riga"><span>${esc(e.titolo)}</span><i><b style="width:${e.compatibilita}%"></b></i><em>${e.compatibilita}%</em></div>
-            <div class="cd-riga forte"><span>${esc([e.titolo, ...altre.map((a) => a.titolo)].join(' + '))}</span><i><b style="width:${insieme}%"></b></i><em>${insieme}%</em></div>
+            <div class="cd-riga"><span>${esc(nombre(e.materia, e.titolo))}</span><i><b style="width:${e.compatibilita}%"></b></i><em>${e.compatibilita}%</em></div>
+            <div class="cd-riga forte"><span>${esc([nombre(e.materia, e.titolo), ...altre.map((a) => nombre(a.materia, a.titolo))].join(' + '))}</span><i><b style="width:${insieme}%"></b></i><em>${insieme}%</em></div>
           </div>
-          <p class="cd-azioni">${altre.map((a, k) => `<a ${k ? '' : 'class="cd-tasto" '}href="/${esc(a.materia)}">Vedi ${esc(a.titolo)}</a>`).join('')}${altre.every((a) => possiede(a.materia)) && possiede(e.materia) ? '' : '<a href="/pacchetti">Pacchetti e sconti →</a>'}</p>
+          <p class="cd-azioni">${altre.map((a, k) => `<a ${k ? '' : 'class="cd-tasto" '}href="${es ? '/es' : ''}/${esc(a.materia)}">${ui("Vedi ", "Ver ")}${esc(nombre(a.materia, a.titolo))}</a>`).join('')}${altre.every((a) => possiede(a.materia)) && possiede(e.materia) ? '' : ui('<a href="/pacchetti">Pacchetti e sconti →</a>', '<a href="/es/pacchetti">Paquetes y descuentos →</a>')}</p>
         </div>` : '';
     // Una stima bassa spiegata dalle altre materie non è una lettura incerta: il riquadro «Stima da ricontrollare»
     // resta solo se anche le materie insieme stanno sotto la soglia.
@@ -483,31 +511,31 @@ export function avviaCompatibilita() {
     const consigliato = daComprare && !ricontrolla && e.conteggi.stesso > 0;
     const acquisto = consigliato
       ? `<div class="compat-consigliato">
-          <p class="cc-etichetta"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.5" fill="currentColor"/><path d="M6 10.4l2.7 2.6L14 7.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Acquisto consigliato</p>
-          <p class="cc-titolo">Copertura stimata del tuo ${documento} con ${esc(e.titolo)}: ${e.compatibilita}%.</p>
-          <a class="bottone-primario" href="/${e.materia}/sblocca">Sblocca ${esc(e.titolo)} · ${prezzi[e.materia]} €</a></div>`
-      : daComprare ? `<p class="compat-acquisto"><a href="/${e.materia}/sblocca">Sblocca ${esc(e.titolo)} · ${prezzi[e.materia]} €</a></p>` : '';
+          <p class="cc-etichetta"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.5" fill="currentColor"/><path d="M6 10.4l2.7 2.6L14 7.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${ui("Acquisto consigliato", "Compra recomendada")}</p>
+          <p class="cc-titolo">${ui("Copertura stimata del tuo ", "Cobertura estimada de tu ")}${documento} con ${esc(nombre(e.materia, e.titolo))}: ${e.compatibilita}%.</p>
+          <a class="bottone-primario" href="${es ? '/es' : ''}/${esc(e.materia)}/sblocca">${ui("Sblocca ", "Desbloquear ")}${esc(nombre(e.materia, e.titolo))} · ${prezzi[e.materia]} €</a></div>`
+      : daComprare ? `<p class="compat-acquisto"><a href="${es ? '/es' : ''}/${esc(e.materia)}/sblocca">${ui("Sblocca ", "Desbloquear ")}${esc(nombre(e.materia, e.titolo))} · ${prezzi[e.materia]} €</a></p>` : '';
     const voci = e.richieste.map((r) => rigaHtml(e.materia, r)).join('');
     esitoBox.innerHTML = `
       <div class="compat-sintesi">
         ${notaMateria}
-        <p class="compat-righe-sintesi"><b>${programma ? 'Programma del corso riconosciuto' : 'Compito d’esame riconosciuto'}</b></p>
-        <p class="compat-titolo-esito"><strong>${e.compatibilita}%</strong><span>di copertura stimata con ${esc(e.titolo)}</span></p>
+        <p class="compat-righe-sintesi"><b>${programma ? ui("Programma del corso riconosciuto", "Programa de la asignatura identificado") : ui("Compito d’esame riconosciuto", "Examen identificado")}</b></p>
+        <p class="compat-titolo-esito"><strong>${e.compatibilita}%</strong><span>${ui("di copertura stimata con ", "de cobertura estimada con ")}${esc(nombre(e.materia, e.titolo))}</span></p>
         <div class="compat-barra" aria-hidden="true"><i class="b-stesso" style="width:${quota('stesso')}%"></i><i class="b-argomento" style="width:${quota('argomento')}%"></i></div>
-        <p class="compat-righe-sintesi">${programma ? `${e.conteggi.stesso} argomenti coperti · ${e.conteggi.argomento} in parte · ${e.conteggi.nessuno} non coperti` : `${e.conteggi.stesso} richieste coperte · ${e.conteggi.argomento} in parte · ${e.conteggi.nessuno} non coperte`}</p>
+        <p class="compat-righe-sintesi">${es ? `Cobertura completa: ${e.conteggi.stesso} · Parcial: ${e.conteggi.argomento} · Sin cubrir: ${e.conteggi.nessuno}` : `${programma ? `${e.conteggi.stesso} argomenti coperti · ${e.conteggi.argomento} in parte · ${e.conteggi.nessuno} non coperti` : `${e.conteggi.stesso} richieste coperte · ${e.conteggi.argomento} in parte · ${e.conteggi.nessuno} non coperte`}`}</p>
         ${riquadroMaterie}
-        ${mostraVerifica ? riquadroVerifica(`il ${documento}`) : ''}
+        ${mostraVerifica ? riquadroVerifica(`${es ? 'el' : 'il'} ${documento}`) : ''}
         ${successo}${acquisto}
       </div>
       <ol class="compat-richieste">${voci}</ol>
       <details class="compat-dettagli">
-        <summary>Come si calcola</summary>
-        <p>Ogni ${programma ? 'voce' : 'richiesta'} vale per intero quando il sito spiega il contenuto o il metodo necessario. Vale il ${Math.round(PESO_PARZIALE * 100)}% se il corso tratta l’argomento ma manca un passaggio o la dimostrazione richiesta, e zero se manca anche l’argomento. ${e.perPunti ? 'Si usano i punteggi indicati e si ripartisce il totale tra i sottopunti quando necessario.' : 'Le voci hanno tutte lo stesso peso.'} I riferimenti sono indicati in ogni riga.${dueMaterie ? ' La seconda barra conta anche le voci coperte dalle altre materie indicate, con le stesse regole.' : ''}</p>
+        <summary>${ui("Come si calcola", "Cómo se calcula")}</summary>
+        <p>${es ? `Cada apartado cuenta por completo cuando el sitio explica el contenido o el método necesario. Cuenta un ${Math.round(PESO_PARZIALE * 100)} % si se trata el tema pero falta algún paso o la demostración pedida, y cero si falta el tema. ${e.perPunti ? 'Se usan las puntuaciones indicadas y se reparten entre los subapartados cuando es necesario.' : 'Todos los apartados tienen el mismo peso.'} Cada fila incluye sus referencias.${dueMaterie ? ' La segunda barra incluye también los contenidos de las otras asignaturas indicadas, con las mismas reglas.' : ''}` : `Ogni ${programma ? 'voce' : 'richiesta'} vale per intero quando il sito spiega il contenuto o il metodo necessario. Vale il ${Math.round(PESO_PARZIALE * 100)}% se il corso tratta l’argomento ma manca un passaggio o la dimostrazione richiesta, e zero se manca anche l’argomento. ${e.perPunti ? 'Si usano i punteggi indicati e si ripartisce il totale tra i sottopunti quando necessario.' : 'Le voci hanno tutte lo stesso peso.'} I riferimenti sono indicati in ogni riga.${dueMaterie ? ' La seconda barra conta anche le voci coperte dalle altre materie indicate, con le stesse regole.' : ''}`}</p>
       </details>
       <details class="compat-dettagli">
-        <summary>Correggi il testo letto</summary>
+        <summary>${ui("Correggi il testo letto", "Corrige el texto detectado")}</summary>
         <textarea rows="6" maxlength="${area.maxLength}" id="compat-letto"></textarea>
-        <button type="button" class="bottone-secondario" id="compat-ricalcola">Ricalcola</button>
+        <button type="button" class="bottone-secondario" id="compat-ricalcola">${ui("Ricalcola", "Volver a calcular")}</button>
       </details>`;
     esitoBox.hidden = false;
     const letto = document.getElementById('compat-letto') as HTMLTextAreaElement;

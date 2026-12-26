@@ -144,34 +144,8 @@ function accesso() {
   mostraAzione(regalo ? 'Accedi o crea un account' : es ? 'Iniciar sesión' : en ? 'Sign in' : 'Accedi', pref + '/accedi?' + new URLSearchParams({ dopo: location.pathname + location.search }));
 }
 
-// Il contratto e Stripe restano in italiano. Le risposte del servizio si presentano in spagnolo.
-const erroresES: Record<string, string> = {
-  'Controlla i dati di fatturazione inseriti.': 'Revisa los datos de facturación.',
-  'Seleziona il Paese di residenza dell’intestatario.': 'Selecciona el país de residencia del titular de la factura.',
-  'Completa nome, cognome, indirizzo e comune di residenza dell’intestatario.': 'Completa el nombre, los apellidos, la dirección y el municipio del titular de la factura.',
-  'Il CAP italiano deve avere cinque cifre.': 'El código postal italiano debe tener cinco cifras.',
-  'Inserisci la sigla della provincia (due lettere).': 'Introduce el código de la provincia italiana (dos letras).',
-  'Controlla il codice fiscale dell’intestatario della fattura.': 'Revisa el código fiscal italiano del titular de la factura.',
-  'Ricarica la pagina per leggere le condizioni di vendita aggiornate.': 'Vuelve a cargar la página para leer las condiciones de venta actualizadas.',
-  'Accetta le condizioni di vendita per continuare.': 'Acepta las condiciones de venta para continuar.',
-  'Il prezzo è cambiato. Aggiorna il riepilogo prima di pagare.': 'El precio ha cambiado. Actualiza el resumen del pedido antes de pagar.',
-  'Hai già acquistato questo materiale.': 'Ya has comprado este material.',
-  'Hai già accesso a questo materiale. Controlla il tuo account prima di acquistare.': 'Ya tienes acceso a este material. Revisa tu cuenta antes de comprarlo.',
-  'Il tuo account è cambiato. Aggiorna il riepilogo prima di pagare.': 'Ha habido cambios en tu cuenta. Actualiza el resumen del pedido antes de pagar.',
-  'Pagamento già aperto o limite di tentativi raggiunto. Riprova più tardi.': 'Hay un pago pendiente o se ha alcanzado el límite de intentos. Inténtalo más tarde.',
-  'Hai già un pagamento aperto per questo acquisto o sconto. Puoi annullarlo prima di riprovare.': 'Tienes un pago pendiente para esta compra o descuento. Puedes cancelarlo antes de volver a intentarlo.',
-  'Verifica lo stato del pagamento prima di riprovare.': 'Comprueba el estado del pago antes de volver a intentarlo.',
-  'Pagamento temporaneamente non disponibile.': 'El pago no está disponible en este momento.',
-  'Non è stato possibile aprire il pagamento. Riprova tra poco.': 'No se ha podido iniciar el pago. Inténtalo de nuevo en unos minutos.',
-  'Ordine non trovato.': 'No se ha encontrado el pedido.',
-  'Sessione non valida.': 'La sesión no es válida.',
-  'Verifica del pagamento in corso. Riprova.': 'Estamos verificando el pago. Vuelve a intentarlo en unos instantes.',
-  'Sessione in preparazione. Riprova tra due minuti.': 'Se está preparando la sesión de pago. Vuelve a intentarlo en dos minutos.',
-  'Verifica il tuo ordine.': 'Revisa tu pedido.',
-  'Verifica il tuo ordine prima di riprovare.': 'Revisa el pedido antes de volver a intentarlo.',
-  'Tutti i PDF dei post si scaricano gratis con un account.': 'Puedes descargar gratis todos los PDF de las publicaciones si tienes una cuenta.',
-};
 async function richiedi(rotta: string, dati?: Record<string,unknown>) {
+  if (es) rotta += (rotta.includes('?') ? '&' : '?') + 'lingua=es';
   const r = await fetch('/api/acquisti/' + rotta, dati ? {
     method: 'POST', cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify(dati),
   } : { cache: 'no-store' });
@@ -181,13 +155,13 @@ async function richiedi(rotta: string, dati?: Record<string,unknown>) {
     annullaPendente.dataset.ordine = d.pendente;
     annullaPendente.hidden = false;
   }
-  if (!r.ok && es) throw new Error(erroresES[d.errore] || 'Este pedido no está disponible. Revisa tu selección e inténtalo de nuevo.');
+  if (!r.ok && es) throw new Error(d.errore || 'Este pedido no está disponible. Revisa tu selección e inténtalo de nuevo.');
   if (!r.ok) throw new Error(d.errore || (en ? 'This order is unavailable. Check your selection and try again.' : 'Questo acquisto non è disponibile. Controlla la selezione e riprova.'));
   return d;
 }
 
 async function preventivo() {
-  const d = await richiedi('preventivo', { ...selezione, lingua: en ? 'en' : 'it', ...(codice ? { codice } : {}), ...(regalo ? { regalo: true } : {}) });
+  const d = await richiedi('preventivo', { ...selezione, lingua: es ? 'es' : en ? 'en' : 'it', ...(codice ? { codice } : {}), ...(regalo ? { regalo: true } : {}) });
   if (!d) return;
   esitoCodice(d.codice);
   if (!Number.isSafeInteger(d.totale) || d.totale <= 0) throw new Error(es ? 'El precio no está disponible.' : en ? 'The price is unavailable.' : 'Il prezzo non è disponibile.');
@@ -352,7 +326,7 @@ form.addEventListener('submit', async (e) => {
   const biglietto = regalo ? datiRegalo(f) : null;
   if (biglietto) try { sessionStorage.setItem('biglietto-regalo', JSON.stringify(biglietto)); } catch { /* facoltativo */ }
   try {
-    const d = await richiedi('checkout', { ...selezione, lingua: en ? 'en' : 'it', totaleAtteso, ...(codice ? { codice } : {}),
+    const d = await richiedi('checkout', { ...selezione, lingua: es ? 'es' : en ? 'en' : 'it', totaleAtteso, ...(codice ? { codice } : {}),
       ...(regalo ? { regalo: biglietto } : {}),
       fatturazione: datiIntestatario(f), versioneCondizioni: f.get('versioneCondizioni'), condizioni: f.has('condizioni') });
     if (!d) return;

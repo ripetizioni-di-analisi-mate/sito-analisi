@@ -1,0 +1,9 @@
+---
+import Videocorso from '../../../viste/Videocorso.astro';
+import { VIDEOCORSI } from '../../../data/videocorsi';
+export function getStaticPaths() {
+  return VIDEOCORSI.map((v) => ({ params: { slug: v.slug }, props: { v } }));
+}
+const { v } = Astro.props;
+---
+<Videocorso lingua="es" v={v} />

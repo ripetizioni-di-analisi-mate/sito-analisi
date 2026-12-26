@@ -131,7 +131,7 @@ const JS = es ? {
 const tempoDomanda = `${Math.floor(PUNTI.secondiDomanda / 60)}:${String(PUNTI.secondiDomanda % 60).padStart(2, '0')}`;
 const expMassimi = PUNTI.corretta + PUNTI.veloce;
 const P = es ? {
-  domande: 'preguntas', perDomanda: 'por pregunta', exp: 'EXP como máximo por respuesta',
+  domande: 'preguntas', perDomanda: 'por pregunta', exp: 'XP como máximo por respuesta',
   precedente: 'Pregunta anterior', successiva: 'Pregunta siguiente', vedi: 'Ver el resultado', segnala: 'Informar de un error',
 } : en ? {
   domande: 'questions', perDomanda: 'per question', exp: 'XP at most per answer',
@@ -659,7 +659,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
     conferma.hidden = true; notaTempo.hidden = true;
     const d0 = corrente;
     const scaduto = Date.now() - inizio > d0.secondi * 1000;
-    const r = await post('/api/domande/rispondi', { token: d0.token, scelta }).catch(() => null);
+    const r = await post('/api/domande/rispondi', { token: d0.token, scelta, lingua }).catch(() => null);
     const d = r && r.ok ? await r.json() : null;
     if (!d) {
       if (corrente?.id !== d0.id) return;

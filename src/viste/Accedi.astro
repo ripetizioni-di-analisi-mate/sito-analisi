@@ -329,7 +329,7 @@ const pref = prefisso(lingua);
             if (d.sospeso && typeof d.contatti === 'string' && d.contatti.startsWith('/')) {
               errore((d.errore || js.erroreGenerico) + ' ');
               const link = document.createElement('a');
-              link.href = d.contatti; link.textContent = d.etichetta || 'Contatti';
+              link.href = d.contatti; link.textContent = d.etichetta || (es ? 'Contacto' : 'Contatti');
               esito.append(link);
               return;
             }
