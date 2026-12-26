@@ -1,11 +1,13 @@
 // TOLC-E: contenuti dei dieci capitoli, composizione della simulazione e correzione.
-// Nota: la rotta /api/tolc-e/… va aggiunta nel file principale del server accanto a quelle di TOLC-I e TOLC-S;
-// qui si prova il gestore comune (worker/tolc-i.mjs), che riconosce la materia dalla tabella TOLC.
+// Le prime prove usano il gestore comune (worker/tolc-i.mjs); l'ultima passa dal Worker vero,
+// per controllare che la rotta /api/tolc-e/… sia instradata come quelle di TOLC-I, TOLC-S e TIEC.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import katex from 'katex';
 import { TOLC, provaTolc, demoTolc } from '../src/data/tolc.mjs';
 import { gestisciTolcI } from '../worker/tolc-i.mjs';
@@ -90,4 +92,49 @@ test('TOLC-E: correzione con penalità, inglese a parte, accesso di un altro TOL
   assert.equal(e2.punti, 31);
   user.materie = ['tolc-s'];
   assert.equal((await gestisciTolcI(req('/api/tolc-e/inizia'), {}, '/api/tolc-e/inizia', h)).status, 403);
+});
+
+test('TOLC-E: la simulazione parte dal Worker vero (rotta /api/tolc-e/)', async () => {
+  const temp = mkdtempSync(join(tmpdir(), 'tolc-e-worker-'));
+  try {
+    const bundle = join(temp, 'worker.mjs');
+    execFileSync(process.execPath, [join(root, 'node_modules/rolldown/bin/cli.mjs'), join(root, 'worker', 'index.mjs'),
+      '--file', bundle, '--format', 'esm', '--platform', 'neutral'], { stdio: 'pipe' });
+    const { default: worker, firmaToken } = await import(pathToFileURL(bundle));
+    const origine = 'https://ripetizionidianalisi.com';
+    const email = 'studente@example.test';
+    const banco = async (materie) => {
+      const env = {
+        VENDITA: '1', CHIAVE_ACCESSO: 'test-only', STRIPE_SECRET_KEY: 'test-only', STRIPE_WEBHOOK_SECRET: 'test-only',
+        ASSETS: { async fetch(req) {
+          const path = new URL(req.url || req).pathname;
+          if (path.startsWith('/dati-domande/tolc-e')) return Response.json({ argomenti: args });
+          return new Response(path, { headers: { 'content-type': 'text/plain' } });
+        } },
+        ARCHIVIO: { idFromName: () => 'test', get: () => ({ async fetch(url) {
+          const path = new URL(url).pathname;
+          if (path === '/sessione') return Response.json(materie === null ? null : { email, nome: 'Studente', materie, versione: 1 });
+          return Response.json({});
+        } }) },
+      };
+      const cookie = materie === null ? '' : `sessione=${await firmaToken(env, { e: email, v: 1, d: 'test', t: Date.now() })}`;
+      return (path, body = {}) => worker.fetch(new Request(origine + path, { method: 'POST',
+        headers: { cookie, origin: origine, 'content-type': 'application/json', 'user-agent': 'audit-bot', 'accept-language': 'it' },
+        body: JSON.stringify(body) }), env, { waitUntil() {} });
+    };
+    const studente = await banco(['tolc-e']);
+    const r = await studente('/api/tolc-e/inizia');
+    assert.equal(r.status, 200);
+    const d = await r.json();
+    assert.deepEqual(d.sezioni.map((s) => s.domande.length), [13, 10, 13, 30]);
+    assert(d.sezioni.every((s) => s.domande.every((q) => !('corretta' in q) && q.scelte.length === 5)));
+    const giuste = d.sezioni.map((s) => s.domande.map((q) => args[q.id.split('/')[0]].find((x) => x.id === q.id).corretta - 1));
+    const e = await (await studente('/api/tolc-e/correggi', { token: d.token, risposte: giuste })).json();
+    assert.equal(e.punti, 36); assert.equal(e.inglese, 30);
+    // chi ha un altro TOLC, o nessun account, non riceve la simulazione (ma la rotta esiste: niente 404)
+    for (const altro of [await banco(['tolc-s']), await banco(null)]) {
+      const x = await altro('/api/tolc-e/inizia');
+      assert(x.status === 401 || x.status === 403, `stato ${x.status}`);
+    }
+  } finally { rmSync(temp, { recursive: true, force: true }); }
 });

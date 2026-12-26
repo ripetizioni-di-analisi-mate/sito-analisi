@@ -1752,7 +1752,7 @@ export default {
       });
       return json({ ...base, ...r });
     }
-    if (p.startsWith('/api/tolc-i/') || p.startsWith('/api/tolc-s/') || p.startsWith('/api/tiec/')) return gestisciTolcI(req, env, p, { json, utenteCollegato, domandeDi, firmaToken, leggiToken });
+    if (p.startsWith('/api/tolc-i/') || p.startsWith('/api/tolc-s/') || p.startsWith('/api/tolc-e/') || p.startsWith('/api/tiec/')) return gestisciTolcI(req, env, p, { json, utenteCollegato, domandeDi, firmaToken, leggiToken });
     if (p.startsWith('/api/bocconi/')) return gestisciBocconi(req, env, p, { json, utenteCollegato, firmaToken, leggiToken });
     if (p === '/api/simulazione-quiz' && POST) {
       // Simulazione della prova preselettiva (materie dei concorsi): domande di più materie e argomenti,
