@@ -7,6 +7,13 @@ mkdir -p "$USCITA"
 scatta() { adb exec-out screencap -p > "$USCITA/$1.png"; echo "schermata: $1"; }
 
 adb install -r "$APK" || exit 1
+
+# Il telefono simulato appena acceso non ha ancora la rete: si aspetta che il sito risponda.
+for i in $(seq 1 30); do
+  if adb shell ping -c 1 -W 3 ripetizionidianalisi.com > /dev/null 2>&1; then echo "rete pronta dopo $i tentativi"; break; fi
+  sleep 4
+done
+adb shell ping -c 2 -W 3 ripetizionidianalisi.com > "$USCITA/rete.txt" 2>&1 || true
 adb logcat -c
 adb shell am start -W -n "$PACCHETTO/.MainActivity"
 sleep 1; scatta 01-avvio
@@ -19,6 +26,7 @@ adb shell am force-stop "$PACCHETTO"
 adb shell svc wifi disable; adb shell svc data disable; sleep 4
 adb shell am start -W -n "$PACCHETTO/.MainActivity"
 sleep 10; scatta 04-senza-rete
+adb shell input tap 540 1400; sleep 3; scatta 04b-riprova-senza-rete
 
 # Torna la rete: la pagina richiesta deve ricaricarsi da sola.
 adb shell svc wifi enable; adb shell svc data enable
@@ -29,5 +37,5 @@ adb shell cmd uimode night yes; sleep 4; scatta 06-telefono-in-tema-scuro
 adb shell cmd uimode night no
 
 adb shell dumpsys window | grep -E "mCurrentFocus" > "$USCITA/finestra.txt" || true
-adb logcat -d -v brief | grep -E "Capacitor|chromium|AndroidRuntime|$PACCHETTO" | tail -n 400 > "$USCITA/registro.txt" || true
+adb logcat -d -v brief | grep -E "Capacitor|RipetizioniApp|chromium|AndroidRuntime|$PACCHETTO" | tail -n 400 > "$USCITA/registro.txt" || true
 echo "prova finita"

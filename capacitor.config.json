@@ -6,7 +6,8 @@
   "appendUserAgent": "RipetizioniDiAnalisiApp/1.0",
   "server": {
     "url": "https://ripetizionidianalisi.com",
-    "androidScheme": "https"
+    "androidScheme": "https",
+    "errorPath": "senza-rete.html"
   },
   "android": {
     "allowMixedContent": false,

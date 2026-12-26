@@ -5,11 +5,13 @@ import android.content.Context;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
+import android.util.Log;
 import android.view.View;
 import android.webkit.CookieManager;
 import android.webkit.URLUtil;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import static android.webkit.WebViewClient.ERROR_CONNECT;
 import static android.webkit.WebViewClient.ERROR_HOST_LOOKUP;
@@ -23,6 +25,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebViewClient;
+import org.json.JSONObject;
 
 /**
  * L'app mostra il sito ripetizionidianalisi.com dentro una WebView (Capacitor).
@@ -31,7 +34,7 @@ import com.getcapacitor.BridgeWebViewClient;
  */
 public class MainActivity extends BridgeActivity {
 
-    private static final String PAGINA_SENZA_RETE = "senza-rete.html";
+    private static final String TAG = "RipetizioniApp";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,13 +70,16 @@ public class MainActivity extends BridgeActivity {
     }
 
     /**
-     * Senza rete compare la pagina locale «Connessione assente», che riprova la pagina richiesta.
-     * Gli errori del sito (pagina non trovata, accesso negato) restano quelli del sito.
+     * Senza rete compare la pagina locale «Connessione assente» (server.errorPath in capacitor.config.json),
+     * che riprova la pagina richiesta. Capacitor di serie la mostrerebbe a ogni errore, anche a una pagina
+     * non trovata: qui compare solo per gli errori di rete, e gli errori del sito restano quelli del sito.
      */
     private void collegamenti() {
-        final String senzaRete = bridge.getScheme() + "://" + bridge.getHost() + "/" + PAGINA_SENZA_RETE;
+        final String senzaRete = bridge.getErrorUrl();
         bridge.setWebViewClient(
             new BridgeWebViewClient(bridge) {
+                private String richiesta;
+
                 @Override
                 public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                     // I riquadri incorporati (iframe) restano nella pagina; i link verso altri siti si aprono nel browser.
@@ -83,11 +89,25 @@ public class MainActivity extends BridgeActivity {
 
                 @Override
                 public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                    super.onReceivedError(view, request, error);
-                    if (!request.isForMainFrame() || !erroreDiRete(error)) return;
-                    String richiesta = request.getUrl().toString();
-                    if (richiesta.startsWith(senzaRete)) return;
-                    view.loadUrl(senzaRete + "?u=" + Uri.encode(richiesta));
+                    if (!request.isForMainFrame()) return;
+                    String indirizzo = request.getUrl().toString();
+                    Log.w(TAG, "Errore " + error.getErrorCode() + " (" + error.getDescription() + ") su " + indirizzo);
+                    if (senzaRete == null || indirizzo.equals(senzaRete) || !erroreDiRete(error)) return;
+                    richiesta = indirizzo;
+                    view.loadUrl(senzaRete);
+                }
+
+                @Override
+                public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse errorResponse) {
+                    // Pagina non trovata, accesso negato e simili: resta la pagina del sito.
+                }
+
+                @Override
+                public void onPageFinished(WebView view, String url) {
+                    super.onPageFinished(view, url);
+                    if (senzaRete != null && senzaRete.equals(url) && richiesta != null) {
+                        view.evaluateJavascript("window.paginaRichiesta && window.paginaRichiesta(" + JSONObject.quote(richiesta) + ")", null);
+                    }
                 }
             }
         );

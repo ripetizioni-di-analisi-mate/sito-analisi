@@ -38,12 +38,19 @@
 <script>
 (function () {
   var sito = 'https://ripetizionidianalisi.com/';
-  var u = new URLSearchParams(location.search).get('u') || '';
-  var meta = u.indexOf(sito) === 0 ? u : sito;
+  var meta = sito;
   var tasto = document.getElementById('riprova');
-  tasto.href = meta;
-  tasto.addEventListener('click', function (e) { e.preventDefault(); location.replace(meta); });
-  window.addEventListener('online', function () { location.replace(meta); });
+  function vai() { location.replace(meta); }
+  // L'app comunica qui la pagina che non si è aperta, così «Riprova» torna a quella.
+  window.paginaRichiesta = function (u) {
+    if (typeof u === 'string' && u.indexOf(sito) === 0) { meta = u; tasto.href = u; }
+  };
+  tasto.addEventListener('click', function (e) { e.preventDefault(); vai(); });
+  window.addEventListener('online', vai);
+  // Controllo di riserva: ogni 5 secondi si prova a raggiungere il sito e, se risponde, si torna alla pagina.
+  setInterval(function () {
+    fetch(sito + 'robots.txt', { mode: 'no-cors', cache: 'no-store' }).then(vai, function () {});
+  }, 5000);
   if (/^en\b/i.test(navigator.language || '')) {
     document.documentElement.lang = 'en';
     document.title = 'No connection';
