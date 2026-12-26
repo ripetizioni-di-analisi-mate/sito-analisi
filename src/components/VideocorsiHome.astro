@@ -1,6 +1,6 @@
 ---
 // Videocorsi in vista nella home (11/12/2026, versione B «elenco a righe» scelta da Carmine fra tre; dal 14/12/2026 in fondo alla pagina, dopo le aree):
-// per ora visibile solo agli account GM (data-orientamento-gm, verificato in Base.astro con /api/io);
+// anteprima per i soli GM fino al 26/12/2026, poi aperto a tutti i visitatori su indicazione di Carmine;
 // un riquadro con i cinque videocorsi, uno per riga, con lezioni, ore, materie del sito incluse e prezzo.
 import { MATERIE } from '../data/materie';
 import { VIDEOCORSI, oreTotali, prezzoSeparato } from '../data/videocorsi';
@@ -8,7 +8,7 @@ const nome = (s: string) => MATERIE.find((m) => m.slug === s)?.breve ?? s;
 const breveTitolo = (v: (typeof VIDEOCORSI)[number]) => v.titolo.replace(/^Videocorso di /, '');
 const play = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2" fill="currentColor"/><path d="M8.2 6.4v7.2l5.6-3.6z" fill="#fff"/></svg>';
 ---
-  <section class="vh vh-b" aria-labelledby="vh-b-titolo" data-orientamento-gm hidden>
+  <section class="vh vh-b" aria-labelledby="vh-b-titolo">
     <div class="vh-b-testa">
       <h2 id="vh-b-titolo"><span class="vh-b-icona" set:html={play} /><span>Videocorsi di Carmine<small>video e PDF di ogni lezione</small></span></h2>
       <a href="/videocorsi">Come funzionano</a>
