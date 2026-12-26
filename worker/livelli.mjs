@@ -328,7 +328,8 @@ export function progressi(ar, c) {
     if (r.tipo === 'teoria') voce(r.argomento).teoria = true;
     else if (r.tipo === 'esercizi-svolti') voce(r.argomento).schede = r.k;
   }
-  for (const r of ar.righe('SELECT argomento, COUNT(*) AS k FROM esercizi WHERE email = ? AND materia = ? GROUP BY argomento', email, materia)) voce(r.argomento).esercizi = r.k;
+  // Gli esercizi dell'Eserciziario (id «…/e<n>») stanno nella stessa tabella ma non contano tra gli esercizi da fare.
+  for (const r of ar.righe("SELECT argomento, COUNT(*) AS k FROM esercizi WHERE email = ? AND materia = ? AND id NOT GLOB '*/e[0-9]*' GROUP BY argomento", email, materia)) voce(r.argomento).esercizi = r.k;
   for (const r of ar.righe('SELECT argomento, COUNT(DISTINCT domanda) AS k FROM risposte WHERE email = ? AND materia = ? AND corretta = 1 GROUP BY argomento', email, materia)) voce(r.argomento).domande = r.k;
   const e = ar.riga('SELECT data FROM esami WHERE email = ? AND materia = ?', email, materia);
   // Per un capitolo: numeri delle schede svolte aperte per intero e degli esercizi da fare risolti.
@@ -336,6 +337,8 @@ export function progressi(ar, c) {
     schede: ar.righe("SELECT n FROM viste WHERE email = ? AND materia = ? AND argomento = ? AND tipo = 'esercizi-svolti' ORDER BY n", email, materia, c.argomento).map((r) => r.n),
     esercizi: ar.righe('SELECT id FROM esercizi WHERE email = ? AND materia = ? AND argomento = ?', email, materia, c.argomento)
       .map((r) => Number(String(r.id).split('/').pop())).filter((n) => Number.isInteger(n) && n > 0).sort((a, b) => a - b),
+    eserciziario: ar.righe("SELECT id FROM esercizi WHERE email = ? AND materia = ? AND argomento = ? AND id GLOB '*/e[0-9]*'", email, materia, c.argomento)
+      .map((r) => Number(String(r.id).split('/e').pop())).filter((n) => Number.isInteger(n) && n > 0).sort((a, b) => a - b),
   } : undefined;
   return { argomenti: out, esame: e?.data || null, ...(dettaglio ? { dettaglio } : {}) };
 }
@@ -369,9 +372,10 @@ export function abilita(ar, c) {
     else if (r.tipo === 'esercizi-svolti') voce(r.materia, r.argomento).schede += 1;
     attivita(r.materia, r.quando);
   }
-  for (const r of ar.righe('SELECT materia, argomento, quando FROM esercizi WHERE email = ?', email)) {
+  for (const r of ar.righe('SELECT id, materia, argomento, quando FROM esercizi WHERE email = ?', email)) {
     if (!r.materia || !r.argomento) continue;
-    voce(r.materia, r.argomento).esercizi += 1;
+    // Eserciziario: è studio della materia, ma il conteggio degli esercizi da fare resta sul totale che la pagina conosce.
+    if (!/\/e\d+$/.test(String(r.id))) voce(r.materia, r.argomento).esercizi += 1;
     attivita(r.materia, r.quando);
   }
   for (const r of ar.righe('SELECT materia, argomento, COUNT(DISTINCT domanda) AS k FROM risposte WHERE email = ? AND corretta = 1 GROUP BY materia, argomento', email)) {
@@ -422,11 +426,13 @@ export function esercizioRisolto(ar, c) {
   ar.sql.exec('INSERT INTO esercizi (email, id, materia, argomento, quando) VALUES (?, ?, ?, ?, ?)', email, c.id, c.materia, c.argomento, ora);
   if (c.scelta && ar.riga('SELECT id FROM quiz_sbagliati WHERE email = ? AND id = ?', email, c.id))
     return { punti: 0, motivo: 'dopo-errore', nuovi: [], stato: statoDi(ar, email, c.lingua) };
-  aggiungi(ar, email, PUNTI.esercizio, 'esercizio', c.id);
+  // Eserciziario: gli EXP dipendono dal livello dell'esercizio (c.punti); negli esercizi da fare sono sempre PUNTI.esercizio.
+  const punti = Number.isInteger(c.punti) && c.punti > 0 && c.punti <= PUNTI.esercizio ? c.punti : PUNTI.esercizio;
+  aggiungi(ar, email, punti, 'esercizio', c.id);
   const sid = sessioneCorrente(ar, email, c.materia, c.argomento);
-  ar.sql.exec('UPDATE sessioni SET punti = punti + ?, ultimo = ? WHERE id = ?', PUNTI.esercizio, ora, sid);
+  ar.sql.exec('UPDATE sessioni SET punti = punti + ?, ultimo = ? WHERE id = ?', punti, ora, sid);
   const nuovi = controllaPremi(ar, email, c.catalogo);
-  return { punti: PUNTI.esercizio, nuovi: conNomi(ar, email, nuovi, c.lingua), stato: statoDi(ar, email, c.lingua) };
+  return { punti, nuovi: conNomi(ar, email, nuovi, c.lingua), stato: statoDi(ar, email, c.lingua) };
 }
 
 // Riepilogo della sessione in corso; con chiudi = true la sessione si chiude.

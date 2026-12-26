@@ -15,6 +15,7 @@ import PercorsoIndice from './PercorsoIndice.astro';
 import { VIDEOCORSI, chiaveVideo } from '../data/videocorsi';
 import { BEST_SELLER } from '../data/best-seller';
 import { catalogoDomande } from '../lib/domande';
+import { haEserciziario } from '../lib/eserciziario';
 import { usTimedTopics } from '../lib/stem-usa-banks';
 import { RIPASSO, RIPASSO_OGGI } from '../data/livelli';
 import { nomiAllenamento } from '../lib/allenamento.mjs';
@@ -120,6 +121,9 @@ const regoleVideo = VIDEOCORSI.map((v) => `html[data-materie~="${chiaveVideo(v.s
                 {SEZIONI.map((s) => (
                   <li><a href={hrefArgomento(m.slug, a.slug, s.slug)} class:list={{ attiva: corrente && s.slug === sezione }} aria-current={corrente && s.slug === sezione ? 'page' : undefined}>{s.titolo}</a></li>
                 ))}
+                {lingua === 'it' && !usa && haEserciziario(m.slug, a.slug) && (
+                  <li><a href={hrefArgomento(m.slug, a.slug, 'eserciziario')} class:list={{ attiva: corrente && sezione === 'eserciziario' }} aria-current={corrente && sezione === 'eserciziario' ? 'page' : undefined}>Eserciziario</a></li>
+                )}
                 {conDomande.has(a.slug) && (
                   <li><a href={hrefArgomento(m.slug, a.slug, 'domande')} class:list={{ attiva: corrente && sezione === 'domande' }}>{lingua === 'en' ? 'Timed questions' : 'Domande a tempo'}</a></li>
                 )}

@@ -28,13 +28,15 @@ if ((fs.existsSync(fileImpronta) ? fs.readFileSync(fileImpronta, 'utf8') : '') !
 // ANTEPRIMA=1 produce un sito con link che finiscono in .html,
 // adatto a un hosting di file statici senza riscrittura degli URL.
 const anteprima = process.env.ANTEPRIMA === '1';
+// SOLO_PAGINE="espressione regolare": costruisce soltanto le pagine il cui indirizzo corrisponde (anteprime locali di poche pagine).
+const soloPagine = process.env.SOLO_PAGINE ? new RegExp(process.env.SOLO_PAGINE) : null;
 
 export default defineConfig({
   site: 'https://ripetizionidianalisi.com',
   trailingSlash: 'never',
   build: { format: 'file', assets: 'risorse', concurrency: 2 },
   // Pagine escluse dalla build: catalogo statunitense sospeso e, con FRAMMENTO="i/N", le pagine degli altri pezzi.
-  integrations: (CATALOGO_USA_PUBBLICO && !frammento) ? [] : [{
+  integrations: (CATALOGO_USA_PUBBLICO && !frammento && !soloPagine) ? [] : [{
     name: 'filtro-pagine',
     hooks: {
       'astro:build:start': ({ setPrerenderer }) => {
@@ -44,7 +46,8 @@ export default defineConfig({
             const risultato = await prerenderer.getStaticPaths();
             const paths = risultato.paths.filter(({ pathname }) =>
               (CATALOGO_USA_PUBBLICO || !percorsoCatalogoUsa(pathname))
-              && (!frammento || pezzoDi(pathname, frammento.totale) === frammento.indice));
+              && (!frammento || pezzoDi(pathname, frammento.totale) === frammento.indice)
+              && (!soloPagine || soloPagine.test(pathname)));
             if (frammento) console.log(`pezzo ${frammento.indice}/${frammento.totale}: ${paths.length} pagine su ${risultato.paths.length}`);
             return { ...risultato, paths };
           },
@@ -63,6 +66,6 @@ export default defineConfig({
   },
   vite: {
     define: { 'import.meta.env.ANTEPRIMA': JSON.stringify(anteprima) },
-    plugins: [verificaBundleOrientamento()],
+    plugins: soloPagine ? [] : [verificaBundleOrientamento()],
   },
 });

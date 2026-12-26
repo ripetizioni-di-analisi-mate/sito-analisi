@@ -123,7 +123,7 @@ const avanti: Passo | undefined = tappaDopo ? {
 } : successivo;
 // Pagine di studio di un capitolo (teoria, esercizi svolti, esercizi da fare, domande a tempo, con le pagine singole):
 // in alto solo la riga delle sezioni con la freccia indietro, la ricerca nel capitolo e Concentrazione (19/11/2026).
-const paginaStudio = Boolean(materia && argomento && ['teoria', 'esercizi-svolti', 'esercizi', 'domande'].includes(sezione ?? ''));
+const paginaStudio = Boolean(materia && argomento && ['teoria', 'esercizi-svolti', 'esercizi', 'eserciziario', 'domande'].includes(sezione ?? ''));
 const partiQui = qui.replace(/\/$/, '').split('/');
 const posSezione = partiQui.lastIndexOf(sezione ?? '');
 const indietroStudio = posSezione >= 0 && posSezione < partiQui.length - 1 ? partiQui.slice(0, posSezione + 1).join('/') : hrefMateria;

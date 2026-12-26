@@ -446,7 +446,9 @@ const tasti = [
       if (d.nuovi?.length) dispatchEvent(new CustomEvent('premi', { detail: d.nuovi }));
     });
   }
-  for (const f of document.querySelectorAll<HTMLFormElement>('form.verifica')) {
+  // prepara(): collega i moduli non ancora pronti. Si richiama con l'evento «verifica-prepara» quando una pagina
+  // aggiunge moduli dopo il caricamento (l'Eserciziario li crea all'apertura dell'esercizio).
+  const prepara = () => { for (const f of document.querySelectorAll<HTMLFormElement>('form.verifica')) {
     if (f.dataset.pronto) continue;
     f.dataset.pronto = '1';
     // Il riferimento resta quello dell'esercizio anche dopo lo spostamento del modulo.
@@ -537,5 +539,7 @@ const tasti = [
       if (d.stato) dispatchEvent(new CustomEvent('livello', { detail: d.stato }));
       if (d.nuovi?.length) dispatchEvent(new CustomEvent('premi', { detail: d.nuovi }));
     });
-  }
+  } };
+  prepara();
+  addEventListener('verifica-prepara', prepara);
 </script>

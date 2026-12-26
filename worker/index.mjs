@@ -967,7 +967,8 @@ const cacheRisposte = {};
 async function risposteDi(env, materia) {
   if (!(materia in cacheRisposte)) {
     const r = await env.ASSETS.fetch(new Request(`https://interno/dati-risposte/${materia}.json`));
-    cacheRisposte[materia] = r.ok ? await r.json() : null;
+    // Nel file gli infiniti sono scritti "+inf" e "-inf" (JSON non li ha): qui tornano numeri.
+    cacheRisposte[materia] = r.ok ? JSON.parse(await r.text(), (_k, v) => (v === '+inf' ? Infinity : v === '-inf' ? -Infinity : v)) : null;
   }
   return cacheRisposte[materia];
 }
@@ -1016,7 +1017,7 @@ function analizza(pathname) {
   if (m) return { materia: m[1], argomento: m[2], tipo: 'pdf', pref: '' };
   const pref = prefissoLingua(pathname);
   pathname = pathname.slice(pref.length);
-  m = pathname.replace(/\.html$/, '').match(/^\/([^/]+)\/([^/]+)\/(teoria|stampa|esercizi-svolti|esercizi)(?:\/(\d+))?\/?$/);
+  m = pathname.replace(/\.html$/, '').match(/^\/([^/]+)\/([^/]+)\/(teoria|stampa|esercizi-svolti|eserciziario|esercizi)(?:\/(\d+))?\/?$/);
   if (m) return { materia: m[1], argomento: m[2], tipo: m[3], n: m[4] ? Number(m[4]) : undefined, pref };
   // pagina singola di un teorema o di una definizione: /<materia>/<argomento>/teoria/<ancora>
   m = pathname.replace(/\.html$/, '').match(/^\/([^/]+)\/([^/]+)\/teoria\/([a-z0-9-]+)\/?$/);
@@ -1460,7 +1461,8 @@ export default {
       const valida = typeof risposta === 'string' ? risposta.length <= 200
         : Array.isArray(risposta) && risposta.length <= 30 && JSON.stringify(risposta).length <= 6000
           && risposta.every((x) => breve(x, 200) || (Array.isArray(x) && x.length <= 8 && x.every((r) => Array.isArray(r) && r.length <= 8 && r.every((y) => breve(y, 40)))));
-      if (!/^[a-z0-9-]+$/.test(materia || '') || !/^[a-z0-9-]+$/.test(argomento || '') || !/^\d+$/.test(n || '') || !valida)
+      // Gli esercizi dell'Eserciziario hanno il numero preceduto da «e» (analisi-1/limiti/e37).
+      if (!/^[a-z0-9-]+$/.test(materia || '') || !/^[a-z0-9-]+$/.test(argomento || '') || !/^e?\d+$/.test(n || '') || !valida)
         return json({ errore: lingua === 'es' ? 'Solicitud no válida.' : en ? 'Invalid request.' : 'Richiesta non valida.' }, 400);
       const io = await utenteCollegato(env, req).catch(() => null);
       const idAnteprima = argomento + '/esercizi/' + n;
@@ -1470,6 +1472,13 @@ export default {
       const risultati = await risposteDi(env, materia);
       const giusta = risultati?.[`${argomento}/${n}`];
       if (!giusta) return json({ errore: lingua === 'es' ? 'Este ejercicio no tiene corrección automática.' : en ? 'This exercise has no automatic check.' : 'Questo esercizio non ha la verifica automatica.' }, 404);
+      // Eserciziario: fuori dalla prima parte del capitolo la verifica è di chi ha la materia (ez = [libero, EXP]).
+      const [ezLibero, ezPunti] = Array.isArray(giusta.ez) ? giusta.ez : [];
+      if (giusta.ez && !ezLibero) {
+        const protetta = (vendita && A_PAGAMENTO.includes(materia)) || conAccount(materia);
+        const sbloccata = conAccount(materia) ? Boolean(io) : Boolean(io?.materie.includes(materia));
+        if (protetta && !sbloccata) return json({ errore: 'La verifica di questo esercizio fa parte dell’accesso completo alla materia.', codice: 'riservato' }, 403, { 'cache-control': 'no-store' });
+      }
       const impronta = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${req.headers.get('cf-connecting-ip') || ''}|${req.headers.get('user-agent') || ''}`));
       const chi = io?.email || [...new Uint8Array(impronta).slice(0, 8)].map((x) => x.toString(16).padStart(2, '0')).join('');
       const giorno = new Date().toISOString().slice(0, 10);
@@ -1483,7 +1492,7 @@ export default {
       const scelta = giusta.tipo === 'scelta' || (multi && giusta.campi.some((c) => c.t === 'scelta'));
       if (scelta && (esito === 'sbagliata' || esito === 'parziale') && io) await aDO(env, '/liv-quiz-sbagliato', { email: io.email, id: `${materia}/${argomento}/${n}` });
       if (esito !== 'giusta' || !io) return json({ esito, ...extra }, 200, { 'cache-control': 'no-store' });
-      const r = await aDO(env, '/liv-esercizio', { email: io.email, id: `${materia}/${argomento}/${n}`, materia, argomento, scelta, lingua: linguaDi(lingua), catalogo: await catalogoPremi(env) });
+      const r = await aDO(env, '/liv-esercizio', { email: io.email, id: `${materia}/${argomento}/${n}`, materia, argomento, scelta, lingua: linguaDi(lingua), catalogo: await catalogoPremi(env), ...(ezPunti ? { punti: ezPunti } : {}) });
       return json({ esito, ...extra, ...r }, 200, { 'cache-control': 'no-store' });
     }
     if (p === '/api/studio' && POST) { // un minuto di studio attivo
@@ -2297,6 +2306,9 @@ export default {
           risposta = await rispostaVetrina(env, req, info.n
             ? `/vetrine${info.pref}/${info.materia}/${info.argomento}/esercizi/${info.n}`
             : `/vetrine${info.pref}/${info.materia}/${info.argomento}/esercizi`);
+        } else if (info.tipo === 'eserciziario') {
+          // Eserciziario: tracce in chiaro; esercizi guida e risultati solo nella prima parte (scripts/vetrine.mjs)
+          risposta = await rispostaVetrina(env, req, `/vetrine${info.pref}/${info.materia}/${info.argomento}/eserciziario`);
         }
       }
     }

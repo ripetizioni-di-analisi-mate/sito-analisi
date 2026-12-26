@@ -1,0 +1,55 @@
+// Eserciziario del capitolo (26/12/2026, richiesta di Carmine): per ogni parte del programma due esercizi guida svolti
+// e decine di esercizi con il risultato e la verifica della risposta, in tre livelli, come in un libro di testo.
+// Dati: src/data/eserciziario/<materia>/<argomento>.json, scritti e verificati con strumenti/eserciziario/.
+// Esercizi guida: collezione «eserciziario», src/content/eserciziario/<materia>/<argomento>/<paragrafo>/<n>.md.
+import type { Livello } from './livelli-esercizi';
+import { compilaChiave } from '../../worker/valuta.mjs';
+import { PARTI_LIBERE_ESERCIZIARIO, PUNTI_ESERCIZIARIO } from '../data/eserciziario-regole.mjs';
+
+export type CasellaChiave = { e: string; t: string; v: unknown; opzioni?: string[]; fisso?: boolean; var?: string | string[]; ordine?: boolean };
+export interface EsercizioE { n: number; l: Livello; t: string; r: string; chiave?: { campi: CasellaChiave[] } }
+export interface GruppoE { consegna: string; esercizi: EsercizioE[] }
+export interface ParagrafoE { slug: string; titolo: string; teoria: string[]; scheda: number | null; gruppi: GruppoE[] }
+export interface Eserciziario { paragrafi: ParagrafoE[] }
+
+const file = import.meta.glob('../data/eserciziario/*/*.json', { eager: true, import: 'default' }) as Record<string, Eserciziario>;
+const TUTTI: Record<string, Eserciziario> = {};
+for (const [percorso, dati] of Object.entries(file)) {
+  const [materia, nome] = percorso.split('/').slice(-2);
+  TUTTI[`${materia}/${nome.replace(/\.json$/, '')}`] = dati;
+}
+
+export const eserciziarioDi = (materia: string, argomento: string): Eserciziario | undefined => TUTTI[`${materia}/${argomento}`];
+export const haEserciziario = (materia: string, argomento: string) => `${materia}/${argomento}` in TUTTI;
+export const coppieEserciziario = () => Object.keys(TUTTI).map((k) => { const [materia, argomento] = k.split('/'); return { materia, argomento }; });
+export const esercizi = (e: Eserciziario) => e.paragrafi.flatMap((p) => p.gruppi.flatMap((g) => g.esercizi));
+
+/** La parte k (da 0) si usa per intero anche senza la materia. */
+export const parteLibera = (k: number) => k < PARTI_LIBERE_ESERCIZIARIO;
+
+/** Chiave compilata di un esercizio: una sola casella numerica diventa un risultato semplice (una risposta, non un elenco). */
+export function risultatoEsercizio(e: EsercizioE): Record<string, unknown> | null {
+  if (!e.chiave) return null;
+  const k = compilaChiave(e.chiave) as { tipo: string; campi: Record<string, unknown>[] };
+  if (k.campi.length === 1 && k.campi[0].t === 'numero') {
+    const { v, u, d } = k.campi[0] as { v: number; u?: string; d?: number };
+    return { tipo: 'numero', v, ...(u ? { u } : {}), ...(d !== undefined ? { d } : {}) };
+  }
+  return k;
+}
+
+/** Risultati dell'eserciziario di una materia per /api/verifica: { "<argomento>/e<n>": risultato + ez: [libero, EXP] }. */
+export function risultatiEserciziario(materia: string): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [chiave, dati] of Object.entries(TUTTI)) {
+    const [m, argomento] = chiave.split('/');
+    if (m !== materia) continue;
+    dati.paragrafi.forEach((p, k) => {
+      for (const g of p.gruppi) for (const e of g.esercizi) {
+        const r = risultatoEsercizio(e);
+        if (r) out[`${argomento}/e${e.n}`] = { ...r, ez: [parteLibera(k) ? 1 : 0, PUNTI_ESERCIZIARIO[e.l - 1]] };
+      }
+    });
+  }
+  return out;
+}

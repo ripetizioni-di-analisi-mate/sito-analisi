@@ -8,6 +8,7 @@
     "test:pacchetti": "node --test strumenti/pacchetti.test.mjs",
     "test:saluto": "node --test strumenti/saluto-iscritti.test.mjs",
     "test:abilita": "node --test strumenti/abilita.test.mjs",
+    "test:eserciziario": "node --test strumenti/eserciziario.test.mjs",
     "test:compatibilita": "node --test strumenti/compatibilita.test.mjs strumenti/compatibilita-formati.test.mjs",
     "test:studio-guidato": "node --test strumenti/studio-guidato.test.mjs",
     "test:orientamento": "node --test strumenti/orientamento-studio.test.mjs strumenti/orientamento-universita.test.mjs strumenti/orientamento-api.test.mjs strumenti/orientamento-privacy.test.mjs",
