@@ -35,8 +35,8 @@ export function risultatoEsercizio(e: EsercizioE): Record<string, unknown> | nul
     const { v, u, d } = k.campi[0] as { v: number; u?: string; d?: number };
     return { tipo: 'numero', v, ...(u ? { u } : {}), ...(d !== undefined ? { d } : {}) };
   }
-  // Una sola funzione di x (una derivata, un polinomio di Taylor): risultato semplice, come negli esercizi da fare.
-  if (k.campi.length === 1 && k.campi[0].t === 'funzione' && String(k.campi[0].vars) === 'x') return { tipo: 'funzione', e: k.campi[0].e2 };
+  // Una sola funzione di x (una derivata, un polinomio di Taylor, una primitiva a meno di una costante): risultato semplice, come negli esercizi da fare.
+  if (k.campi.length === 1 && k.campi[0].t === 'funzione' && String(k.campi[0].vars) === 'x') return { tipo: 'funzione', e: k.campi[0].e2, ...(k.campi[0].primitiva ? { primitiva: true } : {}) };
   return k;
 }
 
@@ -56,8 +56,10 @@ export function risultatiEserciziario(materia: string): Record<string, unknown> 
   return out;
 }
 
-/** Casella della risposta dell'esercizio: «numero» o «funzione» (una sola risposta scritta) oppure «multi» (più caselle o menu). */
-export function moduloEsercizio(e: EsercizioE): 'numero' | 'funzione' | 'multi' | undefined {
-  const r = risultatoEsercizio(e) as { tipo?: string } | null;
-  return !r ? undefined : r.tipo === 'numero' || r.tipo === 'funzione' ? r.tipo : 'multi';
+/** Casella della risposta dell'esercizio: «numero», «funzione» o «primitiva» (una sola risposta scritta) oppure «multi» (più caselle o menu). */
+export function moduloEsercizio(e: EsercizioE): 'numero' | 'funzione' | 'primitiva' | 'multi' | undefined {
+  const r = risultatoEsercizio(e) as { tipo?: string; primitiva?: boolean } | null;
+  if (!r) return undefined;
+  if (r.tipo === 'funzione') return r.primitiva ? 'primitiva' : 'funzione';
+  return r.tipo === 'numero' ? 'numero' : 'multi';
 }

@@ -28,9 +28,16 @@ def D(g, liv, f_tex, d_tex, f, d=None, ordine=1, nome="f'"):
     d serve solo se il LaTeX del risultato non si legge da solo. ordine=2 per la derivata seconda (nome = "f''")."""
     g['esercizi'].append(dict(tipo='derivata', liv=liv, f_tex=f_tex, d_tex=d_tex, f=f, d=d, ordine=ordine, nome=nome))
 
-def E(g, liv, testo, ris_tex, prova, chiave=None):
-    """Esercizio generico: testo e risultato in Markdown/LaTeX, prova = funzione che ricalcola e restituisce True."""
-    g['esercizi'].append(dict(tipo='generico', liv=liv, testo=testo, ris_tex=ris_tex, prova=prova, chiave=chiave))
+def P(g, liv, f_tex, F_tex, f, F):
+    """Integrale indefinito: ∫ f_tex dx = F_tex + c. f e F in sintassi sympy; verifica.py controlla che la derivata di F sia f."""
+    g['esercizi'].append(dict(tipo='primitiva', liv=liv, f_tex=f_tex, F_tex=F_tex, f=f, F=F))
+
+def E(g, liv, testo, ris_tex, prova, chiave=None, veri=None, formule=None):
+    """Esercizio generico: testo e risultato in Markdown/LaTeX, prova = funzione che ricalcola e restituisce True.
+    veri: per ogni casella della chiave il valore vero in sintassi sympy (un numero, o un elenco per le caselle «valori»; None dove non serve):
+    controlla_chiavi.mjs lo confronta con la chiave scritta in LaTeX. formule: terne (nome, LaTeX, espressione sympy) da confrontare
+    con il lettore del sito."""
+    g['esercizi'].append(dict(tipo='generico', liv=liv, testo=testo, ris_tex=ris_tex, prova=prova, chiave=chiave, veri=veri, formule=formule))
 
 # Caselle della chiave di correzione (formato di src/data/chiavi).
 def eq(e, v): return dict(e=e, t='equazione', v=v)

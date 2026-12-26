@@ -263,7 +263,9 @@ const tasti = [
 
 <script>
   import katex from 'katex';
-  import { leggi, latex, senzaUnitaScritta, leggiInsieme, dividiValori } from '../../worker/valuta.mjs';
+  import { leggi, latex, senzaUnitaScritta, senzaCostante, leggiInsieme, dividiValori } from '../../worker/valuta.mjs';
+  // Una funzione scritta con la costante in fondo («… + c») si legge senza la costante: nelle primitive il correttore la tralascia.
+  const leggiFunzione = (v: string, vars: string[] = ['x']) => leggi(v, vars) || leggi(senzaCostante(v), vars);
   const lingua = document.documentElement.lang === 'es' ? 'es' : document.documentElement.lang === 'en' ? 'en' : 'it';
   const T = lingua === 'es' ? {
     leggo: 'Interpretado como', illeggibile: 'No se ha podido interpretar la respuesta. Prueba con 3/2, sqrt(2), e^6, pi/4, inf o x^2 + ln|x|.',
@@ -381,7 +383,7 @@ const tasti = [
           const lettura = riga.querySelector<HTMLElement>('.vm-lettura')!;
           const v = inp.value.trim();
           if (!v || !['numero', 'funzione'].includes(c.t)) { lettura.textContent = ''; return; }
-          const n = c.t === 'numero' ? leggi(senzaUnitaScritta(v)) : leggi(v.includes('=') ? v.slice(v.lastIndexOf('=') + 1) : v, c.vars ?? ['x']);
+          const n = c.t === 'numero' ? leggi(senzaUnitaScritta(v)) : (c.primitiva ? leggiFunzione : leggi)(v.includes('=') ? v.slice(v.lastIndexOf('=') + 1) : v, c.vars ?? ['x']);
           if (!n) { lettura.textContent = ''; return; }
           try { lettura.innerHTML = `<span>${T.leggo}</span> ${katex.renderToString(latex(n), { throwOnError: false, strict: false, output: 'html' })}`; } catch { lettura.textContent = ''; }
         });
@@ -416,7 +418,7 @@ const tasti = [
         let ok = true;
         try {
           if (c.t === 'numero') ok = !!leggi(senzaUnitaScritta(v));
-          else if (c.t === 'funzione') ok = !!leggi(v.includes('=') ? v.slice(v.lastIndexOf('=') + 1) : v, c.vars ?? ['x']);
+          else if (c.t === 'funzione') ok = !!(c.primitiva ? leggiFunzione : leggi)(v.includes('=') ? v.slice(v.lastIndexOf('=') + 1) : v, c.vars ?? ['x']);
           else if (c.t === 'valori') ok = dividiValori(v, c.n ?? 2).every((x: string) => !!leggi(senzaUnitaScritta(x)));
           else if (c.t === 'intervallo') leggiInsieme(v, c.var ?? 'x');
         } catch { ok = false; }
@@ -500,7 +502,7 @@ const tasti = [
       esito.textContent = ''; f.dataset.esito = '';
       if (!lettura) return;
       if (!v) { lettura.textContent = ''; return; }
-      const n = leggi(f.dataset.tipo === 'numero' ? senzaUnitaScritta(v) : v);
+      const n = f.dataset.tipo === 'numero' ? leggi(senzaUnitaScritta(v)) : leggiFunzione(v);
       if (!n) { lettura.textContent = ''; return; }
       try { lettura.innerHTML = `<span>${T.leggo}</span>${katex.renderToString(latex(n), { throwOnError: false, strict: false, output: 'html' })}`; } catch { lettura.textContent = ''; }
     };
@@ -522,7 +524,7 @@ const tasti = [
         (soluzione ?? riservata)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         return;
       }
-      if (!leggi(f.dataset.tipo === 'numero' ? senzaUnitaScritta(risposta) : risposta)) { esito.textContent = T.illeggibile; f.dataset.esito = 'illeggibile'; return; }
+      if (!(f.dataset.tipo === 'numero' ? leggi(senzaUnitaScritta(risposta)) : leggiFunzione(risposta))) { esito.textContent = T.illeggibile; f.dataset.esito = 'illeggibile'; return; }
       bottone.disabled = true;
       const r = await fetch('/api/verifica', {
         method: 'POST', headers: { 'content-type': 'application/json' },

@@ -10,12 +10,24 @@ const dati = JSON.parse(fs.readFileSync(base + argomento + '.json', 'utf8'));
 let campioni = {};
 try { campioni = JSON.parse(fs.readFileSync(new URL(`./campioni/${materia}-${argomento}.json`, import.meta.url), 'utf8')); } catch { /* nessuna funzione */ }
 const PUNTI = [-2.31, -1.73, -1.17, -0.61, -0.29, 0.37, 0.83, 1.29, 1.87, 2.43, 3.19, 4.07];
-let n = 0, errori = 0, funzioni = 0;
+let numeri = {};
+try { numeri = JSON.parse(fs.readFileSync(new URL(`./campioni/${materia}-${argomento}-numeri.json`, import.meta.url), 'utf8')); } catch { /* nessun numero */ }
+let n = 0, errori = 0, funzioni = 0, numeriOk = 0;
 for (const p of dati.paragrafi) for (const g of p.gruppi) for (const e of g.esercizi) {
   n++;
   if (!e.chiave) { errori++; console.log(`ERRORE ${e.n}: senza chiave`); continue; }
   let k;
   try { k = compilaChiave(e.chiave); } catch (x) { errori++; console.log(`ERRORE ${e.n} (${p.slug}): ${x.message}`); continue; }
+  // Numeri e insiemi di valori: la chiave scritta in LaTeX deve valere quanto il risultato ricalcolato da sympy.
+  k.campi.forEach((c, i) => {
+    const vero = numeri[e.n]?.[i];
+    if (vero === undefined || vero === null) return;
+    const vicini = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+    const ok = Array.isArray(vero)
+      ? c.t === 'valori' && c.v.length === vero.length && [...c.v].sort((a, b) => a - b).every((v, j) => vicini(v, [...vero].sort((a, b) => a - b)[j]))
+      : c.t === 'numero' && vicini(c.v, vero);
+    if (ok) numeriOk++; else { errori++; console.log(`ERRORE ${e.n} (${p.slug}): la chiave «${JSON.stringify(c.v)}» non vale ${JSON.stringify(vero)}`); }
+  });
   k.campi.forEach((c, i) => {
     if (c.t !== 'funzione') return;
     funzioni++;
@@ -60,5 +72,5 @@ if (Object.keys(formule).length) {
   console.log(`formule confermate dal lettore del sito: ${lette}; da guardare: ${daGuardare.length}`);
   if (process.argv.includes('--occhio')) for (const r of daGuardare) console.log('  DA GUARDARE', r);
 }
-console.log(`${materia}/${argomento}: ${n} esercizi, ${funzioni} chiavi con funzioni, ${errori} errori`);
+console.log(`${materia}/${argomento}: ${n} esercizi, ${funzioni} chiavi con funzioni, ${numeriOk} numeri confrontati con sympy, ${errori} errori`);
 process.exit(errori ? 1 : 0);

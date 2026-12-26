@@ -71,6 +71,7 @@ const due = (n: number) => String(n).padStart(2, '0');
         con il suo identificativo. Non sta in un <template>: lì dentro lo script del componente non verrebbe eseguito. */}
     <div id="ez-modulo-numero" hidden><VerificaRisposta id={`${materia}/${argomento}/e0`} tipo="numero" lingua={lingua} mostraIndizio={false} /></div>
     {tutti.some((e) => moduloEsercizio(e) === 'funzione') && <div id="ez-modulo-funzione" hidden><VerificaRisposta id={`${materia}/${argomento}/e0`} tipo="funzione" lingua={lingua} mostraIndizio={false} /></div>}
+    {tutti.some((e) => moduloEsercizio(e) === 'primitiva') && <div id="ez-modulo-primitiva" hidden><VerificaRisposta id={`${materia}/${argomento}/e0`} tipo="funzione" primitiva lingua={lingua} mostraIndizio={false} /></div>}
 
     {dati.paragrafi.map((p, k) => {
       const nPar = p.gruppi.reduce((s, g) => s + g.esercizi.length, 0);

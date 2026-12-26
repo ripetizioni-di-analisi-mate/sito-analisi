@@ -88,3 +88,14 @@ test('ogni esercizio ha una chiave che il correttore legge, anche dopo il passag
   }
   assert.ok(n > 0 && infiniti > 0);
 });
+
+test('nelle primitive la costante in fondo («+ c») si può scrivere; nelle altre funzioni no', () => {
+  const primitiva = { tipo: 'funzione', e: 'x^2/2 + ln(abs(x))', primitiva: true };
+  for (const scritta of ['x^2/2 + ln|x|', 'x^2/2 + ln|x| + c', 'x^2/2+ln(x)+C', 'x^2/2 + ln|x| + k', 'x^2/2 + ln|x| + 7']) assert.equal(confronta(scritta, primitiva), 'giusta', scritta);
+  assert.equal(confronta('x^2 + ln|x| + c', primitiva), 'sbagliata');
+  const derivata = { tipo: 'funzione', e: '3*cos(3*x)' };
+  assert.equal(confronta('3cos(3x)', derivata), 'giusta');
+  assert.equal(confronta('3cos(3x) + c', derivata), 'illeggibile');
+  const caselle = compilaChiave({ campi: [{ e: 'Primitiva', t: 'funzione', v: 'x*ln(x) - x', primitiva: true }] });
+  assert.equal(confrontaMulti(['x ln(x) - x + c'], caselle).esito, 'giusta');
+});

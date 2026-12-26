@@ -139,7 +139,7 @@ def tang_parallela(f, m, x0, dominio=_sp.S.Reals):
 p = par('tangente', 'Derivata in un punto e retta tangente', ['derivata', 'retta-tangente'], scheda=3)
 g = gruppo(p, r"Calcolare la derivata della funzione nel punto $x_0$ indicato.")
 def dp(g, liv, ftex, f, x0tex, x0, vtex, v):
-    E(g, liv, r'$$f(x) = %s, \qquad x_0 = %s$$' % (ftex, x0tex), r"f'(x_0) = %s" % vtex, der_punto(f, x0, v), [num("$f'(x_0)$", vtex)])
+    E(g, liv, r'$$f(x) = %s, \qquad x_0 = %s$$' % (ftex, x0tex), r"f'(x_0) = %s" % vtex, der_punto(f, x0, v), [num("$f'(x_0)$", vtex)], veri=[v])
 dp(g, 1, r'x^{3} - 2x', 'x**3-2*x', '2', '2', '10', '10')
 dp(g, 1, r'\sqrt{x}', 'sqrt(x)', '4', '4', r'\frac{1}{4}', '1/4')
 dp(g, 1, r'e^{2x}', 'exp(2*x)', '0', '0', '2', '2')
@@ -162,14 +162,14 @@ tg(g, 3, r'\ln x', 'log(x)', 'e', 'E', '1/E', '0', r'y = \frac{x}{e}')
 tg(g, 3, r'e^{-x^{2}}', 'exp(-x**2)', '1', '1', '-2/E', '3/E', r'y = -\frac{2}{e}x + \frac{3}{e}')
 
 g = gruppo(p, 'Determinare le ascisse dei punti del grafico in cui la retta tangente è orizzontale.')
-E(g, 2, r'$$f(x) = x^{3} - 12x$$', r'x = -2, \qquad x = 2', tang_orizz('x**3-12*x', ['-2', '2']), [val('Ascisse', ['-2', '2'])])
+E(g, 2, r'$$f(x) = x^{3} - 12x$$', r'x = -2, \qquad x = 2', tang_orizz('x**3-12*x', ['-2', '2']), [val('Ascisse', ['-2', '2'])], veri=[['-2', '2']])
 E(g, 2, r'$$f(x) = x + \frac{1}{x}$$', r'x = -1, \qquad x = 1', tang_orizz('x+1/x', ['-1', '1']), [val('Ascisse', ['-1', '1'])])
 E(g, 3, r'$$f(x) = x^{2} e^{x}$$', r'x = -2, \qquad x = 0', tang_orizz('x**2*exp(x)', ['-2', '0']), [val('Ascisse', ['-2', '0'])])
 
 g = gruppo(p, "Determinare l'ascissa del punto del grafico in cui la retta tangente è parallela alla retta assegnata.")
-E(g, 2, r'$$f(x) = x^{2}, \qquad y = 4x + 1$$', r'x = 2', tang_parallela('x**2', '4', '2'), [num('Ascissa', '2')])
-E(g, 2, r'$$f(x) = \sqrt{x}, \qquad y = \frac{1}{4}x$$', r'x = 4', tang_parallela('sqrt(x)', '1/4', '4', _sp.Interval.open(0, _sp.oo)), [num('Ascissa', '4')])
-E(g, 3, r'$$f(x) = \ln x, \qquad y = 2x - 3$$', r'x = \frac{1}{2}', tang_parallela('log(x)', '2', '1/2', _sp.Interval.open(0, _sp.oo)), [num('Ascissa', r'\frac{1}{2}')])
+E(g, 2, r'$$f(x) = x^{2}, \qquad y = 4x + 1$$', r'x = 2', tang_parallela('x**2', '4', '2'), [num('Ascissa', '2')], veri=['2'])
+E(g, 2, r'$$f(x) = \sqrt{x}, \qquad y = \frac{1}{4}x$$', r'x = 4', tang_parallela('sqrt(x)', '1/4', '4', _sp.Interval.open(0, _sp.oo)), [num('Ascissa', '4')], veri=['4'])
+E(g, 3, r'$$f(x) = \ln x, \qquad y = 2x - 3$$', r'x = \frac{1}{2}', tang_parallela('log(x)', '2', '1/2', _sp.Interval.open(0, _sp.oo)), [num('Ascissa', r'\frac{1}{2}')], veri=['1/2'])
 
 # ───────────────────────── 7. Derivabilità e punti di non derivabilità
 TIPI = ['un punto angoloso', 'una cuspide', 'un flesso a tangente verticale']
@@ -230,11 +230,11 @@ def raccordo(sx, dx, x0, a, b):
 def caso(a, ca, b, cb):
     return r'$$f(x) = \begin{cases} %s & \text{se } %s \\[8pt] %s & \text{se } %s \end{cases}$$' % (a, ca, b, cb)
 g = gruppo(p, r'Determinare i valori dei parametri reali $a$ e $b$ per cui la funzione è derivabile in $\mathbb{R}$.')
-E(g, 2, caso(r'e^{x}', r'x \leq 0', r'ax + b', r'x > 0'), r'a = 1, \qquad b = 1', raccordo('exp(x)', 'a*x+b', '0', '1', '1'), [num('$a$', '1'), num('$b$', '1')])
-E(g, 2, caso(r'x^{3}', r'x \leq 1', r'ax^{2} + b', r'x > 1'), r'a = \frac{3}{2}, \qquad b = -\frac{1}{2}', raccordo('x**3', 'a*x**2+b', '1', '3/2', '-1/2'), [num('$a$', r'\frac{3}{2}'), num('$b$', r'-\frac{1}{2}')])
-E(g, 2, caso(r'ax + b', r'x < 1', r'\ln x', r'x \geq 1'), r'a = 1, \qquad b = -1', raccordo('a*x+b', 'log(x)', '1', '1', '-1'), [num('$a$', '1'), num('$b$', '-1')])
-E(g, 3, caso(r'x^{2} + b', r'x < 1', r'a\sqrt{x}', r'x \geq 1'), r'a = 4, \qquad b = 3', raccordo('x**2+b', 'a*sqrt(x)', '1', '4', '3'), [num('$a$', '4'), num('$b$', '3')])
-E(g, 3, caso(r'a \, e^{x} + b', r'x < 0', r'\cos x + 2x', r'x \geq 0'), r'a = 2, \qquad b = -1', raccordo('a*exp(x)+b', 'cos(x)+2*x', '0', '2', '-1'), [num('$a$', '2'), num('$b$', '-1')])
+E(g, 2, caso(r'e^{x}', r'x \leq 0', r'ax + b', r'x > 0'), r'a = 1, \qquad b = 1', raccordo('exp(x)', 'a*x+b', '0', '1', '1'), [num('$a$', '1'), num('$b$', '1')], veri=['1', '1'])
+E(g, 2, caso(r'x^{3}', r'x \leq 1', r'ax^{2} + b', r'x > 1'), r'a = \frac{3}{2}, \qquad b = -\frac{1}{2}', raccordo('x**3', 'a*x**2+b', '1', '3/2', '-1/2'), [num('$a$', r'\frac{3}{2}'), num('$b$', r'-\frac{1}{2}')], veri=['3/2', '-1/2'])
+E(g, 2, caso(r'ax + b', r'x < 1', r'\ln x', r'x \geq 1'), r'a = 1, \qquad b = -1', raccordo('a*x+b', 'log(x)', '1', '1', '-1'), [num('$a$', '1'), num('$b$', '-1')], veri=['1', '-1'])
+E(g, 3, caso(r'x^{2} + b', r'x < 1', r'a\sqrt{x}', r'x \geq 1'), r'a = 4, \qquad b = 3', raccordo('x**2+b', 'a*sqrt(x)', '1', '4', '3'), [num('$a$', '4'), num('$b$', '3')], veri=['4', '3'])
+E(g, 3, caso(r'a \, e^{x} + b', r'x < 0', r'\cos x + 2x', r'x \geq 0'), r'a = 2, \qquad b = -1', raccordo('a*exp(x)+b', 'cos(x)+2*x', '0', '2', '-1'), [num('$a$', '2'), num('$b$', '-1')], veri=['2', '-1'])
 
 # ───────────────────────── 8. Derivate successive
 p = par('derivate-successive', 'Derivate successive', ['derivate-successive', 'regole-di-derivazione'])
@@ -257,7 +257,7 @@ def der_n(f, n, x0, v):
     return prova
 g = gruppo(p, 'Calcolare il valore della derivata indicata.')
 def dn(g, liv, ftex, f, n, simbolo, x0, vtex, v):
-    E(g, liv, r'$$f(x) = %s, \qquad %s$$' % (ftex, simbolo), r'%s = %s' % (simbolo, vtex), der_n(f, n, x0, v), [num('$%s$' % simbolo, vtex)])
+    E(g, liv, r'$$f(x) = %s, \qquad %s$$' % (ftex, simbolo), r'%s = %s' % (simbolo, vtex), der_n(f, n, x0, v), [num('$%s$' % simbolo, vtex)], veri=[v])
 dn(g, 1, r'x^{5}', 'x**5', 3, r"f'''(1)", '1', '60', '60')
 dn(g, 2, r'\sin x', 'sin(x)', 7, r'f^{(7)}(0)', '0', '-1', '-1')
 dn(g, 2, r'e^{2x}', 'exp(2*x)', 5, r'f^{(5)}(0)', '0', '32', '32')
@@ -306,7 +306,7 @@ def estremi_locali(f, massimi, minimi, dominio=_sp.S.Reals):
     return prova
 g = gruppo(p, 'Determinare i punti di massimo locale e i punti di minimo locale della funzione.')
 def el(g, liv, ftex, f, mx, mn, ris_tex, mx_tex, mn_tex, dominio=_sp.S.Reals, coda=''):
-    E(g, liv, r'$$f(x) = %s%s$$' % (ftex, coda), ris_tex, estremi_locali(f, mx, mn, dominio), [val('Punti di massimo locale', mx_tex), val('Punti di minimo locale', mn_tex)])
+    E(g, liv, r'$$f(x) = %s%s$$' % (ftex, coda), ris_tex, estremi_locali(f, mx, mn, dominio), [val('Punti di massimo locale', mx_tex), val('Punti di minimo locale', mn_tex)], veri=[mx, mn])
 el(g, 1, r'x^{3} - 6x^{2} + 9x', 'x**3-6*x**2+9*x', ['1'], ['3'], r'\text{massimo locale in } x = 1, \qquad \text{minimo locale in } x = 3', ['1'], ['3'])
 el(g, 2, r'x^{4} - 8x^{2}', 'x**4-8*x**2', ['0'], ['-2', '2'], r'\text{massimo locale in } x = 0, \qquad \text{minimo locale in } x = -2 \text{ e in } x = 2', ['0'], ['-2', '2'])
 el(g, 2, r'x \, e^{-\frac{x^{2}}{2}}', 'x*exp(-x**2/2)', ['1'], ['-1'], r'\text{massimo locale in } x = 1, \qquad \text{minimo locale in } x = -1', ['1'], ['-1'])
@@ -318,8 +318,8 @@ def un_minimo(f, c, dominio):
     return estremi_locali(f, [], [c], dominio)
 g = gruppo(p, 'La funzione ha un solo punto di estremo locale. Determinarlo e stabilirne la natura.')
 NAT = ['un punto di massimo locale', 'un punto di minimo locale']
-E(g, 3, r'$$f(x) = x^{2} \ln x$$', r'x = \frac{1}{\sqrt{e}}, \ \text{punto di minimo locale}', un_minimo('x**2*log(x)', 'exp(-1/2)', POS), [num('Punto di estremo', r'\frac{1}{\sqrt{e}}'), scelta('Il punto è', NAT, NAT[1])])
-E(g, 3, r'$$f(x) = \frac{\ln x}{x^{2}}$$', r'x = \sqrt{e}, \ \text{punto di massimo locale}', estremi_locali('log(x)/x**2', ['sqrt(E)'], [], POS), [num('Punto di estremo', r'\sqrt{e}'), scelta('Il punto è', NAT, NAT[0])])
+E(g, 3, r'$$f(x) = x^{2} \ln x$$', r'x = \frac{1}{\sqrt{e}}, \ \text{punto di minimo locale}', un_minimo('x**2*log(x)', 'exp(-1/2)', POS), [num('Punto di estremo', r'\frac{1}{\sqrt{e}}'), scelta('Il punto è', NAT, NAT[1])], veri=['exp(-1/2)', None])
+E(g, 3, r'$$f(x) = \frac{\ln x}{x^{2}}$$', r'x = \sqrt{e}, \ \text{punto di massimo locale}', estremi_locali('log(x)/x**2', ['sqrt(E)'], [], POS), [num('Punto di estremo', r'\sqrt{e}'), scelta('Il punto è', NAT, NAT[0])], veri=['sqrt(E)', None])
 
 # ───────────────────────── 10. Teoremi di Rolle e di Lagrange
 SI_NO = ['sono soddisfatte', 'non sono soddisfatte']
@@ -352,7 +352,7 @@ def punto_rolle(f, a, b, c):
     return prova
 g = gruppo(p, r"Le ipotesi del teorema di Rolle sono soddisfatte nell'intervallo indicato. Determinare il punto $c$ del teorema.")
 def pr(g, liv, ftex, f, itex, a, b, ctex, c):
-    E(g, liv, r'$$f(x) = %s, \qquad %s$$' % (ftex, itex), 'c = ' + ctex, punto_rolle(f, a, b, c), [num('$c$', ctex)])
+    E(g, liv, r'$$f(x) = %s, \qquad %s$$' % (ftex, itex), 'c = ' + ctex, punto_rolle(f, a, b, c), [num('$c$', ctex)], veri=[c])
 pr(g, 1, r'x^{2} - 6x', 'x**2-6*x', '[1, 5]', '1', '5', '3', '3')
 pr(g, 2, r'x^{3} - 3x', 'x**3-3*x', r'\left[ 0, \sqrt{3} \right]', '0', 'sqrt(3)', '1', '1')
 pr(g, 2, r'\sin x', 'sin(x)', r'[0, \pi]', '0', 'pi', r'\frac{\pi}{2}', 'pi/2')
@@ -366,7 +366,7 @@ def punto_lagrange(f, a, b, c):
     return prova
 g = gruppo(p, r"Determinare il punto $c$ del teorema di Lagrange nell'intervallo indicato.")
 def pl(g, liv, ftex, f, itex, a, b, ctex, c):
-    E(g, liv, r'$$f(x) = %s, \qquad %s$$' % (ftex, itex), 'c = ' + ctex, punto_lagrange(f, a, b, c), [num('$c$', ctex)])
+    E(g, liv, r'$$f(x) = %s, \qquad %s$$' % (ftex, itex), 'c = ' + ctex, punto_lagrange(f, a, b, c), [num('$c$', ctex)], veri=[c])
 pl(g, 1, r'x^{2}', 'x**2', '[1, 3]', '1', '3', '2', '2')
 pl(g, 2, r'x^{3}', 'x**3', '[0, 3]', '0', '3', r'\sqrt{3}', 'sqrt(3)')
 pl(g, 2, r'\sqrt{x}', 'sqrt(x)', '[0, 4]', '0', '4', '1', '1')
@@ -468,7 +468,7 @@ def assoluti(f, a, b, mn, mx):
 p = par('estremi-assoluti', 'Massimo e minimo assoluti su un intervallo', ['teorema-di-fermat', 'estremi-locali', 'monotonia-e-derivata'])
 g = gruppo(p, "Determinare il minimo e il massimo assoluti della funzione nell'intervallo indicato.")
 def ma(g, liv, ftex, f, itex, a, b, mn_tex, mn, mx_tex, mx):
-    E(g, liv, r'$$f(x) = %s, \qquad %s$$' % (ftex, itex), r'\min f = %s, \qquad \max f = %s' % (mn_tex, mx_tex), assoluti(f, a, b, mn, mx), [num('Minimo', mn_tex), num('Massimo', mx_tex)])
+    E(g, liv, r'$$f(x) = %s, \qquad %s$$' % (ftex, itex), r'\min f = %s, \qquad \max f = %s' % (mn_tex, mx_tex), assoluti(f, a, b, mn, mx), [num('Minimo', mn_tex), num('Massimo', mx_tex)], veri=[mn, mx])
 ma(g, 1, r'x^{2} - 2x', 'x**2-2*x', '[0, 3]', '0', '3', '-1', '-1', '3', '3')
 ma(g, 1, r'4x - x^{2}', '4*x-x**2', '[0, 3]', '0', '3', '0', '0', '4', '4')
 ma(g, 2, r'x^{3} - 12x', 'x**3-12*x', '[0, 3]', '0', '3', '-16', '-16', '0', '0')

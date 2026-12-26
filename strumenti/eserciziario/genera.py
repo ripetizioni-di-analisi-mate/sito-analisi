@@ -36,15 +36,18 @@ NOTE_NE = {
 X = sp.symbols('x', real=True)
 PUNTI_SITO = [-2.31, -1.73, -1.17, -0.61, -0.29, 0.37, 0.83, 1.29, 1.87, 2.43, 3.19, 4.07]  # gli stessi di worker/valuta.mjs
 def campione(vera):
-    """Valori della funzione vera nei punti di prova del sito: controlla_chiavi.mjs li confronta con la chiave scritta."""
+    """Valori della funzione vera nei punti di prova del sito: controlla_chiavi.mjs li confronta con la chiave scritta.
+    Si calcola con le funzioni reali (math): dove un passaggio non è reale (logaritmo o radice di un numero negativo) il valore manca."""
+    import math
+    f = sp.lambdify(X, vera, 'math')
     out = []
     for t in PUNTI_SITO:
         try:
-            c = complex(sp.N(vera.subs(X, t), 20))
-            out.append(c.real if abs(c.imag) < 1e-12 and c == c and abs(c.real) < 1e300 else None)
+            c = f(t)
+            out.append(float(c) if not isinstance(c, complex) and math.isfinite(c) and abs(c) < 1e300 else None)
         except Exception: out.append(None)
     return out
-campioni = {}; formule = {}
+campioni = {}; formule = {}; numeri = {}
 out = []; n = 0
 for P in B.PARAGRAFI:
     gruppi = []
@@ -63,6 +66,14 @@ for P in B.PARAGRAFI:
                 else:
                     v['r'] = ris_tex(ex['ris'])
                     v['chiave'] = dict(campi=[dict(e='Valore del limite', t='numero', v=CHIAVE.get(ex['ris'], v['r']))])
+            elif ex['tipo'] == 'primitiva':
+                from attrezzi import digitata
+                loc = {'x': X, 'cbrt': sp.cbrt, 'e': sp.E}
+                f = sp.sympify(ex['f'], locals=loc); F = sp.sympify(ex['F'], locals=loc)
+                v = dict(n=n, l=ex['liv'], t='$$\\int %s \\, dx$$' % ex['f_tex'], r='%s + c' % ex['F_tex'])
+                v['chiave'] = dict(campi=[dict(e='Primitiva', t='funzione', v=digitata(F), primitiva=True)])
+                campioni[n] = [campione(F)]
+                formule[n] = [['traccia', ex['f_tex'], campione(f)], ['risultato', ex['F_tex'], campione(F)]]
             elif ex['tipo'] == 'derivata':
                 from attrezzi import digitata
                 f = sp.sympify(ex['f'], locals={'x': X, 'cbrt': sp.cbrt, 'e': sp.E})
@@ -86,6 +97,11 @@ for P in B.PARAGRAFI:
                         campi.append(k)
                     v['chiave'] = dict(campi=campi)
                     if any(camp): campioni[n] = camp
+                if ex.get('veri'):
+                    val = lambda t: None if t is None else [float(sp.N(sp.sympify(u, locals={'e': sp.E}), 20)) for u in t] if isinstance(t, (list, tuple)) else float(sp.N(sp.sympify(t, locals={'e': sp.E}), 20))
+                    numeri[n] = [val(t) for t in ex['veri']]
+                if ex.get('formule'):
+                    formule[n] = [[nome, tex, campione(sp.sympify(espr, locals={'x': X, 'cbrt': sp.cbrt, 'e': sp.E}))] for nome, tex, espr in ex['formule']]
             es.append(v)
         gruppi.append(dict(consegna=G['consegna'], esercizi=es))
     out.append(dict(slug=P['slug'], titolo=P['titolo'], teoria=P['teoria'], scheda=P['scheda'], gruppi=gruppi))
@@ -95,4 +111,5 @@ json.dump(dict(paragrafi=out), open(dest, 'w'), ensure_ascii=False, indent=1)
 qui = os.path.dirname(os.path.abspath(__file__)); os.makedirs(os.path.join(qui, 'campioni'), exist_ok=True)
 json.dump(campioni, open(os.path.join(qui, 'campioni', B.MATERIA + '-' + B.ARGOMENTO + '.json'), 'w'))
 json.dump(formule, open(os.path.join(qui, 'campioni', B.MATERIA + '-' + B.ARGOMENTO + '-formule.json'), 'w'))
+json.dump(numeri, open(os.path.join(qui, 'campioni', B.MATERIA + '-' + B.ARGOMENTO + '-numeri.json'), 'w'))
 print('esercizi con risultato:', n, '· chiavi con funzioni:', len(campioni))
