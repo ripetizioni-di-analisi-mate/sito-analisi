@@ -5,8 +5,9 @@
 // La ricerca nella pagina legge solo ciò che è sullo schermo: chi non ha la materia trova solo ciò che può leggere.
 import type { Lingua } from '../i18n';
 import type { IndiceCapitolo } from '../lib/indice-capitolo';
-interface Props { lingua?: Lingua; sezione?: string; indice?: IndiceCapitolo; modo: 'desktop' | 'mobile' }
-const { lingua = 'it', sezione = '', indice, modo } = Astro.props;
+// breve: segnaposto corto («Cerca»), per la riga con cinque linguette dove la casella è più stretta.
+interface Props { lingua?: Lingua; sezione?: string; indice?: IndiceCapitolo; modo: 'desktop' | 'mobile'; breve?: boolean }
+const { lingua = 'it', sezione = '', indice, modo, breve = false } = Astro.props;
 const en = lingua === 'en', es = lingua === 'es';
 const testi = es ? {
   campo: 'Buscar en el tema', pagina: 'En esta página', teoria: 'Teoría', svolti: 'Ejercicios resueltos', dafare: 'Ejercicios propuestos',
@@ -21,7 +22,7 @@ const testi = es ? {
 ---
 <div class:list={['cerca-capitolo', `cerca-capitolo-${modo}`]} data-cerca-capitolo data-sezione={sezione}>
   <svg class="cc-lente" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-  <input type="search" placeholder={testi.campo} aria-label={testi.campo} autocomplete="off" spellcheck="false" enterkeyhint="search" />
+  <input type="search" placeholder={breve ? testi.campo.split(' ')[0] : testi.campo} aria-label={testi.campo} autocomplete="off" spellcheck="false" enterkeyhint="search" />
   <div class="cc-ris" hidden role="listbox" aria-label={testi.campo}></div>
   {indice && <script is:inline type="application/json" data-cerca-indice set:html={JSON.stringify(indice).replace(/</g, '\\u003c')} />}
   {modo === 'desktop' && <script is:inline type="application/json" data-cerca-testi set:html={JSON.stringify(testi)} />}

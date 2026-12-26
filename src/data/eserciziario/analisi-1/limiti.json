@@ -1,0 +1,4167 @@
+{
+ "paragrafi": [
+  {
+   "slug": "calcolo-diretto",
+   "titolo": "Calcolo diretto e limiti laterali",
+   "teoria": [
+    "algebra-dei-limiti",
+    "limite-destro-sinistro",
+    "limite-infinito"
+   ],
+   "scheda": null,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti limiti.",
+     "esercizi": [
+      {
+       "n": 1,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 2} \\left( x^{2} - 3x + 5 \\right)$$",
+       "r": "3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 2,
+       "l": 1,
+       "t": "$$\\lim_{x \\to -1} \\frac{x^{3} + 2x}{x + 3}$$",
+       "r": "-\\frac{3}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-\\frac{3}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 3,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 4} \\sqrt{2x + 1}$$",
+       "r": "3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 4,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{e^{x} + \\cos x}{x + 2}$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 5,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 1} \\frac{\\ln x}{x + 1}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 6,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 3^{+}} \\frac{1}{x - 3}$$",
+       "r": "+\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "+\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 7,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 3^{-}} \\frac{x + 1}{x - 3}$$",
+       "r": "-\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 8,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 2} \\frac{x - 5}{(x - 2)^{2}}$$",
+       "r": "-\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 9,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 1^{+}} \\frac{2x - 5}{1 - x}$$",
+       "r": "+\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "+\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 10,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0^{+}} \\frac{\\ln x}{x}$$",
+       "r": "-\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 11,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0^{-}} e^{\\frac{1}{x}}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 12,
+       "l": 3,
+       "t": "$$\\lim_{x \\to -2^{+}} \\frac{x^{2} - 1}{x^{2} - 4}$$",
+       "r": "-\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 13,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0^{-}} \\frac{1}{1 + e^{\\frac{1}{x}}}$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 14,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 1^{-}} \\arctan \\frac{1}{x - 1}$$",
+       "r": "-\\frac{\\pi}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-\\frac{\\pi}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 15,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0^{+}} \\left( \\frac{1}{x} - \\frac{1}{x^{2}} \\right)$$",
+       "r": "-\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 16,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{|x|}{x}$$",
+       "r": "\\text{Il limite non esiste: il limite destro vale } 1 \\text{ e il limite sinistro vale } -1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Il limite",
+          "t": "scelta",
+          "opzioni": [
+           "esiste finito",
+           "vale $+\\infty$",
+           "vale $-\\infty$",
+           "non esiste"
+          ],
+          "v": "non esiste",
+          "fisso": true
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "rapporti-di-polinomi",
+   "titolo": "Rapporti di polinomi in un punto",
+   "teoria": [
+    "forme-indeterminate",
+    "algebra-dei-limiti"
+   ],
+   "scheda": 1,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti limiti.",
+     "esercizi": [
+      {
+       "n": 17,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 3} \\frac{x^{2} - 9}{x - 3}$$",
+       "r": "6",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "6"
+         }
+        ]
+       }
+      },
+      {
+       "n": 18,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 2} \\frac{x^{2} - 5x + 6}{x - 2}$$",
+       "r": "-1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 19,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{x^{2} + 3x}{2x}$$",
+       "r": "\\frac{3}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{3}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 20,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 1} \\frac{x^{2} - 1}{x^{2} + x - 2}$$",
+       "r": "\\frac{2}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{2}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 21,
+       "l": 1,
+       "t": "$$\\lim_{x \\to -2} \\frac{2x^{2} - 8}{x + 2}$$",
+       "r": "-8",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-8"
+         }
+        ]
+       }
+      },
+      {
+       "n": 22,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 2} \\frac{x^{3} - 8}{x^{2} - 4}$$",
+       "r": "3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 23,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 2} \\frac{x^{2} - 4x + 4}{x^{2} - 4}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 24,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 2} \\frac{3x^{2} - 5x - 2}{x^{2} - 4}$$",
+       "r": "\\frac{7}{4}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{7}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 25,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 2} \\frac{x^{4} - 16}{x - 2}$$",
+       "r": "32",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "32"
+         }
+        ]
+       }
+      },
+      {
+       "n": 26,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 3^{+}} \\frac{x^{2} - x - 6}{x^{2} - 6x + 9}$$",
+       "r": "+\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "+\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 27,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 1} \\frac{x^{3} + x^{2} - 2x}{x^{2} - x}$$",
+       "r": "3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 28,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 1} \\frac{x^{3} - 3x + 2}{x^{2} - 2x + 1}$$",
+       "r": "3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 29,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 1} \\frac{x^{3} - 2x^{2} - x + 2}{x^{3} - 7x + 6}$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 30,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 2} \\frac{\\dfrac{1}{x} - \\dfrac{1}{2}}{x - 2}$$",
+       "r": "-\\frac{1}{4}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-\\frac{1}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 31,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 1} \\left( \\frac{1}{x - 1} - \\frac{2}{x^{2} - 1} \\right)$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 32,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 1} \\frac{x^{5} - 1}{x^{3} - 1}$$",
+       "r": "\\frac{5}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{5}{3}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "limiti-all-infinito",
+   "titolo": "Limiti all'infinito di polinomi e funzioni razionali",
+   "teoria": [
+    "limite-infinito",
+    "forme-indeterminate"
+   ],
+   "scheda": 3,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti limiti.",
+     "esercizi": [
+      {
+       "n": 33,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( 3x^{2} - 5x + 1 \\right)$$",
+       "r": "+\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "+\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 34,
+       "l": 1,
+       "t": "$$\\lim_{x \\to -\\infty} \\left( x^{3} - 4x^{2} \\right)$$",
+       "r": "-\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 35,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{2x^{2} + 1}{x^{2} - 3x}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 36,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{5x + 7}{x^{2} + 1}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 37,
+       "l": 1,
+       "t": "$$\\lim_{x \\to -\\infty} \\frac{4x^{3} - x}{2x^{3} + 5}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 38,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{x^{3} + 1}{x^{2} + 4}$$",
+       "r": "+\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "+\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 39,
+       "l": 2,
+       "t": "$$\\lim_{x \\to -\\infty} \\frac{x^{4} - 2x}{3 - x^{3}}$$",
+       "r": "+\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "+\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 40,
+       "l": 2,
+       "t": "$$\\lim_{x \\to -\\infty} \\frac{1 - 2x^{5}}{x^{2} + x}$$",
+       "r": "+\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "+\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 41,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{(3x - 1)(2x + 5)}{x^{2} + 1}$$",
+       "r": "6",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "6"
+         }
+        ]
+       }
+      },
+      {
+       "n": 42,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{(2x + 1)^{3}}{x^{3} + x}$$",
+       "r": "8",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "8"
+         }
+        ]
+       }
+      },
+      {
+       "n": 43,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{\\sqrt{4x^{2} + 1}}{x + 3}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 44,
+       "l": 2,
+       "t": "$$\\lim_{x \\to -\\infty} \\frac{\\sqrt{x^{2} + 1}}{2x - 1}$$",
+       "r": "-\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 45,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\frac{x^{2}}{x + 1} - x \\right)$$",
+       "r": "-1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 46,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{x + \\sqrt{x}}{2x - \\sqrt{x}}$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 47,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{\\sqrt[3]{8x^{3} + x^{2}}}{x + 1}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 48,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\frac{x^{2} + 1}{2x + 1} - \\frac{x^{2}}{2x - 1} \\right)$$",
+       "r": "-\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 49,
+       "l": 3,
+       "t": "$$\\lim_{x \\to -\\infty} \\frac{|1 - 2x|}{x + 3}$$",
+       "r": "-2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-2"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "razionalizzazione",
+   "titolo": "Limiti con razionalizzazione",
+   "teoria": [
+    "forme-indeterminate",
+    "algebra-dei-limiti"
+   ],
+   "scheda": 2,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti limiti.",
+     "esercizi": [
+      {
+       "n": 50,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 25} \\frac{\\sqrt{x} - 5}{x - 25}$$",
+       "r": "\\frac{1}{10}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{10}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 51,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sqrt{x + 9} - 3}{x}$$",
+       "r": "\\frac{1}{6}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{6}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 52,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 9} \\frac{x - 9}{\\sqrt{x} - 3}$$",
+       "r": "6",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "6"
+         }
+        ]
+       }
+      },
+      {
+       "n": 53,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 4} \\frac{\\sqrt{2x + 1} - 3}{x - 4}$$",
+       "r": "\\frac{1}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 54,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 1} \\frac{\\sqrt{x + 3} - 2}{x^{2} - 1}$$",
+       "r": "\\frac{1}{8}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{8}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 55,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sqrt{1 + x} - \\sqrt{1 - x}}{x}$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 56,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 1} \\frac{x - 1}{\\sqrt{x^{2} + 3} - 2}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 57,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 2} \\frac{\\sqrt{x^{2} + 5} - 3}{x - 2}$$",
+       "r": "\\frac{2}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{2}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 58,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 2} \\frac{3 - \\sqrt{x + 7}}{x^{2} - 4}$$",
+       "r": "-\\frac{1}{24}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-\\frac{1}{24}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 59,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 3} \\frac{\\sqrt{x} - \\sqrt{3}}{x - 3}$$",
+       "r": "\\frac{\\sqrt{3}}{6}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{\\sqrt{3}}{6}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 60,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 3} \\frac{\\sqrt{x + 1} - 2}{\\sqrt{x + 6} - 3}$$",
+       "r": "\\frac{3}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{3}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 61,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 1} \\frac{\\sqrt[3]{x} - 1}{x - 1}$$",
+       "r": "\\frac{1}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 62,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sqrt{1 + x + x^{2}} - 1}{x}$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 63,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 2} \\frac{x - \\sqrt{3x - 2}}{x^{2} - 4}$$",
+       "r": "\\frac{1}{16}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{16}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 64,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sqrt{2 + x} - \\sqrt{2 - x}}{\\sqrt{1 + x} - \\sqrt{1 - x}}$$",
+       "r": "\\frac{\\sqrt{2}}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{\\sqrt{2}}{2}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "infinito-meno-infinito",
+   "titolo": "Forme infinito meno infinito con radici",
+   "teoria": [
+    "forme-indeterminate"
+   ],
+   "scheda": 7,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti limiti.",
+     "esercizi": [
+      {
+       "n": 65,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\sqrt{x + 1} - \\sqrt{x} \\right)$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 66,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\sqrt{x^{2} + 1} - x \\right)$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 67,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\sqrt{x^{2} + 4x} - x \\right)$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 68,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\sqrt{x^{2} + x} - \\sqrt{x^{2} - x} \\right)$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 69,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\sqrt{4x^{2} + 3x} - 2x \\right)$$",
+       "r": "\\frac{3}{4}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{3}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 70,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( x - \\sqrt{x^{2} - 6x} \\right)$$",
+       "r": "3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 71,
+       "l": 2,
+       "t": "$$\\lim_{x \\to -\\infty} \\left( \\sqrt{x^{2} + 6x} + x \\right)$$",
+       "r": "-3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 72,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\sqrt{x^{2} + 5x + 1} - \\sqrt{x^{2} + x} \\right)$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 73,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\sqrt{x^{2} + 3x} - x - 1 \\right)$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 74,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} x \\left( \\sqrt{x^{2} + 1} - x \\right)$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 75,
+       "l": 2,
+       "t": "$$\\lim_{x \\to -\\infty} \\left( \\sqrt{x^{2} - 3x} - \\sqrt{x^{2} + x} \\right)$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 76,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\sqrt{x + \\sqrt{x}} - \\sqrt{x} \\right)$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 77,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\sqrt[3]{x^{3} + x^{2}} - x \\right)$$",
+       "r": "\\frac{1}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 78,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\sqrt{x} \\left( \\sqrt{x + 2} - \\sqrt{x} \\right)$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 79,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\sqrt{4x^{2} + x} - \\sqrt{x^{2} + 1} - x \\right)$$",
+       "r": "\\frac{1}{4}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 80,
+       "l": 3,
+       "t": "$$\\lim_{x \\to -\\infty} \\left( 2x + \\sqrt{4x^{2} - x} \\right)$$",
+       "r": "\\frac{1}{4}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{4}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "notevoli-trigonometrici",
+   "titolo": "Limiti notevoli trigonometrici",
+   "teoria": [
+    "limite-notevole-seno",
+    "limite-funzione-composta"
+   ],
+   "scheda": 4,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti limiti.",
+     "esercizi": [
+      {
+       "n": 81,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sin 3x}{x}$$",
+       "r": "3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 82,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sin 4x}{\\sin 2x}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 83,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\tan x}{5x}$$",
+       "r": "\\frac{1}{5}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{5}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 84,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^{2}}$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 85,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sin\\left( x^{2} \\right)}{x}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 86,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{1 - \\cos 3x}{x^{2}}$$",
+       "r": "\\frac{9}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{9}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 87,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sin 2x \\, \\tan 3x}{x^{2}}$$",
+       "r": "6",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "6"
+         }
+        ]
+       }
+      },
+      {
+       "n": 88,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{1 - \\cos 4x}{x \\sin 2x}$$",
+       "r": "4",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "4"
+         }
+        ]
+       }
+      },
+      {
+       "n": 89,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sin 5x - \\sin 2x}{x}$$",
+       "r": "3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 90,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{x + \\sin 3x}{2x - \\sin x}$$",
+       "r": "4",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "4"
+         }
+        ]
+       }
+      },
+      {
+       "n": 91,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sin^{2} 3x}{x^{2}}$$",
+       "r": "9",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "9"
+         }
+        ]
+       }
+      },
+      {
+       "n": 92,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} x \\sin \\frac{1}{x}$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 93,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{1 - \\cos x}{\\sin^{2} 2x}$$",
+       "r": "\\frac{1}{8}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{8}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 94,
+       "l": 3,
+       "t": "$$\\lim_{x \\to \\frac{\\pi}{2}} \\frac{\\cos x}{x - \\dfrac{\\pi}{2}}$$",
+       "r": "-1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 95,
+       "l": 3,
+       "t": "$$\\lim_{x \\to \\pi} \\frac{\\sin 3x}{x - \\pi}$$",
+       "r": "-3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 96,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\cos x - \\cos 3x}{x^{2}}$$",
+       "r": "4",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "4"
+         }
+        ]
+       }
+      },
+      {
+       "n": 97,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sqrt{1 + \\sin x} - 1}{x}$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 98,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 1} \\frac{\\sin \\pi x}{x - 1}$$",
+       "r": "-\\pi",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-\\pi"
+         }
+        ]
+       }
+      },
+      {
+       "n": 99,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0^{+}} \\frac{1 - \\cos \\sqrt{x}}{x}$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "notevoli-esponenziali",
+   "titolo": "Limiti notevoli esponenziali e logaritmici",
+   "teoria": [
+    "limiti-notevoli-esponenziale",
+    "limite-funzione-composta"
+   ],
+   "scheda": null,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti limiti.",
+     "esercizi": [
+      {
+       "n": 100,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{e^{3x} - 1}{x}$$",
+       "r": "3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 101,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\ln(1 + 2x)}{x}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 102,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{e^{-x} - 1}{x}$$",
+       "r": "-1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 103,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{2^{x} - 1}{x}$$",
+       "r": "\\ln 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\ln 2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 104,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{(1 + x)^{5} - 1}{x}$$",
+       "r": "5",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "5"
+         }
+        ]
+       }
+      },
+      {
+       "n": 105,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{e^{5x} - e^{2x}}{x}$$",
+       "r": "3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 106,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\ln(1 + 3x)}{e^{2x} - 1}$$",
+       "r": "\\frac{3}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{3}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 107,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{e^{x^{2}} - 1}{x \\sin 3x}$$",
+       "r": "\\frac{1}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 108,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\ln(1 + \\sin x)}{x}$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 109,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{3^{x} - 2^{x}}{x}$$",
+       "r": "\\ln \\frac{3}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\ln 3 - \\ln 2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 110,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} x \\ln\\left( 1 + \\frac{2}{x} \\right)$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 111,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 1} \\frac{\\ln x}{x - 1}$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 112,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sqrt[3]{1 + 6x} - 1}{x}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 113,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 1} \\frac{e^{x} - e}{x - 1}$$",
+       "r": "e",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "e"
+         }
+        ]
+       }
+      },
+      {
+       "n": 114,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{e^{\\sin 2x} - 1}{\\ln(1 + 3x)}$$",
+       "r": "\\frac{2}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{2}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 115,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 2} \\frac{\\ln x - \\ln 2}{x - 2}$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 116,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\ln(\\cos x)}{x^{2}}$$",
+       "r": "-\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 117,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} x \\left( e^{\\frac{1}{x}} - 1 \\right)$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 118,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{e^{x} - e^{-x}}{\\sin x}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 119,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\ln(1 + x) - \\ln(1 - x)}{x}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "potenze",
+   "titolo": "Forme 1 elevato a infinito e limiti di potenze",
+   "teoria": [
+    "limiti-notevoli-esponenziale",
+    "forme-indeterminate"
+   ],
+   "scheda": 6,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti limiti.",
+     "esercizi": [
+      {
+       "n": 120,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( 1 + \\frac{1}{x} \\right)^{2x}$$",
+       "r": "e^{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "e^{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 121,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( 1 + \\frac{3}{x} \\right)^{x}$$",
+       "r": "e^{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "e^{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 122,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\left( 1 + 2x \\right)^{\\frac{1}{x}}$$",
+       "r": "e^{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "e^{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 123,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( 1 - \\frac{1}{x} \\right)^{x}$$",
+       "r": "\\frac{1}{e}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{e}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 124,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\frac{x + 4}{x + 1} \\right)^{x}$$",
+       "r": "e^{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "e^{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 125,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\frac{2x + 1}{2x} \\right)^{x}$$",
+       "r": "\\sqrt{e}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\sqrt{e}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 126,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\left( 1 - 3x \\right)^{\\frac{2}{x}}$$",
+       "r": "e^{-6}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "e^{-6}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 127,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( 1 + \\frac{1}{x^{2}} \\right)^{x}$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 128,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\frac{x + 2}{x + 5} \\right)^{x}$$",
+       "r": "e^{-3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "e^{-3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 129,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\left( 1 + \\sin x \\right)^{\\frac{1}{x}}$$",
+       "r": "e",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "e"
+         }
+        ]
+       }
+      },
+      {
+       "n": 130,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( 1 + \\frac{1}{x} \\right)^{x^{2}}$$",
+       "r": "+\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "+\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 131,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\left( \\cos 2x \\right)^{\\frac{1}{x^{2}}}$$",
+       "r": "e^{-2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "e^{-2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 132,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\frac{x^{2} + 1}{x^{2} - 1} \\right)^{x^{2}}$$",
+       "r": "e^{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "e^{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 133,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0^{+}} x^{x}$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 134,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} x^{\\frac{1}{x}}$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 135,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 1} x^{\\frac{1}{x - 1}}$$",
+       "r": "e",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "e"
+         }
+        ]
+       }
+      },
+      {
+       "n": 136,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\left( e^{x} + x \\right)^{\\frac{1}{x}}$$",
+       "r": "e^{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "e^{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 137,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\frac{2x + 3}{2x - 1} \\right)^{x + 1}$$",
+       "r": "e^{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "e^{2}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "gerarchia-degli-infiniti",
+   "titolo": "Limiti con la gerarchia degli infiniti",
+   "teoria": [
+    "gerarchia-degli-infiniti",
+    "forme-indeterminate"
+   ],
+   "scheda": 9,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti limiti.",
+     "esercizi": [
+      {
+       "n": 138,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{x^{3}}{e^{x}}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 139,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{\\ln x}{x}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 140,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{e^{x}}{x^{10}}$$",
+       "r": "+\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "+\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 141,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{\\ln^{2} x}{\\sqrt{x}}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 142,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{2^{x}}{x^{2}}$$",
+       "r": "+\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "+\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 143,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{x^{2} + e^{x}}{3e^{x} + x^{5}}$$",
+       "r": "\\frac{1}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 144,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{3^{x} + x^{3}}{2^{x} + x^{4}}$$",
+       "r": "+\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "+\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 145,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{x \\ln x}{x^{2} + 1}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 146,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( e^{x} - x^{4} \\right)$$",
+       "r": "+\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "+\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 147,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\ln x - \\sqrt{x} \\right)$$",
+       "r": "-\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "-\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 148,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0^{+}} x \\ln x$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 149,
+       "l": 2,
+       "t": "$$\\lim_{x \\to -\\infty} x^{2} e^{x}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 150,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{2^{x + 1} + x}{2^{x} + x^{2}}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 151,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{\\ln\\left( x^{2} + 1 \\right)}{\\ln x}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 152,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{\\ln\\left( e^{x} + x \\right)}{x}$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 153,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0^{+}} \\sqrt{x} \\, \\ln^{2} x$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 154,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{e^{2x} + x^{3}}{e^{2x} - e^{x}}$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 155,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( x - \\ln\\left( e^{x} + 1 \\right) \\right)$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 156,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0^{+}} \\frac{e^{-\\frac{1}{x}}}{x}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "funzioni-asintotiche",
+   "titolo": "Limiti con funzioni asintotiche",
+   "teoria": [
+    "funzioni-asintotiche",
+    "infinitesimo-infinito"
+   ],
+   "scheda": 5,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti limiti.",
+     "esercizi": [
+      {
+       "n": 157,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sin 2x \\, \\ln(1 + 3x)}{x^{2}}$$",
+       "r": "6",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "6"
+         }
+        ]
+       }
+      },
+      {
+       "n": 158,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\left( e^{x} - 1 \\right) \\sin x}{1 - \\cos x}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 159,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\tan 3x}{\\ln(1 + x)}$$",
+       "r": "3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 160,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} \\frac{1 - \\cos 2x}{x \\sin x}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 161,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sin\\left( x^{2} \\right)}{\\left( e^{x} - 1 \\right) \\ln(1 + 2x)}$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 162,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\ln\\left( 1 + x^{2} \\right)}{1 - \\cos 3x}$$",
+       "r": "\\frac{2}{9}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{2}{9}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 163,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\left( e^{2x} - 1 \\right)^{2}}{x \\tan x}$$",
+       "r": "4",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "4"
+         }
+        ]
+       }
+      },
+      {
+       "n": 164,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sqrt{1 + 4x} - 1}{\\tan 3x}$$",
+       "r": "\\frac{2}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{2}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 165,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} x^{2} \\left( 1 - \\cos \\frac{1}{x} \\right)$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 166,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\sin x + x^{2}}{\\tan 2x - x^{3}}$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 167,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{\\ln(1 + x) \\, \\sin 3x}{e^{x^{2}} - 1}$$",
+       "r": "3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 168,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{(1 - \\cos x)^{2}}{x^{3} \\sin x}$$",
+       "r": "\\frac{1}{4}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 169,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0^{+}} \\frac{\\ln\\left( 1 + \\sqrt{x} \\right)}{\\sin\\left( 2\\sqrt{x} \\right)}$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 170,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\frac{e^{x^{3}} - 1}{x \\left( 1 - \\cos x \\right)}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "consegna": "Determinare la costante $c$ per cui vale la relazione indicata, per $x \\to 0$.",
+     "esercizi": [
+      {
+       "n": 171,
+       "l": 1,
+       "t": "$$1 - \\cos 2x \\sim c \\, x^{2}$$",
+       "r": "c = 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Risultato",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 172,
+       "l": 2,
+       "t": "$$x^{2} \\ln(1 + 3x) \\sim c \\, x^{3}$$",
+       "r": "c = 3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Risultato",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 173,
+       "l": 2,
+       "t": "$$\\sqrt{1 + x^{2}} - 1 \\sim c \\, x^{2}$$",
+       "r": "c = \\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Risultato",
+          "t": "numero",
+          "v": "1/2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 174,
+       "l": 3,
+       "t": "$$\\left( e^{x} - 1 \\right) \\left( 1 - \\cos x \\right) \\sim c \\, x^{3}$$",
+       "r": "c = \\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Risultato",
+          "t": "numero",
+          "v": "1/2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 175,
+       "l": 3,
+       "t": "$$\\tan x - \\sin x \\sim c \\, x^{3}$$",
+       "r": "c = \\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Risultato",
+          "t": "numero",
+          "v": "1/2"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "confronto",
+   "titolo": "Teorema del confronto e funzioni limitate",
+   "teoria": [
+    "teorema-del-confronto",
+    "limitata-per-infinitesima"
+   ],
+   "scheda": null,
+   "gruppi": [
+    {
+     "consegna": "Calcolare i seguenti limiti.",
+     "esercizi": [
+      {
+       "n": 176,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} x \\sin \\frac{1}{x}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 177,
+       "l": 1,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{\\sin x}{x}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 178,
+       "l": 1,
+       "t": "$$\\lim_{x \\to 0} x^{2} \\cos \\frac{1}{x}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 179,
+       "l": 1,
+       "t": "$$\\lim_{x \\to -\\infty} \\frac{\\sin x}{x^{2} + 1}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 180,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} e^{-x} \\sin x$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 181,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{2x + \\sin x}{x}$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 182,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{\\arctan x}{x}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 183,
+       "l": 2,
+       "t": "$$\\lim_{x \\to 0} x \\arctan \\frac{1}{x}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 184,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{\\sin^{2} x}{\\sqrt{x}}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 185,
+       "l": 2,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( x + \\sin x \\right)$$",
+       "r": "+\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "+\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 186,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{3x - \\sin x}{x + \\cos x}$$",
+       "r": "3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 187,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{x^{2} + x \\sin x}{x^{2} + 1}$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 188,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} x \\left( 2 + \\sin x \\right)$$",
+       "r": "+\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "+\\infty"
+         }
+        ]
+       }
+      },
+      {
+       "n": 189,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\frac{e^{\\sin x}}{x}$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 190,
+       "l": 3,
+       "t": "$$\\lim_{x \\to +\\infty} \\left( \\sqrt{x + \\sin x} - \\sqrt{x} \\right)$$",
+       "r": "0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore del limite",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 191,
+       "l": 3,
+       "t": "$$\\lim_{x \\to 0} \\sin \\frac{1}{x}$$",
+       "r": "\\text{Il limite non esiste}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Il limite",
+          "t": "scelta",
+          "opzioni": [
+           "esiste finito",
+           "vale $+\\infty$",
+           "vale $-\\infty$",
+           "non esiste"
+          ],
+          "v": "non esiste",
+          "fisso": true
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "asintoti",
+   "titolo": "Ricerca degli asintoti",
+   "teoria": [
+    "definizione-asintoti",
+    "limite-infinito"
+   ],
+   "scheda": 8,
+   "gruppi": [
+    {
+     "consegna": "Determinare gli asintoti del grafico delle seguenti funzioni.",
+     "esercizi": [
+      {
+       "n": 192,
+       "l": 1,
+       "t": "$$f(x) = \\frac{2x + 1}{x - 3}$$",
+       "r": "x = 3, \\qquad y = 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Asintoto verticale",
+          "t": "equazione",
+          "v": "x = 3"
+         },
+         {
+          "e": "Asintoto orizzontale",
+          "t": "equazione",
+          "v": "y = 2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 193,
+       "l": 1,
+       "t": "$$f(x) = \\frac{1}{x^{2} - 4}$$",
+       "r": "x = -2, \\qquad x = 2, \\qquad y = 0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Ascisse degli asintoti verticali",
+          "t": "valori",
+          "v": [
+           "-2",
+           "2"
+          ]
+         },
+         {
+          "e": "Asintoto orizzontale",
+          "t": "equazione",
+          "v": "y = 0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 194,
+       "l": 1,
+       "t": "$$f(x) = \\frac{3x}{x^{2} + 1}$$",
+       "r": "y = 0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Asintoto orizzontale",
+          "t": "equazione",
+          "v": "y = 0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 195,
+       "l": 1,
+       "t": "$$f(x) = \\frac{x^{2} + 1}{x}$$",
+       "r": "x = 0, \\qquad y = x",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Asintoto verticale",
+          "t": "equazione",
+          "v": "x = 0"
+         },
+         {
+          "e": "Asintoto obliquo",
+          "t": "equazione",
+          "v": "y = x"
+         }
+        ]
+       }
+      },
+      {
+       "n": 196,
+       "l": 2,
+       "t": "$$f(x) = \\frac{x^{2} - 3x + 2}{x - 3}$$",
+       "r": "x = 3, \\qquad y = x",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Asintoto verticale",
+          "t": "equazione",
+          "v": "x = 3"
+         },
+         {
+          "e": "Asintoto obliquo",
+          "t": "equazione",
+          "v": "y = x"
+         }
+        ]
+       }
+      },
+      {
+       "n": 197,
+       "l": 2,
+       "t": "$$f(x) = \\frac{2x^{2} + x}{x + 1}$$",
+       "r": "x = -1, \\qquad y = 2x - 1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Asintoto verticale",
+          "t": "equazione",
+          "v": "x = -1"
+         },
+         {
+          "e": "Asintoto obliquo",
+          "t": "equazione",
+          "v": "y = 2x - 1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 198,
+       "l": 2,
+       "t": "$$f(x) = \\frac{x^{3}}{x^{2} - 1}$$",
+       "r": "x = -1, \\qquad x = 1, \\qquad y = x",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Ascisse degli asintoti verticali",
+          "t": "valori",
+          "v": [
+           "-1",
+           "1"
+          ]
+         },
+         {
+          "e": "Asintoto obliquo",
+          "t": "equazione",
+          "v": "y = x"
+         }
+        ]
+       }
+      },
+      {
+       "n": 199,
+       "l": 2,
+       "t": "$$f(x) = \\frac{x^{2} - 1}{x^{2} - 3x + 2}$$",
+       "r": "x = 2, \\qquad y = 1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Asintoto verticale",
+          "t": "equazione",
+          "v": "x = 2"
+         },
+         {
+          "e": "Asintoto orizzontale",
+          "t": "equazione",
+          "v": "y = 1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 200,
+       "l": 2,
+       "t": "$$f(x) = \\arctan x$$",
+       "r": "y = \\frac{\\pi}{2} \\ \\text{per } x \\to +\\infty, \\qquad y = -\\frac{\\pi}{2} \\ \\text{per } x \\to -\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Asintoto orizzontale per $x \\to +\\infty$",
+          "t": "equazione",
+          "v": "y = \\frac{\\pi}{2}"
+         },
+         {
+          "e": "Asintoto orizzontale per $x \\to -\\infty$",
+          "t": "equazione",
+          "v": "y = -\\frac{\\pi}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 201,
+       "l": 2,
+       "t": "$$f(x) = \\frac{e^{x}}{e^{x} - 1}$$",
+       "r": "x = 0, \\qquad y = 1 \\ \\text{per } x \\to +\\infty, \\qquad y = 0 \\ \\text{per } x \\to -\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Asintoto verticale",
+          "t": "equazione",
+          "v": "x = 0"
+         },
+         {
+          "e": "Asintoto orizzontale per $x \\to +\\infty$",
+          "t": "equazione",
+          "v": "y = 1"
+         },
+         {
+          "e": "Asintoto orizzontale per $x \\to -\\infty$",
+          "t": "equazione",
+          "v": "y = 0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 202,
+       "l": 3,
+       "t": "$$f(x) = \\sqrt{x^{2} + 1}$$",
+       "r": "y = x \\ \\text{per } x \\to +\\infty, \\qquad y = -x \\ \\text{per } x \\to -\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Asintoto obliquo per $x \\to +\\infty$",
+          "t": "equazione",
+          "v": "y = x"
+         },
+         {
+          "e": "Asintoto obliquo per $x \\to -\\infty$",
+          "t": "equazione",
+          "v": "y = -x"
+         }
+        ]
+       }
+      },
+      {
+       "n": 203,
+       "l": 3,
+       "t": "$$f(x) = \\sqrt{x^{2} + 4x}$$",
+       "r": "y = x + 2 \\ \\text{per } x \\to +\\infty, \\qquad y = -x - 2 \\ \\text{per } x \\to -\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Asintoto obliquo per $x \\to +\\infty$",
+          "t": "equazione",
+          "v": "y = x + 2"
+         },
+         {
+          "e": "Asintoto obliquo per $x \\to -\\infty$",
+          "t": "equazione",
+          "v": "y = -x - 2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 204,
+       "l": 3,
+       "t": "$$f(x) = x \\, e^{\\frac{1}{x}}$$",
+       "r": "x = 0, \\qquad y = x + 1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Asintoto verticale",
+          "t": "equazione",
+          "v": "x = 0"
+         },
+         {
+          "e": "Asintoto obliquo",
+          "t": "equazione",
+          "v": "y = x + 1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 205,
+       "l": 3,
+       "t": "$$f(x) = \\frac{\\ln x}{x}$$",
+       "r": "x = 0, \\qquad y = 0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Asintoto verticale",
+          "t": "equazione",
+          "v": "x = 0"
+         },
+         {
+          "e": "Asintoto orizzontale",
+          "t": "equazione",
+          "v": "y = 0"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "continuita",
+   "titolo": "Continuità e punti di discontinuità",
+   "teoria": [
+    "funzione-continua",
+    "discontinuita"
+   ],
+   "scheda": 10,
+   "gruppi": [
+    {
+     "consegna": "Determinare il valore del parametro $k$ per cui la funzione è continua in $\\mathbb{R}$.",
+     "esercizi": [
+      {
+       "n": 206,
+       "l": 1,
+       "t": "$$f(x) = \\begin{cases} x^{2} + k & \\text{se } x \\leq 1 \\\\[10pt] 3x & \\text{se } x > 1 \\end{cases}$$",
+       "r": "k = 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$k$",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 207,
+       "l": 1,
+       "t": "$$f(x) = \\begin{cases} e^{x} + k & \\text{se } x < 0 \\\\[10pt] 2x + 5 & \\text{se } x \\geq 0 \\end{cases}$$",
+       "r": "k = 4",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$k$",
+          "t": "numero",
+          "v": "4"
+         }
+        ]
+       }
+      },
+      {
+       "n": 208,
+       "l": 1,
+       "t": "$$f(x) = \\begin{cases} \\dfrac{x^{2} - 4}{x - 2} & \\text{se } x \\neq 2 \\\\[10pt] k & \\text{se } x = 2 \\end{cases}$$",
+       "r": "k = 4",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$k$",
+          "t": "numero",
+          "v": "4"
+         }
+        ]
+       }
+      },
+      {
+       "n": 209,
+       "l": 1,
+       "t": "$$f(x) = \\begin{cases} kx + 1 & \\text{se } x \\leq 2 \\\\[10pt] x^{2} - k & \\text{se } x > 2 \\end{cases}$$",
+       "r": "k = 1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$k$",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 210,
+       "l": 2,
+       "t": "$$f(x) = \\begin{cases} \\dfrac{\\tan 5x}{x} & \\text{se } x \\neq 0 \\\\[10pt] k & \\text{se } x = 0 \\end{cases}$$",
+       "r": "k = 5",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$k$",
+          "t": "numero",
+          "v": "5"
+         }
+        ]
+       }
+      },
+      {
+       "n": 211,
+       "l": 2,
+       "t": "$$f(x) = \\begin{cases} \\dfrac{1 - \\cos x}{x^{2}} & \\text{se } x \\neq 0 \\\\[10pt] k & \\text{se } x = 0 \\end{cases}$$",
+       "r": "k = \\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$k$",
+          "t": "numero",
+          "v": "1/2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 212,
+       "l": 2,
+       "t": "$$f(x) = \\begin{cases} x + k & \\text{se } x \\leq 0 \\\\[10pt] \\dfrac{\\sqrt{x + 4} - 2}{x} & \\text{se } x > 0 \\end{cases}$$",
+       "r": "k = \\frac{1}{4}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$k$",
+          "t": "numero",
+          "v": "1/4"
+         }
+        ]
+       }
+      },
+      {
+       "n": 213,
+       "l": 3,
+       "t": "$$f(x) = \\begin{cases} \\dfrac{e^{kx} - 1}{x} & \\text{se } x < 0 \\\\[10pt] 2 + \\sin x & \\text{se } x \\geq 0 \\end{cases}$$",
+       "r": "k = 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$k$",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 214,
+       "l": 3,
+       "t": "$$f(x) = \\begin{cases} x + 3 & \\text{se } x \\leq 0 \\\\[10pt] \\dfrac{\\ln(1 + kx)}{x} & \\text{se } x > 0 \\end{cases}$$",
+       "r": "k = 3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$k$",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "consegna": "Determinare i valori dei parametri $a$ e $b$ per cui la funzione è continua in $\\mathbb{R}$.",
+     "esercizi": [
+      {
+       "n": 215,
+       "l": 3,
+       "t": "$$f(x) = \\begin{cases} x^{2} & \\text{se } x < 1 \\\\[6pt] ax + b & \\text{se } 1 \\leq x \\leq 3 \\\\[6pt] 12 - x & \\text{se } x > 3 \\end{cases}$$",
+       "r": "a = 4, \\qquad b = -3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$a$",
+          "t": "numero",
+          "v": "4"
+         },
+         {
+          "e": "$b$",
+          "t": "numero",
+          "v": "-3"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "consegna": "Classificare il punto di discontinuità $x_0$ della funzione.",
+     "esercizi": [
+      {
+       "n": 216,
+       "l": 1,
+       "t": "$$f(x) = \\frac{x^{2} - 9}{x - 3}, \\qquad x_0 = 3$$",
+       "r": "\\text{eliminabile: il limite vale } 6",
+       "chiave": {
+        "campi": [
+         {
+          "e": "La discontinuità in $x_0$ è",
+          "t": "scelta",
+          "opzioni": [
+           "eliminabile",
+           "di salto",
+           "di seconda specie"
+          ],
+          "v": "eliminabile"
+         }
+        ]
+       }
+      },
+      {
+       "n": 217,
+       "l": 1,
+       "t": "$$f(x) = \\frac{1}{x - 2}, \\qquad x_0 = 2$$",
+       "r": "\\text{di seconda specie: i limiti laterali sono infiniti}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "La discontinuità in $x_0$ è",
+          "t": "scelta",
+          "opzioni": [
+           "eliminabile",
+           "di salto",
+           "di seconda specie"
+          ],
+          "v": "di seconda specie"
+         }
+        ]
+       }
+      },
+      {
+       "n": 218,
+       "l": 1,
+       "t": "$$f(x) = \\frac{|x - 1|}{x - 1}, \\qquad x_0 = 1$$",
+       "r": "\\text{di salto: i limiti laterali valgono } 1 \\text{ e } -1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "La discontinuità in $x_0$ è",
+          "t": "scelta",
+          "opzioni": [
+           "eliminabile",
+           "di salto",
+           "di seconda specie"
+          ],
+          "v": "di salto"
+         }
+        ]
+       }
+      },
+      {
+       "n": 219,
+       "l": 2,
+       "t": "$$f(x) = \\frac{e^{x} - 1}{x}, \\qquad x_0 = 0$$",
+       "r": "\\text{eliminabile: il limite vale } 1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "La discontinuità in $x_0$ è",
+          "t": "scelta",
+          "opzioni": [
+           "eliminabile",
+           "di salto",
+           "di seconda specie"
+          ],
+          "v": "eliminabile"
+         }
+        ]
+       }
+      },
+      {
+       "n": 220,
+       "l": 2,
+       "t": "$$f(x) = e^{\\frac{1}{x}}, \\qquad x_0 = 0$$",
+       "r": "\\text{di seconda specie: il limite destro è } +\\infty",
+       "chiave": {
+        "campi": [
+         {
+          "e": "La discontinuità in $x_0$ è",
+          "t": "scelta",
+          "opzioni": [
+           "eliminabile",
+           "di salto",
+           "di seconda specie"
+          ],
+          "v": "di seconda specie"
+         }
+        ]
+       }
+      },
+      {
+       "n": 221,
+       "l": 2,
+       "t": "$$f(x) = \\arctan \\frac{1}{x}, \\qquad x_0 = 0$$",
+       "r": "\\text{di salto: i limiti laterali valgono } \\frac{\\pi}{2} \\text{ e } -\\frac{\\pi}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "La discontinuità in $x_0$ è",
+          "t": "scelta",
+          "opzioni": [
+           "eliminabile",
+           "di salto",
+           "di seconda specie"
+          ],
+          "v": "di salto"
+         }
+        ]
+       }
+      },
+      {
+       "n": 222,
+       "l": 2,
+       "t": "$$f(x) = \\frac{x^{2} - 4}{|x - 2|}, \\qquad x_0 = 2$$",
+       "r": "\\text{di salto: i limiti laterali valgono } 4 \\text{ e } -4",
+       "chiave": {
+        "campi": [
+         {
+          "e": "La discontinuità in $x_0$ è",
+          "t": "scelta",
+          "opzioni": [
+           "eliminabile",
+           "di salto",
+           "di seconda specie"
+          ],
+          "v": "di salto"
+         }
+        ]
+       }
+      },
+      {
+       "n": 223,
+       "l": 3,
+       "t": "$$f(x) = \\frac{1}{1 + e^{\\frac{1}{x}}}, \\qquad x_0 = 0$$",
+       "r": "\\text{di salto: i limiti laterali valgono } 0 \\text{ e } 1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "La discontinuità in $x_0$ è",
+          "t": "scelta",
+          "opzioni": [
+           "eliminabile",
+           "di salto",
+           "di seconda specie"
+          ],
+          "v": "di salto"
+         }
+        ]
+       }
+      },
+      {
+       "n": 224,
+       "l": 3,
+       "t": "$$f(x) = \\frac{x - 1}{\\ln x}, \\qquad x_0 = 1$$",
+       "r": "\\text{eliminabile: il limite vale } 1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "La discontinuità in $x_0$ è",
+          "t": "scelta",
+          "opzioni": [
+           "eliminabile",
+           "di salto",
+           "di seconda specie"
+          ],
+          "v": "eliminabile"
+         }
+        ]
+       }
+      },
+      {
+       "n": 225,
+       "l": 3,
+       "t": "$$f(x) = \\sin \\frac{1}{x}, \\qquad x_0 = 0$$",
+       "r": "\\text{di seconda specie: i limiti laterali non esistono}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "La discontinuità in $x_0$ è",
+          "t": "scelta",
+          "opzioni": [
+           "eliminabile",
+           "di salto",
+           "di seconda specie"
+          ],
+          "v": "di seconda specie"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "teoremi-funzioni-continue",
+   "titolo": "Teoremi sulle funzioni continue",
+   "teoria": [
+    "teorema-degli-zeri",
+    "metodo-di-bisezione",
+    "teorema-di-weierstrass",
+    "valori-intermedi"
+   ],
+   "scheda": null,
+   "gruppi": [
+    {
+     "consegna": "Stabilire se le ipotesi del teorema degli zeri sono soddisfatte nell'intervallo indicato.",
+     "esercizi": [
+      {
+       "n": 226,
+       "l": 1,
+       "t": "$$f(x) = x^{3} + x - 1, \\qquad [0, 1]$$",
+       "r": "\\text{Sono soddisfatte: } f \\text{ è continua, } f(0) = -1 < 0 \\text{ e } f(1) = 1 > 0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Le ipotesi del teorema degli zeri",
+          "t": "scelta",
+          "opzioni": [
+           "sono soddisfatte",
+           "non sono soddisfatte"
+          ],
+          "v": "sono soddisfatte"
+         }
+        ]
+       }
+      },
+      {
+       "n": 227,
+       "l": 1,
+       "t": "$$f(x) = x^{2} - 2, \\qquad [0, 1]$$",
+       "r": "\\text{Non sono soddisfatte: } f(0) = -2 \\text{ e } f(1) = -1 \\text{ hanno lo stesso segno}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Le ipotesi del teorema degli zeri",
+          "t": "scelta",
+          "opzioni": [
+           "sono soddisfatte",
+           "non sono soddisfatte"
+          ],
+          "v": "non sono soddisfatte"
+         }
+        ]
+       }
+      },
+      {
+       "n": 228,
+       "l": 1,
+       "t": "$$f(x) = \\frac{1}{x}, \\qquad [-1, 1]$$",
+       "r": "\\text{Non sono soddisfatte: } f \\text{ non è definita in } x = 0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Le ipotesi del teorema degli zeri",
+          "t": "scelta",
+          "opzioni": [
+           "sono soddisfatte",
+           "non sono soddisfatte"
+          ],
+          "v": "non sono soddisfatte"
+         }
+        ]
+       }
+      },
+      {
+       "n": 229,
+       "l": 2,
+       "t": "$$f(x) = e^{x} - 3, \\qquad [0, 2]$$",
+       "r": "\\text{Sono soddisfatte: } f \\text{ è continua, } f(0) = -2 < 0 \\text{ e } f(2) = e^{2} - 3 > 0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Le ipotesi del teorema degli zeri",
+          "t": "scelta",
+          "opzioni": [
+           "sono soddisfatte",
+           "non sono soddisfatte"
+          ],
+          "v": "sono soddisfatte"
+         }
+        ]
+       }
+      },
+      {
+       "n": 230,
+       "l": 2,
+       "t": "$$f(x) = \\cos x - x, \\qquad \\left[ 0, \\frac{\\pi}{2} \\right]$$",
+       "r": "\\text{Sono soddisfatte: } f \\text{ è continua, } f(0) = 1 > 0 \\text{ e } f\\!\\left( \\frac{\\pi}{2} \\right) = -\\frac{\\pi}{2} < 0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Le ipotesi del teorema degli zeri",
+          "t": "scelta",
+          "opzioni": [
+           "sono soddisfatte",
+           "non sono soddisfatte"
+          ],
+          "v": "sono soddisfatte"
+         }
+        ]
+       }
+      },
+      {
+       "n": 231,
+       "l": 3,
+       "t": "$$f(x) = \\tan x, \\qquad \\left[ \\frac{\\pi}{4}, \\frac{3\\pi}{4} \\right]$$",
+       "r": "\\text{Non sono soddisfatte: } f \\text{ non è definita in } x = \\frac{\\pi}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Le ipotesi del teorema degli zeri",
+          "t": "scelta",
+          "opzioni": [
+           "sono soddisfatte",
+           "non sono soddisfatte"
+          ],
+          "v": "non sono soddisfatte"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "consegna": "L'equazione ha una sola soluzione reale. Determinare l'intero $n$ per cui la soluzione appartiene all'intervallo $(n, n + 1)$.",
+     "esercizi": [
+      {
+       "n": 232,
+       "l": 1,
+       "t": "$$x^{3} + x - 5 = 0$$",
+       "r": "n = 1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$n$",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 233,
+       "l": 2,
+       "t": "$$e^{x} + x - 10 = 0$$",
+       "r": "n = 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$n$",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 234,
+       "l": 2,
+       "t": "$$\\ln x + x - 2 = 0$$",
+       "r": "n = 1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$n$",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 235,
+       "l": 3,
+       "t": "$$x^{5} + 2x + 40 = 0$$",
+       "r": "n = -3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$n$",
+          "t": "numero",
+          "v": "-3"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "consegna": "Determinare il numero di soluzioni reali dell'equazione.",
+     "esercizi": [
+      {
+       "n": 236,
+       "l": 2,
+       "t": "$$x^{3} + 2x - 5 = 0$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Numero di soluzioni",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 237,
+       "l": 3,
+       "t": "$$x^{3} - 3x + 1 = 0$$",
+       "r": "3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Numero di soluzioni",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 238,
+       "l": 3,
+       "t": "$$x^{4} - 4x^{2} + 1 = 0$$",
+       "r": "4",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Numero di soluzioni",
+          "t": "numero",
+          "v": "4"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "consegna": "Il metodo di bisezione si applica a una funzione continua sull'intervallo indicato, con valori di segno opposto agli estremi. Determinare il minimo $n$ per cui la stima $\\dfrac{b - a}{2^{n+1}}$ dell'errore $|c_n - \\xi|$ non supera il valore assegnato.",
+     "esercizi": [
+      {
+       "n": 239,
+       "l": 2,
+       "t": "$$[a, b] = [1, 2], \\qquad \\text{errore non superiore a } \\frac{1}{100}$$",
+       "r": "n = 6",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$n$",
+          "t": "numero",
+          "v": "6"
+         }
+        ]
+       }
+      },
+      {
+       "n": 240,
+       "l": 3,
+       "t": "$$[a, b] = [0, 4], \\qquad \\text{errore non superiore a } \\frac{1}{1000}$$",
+       "r": "n = 11",
+       "chiave": {
+        "campi": [
+         {
+          "e": "$n$",
+          "t": "numero",
+          "v": "11"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "consegna": "La funzione è continua sull'intervallo chiuso e limitato indicato, quindi per il teorema di Weierstrass ha minimo e massimo. Determinarli.",
+     "esercizi": [
+      {
+       "n": 241,
+       "l": 1,
+       "t": "$$f(x) = 2x + 1, \\qquad [-1, 3]$$",
+       "r": "\\min f = -1, \\qquad \\max f = 7",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Minimo",
+          "t": "numero",
+          "v": "-1"
+         },
+         {
+          "e": "Massimo",
+          "t": "numero",
+          "v": "7"
+         }
+        ]
+       }
+      },
+      {
+       "n": 242,
+       "l": 2,
+       "t": "$$f(x) = x^{2} - 4x, \\qquad [0, 3]$$",
+       "r": "\\min f = -4, \\qquad \\max f = 0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Minimo",
+          "t": "numero",
+          "v": "-4"
+         },
+         {
+          "e": "Massimo",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 243,
+       "l": 2,
+       "t": "$$f(x) = |x - 1|, \\qquad [-2, 2]$$",
+       "r": "\\min f = 0, \\qquad \\max f = 3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Minimo",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Massimo",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 244,
+       "l": 3,
+       "t": "$$f(x) = \\frac{1}{x^{2} + 1}, \\qquad [-1, 2]$$",
+       "r": "\\min f = \\frac{1}{5}, \\qquad \\max f = 1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Minimo",
+          "t": "numero",
+          "v": "1/5"
+         },
+         {
+          "e": "Massimo",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "consegna": "Determinare l'immagine della funzione sull'insieme indicato.",
+     "esercizi": [
+      {
+       "n": 245,
+       "l": 2,
+       "t": "$$f(x) = x^{2}, \\qquad [-1, 2]$$",
+       "r": "[0, 4]",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Immagine",
+          "t": "intervallo",
+          "v": "[0, 4]",
+          "var": "y"
+         }
+        ]
+       }
+      },
+      {
+       "n": 246,
+       "l": 3,
+       "t": "$$f(x) = e^{-x}, \\qquad [0, +\\infty)$$",
+       "r": "(0, 1]",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Immagine",
+          "t": "intervallo",
+          "v": "(0, 1]",
+          "var": "y"
+         }
+        ]
+       }
+      },
+      {
+       "n": 247,
+       "l": 3,
+       "t": "$$f(x) = \\arctan x, \\qquad \\mathbb{R}$$",
+       "r": "\\left( -\\frac{\\pi}{2}, \\frac{\\pi}{2} \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Immagine",
+          "t": "intervallo",
+          "v": "\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)",
+          "var": "y"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

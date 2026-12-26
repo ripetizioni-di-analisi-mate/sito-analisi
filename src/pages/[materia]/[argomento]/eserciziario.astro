@@ -1,0 +1,11 @@
+---
+import Eserciziario from '../../../viste/Eserciziario.astro';
+import { coppieEserciziario } from '../../../lib/eserciziario';
+import { MATERIE } from '../../../data/materie';
+export function getStaticPaths() {
+  const attive = new Set(MATERIE.filter((m) => m.attiva).map((m) => m.slug));
+  return coppieEserciziario().filter((c) => attive.has(c.materia)).map((c) => ({ params: c }));
+}
+const { materia, argomento } = Astro.params;
+---
+<Eserciziario materia={materia!} argomento={argomento!} />

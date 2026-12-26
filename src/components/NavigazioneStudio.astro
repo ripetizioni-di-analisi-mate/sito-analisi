@@ -8,6 +8,7 @@ import { paginaLocalizzata } from '../lib/lingue-sito';
 import { disponibilitaStudio } from '../lib/nav';
 import { sezioniStudio } from '../lib/percorso-studio.mjs';
 import { indiceCapitolo } from '../lib/indice-capitolo';
+import { haEserciziario } from '../lib/eserciziario';
 import CercaCapitolo from './CercaCapitolo.astro';
 import Concentrazione from './Concentrazione.astro';
 // indietro: pagina del livello sopra (materia, oppure elenco della sezione per un solo esercizio o una sola voce).
@@ -16,21 +17,26 @@ const { materia, argomento, sezione, lingua = 'it', usa = false, indietro } = As
 const en = lingua === 'en', es = lingua === 'es';
 const m = materia ? (usa ? materiaUsa(materia) : materiaL(lingua, materia)) : undefined;
 const i = m?.argomenti.findIndex((a) => a.slug === argomento) ?? -1;
-const visibile = Boolean(m && i >= 0 && (!usa || hasUsStudyPages(materia)) && ['teoria', 'esercizi-svolti', 'esercizi', 'domande'].includes(sezione ?? ''));
+const visibile = Boolean(m && i >= 0 && (!usa || hasUsStudyPages(materia)) && ['teoria', 'esercizi-svolti', 'esercizi', 'eserciziario', 'domande'].includes(sezione ?? ''));
 // I corsi americani senza domande a tempo non mostrano la quarta tappa.
 const conDomandeUsa = Boolean(usTimedTopics[materia ?? '']?.length || (await catalogoDomande('us'))[materia ?? '']?.length);
 const sezioni = !visibile ? [] : usa ? ['teoria', 'esercizi-svolti', 'esercizi', ...(conDomandeUsa ? ['domande'] : [])]
   : sezioniStudio(await disponibilitaStudio(materia!, argomento!, lingua));
+// Eserciziario: quinta linguetta, dopo gli esercizi da fare, solo nei capitoli che lo hanno (per ora in italiano).
+if (visibile && !usa && lingua === 'it' && haEserciziario(materia!, argomento!)) {
+  const dopoEsercizi = Math.max(sezioni.indexOf('esercizi'), sezioni.indexOf('esercizi-svolti'), 0) + 1;
+  sezioni.splice(dopoEsercizi, 0, 'eserciziario');
+}
 const href = (topic: string, section: string) => usa ? linkArgomentoUsa(materia!, topic, section) : link(lingua, es && !paginaLocalizzata('es', '/' + materia + '/' + topic + '/' + section)
     ? '/' + materia + '#' + topic : '/' + materia + '/' + topic + '/' + section);
-const nomi = { ...T(lingua).sezioni, domande: es ? 'Preguntas cronometradas' : en ? 'Timed questions' : 'Domande a tempo' };
+const nomi = { ...T(lingua).sezioni, eserciziario: 'Eserciziario', domande: es ? 'Preguntas cronometradas' : en ? 'Timed questions' : 'Domande a tempo' };
 const dopo = visibile ? m?.argomenti[i + 1] : undefined;
 const indice = visibile && !usa ? await indiceCapitolo(lingua, materia!, argomento!) : undefined;
 const testoIndietro = es ? 'Volver' : en ? 'Back' : 'Torna indietro';
 const freccia = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 10h-11M9 4.5L3.5 10 9 15.5"/></svg>';
 ---
 {visibile && <>
-  <div class="studio-percorso-desktop">
+  <div class:list={["studio-percorso-desktop", { "studio-cinque": sezioni.length >= 5 }]}>
     <nav class="studio-sezioni" aria-label={es ? 'Secciones del tema' : en ? 'Sections of this topic' : 'Sezioni di questo argomento'}>
       {indietro && <a class="studio-indietro" href={indietro} title={testoIndietro} aria-label={testoIndietro} set:html={freccia} />}
       <ol>
@@ -39,7 +45,7 @@ const freccia = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke=
         ))}
       </ol>
     </nav>
-    <CercaCapitolo lingua={lingua} sezione={sezione} indice={indice} modo="desktop" />
+    <CercaCapitolo lingua={lingua} sezione={sezione} indice={indice} modo="desktop" breve={sezioni.length >= 5} />
     <Concentrazione lingua={lingua} />
   </div>
   <div class="studio-mobile">
@@ -76,6 +82,11 @@ const freccia = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke=
   .studio-percorso-desktop :global(.studio-comandi) { margin: 0 0 .3rem; flex: none; }
   .studio-percorso-desktop :global(.studio-concentrazione) { width: 2.1rem; height: 2.1rem; min-height: 0; padding: 0; justify-content: center; border-radius: 50%; }
   .studio-percorso-desktop :global(.studio-concentrazione span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Con cinque linguette (capitoli con l'Eserciziario) la riga resta su una sola linea. */
+  .studio-percorso-desktop.studio-cinque { gap: .5rem; font-size: .82rem; }
+  .studio-percorso-desktop.studio-cinque .studio-sezioni { gap: .45rem; }
+  .studio-percorso-desktop.studio-cinque ol { gap: 0 .7rem; flex-wrap: nowrap; }
+  .studio-percorso-desktop.studio-cinque :global(.cerca-capitolo) { width: 8rem; }
   .studio-indietro { display: grid; place-items: center; width: 2rem; height: 2rem; flex: none; border: 1px solid var(--riga); border-radius: 50%; color: var(--inchiostro); background: transparent; }
   .studio-indietro:hover { background: var(--carta-2); }
   .studio-indietro :global(svg) { width: 15px; height: 15px; }
