@@ -1,5 +1,5 @@
 // Soli corsi pubblicati con tutte le sezioni in spagnolo.
-export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-2', 'analisi-3', 'fisica-1', 'fisica-2', 'matematica-superiori-1', 'matematica-superiori-2', 'matematica-superiori-3', 'fisica-superiori-1', 'fisica-superiori-2', 'fisica-superiori-3', 'fisica-superiori-4', 'fisica-superiori-5', 'matematica-superiori-4', 'matematica-superiori-5', 'algebra-lineare', 'statistica', 'matematica-generale', 'precorso', 'fisica-zero', 'matematica-da-zero', 'statica', 'meccanica-razionale', 'scienza-delle-costruzioni', 'idraulica', 'matematica-finanziaria', 'matematica-semestre-filtro', 'fisica-semestre-filtro', 'matematica-concorsi', 'logica-concorsi', 'tiec'];
+export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-2', 'analisi-3', 'fisica-1', 'fisica-2', 'matematica-superiori-1', 'matematica-superiori-2', 'matematica-superiori-3', 'fisica-superiori-1', 'fisica-superiori-2', 'fisica-superiori-3', 'fisica-superiori-4', 'fisica-superiori-5', 'matematica-superiori-4', 'matematica-superiori-5', 'algebra-lineare', 'statistica', 'matematica-generale', 'precorso', 'fisica-zero', 'matematica-da-zero', 'statica', 'meccanica-razionale', 'scienza-delle-costruzioni', 'idraulica', 'matematica-finanziaria', 'matematica-semestre-filtro', 'fisica-semestre-filtro', 'matematica-concorsi', 'logica-concorsi', 'tiec', 'test-bocconi', 'tolc-i', 'tolc-s'];
 
 const numeri = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const capitolo = (svolti, esercizi, quiz) => ({
@@ -310,6 +310,33 @@ export const MATERIALI_ES = {
   'logica-concorsi/problemi-di-deduzione': capitolo(8, 14, 90),
   'logica-concorsi/logica-verbale': capitolo(8, 14, 90),
   'logica-concorsi/ragionamento-figurale': capitolo(8, 14, 90),
+  'test-bocconi/numeri-e-algebra': capitolo(8, 14, 90),
+  'test-bocconi/funzioni-e-geometria': capitolo(8, 14, 90),
+  'test-bocconi/probabilita-e-statistica': capitolo(8, 14, 90),
+  'test-bocconi/comprensione-del-testo': capitolo(8, 14, 90),
+  'test-bocconi/ragionamento-numerico': capitolo(8, 14, 90),
+  'test-bocconi/pensiero-critico': capitolo(8, 14, 90),
+  'tolc-i/aritmetica-e-algebra': capitolo(4, 10, 90),
+  'tolc-i/geometria': capitolo(4, 10, 90),
+  'tolc-i/funzioni-e-grafici': capitolo(4, 10, 90),
+  'tolc-i/trigonometria-e-statistica': capitolo(4, 10, 90),
+  'tolc-i/logica': capitolo(4, 10, 90),
+  'tolc-i/fisica': capitolo(4, 10, 90),
+  'tolc-i/chimica': capitolo(4, 10, 90),
+  'tolc-i/comprensione-verbale': capitolo(4, 10, 90),
+  'tolc-i/inglese': capitolo(6, 30, 90),
+  'tolc-s/aritmetica-e-algebra': capitolo(4, 10, 90),
+  'tolc-s/geometria': capitolo(4, 10, 90),
+  'tolc-s/funzioni-e-grafici': capitolo(4, 10, 90),
+  'tolc-s/trigonometria-e-statistica': capitolo(4, 10, 90),
+  'tolc-s/probabilita-e-dati': capitolo(4, 10, 90),
+  'tolc-s/logica': capitolo(4, 10, 90),
+  'tolc-s/comprensione-verbale': capitolo(4, 10, 90),
+  'tolc-s/biologia': capitolo(4, 20, 90),
+  'tolc-s/chimica': capitolo(4, 20, 90),
+  'tolc-s/fisica': capitolo(4, 15, 90),
+  'tolc-s/scienze-della-terra': capitolo(4, 15, 90),
+  'tolc-s/inglese': capitolo(6, 30, 90),
   'tiec/insiemi-numeri-e-percentuali': capitolo(8, 14, 90),
   'tiec/potenze-esponenziali-e-logaritmi': capitolo(8, 14, 90),
   'tiec/calcolo-letterale-e-frazioni-algebriche': capitolo(8, 14, 90),

@@ -59,6 +59,11 @@ const incluso = ['Teoría de todos los temas', 'Ejercicios resueltos paso a paso
       simulazione: { href: url(`/${materia}/simulazione`), titolo: titoli.simulazione }, oggi: url(`/${materia}/${RIPASSO_OGGI}/domande`) }}
     teoremi={{ href: url(`/${materia}/teoremi`), teoremi: nTeoremi, definizioni: nDefinizioni }} />
   <nav class="materiales" aria-label="Material complementario">
+    {materia === 'test-bocconi' && <>
+      <a href="/test-bocconi/simulazione?lingua=it#diagnostico" hreflang="it">Diagnóstico gratuito y simulacros del Test Bocconi en italiano</a>
+      <a href="/en/test-bocconi/simulazione?lingua=en#diagnostico" hreflang="en">Diagnóstico gratuito y simulacros del Test Bocconi en inglés</a>
+    </>}
+    {['tolc-i', 'tolc-s'].includes(materia) && <a href={`/${materia}/simulazione?lingua=it`} hreflang="it">Simulacro completo del {materia.toUpperCase()} en italiano con tiempo limitado por sección</a>}
     {materia === 'tiec' && <a href="/tiec/simulazione?lingua=it" hreflang="it">Simulacro completo del TIEC en italiano (48 preguntas en 60 minutos)</a>}
     {materia.endsWith('-concorsi') && <a href="/concorsi/simulazione?lingua=it" hreflang="it">Simulacro conjunto de matemáticas y lógica en italiano</a>}
     {FORMULARI_ES.includes(materia) && <a href={url(`/formulari/${materia}`)}>Formulario de {m.titolo}</a>}

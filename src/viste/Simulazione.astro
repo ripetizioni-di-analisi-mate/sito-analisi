@@ -100,6 +100,8 @@ if (semestreFiltro && es) {
     {semestreFiltro && materia !== 'matematica-semestre-filtro' && <NotaSemestreFiltro lingua={lingua} materia={materia} />}
     {materia === 'matematica-semestre-filtro' && <p>{es ? 'Ejercicios de matemáticas para preparar el semestre de selección.' : en ? 'A preparatory mathematics practice paper for the filter semester.' : 'Compito di matematica preparatoria per il semestre filtro.'}</p>}
 
+    {es && materia === 'test-bocconi' && <p>Para el Test Bocconi también tienes una prueba de diagnóstico gratuita de 18 preguntas y, con el curso completo, cuatro simulacros de 50 preguntas cada uno. Puedes hacerlos <a href="/test-bocconi/simulazione?lingua=it#diagnostico" hreflang="it">en italiano</a> o <a href="/en/test-bocconi/simulazione?lingua=en#diagnostico" hreflang="en">en inglés</a>.</p>}
+    {es && ['tolc-i', 'tolc-s'].includes(materia) && <p>En esta práctica puedes elegir el número de ejercicios y la duración. También tienes el <a href={`/${materia}/simulazione?lingua=it`} hreflang="it">simulacro completo del {materia.toUpperCase()} en italiano</a>, con tiempo limitado por sección.</p>}
     {es && materia === 'tiec' && <p>En esta práctica puedes elegir el número de ejercicios y la duración. También tienes el <a href="/tiec/simulazione?lingua=it" hreflang="it">simulacro completo del TIEC en italiano</a>, con 48 preguntas en 60 minutos.</p>}
     {es && materia.endsWith('-concorsi') && <p>Para practicar las dos asignaturas a la vez, abre el <a href="/concorsi/simulazione?lingua=it" hreflang="it">simulacro conjunto de matemáticas y lógica en italiano</a>.</p>}
     <form class="sim-impostazioni">
