@@ -5,6 +5,8 @@ import SchedaVideocorso from '../components/SchedaVideocorso.astro';
 import { videocorsoEs } from '../data/videocorsi-es';
 import { VIDEOCORSI } from '../data/videocorsi';
 import { paginaLocalizzata } from '../lib/lingue-sito';
+// In spagnolo la pagina Sblocca esiste solo per le materie tradotte per intero: le altre portano alla pagina della materia.
+import { MATERIE_ES_COMPLETE } from '../data/materiali-es.mjs';
 interface Props { lingua: Lingua }
 const { lingua } = Astro.props;
 const t = T(lingua);
@@ -70,7 +72,7 @@ const schemaFaq = { '@type': 'FAQPage', mainEntity: domande.map((x) => ({ '@type
   <ul class="griglia-materie">
     {aPagamento.map((m) => (
       <li style={`--accento: ${m.colore}`}>
-        <a href={de || fr ? (paginaLocalizzata(lingua, `/${m.slug}`) ? link(lingua, `/${m.slug}`) : `/${m.slug}`) : link(lingua, `/${m.slug}/sblocca`)}>
+        <a href={de || fr || (es && !MATERIE_ES_COMPLETE.includes(m.slug)) ? (paginaLocalizzata(lingua, `/${m.slug}`) ? link(lingua, `/${m.slug}`) : `/${m.slug}`) : link(lingua, `/${m.slug}/sblocca`)}>
           <h3>{m.titolo} · {m.prezzo} €</h3>
           <p>{m.descrizione}</p>
           <span class="conteggio">{m.argomenti.length} {t.argomenti} · {t.acquistoUnico}</span>
