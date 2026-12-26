@@ -21,6 +21,7 @@ export interface PostPdf {
 }
 
 export const POST_PDF: PostPdf[] = [
+  { slug: 'esercitazione-3-esame-scritto-analisi-1', data: '2026-12-26', ig: 'DhaXlBroQRX', pagine: 67, categoria: 'Analisi 1', titolo: 'Esercitazione n. 3 per l’esame scritto di Analisi 1', descrizione: '40 esercizi e 24 domande di teoria su estremo superiore, funzioni continue, derivabilità, massimi e minimi, asintoti, aree, somma di una serie e convergenza con parametro, tutti svolti.' },
   { slug: 'fisica-del-liceo-formulario', data: '2026-12-22', ig: 'DhQO87PIbx1', pagine: 16, categoria: 'Liceo', titolo: 'La Fisica del liceo in una pagina: il formulario', descrizione: 'Le formule dei cinque anni di fisica del liceo in una pagina, poi una pagina per argomento con la spiegazione, le formule, un disegno e gli esempi con i numeri.' },
   { slug: 'compito-analisi-1-21-dicembre', data: '2026-12-21', ig: 'DhNcj-UoW4S', pagine: 17, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto: Tor Vergata, 9 luglio 2026', descrizione: 'La prova scritta di Tor Vergata del 9 luglio 2026: studio di funzione con valore assoluto ed esponenziale, limite con Taylor, integrale improprio con parametro, problema di Cauchy.' },
   { slug: 'maturita-2025-2024-seconda-prova-matematica', data: '2026-12-19', ig: 'DhIRramoWS6', pagine: 40, categoria: 'Liceo', titolo: 'Seconda prova di matematica svolta: maturità 2025 e 2024', descrizione: 'Il problema 1 e tutti gli 8 quesiti della seconda prova di matematica del 2025 e del 2024, con il testo ufficiale, svolti passo per passo con i grafici.' },
