@@ -29,7 +29,6 @@ import { GOOGLE_ADS_ID, GA4_ID, CONVERSIONI, VALORI, MISURAZIONE_ATTIVA, META_PI
 import NavigazioneStudio from '../components/NavigazioneStudio.astro';
 import { MATERIE } from '../data/materie';
 import { url } from '../lib/url';
-import { MATERIE_ES_COMPLETE } from '../data/materiali-es.mjs';
 import { paginaLocalizzata, destinazioneLocalizzata, linguaCatalogo, lingueLocalizzate, LINGUE, LOCALE, nellaLingua, senzaLingua } from '../lib/lingue-sito';
 import { materiaL, materieL, link, altraLingua, T, type Lingua } from '../i18n';
 import { SITO, assoluto, ORGANIZZAZIONE, briciole, sitoWeb, paginaWeb } from '../lib/seo';
@@ -68,8 +67,8 @@ const de = lingua === 'de';
 const es = lingua === 'es';
 const fr = lingua === 'fr';
 const localizzato = linguaCatalogo(lingua);
-const cambioLingua = LINGUE.filter((l) => l.codice !== lingua &&
-  (l.codice !== 'es' || (!usa && paginaLocalizzata('es', versioneIt) && MATERIE_ES_COMPLETE.includes(versioneIt.replace(/^\/(?:studio-guidato|formulari)\//, '/').split('/')[1])))).map((l) => ({
+// Se manca la pagina spagnola, destinazioneLocalizzata porta al corso o alla home in spagnolo.
+const cambioLingua = LINGUE.filter((l) => l.codice !== lingua && (!usa || l.codice !== 'es')).map((l) => ({
   ...l,
   href: usa ? `${link(l.codice, '/')}?${PARAMETRO_CATALOGO}=${CATALOGO_PREDEFINITO}&lingua=${l.codice}`
     : sezione === 'home' ? `${link(l.codice, '/')}?lingua=${l.codice}`

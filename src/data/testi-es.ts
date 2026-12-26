@@ -13,7 +13,7 @@ export const TESTI_ES = {
   nonTradotta: 'Esta página está disponible en italiano.',
   homeSopra: 'Teoría y ejercicios', homeTitolo: 'Matemáticas y física para estudiar a tu ritmo',
   homeSommario: 'Estudia la teoría, sigue paso a paso los ejercicios resueltos y pon a prueba lo que has aprendido. Elige una asignatura y empieza por el tema que necesitas.',
-  homeDescrizione: 'Matemáticas, física e informática para la universidad y la educación secundaria. Explora las asignaturas y sus temas en el catálogo en español.',
+  homeDescrizione: 'Estudia matemáticas y física en español con teoría, ejercicios resueltos y preguntas cronometradas para secundaria, la universidad y las pruebas de acceso.',
   cercaSegnaposto: 'Asignatura o tema…', cercaNelSito: 'Buscar en el catálogo',
   argomentiEsame: 'Temas del examen', argomentiConcorso: 'Temario de la prueba selectiva', programma: 'Temario',
   tuttoGratis: 'Acceso gratuito', tuttoGratisTesto: 'Consulta gratis la teoría, los ejercicios resueltos y los ejercicios para practicar de todos los temas, sin crear una cuenta.',
