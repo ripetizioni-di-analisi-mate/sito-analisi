@@ -1,0 +1,903 @@
+{
+  "abilita": {
+    "test-bocconi/numeri-e-algebra": [
+      "Fracciones, orden y distancia",
+      "Porcentajes, razones y unidades",
+      "Conjuntos y diagramas de Venn",
+      "Polinomios y factorización",
+      "Potencias, radicales y dominios",
+      "Fórmulas y ecuaciones",
+      "Inecuaciones y valor absoluto",
+      "Sistemas con dos incógnitas"
+    ],
+    "test-bocconi/funzioni-e-geometria": [
+      "Dominio, signo e imagen de una función",
+      "Composición de funciones y función inversa",
+      "Potencias, valor absoluto y transformaciones",
+      "Exponenciales y logaritmos",
+      "Áreas y perímetros de figuras planas",
+      "Distancias, punto medio y rectas",
+      "Parábolas y circunferencias",
+      "Seno, coseno y triángulos rectángulos"
+    ],
+    "test-bocconi/probabilita-e-statistica": [
+      "Recuento por casos y por etapas",
+      "Permutaciones y variaciones",
+      "Combinaciones y grupos",
+      "Probabilidad clásica, unión y complemento",
+      "Probabilidad condicionada e independencia",
+      "Probabilidad total y teorema de Bayes",
+      "Frecuencias, tablas y gráficos",
+      "Media, mediana y varianza"
+    ],
+    "test-bocconi/comprensione-del-testo": [
+      "Función de las oraciones y los párrafos",
+      "Información explícita y condiciones",
+      "Referentes y palabras en contexto",
+      "Idea principal, propósito y tono",
+      "Relaciones entre oraciones y párrafos",
+      "Inferencias y alcance de las conclusiones",
+      "Cifras y porcentajes en un texto",
+      "Opciones fieles al texto"
+    ],
+    "test-bocconi/ragionamento-numerico": [
+      "Unidades de medida y alcance de los datos",
+      "Tablas de doble entrada y totales",
+      "Lectura de gráficos y series temporales",
+      "Elección del denominador adecuado",
+      "Variaciones porcentuales y puntos porcentuales",
+      "Números índice y cálculo inverso de porcentajes",
+      "Medias ponderadas y tasas globales",
+      "Umbrales, estimaciones y afirmaciones seguras"
+    ],
+    "test-bocconi/pensiero-critico": [
+      "Consecuencias y casos compatibles",
+      "Cuantificadores e inclusión de conjuntos",
+      "Condiciones necesarias y suficientes",
+      "Restricciones de orden y asignación",
+      "Alcance y excepciones de una norma",
+      "Verdadero, falso o indeterminado",
+      "Cantidades absolutas y proporciones",
+      "Evaluación de un argumento"
+    ]
+  },
+  "rimandi": {
+    "test-bocconi/numeri-e-algebra": [
+      {
+        "t": [
+          {
+            "id": "números-reales-orden-y-operaciones-aritméticas",
+            "titolo": "Números reales, orden y operaciones aritméticas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Fracciones negativas y distancia"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "razones-porcentajes-y-unidades",
+            "titolo": "Razones, porcentajes y unidades"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Razones y conversiones"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "conjuntos-y-diagramas",
+            "titolo": "Conjuntos y diagramas"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Pares ordenados y regiones de un diagrama"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "polinomios-y-factorización",
+            "titolo": "Polinomios y factorización"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Productos y fracciones algebraicas"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#0",
+          "precorso/polinomi#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "potencias-y-radicales",
+            "titolo": "Potencias y radicales"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Exponentes, radicales y dominios"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fórmulas-y-ecuaciones",
+            "titolo": "Fórmulas y ecuaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Fórmulas de costes y ecuaciones de áreas"
+          }
+        ],
+        "b": [
+          "precorso/polinomi#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "inecuaciones-y-valor-absoluto",
+            "titolo": "Inecuaciones y valor absoluto"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Intervalos y estudio del signo"
+          }
+        ],
+        "b": [
+          "precorso/valore-assoluto#0",
+          "precorso/polinomi#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sistemas-con-dos-incógnitas",
+            "titolo": "Sistemas con dos incógnitas"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Sistemas lineales y de segundo grado"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0",
+          "precorso/equazioni-polinomiali#1"
+        ]
+      }
+    ],
+    "test-bocconi/funzioni-e-geometria": [
+      {
+        "t": [
+          {
+            "id": "dominio-valores-y-gráfica",
+            "titolo": "Dominio, valores y gráfica"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Dominios y puntos excluidos"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#6",
+          "precorso/irrazionali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "composición-de-funciones-y-funciones-inversas",
+            "titolo": "Composición de funciones y funciones inversas"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Composiciones e inversas"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "potencias-valor-absoluto-y-transformaciones",
+            "titolo": "Potencias, valor absoluto y transformaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Gráficas de potencias y valores absolutos"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#6",
+          "test-bocconi/numeri-e-algebra#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "exponenciales-y-logaritmos",
+            "titolo": "Exponenciales y logaritmos"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Comparación de exponenciales y logaritmos"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#4",
+          "precorso/logaritmiche#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "geometría-plana",
+            "titolo": "Geometría plana"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Áreas de figuras planas"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "coordenadas-distancias-y-rectas",
+            "titolo": "Coordenadas, distancias y rectas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Rectas paralelas, perpendiculares y secantes"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1",
+          "test-bocconi/numeri-e-algebra#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "parábolas-y-circunferencias",
+            "titolo": "Parábolas y circunferencias"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Secantes y tangentes a cónicas"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#1",
+          "precorso/geometria-analitica#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "trigonometría-y-triángulos-rectángulos",
+            "titolo": "Trigonometría y triángulos rectángulos"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Ángulos notables y alturas"
+          }
+        ],
+        "b": [
+          "precorso/goniometriche#0",
+          "precorso/goniometriche#1"
+        ]
+      }
+    ],
+    "test-bocconi/probabilita-e-statistica": [
+      {
+        "t": [
+          {
+            "id": "recuento-por-casos-y-por-etapas",
+            "titolo": "Recuento por casos y por etapas"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Recuento por casos y por etapas"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "permutaciones-y-selecciones-ordenadas",
+            "titolo": "Permutaciones y selecciones ordenadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Ordenaciones y permutaciones"
+          }
+        ],
+        "b": [
+          "test-bocconi/probabilita-e-statistica#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "combinaciones-y-grupos",
+            "titolo": "Combinaciones y grupos"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Elección de grupos con restricciones"
+          }
+        ],
+        "b": [
+          "test-bocconi/probabilita-e-statistica#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sucesos-uniones-y-complementarios",
+            "titolo": "Sucesos, uniones y complementarios"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Uniones y complementarios"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#2",
+          "test-bocconi/probabilita-e-statistica#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "condicionamiento-e-independencia",
+            "titolo": "Condicionamiento e independencia"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Extracciones y probabilidad condicionada"
+          }
+        ],
+        "b": [
+          "test-bocconi/probabilita-e-statistica#3",
+          "test-bocconi/numeri-e-algebra#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "probabilidad-total-y-teorema-de-bayes",
+            "titolo": "Probabilidad total y teorema de Bayes"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Combinación de probabilidades y cálculo de la probabilidad inversa"
+          }
+        ],
+        "b": [
+          "test-bocconi/probabilita-e-statistica#4",
+          "test-bocconi/numeri-e-algebra#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "frecuencias-tablas-y-gráficos",
+            "titolo": "Frecuencias, tablas y gráficos"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Frecuencias de datos agrupados"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "medidas-de-tendencia-central-y-dispersión",
+            "titolo": "Medidas de tendencia central y dispersión"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Tendencia central, dispersión y transformaciones"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#5"
+        ]
+      }
+    ],
+    "test-bocconi/comprensione-del-testo": [
+      {
+        "t": [
+          {
+            "id": "estructura-del-texto",
+            "titolo": "Estructura del texto"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Funciones de las oraciones y los párrafos"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "información-explícita",
+            "titolo": "Información explícita"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Información explícita y condiciones"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "cohesión-y-significado-en-contexto",
+            "titolo": "Cohesión y significado en contexto"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Referentes y palabras en contexto"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "idea-principal-y-propósito",
+            "titolo": "Idea principal y propósito"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Ideas principales y propósitos"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "relaciones-entre-oraciones-y-párrafos",
+            "titolo": "Relaciones entre oraciones y párrafos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Relaciones entre oraciones"
+          }
+        ],
+        "b": [
+          "logica-concorsi/logica-verbale#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "inferencias-respaldadas-por-el-texto",
+            "titolo": "Inferencias respaldadas por el texto"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Inferencias y alcance de las conclusiones"
+          }
+        ],
+        "b": [
+          "logica-concorsi/condizioni-necessarie-e-sufficienti#0",
+          "logica-concorsi/logica-verbale#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cifras-y-porcentajes-en-un-texto",
+            "titolo": "Cifras y porcentajes en un texto"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Cifras, grupos de referencia y periodos"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "elección-de-una-respuesta-con-tiempo-limitado",
+            "titolo": "Elección de una respuesta con tiempo limitado"
+          },
+          {
+            "id": "información-explícita",
+            "titolo": "Información explícita"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Opciones parecidas y ritmo de lectura"
+          }
+        ],
+        "b": [
+          "logica-concorsi/logica-verbale#5"
+        ]
+      }
+    ],
+    "test-bocconi/ragionamento-numerico": [
+      {
+        "t": [
+          {
+            "id": "encabezados-unidades-y-alcance-de-los-datos",
+            "titolo": "Encabezados, unidades y alcance de los datos"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Encabezados y conversiones de unidades"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tablas-filtros-y-totales",
+            "titolo": "Tablas, filtros y totales"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Intersecciones y totales por fila"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#2",
+          "test-bocconi/probabilita-e-statistica#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "gráficos-de-barras-y-series-temporales",
+            "titolo": "Gráficos de barras y series temporales"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Barras y líneas en series temporales"
+          }
+        ],
+        "b": [
+          "test-bocconi/funzioni-e-geometria#0",
+          "test-bocconi/funzioni-e-geometria#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "datos-pertinentes-y-comparaciones-coherentes",
+            "titolo": "Datos pertinentes y comparaciones coherentes"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Elección del denominador adecuado"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "porcentajes-diferencias-y-puntos-porcentuales",
+            "titolo": "Porcentajes, diferencias y puntos porcentuales"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Puntos porcentuales y variaciones relativas"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "índices-y-cálculo-inverso-de-variaciones-porcentuales",
+            "titolo": "Índices y cálculo inverso de variaciones porcentuales"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Valores de referencia y cálculos inversos"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#1",
+          "precorso/equazioni-polinomiali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "medias-ponderadas-y-razones-globales",
+            "titolo": "Medias ponderadas y razones globales"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Medias de los grupos y pesos desconocidos"
+          }
+        ],
+        "b": [
+          "test-bocconi/probabilita-e-statistica#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "estimación-umbrales-y-comprobación-de-resultados",
+            "titolo": "Estimación, umbrales y comprobación de resultados"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Umbrales enteros y afirmaciones seguras"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#6"
+        ]
+      }
+    ],
+    "test-bocconi/pensiero-critico": [
+      {
+        "t": [
+          {
+            "id": "información-dada-y-proposiciones",
+            "titolo": "Información dada y proposiciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Implicaciones y casos posibles"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "cuantificadores-y-conjuntos",
+            "titolo": "Cuantificadores y conjuntos"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Cuantificadores e inclusión de conjuntos"
+          }
+        ],
+        "b": [
+          "logica-concorsi/sillogismi#2",
+          "test-bocconi/numeri-e-algebra#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "condiciones-e-implicaciones",
+            "titolo": "Condiciones e implicaciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Condiciones necesarias y suficientes"
+          }
+        ],
+        "b": [
+          "logica-concorsi/connettivi-e-negazioni#3",
+          "logica-concorsi/condizioni-necessarie-e-sufficienti#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "restricciones-y-ordenación",
+            "titolo": "Restricciones y ordenación"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Restricciones de orden y asignación"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "excepciones-y-alcance-de-una-norma",
+            "titolo": "Excepciones y alcance de una norma"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Excepciones y fechas de entrada en vigor"
+          }
+        ],
+        "b": [
+          "logica-concorsi/condizioni-necessarie-e-sufficienti#5",
+          "test-bocconi/comprensione-del-testo#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "verdadero-falso-o-indeterminado",
+            "titolo": "Verdadero, falso o indeterminado"
+          },
+          {
+            "id": "preguntas-con-varias-proposiciones",
+            "titolo": "Preguntas con varias proposiciones"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Verdadero, falso y «no se puede determinar»"
+          },
+          {
+            "n": 8,
+            "titolo": "Combinaciones de proposiciones"
+          }
+        ],
+        "b": [
+          "test-bocconi/comprensione-del-testo#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "afirmaciones-basadas-en-datos",
+            "titolo": "Afirmaciones basadas en datos"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Recuentos, proporciones y conclusiones"
+          }
+        ],
+        "b": [
+          "test-bocconi/numeri-e-algebra#1",
+          "test-bocconi/ragionamento-numerico#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "afirmaciones-basadas-en-datos",
+            "titolo": "Afirmaciones basadas en datos"
+          }
+        ],
+        "s": [],
+        "b": [
+          "logica-concorsi/logica-verbale#6",
+          "logica-concorsi/logica-verbale#7"
+        ]
+      }
+    ]
+  },
+  "errori": {}
+}

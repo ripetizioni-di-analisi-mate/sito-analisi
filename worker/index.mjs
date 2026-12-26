@@ -1615,7 +1615,8 @@ export default {
       const personale = argomento === RIPASSO_OGGI;
       if (materia === BOCCONI.slug && vendita && !io?.materie?.includes(materia)) {
         return json({
-          errore: l === 'en' ? 'Topic quizzes are included in the full course. You can start with the free diagnostic test.'
+          errore: l === 'es' ? 'Las preguntas de cada tema están incluidas en el curso completo. Puedes empezar con la prueba de diagnóstico gratuita en italiano o en inglés.'
+            : l === 'en' ? 'Topic quizzes are included in the full course. You can start with the free diagnostic test.'
             : 'I quiz per capitolo sono inclusi nel corso completo. Per iniziare puoi svolgere il diagnostico gratuito.',
           sblocca: `${l === 'en' ? '/en' : ''}/${materia}/sblocca`,
         }, 403, { 'cache-control': 'no-store' });
@@ -1640,6 +1641,9 @@ export default {
       const gruppi = ripasso ? Object.values(dati?.argomenti || {}).filter((x) => x?.length) : [dati?.argomenti?.[argomento]].filter((x) => x?.length);
       const elenco = gruppi.flat();
       if (!elenco.length && quizConAnteprima && vendita) {
+        if (l === 'es' && ['tolc-i', 'tolc-s'].includes(materia)) {
+          return json({ errore: `Las preguntas de este tema están incluidas en el curso completo del ${materia.toUpperCase()}. Puedes probar diez preguntas de muestra en el repaso general.`, sblocca: `/${materia}/sblocca?lingua=it` }, 403);
+        }
         if (l === 'es' && materia === 'analisi-3') {
           return json({ errore: 'Las preguntas de este tema están incluidas en el curso completo de Análisis matemático III. Puedes probar diez preguntas de muestra en el repaso general.', sblocca: '/analisi-3/sblocca?lingua=it' }, 403);
         }

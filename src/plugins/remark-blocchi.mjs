@@ -138,6 +138,9 @@ export default function remarkBlocchi() {
         if (E === ES && node.name === 'grafico' && attr.nomi && /[\\/](matematica-concorsi|logica-concorsi|matematica-semestre-filtro|fisica-semestre-filtro|tiec)[\\/]/.test(percorso)) {
           attr.nomi = String(attr.nomi).split(',').map((nome) => ASSI_CONCORSI_SEMESTRE_TIEC_ES.get(nome.trim()) ?? nome).join(',');
         }
+        if (E === ES && node.name === 'grafico' && attr.nomi === 'books,students' && /[\\/]test-bocconi[\\/]/.test(percorso)) {
+          attr.nomi = 'libros,alumnos';
+        }
         node.value = node.name === 'grafico' ? grafico(attr) : node.name === 'struttura' || node.name === 'schema' ? struttura(node.attributes || {}, schemaInglese) : node.name === 'cursore' ? cursore(attr) : node.name === 'simboli' ? simboli(attr) : node.name === 'figura' ? figura(attr) : venn(attr);
         return;
       }

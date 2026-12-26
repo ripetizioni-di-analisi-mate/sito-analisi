@@ -203,7 +203,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
     {(anteprimaScienza || anteprimaUsa) && <p class="nota nota-anteprima-scienza" data-usa-preview={anteprimaUsa || undefined}>
       {notaAnteprima} <a href={hrefSblocca}>{T.sblocca} · {m.prezzo} €</a>
     </p>}
-    {['tolc-i', 'tolc-s'].includes(materia) && <p class="nota">{en ? 'Ten sample questions are available before unlocking ' + materia.toUpperCase() + '. Full access includes all questions and the section-timed simulation.' : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi. <a href={`/${materia}/sblocca`}>L’accesso {materia.toUpperCase()}</a> comprende tutti i quiz e la simulazione con tempi per sezione.</>}</p>}
+    {['tolc-i', 'tolc-s'].includes(materia) && <p class="nota">{es ? <>Puedes probar diez preguntas de muestra en total. El <a href={hrefSblocca} hreflang="it">acceso completo al {materia.toUpperCase()}</a> incluye todas las preguntas y el simulacro en italiano con tiempo limitado por sección.</> : en ? 'Ten sample questions are available before unlocking ' + materia.toUpperCase() + '. Full access includes all questions and the section-timed simulation.' : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi. <a href={`/${materia}/sblocca`}>L’accesso {materia.toUpperCase()}</a> comprende tutti i quiz e la simulazione con tempi per sezione.</>}</p>}
     {materia === 'tiec' && <p class="nota">{es ? <>Puedes probar diez preguntas de muestra en total. El <a href={hrefSblocca} hreflang="it">acceso completo al TIEC</a> incluye todas las preguntas y el simulacro en italiano de 48 preguntas en 60 minutos.</> : en ? 'Ten sample questions are available before unlocking the TIEC course. Full access includes all questions and the full 48-question simulation.' : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi. <a href={`/${materia}/sblocca`}>L’accesso TIEC</a> comprende tutti i quiz e la simulazione completa da 48 quesiti in 60 minuti.</>}</p>}
     {materia === 'statistica' && <p class="nota">{en ? <>Ten sample questions are available across the course. <a href={`/en/${materia}/sblocca`}>Full access to Statistics and Probability</a> includes all {quizStatistica} questions with explanations.</> : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi nel corso. <a href={`/${materia}/sblocca`}>L’accesso completo a Statistica e probabilità</a> comprende tutti i {quizStatistica} quiz con spiegazione.</>}</p>}
     {semestreFiltro && materia !== 'matematica-semestre-filtro' && <NotaSemestreFiltro lingua={lingua} materia={materia} />}
@@ -234,9 +234,9 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
       </div>
       <div class="velo-blocco velo-scheda blocco-domande" hidden>
         {bocconi ? <>
-          <h2>{en ? 'Timed questions are included in the full Bocconi course' : 'I quiz a tempo sono inclusi nel corso completo Bocconi'}</h2>
+          <h2>{es ? 'El curso completo del Test Bocconi incluye las preguntas cronometradas' : en ? 'Timed questions are included in the full Bocconi course' : 'I quiz a tempo sono inclusi nel corso completo Bocconi'}</h2>
           <p><a class="bottone-sblocca" href={hrefSblocca}>{T.sblocca}</a></p>
-          <a href={link(lingua, `/${materia}/simulazione#diagnostico`)}>{nomiProve.diagnostico}</a>
+          {es ? <p>{nomiProve.diagnostico} <a href="/test-bocconi/simulazione?lingua=it#diagnostico" hreflang="it">en italiano</a> o <a href="/en/test-bocconi/simulazione?lingua=en#diagnostico" hreflang="en">en inglés</a></p> : <a href={link(lingua, `/${materia}/simulazione#diagnostico`)}>{nomiProve.diagnostico}</a>}
         </> : <>
           <p class="sopratitolo">{T.anteprima}</p>
           <h2>{T.bloccata}</h2>

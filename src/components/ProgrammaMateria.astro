@@ -120,7 +120,7 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
     </div>
   )}
 
-  {materia === BOCCONI.slug ? <NotaBocconi lingua={lingua} /> : <section class="pm-sg">
+  {materia === BOCCONI.slug && !es ? <NotaBocconi lingua={lingua} /> : <section class="pm-sg">
     <span class="pm-sg-ic" set:html={I.mirino} />
     <h2>{L.sg}</h2>
     <button type="button" class="pm-info" aria-expanded="false" aria-controls="pm-sg-info" aria-label={L.sgInfo} title={L.sgInfoBreve} data-pm-info set:html={I.info}></button>
