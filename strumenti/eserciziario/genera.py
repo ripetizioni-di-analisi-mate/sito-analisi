@@ -47,6 +47,7 @@ def campione(vera):
             out.append(float(c) if not isinstance(c, complex) and math.isfinite(c) and abs(c) < 1e300 else None)
         except Exception: out.append(None)
     return out
+PUNTI_N = [2, 3, 4, 5, 7, 9, 12, 15, 20, 30, 50, 80]
 campioni = {}; formule = {}; numeri = {}
 out = []; n = 0
 for P in B.PARAGRAFI:
@@ -98,10 +99,25 @@ for P in B.PARAGRAFI:
                     v['chiave'] = dict(campi=campi)
                     if any(camp): campioni[n] = camp
                 if ex.get('veri'):
-                    val = lambda t: None if t is None else [float(sp.N(sp.sympify(u, locals={'e': sp.E}), 20)) for u in t] if isinstance(t, (list, tuple)) else float(sp.N(sp.sympify(t, locals={'e': sp.E}), 20))
+                    def uno(u):
+                        w = sp.sympify(u, locals={'e': sp.E})
+                        return '+inf' if w == sp.oo else '-inf' if w == -sp.oo else float(sp.N(w, 20))
+                    val = lambda t: t if t is None or isinstance(t, dict) else [uno(u) for u in t] if isinstance(t, (list, tuple)) else uno(t)
                     numeri[n] = [val(t) for t in ex['veri']]
                 if ex.get('formule'):
-                    formule[n] = [[nome, tex, campione(sp.sympify(espr, locals={'x': X, 'cbrt': sp.cbrt, 'e': sp.E}))] for nome, tex, espr in ex['formule']]
+                    # terne (nome, LaTeX, espressione) nella variabile x; con un quarto elemento 'n' la formula è una successione
+                    formule[n] = []
+                    for q in ex['formule']:
+                        nome, tex, espr = q[:3]; variabile = q[3] if len(q) > 3 else 'x'
+                        if variabile == 'n':
+                            N_ = sp.symbols('n', positive=True)
+                            f_ = sp.lambdify(N_, sp.sympify(espr, locals={'n': N_, 'e': sp.E, 'cbrt': sp.cbrt}), 'math'); camp = []
+                            for t in PUNTI_N:
+                                try:
+                                    c = f_(t); camp.append(float(c) if not isinstance(c, complex) and abs(c) < 1e300 else None)
+                                except Exception: camp.append(None)
+                            formule[n].append([nome, tex, camp, 'n'])
+                        else: formule[n].append([nome, tex, campione(sp.sympify(espr, locals={'x': X, 'cbrt': sp.cbrt, 'e': sp.E}))])
             es.append(v)
         gruppi.append(dict(consegna=G['consegna'], esercizi=es))
     out.append(dict(slug=P['slug'], titolo=P['titolo'], teoria=P['teoria'], scheda=P['scheda'], gruppi=gruppi))
