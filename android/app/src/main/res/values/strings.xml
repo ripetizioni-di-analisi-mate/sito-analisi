@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ripetizioni di Analisi</string>
+    <string name="title_activity_main">Ripetizioni di Analisi</string>
+    <string name="package_name">com.ripetizionidianalisi.app</string>
+    <string name="custom_url_scheme">com.ripetizionidianalisi.app</string>
+    <string name="scaricamento_avviato">Scaricamento avviato: %1$s</string>
+    <string name="scaricamento_fallito">Il file non si è scaricato. Riprova.</string>
+</resources>

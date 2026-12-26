@@ -1,0 +1,29 @@
+{
+  "appId": "com.ripetizionidianalisi.app",
+  "appName": "Ripetizioni di Analisi",
+  "webDir": "www",
+  "backgroundColor": "#faf9f6",
+  "appendUserAgent": "RipetizioniDiAnalisiApp/1.0",
+  "server": {
+    "url": "https://ripetizionidianalisi.com",
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "launchFadeOutDuration": 250,
+      "backgroundColor": "#faf9f6",
+      "androidScaleType": "CENTER_INSIDE",
+      "showSpinner": false
+    },
+    "SystemBars": {
+      "insetsHandling": "disable",
+      "style": "LIGHT"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="scaricamento_avviato">Download started: %1$s</string>
+    <string name="scaricamento_fallito">The file was not downloaded. Try again.</string>
+</resources>

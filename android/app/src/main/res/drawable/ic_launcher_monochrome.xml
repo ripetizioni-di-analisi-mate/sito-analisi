@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pi greco del logo a tinta unita, per le icone a tema. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.050382"
+        android:scaleY="0.050382"
+        android:translateX="13.9466"
+        android:translateY="18.9847">
+        <clip-path android:pathData="M335,230 H1258 V1200 H335 Z" />
+        <path android:fillColor="#fdf9e6" android:pathData="M335,230 H1258 V340 H560 C450,340 370,400 335,565 Z" />
+        <path android:fillColor="#fdf9e6" android:pathData="M555,560 H690 C668,840 590,1050 335,1165 V1110 C470,1040 530,900 555,560 Z" />
+        <path android:fillColor="#fdf9e6" android:pathData="M840,560 H995 L985,850 C990,960 1060,990 1120,985 C1190,980 1240,930 1258,860 V1040 C1200,1090 1140,1105 1080,1105 C900,1105 835,1000 835,850 Z" />
+    </group>
+</vector>
