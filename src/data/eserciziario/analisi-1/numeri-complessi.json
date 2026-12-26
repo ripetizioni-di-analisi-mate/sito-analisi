@@ -1,0 +1,2275 @@
+{
+ "paragrafi": [
+  {
+   "slug": "operazioni",
+   "titolo": "Operazioni in forma algebrica",
+   "teoria": [
+    "numero-complesso",
+    "operazioni",
+    "coniugato"
+   ],
+   "scheda": 1,
+   "gruppi": [
+    {
+     "consegna": "Scrivere in forma algebrica i seguenti numeri complessi.",
+     "esercizi": [
+      {
+       "n": 1,
+       "l": 1,
+       "t": "$$(2 + 3i) + (1 - 5i)$$",
+       "r": "3 - 2i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "3"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 2,
+       "l": 1,
+       "t": "$$(4 - i) - (2 + 3i)$$",
+       "r": "2 - 4i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "2"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-4"
+         }
+        ]
+       }
+      },
+      {
+       "n": 3,
+       "l": 1,
+       "t": "$$(1 + 2i)(3 - i)$$",
+       "r": "5 + 5i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "5"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "5"
+         }
+        ]
+       }
+      },
+      {
+       "n": 4,
+       "l": 1,
+       "t": "$$(2 - 3i)^{2}$$",
+       "r": "-5 - 12i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "-5"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-12"
+         }
+        ]
+       }
+      },
+      {
+       "n": 5,
+       "l": 1,
+       "t": "$$(1 + i)(1 - i)$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "2"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 6,
+       "l": 1,
+       "t": "$$3i(2 - i)$$",
+       "r": "3 + 6i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "3"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "6"
+         }
+        ]
+       }
+      },
+      {
+       "n": 7,
+       "l": 1,
+       "t": "$$(1 + i)^{2}$$",
+       "r": "2i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 8,
+       "l": 1,
+       "t": "$$i^{7}$$",
+       "r": "-i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 9,
+       "l": 2,
+       "t": "$$\\frac{2 + i}{1 - i}$$",
+       "r": "\\frac{1}{2} + \\frac{3}{2}i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "\\frac{3}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 10,
+       "l": 2,
+       "t": "$$\\frac{1}{3 + 4i}$$",
+       "r": "\\frac{3}{25} - \\frac{4}{25}i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "\\frac{3}{25}"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-\\frac{4}{25}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 11,
+       "l": 2,
+       "t": "$$\\frac{1 - 2i}{2 + i}$$",
+       "r": "-i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 12,
+       "l": 2,
+       "t": "$$\\frac{3 + i}{1 + 2i}$$",
+       "r": "1 - i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "1"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 13,
+       "l": 2,
+       "t": "$$(1 + i)^{3}$$",
+       "r": "-2 + 2i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "-2"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 14,
+       "l": 2,
+       "t": "$$(2 - i)(1 + i)(1 - i)$$",
+       "r": "4 - 2i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "4"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 15,
+       "l": 2,
+       "t": "$$i^{2026}$$",
+       "r": "-1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "-1"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 16,
+       "l": 2,
+       "t": "$$(1 + 2i)^{2} - (1 - 2i)^{2}$$",
+       "r": "8i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "8"
+         }
+        ]
+       }
+      },
+      {
+       "n": 17,
+       "l": 2,
+       "t": "$$\\frac{5}{2 - i} + i$$",
+       "r": "2 + 2i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "2"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 18,
+       "l": 2,
+       "t": "$$\\frac{2 + 3i}{3 - 2i}$$",
+       "r": "i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 19,
+       "l": 2,
+       "t": "$$\\frac{1}{i} + \\frac{1}{1 + i}$$",
+       "r": "\\frac{1}{2} - \\frac{3}{2}i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-\\frac{3}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 20,
+       "l": 3,
+       "t": "$$\\frac{(1 + i)^{4}}{(1 - i)^{2}}$$",
+       "r": "-2i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 21,
+       "l": 3,
+       "t": "$$\\left( \\frac{1 + i}{1 - i} \\right)^{5}$$",
+       "r": "i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 22,
+       "l": 3,
+       "t": "$$\\left( \\sqrt{3} + i \\right)\\left( 1 - i\\sqrt{3} \\right)$$",
+       "r": "2 \\sqrt{3} - 2i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "2 \\sqrt{3}"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 23,
+       "l": 3,
+       "t": "$$\\frac{(2 + i)^{2}}{3 - 4i}$$",
+       "r": "-\\frac{7}{25} + \\frac{24}{25}i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "-\\frac{7}{25}"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "\\frac{24}{25}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 24,
+       "l": 3,
+       "t": "$$i + i^{2} + i^{3} + i^{4} + i^{5}$$",
+       "r": "i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 25,
+       "l": 3,
+       "t": "$$(1 - i)^{3}(1 + i)$$",
+       "r": "-4i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-4"
+         }
+        ]
+       }
+      },
+      {
+       "n": 26,
+       "l": 3,
+       "t": "$$\\frac{1}{1 + i} + \\frac{1}{1 - i}$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "1"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "modulo-e-coniugato",
+   "titolo": "Modulo, coniugato, parte reale e parte immaginaria",
+   "teoria": [
+    "parte-reale-immaginaria",
+    "coniugato",
+    "modulo"
+   ],
+   "scheda": 1,
+   "gruppi": [
+    {
+     "consegna": "Calcolare le seguenti quantità.",
+     "esercizi": [
+      {
+       "n": 27,
+       "l": 1,
+       "t": "$$\\left| 3 - 4i \\right|$$",
+       "r": "5",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "5"
+         }
+        ]
+       }
+      },
+      {
+       "n": 28,
+       "l": 1,
+       "t": "$$\\left| 1 + i \\right|$$",
+       "r": "\\sqrt{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "\\sqrt{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 29,
+       "l": 1,
+       "t": "$$\\left| -2i \\right|$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 30,
+       "l": 1,
+       "t": "$$\\left| \\sqrt{3} - i \\right|$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 31,
+       "l": 1,
+       "t": "$$\\operatorname{Re}\\left( i(3 - 2i) \\right)$$",
+       "r": "2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 32,
+       "l": 1,
+       "t": "$$\\operatorname{Im}\\left( (1 + 2i)^{2} \\right)$$",
+       "r": "4",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "4"
+         }
+        ]
+       }
+      },
+      {
+       "n": 33,
+       "l": 1,
+       "t": "$$z\\,\\overline{z}, \\qquad z = 2 - 5i$$",
+       "r": "29",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "29"
+         }
+        ]
+       }
+      },
+      {
+       "n": 34,
+       "l": 2,
+       "t": "$$\\left| (1 + i)(2 - i) \\right|$$",
+       "r": "\\sqrt{10}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "\\sqrt{10}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 35,
+       "l": 2,
+       "t": "$$\\left| \\frac{3 + 4i}{1 - i} \\right|$$",
+       "r": "\\frac{5 \\sqrt{2}}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "\\frac{5 \\sqrt{2}}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 36,
+       "l": 2,
+       "t": "$$\\left| \\frac{1}{2 + i} \\right|$$",
+       "r": "\\frac{\\sqrt{5}}{5}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "\\frac{\\sqrt{5}}{5}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 37,
+       "l": 2,
+       "t": "$$\\operatorname{Re}\\left( \\frac{2 + i}{1 + i} \\right)$$",
+       "r": "\\frac{3}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "\\frac{3}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 38,
+       "l": 2,
+       "t": "$$\\operatorname{Im}\\left( \\frac{1}{1 - i} \\right)$$",
+       "r": "\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "\\frac{1}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 39,
+       "l": 2,
+       "t": "$$\\operatorname{Im}\\left( \\frac{2 - i}{i} \\right)$$",
+       "r": "-2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "-2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 40,
+       "l": 2,
+       "t": "$$\\operatorname{Re}\\left( (1 + i)^{4} \\right)$$",
+       "r": "-4",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "-4"
+         }
+        ]
+       }
+      },
+      {
+       "n": 41,
+       "l": 3,
+       "t": "$$\\left| (1 + i)^{6} \\right|$$",
+       "r": "8",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "8"
+         }
+        ]
+       }
+      },
+      {
+       "n": 42,
+       "l": 3,
+       "t": "$$\\left| (2 - i)^{3} \\right|$$",
+       "r": "5 \\sqrt{5}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "5 \\sqrt{5}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 43,
+       "l": 3,
+       "t": "$$\\operatorname{Im}\\left( \\frac{(1 + i)^{2}}{1 - i} \\right)$$",
+       "r": "1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 44,
+       "l": 3,
+       "t": "$$\\operatorname{Re}\\left( \\frac{1 + i\\sqrt{3}}{1 - i\\sqrt{3}} \\right)$$",
+       "r": "-\\frac{1}{2}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Valore",
+          "t": "numero",
+          "v": "-\\frac{1}{2}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "forma-trigonometrica",
+   "titolo": "Forma trigonometrica ed esponenziale",
+   "teoria": [
+    "piano-di-gauss",
+    "forma-trigonometrica",
+    "forma-esponenziale"
+   ],
+   "scheda": 2,
+   "gruppi": [
+    {
+     "consegna": "Scrivere in forma trigonometrica i seguenti numeri complessi, con l'argomento $\\theta \\in (-\\pi, \\pi]$.",
+     "esercizi": [
+      {
+       "n": 45,
+       "l": 1,
+       "t": "$$z = 2i$$",
+       "r": "z = 2\\left( \\cos \\frac{\\pi}{2} + i \\sin \\frac{\\pi}{2} \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "2"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "\\frac{\\pi}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 46,
+       "l": 1,
+       "t": "$$z = -3$$",
+       "r": "z = 3\\left( \\cos \\pi + i \\sin \\pi \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "3"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "\\pi"
+         }
+        ]
+       }
+      },
+      {
+       "n": 47,
+       "l": 1,
+       "t": "$$z = 1 + i$$",
+       "r": "z = \\sqrt{2}\\left( \\cos \\frac{\\pi}{4} + i \\sin \\frac{\\pi}{4} \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "\\sqrt{2}"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "\\frac{\\pi}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 48,
+       "l": 1,
+       "t": "$$z = 1 - i$$",
+       "r": "z = \\sqrt{2}\\left( \\cos\\left( -\\frac{\\pi}{4} \\right) + i \\sin\\left( -\\frac{\\pi}{4} \\right) \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "\\sqrt{2}"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "-\\frac{\\pi}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 49,
+       "l": 1,
+       "t": "$$z = \\sqrt{3} + i$$",
+       "r": "z = 2\\left( \\cos \\frac{\\pi}{6} + i \\sin \\frac{\\pi}{6} \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "2"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "\\frac{\\pi}{6}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 50,
+       "l": 1,
+       "t": "$$z = -4i$$",
+       "r": "z = 4\\left( \\cos\\left( -\\frac{\\pi}{2} \\right) + i \\sin\\left( -\\frac{\\pi}{2} \\right) \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "4"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "-\\frac{\\pi}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 51,
+       "l": 2,
+       "t": "$$z = -1 + i$$",
+       "r": "z = \\sqrt{2}\\left( \\cos \\frac{3 \\pi}{4} + i \\sin \\frac{3 \\pi}{4} \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "\\sqrt{2}"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "\\frac{3 \\pi}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 52,
+       "l": 2,
+       "t": "$$z = 1 - i\\sqrt{3}$$",
+       "r": "z = 2\\left( \\cos\\left( -\\frac{\\pi}{3} \\right) + i \\sin\\left( -\\frac{\\pi}{3} \\right) \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "2"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "-\\frac{\\pi}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 53,
+       "l": 2,
+       "t": "$$z = -\\sqrt{3} + i$$",
+       "r": "z = 2\\left( \\cos \\frac{5 \\pi}{6} + i \\sin \\frac{5 \\pi}{6} \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "2"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "\\frac{5 \\pi}{6}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 54,
+       "l": 2,
+       "t": "$$z = 3 + 3i$$",
+       "r": "z = 3 \\sqrt{2}\\left( \\cos \\frac{\\pi}{4} + i \\sin \\frac{\\pi}{4} \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "3 \\sqrt{2}"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "\\frac{\\pi}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 55,
+       "l": 2,
+       "t": "$$z = 2 - 2i$$",
+       "r": "z = 2 \\sqrt{2}\\left( \\cos\\left( -\\frac{\\pi}{4} \\right) + i \\sin\\left( -\\frac{\\pi}{4} \\right) \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "2 \\sqrt{2}"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "-\\frac{\\pi}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 56,
+       "l": 2,
+       "t": "$$z = \\sqrt{2} - i\\sqrt{2}$$",
+       "r": "z = 2\\left( \\cos\\left( -\\frac{\\pi}{4} \\right) + i \\sin\\left( -\\frac{\\pi}{4} \\right) \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "2"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "-\\frac{\\pi}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 57,
+       "l": 2,
+       "t": "$$z = -2 - 2i\\sqrt{3}$$",
+       "r": "z = 4\\left( \\cos\\left( -\\frac{2 \\pi}{3} \\right) + i \\sin\\left( -\\frac{2 \\pi}{3} \\right) \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "4"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "-\\frac{2 \\pi}{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 58,
+       "l": 3,
+       "t": "$$z = \\frac{1 + i}{1 - i}$$",
+       "r": "z = \\left( \\cos \\frac{\\pi}{2} + i \\sin \\frac{\\pi}{2} \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "1"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "\\frac{\\pi}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 59,
+       "l": 3,
+       "t": "$$z = i(1 + i)$$",
+       "r": "z = \\sqrt{2}\\left( \\cos \\frac{3 \\pi}{4} + i \\sin \\frac{3 \\pi}{4} \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "\\sqrt{2}"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "\\frac{3 \\pi}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 60,
+       "l": 3,
+       "t": "$$z = \\frac{1}{1 + i}$$",
+       "r": "z = \\frac{\\sqrt{2}}{2}\\left( \\cos\\left( -\\frac{\\pi}{4} \\right) + i \\sin\\left( -\\frac{\\pi}{4} \\right) \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "\\frac{\\sqrt{2}}{2}"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "-\\frac{\\pi}{4}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 61,
+       "l": 3,
+       "t": "$$z = \\left( \\sqrt{3} - i \\right)^{2}$$",
+       "r": "z = 4\\left( \\cos\\left( -\\frac{\\pi}{3} \\right) + i \\sin\\left( -\\frac{\\pi}{3} \\right) \\right)",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Modulo",
+          "t": "numero",
+          "v": "4"
+         },
+         {
+          "e": "Argomento $\\theta$",
+          "t": "numero",
+          "v": "-\\frac{\\pi}{3}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "potenze",
+   "titolo": "Potenze con la formula di De Moivre",
+   "teoria": [
+    "de-moivre",
+    "prodotto-quoziente-trigonometrico"
+   ],
+   "scheda": 3,
+   "gruppi": [
+    {
+     "consegna": "Calcolare le seguenti potenze e scrivere il risultato in forma algebrica.",
+     "esercizi": [
+      {
+       "n": 62,
+       "l": 1,
+       "t": "$$(1 + i)^{6}$$",
+       "r": "-8i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-8"
+         }
+        ]
+       }
+      },
+      {
+       "n": 63,
+       "l": 1,
+       "t": "$$(1 - i)^{12}$$",
+       "r": "-64",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "-64"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 64,
+       "l": 1,
+       "t": "$$\\left( \\sqrt{3} + i \\right)^{3}$$",
+       "r": "8i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "8"
+         }
+        ]
+       }
+      },
+      {
+       "n": 65,
+       "l": 1,
+       "t": "$$(-1 + i)^{4}$$",
+       "r": "-4",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "-4"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 66,
+       "l": 2,
+       "t": "$$\\left( 1 + i\\sqrt{3} \\right)^{6}$$",
+       "r": "64",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "64"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 67,
+       "l": 2,
+       "t": "$$\\left( \\sqrt{3} - i \\right)^{9}$$",
+       "r": "512i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "512"
+         }
+        ]
+       }
+      },
+      {
+       "n": 68,
+       "l": 2,
+       "t": "$$\\left( 1 - i\\sqrt{3} \\right)^{4}$$",
+       "r": "-8 + 8 \\sqrt{3}\\,i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "-8"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "8 \\sqrt{3}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 69,
+       "l": 2,
+       "t": "$$(2 + 2i)^{5}$$",
+       "r": "-128 - 128i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "-128"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-128"
+         }
+        ]
+       }
+      },
+      {
+       "n": 70,
+       "l": 2,
+       "t": "$$\\left( \\sqrt{2} + i\\sqrt{2} \\right)^{6}$$",
+       "r": "-64i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-64"
+         }
+        ]
+       }
+      },
+      {
+       "n": 71,
+       "l": 2,
+       "t": "$$(-1 - i)^{6}$$",
+       "r": "-8i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-8"
+         }
+        ]
+       }
+      },
+      {
+       "n": 72,
+       "l": 2,
+       "t": "$$\\left( \\frac{1 - i}{1 + i} \\right)^{7}$$",
+       "r": "i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 73,
+       "l": 3,
+       "t": "$$\\left( \\frac{1 + i}{\\sqrt{2}} \\right)^{20}$$",
+       "r": "-1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "-1"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 74,
+       "l": 3,
+       "t": "$$\\left( -\\sqrt{3} + i \\right)^{5}$$",
+       "r": "16 \\sqrt{3} + 16i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "16 \\sqrt{3}"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "16"
+         }
+        ]
+       }
+      },
+      {
+       "n": 75,
+       "l": 3,
+       "t": "$$\\left( \\frac{1}{2} + \\frac{\\sqrt{3}}{2}i \\right)^{10}$$",
+       "r": "-\\frac{1}{2} - \\frac{\\sqrt{3}}{2}i",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "-\\frac{1}{2}"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "-\\frac{\\sqrt{3}}{2}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 76,
+       "l": 3,
+       "t": "$$\\frac{(1 + i)^{10}}{\\left( \\sqrt{3} + i \\right)^{3}}$$",
+       "r": "4",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Parte reale",
+          "t": "numero",
+          "v": "4"
+         },
+         {
+          "e": "Parte immaginaria",
+          "t": "numero",
+          "v": "0"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "radici",
+   "titolo": "Radici n-esime",
+   "teoria": [
+    "radici-n-esime",
+    "radici-unita"
+   ],
+   "scheda": 4,
+   "gruppi": [
+    {
+     "consegna": "Determinare le radici $n$-esime del numero complesso $w$, cioè le soluzioni di $z^{n} = w$.",
+     "esercizi": [
+      {
+       "n": 77,
+       "l": 1,
+       "t": "$$w = -4, \\qquad n = 2$$",
+       "r": "z = 2i, \\qquad z = -2i"
+      },
+      {
+       "n": 78,
+       "l": 1,
+       "t": "$$w = 2i, \\qquad n = 2$$",
+       "r": "z = 1 + i, \\qquad z = -1 - i"
+      },
+      {
+       "n": 79,
+       "l": 1,
+       "t": "$$w = -2i, \\qquad n = 2$$",
+       "r": "z = 1 - i, \\qquad z = -1 + i"
+      },
+      {
+       "n": 80,
+       "l": 1,
+       "t": "$$w = 8, \\qquad n = 3$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 2, \\qquad z = -1 + i\\sqrt{3} \\\\[7pt] \\displaystyle z = -1 - i\\sqrt{3} \\end{array}"
+      },
+      {
+       "n": 81,
+       "l": 1,
+       "t": "$$w = 16, \\qquad n = 4$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 2, \\qquad z = 2i \\\\[7pt] \\displaystyle z = -2i, \\qquad z = -2 \\end{array}"
+      },
+      {
+       "n": 82,
+       "l": 2,
+       "t": "$$w = 3 + 4i, \\qquad n = 2$$",
+       "r": "z = 2 + i, \\qquad z = -2 - i"
+      },
+      {
+       "n": 83,
+       "l": 2,
+       "t": "$$w = -5 + 12i, \\qquad n = 2$$",
+       "r": "z = 2 + 3i, \\qquad z = -2 - 3i"
+      },
+      {
+       "n": 84,
+       "l": 2,
+       "t": "$$w = i, \\qquad n = 2$$",
+       "r": "z = \\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{2}}{2}i, \\qquad z = -\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2}i"
+      },
+      {
+       "n": 85,
+       "l": 2,
+       "t": "$$w = -1, \\qquad n = 3$$",
+       "r": "\\begin{array}{l} \\displaystyle z = \\frac{1}{2} + \\frac{\\sqrt{3}}{2}i, \\qquad z = \\frac{1}{2} - \\frac{\\sqrt{3}}{2}i \\\\[7pt] \\displaystyle z = -1 \\end{array}"
+      },
+      {
+       "n": 86,
+       "l": 2,
+       "t": "$$w = 8i, \\qquad n = 3$$",
+       "r": "\\begin{array}{l} \\displaystyle z = \\sqrt{3} + i, \\qquad z = -2i \\\\[7pt] \\displaystyle z = -\\sqrt{3} + i \\end{array}"
+      },
+      {
+       "n": 87,
+       "l": 2,
+       "t": "$$w = -4, \\qquad n = 4$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 1 + i, \\qquad z = 1 - i \\\\[7pt] \\displaystyle z = -1 + i, \\qquad z = -1 - i \\end{array}"
+      },
+      {
+       "n": 88,
+       "l": 2,
+       "t": "$$w = -8, \\qquad n = 3$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 1 + i\\sqrt{3}, \\qquad z = 1 - i\\sqrt{3} \\\\[7pt] \\displaystyle z = -2 \\end{array}"
+      },
+      {
+       "n": 89,
+       "l": 3,
+       "t": "$$w = 8 - 6i, \\qquad n = 2$$",
+       "r": "z = 3 - i, \\qquad z = -3 + i"
+      },
+      {
+       "n": 90,
+       "l": 3,
+       "t": "$$w = -3 - 4i, \\qquad n = 2$$",
+       "r": "z = 1 - 2i, \\qquad z = -1 + 2i"
+      },
+      {
+       "n": 91,
+       "l": 3,
+       "t": "$$w = -1, \\qquad n = 4$$",
+       "r": "\\begin{array}{l} \\displaystyle z = \\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{2}}{2}i, \\qquad z = \\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2}i \\\\[7pt] \\displaystyle z = -\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{2}}{2}i, \\qquad z = -\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2}i \\end{array}"
+      },
+      {
+       "n": 92,
+       "l": 3,
+       "t": "$$w = 1 + i\\sqrt{3}, \\qquad n = 2$$",
+       "r": "z = \\frac{\\sqrt{6}}{2} + \\frac{\\sqrt{2}}{2}i, \\qquad z = -\\frac{\\sqrt{6}}{2} - \\frac{\\sqrt{2}}{2}i"
+      },
+      {
+       "n": 93,
+       "l": 3,
+       "t": "$$w = 1, \\qquad n = 6$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 1, \\qquad z = \\frac{1}{2} + \\frac{\\sqrt{3}}{2}i \\\\[7pt] \\displaystyle z = \\frac{1}{2} - \\frac{\\sqrt{3}}{2}i, \\qquad z = -\\frac{1}{2} + \\frac{\\sqrt{3}}{2}i \\\\[7pt] \\displaystyle z = -\\frac{1}{2} - \\frac{\\sqrt{3}}{2}i, \\qquad z = -1 \\end{array}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "equazioni-algebriche",
+   "titolo": "Equazioni algebriche in campo complesso",
+   "teoria": [
+    "equazioni-secondo-grado",
+    "equazioni-in-c",
+    "teorema-fondamentale-algebra",
+    "radici-coniugate"
+   ],
+   "scheda": 5,
+   "gruppi": [
+    {
+     "consegna": "Risolvere in $\\mathbb{C}$ le seguenti equazioni.",
+     "esercizi": [
+      {
+       "n": 94,
+       "l": 1,
+       "t": "$$z^{2} + 9 = 0$$",
+       "r": "z = 3i, \\qquad z = -3i"
+      },
+      {
+       "n": 95,
+       "l": 1,
+       "t": "$$z^{2} + 2z + 5 = 0$$",
+       "r": "z = -1 + 2i, \\qquad z = -1 - 2i"
+      },
+      {
+       "n": 96,
+       "l": 1,
+       "t": "$$z^{2} - 6z + 10 = 0$$",
+       "r": "z = 3 + i, \\qquad z = 3 - i"
+      },
+      {
+       "n": 97,
+       "l": 1,
+       "t": "$$z^{2} + 4z + 8 = 0$$",
+       "r": "z = -2 + 2i, \\qquad z = -2 - 2i"
+      },
+      {
+       "n": 98,
+       "l": 1,
+       "t": "$$z^{3} + z = 0$$",
+       "r": "\\begin{array}{l} \\displaystyle z = i, \\qquad z = 0 \\\\[7pt] \\displaystyle z = -i \\end{array}"
+      },
+      {
+       "n": 99,
+       "l": 2,
+       "t": "$$z^{2} + z + 1 = 0$$",
+       "r": "z = -\\frac{1}{2} + \\frac{\\sqrt{3}}{2}i, \\qquad z = -\\frac{1}{2} - \\frac{\\sqrt{3}}{2}i"
+      },
+      {
+       "n": 100,
+       "l": 2,
+       "t": "$$4z^{2} + 4z + 5 = 0$$",
+       "r": "z = -\\frac{1}{2} + i, \\qquad z = -\\frac{1}{2} - i"
+      },
+      {
+       "n": 101,
+       "l": 2,
+       "t": "$$z^{2} - 2z + 4 = 0$$",
+       "r": "z = 1 + i\\sqrt{3}, \\qquad z = 1 - i\\sqrt{3}"
+      },
+      {
+       "n": 102,
+       "l": 2,
+       "t": "$$3z^{2} - 2z + 1 = 0$$",
+       "r": "z = \\frac{1}{3} + \\frac{\\sqrt{2}}{3}i, \\qquad z = \\frac{1}{3} - \\frac{\\sqrt{2}}{3}i"
+      },
+      {
+       "n": 103,
+       "l": 2,
+       "t": "$$z^{4} + 5z^{2} + 4 = 0$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 2i, \\qquad z = i \\\\[7pt] \\displaystyle z = -i, \\qquad z = -2i \\end{array}"
+      },
+      {
+       "n": 104,
+       "l": 2,
+       "t": "$$z^{4} - z^{2} - 12 = 0$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 2, \\qquad z = i\\sqrt{3} \\\\[7pt] \\displaystyle z = -i\\sqrt{3}, \\qquad z = -2 \\end{array}"
+      },
+      {
+       "n": 105,
+       "l": 2,
+       "t": "$$z^{3} - 2z^{2} + 2z = 0$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 1 + i, \\qquad z = 1 - i \\\\[7pt] \\displaystyle z = 0 \\end{array}"
+      },
+      {
+       "n": 106,
+       "l": 3,
+       "t": "$$z^{2} + 2iz - 5 = 0$$",
+       "r": "z = 2 - i, \\qquad z = -2 - i"
+      },
+      {
+       "n": 107,
+       "l": 3,
+       "t": "$$z^{2} - (1 + i)z + i = 0$$",
+       "r": "z = 1, \\qquad z = i"
+      },
+      {
+       "n": 108,
+       "l": 3,
+       "t": "$$z^{2} - 2iz - 1 = 0$$",
+       "r": "z = i"
+      },
+      {
+       "n": 109,
+       "l": 3,
+       "t": "$$z^{2} + (2 - 2i)z - 2i = 0$$",
+       "r": "z = -1 + i"
+      }
+     ]
+    },
+    {
+     "consegna": "Determinare tutte le soluzioni complesse delle seguenti equazioni, a coefficienti reali.",
+     "esercizi": [
+      {
+       "n": 110,
+       "l": 1,
+       "t": "$$z^{3} - z^{2} + 4z - 4 = 0$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 1, \\qquad z = 2i \\\\[7pt] \\displaystyle z = -2i \\end{array}"
+      },
+      {
+       "n": 111,
+       "l": 1,
+       "t": "$$z^{3} + z^{2} + z + 1 = 0$$",
+       "r": "\\begin{array}{l} \\displaystyle z = i, \\qquad z = -i \\\\[7pt] \\displaystyle z = -1 \\end{array}"
+      },
+      {
+       "n": 112,
+       "l": 1,
+       "t": "$$z^{4} - 1 = 0$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 1, \\qquad z = i \\\\[7pt] \\displaystyle z = -i, \\qquad z = -1 \\end{array}"
+      },
+      {
+       "n": 113,
+       "l": 2,
+       "t": "$$z^{3} - 3z^{2} + 4z - 2 = 0$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 1 + i, \\qquad z = 1 \\\\[7pt] \\displaystyle z = 1 - i \\end{array}"
+      },
+      {
+       "n": 114,
+       "l": 2,
+       "t": "$$z^{3} - 5z^{2} + 9z - 5 = 0$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 2 + i, \\qquad z = 2 - i \\\\[7pt] \\displaystyle z = 1 \\end{array}"
+      },
+      {
+       "n": 115,
+       "l": 2,
+       "t": "$$z^{4} + 2z^{2} + 1 = 0$$",
+       "r": "z = i, \\qquad z = -i"
+      },
+      {
+       "n": 116,
+       "l": 3,
+       "t": "$$z^{4} - 2z^{3} + 2z^{2} - 2z + 1 = 0$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 1, \\qquad z = i \\\\[7pt] \\displaystyle z = -i \\end{array}"
+      },
+      {
+       "n": 117,
+       "l": 3,
+       "t": "$$z^{4} - 2z^{3} + 3z^{2} - 2z + 2 = 0$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 1 + i, \\qquad z = 1 - i \\\\[7pt] \\displaystyle z = i, \\qquad z = -i \\end{array}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "coniugato-e-modulo",
+   "titolo": "Equazioni con il coniugato e con il modulo",
+   "teoria": [
+    "equazioni-in-c",
+    "coniugato",
+    "modulo"
+   ],
+   "scheda": 7,
+   "gruppi": [
+    {
+     "consegna": "Risolvere in $\\mathbb{C}$ le seguenti equazioni.",
+     "esercizi": [
+      {
+       "n": 118,
+       "l": 1,
+       "t": "$$2z + \\overline{z} = 3 + 2i$$",
+       "r": "z = 1 + 2i"
+      },
+      {
+       "n": 119,
+       "l": 1,
+       "t": "$$z + 2\\overline{z} = 6 - i$$",
+       "r": "z = 2 + i"
+      },
+      {
+       "n": 120,
+       "l": 1,
+       "t": "$$3z - 2\\overline{z} = 2 - 5i$$",
+       "r": "z = 2 - i"
+      },
+      {
+       "n": 121,
+       "l": 2,
+       "t": "$$|z|^{2} + z = 6 + 2i$$",
+       "r": "z = 1 + 2i, \\qquad z = -2 + 2i"
+      },
+      {
+       "n": 122,
+       "l": 2,
+       "t": "$$z\\,\\overline{z} - 2\\overline{z} = 3 - 4i$$",
+       "r": "z = 1 - 2i"
+      },
+      {
+       "n": 123,
+       "l": 2,
+       "t": "$$(1 + i)z + \\overline{z} = 4 + 2i$$",
+       "r": "z = 2"
+      },
+      {
+       "n": 124,
+       "l": 2,
+       "t": "$$z^{2} + \\overline{z} = 0$$",
+       "r": "\\begin{array}{l} \\displaystyle z = \\frac{1}{2} + \\frac{\\sqrt{3}}{2}i, \\qquad z = \\frac{1}{2} - \\frac{\\sqrt{3}}{2}i \\\\[7pt] \\displaystyle z = 0, \\qquad z = -1 \\end{array}"
+      },
+      {
+       "n": 125,
+       "l": 3,
+       "t": "$$z + |z| = 2 + i$$",
+       "r": "z = \\frac{3}{4} + i"
+      },
+      {
+       "n": 126,
+       "l": 3,
+       "t": "$$z^{2} + |z|^{2} = 2 + 2i$$",
+       "r": "z = 1 + i, \\qquad z = -1 - i"
+      },
+      {
+       "n": 127,
+       "l": 3,
+       "t": "$$z^{3} = \\overline{z}$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 1, \\qquad z = i \\\\[7pt] \\displaystyle z = 0, \\qquad z = -i \\\\[7pt] \\displaystyle z = -1 \\end{array}"
+      },
+      {
+       "n": 128,
+       "l": 3,
+       "t": "$$z^{2} - 2\\overline{z} + 1 = 0$$",
+       "r": "\\begin{array}{l} \\displaystyle z = 1, \\qquad z = -1 + 2i \\\\[7pt] \\displaystyle z = -1 - 2i \\end{array}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "luoghi-geometrici",
+   "titolo": "Luoghi geometrici nel piano di Gauss",
+   "teoria": [
+    "piano-di-gauss",
+    "modulo"
+   ],
+   "scheda": 8,
+   "gruppi": [
+    {
+     "consegna": "L'equazione rappresenta una circonferenza nel piano di Gauss. Determinarne il centro e il raggio.",
+     "esercizi": [
+      {
+       "n": 129,
+       "l": 1,
+       "t": "$$|z - 2| = 1$$",
+       "r": "C = \\left( 2, 0 \\right), \\qquad r = 1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Ascissa del centro",
+          "t": "numero",
+          "v": "2"
+         },
+         {
+          "e": "Ordinata del centro",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Raggio",
+          "t": "numero",
+          "v": "1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 130,
+       "l": 1,
+       "t": "$$|z + i| = 2$$",
+       "r": "C = \\left( 0, -1 \\right), \\qquad r = 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Ascissa del centro",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Ordinata del centro",
+          "t": "numero",
+          "v": "-1"
+         },
+         {
+          "e": "Raggio",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 131,
+       "l": 1,
+       "t": "$$|z - 1 + 2i| = 3$$",
+       "r": "C = \\left( 1, -2 \\right), \\qquad r = 3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Ascissa del centro",
+          "t": "numero",
+          "v": "1"
+         },
+         {
+          "e": "Ordinata del centro",
+          "t": "numero",
+          "v": "-2"
+         },
+         {
+          "e": "Raggio",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 132,
+       "l": 1,
+       "t": "$$|z + 3 - i| = \\sqrt{5}$$",
+       "r": "C = \\left( -3, 1 \\right), \\qquad r = \\sqrt{5}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Ascissa del centro",
+          "t": "numero",
+          "v": "-3"
+         },
+         {
+          "e": "Ordinata del centro",
+          "t": "numero",
+          "v": "1"
+         },
+         {
+          "e": "Raggio",
+          "t": "numero",
+          "v": "\\sqrt{5}"
+         }
+        ]
+       }
+      },
+      {
+       "n": 133,
+       "l": 2,
+       "t": "$$|2z - 4i| = 6$$",
+       "r": "C = \\left( 0, 2 \\right), \\qquad r = 3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Ascissa del centro",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Ordinata del centro",
+          "t": "numero",
+          "v": "2"
+         },
+         {
+          "e": "Raggio",
+          "t": "numero",
+          "v": "3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 134,
+       "l": 2,
+       "t": "$$|\\overline{z} - 1 - i| = 2$$",
+       "r": "C = \\left( 1, -1 \\right), \\qquad r = 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Ascissa del centro",
+          "t": "numero",
+          "v": "1"
+         },
+         {
+          "e": "Ordinata del centro",
+          "t": "numero",
+          "v": "-1"
+         },
+         {
+          "e": "Raggio",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 135,
+       "l": 2,
+       "t": "$$|z|^{2} + 2\\operatorname{Re}(z) = 3$$",
+       "r": "C = \\left( -1, 0 \\right), \\qquad r = 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Ascissa del centro",
+          "t": "numero",
+          "v": "-1"
+         },
+         {
+          "e": "Ordinata del centro",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Raggio",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 136,
+       "l": 3,
+       "t": "$$z\\,\\overline{z} - 2z - 2\\overline{z} = 0$$",
+       "r": "C = \\left( 2, 0 \\right), \\qquad r = 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Ascissa del centro",
+          "t": "numero",
+          "v": "2"
+         },
+         {
+          "e": "Ordinata del centro",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Raggio",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 137,
+       "l": 3,
+       "t": "$$z\\,\\overline{z} + i\\left( z - \\overline{z} \\right) = 3$$",
+       "r": "C = \\left( 0, 1 \\right), \\qquad r = 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Ascissa del centro",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Ordinata del centro",
+          "t": "numero",
+          "v": "1"
+         },
+         {
+          "e": "Raggio",
+          "t": "numero",
+          "v": "2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 138,
+       "l": 3,
+       "t": "$$|z - 1| = 2\\,|z + 1|$$",
+       "r": "C = \\left( -\\frac{5}{3}, 0 \\right), \\qquad r = \\frac{4}{3}",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Ascissa del centro",
+          "t": "numero",
+          "v": "-\\frac{5}{3}"
+         },
+         {
+          "e": "Ordinata del centro",
+          "t": "numero",
+          "v": "0"
+         },
+         {
+          "e": "Raggio",
+          "t": "numero",
+          "v": "\\frac{4}{3}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "consegna": "L'equazione rappresenta una retta nel piano di Gauss. Scriverne l'equazione cartesiana, con $z = x + iy$.",
+     "esercizi": [
+      {
+       "n": 139,
+       "l": 1,
+       "t": "$$|z - 1| = |z + 1|$$",
+       "r": "x = 0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Equazione della retta",
+          "t": "equazione",
+          "v": "x = 0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 140,
+       "l": 1,
+       "t": "$$|z - i| = |z + i|$$",
+       "r": "y = 0",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Equazione della retta",
+          "t": "equazione",
+          "v": "y = 0"
+         }
+        ]
+       }
+      },
+      {
+       "n": 141,
+       "l": 1,
+       "t": "$$z + \\overline{z} = 4$$",
+       "r": "x = 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Equazione della retta",
+          "t": "equazione",
+          "v": "x = 2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 142,
+       "l": 1,
+       "t": "$$z - \\overline{z} = 2i$$",
+       "r": "y = 1",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Equazione della retta",
+          "t": "equazione",
+          "v": "y = 1"
+         }
+        ]
+       }
+      },
+      {
+       "n": 143,
+       "l": 2,
+       "t": "$$|z - 2| = |z - 2i|$$",
+       "r": "y = x",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Equazione della retta",
+          "t": "equazione",
+          "v": "y = x"
+         }
+        ]
+       }
+      },
+      {
+       "n": 144,
+       "l": 2,
+       "t": "$$|z| = |z - 2 - 2i|$$",
+       "r": "y = -x + 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Equazione della retta",
+          "t": "equazione",
+          "v": "y = -x + 2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 145,
+       "l": 2,
+       "t": "$$\\operatorname{Re}\\big( (1 + i)z \\big) = 2$$",
+       "r": "y = x - 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Equazione della retta",
+          "t": "equazione",
+          "v": "y = x - 2"
+         }
+        ]
+       }
+      },
+      {
+       "n": 146,
+       "l": 3,
+       "t": "$$|z - 1| = |z - 3 + 2i|$$",
+       "r": "y = x - 3",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Equazione della retta",
+          "t": "equazione",
+          "v": "y = x - 3"
+         }
+        ]
+       }
+      },
+      {
+       "n": 147,
+       "l": 3,
+       "t": "$$\\operatorname{Im}\\big( (2 - i)z \\big) = 4$$",
+       "r": "y = \\frac{1}{2}x + 2",
+       "chiave": {
+        "campi": [
+         {
+          "e": "Equazione della retta",
+          "t": "equazione",
+          "v": "y = \\frac{1}{2}x + 2"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

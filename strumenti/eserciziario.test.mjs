@@ -57,7 +57,7 @@ test('gli EXP dell’eserciziario seguono il livello; gli esercizi da fare resta
   assert.equal(ar.riga('SELECT exp FROM utenti WHERE email = ?', io).exp, 5 + 10 + 15 + 15 + 15);
 });
 
-test('ogni esercizio ha una chiave che il correttore legge, anche dopo il passaggio nel file dei risultati', () => {
+test('ogni esercizio ha traccia e risultato; le chiavi presenti si leggono, anche dopo il passaggio in JSON', () => {
   const base = join(root, 'src/data/eserciziario');
   const scrivi = (_k, v) => (v === Infinity ? '+inf' : v === -Infinity ? '-inf' : v);
   const leggi = (_k, v) => (v === '+inf' ? Infinity : v === '-inf' ? -Infinity : v);
@@ -70,7 +70,8 @@ test('ogni esercizio ha una chiave che il correttore legge, anche dopo il passag
         n++;
         assert.ok(!numeri.has(e.n), `${materia}/${f}: numero ${e.n} ripetuto`); numeri.add(e.n);
         assert.ok([1, 2, 3].includes(e.l), `${materia}/${f} ${e.n}: livello`);
-        assert.ok(e.chiave, `${materia}/${f} ${e.n}: senza chiave`);
+        assert.ok(e.t && e.r, `${materia}/${f} ${e.n}: traccia o risultato mancante`);
+        if (!e.chiave) continue; // la pagina mostra solo il risultato: la chiave c'è dove serve ai controlli
         const k = JSON.parse(JSON.stringify(compilaChiave(e.chiave), scrivi), leggi);
         // La risposta giusta, scritta come la scriverebbe lo studente, deve risultare giusta; una diversa no.
         const giuste = k.campi.map((c) => (c.t === 'numero' ? (Number.isFinite(c.v) ? String(c.v) : c.v > 0 ? '+inf' : '-inf') : c.t === 'scelta' ? String(c.v) : null));

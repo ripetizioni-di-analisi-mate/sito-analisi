@@ -4,7 +4,6 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { MATERIE } from '../../data/materie';
 import { risultatiMateria } from '../../lib/risposte';
-import { risultatiEserciziario } from '../../lib/eserciziario';
 import { usAnswers, usPracticeSlugs } from '../../lib/stem-usa-banks';
 
 export function getStaticPaths() {
@@ -14,5 +13,5 @@ export function getStaticPaths() {
 const conInfiniti = (_k: string, v: unknown) => (v === Infinity ? '+inf' : v === -Infinity ? '-inf' : v);
 export const GET: APIRoute = async ({ params }) =>
   new Response(JSON.stringify(usPracticeSlugs.includes(params.materia!) ? usAnswers(params.materia!)
-    : { ...risultatiMateria(await getCollection('dafare'), params.materia!), ...risultatiEserciziario(params.materia!) }, conInfiniti),
+    : risultatiMateria(await getCollection('dafare'), params.materia!), conInfiniti),
     { headers: { 'content-type': 'application/json' } });
