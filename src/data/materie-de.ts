@@ -95,6 +95,8 @@ export const ARGOMENTI_DE: Record<string, string> = {
   'integrali-impropri': 'Uneigentliche Integrale',
   serie: 'Zahlenreihen',
   'equazioni-differenziali': 'Differentialgleichungen',
+  'spazi-metrici-e-contrazioni': 'Metrische Räume und Banachscher Fixpunktsatz',
+  'teorema-di-cauchy': 'Satz von Picard-Lindelöf: Existenz, Eindeutigkeit und stetige Abhängigkeit',
   'disequazioni-grafiche': 'Ungleichungen in zwei Variablen: grafische Lösung',
   'funzioni-di-piu-variabili': 'Funktionen mehrerer Variablen',
   'calcolo-differenziale': 'Differentialrechnung in mehreren Variablen',

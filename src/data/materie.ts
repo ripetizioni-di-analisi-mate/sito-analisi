@@ -71,7 +71,7 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     slug: 'analisi-2',
     titolo: 'Analisi matematica 2',
     breve: 'Analisi 2',
-    descrizione: 'Disequazioni grafiche, funzioni di più variabili, integrali multipli, curve e superfici, serie di funzioni, equazioni differenziali e sistemi lineari.',
+    descrizione: 'Disequazioni grafiche, funzioni di più variabili, integrali multipli, curve e superfici, serie di funzioni, equazioni differenziali e sistemi lineari, spazi metrici e teorema di Cauchy.',
     colore: '#3a5e90',
     coloreHome: '#7c3aed',
     gruppo: 'Università',
@@ -90,9 +90,9 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
       { slug: 'serie-di-potenze', titolo: 'Serie di potenze e serie di Taylor', breve: 'Serie di potenze' },
       { slug: 'serie-di-fourier', titolo: 'Serie di Fourier', breve: 'Serie di Fourier' },
       { slug: 'equazioni-differenziali', titolo: 'Equazioni differenziali e sistemi lineari', breve: 'Equazioni differenziali' },
+      { slug: 'spazi-metrici-e-contrazioni', titolo: 'Spazi metrici e teorema delle contrazioni', breve: 'Spazi metrici' },
+      { slug: 'teorema-di-cauchy', titolo: 'Teorema di Cauchy: esistenza, unicità e dipendenza continua', breve: 'Teorema di Cauchy' },
     ],
-    // Capitoli annunciati: compaiono in fondo al programma come «In preparazione», senza entrare nei conteggi.
-    inArrivo: ['Spazi metrici e teorema delle contrazioni', 'Teorema di Cauchy: esistenza, unicità e dipendenza continua'],
   },
   {
     slug: 'analisi-3',
