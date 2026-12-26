@@ -27,7 +27,7 @@ export const esercizi = (e: Eserciziario) => e.paragrafi.flatMap((p) => p.gruppi
 /** La parte k (da 0) si usa per intero anche senza la materia. */
 export const parteLibera = (k: number) => k < PARTI_LIBERE_ESERCIZIARIO;
 
-/** Chiave compilata di un esercizio: una sola casella numerica diventa un risultato semplice (una risposta, non un elenco). */
+/** Chiave compilata di un esercizio: una sola casella (un numero o una funzione di x) diventa un risultato semplice (una risposta, non un elenco). */
 export function risultatoEsercizio(e: EsercizioE): Record<string, unknown> | null {
   if (!e.chiave) return null;
   const k = compilaChiave(e.chiave) as { tipo: string; campi: Record<string, unknown>[] };
@@ -35,6 +35,8 @@ export function risultatoEsercizio(e: EsercizioE): Record<string, unknown> | nul
     const { v, u, d } = k.campi[0] as { v: number; u?: string; d?: number };
     return { tipo: 'numero', v, ...(u ? { u } : {}), ...(d !== undefined ? { d } : {}) };
   }
+  // Una sola funzione di x (una derivata, un polinomio di Taylor): risultato semplice, come negli esercizi da fare.
+  if (k.campi.length === 1 && k.campi[0].t === 'funzione' && String(k.campi[0].vars) === 'x') return { tipo: 'funzione', e: k.campi[0].e2 };
   return k;
 }
 
@@ -52,4 +54,10 @@ export function risultatiEserciziario(materia: string): Record<string, unknown> 
     });
   }
   return out;
+}
+
+/** Casella della risposta dell'esercizio: «numero» o «funzione» (una sola risposta scritta) oppure «multi» (più caselle o menu). */
+export function moduloEsercizio(e: EsercizioE): 'numero' | 'funzione' | 'multi' | undefined {
+  const r = risultatoEsercizio(e) as { tipo?: string } | null;
+  return !r ? undefined : r.tipo === 'numero' || r.tipo === 'funzione' ? r.tipo : 'multi';
 }

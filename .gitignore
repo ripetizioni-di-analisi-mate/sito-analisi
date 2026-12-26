@@ -61,3 +61,7 @@ strumenti/statistica/__pycache__/
 /src/content-es/svolti/algebra-lineare/numeri-complessi/
 /src/content-es/dafare/algebra-lineare/numeri-complessi/
 /src/content-es/domande/algebra-lineare/numeri-complessi/
+
+# valori di controllo delle chiavi dell'Eserciziario (rigenerati da strumenti/eserciziario/genera.py)
+strumenti/eserciziario/campioni/
+__pycache__/
