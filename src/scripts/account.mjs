@@ -2,6 +2,7 @@ import { accountTesti } from '../lib/account-testi.mjs';
 import { caricaPercorsoStudio, destinazioneObiettivo, destinazioneSessione, leggiCatalogoStudio } from '../lib/percorso-studio.mjs';
 import { stemmaSVG, rangoDi, nomeRango, stileRango } from '../../worker/stemmi.mjs';
 import { avviaRisultatiSalvati } from './orientamento-comune.mjs';
+import { ANTEPRIME_GM } from '../data/anteprime-gm.mjs';
 
 const root = document.getElementById('account-page');
 if (root) avviaAccount(root);
@@ -60,7 +61,7 @@ export function avviaAccount(root) {
     const area = ALIAS[hash] || hash;
     if (hash === 'dispositivi') { q('dispositivi').open = true; vai(q('dispositivi')); return; }
     if (hash === 'videocorsi') { vai(root.querySelector('#videocorsi')); return; }
-    if (hash === 'orientamento') { if (io.gm === true) vai(root.querySelector('#orientamento')); return; }
+    if (hash === 'orientamento') { if (ANTEPRIME_GM && io.gm === true) vai(root.querySelector('#orientamento')); return; }
     if (['studio', 'progressi', 'impostazioni'].includes(area)) vai(q(area + '-account'));
   }
   schede.forEach((b) => b.addEventListener('click', (event) => {
@@ -361,8 +362,9 @@ export function avviaAccount(root) {
     nome.elements.nome.value = io.nome || '';
     q('chi').hidden = true; q('pannello').hidden = false; esci.hidden = false;
     // Riusa l'identità appena verificata: Premium da solo non apre l'anteprima GM.
-    document.querySelectorAll('[data-orientamento-gm]').forEach((el) => { el.hidden = io.gm !== true; });
-    if (lingua === 'it' && io.gm === true) avviaRisultatiSalvati(root);
+    // Con ANTEPRIME_GM spento (src/data/anteprime-gm.mjs) anche il GM vede l'Account come ogni altro studente.
+    document.querySelectorAll('[data-orientamento-gm]').forEach((el) => { el.hidden = !(ANTEPRIME_GM && io.gm === true); });
+    if (ANTEPRIME_GM && lingua === 'it' && io.gm === true) avviaRisultatiSalvati(root);
     await Promise.allSettled([mostraContenuti(), caricaPercorso(), caricaDispositivi(), caricaPreferenzeEmail()]);
     daHash();
   })();

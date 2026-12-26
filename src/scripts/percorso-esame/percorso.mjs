@@ -710,7 +710,7 @@ export async function attivaPercorso(avvio, opzioni = {}) {
   // Conteggio anonimo dei passaggi, per sapere dove gli studenti si fermano (/api/evento, come il resto del sito).
   function misura(tappa) {
     // In prova non si conta; neppure quando il ruolo GM arriva dopo l'apertura (la classe la mette Base.astro).
-    if (inProva || document.documentElement.classList.contains('gm-anteprima')) return;
+    if (inProva || document.documentElement.classList.contains('gm-anteprima') || document.documentElement.classList.contains('conto-gm')) return;
     try {
       navigator.sendBeacon?.('/api/evento', new Blob([JSON.stringify({ e: `pe-${tappa}`, m: materia })], { type: 'application/json' }));
     } catch {
