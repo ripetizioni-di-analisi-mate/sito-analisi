@@ -406,5 +406,5 @@ for (const [pref, F] of Object.entries(TESTI_FORMULARIO)) {
     formulari++;
   }
 }
-console.log(`vetrine: ${teorie} teorie, ${voci} voci singole, ${schedeVetrina} schede svolte, ${esercizi} esercizi, ${formulari} formulari`);
+console.log(`vetrine: ${teorie} teorie, ${voci} voci singole, ${schedeVetrina} schede svolte, ${esercizi} esercizi, ${eserciziari} eserciziari, ${formulari} formulari`);
 for (const p of problemi) console.warn(`vetrine: ${p}`);
