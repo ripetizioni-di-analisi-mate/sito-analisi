@@ -414,3 +414,170 @@ test('spostamento dal pannello e risposta dello studente dal sito (senza Google 
   await Api.proposteScadute({}, aDO, []);
   await Promise.all(attese);
 });
+
+// ---------- Inserimento a mano (26/12/2026, richiesta di Carmine) ----------
+const conGruppo = (t, id = 'g-26') => t.aula('/aula-crea-corso', { id, tipo: 'gruppo', nome: 'Gruppo 26', materia: 'Analisi 1', prezzo: 15, ogni: 1, meet: 'https://meet.google.com/ddd-eeee-fff' });
+
+test('lezione individuale inserita da Carmine: vale come una prenotazione', () => {
+  const t = archivio(), giulia = conStudente(t), marco = conStudente(t, 'marco');
+  const ins = (c) => t.aula('/aula-orario-inserisci', { adesso: ADESSO, tipo: 'individuale', ...c });
+  // un giorno solo, due ore di fila, anche fuori dall'orario base (le 20 e le 21)
+  const r = ins({ corso: 'c-giulia', studente: giulia, g: '2027-01-14', h: 20, ore: 2 });
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.nuove.map((x) => x.k), ['2027-01-14T20', '2027-01-14T21']);
+  assert.deepEqual([r.studente.email, r.corso.materia, r.ripete], ['giulia@x.it', 'Analisi 1', false]);
+  // lo studente la vede fra le sue e la può disdire
+  const mie = t.aula('/aula-orario-liberi', { studente: giulia, email: 'giulia@x.it', adesso: ADESSO }).mie;
+  assert.deepEqual(mie.map((x) => [x.k, x.disdici]), [['2027-01-14T20', true], ['2027-01-14T21', true]]);
+  // nel pannello è una prenotazione inserita dal docente
+  const q = t.aula('/aula-orario-quadro', { adesso: ADESSO });
+  assert.deepEqual(q.prenotate.map((x) => [x.k, x.da, x.nome, x.ripete]), [['2027-01-14T20', 'docente', 'giulia', false], ['2027-01-14T21', 'docente', 'giulia', false]]);
+  // l'ora è occupata: né un altro inserimento né un altro studente
+  assert.deepEqual([ins({ corso: 'c-marco', studente: marco, g: '2027-01-14', h: 21 }).motivo, ins({ corso: 'c-marco', studente: marco, g: '2027-01-14', h: 19, ore: 2 }).k], ['occupata', '2027-01-14T20']);
+  // errori: ora passata, corso che non è individuale, studente che non è di quel corso
+  conGruppo(t);
+  assert.equal(ins({ corso: 'c-giulia', studente: giulia, g: '2027-01-13', h: 9 }).motivo, 'passata');
+  assert.equal(ins({ corso: 'g-26', g: '2027-01-15', h: 9 }).motivo, 'corso');
+  assert.equal(ins({ corso: 'c-giulia', studente: marco, g: '2027-01-15', h: 9 }).motivo, 'corso');
+  assert.equal(ins({ corso: 'c-giulia', studente: giulia, g: '2027-01-15', h: 23, ore: 2 }).motivo, 'ora');
+  // quando comincia si conta come lezione fatta: due ore di fila, lezione di 2 ore
+  assert.equal(t.aula('/aula-orario-attiva', { adesso: O.istanteDa('2027-01-14T21') + 60000, verifica: false }).contate, 2);
+  const l = t.o.riga("SELECT ore, prenotate, annullata FROM aula_lezioni WHERE corso = 'c-giulia' AND giorno = '2027-01-14'");
+  assert.deepEqual([l.ore, l.prenotate, l.annullata], [2, 2, 0]);
+  // disdetta dallo studente: l'ora torna libera
+  const una = ins({ corso: 'c-giulia', studente: giulia, g: '2027-01-20', h: 15 });
+  assert.equal(t.aula('/aula-orario-disdici', { id: una.nuove[0].id, studente: giulia, adesso: ADESSO }).ok, true);
+  assert.ok(t.aula('/aula-orario-liberi', { studente: marco, adesso: ADESSO }).liberi.includes('2027-01-20T15'));
+});
+
+test('lezione individuale ogni settimana: nasce in ogni settimana dell’orario, una volta sola', () => {
+  const t = archivio(), giulia = conStudente(t), marco = conStudente(t, 'marco');
+  const quadro = (adesso = ADESSO) => t.aula('/aula-orario-quadro', { adesso });
+  // marco ha già prenotato il giovedì della terza settimana alle 15: lì la lezione fissa di giulia non entra
+  t.aula('/aula-orario-prenota', { studente: marco, email: 'marco@x.it', k: '2027-01-28T15', adesso: ADESSO });
+  const r = t.aula('/aula-orario-inserisci', { adesso: ADESSO, tipo: 'individuale', corso: 'c-giulia', studente: giulia, g: '2027-01-14', h: 15, ripete: true });
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.nuove.map((x) => x.k), ['2027-01-14T15', '2027-01-21T15', '2027-02-04T15'], 'quattro settimane di orario, una saltata');
+  assert.deepEqual(r.saltate, ['2027-01-28T15']);
+  const mie = () => quadro().prenotate.filter((x) => x.studente === giulia);
+  assert.deepEqual(mie().map((x) => [x.k, x.da, x.ripete]), [['2027-01-14T15', 'fisso', true], ['2027-01-21T15', 'fisso', true], ['2027-02-04T15', 'fisso', true]]);
+  assert.equal(quadro().prenotate.length, 4, 'rileggere il quadro non crea doppioni');
+  // quelle ore non sono libere per gli altri studenti
+  const liberi = t.aula('/aula-orario-liberi', { studente: marco, adesso: ADESSO }).liberi;
+  assert.ok(!liberi.includes('2027-01-21T15') && liberi.includes('2027-01-21T16'));
+  // giulia disdice una settimana: quella non si rigenera
+  const seconda = mie().find((x) => x.k === '2027-01-21T15');
+  t.aula('/aula-orario-disdici', { id: seconda.id, studente: giulia, adesso: ADESSO });
+  assert.deepEqual(mie().map((x) => x.k), ['2027-01-14T15', '2027-02-04T15']);
+  // Carmine sposta una settimana: l'ora di nascita resta quella, niente doppione nella stessa settimana
+  const ultima = mie().find((x) => x.k === '2027-02-04T15');
+  t.aula('/aula-orario-sposta', { id: ultima.id, k: '2027-02-05T10', adesso: ADESSO });
+  assert.deepEqual(mie().map((x) => x.k), ['2027-01-14T15', '2027-02-05T10']);
+  // il lunedì dopo, il giro del cron apre la settimana nuova (giovedì 11 febbraio)
+  const lunediDopo = O.istanteDa('2027-01-18T08');
+  const giro = t.aula('/aula-orario-attiva', { adesso: lunediDopo, verifica: false });
+  assert.equal(giro.contate, 1, 'la lezione del 14 gennaio è cominciata e non disdetta: conta');
+  assert.ok(quadro(lunediDopo).prenotate.some((x) => x.k === '2027-02-11T15' && x.studente === giulia));
+  // gli eventi del calendario li crea il Worker: l'archivio dice quali mancano
+  assert.ok(giro.daCalendario.every((x) => x.nome === 'giulia Rossi' && x.corso.materia === 'Analisi 1'));
+  // «Togli da ogni settimana» dal 4 febbraio: le lezioni da lì in poi si annullano, quelle prima restano
+  const tolta = t.aula('/aula-orario-fisso-togli', { id: r.fisso, g: '2027-02-04', tutte: true, adesso: lunediDopo });
+  assert.deepEqual([tolta.ok, tolta.tipo, tolta.annullate.map((x) => x.k), tolta.studente.email], [true, 'individuale', ['2027-02-05T10', '2027-02-11T15'], 'giulia@x.it']);
+  assert.deepEqual(quadro(O.istanteDa('2027-01-25T08')).prenotate.filter((x) => x.studente === giulia).map((x) => x.k), [], 'la ripetizione è finita: non nasce più nulla');
+  // lo studente che ha lasciato il corso non riceve altre lezioni
+  const r2 = t.aula('/aula-orario-inserisci', { adesso: ADESSO, tipo: 'individuale', corso: 'c-marco', studente: marco, g: '2027-01-15', h: 9, ripete: true });
+  assert.equal(r2.nuove.length, 4);
+  t.o.sql.exec("UPDATE aula_iscrizioni SET stato = 'uscito' WHERE corso = 'c-marco'");
+  const n = () => t.o.riga("SELECT COUNT(*) AS n FROM aula_prenotazioni WHERE fisso = ?", r2.fisso).n;
+  quadro(O.istanteDa('2027-01-25T08'));
+  assert.equal(n(), 4);
+});
+
+test('lezione di gruppo inserita da Carmine: si vede solo nel pannello e occupa l’ora', () => {
+  const t = archivio(), giulia = conStudente(t);
+  conGruppo(t);
+  const ins = (c) => t.aula('/aula-orario-inserisci', { adesso: ADESSO, tipo: 'gruppo', corso: 'g-26', ...c });
+  const quadro = () => t.aula('/aula-orario-quadro', { adesso: ADESSO });
+  const liberi = () => t.aula('/aula-orario-liberi', { studente: giulia, adesso: ADESSO });
+  const paga = (id, k) => t.pren('/pren-blocca', { id, inizio: O.istanteDa(k), fine: O.istanteDa(k) + 3600e3, materia: 'analisi-1', nome: 'Paolo Neri', email: id + '@y.it', telefono: '333', universita: '', note: '', fatturazione: {}, rete: null, scadenza: ADESSO + 30 * 60000 });
+  // giulia ha una lezione il venerdì della seconda settimana alle 16: la ripetizione del gruppo lo segnala e la lezione resta
+  t.aula('/aula-orario-prenota', { studente: giulia, email: 'giulia@x.it', k: '2027-01-22T16', adesso: ADESSO });
+  // ogni venerdì 15-17
+  const r = ins({ g: '2027-01-15', h: 15, ore: 2, ripete: true });
+  assert.deepEqual([r.ok, r.tipo, r.conflitti], [true, 'gruppo', ['2027-01-22T16']]);
+  const g = quadro().gruppi;
+  assert.deepEqual(g.map((x) => x.k), ['2027-01-15T15', '2027-01-15T16', '2027-01-22T15', '2027-01-22T16', '2027-01-29T15', '2027-01-29T16', '2027-02-05T15', '2027-02-05T16']);
+  assert.deepEqual([g[1].nome, g[1].materia, g[1].ripete, g[1].ore, g[1].inizio, g[1].corso], ['Gruppo 26', 'Analisi 1', true, 2, '2027-01-15T15', 'g-26']);
+  // lo studente non la vede e non la può prenotare; il sito a pagamento non la vende
+  const l = liberi();
+  assert.ok(!l.liberi.includes('2027-01-15T15') && !l.liberi.includes('2027-01-15T16') && l.liberi.includes('2027-01-15T14'));
+  assert.equal(JSON.stringify(l).includes('Gruppo 26'), false, 'allo studente non arriva nulla del gruppo');
+  assert.equal(t.aula('/aula-orario-prenota', { studente: giulia, email: 'giulia@x.it', k: '2027-01-15T15', adesso: ADESSO }).motivo, 'occupata');
+  assert.deepEqual(paga('l1', '2027-01-15T16'), { ok: false, motivo: 'occupato' });
+  assert.equal(paga('l2', '2027-01-15T14').ok, true);
+  // l'ora di gruppo non si toglie con un tocco e non riceve lezioni spostate o altri inserimenti
+  assert.ok(t.aula('/aula-orario-slot', { k: '2027-01-15T15', stato: 'chiuso', adesso: ADESSO }).errore);
+  const sua = quadro().prenotate[0];
+  assert.equal(t.aula('/aula-orario-sposta', { id: sua.id, k: '2027-01-29T15', adesso: ADESSO }).motivo, 'occupata');
+  assert.equal(ins({ g: '2027-01-29', h: 16 }).motivo, 'occupata');
+  assert.equal(t.aula('/aula-orario-inserisci', { adesso: ADESSO, tipo: 'individuale', corso: 'c-giulia', studente: giulia, g: '2027-01-29', h: 15 }).motivo, 'occupata');
+  // la lezione di gruppo non conta lezioni da sola: si conta con l'entrata in Meet, come sempre
+  assert.equal(t.aula('/aula-orario-attiva', { adesso: O.istanteDa('2027-01-15T17'), verifica: false }).contate, 0);
+  assert.equal(t.o.riga("SELECT COUNT(*) AS n FROM aula_lezioni WHERE corso = 'g-26'").n, 0);
+  // «Togli solo questo giorno»: salta il 22 gennaio
+  t.aula('/aula-orario-fisso-togli', { id: r.id, g: '2027-01-22', adesso: ADESSO });
+  assert.deepEqual(quadro().gruppi.map((x) => x.k.slice(0, 10)).filter((d, i, a) => a.indexOf(d) === i), ['2027-01-15', '2027-01-29', '2027-02-05']);
+  assert.ok(liberi().liberi.includes('2027-01-22T15'));
+  // «Togli da ogni settimana» dal 29 gennaio: resta solo il 15
+  t.aula('/aula-orario-fisso-togli', { id: r.id, g: '2027-01-29', tutte: true, adesso: ADESSO });
+  assert.deepEqual(quadro().gruppi.map((x) => x.k), ['2027-01-15T15', '2027-01-15T16']);
+  // un giorno solo, anche fuori dall'orario base e di domenica; «Togli» la cancella
+  const una = ins({ g: '2027-01-17', h: 20 });
+  assert.deepEqual(quadro().gruppi.filter((x) => x.id === una.id).map((x) => [x.k, x.ripete]), [['2027-01-17T20', false]]);
+  assert.ok(!quadro().gruppi.some((x) => x.k === '2027-01-24T20'), 'la settimana dopo non c’è');
+  t.aula('/aula-orario-fisso-togli', { id: una.id, g: '2027-01-17', adesso: ADESSO });
+  assert.ok(!quadro().gruppi.some((x) => x.id === una.id));
+  // una ripetizione salta i giorni festivi (lunedì dell'Angelo, 29 marzo 2027)
+  const marzo = O.istanteDa('2027-03-22T08');
+  t.aula('/aula-orario-inserisci', { adesso: marzo, tipo: 'gruppo', corso: 'g-26', g: '2027-03-22', h: 18, ripete: true });
+  assert.deepEqual(t.aula('/aula-orario-quadro', { adesso: marzo }).gruppi.map((x) => x.k), ['2027-03-22T18', '2027-04-05T18', '2027-04-12T18']);
+  // il giorno scelto da Carmine vale anche se è festivo: lunedì dell'Angelo, poi ogni lunedì
+  const pasquetta = t.aula('/aula-orario-inserisci', { adesso: marzo, tipo: 'gruppo', corso: 'g-26', g: '2027-03-29', h: 10, ripete: true });
+  assert.deepEqual(t.aula('/aula-orario-quadro', { adesso: marzo }).gruppi.filter((x) => x.id === pasquetta.id).map((x) => x.k), ['2027-03-29T10', '2027-04-05T10', '2027-04-12T10']);
+  // un gruppo eliminato dall'Aula sparisce dall'orario
+  t.o.sql.exec("DELETE FROM aula_corsi WHERE id = 'g-26'");
+  assert.deepEqual(quadro().gruppi, []);
+});
+
+test('inserimento dal pannello: email allo studente, niente email per i gruppi (senza Google collegato)', async () => {
+  const t = archivio(), giulia = conStudente(t);
+  conGruppo(t);
+  const posta = [], attese = [];
+  const vero = globalThis.fetch;
+  globalThis.fetch = async (url, opz) => { if (String(url).includes('resend')) { posta.push(JSON.parse(opz.body)); return new Response('{"id":"x"}', { status: 200 }); } return new Response('{}', { status: 200 }); };
+  try {
+    const env = { RESEND_API_KEY: 'k' }, ctx = { waitUntil: (p) => attese.push(p) };
+    const aDO = async (_env, path, c) => (path.startsWith('/aula') ? t.aula(path, c) : t.pren(path, c));
+    const entry4 = join(temp, 'entry4.mjs'), bundleApi = join(temp, 'bundle4.mjs');
+    writeFileSync(entry4, `export * from ${JSON.stringify(join(root, 'worker/aula-orario-api.mjs'))};`);
+    execFileSync(process.execPath, [resolve(root, 'node_modules/rolldown/bin/cli.mjs'), entry4, '--file', bundleApi, '--format', 'esm', '--platform', 'node', '--logLevel', 'silent'], { cwd: root });
+    const { azioneOrario } = await import(pathToFileURL(bundleApi));
+    const giorno = O.chiaveDa(Date.now() + 3 * 864e5).slice(0, 10);
+    const una = await azioneOrario(env, aDO, 'orario-aggiungi', { tipo: 'individuale', corso: 'c-giulia', studente: giulia, g: giorno, h: 21, ore: 2 }, ctx);
+    assert.deepEqual(una, { ok: true, saltate: [] });
+    const gruppo = await azioneOrario(env, aDO, 'orario-aggiungi', { tipo: 'gruppo', corso: 'g-26', g: giorno, h: 19, ripete: true }, ctx);
+    assert.equal(gruppo.ok, true);
+    assert.match((await azioneOrario(env, aDO, 'orario-aggiungi', { tipo: 'gruppo', corso: 'g-26', g: giorno, h: 21 }, ctx)).errore, /Alle 21:00 c’è già un’altra lezione/);
+    const fissa = await azioneOrario(env, aDO, 'orario-aggiungi', { tipo: 'individuale', corso: 'c-giulia', studente: giulia, g: giorno, h: 8, ripete: true }, ctx);
+    assert.equal(fissa.ok, true);
+    const idFisso = t.o.riga("SELECT id FROM aula_orario_fissi WHERE tipo = 'individuale'").id;
+    assert.equal((await azioneOrario(env, aDO, 'orario-fisso-togli', { id: idFisso, g: giorno, tutte: true }, ctx)).ok, true);
+    assert.equal((await azioneOrario(env, aDO, 'orario-fisso-togli', { id: gruppo.id || t.o.riga("SELECT id FROM aula_orario_fissi WHERE tipo = 'gruppo'").id, g: giorno, tutte: true }, ctx)).ok, true);
+    await Promise.all(attese);
+    assert.equal(posta.length, 3, 'tre email, tutte allo studente: lezione fissata, lezione settimanale, ripetizione tolta');
+    assert.ok(posta.every((m) => [].concat(m.to).includes('giulia@x.it')));
+    assert.match(posta[0].subject, /^Lezione fissata: .*21:00-23:00$/);
+    assert.match(posta[1].subject, /^Lezione fissata ogni .* alle 08:00$/);
+    assert.equal(posta[2].subject, 'Lezione settimanale tolta');
+  } finally { globalThis.fetch = vero; }
+});

@@ -62,7 +62,7 @@ function finto(QUADRO, STUD) {
   const O = {
     aperto: 'gm',
     base: { 0: [], 1: feriali, 2: feriali, 3: feriali, 4: feriali, 5: feriali, 6: [9, 10, 11, 12] },
-    chiuse: [], aperte: [], prenotate: [], pagate: [], impegni: [],
+    chiuse: [], aperte: [], prenotate: [], pagate: [], impegni: [], gruppi: [],
     sito: { giorni: [1, 2, 3, 4, 5, 6], ore: [9, 10, 11, 12, 14, 15, 16], prezzo: 40 },
     regole: { settimane: 4, preavviso: 12, disdetta: 12 },
   };
@@ -70,14 +70,17 @@ function finto(QUADRO, STUD) {
   const pren = (chi, kk, giorniFa) => O.prenotate.push({ id: 'p' + (++n), k: kk, studente: STUD[chi].studente, corso: STUD[chi].corso, nome: STUD[chi].nome, cognome: STUD[chi].cognome, materia: STUD[chi].materia,
     da: 'studente', creato: new Date(Date.now() - giorniFa * 864e5).toISOString() });
   for (let s = 0; s < 4; s++) {
-    // corsi di gruppo della sera: nel calendario Google, quindi non prenotabili
-    for (const d of [1, 3, 5]) O.impegni.push(k(s, d, 18), k(s, d, 19));
+    // corso di gruppo della sera, inserito a mano da Carmine ogni lunedì, mercoledì e venerdì (26/12/2026): due ore, casella viola
+    for (const d of [1, 3, 5]) for (const h of [18, 19]) O.gruppi.push({ id: 'f-g' + d, k: k(s, d, h), corso: 'g-27', nome: 'Gruppo 27', materia: 'Analisi 1', ripete: true, ore: 2, inizio: k(s, d, 18) });
+    // altri impegni della sera: nel calendario Google, quindi non prenotabili
     for (const d of [2, 4]) O.impegni.push(k(s, d, 19));
     pren('giulia', k(s, 1, 15), 6); pren('marco', k(s, 3, 16), 5); pren('luca', k(s, 5, 11), 4);
     if (s < 3) { pren('sara', k(s, 4, 10), 3); pren('davide', k(s, 4, 17), 2); }
     if (s < 2) { pren('elena', k(s, 2, 17), 2); pren('giulia', k(s, 3, 15), 1); }
   }
   pren('marco', k(0, 2, 15), 6); pren('davide', k(1, 1, 16), 1);
+  // lezione fissa di Elena, inserita a mano da Carmine ogni sabato alle 10
+  for (let s = 0; s < 4; s++) { pren('elena', k(s, 6, 10), 2); Object.assign(O.prenotate.at(-1), { da: 'fisso', fisso: 'f-elena', ripete: s < 3 }); }
   O.pagate.push({ id: 'l1', k: k(0, 3, 11), nome: 'Riccardo', cognome: 'Bassi', materia: 'Analisi 1', importo: 40 },
     { id: 'l2', k: k(1, 2, 10), nome: 'Chiara', cognome: 'Neri', materia: 'Matematica generale', importo: 40 },
     { id: 'l3', k: k(1, 6, 11), nome: 'Andrea', cognome: 'Gallo', materia: 'Precorso', importo: 40 });
@@ -97,7 +100,8 @@ function finto(QUADRO, STUD) {
 
   const stato = (kk) => {
     const gg = kk.slice(0, 10), h = Number(kk.slice(11)), w = gs(gg);
-    if (O.prenotate.some((p) => p.k === kk || p.prima === kk) || O.pagate.some((p) => p.k === kk) || O.impegni.includes(kk)) return 'occupata';
+    if (O.prenotate.some((p) => p.k === kk || p.prima === kk) || O.pagate.some((p) => p.k === kk) || O.gruppi.some((p) => p.k === kk)) return 'occupata';
+    if (O.impegni.includes(kk)) return 'impegno';
     const stud = (O.base[w] || []).includes(h) || O.aperte.includes(kk), sito = O.sito.giorni.includes(w) && O.sito.ore.includes(h);
     if (!stud && !sito) return 'fuori';
     return O.chiuse.includes(kk) ? 'chiusa' : 'libera';
@@ -127,10 +131,32 @@ function finto(QUADRO, STUD) {
       if (!p || p.k <= adesso) return { errore: 'La lezione è già cominciata: non si sposta più.' };
       if (c.k <= adesso) return { errore: 'Quell’ora è già passata.' };
       if (p.prima === c.k) { p.k = c.k; p.prima = ''; return { ok: true, ritirata: true }; }
-      if (stato(c.k) === 'occupata') return { errore: 'Quell’ora è già occupata.' };
+      if (stato(c.k) === 'occupata' || stato(c.k) === 'impegno') return { errore: 'Quell’ora è già occupata.' };
       p.prima = p.prima || p.k; p.k = c.k; p.spostataIl = new Date().toISOString();
       return { ok: true };
     },
+  };
+  // inserimento a mano (26/12/2026): stesse regole dell'archivio vero, senza email
+  const fineOrario = piu(lun, 7 * O.regole.settimane);
+  AZIONI['orario-aggiungi'] = (c) => {
+    const ore = Math.max(1, Math.min(4, Number(c.ore) || 1)), kh = (gg, h) => gg + 'T' + String(h).padStart(2, '0');
+    if (kh(c.g, c.h) <= adesso) return { errore: 'Quell’ora è già passata.' };
+    for (let i = 0; i < ore; i++) if (stato(kh(c.g, c.h + i)) === 'occupata') return { errore: 'Alle ' + String(c.h + i).padStart(2, '0') + ':00 c’è già un’altra lezione.' };
+    const id = 'f' + (++n), altre = [];
+    for (let gg = c.g, primo = true; gg < fineOrario && (primo || c.ripete); gg = piu(gg, 7), primo = false) for (let i = 0; i < ore; i++) {
+      const kk = kh(gg, c.h + i);
+      if (!primo && stato(kk) === 'occupata') { altre.push(kk); if (c.tipo !== 'gruppo') continue; }
+      if (c.tipo === 'gruppo') { const co = QUADRO.corsi.find((x) => x.id === c.corso); O.gruppi.push({ id, k: kk, corso: c.corso, nome: co.nome, materia: co.materia || '', ripete: Boolean(c.ripete), ore, inizio: kh(gg, c.h) }); }
+      else { const chi = Object.values(STUD).find((x) => x.corso === c.corso); O.prenotate.push({ id: 'p' + (++n), k: kk, studente: chi.studente, corso: chi.corso, nome: chi.nome, cognome: chi.cognome, materia: chi.materia,
+        da: c.ripete ? 'fisso' : 'docente', fisso: c.ripete ? id : '', ripete: Boolean(c.ripete), creato: new Date().toISOString() }); }
+    }
+    return c.tipo === 'gruppo' ? { ok: true, conflitti: altre } : { ok: true, saltate: altre };
+  };
+  AZIONI['orario-fisso-togli'] = (c) => {
+    const via = (x) => (c.tutte ? x.k.slice(0, 10) >= c.g : x.k.slice(0, 10) === c.g);
+    O.gruppi = O.gruppi.filter((x) => !(x.id === c.id && via(x)));
+    O.prenotate = O.prenotate.filter((x) => !(x.fisso === c.id && x.k > adesso && via(x)));
+    return { ok: true };
   };
   const risposta = (dati, st) => new Response(JSON.stringify(dati), { status: st || 200, headers: { 'content-type': 'application/json' } });
   const vero = window.fetch.bind(window);
@@ -158,7 +184,7 @@ function finto(QUADRO, STUD) {
 const pagina = P.paginaPannello();
 const segno = '<script>var __name';
 if (!pagina.includes(segno)) throw new Error('pagina del pannello cambiata');
-const html = pagina.replace('<title>Aula · Ripetizioni di Analisi</title>', '<title>Aula · Orario prenotabile (anteprima)</title>\n<meta name="claude:search" content="Anteprima della voce Orario nel pannello Aula di un docente: agenda settimanale delle lezioni con ore libere, ore tolte dalla disponibilità, prenotazioni degli studenti senza pagamento e lezioni a pagamento dal sito. Si tocca una casella per togliere o riaprire un’ora e si trascina una lezione prenotata su un’altra ora per spostarla, in attesa della conferma dello studente; due impaginazioni, Settimana ed Elenco. Dati di esempio. Calendario prenotazioni, gestionale lezioni.">')
+const html = pagina.replace('<title>Aula · Ripetizioni di Analisi</title>', '<title>Aula · Orario prenotabile (anteprima)</title>\n<meta name="claude:search" content="Anteprima della voce Orario nel pannello Aula di un docente: agenda settimanale delle lezioni con ore libere, ore tolte dalla disponibilità, prenotazioni degli studenti senza pagamento e lezioni a pagamento dal sito. Si tocca una casella per togliere o riaprire un’ora, si trascina una lezione prenotata su un’altra ora per spostarla, in attesa della conferma dello studente, e con «Aggiungi lezione» il docente inserisce a mano lezioni individuali e lezioni di gruppo, un giorno solo oppure ogni settimana; due impaginazioni, Settimana ed Elenco. Dati di esempio. Calendario prenotazioni, gestionale lezioni.">')
   .replace(segno, `<script>var __name = function (f) { return f; };(${finto.toString()})(${JSON.stringify(quadro).replace(/</g, '\\u003c')}, ${JSON.stringify(ids)});</script>\n${segno}`);
 writeFileSync(join(out, 'index.html'), html);
 console.log('scritto', join(out, 'index.html'), html.length, 'caratteri;', quadro.righe.length, 'iscrizioni');

@@ -192,6 +192,7 @@ button.or-c{cursor:pointer}button.or-c:focus-visible{outline:2px solid #1d4ed8;o
 .or-pag{background:#dff3e6;color:#14532d;box-shadow:inset 3px 0 0 #16a34a}
 .or-att{background:#fff4cc;color:#78350f;box-shadow:inset 3px 0 0 #ea7a0c}
 .or-imp{background:#e2e8f0;color:#475569}
+.or-gru{background:#efe9fd;color:#4c1d95;box-shadow:inset 3px 0 0 #7c3aed}
 .or-prop{background:#fff4cc;color:#78350f;box-shadow:inset 3px 0 0 #d97706}
 .or-ten{background:repeating-linear-gradient(135deg,#e3ecff 0 6px,#f4f7ff 6px 12px);color:#1e3a8a;box-shadow:inset 0 0 0 1.5px #b9c9f3}
 button.or-ten{cursor:pointer}
@@ -453,7 +454,7 @@ function cliente() {
     if (!Q) return;
     lato();
     $('#titolo').textContent = TITOLI[S.vista] || 'Aula';
-    $('#testa-tasti').innerHTML = S.vista === 'orario' ? (Q.orario ? '<button class="tasto chiaro" data-act="or-base">Orario base e regole</button>' : '')
+    $('#testa-tasti').innerHTML = S.vista === 'orario' ? (Q.orario ? '<button class="tasto chiaro" data-act="or-base">Orario base e regole</button> <button class="tasto" data-act="or-aggiungi">+ Aggiungi lezione</button>' : '')
       : S.vista === 'gruppi' ? '<button class="tasto" data-act="nuovo" data-a="gruppo">+ Nuovo gruppo</button>'
       : S.vista === 'individuali' ? '<button class="tasto chiaro" data-act="indiv-gia">+ Studente che seguo già</button> <button class="tasto" data-act="nuovo" data-a="individuale">+ Nuovo studente</button>'
         : '<button class="tasto chiaro" data-act="nuovo" data-a="gruppo">+ Gruppo</button> <button class="tasto" data-act="nuovo" data-a="individuale">+ Studente</button>';
@@ -493,6 +494,8 @@ function cliente() {
   // ---------- Orario prenotabile (22/12/2026, richiesta di Carmine) ----------
   // Una casella per ogni ora: libera (per gli studenti individuali, per il sito a pagamento o per entrambi), tolta da Carmine,
   // prenotata da uno studente individuale (senza pagamento), prenotata a pagamento dal sito, impegno del calendario Google.
+  // Inserimento a mano (26/12/2026, richiesta di Carmine): «+ Aggiungi lezione» mette in tabella una lezione individuale (casella blu,
+  // vale come una prenotazione) o una lezione di gruppo (casella viola, la vede solo lui), un giorno solo oppure ogni settimana.
   // I dati arrivano già in ora italiana, con la chiave «AAAA-MM-GGTHH»: qui non si fanno conti sui fusi orari.
   const GS_BREVI = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
   const GS_LUNGHI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
@@ -517,6 +520,8 @@ function cliente() {
     if (te) return { ...s, t: 'tenuta', d: te };
     const pg = O.pagate.find((x) => x.k === k);
     if (pg) return { ...s, t: pg.attesa ? 'attesa' : 'pagamento', d: pg };
+    const gr = (O.gruppi || []).find((x) => x.k === k);
+    if (gr) return { ...s, t: 'gruppo', d: gr };
     if (O.impegni.includes(k)) return { ...s, t: 'impegno' };
     const rosso = !!(O.feste && O.feste[g]); // festività: niente orario, resta solo un'ora aperta apposta con «+»
     const stud = (!rosso && (O.base[gs] || []).includes(h)) || O.aperte.includes(k);
@@ -529,12 +534,14 @@ function cliente() {
     const ora = chip ? '<time>' + oraT(s.h) + '</time>' : '', pas = s.passata ? ' or-pas' : '';
     // Una lezione prenotata e non ancora cominciata si trascina su un'altra ora (data-drag); le ore su cui si può lasciare hanno data-posa.
     if (s.t === 'prenotata') return '<button class="or-c ' + (s.d.prima ? 'or-prop' : 'or-pre') + pas + '" data-act="or-pren" data-a="' + esc(s.d.id) + '"' + (s.passata ? '' : ' data-drag="' + esc(s.d.id) + '"')
-      + ' title="' + (s.d.prima ? 'Spostata da te: ' + esc(s.d.nome) + ' non ha ancora risposto' : 'Prenotata da ' + esc(s.d.nome + ' ' + s.d.cognome) + ', senza pagamento') + (s.passata ? '' : '. Trascinala su un’altra ora per spostarla.') + '">' + ora + '<b>' + nomeBreve(s.d) + '</b>'
+      + ' title="' + (s.d.prima ? 'Spostata da te: ' + esc(s.d.nome) + ' non ha ancora risposto' : (s.d.da === 'docente' || s.d.da === 'fisso' ? 'Inserita da te per ' + esc(s.d.nome + ' ' + s.d.cognome) + (s.d.ripete ? ', ogni settimana' : '') : 'Prenotata da ' + esc(s.d.nome + ' ' + s.d.cognome) + ', senza pagamento')) + (s.passata ? '' : '. Trascinala su un’altra ora per spostarla.') + '">' + ora + '<b>' + nomeBreve(s.d) + '</b>'
       + (s.d.prima ? '<small>da confermare</small>' : s.d.nonConfermata ? '<small>non confermata</small>' : chip ? '' : '<small>' + esc(s.d.materia || 'Individuale') + '</small>') + '</button>';
     if (s.t === 'tenuta') return s.passata ? '<span class="or-c or-fuo or-pas"></span>'
       : '<button class="or-c or-ten" data-act="or-pren" data-a="' + esc(s.d.id) + '" data-posa="' + s.k + '" data-solo="' + esc(s.d.id) + '" title="Ora di prima della lezione spostata: resta di ' + esc(s.d.nome) + ' finché non risponde">' + ora + '<b>' + nomeBreve(s.d) + '</b><small>ora di prima</small></button>';
     if (s.t === 'pagamento' || s.t === 'attesa') return '<button class="or-c ' + (s.t === 'attesa' ? 'or-att' : 'or-pag') + pas + '" data-act="or-pag" data-a="' + esc(s.d.id) + '" title="Prenotata a pagamento dal sito">' + ora + '<b>' + nomeBreve(s.d) + '</b>'
       + '<small>' + (s.t === 'attesa' ? 'sta pagando' : chip ? 'a pagamento' : 'a pagamento · ' + euro(s.d.importo || Q.orario.sito.prezzo)) + '</small></button>';
+    if (s.t === 'gruppo') return '<button class="or-c or-gru' + pas + '" data-act="or-gruppo" data-a="' + esc(s.d.id) + '" data-b="' + s.k + '" title="Lezione di gruppo inserita da te' + (s.d.ripete ? ', ogni settimana' : '') + ': l’ora non è prenotabile">'
+      + ora + '<b>' + esc(s.d.nome) + '</b>' + (chip ? '<small>gruppo</small>' : '<small>' + (s.d.ripete ? 'Gruppo · ogni settimana' : 'Gruppo') + '</small>') + '</button>';
     if (s.t === 'impegno') return '<span class="or-c or-imp' + pas + '" title="Impegno nel tuo Google Calendar: l’ora non è prenotabile">' + ora + '<b>Impegno</b>' + (chip ? '' : '<small>Google Calendar</small>') + '</span>';
     if (s.t === 'fuori') return s.passata || chip ? '<span class="or-c or-fuo' + pas + '"></span>'
       : '<button class="or-c or-fuo" data-posa="' + s.k + '" data-act="or-slot" data-a="' + s.k + '" data-b="aperto" title="Fuori dall’orario base. Tocca per aprirla ai tuoi studenti solo questo giorno." aria-label="Apri le ' + oraT(s.h) + ' di ' + gLungo(s.g) + '">+</button>';
@@ -551,7 +558,7 @@ function cliente() {
     const max = Math.max(1, O.regole.settimane);
     S.orSett = Math.min(Math.max(0, S.orSett), max - 1);
     const lun = gPiu(Q.oggi, -((gSett(Q.oggi) + 6) % 7) + 7 * S.orSett);
-    const occupati = [...O.prenotate, ...O.pagate].map((x) => x.k).concat(O.aperte);
+    const occupati = [...O.prenotate, ...O.pagate, ...(O.gruppi || [])].map((x) => x.k).concat(O.aperte);
     const giorni = [];
     for (let i = 0; i < 7; i++) {
       const g = gPiu(lun, i);
@@ -592,6 +599,7 @@ function cliente() {
     const legenda = '<div class="or-leg"><span><i style="background:#e3ecff;box-shadow:inset 3px 0 0 #1d4ed8"></i>Prenotata da un tuo studente, senza pagamento: si trascina su un’altra ora</span>'
       + (O.prenotate.some((x) => x.prima) ? '<span><i style="background:#fff4cc;box-shadow:inset 3px 0 0 #d97706"></i>Spostata da te: aspetta la risposta</span>'
         + '<span><i style="background:repeating-linear-gradient(135deg,#e3ecff 0 4px,#f4f7ff 4px 8px);box-shadow:inset 0 0 0 1.5px #b9c9f3"></i>Ora di prima, tenuta per lo studente</span>' : '')
+      + ((O.gruppi || []).length ? '<span><i style="background:#efe9fd;box-shadow:inset 3px 0 0 #7c3aed"></i>Lezione di gruppo, inserita da te</span>' : '')
       + '<span><i style="background:#dff3e6;box-shadow:inset 3px 0 0 #16a34a"></i>Prenotata a pagamento dal sito</span>'
       + '<span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #cbd5e1"></i>Libera: un tocco la toglie</span>'
       + '<span><i style="background:repeating-linear-gradient(135deg,#dfe3ea 0 4px,#f6f7f9 4px 8px)"></i>Tolta da te: un tocco la riapre</span>'
@@ -599,7 +607,7 @@ function cliente() {
     if (S.orModo === 'elenco') {
       return h + '<div class="scatola">' + giorni.map((g) => {
         const sl = ore.map((hh) => slotOr(g, hh)).filter((s) => s.t !== 'fuori' && !(s.passata && (s.t === 'libera' || s.t === 'chiusa')));
-        const np = sl.filter((s) => s.t === 'prenotata' || s.t === 'pagamento' || s.t === 'attesa').length, nl = sl.filter((s) => s.t === 'libera' && !s.passata).length;
+        const np = sl.filter((s) => s.t === 'prenotata' || s.t === 'pagamento' || s.t === 'attesa' || (s.t === 'gruppo' && s.d.inizio === s.k)).length, nl = sl.filter((s) => s.t === 'libera' && !s.passata).length;
         return '<div class="or-el"><div class="or-el-t"><b' + (g === Q.oggi ? ' style="color:#1d4ed8"' : '') + '>' + gLungo(g) + '</b><small>' + (np ? np + (np === 1 ? ' lezione' : ' lezioni') : 'nessuna lezione')
           + ' · ' + nl + (nl === 1 ? ' ora libera' : ' ore libere') + '</small>' + tastoGiorno(g) + '</div>'
           + '<div class="or-chips">' + (sl.map((s) => casellaOr(s, true)).join('') || '<span style="font-size:13px;color:#64748b">Nessun orario.</span>') + '</div></div>';
@@ -1371,7 +1379,7 @@ function cliente() {
       const g = x.k.slice(0, 10), hh = Number(x.k.slice(11)), passata = x.k <= Q.orario.adesso;
       mostra('<h2>' + esc(x.nome + ' ' + x.cognome) + '</h2><p style="margin:0;font-size:13px;color:#64748b">Lezione individuale' + (x.materia ? ' · ' + esc(x.materia) : '') + '</p>'
         + '<div class="blocco" style="margin-top:12px"><div class="kv"><span>Quando</span><span><b>' + gLungo(g) + ', ' + oraT(hh) + '–' + oraT(hh + 1) + '</b></span></div>'
-        + '<div class="kv"><span>Prenotata</span><span>' + (x.da === 'gm' ? 'da un account GM, per prova' : 'dallo studente, dal suo account') + (x.creato ? ' · ' + esc(quando(x.creato)) : '') + '</span></div>'
+        + '<div class="kv"><span>' + (x.da === 'docente' || x.da === 'fisso' ? 'Inserita' : 'Prenotata') + '</span><span>' + (x.da === 'gm' ? 'da un account GM, per prova' : x.da === 'docente' ? 'da te, a mano' : x.da === 'fisso' ? 'da te, ogni settimana' : 'dallo studente, dal suo account') + (x.creato ? ' · ' + esc(quando(x.creato)) : '') + '</span></div>'
         + '<div class="kv"><span>Pagamento</span><span>nessuno alla prenotazione</span></div>'
         + (x.prima ? '<div class="kv"><span>Spostata da te</span><span>era ' + oraLunga(x.prima) + (x.spostataIl ? ' · ' + esc(quando(x.spostataIl)) : '') + '</span></div>'
           + '<div class="kv"><span>Risposta</span><span><b>lo studente non ha ancora risposto</b></span></div>' : '') + '</div>'
@@ -1381,7 +1389,16 @@ function cliente() {
         + '<p id="op-e" class="errore"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' + (x.studente ? '<button class="tasto" id="op-s">Apri la scheda</button>' : '')
         + (passata ? '' : '<button class="tasto chiaro" id="op-m">Sposta</button>')
         + (!passata && x.prima && x.prima > Q.orario.adesso ? '<button class="tasto chiaro" id="op-r">Rimetti dov’era</button>' : '')
-        + (passata ? '' : '<button class="tasto elimina" id="op-x">Annulla la prenotazione</button>') + chiudiDlg + '</div>');
+        + (passata ? '' : '<button class="tasto elimina" id="op-x">Annulla la prenotazione</button>')
+        + (!passata && x.ripete ? '<button class="tasto elimina" id="op-f">Togli da ogni settimana</button>' : '') + chiudiDlg + '</div>');
+      const bf = dlg.querySelector('#op-f');
+      if (bf) bf.onclick = async () => {
+        if (bf.dataset.sicuro !== '1') { bf.dataset.sicuro = '1'; bf.className = 'tasto elimina-pieno'; bf.textContent = 'Confermi? Si annullano questa lezione e quelle delle settimane dopo; lo studente riceve un’email'; return; }
+        bf.disabled = true;
+        const d = await api('orario-fisso-togli', { id: x.fisso, g, tutte: true });
+        if (d.errore) { dlg.querySelector('#op-e').textContent = d.errore; bf.disabled = false; return; }
+        dlg.close(); carica();
+      };
       if (x.studente) dlg.querySelector('#op-s').onclick = () => { dlg.close(); S.studente = x.studente; disegna(); };
       const bm = dlg.querySelector('#op-m'), br = dlg.querySelector('#op-r');
       if (bm) bm.onclick = () => scegliOraSposta(id);
@@ -1394,6 +1411,75 @@ function cliente() {
         if (d.errore) { dlg.querySelector('#op-e').textContent = d.errore; bx.disabled = false; return; }
         dlg.close(); carica();
       };
+    },
+    // ----- Inserimento a mano (26/12/2026) -----
+    'or-aggiungi': () => {
+      const O = Q.orario, stud = individuali().filter((r) => r.stato !== 'uscito').sort((a, b) => (a.nome + ' ' + a.cognome).localeCompare(b.nome + ' ' + b.cognome, 'it'));
+      const gru = gruppi(); // prima i gruppi in corso, poi quelli chiusi (si riaprono da soli alla prossima lezione)
+      const lun = gPiu(Q.oggi, -((gSett(Q.oggi) + 6) % 7)), giorni = [];
+      for (let i = 0; i < 7 * Math.max(1, O.regole.settimane); i++) { const g = gPiu(lun, i); if (g >= Q.oggi) giorni.push(g); }
+      let tipo = stud.length ? 'individuale' : 'gruppo';
+      const libera = (s) => !s.passata && s.t !== 'prenotata' && s.t !== 'tenuta' && s.t !== 'pagamento' && s.t !== 'attesa' && s.t !== 'gruppo';
+      const menuOre = (g) => { let h = ''; for (let hh = 7; hh <= 21; hh++) { const s = slotOr(g, hh), ok = libera(s);
+        h += '<option value="' + hh + '"' + (ok ? '' : ' disabled') + '>' + oraT(hh) + (s.passata ? ' · passata' : !ok ? ' · occupata' : s.t === 'impegno' ? ' · impegno su Google Calendar' : s.t === 'chiusa' ? ' · tolta da te' : s.t === 'fuori' ? ' · fuori orario' : '') + '</option>'; } return h; };
+      const primaOra = (g) => { for (let hh = 7; hh <= 21; hh++) { const s = slotOr(g, hh); if (libera(s) && s.t === 'libera') return hh; } for (let hh = 7; hh <= 21; hh++) if (libera(slotOr(g, hh))) return hh; return 15; };
+      const g0 = giorni.includes(S.orGiorno) ? S.orGiorno : (giorni.find((g) => g >= lun && g < gPiu(lun, 7 * (S.orSett + 1)) && g >= gPiu(lun, 7 * S.orSett)) || giorni[0]);
+      const NOTE = { individuale: 'Vale come una prenotazione: lo studente riceve un’email, la vede nel suo account e può disdirla. Se non viene disdetta, quando comincia si conta come lezione fatta.',
+        gruppo: 'La vedi solo tu nell’Aula. In quell’ora gli studenti individuali e il sito non possono prenotare. La lezione del gruppo si conta come sempre, con la tua entrata in Meet.' };
+      const menuChi = () => (tipo === 'gruppo' ? gru.map((c) => '<option value="' + c.id + '">' + esc(c.nome + (c.materia && c.materia !== c.nome ? ' · ' + c.materia : '') + (c.stato === 'chiuso' ? ' · chiuso' : '')) + '</option>')
+        : stud.map((r) => '<option value="' + r.corso + '" data-s="' + r.studente + '">' + esc(r.nome + ' ' + r.cognome + (corsoDi(r.corso)?.materia ? ' · ' + corsoDi(r.corso).materia : '')) + '</option>')).join('');
+      mostra('<h2>Aggiungi una lezione</h2><div class="segm" role="group" aria-label="Tipo di lezione" style="margin-top:10px;display:inline-flex"><button type="button" id="ag-ti">Lezione individuale</button><button type="button" id="ag-tg">Gruppo</button></div>'
+        + '<label for="ag-chi" id="ag-chi-l"></label><select id="ag-chi"></select>'
+        + '<div class="griglia2"><div><label for="ag-g">Giorno</label><select id="ag-g">' + giorni.map((g) => '<option value="' + g + '"' + (g === g0 ? ' selected' : '') + '>' + gLungo(g) + '</option>').join('') + '</select></div>'
+        + '<div><label for="ag-h">Ora di inizio</label><select id="ag-h"></select></div>'
+        + '<div><label for="ag-o">Durata</label><select id="ag-o"><option value="1">1 ora</option><option value="2">2 ore</option><option value="3">3 ore</option></select></div>'
+        + '<div><label for="ag-r">Ripetizione</label><select id="ag-r"><option value="0">Solo questo giorno</option><option value="1">Ogni settimana</option></select></div></div>'
+        + '<p id="ag-n" style="font-size:12.5px;color:#475569;line-height:1.5;margin:12px 0 0"></p><p id="ag-e" class="errore"></p>'
+        + '<div style="display:flex;gap:8px;margin-top:10px"><button class="tasto" id="ag-ok">Aggiungi</button>' + chiudiDlg + '</div>');
+      const q = (id) => dlg.querySelector('#ag-' + id);
+      const ore = () => { const v = q('h').value; q('h').innerHTML = menuOre(q('g').value); const o = [...q('h').options].find((x) => x.value === v && !x.disabled); q('h').value = o ? v : String(primaOra(q('g').value)); };
+      const cambia = (t) => {
+        tipo = t; q('ti').className = t === 'individuale' ? 'sel' : ''; q('tg').className = t === 'gruppo' ? 'sel' : '';
+        q('chi-l').textContent = t === 'gruppo' ? 'Gruppo' : 'Studente'; q('chi').innerHTML = menuChi(); q('n').textContent = NOTE[t];
+        const vuoto = !(t === 'gruppo' ? gru : stud).length;
+        q('e').textContent = vuoto ? (t === 'gruppo' ? 'Non ci sono gruppi: creane uno da «Gruppi».' : 'Non ci sono studenti individuali attivi.') : '';
+        q('ok').disabled = vuoto;
+      };
+      q('ti').onclick = () => cambia('individuale'); q('tg').onclick = () => cambia('gruppo'); q('g').onchange = ore;
+      ore(); cambia(tipo);
+      q('ok').onclick = async (e) => {
+        const sel = q('chi').selectedOptions[0];
+        if (!sel) return;
+        e.target.disabled = true; q('e').textContent = '';
+        const d = await api('orario-aggiungi', { tipo, corso: sel.value, studente: sel.dataset.s || '', g: q('g').value, h: Number(q('h').value), ore: Number(q('o').value), ripete: q('r').value === '1' });
+        if (d.errore) { q('e').textContent = d.errore; e.target.disabled = false; return; }
+        const altre = [...(d.conflitti || []), ...(d.saltate || [])];
+        if (!altre.length) { dlg.close(); carica(); return; }
+        // nelle settimane dopo l'ora è già di un'altra lezione: quella lezione resta, qui si dice dove
+        mostra('<h2>Aggiunta</h2><p style="font-size:14px;line-height:1.5;margin:8px 0 0">' + (tipo === 'gruppo' ? 'In queste ore c’è già un’altra lezione, che resta al suo posto:' : 'In queste ore c’è già un’altra lezione: lì la lezione fissa non è stata messa.') + '</p>'
+          + '<div class="blocco" style="margin-top:10px">' + altre.map((k) => '<div class="kv"><span>' + oraLunga(k) + '</span><span></span></div>').join('') + '</div><div style="margin-top:14px"><button class="tasto" data-act="chiudi-dlg">Chiudi</button></div>');
+        carica();
+      };
+    },
+    'or-gruppo': (id, k) => {
+      const x = (Q.orario.gruppi || []).find((p) => p.id === id && p.k === k);
+      if (!x) return;
+      const g = x.inizio.slice(0, 10), h0 = Number(x.inizio.slice(11)), passata = k <= Q.orario.adesso;
+      mostra('<h2>' + esc(x.nome) + '</h2><p style="margin:0;font-size:13px;color:#64748b">Lezione di gruppo' + (x.materia && x.materia !== x.nome ? ' · ' + esc(x.materia) : '') + '</p>'
+        + '<div class="blocco" style="margin-top:12px"><div class="kv"><span>Quando</span><span><b>' + gLungo(g) + ', ' + oraT(h0) + '–' + oraT(h0 + x.ore) + '</b></span></div>'
+        + '<div class="kv"><span>Ripetizione</span><span>' + (x.ripete ? 'ogni settimana' : 'solo questo giorno') + '</span></div>'
+        + '<div class="kv"><span>Inserita</span><span>da te, a mano</span></div></div>'
+        + '<p style="font-size:12px;color:#64748b;margin:10px 0 0">La vedi solo tu. In quest’ora gli studenti individuali e il sito non possono prenotare. La lezione si conta con la tua entrata in Meet.</p>'
+        + '<p id="og-e" class="errore"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="tasto" id="og-a">Apri il gruppo</button>'
+        + (passata ? '' : x.ripete ? '<button class="tasto elimina" id="og-1">Togli solo questo giorno</button><button class="tasto elimina" id="og-t">Togli da ogni settimana</button>' : '<button class="tasto elimina" id="og-1">Togli</button>') + chiudiDlg + '</div>');
+      dlg.querySelector('#og-a').onclick = () => { dlg.close(); vai('gruppi', x.corso); };
+      const togli = (b, tutte) => { if (b) b.onclick = async () => {
+        b.disabled = true;
+        const d = await api('orario-fisso-togli', { id, g, tutte });
+        if (d.errore) { dlg.querySelector('#og-e').textContent = d.errore; b.disabled = false; return; }
+        dlg.close(); carica();
+      }; };
+      togli(dlg.querySelector('#og-1'), false); togli(dlg.querySelector('#og-t'), true);
     },
     'or-pag': (id) => {
       const x = Q.orario.pagate.find((p) => p.id === id);

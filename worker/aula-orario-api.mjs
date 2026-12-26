@@ -4,6 +4,8 @@
 //  - apiOrarioStudente: /api/aula/orario (ore libere e prenotazioni dello studente), /prenota, /disdici, /proposta;
 //  - spostamento (25/12/2026): `orario-sposta` è l'azione di Carmine (trascinamento nel pannello), `/proposta` la risposta dello
 //    studente (conferma o rifiuta), `proposteScadute` chiude nel calendario le proposte rimaste senza risposta;
+//  - inserimento a mano (26/12/2026): `orario-aggiungi` (lezione individuale o di gruppo, un giorno solo oppure ogni settimana) e
+//    `orario-fisso-togli`; `eventiMancanti` mette nel calendario le lezioni inserite da Carmine che non hanno ancora l'evento;
 // Le ore prenotate e non disdette si contano come fatte dal cron dell'Aula (verificaLezioniMeet → /aula-orario-attiva).
 // Ogni prenotazione diventa un evento nel Google Calendar di Carmine (così la vede anche dal telefono e l'ora
 // risulta occupata per il calendario a pagamento); con la disdetta l'evento si cancella.
@@ -26,11 +28,11 @@ async function impegniGoogle(env, aDO, da, a) {
   for (const b of busy) for (let t = Math.floor(b.inizio / ORA_MS) * ORA_MS; t < b.fine; t += ORA_MS) chiavi.add(chiaveDa(Math.max(t, b.inizio)));
   return [...chiavi];
 }
-async function creaEvento(env, aDO, p, nome) {
+async function creaEvento(env, aDO, p, nome, docente) {
   const g = p.k.slice(0, 10), h = Number(p.k.slice(11, 13)), due = (n) => String(n).padStart(2, '0');
   const ev = await google(env, aDO, 'POST', `/calendars/${calendario(env)}/events`, {
     summary: `Lezione · ${nome}${p.corso ? '' : ' (prova GM)'}`,
-    description: `Lezione individuale${p.corso?.materia ? ' di ' + p.corso.materia : ''} prenotata dallo studente dal suo account, senza pagamento.`
+    description: `Lezione individuale${p.corso?.materia ? ' di ' + p.corso.materia : ''} ${docente ? 'inserita da te nell’Orario dell’Aula' : 'prenotata dallo studente dal suo account'}, senza pagamento.`
       + (p.corso?.meet ? `\nStanza: ${p.corso.meet}` : '') + `\nOrario dell'Aula: ${SITO}/admin/aula#orario`,
     location: p.corso?.meet || undefined,
     start: { dateTime: `${g}T${due(h)}:00:00`, timeZone: 'Europe/Rome' },
@@ -50,6 +52,23 @@ const spostaEvento = (env, aDO, x, attesa) => {
     end: { dateTime: `${g}T${due(h + 1)}:00:00`, timeZone: 'Europe/Rome' },
   }).catch(registra('evento'));
 };
+// Lezioni inserite da Carmine nell'Orario (a mano o da una ripetizione settimanale) senza evento nel calendario: lo crea adesso.
+// Chiamata subito dopo l'inserimento e a ogni giro del cron (daCalendario di /aula-orario-attiva). Senza Google collegato non fa nulla.
+export async function eventiMancanti(env, aDO, lista) {
+  if (!lista?.length || !(await tokenGoogle(env, aDO).catch(() => null))) return 0;
+  let fatti = 0;
+  for (const p of lista) {
+    const evento = await creaEvento(env, aDO, p, p.nome || 'studente', true).catch(registra('evento'));
+    if (!evento) break; // Google non risponde: si riprova al prossimo giro
+    await aDO(env, '/aula-orario-evento', { id: p.id, evento });
+    fatti++;
+  }
+  return fatti;
+}
+const GIORNI_SETT = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+const oraDue = (h) => String(h).padStart(2, '0') + ':00';
+// «mercoledì 13 gennaio, 15:00-17:00» per una lezione di più ore
+const quandoOre = (k, ore) => quandoOra(k).replace(/-\d{2}:00$/, '-' + oraDue(Number(k.slice(11, 13)) + ore));
 const ACCOUNT = ['Apri il tuo account', SITO + '/account#prenota-lezione'];
 const saluto = (x) => `Ciao${x.nome ? ' ' + x.nome : ''},`;
 // A Carmine: la risposta dello studente a uno spostamento (EMAIL_AVVISI; senza il segreto non parte nulla).
@@ -105,6 +124,38 @@ export async function azioneOrario(env, aDO, azione, c, ctx) {
         ['Rispondi alla proposta', SITO + '/account#prenota-lezione']);
       ctx.waitUntil(Promise.all([spostaEvento(env, aDO, x, !r.ritirata), messaggio.catch(registra('email'))]));
       return { ok: true, ritirata: Boolean(r.ritirata) };
+    }
+    case 'orario-aggiungi': { // inserimento a mano: lezione individuale (vale come una prenotazione) o lezione di gruppo (solo nell'Aula)
+      const tipo = c.tipo === 'gruppo' ? 'gruppo' : 'individuale';
+      const r = await aDO(env, '/aula-orario-inserisci', { tipo, corso: String(c.corso || ''), studente: String(c.studente || ''), g: String(c.g || ''), h: Number(c.h), ore: Number(c.ore) || 1, ripete: Boolean(c.ripete) });
+      if (!r.ok) return { errore: { ora: 'Scegli giorno e ora.', passata: 'Quell’ora è già passata.', corso: tipo === 'gruppo' ? 'Gruppo non trovato.' : 'Studente non trovato fra gli individuali attivi.',
+        occupata: 'Alle ' + oraDue(Number(String(r.k || '').slice(11, 13))) + ' c’è già un’altra lezione.' }[r.motivo] || 'Non sono riuscito ad aggiungerla.' };
+      if (tipo === 'gruppo') return { ok: true, conflitti: r.conflitti || [] };
+      const x = r.studente, mat = r.corso.materia ? ' di ' + r.corso.materia : '', primo = r.g + 'T' + String(r.h).padStart(2, '0');
+      const fine = 'Un’ora fissata e non disdetta conta come lezione svolta.';
+      const messaggio = r.ripete
+        ? email(env, x.email, `Lezione fissata ogni ${GIORNI_SETT[new Date(r.g + 'T12:00:00Z').getUTCDay()]} alle ${oraDue(r.h)}`, [saluto(x),
+          `Carmine ha fissato la lezione${mat} ogni settimana, a partire da ${quandoOre(primo, r.ore)}.`,
+          'Le lezioni compaiono nel tuo account. All’ora della lezione si entra dal tasto «Entra in lezione».',
+          'Se una settimana hai un imprevisto, quella lezione si disdice dal tuo account fino all’inizio. ' + fine], ACCOUNT)
+        : email(env, x.email, 'Lezione fissata: ' + quandoOre(primo, r.ore), [saluto(x), `Carmine ha fissato la lezione${mat} per ${quandoOre(primo, r.ore)}.`,
+          'All’ora della lezione si entra dal tasto «Entra in lezione» del tuo account.',
+          'Se hai un imprevisto, la lezione si disdice dal tuo account fino all’inizio. ' + fine], ACCOUNT);
+      const nome = [x.nome, x.cognome].filter(Boolean).join(' ');
+      ctx.waitUntil(Promise.all([eventiMancanti(env, aDO, r.nuove.map((n) => ({ ...n, nome, corso: r.corso }))).catch(registra('eventi')), messaggio.catch(registra('email'))]));
+      return { ok: true, saltate: r.saltate || [] };
+    }
+    case 'orario-fisso-togli': { // lezione di gruppo tolta (quel giorno o da lì in poi), oppure ripetizione individuale fermata
+      const r = await aDO(env, '/aula-orario-fisso-togli', { id: String(c.id || ''), g: String(c.g || ''), tutte: Boolean(c.tutte) });
+      if (!r.ok) return { errore: 'Questa voce non c’è più.' };
+      if (r.tipo === 'individuale') {
+        const x = r.studente, n = r.annullate.length;
+        ctx.waitUntil(Promise.all([...r.annullate.map((p) => togliEvento(env, aDO, p.evento)),
+          email(env, x.email, 'Lezione settimanale tolta', [saluto(x), `la lezione fissa del ${GIORNI_SETT[r.gs]} alle ${oraDue(r.h)} è stata tolta da Carmine`
+            + (n ? `, a partire da ${quandoOra(r.annullate[0].k)}.` : '.'), 'Dal tuo account puoi prenotare un’altra ora.'], ['Prenota un’altra ora', SITO + '/account#prenota-lezione']).catch(registra('email'))]));
+        return { ok: true, annullate: n };
+      }
+      return { ok: true };
     }
     case 'orario-disdici': {
       const r = await aDO(env, '/aula-orario-disdici', { id: String(c.id || ''), docente: true });
