@@ -40,7 +40,7 @@ const argomenti = datiArgomenti.filter(a => a.n > 0).map(a => ({ ...a, href: usa
 const tradotte = (en || es) && !usa ? new Set((await getCollection(es ? 'dafare_es' : 'dafare_en', (v) => v.id.startsWith(materia + '/'))).map((v) => v.id)) : undefined;
 const pronta = !usa && argomenti.length > 0 && (!tradotte || dafare.filter((v) => v.id.startsWith(materia + '/')).every((v) => tradotte.has(v.id)));
 const hrefMateria = (section: string) => usa ? url(courseUrl(materia) + '/' + section) : link(lingua, `/${materia}/${section}`);
-const hrefSblocca = es ? link('it', `/${materia}/sblocca`) + '?lingua=it' : hrefMateria('sblocca');
+const hrefSblocca = es && !m.prezzo ? link('es', `/accedi?nuovo=1&dopo=${encodeURIComponent(hrefMateria('simulazione'))}`) : hrefMateria('sblocca');
 const T = es ? {
   titolo: nomiProve.simulazione, sopra: nomiProve.ripasso,
   sommario: `Examen con tiempo limitado y ejercicios de distintos temas de ${m.titolo}, elegidos al azar entre los ejercicios para practicar. Al entregar el examen, se muestran las soluciones si has desbloqueado la asignatura. Evalúa cada ejercicio como correcto, parcialmente correcto o incorrecto. La puntuación se expresa sobre 30.`,

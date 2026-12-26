@@ -48,10 +48,11 @@ const pagine = Object.fromEntries(LINGUE_CATALOGO.map((lingua) => [lingua, new S
   ...MATERIE.filter((m) => m.attiva && Object.hasOwn(CATALOGHI_LOCALIZZATI[lingua].materie, m.slug)).map((m) => `/${m.slug}`),
 ])])) as Record<LinguaCatalogo, Set<string>>;
 
-for (const path of ['/formulari', '/teoremi', '/definizioni']) pagine.es.add(path);
+for (const path of ['/formulari', '/teoremi', '/definizioni', '/domande-a-tempo', '/acquisto']) pagine.es.add(path);
 for (const m of MATERIE_ES_COMPLETE) {
   if (!pagine.es.has('/' + m)) continue;
   for (const path of [
+    ...(MATERIE.some((x) => x.slug === m && x.prezzo) ? [`/${m}/sblocca`] : []),
     ...(Object.hasOwn(STUDIO_GUIDATO, m) ? [`/studio-guidato/${m}`] : []),
     ...(FORMULARI_ES.includes(m) ? [`/formulari/${m}`, `/formulari/${m}/stampa`] : []),
     `/${m}/teoremi`, `/${m}/simulazione`, `/${m}/esercizi-svolti-gratuiti`,

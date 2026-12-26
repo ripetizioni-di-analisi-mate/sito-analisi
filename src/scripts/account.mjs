@@ -94,7 +94,7 @@ export function avviaAccount(root) {
     const acquistate = new Set(io.materie || []);
     for (const m of materie.filter((m) => acquistate.has(m.slug))) lista.append(rigaContenuto(m.titolo, m.href || `${pref}/${m.slug}`));
     // «Tutti i PDF dei post di Instagram» comprati da soli (08/12/2026): la pagina è solo in italiano
-    if (acquistate.has('post-instagram')) lista.append(rigaContenuto('Tutti i PDF dei post di Instagram', '/post-instagram'));
+    if (acquistate.has('post-instagram')) lista.append(rigaContenuto(es ? 'Todos los PDF de las publicaciones de Instagram (en italiano)' : 'Tutti i PDF dei post di Instagram', '/post-instagram'));
     const haVideo = [...acquistate].some((m) => m.startsWith('video-'));
     q('materie-vuote').hidden = lista.children.length > 0 || haVideo;
     lista.hidden = lista.children.length === 0;
@@ -104,10 +104,12 @@ export function avviaAccount(root) {
         for (const v of d.videocorsi || []) {
           let drive = null;
           try { const u = new URL(v.drive); if (u.protocol === 'https:') drive = u.href; } catch { /* link non ancora disponibile */ }
-          const li = rigaContenuto(v.titolo, drive, true);
+          const tituloEs = v.slug === 'analisi-1-e-2' ? 'Cálculo I y II' : v.slug === 'algebra' ? 'Álgebra' : materie.find((m) => m.slug === v.slug)?.titolo;
+          const titolo = es && tituloEs ? `Videocurso de ${tituloEs}` : v.titolo;
+          const li = rigaContenuto(titolo, drive, true);
           if (!root.querySelector('#videocorsi')) li.id = 'videocorsi';
           li.querySelector('.contenuto-account-nome').append(elemento('small', 'contenuto-account-nota', fr ? `${v.lezioni} séances avec vidéos et PDF (en italien)` : es ? `${v.lezioni} clases con vídeo y PDF (en italiano)` : de ? `${v.lezioni} Unterrichtsstunden mit Video und PDF (Italienisch)` : en ? `${v.lezioni} lessons with video and PDF` : `${v.lezioni} lezioni con video e PDF`));
-          if (drive) { const a = li.querySelector('a'); a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', `${s.videoApri}: ${v.titolo}`); }
+          if (drive) { const a = li.querySelector('a'); a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', `${s.videoApri}: ${titolo}`); }
           const nota = elemento('p', 'contenuto-video-dettagli', drive ? `${s.videoNota} (${io.email})` : s.videoAttesa);
           li.append(nota); lista.append(li);
         }
@@ -299,7 +301,10 @@ export function avviaAccount(root) {
       });
       mostraPreferenzeEmail(d);
       if (!d.inAttesa && !d.errore) esito(esitoEmail, fr ? 'Préférences enregistrées.' : es ? 'Preferencias guardadas.' : de ? 'Einstellungen gespeichert.' : en ? 'Preferences saved.' : 'Preferenze salvate.');
-    } catch (error) { esito(esitoEmail, error.message, true); }
+    } catch (error) {
+      const messaggio = error.status === 401 ? 'Tu sesión ha caducado. Vuelve a iniciar sesión.' : 'No se pudieron guardar las preferencias de correo. Vuelve a intentarlo.';
+      esito(esitoEmail, es ? messaggio : error.message, true);
+    }
     finally { pulsante.disabled = false; }
   });
 

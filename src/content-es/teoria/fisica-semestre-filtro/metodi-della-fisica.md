@@ -14,15 +14,15 @@ Medir una longitud significa compararla con una longitud elegida como referencia
 :::definizione{#grandezze titolo="Magnitudes físicas y Sistema Internacional"}
 Una **cantidad física** es una propiedad de un objeto o fenómeno que puede ser medido, es decir, expresado con un número y una unidad. La longitud, la masa y el tiempo son cantidades físicas. El **Sistema Internacional** (SI) es el conjunto de unidades utilizadas en todo el mundo. Tiene siete unidades base.
 
-| Base quantity | Unit | Symbol |
+| Magnitud fundamental | Unidad | Símbolo |
 | --- | --- | --- |
-| Length | metre | $\mathrm{m}$ |
-| Mass | kilogram | $\mathrm{kg}$ |
-| Time | second | $\mathrm{s}$ |
-| Electric current | ampere | $\mathrm{A}$ |
-| Thermodynamic temperature | kelvin | $\mathrm{K}$ |
-| Amount of substance | mole | $\mathrm{mol}$ |
-| Luminous intensity | candela | $\mathrm{cd}$ |
+| Longitud | metro | $\mathrm{m}$ |
+| Masa | kilogramo | $\mathrm{kg}$ |
+| Tiempo | segundo | $\mathrm{s}$ |
+| Intensidad de corriente eléctrica | amperio | $\mathrm{A}$ |
+| Temperatura termodinámica | kelvin | $\mathrm{K}$ |
+| Cantidad de sustancia | mol | $\mathrm{mol}$ |
+| Intensidad luminosa | candela | $\mathrm{cd}$ |
 
 Todas las demás unidades se obtienen multiplicando y dividiendo las unidades base, y se denominan **unidades derivadas**. La rapidez es una longitud dividida por un tiempo, y, por tanto, se mide en $\mathrm{m/s}$. Algunas unidades derivadas tienen un nombre propio: el newton para la fuerza, $\mathrm{N}=\mathrm{kg\,m/s^2}$, el julio para la energía, $\mathrm{J}=\mathrm{N\,m}$, y el pascal para la presión, $\mathrm{Pa}=\mathrm{N/m^2}$.
 :::
@@ -199,7 +199,7 @@ Dado que $360^\circ=2\pi\,\mathrm{rad}$, para ir de grados a radianes uno multip
 
 Los valores a recordar son los siguientes.
 
-| Angle | Sine | Cosine |
+| Ángulo | Seno | Coseno |
 | --- | --- | --- |
 | $30^\circ$ | $\dfrac12$ | $\dfrac{\sqrt3}{2}$ |
 | $45^\circ$ | $\dfrac{\sqrt2}{2}$ | $\dfrac{\sqrt2}{2}$ |

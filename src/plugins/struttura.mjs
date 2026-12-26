@@ -573,7 +573,7 @@ export function struttura(a, inglese = false) {
 
   const marker = (nome, classe, dim) => `<marker id="${id}-${nome}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${dim}" markerHeight="${dim}" orient="auto-start-reverse"><path class="${classe}" d="M0 0 L10 5 L0 10 z"/></marker>`;
   const larghezza = Math.min(560, Math.round((360 * W) / H));
-  const descr = a.titolo || (inglese ? 'Engineering diagram' : 'Schema della struttura');
+  const descr = a.titolo || (a.spagnolo ? 'Esquema de la estructura' : inglese ? 'Engineering diagram' : 'Schema della struttura');
   return `<figure class="grafico struttura"><svg viewBox="0 0 ${W} ${H}" style="max-width: ${larghezza}px" role="img" aria-label="${esc(testoSemplice(descr))}">
 <defs><pattern id="${id}-campitura" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="campitura" x1="0" y1="0" x2="0" y2="7"/></pattern>${marker('forza', 'punta-forza', 6)}${marker('reazione', 'punta-reazione', 6)}${marker('carico', 'punta-carico', 5)}${marker('sottile', 'punta-sottile', 7)}</defs>
 ${svg}

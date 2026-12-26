@@ -14,7 +14,7 @@ function attiva(fig: HTMLElement) {
   const pezzo = (nome: string) => fig.querySelector<HTMLElement>(`.simboli-banca [data-pezzo="${nome}"]`)?.innerHTML || '';
   const ridisegna = () => {
     const svg = fig.querySelector('svg');
-    if (svg) svg.outerHTML = disegnaSvg(figuraSimboli(stato.k, stato.s), id);
+    if (svg) svg.outerHTML = disegnaSvg({ ...figuraSimboli(stato.k, stato.s), spagnolo: stato.es }, id);
     formula.innerHTML = `<span>${pezzo(`s${stato.k}`)}</span><span>${pezzo(`r${stato.s}`)}</span><span>${pezzo(`d${stato.k}`)}</span>`;
     const letture = lettureSimboli(stato.k, stato.s, stato.en, stato.es) as Record<string, string>;
     fig.querySelectorAll<HTMLElement>('[data-lettura]').forEach((el) => { el.textContent = letture[el.dataset.lettura || ''] || ''; });

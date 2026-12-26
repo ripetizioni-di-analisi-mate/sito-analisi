@@ -18,7 +18,7 @@ En la declaración "Si un paquete pesa más de $20$ kg, se aplica un recargo", q
 :::teorema{#quando-e-falsa titolo="Cuándo es falsa una implicación"}
 La implicación "si $A$, entonces $B$" es falsa en un solo caso, cuando $A$ es verdadero y $B$ es falso. Es cierto en los otros tres casos.
 
-| $A$ | $B$ | if $A$, then $B$ |
+| $A$ | $B$ | si $A$, entonces $B$ |
 | --- | --- | --- |
 | V | V | V |
 | V | F | F |
@@ -79,12 +79,12 @@ Para un entero positivo $n$, ser un múltiplo de $6$ es una condición necesaria
 :::osservazione{#quattro-casi titolo="Los cuatro casos posibles"}
 Para determinar qué tipo de condición $A$ es para $B$, compruebe las dos implicaciones una a la vez.
 
-| if $A$, then $B$ | if $B$, then $A$ | $A$ as a condition for $B$ |
+| si $A$, entonces $B$ | si $B$, entonces $A$ | $A$ como condición para $B$ |
 | --- | --- | --- |
-| holds | does not hold | sufficient but not necessary |
-| does not hold | holds | necessary but not sufficient |
-| holds | holds | necessary and sufficient |
-| does not hold | does not hold | neither necessary nor sufficient |
+| se cumple | no se cumple | suficiente pero no necesaria |
+| no se cumple | se cumple | necesaria pero no suficiente |
+| se cumple | se cumple | necesaria y suficiente |
+| no se cumple | no se cumple | ni necesaria ni suficiente |
 
 Para demostrar que una implicación no se sostiene, basta un **contraejemplo**: un caso en el que el antecedente es verdadero y el consecuente es falso. Para un número entero $n$, "$n$ es un múltiplo de $4$" es una condición suficiente pero no necesaria para "$n$ es par", porque cada múltiplo de $4$ es par, mientras que $6$ es par pero no es un múltiplo de $4$. Por otro lado, "$n$ es un múltiplo de $3$" no es ni una condición necesaria ni suficiente para que "$n$ sea par", porque $3$ es un múltiplo de $3$ y es impar, y $2$ es par y no es un múltiplo de $3$.
 
@@ -97,17 +97,17 @@ Para demostrar que una implicación no se sostiene, basta un **contraejemplo**: 
 :::teorema{#tabella-delle-formulazioni titolo="Formas comunes de expresar una implicación"}
 Las declaraciones en la tabla pueden escribirse como implicaciones. En la columna derecha, la flecha representa "si ..., entonces ...", como en el tema de los conectores, negaciones e implicaciones. Indica desde la condición suficiente hasta la condición necesaria.
 
-| wording | implication |
+| formulación | implicación |
 | --- | --- |
-| if $A$, then $B$ | $A \Rightarrow B$ |
-| $A$ is enough for $B$ | $A \Rightarrow B$ |
-| whenever $A$, $B$ | $A \Rightarrow B$ |
-| $A$ only if $B$ | $A \Rightarrow B$ |
-| for $A$ to hold, $B$ is necessary | $A \Rightarrow B$ |
-| without $B$, there is no $A$ | $A \Rightarrow B$ |
-| $A$ if $B$ | $B \Rightarrow A$ |
-| $A$ unless $B$ | not $B \Rightarrow A$ |
-| $A$ if and only if $B$ | $A \Rightarrow B$ and $B \Rightarrow A$ |
+| si $A$, entonces $B$ | $A \Rightarrow B$ |
+| basta con $A$ para que se cumpla $B$ | $A \Rightarrow B$ |
+| siempre que se cumple $A$, se cumple $B$ | $A \Rightarrow B$ |
+| $A$ solo si $B$ | $A \Rightarrow B$ |
+| para que se cumpla $A$ es necesario que se cumpla $B$ | $A \Rightarrow B$ |
+| sin $B$ no se cumple $A$ | $A \Rightarrow B$ |
+| $A$ si $B$ | $B \Rightarrow A$ |
+| $A$ a menos que $B$ | no $B \Rightarrow A$ |
+| $A$ si y solo si $B$ | $A \Rightarrow B$ y $B \Rightarrow A$ |
 
 Una sola regla determina la dirección de la flecha. Una condición introducida por "si", "es suficiente que" o "cuando quiera" va al comienzo de la flecha. Una condición introducida por "solo si", "es necesario que" o "se requiere que" va al final. La declaración "Se emite un reembolso solo si se envía el recibo", por tanto, se convierte en "reembolso emitido", seguido de la flecha y "recibo enviado"
 :::
@@ -139,12 +139,12 @@ Si $A$ fuera verdadero, entonces por modus ponens $B$ también sería cierto, mi
 :::osservazione{#schema-delle-deduzioni titolo="Comparación de las cuatro deducciones"}
 Dada la premisa "si $A$, entonces $B$" y una segunda premisa sobre solo una de las dos declaraciones, hay cuatro casos.
 
-| premises | conclusion | deduction |
+| premisas | conclusión | razonamiento |
 | --- | --- | --- |
-| $A \Rightarrow B$ and $A$ | $B$ | valid (modus ponens) |
-| $A \Rightarrow B$ and not $B$ | not $A$ | valid (modus tollens) |
-| $A \Rightarrow B$ and $B$ | $A$ | invalid (affirming the consequent) |
-| $A \Rightarrow B$ and not $A$ | not $B$ | invalid (denying the antecedent) |
+| $A \Rightarrow B$ y $A$ | $B$ | válido (modus ponens) |
+| $A \Rightarrow B$ y no $B$ | no $A$ | válido (modus tollens) |
+| $A \Rightarrow B$ y $B$ | $A$ | inválido (afirmación del consecuente) |
+| $A \Rightarrow B$ y no $A$ | no $B$ | inválido (negación del antecedente) |
 
 Las deducciones válidas comienzan con un antecedente verdadero o un falso consecuente. Si en cambio todo lo que sabemos es que el antecedente es falso o que el consecuente es verdadero, nada sigue sobre la otra afirmación.
 :::
@@ -172,9 +172,9 @@ Si "si $A$, entonces $B$" y "si $B$, entonces $C$" se mantienen, entonces "si $A
 :::osservazione{#catene-all-indietro titolo="Recorrido de una cadena en sentido inverso"}
 Reemplazar cada eslabón por su contrarrecíproca nos permite seguir la cadena en la dirección opuesta con todas las declaraciones negadas.
 
-| forward chain | backward chain |
+| cadena directa | cadena en sentido inverso |
 | --- | --- |
-| $A \Rightarrow B \Rightarrow C$ | not $C \Rightarrow$ not $B \Rightarrow$ not $A$ |
+| $A \Rightarrow B \Rightarrow C$ | no $C \Rightarrow$ no $B \Rightarrow$ no $A$ |
 
 Si un empleado que participa en el proyecto toma el curso y todos los que toman el curso reciben el certificado, entonces un empleado sin certificado no tomó el curso y, por tanto, no participa en el proyecto. El hecho dado en una pregunta de examen es a menudo la negación del último enlace. Siguiendo la cadena hacia atrás se obtiene la respuesta mediante aplicaciones repetidas de modus tollens.
 :::

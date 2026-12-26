@@ -18,73 +18,77 @@ interface Props { lingua: Lingua; materia: string; usa?: boolean }
 const { lingua, materia, usa = false } = Astro.props;
 const t = T(lingua);
 const m = usa ? materiaUsa(materia)! : materiaL(lingua, materia);
+const es = lingua === 'es';
 const usCounts = usa ? usContentCounts(materia, m.argomenti.length) : undefined;
-const svolti = usCounts?.worked ?? (await getCollection('svolti')).filter((v) => v.id.startsWith(`${materia}/`)).length;
-const dafare = usCounts?.exercises ?? (await getCollection('dafare')).filter((v) => v.id.startsWith(`${materia}/`)).length;
+const svolti = usCounts?.worked ?? (await getCollection(es ? 'svolti_es' : 'svolti')).filter((v) => v.id.startsWith(`${materia}/`)).length;
+const dafare = usCounts?.exercises ?? (await getCollection(es ? 'dafare_es' : 'dafare')).filter((v) => v.id.startsWith(`${materia}/`)).length;
 const scienza = materia === 'scienza-delle-costruzioni';
 const bocconi = materia === BOCCONI.slug;
 const en = lingua === 'en';
 const domande = scienza || bocconi
-  ? (await getCollection(en ? 'domande_en' : 'domande')).filter((v) => v.id.startsWith(`${materia}/`)).length : 0;
-const hrefDiagnostico = bocconi ? link(lingua, `/${materia}/simulazione#diagnostico`) : '';
+  ? (await getCollection(es ? 'domande_es' : en ? 'domande_en' : 'domande')).filter((v) => v.id.startsWith(`${materia}/`)).length : 0;
+const hrefDiagnostico = es ? `/${materia}/simulazione?lingua=it#diagnostico` : bocconi ? link(lingua, `/${materia}/simulazione#diagnostico`) : '';
 
 // Tabella «Gratis / Accesso completo» (versione B scelta da Carmine il 16/11/2026), per le materie ordinarie.
 // I numeri si contano dai contenuti, così la tabella segue da sola ogni materia.
 const tabella = !usa && !scienza && !bocconi;
 const confronto: { voce: string; gratis: string; completo: string; uguale?: boolean }[] = [];
 if (tabella) {
-  const svoltiM = (await getCollection('svolti')).filter((v) => v.id.startsWith(`${materia}/`));
+  const svoltiM = (await getCollection(es ? 'svolti_es' : 'svolti')).filter((v) => v.id.startsWith(`${materia}/`));
   const svoltiGratis = svoltiM.filter((v) => v.data.gratis).length;
-  const teoria = (await getCollection(en ? 'teoria_en' : 'teoria')).filter((v) => v.id.startsWith(`${materia}/`));
+  const teoria = (await getCollection(es ? 'teoria_es' : en ? 'teoria_en' : 'teoria')).filter((v) => v.id.startsWith(`${materia}/`));
   const conta = (re: RegExp) => teoria.reduce((n, v) => n + ((v.body ?? '').match(re)?.length ?? 0), 0);
   const nDef = conta(/^\s*:{3,4}definizione\b/gm);
   const nTeo = conta(/^\s*:{3,4}(teorema|proposizione)\b/gm);
   const nDim = conta(/^\s*:{3,4}dimostrazione\b/gm);
-  const nDomande = (await getCollection(en ? 'domande_en' : 'domande')).filter((v) => v.id.startsWith(`${materia}/`)).length;
+  const nDomande = (await getCollection(es ? 'domande_es' : en ? 'domande_en' : 'domande')).filter((v) => v.id.startsWith(`${materia}/`)).length;
   const nCap = m.argomenti.length;
-  const conSimulazione = nDomande > 0 && dafare > 0 && m.gruppo !== 'Concorsi' && !['tiec', 'tolc-i', 'tolc-s'].includes(materia);
+  const testIngresso = ['tiec', 'tolc-i', 'tolc-s'].includes(materia);
+  const conSimulazione = nDomande > 0 && dafare > 0 && m.gruppo !== 'Concorsi' && !testIngresso;
+  // Nell'anteprima di questi corsi il Worker offre dieci domande in totale.
+  const mostraCampione = es && (testIngresso || ['matematica-finanziaria', 'statistica', 'analisi-3'].includes(materia));
   const guidato = Boolean((STUDIO_GUIDATO as Record<string, unknown>)[materia]);
-  const capitoli = en ? `All ${nCap} chapters` : `Tutti ${/^(8|11|18|8\d)$/.test(String(nCap)) ? 'gli' : 'i'} ${nCap} capitoli`;
+  const capitoli = es ? `Los ${nCap} temas` : en ? `All ${nCap} chapters` : `Tutti ${/^(8|11|18|8\d)$/.test(String(nCap)) ? 'gli' : 'i'} ${nCap} capitoli`;
   const parti = [
-    nDef && (en ? `${nDef} definitions` : `${nDef} definizioni`),
-    nTeo && (en ? `${nTeo} theorems` : `${nTeo} teoremi`),
-    nDim && (en ? `${nDim} proofs` : `${nDim} dimostrazioni`),
+    nDef && (es ? `${nDef} ${nDef === 1 ? "definición" : "definiciones"}` : en ? `${nDef} definitions` : `${nDef} definizioni`),
+    nTeo && (es ? `${nTeo} ${nTeo === 1 ? "teorema" : "teoremas"}` : en ? `${nTeo} theorems` : `${nTeo} teoremi`),
+    nDim && (es ? `${nDim} ${nDim === 1 ? "demostración" : "demostraciones"}` : en ? `${nDim} proofs` : `${nDim} dimostrazioni`),
   ].filter(Boolean) as string[];
-  const elenco = parti.length > 1 ? `${parti.slice(0, -1).join(', ')} ${en ? 'and' : 'e'} ${parti.at(-1)}` : parti[0];
+  const elenco = parti.length > 1 ? `${parti.slice(0, -1).join(', ')} ${es ? 'y' : en ? 'and' : 'e'} ${parti.at(-1)}` : parti[0];
   confronto.push({
-    voce: en ? 'Theory' : 'Teoria',
-    gratis: en ? 'The beginning of each chapter' : "L'inizio di ogni capitolo",
+    voce: es ? 'Teoría' : en ? 'Theory' : 'Teoria',
+    gratis: es ? 'El inicio de cada tema' : en ? 'The beginning of each chapter' : "L'inizio di ogni capitolo",
     completo: elenco ? `${capitoli}: ${elenco}` : capitoli,
   });
   if (svolti > 0) confronto.push({
-    voce: en ? 'Worked examples' : 'Esercizi svolti',
-    gratis: en ? `${svoltiGratis} of ${svolti} sheets, the first of each chapter` : `${svoltiGratis} schede su ${svolti}, le prime di ogni capitolo`,
-    completo: en ? `All ${svolti} sheets` : `Tutte le ${svolti} schede`,
+    voce: es ? 'Ejercicios resueltos' : en ? 'Worked examples' : 'Esercizi svolti',
+    gratis: es ? `${svoltiGratis} de ${svolti} fichas, las primeras de cada tema` : en ? `${svoltiGratis} of ${svolti} sheets, the first of each chapter` : `${svoltiGratis} schede su ${svolti}, le prime di ogni capitolo`,
+    completo: es ? `Las ${svolti} fichas` : en ? `All ${svolti} sheets` : `Tutte le ${svolti} schede`,
   });
   if (dafare > 0) confronto.push({
-    voce: en ? 'Practice exercises' : 'Esercizi da fare',
-    gratis: en ? 'Text and answer check' : 'Testo e verifica della risposta',
-    completo: en ? `Also the solutions of all ${dafare}` : `Anche le soluzioni dei ${dafare} esercizi`,
+    voce: es ? 'Ejercicios para practicar' : en ? 'Practice exercises' : 'Esercizi da fare',
+    gratis: es ? 'Enunciado y comprobación de la respuesta' : en ? 'Text and answer check' : 'Testo e verifica della risposta',
+    completo: es ? `Incluye las soluciones de los ${dafare} ejercicios` : en ? `Also the solutions of all ${dafare}` : `Anche le soluzioni dei ${dafare} esercizi`,
   });
   if (conSimulazione) confronto.push({
-    voce: en ? 'Mock exam' : "Simulazione d'esame",
-    gratis: en ? 'The exam papers' : 'Le tracce',
-    completo: en ? 'Also the solutions' : 'Anche le soluzioni',
+    voce: es ? 'Simulacro de examen' : en ? 'Mock exam' : "Simulazione d'esame",
+    gratis: es ? 'Enunciados' : en ? 'The exam papers' : 'Le tracce',
+    completo: es ? 'Incluye las soluciones' : en ? 'Also the solutions' : 'Anche le soluzioni',
   });
   confronto.push({
-    voce: en ? 'Pi on the exercises' : 'Pi sugli esercizi',
-    gratis: en ? 'Hints on the method' : 'Indicazioni sul metodo',
-    completo: en ? 'Full explanation' : 'Spiegazione completa',
+    voce: es ? 'Ayuda de Pi con los ejercicios' : en ? 'Pi on the exercises' : 'Pi sugli esercizi',
+    gratis: es ? 'Pistas sobre el método' : en ? 'Hints on the method' : 'Indicazioni sul metodo',
+    completo: es ? 'Explicación completa' : en ? 'Full explanation' : 'Spiegazione completa',
   });
   if (nDomande > 0) confronto.push({
-    voce: en ? 'Timed questions' : 'Domande a tempo',
-    gratis: en ? `All ${nDomande}` : `Tutte le ${nDomande}`,
-    completo: en ? `All ${nDomande}` : `Tutte le ${nDomande}`, uguale: true,
+    voce: es ? 'Preguntas cronometradas' : en ? 'Timed questions' : 'Domande a tempo',
+    gratis: mostraCampione ? '10 preguntas de muestra' : es ? `Las ${nDomande} preguntas` : en ? `All ${nDomande}` : `Tutte le ${nDomande}`,
+    completo: es ? `Las ${nDomande} preguntas` : en ? `All ${nDomande}` : `Tutte le ${nDomande}`, uguale: !mostraCampione,
   });
   if (guidato) confronto.push({
-    voce: en ? 'Guided study' : 'Studio guidato',
-    gratis: en ? 'With a free account (in Italian)' : 'Con un account gratuito',
-    completo: en ? 'Yes' : 'Sì', uguale: true,
+    voce: es ? 'Estudio guiado' : en ? 'Guided study' : 'Studio guidato',
+    gratis: es ? 'Con una cuenta gratuita' : en ? 'With a free account (in Italian)' : 'Con un account gratuito',
+    completo: es ? 'Sí' : en ? 'Yes' : 'Sì', uguale: true,
   });
 }
 const js = testiJs(lingua);
@@ -96,7 +100,12 @@ const conCompat = lingua === 'it' && MATERIE_COMPATIBILITA.includes(materia);
 const compat = conCompat ? `/compatibilita?materia=${materia}` : '';
 const video = lingua === 'it' ? VIDEOCORSI.filter((v) => v.sblocca.includes(materia)) : [];
 // «Invita un amico»: righe sullo sconto, mostrate dallo script solo a chi ne ha diritto.
-const invito = lingua === 'en' ? {
+const invito = es ? {
+  ospite: `Has recibido una invitación. Al crear tu cuenta, tendrás un ${SCONTO_INVITO} % de descuento en tu primera asignatura. El descuento se aplicará al pagar.`,
+  amico: `Gracias a la invitación, se aplicará un ${SCONTO_INVITO} % de descuento al pagar esta compra.`,
+  premio: `Una persona a la que invitaste ha desbloqueado una asignatura. Al pagar esta compra, se aplicará un ${SCONTO_INVITO} % de descuento.`,
+  benvenuto: `Por registrarte, se aplicará un ${SCONTO_BENVENUTO} % de descuento al pagar tu primera compra.`,
+} : lingua === 'en' ? {
   ospite: `You were invited by a friend: your first subject is ${SCONTO_INVITO}% off. The discount is applied at checkout, once your account is created.`,
   amico: `You were invited by a friend: this purchase is ${SCONTO_INVITO}% off. The discount is applied at checkout.`,
   premio: `A friend you invited unlocked a subject: this purchase is ${SCONTO_INVITO}% off. The discount is applied at checkout.`,
@@ -114,7 +123,7 @@ const invito = lingua === 'en' ? {
   <p class="sommario">{t.sbloccaSommario}</p>
   {tabella ? (
     <table class="confronto-accesso">
-      <thead><tr><th><span class="solo-lettori">{en ? 'Feature' : 'Parte del sito'}</span></th><th scope="col">{en ? 'Free' : 'Gratis'}</th><th scope="col">{en ? 'Full access' : 'Accesso completo'}</th></tr></thead>
+      <thead><tr><th><span class="solo-lettori">{es ? 'Contenido' : en ? 'Feature' : 'Parte del sito'}</span></th><th scope="col">{en ? 'Free' : 'Gratis'}</th><th scope="col">{es ? 'Acceso completo' : en ? 'Full access' : 'Accesso completo'}</th></tr></thead>
       <tbody>
         {confronto.map((r) => <tr><th scope="row">{r.voce}</th><td>{r.gratis}</td><td class:list={{ uguale: r.uguale }}>{r.completo}</td></tr>)}
       </tbody>
@@ -129,24 +138,26 @@ const invito = lingua === 'en' ? {
       {usCounts!.review > 0 && <li><strong>{usCounts!.review} review questions</strong> with explanations</li>}
     </> : <>
       <li set:html={t.includeSoluzioni(dafare)} />
-      {scienza && <li><strong>{domande} {en ? 'timed questions' : 'domande a tempo'}</strong> {en ? 'with explanations and a review covering all topics' : 'con spiegazione e ripasso su tutti gli argomenti'}</li>}
+      {scienza && <li><strong>{domande} {es ? 'preguntas cronometradas' : en ? 'timed questions' : 'domande a tempo'}</strong> {es ? 'con explicaciones y un repaso de todos los temas' : en ? 'with explanations and a review covering all topics' : 'con spiegazione e ripasso su tutti gli argomenti'}</li>}
       {bocconi && <>
-        <li><strong>{domande} {en ? 'timed questions' : 'domande a tempo'}</strong> {en ? 'with explanations' : 'con spiegazione'}</li>
-        <li><strong>{BOCCONI.simulazioni} {en ? 'full mock tests' : 'simulazioni complete'}</strong> {en ? 'with worked solutions in Italian and English' : 'con correzione ragionata in italiano e in inglese'}</li>
+        <li><strong>{domande} {es ? 'preguntas cronometradas' : en ? 'timed questions' : 'domande a tempo'}</strong> {es ? 'con explicaciones' : en ? 'with explanations' : 'con spiegazione'}</li>
+        <li><strong>{BOCCONI.simulazioni} {es ? 'simulacros completos' : en ? 'full mock tests' : 'simulazioni complete'}</strong> {es ? 'con soluciones comentadas en italiano e inglés' : en ? 'with worked solutions in Italian and English' : 'con correzione ragionata in italiano e in inglese'}</li>
       </>}
     </>}
   </ul>
-  {!usa && <p class="gratis-ora">{scienza ? (en
+  {!usa && <p class="gratis-ora">{scienza ? (es ? 'Sin crear una cuenta puedes leer el inicio de cada tema, abrir sus tres primeras fichas de ejercicios resueltos y probar una pregunta cronometrada.' : en
     ? 'Read the beginning of each topic, open its first three worked exercise sheets and try one timed question without an account.'
     : 'Senza account puoi leggere l’inizio di ogni capitolo, aprire le prime tre schede di esercizi svolti e provare una domanda a tempo.') : t.gratisOra}</p>}
-  {bocconi && <p class="gratis-ora"><a href={hrefDiagnostico}>{en ? 'Take the free diagnostic' : 'Svolgi il diagnostico gratuito'}</a></p>}
+  {bocconi && <p class="gratis-ora"><a href={hrefDiagnostico}>{es ? 'Hacer la prueba de diagnóstico gratuita (en italiano)' : en ? 'Take the free diagnostic' : 'Svolgi il diagnostico gratuito'}</a></p>}
   </>}
   {video.length > 0 && (
     <p class="anche-nel-video">Questa materia è inclusa anche {video.length > 1 ? 'nei videocorsi' : 'nel videocorso'} {video.map((v, i) => <>{i > 0 && (i === video.length - 1 ? ' e ' : ', ')}<a href={`/videocorsi/${v.slug}`}>{v.titolo.replace('Videocorso di ', '')}</a> ({v.lezioni} lezioni, {v.prezzo} €)</>)}: chi compra il videocorso la trova già sbloccata.</p>
   )}
   <a class="autore-acquisto" href={link(lingua, '/chi-sono')}>
     <img src="/chi-sono/carmine-320.webp" width="320" height="320" alt="" />
-    <span>{lingua === 'it'
+    <span>{es
+      ? <>El autor del material es <b>Carmine Tornincasa</b>, ingeniero civil que ha impartido más de diez mil horas de clase a más de mil estudiantes.</>
+      : lingua === 'it'
       ? <>Il materiale è dell'<b>Ing. Carmine Tornincasa</b>, che ha seguito oltre mille studenti in più di diecimila ore di lezione.</>
       : <>The material is by <b>Carmine Tornincasa</b>, a civil engineer who has taught more than a thousand students over more than ten thousand hours.</>}</span>
   </a>
@@ -156,8 +167,8 @@ const invito = lingua === 'en' ? {
     <div id="azione"><p class="esito-modulo">{t.unMomento}</p></div>
     <form class="modulo modulo-acquisto" id="modulo-acquisto" novalidate hidden>
       <label>{t.nome}<input type="text" name="nome" autocomplete="given-name" maxlength="40" /></label>
-      <label>Email<input type="email" name="email" autocomplete="email" required /></label>
-      <label>Password<span class="campo-password"><input type="password" name="password" autocomplete="new-password" required minlength="8" placeholder={t.almenoOtto} /><button type="button" class="mostra-password" data-mostra-password aria-label={t.mostraPassword} aria-pressed="false"><svg class="occhio-aperto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="occhio-chiuso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.7 17.7 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></span></label>
+      <label>{es ? 'Correo electrónico' : 'Email'}<input type="email" name="email" autocomplete="email" required /></label>
+      <label>{es ? 'Contraseña' : 'Password'}<span class="campo-password"><input type="password" name="password" autocomplete="new-password" required minlength="8" placeholder={t.almenoOtto} /><button type="button" class="mostra-password" data-mostra-password aria-label={t.mostraPassword} aria-pressed="false"><svg class="occhio-aperto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="occhio-chiuso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.7 17.7 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></span></label>
       {lingua === 'it' && <CampoCorso />}
       <ConsensoOfferte lingua={lingua} />
       <p class="esito-modulo" id="esito-acquisto" role="status"></p>
@@ -165,11 +176,12 @@ const invito = lingua === 'en' ? {
       {compat && <a class="tasto-compat" href={compat}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h6l4 4v14H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v4h4"/><path d="m9.5 14 2 2 4-4"/></svg><span>Controlla la compatibilità con il tuo esame</span></a>}
       <p class="nota-accesso">{js.haiAccount} <a id="link-accedi" href={`${pref}/accedi`}>{js.accedi}</a></p>
     </form>
-    <p class="nota-termini-breve">{lingua === 'it' ? <>Acquistando accetti i <a href="/termini">termini d’uso</a>.</> : <>By purchasing you accept the <a href="/en/termini">terms of use</a>.</>}</p>
+    <p class="nota-termini-breve">{es ? <span set:html={t.notaTermini} /> : lingua === 'it' ? <>Acquistando accetti i <a href="/termini">termini d’uso</a>.</> : <>By purchasing you accept the <a href="/en/termini">terms of use</a>.</>}</p>
   </div>
 
   <script is:inline define:vars={{ materia, titolo: m.titolo, js, pref, lingua, invito, compat, usa, hrefMateria, bocconi }}>
     (async () => {
+      const es = lingua === 'es';
       const f = (s, x) => s.replace('§', x);
       const azione = document.getElementById('azione');
       const modulo = document.getElementById('modulo-acquisto');
@@ -188,7 +200,7 @@ const invito = lingua === 'en' ? {
         if (!d.percentuale) return '';
         // Offerta di 24 ore (e altre a scadenza vicina): conto alla rovescia che si aggiorna ogni secondo.
         if (d.scade && d.scade - Date.now() < 3 * 86400000) scadeOfferta = d.scade;
-        return lingua === 'en'
+        return es ? `Al pagar se aplicará tu descuento personal del ${d.percentuale} % en ${titolo}.` : lingua === 'en'
           ? `Your personal ${d.percentuale}% discount on ${titolo} applies at checkout.`
           : `La tua offerta riservata del ${d.percentuale}% su ${titolo} si applica al pagamento.`;
       };
@@ -198,7 +210,7 @@ const invito = lingua === 'en' ? {
         const passo = () => {
           const s = Math.max(0, Math.floor((scadeOfferta - Date.now()) / 1000));
           const hms = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((n) => String(n).padStart(2, '0')).join(':');
-          notaInvito.textContent = testo + (lingua === 'en' ? ' Time left: ' : ' Scade tra ') + hms + '.';
+          notaInvito.textContent = testo + (es ? ' Tiempo restante: ' : lingua === 'en' ? ' Time left: ' : ' Scade tra ') + hms + '.';
           if (!s) clearInterval(giro);
         };
         const giro = setInterval(passo, 1000);
@@ -231,7 +243,7 @@ const invito = lingua === 'en' ? {
           return false;
         }
         if (!attivo) {
-          azione.textContent = lingua === 'en' ? 'Payment is temporarily unavailable. Please try again shortly.' : 'Il pagamento è temporaneamente indisponibile. Riprova tra poco.';
+          azione.textContent = es ? 'El pago no está disponible en este momento. Inténtalo de nuevo en unos minutos.' : lingua === 'en' ? 'Payment is temporarily unavailable. Please try again shortly.' : 'Il pagamento è temporaneamente indisponibile. Riprova tra poco.';
           return false;
         }
         azione.innerHTML = `${premessa}<button type="button" class="bottone-primario" id="compra">${js.sbloccaOra}</button>
@@ -249,17 +261,17 @@ const invito = lingua === 'en' ? {
         azione.hidden = false;
         // Se il controllo del pagamento non risponde, non è vero che la materia non si può comprare.
         if (!confOk) {
-          azione.innerHTML = `<p>${lingua === 'en' ? 'Payment is not responding right now.' : 'Il pagamento non risponde in questo momento.'}</p><button type="button" class="bottone-primario" id="riprova-pagamento">${lingua === 'en' ? 'Try again' : 'Riprova'}</button>`;
+          azione.innerHTML = `<p>${es ? 'El servicio de pago no responde en este momento.' : lingua === 'en' ? 'Payment is not responding right now.' : 'Il pagamento non risponde in questo momento.'}</p><button type="button" class="bottone-primario" id="riprova-pagamento">${es ? 'Volver a intentarlo' : lingua === 'en' ? 'Try again' : 'Riprova'}</button>`;
           document.getElementById('riprova-pagamento').addEventListener('click', () => location.reload());
           return;
         }
         if (bocconi) {
-          azione.textContent = lingua === 'en' ? 'Payment is temporarily unavailable. Please try again shortly.' : 'Il pagamento è temporaneamente indisponibile. Riprova tra poco.';
+          azione.textContent = es ? 'El pago no está disponible en este momento. Inténtalo de nuevo en unos minutos.' : lingua === 'en' ? 'Payment is temporarily unavailable. Please try again shortly.' : 'Il pagamento è temporaneamente indisponibile. Riprova tra poco.';
           return;
         }
-        azione.innerHTML = `<p>${usa ? 'Purchasing this subject is temporarily unavailable.' : lingua === 'en'
+        azione.innerHTML = `<p>${usa ? 'Purchasing this subject is temporarily unavailable.' : es ? 'Esta asignatura aún no está a la venta. Puedes consultar la muestra gratuita y practicar con las preguntas cronometradas.' : lingua === 'en'
           ? 'Purchasing this subject is not available yet. You can explore the free preview and practise with the timed questions.'
-          : 'L’acquisto di questa materia non è ancora disponibile. Puoi consultare l’anteprima gratuita e allenarti con le domande a tempo.'}</p><a class="bottone-primario" href="${hrefMateria}">${usa ? 'View course topics' : lingua === 'en' ? 'Explore the free preview' : 'Esplora l’anteprima gratuita'}</a>`;
+          : 'L’acquisto di questa materia non è ancora disponibile. Puoi consultare l’anteprima gratuita e allenarti con le domande a tempo.'}</p><a class="bottone-primario" href="${hrefMateria}">${usa ? 'View course topics' : es ? 'Ver la muestra gratuita' : lingua === 'en' ? 'Explore the free preview' : 'Esplora l’anteprima gratuita'}</a>`;
         return;
       }
 
@@ -302,7 +314,7 @@ const invito = lingua === 'en' ? {
         try {
           const r = await fetch('/api/registrati', {
             method: 'POST', headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ email, password, nome: modulo.nome.value.trim(), corso: corsoSeguito(), lingua: pref ? 'en' : 'it',
+            body: JSON.stringify({ email, password, nome: modulo.nome.value.trim(), corso: corsoSeguito(), lingua,
               offerte: Boolean(modulo.offerte && modulo.offerte.checked) }),
           });
           const d = await r.json().catch(() => ({}));

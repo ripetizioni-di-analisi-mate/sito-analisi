@@ -261,9 +261,9 @@ $$
 :::definizione{#direttamente-proporzionali titolo="Magnitudes directamente proporcionales"}
 Dos magnitudes $x$ y $y$ son **directamente proporcionales** si su razón $\dfrac{y}{x}$ es siempre el mismo número $k$, llamado **constante de proporcionalidad**. Entonces $y = k \cdot x$, y cuando $x$ se dobla o se triplica, $y$ también se dobla o se triplica. Por ejemplo, si un cuaderno cuesta $2$ euros, el coste $y$ de $x$ cuadernos es $y = 2 \cdot x$.
 
-| number of notebooks $x$ | $1$ | $2$ | $3$ | $4$ |
+| Número de cuadernos $x$ | $1$ | $2$ | $3$ | $4$ |
 | --- | --- | --- | --- | --- |
-| cost $y$ in euros | $2$ | $4$ | $6$ | $8$ |
+| Coste $y$ en euros | $2$ | $4$ | $6$ | $8$ |
 
 En cada columna la razón es $\dfrac{y}{x} = 2$. En el plano cartesiano, los puntos de la tabla pertenecen a una recta que pasa por el origen.
 
@@ -278,9 +278,9 @@ Dos magnitudes pueden aumentar juntas sin ser directamente proporcionales. Un ta
 :::definizione{#inversamente-proporzionali titolo="Magnitudes inversamente proporcionales"}
 Dos magnitudes $x$ y $y$ son **inversamente proporcionales** si su producto $x \cdot y$ es siempre el mismo número $k$. Entonces $y = \dfrac{k}{x}$, y cuando $x$ se dobla, $y$ se divide por la mitad. Por ejemplo, cuando se viaja $120$ km, el tiempo $y$ en horas y la velocidad $x$ en kilómetros por hora están relacionados por $x \cdot y = 120$.
 
-| speed $x$ in kilometers per hour | $30$ | $40$ | $60$ | $120$ |
+| Velocidad $x$ en kilómetros por hora | $30$ | $40$ | $60$ | $120$ |
 | --- | --- | --- | --- | --- |
-| time $y$ in hours | $4$ | $3$ | $2$ | $1$ |
+| Tiempo $y$ en horas | $4$ | $3$ | $2$ | $1$ |
 
 En cada columna el producto es $120$. Los puntos de la tabla se encuentran en una curva llamada rama de una **hipérbola**, que se acerca a los ejes sin tocarlos.
 

@@ -22,7 +22,7 @@ const es = lingua === 'es';
 const bocconi = materia === BOCCONI.slug;
 const m = usa ? materiaUsa(materia)! : materiaL(lingua, materia);
 const quizStatistica = materia === 'statistica'
-  ? Object.values((await conteggiDomande(en ? 'en' : 'it')).statistica ?? {}).reduce((somma, numero) => somma + numero, 0).toLocaleString(en ? 'en-US' : 'it-IT', { useGrouping: 'always' })
+  ? Object.values((await conteggiDomande(es ? 'es' : en ? 'en' : 'it')).statistica ?? {}).reduce((somma, numero) => somma + numero, 0).toLocaleString(es ? 'es-ES' : en ? 'en-US' : 'it-IT', { useGrouping: 'always' })
   : '';
 const semestreFiltro = materia.endsWith('-semestre-filtro');
 const nomiProve = nomiAllenamento(m, lingua);
@@ -35,10 +35,10 @@ const senzaInglese = !usa && !en && (ripasso ? !argomentiInglesi.length : !argom
 const anteprimaScienza = materia === 'scienza-delle-costruzioni' && m.prezzo;
 const anteprimaUsa = usa && usStudyPreviewPage(materia, argomento + '/domande');
 const notaAnteprima = personale
-  ? (en ? 'Spaced review is included in full access.' : 'Il ripasso personale è incluso nell’accesso completo.')
+  ? (es ? 'El repaso personalizado está incluido en el acceso completo.' : en ? 'Spaced review is included in full access.' : 'Il ripasso personale è incluso nell’accesso completo.')
   : ripasso
-    ? (en ? `Try ${m.argomenti.length} sample questions, one per topic.` : `Puoi provare ${m.argomenti.length} domande gratuite, una per argomento.`)
-    : (en ? 'The first question is available in the free preview.' : 'Puoi rispondere gratis alla prima domanda della serie.');
+    ? (es ? `Puedes probar ${m.argomenti.length} preguntas de muestra, una por tema.` : en ? `Try ${m.argomenti.length} sample questions, one per topic.` : `Puoi provare ${m.argomenti.length} domande gratuite, una per argomento.`)
+    : (es ? 'Puedes responder gratis a la primera pregunta de la serie.' : en ? 'The first question is available in the free preview.' : 'Puoi rispondere gratis alla prima domanda della serie.');
 const arg = personale ? { slug: RIPASSO_OGGI, titolo: es ? 'Repaso de hoy' : en ? 'Today’s review' : 'Il tuo ripasso di oggi', breve: es ? 'Repaso de hoy' : en ? 'Today’s review' : 'Ripasso di oggi' }
   : ripasso ? { slug: RIPASSO, titolo: nomiProve.ripasso, breve: nomiProve.ripasso }
   : usa ? m.argomenti.find(a => a.slug === argomento)! : argomentoL(lingua, materia, argomento);
@@ -51,7 +51,7 @@ const pref = prefisso(lingua);
 const hrefSezione = (sezione: string) => usa ? linkArgomentoUsa(materia, argomento, sezione) : link(lingua, `${base}/${sezione}`);
 const tornaAllaMateria = ripasso || m.eserciziDaFare === false;
 const hrefMateria = usa ? url(courseUrl(materia)) : link(lingua, '/' + materia);
-const hrefSblocca = !usa && !m.prezzo ? hrefMateria : usa ? url(courseUrl(materia) + '/sblocca') : link(es ? 'it' : lingua, '/' + materia + '/sblocca') + (es ? '?lingua=it' : '');
+const hrefSblocca = !usa && !m.prezzo ? hrefMateria : usa ? url(courseUrl(materia) + '/sblocca') : link(lingua, '/' + materia + '/sblocca');
 const hrefRitorno = tornaAllaMateria ? hrefMateria : hrefSezione('esercizi');
 const n = Math.min(DOMANDE_SESSIONE, totale);
 // Livelli (29/11/2026, richiesta di Carmine): si sceglie il livello della serie; il Worker pesca solo domande di quel livello.
@@ -203,9 +203,9 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
     {(anteprimaScienza || anteprimaUsa) && <p class="nota nota-anteprima-scienza" data-usa-preview={anteprimaUsa || undefined}>
       {notaAnteprima} <a href={hrefSblocca}>{T.sblocca} · {m.prezzo} €</a>
     </p>}
-    {['tolc-i', 'tolc-s'].includes(materia) && <p class="nota">{es ? <>Puedes probar diez preguntas de muestra en total. El <a href={hrefSblocca} hreflang="it">acceso completo al {materia.toUpperCase()}</a> incluye todas las preguntas y el simulacro en italiano con tiempo limitado por sección.</> : en ? 'Ten sample questions are available before unlocking ' + materia.toUpperCase() + '. Full access includes all questions and the section-timed simulation.' : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi. <a href={`/${materia}/sblocca`}>L’accesso {materia.toUpperCase()}</a> comprende tutti i quiz e la simulazione con tempi per sezione.</>}</p>}
-    {materia === 'tiec' && <p class="nota">{es ? <>Puedes probar diez preguntas de muestra en total. El <a href={hrefSblocca} hreflang="it">acceso completo al TIEC</a> incluye todas las preguntas y el simulacro en italiano de 48 preguntas en 60 minutos.</> : en ? 'Ten sample questions are available before unlocking the TIEC course. Full access includes all questions and the full 48-question simulation.' : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi. <a href={`/${materia}/sblocca`}>L’accesso TIEC</a> comprende tutti i quiz e la simulazione completa da 48 quesiti in 60 minuti.</>}</p>}
-    {materia === 'statistica' && <p class="nota">{en ? <>Ten sample questions are available across the course. <a href={`/en/${materia}/sblocca`}>Full access to Statistics and Probability</a> includes all {quizStatistica} questions with explanations.</> : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi nel corso. <a href={`/${materia}/sblocca`}>L’accesso completo a Statistica e probabilità</a> comprende tutti i {quizStatistica} quiz con spiegazione.</>}</p>}
+    {['tolc-i', 'tolc-s'].includes(materia) && <p class="nota">{es ? <>Puedes probar diez preguntas de muestra en total. El <a href={hrefSblocca}>acceso completo al {materia.toUpperCase()}</a> incluye todas las preguntas y el simulacro en italiano con tiempo limitado por sección.</> : en ? 'Ten sample questions are available before unlocking ' + materia.toUpperCase() + '. Full access includes all questions and the section-timed simulation.' : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi. <a href={`/${materia}/sblocca`}>L’accesso {materia.toUpperCase()}</a> comprende tutti i quiz e la simulazione con tempi per sezione.</>}</p>}
+    {materia === 'tiec' && <p class="nota">{es ? <>Puedes probar diez preguntas de muestra en total. El <a href={hrefSblocca}>acceso completo al TIEC</a> incluye todas las preguntas y el simulacro en italiano de 48 preguntas en 60 minutos.</> : en ? 'Ten sample questions are available before unlocking the TIEC course. Full access includes all questions and the full 48-question simulation.' : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi. <a href={`/${materia}/sblocca`}>L’accesso TIEC</a> comprende tutti i quiz e la simulazione completa da 48 quesiti in 60 minuti.</>}</p>}
+    {materia === 'statistica' && <p class="nota">{es ? <>Puedes probar diez preguntas de muestra en todo el curso. El <a href={hrefSblocca}>acceso completo a Estadística y probabilidad</a> incluye las {quizStatistica} preguntas con sus explicaciones.</> : en ? <>Ten sample questions are available across the course. <a href={`/en/${materia}/sblocca`}>Full access to Statistics and Probability</a> includes all {quizStatistica} questions with explanations.</> : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi nel corso. <a href={`/${materia}/sblocca`}>L’accesso completo a Statistica e probabilità</a> comprende tutti i {quizStatistica} quiz con spiegazione.</>}</p>}
     {semestreFiltro && materia !== 'matematica-semestre-filtro' && <NotaSemestreFiltro lingua={lingua} materia={materia} />}
     {materia === 'matematica-semestre-filtro' && <p class="nota">{es ? 'Estas preguntas de práctica te ayudan a repasar las matemáticas que necesitas para el semestre de selección. No forman parte de un examen oficial.' : en ? 'Mathematics practice for the filter semester. These questions train the prerequisites; they are not an official filter-semester exam.' : 'Allenamento di matematica per il semestre filtro. Queste domande servono a consolidare i prerequisiti; non costituiscono una prova ufficiale del semestre filtro.'}</p>}
       </div>
@@ -443,7 +443,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
   const LETTERE = ['A', 'B', 'C', 'D', 'E'];
   const post = (url: string, dati: unknown) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(dati) });
   const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-  const num = (x: number) => x.toLocaleString(lingua === 'en' ? 'en-US' : 'it-IT');
+  const num = (x: number) => x.toLocaleString(lingua === 'es' ? 'es-ES' : lingua === 'en' ? 'en-US' : 'it-IT');
   const adatta = () => dispatchEvent(new Event('resize')); // le formule in display si adattano alla larghezza
   const IC = {
     libro: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.5C8.5 4.3 6.3 4 3.5 4v11c2.8 0 5 .3 6.500 1.500 1.500-1.200 3.700-1.500 6.500-1.500V4c-2.800 0-5 .3-6.500 1.500zM10 5.500v11"/></svg>',
@@ -541,7 +541,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
 
   function mostraEsito(e: Esito) {
     let frase = e.giusta ? L.giusta : f(e.scaduto ? 'scaduto' : 'corretta', LETTERE[e.corretta - 1]);
-    if (e.punti > 0) frase += ` · +${e.punti} ${lingua === 'en' ? 'XP' : 'EXP'}` + (e.veloce ? L.veloce : '') + (e.motivo === 'ripetuta' ? L.ripetuta : '');
+    if (e.punti > 0) frase += ` · +${e.punti} ${lingua === 'en' || lingua === 'es' ? 'XP' : 'EXP'}` + (e.veloce ? L.veloce : '') + (e.motivo === 'ripetuta' ? L.ripetuta : '');
     else if (e.giusta && e.motivo === 'tempo-scaduto') frase += L.tardi;
     esito.textContent = `${frase}.`;
     esito.className = `esito ${e.giusta ? 'esito-giusto' : 'esito-sbagliato'}`;
@@ -759,10 +759,10 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
       <p class="sopratitolo">${L.conclusa} · ${s?.titolo || titolo}</p>
       <h2>${s ? (s.minuti === 1 ? L.minuto : f('minuti', s.minuti)) : L.sessioneConclusa}</h2>
       ${s ? `<p>${s.corrette === 1 ? L.unaCorretta : f('piuCorrette', s.corrette)} ${L.su} ${s.risposte}</p>` : ''}
-      ${righe.length ? `<dl class="conti-exp">${righe.map(([k, v]) => `<div><dt>${k}</dt><dd>+${v}</dd></div>`).join('')}<div class="totale"><dt>${L.totale}</dt><dd>+${s.punti} ${lingua === 'en' ? 'XP' : 'EXP'}</dd></div></dl>` : ''}
+      ${righe.length ? `<dl class="conti-exp">${righe.map(([k, v]) => `<div><dt>${k}</dt><dd>+${v}</dd></div>`).join('')}<div class="totale"><dt>${L.totale}</dt><dd>+${s.punti} ${lingua === 'en' || lingua === 'es' ? 'XP' : 'EXP'}</dd></div></dl>` : ''}
       ${st ? `<p class="riep-livello"><strong>${L.livello} ${st.livello} · ${st.fascia}</strong></p>
         <div class="barra-exp grande"><span style="width:${st.perc}%"></span></div>
-        <p class="riep-numeri"><span>${num(st.exp)} ${lingua === 'en' ? 'XP' : 'EXP'}</span><span>${st.prossimo === null ? L.massimo : `${num(st.mancano)} ${L.alLivello} ${st.livello + 1}`}</span></p>` : ''}
+        <p class="riep-numeri"><span>${num(st.exp)} ${lingua === 'en' || lingua === 'es' ? 'XP' : 'EXP'}</span><span>${st.prossimo === null ? L.massimo : `${num(st.mancano)} ${L.alLivello} ${st.livello + 1}`}</span></p>` : ''}
       ${obiettivi ? `<h3>${L.obiettivi}</h3><ul class="obiettivi">${obiettivi}</ul>` : ''}
       <p class="azioni-riepilogo"><a class="bottone-primario" href="${radice.dataset.ritorno}">${tornaAllaMateria ? L.tornaMateria : L.tornaEsercizi}</a> <a class="bottone-secondario" href="${pref}/account#percorso">${L.percorso}</a></p>`;
     riepilogo.hidden = false;

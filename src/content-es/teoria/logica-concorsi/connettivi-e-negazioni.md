@@ -18,7 +18,7 @@ En este tipo de pregunta lógica, cada declaración en el pasaje es una proposic
 :::definizione{#proposizioni-composte titolo="Proposiciones compuestas y tablas de verdad"}
 Una proposición **compuesta** se forma combinando proposiciones más simples mediante palabras o expresiones como «no», «y», «o», «si… entonces» y «si y solo si», denominadas **conectores**. El valor de verdad de una proposición compuesta depende solo de los valores de verdad de sus partes. El enunciado «Anna está en la oficina y Bruno está de vacaciones» consta de las proposiciones $A$ = «Anna está en la oficina» y $B$ = «Bruno está de vacaciones».
 
-Dos proposiciones dan cuatro casos posibles, TT, TF, FT y FF. Tres proposiciones dan ocho. Una tabla que enumera todos los casos y el valor de verdad de la proposición compuesta en cada caso se llama **tabla de verdad**. Las tablas de verdad muestran cuando una declaración es verdadera y comparemos dos declaraciones fila por fila.
+Dos proposiciones dan cuatro casos posibles, VV, VF, FV y FF. Tres proposiciones dan ocho. Una tabla que enumera todos los casos y el valor de verdad de la proposición compuesta en cada caso se llama **tabla de verdad**. Las tablas de verdad muestran cuándo es verdadero un enunciado y permiten comparar dos enunciados fila por fila.
 :::
 
 ## Negación, conjunción y disyunción
@@ -67,7 +67,7 @@ Este "o" se llama **inclusivo** y es el significado de "o" en la lógica a menos
 :::definizione{#disgiunzione-esclusiva titolo="Disyunción exclusiva"}
 La **disyunción exclusiva** «o $A$ o $B$, pero no ambas» es verdadera cuando *exactamente una* de las dos proposiciones es verdadera. Se diferencia de la inclusión "o" solo en la primera fila, donde $A$ y $B$ son ambos verdaderos.
 
-| $A$ | $B$ | $A \lor B$ | either $A$ or $B$, but not both |
+| $A$ | $B$ | $A \lor B$ | $A$ o $B$, pero no ambos |
 | --- | --- | --- | --- |
 | V | V | V | F |
 | V | F | V | V |
@@ -200,7 +200,7 @@ A \Rightarrow B \equiv \lnot B \Rightarrow \lnot A ,
 $$
 mientras que lo recíproca y lo inversa son equivalentes entre sí y *no* son equivalentes a la implicación original en general.
 
-| $A$ | $B$ | $A \Rightarrow B$ | converse $B \Rightarrow A$ | inverse $\lnot A \Rightarrow \lnot B$ | contrapositive $\lnot B \Rightarrow \lnot A$ |
+| $A$ | $B$ | $A \Rightarrow B$ | recíproca $B \Rightarrow A$ | inversa $\lnot A \Rightarrow \lnot B$ | contrarrecíproca $\lnot B \Rightarrow \lnot A$ |
 | --- | --- | --- | --- | --- | --- |
 | V | V | V | V | V | V |
 | V | F | F | V | V | F |
@@ -282,13 +282,13 @@ Muchas preguntas sobre los conectivos y la negación pueden resolverse sin escri
 
 Las negaciones más comunes se resumen en la siguiente tabla.
 
-| statement | negation |
+| enunciado | negación |
 | --- | --- |
-| $A$ and $B$ | not $A$ or not $B$ |
-| $A$ or $B$ | neither $A$ nor $B$ |
-| if $A$ then $B$ | $A$ and not $B$ |
-| $A$ if and only if $B$ | either $A$ or $B$, but not both |
-| either $A$ or $B$, but not both | $A$ if and only if $B$ |
+| $A$ y $B$ | no $A$ o no $B$ |
+| $A$ o $B$ | ni $A$ ni $B$ |
+| si $A$, entonces $B$ | $A$ y no $B$ |
+| $A$ si y solo si $B$ | $A$ o $B$, pero no ambos |
+| $A$ o $B$, pero no ambos | $A$ si y solo si $B$ |
 :::
 
 :::esempio{titolo="Cómo resolver una pregunta identificando el caso falso"}

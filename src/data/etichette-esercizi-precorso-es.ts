@@ -19,6 +19,7 @@ export const ETICHETTE_ESERCIZI_PRECORSO_ES: Readonly<Record<string, string>> = 
   "Soluzioni del sistema": "Soluciones del sistema",
   "Valori di $k$": "Valores de $k$",
   "Soluzioni": "Soluciones",
+  "$x = -7$ e $x = -1$": "$x = -7$ y $x = -1$",
   "Soluzione dell'equazione": "Solución de la ecuación",
   "Punto medio $M$ del segmento $AB$": "Punto medio $M$ del segmento $AB$",
   "Equazione della retta perpendicolare": "Ecuación de la recta perpendicular",

@@ -165,12 +165,12 @@ La **expansión libre** es un ejemplo de proceso irreversible. Un gas ideal ocup
 :::osservazione{#trasformazioni titolo="Cuatro procesos de un gas ideal"}
 Los procesos más simples de un gas ideal son cuatro. En cada uno de ellos una cantidad permanece constante, o no hay intercambio de calor. El nombre indica qué magnitud permanece constante. Es el volumen en el proceso **isócoro**, la presión en el **isóbaro** y la temperatura en el **isotermo**. En el proceso **adiabático** el calor intercambiado es cero.
 
-| Process | Constraint | Balance and relation |
+| Proceso | Condición | Balance y relación entre magnitudes |
 | --- | --- | --- |
-| isochoric | constant volume | $W=0$, $Q=\Delta U=nC_V\Delta T$ |
-| mechanically reversible isobaric | constant pressure | $W=p\Delta V=nR\Delta T$, $Q=nC_p\Delta T$ |
-| reversible isothermal | constant temperature | $\Delta U=0$, $W=Q=nRT\ln\dfrac{V_f}{V_i}$ |
-| adiabatic | zero heat | $Q=0$, $\Delta U=-W$ |
+| Isócoro | Volumen constante | $W=0$, $Q=\Delta U=nC_V\Delta T$ |
+| Isobárico mecánicamente reversible | Presión constante | $W=p\Delta V=nR\Delta T$, $Q=nC_p\Delta T$ |
+| Isotermo reversible | Temperatura constante | $\Delta U=0$, $W=Q=nRT\ln\dfrac{V_f}{V_i}$ |
+| Adiabático | Sin intercambio de calor | $Q=0$, $\Delta U=-W$ |
 
 La tabla se lee fila por fila con la primera ley.
 

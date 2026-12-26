@@ -233,7 +233,7 @@ test('da ogni quiz in sitemap il selettore inglese apre una pagina esistente',
 
 test('il menu e il piè di pagina offrono lo spagnolo sulle pagine comuni italiane e inglesi',
   { skip: !existsSync('dist/es.html') }, async () => {
-    for (const pagina of ['', 'cerca', 'prezzi', 'chi-sono', 'contatti', 'accedi', 'account', 'formulari', 'teoremi', 'definizioni']) {
+    for (const pagina of ['', 'cerca', 'prezzi', 'chi-sono', 'contatti', 'accedi', 'account', 'formulari', 'teoremi', 'definizioni', 'domande-a-tempo', 'acquisto']) {
       const destinazione = pagina ? '/es/' + pagina : '/es?lingua=es';
       assert.ok(existsSync('dist' + destinazione.split('?')[0] + '.html'), destinazione);
       for (const prefisso of ['', 'en']) {
@@ -247,4 +247,32 @@ test('il menu e il piè di pagina offrono lo spagnolo sulle pagine comuni italia
         }
       }
     }
+  });
+
+test('il catalogo spagnolo mantiene la lingua per risorse gratuite, quiz e accesso ai corsi',
+  { skip: !existsSync('dist/es.html') }, async () => {
+    const home = await readFile('dist/es.html', 'utf8');
+    for (const pagina of ['formulari', 'domande-a-tempo']) {
+      assert.ok(home.includes(`href="/es/${pagina}"`), pagina);
+      assert.ok(!home.includes(`/${pagina}?lingua=`), pagina);
+    }
+    const quiz = await readFile('dist/es/domande-a-tempo.html', 'utf8');
+    assert.match(quiz, /Preguntas cronometradas por asignatura y tema/);
+    const temi = [...quiz.matchAll(/href="(\/es\/[a-z0-9-]+\/[a-z0-9-]+\/domande)"/g)];
+    assert.ok(temi.length > 0);
+    for (const [, percorso] of temi) assert.ok(existsSync('dist' + percorso + '.html'), percorso);
+    const prezzi = await readFile('dist/es/prezzi.html', 'utf8');
+    const corsi = [...prezzi.matchAll(/href="(\/es\/[a-z0-9-]+)\/sblocca"/g)];
+    assert.ok(corsi.length > 0);
+    for (const [, corso] of corsi) {
+      const materia = await readFile('dist' + corso + '.html', 'utf8');
+      assert.ok(materia.includes(`href="${corso}/sblocca"`), corso);
+      assert.doesNotMatch(materia, /sblocca\?lingua=it/);
+      const accesso = await readFile('dist' + corso + '/sblocca.html', 'utf8');
+      assert.match(accesso, /<html\b[^>]*lang="es"/);
+      assert.match(accesso, /Desbloquear/);
+    }
+    const ordine = await readFile('dist/es/acquisto.html', 'utf8');
+    assert.match(ordine, /Datos de facturación/);
+    assert.match(ordine, /Continuar a Stripe/);
   });

@@ -74,7 +74,11 @@ const etichette: Readonly<Record<string, string>> | undefined = en ? etichettePe
   : es && materia === 'analisi-1' ? ETICHETTE_ESERCIZI_ANALISI_1_ES : undefined;
 const testoCasella = (testo: string) => etichette?.[testo] ?? testo;
 // Traduce le unità della chiave italiana solo per la visualizzazione.
-const leggibile = (u?: string) => u && (es && (materia === 'matematica-generale' || materia === 'matematica-da-zero' || materia === 'matematica-finanziaria' || materia === 'matematica-semestre-filtro') ? testoCasella(u) : u).replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\^-1/g, '⁻¹').replace(/\^-2/g, '⁻²');
+const unidadesEs: Readonly<Record<string, string>> = {
+  elettroni: 'electrones', spire: 'espiras', fotoni: 'fotones', anni: 'años',
+  gradi: 'grados', modi: 'formas', numeri: 'números', euro: 'euros',
+};
+const leggibile = (u?: string) => u && (es ? (unidadesEs[u] ?? testoCasella(u)) : u).replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\^-1/g, '⁻¹').replace(/\^-2/g, '⁻²');
 const unitaLeggibile = leggibile(unita);
 const campo = `verifica-${id.replace(/[^a-z0-9]+/gi, '-')}`;
 const esempio = tipo === 'numero'

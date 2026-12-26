@@ -55,12 +55,12 @@ La declaración "Unos $A$ no son $B$" dice que al menos un miembro de $A$ está 
 :::osservazione{#frasi-equivalenti titolo="Enunciados equivalentes en preguntas de test"}
 Dos enunciados son **equivalentes** si son verdaderos exactamente en las mismas situaciones. Los avisos de exámenes y las preguntas de exámenes usan muchas expresiones diferentes para los cuatro formularios.
 
-| wording in the question | form |
+| formulación de la pregunta | forma |
 | --- | --- |
-| Every $A$ is a $B$; whoever is an $A$ is a $B$; only $B$ are $A$ | All $A$ are $B$ |
-| No $A$ is $B$; no $B$ is $A$; there is no $A$ that is a $B$ | No $A$ is $B$ |
-| At least one $A$ is a $B$; there is an $A$ that is a $B$; some $B$ are $A$ | Some $A$ are $B$ |
-| Not all $A$ are $B$; at least one $A$ is not a $B$ | Some $A$ are not $B$ |
+| Todo $A$ es $B$ / Quien es $A$ es $B$ / Solo los $B$ son $A$ | Todos los $A$ son $B$ |
+| Ningún $A$ es $B$ / Ningún $B$ es $A$ / No existe ningún $A$ que sea $B$ | Ningún $A$ es $B$ |
+| Al menos un $A$ es $B$ / Existe un $A$ que es $B$ / Algunos $B$ son $A$ | Algunos $A$ son $B$ |
+| No todos los $A$ son $B$ / Al menos un $A$ no es $B$ | Algunos $A$ no son $B$ |
 
 La declaración "Solo los empleados con cinco años de servicio pueden solicitar una transferencia" significa que cualquier persona elegible para solicitar una transferencia debe ser un empleado con cinco años de servicio. Por tanto, es equivalente a "Todo aquel que puede solicitar una transferencia es un empleado con cinco años de servicio". La dirección de la implicación con "solo" se cubre en detalle en el tema sobre las condiciones necesarias y suficientes.
 :::
@@ -70,12 +70,12 @@ La declaración "Solo los empleados con cinco años de servicio pueden solicitar
 :::teorema{#negazione-quantificatori titolo="Negaciones de las cuatro formas"}
 La **negación** de una declaración es verdadera exactamente cuando la declaración original es falsa. Las cuatro formas tienen las siguientes negaciones.
 
-| statement | negation |
+| enunciado | negación |
 | --- | --- |
-| All $A$ are $B$ | Some $A$ are not $B$ (at least one $A$ is not a $B$) |
-| Some $A$ are not $B$ | All $A$ are $B$ |
-| No $A$ is $B$ | Some $A$ are $B$ (at least one $A$ is a $B$) |
-| Some $A$ are $B$ | No $A$ is $B$ |
+| Todos los $A$ son $B$ | Algunos $A$ no son $B$ (al menos un $A$ no es $B$) |
+| Algunos $A$ no son $B$ | Todos los $A$ son $B$ |
+| Ningún $A$ es $B$ | Algunos $A$ son $B$ (al menos un $A$ es $B$) |
+| Algunos $A$ son $B$ | Ningún $A$ es $B$ |
 
 La regla se mantiene porque una declaración universal es falsa tan pronto como hay un solo miembro para el que falla. Un solo contador cerrado hace que "Todos los contadores de servicio estén abiertos" sea falso, y, por tanto, la negación es "Al menos un contador de servicio no está abierto". Del mismo modo, "Ningún solicitante llegó tarde" es falso tan pronto como un solicitante ha llegado tarde.
 :::
@@ -97,12 +97,12 @@ El **cuadro de oposición** clasifica pares de enunciados de las cuatro formas c
 - Dos enunciados son **contrarios** si no pueden ser ambos verdaderos, pero sí ambos falsos.
 - Dos enunciados son **subcontrarios** si pueden ser ambos verdaderos, pero no ambos falsos.
 
-| pair | relationship | both true | both false |
+| par | relación | ambas verdaderas | ambas falsas |
 | --- | --- | --- | --- |
-| All $A$ are $B$ / Some $A$ are not $B$ | contradictory | no | no |
-| No $A$ is $B$ / Some $A$ are $B$ | contradictory | no | no |
-| All $A$ are $B$ / No $A$ is $B$ | contrary | no | yes |
-| Some $A$ are $B$ / Some $A$ are not $B$ | subcontrary | yes | no |
+| Todos los $A$ son $B$ / Algunos $A$ no son $B$ | contradictorias | no | no |
+| Ningún $A$ es $B$ / Algunos $A$ son $B$ | contradictorias | no | no |
+| Todos los $A$ son $B$ / Ningún $A$ es $B$ | contrarias | no | sí |
+| Algunos $A$ son $B$ / Algunos $A$ no son $B$ | subcontrarias | sí | no |
 
 Las afirmaciones "Todos los trenes están a tiempo" y "Ningún tren está a tiempo" son contrarias porque ambos son falsos en un día en que algunos trenes están a tiempo y otros no. Las afirmaciones "Algunos trenes están a tiempo" y "Algunos trenes no están a tiempo" son subcontrarias porque ambos son verdaderos en un día en que algunos trenes están a tiempo y otros no, y no pueden ser falsos, porque cada tren está o no está a tiempo.
 :::
@@ -110,16 +110,16 @@ Las afirmaciones "Todos los trenes están a tiempo" y "Ningún tren está a tiem
 :::teorema{#vero-e-falso-nel-quadrato titolo="¿Qué sucede cuando una de las cuatro formas es verdadera o falsa?"}
 Cuando se sabe que una de las cuatro formas es verdadera o falsa, la tabla da los valores de verdad de las otras tres. El símbolo ? significa que el valor de verdad es indeterminado.
 
-| given statement | All $A$ are $B$ | No $A$ is $B$ | Some $A$ are $B$ | Some $A$ are not $B$ |
+| enunciado dado | Todos los $A$ son $B$ | Ningún $A$ es $B$ | Algunos $A$ son $B$ | Algunos $A$ no son $B$ |
 | --- | --- | --- | --- | --- |
-| “All $A$ are $B$” is true | V | F | V | F |
-| “All $A$ are $B$” is false | F | ? | ? | V |
-| “No $A$ is $B$” is true | F | V | F | V |
-| “No $A$ is $B$” is false | ? | F | V | ? |
-| “Some $A$ are $B$” is true | ? | F | V | ? |
-| “Some $A$ are $B$” is false | F | V | F | V |
-| “Some $A$ are not $B$” is true | F | ? | ? | V |
-| “Some $A$ are not $B$” is false | V | F | V | F |
+| «Todos los $A$ son $B$» es verdadero | V | F | V | F |
+| «Todos los $A$ son $B$» es falso | F | ? | ? | V |
+| «Ningún $A$ es $B$» es verdadero | F | V | F | V |
+| «Ningún $A$ es $B$» es falso | ? | F | V | ? |
+| «Algunos $A$ son $B$» es verdadero | ? | F | V | ? |
+| «Algunos $A$ son $B$» es falso | F | V | F | V |
+| «Algunos $A$ no son $B$» es verdadero | F | ? | ? | V |
+| «Algunos $A$ no son $B$» es falso | V | F | V | F |
 
 Cada fila se sigue de las relaciones en el cuadrado de oposición y la convención que $A$ tiene al menos un miembro. Por ejemplo, si "Todos los $A$ son $B$" es verdadero, cada miembro de $A$ también pertenece a $B$. Dado que $A$ tiene al menos un miembro, "Algunos $A$ son $B$" es cierto. "Algunos $A$ son $B$" se denomina el **subalterno** de "Todos $A$ son $B$".Si, en cambio, "Algunos $A$ son $B$" es verdadero, los otros miembros de $A$ pueden estar dentro o fuera $B$, por lo que la primera y última celdas en esa fila contienen ?.
 :::
@@ -147,13 +147,13 @@ Las preguntas de prueba se preguntan qué conclusión "se sigue necesariamente" 
 :::teorema{#schemi-validi titolo="Formas válidas comunes"}
 Los siguientes silogismos son válidos para cualquier elección de las categorías $A$, $B$ y $C$. El término medio es $B$.
 
-| first premise | second premise | conclusion |
+| primera premisa | segunda premisa | conclusión |
 | --- | --- | --- |
-| All $A$ are $B$ | All $B$ are $C$ | All $A$ are $C$ |
-| All $A$ are $B$ | No $B$ is $C$ | No $A$ is $C$ |
-| Some $A$ are $B$ | All $B$ are $C$ | Some $A$ are $C$ |
-| Some $A$ are $B$ | No $B$ is $C$ | Some $A$ are not $C$ |
-| All $B$ are $A$ | Some $B$ are $C$ | Some $A$ are $C$ |
+| Todos los $A$ son $B$ | Todos los $B$ son $C$ | Todos los $A$ son $C$ |
+| Todos los $A$ son $B$ | Ningún $B$ es $C$ | Ningún $A$ es $C$ |
+| Algunos $A$ son $B$ | Todos los $B$ son $C$ | Algunos $A$ son $C$ |
+| Algunos $A$ son $B$ | Ningún $B$ es $C$ | Algunos $A$ no son $C$ |
+| Todos los $B$ son $A$ | Algunos $B$ son $C$ | Algunos $A$ son $C$ |
 
 La primera forma es válida porque si el círculo para $A$ se encuentra dentro del círculo para $B$ y el círculo para $B$ se encuentra dentro del círculo para $C$, entonces el círculo para $A$ se encuentra dentro del círculo para $C$. La segunda es válida porque $A$ se encuentra dentro de $B$ y $B$ no tiene elementos en común con $C$, y, por tanto, $A$ tampoco tiene elementos en común con $C$. En las tres últimas formas, considerar el elemento cuya existencia garantiza la premisa que contiene «algún». Las premisas indican a qué categorías pertenece.
 

@@ -745,7 +745,11 @@ details.indice-gruppo > .indice-materie { margin: 0.1rem 0 0.25rem 0.55rem; padd
 /* ---------- Mostra / Nascondi soluzione ---------- */
 details.blocco .se-aperto, details.blocco[open] .se-chiuso { display: none; }
 details.blocco[open] .se-aperto { display: inline; }
-@media print { .blocco-soluzione > summary span { display: none !important; } .blocco-soluzione > summary::after { content: 'Soluzione'; } }
+@media print {
+  .blocco-soluzione > summary span { display: none !important; }
+  .blocco-soluzione > summary::after { content: 'Soluzione'; }
+  html:lang(es) .blocco-soluzione > summary::after { content: 'Solución'; }
+}
 .soluzione-riservata { font-family: var(--ui); font-size: 0.9rem; color: var(--inchiostro-2); border-left: 3px solid var(--riga); padding: 0.3rem 0 0.3rem 0.8rem; }
 
 /* ---------- protezione dei contenuti ---------- */
