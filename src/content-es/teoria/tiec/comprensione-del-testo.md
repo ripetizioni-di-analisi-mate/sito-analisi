@@ -30,16 +30,16 @@ La tesis puede aparecer al principio, en el medio o al final. Una oración expre
 :::
 
 :::esempio{titolo="Funciones de las oraciones en un texto argumentativo breve"}
-Considerar el texto: “Las empresas medianas se beneficiarían al permitir que los empleados trabajen desde casa un día a la semana. Evitar el viaje ahorra tiempo y dinero y deja a las personas menos cansadas cuando comienzan a trabajar. En una empresa de logística que adoptó esta política, las bajas por enfermedad cayeron en un año. Algunas personas temen que trabajar desde casa debilite la colaboración entre colegas, pero un día a la semana todavía deja cuatro días en la oficina. Una política cautelosa, por tanto, ofrece beneficios sin riesgos serios
+Lee este texto. «Las empresas medianas se beneficiarían al permitir que los empleados trabajen desde casa un día a la semana. Evitar el viaje ahorra tiempo y dinero y deja a las personas menos cansadas cuando comienzan a trabajar. En una empresa de logística que adoptó esta política, las bajas por enfermedad cayeron en un año. Algunas personas temen que trabajar desde casa debilite la colaboración entre colegas, pero un día a la semana todavía deja cuatro días en la oficina. Una política cautelosa, por tanto, ofrece beneficios sin riesgos serios».
 
-| statement | role |
+| Afirmación | Función |
 | --- | --- |
-| companies would benefit from allowing one day of work from home | thesis |
-| avoiding the commute saves time and money | argument |
-| sick leave fell at the logistics company | example with supporting data |
-| working from home weakens collaboration | counterargument |
-| one day still leaves four days in the office | response to the counterargument |
-| a cautious policy offers benefits without serious risks | conclusion |
+| A las empresas les convendría permitir un día de teletrabajo a la semana | Tesis |
+| Evitar el desplazamiento ahorra tiempo y dinero | Argumento |
+| En la empresa de logística disminuyeron las bajas por enfermedad | Ejemplo con datos que apoyan la tesis |
+| El teletrabajo debilita la colaboración | Contraargumento |
+| Con un día de teletrabajo aún quedan cuatro días en la oficina | Respuesta al contraargumento |
+| Una política prudente ofrece ventajas sin riesgos importantes | Conclusión |
 
 El texto menciona la preocupación por la colaboración, pero el autor no la comparte. Por tanto, una opción que atribuya esa preocupación al autor es errónea incluso si repite palabras del texto.
 :::
@@ -85,7 +85,7 @@ Muchas inferencias no apoyadas repiten una declaración del texto pero cambian u
 
 - *Cantidad*: el texto dice "algunos" o "muchos", pero la opción dice "todos" o "la mayoría"
 - *Frecuencia*: el texto dice "a menudo", pero la opción dice "siempre"
-- *Certeza*: el texto dice "podría" o "se espera que lo haga", pero la opción dice "voluntad"
+- *Certeza*: el texto dice «podría aumentar» o «se espera que aumente», pero la opción afirma «aumentará»
 - *Tiempo*: el texto dice "hasta ahora" o "en los últimos dos años", pero la opción dice "siempre"
 
 Si el texto dice "Muchos de los clientes de la tienda pagan con sus teléfonos", la opción "La mayoría de los clientes pagan con sus teléfonos" no está soportada porque "muchos" también pueden describir una minoría considerable.
@@ -116,34 +116,34 @@ En el texto "Muchas tiendas del centro han reducido sus horas de la noche. Esta 
 :::
 
 :::osservazione{#espressioni-figurate titolo="Expresiones en sentido figurado"}
-Los textos de actualidad suelen emplear expresiones figuradas italianas como *a macchia d’olio* («como una mancha de aceite»), *il rovescio della medaglia* («la otra cara de la moneda») y *fare i conti con* («hacer frente a»). Su significado en el contexto es figurativo. Cuando un texto italiano dice que las compras en línea se propagan "una macchia d'olio", significa que las compras en línea se propagan rápidamente en un área más amplia y más amplia. Una respuesta sobre sustancias oleosas toma la expresión literalmente.
+Los textos de actualidad suelen emplear expresiones figuradas italianas como *a macchia d’olio* («como una mancha de aceite»), *il rovescio della medaglia* («la otra cara de la moneda») y *fare i conti con* («hacer frente a»). Su significado en el contexto es figurativo. Cuando un texto italiano dice que las compras en línea se extienden *a macchia d’olio*, significa que se difunden rápidamente por un territorio cada vez más amplio. Una respuesta sobre sustancias oleosas toma la expresión literalmente.
 :::
 
 ## Conectores y relaciones lógicas entre enunciados
 
 :::definizione{#connettivi titolo="Conectores y relaciones lógicas"}
-Un **conectivo** es una palabra o frase que une dos oraciones o dos partes de una oración e indica su relación lógica. La tabla enumera las relaciones que se encuentran con mayor frecuencia en los textos.
+Un **conector** es una palabra o frase que une dos oraciones o dos partes de una oración e indica su relación lógica. La tabla enumera las relaciones que se encuentran con mayor frecuencia en los textos.
 
-| relationship | what the part introduced by the connective does | connectives |
+| Relación | Función de la parte introducida por el conector | Conectores |
 | --- | --- | --- |
-| cause | gives the reason for something | because, since, given that, as |
-| explanation | confirms or clarifies what came before | in fact, that is |
-| consequence | gives something that follows from what came before | so, therefore, consequently, thus |
-| contrast | runs counter to what came before | but, however, nevertheless, instead |
-| concession | would lead the reader to expect the opposite of the main clause | although, though, even though |
-| addition | adds information of the same kind | furthermore, also, moreover |
+| Causa | Indica el motivo de un hecho | porque, ya que, dado que, como |
+| Explicación | Confirma o aclara lo que se acaba de decir | de hecho, es decir |
+| Consecuencia | Expresa lo que se deduce de la idea anterior | por eso, por tanto, en consecuencia, así |
+| Contraste | Opone una idea a la anterior | pero, sin embargo, no obstante, en cambio |
+| Concesión | Presenta un hecho que llevaría a esperar lo contrario de lo que afirma la oración principal | aunque, a pesar de que, por más que |
+| Adición | Añade información del mismo tipo | además, también, asimismo |
 
-Las preguntas se preguntan qué relación expresa un conectivo en el texto, o qué conectivo podría reemplazarlo sin cambiar el significado de la oración.
+Las preguntas suelen pedirte que identifiques la relación que expresa un conector o que lo sustituyas por otro sin cambiar el significado de la oración.
 :::
 
 :::teorema{#connettivi-equivalenti titolo="Conectores equivalentes"}
-Dos conectivos pueden ser intercambiados en una oración si expresan la misma relación lógica, aunque el verbo humor o el orden de las cláusulas puede tener que cambiar. En italiano, *benché* ("aunque") y *sebbene* ("aunque") toman el subjuntivo, mientras que *poiché* ("desde"), *anche se* ("aunque") y *tuttavia* ("sin embargo") se usan aquí con el indicativo.
+Puedes intercambiar dos conectores si expresan la misma relación lógica. A veces tendrás que cambiar el modo verbal o el orden de las oraciones. En italiano, *benché* y *sebbene* («aunque») se construyen con subjuntivo. En estos usos, *poiché* («puesto que»), *anche se* («aunque») y *tuttavia* («sin embargo») se usan con indicativo.
 
-Las frases "Aunque el precio subió, las ventas aumentaron" y "El precio subió. Sin embargo, las ventas aumentaron "tienen el mismo significado. En ambos, el primer hecho sugeriría una disminución en las ventas y el segundo dice lo contrario. "El precio subió, y, por tanto, las ventas aumentaron" tiene un significado diferente porque presenta el aumento de precios como la causa del crecimiento de las ventas.
+Las frases «Aunque el precio subió, las ventas aumentaron» y «El precio subió. Sin embargo, las ventas aumentaron» expresan la misma idea. En ambas, la subida del precio haría esperar una caída de las ventas, pero ocurrió lo contrario. En cambio, «El precio subió y, por tanto, las ventas aumentaron» presenta la subida del precio como causa del aumento de las ventas.
 :::
 
 :::attenzione{#concessione-e-causa titolo="Confusión entre concesión y causa"}
-Una cláusula introducida por *aunque*, *aunque*, o *aunque* *no* explica la cláusula principal. En "Aunque los salarios se mantuvieron iguales, el gasto en viajes aumentó", los salarios fijos sugerirían una disminución en el gasto. Una opción que indica que "el gasto en viajes aumentó porque los salarios se mantuvieron iguales" convierte la concesión en una causa y revierte la relación entre los hechos.
+Una subordinada introducida por *aunque*, *a pesar de que* o *por más que* *no* expresa la causa de lo que afirma la oración principal. En "Aunque los salarios se mantuvieron iguales, el gasto en viajes aumentó", los salarios fijos sugerirían una disminución en el gasto. Una opción que indica que "el gasto en viajes aumentó porque los salarios se mantuvieron iguales" convierte la concesión en una causa y revierte la relación entre los hechos.
 :::
 
 ## Idea principal y título
@@ -159,12 +159,12 @@ El mejor título abarca *todo* el contenido del texto y *solo* ese contenido. Un
 
 Considerar un texto que describa la disminución de los nacimientos en una ciudad montañosa, el cierre de dos de sus tres escuelas y el traslado de algunas familias al valle.
 
-| title | assessment |
+| Título | Valoración |
 | --- | --- |
-| The Italian population | too broad |
-| The school bus in one village | too narrow |
-| Fewer births, fewer schools: a mountain town changes | appropriate |
-| Mountain schools are the best | not stated in the passage |
+| La población italiana | Demasiado general |
+| El autobús escolar de un pueblo | Demasiado específico |
+| Cómo cambia un pueblo de montaña al disminuir los nacimientos y el número de escuelas | Adecuado |
+| Las escuelas de montaña son las mejores | No se afirma en el texto |
 :::
 
 :::osservazione{#scopo-del-testo titolo="El propósito del autor"}
@@ -188,17 +188,17 @@ Cuando una proporción pasa de $20\%$ a $25\%$, la diferencia es de $5$ **puntos
 $$
 \frac{25 - 20}{20} \cdot 100 = 25\% .
 $$
-Si el texto dice que la acción "aumentó $5$ puntos", la opción "Aumentó $5\%$" confunde las dos medidas y es errónea. Ambas interpretaciones a menudo aparecen entre las opciones de respuesta.
+Si el texto dice que la proporción "aumentó $5$ puntos", la opción "Aumentó $5\%$" confunde las dos medidas y es errónea. Ambas interpretaciones a menudo aparecen entre las opciones de respuesta.
 :::
 
 :::osservazione{#confronti-numerici titolo="Doble, mitad, un tercio"}
 Las palabras que expresan comparaciones corresponden a operaciones específicas.
 
 - "Se duplicó" significa que se multiplicó por $2$, un aumento de $100\%$.
-- "Cayó en un tercio" significa $\dfrac{2}{3}$ restos.
+- "Cayó en un tercio" significa que quedan $\dfrac{2}{3}$ de la cantidad inicial.
 - "Más de la mitad" significa más de $50\%$.
 
-Si el número de abonados aumenta de $1200$ a $3000$, la relación es $\dfrac{3000}{1200} = 2{,}5$. Por tanto, el número se duplicó, y una opción que dice que se triplicó es incorrecta.
+Si el número de abonados aumenta de $1200$ a $3000$, la relación es $\dfrac{3000}{1200} = 2{,}5$. Por tanto, el número de abonados se multiplicó por dos y medio. Superó el doble sin alcanzar el triple.
 :::
 
 :::attenzione{#percentuale-e-quantita titolo="Un porcentaje mayor y una cantidad mayor"}
@@ -208,27 +208,27 @@ Un porcentaje más alto *no* significa necesariamente una cantidad mayor. Si $60
 ## Distractores comunes
 
 :::definizione{#distrattori-tipici titolo="Distractores"}
-Un **distractor** es una opción incorrecta diseñada para verse bien. En las preguntas de comprensión lectora, los distractores a menudo repiten palabras del texto para atraer a los lectores que solo buscan palabras coincidentes. Hay cinco tipos comunes.
+Un **distractor** es una opción incorrecta que parece convincente a primera vista. En las preguntas de comprensión lectora, los distractores a menudo repiten palabras del texto para atraer a los lectores que solo buscan palabras coincidentes. Hay cinco tipos comunes.
 
 - *Verdadero pero no declarado*: una declaración plausible, o una que es verdadera en el mundo real, sobre algo que el texto no menciona.
 - *Demasiado amplio*: una declaración sobre un tema más amplio que el que aborda el texto.
 - *Demasiado estrecho*: un verdadero detalle del texto ofrecido como respuesta a una pregunta sobre el conjunto.
-- *Reversed*: una declaración que invierte una relación en el texto, como causa y efecto, aumento y disminución, o las posiciones del proponente y el objetor.
+- *Sentido inverso*: una declaración que invierte una relación en el texto, como causa y efecto, aumento y disminución, o las posiciones del proponente y el objetor.
 - *Exagerado*: una declaración que fortalece una afirmación en el texto usando palabras como "todos", "siempre" o "ciertamente"
 
 Identificar el tipo de distractor te da una razón específica para eliminar cada opción incorrecta.
 :::
 
 :::esempio{titolo="Cinco opciones para un texto breve"}
-Considerar el texto: "Una ciudad provincial introdujo un pase mensual único para autobuses y bicicletas compartidas. En el primer año, el doble de personas se suscribieron como se esperaba, especialmente estudiantes universitarios. El ayuntamiento se propone ahora extender el abono a los municipios vecinos». Se pide identificar la afirmación que mejor resume el texto.
+Lee este texto. «Una ciudad introdujo un abono mensual único para autobuses y bicicletas compartidas. En el primer año se abonó el doble de personas de lo previsto, sobre todo estudiantes universitarios. El ayuntamiento se propone ahora extender el abono a los municipios vecinos». Se pide identificar la afirmación que mejor resume el texto.
 
-| option | type |
+| Opción | Valoración |
 | --- | --- |
-| A combined bus and bike pass exceeded expectations, and the city wants to extend it | correct |
-| Shared bikes reduce traffic | true but unstated |
-| Public transportation is important to cities | too broad |
-| Many subscribers are university students | too narrow |
-| There were half as many subscribers as expected | reversed |
+| El abono conjunto de autobús y bicicletas superó las expectativas y el ayuntamiento quiere ampliar su cobertura | Correcta |
+| Las bicicletas compartidas reducen el tráfico | Afirmación plausible que el texto no menciona |
+| El transporte público es importante para las ciudades | Demasiado general |
+| Muchos abonados son universitarios | Demasiado específica |
+| Se abonó la mitad de las personas previstas | Invierte la proporción |
 
 La opción sobre los estudiantes informa un hecho del texto, pero cubre solo un detalle de la segunda oración, y, por tanto, no resume el texto.
 :::
@@ -244,23 +244,23 @@ En las preguntas de comprensión, parte de este tiempo se destina a leer el text
 :::
 
 :::teorema{#leggere-prima-le-domande titolo="Lectura de las preguntas antes que el texto"}
-Lea las preguntas, sin sus opciones de respuesta, antes del texto. A medida que leas, ya sabrás qué buscar: una figura, el significado de una palabra, la tesis del autor o la relación expresada por un conectivo. Esto funciona porque la lectura dirigida te ayuda a encontrar las frases relevantes de inmediato y reduce la relectura.
+Antes de leer el texto, lee las preguntas sin mirar las opciones de respuesta. A medida que leas, ya sabrás qué buscar: una figura, el significado de una palabra, la tesis del autor o la relación expresada por un conectivo. Esto funciona porque la lectura dirigida te ayuda a encontrar las frases relevantes de inmediato y reduce la relectura.
 
-Si se pide el significado de *matizado* en el segundo párrafo, conviene detenerse en esa frase y en las que la rodean. Si otra pregunta pide la tesis del autor, marque las declaraciones que expresan juicios o utilice formas condicionales.
+Si se pide el significado de *matizado* en el segundo párrafo, conviene detenerse en esa frase y en las que la rodean. Si otra pregunta pide la tesis del autor, marca las frases que expresan juicios de valor o contienen verbos en condicional.
 :::
 
 :::teorema{#riga-che-giustifica titolo="La línea del texto que justifica la respuesta"}
 Una opción es correcta cuando puedes apuntar a la oración en el texto que la apoya y la opción dice ni más ni menos que esa oración. Si defender una opción requiere conocimiento externo o una palabra más fuerte que el texto, la opción es un distractor.
 
-La regla se deriva de las definiciones de información explícita e inferencia soportada, las cuales se basan solo en declaraciones en el texto. Si el texto dice "Algunos minoristas todavía aceptan efectivo para no excluir a los clientes mayores", la opción "Los minoristas aceptan efectivo para no excluir a los clientes mayores" elimina la palabra "algunos" y generaliza a todos los minoristas. Por tanto, ninguna recta lo apoya.
+La regla se deriva de las definiciones de información explícita e inferencia soportada, las cuales se basan solo en declaraciones en el texto. Si el texto dice "Algunos minoristas todavía aceptan efectivo para no excluir a los clientes mayores", la opción "Los minoristas aceptan efectivo para no excluir a los clientes mayores" elimina la palabra "algunos" y generaliza a todos los minoristas. Por tanto, no hay ninguna frase que la respalde.
 :::
 
 :::osservazione{#eliminazione-delle-opzioni titolo="Eliminación de opciones"}
-Cuando la respuesta no sea obvia, elimine las opciones en el siguiente orden.
+Cuando la respuesta no sea obvia, elimina las opciones en el siguiente orden.
 
 1. Opciones que contradicen el texto, a menudo porque *invierten* una relación.
 2. Opciones que usan palabras más fuertes que el texto, como "todos", "siempre" y "ciertamente"
 3. Opciones que el texto no menciona, aunque sean ciertas en el mundo real.
 
-Normalmente, quedan una o dos opciones. Compáralos con la recta que apoya la respuesta. En preguntas con un negativo, como "¿Cuál de las siguientes afirmaciones NO es compatible con el texto?", el procedimiento se invierte: tres opciones tienen una línea de apoyo, y la respuesta correcta es la única que no lo hace.
+Normalmente, quedan una o dos opciones. Compáralas con la frase que respalda la respuesta. En preguntas con un negativo, como "¿Cuál de las siguientes afirmaciones NO es compatible con el texto?", el procedimiento se invierte: tres opciones tienen una línea de apoyo, y la respuesta correcta es la única que no lo hace.
 :::

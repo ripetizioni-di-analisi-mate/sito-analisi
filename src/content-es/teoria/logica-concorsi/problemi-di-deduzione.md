@@ -22,7 +22,7 @@ Una **cuadrícula lógica** es una tabla de doble entrada con una fila por perso
 
 Tres amigos, Davide, Elisa y Fabio, cada uno tiene una mascota diferente: un gato, un perro o un loro. Davide no tiene el gato, y Fabio no tiene ni el gato ni el perro. Después de que estas pistas son ingresadas, la cuadrícula se ve como sigue.
 
-| | cat | dog | parrot |
+| | gato | perro | loro |
 | --- | --- | --- | --- |
 | Davide | ✗ | | |
 | Elisa | | | |
@@ -45,7 +45,7 @@ Cada fila contiene exactamente una ✓ porque a cada persona le corresponde un �
 :::esempio{#propagazione-dei-vincoli titolo="Propagación de restricciones"}
 Al aplicar una regla se obtiene una nueva ✓ o ✗ que permite aplicar otra regla. Este proceso se llama **propagación de restricción**. En el problema de las mascotas, una vez marcada la ✓ de Fabio en la columna del loro, la fila de Davide contiene una ✗ para el gato y otra para el loro, por lo que Davide tiene el perro. En la columna del gato hay ahora una ✗ tanto para Davide como para Fabio, de modo que el gato es de Elisa.
 
-| | cat | dog | parrot |
+| | gato | perro | loro |
 | --- | --- | --- | --- |
 | Davide | ✗ | ✓ | ✗ |
 | Elisa | ✓ | ✗ | ✗ |
@@ -67,12 +67,12 @@ La pista "el maestro vive en Roma" *no* dice que quien vive en Roma es el maestr
 :::definizione{#disposizioni-in-fila titolo="Ordenaciones en fila"}
 En una **disposición lineal**, las personas ocupan puestos numerados $1, 2, 3, \ldots$. En una fila de espera, la posición $1$ pertenece a la persona atendida primero. En una fila de sillas o espacios de estacionamiento, la posición $1$ es la más a la izquierda. Cada pista se convierte en una condición en los números de posición.
 
-| clue | condition |
+| indicio | condición |
 | --- | --- |
-| “Bea is immediately behind Ciro” | Bea's position $=$ Ciro's position $+ 1$ |
-| “Dina is behind Ezio” | Dina's position number is greater than Ezio's |
-| “Ilda is next to Gianni” | the positions differ by $1$ |
-| “Lino is at one end” | Lino is in the first or last position |
+| «Bea está justo detrás de Ciro» | posición de Bea $=$ posición de Ciro $+ 1$ |
+| «Dina está detrás de Ezio» | el número de la posición de Dina es mayor que el de Ezio |
+| «Ilda está junto a Gianni» | las posiciones difieren en $1$ |
+| «Lino está en un extremo» | Lino ocupa la primera o la última posición |
 
 La tabla expresa todas las pistas de la misma forma para que puedan ser comparadas.
 :::
@@ -174,7 +174,7 @@ Exactamente uno de Aldo, Bruno, Carlo y Dino dejó la ventana de la oficina abie
 
 Las declaraciones de Bruno y Carlo son contradictorias, y, por tanto, una de ellas es la única falsa. Por tanto, Aldo y Dino dicen la verdad, y la declaración de Aldo implica que **Bruno** lo hizo. Como cheque, si Bruno lo hizo, su propia declaración es falsa y las otras tres son verdaderas.
 
-| culprit | Aldo | Bruno | Carlo | Dino | false |
+| culpable | Aldo | Bruno | Carlo | Dino | afirmaciones falsas |
 | --- | --- | --- | --- | --- | --- |
 | Aldo | F | F | V | V | $2$ |
 | Bruno | V | F | V | V | $1$ |

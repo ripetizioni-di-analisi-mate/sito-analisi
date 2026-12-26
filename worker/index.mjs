@@ -90,6 +90,11 @@ const rispostaCorsoUsaRiservato = (slug) => json({
 const SCIENZA_DELLE_COSTRUZIONI = 'scienza-delle-costruzioni';
 const NUMERO_QUIZ_ANTEPRIMA_SCIENZA = 1;
 function quizScienzaRiservato(lingua, personale = false) {
+  if (lingua === 'es') return {
+    errore: personale ? 'El repaso personalizado está incluido en el acceso completo a Mecánica de estructuras.'
+      : 'Para responder a esta pregunta necesitas el acceso completo a Mecánica de estructuras.',
+    sblocca: `/es/${SCIENZA_DELLE_COSTRUZIONI}/sblocca`,
+  };
   const en = lingua === 'en';
   const errore = personale
     ? (en ? 'Spaced review is included in full access to Structural Mechanics.' : 'Il ripasso personale è incluso nell’accesso completo a Scienza delle costruzioni.')
@@ -782,11 +787,11 @@ async function entraDaDispositivo(env, req, email, versione, lingua, ctx, esito 
   h.append('set-cookie', cookieDispositivo(id));
   if (!r.ok) {
     if (r.sospeso) return json(messaggioSospeso(linguaAccount(lingua)), 403, { 'cache-control': 'no-store' });
-    if (r.scaduto) return json({ errore: 'Accedi di nuovo.', scaduto: true }, 401, { 'cache-control': 'no-store' });
-    if (!stessaOrigineDispositivi(req)) return json({ errore: 'Ricarica la pagina e riprova.' }, 403, { 'cache-control': 'no-store' });
+    if (r.scaduto) return json({ errore: lingua === 'es' ? 'Vuelve a iniciar sesión.' : 'Accedi di nuovo.', scaduto: true }, 401, { 'cache-control': 'no-store' });
+    if (!stessaOrigineDispositivi(req)) return json({ errore: lingua === 'es' ? 'Recarga la página y vuelve a intentarlo.' : 'Ricarica la pagina e riprova.' }, 403, { 'cache-control': 'no-store' });
     const gestione = nuovoIdDispositivo();
     const g = await aDO(env, '/disp-gestione-crea', { id: gestione, email, versione, dispositivo: id, nome, nonce });
-    if (!g.ok) return json({ errore: 'Accedi di nuovo.', scaduto: true }, 401, { 'cache-control': 'no-store' });
+    if (!g.ok) return json({ errore: lingua === 'es' ? 'Vuelve a iniciar sesión.' : 'Accedi di nuovo.', scaduto: true }, 401, { 'cache-control': 'no-store' });
     h.append('set-cookie', cookieGestioneDispositivi(await firmaToken(env, { scopo: 'gestione-dispositivi', id: gestione, t: Date.now() })));
     return new Response(JSON.stringify({ errore: MSG.limite[linguaAccount(lingua)](), limite: true, gestione: true, dispositivi: g.dispositivi, max: MAX_DISPOSITIVI }), { status: 403, headers: h });
   }
@@ -1435,15 +1440,16 @@ export default {
       const b = await req.json().catch(() => ({}));
       const pulisci = (x, n) => (typeof x === 'string' ? x.replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, n) : '');
       const testo = pulisci(b.testo, 2000), pagina = pulisci(b.pagina, 300);
+      const es = /^\/es(\/|$)/.test(pagina);
       const en = /^\/en(\/|$)/.test(pagina);
-      if (testo.length < 5 || !pagina.startsWith('/')) return json({ errore: en ? 'Write at least a few words.' : 'Scrivi almeno qualche parola.' }, 400);
+      if (testo.length < 5 || !pagina.startsWith('/')) return json({ errore: es ? 'Escribe unas palabras sobre el error.' : en ? 'Write at least a few words.' : 'Scrivi almeno qualche parola.' }, 400);
       const io = await utenteCollegato(env, req).catch(() => null);
       const emailData = normalizza(pulisci(b.email, 200));
       const email = io?.email || (emailValida(emailData) ? emailData : null);
       const impronta = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${req.headers.get('cf-connecting-ip') || ''}|${req.headers.get('user-agent') || ''}`));
       const chi = io?.email || [...new Uint8Array(impronta).slice(0, 8)].map((x) => x.toString(16).padStart(2, '0')).join('');
       const r = await aDO(env, '/segnala', { giorno: new Date().toISOString().slice(0, 10), chi, pagina, titolo: pulisci(b.titolo, 200), punto: pulisci(b.punto, 200), testo, email });
-      if (!r.ok) return json({ errore: en ? 'Too many reports today: please write to Carmine on WhatsApp.' : 'Troppe segnalazioni oggi: scrivi a Carmine su WhatsApp.' }, 429);
+      if (!r.ok) return json({ errore: es ? 'Has alcanzado el límite de avisos de hoy. Escribe a Carmine por WhatsApp.' : en ? 'Too many reports today: please write to Carmine on WhatsApp.' : 'Troppe segnalazioni oggi: scrivi a Carmine su WhatsApp.' }, 429);
       return json({ ok: true });
     }
 
@@ -1492,7 +1498,7 @@ export default {
       const scelta = giusta.tipo === 'scelta' || (multi && giusta.campi.some((c) => c.t === 'scelta'));
       if (scelta && (esito === 'sbagliata' || esito === 'parziale') && io) await aDO(env, '/liv-quiz-sbagliato', { email: io.email, id: `${materia}/${argomento}/${n}` });
       if (esito !== 'giusta' || !io) return json({ esito, ...extra }, 200, { 'cache-control': 'no-store' });
-      const r = await aDO(env, '/liv-esercizio', { email: io.email, id: `${materia}/${argomento}/${n}`, materia, argomento, scelta, lingua: linguaDi(lingua), catalogo: await catalogoPremi(env), ...(ezPunti ? { punti: ezPunti } : {}) });
+      const r = await aDO(env, '/liv-esercizio', { email: io.email, id: `${materia}/${argomento}/${n}`, materia, argomento, scelta, lingua: linguaQuiz(lingua), catalogo: await catalogoPremi(env), ...(ezPunti ? { punti: ezPunti } : {}) });
       return json({ esito, ...extra, ...r }, 200, { 'cache-control': 'no-store' });
     }
     if (p === '/api/studio' && POST) { // un minuto di studio attivo
@@ -1501,7 +1507,7 @@ export default {
       const { materia, argomento, lingua } = await req.json().catch(() => ({}));
       if (corsoUsaRiservato(materia, io)) return rispostaCorsoUsaRiservato(materia);
       const pulito = (x) => (typeof x === 'string' && /^[a-z0-9-]{1,60}$/.test(x) ? x : null);
-      return json(await aDO(env, '/liv-battito', { email: io.email, materia: pulito(materia), argomento: pulito(argomento), lingua: linguaDi(lingua), catalogo: await catalogoPremi(env) }));
+      return json(await aDO(env, '/liv-battito', { email: io.email, materia: pulito(materia), argomento: pulito(argomento), lingua: linguaQuiz(lingua), catalogo: await catalogoPremi(env) }));
     }
     // ===== Studio guidato (test adattivo sulle lacune, anteprima riservata ai GM: worker/studio-guidato.mjs) =====
     if (p === '/api/studio-guidato' || p === '/api/studio-guidato/inizia' || p === '/api/studio-guidato/rispondi' || p === '/api/studio-guidato/racconto' || p === '/api/studio-guidato/capisci' || p === '/api/studio-guidato/rivendica') {
@@ -1627,7 +1633,7 @@ export default {
           errore: l === 'es' ? 'Las preguntas de cada tema están incluidas en el curso completo. Puedes empezar con la prueba de diagnóstico gratuita en italiano o en inglés.'
             : l === 'en' ? 'Topic quizzes are included in the full course. You can start with the free diagnostic test.'
             : 'I quiz per capitolo sono inclusi nel corso completo. Per iniziare puoi svolgere il diagnostico gratuito.',
-          sblocca: `${l === 'en' ? '/en' : ''}/${materia}/sblocca`,
+          sblocca: `${l === 'es' ? '/es' : l === 'en' ? '/en' : ''}/${materia}/sblocca`,
         }, 403, { 'cache-control': 'no-store' });
       }
       const anteprimaScienza = scienzaAPagamento && materia === SCIENZA_DELLE_COSTRUZIONI && !io?.materie?.includes(materia);
@@ -1650,11 +1656,8 @@ export default {
       const gruppi = ripasso ? Object.values(dati?.argomenti || {}).filter((x) => x?.length) : [dati?.argomenti?.[argomento]].filter((x) => x?.length);
       const elenco = gruppi.flat();
       if (!elenco.length && quizConAnteprima && vendita) {
-        if (l === 'es' && ['tolc-i', 'tolc-s'].includes(materia)) {
-          return json({ errore: `Las preguntas de este tema están incluidas en el curso completo del ${materia.toUpperCase()}. Puedes probar diez preguntas de muestra en el repaso general.`, sblocca: `/${materia}/sblocca?lingua=it` }, 403);
-        }
-        if (l === 'es' && materia === 'analisi-3') {
-          return json({ errore: 'Las preguntas de este tema están incluidas en el curso completo de Análisis matemático III. Puedes probar diez preguntas de muestra en el repaso general.', sblocca: '/analisi-3/sblocca?lingua=it' }, 403);
+        if (l === 'es') {
+          return json({ errore: `Las preguntas de este tema están incluidas en el curso completo de ${titoliEs.nomi[materia]}. Puedes probar diez preguntas de muestra en el repaso general.`, sblocca: `/es/${materia}/sblocca` }, 403);
         }
         const corsiInglesi = { 'analisi-3': 'Mathematical Analysis 3', statistica: 'Statistics and Probability', 'matematica-finanziaria': 'Financial Mathematics' };
         if (l === 'en' && Object.hasOwn(corsiInglesi, materia)) {
@@ -1727,7 +1730,7 @@ export default {
       if (!q) return json({ errore: tok?.l === 'en' ? 'Question expired: reload the page.' : tok?.l === 'es' ? 'La pregunta ha caducado. Recarga la página.' : 'Domanda scaduta: ricarica la pagina.' }, 400);
       if (scienzaAPagamento && tok.m === SCIENZA_DELLE_COSTRUZIONI && q.n !== NUMERO_QUIZ_ANTEPRIMA_SCIENZA
           && (!io?.materie?.includes(tok.m) || io.email !== tok.e)) {
-        return json(quizScienzaRiservato(linguaDi(tok.l)), 403, { 'cache-control': 'no-store' });
+        return json(quizScienzaRiservato(linguaQuiz(tok.l)), 403, { 'cache-control': 'no-store' });
       }
       if (tok.m === BOCCONI.slug && vendita && (!io?.materie?.includes(tok.m) || io.email !== tok.e)) {
         return json({ errore: tok.l === 'es' ? 'Se requiere acceso completo al curso.' : tok.l === 'en' ? 'Full course access is required.' : 'Serve l’accesso al corso completo.' }, 403, { 'cache-control': 'no-store' });
@@ -1808,7 +1811,7 @@ export default {
       const io = await utenteCollegato(env, req).catch(() => null);
       if (!io) return json({ errore: 'non collegato' }, 401);
       const { chiudi, lingua } = await req.json().catch(() => ({}));
-      return json(await aDO(env, '/liv-riepilogo', { email: io.email, chiudi: Boolean(chiudi), lingua: linguaDi(lingua) }));
+      return json(await aDO(env, '/liv-riepilogo', { email: io.email, chiudi: Boolean(chiudi), lingua: linguaQuiz(lingua) }));
     }
     if (p === '/api/progressi') { // progressi per argomento di una materia e data dell'esame
       const io = await utenteCollegato(env, req).catch(() => null);
@@ -2461,8 +2464,8 @@ export default {
       const giorno = adesso.toISOString().slice(0, 10);
       const minuto = adesso.getUTCHours() * 60 + adesso.getUTCMinutes();
       // La pagina Sblocca di ogni materia e la pagina di ogni videocorso si contano a parte (percorso d'acquisto in dashboard).
-      const senzaEn = p.replace(/^\/en(?=\/)/, '');
-      const sbl = senzaEn.match(/^\/([^/]+)\/sblocca\/?$/), vid = senzaEn.match(/^\/videocorsi\/([^/]+)\/?$/);
+      const senzaPrefisso = p.replace(/^\/(?:en|es)(?=\/)/, '');
+      const sbl = senzaPrefisso.match(/^\/([^/]+)\/sblocca\/?$/), vid = senzaPrefisso.match(/^\/videocorsi\/([^/]+)\/?$/);
       const sezione = info ? (info.argomento ? `${info.materia}/${info.argomento}` : info.materia)
         : sbl ? `${sbl[1]}/sblocca` : vid ? `videocorsi/${vid[1]}`
         : (url.pathname.split('/')[1]?.replace(/\.html$/, '') || 'home');

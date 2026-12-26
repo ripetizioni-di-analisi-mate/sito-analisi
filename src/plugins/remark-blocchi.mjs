@@ -80,14 +80,12 @@ const ASSI_ANALISI_STATISTICA_FINANZIARIA_EN = new Map([
   ['fattore', 'factor'], ['peso', 'weight'], ['tasso (%)', 'rate (%)'], ['rate', 'payments'],
 ]);
 
-const ASSI_FINANZIARIA_ES = new Map([
+const ASSI_ES = new Map([
   ['euro', 'EUR'], ['euro/anno', 'EUR/año'], ['fattore', 'factor'],
-  ['tasso (%)', 'tipo (%)'], ['rate', 'cuotas'],
-]);
-
-const ASSI_CONCORSI_SEMESTRE_TIEC_ES = new Map([
-  ['euro', 'EUR'], ['ore', 'horas'], ['fattore', 'factor'],
-  ['casi', 'casos'], ['voto', 'nota'], ['età', 'edad'],
+  ['tasso (%)', 'tipo (%)'], ['rate', 'cuotas'], ['mesi', 'meses'],
+  ['ore', 'horas'], ['casi', 'casos'], ['voto', 'nota'], ['età', 'edad'],
+  ['est', 'este'], ['east', 'este'], ['nord', 'norte'], ['north', 'norte'],
+  ['books', 'libros'], ['students', 'alumnos'],
 ]);
 
 const NUMERATI = new Set(['definizione', 'teorema', 'proposizione']);
@@ -132,16 +130,10 @@ export default function remarkBlocchi() {
         if (node.name === 'grafico' && traduciAssi && attr.nomi) {
           attr.nomi = String(attr.nomi).split(',').map((nome) => ASSI_ANALISI_STATISTICA_FINANZIARIA_EN.get(nome.trim()) ?? nome).join(',');
         }
-        if (E === ES && node.name === 'grafico' && attr.nomi && /[\\/]matematica-finanziaria[\\/]/.test(percorso)) {
-          attr.nomi = String(attr.nomi).split(',').map((nome) => ASSI_FINANZIARIA_ES.get(nome.trim()) ?? nome).join(',');
+        if (E === ES && node.name === 'grafico' && attr.nomi) {
+          attr.nomi = String(attr.nomi).split(',').map((nome) => ASSI_ES.get(nome.trim()) ?? nome).join(',');
         }
-        if (E === ES && node.name === 'grafico' && attr.nomi && /[\\/](matematica-concorsi|logica-concorsi|matematica-semestre-filtro|fisica-semestre-filtro|tiec)[\\/]/.test(percorso)) {
-          attr.nomi = String(attr.nomi).split(',').map((nome) => ASSI_CONCORSI_SEMESTRE_TIEC_ES.get(nome.trim()) ?? nome).join(',');
-        }
-        if (E === ES && node.name === 'grafico' && attr.nomi === 'books,students' && /[\\/]test-bocconi[\\/]/.test(percorso)) {
-          attr.nomi = 'libros,alumnos';
-        }
-        node.value = node.name === 'grafico' ? grafico(attr) : node.name === 'struttura' || node.name === 'schema' ? struttura(node.attributes || {}, schemaInglese) : node.name === 'cursore' ? cursore(attr) : node.name === 'simboli' ? simboli(attr) : node.name === 'figura' ? figura(attr) : venn(attr);
+        node.value = node.name === 'grafico' ? grafico(attr) : node.name === 'struttura' || node.name === 'schema' ? struttura(attr, schemaInglese) : node.name === 'cursore' ? cursore(attr) : node.name === 'simboli' ? simboli(attr) : node.name === 'figura' ? figura(attr) : venn(attr);
         return;
       }
       if (node.type !== 'containerDirective') return;

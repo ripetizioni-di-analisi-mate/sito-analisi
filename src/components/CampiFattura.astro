@@ -1,51 +1,52 @@
 ---
 import { CODICI_PAESE } from '../data/paesi-fattura.mjs';
-interface Props { lingua?: 'it' | 'en' }
+interface Props { lingua?: 'it' | 'en' | 'es' }
 const { lingua = 'it' } = Astro.props;
 const en = lingua === 'en';
+const es = lingua === 'es';
 const nomi = new Intl.DisplayNames(lingua, { type: 'region' });
 const paesi = CODICI_PAESE.map((codice) => ({ codice, nome: nomi.of(codice) || codice }))
   .sort((a, b) => a.nome.localeCompare(b.nome, lingua));
 ---
 <div class="modulo campi-fattura" data-campi-fattura data-lingua={lingua}>
-  <label>{en ? 'First name on the invoice' : 'Nome dell’intestatario'}<input name="fattura_nome" autocomplete="section-fattura billing given-name" maxlength="100" required /></label>
-  <label>{en ? 'Last name on the invoice' : 'Cognome dell’intestatario'}<input name="fattura_cognome" autocomplete="section-fattura billing family-name" maxlength="100" required /></label>
-  <label class="largo">{en ? 'Country of residence' : 'Paese di residenza'}<select name="fattura_paese" autocomplete="section-fattura billing country" required>
+  <label>{es ? 'Nombre del titular de la factura' : en ? 'First name on the invoice' : 'Nome dell’intestatario'}<input name="fattura_nome" autocomplete="section-fattura billing given-name" maxlength="100" required /></label>
+  <label>{es ? 'Apellidos del titular de la factura' : en ? 'Last name on the invoice' : 'Cognome dell’intestatario'}<input name="fattura_cognome" autocomplete="section-fattura billing family-name" maxlength="100" required /></label>
+  <label class="largo">{es ? 'País de residencia' : en ? 'Country of residence' : 'Paese di residenza'}<select name="fattura_paese" autocomplete="section-fattura billing country" required>
     {paesi.map(({ codice, nome }) => <option value={codice} selected={codice === 'IT'}>{nome}</option>)}
   </select></label>
-  <label class="largo">{en ? 'Residential address (street and house number)' : 'Indirizzo di residenza (via e numero civico)'}<input name="fattura_indirizzo" autocomplete="section-fattura billing address-line1" maxlength="180" required /></label>
-  <label><span>{en ? 'Postal code' : 'CAP'} <small data-facoltativo-estero hidden>{en ? 'if applicable' : 'se previsto'}</small></span><input name="fattura_cap" autocomplete="section-fattura billing postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required /></label>
-  <label>{en ? 'City or town' : 'Comune o città'}<input name="fattura_comune" autocomplete="section-fattura billing address-level2" maxlength="100" required /></label>
-  <label><span id="etichetta-provincia">{en ? 'Province code' : 'Sigla della provincia'}</span><input name="fattura_provincia" autocomplete="section-fattura billing address-level1" autocapitalize="characters" placeholder={en ? 'e.g. RM' : 'Es. RM'} pattern="[A-Za-z]{2}" maxlength="2" required /></label>
+  <label class="largo">{es ? 'Dirección de residencia (calle y número)' : en ? 'Residential address (street and house number)' : 'Indirizzo di residenza (via e numero civico)'}<input name="fattura_indirizzo" autocomplete="section-fattura billing address-line1" maxlength="180" required /></label>
+  <label><span>{es ? 'Código postal' : en ? 'Postal code' : 'CAP'} <small data-facoltativo-estero hidden>{es ? 'si procede' : en ? 'if applicable' : 'se previsto'}</small></span><input name="fattura_cap" autocomplete="section-fattura billing postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required /></label>
+  <label>{es ? 'Municipio o ciudad' : en ? 'City or town' : 'Comune o città'}<input name="fattura_comune" autocomplete="section-fattura billing address-level2" maxlength="100" required /></label>
+  <label><span id="etichetta-provincia">{es ? 'Código de provincia' : en ? 'Province code' : 'Sigla della provincia'}</span><input name="fattura_provincia" autocomplete="section-fattura billing address-level1" autocapitalize="characters" placeholder={es ? 'P. ej., RM' : en ? 'e.g. RM' : 'Es. RM'} pattern="[A-Za-z]{2}" maxlength="2" required /></label>
   <div class="calcolo-cf" data-calcolo-cf>
-    <label for="campo-cf">{en ? 'Italian tax code of the invoice recipient' : 'Codice fiscale dell’intestatario'}</label>
+    <label for="campo-cf">{es ? 'Código fiscal italiano del titular de la factura' : en ? 'Italian tax code of the invoice recipient' : 'Codice fiscale dell’intestatario'}</label>
     <input id="campo-cf" name="fattura_cf" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" pattern="([A-Za-z0-9]{16}|[0-9]{11})" required />
     <div class="azioni-cf">
       <small id="requisiti-cf" data-cf-requisiti role="status" aria-atomic="true">
-        <span data-cf-guida>{en ? 'Fill in first' : 'Completa prima'}</span>
-        <span data-cf-nome data-completo="false">{en ? 'First name' : 'Nome'}</span>
-        <span data-cf-cognome data-completo="false">{en ? 'Last name' : 'Cognome'}</span>
+        <span data-cf-guida>{es ? 'Completa primero' : en ? 'Fill in first' : 'Completa prima'}</span>
+        <span data-cf-nome data-completo="false">{es ? 'Nombre' : en ? 'First name' : 'Nome'}</span>
+        <span data-cf-cognome data-completo="false">{es ? 'Apellidos' : en ? 'Last name' : 'Cognome'}</span>
       </small>
-      <button type="button" class="automatico-cf" data-cf-apri aria-haspopup="dialog" aria-controls="finestra-cf" aria-describedby="requisiti-cf" disabled>{en ? 'Automatic calculation' : 'Calcolo automatico'}</button>
+      <button type="button" class="automatico-cf" data-cf-apri aria-haspopup="dialog" aria-controls="finestra-cf" aria-describedby="requisiti-cf" disabled>{es ? 'Cálculo automático' : en ? 'Automatic calculation' : 'Calcolo automatico'}</button>
     </div>
     <dialog id="finestra-cf" class="finestra-cf" data-cf-dialog aria-labelledby="titolo-cf">
       <div class="contenuto-cf">
         <div class="testa-cf">
-          <h2 id="titolo-cf" tabindex="-1" autofocus>{en ? 'Calculate tax code' : 'Calcola codice fiscale'}</h2>
-          <button type="button" class="chiudi-cf" data-cf-chiudi aria-label={en ? 'Close' : 'Chiudi'}>×</button>
+          <h2 id="titolo-cf" tabindex="-1" autofocus>{es ? 'Calcular el código fiscal italiano' : en ? 'Calculate tax code' : 'Calcola codice fiscale'}</h2>
+          <button type="button" class="chiudi-cf" data-cf-chiudi aria-label={es ? 'Cerrar' : en ? 'Close' : 'Chiudi'}>×</button>
         </div>
-        <p>{en ? 'Use the billing recipient’s birth details.' : 'Inserisci i dati di nascita dell’intestatario della fattura.'}</p>
+        <p>{es ? 'Introduce los datos de nacimiento del titular de la factura.' : en ? 'Use the billing recipient’s birth details.' : 'Inserisci i dati di nascita dell’intestatario della fattura.'}</p>
         <div class="campi-nascita">
-          <label>{en ? 'Date of birth' : 'Data di nascita'}<input type="date" data-cf-data form="calcolatore-cf-locale" /></label>
-          <label>{en ? 'Sex on official records' : 'Sesso anagrafico'}<select data-cf-sesso form="calcolatore-cf-locale">
-            <option value="">{en ? 'Select' : 'Seleziona'}</option><option value="F">{en ? 'Female' : 'Femminile'}</option><option value="M">{en ? 'Male' : 'Maschile'}</option>
+          <label>{es ? 'Fecha de nacimiento' : en ? 'Date of birth' : 'Data di nascita'}<input type="date" data-cf-data form="calcolatore-cf-locale" /></label>
+          <label>{es ? 'Sexo según el registro civil' : en ? 'Sex on official records' : 'Sesso anagrafico'}<select data-cf-sesso form="calcolatore-cf-locale">
+            <option value="">{es ? 'Selecciona una opción' : en ? 'Select' : 'Seleziona'}</option><option value="F">{es ? 'Femenino' : en ? 'Female' : 'Femminile'}</option><option value="M">{es ? 'Masculino' : en ? 'Male' : 'Maschile'}</option>
           </select></label>
-          <label class="largo">{en ? 'Town or country of birth' : 'Comune o Stato estero di nascita'}<input type="text" data-cf-luogo list="elenco-luoghi-cf" form="calcolatore-cf-locale" autocomplete="off" spellcheck="false" placeholder={en ? 'e.g. Roma or France' : 'Es. Roma o Francia'} /></label>
+          <label class="largo">{es ? 'Municipio italiano o país de nacimiento (en italiano)' : en ? 'Town or country of birth' : 'Comune o Stato estero di nascita'}<input type="text" data-cf-luogo list="elenco-luoghi-cf" form="calcolatore-cf-locale" autocomplete="off" spellcheck="false" placeholder={es ? 'P. ej., Roma o Francia' : en ? 'e.g. Roma or France' : 'Es. Roma o Francia'} /></label>
           <datalist id="elenco-luoghi-cf"></datalist>
         </div>
         <p data-cf-stato role="status"></p>
-        <small>{en ? 'Check the result against your Italian health card.' : 'Confronta il risultato con la tessera sanitaria.'} <a href="/dati/luoghi-cf-fonti.txt" target="_blank" rel="noopener">{en ? 'Data sources' : 'Fonti dei dati'}</a></small>
-        <button type="submit" class="bottone-primario" form="calcolatore-cf-locale" data-cf-calcola>{en ? 'Calculate' : 'Calcola'}</button>
+        <small>{es ? 'Compara el resultado con el código que figura en tu tarjeta sanitaria italiana.' : en ? 'Check the result against your Italian health card.' : 'Confronta il risultato con la tessera sanitaria.'} <a href="/dati/luoghi-cf-fonti.txt" target="_blank" rel="noopener">{es ? 'Fuentes de los datos (en italiano)' : en ? 'Data sources' : 'Fonti dei dati'}</a></small>
+        <button type="submit" class="bottone-primario" form="calcolatore-cf-locale" data-cf-calcola>{es ? 'Calcular' : en ? 'Calculate' : 'Calcola'}</button>
       </div>
     </dialog>
   </div>

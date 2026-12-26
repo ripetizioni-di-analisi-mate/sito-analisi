@@ -22,7 +22,7 @@ const domande: { d: string; r: string }[] = fr ? [
   { d: '¿Qué puedo consultar gratis antes de comprar?', r: 'La ficha de cada asignatura indica qué material puedes consultar gratis. Los cursos de <a href="/es/matematica-da-zero">Matemáticas desde cero</a> y <a href="/es/fisica-zero">Física desde cero</a> son totalmente gratuitos.' },
   { d: '¿Durante cuánto tiempo tendré acceso?', r: 'Al comprar una asignatura, queda disponible en tu cuenta sin fecha de caducidad. Se paga una sola vez, sin suscripción ni renovaciones.' },
   { d: '¿En cuántos dispositivos puedo usar mi cuenta?', r: 'Puedes tener hasta tres dispositivos conectados. Para liberar una plaza, desconecta un dispositivo desde los ajustes de tu cuenta.' },
-  { d: '¿Cómo puedo pagar?', r: 'En la página de compra, que está en italiano, puedes introducir tus datos de facturación y consultar los métodos de pago disponibles en Stripe. Recibirás la confirmación por correo electrónico.' },
+  { d: '¿Cómo puedo pagar?', r: 'Puedes introducir los datos de facturación en español. La página de pago de Stripe, las condiciones de venta y el correo de confirmación están en italiano.' },
   { d: '¿En qué idiomas está el material de estudio?', r: 'La teoría, los ejercicios y las preguntas cronometradas están disponibles en español, italiano e inglés. El idioma de los simulacros completos depende del curso.' },
   { d: '¿Con quién puedo hablar si tengo dudas sobre una compra?', r: 'Escribe a Carmine desde la página de <a href="/es/contatti">Contacto y ayuda</a>.' },
 ] : de ? [
@@ -63,7 +63,7 @@ const schemaFaq = { '@type': 'FAQPage', mainEntity: domande.map((x) => ({ '@type
   <ul class="griglia-materie">
     {aPagamento.map((m) => (
       <li style={`--accento: ${m.colore}`}>
-        <a href={de || es || fr ? (paginaLocalizzata(lingua, `/${m.slug}`) ? link(lingua, `/${m.slug}`) : `/${m.slug}`) : link(lingua, `/${m.slug}/sblocca`)}>
+        <a href={de || fr ? (paginaLocalizzata(lingua, `/${m.slug}`) ? link(lingua, `/${m.slug}`) : `/${m.slug}`) : link(lingua, `/${m.slug}/sblocca`)}>
           <h3>{m.titolo} · {m.prezzo} €</h3>
           <p>{m.descrizione}</p>
           <span class="conteggio">{m.argomenti.length} {t.argomenti} · {t.acquistoUnico}</span>

@@ -50,14 +50,14 @@ La negación de "$A$ y $B$" *no* es "no $A$ y no $B$". Si el vuelo está a tiemp
 :::
 
 :::teorema{#negazione-quantificatori titolo="Negación de enunciados con «todos», «algunos» y «ninguno»"}
-Las palabras "todos", "todos" y "ninguno" se refieren a *cada* miembro de una categoría. Las palabras "algunos", "hay un" y "*al menos uno*" se refieren a al menos un miembro. En lógica, "algunos" significa "al menos uno, posiblemente todos"
+Los cuantificadores «todos», «cada» y «ninguno» se refieren a la totalidad de una categoría. Los cuantificadores «algunos» y «al menos uno» indican que existe *como mínimo un elemento* que cumple la condición. En lógica, «algunos» no excluye que puedan ser todos.
 
-| Statement | Negation |
+| Enunciado | Negación |
 | --- | --- |
-| All $A$ are $B$ | At least one $A$ is not $B$ |
-| At least one $A$ is not $B$ | All $A$ are $B$ |
-| No $A$ is $B$ | At least one $A$ is $B$ |
-| At least one $A$ is $B$ | No $A$ is $B$ |
+| Todos los $A$ son $B$ | Al menos un $A$ no es $B$ |
+| Al menos un $A$ no es $B$ | Todos los $A$ son $B$ |
+| Ningún $A$ es $B$ | Al menos un $A$ es $B$ |
+| Al menos un $A$ es $B$ | Ningún $A$ es $B$ |
 
 Esto funciona porque una declaración sobre *todos* los miembros se vuelve falsa tan pronto como un solo miembro no la satisface. Solo un contador cerrado hace que "Todos los contadores estén abiertos" sea falso, y, por tanto, la negación es "Al menos un contador no está abierto", o equivalentemente, "No todos los contadores están abiertos"
 :::
@@ -147,12 +147,12 @@ Un **silogismo** es un argumento con dos premisas y una conclusión. Sus premisa
 :::teorema{#schemi-sillogismi titolo="Patrones válidos"}
 Los siguientes silogismos son válidos para cualquier elección de las categorías $A$, $B$ y $C$.
 
-| First premise | Second premise | Conclusion |
+| Primera premisa | Segunda premisa | Conclusión |
 | --- | --- | --- |
-| All $A$ are $B$ | All $B$ are $C$ | All $A$ are $C$ |
-| All $A$ are $B$ | No $B$ is $C$ | No $A$ is $C$ |
-| Some $A$ are $B$ | All $B$ are $C$ | Some $A$ are $C$ |
-| Some $A$ are $B$ | No $B$ is $C$ | Some $A$ are not $C$ |
+| Todos los $A$ son $B$ | Todos los $B$ son $C$ | Todos los $A$ son $C$ |
+| Todos los $A$ son $B$ | Ningún $B$ es $C$ | Ningún $A$ es $C$ |
+| Algunos $A$ son $B$ | Todos los $B$ son $C$ | Algunos $A$ son $C$ |
+| Algunos $A$ son $B$ | Ningún $B$ es $C$ | Algunos $A$ no son $C$ |
 
 El primer patrón se mantiene porque si la circunferencia para $A$ se encuentra dentro de la circunferencia para $B$ y la circunferencia para $B$ se encuentra dentro de la circunferencia para $C$, entonces la circunferencia para $A$ se encuentra dentro de la circunferencia para $C$. En el tercer y cuarto patrón, consideremos al miembro cuya existencia está garantizada por la premisa que contiene "algunos". Ese miembro pertenece al $B$, y, por tanto, la segunda premisa nos dice si también pertenece al $C$.
 
@@ -163,7 +163,7 @@ El primer patrón se mantiene porque si la circunferencia para $A$ se encuentra 
 :::osservazione{#venn-tre-insiemi titolo="Comprobación de una conclusión con tres círculos"}
 Para probar una conclusión, dibuje tres círculos, uno para cada categoría, y use las premisas de la siguiente manera.
 
-- "Todos los $A$ son $B$" deja las regiones de $A$ fuera de $B$ vacías. "No $A$ es $B$" deja las regiones comunes a $A$ y $B$ vacías.
+- "Todos los $A$ son $B$" deja las regiones de $A$ fuera de $B$ vacías. «Ningún $A$ es $B$» deja las regiones comunes a $A$ y $B$ vacías.
 - "Algunos $A$ son $B$" coloca una marca $\times$ en una de las regiones restantes comunes a $A$ y $B$.
 
 La conclusión se deduce necesariamente si ya se puede leer del diagrama. Con las premisas "Todos los médicos son graduados universitarios" y "Algunos graduados universitarios son atletas", la marca $\times$ puede estar fuera del círculo de médicos, y, por tanto, "Algunos médicos son atletas" no sigue.

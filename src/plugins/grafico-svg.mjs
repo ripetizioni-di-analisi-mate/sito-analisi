@@ -311,7 +311,9 @@ export function disegnaSvg(a, id) {
   // Larghezza massima: i grafici alti si stringono, così non riempiono lo schermo
   const larghezza = Math.min(520, Math.round((340 * W) / H));
 
-  const descr = a.titolo || (typeof a.f === 'string' && a.f ? `Grafico di y = ${a.f}` : 'Figura nel piano cartesiano');
+  const descr = a.titolo || (typeof a.f === 'string' && a.f
+    ? (a.spagnolo ? `Gráfica de y = ${a.f}` : `Grafico di y = ${a.f}`)
+    : (a.spagnolo ? 'Figura en el plano cartesiano' : 'Figura nel piano cartesiano'));
 
   return `<svg viewBox="0 0 ${W} ${H}" style="max-width: ${larghezza}px" role="img" aria-label="${esc(testoSemplice(descr))}">
 <defs><marker id="${id}-freccia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>${punta(0)}${punta(1)}${punta(2)}</defs>

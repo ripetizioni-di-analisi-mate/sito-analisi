@@ -20,16 +20,16 @@ En «Horno es a cocinar como frigorífico es a…», la frase de enlace es «Un 
 :::osservazione{#tipi-di-relazione titolo="Tipos de relaciones entre pares"}
 La tabla recoge las relaciones más frecuentes en los cuestionarios y una frase de enlace para cada una.
 
-| relationship | example | connecting sentence |
+| relación | ejemplo | frase de enlace |
 | --- | --- | --- |
-| synonymy | glad : happy | “glad” has the same meaning as “happy” |
-| opposition | full : empty | “full” has the opposite meaning to “empty” |
-| part and whole | wheel : bicycle | a wheel is part of a bicycle |
-| member and category | rose : flower | a rose is a type of flower |
-| tool and function | scissors : cut | scissors are used to cut |
-| cause and effect | rain : puddle | rain produces puddles |
-| place and activity | gym : exercise | a gym is a place where people exercise |
-| degree of intensity | lukewarm : boiling | “boiling” describes a much higher temperature than “lukewarm” |
+| sinonimia | alegre : contento | «alegre» tiene el mismo significado que «contento» |
+| oposición | lleno : vacío | «lleno» significa lo contrario de «vacío» |
+| parte y todo | rueda : bicicleta | una rueda forma parte de una bicicleta |
+| elemento y categoría | rosa : flor | una rosa es un tipo de flor |
+| instrumento y función | tijeras : cortar | las tijeras sirven para cortar |
+| causa y efecto | lluvia : charco | la lluvia forma charcos |
+| lugar y actividad | gimnasio : hacer ejercicio | el gimnasio es un lugar donde se hace ejercicio |
+| grado de intensidad | tibio : hirviendo | «hirviendo» indica una temperatura mucho más alta que «tibio» |
 
 En una analogía dada, los dos pares siempre tienen el mismo tipo de relación. Por tanto, una opción que forma un tipo diferente de relación con $C$ puede descartarse inmediatamente, incluso si las palabras están relacionadas. En «Rueda es a bicicleta como … es a casa», la opción «vivir» está relacionada con una casa, pero la relación es de lugar y actividad, mientras que el par completo expresa la relación entre parte y todo.
 :::
@@ -70,13 +70,13 @@ Un criterio que divide el grupo en tres elementos por un lado y dos por otro *no
 :::definizione{#connettivi-testuali titolo="Conectores textuales"}
 Un **conector textual** es una palabra o expresión que enlaza dos partes de una oración, o dos oraciones, e indica la relación lógica entre ellas. La tabla recoge las relaciones por las que se pregunta con mayor frecuencia en los cuestionarios.
 
-| relationship | what the connective introduces | connectives |
+| relación | qué introduce el conector | conectores |
 | --- | --- | --- |
-| consequence | a fact that follows from what was said earlier | so, therefore, thus, consequently |
-| cause | the reason for a fact | because, since, given that, as |
-| explanation | confirmation or clarification of what was said earlier | in fact, that is |
-| contrast | a fact contrary to what the first part states or leads us to expect | but, yet, however, by contrast |
-| concession | a fact that would lead us to expect the opposite of the main clause | although, though, even though |
+| consecuencia | un hecho que se deduce de lo dicho antes | así que, por tanto, por ello, en consecuencia |
+| causa | el motivo de un hecho | porque, ya que, dado que, como |
+| explicación | una confirmación o aclaración de lo anterior | de hecho, es decir |
+| contraste | un hecho contrario a lo que afirma la primera parte o a lo que esta hace esperar | pero, sin embargo, no obstante, en cambio |
+| concesión | un hecho que llevaría a esperar lo contrario de lo que afirma la oración principal | aunque, a pesar de que, por más que |
 
 «El tren llegó tarde, así que Paolo perdió el enlace» y «Paolo perdió el enlace porque el tren llegó tarde» describen el mismo hecho. En la primera oración, *así que* introduce el efecto. En la segunda, *porque* introduce la causa.
 :::

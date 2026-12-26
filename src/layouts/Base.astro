@@ -545,7 +545,7 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
     const inglese = document.documentElement.lang === 'en';
     const linguaCatalogo = LINGUE_CATALOGO.some((l) => l === document.documentElement.lang);
     const num = (x: number) => x.toLocaleString(inglese ? 'en-US' : 'it-IT');
-    const XP = inglese ? 'XP' : 'EXP';
+    const XP = inglese || document.documentElement.lang === 'es' ? 'XP' : 'EXP';
     function mostraLivello(st: Stato) {
       if (!bl || !pl) return;
       const r = rangoDi(st.livello);
@@ -631,7 +631,7 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
         if (document.visibilityState !== 'visible' || !document.hasFocus() || Date.now() - ultimaAzione > 120000) return;
         const r = await fetch('/api/studio', {
           method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ materia: rad0.dataset.studioMateria, argomento: rad0.dataset.studioArgomento, lingua: inglese ? 'en' : 'it' }),
+          body: JSON.stringify({ materia: rad0.dataset.studioMateria, argomento: rad0.dataset.studioArgomento, lingua: rad0.lang === 'es' ? 'es' : inglese ? 'en' : 'it' }),
         }).catch(() => null);
         const d = r && r.ok ? await r.json().catch(() => null) : null;
         if (d?.stato) dispatchEvent(new CustomEvent('livello', { detail: d.stato }));

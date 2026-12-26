@@ -151,7 +151,7 @@ const LINGUE = [
       schedaResto: (schede, argomenti, esercizi) => `The first ${SCHEDE_LIBERE} worked examples of each topic are open. A free account gives you all ${schede} worked examples, the complete theory of the ${argomenti} topics and the solutions of the ${esercizi} practice exercises.`,
       gia: (href) => `<p class="velo-gratis">Already have an account? <a href="${href}">Log in</a></p>` },
   },
-  { pref: '/es', sblocca: 'Acceso completo (compra en italiano)',
+  { pref: '/es', sblocca: 'Acceso completo',
     breve: NOMI_ES, nomi: NOMI_ES,
     argomenti: Object.fromEntries(Object.keys(MATERIE_ES).map((slug) => [slug, {
       ...ARGOMENTI_ES, ...Object.fromEntries(Object.entries(ARGOMENTI_ES).filter(([id]) => id.startsWith(slug + '/')).map(([id, titulo]) => [id.split('/')[1], titulo])),
@@ -160,7 +160,7 @@ const LINGUE = [
     titolo: (n) => n === 1 ? 'Queda un apartado de teoría' : `Quedan ${n} apartados de teoría`,
     resto: () => 'El acceso completo incluye la teoría de este tema y las soluciones de los ejercicios.',
     restoAnteprimaUnica: () => 'El acceso completo incluye los ejercicios resueltos de este tema.',
-    tasto: (nombre, precio) => `Acceso a ${nombre} por ${precio} € (compra en italiano)`,
+    tasto: (nombre, precio) => `Acceso a ${nombre} por ${precio} €`,
     gratis: (url) => `Puedes consultar las primeras fichas gratis en <a href="${url}">Ejercicios resueltos</a>.`,
     riservata: 'Solución incluida en el acceso completo.',
     soluzione: 'La solución de este ejercicio está incluida en el acceso completo.',
@@ -224,7 +224,7 @@ let L = LINGUE[0];
 // Materie gratuite con account: il tasto porta all'iscrizione e, dopo, di nuovo alla pagina (`dopo`).
 const linkAccedi = (T, pagina, nuovo = true) => `${T.pref}/accedi?${nuovo ? 'nuovo=1&' : ''}dopo=${encodeURIComponent(pagina)}`;
 const linkSblocca = (materia, T = L, pagina = '') => T.gia ? linkAccedi(T, pagina)
-  : T.pref === '/es' ? `/${materia}/sblocca?lingua=it` : `${T.pref}/${materia}/sblocca`;
+  : `${T.pref}/${materia}/sblocca`;
 const giaAccount = (T, pagina) => (T.gia ? T.gia(linkAccedi(T, pagina, false)) : '');
 function invitoHtml(materia, cosa, T = L, pagina = '') {
   return `<div class="velo-blocco"><p>${cosa}</p><a class="bottone-sblocca" href="${linkSblocca(materia, T, pagina)}">${T.sblocca}</a>${giaAccount(T, pagina)}</div>`;

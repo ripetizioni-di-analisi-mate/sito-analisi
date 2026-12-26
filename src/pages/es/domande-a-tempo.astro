@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import { RIPASSO } from '../../data/livelli';
+import { elencoDomande } from '../../lib/domande-elenco';
+import { nomiAllenamento } from '../../lib/allenamento.mjs';
+const { materie, gruppi, totale } = await elencoDomande('es');
+---
+<Base titolo="Preguntas cronometradas por asignatura y tema" descrizione={`Practica con preguntas de opción múltiple de ${materie.length} asignaturas. Elige un tema y consulta la explicación después de cada respuesta.`} lingua="es" percorso={[{ titolo: 'Preguntas cronometradas' }]} seo={{ titolo: 'Preguntas cronometradas por asignatura y tema' }}>
+  <h1>Preguntas cronometradas por asignatura y tema</h1>
+  <p class="sommario">{totale.toLocaleString('es-ES')} preguntas de opción múltiple. Elige un tema o repasa toda la asignatura. Después de cada respuesta podrás consultar la explicación.</p>
+  {gruppi.map((g) => (
+    <>
+      <p class="dta-gruppo">{g}</p>
+      <ul class="dta-griglia">
+        {materie.filter((m) => m.gruppo === g).map((m) => (
+          <li style={`--accento: ${m.colore}`}>
+            <h3>{m.titolo}</h3>
+            <p class="dta-conti">{m.argomenti.length} temas · {m.totale} preguntas</p>
+            <div class="dta-tasti">
+              <a class="dta-primario" href={`/es/${m.slug}/${RIPASSO}/domande`}>Repasar todos los temas</a>
+              {m.simulazione && <a class="dta-secondario" href={`/es/${m.slug}/simulazione`}>{nomiAllenamento(m, 'es').simulazione}</a>}
+            </div>
+            <details>
+              <summary>Elegir un tema</summary>
+              <ol>
+                {m.argomenti.map((a) => <li><a href={`/es/${m.slug}/${a.slug}/domande`}>{a.titolo}</a></li>)}
+              </ol>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+</Base>
+<style>
+  .dta-gruppo { font-family: var(--ui); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--inchiostro-2); margin: 2rem 0 0; border-bottom: 1px solid var(--riga); padding-bottom: 0.4rem; }
+  .dta-griglia { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); align-items: start; }
+  .dta-griglia > li { border: 1px solid var(--riga); border-left: 4px solid var(--accento); border-radius: var(--raggio); padding: 0.9rem 1rem; background: #fff; }
+  .dta-griglia h3 { margin: 0; font-size: 1.2rem; color: var(--accento); }
+  .dta-conti { margin: 0.2rem 0 0.7rem; font-family: var(--ui); font-size: 0.85rem; color: var(--inchiostro-2); }
+  .dta-tasti { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .dta-tasti a { font-family: var(--ui); font-size: 0.85rem; font-weight: 600; text-decoration: none; border-radius: 999px; padding: 0.3rem 0.8rem; }
+  .dta-primario { background: var(--accento); color: #fff; }
+  .dta-secondario { color: var(--accento); background: color-mix(in srgb, var(--accento) 11%, transparent); }
+  details { margin-top: 0.7rem; border-top: 1px solid var(--riga); padding-top: 0.5rem; font-family: var(--ui); font-size: 0.9rem; }
+  summary { cursor: pointer; color: var(--inchiostro-2); }
+  details ol { margin: 0.4rem 0 0; padding-left: 1.3rem; display: grid; gap: 0.2rem; }
+  details a { color: var(--inchiostro); }
+</style>

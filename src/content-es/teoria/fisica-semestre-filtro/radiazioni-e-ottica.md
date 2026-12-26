@@ -39,15 +39,15 @@ Las ondas electromagnéticas difieren entre sí en frecuencia. El conjunto de to
 :::osservazione{#spettro titolo="Regiones y escalas espectrales"}
 El espectro se divide en siete regiones. En orden de frecuencia creciente son ondas de radio, microondas, infrarrojos, luz visible, ultravioleta, rayos X y rayos gamma. La tabla da una longitud de onda típica para cada región. Los límites entre las regiones no son nítidos.
 
-| Region | Example wavelength in vacuum | Physical connection |
+| Región del espectro | Ejemplo de longitud de onda en el vacío | Fenómeno físico |
 | --- | --- | --- |
-| Radio | $3\,\mathrm m$ | a $100\,\mathrm{MHz}$ signal |
-| Microwave | $3\,\mathrm{cm}$ | dielectric interactions |
-| Infrared | $10\,\mathrm{\mu m}$ | thermal emission and molecular vibrations |
-| Visible | $600\,\mathrm{nm}$ | detection by the eye and optical instruments |
-| Ultraviolet | $100\,\mathrm{nm}$ | electronic excitation and possible ionization |
-| X rays | $0{,}1\,\mathrm{nm}$ | different attenuation in different materials |
-| Gamma rays | $0{,}001\,\mathrm{nm}$ | possible nuclear emission |
+| Radio | $3\,\mathrm m$ | Señal de $100\,\mathrm{MHz}$ |
+| Microondas | $3\,\mathrm{cm}$ | Interacciones dieléctricas |
+| Infrarrojo | $10\,\mathrm{\mu m}$ | Emisión térmica y vibraciones moleculares |
+| Visible | $600\,\mathrm{nm}$ | Detección por el ojo y los instrumentos ópticos |
+| Ultravioleta | $100\,\mathrm{nm}$ | Excitación electrónica y posible ionización |
+| Rayos X | $0{,}1\,\mathrm{nm}$ | Atenuación que varía según el material |
+| Rayos gamma | $0{,}001\,\mathrm{nm}$ | Posible emisión nuclear |
 :::
 
 :::osservazione{titolo="Límites espectrales y mecanismos de interacción"}
@@ -130,12 +130,12 @@ El núcleo de un átomo está formado por protones y neutrones, llamados **nucle
 :::definizione{#decadimenti titolo="Nucleidos, isótopos y transformaciones"}
 Un núcleo se escribe ${}^{A}_{Z}X$, donde $X$ es el símbolo del elemento. El **número atómico** $Z$ es el número de protones y determina de qué elemento es. El **número de masa** $A$ es el número total de nucleones, y, por tanto, el número de neutrones $A-Z$. Dos **isótopos** son núcleos del mismo elemento, es decir, con el mismo $Z$, con un número diferente de neutrones, es decir, con diferente $A$. El carbono 12 y el carbono 14 son isótopos: el primero es estable y el segundo es radiactivo. Hay cuatro tipos de desintegración.
 
-| Emission | Change in daughter nucleus | Essential balance |
+| Emisión | Cambios en el núcleo hijo | Balance de la transformación |
 | --- | --- | --- |
-| Alpha | $A-4$, $Z-2$ | a ${}^{4}_{2}\mathrm{He}$ nucleus is emitted |
-| Beta minus | unchanged $A$, $Z+1$ | $n\to p+e^-+\bar\nu_e$ |
-| Beta plus | unchanged $A$, $Z-1$ | $p\to n+e^++\nu_e$ within the nucleus |
-| Gamma | unchanged $A$ and $Z$ | the nucleus reaches a lower energy state |
+| Alfa | $A-4$, $Z-2$ | Se emite un núcleo de ${}^{4}_{2}\mathrm{He}$ |
+| Beta menos | $A$ sin cambios, $Z+1$ | $n\to p+e^-+\bar\nu_e$ |
+| Beta más | $A$ sin cambios, $Z-1$ | $p\to n+e^++\nu_e$ en el interior del núcleo |
+| Gamma | No cambian $A$ ni $Z$ | El núcleo pasa a un estado de menor energía |
 :::
 
 :::osservazione{titolo="Balances nucleares y masa en reposo"}
@@ -298,13 +298,13 @@ La **potencia** de una lente es $\mathcal D=\dfrac1f$, con $f$ metros. Se mide e
 :::
 
 :::osservazione{titolo="Construcción de imágenes reales y virtuales"}
-| Object position | Image position and nature |
+| Posición del objeto | Posición y características de la imagen |
 | --- | --- |
-| $p>2f$ | $f<q<2f$, real, inverted, diminished |
-| $p=2f$ | $q=2f$, real, inverted, equal height magnitude |
-| $f<p<2f$ | $q>2f$, real, inverted, enlarged |
-| $p=f$ | parallel emerging rays, no image at a finite distance |
-| $0<p<f$ | $q<0$, virtual, upright, enlarged |
+| $p>2f$ | $f<q<2f$, real, invertida y de menor tamaño |
+| $p=2f$ | $q=2f$, real, invertida y del mismo tamaño |
+| $f<p<2f$ | $q>2f$, real, invertida y ampliada |
+| $p=f$ | Los rayos emergen paralelos y no se forma una imagen a distancia finita |
+| $0<p<f$ | $q<0$, virtual, derecha y ampliada |
 
 ![Tres rayos principales forman una imagen real invertida de un objeto situado a más del doble de la distancia focal.](/figure/fisica-semestre-filtro/radiazioni-e-ottica/lens-real-es.svg)
 

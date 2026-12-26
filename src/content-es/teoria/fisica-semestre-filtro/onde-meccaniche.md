@@ -174,11 +174,11 @@ v=\sqrt{\dfrac{B}{\rho}},
 $$
 En la fórmula $\rho$ es la densidad y $B$ es el **módulo de volumen**, que mide cuánto resiste el medio a la compresión. El sonido es más rápido en medios que son difíciles de comprimir. Por esta razón es más rápido en líquidos y sólidos que en gases, aunque son más densos.
 
-| Medium | Speed of sound |
+| Medio | Velocidad del sonido |
 | --- | --- |
-| Air at $20\,^\circ\mathrm{C}$ | $343\,\mathrm{m/s}$ |
-| Water | about $1480\,\mathrm{m/s}$ |
-| Soft tissue | about $1540\,\mathrm{m/s}$ |
+| Aire a $20\,^\circ\mathrm{C}$ | $343\,\mathrm{m/s}$ |
+| Agua | aprox. $1480\,\mathrm{m/s}$ |
+| Tejido blando | aprox. $1540\,\mathrm{m/s}$ |
 
 En el aire, la rapidez aumenta con la temperatura.
 

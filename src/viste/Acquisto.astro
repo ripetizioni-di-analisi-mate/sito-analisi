@@ -6,16 +6,17 @@ import { materieL, prefisso, type Lingua } from '../i18n';
 interface Props { lingua: Lingua }
 const { lingua } = Astro.props;
 const en = lingua === 'en';
+const es = lingua === 'es';
 const pref = prefisso(lingua);
-const titolo = en ? 'Your purchase' : 'Il tuo acquisto';
+const titolo = es ? 'Tu compra' : en ? 'Your purchase' : 'Il tuo acquisto';
 const materie = Object.fromEntries(materieL(lingua).filter((m) => m.attiva && m.prezzo).map((m) => [m.slug, m.breve]));
 ---
-<Base titolo={titolo} lingua={lingua} descrizione={en ? 'Review your order and billing details.' : 'Controlla il tuo ordine e inserisci i dati per la fattura.'} percorso={[{ titolo }]} seo={{ noindex: true }}>
+<Base titolo={titolo} lingua={lingua} descrizione={es ? 'Revisa tu pedido e introduce los datos de facturación.' : en ? 'Review your order and billing details.' : 'Controlla il tuo ordine e inserisci i dati per la fattura.'} percorso={[{ titolo }]} seo={{ noindex: true }}>
   <div class="acquisto" data-acquisto-digitale data-lingua={lingua} data-materie={JSON.stringify(materie)}>
-    <p class="sopratitolo">{en ? 'Digital study materials' : 'Materiale di studio digitale'}</p>
+    <p class="sopratitolo">{es ? 'Material de estudio digital' : en ? 'Digital study materials' : 'Materiale di studio digitale'}</p>
     <h1>{titolo}</h1>
-    <p id="stato-acquisto" role="status" aria-live="polite">{en ? 'Loading your order…' : 'Caricamento dell’ordine…'}</p>
-    <noscript>{en ? 'Enable JavaScript to complete your purchase.' : 'Per completare l’acquisto, attiva JavaScript nel browser.'}</noscript>
+    <p id="stato-acquisto" role="status" aria-live="polite">{es ? 'Cargando tu pedido…' : en ? 'Loading your order…' : 'Caricamento dell’ordine…'}</p>
+    <noscript>{es ? 'Activa JavaScript en tu navegador para completar la compra.' : en ? 'Enable JavaScript to complete your purchase.' : 'Per completare l’acquisto, attiva JavaScript nel browser.'}</noscript>
     <a class="bottone-primario" id="azione-acquisto" hidden></a>
     <form id="calcolatore-cf-locale" hidden novalidate></form>
     <form id="modulo-digitale" hidden>
@@ -23,25 +24,25 @@ const materie = Object.fromEntries(materieL(lingua).filter((m) => m.attiva && m.
       <section class="carrello" aria-labelledby="titolo-prodotto">
         <div><h2 id="titolo-prodotto"></h2><p id="voci-prodotto" hidden></p>
           <p class="sconto" id="sconto-digitale" hidden></p>
-          <span>{en ? 'One-time purchase' : 'Acquisto una tantum'}</span>
+          <span>{es ? 'Pago único' : en ? 'One-time purchase' : 'Acquisto una tantum'}</span>
         </div>
-        <div class="importo"><span>{en ? 'Total' : 'Totale'}</span><strong id="totale-digitale"></strong></div>
+        <div class="importo"><span>{es || en ? 'Total' : 'Totale'}</span><strong id="totale-digitale"></strong></div>
       </section>
 
       <div class="codice-promo">
         <button type="button" class="codice-apri" id="codice-apri">
           <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3.5 12.6V5a1.5 1.5 0 0 1 1.5-1.5h7.6l8 8a1.5 1.5 0 0 1 0 2.1l-7.5 7.5a1.5 1.5 0 0 1-2.1 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.5" fill="currentColor"/></svg>
-          <span>{en ? 'Have a promo code?' : 'Hai un codice promozionale?'}</span>
+          <span>{es ? '¿Tienes un código promocional?' : en ? 'Have a promo code?' : 'Hai un codice promozionale?'}</span>
         </button>
         <div class="codice-campo" id="codice-campo" hidden>
-          <input id="codice-input" aria-label={en ? 'Promo code' : 'Codice promozionale'}maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder={en ? 'Enter the code' : 'Scrivi il codice'} />
-          <button type="button" class="bottone-secondario" id="codice-applica">{en ? 'Apply' : 'Applica'}</button>
+          <input id="codice-input" aria-label={es ? 'Código promocional' : en ? 'Promo code' : 'Codice promozionale'} maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder={es ? 'Introduce el código' : en ? 'Enter the code' : 'Scrivi il codice'} />
+          <button type="button" class="bottone-secondario" id="codice-applica">{es ? 'Aplicar' : en ? 'Apply' : 'Applica'}</button>
         </div>
         <p class="codice-riga"><span id="codice-esito" class="codice-esito" role="status" aria-live="polite"></span>
-          <button type="button" class="codice-togli" id="codice-togli" hidden>{en ? 'Remove' : 'Togli'}</button></p>
+          <button type="button" class="codice-togli" id="codice-togli" hidden>{es ? 'Quitar' : en ? 'Remove' : 'Togli'}</button></p>
       </div>
 
-      {!en && (
+      {lingua === 'it' && (
         <section class="dati regalo" id="dati-regalo" hidden aria-labelledby="titolo-regalo">
           <h2 id="titolo-regalo">Il biglietto del regalo</h2>
           <p>Il materiale entra nell’account di chi riceve il regalo, quando lo apre con il codice.</p>
@@ -63,25 +64,42 @@ const materie = Object.fromEntries(materieL(lingua).filter((m) => m.attiva && m.
       )}
 
       <section class="dati" aria-labelledby="dati-fattura">
-        <h2 id="dati-fattura">{en ? 'Billing details' : 'Dati per la fattura'}</h2>
-        <p id="nota-fattura">{en ? 'Enter the details of the person receiving the invoice. The study materials will be available in the account used for this purchase.' : 'Inserisci i dati della persona a cui intestare la fattura. Il materiale sarà disponibile nell’account con cui stai acquistando.'}</p>
+        <h2 id="dati-fattura">{es ? 'Datos de facturación' : en ? 'Billing details' : 'Dati per la fattura'}</h2>
+        <p id="nota-fattura">{es ? 'Introduce los datos de la persona a cuyo nombre se emitirá la factura. El material estará disponible en la cuenta con la que realizas la compra.' : en ? 'Enter the details of the person receiving the invoice. The study materials will be available in the account used for this purchase.' : 'Inserisci i dati della persona a cui intestare la fattura. Il materiale sarà disponibile nell’account con cui stai acquistando.'}</p>
         <CampiFattura lingua={lingua} />
-        <p class="nota"><a href={pref + '/privacy#fatturazione-digitale'} target="_blank" rel="noopener">{en ? 'How your billing details are used' : 'Come vengono trattati i dati di fatturazione'}</a></p>
+        <p class="nota"><a href={es ? '/privacy?lingua=it#fatturazione-digitale' : pref + '/privacy#fatturazione-digitale'} target="_blank" rel="noopener">{es ? 'Cómo se utilizan tus datos de facturación (en italiano)' : en ? 'How your billing details are used' : 'Come vengono trattati i dati di fatturazione'}</a></p>
       </section>
 
-      <section class="conferma" aria-label={en ? 'Confirm your order' : 'Conferma ordine'}>
-        <label><input type="checkbox" name="condizioni" required /><span>{en ? 'I accept the ' : 'Accetto i '}<a href={pref + '/termini'} target="_blank" rel="noopener">{en ? 'terms of sale' : 'termini di vendita'}</a>.</span></label>
-        <button class="bottone-primario" id="paga-digitale" type="submit" disabled>{en ? 'Continue to Stripe' : 'Continua su Stripe'}</button>
-        <p class="nota">{en ? 'You will confirm the payment on Stripe.' : 'Confermerai il pagamento nella pagina di Stripe.'}</p>
+      <section class="conferma" aria-label={es ? 'Confirma tu pedido' : en ? 'Confirm your order' : 'Conferma ordine'}>
+        <label><input type="checkbox" name="condizioni" required /><span>{es ? 'Acepto las ' : en ? 'I accept the ' : 'Accetto i '}<a href={es ? '/termini?lingua=it' : pref + '/termini'} target="_blank" rel="noopener">{es ? 'condiciones de venta (en italiano)' : en ? 'terms of sale' : 'termini di vendita'}</a>.</span></label>
+        <button class="bottone-primario" id="paga-digitale" type="submit" disabled>{es ? 'Continuar a Stripe' : en ? 'Continue to Stripe' : 'Continua su Stripe'}</button>
+        <p class="nota">{es ? 'Confirmarás el pago en Stripe. La página de pago y el correo de confirmación estarán en italiano.' : en ? 'You will confirm the payment on Stripe.' : 'Confermerai il pagamento nella pagina di Stripe.'}</p>
         <p id="errore-acquisto" class="errore" role="alert"></p>
-        <button id="annulla-pendente" class="bottone-secondario" type="button" hidden>{en ? 'Cancel the previous checkout' : 'Annulla il pagamento precedente'}</button>
+        <button id="annulla-pendente" class="bottone-secondario" type="button" hidden>{es ? 'Cancelar el pago anterior' : en ? 'Cancel the previous checkout' : 'Annulla il pagamento precedente'}</button>
       </section>
     </form>
-    <p class="nota assistenza">{en ? 'Need help with your purchase? ' : 'Hai bisogno di aiuto con l’acquisto? '}<a href={pref + '/contatti'}>{en ? 'Contact Carmine' : 'Contatta Carmine'}</a>.</p>
+    <p class="nota assistenza">{es ? '¿Necesitas ayuda con la compra? ' : en ? 'Need help with your purchase? ' : 'Hai bisogno di aiuto con l’acquisto? '}<a href={pref + '/contatti'}>{es ? 'Contacta con Carmine' : en ? 'Contact Carmine' : 'Contatta Carmine'}</a>.</p>
   </div>
 </Base>
 <script>
   import '../scripts/acquisto-digitale';
+
+  // Conserva il prodotto quando si cambia lingua, senza trasferire dati personali o identificativi di pagamento.
+  const ordine = new URLSearchParams(location.search);
+  if (!ordine.has('regalo') && !ordine.has('session_id') && !ordine.has('annullato') &&
+      ['materia', 'materie'].includes(ordine.get('tipo') || '')) {
+    const selezione = new URLSearchParams();
+    for (const nome of ['tipo', 'slug', 'materie', 'codice']) {
+      const valore = ordine.get(nome);
+      if (valore) selezione.set(nome, valore);
+    }
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-lingua]')) {
+      const destinazione = new URL(link.href);
+      if (destinazione.origin !== location.origin || !destinazione.pathname.endsWith('/acquisto')) continue;
+      destinazione.search = selezione.toString();
+      link.href = destinazione.href;
+    }
+  }
 </script>
 <style>
   .acquisto { max-width: 43rem; font-family: var(--ui); }

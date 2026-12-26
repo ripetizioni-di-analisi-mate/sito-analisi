@@ -6,6 +6,7 @@ export function preparaIndirizzo(fattura: HTMLElement) {
   const provincia = fattura.querySelector<HTMLInputElement>('[name=fattura_provincia]')!;
   const cf = fattura.querySelector<HTMLInputElement>('[name=fattura_cf]')!;
   const en = fattura.dataset.lingua === 'en';
+  const es = fattura.dataset.lingua === 'es';
   const calcolatore = preparaCalcoloCF(fattura);
   const finestra = calcolatore.querySelector<HTMLDialogElement>('[data-cf-dialog]')!;
   function aggiorna() {
@@ -16,10 +17,10 @@ export function preparaIndirizzo(fattura: HTMLElement) {
     cap.inputMode = italia ? 'numeric' : 'text';
     provincia.pattern = italia ? '[A-Za-z]{2}' : '.*';
     provincia.maxLength = italia ? 2 : 100;
-    provincia.placeholder = italia ? (en ? 'e.g. RM' : 'Es. RM') : '';
+    provincia.placeholder = italia ? (es ? 'P. ej., RM' : en ? 'e.g. RM' : 'Es. RM') : '';
     fattura.querySelector<HTMLElement>('#etichetta-provincia')!.textContent = italia
-      ? (en ? 'Province code' : 'Sigla della provincia')
-      : (en ? 'Province or region (if applicable)' : 'Provincia o regione (se prevista)');
+      ? (es ? 'Código de provincia' : en ? 'Province code' : 'Sigla della provincia')
+      : (es ? 'Provincia o región (si procede)' : en ? 'Province or region (if applicable)' : 'Provincia o regione (se prevista)');
     fattura.querySelector<HTMLElement>('[data-facoltativo-estero]')!.hidden = italia;
     if (!italia && finestra.open) finestra.close();
     calcolatore.hidden = cf.disabled = !italia;

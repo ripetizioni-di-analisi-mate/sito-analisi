@@ -7,19 +7,20 @@ import { nomiLivelli, type Livello } from '../lib/livelli-esercizi';
 interface Props { materia: string; lingua: string; conteggi: Record<Livello, number> }
 const { materia, lingua, conteggi } = Astro.props;
 const en = lingua === 'en';
+const es = lingua === 'es';
 const nomi = nomiLivelli(materia, lingua);
 const totale = conteggi[1] + conteggi[2] + conteggi[3];
 const voci = [
-  { l: 0, nome: en ? 'Mixed' : 'Misto', n: totale },
+  { l: 0, nome: es ? 'Mixto' : en ? 'Mixed' : 'Misto', n: totale },
   ...([1, 2, 3] as Livello[]).filter((l) => conteggi[l] > 0).map((l) => ({ l, nome: nomi[l - 1], n: conteggi[l] })),
 ];
-const prima = en ? 'Questions:' : 'Domande di livello';
+const prima = es ? 'Nivel de dificultad' : en ? 'Questions:' : 'Domande di livello';
 const id = `lvm-${Math.random().toString(36).slice(2, 8)}`;
 ---
 <div class="lvm" data-materia={materia} data-scelto="0" data-lingua={lingua}>
   <span>{prima}</span>
   <button type="button" class="lvm-tasto" aria-haspopup="listbox" aria-expanded="false" aria-controls={id}><span class="lvm-nome">{voci[0].nome.toLowerCase()}</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <ul class="lvm-lista" id={id} role="listbox" aria-label={en ? 'Difficulty level' : 'Livello di difficoltà'} hidden>
+  <ul class="lvm-lista" id={id} role="listbox" aria-label={es ? prima : en ? 'Difficulty level' : 'Livello di difficoltà'} hidden>
     {voci.map((v) => (
       <li role="option" tabindex="-1" aria-selected={v.l === 0 ? 'true' : 'false'} data-livello={v.l} data-nome={v.nome}><span>{v.nome}</span><small>{v.n}</small></li>
     ))}
