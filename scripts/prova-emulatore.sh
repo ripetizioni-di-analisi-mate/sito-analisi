@@ -10,6 +10,10 @@ adb install -r "$APK" || exit 1
 
 # Il telefono simulato appena acceso non ha ancora la rete: si aspetta che si colleghi.
 sleep 45
+# Niente finestre di sistema «non risponde» del telefono simulato sopra le schermate.
+adb shell settings put global hide_error_dialogs 1
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
+adb shell input keyevent KEYCODE_HOME; sleep 8
 adb logcat -c
 adb shell am start -W -n "$PACCHETTO/.MainActivity"
 sleep 1; scatta 01-avvio
