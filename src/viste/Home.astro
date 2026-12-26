@@ -10,6 +10,7 @@ import Base from '../layouts/Base.astro';
 import Stato from '../components/Stato.astro';
 import Presentazione from '../components/Presentazione.astro';
 import SpazioStudente from '../components/SpazioStudente.astro';
+import LezioniHome from '../components/LezioniHome.astro';
 import MaterialiStudente from '../components/MaterialiStudente.astro';
 import GratisHome from '../components/GratisHome.astro';
 import PacchettiHome from '../components/PacchettiHome.astro';
@@ -91,6 +92,8 @@ const icona = {
       ? 'I contenuti e le funzionalità della piattaforma vengono migliorati quotidianamente per garantire un’esperienza d’uso sempre più chiara ed efficace.'
       : 'The content and features of the platform are improved daily to provide an ever clearer and more effective experience.'}</p>}
     {localizzato && <p class="nota-accesso">{notaLingue}</p>}
+    {/* 26/12/2026: riquadro delle lezioni per gli ospiti (per ora spento: compare solo agli account GM, vedi LezioniHome.astro). */}
+    {lingua === 'it' && !usa && <LezioniHome posto="ospite" />}
   </div>
   <div class="solo-ospiti">
     <Presentazione lingua={lingua} motto={fr ? 'Ce que tu comprends aujourd’hui t’aide à progresser demain.' : es ? 'Lo que entiendes hoy te ayuda a avanzar mañana.' : de ? 'Was du heute verstehst, hilft dir morgen weiter.' : lingua === 'it' ? 'Ciò che comprendi oggi diventa la tua forza domani.' : 'What you understand today becomes your strength tomorrow.'} />

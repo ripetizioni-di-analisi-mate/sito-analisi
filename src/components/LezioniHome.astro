@@ -1,0 +1,61 @@
+---
+// Riquadro «Prenota una lezione con Carmine» della home (26/12/2026, richiesta di Carmine; versione B «Giorni e ore»).
+// posto="studente": dentro il grafico delle abilità (RadarStudente.astro), quindi nella colonna destra sugli schermi larghi
+// e sotto il grafico sugli altri. posto="ospite": nella colonna destra accanto alla presentazione; sugli schermi stretti
+// lo script lo sposta prima della ricerca. Solo in italiano.
+// Per ora compare soltanto agli account GM (SOLO_GM in src/scripts/lezioni-home.mjs): per gli altri resta vuoto e nascosto.
+import { LEZIONI } from '../data/lezioni';
+interface Props { posto: 'studente' | 'ospite' }
+const { posto } = Astro.props;
+---
+<div class:list={['lz-posto', posto === 'ospite' && 'lz-osp solo-ospiti']} data-lezioni-home={posto} data-prezzo={LEZIONI.prezzo} data-durata={LEZIONI.durata} data-nosnippet hidden></div>
+
+<script>
+  import { avviaLezioniHome } from '../scripts/lezioni-home.mjs';
+  void avviaLezioniHome();
+</script>
+
+<style is:global>
+  .lz-posto[hidden] { display: none !important; }
+  .lz { font-family: var(--ui); color: var(--inchiostro); background: #fff; border: 1px solid var(--riga); border-radius: 14px; padding: 1.05rem 1.1rem 1.15rem; margin-top: 1.1rem; box-sizing: border-box; text-align: left; }
+  .lz :where(button) { appearance: none; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+  .lz :is(button, a):focus-visible { outline: 2px solid var(--azione); outline-offset: 2px; border-radius: 6px; }
+  .lz-su { display: flex; align-items: center; gap: 0.45rem; margin: 0; font-size: 0.72rem; line-height: 1.3; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700; color: var(--accento); }
+  .lz-su svg { flex: none; width: 1rem; height: 1rem; }
+  .lz-su b { margin-left: auto; font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 0.86rem; color: var(--inchiostro-2); white-space: nowrap; }
+  .lz-t { margin: 0.5rem 0 0; font: 600 1.28rem/1.2 var(--titoli); letter-spacing: -0.012em; color: var(--inchiostro); }
+  .lz-r { margin: 0.3rem 0 0; font-size: 0.92rem; line-height: 1.35; color: var(--inchiostro-2); }
+  .lz-r b { color: var(--inchiostro); font-weight: 600; }
+  .lz-r a, .lz-nota a { color: var(--azione); font-weight: 600; }
+  .lz-tasti { display: flex; gap: 0.5rem; margin-top: 0.9rem; }
+  .lz .lz-b { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.7rem; padding: 0.3rem 0.7rem; border-radius: 9px; font: 700 0.95rem/1.15 var(--ui); text-decoration: none; text-align: center; box-sizing: border-box; }
+  .lz .lz-b svg { flex: none; width: 1.1rem; height: 1.1rem; }
+  .lz .lz-b.pieno { background: var(--azione); color: #fff; }
+  .lz .lz-b.pieno:hover { filter: brightness(1.09); }
+  .lz .lz-b:disabled { opacity: 0.6; cursor: default; }
+  .lz-giorni { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35rem; margin-top: 0.9rem; }
+  .lz .lz-g { display: grid; justify-items: center; gap: 0.05rem; padding: 0.4rem 0 0.45rem; border-radius: 9px; border: 1px solid var(--riga); background: var(--carta); font-size: 0.7rem; line-height: 1.3; letter-spacing: 0.05em; text-transform: uppercase; color: var(--inchiostro-2); }
+  .lz .lz-g b { font: 600 1.12rem/1.1 var(--titoli); letter-spacing: 0; color: var(--inchiostro); }
+  .lz .lz-g[aria-pressed='true'] { background: var(--azione); border-color: var(--azione); color: #dfeceb; }
+  .lz .lz-g[aria-pressed='true'] b { color: #fff; }
+  .lz-quando { margin: 0.75rem 0 0; font-size: 0.8rem; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; color: var(--inchiostro-2); }
+  .lz-ore { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; margin-top: 0.6rem; }
+  .lz .lz-o { display: grid; place-items: center; min-height: 2.25rem; border-radius: 8px; border: 1px solid var(--riga); background: #fff; font-weight: 600; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+  .lz .lz-o[aria-pressed='true'] { border-color: var(--azione); background: color-mix(in srgb, var(--azione) 10%, #fff); color: var(--azione); box-shadow: inset 0 0 0 1px var(--azione); }
+  @media (hover: hover) { .lz .lz-g:not([aria-pressed='true']):hover, .lz .lz-o:not([aria-pressed='true']):hover { border-color: var(--azione); } }
+  .lz-nota { margin: 0.6rem 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--inchiostro-2); }
+  .lz-ok { margin: 0.6rem 0 0; padding: 0.5rem 0.65rem; border-radius: 8px; background: #e9f4ec; color: #1f6b3a; font-size: 0.88rem; font-weight: 600; line-height: 1.35; }
+  .lz-err { margin: 0.6rem 0 0; font-size: 0.88rem; line-height: 1.35; font-weight: 600; color: #a3341f; }
+  .lz-pagine { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; margin: 0.75rem 0 0; font-size: 0.86rem; }
+  .lz .lz-pagine button, .lz-pagine a { color: var(--inchiostro); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .lz-pagine span { margin-left: auto; }
+  .lz-gm { margin: 0.8rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--riga); font-size: 0.78rem; line-height: 1.4; color: var(--inchiostro-2); }
+  .lz .lz-gm button { color: var(--azione); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  /* Ospiti: sotto la presentazione sugli schermi stretti, nella colonna destra (quella del grafico degli iscritti) su quelli larghi. */
+  .lz-osp { max-width: 23.75rem; margin: 0.4rem auto 1.4rem; }
+  .lz-osp .lz { margin-top: 0; }
+  @media (min-width: 1760px) {
+    .home-intro:has(> .lz-osp) { position: relative; }
+    .lz-osp { position: absolute; left: calc(100% + 2.6rem); top: 0.35rem; width: min(23rem, calc(50vw - 34.5rem)); margin: 0; }
+  }
+</style>

@@ -34,12 +34,16 @@ function etichettaSettimana(lun: string, es: boolean) {
     : `${a.getUTCDate()} ${MESI[a.getUTCMonth()]} - ${b.getUTCDate()} ${MESI[b.getUTCMonth()]}`;
 }
 
-export function calendario(radice: HTMLElement, orari: Orario[], quandoScelto: (o: Orario) => void, es = false) {
+// iniziale = inizio di un orario da mostrare già scelto (arrivo dal riquadro delle lezioni in home): se è ancora libero
+// il calendario si apre sulla sua settimana.
+export function calendario(radice: HTMLElement, orari: Orario[], quandoScelto: (o: Orario) => void, es = false, iniziale: number | null = null) {
   const perGiorno = new Map<string, Orario[]>();
   for (const o of orari) perGiorno.set(o.giorno, [...(perGiorno.get(o.giorno) ?? []), o]);
   const settimane = [...new Set(orari.map((o) => lunedi(o.giorno)))].sort();
   let indice = 0;
   let scelto: number | null = null;
+  const voluto = iniziale == null ? undefined : orari.find((o) => o.inizio === iniziale);
+  if (voluto) { scelto = voluto.inizio; indice = Math.max(0, settimane.indexOf(lunedi(voluto.giorno))); }
 
   const disegna = () => {
     radice.innerHTML = '';
@@ -87,5 +91,6 @@ export function calendario(radice: HTMLElement, orari: Orario[], quandoScelto: (
     }));
   };
   disegna();
+  if (voluto) quandoScelto(voluto);
   return { azzera() { scelto = null; disegna(); } };
 }

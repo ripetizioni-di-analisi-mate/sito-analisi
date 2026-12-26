@@ -2,6 +2,7 @@
 // Spazio personale della home. Le quote vengono calcolate da abilita.mjs a partire dai
 // totali delle raccolte Astro e dalle attività dello studente restituite da /api/abilita.
 import { PUNTI } from '../data/livelli';
+import LezioniHome from './LezioniHome.astro';
 import { getCollection } from 'astro:content';
 import { materieL, type Lingua } from '../i18n';
 import { risultatoDi } from '../lib/risposte';
@@ -49,6 +50,8 @@ const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
   </div>
   <div class="rs-contenuto" id="rs-pannello" role="tabpanel" aria-labelledby="rs-abilita" tabindex="0"></div>
   <script type="application/json" data-rs-totali set:html={dati}></script>
+  {/* 26/12/2026: riquadro delle lezioni sotto il grafico (per ora solo account GM, vedi LezioniHome.astro). */}
+  {!en && <LezioniHome posto="studente" />}
 </aside>
 <style is:global>
   html.collegato .spazio-studente { position:relative }
