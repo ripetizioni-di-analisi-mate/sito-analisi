@@ -750,9 +750,9 @@ const ELENCO: Omit<Materia, 'prezzo'>[] = [
     colore: '#8a6c3a',
     coloreHome: '#15803d',
     gruppo: 'TOLC, OFA e test di ingresso',
-    attiva: false,
+    attiva: true,
     // Programma approvato da Carmine il 26/12/2026 (sillabo CISIA 2026): sette capitoli di matematica, poi logica,
-    // comprensione verbale e inglese. La materia resta in preparazione finché i capitoli non sono scritti e verificati.
+    // comprensione verbale e inglese. Online dal 26/12/2026.
     argomenti: [
       { slug: 'numeri-percentuali-potenze-e-radici', titolo: 'Matematica · Numeri, percentuali, potenze e radici', breve: 'Numeri e percentuali' },
       { slug: 'polinomi-e-calcolo-letterale', titolo: 'Matematica · Polinomi e calcolo letterale', breve: 'Polinomi' },
