@@ -17,7 +17,7 @@ export function nomiAllenamento(materia, lingua = 'it') {
       ? { ripasso: 'Bocconi practice', simulazione: 'Full mock tests', diagnostico: 'Free diagnostic' }
       : { ripasso: 'Allenamento Bocconi', simulazione: 'Simulazioni complete', diagnostico: 'Diagnostico gratuito' };
   }
-  if (['tolc-i', 'tolc-s', 'tiec'].includes(materia?.slug)) { const nome = materia.slug.toUpperCase(); return { ripasso: en ? `${nome} practice` : `Allenamento ${nome}`, simulazione: en ? `${nome} simulation` : `Simulazione ${nome}` }; }
+  if (['tolc-i', 'tolc-s', 'tolc-e', 'tiec'].includes(materia?.slug)) { const nome = materia.slug.toUpperCase(); return { ripasso: en ? `${nome} practice` : `Allenamento ${nome}`, simulazione: en ? `${nome} simulation` : `Simulazione ${nome}` }; }
   if (materia?.gruppo === 'Superiori' || materia?.gruppo === 'High school') {
     return {
       ripasso: en ? 'Class test simulations' : 'Simulazioni di verifiche',

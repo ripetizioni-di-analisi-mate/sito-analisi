@@ -42,7 +42,7 @@ if (tabella) {
   const nDim = conta(/^\s*:{3,4}dimostrazione\b/gm);
   const nDomande = (await getCollection(en ? 'domande_en' : 'domande')).filter((v) => v.id.startsWith(`${materia}/`)).length;
   const nCap = m.argomenti.length;
-  const conSimulazione = nDomande > 0 && dafare > 0 && m.gruppo !== 'Concorsi' && !['tiec', 'tolc-i', 'tolc-s'].includes(materia);
+  const conSimulazione = nDomande > 0 && dafare > 0 && m.gruppo !== 'Concorsi' && !['tiec', 'tolc-i', 'tolc-s', 'tolc-e'].includes(materia);
   const guidato = Boolean((STUDIO_GUIDATO as Record<string, unknown>)[materia]);
   const capitoli = en ? `All ${nCap} chapters` : `Tutti ${/^(8|11|18|8\d)$/.test(String(nCap)) ? 'gli' : 'i'} ${nCap} capitoli`;
   const parti = [

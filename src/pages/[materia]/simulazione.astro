@@ -17,4 +17,4 @@ export async function getStaticPaths() {
 const materia = Astro.params.materia!;
 const concorso = MATERIE.find((m) => m.slug === materia)?.gruppo === 'Concorsi';
 ---
-{materia === BOCCONI.slug ? <SimulazioneBocconi lingua="it" /> : materia === 'tiec' ? <SimulazioneTiec /> : ['tolc-i', 'tolc-s'].includes(materia) ? <SimulazioneTolcI materia={materia} /> : concorso ? <SimulazioneConcorsi materia={materia} /> : <Simulazione lingua="it" materia={materia} />}
+{materia === BOCCONI.slug ? <SimulazioneBocconi lingua="it" /> : materia === 'tiec' ? <SimulazioneTiec /> : ['tolc-i', 'tolc-s', 'tolc-e'].includes(materia) ? <SimulazioneTolcI materia={materia} /> : concorso ? <SimulazioneConcorsi materia={materia} /> : <Simulazione lingua="it" materia={materia} />}
