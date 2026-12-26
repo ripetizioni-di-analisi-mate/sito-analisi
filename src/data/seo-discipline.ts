@@ -279,6 +279,14 @@ export const GUIDE_DISCIPLINE: Record<string, GuidaDisciplina> = {
     esempi: ['aritmetica-e-algebra', 'probabilita-e-dati', 'fisica'],
     collegate: ['precorso', 'tolc-i', 'logica-concorsi'],
   },
+  'tolc-e': {
+    titolo: 'TOLC-E Economia | Teoria, quiz svolti e simulazione',
+    descrizione: 'Preparazione al TOLC-E: matematica, logica, comprensione verbale e inglese. Teoria, quiz svolti a 5 risposte e simulazione da 36 quesiti in 90 minuti.',
+    preparazione: 'Il percorso segue il sillabo di matematica pubblicato dal CISIA per il TOLC-E: numeri e percentuali, polinomi, equazioni e disequazioni, esponenziali e logaritmi, geometria analitica, geometria piana e solida, funzioni e grafici. Seguono logica, comprensione verbale e inglese, le altre sezioni della prova.',
+    metodo: 'Ogni capitolo alterna teoria essenziale, quiz svolti con le opzioni sbagliate commentate e quiz da fare con la soluzione. La simulazione riproduce le sezioni del test, 13 quesiti di logica, 10 di comprensione verbale e 13 di matematica in 30 minuti ciascuna, più 30 quesiti di inglese in 15 minuti, e applica la penalità di 0,25 punti per ogni risposta errata.',
+    esempi: ['equazioni-disequazioni-e-sistemi', 'funzioni-e-grafici', 'logica'],
+    collegate: ['precorso', 'matematica-generale', 'tiec'],
+  },
   'fisica-semestre-filtro': {
     titolo: 'Fisica semestre filtro Medicina | Teoria ed esercizi svolti',
     descrizione: 'Fisica per il semestre filtro di Medicina con meccanica, fluidi, onde, termodinamica, elettricità e radiazioni. Teoria ed esercizi svolti.',
