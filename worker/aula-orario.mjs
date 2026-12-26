@@ -12,6 +12,13 @@
 //    «Conferma» libera l'ora di prima; «Rifiuta» riporta la lezione nell'ora di prima; senza risposta la lezione nella nuova ora
 //    non si conta da sola (si conta solo se si fa davvero, con l'entrata e Google Meet come ogni lezione). Solo le lezioni degli
 //    studenti, non quelle pagate da /prenota.
+//  - Inserimento a mano (26/12/2026, richiesta di Carmine: «una funzionalità manuale dove posso inserire sia lezioni individuali sia
+//    gruppi»). Scelte di Carmine: la lezione individuale inserita da lui vale come una prenotazione (lo studente la vede nel suo account,
+//    può disdirla, e quando comincia si conta come fatta); la lezione di gruppo si vede solo nell'Aula, occupa l'ora per gli studenti
+//    individuali e per il sito a pagamento, e si conta come sempre con l'entrata in Meet; per ogni voce sceglie lui «solo questo giorno»
+//    oppure «ogni settimana» finché non la toglie. Tabelle `aula_orario_fissi` (lezioni di gruppo e ripetizioni settimanali) e
+//    `aula_orario_salti` (un giorno tolto da una ripetizione); le lezioni individuali sono righe di `aula_prenotazioni` (da = docente,
+//    oppure da = fisso con `fisso` e `fisso_k` quando nascono da una ripetizione). Nei giorni festivi le ripetizioni non compaiono.
 // Qui c'è solo l'archivio (rotte /aula-orario-* del Durable Object) e le funzioni pure; Google Calendar, email e
 // pagine stanno in worker/aula-orario-api.mjs. Le ore sono chiavi «AAAA-MM-GGTHH» in ora italiana.
 import { LEZIONI } from '../src/data/lezioni.ts';
@@ -86,7 +93,13 @@ export function creaTabelleOrario(sql) {
     CREATE TABLE IF NOT EXISTS aula_prenotazioni (id TEXT PRIMARY KEY, k TEXT, inizio INTEGER, fine INTEGER, studente TEXT, corso TEXT,
       email TEXT, nome TEXT, stato TEXT DEFAULT 'prenotata', da TEXT, evento TEXT, contata TEXT, creato TEXT, aggiornato TEXT);
     CREATE INDEX IF NOT EXISTS aula_prenotazioni_k ON aula_prenotazioni (k);
+    CREATE TABLE IF NOT EXISTS aula_orario_fissi (id TEXT PRIMARY KEY, tipo TEXT, corso TEXT, studente TEXT, gs INTEGER, h INTEGER, ore INTEGER DEFAULT 1,
+      dal TEXT, fino TEXT, ripete INTEGER DEFAULT 0, creato TEXT);
+    CREATE TABLE IF NOT EXISTS aula_orario_salti (fisso TEXT, g TEXT, PRIMARY KEY (fisso, g));
   `);
+  // Lezione nata da una ripetizione settimanale inserita da Carmine (26/12/2026): fisso = la ripetizione, fisso_k = l'ora in cui è nata
+  // (resta quella anche se la lezione viene spostata o disdetta, così la stessa settimana non si rigenera).
+  for (const col of ['fisso TEXT', 'fisso_k TEXT']) { try { sql.exec('ALTER TABLE aula_prenotazioni ADD COLUMN ' + col); } catch { /* già presente */ } }
   // Spostamento proposto da Carmine (25/12/2026): sposta_da = ora di prima, tenuta per lo studente finché non risponde;
   // sposta_esito = accettata | rifiutata | ritirata | scaduta (solo come traccia dell'ultima proposta).
   for (const col of ['sposta_da TEXT', 'sposta_il TEXT', 'sposta_esito TEXT']) { try { sql.exec('ALTER TABLE aula_prenotazioni ADD COLUMN ' + col); } catch { /* già presente */ } }
@@ -137,14 +150,36 @@ function pagateIn(o, da, a, adesso = Date.now()) {
   } catch { return []; } // archivio senza la tabella delle prenotazioni a pagamento (prove)
 }
 const oreSito = (g, h) => LEZIONI.giorni.includes(giornoSett(g)) && LEZIONI.ore.includes(h);
+// Lezioni di gruppo inserite a mano da Carmine nei giorni da `primo` a `ultimo` (compresi). Una ripetizione settimanale salta
+// i giorni festivi (non il primo giorno, scelto da Carmine) e i giorni tolti uno per uno; un gruppo eliminato dall'Aula non compare più.
+function gruppiTra(o, primo, ultimo) {
+  let fissi;
+  try {
+    fissi = o.righe(`SELECT f.id, f.corso, f.gs, f.h, f.ore, f.dal, f.fino, f.ripete, c.nome, c.materia FROM aula_orario_fissi f JOIN aula_corsi c ON c.id = f.corso
+      WHERE f.tipo = 'gruppo' AND f.dal <= ? AND (f.fino IS NULL OR f.fino >= ?)`, ultimo, primo);
+  } catch { return []; } // archivio senza le tabelle dell'Aula (prove)
+  if (!fissi.length) return [];
+  const salti = new Set(o.righe('SELECT fisso, g FROM aula_orario_salti WHERE g >= ? AND g <= ?', primo, ultimo).map((x) => x.fisso + ' ' + x.g));
+  const trovate = [];
+  for (let g = primo; g <= ultimo; g = giornoPiu(g, 1)) {
+    const gs = giornoSett(g), rosso = !!festa(g);
+    for (const f of fissi) {
+      if (f.gs !== gs || f.dal > g || (f.fino && f.fino < g) || (f.ripete && rosso && g !== f.dal) || salti.has(f.id + ' ' + g)) continue;
+      trovate.push({ id: f.id, corso: f.corso, nome: f.nome || '', materia: f.materia || '', g, h: f.h, ore: f.ore || 1, ripete: Boolean(f.ripete) });
+    }
+  }
+  return trovate;
+}
+const gruppoIn = (o, k) => { const h = +k.slice(11, 13); return gruppiTra(o, k.slice(0, 10), k.slice(0, 10)).find((x) => x.h <= h && h < x.h + x.ore) || null; };
 // Stato di un'ora: prenotata (da uno studente), tenuta (ora di prima di una lezione spostata, in attesa della risposta),
-// pagata (dal sito), chiusa (tolta da Carmine), libera, fuori (non offerta).
+// pagata (dal sito), gruppo (lezione di gruppo inserita da Carmine), chiusa (tolta da Carmine), libera, fuori (non offerta).
 // stud = prenotabile dagli studenti, sito = offerta anche a pagamento.
 function statoOra(o, k, cfg, adesso) {
   const g = k.slice(0, 10), h = +k.slice(11, 13), inizio = istanteDa(k);
   if (prenotazioneIn(o, k)) return { t: 'prenotata' };
   if (tenutaIn(o, k)) return { t: 'tenuta' };
   if (pagateIn(o, inizio, inizio + ORA_MS, adesso).length) return { t: 'pagata' };
+  if (gruppoIn(o, k)) return { t: 'gruppo' };
   const ecc = eccezione(o, k);
   const rosso = !!festa(g); // festività: niente orario base e niente vendita dal sito; resta solo un'ora aperta apposta da Carmine
   const stud = (!rosso && (cfg.base[giornoSett(g)] || []).includes(h)) || ecc === 'aperto', sito = !rosso && oreSito(g, h);
@@ -153,7 +188,7 @@ function statoOra(o, k, cfg, adesso) {
 }
 
 // Ore non prenotabili a pagamento per via dell'Aula: prenotate dagli studenti, tenute per uno studente in attesa della sua
-// risposta a uno spostamento, tolte da Carmine, oppure di un giorno festivo.
+// risposta a uno spostamento, tolte da Carmine, occupate da una lezione di gruppo inserita da Carmine, oppure di un giorno festivo.
 // Per worker/prenotazioni.mjs: entrano fra gli impegni, non fra le prenotazioni a pagamento della giornata.
 export function occupatoOrario(o, da, a) {
   try {
@@ -168,13 +203,56 @@ export function occupatoOrario(o, da, a) {
       const x = { inizio: istanteDa(g + 'T00'), fine: istanteDa(giornoPiu(g, 1) + 'T00') };
       if (x.inizio < a && x.fine > da) feste.push(x);
     }
-    return [...pren, ...tenute, ...chiuse, ...feste];
+    const gruppi = gruppiTra(o, chiaveDa(da - ORA_MS).slice(0, 10), chiaveDa(a).slice(0, 10))
+      .map((x) => ({ inizio: istanteDa(`${x.g}T${due(x.h)}`), fine: istanteDa(`${x.g}T${due(x.h)}`) + x.ore * ORA_MS })).filter((x) => x.inizio < a && x.fine > da);
+    return [...pren, ...tenute, ...chiuse, ...gruppi, ...feste];
   } catch { return []; }
 }
 
 // Corsi individuali attivi di uno studente: sono quelli per cui può prenotare.
 const corsiIndividuali = (o, studente) => (studente ? o.righe(`SELECT c.id, c.nome, c.materia, c.meet FROM aula_iscrizioni i JOIN aula_corsi c ON c.id = i.corso
   WHERE i.studente = ? AND i.stato = 'attivo' AND c.tipo = 'individuale' ORDER BY i.creato`, studente) : []);
+
+// Fine (esclusa) dei giorni che compaiono nell'orario: il lunedì dopo l'ultima settimana prenotabile.
+function orizzonte(cfg, adesso) {
+  const oggi = chiaveDa(adesso).slice(0, 10), lunedi = giornoPiu(oggi, -((giornoSett(oggi) + 6) % 7));
+  return { oggi, lunedi, fine: giornoPiu(lunedi, 7 * Math.max(1, cfg.regole.settimane)) };
+}
+const OCCUPATA = ['prenotata', 'tenuta', 'pagata', 'gruppo'];
+// Ripetizioni settimanali delle lezioni individuali inserite da Carmine: per ogni settimana dell'orario crea la lezione (una riga di
+// aula_prenotazioni per ogni ora), una volta sola. Una settimana già creata non si rigenera, nemmeno se la lezione è stata disdetta o
+// spostata. Se quell'ora è già di un'altra lezione la settimana si salta. Si ferma se lo studente ha lasciato il corso.
+// `solo` = id di una ripetizione (appena inserita). Restituisce le lezioni create.
+function generaFissi(o, cfg, adesso, solo) {
+  let fissi;
+  try { fissi = o.righe(`SELECT * FROM aula_orario_fissi WHERE tipo = 'individuale' AND ripete = 1${solo ? ' AND id = ?' : ''}`, ...(solo ? [solo] : [])); } catch { return []; }
+  if (!fissi.length) return [];
+  const { oggi, fine } = orizzonte(cfg, adesso), ora = new Date().toISOString(), nuove = [];
+  for (const f of fissi) {
+    if (f.fino && f.fino < oggi) continue;
+    if (!o.riga("SELECT 1 FROM aula_iscrizioni WHERE corso = ? AND studente = ? AND stato = 'attivo'", f.corso, f.studente)) continue;
+    const s = o.riga('SELECT nome, cognome, email FROM aula_studenti WHERE id = ?', f.studente);
+    for (let g = f.dal > oggi ? f.dal : oggi; g < fine && (!f.fino || g <= f.fino); g = giornoPiu(g, 1)) {
+      if (giornoSett(g) !== f.gs || (festa(g) && g !== f.dal)) continue; // il primo giorno l'ha scelto Carmine: vale anche se è festivo
+      for (let i = 0; i < (f.ore || 1); i++) {
+        const k = `${g}T${due(f.h + i)}`, inizio = istanteDa(k);
+        if (inizio <= adesso || o.riga('SELECT 1 FROM aula_prenotazioni WHERE fisso = ? AND fisso_k = ?', f.id, k)) continue;
+        if (OCCUPATA.includes(statoOra(o, k, cfg, adesso).t)) continue;
+        const id = nuovoId();
+        o.sql.exec(`INSERT INTO aula_prenotazioni (id, k, inizio, fine, studente, corso, email, nome, stato, da, creato, aggiornato, fisso, fisso_k)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'prenotata', 'fisso', ?, ?, ?, ?)`, id, k, inizio, inizio + ORA_MS, f.studente, f.corso, s?.email || '',
+        [s?.nome, s?.cognome].filter(Boolean).join(' '), ora, ora, f.id, k);
+        nuove.push({ id, k, fisso: f.id });
+      }
+    }
+  }
+  return nuove;
+}
+// Lezioni inserite da Carmine che non hanno ancora l'evento nel suo Google Calendar (lo crea il Worker: qui non si chiama Google).
+const senzaEvento = (o, adesso) => o.righe(`SELECT p.id, p.k, p.nome, c.materia, c.meet FROM aula_prenotazioni p LEFT JOIN aula_corsi c ON c.id = p.corso
+  WHERE p.stato = 'prenotata' AND p.da IN ('docente', 'fisso') AND p.evento IS NULL AND p.inizio > ? AND p.creato < ? ORDER BY p.inizio LIMIT 12`,
+  adesso, new Date(Date.now() - 5 * 60000).toISOString()) // non quelle appena inserite: il loro evento lo sta creando la richiesta del pannello
+  .map((p) => ({ id: p.id, k: p.k, nome: p.nome || '', corso: { materia: p.materia || '', meet: p.meet || '' } }));
 
 // Dati di uno spostamento per email e Google Calendar: k = ora in cui la lezione si trova adesso, prima = ora prenotata dallo studente,
 // proposta = ora proposta da Carmine. `titolo` è il nome scritto nell'evento del calendario alla prenotazione.
@@ -193,21 +271,27 @@ export function archivioOrario(o, pathname, c = {}) {
   const futura = (k) => chiaveValida(k) && istanteDa(k) > adesso;
   switch (pathname) {
     case '/aula-orario-quadro': { // per il pannello: dalla settimana in corso fino all'ultima prenotabile
-      const s = cfg(), oggi = chiaveDa(adesso).slice(0, 10);
-      const lunedi = giornoPiu(oggi, -((giornoSett(oggi) + 6) % 7)), fine = giornoPiu(lunedi, 7 * Math.max(1, s.regole.settimane));
+      const s = cfg(), { oggi, lunedi, fine } = orizzonte(s, adesso);
+      generaFissi(o, s, adesso); // le ripetizioni settimanali arrivano fino all'ultima settimana dell'orario
       const da = istanteDa(lunedi + 'T00'), a = istanteDa(fine + 'T00');
       const ecc = o.righe('SELECT k, stato FROM aula_orario_ecc WHERE k >= ? AND k < ?', lunedi + 'T00', fine + 'T00');
-      const prenotate = o.righe(`SELECT p.id, p.k, p.studente, p.corso, p.nome AS nomeScritto, p.email, p.da, p.creato, p.sposta_da, p.sposta_il, p.contata, s.nome, s.cognome, c.materia
-        FROM aula_prenotazioni p LEFT JOIN aula_studenti s ON s.id = p.studente LEFT JOIN aula_corsi c ON c.id = p.corso
+      const prenotate = o.righe(`SELECT p.id, p.k, p.studente, p.corso, p.nome AS nomeScritto, p.email, p.da, p.creato, p.sposta_da, p.sposta_il, p.contata, p.fisso, s.nome, s.cognome, c.materia,
+        f.id AS fissoId, f.fino AS fissoFino
+        FROM aula_prenotazioni p LEFT JOIN aula_studenti s ON s.id = p.studente LEFT JOIN aula_corsi c ON c.id = p.corso LEFT JOIN aula_orario_fissi f ON f.id = p.fisso
         WHERE p.stato = 'prenotata' AND p.inizio >= ? AND p.inizio < ? ORDER BY p.inizio`, da, a)
         .map((p) => ({ id: p.id, k: p.k, studente: p.studente || '', corso: p.corso || '', nome: p.nome || p.nomeScritto || p.email || 'Account GM', cognome: p.cognome || '',
           materia: p.materia || (p.studente ? '' : 'Prova GM'), da: p.da, creato: p.creato,
+          // fisso = ripetizione settimanale inserita da Carmine da cui nasce la lezione; ripete = la ripetizione continua anche dopo questa lezione
+          fisso: p.fissoId || '', ripete: Boolean(p.fissoId && (!p.fissoFino || p.fissoFino > p.k.slice(0, 10))),
           // prima = ora di prima di una lezione spostata, tenuta finché lo studente non risponde; nonConfermata = proposta rimasta senza risposta
           prima: p.sposta_da || '', spostataIl: p.sposta_da ? p.sposta_il || '' : '', nonConfermata: p.contata === 'non-confermata' }));
       const feste = {};
       for (let g = lunedi; g < fine; g = giornoPiu(g, 1)) if (festa(g)) feste[g] = festa(g);
       const pagate = pagateIn(o, da, a, adesso).map((l) => ({ id: l.id, k: chiaveDa(l.inizio), nome: l.nome || '', cognome: '', materia: l.materia || '', importo: l.importo || null, attesa: l.stato !== 'pagata' }));
-      return { ...s, chiuse: ecc.filter((e) => e.stato === 'chiuso').map((e) => e.k), aperte: ecc.filter((e) => e.stato === 'aperto').map((e) => e.k),
+      // lezioni di gruppo inserite da Carmine: una voce per ogni ora (una lezione di due ore occupa due caselle)
+      const gruppi = gruppiTra(o, lunedi, giornoPiu(fine, -1)).flatMap((x) => Array.from({ length: x.ore }, (_, i) => ({ id: x.id, k: `${x.g}T${due(x.h + i)}`, corso: x.corso,
+        nome: x.nome, materia: x.materia, ripete: x.ripete, ore: x.ore, inizio: `${x.g}T${due(x.h)}` })));
+      return { ...s, gruppi, chiuse: ecc.filter((e) => e.stato === 'chiuso').map((e) => e.k), aperte: ecc.filter((e) => e.stato === 'aperto').map((e) => e.k),
         prenotate, pagate, feste, adesso: chiaveDa(adesso), da, a, sito: { giorni: LEZIONI.giorni, ore: LEZIONI.ore, prezzo: LEZIONI.prezzo } };
     }
     case '/aula-orario-slot': { // chiuso = toglie l'ora (o richiude un'ora aperta in più), aperto = apre un'ora fuori dall'orario base, vuoto = riapre
@@ -218,6 +302,7 @@ export function archivioOrario(o, pathname, c = {}) {
       } else if (c.stato === 'chiuso') {
         if (st.t === 'prenotata' || st.t === 'pagata') return { errore: 'Quest’ora è già prenotata: prima va annullata la prenotazione.' };
         if (st.t === 'tenuta') return { errore: 'Quest’ora è tenuta per lo studente della lezione spostata, finché non risponde alla proposta.' };
+        if (st.t === 'gruppo') return { errore: 'In quest’ora c’è una lezione di gruppo inserita da te: si toglie dalla sua casella.' };
         const g = c.k.slice(0, 10), h = +c.k.slice(11, 13), s = cfg();
         const diBase = !festa(g) && ((s.base[giornoSett(g)] || []).includes(h) || oreSito(g, h));
         if (ecc === 'aperto' && !diBase) o.sql.exec('DELETE FROM aula_orario_ecc WHERE k = ?', c.k);
@@ -246,10 +331,10 @@ export function archivioOrario(o, pathname, c = {}) {
     }
     case '/aula-orario-liberi': { // per lo studente: può prenotare? quali ore sono libere? quali ha già prenotato?
       const s = cfg(), corsi = corsiIndividuali(o, c.studente);
+      generaFissi(o, s, adesso); // prima le lezioni fisse inserite da Carmine: quelle ore non sono libere
       const puo = s.aperto !== 'spento' && (c.gm || (s.aperto === 'tutti' && corsi.length > 0));
       if (!puo) return { attivo: false };
-      const oggi = chiaveDa(adesso).slice(0, 10), lunedi = giornoPiu(oggi, -((giornoSett(oggi) + 6) % 7));
-      const ultimo = giornoPiu(lunedi, 7 * Math.max(1, s.regole.settimane));
+      const { oggi, fine: ultimo } = orizzonte(s, adesso);
       const minimo = adesso + s.regole.preavviso * ORA_MS, liberi = [];
       const feste = {}, righe = new Set(), colonne = new Set(); // ore e giorni della settimana che compaiono nell'orario: righe e colonne della tabella dello studente al computer
       for (let g = oggi; g < ultimo; g = giornoPiu(g, 1)) {
@@ -276,6 +361,7 @@ export function archivioOrario(o, pathname, c = {}) {
       const s = cfg(), corsi = corsiIndividuali(o, c.studente);
       if (s.aperto === 'spento' || !(c.gm || (s.aperto === 'tutti' && corsi.length))) return { ok: false, motivo: 'accesso' };
       if (!chiaveValida(c.k) || istanteDa(c.k) <= adesso + s.regole.preavviso * ORA_MS) return { ok: false, motivo: 'passata' };
+      generaFissi(o, s, adesso);
       const st = statoOra(o, c.k, s, adesso);
       if (st.t !== 'libera' || !st.stud) return { ok: false, motivo: 'occupata' };
       // lo studente prenota per un suo corso individuale; un account GM senza corsi fa una prenotazione di prova (non conta lezioni)
@@ -316,7 +402,7 @@ export function archivioOrario(o, pathname, c = {}) {
         return { ok: true, ritirata: true, prenotazione: datiSpostamento(o, p, c.k, '', p.k) };
       }
       const st = statoOra(o, c.k, cfg(), adesso);
-      if (st.t === 'prenotata' || st.t === 'pagata' || st.t === 'tenuta') return { ok: false, motivo: 'occupata' };
+      if (OCCUPATA.includes(st.t)) return { ok: false, motivo: 'occupata' };
       const prima = p.sposta_da || p.k; // spostata una seconda volta prima della risposta: l'ora di prima resta quella prenotata dallo studente
       o.sql.exec('UPDATE aula_prenotazioni SET k = ?, inizio = ?, fine = ?, sposta_da = ?, sposta_il = ?, sposta_esito = NULL, aggiornato = ? WHERE id = ?', c.k, inizio, inizio + ORA_MS, prima, ora, ora, p.id);
       return { ok: true, prenotazione: datiSpostamento(o, p, c.k, prima, p.k) };
@@ -343,6 +429,8 @@ export function archivioOrario(o, pathname, c = {}) {
       // Se l'ora di prima deve ancora venire la lezione torna lì, com'era prenotata. Altrimenti la lezione resta nella nuova ora senza
       // contarsi da sola: si conta se la lezione si fa davvero (entrata e Google Meet, come ogni lezione).
       const tornate = [];
+      generaFissi(o, cfg(), adesso); // a ogni giro le ripetizioni settimanali coprono anche la settimana appena entrata nell'orario
+      const daCalendario = senzaEvento(o, adesso);
       for (const p of o.righe("SELECT * FROM aula_prenotazioni WHERE stato = 'prenotata' AND sposta_da IS NOT NULL AND inizio <= ? ORDER BY inizio LIMIT 40", adesso)) {
         const vecchio = istanteDa(p.sposta_da);
         if (vecchio > adesso) {
@@ -351,7 +439,7 @@ export function archivioOrario(o, pathname, c = {}) {
         } else o.sql.exec("UPDATE aula_prenotazioni SET contata = 'non-confermata', sposta_da = NULL, sposta_esito = 'scaduta', aggiornato = ? WHERE id = ?", ora, p.id);
       }
       const pronte = o.righe("SELECT * FROM aula_prenotazioni WHERE stato = 'prenotata' AND contata IS NULL AND inizio <= ? ORDER BY inizio LIMIT 40", adesso);
-      if (!pronte.length) return { contate: 0, tornate };
+      if (!pronte.length) return { contate: 0, tornate, daCalendario };
       // Con Google Meet collegato la lezione nasce «in verifica» come le altre, ma con le ore prenotate non può essere annullata.
       let meet = Boolean(c.verifica);
       if (c.verifica === undefined) { try { meet = o.riga("SELECT valore FROM impostazioni WHERE chiave = 'google_meet'")?.valore === '1'; } catch { meet = false; } }
@@ -378,7 +466,77 @@ export function archivioOrario(o, pathname, c = {}) {
         o.sql.exec('UPDATE aula_prenotazioni SET contata = ? WHERE id = ?', l.id, p.id);
         contate++;
       }
-      return { contate, tornate };
+      return { contate, tornate, daCalendario };
+    }
+    case '/aula-orario-inserisci': { // Carmine inserisce a mano una lezione individuale (vale come una prenotazione) o una lezione di gruppo
+      const g = String(c.g || ''), h = Number(c.h), ore = Math.max(1, Math.min(ORARIO.oreLezione, Math.round(Number(c.ore)) || 1)), ripete = Boolean(c.ripete);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(g) || !Number.isInteger(h) || h < 0 || h + ore > 24) return { ok: false, motivo: 'ora' };
+      const chiavi = Array.from({ length: ore }, (_, i) => `${g}T${due(h + i)}`);
+      if (!futura(chiavi[0])) return { ok: false, motivo: 'passata' };
+      const s = cfg(), { fine } = orizzonte(s, adesso);
+      const co = o.riga('SELECT id, tipo, nome, materia, meet FROM aula_corsi WHERE id = ?', String(c.corso || ''));
+      const occupata = chiavi.find((k) => OCCUPATA.includes(statoOra(o, k, s, adesso).t));
+      if (c.tipo === 'gruppo') {
+        if (!co || co.tipo !== 'gruppo') return { ok: false, motivo: 'corso' };
+        if (occupata) return { ok: false, motivo: 'occupata', k: occupata };
+        const id = nuovoId();
+        o.sql.exec("INSERT INTO aula_orario_fissi (id, tipo, corso, studente, gs, h, ore, dal, fino, ripete, creato) VALUES (?, 'gruppo', ?, NULL, ?, ?, ?, ?, ?, ?, ?)",
+          id, co.id, giornoSett(g), h, ore, g, ripete ? null : g, ripete ? 1 : 0, ora);
+        // settimane successive in cui l'ora è già di una lezione individuale o a pagamento: quella lezione resta, Carmine lo viene a sapere
+        const conflitti = [];
+        if (ripete) for (let d = giornoPiu(g, 7); d < fine; d = giornoPiu(d, 7)) {
+          if (festa(d)) continue;
+          for (let i = 0; i < ore; i++) { const k = `${d}T${due(h + i)}`; if (['prenotata', 'tenuta', 'pagata'].includes(statoOra(o, k, s, adesso).t)) conflitti.push(k); }
+        }
+        return { ok: true, tipo: 'gruppo', id, conflitti };
+      }
+      if (!co || co.tipo !== 'individuale') return { ok: false, motivo: 'corso' };
+      const isc = c.studente ? o.riga("SELECT studente FROM aula_iscrizioni WHERE corso = ? AND studente = ? AND stato = 'attivo'", co.id, String(c.studente))
+        : o.riga("SELECT studente FROM aula_iscrizioni WHERE corso = ? AND stato = 'attivo' ORDER BY creato LIMIT 1", co.id);
+      if (!isc) return { ok: false, motivo: 'corso' };
+      if (occupata) return { ok: false, motivo: 'occupata', k: occupata };
+      const st = o.riga('SELECT nome, cognome, email FROM aula_studenti WHERE id = ?', isc.studente) || {};
+      const nome = [st.nome, st.cognome].filter(Boolean).join(' ');
+      let nuove = [], fisso = '';
+      const saltate = [];
+      if (ripete) {
+        fisso = nuovoId();
+        o.sql.exec("INSERT INTO aula_orario_fissi (id, tipo, corso, studente, gs, h, ore, dal, fino, ripete, creato) VALUES (?, 'individuale', ?, ?, ?, ?, ?, ?, NULL, 1, ?)",
+          fisso, co.id, isc.studente, giornoSett(g), h, ore, g, ora);
+        nuove = generaFissi(o, s, adesso, fisso);
+        const fatte = new Set(nuove.map((x) => x.k));
+        for (let d = giornoPiu(g, 7); d < fine; d = giornoPiu(d, 7)) {
+          if (festa(d)) continue;
+          for (let i = 0; i < ore; i++) { const k = `${d}T${due(h + i)}`; if (!fatte.has(k)) saltate.push(k); }
+        }
+      } else {
+        for (const k of chiavi) {
+          const id = nuovoId(), inizio = istanteDa(k);
+          o.sql.exec(`INSERT INTO aula_prenotazioni (id, k, inizio, fine, studente, corso, email, nome, stato, da, creato, aggiornato)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'prenotata', 'docente', ?, ?)`, id, k, inizio, inizio + ORA_MS, isc.studente, co.id, st.email || '', nome, ora, ora);
+          nuove.push({ id, k });
+        }
+      }
+      return { ok: true, tipo: 'individuale', fisso, ripete, g, h, ore, nuove: nuove.map((x) => ({ id: x.id, k: x.k })), saltate,
+        studente: { id: isc.studente, nome: st.nome || '', cognome: st.cognome || '', email: st.email || '' }, corso: { id: co.id, nome: co.nome, materia: co.materia || '', meet: co.meet || '' } };
+    }
+    case '/aula-orario-fisso-togli': { // toglie una lezione di gruppo (un giorno solo, oppure da quel giorno in poi) o ferma una ripetizione individuale
+      const f = o.riga('SELECT * FROM aula_orario_fissi WHERE id = ?', String(c.id || ''));
+      if (!f) return { ok: false, motivo: 'manca' };
+      const g = /^\d{4}-\d{2}-\d{2}$/.test(c.g || '') ? c.g : chiaveDa(adesso).slice(0, 10);
+      const cancella = () => { o.sql.exec('DELETE FROM aula_orario_fissi WHERE id = ?', f.id); o.sql.exec('DELETE FROM aula_orario_salti WHERE fisso = ?', f.id); };
+      if (f.tipo === 'gruppo') {
+        if (!f.ripete || (c.tutte && f.dal >= g)) cancella();
+        else if (c.tutte) o.sql.exec('UPDATE aula_orario_fissi SET fino = ? WHERE id = ?', giornoPiu(g, -1), f.id);
+        else o.sql.exec('INSERT OR IGNORE INTO aula_orario_salti (fisso, g) VALUES (?, ?)', f.id, g);
+        return { ok: true, tipo: 'gruppo' };
+      }
+      // ripetizione individuale: finisce il giorno prima di g; le lezioni già in tabella da g in poi e non ancora cominciate si annullano
+      o.sql.exec('UPDATE aula_orario_fissi SET fino = ? WHERE id = ?', giornoPiu(g, -1), f.id);
+      const annullate = o.righe("SELECT id, k, evento FROM aula_prenotazioni WHERE fisso = ? AND stato = 'prenotata' AND inizio > ? AND k >= ? ORDER BY inizio", f.id, adesso, g + 'T00');
+      for (const p of annullate) o.sql.exec("UPDATE aula_prenotazioni SET stato = 'disdetta', da = 'disdetta-docente', sposta_da = NULL, aggiornato = ? WHERE id = ?", ora, p.id);
+      const st = o.riga('SELECT nome, cognome, email FROM aula_studenti WHERE id = ?', f.studente) || {};
+      return { ok: true, tipo: 'individuale', gs: f.gs, h: f.h, ore: f.ore || 1, annullate, studente: { nome: st.nome || '', email: st.email || '' } };
     }
   }
   return null;
