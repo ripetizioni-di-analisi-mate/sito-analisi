@@ -95,6 +95,8 @@ export const ARGOMENTI_FR: Record<string, string> = {
   'integrali-impropri': 'Intégrales impropres',
   serie: 'Séries numériques',
   'equazioni-differenziali': 'Équations différentielles',
+  'spazi-metrici-e-contrazioni': 'Espaces métriques et théorème du point fixe de Banach',
+  'teorema-di-cauchy': 'Théorème de Cauchy-Lipschitz : existence, unicité et dépendance continue',
   'disequazioni-grafiche': 'Inéquations à deux variables : résolution graphique',
   'funzioni-di-piu-variabili': 'Fonctions de plusieurs variables',
   'calcolo-differenziale': 'Calcul différentiel à plusieurs variables',

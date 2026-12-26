@@ -142,6 +142,10 @@ export const ALIAS: Record<string, string[]> = {
   'teorema dei residui': ['Teorema dei residui di Cauchy'],
   'formula integrale di cauchy': ['Formula di Cauchy', 'Formula di rappresentazione di Cauchy'],
   'teorema del punto fisso di banach': ['Teorema delle contrazioni', 'Teorema di Banach-Caccioppoli'],
+  'teorema delle contrazioni (banach-caccioppoli)': ['Teorema del punto fisso di Banach', 'Teorema di Banach-Caccioppoli', 'Principio delle contrazioni'],
+  'teorema di cauchy-lipschitz: esistenza e unicità locale': ['Teorema di Cauchy-Lipschitz', 'Teorema di Picard-Lindelöf', 'Teorema di esistenza e unicità locale'],
+  'lemma di gronwall': ['Disuguaglianza di Gronwall', 'Lemma di Grönwall'],
+  'lemma di volterra: formulazione integrale': ['Lemma di Volterra', 'Equazione integrale di Volterra equivalente'],
   'lemma di fatou': ['Lemma di Fatou sugli integrali'],
   'baire e principio di uniforme limitatezza': ['Teorema di Baire', 'Teorema di Banach-Steinhaus'],
   // Statica
@@ -271,6 +275,9 @@ export const ALIAS_EN: Record<string, string[]> = {
   'teorema dei residui': ['Residue theorem'],
   'formula integrale di cauchy': ['Cauchy\'s integral formula'],
   'teorema del punto fisso di banach': ['Banach fixed-point theorem', 'Contraction mapping theorem'],
+  'teorema delle contrazioni (banach-caccioppoli)': ['Banach fixed-point theorem', 'Contraction mapping principle'],
+  'teorema di cauchy-lipschitz: esistenza e unicità locale': ['Picard–Lindelöf theorem', 'Cauchy–Lipschitz theorem', 'Existence and uniqueness theorem'],
+  'lemma di gronwall': ['Grönwall’s inequality', 'Gronwall’s inequality'],
   'lemma di fatou': ['Fatou\'s lemma'],
   'baire e principio di uniforme limitatezza': ['Baire category theorem', 'Banach-Steinhaus theorem', 'Uniform boundedness principle'],
   // Statica

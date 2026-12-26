@@ -3359,6 +3359,398 @@
    }
   ]
  },
+ "spazi-metrici-e-contrazioni/1": {
+  "campi": [
+   {
+    "e": "Valore massimo di $d(x, y)$",
+    "t": "numero",
+    "v": "1"
+   },
+   {
+    "e": "La proprietà la cui verifica richiede di distinguere due casi",
+    "t": "scelta",
+    "opzioni": [
+     "annullamento",
+     "simmetria",
+     "disuguaglianza triangolare"
+    ],
+    "v": "disuguaglianza triangolare"
+   },
+   {
+    "e": "Se $d(x, z) = 1$, la somma $d(x, z) + d(z, y)$ è",
+    "t": "scelta",
+    "opzioni": [
+     "almeno $1$",
+     "minore di $1$"
+    ],
+    "v": "almeno $1$"
+   }
+  ]
+ },
+ "spazi-metrici-e-contrazioni/2": {
+  "campi": [
+   {
+    "e": "$d_a\\bigl((0, 0), (0, 1)\\bigr)$",
+    "t": "numero",
+    "v": "0"
+   },
+   {
+    "e": "$d_a$",
+    "t": "scelta",
+    "opzioni": [
+     "è una distanza",
+     "non è una distanza"
+    ],
+    "v": "non è una distanza"
+   },
+   {
+    "e": "$d_b$",
+    "t": "scelta",
+    "opzioni": [
+     "è una distanza",
+     "non è una distanza"
+    ],
+    "v": "è una distanza"
+   }
+  ]
+ },
+ "spazi-metrici-e-contrazioni/3": {
+  "campi": [
+   {
+    "e": "$d_\\infty(f, g)$",
+    "t": "numero",
+    "v": "1"
+   },
+   {
+    "e": "$d_1(f, g)$",
+    "t": "numero",
+    "v": "\\frac{4}{3}"
+   }
+  ]
+ },
+ "spazi-metrici-e-contrazioni/4": {
+  "campi": [
+   {
+    "e": "Valori di $r$ con la distanza $d_1$",
+    "t": "intervallo",
+    "v": "(3, +\\infty)",
+    "var": "r"
+   },
+   {
+    "e": "Valori di $r$ con la distanza $d_2$",
+    "t": "intervallo",
+    "v": "(\\sqrt{5}, +\\infty)",
+    "var": "r"
+   },
+   {
+    "e": "Valori di $r$ con la distanza $d_\\infty$",
+    "t": "intervallo",
+    "v": "(2, +\\infty)",
+    "var": "r"
+   }
+  ]
+ },
+ "spazi-metrici-e-contrazioni/5": {
+  "campi": [
+   {
+    "e": "$[0, 1]$",
+    "t": "scelta",
+    "opzioni": [
+     "completo",
+     "non completo"
+    ],
+    "v": "completo"
+   },
+   {
+    "e": "$(0, 1]$",
+    "t": "scelta",
+    "opzioni": [
+     "completo",
+     "non completo"
+    ],
+    "v": "non completo"
+   },
+   {
+    "e": "$\\mathbb{Z}$",
+    "t": "scelta",
+    "opzioni": [
+     "completo",
+     "non completo"
+    ],
+    "v": "completo"
+   },
+   {
+    "e": "$\\mathbb{Q} \\cap [0, 1]$",
+    "t": "scelta",
+    "opzioni": [
+     "completo",
+     "non completo"
+    ],
+    "v": "non completo"
+   }
+  ]
+ },
+ "spazi-metrici-e-contrazioni/6": {
+  "campi": [
+   {
+    "e": "$d_\\infty(f_n, f)$",
+    "t": "funzione",
+    "v": "\\frac{1}{n}",
+    "var": [
+     "n"
+    ]
+   },
+   {
+    "e": "$f_n \\to f$ rispetto a $d_\\infty$",
+    "t": "scelta",
+    "opzioni": [
+     "sì",
+     "no"
+    ],
+    "v": "sì"
+   }
+  ]
+ },
+ "spazi-metrici-e-contrazioni/7": {
+  "campi": [
+   {
+    "e": "Più piccola costante di Lipschitz $L$",
+    "t": "numero",
+    "v": "1"
+   },
+   {
+    "e": "$f$ è una contrazione",
+    "t": "scelta",
+    "opzioni": [
+     "sì",
+     "no"
+    ],
+    "v": "no"
+   },
+   {
+    "e": "Punti fissi di $f$",
+    "t": "valori",
+    "v": [
+     "0"
+    ]
+   }
+  ]
+ },
+ "spazi-metrici-e-contrazioni/8": {
+  "campi": [
+   {
+    "e": "$f(I)$",
+    "t": "intervallo",
+    "v": "\\left[\\frac{3}{2}, \\frac{5}{3}\\right]"
+   },
+   {
+    "e": "$L = \\max_{I} |f'(x)|$",
+    "t": "numero",
+    "v": "\\frac{4}{9}"
+   },
+   {
+    "e": "Punto fisso $x^*$",
+    "t": "numero",
+    "v": "\\frac{1 + \\sqrt{5}}{2}"
+   }
+  ]
+ },
+ "spazi-metrici-e-contrazioni/9": {
+  "campi": [
+   {
+    "e": "$f(I)$",
+    "t": "intervallo",
+    "v": "\\left[\\frac{1}{4}, \\frac{1}{2}\\right]"
+   },
+   {
+    "e": "$L = \\max_{I} |f'(x)|$",
+    "t": "numero",
+    "v": "\\frac{1}{2}"
+   },
+   {
+    "e": "Punto fisso $x^*$",
+    "t": "numero",
+    "v": "2 - \\sqrt{3}"
+   },
+   {
+    "e": "$x_1$",
+    "t": "numero",
+    "v": "\\frac{1}{4}"
+   },
+   {
+    "e": "$x_2$",
+    "t": "numero",
+    "v": "\\frac{17}{64}"
+   },
+   {
+    "e": "Il più piccolo $n$ dato dalla stima a priori",
+    "t": "numero",
+    "v": "9"
+   }
+  ]
+ },
+ "spazi-metrici-e-contrazioni/10": {
+  "campi": [
+   {
+    "e": "$L = \\sup_{\\mathbb{R}} |T'(x)|$",
+    "t": "numero",
+    "v": "\\frac{1}{2}"
+   },
+   {
+    "e": "$x_1$ (quattro cifre decimali)",
+    "t": "numero",
+    "v": "1{,}3927",
+    "cifre": 4
+   },
+   {
+    "e": "$x_2$ (quattro cifre decimali)",
+    "t": "numero",
+    "v": "1{,}4740",
+    "cifre": 4
+   },
+   {
+    "e": "Stima a posteriori: $|x_2 - x^*| \\leq$ (tre cifre decimali)",
+    "t": "numero",
+    "v": "0{,}081",
+    "cifre": 3
+   }
+  ]
+ },
+ "spazi-metrici-e-contrazioni/11": {
+  "campi": [
+   {
+    "e": "Più piccola costante di contrazione $L$ rispetto a $d_\\infty$",
+    "t": "numero",
+    "v": "\\frac{1}{2}"
+   },
+   {
+    "e": "Soluzione $P^*$",
+    "t": "valori",
+    "v": [
+     "2",
+     "2",
+     "2"
+    ],
+    "ordine": true
+   },
+   {
+    "e": "$d_\\infty(P_n, P^*)$",
+    "t": "funzione",
+    "v": "\\frac{1}{2^{n-1}}",
+    "var": [
+     "n"
+    ]
+   },
+   {
+    "e": "Rispetto alla stima a priori, l'errore è",
+    "t": "scelta",
+    "opzioni": [
+     "uguale",
+     "minore"
+    ],
+    "v": "uguale"
+   }
+  ]
+ },
+ "spazi-metrici-e-contrazioni/12": {
+  "campi": [
+   {
+    "e": "$d_\\infty(T(P), T(Q))$ per $P = (0, 0)$ e $Q = (0, 1)$",
+    "t": "numero",
+    "v": "1"
+   },
+   {
+    "e": "Prima componente di $T^2(x, y)$",
+    "t": "funzione",
+    "v": "\\frac{x}{4} + 1",
+    "var": [
+     "x",
+     "y"
+    ]
+   },
+   {
+    "e": "Seconda componente di $T^2(x, y)$",
+    "t": "funzione",
+    "v": "\\frac{y + 1}{4}",
+    "var": [
+     "x",
+     "y"
+    ]
+   },
+   {
+    "e": "Più piccola costante di Lipschitz di $T^2$",
+    "t": "numero",
+    "v": "\\frac{1}{4}"
+   },
+   {
+    "e": "Punto fisso di $T$",
+    "t": "valori",
+    "v": [
+     "\\frac{4}{3}",
+     "\\frac{1}{3}"
+    ],
+    "ordine": true
+   }
+  ]
+ },
+ "spazi-metrici-e-contrazioni/13": {
+  "campi": [
+   {
+    "e": "$M = \\max |K(x, t)|$",
+    "t": "numero",
+    "v": "1"
+   },
+   {
+    "e": "$|\\lambda|\\,M\\,(b - a)$",
+    "t": "numero",
+    "v": "\\frac{\\pi}{4}"
+   },
+   {
+    "e": "Soluzione $y(x)$",
+    "t": "funzione",
+    "v": "1 + \\frac{1}{2}\\cos x",
+    "var": [
+     "x"
+    ]
+   }
+  ]
+ },
+ "spazi-metrici-e-contrazioni/14": {
+  "campi": [
+   {
+    "e": "$y_1(x)$",
+    "t": "funzione",
+    "v": "1 + \\frac{x^2}{2}",
+    "var": [
+     "x"
+    ]
+   },
+   {
+    "e": "$y_2(x)$",
+    "t": "funzione",
+    "v": "1 + \\frac{x^2}{2} + \\frac{x^4}{8}",
+    "var": [
+     "x"
+    ]
+   },
+   {
+    "e": "$y_3(x)$",
+    "t": "funzione",
+    "v": "1 + \\frac{x^2}{2} + \\frac{x^4}{8} + \\frac{x^6}{48}",
+    "var": [
+     "x"
+    ]
+   },
+   {
+    "e": "Soluzione $y(x)$",
+    "t": "funzione",
+    "v": "e^{\\frac{x^2}{2}}",
+    "var": [
+     "x"
+    ]
+   }
+  ]
+ },
  "successioni-e-serie-di-funzioni/1": {
   "campi": [
    {
@@ -3798,6 +4190,354 @@
     "e": "Circuitazione",
     "t": "numero",
     "v": "9\\pi"
+   }
+  ]
+ },
+ "teorema-di-cauchy/1": {
+  "campi": [
+   {
+    "e": "$y(x)$",
+    "t": "funzione",
+    "v": "\\ln(x + e)",
+    "var": [
+     "x"
+    ]
+   },
+   {
+    "e": "Intervallo massimale",
+    "t": "intervallo",
+    "v": "(-e, +\\infty)"
+   }
+  ]
+ },
+ "teorema-di-cauchy/2": {
+  "campi": [
+   {
+    "e": "$F(x, y_1, y_2, y_3)$",
+    "t": "scelta",
+    "opzioni": [
+     "$\\bigl( y_2,\\ y_3,\\ x\\,y_3 - y_2^2 + y_1 \\bigr)$",
+     "$\\bigl( y_1,\\ y_2,\\ x\\,y_3 - y_2^2 + y_1 \\bigr)$",
+     "$\\bigl( y_2,\\ y_3,\\ x\\,y_2 - y_1^2 + y_3 \\bigr)$",
+     "$\\bigl( y_2,\\ y_3,\\ x\\,y_3 - y_3^2 + y_1 \\bigr)$"
+    ],
+    "v": "$\\bigl( y_2,\\ y_3,\\ x\\,y_3 - y_2^2 + y_1 \\bigr)$"
+   },
+   {
+    "e": "$Y_0$",
+    "t": "valori",
+    "v": [
+     "1",
+     "0",
+     "2"
+    ],
+    "ordine": true
+   },
+   {
+    "e": "In un intorno di $x_0 = 0$ la soluzione",
+    "t": "scelta",
+    "opzioni": [
+     "esiste ed è unica",
+     "esiste, ma l'unicità non è garantita",
+     "può non esistere"
+    ],
+    "v": "esiste ed è unica"
+   }
+  ]
+ },
+ "teorema-di-cauchy/3": {
+  "campi": [
+   {
+    "e": "Più piccola costante di Lipschitz $L$",
+    "t": "numero",
+    "v": "2\\sqrt{\\frac{2}{e}}"
+   }
+  ]
+ },
+ "teorema-di-cauchy/4": {
+  "campi": [
+   {
+    "e": "Nel rettangolo $[0, 1] \\times [-1, 1]$ la funzione $f$ è",
+    "t": "scelta",
+    "opzioni": [
+     "lipschitziana rispetto a $y$",
+     "non lipschitziana rispetto a $y$"
+    ],
+    "v": "non lipschitziana rispetto a $y$"
+   },
+   {
+    "e": "Nel rettangolo $[0, 1] \\times [1, 8]$ la funzione $f$ è",
+    "t": "scelta",
+    "opzioni": [
+     "lipschitziana rispetto a $y$",
+     "non lipschitziana rispetto a $y$"
+    ],
+    "v": "lipschitziana rispetto a $y$"
+   },
+   {
+    "e": "Più piccola costante $L$ nel rettangolo in cui $f$ è lipschitziana",
+    "t": "numero",
+    "v": "\\frac{1}{3}"
+   }
+  ]
+ },
+ "teorema-di-cauchy/5": {
+  "campi": [
+   {
+    "e": "$M = \\max_R |f|$",
+    "t": "numero",
+    "v": "4"
+   },
+   {
+    "e": "Più piccola costante di Lipschitz $L$ in $R$",
+    "t": "numero",
+    "v": "1"
+   },
+   {
+    "e": "Il più grande $\\delta$ garantito dal teorema",
+    "t": "numero",
+    "v": "\\frac{1}{4}"
+   }
+  ]
+ },
+ "teorema-di-cauchy/6": {
+  "campi": [
+   {
+    "e": "Valore di $b$",
+    "t": "numero",
+    "v": "\\frac{1}{2}"
+   },
+   {
+    "e": "Valore massimo di $\\delta$",
+    "t": "numero",
+    "v": "\\frac{4}{27}"
+   },
+   {
+    "e": "Soluzione $y(x)$",
+    "t": "funzione",
+    "v": "\\frac{1}{\\sqrt{1 - 2x}}",
+    "var": [
+     "x"
+    ]
+   },
+   {
+    "e": "Intervallo massimale",
+    "t": "intervallo",
+    "v": "\\left(-\\infty, \\frac{1}{2}\\right)"
+   },
+   {
+    "e": "Rispetto all'intervallo massimale, l'intervallo garantito dal teorema",
+    "t": "scelta",
+    "opzioni": [
+     "è contenuto strettamente in esso",
+     "coincide con esso"
+    ],
+    "v": "è contenuto strettamente in esso"
+   }
+  ]
+ },
+ "teorema-di-cauchy/7": {
+  "campi": [
+   {
+    "e": "$y_1(x)$",
+    "t": "funzione",
+    "v": "1 + \\frac{x^2}{2}",
+    "var": [
+     "x"
+    ]
+   },
+   {
+    "e": "$y_2(x)$",
+    "t": "funzione",
+    "v": "1 + \\frac{x^2}{2} + \\frac{x^4}{8}",
+    "var": [
+     "x"
+    ]
+   },
+   {
+    "e": "$y_3(x)$",
+    "t": "funzione",
+    "v": "1 + \\frac{x^2}{2} + \\frac{x^4}{8} + \\frac{x^6}{48}",
+    "var": [
+     "x"
+    ]
+   },
+   {
+    "e": "Funzione limite $y(x)$",
+    "t": "funzione",
+    "v": "e^{\\frac{x^2}{2}}",
+    "var": [
+     "x"
+    ]
+   }
+  ]
+ },
+ "teorema-di-cauchy/8": {
+  "campi": [
+   {
+    "e": "$y_1(x)$",
+    "t": "funzione",
+    "v": "x",
+    "var": [
+     "x"
+    ]
+   },
+   {
+    "e": "$y_2(x)$",
+    "t": "funzione",
+    "v": "x + \\frac{x^3}{3}",
+    "var": [
+     "x"
+    ]
+   },
+   {
+    "e": "$y_3(x)$",
+    "t": "funzione",
+    "v": "x + \\frac{x^3}{3} + \\frac{2x^5}{15} + \\frac{x^7}{63}",
+    "var": [
+     "x"
+    ]
+   },
+   {
+    "e": "$y_3$ coincide con lo sviluppo di $\\tan x$ fino al termine in",
+    "t": "scelta",
+    "opzioni": [
+     "$x^3$",
+     "$x^5$",
+     "$x^7$"
+    ],
+    "v": "$x^5$"
+   }
+  ]
+ },
+ "teorema-di-cauchy/9": {
+  "campi": [
+   {
+    "e": "In ogni rettangolo di centro l'origine la funzione $f$ è",
+    "t": "scelta",
+    "opzioni": [
+     "continua e lipschitziana rispetto a $y$",
+     "continua, ma non lipschitziana rispetto a $y$",
+     "non continua"
+    ],
+    "v": "continua, ma non lipschitziana rispetto a $y$"
+   },
+   {
+    "e": "Soluzione polinomiale non identicamente nulla $y(x)$",
+    "t": "funzione",
+    "v": "x^4",
+    "var": [
+     "x"
+    ]
+   }
+  ]
+ },
+ "teorema-di-cauchy/10": {
+  "campi": [
+   {
+    "e": "Soluzione massimale $y(x)$",
+    "t": "funzione",
+    "v": "\\frac{2}{1 - 2\\sin x}",
+    "var": [
+     "x"
+    ]
+   },
+   {
+    "e": "Intervallo massimale",
+    "t": "intervallo",
+    "v": "\\left(-\\frac{7\\pi}{6}, \\frac{\\pi}{6}\\right)"
+   }
+  ]
+ },
+ "teorema-di-cauchy/11": {
+  "campi": [
+   {
+    "e": "Soluzione massimale $y(x)$",
+    "t": "funzione",
+    "v": "\\sqrt{4 - x^2}",
+    "var": [
+     "x"
+    ]
+   },
+   {
+    "e": "Intervallo massimale",
+    "t": "intervallo",
+    "v": "(-2, 2)"
+   },
+   {
+    "e": "Agli estremi dell'intervallo massimale la soluzione",
+    "t": "scelta",
+    "opzioni": [
+     "tende a $+\\infty$",
+     "tende a $0$",
+     "tende a $2$"
+    ],
+    "v": "tende a $0$"
+   }
+  ]
+ },
+ "teorema-di-cauchy/12": {
+  "campi": [
+   {
+    "e": "Soluzioni costanti dell'equazione",
+    "t": "valori",
+    "v": [
+     "1",
+     "-1"
+    ]
+   },
+   {
+    "e": "Soluzione esplicita $y(x)$",
+    "t": "funzione",
+    "v": "\\tanh\\left( \\frac{x^2}{2} \\right)",
+    "var": [
+     "x"
+    ]
+   },
+   {
+    "e": "$\\lim_{x \\to \\pm\\infty} y(x)$",
+    "t": "numero",
+    "v": "1"
+   }
+  ]
+ },
+ "teorema-di-cauchy/13": {
+  "campi": [
+   {
+    "e": "$\\frac{\\partial f}{\\partial y}(x, y)$",
+    "t": "funzione",
+    "v": "\\frac{x (1 - y^2)}{(1 + y^2)^2}",
+    "var": [
+     "x",
+     "y"
+    ]
+   },
+   {
+    "e": "$\\max_{y \\in \\mathbb{R}} \\frac{|y|}{1 + y^2}$",
+    "t": "numero",
+    "v": "\\frac{1}{2}"
+   }
+  ]
+ },
+ "teorema-di-cauchy/14": {
+  "campi": [
+   {
+    "e": "Costante di Lipschitz $L = \\sup \\left|\\frac{\\partial f}{\\partial y}\\right|$",
+    "t": "numero",
+    "v": "1"
+   },
+   {
+    "e": "Stima: $|y(x) - z(x)| \\leq$",
+    "t": "funzione",
+    "v": "\\frac{1}{100} e^{x}",
+    "var": [
+     "x"
+    ]
+   },
+   {
+    "e": "Valori di $x \\geq 0$ per i quali la stima è minore di $\\frac{1}{10}$",
+    "t": "intervallo",
+    "v": "[0, \\ln 10)"
    }
   ]
  }

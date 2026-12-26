@@ -80,7 +80,7 @@ export const MATERIE_EN: Record<string, { titolo: string; breve: string; descriz
   'analisi-2': {
     titolo: 'Mathematical Analysis 2',
     breve: 'Analysis 2',
-    descrizione: 'Graphing inequalities in two variables, functions of several variables, multiple integrals, curves and surfaces, series of functions, differential equations and linear systems.',
+    descrizione: 'Graphing inequalities in two variables, functions of several variables, multiple integrals, curves and surfaces, series of functions, differential equations and linear systems, metric spaces and Cauchy’s existence and uniqueness theorem.',
     argomenti: {
       'disequazioni-grafiche': { titolo: 'Graphing inequalities in two variables', breve: 'Graphing inequalities' },
       'funzioni-di-piu-variabili': { titolo: 'Functions of several variables', breve: 'Several variables' },
@@ -95,6 +95,8 @@ export const MATERIE_EN: Record<string, { titolo: string; breve: string; descriz
       'serie-di-potenze': { titolo: 'Power series and Taylor series', breve: 'Power series' },
       'serie-di-fourier': { titolo: 'Fourier series', breve: 'Fourier series' },
       'equazioni-differenziali': { titolo: 'Differential equations and linear systems', breve: 'Differential equations' },
+      'spazi-metrici-e-contrazioni': { titolo: 'Metric spaces and the contraction mapping theorem', breve: 'Metric spaces' },
+      'teorema-di-cauchy': { titolo: 'Cauchy’s theorem: existence, uniqueness and continuous dependence', breve: 'Cauchy’s theorem' },
     },
   },
   'analisi-3': {

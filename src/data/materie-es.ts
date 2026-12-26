@@ -110,6 +110,8 @@ export const ARGOMENTI_ES: Record<string, string> = {
   'serie-di-potenze': 'Series de potencias y de Taylor',
   'serie-di-fourier': 'Series de Fourier',
   'analisi-2/equazioni-differenziali': 'Ecuaciones diferenciales y sistemas lineales',
+  'spazi-metrici-e-contrazioni': 'Espacios métricos y teorema del punto fijo de Banach',
+  'teorema-di-cauchy': 'Teorema de Cauchy: existencia, unicidad y dependencia continua',
   'funzioni-complesse': 'Funciones holomorfas y logaritmo complejo',
   'integrali-complessi-e-residui': 'Teorema de Cauchy, series de Laurent y residuos',
   'misura-e-integrale-di-lebesgue': 'Teoría de la medida e integral de Lebesgue',

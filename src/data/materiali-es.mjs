@@ -65,6 +65,8 @@ export const MATERIALI_ES = {
   'analisi-2/serie-di-potenze': capitolo(8, 14, 90),
   'analisi-2/serie-di-fourier': capitolo(6, 12, 90),
   'analisi-2/equazioni-differenziali': capitolo(10, 18, 94),
+  'analisi-2/spazi-metrici-e-contrazioni': capitolo(8, 14, 90),
+  'analisi-2/teorema-di-cauchy': capitolo(8, 14, 90),
   'matematica-superiori-1/numeri-e-operazioni': capitolo(8, 14, 90),
   'matematica-superiori-1/potenze-proporzioni-percentuali': capitolo(8, 14, 90),
   'matematica-superiori-1/insiemi-e-logica': capitolo(8, 14, 90),

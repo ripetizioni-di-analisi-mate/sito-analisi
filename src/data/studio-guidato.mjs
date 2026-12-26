@@ -49,6 +49,8 @@ export const STUDIO_GUIDATO = {
       'successioni-e-serie-di-funzioni': { interni: [], basi: ['analisi-1/limiti', 'analisi-1/serie'] },
       'serie-di-potenze': { interni: ['successioni-e-serie-di-funzioni'], basi: ['analisi-1/serie', 'analisi-1/derivate'] },
       'serie-di-fourier': { interni: ['successioni-e-serie-di-funzioni'], basi: ['analisi-1/integrali'] },
+      'spazi-metrici-e-contrazioni': { interni: ['successioni-e-serie-di-funzioni'], basi: ['analisi-1/successioni', 'analisi-1/derivate'] },
+      'teorema-di-cauchy': { interni: ['spazi-metrici-e-contrazioni'], basi: ['analisi-1/equazioni-differenziali', 'analisi-1/integrali'] },
     },
   },
 
@@ -482,6 +484,27 @@ export const RIMANDI = {
     'convergenza-uniforme,convergenza-puntuale|3|analisi-2/successioni-e-serie-di-funzioni#6,analisi-1/studio-di-funzione#7',
     'luguaglianza-di-parseval|5|analisi-1/integrali#4',
     'periodo-generico,funzioni-periodiche-e-polinomi-trigonometrici|6|precorso/goniometriche#2,analisi-1/integrali#2',
+  ],
+  // Capitoli 14 e 15 (26/12/2026): abilità nell'ordine di studio-guidato-livelli.json.
+  'analisi-2/spazi-metrici-e-contrazioni': [
+    'distanza-e-spazio-metrico|1|analisi-1/insiemi#7,analisi-2/funzioni-di-piu-variabili#0',
+    'distanza-e-spazio-metrico|2|analisi-1/integrali#4,analisi-1/derivate#3',
+    'palle-insiemi-aperti-e-chiusi|3|analisi-2/funzioni-di-piu-variabili#0,analisi-2/spazi-metrici-e-contrazioni#1',
+    'successioni-convergenti-e-successioni-di-cauchy,spazi-metrici-completi|4|analisi-1/successioni#0,analisi-2/successioni-e-serie-di-funzioni#1',
+    'funzioni-continue-lipschitziane-e-contrazioni,criteri-con-la-derivata-e-contrazioni-delle-iterate|5|analisi-1/derivate#3,analisi-1/derivate#1',
+    'il-teorema-delle-contrazioni,le-ipotesi-del-teorema-controesempi|5,6|analisi-2/spazi-metrici-e-contrazioni#3,analisi-2/spazi-metrici-e-contrazioni#4',
+    'il-teorema-delle-contrazioni,applicazioni-equazioni-numeriche-e-sistemi-lineari|6|analisi-2/spazi-metrici-e-contrazioni#4,analisi-1/successioni#5',
+    'applicazioni-equazioni-numeriche-e-sistemi-lineari,applicazioni-equazioni-integrali|7,8|analisi-2/spazi-metrici-e-contrazioni#5,analisi-1/integrali#4',
+  ],
+  'analisi-2/teorema-di-cauchy': [
+    'problema-di-cauchy-e-formulazione-integrale|1|analisi-1/integrali#5,analisi-1/equazioni-differenziali#1',
+    'funzioni-lipschitziane-rispetto-a-y|2|analisi-2/spazi-metrici-e-contrazioni#4,analisi-2/calcolo-differenziale#0',
+    'teorema-di-esistenza-e-unicità-locale|3|analisi-2/teorema-di-cauchy#1,analisi-2/spazi-metrici-e-contrazioni#5',
+    'iterate-di-picard|4|analisi-2/teorema-di-cauchy#0,analisi-1/integrali#0',
+    'teorema-di-peano-e-pennello-di-peano|5|analisi-1/equazioni-differenziali#0,analisi-2/teorema-di-cauchy#1',
+    'conseguenze-dellunicità|7|analisi-2/teorema-di-cauchy#2,analisi-1/derivate#3',
+    'prolungamento-e-soluzione-massimale,esistenza-globale-ed-esplosione-in-tempo-finito|6,7|analisi-1/equazioni-differenziali#0,analisi-1/equazioni-differenziali#2',
+    'lemma-di-gronwall,dipendenza-continua-dai-dati|8|analisi-1/equazioni-differenziali#2,analisi-2/teorema-di-cauchy#1',
   ],
   // Fisica 1: abilità nell'ordine di studio-guidato-livelli.json. Le basi puntano a un capitolo precedente
   // di Fisica 1, al Precorso o ad Analisi 1 (derivate, integrali, equazioni differenziali).
