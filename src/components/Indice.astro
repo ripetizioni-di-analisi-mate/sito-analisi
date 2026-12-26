@@ -88,13 +88,22 @@ const regoleVideo = VIDEOCORSI.map((v) => `html[data-materie~="${chiaveVideo(v.s
   {localizzato && <div class="lezioni-indice">
     <p class="indice-materia"><span>{fr ? 'Cours et préparation aux examens' : es ? 'Clases y preparación de exámenes' : 'Unterricht und Prüfungsvorbereitung'}</span></p>
     <ol class="indice-materie">
-      <li><a class="voce-materia" href="/prenota?lingua=it" hreflang="it">{fr ? 'Cours particuliers (en italien)' : es ? 'Clases individuales (en italiano)' : 'Einzelunterricht (Italienisch)'}</a></li>
-      <li><a class="voce-materia" href="/corsi-di-gruppo?lingua=it" hreflang="it">{fr ? 'Cours en groupe (en italien)' : es ? 'Clases en grupo (en italiano)' : 'Gruppenkurse (Italienisch)'}</a></li>
-      <li><a class="voce-materia" href="/compatibilita?lingua=it" hreflang="it">{fr ? 'Vérifier les chapitres couverts pour ton examen (en italien)' : es ? 'Comprobar el temario de tu examen (en italiano)' : 'Prüfungsstoff abgleichen (Italienisch)'}</a></li>
-      <li><a class="voce-materia" href="/videocorsi?lingua=it" hreflang="it">{fr ? 'Cours en vidéo (en italien)' : es ? 'Videocursos (en italiano)' : 'Videokurse (Italienisch)'}</a></li>
-      <li><a class="voce-materia" href="/pacchetti?lingua=it" hreflang="it">{fr ? 'Offres groupées et réductions (en italien)' : es ? 'Paquetes y descuentos (en italiano)' : 'Pakete und Rabatte (Italienisch)'}</a></li>
+      <li><a class="voce-materia" href={es ? '/es/prenota' : '/prenota?lingua=it'} hreflang={es ? 'es' : 'it'}>{fr ? 'Cours particuliers (en italien)' : es ? 'Clases individuales (en italiano)' : 'Einzelunterricht (Italienisch)'}</a></li>
+      <li><a class="voce-materia" href={es ? '/es/corsi-di-gruppo' : '/corsi-di-gruppo?lingua=it'} hreflang={es ? 'es' : 'it'}>{fr ? 'Cours en groupe (en italien)' : es ? 'Clases en grupo (en italiano)' : 'Gruppenkurse (Italienisch)'}</a></li>
+      <li><a class="voce-materia" href={es ? '/es/compatibilita' : '/compatibilita?lingua=it'} hreflang={es ? 'es' : 'it'}>{fr ? 'Vérifier les chapitres couverts pour ton examen (en italien)' : es ? 'Comparar un examen en italiano' : 'Prüfungsstoff abgleichen (Italienisch)'}</a></li>
+      <li><a class="voce-materia" href={es ? '/es/videocorsi' : '/videocorsi?lingua=it'} hreflang={es ? 'es' : 'it'}>{fr ? 'Cours en vidéo (en italien)' : es ? 'Cursos en vídeo (audio en italiano)' : 'Videokurse (Italienisch)'}</a></li>
+      <li><a class="voce-materia" href={es ? '/es/pacchetti' : '/pacchetti?lingua=it'} hreflang={es ? 'es' : 'it'}>{fr ? 'Offres groupées et réductions (en italien)' : es ? 'Paquetes y descuentos' : 'Pakete und Rabatte (Italienisch)'}</a></li>
     </ol>
   </div>}
+  {es && <details class="indice-gruppo">
+    <summary class="indice-materia">Herramientas de estudio</summary>
+    <ol class="indice-materie">
+      <li><a class="voce-materia" href="/es/domande-a-tempo">Preguntas cronometradas</a></li>
+      <li><a class="voce-materia" href="/es/formulari">Formularios</a></li>
+      <li><a class="voce-materia" href="/es/livelli-e-punti">Niveles y puntos</a></li>
+      <li><a class="voce-materia" href="/es/lega">Liga semanal</a></li>
+    </ol>
+  </details>}
   {m && localizzato ? (
     <>
       <div class="indice-blocco-materia" data-indice-materia={m.slug}>

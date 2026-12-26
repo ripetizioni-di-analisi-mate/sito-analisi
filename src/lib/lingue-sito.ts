@@ -1,3 +1,4 @@
+import { VIDEOCORSI } from '../data/videocorsi';
 import { STUDIO_GUIDATO } from '../data/studio-guidato.mjs';
 import { FORMULARI_ES } from '../data/formulari';
 import { MATERIE_ES_COMPLETE, PERCORSI_STUDIO_ES } from '../data/materiali-es.mjs';
@@ -48,7 +49,9 @@ const pagine = Object.fromEntries(LINGUE_CATALOGO.map((lingua) => [lingua, new S
   ...MATERIE.filter((m) => m.attiva && Object.hasOwn(CATALOGHI_LOCALIZZATI[lingua].materie, m.slug)).map((m) => `/${m.slug}`),
 ])])) as Record<LinguaCatalogo, Set<string>>;
 
-for (const path of ['/formulari', '/teoremi', '/definizioni', '/domande-a-tempo', '/acquisto']) pagine.es.add(path);
+for (const path of ['/formulari', '/teoremi', '/definizioni', '/domande-a-tempo', '/acquisto',
+  '/pacchetti', '/videocorsi', ...VIDEOCORSI.map((v) => '/videocorsi/' + v.slug), '/invito', '/offerta', '/livelli-e-punti', '/lega', '/404',
+  '/compatibilita', '/prenota', '/prenota/confermata', '/prenota/gestisci', '/corsi-di-gruppo', '/corsi-di-gruppo/la-tua-iscrizione']) pagine.es.add(path);
 for (const m of MATERIE_ES_COMPLETE) {
   if (!pagine.es.has('/' + m)) continue;
   for (const path of [

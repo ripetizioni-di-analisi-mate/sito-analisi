@@ -1,5 +1,6 @@
 import { MATERIE } from '../src/data/materie.ts';
 import { MATERIE_EN } from '../src/data/materie-en.ts';
+import { MATERIE_ES } from '../src/data/materie-es.ts';
 import { componiEmail, intestazioniDisiscrizione, inviaEmailResend, mittenteEmail, SITO_EMAIL } from './email.mjs';
 import { componiPromemoria } from './promemoria.mjs';
 import { componiAvvisoLega } from './avvisi-lega.mjs';
@@ -21,8 +22,8 @@ export const GIORNI_STUDIO = [2, 4, 7, 10, 14, 21, 28, 35, 42, 49, 56];
 const MAX_AUTOMATICHE = 40;
 const ISO = (t) => new Date(t).toISOString();
 const giornoDi = (t) => ISO(t).slice(0, 10);
-const pref = (lingua) => lingua === 'en' ? '/en' : '';
-const titoloDi = (slug, lingua) => (lingua === 'en' && MATERIE_EN[slug]?.titolo) || MATERIE_ATTIVE.get(slug)?.titolo;
+const pref = (lingua) => lingua === 'es' ? '/es' : lingua === 'en' ? '/en' : '';
+const titoloDi = (slug, lingua) => (lingua === 'es' && MATERIE_ES[slug]?.[0]) || (lingua === 'en' && MATERIE_EN[slug]?.titolo) || MATERIE_ATTIVE.get(slug)?.titolo;
 
 export function creaTabelleEmail(sql) {
   sql.exec(`
@@ -95,6 +96,8 @@ export function archivioEmail(ar, p, c) {
       const materia = MATERIE_ATTIVE.has(c.materia) ? c.materia : null;
       if (typeof c.studio === 'boolean') {
         ar.sql.exec('UPDATE utenti SET avvisi_lega = COALESCE(avvisi_lega, promemoria, 1), promemoria = ? WHERE email = ?', Number(c.studio), c.email);
+        // Prima del supporto per lo spagnolo anche le iscrizioni da /es avevano lingua «en».
+        if (c.lingua === 'es') ar.sql.exec("UPDATE utenti SET lingua = 'es' WHERE email = ?", c.email);
         if (!c.studio) ar.sql.exec('DELETE FROM promemoria_coda WHERE email = ?', c.email);
       }
       // Dal 26/11/2026 le preferenze dell'account riguardano solo i promemoria: il consenso alle offerte dato
@@ -266,42 +269,42 @@ function destinatarioValido(ar, f) {
 }
 
 export function componiCampagna(f, u, prove, linkNo) {
-  const lingua = u.lingua === 'en' ? 'en' : 'it';
-  const en = lingua === 'en', titolo = titoloDi(f.materia, lingua);
-  const saluto = u.nome ? `${en ? 'Hi' : 'Ciao'} ${u.nome},` : en ? 'Hi,' : 'Ciao,';
+  const lingua = u.lingua === 'es' ? 'es' : u.lingua === 'en' ? 'en' : 'it';
+  const es = lingua === 'es', en = lingua === 'en', titolo = titoloDi(f.materia, lingua);
+  const saluto = es ? (u.nome ? `Hola, ${u.nome}:` : 'Hola:') : u.nome ? `${en ? 'Hi' : 'Ciao'} ${u.nome},` : en ? 'Hi,' : 'Ciao,';
   const contesto = {
     lingua,
-    motivo: en ? 'You confirmed that you want study suggestions and offers by email.' : 'Hai confermato di voler ricevere esercizi e offerte via email.',
-    disattiva: [en ? 'Unsubscribe' : 'Disattiva esercizi e offerte', linkNo],
+    motivo: es ? 'Has confirmado que quieres recibir ejercicios y ofertas por correo electrónico.' : en ? 'You confirmed that you want study suggestions and offers by email.' : 'Hai confermato di voler ricevere esercizi e offerte via email.',
+    disattiva: [es ? 'Dejar de recibir ejercicios y ofertas' : en ? 'Unsubscribe' : 'Disattiva esercizi e offerte', linkNo],
   };
   if (f.tipo === 'prima-prova') {
     const prova = prove[f.materia];
     if (!prova || !titolo) return null;
     return componiEmail({
       ...contesto,
-      subject: en ? `Your first free exercise in ${titolo}` : `Il tuo primo esercizio gratuito di ${titolo}`,
-      categoria: en ? 'Your first exercise' : 'La tua prima prova',
-      anteprima: en ? 'Open a worked exercise in the subject you picked.' : 'Apri un esercizio svolto della materia che hai scelto.',
-      titolo: en ? 'Start with a worked exercise' : 'Comincia da un esercizio svolto',
-      righe: [saluto, en ? 'Here is a free worked exercise to get started in the subject you picked.' : 'Ti propongo un esercizio svolto gratuito per iniziare dalla materia che hai scelto.'],
-      scheda: { etichetta: titolo, valore: en ? 'Free worked exercise' : prova.titolo },
-      pulsante: [en ? 'Open the exercise' : 'Apri l’esercizio gratuito', `${SITO_EMAIL}${pref(lingua)}${prova.href}`],
+      subject: es ? `Tu primer ejercicio gratuito de ${titolo}` : en ? `Your first free exercise in ${titolo}` : `Il tuo primo esercizio gratuito di ${titolo}`,
+      categoria: es ? 'Tu primer ejercicio' : en ? 'Your first exercise' : 'La tua prima prova',
+      anteprima: es ? 'Abre un ejercicio resuelto de la asignatura que elegiste.' : en ? 'Open a worked exercise in the subject you picked.' : 'Apri un esercizio svolto della materia che hai scelto.',
+      titolo: es ? 'Empieza con un ejercicio resuelto' : en ? 'Start with a worked exercise' : 'Comincia da un esercizio svolto',
+      righe: [saluto, es ? 'Aquí tienes un ejercicio resuelto gratuito para empezar con la asignatura que elegiste.' : en ? 'Here is a free worked exercise to get started in the subject you picked.' : 'Ti propongo un esercizio svolto gratuito per iniziare dalla materia che hai scelto.'],
+      scheda: { etichetta: titolo, valore: es ? 'Ejercicio resuelto gratuito' : en ? 'Free worked exercise' : prova.titolo },
+      pulsante: [es ? 'Abrir el ejercicio' : en ? 'Open the exercise' : 'Apri l’esercizio gratuito', `${SITO_EMAIL}${pref(lingua)}${prova.href}`],
     });
   }
-  const locale = en ? 'en-IE' : 'it-IT';
+  const locale = es ? 'es-ES' : en ? 'en-IE' : 'it-IT';
   const scadenza = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Rome' }).format(f.scade_sconto);
   const euro = (x) => new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(x);
   const prezzo = MATERIE_ATTIVE.get(DESTINAZIONE).prezzo;
   return componiEmail({
     ...contesto, bronzo: true,
-    subject: en ? `15% off ${titolo}` : `${titolo} con il 15% di sconto`,
-    titolo: en ? 'Your next subject is Calculus 2' : 'Il prossimo passo è Analisi 2',
-    categoria: en ? 'Your personal offer' : 'Offerta riservata',
-    anteprima: en ? 'An offer on the next subject in your study path.' : 'Un’offerta sulla seconda materia del tuo percorso.',
-    righe: [saluto, en ? 'If Calculus 2 is on your syllabus, start with functions of several variables and multiple integrals.' : 'Se Analisi 2 è nel tuo piano di studi, puoi iniziare da funzioni di più variabili e integrali multipli con teoria ed esercizi svolti.'],
-    scheda: { etichetta: titolo, prima: euro(prezzo), valore: `${euro(prezzo * (1 - PERCENTUALE / 100))} · −15%`, nota: en ? `Valid until ${scadenza} (Italian time)` : `Valida fino al ${scadenza} (ora italiana)` },
-    dopo: [en ? 'Your discount applies at checkout when you sign in. You can use it once on this subject.' : 'Lo sconto si applica al pagamento quando accedi al tuo account. È valido su Analisi 2 ed è utilizzabile una sola volta.'],
-    pulsante: [en ? 'Explore Calculus 2' : 'Scopri Analisi 2', `${SITO_EMAIL}${pref(lingua)}/${DESTINAZIONE}`],
+    subject: es ? `15 % de descuento en ${titolo}` : en ? `15% off ${titolo}` : `${titolo} con il 15% di sconto`,
+    titolo: es ? `Tu siguiente asignatura es ${titolo}` : en ? 'Your next subject is Calculus 2' : 'Il prossimo passo è Analisi 2',
+    categoria: es ? 'Tu oferta personal' : en ? 'Your personal offer' : 'Offerta riservata',
+    anteprima: es ? 'Una oferta para la siguiente asignatura de tu plan de estudios.' : en ? 'An offer on the next subject in your study path.' : 'Un’offerta sulla seconda materia del tuo percorso.',
+    righe: [saluto, es ? `Si ${titolo} está en tu plan de estudios, puedes empezar con la teoría y los ejercicios resueltos de funciones de varias variables e integrales múltiples.` : en ? 'If Calculus 2 is on your syllabus, start with functions of several variables and multiple integrals.' : 'Se Analisi 2 è nel tuo piano di studi, puoi iniziare da funzioni di più variabili e integrali multipli con teoria ed esercizi svolti.'],
+    scheda: { etichetta: titolo, prima: euro(prezzo), valore: `${euro(prezzo * (1 - PERCENTUALE / 100))} · −15%`, nota: es ? `Válida hasta el ${scadenza} (hora de Italia)` : en ? `Valid until ${scadenza} (Italian time)` : `Valida fino al ${scadenza} (ora italiana)` },
+    dopo: [es ? `Inicia sesión y se aplicará el descuento al pagar. Solo puedes usarlo una vez para ${titolo}.` : en ? 'Your discount applies at checkout when you sign in. You can use it once on this subject.' : 'Lo sconto si applica al pagamento quando accedi al tuo account. È valido su Analisi 2 ed è utilizzabile una sola volta.'],
+    pulsante: [es ? `Descubrir ${titolo}` : en ? 'Explore Calculus 2' : 'Scopri Analisi 2', `${SITO_EMAIL}${pref(lingua)}/${DESTINAZIONE}`],
   });
 }
 
@@ -424,30 +427,30 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
 }
 
 export async function inviaConfermaOfferte(env, email, token, lingua, firmaToken) {
-  const en = lingua === 'en';
+  const es = lingua === 'es', en = lingua === 'en';
   const t = await firmaToken(env, { scopo: 'conferma-offerte-email', r: email, c: token, l: lingua, exp: Date.now() + 2 * GIORNO });
   const link = `${SITO_EMAIL}/email/conferma?t=${encodeURIComponent(t)}`;
   return inviaEmailResend(env, email, componiEmail({
-    lingua, subject: en ? 'Confirm your email preferences' : 'Conferma le tue preferenze email',
-    categoria: en ? 'Email preferences' : 'Preferenze email',
-    righe: [en ? 'Confirm to receive study suggestions and offers from Ripetizioni di Analisi. You can change your choice whenever you like.' : 'Conferma la tua scelta per ricevere esercizi gratuiti e offerte da Ripetizioni di Analisi. Puoi cambiare preferenza in qualsiasi momento.'],
-    pulsante: [en ? 'Review and confirm' : 'Rivedi e conferma', link],
+    lingua, subject: es ? 'Confirma tus preferencias de correo electrónico' : en ? 'Confirm your email preferences' : 'Conferma le tue preferenze email',
+    categoria: es ? 'Preferencias de correo electrónico' : en ? 'Email preferences' : 'Preferenze email',
+    righe: [es ? 'Confirma que quieres recibir ejercicios gratuitos y ofertas de Ripetizioni di Analisi. Puedes cambiar de opinión en cualquier momento.' : en ? 'Confirm to receive study suggestions and offers from Ripetizioni di Analisi. You can change your choice whenever you like.' : 'Conferma la tua scelta per ricevere esercizi gratuiti e offerte da Ripetizioni di Analisi. Puoi cambiare preferenza in qualsiasi momento.'],
+    pulsante: [es ? 'Revisar y confirmar' : en ? 'Review and confirm' : 'Rivedi e conferma', link],
   }), `consenso-offerte/${token}`, 'preferenze-email');
 }
 
 export function paginaPreferenzeEmail(tipo, lingua, valido, fatto) {
-  const en = lingua === 'en', conferma = tipo === 'conferma';
-  const t = en ? 'Email preferences' : 'Preferenze email';
-  const azione = conferma ? (en ? 'Confirm' : 'Conferma') : (en ? 'Unsubscribe' : 'Disattiva');
-  const testo = !valido ? (en ? 'This link is invalid or expired.' : 'Il link è scaduto o non è valido.')
-    : fatto ? (conferma ? (en ? 'Your email preferences have been confirmed.' : 'Le tue preferenze email sono confermate.')
-      : (en ? 'You are unsubscribed from study suggestions and offers.' : 'Hai disattivato le email con esercizi e offerte.'))
-      : conferma ? (en ? 'Confirm that you want study suggestions and offers by email.' : 'Confermi di voler ricevere esercizi gratuiti e offerte via email?')
-        : (en ? 'Unsubscribe from emails with study suggestions and offers?' : 'Vuoi disattivare le email con esercizi gratuiti e offerte?');
-  return `<!doctype html><html lang="${en ? 'en' : 'it'}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${t}</title>
+  const es = lingua === 'es', en = lingua === 'en', conferma = tipo === 'conferma';
+  const t = es ? 'Preferencias de correo electrónico' : en ? 'Email preferences' : 'Preferenze email';
+  const azione = conferma ? (es ? 'Confirmar' : en ? 'Confirm' : 'Conferma') : (es ? 'Darme de baja' : en ? 'Unsubscribe' : 'Disattiva');
+  const testo = !valido ? (es ? 'Este enlace no es válido o ha caducado.' : en ? 'This link is invalid or expired.' : 'Il link è scaduto o non è valido.')
+    : fatto ? (conferma ? (es ? 'Has confirmado tus preferencias de correo electrónico.' : en ? 'Your email preferences have been confirmed.' : 'Le tue preferenze email sono confermate.')
+      : (es ? 'Ya no recibirás ejercicios ni ofertas por correo electrónico.' : en ? 'You are unsubscribed from study suggestions and offers.' : 'Hai disattivato le email con esercizi e offerte.'))
+      : conferma ? (es ? '¿Confirmas que quieres recibir ejercicios gratuitos y ofertas por correo electrónico?' : en ? 'Confirm that you want study suggestions and offers by email.' : 'Confermi di voler ricevere esercizi gratuiti e offerte via email?')
+        : (es ? '¿Quieres dejar de recibir ejercicios gratuitos y ofertas por correo electrónico?' : en ? 'Unsubscribe from emails with study suggestions and offers?' : 'Vuoi disattivare le email con esercizi gratuiti e offerte?');
+  return `<!doctype html><html lang="${es ? 'es' : en ? 'en' : 'it'}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${t}</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#faf9f6;color:#23302e;font:17px/1.55 Georgia,serif}main{max-width:30rem;margin:16px;padding:24px;background:white;border:1px solid #e1dcd2;border-radius:12px}button{background:#214f50;color:white;border:0;border-radius:8px;padding:10px 15px;font:700 15px Arial;cursor:pointer}a{color:#214f50}</style>
 <main><h1>${t}</h1><p>${testo}</p>${valido && !fatto ? `<form method="post"><button>${azione}</button></form>` : ''}
-<p><a href="${pref(lingua)}/account#impostazioni">${en ? 'Your account' : 'Il tuo account'}</a></p></main></html>`;
+<p><a href="${pref(lingua)}/account#impostazioni">${es ? 'Tu cuenta' : en ? 'Your account' : 'Il tuo account'}</a></p></main></html>`;
 }
 
 export function esempioEmail(tipo) {

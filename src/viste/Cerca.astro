@@ -127,6 +127,7 @@ const collegamenti = lingua === 'it' ? {
     const errore = document.getElementById('ricerca-errore') as HTMLDivElement;
     const suggerimento = document.getElementById('ricerca-suggerimento') as HTMLParagraphElement;
     const testi = JSON.parse(form.dataset.testi || '{}');
+    const spagnolo = document.documentElement.lang === 'es';
     const video = JSON.parse(form.dataset.video || '{}');
     const collegamenti = JSON.parse(form.dataset.collegamenti || '{}');
     const gruppi: { c: string; titolo: string; max: number }[] = JSON.parse(lista.dataset.gruppi || '[]');
@@ -177,7 +178,7 @@ const collegamenti = lingua === 'it' ? {
         }
       }
       const contesto = document.createElement('small');
-      contesto.textContent = `${v.m} · ${v.s}`;
+      contesto.textContent = v.s && v.s !== v.m ? `${v.m} · ${v.s}` : v.m;
       a.append(titolo, contesto);
       li.appendChild(a);
       return li;
@@ -205,6 +206,7 @@ const collegamenti = lingua === 'it' ? {
           b.textContent = `«${correzione}»`;
           b.addEventListener('click', () => { campo.value = correzione; cerca(); campo.focus(); });
           suggerimento.appendChild(b);
+          if (spagnolo) suggerimento.append('?');
           suggerimento.hidden = false;
         }
       }

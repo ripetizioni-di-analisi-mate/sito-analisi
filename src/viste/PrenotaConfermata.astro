@@ -1,0 +1,65 @@
+---
+// Ritorno dal pagamento di Stripe: conferma della lezione prenotata.
+import Base from '../layouts/Base.astro';
+import StileLezioni from '../components/StileLezioni.astro';
+import { LEZIONI, MATERIE_LEZIONI } from '../data/lezioni';
+import { MATERIE_ES } from '../data/materie-es';
+interface Props { lingua: 'it' | 'es' }
+const { lingua } = Astro.props;
+const es = lingua === 'es';
+const materieEs = es ? JSON.stringify(Object.fromEntries(MATERIE_LEZIONI.map((m) => [m.titolo, MATERIE_ES[m.slug][0]]))) : undefined;
+---
+<Base lingua={lingua} titolo={es ? 'Clase reservada' : 'Lezione prenotata'} percorso={[{ titolo: es ? 'Reservar una clase' : 'Prenota una lezione', href: es ? '/es/prenota' : '/prenota' }, { titolo: es ? 'Confirmación' : 'Conferma' }]}
+  seo={{ noindex: true, senzaInglese: true }}>
+  <StileLezioni />
+  <div class="prenota" data-materie-es={materieEs} data-durata={LEZIONI.durata} data-fuso={LEZIONI.fusoOrario}>
+    <p class="sopratitolo">{es ? 'Clase particular en línea · Se imparte en italiano' : 'Lezione individuale online'}</p>
+    <h1 id="titolo">{es ? 'Comprobando el pago…' : 'Controllo del pagamento…'}</h1>
+    <div id="contenuto"><p class="sommario">{es ? 'Espera un momento mientras recibimos la confirmación del pago.' : 'Un momento: aspetto la conferma del pagamento.'}</p></div>
+  </div>
+</Base>
+
+<script>
+  import { LEZIONI } from '../data/lezioni';
+  import { conservaRiferimento, linkGestioneEs, orarioEs } from '../lib/prenotazione-lingua';
+  const prezzoLezione = LEZIONI.prezzo;
+  const titolo = document.getElementById('titolo')!;
+  const contenuto = document.getElementById('contenuto')!;
+  const s = new URLSearchParams(location.search).get('s') || '';
+  const es = document.documentElement.lang === 'es';
+  const datos = document.querySelector<HTMLElement>('.prenota')!.dataset;
+  const titulos: Record<string, string> = JSON.parse(datos.materieEs || '{}');
+  const asignatura = (d: any) => es ? titulos[d.materia] || 'Matemáticas' : d.materia;
+  const horario = (d: any) => es ? orarioEs(d.inizio, Number(datos.durata), datos.fuso!) : d.quando;
+  const esc = (x: string) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+  conservaRiferimento('confermata', s);
+  async function controlla(tentativo = 0) {
+    const r = await fetch('/api/prenota/stato', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ s }) }).catch(() => null);
+    const d = r && r.ok ? await r.json() : null;
+    if (d?.stato === 'pagata') {
+      // conversione per Google Ads, una volta per prenotazione (src/data/misurazione.ts)
+      try { if (!sessionStorage.getItem(`misurata-${s}`)) { sessionStorage.setItem(`misurata-${s}`, '1'); (window as any).misura?.('lezione', { valore: prezzoLezione, id: s, email: d.email }); } } catch {}
+      titolo.textContent = es ? 'Clase reservada' : 'Lezione prenotata';
+      contenuto.innerHTML = `<p class="sommario">${es ? `Hemos recibido el pago. Recibirás en ${esc(d.email)} el correo de confirmación y la invitación de Google Calendar con el enlace de Google Meet, ambos en italiano.` : `Il pagamento è stato ricevuto. All’indirizzo ${esc(d.email)} arrivano l’email di conferma e l’invito di Google Calendar con il link di Google Meet.`}</p>
+        <div class="scheda-lezione"><dl><dt>${es ? 'Asignatura' : 'Materia'}</dt><dd>${esc(asignatura(d))}</dd><dt>${es ? 'Fecha y hora' : 'Quando'}</dt><dd>${esc(horario(d))}</dd>
+        <dt>${es ? 'Lugar' : 'Dove'}</dt><dd>${d.meet ? `<a href="${esc(d.meet)}" target="_blank" rel="noopener">Google Meet</a>` : es ? 'Google Meet, enlace en la invitación' : 'Google Meet, link nell’invito'}</dd></dl></div>
+        <p>${es ? 'Antes de la clase puedes enviarme un modelo de examen o los ejercicios que quieras preparar por' : 'Una traccia d’esame o degli esercizi su cui lavorare si possono mandare prima della lezione su'} <a href="https://wa.me/393885680393" target="_blank" rel="noopener">WhatsApp</a>.</p>
+        <div class="tasti"><a class="bottone-primario" href="${esc(es ? linkGestioneEs(d.gestione) : d.gestione)}">${es ? 'Cambiar la fecha o cancelar' : 'Sposta o disdici'}</a><a class="bottone-secondario" href="${es ? '/es/' : '/'}">${es ? 'Volver a la web' : 'Torna al sito'}</a></div>`;
+      return;
+    }
+    if (tentativo < 15 && (!d || d.stato === 'in-attesa')) { setTimeout(() => controlla(tentativo + 1), 2000); return; }
+    if (es) {
+      titolo.textContent = d ? 'Pago sin completar' : 'Reserva no encontrada';
+      contenuto.innerHTML = d
+        ? '<p class="sommario">El pago no se ha completado y el horario vuelve a estar disponible. Puedes <a href="/es/prenota">reservar otra vez</a>.</p>'
+        : '<p class="sommario">Aún no hemos recibido la confirmación del pago. Si ya se ha hecho el cargo, recibirás el correo de confirmación en unos minutos. Si no lo recibes, escríbeme por <a href="https://wa.me/393885680393">WhatsApp</a>.</p>';
+      return;
+    }
+    titolo.textContent = d ? 'Pagamento non completato' : 'Prenotazione non trovata';
+    contenuto.innerHTML = d
+      ? '<p class="sommario">Il pagamento non risulta completato e l’orario è tornato libero. Si può prenotare di nuovo dalla pagina <a href="/prenota">Prenota una lezione</a>.</p>'
+      : '<p class="sommario">La conferma del pagamento non è ancora arrivata. Se l’importo è stato addebitato, l’email di conferma arriva entro pochi minuti; altrimenti scrivimi su <a href="https://wa.me/393885680393">WhatsApp</a>.</p>';
+  }
+  controlla();
+</script>

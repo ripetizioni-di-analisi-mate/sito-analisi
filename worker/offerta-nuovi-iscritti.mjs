@@ -76,26 +76,38 @@ function consensi(ar, idonei, ora = Date.now()) {
 }
 
 export function componiOfferta24h(r, { percentuale, scade, link, disattiva }) {
-  const en = r.lingua === 'en';
+  const es = r.lingua === 'es', en = r.lingua === 'en';
   const nome = (r.nome || '').trim().split(/\s+/)[0];
-  const fino = quando(scade, en);
+  const fino = es
+    ? new Intl.DateTimeFormat('es-ES', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Europe/Rome' }).format(scade) + ' (hora de Italia)'
+    : quando(scade, en);
   return componiEmail({
-    lingua: en ? 'en' : 'it',
-    subject: en ? (nome ? nome + ', ' : '') + percentuale + '% off your purchase, for 24 hours only'
+    lingua: es ? 'es' : en ? 'en' : 'it',
+    subject: es ? `${nome ? nome + ', ' : ''}${percentuale} % de descuento en tu compra durante 24 horas`
+      : en ? (nome ? nome + ', ' : '') + percentuale + '% off your purchase, for 24 hours only'
       : (nome ? nome + ', il ' : 'Il ') + percentuale + '% sul tuo acquisto, solo per 24 ore',
-    titolo: en ? percentuale + '% off your purchase' : 'Il ' + percentuale + '% sul tuo acquisto',
-    categoria: en ? 'Personal offer · 24 hours' : 'Offerta riservata · 24 ore',
-    anteprima: en ? 'A message from Carmine, with a discount valid until ' + fino + '.'
+    titolo: es ? `${percentuale} % de descuento en tu compra` : en ? percentuale + '% off your purchase' : 'Il ' + percentuale + '% sul tuo acquisto',
+    categoria: es ? 'Oferta personal · 24 horas' : en ? 'Personal offer · 24 hours' : 'Offerta riservata · 24 ore',
+    anteprima: es ? `Un mensaje de Carmine con un descuento válido hasta el ${fino}.`
+      : en ? 'A message from Carmine, with a discount valid until ' + fino + '.'
       : 'Un messaggio di Carmine, con uno sconto valido fino a ' + fino + '.',
     bronzo: true,
     autore: {
       foto: SITO_EMAIL + '/email/carmine.jpg',
       nome: en ? 'Carmine Tornincasa, Eng.' : 'Ing. Carmine Tornincasa',
-      ruolo: en ? 'Thousands of students taught, more than ten thousand hours of lessons'
+      ruolo: es ? 'Miles de estudiantes y más de diez mil horas de clase'
+        : en ? 'Thousands of students taught, more than ten thousand hours of lessons'
         : 'Migliaia di studenti seguiti, più di diecimila ore di lezione',
     },
     // Ordine scelto da Carmine: chi sono, cosa faccio, cosa amo, quanto tengo ai miei studenti, poi l'offerta.
-    righe: en ? [
+    righe: es ? [
+      nome ? `Hola, ${nome}:` : 'Hola:',
+      'Me llamo Carmine Tornincasa. Soy ingeniero civil y tengo un máster en Matemáticas. Empecé a enseñar matemáticas cuando aún estaba en el instituto. Desde entonces he dado más de diez mil horas de clase a miles de estudiantes.',
+      'Enseño asignaturas STEM en clases particulares, cursos en grupo y videocursos. De esas clases nació Ripetizionidianalisi.com. En la web encontrarás teoría con demostraciones, ejercicios resueltos paso a paso como en la pizarra, ejercicios para practicar con corrección inmediata, preguntas cronometradas y simulacros de examen.',
+      'Lo que más me gusta de este trabajo es el momento en que un tema que parecía imposible se entiende por fin. Lo veo en la cara de mis estudiantes durante las clases y lo leo en los mensajes que me envían después de los exámenes.',
+      'Mis estudiantes me importan mucho. Creé la web para acompañarte cuando estudias por tu cuenta, incluso a última hora de la noche o el día antes del examen. En las asignaturas principales, el Estudio guiado te hace unas preguntas y te indica por qué apartado volver a empezar. Pi, el asistente de la web, responde a tus dudas sobre los ejercicios y la teoría.',
+      `Has creado tu cuenta hace unos días y quiero que el primer paso te cueste menos. Durante las próximas 24 horas tienes un ${percentuale} % de descuento en tu compra. Puedes elegir una o varias asignaturas de todo el catálogo.`,
+    ] : en ? [
       nome ? 'Hi ' + nome + ',' : 'Hi,',
       'my name is Carmine Tornincasa. I am a civil engineer with a master’s degree in mathematics, and I started teaching mathematics while I was still in high school. Since then I have taught thousands of students, for more than ten thousand hours of lessons.',
       'I teach STEM subjects in one-to-one lessons, in group courses and in my video courses. Ripetizionidianalisi.com grew out of those lessons: theory explained with its proofs, exercises solved step by step the way I solve them on the board, practice exercises that are checked as soon as you answer, timed questions and exam simulations.',
@@ -111,21 +123,23 @@ export function componiOfferta24h(r, { percentuale, scade, link, disattiva }) {
       'Hai creato il tuo account da pochi giorni e voglio che il primo passo ti costi meno. Per le prossime 24 ore hai il ' + percentuale + '% di sconto sul tuo acquisto: una materia o più materie insieme, scelte fra tutte quelle del sito.',
     ],
     biglietto: {
-      etichetta: en ? 'Your discount · 24 hours' : 'Il tuo sconto · 24 ore',
+      etichetta: es ? 'Tu descuento · 24 horas' : en ? 'Your discount · 24 hours' : 'Il tuo sconto · 24 ore',
       valore: '−' + percentuale + '%',
-      sotto: en ? 'on your purchase of one or more subjects' : 'sul tuo acquisto di una o più materie',
+      sotto: es ? 'en la compra de una o varias asignaturas' : en ? 'on your purchase of one or more subjects' : 'sul tuo acquisto di una o più materie',
       timer: SITO_EMAIL + '/email/timer.gif?f=' + Math.round(scade) + '&t=verde',
-      nota: en ? 'Valid until ' + fino : 'Valido fino a ' + fino,
-      pulsante: [en ? 'Choose your subjects' : 'Scegli le materie', link],
+      nota: es ? 'Válido hasta el ' + fino : en ? 'Valid until ' + fino : 'Valido fino a ' + fino,
+      pulsante: [es ? 'Elegir asignaturas' : en ? 'Choose your subjects' : 'Scegli le materie', link],
     },
     dopo: [
-      en ? 'Sign in with the account you registered with and the discount is applied automatically at checkout, on a single purchase.'
+      es ? 'Inicia sesión con la cuenta que creaste y el descuento se aplicará automáticamente al pagar. Solo es válido para una compra.'
+        : en ? 'Sign in with the account you registered with and the discount is applied automatically at checkout, on a single purchase.'
         : 'Accedi con l’account con cui ti sei iscritto e lo sconto si applica da solo al pagamento, su un solo acquisto.',
     ],
     firma: 'Carmine',
-    motivo: en ? 'You are receiving this email because you created an account on ripetizionidianalisi.com.'
+    motivo: es ? 'Recibes este correo porque has creado una cuenta en ripetizionidianalisi.com.'
+      : en ? 'You are receiving this email because you created an account on ripetizionidianalisi.com.'
       : 'Ricevi questa email perché hai creato un account su ripetizionidianalisi.com.',
-    disattiva: [en ? 'Do not send me offers' : 'Non ricevere altre offerte', disattiva],
+    disattiva: [es ? 'Dejar de recibir ofertas' : en ? 'Do not send me offers' : 'Non ricevere altre offerte', disattiva],
   });
 }
 
@@ -183,7 +197,7 @@ async function invia(ar, bozza, firmaToken, contaPromozioniOggi) {
   const payload = await Promise.all(lotto.map(async (r) => {
     const t = await firmaToken(env, { scopo: 'offerte-email', r: r.email, l: r.lingua });
     const disattiva = SITO_EMAIL + '/email/disattiva?t=' + encodeURIComponent(t);
-    const link = SITO_EMAIL + '/offerta-email/tutte/' + r.id + (r.lingua === 'en' ? '?l=en' : '');
+    const link = SITO_EMAIL + '/offerta-email/tutte/' + r.id + (r.lingua === 'es' ? '?l=es' : r.lingua === 'en' ? '?l=en' : '');
     return { from: mittenteEmail(env), to: [r.email], ...componiOfferta24h(r, { percentuale: bozza.percentuale, scade, link, disattiva }),
       headers: intestazioniDisiscrizione(disattiva) };
   }));

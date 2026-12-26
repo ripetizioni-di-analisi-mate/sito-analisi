@@ -299,7 +299,7 @@ if (semestreFiltro && es) {
     const confronta = (voto: number, n: number) => {
       clearTimeout(attesa);
       attesa = window.setTimeout(async () => {
-        const r = await fetch('/api/simulazione/esito', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ materia, inizio, voto, n }) }).catch(() => null);
+        const r = await fetch('/api/simulazione/esito', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ materia, inizio, voto, n, lingua: document.documentElement.lang }) }).catch(() => null);
         const d = r && r.ok ? await r.json().catch(() => null) : null;
         const c = radice.querySelector<HTMLElement>('.sim-confronto')!;
         if (d?.percentile === undefined) { c.hidden = true; return; }

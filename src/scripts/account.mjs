@@ -1,4 +1,5 @@
 import { accountTesti } from '../lib/account-testi.mjs';
+import { NOMI_VIDEO_ES } from '../data/offerte-es.mjs';
 import { caricaPercorsoStudio, destinazioneObiettivo, destinazioneSessione, leggiCatalogoStudio } from '../lib/percorso-studio.mjs';
 import { stemmaSVG, rangoDi, nomeRango, stileRango } from '../../worker/stemmi.mjs';
 import { avviaRisultatiSalvati } from './orientamento-comune.mjs';
@@ -33,7 +34,7 @@ export function avviaAccount(root) {
     return el;
   };
   async function api(path, body, signal) {
-    const r = await fetch(path, {
+    const r = await fetch(es ? `${path}?l=es` : path, {
       credentials: 'same-origin', cache: 'no-store', signal,
       ...(body === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
     });
@@ -105,11 +106,10 @@ export function avviaAccount(root) {
         for (const v of d.videocorsi || []) {
           let drive = null;
           try { const u = new URL(v.drive); if (u.protocol === 'https:') drive = u.href; } catch { /* link non ancora disponibile */ }
-          const tituloEs = v.slug === 'analisi-1-e-2' ? 'Cálculo I y II' : v.slug === 'algebra' ? 'Álgebra' : materie.find((m) => m.slug === v.slug)?.titolo;
-          const titolo = es && tituloEs ? `Videocurso de ${tituloEs}` : v.titolo;
+          const titolo = es && NOMI_VIDEO_ES[v.slug] ? `Videocurso de ${NOMI_VIDEO_ES[v.slug]} (en italiano)` : v.titolo;
           const li = rigaContenuto(titolo, drive, true);
           if (!root.querySelector('#videocorsi')) li.id = 'videocorsi';
-          li.querySelector('.contenuto-account-nome').append(elemento('small', 'contenuto-account-nota', fr ? `${v.lezioni} séances avec vidéos et PDF (en italien)` : es ? `${v.lezioni} clases con vídeo y PDF (en italiano)` : de ? `${v.lezioni} Unterrichtsstunden mit Video und PDF (Italienisch)` : en ? `${v.lezioni} lessons with video and PDF` : `${v.lezioni} lezioni con video e PDF`));
+          li.querySelector('.contenuto-account-nome').append(elemento('small', 'contenuto-account-nota', fr ? `${v.lezioni} séances avec vidéos et PDF (en italien)` : es ? `${v.lezioni} clases con vídeo y PDF` : de ? `${v.lezioni} Unterrichtsstunden mit Video und PDF (Italienisch)` : en ? `${v.lezioni} lessons with video and PDF` : `${v.lezioni} lezioni con video e PDF`));
           if (drive) { const a = li.querySelector('a'); a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', `${s.videoApri}: ${titolo}`); }
           const nota = elemento('p', 'contenuto-video-dettagli', drive ? `${s.videoNota} (${io.email})` : s.videoAttesa);
           li.append(nota); lista.append(li);
@@ -319,7 +319,7 @@ export function avviaAccount(root) {
     if (!value) { esito(q('esito-nome'), js.nomeMancante, true); return; }
     b.disabled = true;
     try { const d = await api('/api/nome', { nome: value }); io.nome = d.nome || value; q('nome-account').textContent = io.nome; q('ac-nome').textContent = io.nome; esito(q('esito-nome'), js.nomeSalvato); }
-    catch { esito(q('esito-nome'), js.erroreGenerico, true); }
+    catch (error) { esito(q('esito-nome'), es && error.status === 401 ? error.dati?.errore || js.erroreGenerico : js.erroreGenerico, true); }
     finally { b.disabled = false; }
   });
   cambio.addEventListener('submit', async (event) => {
@@ -327,7 +327,7 @@ export function avviaAccount(root) {
     if (cambio.elements.nuova.value.length < 8) { esito(q('esito-cambio'), js.nuovaCorta, true); return; }
     const b = cambio.querySelector('button[type="submit"]'); b.disabled = true;
     try { await api('/api/password', { attuale: cambio.elements.attuale.value, nuova: cambio.elements.nuova.value }); cambio.reset(); esito(q('esito-cambio'), js.passwordAggiornata); }
-    catch (error) { esito(q('esito-cambio'), en || de || es || fr ? js.passwordNonAggiornata : error.message, true); }
+    catch (error) { esito(q('esito-cambio'), es ? error.dati?.errore || js.passwordNonAggiornata : en || de || fr ? js.passwordNonAggiornata : error.message, true); }
     finally { b.disabled = false; }
   });
   const esci = q('esci'), testoEsci = q('esci-testo');

@@ -17,7 +17,7 @@ const s = fr ? {
 } : es ? {
   breve: `Invita a un amigo y ambos tendrán un ${SCONTO_INVITO} % de descuento`,
   su: 'Invita a un amigo', breveRiga: `${SCONTO_INVITO} % de descuento para los dos`, titolo: 'Trae a un compañero de clase', lui: 'para él, en su primera asignatura', te: 'para ti, en tu próxima compra', corto: 'Copiar',
-  copia: 'Copiar enlace', copiato: 'Copiado', come: 'Cómo funciona (en italiano)',
+  copia: 'Copiar enlace', copiato: 'Copiado', come: 'Cómo funciona',
   messaggio: `Estudio con Ripetizioni di Analisi. Con este enlace tienes un ${SCONTO_INVITO} % de descuento en tu primera asignatura.`,
 } : de ? {
   breve: `Freunde einladen und je ${SCONTO_INVITO} % Rabatt erhalten`,
@@ -48,7 +48,7 @@ const regalo = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="
   (async () => {
     const box = document.getElementById('invita-amico');
     if (!box) return;
-    const r = await fetch('/api/invito').catch(() => null);
+    const r = await fetch(es ? '/api/invito?lingua=es' : '/api/invito').catch(() => null);
     const d = r && r.ok ? await r.json() : null;
     if (!d || !d.attivo || !d.link) return;
     const numeri = [];

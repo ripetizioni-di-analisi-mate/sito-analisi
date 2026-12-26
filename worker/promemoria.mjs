@@ -2,6 +2,8 @@ import { componiEmail } from './email.mjs';
 // Composizione dei promemoria e invii manuali dalla dashboard.
 import { MATERIE } from '../src/data/materie.ts';
 import { MATERIE_EN } from '../src/data/materie-en.ts';
+import { ARGOMENTI_ES, MATERIE_ES } from '../src/data/materie-es.ts';
+import { MATERIALI_ES, MATERIE_ES_COMPLETE } from '../src/data/materiali-es.mjs';
 import { livelloDa, RIPASSO } from '../src/data/livelli.ts';
 import { nomeRango } from './stemmi.mjs';
 import { nomeDallEmail } from './nomi.mjs';
@@ -80,12 +82,53 @@ const TESTI = {
     piede: 'You receive this email because you have an account on ripetizionidianalisi.com.', disattiva: 'Stop these reminders',
     prove: 'Exam practice',
   },
+  es: {
+    saluto: (n) => (n ? `Hola, ${n}:` : 'Hola:'),
+    ultima: (a, m) => `La última vez estudiaste «${a}» en ${m}.`,
+    nessuna: 'Han pasado unos días desde tu última visita.',
+    domande: [
+      [(n, a, m) => `¿Diez minutos de ${m}, ${n}?`, () => 'Practicar un poco cada día te ayudará a recordar los ejercicios en el examen. Puedes dedicar diez minutos a una serie de preguntas cronometradas sobre el último tema que estudiaste.'],
+      [(n, a) => `${n}, ¿repasamos «${a}»?`, () => 'Unos minutos de práctica diaria ayudan a recordar los procedimientos mejor que muchas horas en un solo día. Retoma el tema con unas preguntas cronometradas.'],
+      [(n, a, m) => `Un poco de ${m} también hoy`, () => 'La constancia te ayuda a preparar el examen. Con unas pocas preguntas cronometradas puedes retomar el hilo y mañana te resultará más fácil seguir.'],
+      [(n) => `${n}, aquí tienes algunas preguntas para hoy`, (m) => `En ${m} cada tema sirve de base para el siguiente. Hoy puedes dedicar diez minutos a las preguntas cronometradas del último tema que abriste.`],
+      [(n, a) => `Retoma «${a}», ${n}`, () => 'Volver a estudiar después de unos días de descanso cuesta menos de lo que parece. Las primeras preguntas te ayudarán a recordar los pasos y a seguir con más confianza.'],
+      [(n, a, m) => `${n}, hoy es un buen día para estudiar ${m}`, (m, a) => `Cada día de estudio cuenta para preparar el examen. Hoy puedes practicar con una serie de preguntas cronometradas sobre «${a}».`],
+      [(n) => `${n}, sigue subiendo de nivel`, () => 'Cada respuesta correcta te da XP y te acerca al siguiente nivel. Suma puntos a los que ya has conseguido con una serie de preguntas.'],
+      [(n, a, m) => `Paso a paso hacia el examen de ${m}`, () => 'Repasar los temas varias veces, aunque solo sea unos minutos, te ayuda a llegar al examen con más seguridad. Puedes empezar ahora con una serie de preguntas cronometradas.'],
+    ],
+    teoria: [
+      [(n, a, m) => `¿Diez minutos de ${m}, ${n}?`, () => 'Estudiar un poco cada día te ayudará a recordar los ejercicios en el examen. Dedica diez minutos a retomar el último tema que estudiaste.'],
+      [(n, a) => `${n}, ¿repasamos «${a}»?`, () => 'Unos minutos de estudio diario ayudan a recordar los procedimientos mejor que muchas horas en un solo día. Puedes seguir por la página que estabas leyendo.'],
+      [(n, a, m) => `Un poco de ${m} también hoy`, () => 'La constancia te ayuda a preparar el examen. Retoma la lectura donde la dejaste y mañana te resultará más fácil seguir.'],
+      [(n, a) => `Retoma «${a}», ${n}`, () => 'Volver a estudiar después de unos días de descanso cuesta menos de lo que parece. Releer la última página te ayudará a recordar los pasos y a seguir adelante.'],
+      [(n, a, m) => `${n}, hoy es un buen día para estudiar ${m}`, (m, a) => `Cada día de estudio cuenta para preparar el examen. Hoy puedes retomar «${a}».`],
+      [(n) => `${n}, sigue subiendo de nivel`, () => 'Cada minuto de estudio activo te da XP y te acerca al siguiente nivel. Dedica unos minutos hoy a seguir avanzando.'],
+    ],
+    generico: [
+      [(n) => `¿Estudiamos diez minutos, ${n}?`, () => 'Estudiar un poco cada día te ayudará a recordar los ejercicios en el examen. Elige un tema y prueba una serie de preguntas cronometradas.'],
+      [(n) => `${n}, hoy es un buen día para estudiar`, () => 'Cada día de estudio cuenta para preparar el examen. Hoy puedes empezar con una serie de preguntas cronometradas sobre el tema que prefieras.'],
+      [(n) => `¿Repasamos un poco hoy, ${n}?`, () => 'La constancia te ayuda a preparar el examen. Para empezar bastan diez minutos de preguntas cronometradas.'],
+      [(n) => `${n}, sigue subiendo de nivel`, () => 'Cada respuesta correcta en las preguntas cronometradas te da XP y te acerca al siguiente nivel. Una serie dura unos diez minutos.'],
+    ],
+    riprendi: 'Continúa donde lo dejaste', scegli: 'Elige un tema',
+    livello: (l) => `Nivel ${l}`,
+    exp: (x, m, p) => (p === null ? `${x} XP · nivel máximo` : `${x} XP · te faltan ${m} XP para el nivel ${p}`),
+    firma: 'Tu tutor, Carmine',
+    piede: 'Recibes este correo porque tienes una cuenta en ripetizionidianalisi.com.', disattiva: 'Dejar de recibir estos recordatorios',
+    prove: 'Práctica de examen',
+  },
 };
 
 
 function nomiArgomento(materia, argomento, l) {
   const m = MATERIE.find((x) => x.slug === materia);
   if (!m) return null;
+  if (l === 'es') {
+    const titoloM = MATERIE_ES[materia]?.[0], chiave = `${materia}/${argomento}`;
+    const titoloA = argomento === RIPASSO && MATERIE_ES_COMPLETE.includes(materia)
+      ? TESTI.es.prove : MATERIALI_ES[chiave] && (ARGOMENTI_ES[chiave] || ARGOMENTI_ES[argomento]);
+    return titoloM && titoloA ? { titoloM, breveM: titoloM, titoloA } : null;
+  }
   const en = l === 'en' ? MATERIE_EN[materia] : null;
   const titoloM = en?.titolo || m.titolo;
   const breveM = en?.breve || m.breve || titoloM;
@@ -97,14 +140,15 @@ function nomiArgomento(materia, argomento, l) {
 
 // Compone l'email per uno studente (r: riga di /promemoria-candidati).
 export function componiPromemoria(r, catalogo, linkNo) {
-  const l = r.lingua === 'en' ? 'en' : 'it';
+  const l = r.lingua === 'es' ? 'es' : r.lingua === 'en' ? 'en' : 'it';
   const T = TESTI[l];
-  const pref = l === 'en' ? '/en' : '';
+  const pref = l === 'it' ? '' : '/' + l;
   const nome = (r.nome || nomeDallEmail(r.email) || '').trim();
   // senza nome l'oggetto perde la virgola: «Dieci minuti di Analisi 1?»
   const pulisci = (o) => (nome ? o : o.replace(/^,\s*/, '').replace(/,\s*(?=\?|$)/, '').replace(/^\s*/, '')).replace(/^./, (c) => c.toUpperCase());
   const nomi = r.materia && r.argomento ? nomiArgomento(r.materia, r.argomento, l) : null;
-  const conDomande = Boolean(nomi && (r.argomento === RIPASSO || catalogo?.[r.materia]?.includes(r.argomento)));
+  const conDomande = Boolean(nomi && (r.argomento === RIPASSO || (l === 'es'
+    ? MATERIALI_ES[`${r.materia}/${r.argomento}`]?.domande : catalogo?.[r.materia]?.includes(r.argomento))));
   let oggetto, frase, apertura, link, tasto;
   if (nomi) {
     const elenco = conDomande ? T.domande : T.teoria;
@@ -123,10 +167,10 @@ export function componiPromemoria(r, catalogo, linkNo) {
     tasto = T.scegli;
   }
   const st = livelloDa(r.exp || 0, l);
-  const num = (x) => x.toLocaleString(l === 'en' ? 'en-US' : 'it-IT');
+  const num = (x) => x.toLocaleString(l === 'es' ? 'es-ES' : l === 'en' ? 'en-US' : 'it-IT');
   const m = componiEmail({
     lingua: l, subject: oggetto, titolo: nomi ? T.riprendi : T.scegli, anteprima: apertura,
-    categoria: l === 'en' ? 'Your study progress' : 'Il tuo percorso di studio',
+    categoria: l === 'es' ? 'Tu progreso en el estudio' : l === 'en' ? 'Your study progress' : 'Il tuo percorso di studio',
     righe: [T.saluto(nome), apertura, frase],
     scheda: {
       etichetta: nomi?.titoloM,
@@ -146,7 +190,7 @@ const postoOggi = (env, c) => Math.max(0, Math.min(Number(env.PROMEMORIA_MAX_GIO
 // Compone e invia (Resend, in blocchi da 100) le email per le righe date; registra gli invii e le toglie dalla coda.
 async function inviaRighe(env, aDO, firmaToken, catalogo, righe, oggi) {
   const email = await Promise.all(righe.map(async (r) => {
-    const token = await firmaToken(env, { scopo: 'promemoria', r: r.email });
+    const token = await firmaToken(env, { scopo: 'promemoria', r: r.email, l: r.lingua });
     const linkNo = `${SITO}/promemoria/disattiva?t=${encodeURIComponent(token)}`;
     const m = componiPromemoria(r, catalogo, linkNo);
     return {
@@ -215,7 +259,7 @@ export async function provaPromemoria(env, aDO, firmaToken, catalogo, email) {
   if (!env.RESEND_API_KEY) return { errore: 'Manca la chiave RESEND_API_KEY su Cloudflare.' };
   const c = await aDO(env, '/promemoria-candidati', { giorno: new Date().toISOString().slice(0, 10), solo: email });
   const riga = c.righe?.[0] || { email, nome: null, exp: 310, lingua: 'it', materia: 'analisi-1', argomento: 'limiti', inviati: 0 };
-  const token = await firmaToken(env, { scopo: 'promemoria', r: email });
+  const token = await firmaToken(env, { scopo: 'promemoria', r: email, l: riga.lingua });
   const linkNo = `${SITO}/promemoria/disattiva?t=${encodeURIComponent(token)}`;
   const m = componiPromemoria(riga, catalogo, linkNo);
   const r = await fetch('https://api.resend.com/emails', {
@@ -233,11 +277,19 @@ export async function provaPromemoria(env, aDO, firmaToken, catalogo, email) {
   return { ok: true, oggetto: m.oggetto, account: Boolean(c.righe?.[0]) };
 }
 
-export const PAGINA_DISATTIVATO = (ok, fatto) => `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Promemoria</title>
+export const PAGINA_DISATTIVATO = (ok, fatto, lingua) => {
+  const es = lingua === 'es';
+  return `<!doctype html><html lang="${es ? 'es' : 'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${es ? 'Recordatorios de estudio' : 'Promemoria'}</title>
 <style>body{margin:0;background:#faf8f2;color:#22302f;font-family:Georgia,serif;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box}div{max-width:30rem;text-align:center;line-height:1.6}a{color:#2f6f68}button{font:600 15px Arial,sans-serif;background:#2f6f68;color:#fff;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}</style></head>
-<body><div>${!ok
+<body><div>${es ? (!ok
+  ? '<p>Este enlace no es válido.</p>'
+  : fatto
+    ? '<p>Ya no recibirás recordatorios de estudio.</p>'
+    : '<p>¿Quieres dejar de recibir recordatorios de estudio?</p><form method="post"><button type="submit">Desactivar los recordatorios</button></form>')
+: !ok
   ? '<p>Il link non è valido.</p><p lang="en">This link is not valid.</p>'
   : fatto
     ? '<p>Non riceverai più i promemoria per studiare.</p><p lang="en">You will no longer receive study reminders.</p>'
     : '<p>Vuoi smettere di ricevere i promemoria per studiare?</p><p lang="en">Do you want to stop receiving study reminders?</p><form method="post"><button type="submit">Non ricevere più i promemoria · Stop reminders</button></form>'
-}<p><a href="/">ripetizionidianalisi.com</a></p></div></body></html>`;
+}<p><a href="${es ? '/es/' : '/'}">ripetizionidianalisi.com</a></p></div></body></html>`;
+};

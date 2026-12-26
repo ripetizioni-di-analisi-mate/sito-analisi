@@ -276,3 +276,28 @@ test('il catalogo spagnolo mantiene la lingua per risorse gratuite, quiz e acces
     assert.match(ordine, /Datos de facturación/);
     assert.match(ordine, /Continuar a Stripe/);
   });
+
+test('in spagnolo anche le funzioni del sito e i passaggi tra catalogo e acquisto',
+  { skip: !existsSync('dist/es.html') }, async () => {
+    const home = await readFile('dist/es.html', 'utf8');
+    for (const voce of ['compatibilita', 'pacchetti', 'videocorsi', 'prenota', 'corsi-di-gruppo', 'lega', 'livelli-e-punti']) {
+      assert.ok(home.includes(`href="/es/${voce}"`), voce);
+      assert.ok(!home.includes(`href="/${voce}?lingua=it"`), voce);
+    }
+    const percorsi = ['compatibilita', 'pacchetti', 'videocorsi', 'prenota', 'corsi-di-gruppo',
+      'lega', 'livelli-e-punti', 'invito', 'offerta', 'prenota/confermata', 'prenota/gestisci', 'corsi-di-gruppo/la-tua-iscrizione'];
+    const video = await readFile('dist/es/videocorsi.html', 'utf8');
+    const schede = new Set([...video.matchAll(/href="\/es\/(videocorsi\/[\w-]+)"/g)].map((m) => m[1]));
+    assert.ok(schede.size > 0);
+    for (const path of [...percorsi, ...schede]) {
+      const pagina = await readFile('dist/es/' + path + '.html', 'utf8');
+      assert.match(pagina, /<html\b[^>]*lang="es"/, path);
+      assert.ok((await readFile('dist/' + path + '.html', 'utf8')).includes(`href="/es/${path}"`), path);
+    }
+    const pacchetti = await readFile('dist/es/pacchetti.html', 'utf8');
+    assert.match(pacchetti, /Crea tu propio paquete/);
+    assert.doesNotMatch(pacchetti, /Scegli almeno due materie/);
+    const confronto = await readFile('dist/es/compatibilita.html', 'utf8');
+    assert.match(confronto, /Comparar con el material/);
+    assert.doesNotMatch(confronto, /Scegli la materia/);
+  });

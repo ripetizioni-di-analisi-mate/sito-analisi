@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { riepilogoMaterie } from '../src/data/pacchetti.mjs';
 import { VERSIONE_CONDIZIONI } from '../src/data/consenso-digitale.mjs';
+import { allegatoContrattoDigitale } from '../worker/contratto-digitale.mjs';
 import { archivioBenvenuto, scontoBenvenuto } from '../worker/benvenuto.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -80,6 +81,7 @@ function banco(t) {
     avvisi = [],
     aperte = 0,
     statoErrore = 0;
+  const richiesteStripe = [], ricevute = [];
   const sessioni = new Map(), statiPagamento = new Map();
   const h = {
     MATERIE: [
@@ -133,6 +135,7 @@ function banco(t) {
         return Response.json({ id: 'em_avviso' });
       }
       const ricevuta = JSON.parse(opts.body);
+      ricevute.push(ricevuta);
       assert.ok(ricevuta.attachments[0].content.length > 100);
       assert.ok(ricevuta.text.includes(VERSIONE_CONDIZIONI));
       messaggi++;
@@ -146,6 +149,7 @@ function banco(t) {
         return Response.json({ error: { message: 'test' } }, { status });
       }
       const f = opts.body;
+      richiesteStripe.push(new URLSearchParams(f));
       const id = 'cs_test_x' + aperte,
         ordine = f.get('metadata[ordine_digitale]');
       assert.ok(f.get('cancel_url').includes(ordine));
@@ -192,6 +196,8 @@ function banco(t) {
   };
   return {
     fic,
+    richiesteStripe,
+    ricevute,
     db,
     o,
     io,
@@ -218,6 +224,59 @@ const acquista = (sel, totaleAtteso) => ({
   versioneCondizioni: VERSIONE_CONDIZIONI,
   fatturazione: fattura,
 });
+test('spagnolo: lo sconto, la fatturazione e il contratto restano quelli italiani', async (t) => {
+  const b = banco(t);
+  const sel = { tipo: 'materia', slug: 'analisi-1', lingua: 'es' };
+  b.sconto({ id: 'id_locale', tipo: 'benvenuto', percentuale: 10 });
+  const q = await b.call('preventivo', sel);
+  assert.equal(q.totale, 4410);
+  assert.equal(q.titolo, 'Cálculo I');
+  const ordine = acquista(sel, q.totale);
+  assert.equal((await b.call('checkout', { ...ordine, condizioni: false })).errore, 'Acepta las condiciones de venta para continuar.');
+  assert.equal((await b.call('checkout', { ...ordine, totaleAtteso: 1 })).errore, 'El precio ha cambiado. Actualiza el resumen del pedido antes de pagar.');
+  assert.equal((await b.call('stato?lingua=es')).errore, 'La sesión no es válida.');
+  assert.equal((await b.call('checkout', ordine)).status, 200);
+  const f = b.richiesteStripe[0];
+  assert.equal(f.get('locale'), 'es');
+  assert.equal(f.get('line_items[0][price_data][product_data][name]'), q.titolo);
+  assert.equal(f.get('success_url'), origine + '/es/acquisto?session_id={CHECKOUT_SESSION_ID}');
+  assert.equal(new URL(f.get('cancel_url')).pathname, '/es/acquisto');
+  const registrato = JSON.parse(b.o.riga('SELECT ordine FROM ordini_stripe').ordine);
+  assert.equal(registrato.lingua, 'it');
+  assert.equal(registrato.titolo, 'analisi-1');
+  const [s] = b.sessioni.values();
+  assert.equal(s.amount_total, 4410);
+  Object.assign(s, { status: 'complete', payment_status: 'paid', payment_intent: 'pi_es' });
+  const stato = await b.call('stato?session_id=' + s.id + '&lingua=es');
+  assert.equal(stato.destinazione, '/es/account');
+  assert.equal(stato.titolo, q.titolo);
+  assert.equal(stato.stato, 'pagato');
+  assert.equal(b.ricevute.length, 1);
+  const email = b.ricevute[0];
+  assert.equal(email.subject, 'Confirmación de compra · Cálculo I');
+  assert.ok(email.text.includes('/es/account'));
+  assert.ok(email.text.includes('/recesso?lingua=it'));
+  assert.ok(email.html.includes('<html lang="es">'));
+  assert.deepEqual(email.attachments, [allegatoContrattoDigitale('it', VERSIONE_CONDIZIONI)]);
+});
+
+test('spagnolo: pacchetti di materie e video, ritorno dopo pagamento fallito', async (t) => {
+  const b = banco(t);
+  const materie = { tipo: 'materie', materie: ['analisi-1', 'analisi-2'] };
+  const q = await b.call('preventivo', { ...materie, lingua: 'es' });
+  assert.equal(q.totale, (await b.call('preventivo', materie)).totale);
+  assert.deepEqual(q.prodotti, ['Cálculo I', 'Cálculo II']);
+  const video = await b.call('preventivo', { tipo: 'video', pacchetto: 'video-analisi', lingua: 'es' });
+  assert.equal(video.totale, 49900);
+  assert.equal(video.titolo, 'Paquete de videocursos de Análisis 1 y 2 (en italiano)');
+  assert.deepEqual(video.prodotti, ['Videocurso de Análisis 1 y 2 (en italiano)']);
+  await b.call('checkout', acquista({ tipo: 'materia', slug: 'analisi-1', lingua: 'es' }, 4900));
+  const [s] = b.sessioni.values();
+  Object.assign(s, { status: 'complete', payment_intent: 'pi_fallito' });
+  await eventoDigitale(b.env, b.h, { type: 'checkout.session.async_payment_failed', data: { object: s } });
+  assert.equal((await b.call('stato?session_id=' + s.id)).riprova, '/es/acquisto?tipo=materia&slug=analisi-1');
+});
+
 test('i corsi USA usano i prezzi italiani e sbloccano il corso acquistato', async (t) => {
   const b = banco(t);
   const sel = { tipo: 'materia', slug: 'hs-algebra-1', lingua: 'en' };

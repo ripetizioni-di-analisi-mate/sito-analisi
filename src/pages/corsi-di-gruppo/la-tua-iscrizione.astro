@@ -105,6 +105,11 @@ import { FILE_GRUPPI } from '../../data/gruppi';
     catch (err: any) { esito.classList.add('errore'); esito.textContent = err.message; }
   });
 
+  // Mantieni il frammento privato solo nel passaggio tra le due versioni di questa pagina.
+  if (t) document.querySelectorAll<HTMLAnchorElement>('a[data-lingua]').forEach((a) => {
+    if (a.origin === location.origin && a.pathname === '/es/corsi-di-gruppo/la-tua-iscrizione') a.hash = new URLSearchParams({ t }).toString();
+  });
+
   if (!t) $('sommario').textContent = 'Il link non è completo. Apri di nuovo il link dall’email di iscrizione.';
   else post('/api/gruppi/io', {}).then(mostra).catch((e) => { $('sommario').textContent = `${e.message} Apri di nuovo il link dall’email di iscrizione.`; });
 </script>

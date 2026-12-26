@@ -135,8 +135,8 @@ export async function gestisciDispositivi(req, env, p, h) {
     const r = await h.aDO(env, '/disp-gestione-lista', { gestione: id });
     return r.ok ? h.json({ dispositivi: r.dispositivi, max: MAX_DISPOSITIVI, gestione: true }, 200, intestazioni) : errore(r.codice);
   }
-  if (p !== '/api/dispositivi/scollega' && p !== '/api/dispositivi/sostituisci') return h.json({ errore: 'non trovato' }, 404, intestazioni);
-  if (req.method !== 'POST') return h.json({ errore: 'Metodo non consentito.' }, 405, { ...intestazioni, allow: 'POST' });
+  if (p !== '/api/dispositivi/scollega' && p !== '/api/dispositivi/sostituisci') return h.json({ errore: es ? 'No se encontró la página.' : 'non trovato' }, 404, intestazioni);
+  if (req.method !== 'POST') return h.json({ errore: es ? 'Método no permitido.' : 'Metodo non consentito.' }, 405, { ...intestazioni, allow: 'POST' });
   if (!stessaOrigineDispositivi(req)) return errore('origine');
   const body = await req.json().catch(() => null);
   if (!body || !idValido(body.id)) return errore('id');

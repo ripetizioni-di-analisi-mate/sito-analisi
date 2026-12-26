@@ -133,6 +133,8 @@ const s = lingua === 'fr' ? {
     const anteprima = pannello.querySelector<HTMLElement>('.assistente-anteprima')!;
     let immagine: string | null = null;
     const studio = document.querySelector<HTMLElement>('.testo-studio');
+    const spagnolo = pannello.dataset.lingua === 'es';
+    const titoloEsercizio = spagnolo ? /^ejercicio-/ : /^esercizio-/;
     let conversazione: Messaggio[] = [];
     let parte: HTMLElement | null = null;
     // Parte scelta con un tasto «Chiedi a Pi» accanto a un esercizio: vale finché lo studente non tocca un altro riquadro.
@@ -147,7 +149,7 @@ const s = lingua === 'fr' ? {
     function parti(): Parte[] {
       if (!studio) return [];
       const figli = [...studio.children] as HTMLElement[];
-      const esercizi = figli.filter((x) => x.tagName === 'H2' && /^esercizio-/.test(x.id));
+      const esercizi = figli.filter((x) => x.tagName === 'H2' && titoloEsercizio.test(x.id));
       if (esercizi.length) {
         return esercizi.map((h) => {
           const nodi: Element[] = [h];
@@ -268,7 +270,8 @@ const s = lingua === 'fr' ? {
     }
 
     // La conversazione resta salvata nel browser: cambiando pagina continua (per 24 ore).
-    const CHIAVE = 'pi-conversazione';
+    // La cronologia in spagnolo non deve riaprire automaticamente risposte in italiano.
+    const CHIAVE = spagnolo ? 'pi-conversazione-es' : 'pi-conversazione';
     function salva() {
       try { localStorage.setItem(CHIAVE, JSON.stringify({ t: Date.now(), m: conversazione.slice(-30) })); } catch {}
     }
@@ -394,7 +397,7 @@ const s = lingua === 'fr' ? {
             conversazione.push({ ruolo: 'assistente', testo: d.risposta });
             salva();
             aggiungi({ ruolo: 'assistente', testo: d.risposta });
-          } else errore(d.errore || 'Errore.');
+          } else errore(d.errore || (spagnolo ? 'Pi no ha respondido. Vuelve a intentarlo.' : 'Errore.'));
           if (typeof d.rimasti === 'number') rimasti.textContent = `${d.rimasti} ${testi.rimasti}.`;
         }
       } catch {
@@ -532,8 +535,8 @@ const s = lingua === 'fr' ? {
     if (sez === 'esercizi') {
       const tracce = [...document.querySelectorAll<HTMLElement>('section.traccia')];
       const singola = !tracce.length ? studio : null;
-      const domanda = inglese ? 'Give me a hint to start this exercise.' : 'Dammi un indizio per iniziare questo esercizio.';
-      const testoTasto = inglese ? 'Ask Pi for a hint' : 'Chiedi un indizio a Pi';
+      const domanda = spagnolo ? 'Dame una pista para empezar este ejercicio.' : inglese ? 'Give me a hint to start this exercise.' : 'Dammi un indizio per iniziare questo esercizio.';
+      const testoTasto = spagnolo ? 'Pide una pista a Pi' : inglese ? 'Ask Pi for a hint' : 'Chiedi un indizio a Pi';
       // Il tasto sta a destra nella riga «Mostra soluzione» (versione C scelta da Carmine il 04/11); senza soluzione, sotto l'esercizio.
       const metti = (corpo: HTMLElement, b: HTMLButtonElement, altrimenti: () => void) => {
         const sommario = corpo.querySelector<HTMLElement>(':scope > details.blocco-soluzione > summary');
@@ -550,12 +553,12 @@ const s = lingua === 'fr' ? {
         metti(singola, b, () => singola.after(b));
       }
     } else if (sez === 'esercizi-svolti' && studio) {
-      const titoli = [...studio.children].filter((x) => x.tagName === 'H2' && /^esercizio-/.test(x.id)) as HTMLElement[];
+      const titoli = [...studio.children].filter((x) => x.tagName === 'H2' && titoloEsercizio.test(x.id)) as HTMLElement[];
       for (const h of titoli) {
         const nodi: Element[] = [h];
         let n = h.nextElementSibling;
         while (n && n.tagName !== 'H2') { nodi.push(n); n = n.nextElementSibling; }
-        const b = tastoPi(inglese ? 'Ask Pi about this exercise' : 'Chiedi a Pi su questo esercizio', () => ({ el: h, titolo: h.textContent?.trim() || '', nodi }));
+        const b = tastoPi(spagnolo ? 'Pregunta a Pi sobre este ejercicio' : inglese ? 'Ask Pi about this exercise' : 'Chiedi a Pi su questo esercizio', () => ({ el: h, titolo: h.textContent?.trim() || '', nodi }));
         (nodi[nodi.length - 1] as HTMLElement).after(b);
       }
     }

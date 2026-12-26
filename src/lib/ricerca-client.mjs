@@ -20,6 +20,7 @@ export function materieVoce(voce, video = {}, collegamenti = {}) {
   if (collegate) return collegate;
   const parti = voce.h.split(/[?#]/, 1)[0].split('/').filter(Boolean);
   if (LINGUE_TRADOTTE.includes(parti[0])) parti.shift();
+  if (parti[1] && ['studio-guidato', 'formulari'].includes(parti[0])) return [parti[1]];
   return parti[0] === 'videocorsi' ? video[parti[1]] || [] : [parti[0] || ''];
 }
 
