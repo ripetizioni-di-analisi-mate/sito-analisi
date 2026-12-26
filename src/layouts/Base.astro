@@ -482,13 +482,16 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
     import { LINGUE_CATALOGO } from '../data/codici-lingua.mjs';
     import { medagliaLega } from '../scripts/medaglia-lega';
     import { caricaPercorsoStudio, leggiCatalogoStudio, prossimaAttivita } from '../lib/percorso-studio.mjs';
+    import { ANTEPRIME_GM } from '../data/anteprime-gm.mjs';
     // L'anteprima compare solo dopo la verifica GM; nessun ruolo viene dedotto
     // dall'acquisto di una materia, dal livello o da dati salvati nel browser.
+    // Con ANTEPRIME_GM spento (26/12/2026) i GM vedono le pagine come ogni altro studente:
+    // resta solo la classe conto-gm, senza effetti sull'aspetto, che tiene le loro prove fuori dai conteggi.
     const ingressiOrientamento = [...document.querySelectorAll<HTMLElement>('[data-orientamento-gm]')];
     if (ingressiOrientamento.length) {
       let richiestaOrientamento = 0;
       // html.gm-anteprima nasconde la vista classica dove c'è un'anteprima che la sostituisce (ProgrammaMateria.astro).
-      const nascondiOrientamento = () => { ingressiOrientamento.forEach((el) => { el.hidden = true; }); document.documentElement.classList.remove('gm-anteprima'); };
+      const nascondiOrientamento = () => { ingressiOrientamento.forEach((el) => { el.hidden = true; }); document.documentElement.classList.remove('gm-anteprima', 'conto-gm'); };
       async function verificaOrientamentoGM() {
         const richiesta = ++richiestaOrientamento;
         nascondiOrientamento();
@@ -496,8 +499,11 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
           const risposta = await fetch('/api/io', { credentials: 'same-origin', cache: 'no-store' });
           const io = risposta.ok ? await risposta.json() : null;
           if (richiesta === richiestaOrientamento && io?.gm === true) {
-            ingressiOrientamento.forEach((el) => { el.hidden = false; });
-            document.documentElement.classList.add('gm-anteprima');
+            document.documentElement.classList.add('conto-gm');
+            if (ANTEPRIME_GM) {
+              ingressiOrientamento.forEach((el) => { el.hidden = false; });
+              document.documentElement.classList.add('gm-anteprima');
+            }
           }
         } catch { /* Senza verifica gli ingressi restano nascosti. */ }
       }
