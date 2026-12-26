@@ -286,6 +286,8 @@ const gruppiEs: Record<string, string> = {
   // Pagamento annullato su Stripe: l'orario torna subito libero.
   const qs = new URLSearchParams(location.search);
   const annullata = qs.get('annullata');
+  // Arrivo dal riquadro delle lezioni in home (/prenota?orario=<inizio>): giorno e ora sono già scelti.
+  let orarioVoluto: number | null = /^\d{10,16}$/.test(qs.get('orario') || '') ? Number(qs.get('orario')) : null;
   const liberata = annullata
     ? fetch('/api/prenota/libera', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: annullata }) })
         .then((r) => {
@@ -336,8 +338,13 @@ const gruppiEs: Record<string, string> = {
         messaggio.append(contatto, '.');
         return;
       }
-      calendario(radice, d.orari as Orario[], (o) => { scelto = o; aggiornaRiepilogo(); }, es);
+      calendario(radice, d.orari as Orario[], (o) => { scelto = o; aggiornaRiepilogo(); }, es, orarioVoluto);
       paga.disabled = d.orari.length === 0;
+      if (orarioVoluto != null) {
+        if (!scelto) mostraAvviso(es ? 'El horario elegido ya no está disponible. Elige otro más abajo.' : 'L’orario scelto non è più libero. Scegline un altro qui sotto.', true);
+        orarioVoluto = null;
+        if (!annullata) history.replaceState(null, '', location.pathname);
+      }
     } catch {
       erroreCalendario(es ? 'No se pudieron cargar los horarios.' : 'Non è stato possibile caricare gli orari.');
     }
