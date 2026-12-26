@@ -126,6 +126,8 @@ import '../../styles/corso-dal-vivo.css';
         const invio = await fetch('/api/aula/iscriviti', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) }).catch(() => null);
         const esito = invio ? await invio.json().catch(() => ({})) : {};
         if (!invio || !invio.ok) { $('ci-errore').textContent = esito.errore || 'Qualcosa non ha funzionato. Riprova.'; ($('ci-invia') as HTMLButtonElement).disabled = false; return; }
+        // appena registrato: i promemoria «nessun corso» del browser non valgono più (richiamo nell'indice, riquadro delle lezioni in home)
+        try { localStorage.removeItem('rc-aula-nessuno'); localStorage.removeItem('lz-senza-aula'); sessionStorage.removeItem('rc-aula'); } catch { /* niente */ }
         location.href = esito.dove || '/corso-dal-vivo?c=' + encodeURIComponent(esito.corso);
       });
     })();

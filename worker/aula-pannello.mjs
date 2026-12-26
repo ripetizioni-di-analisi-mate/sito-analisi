@@ -1843,14 +1843,21 @@ function cliente() {
       else {
         // Link unico (23/12/2026, Carmine: «con un link che mando io, il ragazzo registrandosi si crea il profilo»):
         // lo studente compila tutto da solo e la sua aula nasce da sola; la scheda fatta a mano resta qui sotto.
-        const waLink = (l) => 'https://wa.me/?text=' + encodeURIComponent('Per le lezioni individuali registrati da questo link: ' + l);
+        // Messaggio da mandare a chiunque chieda una lezione individuale (26/12/2026, richiesta di Carmine): dice che ci si
+        // registra dal link e che cosa si trova nell'area personale. Niente prezzo: è quello concordato con lui.
+        const messaggioLink = (l) => 'Ciao! Per prenotare una lezione individuale con me ci si registra da questo link:\n' + l
+          + '\n\nCon la registrazione entri nella tua area personale del sito, dove:\n• scegli giorno e ora della lezione fra quelli liberi\n• entri in lezione su Google Meet'
+          + '\n• dopo ogni lezione trovi il video e il PDF\n• paghi le lezioni svolte, anche più lezioni insieme'
+          + '\n\nLa registrazione è gratuita. Se non hai ancora un account sul sito, lo crei in quel momento.';
+        const waLink = (l) => 'https://wa.me/?text=' + encodeURIComponent(messaggioLink(l));
         mostra('<h2>Nuovo studente individuale</h2>'
           + '<p style="font-size:14px;line-height:1.5;margin:6px 0 0">Manda questo link al ragazzo. Scrive lui nome, cognome, telefono, materia e dati per la fattura; la sua scheda nasce da sola, con la stanza di Meet e ' + euro(R.prezzo) + ' a lezione. Il link è lo stesso per tutti.</p>'
           + '<div class="copia" id="li-link">' + esc(Q.linkIndividuali || '') + '</div>'
-          + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="tasto" id="li-copia">Copia il link</button><a class="tasto chiaro" id="li-wa" target="_blank" rel="noopener" style="text-decoration:none" href="' + esc(waLink(Q.linkIndividuali || '')) + '">WhatsApp</a><button class="tasto chiaro" data-act="chiudi-dlg">Fatto</button></div>'
+          + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="tasto" id="li-copia">Copia il link</button><button class="tasto chiaro" id="li-msg">Copia il messaggio</button><a class="tasto chiaro" id="li-wa" target="_blank" rel="noopener" style="text-decoration:none" href="' + esc(waLink(Q.linkIndividuali || '')) + '">WhatsApp</a><button class="tasto chiaro" data-act="chiudi-dlg">Fatto</button></div>'
           + '<p style="font-size:12px;color:#64748b;line-height:1.5;margin:12px 0 0">Appena un ragazzo si registra lo trovi in Oggi, sotto «Nuovi studenti dal link». Se il link è finito a chi non doveva averlo: <button id="li-nuovo" style="all:unset;cursor:pointer;color:#1d4ed8;font-weight:600">crea un link nuovo</button> (quello di adesso smette di funzionare).</p>'
           + '<details style="margin-top:16px;border-top:1px solid #e5e7eb;padding-top:12px"><summary style="font-size:13px;font-weight:600;color:#475569;cursor:pointer">Oppure crea tu la scheda a mano</summary>' + modulo + '</details>');
         dlg.querySelector('#li-copia').onclick = (e) => { navigator.clipboard.writeText(dlg.querySelector('#li-link').textContent); e.target.textContent = 'Link copiato'; setTimeout(() => { e.target.textContent = 'Copia il link'; }, 1500); };
+        dlg.querySelector('#li-msg').onclick = (e) => { navigator.clipboard.writeText(messaggioLink(dlg.querySelector('#li-link').textContent)); e.target.textContent = 'Messaggio copiato'; setTimeout(() => { e.target.textContent = 'Copia il messaggio'; }, 1500); };
         dlg.querySelector('#li-nuovo').onclick = async (e) => {
           if (!confirm('Creo un link nuovo? Quello di adesso smette di funzionare: chi non si è ancora registrato dovrà usare il nuovo.')) return;
           e.target.style.pointerEvents = 'none';

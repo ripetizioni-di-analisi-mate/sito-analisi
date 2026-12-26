@@ -1,13 +1,17 @@
-// Riquadro «Prenota una lezione con Carmine» nella home (26/12/2026, richiesta di Carmine: usare lo spazio vuoto
+// Riquadro «Prenota la prossima lezione» nella home (26/12/2026, richiesta di Carmine: usare lo spazio vuoto
 // a destra, sotto il grafico delle abilità, per far prenotare le lezioni; versione B «Giorni e ore»).
-// Chi ha un'aula individuale con Carmine (ha ricevuto il suo link) prenota da qui senza pagamento, sul suo orario
-// (/api/aula/orario, lo stesso del riquadro dell'Account). Tutti gli altri vedono gli orari della prenotazione
-// a pagamento (/api/prenota/disponibilita) e passano a /prenota con giorno e ora già scelti.
+// Chi ha un'aula individuale con Carmine (si è registrato dal suo link) prenota da qui senza pagamento, sul suo orario
+// (/api/aula/orario, lo stesso del riquadro dell'Account).
 //
-// PER ORA SOLO PER GLI ACCOUNT GM (Carmine: «vai solo per GM»): con SOLO_GM = true il riquadro compare soltanto
-// dopo la verifica del ruolo con /api/io; per ogni altro visitatore la home resta com'era. Per aprirlo a tutti,
-// ospiti compresi: SOLO_GM = false (solo con l'ok di Carmine). Non dipende da ANTEPRIME_GM.
-const SOLO_GM = true;
+// CHI LO VEDE (PER_CHI). Carmine, 26/12/2026 sera, dopo l'anteprima GM: «deve essere visibile solo agli account che
+// hanno avuto il link di iscrizione da me».
+//   'aula'  = solo chi ha un'aula individuale attiva; per ogni altro account e per gli ospiti la home resta com'era
+//             (gli ospiti non fanno nessuna richiesta). Gli account GM lo vedono come prova, come il riquadro dell'Account.
+//   'tutti' = in più, chi non ha un'aula (ospiti compresi) vede gli orari della prenotazione a pagamento
+//             (/api/prenota/disponibilita) e passa a /prenota con giorno e ora già scelti. Pronto ma spento:
+//             si accende solo con l'ok di Carmine.
+const PER_CHI = 'aula';
+const SENZA_AULA = 'lz-senza-aula'; // promemoria nel browser: questo account non ha un'aula (vale 6 ore)
 const PER_PAGINA = 5; // giorni mostrati insieme nella fila
 
 const BREVI = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
@@ -55,7 +59,7 @@ function collocaOspite(el) {
   largo.addEventListener('change', metti);
 }
 
-async function riquadro(el, { gm, collegato }) {
+async function riquadro(el, { collegato }) {
   const prezzo = Number(el.dataset.prezzo) || 0, durata = durataTesto(Number(el.dataset.durata) || 60);
   // aula = risposta di /api/aula/orario (solo iscritti); sito = risposta di /api/prenota/disponibilita (letta quando serve)
   let aula = null, sito = null;
@@ -64,10 +68,11 @@ async function riquadro(el, { gm, collegato }) {
 
   async function leggiAula() {
     if (!collegato) return;
-    // chi di recente è risultato senza corsi (vedi richiamo-corso.mjs) non chiede l'orario a ogni visita della home
-    if (!gm) { try { if (Date.now() - Number(localStorage.getItem('rc-aula-nessuno') || 0) < 6 * 3600e3) return; } catch { /* niente */ } }
+    // chi di recente è risultato senza aula non chiede l'orario a ogni visita della home
+    try { if (Date.now() - Number(localStorage.getItem(SENZA_AULA) || 0) < 6 * 3600e3) return; } catch { /* niente */ }
     const d = await chiedi('/api/aula/orario');
     aula = d.attivo ? d : null;
+    try { if (aula) localStorage.removeItem(SENZA_AULA); else if (!d.errore) localStorage.setItem(SENZA_AULA, String(Date.now())); } catch { /* niente */ }
   }
   async function leggiSito() {
     if (!sito) sito = await chiedi('/api/prenota/disponibilita');
@@ -117,7 +122,7 @@ async function riquadro(el, { gm, collegato }) {
   function disegna() {
     const gg = giorni();
     el.innerHTML = `<section class="lz" aria-label="Lezioni con Carmine">${S.modo === 'aula' ? corpoAula(gg) : corpoPaga(gg)}
-      ${gm ? `<p class="lz-gm">Anteprima per gli account GM${haAula() ? ` · <button type="button" data-lz-vista>${S.modo === 'aula' ? 'Mostra come chi non ha un’aula' : 'Mostra come chi ha un’aula'}</button>` : ''}</p>` : ''}</section>`;
+      ${haAula() && !aula.corsi?.length ? '<p class="lz-gm">Vista GM: lo vedono solo gli studenti con un’aula individuale.</p>' : ''}</section>`;
     el.hidden = false;
   }
   async function mostra(modo) {
@@ -132,7 +137,6 @@ async function riquadro(el, { gm, collegato }) {
     if (b.dataset.lzGiorno) { S.giorno = b.dataset.lzGiorno; S.scelta = ''; S.errore = ''; return disegna(); }
     if (b.dataset.lzOra) { S.scelta = b.dataset.lzOra; S.errore = ''; S.avviso = ''; return disegna(); }
     if (b.dataset.lzPagina) { S.pagina += Number(b.dataset.lzPagina); S.giorno = ''; S.scelta = ''; S.errore = ''; return disegna(); }
-    if ('lzVista' in b.dataset) return mostra(S.modo === 'aula' ? 'paga' : 'aula');
     if ('lzPrenota' in b.dataset && S.modo === 'aula' && S.scelta) {
       const k = S.scelta;
       S.attesa = true; disegna();
@@ -147,21 +151,18 @@ async function riquadro(el, { gm, collegato }) {
   });
 
   await leggiAula();
-  // un account GM senza un'aula sua parte dalla vista di chi paga, quella che vedono tutti; l'altra si apre dal tasto in fondo
-  await mostra(haAula() && (aula.corsi?.length || !gm) ? 'aula' : 'paga');
+  if (haAula()) return mostra('aula');
+  if (PER_CHI === 'tutti') return mostra('paga');
+  // senza un'aula il riquadro resta vuoto e nascosto
 }
 
 export async function avviaLezioniHome() {
   if (avviaLezioniHome.fatto) return;
   avviaLezioniHome.fatto = true;
   const collegato = document.documentElement.classList.contains('collegato');
+  if (!collegato && PER_CHI !== 'tutti') return;
   const el = document.querySelector(`[data-lezioni-home="${collegato ? 'studente' : 'ospite'}"]`);
   if (!el) return;
-  let gm = false;
-  if (collegato && SOLO_GM) {
-    try { const r = await fetch('/api/io', { credentials: 'same-origin', cache: 'no-store' }); gm = r.ok && (await r.json())?.gm === true; } catch { /* senza verifica non è un GM */ }
-  }
-  if (SOLO_GM && !gm) return;
   if (!collegato) collocaOspite(el);
-  await riquadro(el, { gm: SOLO_GM && gm, collegato });
+  await riquadro(el, { collegato });
 }
