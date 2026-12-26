@@ -35,7 +35,7 @@ const es = lingua === 'es';
 const fr = lingua === 'fr';
 const localizzato = linguaCatalogo(lingua);
 const MATERIE = usa ? materieUsa : materieL(lingua).filter((m) => !localizzato || !m.attiva || paginaLocalizzata(lingua, `/${m.slug}`));
-const notaLingue = fr ? 'Le catalogue est en français. Chaque chapitre indique les langues dans lesquelles les supports sont disponibles.' : es ? 'El catálogo está en español. Cada tema indica en qué idiomas está disponible el material.' : 'Der Kurskatalog ist auf Deutsch. Die Sprache der Lernmaterialien steht beim jeweiligen Thema.';
+const notaLingue = fr ? 'Le catalogue est en français. Chaque chapitre indique les langues dans lesquelles les supports sont disponibles.' : es ? 'En todas las asignaturas puedes estudiar la teoría, consultar ejercicios resueltos y practicar con preguntas cronometradas en español.' : 'Der Kurskatalog ist auf Deutsch. Die Sprache der Lernmaterialien steht beim jeweiligen Thema.';
 const schedeDettagliate = lingua === 'it' || usa;
 // Nastro «Best seller» sull'angolo della scheda (versione C scelta da Carmine il 17/11/2026), solo nella home italiana.
 const bestSeller = (slug: string) => lingua === 'it' && !usa && BEST_SELLER.has(slug);

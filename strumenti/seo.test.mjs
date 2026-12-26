@@ -230,3 +230,21 @@ test('da ogni quiz in sitemap il selettore inglese apre una pagina esistente',
       }
     }
   });
+
+test('il menu e il piè di pagina offrono lo spagnolo sulle pagine comuni italiane e inglesi',
+  { skip: !existsSync('dist/es.html') }, async () => {
+    for (const pagina of ['', 'cerca', 'prezzi', 'chi-sono', 'contatti', 'accedi', 'account', 'formulari', 'teoremi', 'definizioni']) {
+      const destinazione = pagina ? '/es/' + pagina : '/es?lingua=es';
+      assert.ok(existsSync('dist' + destinazione.split('?')[0] + '.html'), destinazione);
+      for (const prefisso of ['', 'en']) {
+        const file = join('dist', (pagina ? join(prefisso, pagina) : prefisso || 'index') + '.html');
+        const html = await readFile(file, 'utf8');
+        for (const zona of ['header', 'footer']) {
+          const blocco = html.match(new RegExp('<' + zona + '\\b[^>]*>([\\s\\S]*?)</' + zona + '>'))?.[1] ?? '';
+          const scelta = [...blocco.matchAll(/<a\b[^>]*\bdata-lingua="es"[^>]*>Español<\/a>/g)];
+          assert.equal(scelta.length, 1, file + ' ' + zona);
+          assert.ok(scelta[0][0].includes('href="' + destinazione + '"'), file + ' ' + zona);
+        }
+      }
+    }
+  });

@@ -2,7 +2,7 @@
 export const MATERIE_EN: Record<string, { titolo: string; breve: string; descrizione: string; argomenti: Record<string, { titolo: string; breve: string }> }> = {
   'test-bocconi': {
     titolo: 'Bocconi Test', breve: 'Bocconi Test',
-    descrizione: 'Prepare for the standard Bocconi Online Test. Study mathematics, reading comprehension, numerical reasoning and critical thinking. Each chapter includes lessons, worked examples, practice exercises and explained quiz answers. Available in English and Italian.',
+    descrizione: 'Prepare for the standard Bocconi Online Test. Study mathematics, reading comprehension, numerical reasoning and critical thinking. Each chapter includes lessons, worked examples, practice exercises and explained quiz answers. Available in English, Italian and Spanish.',
     argomenti: {
       'numeri-e-algebra': { titolo: 'Numbers, sets and algebra', breve: 'Numbers and algebra' },
       'funzioni-e-geometria': { titolo: 'Functions, geometry and trigonometry', breve: 'Functions and geometry' },
@@ -31,7 +31,7 @@ export const MATERIE_EN: Record<string, { titolo: string; breve: string; descriz
   'matematica-semestre-filtro': {
     titolo: 'Mathematics foundations for the filter semester',
     breve: 'Mathematics foundations',
-    descrizione: 'Preparatory mathematics for the filter semester: calculations, proportions, powers, units, formulas, graphs, logarithms, trigonometry and vectors. Theory, worked examples, practice exercises and timed questions are available in English and Italian.',
+    descrizione: 'Preparatory mathematics for the filter semester: calculations, proportions, powers, units, formulas, graphs, logarithms, trigonometry and vectors. Theory, worked examples, practice exercises and timed questions are available in English, Italian and Spanish.',
     argomenti: {
       'calcolo-e-proporzioni': { titolo: 'Calculations, proportions and percentages', breve: 'Calculations and proportions' },
       'potenze-e-notazione-scientifica': { titolo: 'Powers, roots and scientific notation', breve: 'Powers and notation' },
@@ -484,7 +484,7 @@ export const MATERIE_EN: Record<string, { titolo: string; breve: string; descriz
   'logica-concorsi': {
     titolo: 'Logic for public exams',
     breve: 'Logic for exams',
-    descrizione: 'Logic for Italian public competitive exams and aptitude tests. Eight chapters cover sets, syllogisms, deduction, and numerical, verbal and spatial reasoning. Theory, worked examples, practice exercises and 720 timed questions are available in Italian and English. The combined public exam simulation runs in Italian.',
+    descrizione: 'Logic for Italian public competitive exams and aptitude tests. Eight chapters cover sets, syllogisms, deduction, and numerical, verbal and spatial reasoning. Theory, worked examples, practice exercises and 720 timed questions are available in English, Italian and Spanish. The combined public exam simulation runs in Italian.',
     argomenti: {
       'insiemi-e-venn': { titolo: 'Sets and Venn diagrams', breve: 'Sets and Venn' },
       'connettivi-e-negazioni': { titolo: 'Connectives, negations and implications', breve: 'Negations' },
@@ -533,7 +533,7 @@ export const MATERIE_EN: Record<string, { titolo: string; breve: string; descriz
   },
   'tolc-i': {
     titolo: 'TOLC-I (Engineering)', breve: 'TOLC-I',
-    descrizione: 'Preparation for the TOLC-I for Engineering: mathematics, logic, physics, chemistry, reading comprehension and English. Illustrated theory, worked exercises with explained steps and 810 five-option questions with explanations, in Italian and English. Section-timed simulations in Italian.',
+    descrizione: 'Preparation for the TOLC-I for Engineering: mathematics, logic, physics, chemistry, reading comprehension and English. Illustrated theory, worked exercises with explained steps and 810 five-option questions with explanations, in English, Italian and Spanish. Section-timed simulations in Italian.',
     argomenti: {
       'aritmetica-e-algebra': { titolo: 'Mathematics · Arithmetic and algebra', breve: 'Arithmetic and algebra' },
       geometria: { titolo: 'Mathematics · Plane, solid and coordinate geometry', breve: 'Geometry' },
@@ -549,7 +549,7 @@ export const MATERIE_EN: Record<string, { titolo: string; breve: string; descriz
   'tolc-e': { titolo: 'TOLC-E (Economics)', breve: 'TOLC-E', descrizione: 'The mathematics, logic and reading comprehension of the TOLC-E, the CISIA test for Economics degree programmes.', argomenti: {} },
   'tiec': {
     titolo: 'TIEC Cattolica (Economics)', breve: 'TIEC Cattolica',
-    descrizione: 'Prepare for the TIEC, the entrance test for economics programs at Università Cattolica. Five mathematics chapters cover the university’s syllabus, followed by logic, reading comprehension, and English. Lessons, worked examples, exercises, and four-option practice questions are available in English and Italian. The Italian-language mock test has 48 questions, a 60-minute time limit, and a minimum score for each section.',
+    descrizione: 'Prepare for the TIEC, the entrance test for economics programs at Università Cattolica. Five mathematics chapters cover the university’s syllabus, followed by logic, reading comprehension, and English. Lessons, worked examples, exercises, and four-option practice questions are available in English, Italian and Spanish. The Italian-language mock test has 48 questions, a 60-minute time limit, and a minimum score for each section.',
     argomenti: {
       'insiemi-numeri-e-percentuali': { titolo: 'Mathematics · Sets, numbers, and percentages', breve: 'Sets and percentages' },
       'potenze-esponenziali-e-logaritmi': { titolo: 'Mathematics · Powers, exponentials, and logarithms', breve: 'Powers and logarithms' },
@@ -563,7 +563,7 @@ export const MATERIE_EN: Record<string, { titolo: string; breve: string; descriz
   },
   'tolc-s': {
     titolo: 'TOLC-S (Science)', breve: 'TOLC-S',
-    descrizione: 'Preparation for the TOLC-S for science degrees: mathematics, reasoning and reading comprehension, biology, chemistry, physics, Earth science and English. Illustrated theory, worked exercises with explained steps and 1,080 five-option questions with explanations, in Italian and English. Section-timed simulations in Italian.',
+    descrizione: 'Preparation for the TOLC-S for science degrees: mathematics, reasoning and reading comprehension, biology, chemistry, physics, Earth science and English. Illustrated theory, worked exercises with explained steps and 1,080 five-option questions with explanations, in English, Italian and Spanish. Section-timed simulations in Italian.',
     argomenti: {
       'aritmetica-e-algebra': { titolo: 'Mathematics · Numbers, equations and algebra', breve: 'Numbers and algebra' },
       geometria: { titolo: 'Mathematics · Plane, solid and coordinate geometry', breve: 'Geometry' },
@@ -583,7 +583,7 @@ export const MATERIE_EN: Record<string, { titolo: string; breve: string; descriz
   'ofa-matematica': { titolo: 'Making up maths OFA', breve: 'Maths OFA', descrizione: 'The basic mathematics to review in order to clear the additional learning requirements (OFA) assigned after the admission test.', argomenti: {} },
   'fisica-semestre-filtro': {
     titolo: 'Physics for the Medicine filter semester', breve: 'Filter semester physics',
-    descrizione: 'Physics for Medicine, Dentistry and Veterinary Medicine: seven units based on the MUR 2026/2027 syllabus, covering measurement, mechanics, fluids, waves, thermodynamics, electromagnetism and optics. Illustrated theory, worked examples, practice exercises with solutions and 630 explained questions, in Italian and English.',
+    descrizione: 'Physics for Medicine, Dentistry and Veterinary Medicine: seven units based on the MUR 2026/2027 syllabus, covering measurement, mechanics, fluids, waves, thermodynamics, electromagnetism and optics. Illustrated theory, worked examples, practice exercises with solutions and 630 explained questions, in English, Italian and Spanish.',
     argomenti: {
       'metodi-della-fisica': { titolo: 'Methods of physics, quantities and vectors', breve: 'Methods and vectors' },
       'meccanica': { titolo: 'Mechanics of particles and systems', breve: 'Mechanics' },
