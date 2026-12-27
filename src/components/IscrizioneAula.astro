@@ -99,7 +99,7 @@ const { sito = false } = Astro.props;
     // chi ha già la sua aula individuale completa soltanto i dati: la materia non serve
     if (nuovo && !d.iscritto) { $('ci-materia-riga').hidden = false; campo('ci-materia').required = true; }
     $('ci-condizioni').textContent = nuovo
-      ? sito ? `Una lezione costa ${euro(c.prezzo)} e si paga dal sito dopo averla fatta, non alla prenotazione. Se hai un imprevisto disdici dal tuo account fino all’inizio della lezione. Un’ora prenotata e non disdetta conta come lezione svolta.`
+      ? sito ? `Una lezione costa ${euro(c.prezzo)} e si paga dal sito dopo averla fatta, non alla prenotazione. Se hai un imprevisto disdici dal tuo account fino all’inizio della lezione. Un’ora prenotata e non disdetta conta come lezione svolta. Fino al primo pagamento puoi avere una sola lezione prenotata alla volta.`
       : 'Dal tuo account prenoti l’ora della lezione ed entri in lezione; dopo ogni lezione trovi lì il video e il PDF. Le lezioni svolte si pagano dal sito, al prezzo concordato con Carmine, anche più lezioni insieme.'
       : c.tipo === 'gruppo'
       ? `${euro(c.prezzo)} a lezione, con bonifico ogni ${c.ogni} lezioni. La prima lezione la paghi solo se decidi di continuare. Puoi lasciare il corso quando vuoi: paghi solo le lezioni fatte fino a quel giorno, anche quelle a cui non hai partecipato.`

@@ -20,6 +20,7 @@ const erroriEs = {
   accesso: 'Vuelve a iniciar sesión.',
   'Scegli un’ora.': 'Elige una hora.',
   'Quest’ora non è più libera. Scegline un’altra.': 'Esta hora ya no está disponible. Elige otra.',
+  'Fino al primo pagamento puoi avere una sola lezione prenotata alla volta.': 'Hasta el primer pago solo puedes tener una clase reservada a la vez.',
   'Quest’ora è già passata.': 'Esta hora ya ha pasado.',
   'Hai già molte lezioni prenotate: prima di prenotarne altre scrivi a Carmine.': 'Ya tienes muchas clases reservadas. Escribe a Carmine antes de reservar más.',
   'La prenotazione delle lezioni non è attiva per il tuo account.': 'Tu cuenta no tiene activa la reserva de clases.',
@@ -113,13 +114,14 @@ export async function riquadroPrenota(el) {
       </div>`).join('')}
       ${mie.length ? `<h3 class="cdv-sez">${testo('Lezioni prenotate', 'Clases reservadas')} <span>${mie.length}</span></h3><ul class="pl-mie">${mie.map((m) => `<li><span><b>${esc(giornoLungo(m.k.slice(0, 10)))}</b>, ${fascia(m.k)}${m.materia ? ' · ' + esc(m.materia) : ''}${m.prima ? ` · <i class="pl-attesa">${testo('da confermare', 'por confirmar')}</i>` : ''}</span>
         ${m.disdici ? `<button type="button" data-pl-disdici="${esc(m.id)}"${S.disdetta === m.id ? ' class="si"' : ''}>${S.disdetta === m.id ? testo('Confermi la disdetta?', '¿Cancelar la clase?') : testo('Disdici', 'Cancelar')}</button>` : `<small>${testo('in corso', 'en curso')}</small>`}</li>`).join('')}</ul>` : ''}
+      ${d.limite ? `<p class="cdv-nota">${testo('Fino al primo pagamento puoi avere una sola lezione prenotata alla volta. Per cambiare ora disdici quella che hai e prenotane un’altra. Un’ora prenotata e non disdetta conta come lezione svolta.', 'Hasta el primer pago solo puedes tener una clase reservada a la vez. Para cambiar la hora, cancela la que tienes y reserva otra. Si no cancelas la reserva, la clase cuenta como impartida.')}</p>` : `
       <h3 class="cdv-sez">${testo('Scegli giorno e ora', 'Elige el día y la hora')}</h3>
       <p class="pl-avviso" role="note"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5 2.6 20h18.8L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>${testo('La prenotazione è senza pagamento. Se hai un imprevisto puoi disdire da qui fino all’inizio della lezione.', 'No tienes que pagar al reservar. Si te surge un imprevisto, puedes cancelar la reserva aquí antes de que empiece la clase.')} <b>${testo('Un’ora prenotata e non disdetta conta come lezione svolta.', 'Si no cancelas la reserva, la clase cuenta como impartida.')}</b></span></p>
       ${d.liberi.length ? `<div class="pl-pc">${tabella(mie, st)}</div>
       <div class="pl-tel">${barraSett(st.lun, giornoPiu(st.lun, 5), st.quante)}${giorni.length ? `<div class="pl-giorni" role="group" aria-label="${testo('Giorno', 'Día')}">${giorni.map((g) => `<button type="button" data-pl-giorno="${g}" aria-pressed="${g === S.giorno}"><small>${BREVI[giornoSett(g)]}</small><b>${+g.slice(8)}</b><small>${MESI[+g.slice(5, 7) - 1].slice(0, 3)}</small></button>`).join('')}</div>
       <p class="pl-giorno-t">${testo('Ore libere di', 'Horas disponibles para el')} ${esc(giornoLungo(S.giorno))}</p>
       <div class="pl-ore" role="group" aria-label="${testo('Ora', 'Hora')}">${ore.map((k) => `<button type="button" data-pl-ora="${k}" aria-pressed="${k === S.scelta}">${k.slice(11)}:00</button>`).join('')}</div>` : `<p class="cdv-nota">${testo('In questa settimana non ci sono ore libere.', 'No hay horas disponibles esta semana.')}</p>`}</div>`
-    : `<p class="cdv-nota">${testo('In queste settimane non ci sono ore libere.', 'No hay horas disponibles estas semanas.')}</p>`}
+    : `<p class="cdv-nota">${testo('In queste settimane non ci sono ore libere.', 'No hay horas disponibles estas semanas.')}</p>`}`}
       ${S.scelta ? `<div class="cdv-conferma"><p>${testo('Lezione di', 'Clase del')} <b>${esc(giornoLungo(S.scelta.slice(0, 10)))}, ${fascia(S.scelta)}</b>.</p>
         ${d.corsi.length > 1 ? `<p><label>${testo('Corso', 'Curso')} <select data-pl-corso>${d.corsi.map((c) => `<option value="${esc(c.id)}"${c.id === S.corso ? ' selected' : ''}>${esc(c.materia || c.nome)}</option>`).join('')}</select></label></p>` : ''}
         <div><button type="button" class="ok" data-pl-conferma${S.attesa ? ' disabled' : ''}>${testo('Prenota', 'Reservar')}</button><button type="button" data-pl-annulla>${testo('Annulla', 'Cancelar')}</button></div></div>` : ''}

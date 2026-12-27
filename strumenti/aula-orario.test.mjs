@@ -636,3 +636,24 @@ test('impegni di Google su un anno: richieste divise in tratti di 8 settimane, s
     assert.ok(tratti.every(([x, y], i) => y - x <= 56 * giorno && (!i || x === tratti[i - 1][1])));
   } finally { globalThis.fetch = vero; }
 });
+
+test('registrato dal sito: una sola lezione prenotata alla volta fino al primo pagamento', () => {
+  const t = archivio();
+  const iscrivi = (codice, nome) => t.aula('/aula-iscrivi-link', { codice, email: nome + '@x.it', nome, cognome: 'Rossi', telefono: '3331112222', google: nome + '@gmail.com', fatturazione: {}, materia: 'Analisi 1', oggi: '2027-01-13' });
+  const s = iscrivi('sito', 'sara'), l = iscrivi(t.aula('/aula-invito-individuali').codice, 'luca');
+  const pren = (x, nome, k, adesso = ADESSO) => t.aula('/aula-orario-prenota', { studente: x.studente, email: nome + '@x.it', k, adesso });
+  const limite = (x, nome, adesso = ADESSO) => t.aula('/aula-orario-liberi', { studente: x.studente, email: nome + '@x.it', adesso }).limite;
+  assert.equal(limite(s, 'sara'), false);
+  const prima = pren(s, 'sara', '2027-01-14T15');
+  assert.equal(prima.ok, true); assert.equal(limite(s, 'sara'), true);
+  assert.equal(pren(s, 'sara', '2027-01-14T16').motivo, 'prima');
+  // disdetta: può riprenotare; a lezione cominciata può prenotare la successiva
+  t.aula('/aula-orario-disdici', { id: prima.id, studente: s.studente, adesso: ADESSO });
+  assert.equal(pren(s, 'sara', '2027-01-14T16').ok, true);
+  assert.equal(limite(s, 'sara', O.istanteDa('2027-01-14T16') + 60000), false);
+  // un pagamento registrato toglie il limite
+  t.o.sql.exec("INSERT INTO aula_pagamenti (id, studente, corso, importo, data, fonte) VALUES ('p1', ?, ?, 40, '2027-01-13', 'stripe')", s.studente, s.corso);
+  assert.equal(limite(s, 'sara'), false); assert.equal(pren(s, 'sara', '2027-01-14T17').ok, true);
+  // chi arriva dal link mandato da Carmine non ha limite
+  assert.equal(pren(l, 'luca', '2027-01-15T15').ok, true); assert.equal(pren(l, 'luca', '2027-01-15T16').ok, true);
+});

@@ -319,6 +319,15 @@ function datiSpostamento(o, p, k, prima, proposta) {
 }
 
 // Rotte interne del Durable Object. Restituisce null se il percorso non è suo.
+// Chi si è registrato da solo dal sito (/prenota, aula_corsi.dal_sito = 1) può avere una sola lezione prenotata alla volta finché
+// non risulta un suo pagamento (27/12/2026, scelta A di Carmine: così uno sconosciuto non gli blocca l'agenda). Dopo il primo
+// pagamento, con la carta o segnato da Carmine, vale il tetto di tutti. Le lezioni inserite da Carmine non contano.
+export function limiteDalSito(o, studente, corsi, adesso) {
+  if (!studente || !corsi.length || !corsi.every((x) => o.riga('SELECT dal_sito FROM aula_corsi WHERE id = ?', x.id)?.dal_sito)) return false;
+  if (o.riga('SELECT 1 AS si FROM aula_pagamenti WHERE studente = ? AND importo > 0', studente)) return false;
+  return Boolean(o.riga("SELECT 1 AS si FROM aula_prenotazioni WHERE stato = 'prenotata' AND da = 'studente' AND inizio > ? AND studente = ?", adesso, studente));
+}
+
 export function archivioOrario(o, pathname, c = {}) {
   const ora = new Date().toISOString();
   const adesso = Number(c.adesso) || Date.now();
@@ -413,7 +422,7 @@ export function archivioOrario(o, pathname, c = {}) {
         .map((p) => ({ id: p.id, k: p.k, corso: p.corso || '', materia: p.materia || '', disdici: p.inizio - s.regole.disdetta * ORA_MS > adesso,
           // proposta di spostamento di Carmine: prima = ora di prima; annulla = l'ora di prima è già passata, quindi rifiutando la lezione si annulla
           ...(p.sposta_da ? { prima: p.sposta_da, annulla: istanteDa(p.sposta_da) <= adesso } : {}) }));
-      return { attivo: true, prova: s.aperto === 'gm', corsi: corsi.map(({ id, nome, materia }) => ({ id, nome, materia })), liberi, mie, ore: [...righe].sort((x, y) => x - y), giorni: [...colonne], feste, regole: s.regole, adesso: chiaveDa(adesso) };
+      return { attivo: true, prova: s.aperto === 'gm', limite: limiteDalSito(o, c.studente, corsi, adesso), corsi: corsi.map(({ id, nome, materia }) => ({ id, nome, materia })), liberi, mie, ore: [...righe].sort((x, y) => x - y), giorni: [...colonne], feste, regole: s.regole, adesso: chiaveDa(adesso) };
     }
     case '/aula-orario-prenota': { // disponibilità e inserimento insieme: due studenti non prendono la stessa ora
       const s = cfg(), corsi = corsiIndividuali(o, c.studente);
@@ -427,6 +436,7 @@ export function archivioOrario(o, pathname, c = {}) {
       const future = o.riga(`SELECT COUNT(*) AS n FROM aula_prenotazioni WHERE stato = 'prenotata' AND inizio > ? AND ${corso ? 'studente = ?' : 'studente IS NULL AND email = ?'}`,
         adesso, corso ? c.studente : c.email || '').n;
       if (future >= ORARIO.maxFuture) return { ok: false, motivo: 'troppe' };
+      if (limiteDalSito(o, c.studente, corsi, adesso)) return { ok: false, motivo: 'prima' };
       const id = nuovoId(), inizio = istanteDa(c.k);
       o.sql.exec(`INSERT INTO aula_prenotazioni (id, k, inizio, fine, studente, corso, email, nome, stato, da, creato, aggiornato)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'prenotata', ?, ?, ?)`, id, c.k, inizio, inizio + ORA_MS, corso ? c.studente : null, corso ? corso.id : null,

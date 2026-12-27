@@ -195,6 +195,7 @@ export async function apiOrarioStudente(req, env, ctx, p, { aDO, json, io, id, p
     const nome = (io.nome || '').trim() || io.email;
     const r = await aDO(env, '/aula-orario-prenota', { ...chi, k, corso: String(c.corso || ''), nome });
     if (!r.ok) return json({ errore: r.motivo === 'occupata' ? 'Quest’ora non è più libera. Scegline un’altra.' : r.motivo === 'passata' ? 'Quest’ora è già passata.'
+      : r.motivo === 'prima' ? 'Fino al primo pagamento puoi avere una sola lezione prenotata alla volta.'
       : r.motivo === 'troppe' ? 'Hai già molte lezioni prenotate: prima di prenotarne altre scrivi a Carmine.' : 'La prenotazione delle lezioni non è attiva per il tuo account.', occupata: r.motivo === 'occupata' }, r.motivo === 'accesso' ? 403 : 409, privato);
     // l'evento nel calendario di Carmine: se Google non risponde la prenotazione resta valida
     const evento = await creaEvento(env, aDO, r, nome).catch(registra('evento'));

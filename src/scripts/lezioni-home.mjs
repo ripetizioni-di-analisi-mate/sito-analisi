@@ -92,6 +92,7 @@ async function riquadro(el, { collegato }) {
       <p class="lz-r">${prossima ? `Prossima lezione: <b>${esc(giornoBreve(prossima.k.slice(0, 10)))}, ${+prossima.k.slice(11)}:00</b>${prossima.prima ? ' · <a href="/account#prenota-lezione">da confermare</a>'
         : corso ? ` · <a href="/aula/entra/${encodeURIComponent(corso)}" target="_blank" rel="noopener">Entra in lezione</a>` : ''}` : 'Senza pagamento alla prenotazione.'}</p>
       ${S.avviso ? `<p class="lz-ok" role="status">${esc(S.avviso)}</p>` : ''}`;
+    if (aula.limite) return su + '<p class="lz-nota">Fino al primo pagamento puoi avere una sola lezione prenotata alla volta. Si disdice dall’<a href="/account#prenota-lezione">Account</a>.</p>';
     if (!gg.length) return su + '<p class="lz-nota">In queste settimane non ci sono ore libere.</p>';
     const giorniOre = fila(gg), scelta = scelto(gg);
     const tasto = !scelta ? '' : (aula.corsi?.length || 0) > 1
