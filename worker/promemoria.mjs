@@ -85,7 +85,7 @@ export function componiPromemoria(r, catalogo, linkNo) {
     lingua: l, subject: oggetto, titolo: oggetto, anteprima: scelto.testo,
     categoria: l === 'es' ? 'Tu progreso en el estudio' : l === 'en' ? 'Your study progress' : 'Il tuo percorso di studio',
     righe: [T.saluto(nome), apertura, scelto.testo].filter(Boolean),
-    dopo: [scelto.ferma].filter(Boolean),
+    dopo: [scelto.ferma].filter(Boolean), pulsantePrima: Boolean(scelto.ferma),
     scheda: {
       etichetta: nomi?.titoloM,
       valore: `${T.livello(st.livello)} · ${nomeRango(st.livello, l)} · ${st.fascia}`,
