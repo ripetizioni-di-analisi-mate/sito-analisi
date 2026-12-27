@@ -1,4 +1,13 @@
 ---
-import Prenota from '../../viste/Prenota.astro';
+// «Lezione individuale» del sito. Dal 27/12/2026 (Carmine) non si paga alla prenotazione: la pagina è lo stesso modulo del link
+// che lui manda agli studenti individuali. La versione spagnola (/es/prenota) resta quella con il pagamento (src/viste/Prenota.astro),
+// perché serve anche a chi non ha il codice fiscale italiano.
+import Base from '../../layouts/Base.astro';
+import IscrizioneAula from '../../components/IscrizioneAula.astro';
+import { LEZIONI } from '../../data/lezioni';
 ---
-<Prenota lingua="it" />
+<Base lingua="it" titolo="Prenota una lezione" percorso={[{ titolo: 'Ripetizioni online', href: '/ripetizioni-analisi' }, { titolo: 'Prenota una lezione' }]}
+  descrizione={`Prenota una lezione individuale di matematica con Carmine Tornincasa. Ti registri, scegli giorno e ora e paghi dopo la lezione. Un’ora su Google Meet, ${LEZIONI.prezzo} €.`}
+  seo={{ titolo: 'Prenota una lezione individuale online | Ripetizioni di Analisi', senzaInglese: true }}>
+  <IscrizioneAula sito />
+</Base>

@@ -14,8 +14,8 @@ const domande: [string, string][] = [
   ['Posso seguire il corso di gruppo se ho lacune di base?', 'Sì, il corso è pensato anche per chi parte con delle lacune. Per i prerequisiti c’è anche il Precorso sul sito.'],
   ['Devo seguire tutto il corso?', 'No, non c’è alcun vincolo: si può seguire anche solo una parte delle lezioni.'],
   ['Quanto costa il corso di gruppo?', 'Ogni lezione costa 15 €. Il pagamento avviene ogni cinque o sei lezioni svolte.'],
-  ['Quanto costa una lezione individuale?', 'Una lezione individuale di un’ora costa 40 €, pagata online al momento della prenotazione.'],
-  ['Come si prenota una lezione individuale?', 'Si prenota dalla pagina Prenota una lezione, scegliendo materia, giorno e ora; il pagamento avviene online al momento della prenotazione.'],
+  ['Quanto costa una lezione individuale?', 'Una lezione individuale di un’ora costa 40 € e si paga online dopo averla fatta.'],
+  ['Come si prenota una lezione individuale?', 'Ci si registra dalla pagina Prenota una lezione e si scelgono giorno e ora dal proprio account. Alla prenotazione non si paga nulla: il pagamento avviene online dopo la lezione.'],
   ['Come ci si iscrive a un corso di gruppo?', 'Ci si iscrive dalla pagina Corsi di gruppo e si aspetta che il gruppo si formi; nel frattempo si possono inviare le tracce d’esame e la data dell’esame.'],
 ];
 
@@ -50,7 +50,7 @@ const schema = [
 
     <h2>Lezioni individuali</h2>
     <p>La lezione è costruita sulla preparazione dello studente e sul programma del suo corso. Di solito si parte dalle prove d’esame del docente e si lavora sugli argomenti che servono per quell’esame.</p>
-    <p>Una lezione dura un’ora e costa {LEZIONI.prezzo} €. Giorno e ora si scelgono tra gli orari liberi nella pagina <a href="/prenota">Prenota una lezione</a>; il pagamento avviene online al momento della prenotazione.</p>
+    <p>Una lezione dura un’ora e costa {LEZIONI.prezzo} €. Ci si registra dalla pagina <a href="/prenota">Prenota una lezione</a> e si scelgono giorno e ora tra gli orari liberi del proprio account. Il pagamento avviene online dopo la lezione.</p>
 
     <h2>Corsi di gruppo</h2>
     <p>I corsi coprono Analisi matematica 1, Analisi matematica 2 e Matematica generale. Il programma si organizza sulle prove d’esame inviate dagli iscritti, con due o tre incontri settimanali da un’ora. Un corso di Analisi 1 dura circa 30 lezioni, uno di Analisi 2 circa 20. Le lezioni sono registrate, quindi una lezione persa si recupera con la registrazione. Ogni lezione costa {PREZZO_GRUPPO} € e si paga ogni cinque o sei lezioni svolte, senza vincolo di seguire tutto il corso. Ci si iscrive dalla pagina <a href="/corsi-di-gruppo">Corsi di gruppo</a> e si aspetta che il gruppo si formi; il numero di telefono serve per il gruppo WhatsApp del corso.</p>
