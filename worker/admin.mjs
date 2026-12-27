@@ -1558,7 +1558,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       lega: ['Sorpasso in lega', 'Al primo sorpasso della settimana (al massimo una a settimana).'],
       'offerta-24h': ['Offerta 24 ore ai nuovi iscritti', 'Dal riquadro qui sopra, una volta per iscritto.'],
       // Saluto di Carmine (23/12/2026, worker/saluto-iscritti.mjs): le risposte si leggono in /admin/risposte.
-      saluto: ['Saluto ai nuovi iscritti', 'Circa un’ora dopo l’iscrizione, una volta sola, a chi si iscrive in italiano e non ha materie. Vale per chi si iscrive dopo l’accensione.'],
+      saluto: ['Saluto ai nuovi iscritti', 'Circa un’ora dopo l’iscrizione, di giorno, una volta sola, a chi si iscrive in italiano e non ha materie. Per mandarlo a chi è già iscritto: «Risposte degli studenti».'],
     };
     const formatoData = new Intl.DateTimeFormat('it-IT', { dateStyle: 'medium', timeZone: 'Europe/Rome' });
     const formatoOra = new Intl.DateTimeFormat('it-IT', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Rome' });
