@@ -6,7 +6,7 @@ import { componiPromemoria } from './promemoria.mjs';
 import { componiAvvisoLega } from './avvisi-lega.mjs';
 import { contaPromozioniOggi } from './promozioni-email.mjs';
 import { registraAvvioEmail, registraInviiEmail, storicoEmail } from './storico-email.mjs';
-import { MAX_SALUTI, TIPO_SALUTO, candidatiSaluto, componiSaluto, contaRisposte, mittenteSaluto } from './saluto-iscritti.mjs';
+import { salutiOgniOra, TIPO_SALUTO, candidatiSaluto, componiSaluto, contaRisposte, mittenteSaluto } from './saluto-iscritti.mjs';
 
 const GIORNO = 86400000;
 const ORA = GIORNO / 24;
@@ -30,7 +30,7 @@ const SALITA = { '2026-12-27': 150, '2026-12-28': 250, '2026-12-29': 400, '2026-
 const maxStudio = (env) => Math.min(Number(env.STUDIO_MAX_GIORNO) || MAX_AUTOMATICHE, SALITA[giornoDi(Date.now())] ?? Infinity);
 // Il saluto di Carmine ha un posto suo nella giornata (27/12/2026): i promemoria di studio usano già tutti i 40 invii,
 // quindi con un tetto comune il saluto sarebbe partito di notte, in coda ai promemoria, o non sarebbe partito affatto.
-// Resta il limite complessivo del sito (tettoEmail). MAX_SALUTI è in worker/saluto-iscritti.mjs.
+// Scelta di Carmine del 27/12/2026: 20 saluti ogni ora e nessun limite al giorno (salutiOgniOra in worker/saluto-iscritti.mjs).
 // Il saluto e i promemoria di studio partono solo di giorno, dalle 8 alle 21 in Italia.
 const ORE_SALUTO = [8, 21];
 const oraItaliana = (t) => Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Rome' }).format(t));
@@ -367,7 +367,8 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
   }
   accodaSaluti(ar, ora);
 
-  // Posti rimasti oggi: uno per il saluto (MAX_SALUTI) e uno per le altre email automatiche (MAX_AUTOMATICHE).
+  // Posti rimasti: per il saluto quelli dell'ora in corso, per le altre email automatiche quelli del giorno (maxStudio).
+  // Si conta per ora di orologio: alle 17 (ora solare) ci sono due giri, quello giornaliero e quello orario.
   const quota = () => {
     const dalle = Date.parse(oggi);
     const conta = (segno) => ar.riga(`SELECT COUNT(*) AS n FROM email_automatiche
@@ -379,17 +380,19 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
     const prom = Math.max(0, (ar.riga('SELECT COUNT(*) AS n FROM promemoria WHERE giorno = ?', oggi)?.n || 0) - automatici);
     const lega = ar.riga("SELECT COUNT(*) AS n FROM email_inviate WHERE tipo = 'lega' AND inviato >= ?", Date.parse(oggi))?.n || 0;
     const resto = tettoEmail(ar.env) - saluti - altre - rec - prom - lega - contaPromozioniOggi(ar, Date.now());
-    const massimo = Number(ar.env.SALUTI_MAX_GIORNO) || MAX_SALUTI;
+    const inizioOra = Math.floor(Date.now() / ORA) * ORA;
+    const salutiOra = ar.riga(`SELECT COUNT(*) AS n FROM email_automatiche
+      WHERE (inviato >= ? OR (stato = 'invio' AND iniziato >= ?)) AND tipo = ?`, inizioOra, inizioOra, TIPO_SALUTO)?.n || 0;
     return {
-      saluti: Math.max(0, Math.min(massimo - saluti, resto)),
+      saluti: Math.max(0, salutiOgniOra(ar.env) - salutiOra),
       altre: Math.max(0, Math.min(maxStudio(ar.env) - altre, resto)),
     };
   };
   const diGiorno = Number(oraDiSaluto(ora));
   if (diGiorno) accodaStudio(ar, ora, quota().altre);
   let inviati = 0;
-  // Per giro orario: 6 saluti e 6 promemoria, di più quando i tetti del giorno sono alti, così partono tutti entro sera.
-  const giro = { saluti: Math.max(6, Math.ceil((Number(ar.env.SALUTI_MAX_GIORNO) || MAX_SALUTI) / 10)), altre: Math.max(6, Math.ceil(maxStudio(ar.env) / 8)) };
+  // Per giro orario: i saluti dell'ora e almeno 6 promemoria, di più quando il tetto del giorno è alto, così partono tutti entro sera.
+  const giro = { saluti: salutiOgniOra(ar.env), altre: Math.max(6, Math.ceil(maxStudio(ar.env) / 8)) };
   while (abilitati.length && giro.saluti + giro.altre > 0) {
     // Il saluto aspetta il giorno anche se era già stato preso in carico; gli altri flussi ripartono a ogni ora.
     // Prima i nuovi iscritti, poi la coda dell'invio una tantum agli iscritti di prima (riferimento = 1).

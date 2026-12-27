@@ -275,43 +275,48 @@ test('il saluto si manda anche agli iscritti di prima, scelti per periodo e con 
   assert.equal(e.oggi, 3);
 });
 
-test('i saluti partono di giorno, al massimo 40 al giorno, prima i nuovi iscritti', async (t) => {
+test('partono 20 saluti ogni ora, di giorno, senza limite al giorno, prima i nuovi iscritti', async (t) => {
   const b = banco(t);
-  const saluti = () => b.invii.filter((m) => m.reply_to);   // senza i promemoria di studio, che partono a parte   // 23 dicembre, le 11 in Italia
-  for (let i = 0; i < 50; i++) b.utente(`vecchio${i}@esempio.test`, { creato: b.ora - (2 + i) * GIORNO / 2 });
-  // i promemoria di studio hanno già usato i loro 40 invii di oggi: il saluto ha un posto suo
-  for (let i = 0; i < 40; i++) b.db.prepare(`INSERT INTO email_automatiche (id, email, tipo, evento, materia, prossimo, scadenza, stato, inviato)
-    VALUES (?, ?, 'studio', ?, 'analisi-1', ?, ?, 'inviata', ?)`).run('s' + i, `studia${i}@esempio.test`, 'e' + i, b.ora, b.ora + GIORNO, b.ora - ORA);
+  b.env.EMAIL_PAUSA_MS = '0';
+  const saluti = () => b.invii.filter((m) => m.reply_to);   // senza i promemoria di studio, che partono a parte
+  // 23 dicembre, le 11 in Italia. Il limite complessivo del sito (90 senza variabile) non ferma i saluti.
+  for (let i = 0; i < 300; i++) b.utente(`vecchio${i}@esempio.test`, { creato: b.ora - (24 + i) * ORA });
   await b.api('/saluto-recenti', { giorni: 30 });
   await b.giro();
-  assert.equal(saluti().length, 6, 'sei per giro');
+  assert.equal(saluti().length, 20, 'venti per ora');
   assert.equal(saluti()[0].to[0], 'vecchio0@esempio.test');
+  b.avanza(30 * 60000); await b.giro(true);
+  assert.equal(saluti().length, 20, 'un secondo giro nella stessa ora non ne aggiunge');
 
   b.utente('nuova@esempio.test', { nome: 'Nuova' });
-  b.avanza(ORA + 60000); await b.giro();
-  assert.equal(saluti()[6].to[0], 'nuova@esempio.test', 'la nuova iscritta passa davanti alla coda');
-  assert.equal(saluti().length, 12);
+  b.avanza(ORA + 60000); await b.giro();   // le 12:31
+  assert.equal(saluti()[20].to[0], 'nuova@esempio.test', 'la nuova iscritta passa davanti alla coda');
+  assert.equal(saluti().length, 40);
 
-  for (let i = 0; i < 8; i++) { b.avanza(ORA); await b.giro(); }   // fino alle 20 in Italia
-  assert.equal(saluti().length, 40, 'tetto del giorno');
-  assert.equal((await b.api('/saluto-elenco')).coda, 11);
+  for (let i = 0; i < 8; i++) { b.avanza(ORA); await b.giro(); }   // fino alle 20:31 in Italia
+  assert.equal(saluti().length, 200, 'dieci ore da venti, nessun tetto del giorno');
+  assert.equal(new Set(saluti().map((m) => m.to[0])).size, 200, 'una volta sola a persona');
+  assert.equal((await b.api('/saluto-elenco')).coda, 101);
+  const html = await (await b.apri(SITO + '/admin/risposte', { headers: { cookie: await cookieAdmin(b) } })).text();
+  assert.match(html, /Partono 20 saluti ogni ora, prima i nuovi iscritti e poi la coda, che si svuota in circa un giorno\./);
+  assert.doesNotMatch(html, /al massimo/);
 
-  b.avanza(4 * ORA); await b.giro();   // mezzanotte in Italia: giorno nuovo, ma è notte
-  b.avanza(4 * ORA); await b.giro();   // le 4
-  assert.equal(saluti().length, 40, 'di notte nessun saluto');
-  b.avanza(5 * ORA); await b.giro();   // le 9
-  assert.equal(saluti().length, 46);
+  b.avanza(4 * ORA); await b.giro();   // mezzanotte e mezza
+  b.avanza(4 * ORA); await b.giro();   // le 4:31
+  assert.equal(saluti().length, 200, 'di notte nessun saluto');
+  b.avanza(5 * ORA); await b.giro();   // le 9:31
+  assert.equal(saluti().length, 220);
 
   // in pausa la coda resta ferma; «Svuota la coda» toglie chi non ha ancora ricevuto nulla
   await modulo(b, { azione: 'pausa' });
   b.avanza(ORA); await b.giro();
-  assert.equal(saluti().length, 46);
+  assert.equal(saluti().length, 220);
   const svuota = await modulo(b, { azione: 'svuota' });
-  assert.equal(svuota.headers.get('location'), SITO + '/admin/risposte?esito=tolti-5');
+  assert.equal(svuota.headers.get('location'), SITO + '/admin/risposte?esito=tolti-81');
   const e = await b.api('/saluto-elenco');
   assert.equal(e.coda, 0);
-  assert.equal(e.recenti[1].n, 5, 'chi è stato tolto dalla coda si può rimettere');
+  assert.equal(e.recenti[1].n, 81, 'chi è stato tolto dalla coda si può rimettere');
   await modulo(b, { azione: 'accendi' });
   b.avanza(ORA); await b.giro();
-  assert.equal(saluti().length, 46);
+  assert.equal(saluti().length, 220);
 });
