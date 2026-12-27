@@ -226,9 +226,9 @@ test('festività nazionali: niente orario per gli studenti né per il sito a pag
   const d = t.aula('/aula-orario-liberi', { adesso: ora22, studente: null, email: 'gm@x.it', gm: true });
   for (const g of ['2026-12-25', '2026-12-26', '2027-01-01', '2027-01-06']) assert.ok(!d.liberi.some((k) => k.startsWith(g)), g + ' non è prenotabile');
   assert.ok(d.liberi.includes('2026-12-24T09') && d.liberi.includes('2026-12-31T17'), 'le vigilie restano giorni normali');
-  assert.deepEqual(d.feste, { '2026-12-25': 'Natale', '2026-12-26': 'Santo Stefano', '2027-01-01': 'Capodanno', '2027-01-06': 'Epifania' });
+  assert.deepEqual(Object.fromEntries(Object.entries(d.feste).slice(0, 4)), { '2026-12-25': 'Natale', '2026-12-26': 'Santo Stefano', '2027-01-01': 'Capodanno', '2027-01-06': 'Epifania' });
   assert.equal(t.aula('/aula-orario-prenota', { adesso: ora22, studente: null, email: 'gm@x.it', gm: true, k: '2026-12-25T10' }).motivo, 'occupata');
-  assert.deepEqual(Object.keys(t.aula('/aula-orario-quadro', { adesso: ora22 }).feste), ['2026-12-25', '2026-12-26', '2027-01-01', '2027-01-06']);
+  assert.deepEqual(Object.keys(t.aula('/aula-orario-quadro', { adesso: ora22 }).feste).slice(0, 4), ['2026-12-25', '2026-12-26', '2027-01-01', '2027-01-06']);
   // il sito a pagamento non vende le ore di un giorno festivo
   const ora = (k) => ({ inizio: O.istanteDa(k), fine: O.istanteDa(k) + 3600e3 });
   const paga = (id, k) => t.pren('/pren-blocca', { id, ...ora(k), materia: 'analisi-1', nome: 'Paolo Neri', email: id + '@y.it', telefono: '333', universita: '', note: '', fatturazione: {}, rete: null, scadenza: ora22 + 30 * 60000 });
@@ -506,7 +506,7 @@ test('lezione di gruppo inserita da Carmine: si vede solo nel pannello e occupa 
   const r = ins({ g: '2027-01-15', h: 15, ore: 2, ripete: true });
   assert.deepEqual([r.ok, r.tipo, r.conflitti], [true, 'gruppo', ['2027-01-22T16']]);
   const g = quadro().gruppi;
-  assert.deepEqual(g.map((x) => x.k), ['2027-01-15T15', '2027-01-15T16', '2027-01-22T15', '2027-01-22T16', '2027-01-29T15', '2027-01-29T16', '2027-02-05T15', '2027-02-05T16']);
+  assert.deepEqual(g.slice(0, 8).map((x) => x.k), ['2027-01-15T15', '2027-01-15T16', '2027-01-22T15', '2027-01-22T16', '2027-01-29T15', '2027-01-29T16', '2027-02-05T15', '2027-02-05T16']);
   assert.deepEqual([g[1].nome, g[1].materia, g[1].ripete, g[1].ore, g[1].inizio, g[1].corso], ['Gruppo 26', 'Analisi 1', true, 2, '2027-01-15T15', 'g-26']);
   // lo studente non la vede e non la può prenotare; il sito a pagamento non la vende
   const l = liberi();
@@ -526,7 +526,7 @@ test('lezione di gruppo inserita da Carmine: si vede solo nel pannello e occupa 
   assert.equal(t.o.riga("SELECT COUNT(*) AS n FROM aula_lezioni WHERE corso = 'g-26'").n, 0);
   // «Togli solo questo giorno»: salta il 22 gennaio
   t.aula('/aula-orario-fisso-togli', { id: r.id, g: '2027-01-22', adesso: ADESSO });
-  assert.deepEqual(quadro().gruppi.map((x) => x.k.slice(0, 10)).filter((d, i, a) => a.indexOf(d) === i), ['2027-01-15', '2027-01-29', '2027-02-05']);
+  assert.deepEqual(quadro().gruppi.map((x) => x.k.slice(0, 10)).filter((d, i, a) => a.indexOf(d) === i).slice(0, 3), ['2027-01-15', '2027-01-29', '2027-02-05']);
   assert.ok(liberi().liberi.includes('2027-01-22T15'));
   // «Togli da ogni settimana» dal 29 gennaio: resta solo il 15
   t.aula('/aula-orario-fisso-togli', { id: r.id, g: '2027-01-29', tutte: true, adesso: ADESSO });
@@ -540,10 +540,10 @@ test('lezione di gruppo inserita da Carmine: si vede solo nel pannello e occupa 
   // una ripetizione salta i giorni festivi (lunedì dell'Angelo, 29 marzo 2027)
   const marzo = O.istanteDa('2027-03-22T08');
   t.aula('/aula-orario-inserisci', { adesso: marzo, tipo: 'gruppo', corso: 'g-26', g: '2027-03-22', h: 18, ripete: true });
-  assert.deepEqual(t.aula('/aula-orario-quadro', { adesso: marzo }).gruppi.map((x) => x.k), ['2027-03-22T18', '2027-04-05T18', '2027-04-12T18']);
+  assert.deepEqual(t.aula('/aula-orario-quadro', { adesso: marzo }).gruppi.map((x) => x.k).slice(0, 3), ['2027-03-22T18', '2027-04-05T18', '2027-04-12T18']);
   // il giorno scelto da Carmine vale anche se è festivo: lunedì dell'Angelo, poi ogni lunedì
   const pasquetta = t.aula('/aula-orario-inserisci', { adesso: marzo, tipo: 'gruppo', corso: 'g-26', g: '2027-03-29', h: 10, ripete: true });
-  assert.deepEqual(t.aula('/aula-orario-quadro', { adesso: marzo }).gruppi.filter((x) => x.id === pasquetta.id).map((x) => x.k), ['2027-03-29T10', '2027-04-05T10', '2027-04-12T10']);
+  assert.deepEqual(t.aula('/aula-orario-quadro', { adesso: marzo }).gruppi.filter((x) => x.id === pasquetta.id).map((x) => x.k).slice(0, 3), ['2027-03-29T10', '2027-04-05T10', '2027-04-12T10']);
   // un gruppo eliminato dall'Aula sparisce dall'orario
   t.o.sql.exec("DELETE FROM aula_corsi WHERE id = 'g-26'");
   assert.deepEqual(quadro().gruppi, []);
@@ -579,5 +579,60 @@ test('inserimento dal pannello: email allo studente, niente email per i gruppi (
     assert.match(posta[0].subject, /^Lezione fissata: .*21:00-23:00$/);
     assert.match(posta[1].subject, /^Lezione fissata ogni .* alle 08:00$/);
     assert.equal(posta[2].subject, 'Lezione settimanale tolta');
+  } finally { globalThis.fetch = vero; }
+});
+
+test('orario prenotabile per un anno (27/12/2026): ore lontane, regole già salvate, tempi', () => {
+  const t = archivio(), giulia = conStudente(t);
+  const leggi = () => t.aula('/aula-orario-liberi', { studente: giulia, email: 'giulia@x.it', adesso: ADESSO });
+  const inizio = performance.now(), d = leggi(), ms = performance.now() - inizio;
+  assert.equal(d.regole.settimane, 52);
+  assert.equal(d.liberi.at(-1), '2028-01-08T18', 'dalla settimana dell’11 gennaio 2027, 52 settimane');
+  assert.ok(d.liberi.length > 2500 && ms < 1000, `${d.liberi.length} ore in ${ms} ms`);
+  assert.ok(!d.liberi.some((k) => k.startsWith('2027-06-02')), 'festività anche lontane');
+  assert.equal(t.aula('/aula-orario-prenota', { studente: giulia, email: 'giulia@x.it', k: '2027-10-13T15', adesso: ADESSO }).ok, true);
+  assert.ok(!leggi().liberi.includes('2027-10-13T15'));
+  // chi aveva salvato 4 settimane dal pannello passa a 52 una volta sola; poi vale la sua scelta
+  t.o.sql.exec("DELETE FROM aula_impostazioni WHERE chiave = 'orario_un_anno'");
+  t.aula('/aula-orario-base', { base: { 1: [15] }, aperto: 'tutti', regole: { settimane: 4, preavviso: 3, disdetta: 2 } });
+  O.creaTabelleOrario(t.o.sql);
+  assert.deepEqual(leggi().regole, { settimane: 52, preavviso: 3, disdetta: 2 });
+  t.aula('/aula-orario-base', { base: { 1: [15] }, aperto: 'tutti', regole: { settimane: 6, preavviso: 0, disdetta: 0 } });
+  O.creaTabelleOrario(t.o.sql);
+  assert.equal(leggi().regole.settimane, 6);
+});
+
+test('lezione fissa: oltre le 4 settimane l’ora è tenuta senza creare prenotazioni', () => {
+  const t = archivio(), giulia = conStudente(t), marco = conStudente(t, 'marco');
+  t.aula('/aula-orario-prenota', { studente: marco, email: 'marco@x.it', k: '2027-04-15T15', adesso: ADESSO });
+  const r = t.aula('/aula-orario-inserisci', { adesso: ADESSO, tipo: 'individuale', corso: 'c-giulia', studente: giulia, g: '2027-01-14', h: 15, ripete: true });
+  assert.equal(r.nuove.length, 4);
+  assert.deepEqual(r.saltate, ['2027-04-15T15'], 'l’ora già di marco si segnala anche se lontana');
+  const liberi = () => t.aula('/aula-orario-liberi', { studente: marco, adesso: ADESSO }).liberi;
+  const k = '2027-05-20T15', q = t.aula('/aula-orario-quadro', { adesso: ADESSO });
+  assert.ok(!liberi().includes(k) && liberi().includes('2027-05-20T16'));
+  assert.deepEqual(q.fisse.filter((x) => x.k === k).map((x) => [x.nome, x.cognome]), [['giulia', 'Rossi']]);
+  assert.equal(q.fisse[0].k, '2027-02-11T15', 'le prime quattro sono prenotazioni vere');
+  assert.equal(t.aula('/aula-orario-prenota', { studente: marco, email: 'marco@x.it', k, adesso: ADESSO }).motivo, 'occupata');
+  assert.ok(t.aula('/aula-orario-slot', { k, stato: 'chiuso', adesso: ADESSO }).errore);
+  assert.deepEqual(t.pren('/pren-blocca', { id: 'l9', inizio: O.istanteDa(k), fine: O.istanteDa(k) + 3600e3, materia: 'analisi-1', nome: 'P', email: 'p@y.it', telefono: '3', universita: '', note: '', fatturazione: {}, rete: null, scadenza: ADESSO + 1 }), { ok: false, motivo: 'occupato' });
+  t.aula('/aula-orario-fisso-togli', { id: r.fisso, g: '2027-01-14', tutte: true, adesso: ADESSO });
+  assert.ok(liberi().includes(k), 'tolta la ripetizione, l’ora torna libera');
+});
+
+test('impegni di Google su un anno: richieste divise in tratti di 8 settimane, senza buchi', async () => {
+  const vero = globalThis.fetch, tratti = [];
+  globalThis.fetch = async (url, opz) => {
+    if (String(url).includes('oauth2')) return Response.json({ access_token: 'x', expires_in: 3600 });
+    const c = JSON.parse(opz.body); tratti.push([Date.parse(c.timeMin), Date.parse(c.timeMax)]);
+    return Response.json({ calendars: { primary: { busy: [{ start: c.timeMin, end: c.timeMin }] } } });
+  };
+  try {
+    const giorno = 864e5, a = ADESSO + 364 * giorno;
+    const busy = await P.occupatoGoogle({ GOOGLE_CLIENT_ID: 'a', GOOGLE_CLIENT_SECRET: 'b' }, async () => ({ valore: 'r' }), ADESSO, a);
+    assert.equal(busy.length, tratti.length);
+    tratti.sort((x, y) => x[0] - y[0]);
+    assert.deepEqual([tratti[0][0], tratti.at(-1)[1]], [ADESSO, a]);
+    assert.ok(tratti.every(([x, y], i) => y - x <= 56 * giorno && (!i || x === tratti[i - 1][1])));
   } finally { globalThis.fetch = vero; }
 });

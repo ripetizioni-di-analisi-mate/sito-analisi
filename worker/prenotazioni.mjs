@@ -280,7 +280,14 @@ export async function google(env, aDO, metodo, percorso, corpo) {
   if (!r.ok) throw new Error(`Google ${r.status}: ${JSON.stringify(d).slice(0, 300)}`);
   return d;
 }
+// Google rifiuta gli intervalli troppo lunghi (timeRangeTooLong): oltre 8 settimane la richiesta si divide.
+const TRATTO_GOOGLE = 56 * 24 * ORA_MS;
 export async function occupatoGoogle(env, aDO, da, a) {
+  if (a - da > TRATTO_GOOGLE) {
+    const tratti = [];
+    for (let t = da; t < a; t += TRATTO_GOOGLE) tratti.push(occupatoGoogle(env, aDO, t, Math.min(a, t + TRATTO_GOOGLE)));
+    return (await Promise.all(tratti)).flat();
+  }
   const id = env.GOOGLE_CALENDARIO || 'primary';
   const d = await google(env, aDO, 'POST', '/freeBusy', { timeMin: new Date(da).toISOString(), timeMax: new Date(a).toISOString(), items: [{ id }] });
   const cal = d.calendars?.[id];

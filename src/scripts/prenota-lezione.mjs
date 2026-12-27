@@ -54,9 +54,8 @@ export async function riquadroPrenota(el) {
   const S = { giorno: '', scelta: '', corso: '', disdetta: '', avviso: '', errore: '', attesa: false, sett: null, rifiuto: '' };
   const quando = (k) => `${giornoLungo(k.slice(0, 10))}, ${fascia(k)}`;
 
-  // Al computer: tabella della settimana, giorni in colonna e ore in riga, come l'orario che vede Carmine nell'Aula.
-  // Un'ora libera è un tasto; le ore prese da altri, tolte o passate restano caselle vuote.
-  function tabella(mie) {
+  // Settimana mostrata, comune a computer e telefono (27/12/2026: l'orario arriva a un anno, perciò anche al telefono si va per settimane).
+  function settimana(mie) {
     const oggi = (d.adesso || new Date().toISOString()).slice(0, 10), primo = lunediDi(oggi);
     const quante = Math.max(1, Number(d.regole?.settimane) || 1);
     const liberi = new Set(d.liberi), prenotate = new Map(mie.map((m) => [m.k, m]));
@@ -68,7 +67,14 @@ export async function riquadroPrenota(el) {
       S.sett = Number.isFinite(i) ? i : 0;
     }
     S.sett = Math.max(0, Math.min(quante - 1, S.sett));
-    const lun = giornoPiu(primo, 7 * S.sett);
+    return { oggi, quante, liberi, prenotate, diPrima, piene, lun: giornoPiu(primo, 7 * S.sett) };
+  }
+  const barraSett = (a, b, quante) => `<div class="pl-sett"><button type="button" data-pl-sett="-1" aria-label="${testo('Settimana precedente', 'Semana anterior')}"${S.sett <= 0 ? ' disabled' : ''}>‹</button>
+        <b>${esc(titoloSett(a, b))}</b>
+        <button type="button" data-pl-sett="1" aria-label="${testo('Settimana successiva', 'Semana siguiente')}"${S.sett >= quante - 1 ? ' disabled' : ''}>›</button></div>`;
+  // Al computer: tabella della settimana, giorni in colonna e ore in riga, come l'orario che vede Carmine nell'Aula.
+  // Un'ora libera è un tasto; le ore prese da altri, tolte o passate restano caselle vuote.
+  function tabella(mie, { oggi, quante, liberi, prenotate, diPrima, piene, lun }) {
     const sett = new Set([...(d.giorni?.length ? d.giorni : [1, 2, 3, 4, 5, 6]), ...piene.map((k) => giornoSett(k.slice(0, 10)))]);
     const giorni = [0, 1, 2, 3, 4, 5, 6].map((i) => giornoPiu(lun, i)).filter((g) => sett.has(giornoSett(g)));
     const ore = [...new Set([...(d.ore || []), ...piene.map((k) => +k.slice(11))])].sort((x, y) => x - y);
@@ -80,9 +86,7 @@ export async function riquadroPrenota(el) {
       if (liberi.has(k)) return `<td><button type="button" data-pl-ora="${k}" aria-pressed="${k === S.scelta}" aria-label="${esc(quando)}, ${testo('libera', 'libre')}">${k === S.scelta ? testo('Scelta', 'Elegida') : testo('Libera', 'Libre')}</button></td>`;
       return '<td><span class="pl-t-no"></span></td>';
     };
-    return `<div class="pl-sett"><button type="button" data-pl-sett="-1" aria-label="${testo('Settimana precedente', 'Semana anterior')}"${S.sett <= 0 ? ' disabled' : ''}>‹</button>
-        <b>${esc(titoloSett(giorni[0] || lun, giorni.at(-1) || giornoPiu(lun, 6)))}</b>
-        <button type="button" data-pl-sett="1" aria-label="${testo('Settimana successiva', 'Semana siguiente')}"${S.sett >= quante - 1 ? ' disabled' : ''}>›</button></div>
+    return `${barraSett(giorni[0] || lun, giorni.at(-1) || giornoPiu(lun, 6), quante)}
       <table class="pl-tab"><caption>${testo('Ore della settimana', 'Horario de la semana del')} ${esc(titoloSett(giorni[0] || lun, giorni.at(-1) || giornoPiu(lun, 6)))}</caption>
         <thead><tr><td></td>${giorni.map((g) => `<th scope="col"${d.feste?.[g] ? ' class="festa"' : g === oggi ? ' class="oggi"' : ''}>${BREVI[giornoSett(g)]}<b>${+g.slice(8)}</b>${d.feste?.[g] ? `<small>${esc(es ? festivitaEs[d.feste[g]] || d.feste[g] : d.feste[g])}</small>` : ''}</th>`).join('')}</tr></thead>
         <tbody>${ore.map((h, i) => `<tr${i && h - ore[i - 1] > 1 ? ' class="stacco"' : ''}><th scope="row">${h}:00</th>${giorni.map((g) => casella(g, h)).join('')}</tr>`).join('')}</tbody></table>
@@ -90,10 +94,10 @@ export async function riquadroPrenota(el) {
   }
 
   function disegna() {
-    const giorni = [...new Set(d.liberi.map((k) => k.slice(0, 10)))];
+    const mie = d.mie || [], st = settimana(mie), fineSett = giornoPiu(st.lun, 6);
+    const giorni = [...new Set(d.liberi.map((k) => k.slice(0, 10)))].filter((g) => g >= st.lun && g <= fineSett); // della settimana mostrata
     if (!giorni.includes(S.giorno)) S.giorno = giorni[0] || '';
     const ore = d.liberi.filter((k) => k.startsWith(S.giorno));
-    const mie = d.mie || [];
     el.hidden = false;
     el.innerHTML = `<section class="cdv-riquadro pl">
       <div class="cdv-testa"><span class="cdv-su">${testo('Prenota una lezione', 'Reserva una clase')}</span>${d.prova ? `<span class="cdv-stato giallo">${testo('In prova · account GM', 'En pruebas · cuenta GM')}</span>` : ''}</div>
@@ -111,10 +115,10 @@ export async function riquadroPrenota(el) {
         ${m.disdici ? `<button type="button" data-pl-disdici="${esc(m.id)}"${S.disdetta === m.id ? ' class="si"' : ''}>${S.disdetta === m.id ? testo('Confermi la disdetta?', '¿Cancelar la clase?') : testo('Disdici', 'Cancelar')}</button>` : `<small>${testo('in corso', 'en curso')}</small>`}</li>`).join('')}</ul>` : ''}
       <h3 class="cdv-sez">${testo('Scegli giorno e ora', 'Elige el día y la hora')}</h3>
       <p class="pl-avviso" role="note"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5 2.6 20h18.8L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>${testo('La prenotazione è senza pagamento. Se hai un imprevisto puoi disdire da qui fino all’inizio della lezione.', 'No tienes que pagar al reservar. Si te surge un imprevisto, puedes cancelar la reserva aquí antes de que empiece la clase.')} <b>${testo('Un’ora prenotata e non disdetta conta come lezione svolta.', 'Si no cancelas la reserva, la clase cuenta como impartida.')}</b></span></p>
-      ${giorni.length ? `<div class="pl-pc">${tabella(mie)}</div>
-      <div class="pl-tel"><div class="pl-giorni" role="group" aria-label="${testo('Giorno', 'Día')}">${giorni.map((g) => `<button type="button" data-pl-giorno="${g}" aria-pressed="${g === S.giorno}"><small>${BREVI[giornoSett(g)]}</small><b>${+g.slice(8)}</b><small>${MESI[+g.slice(5, 7) - 1].slice(0, 3)}</small></button>`).join('')}</div>
+      ${d.liberi.length ? `<div class="pl-pc">${tabella(mie, st)}</div>
+      <div class="pl-tel">${barraSett(st.lun, giornoPiu(st.lun, 5), st.quante)}${giorni.length ? `<div class="pl-giorni" role="group" aria-label="${testo('Giorno', 'Día')}">${giorni.map((g) => `<button type="button" data-pl-giorno="${g}" aria-pressed="${g === S.giorno}"><small>${BREVI[giornoSett(g)]}</small><b>${+g.slice(8)}</b><small>${MESI[+g.slice(5, 7) - 1].slice(0, 3)}</small></button>`).join('')}</div>
       <p class="pl-giorno-t">${testo('Ore libere di', 'Horas disponibles para el')} ${esc(giornoLungo(S.giorno))}</p>
-      <div class="pl-ore" role="group" aria-label="${testo('Ora', 'Hora')}">${ore.map((k) => `<button type="button" data-pl-ora="${k}" aria-pressed="${k === S.scelta}">${k.slice(11)}:00</button>`).join('')}</div></div>`
+      <div class="pl-ore" role="group" aria-label="${testo('Ora', 'Hora')}">${ore.map((k) => `<button type="button" data-pl-ora="${k}" aria-pressed="${k === S.scelta}">${k.slice(11)}:00</button>`).join('')}</div>` : `<p class="cdv-nota">${testo('In questa settimana non ci sono ore libere.', 'No hay horas disponibles esta semana.')}</p>`}</div>`
     : `<p class="cdv-nota">${testo('In queste settimane non ci sono ore libere.', 'No hay horas disponibles estas semanas.')}</p>`}
       ${S.scelta ? `<div class="cdv-conferma"><p>${testo('Lezione di', 'Clase del')} <b>${esc(giornoLungo(S.scelta.slice(0, 10)))}, ${fascia(S.scelta)}</b>.</p>
         ${d.corsi.length > 1 ? `<p><label>${testo('Corso', 'Curso')} <select data-pl-corso>${d.corsi.map((c) => `<option value="${esc(c.id)}"${c.id === S.corso ? ' selected' : ''}>${esc(c.materia || c.nome)}</option>`).join('')}</select></label></p>` : ''}

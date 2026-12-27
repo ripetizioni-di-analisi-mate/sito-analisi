@@ -64,7 +64,7 @@ function finto(QUADRO, STUD) {
     base: { 0: [], 1: feriali, 2: feriali, 3: feriali, 4: feriali, 5: feriali, 6: [9, 10, 11, 12] },
     chiuse: [], aperte: [], prenotate: [], pagate: [], impegni: [], gruppi: [],
     sito: { giorni: [1, 2, 3, 4, 5, 6], ore: [9, 10, 11, 12, 14, 15, 16], prezzo: 40 },
-    regole: { settimane: 4, preavviso: 12, disdetta: 12 },
+    regole: { settimane: 52, preavviso: 12, disdetta: 12 },
   };
   let n = 0;
   const pren = (chi, kk, giorniFa) => O.prenotate.push({ id: 'p' + (++n), k: kk, studente: STUD[chi].studente, corso: STUD[chi].corso, nome: STUD[chi].nome, cognome: STUD[chi].cognome, materia: STUD[chi].materia,
@@ -80,7 +80,9 @@ function finto(QUADRO, STUD) {
   }
   pren('marco', k(0, 2, 15), 6); pren('davide', k(1, 1, 16), 1);
   // lezione fissa di Elena, inserita a mano da Carmine ogni sabato alle 10
-  for (let s = 0; s < 4; s++) { pren('elena', k(s, 6, 10), 2); Object.assign(O.prenotate.at(-1), { da: 'fisso', fisso: 'f-elena', ripete: s < 3 }); }
+  for (let s = 0; s < 4; s++) { pren('elena', k(s, 6, 10), 2); Object.assign(O.prenotate.at(-1), { da: 'fisso', fisso: 'f-elena', ripete: true }); }
+  // più avanti delle prossime 4 settimane l'ora è tenuta, senza prenotazione (27/12/2026)
+  O.fisse = Array.from({ length: 48 }, (_, i) => ({ fisso: 'f-elena', k: k(4 + i, 6, 10), studente: STUD.elena.studente, nome: STUD.elena.nome, cognome: STUD.elena.cognome, materia: STUD.elena.materia }));
   O.pagate.push({ id: 'l1', k: k(0, 3, 11), nome: 'Riccardo', cognome: 'Bassi', materia: 'Analisi 1', importo: 40 },
     { id: 'l2', k: k(1, 2, 10), nome: 'Chiara', cognome: 'Neri', materia: 'Matematica generale', importo: 40 },
     { id: 'l3', k: k(1, 6, 11), nome: 'Andrea', cognome: 'Gallo', materia: 'Precorso', importo: 40 });

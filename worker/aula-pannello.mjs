@@ -522,6 +522,9 @@ function cliente() {
     if (pg) return { ...s, t: pg.attesa ? 'attesa' : 'pagamento', d: pg };
     const gr = (O.gruppi || []).find((x) => x.k === k);
     if (gr) return { ...s, t: 'gruppo', d: gr };
+    // lezione individuale di ogni settimana, più avanti delle prossime 4 settimane: l'ora è già tenuta per lo studente
+    const fi = (O.fisse || []).find((x) => x.k === k);
+    if (fi) return { ...s, t: 'fissa', d: fi };
     if (O.impegni.includes(k)) return { ...s, t: 'impegno' };
     const rosso = !!(O.feste && O.feste[g]); // festività: niente orario, resta solo un'ora aperta apposta con «+»
     const stud = (!rosso && (O.base[gs] || []).includes(h)) || O.aperte.includes(k);
@@ -542,10 +545,11 @@ function cliente() {
       + '<small>' + (s.t === 'attesa' ? 'sta pagando' : chip ? 'a pagamento' : 'a pagamento · ' + euro(s.d.importo || Q.orario.sito.prezzo)) + '</small></button>';
     if (s.t === 'gruppo') return '<button class="or-c or-gru' + pas + '" data-act="or-gruppo" data-a="' + esc(s.d.id) + '" data-b="' + s.k + '" title="Lezione di gruppo inserita da te' + (s.d.ripete ? ', ogni settimana' : '') + ': l’ora non è prenotabile">'
       + ora + '<b>' + esc(s.d.nome) + '</b>' + (chip ? '<small>gruppo</small>' : '<small>' + (s.d.ripete ? 'Gruppo · ogni settimana' : 'Gruppo') + '</small>') + '</button>';
+    if (s.t === 'fissa') return '<span class="or-c or-pre" title="Lezione fissa di ' + esc(s.d.nome + ' ' + s.d.cognome) + ', ogni settimana. L’ora è già tenuta: si potrà spostare o disdire quando mancheranno meno di 4 settimane.">' + ora + '<b>' + nomeBreve(s.d) + '</b>' + (chip ? '' : '<small>ogni settimana</small>') + '</span>';
     if (s.t === 'impegno') return '<span class="or-c or-imp' + pas + '" title="Impegno nel tuo Google Calendar: l’ora non è prenotabile">' + ora + '<b>Impegno</b>' + (chip ? '' : '<small>Google Calendar</small>') + '</span>';
     if (s.t === 'fuori') return s.passata || chip ? '<span class="or-c or-fuo' + pas + '"></span>'
       : '<button class="or-c or-fuo" data-posa="' + s.k + '" data-act="or-slot" data-a="' + s.k + '" data-b="aperto" title="Fuori dall’orario base. Tocca per aprirla ai tuoi studenti solo questo giorno." aria-label="Apri le ' + oraT(s.h) + ' di ' + gLungo(s.g) + '">+</button>';
-    const chi = s.stud && s.sito ? 'studenti e sito' : s.stud ? 'solo i tuoi studenti' : 'solo a pagamento';
+    const chi = s.stud && s.sito && !(s.g > Q.orario.sito.fino) ? 'studenti e sito' : s.stud ? 'solo i tuoi studenti' : 'solo a pagamento';
     const corpo = s.t === 'chiusa' ? '<b>Tolta</b>' + (chip ? '' : '<small>non prenotabile</small>') : '<b>Libera</b><small>' + chi + '</small>';
     if (s.passata) return '<span class="or-c or-fuo or-pas"></span>'; // ore già trascorse senza lezione: vuote
     return s.t === 'chiusa'
@@ -558,7 +562,7 @@ function cliente() {
     const max = Math.max(1, O.regole.settimane);
     S.orSett = Math.min(Math.max(0, S.orSett), max - 1);
     const lun = gPiu(Q.oggi, -((gSett(Q.oggi) + 6) % 7) + 7 * S.orSett);
-    const occupati = [...O.prenotate, ...O.pagate, ...(O.gruppi || [])].map((x) => x.k).concat(O.aperte);
+    const occupati = [...O.prenotate, ...O.pagate, ...(O.gruppi || []), ...(O.fisse || [])].map((x) => x.k).concat(O.aperte);
     const giorni = [];
     for (let i = 0; i < 7; i++) {
       const g = gPiu(lun, i);
@@ -584,7 +588,7 @@ function cliente() {
     const attese = O.prenotate.filter((x) => x.prima && x.k > O.adesso);
     if (attese.length) h += '<div class="avviso g or-attese"><b>' + (attese.length === 1 ? 'Uno spostamento aspetta' : attese.length + ' spostamenti aspettano') + ' la risposta dello studente</b>'
       + attese.map((x) => '<span>' + nomeBreve(x) + ': da ' + oraBreve(x.prima) + ' a ' + oraBreve(x.k) + ' · <button data-act="or-pren" data-a="' + esc(x.id) + '">Apri</button></span>').join('') + '</div>';
-    h += '<div class="or-kpi"><div class="k-b" style="background:#eff4ff"><span>Prenotate dai tuoi studenti</span><b>' + tutti.filter((s) => s.t === 'prenotata').length + '</b></div>'
+    h += '<div class="or-kpi"><div class="k-b" style="background:#eff4ff"><span>Prenotate dai tuoi studenti</span><b>' + tutti.filter((s) => s.t === 'prenotata' || s.t === 'fissa').length + '</b></div>'
       + '<div class="k-v" style="background:#e7f5ec"><span>A pagamento dal sito</span><b>' + tutti.filter((s) => s.t === 'pagamento' || s.t === 'attesa').length + '</b></div>'
       + '<div class="k-n scatola"><span>Ore ancora libere</span><b>' + futuri.filter((s) => s.t === 'libera').length + '</b></div>'
       + '<div class="k-n scatola"><span>Tolte da te</span><b>' + futuri.filter((s) => s.t === 'chiusa').length + '</b></div></div>';
@@ -607,7 +611,7 @@ function cliente() {
     if (S.orModo === 'elenco') {
       return h + '<div class="scatola">' + giorni.map((g) => {
         const sl = ore.map((hh) => slotOr(g, hh)).filter((s) => s.t !== 'fuori' && !(s.passata && (s.t === 'libera' || s.t === 'chiusa')));
-        const np = sl.filter((s) => s.t === 'prenotata' || s.t === 'pagamento' || s.t === 'attesa' || (s.t === 'gruppo' && s.d.inizio === s.k)).length, nl = sl.filter((s) => s.t === 'libera' && !s.passata).length;
+        const np = sl.filter((s) => s.t === 'prenotata' || s.t === 'fissa' || s.t === 'pagamento' || s.t === 'attesa' || (s.t === 'gruppo' && s.d.inizio === s.k)).length, nl = sl.filter((s) => s.t === 'libera' && !s.passata).length;
         return '<div class="or-el"><div class="or-el-t"><b' + (g === Q.oggi ? ' style="color:#1d4ed8"' : '') + '>' + gLungo(g) + '</b><small>' + (np ? np + (np === 1 ? ' lezione' : ' lezioni') : 'nessuna lezione')
           + ' · ' + nl + (nl === 1 ? ' ora libera' : ' ore libere') + '</small>' + tastoGiorno(g) + '</div>'
           + '<div class="or-chips">' + (sl.map((s) => casellaOr(s, true)).join('') || '<span style="font-size:13px;color:#64748b">Nessun orario.</span>') + '</div></div>';
@@ -1419,7 +1423,7 @@ function cliente() {
       const lun = gPiu(Q.oggi, -((gSett(Q.oggi) + 6) % 7)), giorni = [];
       for (let i = 0; i < 7 * Math.max(1, O.regole.settimane); i++) { const g = gPiu(lun, i); if (g >= Q.oggi) giorni.push(g); }
       let tipo = stud.length ? 'individuale' : 'gruppo';
-      const libera = (s) => !s.passata && s.t !== 'prenotata' && s.t !== 'tenuta' && s.t !== 'pagamento' && s.t !== 'attesa' && s.t !== 'gruppo';
+      const libera = (s) => !s.passata && s.t !== 'prenotata' && s.t !== 'tenuta' && s.t !== 'pagamento' && s.t !== 'attesa' && s.t !== 'gruppo' && s.t !== 'fissa';
       const menuOre = (g) => { let h = ''; for (let hh = 7; hh <= 21; hh++) { const s = slotOr(g, hh), ok = libera(s);
         h += '<option value="' + hh + '"' + (ok ? '' : ' disabled') + '>' + oraT(hh) + (s.passata ? ' · passata' : !ok ? ' · occupata' : s.t === 'impegno' ? ' · impegno su Google Calendar' : s.t === 'chiusa' ? ' · tolta da te' : s.t === 'fuori' ? ' · fuori orario' : '') + '</option>'; } return h; };
       const primaOra = (g) => { for (let hh = 7; hh <= 21; hh++) { const s = slotOr(g, hh); if (libera(s) && s.t === 'libera') return hh; } for (let hh = 7; hh <= 21; hh++) if (libera(slotOr(g, hh))) return hh; return 15; };
@@ -1515,7 +1519,7 @@ function cliente() {
       dlg.querySelector('#ob-ok').onclick = async (e) => {
         const num = (id) => Math.round(Number(dlg.querySelector(id).value.replace(',', '.')));
         const regole = { settimane: num('#ob-s'), preavviso: num('#ob-p'), disdetta: num('#ob-d') };
-        if (!(regole.settimane >= 1 && regole.settimane <= 8) || !(regole.preavviso >= 0) || !(regole.disdetta >= 0)) { dlg.querySelector('#ob-e').textContent = 'Controlla i numeri: le settimane vanno da 1 a 8, le ore non possono essere negative.'; return; }
+        if (!(regole.settimane >= 1 && regole.settimane <= 104) || !(regole.preavviso >= 0) || !(regole.disdetta >= 0)) { dlg.querySelector('#ob-e').textContent = 'Controlla i numeri: le settimane vanno da 1 a 104, le ore non possono essere negative.'; return; }
         e.target.disabled = true;
         const d = await api('orario-base', { base: Object.fromEntries(Object.entries(base).map(([gs, s]) => [gs, [...s].sort((a, b) => a - b)])), aperto: dlg.querySelector('#ob-a').value, regole });
         if (d.errore) { dlg.querySelector('#ob-e').textContent = d.errore; e.target.disabled = false; return; }
