@@ -1,0 +1,778 @@
+{
+ "paragrafi": [
+  {
+   "slug": "derivata-prima",
+   "titolo": "Derivata prima della funzione implicita",
+   "teoria": [
+    "equazione-implicita",
+    "funzione-definita-implicitamente",
+    "teorema-di-dini"
+   ],
+   "scheda": 1,
+   "gruppi": [
+    {
+     "consegna": "L'equazione definisce implicitamente una funzione $y = f(x)$ in un intorno del punto $P$. Calcolare $f'(x_0)$, dove $x_0$ è l'ascissa di $P$.",
+     "esercizi": [
+      {
+       "n": 1,
+       "l": 1,
+       "t": "$$x^{2} + y^{2} = 5, \\qquad P = (1, 2)$$",
+       "r": "f'(1) = -\\frac{1}{2}"
+      },
+      {
+       "n": 2,
+       "l": 1,
+       "t": "$$xy = 6, \\qquad P = (2, 3)$$",
+       "r": "f'(2) = -\\frac{3}{2}"
+      },
+      {
+       "n": 3,
+       "l": 1,
+       "t": "$$x^{2} + xy + y^{2} = 3, \\qquad P = (1, 1)$$",
+       "r": "f'(1) = -1"
+      },
+      {
+       "n": 4,
+       "l": 1,
+       "t": "$$x^{3} + y^{3} = 9, \\qquad P = (1, 2)$$",
+       "r": "f'(1) = -\\frac{1}{4}"
+      },
+      {
+       "n": 5,
+       "l": 1,
+       "t": "$$x^{2} - y^{2} = 3, \\qquad P = (2, 1)$$",
+       "r": "f'(2) = 2"
+      },
+      {
+       "n": 6,
+       "l": 1,
+       "t": "$$x^{2} + 4y^{2} = 8, \\qquad P = (2, 1)$$",
+       "r": "f'(2) = -\\frac{1}{2}"
+      },
+      {
+       "n": 7,
+       "l": 1,
+       "t": "$$y^{3} + y - x = 0, \\qquad P = (2, 1)$$",
+       "r": "f'(2) = \\frac{1}{4}"
+      },
+      {
+       "n": 8,
+       "l": 2,
+       "t": "$$e^{y} + xy - 1 = 0, \\qquad P = (1, 0)$$",
+       "r": "f'(1) = 0"
+      },
+      {
+       "n": 9,
+       "l": 2,
+       "t": "$$x\\,e^{y} + y = 1, \\qquad P = (1, 0)$$",
+       "r": "f'(1) = -\\frac{1}{2}"
+      },
+      {
+       "n": 10,
+       "l": 2,
+       "t": "$$y + \\ln y - x^{2} = 0, \\qquad P = (1, 1)$$",
+       "r": "f'(1) = 1"
+      },
+      {
+       "n": 11,
+       "l": 2,
+       "t": "$$\\sin y + xy - x = 0, \\qquad P = (0, 0)$$",
+       "r": "f'(0) = 1"
+      },
+      {
+       "n": 12,
+       "l": 2,
+       "t": "$$x^{2}y + y^{3} - 2 = 0, \\qquad P = (1, 1)$$",
+       "r": "f'(1) = -\\frac{1}{2}"
+      },
+      {
+       "n": 13,
+       "l": 2,
+       "t": "$$x^{4} + y^{4} - 2xy = 0, \\qquad P = (1, 1)$$",
+       "r": "f'(1) = -1"
+      },
+      {
+       "n": 14,
+       "l": 2,
+       "t": "$$\\cos(x + y) - y - 1 = 0, \\qquad P = (0, 0)$$",
+       "r": "f'(0) = 0"
+      },
+      {
+       "n": 15,
+       "l": 2,
+       "t": "$$\\sqrt{x} + \\sqrt{y} = 3, \\qquad P = (1, 4)$$",
+       "r": "f'(1) = -2"
+      },
+      {
+       "n": 16,
+       "l": 2,
+       "t": "$$\\ln(xy) + x = 1, \\qquad P = (1, 1)$$",
+       "r": "f'(1) = -2"
+      },
+      {
+       "n": 17,
+       "l": 3,
+       "t": "$$x^{y} - y^{x} = 0, \\qquad P = (2, 4)$$",
+       "r": "f'(2) = \\frac{2 \\left(2 - \\ln 4\\right)}{1 - \\ln 4}"
+      },
+      {
+       "n": 18,
+       "l": 3,
+       "t": "$$\\arctan(xy) + y - 1 = 0, \\qquad P = (0, 1)$$",
+       "r": "f'(0) = -1"
+      },
+      {
+       "n": 19,
+       "l": 3,
+       "t": "$$x\\ln y + y\\ln x = 0, \\qquad P = (1, 1)$$",
+       "r": "f'(1) = -1"
+      },
+      {
+       "n": 20,
+       "l": 3,
+       "t": "$$e^{xy} + x - y = 0, \\qquad P = (0, 1)$$",
+       "r": "f'(0) = 2"
+      },
+      {
+       "n": 21,
+       "l": 3,
+       "t": "$$y\\,e^{x} + x\\,e^{y} = 1, \\qquad P = (0, 1)$$",
+       "r": "f'(0) = -e -1"
+      }
+     ]
+    },
+    {
+     "consegna": "L'equazione definisce implicitamente una funzione $y = f(x)$ dove il teorema di Dini si applica. Scrivere $f'(x)$ in funzione di $x$ e di $y$.",
+     "esercizi": [
+      {
+       "n": 22,
+       "l": 1,
+       "t": "$$x^{2} + y^{2} = 1$$",
+       "r": "f'(x) = -\\frac{x}{y}"
+      },
+      {
+       "n": 23,
+       "l": 1,
+       "t": "$$xy + y = 4$$",
+       "r": "f'(x) = -\\frac{y}{x + 1}"
+      },
+      {
+       "n": 24,
+       "l": 1,
+       "t": "$$x^{3} + y^{2} = 2$$",
+       "r": "f'(x) = -\\frac{3 x^{2}}{2 y}"
+      },
+      {
+       "n": 25,
+       "l": 2,
+       "t": "$$x^{3} + y^{3} - 3xy = 0$$",
+       "r": "f'(x) = \\frac{x^{2} - y}{x - y^{2}}"
+      },
+      {
+       "n": 26,
+       "l": 2,
+       "t": "$$e^{y} = x + y$$",
+       "r": "f'(x) = \\frac{1}{e^{y} - 1}"
+      },
+      {
+       "n": 27,
+       "l": 2,
+       "t": "$$xy^{2} + x^{2} = 2$$",
+       "r": "f'(x) = -\\frac{2 x + y^{2}}{2 x y}"
+      },
+      {
+       "n": 28,
+       "l": 2,
+       "t": "$$\\sin(xy) = y - 1$$",
+       "r": "f'(x) = -\\frac{y \\cos(x y)}{x \\cos(x y) -1}"
+      },
+      {
+       "n": 29,
+       "l": 3,
+       "t": "$$x + y = e^{xy}$$",
+       "r": "f'(x) = -\\frac{y e^{x y} -1}{x e^{x y} -1}"
+      },
+      {
+       "n": 30,
+       "l": 3,
+       "t": "$$\\ln\\left( x^{2} + y^{2} \\right) = y$$",
+       "r": "f'(x) = \\frac{2 x}{x^{2} + y^{2} - 2 y}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "retta-tangente",
+   "titolo": "Retta tangente a una curva definita implicitamente",
+   "teoria": [
+    "retta-tangente-implicita",
+    "gradiente-ortogonale"
+   ],
+   "scheda": 2,
+   "gruppi": [
+    {
+     "consegna": "Scrivere l'equazione della retta tangente alla curva nel punto $P$.",
+     "esercizi": [
+      {
+       "n": 31,
+       "l": 1,
+       "t": "$$x^{2} + y^{2} = 25, \\qquad P = (3, 4)$$",
+       "r": "3 x + 4 y = 25"
+      },
+      {
+       "n": 32,
+       "l": 1,
+       "t": "$$xy = 2, \\qquad P = (1, 2)$$",
+       "r": "2 x + y = 4"
+      },
+      {
+       "n": 33,
+       "l": 1,
+       "t": "$$x^{2} - y^{2} = 5, \\qquad P = (3, 2)$$",
+       "r": "3 x - 2 y = 5"
+      },
+      {
+       "n": 34,
+       "l": 1,
+       "t": "$$x^{2} + 3y^{2} = 4, \\qquad P = (1, 1)$$",
+       "r": "x + 3 y = 4"
+      },
+      {
+       "n": 35,
+       "l": 1,
+       "t": "$$y^{2} = 4x, \\qquad P = (1, 2)$$",
+       "r": "x - y = -1"
+      },
+      {
+       "n": 36,
+       "l": 2,
+       "t": "$$x^{2} + xy - y^{2} = 1, \\qquad P = (1, 1)$$",
+       "r": "3 x - y = 2"
+      },
+      {
+       "n": 37,
+       "l": 2,
+       "t": "$$x^{3} + y^{3} = 2xy, \\qquad P = (1, 1)$$",
+       "r": "x + y = 2"
+      },
+      {
+       "n": 38,
+       "l": 2,
+       "t": "$$x\\,e^{y} + y = 2, \\qquad P = (2, 0)$$",
+       "r": "x + 3 y = 2"
+      },
+      {
+       "n": 39,
+       "l": 2,
+       "t": "$$\\ln x + xy = 1, \\qquad P = (1, 1)$$",
+       "r": "2 x + y = 3"
+      },
+      {
+       "n": 40,
+       "l": 2,
+       "t": "$$y^{2} = x^{3} - x + 1, \\qquad P = (1, 1)$$",
+       "r": "x - y = 0"
+      },
+      {
+       "n": 41,
+       "l": 2,
+       "t": "$$\\sqrt{x} + \\sqrt{y} = 2, \\qquad P = (1, 1)$$",
+       "r": "x + y = 2"
+      },
+      {
+       "n": 42,
+       "l": 3,
+       "t": "$$\\left( x^{2} + y^{2} \\right)^{2} = 4xy, \\qquad P = (1, 1)$$",
+       "r": "x + y = 2"
+      },
+      {
+       "n": 43,
+       "l": 3,
+       "t": "$$x^{4} + y^{4} = 17, \\qquad P = (2, 1)$$",
+       "r": "8 x + y = 17"
+      },
+      {
+       "n": 44,
+       "l": 3,
+       "t": "$$\\sin(x + y) + x - 3y = 0, \\qquad P = (0, 0)$$",
+       "r": "x - y = 0"
+      },
+      {
+       "n": 45,
+       "l": 3,
+       "t": "$$x^{2}y^{2} + xy = 6, \\qquad P = (1, 2)$$",
+       "r": "2 x + y = 4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "studio-locale",
+   "titolo": "Derivata seconda e studio locale",
+   "teoria": [
+    "derivata-seconda-implicita",
+    "studio-locale-implicita"
+   ],
+   "scheda": 3,
+   "gruppi": [
+    {
+     "consegna": "L'equazione definisce implicitamente una funzione $y = f(x)$ in un intorno del punto $P$. Calcolare $f'(x_0)$ e $f''(x_0)$, dove $x_0$ è l'ascissa di $P$.",
+     "esercizi": [
+      {
+       "n": 46,
+       "l": 1,
+       "t": "$$x^{2} + y^{2} = 2, \\qquad P = (1, 1)$$",
+       "r": "f'(1) = -1, \\qquad f''(1) = -2"
+      },
+      {
+       "n": 47,
+       "l": 1,
+       "t": "$$xy = 1, \\qquad P = (1, 1)$$",
+       "r": "f'(1) = -1, \\qquad f''(1) = 2"
+      },
+      {
+       "n": 48,
+       "l": 1,
+       "t": "$$y^{2} = x, \\qquad P = (1, 1)$$",
+       "r": "f'(1) = \\frac{1}{2}, \\qquad f''(1) = -\\frac{1}{4}"
+      },
+      {
+       "n": 49,
+       "l": 1,
+       "t": "$$x^{2} + y^{2} = 10, \\qquad P = (3, 1)$$",
+       "r": "f'(3) = -3, \\qquad f''(3) = -10"
+      },
+      {
+       "n": 50,
+       "l": 2,
+       "t": "$$x^{2} + xy + y^{2} = 7, \\qquad P = (1, 2)$$",
+       "r": "f'(1) = -\\frac{4}{5}, \\qquad f''(1) = -\\frac{42}{125}"
+      },
+      {
+       "n": 51,
+       "l": 2,
+       "t": "$$e^{y} + y = x + 1, \\qquad P = (0, 0)$$",
+       "r": "f'(0) = \\frac{1}{2}, \\qquad f''(0) = -\\frac{1}{8}"
+      },
+      {
+       "n": 52,
+       "l": 2,
+       "t": "$$y^{3} + y = 2x, \\qquad P = (1, 1)$$",
+       "r": "f'(1) = \\frac{1}{2}, \\qquad f''(1) = -\\frac{3}{8}"
+      },
+      {
+       "n": 53,
+       "l": 2,
+       "t": "$$x^{3} + y^{3} = 2, \\qquad P = (1, 1)$$",
+       "r": "f'(1) = -1, \\qquad f''(1) = -4"
+      },
+      {
+       "n": 54,
+       "l": 2,
+       "t": "$$y\\,e^{y} = x, \\qquad P = (0, 0)$$",
+       "r": "f'(0) = 1, \\qquad f''(0) = -2"
+      },
+      {
+       "n": 55,
+       "l": 2,
+       "t": "$$y + \\sin y = x, \\qquad P = (0, 0)$$",
+       "r": "f'(0) = \\frac{1}{2}, \\qquad f''(0) = 0"
+      },
+      {
+       "n": 56,
+       "l": 3,
+       "t": "$$e^{xy} + y = 2, \\qquad P = (0, 1)$$",
+       "r": "f'(0) = -1, \\qquad f''(0) = 1"
+      },
+      {
+       "n": 57,
+       "l": 3,
+       "t": "$$x^{2}y + xy^{2} = 2, \\qquad P = (1, 1)$$",
+       "r": "f'(1) = -1, \\qquad f''(1) = \\frac{4}{3}"
+      },
+      {
+       "n": 58,
+       "l": 3,
+       "t": "$$\\ln y + xy = 0, \\qquad P = (0, 1)$$",
+       "r": "f'(0) = -1, \\qquad f''(0) = 3"
+      }
+     ]
+    },
+    {
+     "consegna": "L'equazione definisce implicitamente una funzione $y = f(x)$ in un intorno del punto $P$, la cui ascissa $x_0$ è un punto stazionario di $f$. Calcolare $f''(x_0)$ e stabilire se $x_0$ è un punto di massimo o di minimo relativo.",
+     "esercizi": [
+      {
+       "n": 59,
+       "l": 1,
+       "t": "$$x^{2} + y^{2} = 1, \\qquad P = (0, 1)$$",
+       "r": "f''(0) = -1, \\qquad \\text{punto di massimo relativo}"
+      },
+      {
+       "n": 60,
+       "l": 1,
+       "t": "$$x^{2} + y^{2} = 4, \\qquad P = (0, -2)$$",
+       "r": "f''(0) = \\frac{1}{2}, \\qquad \\text{punto di minimo relativo}"
+      },
+      {
+       "n": 61,
+       "l": 1,
+       "t": "$$y^{3} + x^{2} = 1, \\qquad P = (0, 1)$$",
+       "r": "f''(0) = -\\frac{2}{3}, \\qquad \\text{punto di massimo relativo}"
+      },
+      {
+       "n": 62,
+       "l": 2,
+       "t": "$$x^{2} + y^{2} - 2x - 4y + 4 = 0, \\qquad P = (1, 3)$$",
+       "r": "f''(1) = -1, \\qquad \\text{punto di massimo relativo}"
+      },
+      {
+       "n": 63,
+       "l": 2,
+       "t": "$$e^{y} + y - \\cos x = 0, \\qquad P = (0, 0)$$",
+       "r": "f''(0) = -\\frac{1}{2}, \\qquad \\text{punto di massimo relativo}"
+      },
+      {
+       "n": 64,
+       "l": 2,
+       "t": "$$y\\,e^{y} - x^{2} = 0, \\qquad P = (0, 0)$$",
+       "r": "f''(0) = 2, \\qquad \\text{punto di minimo relativo}"
+      },
+      {
+       "n": 65,
+       "l": 2,
+       "t": "$$x^{2} - 2xy + 2y^{2} = 2, \\qquad P = (\\sqrt{2}, \\sqrt{2})$$",
+       "r": "f''(\\sqrt{2}) = -\\frac{\\sqrt{2}}{2}, \\qquad \\text{punto di massimo relativo}"
+      },
+      {
+       "n": 66,
+       "l": 2,
+       "t": "$$\\ln y + y + x^{2} = 1, \\qquad P = (0, 1)$$",
+       "r": "f''(0) = -1, \\qquad \\text{punto di massimo relativo}"
+      },
+      {
+       "n": 67,
+       "l": 3,
+       "t": "$$x^{2} - xy + y^{2} = 3, \\qquad P = (1, 2)$$",
+       "r": "f''(1) = -\\frac{2}{3}, \\qquad \\text{punto di massimo relativo}"
+      },
+      {
+       "n": 68,
+       "l": 3,
+       "t": "$$x^{4} + 2x^{2} + y^{3} + y = 2, \\qquad P = (0, 1)$$",
+       "r": "f''(0) = -1, \\qquad \\text{punto di massimo relativo}"
+      },
+      {
+       "n": 69,
+       "l": 3,
+       "t": "$$x^{2}y + y^{3} = 8, \\qquad P = (0, 2)$$",
+       "r": "f''(0) = -\\frac{1}{3}, \\qquad \\text{punto di massimo relativo}"
+      },
+      {
+       "n": 70,
+       "l": 3,
+       "t": "$$\\cos x + y + \\sin y = 1, \\qquad P = (0, 0)$$",
+       "r": "f''(0) = \\frac{1}{2}, \\qquad \\text{punto di minimo relativo}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "punti-singolari",
+   "titolo": "Punti singolari e applicabilità del teorema di Dini",
+   "teoria": [
+    "teorema-di-dini",
+    "scambio-delle-variabili"
+   ],
+   "scheda": 4,
+   "gruppi": [
+    {
+     "consegna": "Determinare i punti singolari della curva, cioè i punti della curva in cui il gradiente si annulla.",
+     "esercizi": [
+      {
+       "n": 71,
+       "l": 1,
+       "t": "$$x^{2} - 4y^{2} = 0$$",
+       "r": "\\left( 0, 0 \\right)"
+      },
+      {
+       "n": 72,
+       "l": 1,
+       "t": "$$x^{2} + y^{2} = 4$$",
+       "r": "\\text{Nessun punto singolare}"
+      },
+      {
+       "n": 73,
+       "l": 1,
+       "t": "$$y^{2} = x^{3}$$",
+       "r": "\\left( 0, 0 \\right)"
+      },
+      {
+       "n": 74,
+       "l": 2,
+       "t": "$$y^{2} = x^{2}(x + 1)$$",
+       "r": "\\left( 0, 0 \\right)"
+      },
+      {
+       "n": 75,
+       "l": 2,
+       "t": "$$x^{3} + y^{3} - 6xy = 0$$",
+       "r": "\\left( 0, 0 \\right)"
+      },
+      {
+       "n": 76,
+       "l": 2,
+       "t": "$$x^{2} + y^{2} - 2x + 1 = y^{3}$$",
+       "r": "\\left( 1, 0 \\right)"
+      },
+      {
+       "n": 77,
+       "l": 2,
+       "t": "$$xy - x - y + 1 = 0$$",
+       "r": "\\left( 1, 1 \\right)"
+      },
+      {
+       "n": 78,
+       "l": 2,
+       "t": "$$x^{4} + y^{4} - xy = 0$$",
+       "r": "\\left( 0, 0 \\right)"
+      },
+      {
+       "n": 79,
+       "l": 3,
+       "t": "$$\\left( x^{2} - 1 \\right)^{2} - y^{2} = 0$$",
+       "r": "\\left( -1, 0 \\right),\\ \\left( 1, 0 \\right)"
+      },
+      {
+       "n": 80,
+       "l": 3,
+       "t": "$$x^{2}y - y^{3} + x^{4} = 0$$",
+       "r": "\\left( 0, 0 \\right)"
+      },
+      {
+       "n": 81,
+       "l": 3,
+       "t": "$$y^{2} = x^{3} - 3x + 2$$",
+       "r": "\\left( 1, 0 \\right)"
+      }
+     ]
+    },
+    {
+     "consegna": "Stabilire se in un intorno del punto $P$ il teorema di Dini assicura che l'equazione definisce una funzione $y = f(x)$, una funzione $x = g(y)$ o entrambe.",
+     "esercizi": [
+      {
+       "n": 82,
+       "l": 1,
+       "t": "$$x^{2} + y^{2} = 1, \\qquad P = (1, 0)$$",
+       "r": "\\text{Soltanto } x = g(y)"
+      },
+      {
+       "n": 83,
+       "l": 1,
+       "t": "$$x^{2} + y^{2} = 1, \\qquad P = (0, 1)$$",
+       "r": "\\text{Soltanto } y = f(x)"
+      },
+      {
+       "n": 84,
+       "l": 1,
+       "t": "$$xy = 1, \\qquad P = (1, 1)$$",
+       "r": "\\text{Entrambe: } y = f(x) \\text{ e } x = g(y)"
+      },
+      {
+       "n": 85,
+       "l": 1,
+       "t": "$$x^{2} - y^{2} = 0, \\qquad P = (0, 0)$$",
+       "r": "\\text{Il teorema di Dini non si applica in } P"
+      },
+      {
+       "n": 86,
+       "l": 2,
+       "t": "$$y^{2} = x, \\qquad P = (0, 0)$$",
+       "r": "\\text{Soltanto } x = g(y)"
+      },
+      {
+       "n": 87,
+       "l": 2,
+       "t": "$$y^{2} = x^{3}, \\qquad P = (0, 0)$$",
+       "r": "\\text{Il teorema di Dini non si applica in } P"
+      },
+      {
+       "n": 88,
+       "l": 2,
+       "t": "$$x^{3} + y^{3} - 3xy = 0, \\qquad P = \\left( \\frac{3}{2}, \\frac{3}{2} \\right)$$",
+       "r": "\\text{Entrambe: } y = f(x) \\text{ e } x = g(y)"
+      },
+      {
+       "n": 89,
+       "l": 2,
+       "t": "$$e^{xy} = 1, \\qquad P = (0, 2)$$",
+       "r": "\\text{Soltanto } x = g(y)"
+      },
+      {
+       "n": 90,
+       "l": 2,
+       "t": "$$x\\,e^{y} - y\\,e^{x} = 0, \\qquad P = (0, 0)$$",
+       "r": "\\text{Entrambe: } y = f(x) \\text{ e } x = g(y)"
+      },
+      {
+       "n": 91,
+       "l": 3,
+       "t": "$$x^{3} + y^{3} - 3xy = 0, \\qquad P = (\\sqrt[3]{2}, 2^{\\frac{2}{3}})$$",
+       "r": "\\text{Soltanto } y = f(x)"
+      },
+      {
+       "n": 92,
+       "l": 3,
+       "t": "$$\\sin x + \\sin y = 1, \\qquad P = \\left( \\frac{\\pi}{2}, 0 \\right)$$",
+       "r": "\\text{Soltanto } y = f(x)"
+      },
+      {
+       "n": 93,
+       "l": 3,
+       "t": "$$x^{2}y + \\ln y = 0, \\qquad P = (0, 1)$$",
+       "r": "\\text{Soltanto } y = f(x)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "superfici-di-livello",
+   "titolo": "Superfici di livello e piano tangente",
+   "teoria": [
+    "piano-tangente-implicito",
+    "teorema-di-dini-tre-variabili",
+    "gradiente-ortogonale"
+   ],
+   "scheda": 5,
+   "gruppi": [
+    {
+     "consegna": "Scrivere l'equazione del piano tangente alla superficie nel punto $P$.",
+     "esercizi": [
+      {
+       "n": 94,
+       "l": 1,
+       "t": "$$x^{2} + y^{2} + z^{2} = 6, \\qquad P = (1, 1, 2)$$",
+       "r": "x + y + 2 z = 6"
+      },
+      {
+       "n": 95,
+       "l": 1,
+       "t": "$$x^{2} + y^{2} - z = 0, \\qquad P = (1, 2, 5)$$",
+       "r": "2 x + 4 y - z = 5"
+      },
+      {
+       "n": 96,
+       "l": 1,
+       "t": "$$xyz = 6, \\qquad P = (1, 2, 3)$$",
+       "r": "6 x + 3 y + 2 z = 18"
+      },
+      {
+       "n": 97,
+       "l": 1,
+       "t": "$$x^{2} + 2y^{2} + 3z^{2} = 6, \\qquad P = (1, 1, 1)$$",
+       "r": "x + 2 y + 3 z = 6"
+      },
+      {
+       "n": 98,
+       "l": 2,
+       "t": "$$x^{2} + y^{2} = z^{2}, \\qquad P = (3, 4, 5)$$",
+       "r": "3 x + 4 y - 5 z = 0"
+      },
+      {
+       "n": 99,
+       "l": 2,
+       "t": "$$xy + yz + zx = 3, \\qquad P = (1, 1, 1)$$",
+       "r": "x + y + z = 3"
+      },
+      {
+       "n": 100,
+       "l": 2,
+       "t": "$$x\\,e^{y} + z = 3, \\qquad P = (2, 0, 1)$$",
+       "r": "x + 2 y + z = 3"
+      },
+      {
+       "n": 101,
+       "l": 2,
+       "t": "$$x^{2} - y^{2} + z^{2} = 1, \\qquad P = (1, 1, 1)$$",
+       "r": "x - y + z = 1"
+      },
+      {
+       "n": 102,
+       "l": 2,
+       "t": "$$\\ln x + yz = 2, \\qquad P = (1, 1, 2)$$",
+       "r": "x + 2 y + z = 5"
+      },
+      {
+       "n": 103,
+       "l": 3,
+       "t": "$$x^{3} + y^{3} + z^{3} - 3xyz = 4, \\qquad P = (1, 1, 2)$$",
+       "r": "x + y - 3 z = -4"
+      },
+      {
+       "n": 104,
+       "l": 3,
+       "t": "$$z + e^{z} = xy + 1, \\qquad P = (0, 1, 0)$$",
+       "r": "x - 2 z = 0"
+      },
+      {
+       "n": 105,
+       "l": 3,
+       "t": "$$\\sin(xy) + z = 1, \\qquad P = (1, \\pi, 1)$$",
+       "r": "\\pi x + y - z = 2 \\pi - 1"
+      }
+     ]
+    },
+    {
+     "consegna": "L'equazione definisce implicitamente una funzione $z = f(x, y)$ in un intorno del punto $P$. Calcolare il gradiente di $f$ nel punto $(x_0, y_0)$ corrispondente a $P$.",
+     "esercizi": [
+      {
+       "n": 106,
+       "l": 1,
+       "t": "$$x^{2} + y^{2} + z^{2} = 9, \\qquad P = (1, 2, 2)$$",
+       "r": "\\nabla f(1, 2) = \\left( -\\frac{1}{2}, -1 \\right)"
+      },
+      {
+       "n": 107,
+       "l": 1,
+       "t": "$$x + yz = 4, \\qquad P = (1, 1, 3)$$",
+       "r": "\\nabla f(1, 1) = \\left( -1, -3 \\right)"
+      },
+      {
+       "n": 108,
+       "l": 2,
+       "t": "$$e^{z} + xy + z = 1, \\qquad P = (0, 1, 0)$$",
+       "r": "\\nabla f(0, 1) = \\left( -\\frac{1}{2}, 0 \\right)"
+      },
+      {
+       "n": 109,
+       "l": 2,
+       "t": "$$xz + yz^{2} = 2, \\qquad P = (1, 1, 1)$$",
+       "r": "\\nabla f(1, 1) = \\left( -\\frac{1}{3}, -\\frac{1}{3} \\right)"
+      },
+      {
+       "n": 110,
+       "l": 2,
+       "t": "$$z^{3} + xz - y = 1, \\qquad P = (1, 1, 1)$$",
+       "r": "\\nabla f(1, 1) = \\left( -\\frac{1}{4}, \\frac{1}{4} \\right)"
+      },
+      {
+       "n": 111,
+       "l": 2,
+       "t": "$$\\ln z + xyz = 1, \\qquad P = (1, 1, 1)$$",
+       "r": "\\nabla f(1, 1) = \\left( -\\frac{1}{2}, -\\frac{1}{2} \\right)"
+      },
+      {
+       "n": 112,
+       "l": 3,
+       "t": "$$x\\,e^{z} + yz = 1, \\qquad P = (1, 2, 0)$$",
+       "r": "\\nabla f(1, 2) = \\left( -\\frac{1}{3}, 0 \\right)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

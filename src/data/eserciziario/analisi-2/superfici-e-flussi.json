@@ -1,0 +1,874 @@
+{
+ "paragrafi": [
+  {
+   "slug": "vettore-normale",
+   "titolo": "Vettore normale e piano tangente",
+   "teoria": [
+    "superficie-parametrica",
+    "superficie-regolare",
+    "vettore-normale",
+    "piano-tangente"
+   ],
+   "scheda": 1,
+   "gruppi": [
+    {
+     "consegna": "Calcolare il vettore normale $\\sigma_u \\times \\sigma_v$.",
+     "esercizi": [
+      {
+       "n": 1,
+       "l": 1,
+       "t": "$$\\sigma(u, v) = \\left( u,\\ v,\\ u + v \\right)$$",
+       "r": "\\sigma_u \\times \\sigma_v = \\left( -1, -1, 1 \\right)"
+      },
+      {
+       "n": 2,
+       "l": 1,
+       "t": "$$\\sigma(u, v) = \\left( u,\\ v,\\ uv \\right)$$",
+       "r": "\\sigma_u \\times \\sigma_v = \\left( -v, -u, 1 \\right)"
+      },
+      {
+       "n": 3,
+       "l": 1,
+       "t": "$$\\sigma(u, v) = \\left( u,\\ v,\\ u^{2} + v^{2} \\right)$$",
+       "r": "\\sigma_u \\times \\sigma_v = \\left( -2 u, -2 v, 1 \\right)"
+      },
+      {
+       "n": 4,
+       "l": 1,
+       "t": "$$\\sigma(u, v) = \\left( u,\\ v,\\ 1 - 2u + 3v \\right)$$",
+       "r": "\\sigma_u \\times \\sigma_v = \\left( 2, -3, 1 \\right)"
+      },
+      {
+       "n": 5,
+       "l": 1,
+       "t": "$$\\sigma(u, v) = \\left( \\cos u,\\ \\sin u,\\ v \\right)$$",
+       "r": "\\sigma_u \\times \\sigma_v = \\left( \\cos u, \\sin u, 0 \\right)"
+      },
+      {
+       "n": 6,
+       "l": 1,
+       "t": "$$\\sigma(u, v) = \\left( u + v,\\ u - v,\\ u \\right)$$",
+       "r": "\\sigma_u \\times \\sigma_v = \\left( 1, 1, -2 \\right)"
+      },
+      {
+       "n": 7,
+       "l": 2,
+       "t": "$$\\sigma(u, v) = \\left( u\\cos v,\\ u\\sin v,\\ u \\right)$$",
+       "r": "\\sigma_u \\times \\sigma_v = \\left( -u \\cos v, -u \\sin v, u \\right)"
+      },
+      {
+       "n": 8,
+       "l": 2,
+       "t": "$$\\sigma(u, v) = \\left( u\\cos v,\\ u\\sin v,\\ v \\right)$$",
+       "r": "\\sigma_u \\times \\sigma_v = \\left( \\sin v, -\\cos v, u \\right)"
+      },
+      {
+       "n": 9,
+       "l": 2,
+       "t": "$$\\sigma(u, v) = \\left( u\\cos v,\\ u\\sin v,\\ u^{2} \\right)$$",
+       "r": "\\sigma_u \\times \\sigma_v = \\left( -2 u^{2} \\cos v, -2 u^{2} \\sin v, u \\right)"
+      },
+      {
+       "n": 10,
+       "l": 2,
+       "t": "$$\\sigma(u, v) = \\left( u,\\ v,\\ e^{u}\\sin v \\right)$$",
+       "r": "\\sigma_u \\times \\sigma_v = \\left( -e^{u} \\sin v, -e^{u} \\cos v, 1 \\right)"
+      },
+      {
+       "n": 11,
+       "l": 2,
+       "t": "$$\\sigma(u, v) = \\left( u^{2},\\ uv,\\ v^{2} \\right)$$",
+       "r": "\\sigma_u \\times \\sigma_v = \\left( 2 v^{2}, -4 u v, 2 u^{2} \\right)"
+      },
+      {
+       "n": 12,
+       "l": 3,
+       "t": "$$\\sigma(u, v) = \\left( \\sin u\\cos v,\\ \\sin u\\sin v,\\ \\cos u \\right)$$",
+       "r": "\\sigma_u \\times \\sigma_v = \\left( \\sin^{2} u \\cos v, \\sin^{2} u \\sin v, \\frac{\\sin(2 u)}{2} \\right)"
+      },
+      {
+       "n": 13,
+       "l": 3,
+       "t": "$$\\sigma(u, v) = \\left( (2 + \\cos u)\\cos v,\\ (2 + \\cos u)\\sin v,\\ \\sin u \\right)$$",
+       "r": "\\sigma_u \\times \\sigma_v = \\left( -\\left(\\cos u + 2\\right) \\cos u \\cos v, -\\left(\\cos u + 2\\right) \\sin v \\cos u, -\\left(\\cos u + 2\\right) \\sin u \\right)"
+      }
+     ]
+    },
+    {
+     "consegna": "Scrivere l'equazione del piano tangente alla superficie nel punto corrispondente a $(u_0, v_0)$.",
+     "esercizi": [
+      {
+       "n": 14,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( u,\\ v,\\ u^{2} + v^{2} \\right) \\\\[7pt] \\displaystyle (u_0, v_0) = (1, 1) \\end{array}$$",
+       "r": "2 x + 2 y - z = 2"
+      },
+      {
+       "n": 15,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( u,\\ v,\\ uv \\right) \\\\[7pt] \\displaystyle (u_0, v_0) = (2, 1) \\end{array}$$",
+       "r": "x + 2 y - z = 2"
+      },
+      {
+       "n": 16,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( u + v,\\ u - v,\\ uv \\right) \\\\[7pt] \\displaystyle (u_0, v_0) = (1, 0) \\end{array}$$",
+       "r": "x - y - 2 z = 0"
+      },
+      {
+       "n": 17,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( u\\cos v,\\ u\\sin v,\\ u \\right) \\\\[7pt] \\displaystyle (u_0, v_0) = (1, 0) \\end{array}$$",
+       "r": "x - z = 0"
+      },
+      {
+       "n": 18,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( u\\cos v,\\ u\\sin v,\\ v \\right) \\\\[7pt] \\displaystyle (u_0, v_0) = \\left( 1, \\frac{\\pi}{2} \\right) \\end{array}$$",
+       "r": "x + z = \\frac{\\pi}{2}"
+      },
+      {
+       "n": 19,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( \\cos u,\\ \\sin u,\\ v \\right) \\\\[7pt] \\displaystyle (u_0, v_0) = \\left( \\frac{\\pi}{3}, 1 \\right) \\end{array}$$",
+       "r": "\\frac{x}{2} + \\frac{\\sqrt{3} y}{2} = 1"
+      },
+      {
+       "n": 20,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( u^{2},\\ v^{2},\\ u + v \\right) \\\\[7pt] \\displaystyle (u_0, v_0) = (1, 1) \\end{array}$$",
+       "r": "x + y - 2 z = -2"
+      },
+      {
+       "n": 21,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( \\sin u\\cos v,\\ \\sin u\\sin v,\\ \\cos u \\right) \\\\[7pt] \\displaystyle (u_0, v_0) = \\left( \\frac{\\pi}{4}, \\frac{\\pi}{2} \\right) \\end{array}$$",
+       "r": "y + z = \\sqrt{2}"
+      },
+      {
+       "n": 22,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( u\\cos v,\\ u\\sin v,\\ u^{2} \\right) \\\\[7pt] \\displaystyle (u_0, v_0) = \\left( 1, \\frac{\\pi}{4} \\right) \\end{array}$$",
+       "r": "\\sqrt{2} x + \\sqrt{2} y - z = 1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "area-superfici-cartesiane",
+   "titolo": "Area di superfici cartesiane",
+   "teoria": [
+    "superficie-cartesiana",
+    "area-superficie-cartesiana"
+   ],
+   "scheda": 2,
+   "gruppi": [
+    {
+     "consegna": "Calcolare l'area della superficie cartesiana definita sulla regione $D$.",
+     "esercizi": [
+      {
+       "n": 23,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle z = 2x + 2y \\\\[7pt] \\displaystyle D = [0, 1] \\times [0, 2] \\end{array}$$",
+       "r": "A = 6"
+      },
+      {
+       "n": 24,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle z = 3 - x + y \\\\[7pt] \\displaystyle D = [0, 2] \\times [0, 2] \\end{array}$$",
+       "r": "A = 4 \\sqrt{3}"
+      },
+      {
+       "n": 25,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle z = x + 2y \\\\[7pt] \\displaystyle D:\\ x^{2} + y^{2} \\leq 4 \\end{array}$$",
+       "r": "A = 4 \\sqrt{6} \\pi"
+      },
+      {
+       "n": 26,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle z = x^{2} + y^{2} \\\\[7pt] \\displaystyle D:\\ x^{2} + y^{2} \\leq 2 \\end{array}$$",
+       "r": "A = \\frac{13 \\pi}{3}"
+      },
+      {
+       "n": 27,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle z = \\sqrt{x^{2} + y^{2}} \\\\[7pt] \\displaystyle D:\\ x^{2} + y^{2} \\leq 9 \\end{array}$$",
+       "r": "A = 9 \\sqrt{2} \\pi"
+      },
+      {
+       "n": 28,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle z = xy \\\\[7pt] \\displaystyle D:\\ x^{2} + y^{2} \\leq 3 \\end{array}$$",
+       "r": "A = \\frac{14 \\pi}{3}"
+      },
+      {
+       "n": 29,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle z = 4 - x^{2} - y^{2} \\\\[7pt] \\displaystyle D:\\ x^{2} + y^{2} \\leq 4 \\end{array}$$",
+       "r": "A = \\frac{17 \\sqrt{17} \\pi}{6} - \\frac{\\pi}{6}"
+      },
+      {
+       "n": 30,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle z = x^{2} - y^{2} \\\\[7pt] \\displaystyle D:\\ x^{2} + y^{2} \\leq 1 \\end{array}$$",
+       "r": "A = \\frac{5 \\sqrt{5} \\pi}{6} - \\frac{\\pi}{6}"
+      },
+      {
+       "n": 31,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle z = \\frac{x^{2}}{2} \\\\[7pt] \\displaystyle D:\\ 0 \\leq x \\leq 1, \\quad 0 \\leq y \\leq x \\end{array}$$",
+       "r": "A = \\frac{2 \\sqrt{2}}{3} - \\frac{1}{3}"
+      },
+      {
+       "n": 32,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle z = \\frac{2x^{\\frac{3}{2}}}{3} \\\\[7pt] \\displaystyle D = [0, 3] \\times [0, 1] \\end{array}$$",
+       "r": "A = \\frac{14}{3}"
+      },
+      {
+       "n": 33,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle z = \\sqrt{4 - x^{2} - y^{2}} \\\\[7pt] \\displaystyle D:\\ x^{2} + y^{2} \\leq 3 \\end{array}$$",
+       "r": "A = 4 \\pi"
+      },
+      {
+       "n": 34,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle z = \\frac{2\\left( x^{\\frac{3}{2}} + y^{\\frac{3}{2}} \\right)}{3} \\\\[7pt] \\displaystyle D = [0, 1] \\times [0, 1] \\end{array}$$",
+       "r": "A = \\frac{4}{15} + \\frac{12 \\sqrt{3}}{5} - \\frac{32 \\sqrt{2}}{15}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "area-superfici-parametriche",
+   "titolo": "Area di superfici parametriche e di rotazione",
+   "teoria": [
+    "area-di-una-superficie",
+    "area-superficie-di-rotazione"
+   ],
+   "scheda": 3,
+   "gruppi": [
+    {
+     "consegna": "Calcolare l'area della superficie parametrica.",
+     "esercizi": [
+      {
+       "n": 35,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( u,\\ v,\\ u + v \\right) \\\\[7pt] \\displaystyle (u, v) \\in \\left[ 0, 1 \\right] \\times \\left[ 0, 2 \\right] \\end{array}$$",
+       "r": "A = 2 \\sqrt{3}"
+      },
+      {
+       "n": 36,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( 2\\cos u,\\ 2\\sin u,\\ v \\right) \\\\[7pt] \\displaystyle (u, v) \\in \\left[ 0, 2 \\pi \\right] \\times \\left[ 0, 3 \\right] \\end{array}$$",
+       "r": "A = 12 \\pi"
+      },
+      {
+       "n": 37,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( u + v,\\ u - v,\\ u \\right) \\\\[7pt] \\displaystyle (u, v) \\in \\left[ 0, 1 \\right] \\times \\left[ 0, 1 \\right] \\end{array}$$",
+       "r": "A = \\sqrt{6}"
+      },
+      {
+       "n": 38,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( u\\cos v,\\ u\\sin v,\\ u \\right) \\\\[7pt] \\displaystyle (u, v) \\in \\left[ 0, 2 \\right] \\times \\left[ 0, 2 \\pi \\right] \\end{array}$$",
+       "r": "A = 4 \\sqrt{2} \\pi"
+      },
+      {
+       "n": 39,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( \\sin u\\cos v,\\ \\sin u\\sin v,\\ \\cos u \\right) \\\\[7pt] \\displaystyle (u, v) \\in \\left[ 0, \\frac{\\pi}{2} \\right] \\times \\left[ 0, 2 \\pi \\right] \\end{array}$$",
+       "r": "A = 2 \\pi"
+      },
+      {
+       "n": 40,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( 3\\sin u\\cos v,\\ 3\\sin u\\sin v,\\ 3\\cos u \\right) \\\\[7pt] \\displaystyle (u, v) \\in \\left[ 0, \\frac{\\pi}{3} \\right] \\times \\left[ 0, 2 \\pi \\right] \\end{array}$$",
+       "r": "A = 9 \\pi"
+      },
+      {
+       "n": 41,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( u\\cos v,\\ u\\sin v,\\ \\frac{u^{2}}{2} \\right) \\\\[7pt] \\displaystyle (u, v) \\in \\left[ 0, \\sqrt{3} \\right] \\times \\left[ 0, 2 \\pi \\right] \\end{array}$$",
+       "r": "A = \\frac{14 \\pi}{3}"
+      },
+      {
+       "n": 42,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( u\\cos v,\\ u\\sin v,\\ v \\right) \\\\[7pt] \\displaystyle (u, v) \\in \\left[ 0, 1 \\right] \\times \\left[ 0, 2 \\pi \\right] \\end{array}$$",
+       "r": "A = \\pi \\ln(1 + \\sqrt{2}) + \\sqrt{2} \\pi"
+      },
+      {
+       "n": 43,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle \\sigma(u, v) = \\left( (2 + \\cos u)\\cos v,\\ (2 + \\cos u)\\sin v,\\ \\sin u \\right) \\\\[7pt] \\displaystyle (u, v) \\in \\left[ 0, 2 \\pi \\right] \\times \\left[ 0, 2 \\pi \\right] \\end{array}$$",
+       "r": "A = 8 \\pi^{2}"
+      }
+     ]
+    },
+    {
+     "consegna": "Calcolare l'area della superficie ottenuta dalla rotazione completa del grafico attorno all'asse $x$.",
+     "esercizi": [
+      {
+       "n": 44,
+       "l": 1,
+       "t": "$$y = 2x, \\qquad x \\in \\left[ 0, 1 \\right]$$",
+       "r": "A = 2 \\sqrt{5} \\pi"
+      },
+      {
+       "n": 45,
+       "l": 1,
+       "t": "$$y = x + 1, \\qquad x \\in \\left[ 0, 2 \\right]$$",
+       "r": "A = 8 \\sqrt{2} \\pi"
+      },
+      {
+       "n": 46,
+       "l": 2,
+       "t": "$$y = \\sqrt{x}, \\qquad x \\in \\left[ 0, 2 \\right]$$",
+       "r": "A = \\frac{13 \\pi}{3}"
+      },
+      {
+       "n": 47,
+       "l": 2,
+       "t": "$$y = x^{3}, \\qquad x \\in \\left[ 0, 1 \\right]$$",
+       "r": "A = \\frac{10 \\sqrt{10} \\pi}{27} - \\frac{\\pi}{27}"
+      },
+      {
+       "n": 48,
+       "l": 2,
+       "t": "$$y = \\sqrt{4 - x^{2}}, \\qquad x \\in \\left[ 0, 1 \\right]$$",
+       "r": "A = 4 \\pi"
+      },
+      {
+       "n": 49,
+       "l": 3,
+       "t": "$$y = \\cosh x, \\qquad x \\in \\left[ 0, 1 \\right]$$",
+       "r": "A = \\pi + \\frac{\\pi \\sinh 2}{2}"
+      },
+      {
+       "n": 50,
+       "l": 3,
+       "t": "$$y = \\frac{x^{3}}{3} + \\frac{1}{4x}, \\qquad x \\in \\left[ 1, 2 \\right]$$",
+       "r": "A = \\frac{515 \\pi}{64}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "integrali-di-superficie",
+   "titolo": "Integrali di superficie",
+   "teoria": [
+    "integrale-di-superficie",
+    "superficie-parametrica"
+   ],
+   "scheda": 4,
+   "gruppi": [
+    {
+     "consegna": "Calcolare l'integrale di superficie $\\displaystyle\\iint_\\Sigma f\\,dS$.",
+     "esercizi": [
+      {
+       "n": 51,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle f(x, y, z) = x + y + z \\\\[7pt] \\displaystyle \\Sigma:\\ z = 1 - x - y, \\quad (x, y) \\in [0, 1] \\times [0, 1] \\end{array}$$",
+       "r": "\\sqrt{3}"
+      },
+      {
+       "n": 52,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle f(x, y, z) = xy \\\\[7pt] \\displaystyle \\Sigma:\\ z = 2x + 2y, \\quad (x, y) \\in [0, 1] \\times [0, 2] \\end{array}$$",
+       "r": "3"
+      },
+      {
+       "n": 53,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle f(x, y, z) = z \\\\[7pt] \\displaystyle \\Sigma:\\ x^{2} + y^{2} = 1, \\quad 0 \\leq z \\leq 2 \\end{array}$$",
+       "r": "4 \\pi"
+      },
+      {
+       "n": 54,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle f(x, y, z) = z \\\\[7pt] \\displaystyle \\Sigma:\\ x^{2} + y^{2} + z^{2} = 1, \\quad z \\geq 0 \\end{array}$$",
+       "r": "\\pi"
+      },
+      {
+       "n": 55,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle f(x, y, z) = x^{2} + y^{2} \\\\[7pt] \\displaystyle \\Sigma:\\ z = \\sqrt{x^{2} + y^{2}}, \\quad 0 \\leq z \\leq 1 \\end{array}$$",
+       "r": "\\frac{\\sqrt{2} \\pi}{2}"
+      },
+      {
+       "n": 56,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle f(x, y, z) = z^{2} \\\\[7pt] \\displaystyle \\Sigma:\\ x^{2} + y^{2} + z^{2} = 4 \\end{array}$$",
+       "r": "\\frac{64 \\pi}{3}"
+      },
+      {
+       "n": 57,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle f(x, y, z) = x^{2} \\\\[7pt] \\displaystyle \\Sigma:\\ x^{2} + y^{2} = 4, \\quad 0 \\leq z \\leq 1 \\end{array}$$",
+       "r": "8 \\pi"
+      },
+      {
+       "n": 58,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle f(x, y, z) = x^{2} + y^{2} \\\\[7pt] \\displaystyle \\Sigma:\\ x^{2} + y^{2} + z^{2} = 1 \\end{array}$$",
+       "r": "\\frac{8 \\pi}{3}"
+      },
+      {
+       "n": 59,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle f(x, y, z) = z \\\\[7pt] \\displaystyle \\Sigma:\\ z = \\sqrt{x^{2} + y^{2}}, \\quad 1 \\leq z \\leq 2 \\end{array}$$",
+       "r": "\\frac{14 \\sqrt{2} \\pi}{3}"
+      },
+      {
+       "n": 60,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle f(x, y, z) = \\sqrt{1 + 4z} \\\\[7pt] \\displaystyle \\Sigma:\\ z = x^{2} + y^{2}, \\quad 0 \\leq z \\leq 1 \\end{array}$$",
+       "r": "3 \\pi"
+      },
+      {
+       "n": 61,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle f(x, y, z) = z \\\\[7pt] \\displaystyle \\Sigma:\\ z = x^{2} + y^{2}, \\quad 0 \\leq z \\leq 2 \\end{array}$$",
+       "r": "\\frac{149 \\pi}{30}"
+      },
+      {
+       "n": 62,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle f(x, y, z) = xyz \\\\[7pt] \\displaystyle \\Sigma:\\ x^{2} + y^{2} + z^{2} = 1, \\quad x \\geq 0, \\quad y \\geq 0, \\quad z \\geq 0 \\end{array}$$",
+       "r": "\\frac{1}{8}"
+      },
+      {
+       "n": 63,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle f(x, y, z) = \\sqrt{x^{2} + y^{2}} \\\\[7pt] \\displaystyle \\Sigma:\\ \\sigma(u, v) = (u\\cos v,\\ u\\sin v,\\ v), \\quad (u, v) \\in [0, 1] \\times [0, 2\\pi] \\end{array}$$",
+       "r": "\\frac{4 \\sqrt{2} \\pi}{3} - \\frac{2 \\pi}{3}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "divergenza-e-rotore",
+   "titolo": "Divergenza e rotore",
+   "teoria": [
+    "divergenza",
+    "rotore",
+    "proprieta-divergenza-rotore"
+   ],
+   "scheda": 5,
+   "gruppi": [
+    {
+     "consegna": "Calcolare la divergenza e il rotore del campo.",
+     "esercizi": [
+      {
+       "n": 64,
+       "l": 1,
+       "t": "$$F(x, y, z) = \\left( x,\\ y,\\ z \\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\operatorname{div} F = 3 \\\\[7pt] \\displaystyle \\operatorname{rot} F = \\left( 0, 0, 0 \\right) \\end{array}"
+      },
+      {
+       "n": 65,
+       "l": 1,
+       "t": "$$F(x, y, z) = \\left( y,\\ z,\\ x \\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\operatorname{div} F = 0 \\\\[7pt] \\displaystyle \\operatorname{rot} F = \\left( -1, -1, -1 \\right) \\end{array}"
+      },
+      {
+       "n": 66,
+       "l": 1,
+       "t": "$$F(x, y, z) = \\left( xy,\\ yz,\\ zx \\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\operatorname{div} F = x + y + z \\\\[7pt] \\displaystyle \\operatorname{rot} F = \\left( -y, -z, -x \\right) \\end{array}"
+      },
+      {
+       "n": 67,
+       "l": 1,
+       "t": "$$F(x, y, z) = \\left( x^{2},\\ y^{2},\\ z^{2} \\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\operatorname{div} F = 2 x + 2 y + 2 z \\\\[7pt] \\displaystyle \\operatorname{rot} F = \\left( 0, 0, 0 \\right) \\end{array}"
+      },
+      {
+       "n": 68,
+       "l": 1,
+       "t": "$$F(x, y, z) = \\left( -y,\\ x,\\ z \\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\operatorname{div} F = 1 \\\\[7pt] \\displaystyle \\operatorname{rot} F = \\left( 0, 0, 2 \\right) \\end{array}"
+      },
+      {
+       "n": 69,
+       "l": 1,
+       "t": "$$F(x, y, z) = \\left( xz,\\ y,\\ x \\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\operatorname{div} F = z + 1 \\\\[7pt] \\displaystyle \\operatorname{rot} F = \\left( 0, x - 1, 0 \\right) \\end{array}"
+      },
+      {
+       "n": 70,
+       "l": 2,
+       "t": "$$F(x, y, z) = \\left( x^{2}y,\\ yz,\\ xz^{2} \\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\operatorname{div} F = 2 x y + 2 x z + z \\\\[7pt] \\displaystyle \\operatorname{rot} F = \\left( -y, -z^{2}, -x^{2} \\right) \\end{array}"
+      },
+      {
+       "n": 71,
+       "l": 2,
+       "t": "$$F(x, y, z) = \\left( e^{x},\\ xy,\\ yz \\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\operatorname{div} F = x + y + e^{x} \\\\[7pt] \\displaystyle \\operatorname{rot} F = \\left( z, 0, y \\right) \\end{array}"
+      },
+      {
+       "n": 72,
+       "l": 2,
+       "t": "$$F(x, y, z) = \\left( yz,\\ xz,\\ xy \\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\operatorname{div} F = 0 \\\\[7pt] \\displaystyle \\operatorname{rot} F = \\left( 0, 0, 0 \\right) \\end{array}"
+      },
+      {
+       "n": 73,
+       "l": 2,
+       "t": "$$F(x, y, z) = \\left( \\sin y,\\ \\cos x,\\ z \\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\operatorname{div} F = 1 \\\\[7pt] \\displaystyle \\operatorname{rot} F = \\left( 0, 0, -\\sin x -\\cos y \\right) \\end{array}"
+      },
+      {
+       "n": 74,
+       "l": 2,
+       "t": "$$F(x, y, z) = \\left( x\\,e^{y},\\ y\\,e^{z},\\ z\\,e^{x} \\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\operatorname{div} F = e^{x} + e^{y} + e^{z} \\\\[7pt] \\displaystyle \\operatorname{rot} F = \\left( -y e^{z}, -z e^{x}, -x e^{y} \\right) \\end{array}"
+      },
+      {
+       "n": 75,
+       "l": 2,
+       "t": "$$F(x, y, z) = \\left( xyz,\\ x,\\ y^{2} \\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\operatorname{div} F = y z \\\\[7pt] \\displaystyle \\operatorname{rot} F = \\left( 2 y, x y, 1 - x z \\right) \\end{array}"
+      },
+      {
+       "n": 76,
+       "l": 3,
+       "t": "$$F(x, y, z) = \\left( e^{xy},\\ \\ln\\left( 1 + z^{2} \\right),\\ xz \\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\operatorname{div} F = x + y e^{x y} \\\\[7pt] \\displaystyle \\operatorname{rot} F = \\left( -\\frac{2 z}{z^{2} + 1}, -z, -x e^{x y} \\right) \\end{array}"
+      },
+      {
+       "n": 77,
+       "l": 3,
+       "t": "$$F(x, y, z) = \\left( xy^{2},\\ yz^{2},\\ zx^{2} \\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\operatorname{div} F = x^{2} + y^{2} + z^{2} \\\\[7pt] \\displaystyle \\operatorname{rot} F = \\left( -2 y z, -2 x z, -2 x y \\right) \\end{array}"
+      },
+      {
+       "n": 78,
+       "l": 3,
+       "t": "$$F(x, y, z) = \\left( y\\cos z,\\ x\\cos z,\\ -xy\\sin z \\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\operatorname{div} F = -x y \\cos z \\\\[7pt] \\displaystyle \\operatorname{rot} F = \\left( 0, 0, 0 \\right) \\end{array}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "flussi-calcolo-diretto",
+   "titolo": "Flussi con il calcolo diretto",
+   "teoria": [
+    "flusso",
+    "flusso-superficie-cartesiana",
+    "superficie-orientata"
+   ],
+   "scheda": 6,
+   "gruppi": [
+    {
+     "consegna": "Calcolare il flusso del campo $F$ attraverso la superficie $\\Sigma$, orientata nel modo indicato.",
+     "esercizi": [
+      {
+       "n": 79,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x,\\ y,\\ z \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = 1 - x - y, \\quad x \\geq 0, \\quad y \\geq 0, \\quad z \\geq 0 \\\\[7pt] \\displaystyle \\text{normale con terza componente positiva} \\end{array}$$",
+       "r": "\\Phi = \\frac{1}{2}"
+      },
+      {
+       "n": 80,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( 0,\\ 0,\\ z \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = x + y, \\quad (x, y) \\in [0, 1] \\times [0, 1] \\\\[7pt] \\displaystyle \\text{normale con terza componente positiva} \\end{array}$$",
+       "r": "\\Phi = 1"
+      },
+      {
+       "n": 81,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( y,\\ x,\\ 2 \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = x^{2} + y^{2}, \\quad (x, y) \\in [0, 1] \\times [0, 1] \\\\[7pt] \\displaystyle \\text{normale con terza componente positiva} \\end{array}$$",
+       "r": "\\Phi = 1"
+      },
+      {
+       "n": 82,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x,\\ y,\\ 0 \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ x^{2} + y^{2} = 4, \\quad 0 \\leq z \\leq 3 \\\\[7pt] \\displaystyle \\text{normale uscente dall'asse } z \\end{array}$$",
+       "r": "\\Phi = 24 \\pi"
+      },
+      {
+       "n": 83,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x,\\ y,\\ z \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = x^{2} + y^{2}, \\quad x^{2} + y^{2} \\leq 1 \\\\[7pt] \\displaystyle \\text{normale con terza componente positiva} \\end{array}$$",
+       "r": "\\Phi = -\\frac{\\pi}{2}"
+      },
+      {
+       "n": 84,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x,\\ y,\\ 1 \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = \\sqrt{x^{2} + y^{2}}, \\quad 0 \\leq z \\leq 1 \\\\[7pt] \\displaystyle \\text{normale con terza componente positiva} \\end{array}$$",
+       "r": "\\Phi = \\frac{\\pi}{3}"
+      },
+      {
+       "n": 85,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( 0,\\ 0,\\ z \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ x^{2} + y^{2} + z^{2} = 1, \\quad z \\geq 0 \\\\[7pt] \\displaystyle \\text{normale uscente dalla sfera} \\end{array}$$",
+       "r": "\\Phi = \\frac{2 \\pi}{3}"
+      },
+      {
+       "n": 86,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x,\\ y,\\ z \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ x^{2} + y^{2} + z^{2} = 4, \\quad z \\geq 0 \\\\[7pt] \\displaystyle \\text{normale uscente dalla sfera} \\end{array}$$",
+       "r": "\\Phi = 16 \\pi"
+      },
+      {
+       "n": 87,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( y,\\ -x,\\ z^{2} \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = 4 - x^{2} - y^{2}, \\quad z \\geq 0 \\\\[7pt] \\displaystyle \\text{normale con terza componente positiva} \\end{array}$$",
+       "r": "\\Phi = \\frac{64 \\pi}{3}"
+      },
+      {
+       "n": 88,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( xz,\\ yz,\\ 0 \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ x^{2} + y^{2} = 1, \\quad 0 \\leq z \\leq 2 \\\\[7pt] \\displaystyle \\text{normale uscente dall'asse } z \\end{array}$$",
+       "r": "\\Phi = 4 \\pi"
+      },
+      {
+       "n": 89,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x,\\ 2y,\\ z \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = xy, \\quad (x, y) \\in [0, 1] \\times [0, 2] \\\\[7pt] \\displaystyle \\text{normale con terza componente positiva} \\end{array}$$",
+       "r": "\\Phi = -2"
+      },
+      {
+       "n": 90,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x^{2},\\ y^{2},\\ z \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = x^{2} + y^{2}, \\quad x^{2} + y^{2} \\leq 1 \\\\[7pt] \\displaystyle \\text{normale con terza componente positiva} \\end{array}$$",
+       "r": "\\Phi = \\frac{\\pi}{2}"
+      },
+      {
+       "n": 91,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( xz,\\ yz,\\ z^{2} \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ x^{2} + y^{2} + z^{2} = 1, \\quad z \\geq 0 \\\\[7pt] \\displaystyle \\text{normale uscente dalla sfera} \\end{array}$$",
+       "r": "\\Phi = \\pi"
+      },
+      {
+       "n": 92,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( y,\\ x,\\ z \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ \\sigma(u, v) = (u\\cos v,\\ u\\sin v,\\ v), \\quad (u, v) \\in [0, 1] \\times [0, 2\\pi] \\\\[7pt] \\displaystyle \\text{normale con terza componente positiva} \\end{array}$$",
+       "r": "\\Phi = \\pi^{2}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "teorema-della-divergenza",
+   "titolo": "Flussi con il teorema della divergenza",
+   "teoria": [
+    "teorema-della-divergenza",
+    "divergenza",
+    "dominio-regolare"
+   ],
+   "scheda": 7,
+   "gruppi": [
+    {
+     "consegna": "Calcolare con il teorema della divergenza il flusso uscente del campo $F$ dal bordo del solido $\\Omega$.",
+     "esercizi": [
+      {
+       "n": 93,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x,\\ y,\\ z \\right) \\\\[7pt] \\displaystyle \\Omega = [0, 1] \\times [0, 1] \\times [0, 1] \\end{array}$$",
+       "r": "\\Phi = 3"
+      },
+      {
+       "n": 94,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x^{2},\\ y,\\ z \\right) \\\\[7pt] \\displaystyle \\Omega = [0, 1] \\times [0, 2] \\times [0, 1] \\end{array}$$",
+       "r": "\\Phi = 6"
+      },
+      {
+       "n": 95,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( 2x,\\ 3y,\\ -z \\right) \\\\[7pt] \\displaystyle \\Omega:\\ x^{2} + y^{2} + z^{2} \\leq 1 \\end{array}$$",
+       "r": "\\Phi = \\frac{16 \\pi}{3}"
+      },
+      {
+       "n": 96,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x + y,\\ y + z,\\ z + x \\right) \\\\[7pt] \\displaystyle \\Omega:\\ x^{2} + y^{2} + z^{2} \\leq 4 \\end{array}$$",
+       "r": "\\Phi = 32 \\pi"
+      },
+      {
+       "n": 97,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x,\\ y,\\ z \\right) \\\\[7pt] \\displaystyle \\Omega:\\ x^{2} + y^{2} \\leq 1, \\quad 0 \\leq z \\leq 3 \\end{array}$$",
+       "r": "\\Phi = 9 \\pi"
+      },
+      {
+       "n": 98,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( xy,\\ yz,\\ xz \\right) \\\\[7pt] \\displaystyle \\Omega = [0, 1] \\times [0, 1] \\times [0, 1] \\end{array}$$",
+       "r": "\\Phi = \\frac{3}{2}"
+      },
+      {
+       "n": 99,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x^{3},\\ y^{3},\\ z^{3} \\right) \\\\[7pt] \\displaystyle \\Omega:\\ x^{2} + y^{2} + z^{2} \\leq 1 \\end{array}$$",
+       "r": "\\Phi = \\frac{12 \\pi}{5}"
+      },
+      {
+       "n": 100,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x,\\ y,\\ z^{2} \\right) \\\\[7pt] \\displaystyle \\Omega:\\ x^{2} + y^{2} \\leq 4, \\quad 0 \\leq z \\leq 1 \\end{array}$$",
+       "r": "\\Phi = 12 \\pi"
+      },
+      {
+       "n": 101,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x,\\ y,\\ z \\right) \\\\[7pt] \\displaystyle \\Omega:\\ x^{2} + y^{2} \\leq z \\leq 1 \\end{array}$$",
+       "r": "\\Phi = \\frac{3 \\pi}{2}"
+      },
+      {
+       "n": 102,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( xz,\\ yz,\\ x \\right) \\\\[7pt] \\displaystyle \\Omega:\\ x^{2} + y^{2} \\leq 1, \\quad 0 \\leq z \\leq 2 \\end{array}$$",
+       "r": "\\Phi = 4 \\pi"
+      },
+      {
+       "n": 103,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( y,\\ x,\\ z \\right) \\\\[7pt] \\displaystyle \\Omega:\\ \\sqrt{x^{2} + y^{2}} \\leq z \\leq 2 \\end{array}$$",
+       "r": "\\Phi = \\frac{8 \\pi}{3}"
+      },
+      {
+       "n": 104,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x^{2},\\ y^{2},\\ z^{2} \\right) \\\\[7pt] \\displaystyle \\Omega = [0, 1] \\times [0, 1] \\times [0, 2] \\end{array}$$",
+       "r": "\\Phi = 8"
+      },
+      {
+       "n": 105,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x^{3},\\ y^{3},\\ z \\right) \\\\[7pt] \\displaystyle \\Omega:\\ x^{2} + y^{2} \\leq z \\leq 4 \\end{array}$$",
+       "r": "\\Phi = 40 \\pi"
+      },
+      {
+       "n": 106,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( xy^{2},\\ yx^{2},\\ z \\right) \\\\[7pt] \\displaystyle \\Omega:\\ 0 \\leq z \\leq 1 - x^{2} - y^{2} \\end{array}$$",
+       "r": "\\Phi = \\frac{2 \\pi}{3}"
+      },
+      {
+       "n": 107,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x\\,e^{z},\\ y\\,e^{z},\\ xy \\right) \\\\[7pt] \\displaystyle \\Omega:\\ x^{2} + y^{2} \\leq 1, \\quad 0 \\leq z \\leq 1 \\end{array}$$",
+       "r": "\\Phi = 2 e \\pi - 2 \\pi"
+      },
+      {
+       "n": 108,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( xz,\\ yz,\\ z^{2} \\right) \\\\[7pt] \\displaystyle \\Omega:\\ x^{2} + y^{2} \\leq z \\leq \\sqrt{x^{2} + y^{2}} \\end{array}$$",
+       "r": "\\Phi = \\frac{\\pi}{3}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "teorema-di-stokes",
+   "titolo": "Circuitazioni con il teorema di Stokes",
+   "teoria": [
+    "teorema-di-stokes",
+    "rotore",
+    "orientazione-coerente"
+   ],
+   "scheda": 8,
+   "gruppi": [
+    {
+     "consegna": "Calcolare con il teorema di Stokes la circuitazione del campo $F$ lungo il bordo della superficie $\\Sigma$. La superficie è orientata con la normale di terza componente positiva e il bordo ha l'orientazione coerente.",
+     "esercizi": [
+      {
+       "n": 109,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( -y,\\ x,\\ z \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = 4 - x^{2} - y^{2}, \\quad z \\geq 0 \\end{array}$$",
+       "r": "8 \\pi"
+      },
+      {
+       "n": 110,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( y,\\ z,\\ x \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ x + y + z = 1, \\quad x \\geq 0, \\quad y \\geq 0, \\quad z \\geq 0 \\end{array}$$",
+       "r": "-\\frac{3}{2}"
+      },
+      {
+       "n": 111,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( z,\\ x,\\ y \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ x^{2} + y^{2} + z^{2} = 1, \\quad z \\geq 0 \\end{array}$$",
+       "r": "\\pi"
+      },
+      {
+       "n": 112,
+       "l": 1,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( 0,\\ x,\\ 0 \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = x^{2} + y^{2}, \\quad z \\leq 1 \\end{array}$$",
+       "r": "\\pi"
+      },
+      {
+       "n": 113,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( yz,\\ xz,\\ xy \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = \\sqrt{x^{2} + y^{2}}, \\quad z \\leq 3 \\end{array}$$",
+       "r": "0"
+      },
+      {
+       "n": 114,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( -yz,\\ xz,\\ 0 \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = x^{2} + y^{2}, \\quad z \\leq 4 \\end{array}$$",
+       "r": "32 \\pi"
+      },
+      {
+       "n": 115,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( xy,\\ yz,\\ zx \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ x + y + z = 1, \\quad x \\geq 0, \\quad y \\geq 0, \\quad z \\geq 0 \\end{array}$$",
+       "r": "-\\frac{1}{2}"
+      },
+      {
+       "n": 116,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( -y^{3},\\ x^{3},\\ z^{3} \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ x^{2} + y^{2} + z^{2} = 1, \\quad z \\geq 0 \\end{array}$$",
+       "r": "\\frac{3 \\pi}{2}"
+      },
+      {
+       "n": 117,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( y^{2},\\ z^{2},\\ x^{2} \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ x + y + z = 1, \\quad x \\geq 0, \\quad y \\geq 0, \\quad z \\geq 0 \\end{array}$$",
+       "r": "-1"
+      },
+      {
+       "n": 118,
+       "l": 2,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( y,\\ -x,\\ xy \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = x + y, \\quad (x, y) \\in [0, 1] \\times [0, 1] \\end{array}$$",
+       "r": "-2"
+      },
+      {
+       "n": 119,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( z,\\ xy,\\ x \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = xy, \\quad (x, y) \\in [0, 1] \\times [0, 1] \\end{array}$$",
+       "r": "\\frac{1}{2}"
+      },
+      {
+       "n": 120,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( x^{2}z,\\ xy^{2},\\ z^{2} \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = 1 - x, \\quad x^{2} + y^{2} \\leq 1 \\end{array}$$",
+       "r": "\\frac{\\pi}{4}"
+      },
+      {
+       "n": 121,
+       "l": 3,
+       "t": "$$\\begin{array}{l} \\displaystyle F(x, y, z) = \\left( y,\\ 2z,\\ 3x \\right) \\\\[7pt] \\displaystyle \\Sigma:\\ z = y, \\quad x^{2} + y^{2} \\leq 1 \\end{array}$$",
+       "r": "2 \\pi"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
