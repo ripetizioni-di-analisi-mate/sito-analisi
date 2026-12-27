@@ -1592,7 +1592,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   }
   function emailAutomatiche() {
     const modelli = {
-      studio: ['Riprendi lo studio', 'Una al giorno dal primo giorno senza accessi fino al 56º, dalle 8 alle 21. Testi sempre diversi e via via più delicati.'],
+      studio: ['Riprendi lo studio', 'Nel primo mese senza accessi una al giorno, con una pausa ogni 2-3 giorni; poi un giorno sì e uno no fino al 56º. Dalle 8 alle 21. Testi sempre diversi e via via più delicati.'],
       lega: ['Sorpasso in lega', 'Al primo sorpasso della settimana (al massimo una a settimana).'],
       'offerta-24h': ['Offerta 24 ore ai nuovi iscritti', 'Dal riquadro qui sopra, una volta per iscritto.'],
       // Saluto di Carmine (23/12/2026, worker/saluto-iscritti.mjs): le risposte si leggono in /admin/risposte.
@@ -1752,7 +1752,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       '<div class="campo"><label for="r-email">Email dell’account</label><input id="r-email" type="email" required placeholder="nome@esempio.it" list="email-note"></div>' +
       '<div class="azioni"><button class="bottone" type="submit">Genera password provvisoria</button></div><div id="esito-reset"></div></form></div></section>' +
       '<section class="card"><header><h2>Promemoria per studiare</h2></header><div class="corpo">' +
-      '<p class="nota" style="margin:0 0 .8rem">Partono da soli, uno al giorno dalle 8 alle 21, a chi non entra da almeno un giorno e da non più di 56. <span id="p-stato"></span></p>' +
+      '<p class="nota" style="margin:0 0 .8rem">Partono da soli, dalle 8 alle 21, a chi non entra da almeno un giorno e da non più di 56: nel primo mese uno al giorno con una pausa ogni 2-3 giorni, poi un giorno sì e uno no. <span id="p-stato"></span></p>' +
       '<form class="modulo" id="f-promemoria"><div class="campo"><label for="p-email">Invia a uno studente</label><input id="p-email" type="email" required placeholder="nome@esempio.it" list="email-note"></div>' +
       '<div class="azioni"><button class="bottone" type="submit">Invia il promemoria</button></div><div id="esito-promemoria"></div></form>' +
       '<div class="azioni" style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--riga)"><button type="button" class="bottone primario" id="p-tutti">Invia a tutti</button></div>' +

@@ -15,10 +15,14 @@ const ORIGINE = 'analisi-1';
 const DESTINAZIONE = 'analisi-2';
 const MATERIE_ATTIVE = new Map(MATERIE.filter((m) => m.attiva).map((m) => [m.slug, m]));
 export const FLUSSI_EMAIL = ['prima-prova', 'studio', 'seconda-materia', TIPO_SALUTO];
-// Promemoria «Riprendi da dove eri» (richiesta di Carmine del 27/12/2026: «1 mail al giorno, sempre diversa»): uno al
-// giorno dal primo giorno senza accessi fino al 56º; al rientro il conto riparte. Testi in worker/promemoria-testi.mjs.
-export const STUDIO_OGNI = 1;
+// Promemoria «Riprendi da dove eri» (richieste di Carmine del 27/12/2026): giorni di assenza in cui parte un'email.
+// Nel primo mese una al giorno con una pausa ogni 2-3 giorni (3º, 7º, 10º, 14º, …), dal 31º un giorno sì e uno no, fino
+// al 56º; al rientro il conto riparte. Testi in worker/promemoria-testi.mjs.
 export const STUDIO_FINO_A = 56;
+export const GIORNI_STUDIO = Array.from({ length: STUDIO_FINO_A }, (_, i) => i + 1)
+  .filter((g) => (g <= 30 ? g % 7 !== 3 && g % 7 !== 0 : g % 2 === 0));
+// Giorni di calendario, non blocchi di 24 ore: altrimenti la pausa finirebbe a metà giornata e non si noterebbe.
+const giorniDiAssenza = (ora, ultima) => Math.floor(ora / GIORNO) - Math.floor(ultima / GIORNO);
 // Promemoria al giorno: 50 con il piano gratuito di Resend; STUDIO_MAX_GIORNO lo alza insieme a EMAIL_MAX_GIORNO.
 const MAX_AUTOMATICHE = 50;
 // Salita graduale: un dominio che passa in un giorno da 40 a 800 email rischia la cartella spam (dal 31/12 tetto pieno).
@@ -231,8 +235,8 @@ function accoda(ar, ora, prove) {
   }
 }
 
-// Promemoria di studio: a ogni giro si accoda chi manca da almeno STUDIO_OGNI giorni e non ne ha ricevuti nei
-// STUDIO_OGNI - 1 giorni precedenti. Chi resta fuori dal tetto del giorno torna fra i candidati il giorno dopo.
+// Promemoria di studio: a ogni giro si accoda chi manca da almeno 24 ore, è in uno dei GIORNI_STUDIO e oggi non ne ha
+// ancora ricevuti. Chi resta fuori dal tetto del giorno torna fra i candidati al suo prossimo giorno di invio.
 // Chi ha appena ricevuto il saluto di Carmine aspetta il giorno dopo. Prima chi ha studiato più di recente: se il tetto non basta per tutti, restano indietro gli assenti da più tempo.
 function accodaStudio(ar, ora, posti) {
   if (posti <= 0 || !flussoAttivo(ar, 'studio') || !disponibile(ar.env, 'studio')) return;
@@ -240,13 +244,14 @@ function accodaStudio(ar, ora, posti) {
   if (inCoda >= posti) return;
   for (const r of ar.righe(`SELECT u.email, s.materia, s.argomento, ${ultimaAttivita} AS ultima
     FROM utenti u ${conSessione} WHERE u.hash IS NOT NULL AND u.sospeso IS NULL AND COALESCE(u.promemoria, 1) = 1
-    AND COALESCE(u.attivo, 0) <= ? AND ${ultimaAttivita} BETWEEN ? AND ?
-    AND NOT EXISTS (SELECT 1 FROM promemoria p WHERE p.email = u.email AND p.giorno > ?)
+    AND COALESCE(u.attivo, 0) <= ? AND ${ultimaAttivita} <= ?
+    AND ? - CAST(${ultimaAttivita} / ${GIORNO} AS INTEGER) IN (${GIORNI_STUDIO.join(', ')})
+    AND NOT EXISTS (SELECT 1 FROM promemoria p WHERE p.email = u.email AND p.giorno >= ?)
     AND NOT EXISTS (SELECT 1 FROM email_automatiche f WHERE f.email = u.email AND f.tipo = ? AND f.inviato > ?)
     AND NOT EXISTS (SELECT 1 FROM email_automatiche f WHERE f.email = u.email AND f.tipo = 'studio'
       AND (f.stato IN ('attesa', 'invio') OR f.evento = CAST(${ultimaAttivita} AS TEXT) || '/' || ?))
-    ORDER BY ultima DESC LIMIT ?`, ora - STUDIO_OGNI * GIORNO, ora - (STUDIO_FINO_A + 1) * GIORNO, ora - STUDIO_OGNI * GIORNO,
-    giornoDi(ora - STUDIO_OGNI * GIORNO), TIPO_SALUTO, ora - GIORNO, giornoDi(ora), posti - inCoda)) {
+    ORDER BY ultima DESC LIMIT ?`, ora - GIORNO, ora - GIORNO, Math.floor(ora / GIORNO),
+    giornoDi(ora), TIPO_SALUTO, ora - GIORNO, giornoDi(ora), posti - inCoda)) {
     ar.sql.exec(`INSERT OR IGNORE INTO email_automatiche
       (id, email, tipo, evento, materia, argomento, riferimento, prossimo, scadenza) VALUES (?, ?, 'studio', ?, ?, ?, ?, ?, ?)`,
       crypto.randomUUID(), r.email, `${r.ultima}/${giornoDi(ora)}`, r.materia || '', r.argomento || null, r.ultima, ora, ora + 20 * ORA);
@@ -400,8 +405,10 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
     const annulla = () => ar.sql.exec("UPDATE email_automatiche SET stato = 'annullata', payload = NULL WHERE id = ? AND stato IN ('attesa','invio')", f.id);
     const u = destinatarioValido(ar, f);
     if (!u) { annulla(); continue; }
-    // Al massimo un promemoria ogni STUDIO_OGNI giorni, contando anche quelli mandati a mano dalla dashboard.
-    if (f.tipo === 'studio' && ar.riga('SELECT 1 FROM promemoria WHERE email = ? AND giorno >= ?', f.email, giornoDi(ora - (STUDIO_OGNI - 1) * GIORNO))) {
+    // Al massimo un promemoria al giorno, contando anche quelli mandati a mano dalla dashboard, e nessuno nei giorni di
+    // pausa (può succedere a un'email rimasta in coda dalla sera prima).
+    if (f.tipo === 'studio' && (!GIORNI_STUDIO.includes(giorniDiAssenza(ora, f.riferimento))
+      || ar.riga('SELECT 1 FROM promemoria WHERE email = ? AND giorno >= ?', f.email, giornoDi(ora)))) {
       annulla(); continue;
     }
     if (f.tipo !== 'studio' && f.tipo !== TIPO_SALUTO) {
@@ -435,7 +442,7 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
       if (!mail) {
         if (f.tipo === 'studio') {
           const n = ar.riga("SELECT COUNT(*) AS n FROM promemoria WHERE email = ?", f.email)?.n || 0;
-          const m = componiPromemoria({ ...f, ...u, inviati: n, materia: f.materia, giorni: Math.floor((ora - f.riferimento) / GIORNO) }, catalogo, linkNo);
+          const m = componiPromemoria({ ...f, ...u, inviati: n, materia: f.materia, giorni: giorniDiAssenza(ora, f.riferimento) }, catalogo, linkNo);
           mail = { subject: m.oggetto, html: m.html, text: m.testo };
         } else if (f.tipo === TIPO_SALUTO) mail = componiSaluto(u, linkNo);
         else mail = componiCampagna(f, u, prove, linkNo);

@@ -104,7 +104,7 @@ test('prima prova solo dopo doppia conferma e senza studio già iniziato', async
   assert.equal(stato.flussi.find((f) => f.tipo === 'prima-prova').consegnate, 1);
 });
 
-test('un promemoria di studio al giorno fino a 56, tutti diversi, con stop al rientro', async (t) => {
+test('promemoria di studio con pause nel primo mese e a giorni alterni dopo, tutti diversi, con stop al rientro', async (t) => {
   const b = banco(t), email = 'andrea@esempio.test', torna = 'elena@esempio.test', attivo = b.ora - GIORNO / 2;
   for (const e of [email, torna]) { b.utente(e, attivo, attivo); b.studia(e, attivo); }
   const giorni = { [email]: [], [torna]: [] };
@@ -116,12 +116,14 @@ test('un promemoria di studio al giorno fino a 56, tutti diversi, con stop al ri
     if (d === 3) b.db.prepare('UPDATE utenti SET attivo = ? WHERE email = ?').run(b.ora, torna);
     b.avanza(GIORNO);
   }
-  assert.deepEqual(giorni[email], Array.from({ length: 56 }, (_, i) => i + 1));
-  assert.deepEqual(giorni[torna].slice(0, 5), [1, 2, 3, 4, 5]);
+  assert.deepEqual(giorni[email], [1, 2, 4, 5, 6, 8, 9, 11, 12, 13, 15, 16, 18, 19, 20, 22, 23, 25, 26, 27, 29, 30,
+    32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56]);
+  // Rientro il giorno 3: il primo promemoria nuovo è il giorno dopo.
+  assert.deepEqual(giorni[torna].slice(0, 7), [1, 2, 4, 5, 7, 8, 9]);
   assert.match(b.invii[2].text, /analisi-1\/limiti\/domande/);
   const oggetti = b.invii.filter((m) => m.to[0] === email).map((m) => m.subject);
-  assert.equal(new Set(oggetti).size, 56, 'nessun oggetto ripetuto nella stessa assenza');
-  assert.equal(new Set(b.invii.filter((m) => m.to[0] === email).map((m) => m.text)).size, 56);
+  assert.equal(new Set(oggetti).size, 35, 'nessun oggetto ripetuto nella stessa assenza');
+  assert.equal(new Set(b.invii.filter((m) => m.to[0] === email).map((m) => m.text)).size, 35);
   assert.match(oggetti.at(-1), /mi fermo qui/);
 });
 
@@ -138,7 +140,7 @@ test('promemoria anche a chi non ha mai aperto un argomento, mai a chi li ha dis
 
 test('di notte non parte nulla; tetto gratuito rispettato e tetto alto che raggiunge tutti ogni giorno', async (t) => {
   for (const [max, attesi] of [[null, [50, 50]], ['600', [300, 300]]]) {
-    const b = banco(t), vecchio = b.ora - 10 * GIORNO;
+    const b = banco(t), vecchio = b.ora - 3 * GIORNO; // nei sei giorni di prova l'assenza va dal 4º al 9º giorno
     if (max) { b.env.STUDIO_MAX_GIORNO = max; b.env.EMAIL_MAX_GIORNO = '1000'; b.env.EMAIL_PAUSA_MS = '0'; }
     for (let i = 0; i < 300; i++) b.utente(`s${i}@esempio.test`, vecchio - i, vecchio - i);
     b.avanza(6.5 * 3600000); // 00:00 in Italia
@@ -153,7 +155,7 @@ test('di notte non parte nulla; tetto gratuito rispettato e tetto alto che raggi
     }
     assert.deepEqual(alGiorno.slice(0, 2), attesi, 'tetto ' + max);
     for (const g of per.values()) for (let i = 1; i < g.length; i++) assert.ok(g[i] - g[i - 1] >= 1, 'mai due nello stesso giorno');
-    if (max) { assert.equal(per.size, 300); for (const g of per.values()) assert.deepEqual(g, [0, 1, 2, 3, 4, 5]); }
+    if (max) { assert.equal(per.size, 300); for (const g of per.values()) assert.deepEqual(g, [0, 1, 2, 4, 5]); }
   }
 });
 
@@ -318,4 +320,21 @@ test('un consenso revocato dopo l’anteprima impedisce l’invio della promozio
   await b.api('/em-disattiva', { email });
   assert.equal((await b.api('/promo-invia', { token: bozza.token })).stato, 409);
   assert.equal(b.promozioni.length, 0);
+});
+
+test('la pausa dura tutta la giornata, a qualunque ora si sia fermato lo studente', async (t) => {
+  const b = banco(t);
+  b.env.STUDIO_MAX_GIORNO = '600'; b.env.EMAIL_MAX_GIORNO = '1000'; b.env.EMAIL_PAUSA_MS = '0';
+  const mezzanotte = Date.parse('2026-11-09T00:00:00Z');
+  for (let h = 0; h < 24; h++) b.utente(`h${h}@esempio.test`, mezzanotte + h * 3600000, mezzanotte + h * 3600000);
+  b.avanza(mezzanotte + GIORNO - b.ora);
+  const per = new Map();
+  for (let d = 1; d <= 15; d++) for (let h = 0; h < 24; h++) {
+    const prima = b.invii.length;
+    await b.cron(h === 16); b.avanza(3600000);
+    for (const m of b.invii.slice(prima)) per.set(m.to[0], [...(per.get(m.to[0]) || []), d]);
+  }
+  assert.equal(per.size, 24);
+  // Chi si è fermato di sera non ha ancora 24 ore di assenza il giorno dopo: comincia dal secondo.
+  for (const g of per.values()) assert.deepEqual(g.filter((d) => d > 1), [2, 4, 5, 6, 8, 9, 11, 12, 13, 15]);
 });
