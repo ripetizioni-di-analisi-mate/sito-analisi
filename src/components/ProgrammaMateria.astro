@@ -12,6 +12,7 @@
 // con «Sblocca tutto» e «Copre il tuo esame?»), Studio guidato sotto; nei capitoli la Teoria è la prima delle quattro voci.
 // Vale anche per le pagine inglesi (prop lingua); lo Studio guidato e la compatibilità restano in italiano.
 import NotaBocconi from './NotaBocconi.astro';
+import { eserciziarioDi, esercizi as eserciziE } from '../lib/eserciziario';
 import { BOCCONI } from '../data/bocconi.mjs';
 
 interface Argomento { slug: string; titolo: string; riassunto?: string; pronto: boolean; svolti: number; dafare: number; verificabili: number; domande: number }
@@ -73,6 +74,7 @@ const I = {
   info: ic('<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/>'),
   mirino: ic('<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6"/>'),
   matita: ic('<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/>'),
+  elenco: ic('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'),
   lente: ic('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>'),
   percorso: ic('<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>'),
   freccia: ic('<path d="M5 12h14M14 7l5 5-5 5"/>'),
@@ -88,6 +90,8 @@ const I = {
   chiudi: ic('<path d="M6 6l12 12M18 6 6 18"/>'),
 };
 const pre = es ? '/es' : en ? '/en' : '';
+// Eserciziario (27/12/2026, richiesta di Carmine: la voce mancava fra quelle del capitolo): solo in italiano, nei capitoli che lo hanno.
+const nEserciziario = (slug: string) => { const e = lingua === 'it' ? eserciziarioDi(materia, slug) : undefined; return e ? eserciziE(e).length : 0; };
 const href = (slug: string, sezione: string) => `${sezione === 'domande' && linguaDomande === 'it' ? '' : pre}/${materia}/${slug}/${sezione}`;
 ---
 <div class:list={['pm', { 'pm-en': en, 'pm-es': es }]} data-programma-materia={materia} data-lingua={lingua}>
@@ -155,6 +159,7 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
             <a class="pm-v" href={href(a.slug, 'teoria')} data-voce="teoria"><span class="pm-vr"><span set:html={I.libro} /><span class="pm-vn">{L.teoria}</span><span class="pm-vc"></span><span set:html={I.avanti} /></span><span class="pm-barra"><i></i></span></a>
             {a.svolti > 0 && <a class="pm-v" href={href(a.slug, 'esercizi-svolti')} data-voce="schede"><span class="pm-vr"><span set:html={I.svolti} /><span class="pm-vn"><span class="pm-lungo">{L.svolti[0]}</span><span class="pm-corto">{L.svolti[1]}</span></span><span class="pm-vc">{a.svolti}</span><span set:html={I.avanti} /></span><span class="pm-barra"><i></i></span></a>}
             {a.dafare > 0 && <a class="pm-v" href={href(a.slug, 'esercizi')} data-voce="esercizi"><span class="pm-vr"><span set:html={I.dafare} /><span class="pm-vn"><span class="pm-lungo">{L.dafare[0]}</span><span class="pm-corto">{L.dafare[1]}</span></span><span class="pm-vc">{a.dafare}</span><span set:html={I.avanti} /></span><span class="pm-barra"><i></i></span></a>}
+            {nEserciziario(a.slug) > 0 && <a class="pm-v" href={`/${materia}/${a.slug}/eserciziario`} data-voce="eserciziario"><span class="pm-vr"><span set:html={I.elenco} /><span class="pm-vn">Eserciziario</span><span class="pm-vc">{nEserciziario(a.slug)}</span><span set:html={I.avanti} /></span><span class="pm-barra"></span></a>}
             {a.domande > 0 && <a class="pm-v" href={href(a.slug, 'domande')} data-voce="domande"><span class="pm-vr"><span set:html={I.domande} /><span class="pm-vn"><span class="pm-lungo">{L.domande[0]}</span><span class="pm-corto">{L.domande[1]}</span></span><span class="pm-vc">{a.domande}</span><span set:html={I.avanti} /></span><span class="pm-barra"><i></i></span></a>}
           </div>
         ) : <em class="pm-stato pm-stato-prep">{L.prep}</em>}
