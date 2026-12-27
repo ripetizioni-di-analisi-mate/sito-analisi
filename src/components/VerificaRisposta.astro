@@ -28,7 +28,7 @@ import { ETICHETTE_ESERCIZI_BIENNIO_EN } from '../data/etichette-esercizi-bienni
 import { ETICHETTE_ESERCIZI_FISICA_PRIMO_ANNO_EN } from '../data/etichette-esercizi-fisica-primo-anno-en';
 import { ETICHETTE_ESERCIZI_FISICA_SECONDO_ANNO_EN } from '../data/etichette-esercizi-fisica-secondo-anno-en';
 import katex from 'katex';
-type Casella = { e: string; t: string; u?: string; vars?: string[]; primitiva?: boolean; n?: number; ordine?: boolean; righe?: number; colonne?: number; opzioni?: string[]; var?: string };
+type Casella = { e: string; t: string; u?: string; vars?: string[]; primitiva?: boolean; n?: number; ordine?: boolean; giro?: boolean; righe?: number; colonne?: number; opzioni?: string[]; var?: string };
 interface Props { id: string; tipo?: 'numero' | 'funzione' | 'scelta' | 'multi'; primitiva?: boolean; unita?: string; campi?: Casella[]; lingua: Lingua; mostraIndizio?: boolean }
 const { id, tipo, primitiva = false, unita, campi = [], lingua, mostraIndizio = true } = Astro.props;
 // Testo con formule $…$ → HTML (etichette delle caselle e voci dei menu).
@@ -88,14 +88,16 @@ const tasti = [
   { simbolo: '□', modello: '/(|)', nome: en ? 'Fraction' : es ? 'Fracción' : 'Frazione', accoda: true },
   { simbolo: '□', modello: '^(|)', nome: en ? 'Power' : es ? 'Potencia' : 'Potenza', accoda: true },
   { simbolo: '√□', modello: '√(|)', nome: en ? 'Square root' : es ? 'Raíz cuadrada' : 'Radice quadrata' },
+  { simbolo: '∛□', modello: '∛(|)', nome: en ? 'Cube root' : es ? 'Raíz cúbica' : 'Radice cubica' },
   { simbolo: '(□)', modello: '(|)', nome: en ? 'Parentheses' : es ? 'Paréntesis' : 'Parentesi' },
   { simbolo: 'π', modello: 'π', nome: en ? 'Pi' : es ? 'Pi' : 'Pi greco' },
   { simbolo: '∞', modello: '∞', nome: en ? 'Infinity' : es ? 'Infinito' : 'Infinito' },
   { simbolo: 'e', modello: 'e', nome: en ? 'Euler’s number' : es ? 'Número de Euler' : 'Numero di Nepero' },
   { simbolo: 'ln(□)', modello: 'ln(|)', nome: en ? 'Natural logarithm' : es ? 'Logaritmo natural' : 'Logaritmo naturale' },
+  { simbolo: 'logₐ□', modello: 'log_|()', nome: en ? 'Logarithm: base, then argument' : es ? 'Logaritmo: base y argumento' : 'Logaritmo: prima la base, poi l’argomento' },
 ];
 ---
-<form class="verifica zona-libera" data-id={id} data-tipo={tipo} data-senza-indizio={mostraIndizio ? undefined : ''} data-campi={tipo === 'multi' ? JSON.stringify(campi.map((c) => ({ t: c.t, vars: c.vars, var: c.var, n: c.n, righe: c.righe, colonne: c.colonne }))) : undefined} novalidate>
+<form class="verifica zona-libera" data-id={id} data-tipo={tipo} data-senza-indizio={mostraIndizio ? undefined : ''} data-campi={tipo === 'multi' ? JSON.stringify(campi.map((c) => ({ t: c.t, vars: c.vars, var: c.var, n: c.n, giro: c.giro, righe: c.righe, colonne: c.colonne }))) : undefined} novalidate>
   {tipo === 'multi' ? (
     <>
       <p class="verifica-titolo">{en ? 'Write your results' : es ? 'Escribe tus resultados' : 'Scrivi i risultati'}</p>
@@ -263,7 +265,7 @@ const tasti = [
 
 <script>
   import katex from 'katex';
-  import { leggi, latex, senzaUnitaScritta, senzaCostante, leggiInsieme, dividiValori } from '../../worker/valuta.mjs';
+  import { leggi, latex, senzaUnitaScritta, senzaCostante, leggiInsieme, leggiValori } from '../../worker/valuta.mjs';
   // Una funzione scritta con la costante in fondo («… + c») si legge senza la costante: nelle primitive il correttore la tralascia.
   const leggiFunzione = (v: string, vars: string[] = ['x']) => leggi(v, vars) || leggi(senzaCostante(v), vars);
   const lingua = document.documentElement.lang === 'es' ? 'es' : document.documentElement.lang === 'en' ? 'en' : 'it';
@@ -364,7 +366,7 @@ const tasti = [
   }
   // Esercizi con più caselle: una risposta per casella, un solo invio, l'esito casella per casella.
   function multi(f: HTMLFormElement) {
-    const forme = JSON.parse(f.dataset.campi || '[]') as { t: string; vars?: string[]; var?: string; n?: number }[];
+    const forme = JSON.parse(f.dataset.campi || '[]') as { t: string; vars?: string[]; var?: string; n?: number; giro?: boolean }[];
     const righe = [...f.querySelectorAll<HTMLElement>('.vm-riga')];
     const esito = f.querySelector<HTMLElement>('.verifica-esito')!;
     const bottone = f.querySelector<HTMLButtonElement>('.vm-invia button')!;
@@ -419,7 +421,7 @@ const tasti = [
         try {
           if (c.t === 'numero') ok = !!leggi(senzaUnitaScritta(v));
           else if (c.t === 'funzione') ok = !!(c.primitiva ? leggiFunzione : leggi)(v.includes('=') ? v.slice(v.lastIndexOf('=') + 1) : v, c.vars ?? ['x']);
-          else if (c.t === 'valori') ok = dividiValori(v, c.n ?? 2).every((x: string) => !!leggi(senzaUnitaScritta(x)));
+          else if (c.t === 'valori') ok = leggiValori(v, c.n ?? 2, c.giro).every((x: string) => !!leggi(senzaUnitaScritta(x)));
           else if (c.t === 'intervallo') leggiInsieme(v, c.var ?? 'x');
         } catch { ok = false; }
         if (!ok) { riga.dataset.esito = 'illeggibile'; illeggibili = true; }

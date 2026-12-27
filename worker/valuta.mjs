@@ -20,6 +20,13 @@ function pezzi(src, vars = ['x']) {
   const parole = [...PAROLE, ...vars];
   let s0 = String(src);
   for (const [nome, segno] of Object.entries(GRECHE)) s0 = s0.split(segno).join(` ${nome} `);
+  // Logaritmo con la base (log5(2), log5 2, log_{5}(2), log₅2, «log base 5 di 2») e radice cubica (∛8, ³√8, √[3](8), «radice cubica di 8»).
+  s0 = s0
+    .replace(/log\s*(?:in\s+)?base\s+(\d+(?:[.,]\d+)?|e)\s+(?:di\s+|of\s+)?/gi, 'log_($1) ')
+    .replace(/log\s*_?\s*([₀-₉]+)/gi, (_, b) => `log_(${[...b].map((c) => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).join('')}) `)
+    .replace(/log\s*_\s*\{([^{}]+)\}/gi, 'log_($1) ')
+    .replace(/log(\d+)(?=\s*\(|\s+\d)/gi, 'log_($1) ')
+    .replace(/radice\s+cubica\s+(?:di\s+)?|∛|³\s*√|(?:√|sqrt)\s*\[\s*3\s*\]/gi, ' cbrt ');
   const s = s0
     .replace(/ℓ/g, ' l ').replace(/ϑ/g, ' theta ').replace(/ϕ/g, ' phi ').replace(/[−–—]/g, '-').replace(/[×·⋅]/g, '*').replace(/[÷:]/g, '/').replace(/π/g, 'pi').replace(/∞/g, 'inf').replace(/√/g, 'sqrt')
     .replace(/\*\*/g, '^').replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)[eE]([+-]?\d+)(?![\d.])/g, '$1*10^($2)').replace(/\s+/g, ' ').trim().toLowerCase()
@@ -369,6 +376,7 @@ export function senzaUnitaScritta(src) {
     if (!/^\s*[a-zA-Zµ°%Ω€'"²³][a-zA-Zµ°%Ω€'"²³/·*^.\s\d-]*$/.test(resto)) continue;
     // Il taglio cade fra un numero e l'unità, oppure prima di uno spazio o di un simbolo (°, %, €); mai dentro una parola.
     if (!/[\d).]$/.test(t.slice(0, k)) && !/^\s/.test(resto) && !/^[°%€'"²³]/.test(resto)) continue;
+    if (/^\s*[kn]?\s*[*·]?\s*(?:π|pi(?![a-z]))/i.test(resto)) continue; // «2kπ» non è un'unità di misura
     const prima = t.slice(0, k).trim();
     if (prima && leggi(prima)) return prima;
   }
@@ -593,7 +601,7 @@ export function compilaChiave(k) {
       }
       case 'valori': {
         if (!Array.isArray(c.v) || c.v.length < 1) throw new Error('valori: serve almeno un valore');
-        return { ...base, t: 'valori', v: c.v.map((x) => numeroDaChiave({ v: x }).v), ordine: c.ordine !== false && c.ordine !== undefined ? true : !!c.ordine };
+        return { ...base, t: 'valori', v: c.v.map((x) => numeroDaChiave({ v: x }).v), ordine: c.ordine !== false && c.ordine !== undefined ? true : !!c.ordine, ...(CASELLA_GIRO.test(base.e) ? { giro: true } : {}) };
       }
       case 'intervallo': return { ...base, t: 'intervallo', v: insiemeDaLatex(c.v, c.var || 'x'), var: c.var || 'x' };
       case 'matrice': {
@@ -620,7 +628,7 @@ export function chiavePubblica(r) {
     if (c.u) o.u = c.u;
     if (c.vars) o.vars = c.vars;
     if (c.primitiva) o.primitiva = true;
-    if (c.t === 'valori') { o.n = c.v.length; o.ordine = c.ordine; }
+    if (c.t === 'valori') { o.n = c.v.length; o.ordine = c.ordine; if (c.giro) o.giro = true; }
     if (c.t === 'matrice') { o.righe = c.v.length; o.colonne = c.v[0].length; }
     if (c.t === 'scelta') o.opzioni = c.opzioni;
     if (c.t === 'intervallo') o.var = c.var;
@@ -682,8 +690,30 @@ export function dividiValori(src, n) {
     for (const i of tagli) { parti.push(s.slice(a, i)); a = i + 1; }
     parti.push(s.slice(a));
   }
-  return parti.map((x) => x.trim()).filter(Boolean);
+  parti = parti.map((x) => x.trim()).filter(Boolean);
+  // «pi/6 oppure 5pi/6», «2 e 3»: le parole separano i valori solo se così il numero dei risultati torna.
+  if (parti.length !== n) {
+    const parole = s.split(/\s+(?:e|ed|o|oppure|and|or|y|v|∨)\s+/i).map((x) => x.trim()).filter(Boolean);
+    if (parole.length === n) parti = parole;
+  }
+  return parti;
 }
+// Caselle con le soluzioni in [0, 2π): vale anche la soluzione generale («π/6 + 2kπ», «30° + k360°») e la misura in gradi con il simbolo °.
+// Si toglie solo il giro intero: «+ kπ» indica altre soluzioni e non si accetta.
+const CASELLA_GIRO = /\[0, ?2\\pi\)\$?$/;
+export function senzaGiro(scritta) {
+  const s = String(scritta).trim()
+    .replace(/,?\s*(?:con\s+)?[kn]\s*(?:∈|in|appartiene a)\s*(?:z|ℤ)\s*$/i, '')
+    .replace(/\s*\+\s*(?:2\s*[*·]?\s*[kn]\s*[*·]?\s*(?:π|pi)|[kn]\s*[*·]?\s*2\s*[*·]?\s*(?:π|pi)|2\s*[*·]?\s*(?:π|pi)\s*[*·]?\s*[kn]|[kn]\s*[*·]?\s*360\s*°?|360\s*°?\s*[*·]?\s*[kn])\s*$/i, '').trim();
+  const g = s.match(/^(?:[a-zα-ω]\s*=\s*)?(\d+(?:[.,]\d+)?)\s*°$/i);
+  return g ? `(${g[1]})*pi/180` : s;
+}
+// Valori di una casella «valori», pronti per il confronto; la usano anche le pagine per segnalare ciò che non si legge.
+export const leggiValori = (scritta, n, giro = false) => {
+  const s = giro ? String(scritta).replace(/,?\s*(?:con\s+)?[kn]\s*(?:∈|in|appartiene a)\s*(?:z|ℤ)\s*$/i, '') : scritta;
+  const parti = dividiValori(s, n);
+  return giro ? parti.map(senzaGiro) : parti;
+};
 function confrontaNumero(scritta, v, extra = {}) {
   return confronta(scritta, { tipo: 'numero', v, ...extra });
 }
@@ -714,7 +744,7 @@ export function confrontaCampo(risposta, c) {
       }) ? 'giusta' : 'sbagliata';
     }
     case 'valori': {
-      const parti = dividiValori(s, c.v.length);
+      const parti = leggiValori(s, c.v.length, c.giro);
       if (parti.length !== c.v.length) return parti.every((x) => leggi(senzaUnitaScritta(x))) ? 'sbagliata' : 'illeggibile';
       if (!parti.every((x) => leggi(senzaUnitaScritta(x)))) return 'illeggibile';
       if (c.ordine) {
