@@ -1,7 +1,7 @@
 import { MATERIE } from '../src/data/materie.ts';
 import { MATERIE_EN } from '../src/data/materie-en.ts';
 import { MATERIE_ES } from '../src/data/materie-es.ts';
-import { componiEmail, intestazioniDisiscrizione, inviaEmailResend, mittenteEmail, SITO_EMAIL } from './email.mjs';
+import { componiEmail, intestazioniDisiscrizione, inviaEmailResend, mittenteEmail, SITO_EMAIL, tettoEmail } from './email.mjs';
 import { componiPromemoria } from './promemoria.mjs';
 import { componiAvvisoLega } from './avvisi-lega.mjs';
 import { contaPromozioniOggi } from './promozioni-email.mjs';
@@ -15,15 +15,17 @@ const ORIGINE = 'analisi-1';
 const DESTINAZIONE = 'analisi-2';
 const MATERIE_ATTIVE = new Map(MATERIE.filter((m) => m.attiva).map((m) => [m.slug, m]));
 export const FLUSSI_EMAIL = ['prima-prova', 'studio', 'seconda-materia', TIPO_SALUTO];
-// Promemoria «Riprendi da dove eri» (scelta di Carmine del 26/11/2026): giorni dall'ultima attività con l'account.
-// Più fitti nelle prime due settimane, poi uno a settimana fino a due mesi.
-export const GIORNI_STUDIO = [2, 4, 7, 10, 14, 21, 28, 35, 42, 49, 56];
-// Email automatiche al giorno (oltre a recupero password, promemoria dalla dashboard e avvisi della lega, contati a parte).
-const MAX_AUTOMATICHE = 40;
+// Promemoria «Riprendi da dove eri» (richiesta di Carmine del 27/12/2026: «almeno 1 mail ogni 1-2 giorni se non studiano»):
+// il primo dopo due giorni senza accessi, poi uno ogni due giorni fino a 56 giorni; al rientro il conto riparte.
+export const STUDIO_OGNI = 2;
+export const STUDIO_FINO_A = 56;
+// Promemoria al giorno: 50 con il piano gratuito di Resend; STUDIO_MAX_GIORNO lo alza insieme a EMAIL_MAX_GIORNO.
+const MAX_AUTOMATICHE = 50;
+const maxStudio = (env) => Number(env.STUDIO_MAX_GIORNO) || MAX_AUTOMATICHE;
 // Il saluto di Carmine ha un posto suo nella giornata (27/12/2026): i promemoria di studio usano già tutti i 40 invii,
 // quindi con un tetto comune il saluto sarebbe partito di notte, in coda ai promemoria, o non sarebbe partito affatto.
-// Resta il limite complessivo di 90 email al giorno (piano di Resend). MAX_SALUTI è in worker/saluto-iscritti.mjs.
-// Il saluto è un messaggio personale: parte solo di giorno, dalle 8 alle 21 in Italia.
+// Resta il limite complessivo del sito (tettoEmail). MAX_SALUTI è in worker/saluto-iscritti.mjs.
+// Il saluto e i promemoria di studio partono solo di giorno, dalle 8 alle 21 in Italia.
 const ORE_SALUTO = [8, 21];
 const oraItaliana = (t) => Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Rome' }).format(t));
 const oraDiSaluto = (t) => { const h = oraItaliana(t); return h >= ORE_SALUTO[0] && h < ORE_SALUTO[1]; };
@@ -192,7 +194,8 @@ export function archivioEmail(ar, p, c) {
 }
 
 const ultimaAttivita = 'MAX(COALESCE(u.attivo, 0), COALESCE(s.ultimo, 0), COALESCE((SELECT MAX(d.ultimo_uso) FROM dispositivi d WHERE d.email = u.email), 0))';
-const conSessione = `JOIN sessioni s ON s.id = (SELECT id FROM sessioni
+// LEFT JOIN: riceve il promemoria anche chi si è iscritto e non ha ancora aperto un argomento (testo generico).
+const conSessione = `LEFT JOIN sessioni s ON s.id = (SELECT id FROM sessioni
   WHERE email = u.email AND materia IS NOT NULL AND argomento IS NOT NULL ORDER BY ultimo DESC LIMIT 1)`;
 
 function accoda(ar, ora, prove) {
@@ -212,21 +215,6 @@ function accoda(ar, ora, prove) {
     }
   }
 
-  if (flussoAttivo(ar, 'studio') && disponibile(ar.env, 'studio')) {
-    // GIORNI_STUDIO: giorni dall'ultima attività. Se un turno salta (limite del giorno), resta valido fino al turno dopo.
-    GIORNI_STUDIO.forEach((giorni, i) => {
-      const finestra = Math.min(2, (GIORNI_STUDIO[i + 1] ?? giorni + 3) - giorni - 1) || 1;
-      for (const r of ar.righe(`SELECT u.email, s.materia, s.argomento, ${ultimaAttivita} AS ultima
-        FROM utenti u ${conSessione} WHERE u.hash IS NOT NULL AND u.sospeso IS NULL AND COALESCE(u.promemoria, 1) = 1
-        AND u.attivo <= ? AND ${ultimaAttivita} BETWEEN ? AND ?
-        AND NOT EXISTS (SELECT 1 FROM email_automatiche f WHERE f.email = u.email AND f.tipo = 'studio'
-          AND f.evento = CAST(${ultimaAttivita} AS TEXT) || '/' || ?)
-        ORDER BY ultima LIMIT 40`, ora - giorni * GIORNO, ora - (giorni + finestra) * GIORNO, ora - giorni * GIORNO, giorni)) {
-        inserisci('studio', r, `${r.ultima}/${giorni}`, r.ultima + (giorni + finestra) * GIORNO);
-      }
-    });
-  }
-
   if (flussoAttivo(ar, 'seconda-materia') && disponibile(ar.env, 'seconda-materia')) {
     for (const r of ar.righe(`SELECT e.email, MIN(a.creato) AS creato, ? AS materia
       FROM email_preferenze e JOIN acquisti a ON a.email = e.email AND a.materia = ?
@@ -238,6 +226,28 @@ function accoda(ar, ora, prove) {
       GROUP BY e.email ORDER BY creato LIMIT 40`, DESTINAZIONE, ORIGINE, ISO(ora - 15 * GIORNO), ISO(ora - 7 * GIORNO), DESTINAZIONE, DESTINAZIONE, DESTINAZIONE)) {
       inserisci('seconda-materia', r, DESTINAZIONE, Date.parse(r.creato) + 16 * GIORNO);
     }
+  }
+}
+
+// Promemoria di studio: a ogni giro si accoda chi manca da almeno STUDIO_OGNI giorni e non ne ha ricevuti nei
+// STUDIO_OGNI - 1 giorni precedenti. Chi resta fuori dal tetto del giorno torna fra i candidati il giorno dopo.
+// Chi ha appena ricevuto il saluto di Carmine aspetta il giorno dopo. Prima chi ha studiato più di recente: se il tetto non basta per tutti, restano indietro gli assenti da più tempo.
+function accodaStudio(ar, ora, posti) {
+  if (posti <= 0 || !flussoAttivo(ar, 'studio') || !disponibile(ar.env, 'studio')) return;
+  const inCoda = ar.riga("SELECT COUNT(*) AS n FROM email_automatiche WHERE tipo = 'studio' AND stato IN ('attesa', 'invio')")?.n || 0;
+  if (inCoda >= posti) return;
+  for (const r of ar.righe(`SELECT u.email, s.materia, s.argomento, ${ultimaAttivita} AS ultima
+    FROM utenti u ${conSessione} WHERE u.hash IS NOT NULL AND u.sospeso IS NULL AND COALESCE(u.promemoria, 1) = 1
+    AND COALESCE(u.attivo, 0) <= ? AND ${ultimaAttivita} BETWEEN ? AND ?
+    AND NOT EXISTS (SELECT 1 FROM promemoria p WHERE p.email = u.email AND p.giorno > ?)
+    AND NOT EXISTS (SELECT 1 FROM email_automatiche f WHERE f.email = u.email AND f.tipo = ? AND f.inviato > ?)
+    AND NOT EXISTS (SELECT 1 FROM email_automatiche f WHERE f.email = u.email AND f.tipo = 'studio'
+      AND (f.stato IN ('attesa', 'invio') OR f.evento = CAST(${ultimaAttivita} AS TEXT) || '/' || ?))
+    ORDER BY ultima DESC LIMIT ?`, ora - STUDIO_OGNI * GIORNO, ora - (STUDIO_FINO_A + 1) * GIORNO, ora - STUDIO_OGNI * GIORNO,
+    giornoDi(ora - STUDIO_OGNI * GIORNO), TIPO_SALUTO, ora - GIORNO, giornoDi(ora), posti - inCoda)) {
+    ar.sql.exec(`INSERT OR IGNORE INTO email_automatiche
+      (id, email, tipo, evento, materia, argomento, riferimento, prossimo, scadenza) VALUES (?, ?, 'studio', ?, ?, ?, ?, ?, ?)`,
+      crypto.randomUUID(), r.email, `${r.ultima}/${giornoDi(ora)}`, r.materia || '', r.argomento || null, r.ultima, ora, ora + 20 * ORA);
   }
 }
 
@@ -357,26 +367,34 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
       WHERE (inviato >= ? OR (stato = 'invio' AND iniziato >= ?)) AND tipo ${segno} ?`, dalle, dalle, TIPO_SALUTO)?.n || 0;
     const saluti = conta('='), altre = conta('!=');
     const rec = ar.riga("SELECT n FROM recuperi WHERE giorno = ? AND chiave = '*sito'", oggi)?.n || 0;
-    const prom = ar.riga('SELECT COUNT(*) AS n FROM promemoria WHERE giorno = ?', oggi)?.n || 0;
+    // La tabella promemoria contiene anche gli invii automatici già contati in «altre»: qui restano solo quelli a mano.
+    const automatici = ar.riga("SELECT COUNT(*) AS n FROM email_automatiche WHERE tipo = 'studio' AND inviato >= ?", dalle)?.n || 0;
+    const prom = Math.max(0, (ar.riga('SELECT COUNT(*) AS n FROM promemoria WHERE giorno = ?', oggi)?.n || 0) - automatici);
     const lega = ar.riga("SELECT COUNT(*) AS n FROM email_inviate WHERE tipo = 'lega' AND inviato >= ?", Date.parse(oggi))?.n || 0;
-    const resto = 90 - saluti - altre - rec - prom - lega - contaPromozioniOggi(ar, Date.now());
+    const resto = tettoEmail(ar.env) - saluti - altre - rec - prom - lega - contaPromozioniOggi(ar, Date.now());
     const massimo = Number(ar.env.SALUTI_MAX_GIORNO) || MAX_SALUTI;
     return {
       saluti: Math.max(0, Math.min(massimo - saluti, resto)),
-      altre: Math.max(0, Math.min(MAX_AUTOMATICHE - altre, resto)),
+      altre: Math.max(0, Math.min(maxStudio(ar.env) - altre, resto)),
     };
   };
+  const diGiorno = Number(oraDiSaluto(ora));
+  if (diGiorno) accodaStudio(ar, ora, quota().altre);
   let inviati = 0;
-  for (let i = 0; i < 6 && abilitati.length; i++) {
+  // Per giro orario: 6 saluti e 6 promemoria, di più quando il tetto dei promemoria è alto, così in 13 ore partono tutti.
+  const giro = { saluti: 6, altre: Math.max(6, Math.ceil(maxStudio(ar.env) / 10)) };
+  while (abilitati.length && giro.saluti + giro.altre > 0) {
     // Il saluto aspetta il giorno anche se era già stato preso in carico; gli altri flussi ripartono a ogni ora.
     // Prima i nuovi iscritti, poi la coda dell'invio una tantum agli iscritti di prima (riferimento = 1).
     const q = quota();
     const f = ar.riga(`SELECT * FROM email_automatiche WHERE stato IN ('attesa','invio') AND prossimo <= ?
       AND tipo IN (${abilitati.map(() => '?').join(',')})
+      AND (tipo != 'studio' OR ? = 1) AND CASE WHEN tipo = ? THEN ? > 0 ELSE ? > 0 END
       AND CASE WHEN tipo = ? THEN ? = 1 AND (iniziato IS NOT NULL OR ? > 0) ELSE (iniziato IS NOT NULL OR ? > 0) END
-      ORDER BY CASE WHEN tipo = ? AND riferimento = 1 THEN 1 ELSE 0 END, prossimo LIMIT 1`,
-      Date.now(), ...abilitati, TIPO_SALUTO, Number(oraDiSaluto(Date.now())), q.saluti, q.altre, TIPO_SALUTO);
+      ORDER BY CASE WHEN tipo != ? THEN 2 WHEN riferimento = 1 THEN 1 ELSE 0 END, prossimo LIMIT 1`,
+      Date.now(), ...abilitati, diGiorno, TIPO_SALUTO, giro.saluti, giro.altre, TIPO_SALUTO, Number(oraDiSaluto(Date.now())), q.saluti, q.altre, TIPO_SALUTO);
     if (!f) break;
+    giro[f.tipo === TIPO_SALUTO ? 'saluti' : 'altre']--;
     const annulla = () => ar.sql.exec("UPDATE email_automatiche SET stato = 'annullata', payload = NULL WHERE id = ? AND stato IN ('attesa','invio')", f.id);
     const u = destinatarioValido(ar, f);
     if (!u) { annulla(); continue; }

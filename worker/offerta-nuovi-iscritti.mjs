@@ -3,7 +3,7 @@
 // Carmine, e uno sconto valido 24 ore su un acquisto (riga di promozioni_email con materia '*').
 // Lo sconto si usa una volta: sulla prima materia o sul primo pacchetto di materie, senza sommarsi ad altri sconti.
 import { MATERIE } from '../src/data/materie.ts';
-import { componiEmail, intestazioniDisiscrizione, mittenteEmail, SITO_EMAIL } from './email.mjs';
+import { componiEmail, intestazioniDisiscrizione, mittenteEmail, SITO_EMAIL, tettoEmail } from './email.mjs';
 import { registraInviiEmail } from './storico-email.mjs';
 
 const GIORNO = 86400000;
@@ -14,7 +14,6 @@ const FINESTRA_GIORNI = 10;
 const DURATA_ANTEPRIMA = 30 * 60000;
 const MAX_DESTINATARI = 100;
 const BLOCCO_INVIO = 30000;
-const QUOTA_INVII = 90;
 export const PERCENTUALE_PREDEFINITA = 30;
 const prezzoMinimo = Math.min(...MATERIE.filter((m) => m.attiva && m.prezzo > 0).map((m) => m.prezzo));
 const problema = (errore, stato = 400) => ({ errore, stato });
@@ -190,7 +189,7 @@ async function invia(ar, bozza, firmaToken, contaPromozioniOggi) {
   const ora = Date.now();
   const oggi = Date.parse(new Date(ora).toISOString().slice(0, 10));
   const altri = ar.riga("SELECT COUNT(*) AS n FROM email_inviate WHERE inviato >= ? AND tipo != 'promozione' AND tipo != ?", oggi, TIPO_OFFERTA_24H)?.n || 0;
-  const residui = Math.max(0, QUOTA_INVII - altri - contaPromozioniOggi(ar, ora, bozza.id));
+  const residui = Math.max(0, tettoEmail(ar.env) - altri - contaPromozioniOggi(ar, ora, bozza.id));
   if (!residui) return problema('Per oggi il limite di invii è raggiunto. Riprova domani.', 429);
   const lotto = validi.slice(0, residui);
   const scade = ora + DURATA;

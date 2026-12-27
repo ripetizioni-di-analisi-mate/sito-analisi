@@ -86,3 +86,7 @@ export async function inviaEmailResend(env, destinatario, messaggio, chiave, tip
   }
   return { ok: Boolean(r?.ok), stato: r?.status || 503, id };
 }
+
+// Email al giorno per tutto il sito. 90 sta sotto le 100 del piano gratuito di Resend; con un piano senza limite
+// giornaliero si alza con la variabile EMAIL_MAX_GIORNO.
+export const tettoEmail = (env) => Number(env?.EMAIL_MAX_GIORNO) || 90;
