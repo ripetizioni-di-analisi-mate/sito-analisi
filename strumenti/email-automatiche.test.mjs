@@ -104,7 +104,7 @@ test('prima prova solo dopo doppia conferma e senza studio già iniziato', async
   assert.equal(stato.flussi.find((f) => f.tipo === 'prima-prova').consegnate, 1);
 });
 
-test('un promemoria di studio ogni due giorni fino a 56, con stop al rientro e senza doppioni', async (t) => {
+test('un promemoria di studio al giorno fino a 56, tutti diversi, con stop al rientro', async (t) => {
   const b = banco(t), email = 'andrea@esempio.test', torna = 'elena@esempio.test', attivo = b.ora - GIORNO / 2;
   for (const e of [email, torna]) { b.utente(e, attivo, attivo); b.studia(e, attivo); }
   const giorni = { [email]: [], [torna]: [] };
@@ -116,11 +116,13 @@ test('un promemoria di studio ogni due giorni fino a 56, con stop al rientro e s
     if (d === 3) b.db.prepare('UPDATE utenti SET attivo = ? WHERE email = ?').run(b.ora, torna);
     b.avanza(GIORNO);
   }
-  assert.deepEqual(giorni[email], Array.from({ length: 28 }, (_, i) => 2 * (i + 1)));
-  assert.deepEqual(giorni[torna].slice(0, 3), [2, 5, 7]);
+  assert.deepEqual(giorni[email], Array.from({ length: 56 }, (_, i) => i + 1));
+  assert.deepEqual(giorni[torna].slice(0, 5), [1, 2, 3, 4, 5]);
   assert.match(b.invii[2].text, /analisi-1\/limiti\/domande/);
   const oggetti = b.invii.filter((m) => m.to[0] === email).map((m) => m.subject);
-  assert.equal(new Set(oggetti).size, 12, 'dodici oggetti diversi a rotazione');
+  assert.equal(new Set(oggetti).size, 56, 'nessun oggetto ripetuto nella stessa assenza');
+  assert.equal(new Set(b.invii.filter((m) => m.to[0] === email).map((m) => m.text)).size, 56);
+  assert.match(oggetti.at(-1), /mi fermo qui/);
 });
 
 test('promemoria anche a chi non ha mai aperto un argomento, mai a chi li ha disattivati o è sospeso', async (t) => {
@@ -134,10 +136,10 @@ test('promemoria anche a chi non ha mai aperto un argomento, mai a chi li ha dis
   assert.match(b.invii[0].headers['List-Unsubscribe'], /promemoria\/disattiva/);
 });
 
-test('di notte non parte nulla; tetto gratuito rispettato e tetto alto che raggiunge tutti ogni due giorni', async (t) => {
-  for (const [max, attesi] of [[null, [50, 50]], ['600', [300, 0]]]) {
+test('di notte non parte nulla; tetto gratuito rispettato e tetto alto che raggiunge tutti ogni giorno', async (t) => {
+  for (const [max, attesi] of [[null, [50, 50]], ['600', [300, 300]]]) {
     const b = banco(t), vecchio = b.ora - 10 * GIORNO;
-    if (max) { b.env.STUDIO_MAX_GIORNO = max; b.env.EMAIL_MAX_GIORNO = '1000'; }
+    if (max) { b.env.STUDIO_MAX_GIORNO = max; b.env.EMAIL_MAX_GIORNO = '1000'; b.env.EMAIL_PAUSA_MS = '0'; }
     for (let i = 0; i < 300; i++) b.utente(`s${i}@esempio.test`, vecchio - i, vecchio - i);
     b.avanza(6.5 * 3600000); // 00:00 in Italia
     for (let h = 0; h < 7; h++) { await b.cron(false); b.avanza(3600000); }
@@ -150,8 +152,8 @@ test('di notte non parte nulla; tetto gratuito rispettato e tetto alto che raggi
       alGiorno.push(b.invii.length - prima);
     }
     assert.deepEqual(alGiorno.slice(0, 2), attesi, 'tetto ' + max);
-    for (const g of per.values()) for (let i = 1; i < g.length; i++) assert.ok(g[i] - g[i - 1] >= 2, 'mai due giorni di fila');
-    if (max) { assert.equal(per.size, 300); for (const g of per.values()) assert.deepEqual(g, [0, 2, 4]); }
+    for (const g of per.values()) for (let i = 1; i < g.length; i++) assert.ok(g[i] - g[i - 1] >= 1, 'mai due nello stesso giorno');
+    if (max) { assert.equal(per.size, 300); for (const g of per.values()) assert.deepEqual(g, [0, 1, 2, 3, 4, 5]); }
   }
 });
 

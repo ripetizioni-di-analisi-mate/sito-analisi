@@ -129,9 +129,10 @@ test('il saluto ha il testo scelto, il tasto sopra il congedo e l’indirizzo di
 
 test('il saluto nasce in pausa e, acceso, parte una volta sola a chi si iscrive dopo', async (t) => {
   const b = banco(t);
+  const saluti = () => b.invii.filter((m) => m.reply_to);   // senza i promemoria di studio, che partono a parte
   b.utente('prima@esempio.test', { creato: b.ora - 2 * ORA });
   await b.giro(); await b.giro(true);
-  assert.equal(b.invii.length, 0, 'in pausa finché Carmine non lo accende');
+  assert.equal(saluti().length, 0, 'in pausa finché Carmine non lo accende');
   const stato = await b.api('/em-dashboard');
   assert.equal(stato.flussi.find((f) => f.tipo === 'saluto').attivo, false);
   assert.equal(stato.flussi.find((f) => f.tipo === 'saluto').disponibile, true);
@@ -149,11 +150,11 @@ test('il saluto nasce in pausa e, acceso, parte una volta sola a chi si iscrive 
 
   b.avanza(30 * 60000);
   await b.giro();
-  assert.equal(b.invii.length, 0, 'non prima di un’ora dall’iscrizione');
+  assert.equal(saluti().length, 0, 'non prima di un’ora dall’iscrizione');
   b.avanza(45 * 60000);
   await b.giro();
-  assert.equal(b.invii.length, 1, 'solo la nuova iscritta in italiano senza materie');
-  const m = b.invii[0];
+  assert.equal(saluti().length, 1, 'solo la nuova iscritta in italiano senza materie');
+  const m = saluti()[0];
   assert.deepEqual(m.to, ['giulia@esempio.test']);
   assert.equal(m.subject, 'Un saluto da Carmine');
   assert.match(m.from, /^Carmine Tornincasa <account@ripetizionidianalisi\.com>$/);
@@ -163,7 +164,7 @@ test('il saluto nasce in pausa e, acceso, parte una volta sola a chi si iscrive 
 
   for (let i = 0; i < 5; i++) { b.avanza(ORA); await b.giro(); }
   b.avanza(GIORNO); await b.giro(true);
-  assert.equal(b.invii.length, 1, 'una sola volta, e mai a chi era iscritto prima dell’accensione');
+  assert.equal(saluti().length, 1, 'una sola volta, e mai a chi era iscritto prima dell’accensione');
   const dopo = await b.api('/em-dashboard');
   assert.equal(dopo.flussi.find((f) => f.tipo === 'saluto').inviate, 1);
   const storico = b.db.prepare("SELECT tipo, oggetto FROM email_inviate WHERE tipo = 'saluto'").all();

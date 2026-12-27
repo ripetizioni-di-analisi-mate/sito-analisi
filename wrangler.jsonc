@@ -76,6 +76,9 @@
     "GOOGLE_CALENDARIO": "primary",
     // Cartelle Google Drive dei videocorsi (slug -> link), mostrate solo a chi ha comprato
     // Mittente delle email (recupero della password); la chiave RESEND_API_KEY è un segreto nel pannello Cloudflare
+    // Email al giorno con Resend Pro (50.000 al mese, dal 27/12/2026): tutto il sito e, di queste, i promemoria di studio.
+    "EMAIL_MAX_GIORNO": "1500",
+    "STUDIO_MAX_GIORNO": "1200",
     "MITTENTE": "Ripetizioni di Analisi <account@ripetizionidianalisi.com>",
     "VIDEOCORSI_DRIVE": "{\"analisi-1-e-2\":\"https://drive.google.com/file/d/1FZ_p3ea5lfbWjqWqbj_f3YSmKfr2DMtv/view?usp=sharing\",\"analisi-1\":\"https://drive.google.com/file/d/1zEI1kv1-ZFT10Sr6cO9MOrkfqmmy_VS8/view?usp=sharing\",\"analisi-2\":\"https://drive.google.com/file/d/1Hi4yt7tHiXqNIXEyk2N6XXjETtOlEJ5g/view?usp=sharing\",\"matematica-generale\":\"https://drive.google.com/file/d/1Ebdtar_9iNruPz56hp0yRj7A4QcqKnAB/view?usp=sharing\",\"algebra\":\"https://drive.google.com/file/d/1eW-wCpFg-lpgfOCI5ftrKDk-BqokBNmM/view?usp=sharing\"}"
     // Segreti, solo nel pannello Cloudflare (Worker -> Settings -> Variables and Secrets), mai in questo file:

@@ -15,13 +15,15 @@ const ORIGINE = 'analisi-1';
 const DESTINAZIONE = 'analisi-2';
 const MATERIE_ATTIVE = new Map(MATERIE.filter((m) => m.attiva).map((m) => [m.slug, m]));
 export const FLUSSI_EMAIL = ['prima-prova', 'studio', 'seconda-materia', TIPO_SALUTO];
-// Promemoria «Riprendi da dove eri» (richiesta di Carmine del 27/12/2026: «almeno 1 mail ogni 1-2 giorni se non studiano»):
-// il primo dopo due giorni senza accessi, poi uno ogni due giorni fino a 56 giorni; al rientro il conto riparte.
-export const STUDIO_OGNI = 2;
+// Promemoria «Riprendi da dove eri» (richiesta di Carmine del 27/12/2026: «1 mail al giorno, sempre diversa»): uno al
+// giorno dal primo giorno senza accessi fino al 56º; al rientro il conto riparte. Testi in worker/promemoria-testi.mjs.
+export const STUDIO_OGNI = 1;
 export const STUDIO_FINO_A = 56;
 // Promemoria al giorno: 50 con il piano gratuito di Resend; STUDIO_MAX_GIORNO lo alza insieme a EMAIL_MAX_GIORNO.
 const MAX_AUTOMATICHE = 50;
-const maxStudio = (env) => Number(env.STUDIO_MAX_GIORNO) || MAX_AUTOMATICHE;
+// Salita graduale: un dominio che passa in un giorno da 40 a 800 email rischia la cartella spam (dal 31/12 tetto pieno).
+const SALITA = { '2026-12-27': 150, '2026-12-28': 250, '2026-12-29': 400, '2026-12-30': 600 };
+const maxStudio = (env) => Math.min(Number(env.STUDIO_MAX_GIORNO) || MAX_AUTOMATICHE, SALITA[giornoDi(Date.now())] ?? Infinity);
 // Il saluto di Carmine ha un posto suo nella giornata (27/12/2026): i promemoria di studio usano già tutti i 40 invii,
 // quindi con un tetto comune il saluto sarebbe partito di notte, in coda ai promemoria, o non sarebbe partito affatto.
 // Resta il limite complessivo del sito (tettoEmail). MAX_SALUTI è in worker/saluto-iscritti.mjs.
@@ -381,8 +383,8 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
   const diGiorno = Number(oraDiSaluto(ora));
   if (diGiorno) accodaStudio(ar, ora, quota().altre);
   let inviati = 0;
-  // Per giro orario: 6 saluti e 6 promemoria, di più quando il tetto dei promemoria è alto, così in 13 ore partono tutti.
-  const giro = { saluti: 6, altre: Math.max(6, Math.ceil(maxStudio(ar.env) / 10)) };
+  // Per giro orario: 6 saluti e 6 promemoria, di più quando il tetto dei promemoria è alto, così partono tutti entro sera.
+  const giro = { saluti: 6, altre: Math.max(6, Math.ceil(maxStudio(ar.env) / 8)) };
   while (abilitati.length && giro.saluti + giro.altre > 0) {
     // Il saluto aspetta il giorno anche se era già stato preso in carico; gli altri flussi ripartono a ogni ora.
     // Prima i nuovi iscritti, poi la coda dell'invio una tantum agli iscritti di prima (riferimento = 1).
@@ -398,8 +400,8 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
     const annulla = () => ar.sql.exec("UPDATE email_automatiche SET stato = 'annullata', payload = NULL WHERE id = ? AND stato IN ('attesa','invio')", f.id);
     const u = destinatarioValido(ar, f);
     if (!u) { annulla(); continue; }
-    // Al massimo un promemoria ogni due giorni, anche quando due turni del calendario sono vicini.
-    if (f.tipo === 'studio' && ar.riga('SELECT 1 FROM promemoria WHERE email = ? AND giorno >= ?', f.email, giornoDi(ora - GIORNO))) {
+    // Al massimo un promemoria ogni STUDIO_OGNI giorni, contando anche quelli mandati a mano dalla dashboard.
+    if (f.tipo === 'studio' && ar.riga('SELECT 1 FROM promemoria WHERE email = ? AND giorno >= ?', f.email, giornoDi(ora - (STUDIO_OGNI - 1) * GIORNO))) {
       annulla(); continue;
     }
     if (f.tipo !== 'studio' && f.tipo !== TIPO_SALUTO) {
@@ -410,6 +412,8 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
         continue;
       }
     }
+    // Con il tetto alto un respiro fra un invio e l'altro: Resend accetta poche richieste al secondo.
+    if (inviati > 5) await new Promise((r) => setTimeout(r, Number(ar.env.EMAIL_PAUSA_MS ?? 250)));
     ar.sql.exec(`UPDATE email_automatiche SET stato = 'invio', prossimo = ?, iniziato = COALESCE(iniziato, ?), tentativi = tentativi + 1 WHERE id = ?`,
       Date.now() + 2 * ORA, Date.now(), f.id);
     try {
@@ -431,7 +435,7 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
       if (!mail) {
         if (f.tipo === 'studio') {
           const n = ar.riga("SELECT COUNT(*) AS n FROM promemoria WHERE email = ?", f.email)?.n || 0;
-          const m = componiPromemoria({ ...f, ...u, inviati: n, materia: f.materia }, catalogo, linkNo);
+          const m = componiPromemoria({ ...f, ...u, inviati: n, materia: f.materia, giorni: Math.floor((ora - f.riferimento) / GIORNO) }, catalogo, linkNo);
           mail = { subject: m.oggetto, html: m.html, text: m.testo };
         } else if (f.tipo === TIPO_SALUTO) mail = componiSaluto(u, linkNo);
         else mail = componiCampagna(f, u, prove, linkNo);
