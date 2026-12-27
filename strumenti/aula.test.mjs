@@ -922,6 +922,18 @@ test('link unico per i nuovi studenti individuali: l\'aula nasce all\'iscrizione
   // chi ha già la sua aula rientra anche con il tetto raggiunto
   assert.equal(call('/aula-iscrivi-link', dati('ugo', { codice: cod2 })).ok, true);
 
+  // pagina /prenota del sito (27/12/2026): codice fisso «sito», tetto suo, stessa scheda nel pannello con il segno «dal sito»
+  assert.equal(call('/aula-invito', { codice: 'sito' }).individuali, true);
+  const w = call('/aula-iscrivi-link', dati('walter', { codice: 'sito' }));
+  assert.equal(w.ok, true); assert.equal(w.nuovo, true);
+  const rigaW = call('/aula-quadro', { oggi: '2026-12-23' }).righe.find((r) => r.studente === w.studente);
+  assert.equal(rigaW.dalSito, true); assert.equal(rigaW.dalLink, true); assert.equal(rigaW.avviso, true); assert.equal(rigaW.prezzo, 40);
+  assert.equal(call('/aula-iscrivi-link', dati('walter', { codice: 'sito' })).corso, w.corso, 'mai due aule');
+  call('/aula-invito-individuali', { nuovo: true });
+  assert.equal(call('/aula-invito', { codice: 'sito' }).individuali, true, 'il link nuovo non spegne la pagina del sito');
+  o.sql.exec("UPDATE aula_impostazioni SET valore = ? WHERE chiave = 'invito_individuali'", cod2);
+  call('/aula-link-rimuovi', { corso: w.corso, studente: w.studente, oggi: '2026-12-23' });
+
   // ----- le stesse cose dalle pagine del sito (Worker): Google non risponde, quindi l'aula nasce senza la stanza di Meet -----
   o.sql.exec("UPDATE aula_corsi SET dal_link = '2026-01-01T00:00:00.000Z' WHERE dal_link IS NOT NULL"); // il tetto delle 24 ore non c'entra più
   globalThis.fetch = async () => { throw new Error('nessuna rete nel test'); };
