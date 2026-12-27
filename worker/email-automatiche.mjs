@@ -6,7 +6,7 @@ import { componiPromemoria } from './promemoria.mjs';
 import { componiAvvisoLega } from './avvisi-lega.mjs';
 import { contaPromozioniOggi } from './promozioni-email.mjs';
 import { registraAvvioEmail, registraInviiEmail, storicoEmail } from './storico-email.mjs';
-import { TIPO_SALUTO, candidatiSaluto, componiSaluto, contaRisposte, mittenteSaluto } from './saluto-iscritti.mjs';
+import { MAX_SALUTI, TIPO_SALUTO, candidatiSaluto, componiSaluto, contaRisposte, mittenteSaluto } from './saluto-iscritti.mjs';
 
 const GIORNO = 86400000;
 const ORA = GIORNO / 24;
@@ -20,6 +20,13 @@ export const FLUSSI_EMAIL = ['prima-prova', 'studio', 'seconda-materia', TIPO_SA
 export const GIORNI_STUDIO = [2, 4, 7, 10, 14, 21, 28, 35, 42, 49, 56];
 // Email automatiche al giorno (oltre a recupero password, promemoria dalla dashboard e avvisi della lega, contati a parte).
 const MAX_AUTOMATICHE = 40;
+// Il saluto di Carmine ha un posto suo nella giornata (27/12/2026): i promemoria di studio usano già tutti i 40 invii,
+// quindi con un tetto comune il saluto sarebbe partito di notte, in coda ai promemoria, o non sarebbe partito affatto.
+// Resta il limite complessivo di 90 email al giorno (piano di Resend). MAX_SALUTI è in worker/saluto-iscritti.mjs.
+// Il saluto è un messaggio personale: parte solo di giorno, dalle 8 alle 21 in Italia.
+const ORE_SALUTO = [8, 21];
+const oraItaliana = (t) => Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Rome' }).format(t));
+const oraDiSaluto = (t) => { const h = oraItaliana(t); return h >= ORE_SALUTO[0] && h < ORE_SALUTO[1]; };
 const ISO = (t) => new Date(t).toISOString();
 const giornoDi = (t) => ISO(t).slice(0, 10);
 const pref = (lingua) => lingua === 'es' ? '/es' : lingua === 'en' ? '/en' : '';
@@ -149,9 +156,11 @@ export function archivioEmail(ar, p, c) {
     case '/em-interruttore':
       if (!FLUSSI_EMAIL.includes(c.tipo) || typeof c.attivo !== 'boolean') return { errore: 'Flusso non valido.' };
       ar.sql.exec(`INSERT INTO email_config (chiave, valore) VALUES (?, ?) ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore`, c.tipo, c.attivo ? '1' : '0');
-      // Il saluto vale per chi si iscrive dopo l'accensione: nessun invio agli iscritti di prima.
+      // Il saluto automatico vale per chi si iscrive dopo la prima accensione. Agli iscritti di prima lo manda,
+      // su richiesta, l'invio una tantum di /admin/risposte (rotta /saluto-recenti di worker/saluto-iscritti.mjs).
+      // Dopo una pausa riprende dagli iscritti degli ultimi tre giorni, non da zero.
       if (c.tipo === TIPO_SALUTO && c.attivo) ar.sql.exec(`INSERT INTO email_config (chiave, valore) VALUES ('saluto-dal', ?)
-        ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore`, String(ora));
+        ON CONFLICT(chiave) DO NOTHING`, String(ora));
       return { ok: true };
     case '/em-registra':
       registraInviiEmail(ar.sql, c.righe);
@@ -341,18 +350,32 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
   }
   accodaSaluti(ar, ora);
 
+  // Posti rimasti oggi: uno per il saluto (MAX_SALUTI) e uno per le altre email automatiche (MAX_AUTOMATICHE).
   const quota = () => {
-    const n = ar.riga('SELECT COUNT(*) AS n FROM email_automatiche WHERE inviato >= ? OR (stato = ? AND iniziato >= ?)', Date.parse(oggi), 'invio', Date.parse(oggi))?.n || 0;
+    const dalle = Date.parse(oggi);
+    const conta = (segno) => ar.riga(`SELECT COUNT(*) AS n FROM email_automatiche
+      WHERE (inviato >= ? OR (stato = 'invio' AND iniziato >= ?)) AND tipo ${segno} ?`, dalle, dalle, TIPO_SALUTO)?.n || 0;
+    const saluti = conta('='), altre = conta('!=');
     const rec = ar.riga("SELECT n FROM recuperi WHERE giorno = ? AND chiave = '*sito'", oggi)?.n || 0;
     const prom = ar.riga('SELECT COUNT(*) AS n FROM promemoria WHERE giorno = ?', oggi)?.n || 0;
     const lega = ar.riga("SELECT COUNT(*) AS n FROM email_inviate WHERE tipo = 'lega' AND inviato >= ?", Date.parse(oggi))?.n || 0;
-    return Math.max(0, Math.min(MAX_AUTOMATICHE - n, 90 - n - rec - prom - lega - contaPromozioniOggi(ar, Date.now())));
+    const resto = 90 - saluti - altre - rec - prom - lega - contaPromozioniOggi(ar, Date.now());
+    const massimo = Number(ar.env.SALUTI_MAX_GIORNO) || MAX_SALUTI;
+    return {
+      saluti: Math.max(0, Math.min(massimo - saluti, resto)),
+      altre: Math.max(0, Math.min(MAX_AUTOMATICHE - altre, resto)),
+    };
   };
   let inviati = 0;
   for (let i = 0; i < 6 && abilitati.length; i++) {
+    // Il saluto aspetta il giorno anche se era già stato preso in carico; gli altri flussi ripartono a ogni ora.
+    // Prima i nuovi iscritti, poi la coda dell'invio una tantum agli iscritti di prima (riferimento = 1).
+    const q = quota();
     const f = ar.riga(`SELECT * FROM email_automatiche WHERE stato IN ('attesa','invio') AND prossimo <= ?
-      AND tipo IN (${abilitati.map(() => '?').join(',')}) AND (iniziato IS NOT NULL OR ? > 0)
-      ORDER BY prossimo LIMIT 1`, Date.now(), ...abilitati, quota());
+      AND tipo IN (${abilitati.map(() => '?').join(',')})
+      AND CASE WHEN tipo = ? THEN ? = 1 AND (iniziato IS NOT NULL OR ? > 0) ELSE (iniziato IS NOT NULL OR ? > 0) END
+      ORDER BY CASE WHEN tipo = ? AND riferimento = 1 THEN 1 ELSE 0 END, prossimo LIMIT 1`,
+      Date.now(), ...abilitati, TIPO_SALUTO, Number(oraDiSaluto(Date.now())), q.saluti, q.altre, TIPO_SALUTO);
     if (!f) break;
     const annulla = () => ar.sql.exec("UPDATE email_automatiche SET stato = 'annullata', payload = NULL WHERE id = ? AND stato IN ('attesa','invio')", f.id);
     const u = destinatarioValido(ar, f);

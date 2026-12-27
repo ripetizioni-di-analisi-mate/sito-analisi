@@ -17,6 +17,8 @@ const ORA = GIORNO / 24;
 // L'email parte da ATTESA a FINESTRA dopo l'iscrizione; oltre, l'iscritto non la riceve più.
 const ATTESA = ORA;
 const FINESTRA = 3 * GIORNO;
+// Saluti al giorno, nuovi iscritti e invio una tantum insieme (il conto lo fa worker/email-automatiche.mjs).
+export const MAX_SALUTI = 40;
 const MAX_RISPOSTE_GIORNO = 80;
 const MAX_TESTO = 4000;
 
@@ -50,6 +52,15 @@ export function componiSaluto(u, linkNo) {
 // Il mittente resta l'indirizzo del sito, con il nome di Carmine al posto di «Ripetizioni di Analisi».
 export const mittenteSaluto = (mittente) => String(mittente || '').replace(/^[^<]*</, 'Carmine Tornincasa <');
 
+// Chi può ricevere il saluto: account in italiano, senza materie né acquisti, non studenti dei corsi, non Premium
+// o GM, non sospesi, con i promemoria attivi, e che non l'hanno già avuto (né in coda né inviato).
+const DESTINATARI = `u.hash IS NOT NULL AND u.sospeso IS NULL AND COALESCE(u.promemoria, 1) = 1
+      AND COALESCE(u.lingua, 'it') = 'it'
+      AND COALESCE(u.corso, '') = '' AND u.premium_manuale IS NULL AND u.gm_manuale IS NULL
+      AND NOT EXISTS (SELECT 1 FROM abilitazioni a WHERE a.email = u.email)
+      AND NOT EXISTS (SELECT 1 FROM acquisti q WHERE q.email = u.email)
+      AND NOT EXISTS (SELECT 1 FROM email_automatiche f WHERE f.email = u.email AND f.tipo = '${TIPO_SALUTO}')`;
+
 // Iscritti da accodare: creati dopo l'accensione del flusso, da più di un'ora e da meno di tre giorni.
 export function candidatiSaluto(ar, ora, dal) {
   const da = new Date(Math.max(Number(dal) || 0, ora - FINESTRA)).toISOString();
@@ -57,14 +68,21 @@ export function candidatiSaluto(ar, ora, dal) {
   if (da > a) return [];
   return ar.righe(`
     SELECT u.email, u.creato FROM utenti u
-    WHERE u.hash IS NOT NULL AND u.sospeso IS NULL AND COALESCE(u.promemoria, 1) = 1
-      AND COALESCE(u.lingua, 'it') = 'it' AND u.creato BETWEEN ? AND ?
-      AND COALESCE(u.corso, '') = '' AND u.premium_manuale IS NULL AND u.gm_manuale IS NULL
-      AND NOT EXISTS (SELECT 1 FROM abilitazioni a WHERE a.email = u.email)
-      AND NOT EXISTS (SELECT 1 FROM acquisti q WHERE q.email = u.email)
-      AND NOT EXISTS (SELECT 1 FROM email_automatiche f WHERE f.email = u.email AND f.tipo = ?)
-    ORDER BY u.creato LIMIT 40`, da, a, TIPO_SALUTO).map((r) => ({ ...r, scadenza: Date.parse(r.creato) + FINESTRA + GIORNO }));
+    WHERE ${DESTINATARI} AND u.creato BETWEEN ? AND ?
+    ORDER BY u.creato LIMIT 40`, da, a).map((r) => ({ ...r, scadenza: Date.parse(r.creato) + FINESTRA + GIORNO }));
 }
+
+// Invio una tantum agli iscritti di prima (richiesta di Carmine del 27/12/2026: «come si manda questa mail a tutti
+// gli iscritti recenti?»). Carmine sceglie da /admin/risposte quanto tornare indietro; gli iscritti entrano nella
+// coda del saluto con riferimento = 1 e partono dopo i nuovi iscritti, dal più recente, dentro il tetto del giorno.
+export const PERIODI_RECENTI = [10, 30, 90];
+const DURATA_CODA = 90 * GIORNO;
+const MAX_RECENTI = 5000;
+const iscrittiRecenti = (o, ora, giorni) => o.righe(`
+    SELECT u.email FROM utenti u WHERE ${DESTINATARI} AND u.creato >= ?
+    ORDER BY u.creato DESC LIMIT ${MAX_RECENTI}`, new Date(ora - giorni * GIORNO).toISOString());
+const inCoda = (o) => o.riga(`SELECT COUNT(*) AS n FROM email_automatiche
+    WHERE tipo = ? AND riferimento = 1 AND stato IN ('attesa', 'invio')`, TIPO_SALUTO)?.n || 0;
 
 // ---------- archivio delle risposte (Durable Object) ----------
 export function creaTabelleRisposte(sql) {
@@ -105,8 +123,29 @@ export function archivioRisposte(o, p, c) {
     case '/saluto-elimina':
       o.sql.exec('DELETE FROM saluto_risposte WHERE id = ?', Number(c.id));
       return { ok: true };
+    case '/saluto-recenti': {
+      const giorni = Number(c.giorni);
+      if (!PERIODI_RECENTI.includes(giorni)) return { errore: 'Periodo non valido.' };
+      const righe = iscrittiRecenti(o, ora, giorni);
+      righe.forEach((r, i) => o.sql.exec(`INSERT OR IGNORE INTO email_automatiche
+        (id, email, tipo, evento, materia, riferimento, prossimo, scadenza) VALUES (?, ?, ?, 'iscrizione', '', 1, ?, ?)`,
+        crypto.randomUUID(), r.email, TIPO_SALUTO, ora - righe.length + i, ora + DURATA_CODA));
+      // La coda parte solo con il saluto acceso: l'invio una tantum lo accende.
+      o.sql.exec(`INSERT INTO email_config (chiave, valore) VALUES (?, '1') ON CONFLICT(chiave) DO UPDATE SET valore = '1'`, TIPO_SALUTO);
+      o.sql.exec(`INSERT INTO email_config (chiave, valore) VALUES ('saluto-dal', ?) ON CONFLICT(chiave) DO NOTHING`, String(ora));
+      return { ok: true, n: righe.length };
+    }
+    case '/saluto-coda-svuota': {
+      // Toglie dalla coda chi non ha ancora ricevuto nulla: resta fra gli iscritti a cui si può mandare in seguito.
+      const n = inCoda(o);
+      o.sql.exec(`DELETE FROM email_automatiche WHERE tipo = ? AND riferimento = 1 AND stato = 'attesa' AND iniziato IS NULL`, TIPO_SALUTO);
+      return { ok: true, n: n - inCoda(o) };
+    }
     case '/saluto-elenco':
       return {
+        coda: inCoda(o),
+        oggi: o.riga('SELECT COUNT(*) AS n FROM email_automatiche WHERE tipo = ? AND inviato >= ?', TIPO_SALUTO, Date.parse(new Date(ora).toISOString().slice(0, 10)))?.n || 0,
+        recenti: PERIODI_RECENTI.map((giorni) => ({ giorni, n: iscrittiRecenti(o, ora, giorni).length })),
         righe: o.righe(`
           SELECT r.id, r.quando, r.email, r.nome, r.oggetto, r.testo, r.gestita,
             u.nome AS nome_account, u.creato AS iscritto,
@@ -195,11 +234,25 @@ export async function gestisciRisposte(req, env, p, h) {
     if (req.headers.get('origin') !== url.origin) return new Response('Origine non valida.', { status: 403 });
     const f = await req.formData();
     const azione = String(f.get('azione') || ''), id = Number(f.get('id'));
+    if (azione === 'recenti') {
+      // Invio una tantum agli iscritti di prima: serve la casella di conferma.
+      if (f.get('conferma') !== 'si') return Response.redirect(url.origin + '/admin/risposte?esito=conferma', 303);
+      const r = await h.aDO(env, '/saluto-recenti', { giorni: Number(f.get('giorni')) });
+      return Response.redirect(url.origin + '/admin/risposte?esito=' + (r?.ok ? 'coda-' + r.n : 'errore'), 303);
+    }
+    if (azione === 'svuota') {
+      const r = await h.aDO(env, '/saluto-coda-svuota', {});
+      return Response.redirect(url.origin + '/admin/risposte?esito=tolti-' + (r?.n || 0), 303);
+    }
+    if (azione === 'accendi' || azione === 'pausa') {
+      await h.aDO(env, '/em-interruttore', { tipo: TIPO_SALUTO, attivo: azione === 'accendi' });
+      return Response.redirect(url.origin + '/admin/risposte', 303);
+    }
     if (azione === 'gestita' || azione === 'riapri') await h.aDO(env, '/saluto-gestita', { id, gestita: azione === 'gestita' });
     else if (azione === 'elimina') await h.aDO(env, '/saluto-elimina', { id });
     return Response.redirect(url.origin + '/admin/risposte' + (url.searchParams.get('vista') === 'tutte' ? '?vista=tutte' : ''), 303);
   }
-  return pagina(await h.aDO(env, '/saluto-elenco', {}), url.searchParams.get('vista') === 'tutte');
+  return pagina(await h.aDO(env, '/saluto-elenco', {}), url.searchParams.get('vista') === 'tutte', url.searchParams.get('esito') || '');
 }
 
 const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -208,7 +261,35 @@ const dataOra = (t) => t ? new Intl.DateTimeFormat('it-IT', {
 }).format(new Date(t)) : '';
 const giornoDi = (t) => t ? new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(t)) : '';
 
-function pagina({ righe, totale, nuove, inviati, attivo }, tutte) {
+const nf = new Intl.NumberFormat('it-IT');
+const iscritti = (n) => n === 1 ? '1 iscritto' : nf.format(n) + ' iscritti';
+
+// Riquadro «Il saluto»: acceso o in pausa, invii di oggi, coda, invio una tantum agli iscritti di prima.
+function riquadroSaluto({ attivo, inviati, oggi = 0, coda = 0, recenti = [] }, esito) {
+  const m = /^(coda|tolti)-(\d+)$/.exec(esito);
+  const messaggio = esito === 'conferma' ? 'Per mettere in coda il saluto serve la spunta sulla casella di conferma.'
+    : esito === 'errore' ? 'L’invio non è partito. Riprova.'
+    : m?.[1] === 'coda' ? (Number(m[2]) ? `Fatto: il saluto è in coda per ${iscritti(Number(m[2]))}.` : 'Nessun iscritto da aggiungere: in quel periodo lo hanno già avuto tutti quelli a cui spetta.')
+    : m?.[1] === 'tolti' ? `Coda svuotata: ${iscritti(Number(m[2]))} in meno.` : '';
+  const comando = (nome, testo, classe = 'secondario') => `<form method="post"><input type="hidden" name="azione" value="${nome}"><button class="${classe}">${testo}</button></form>`;
+  const giorniCoda = Math.ceil(coda / MAX_SALUTI);
+  return `<section class="stato saluto"><h2>Il saluto</h2>
+${messaggio ? `<p class="avviso" role="status">${esc(messaggio)}</p>` : ''}
+<div class="riga-stato"><span><span class="et${attivo ? '' : ' spento'}">${attivo ? 'Acceso' : 'In pausa'}</span> ${attivo
+    ? 'Parte da solo a chi si iscrive, circa un’ora dopo l’iscrizione, fra le 8 e le 21.' : 'In pausa non parte nessun saluto, nemmeno quelli in coda.'}</span>
+${attivo ? comando('pausa', 'Metti in pausa') : comando('accendi', 'Accendi', '')}</div>
+<div class="numeri"><span><b>${nf.format(inviati)}</b>inviati in tutto</span><span><b>${nf.format(oggi)}</b>inviati oggi, su ${MAX_SALUTI} al massimo</span><span><b>${nf.format(coda)}</b>in coda</span></div>
+${coda ? `<div class="riga-stato"><span class="piccolo">La coda si svuota in almeno ${giorniCoda === 1 ? 'un giorno' : giorniCoda + ' giorni'}: ogni giorno partono prima i nuovi iscritti, poi quelli in coda.</span>${comando('svuota', 'Svuota la coda', 'secondario pericolo')}</div>` : ''}
+<h3>Mandalo anche a chi è già iscritto</h3>
+<p class="piccolo">Lo ricevono, una volta sola, gli iscritti in italiano che non hanno materie e non lo hanno già avuto. Partono al massimo ${MAX_SALUTI} saluti al giorno, fra le 8 e le 21, dal più recente. Mettere in coda accende anche il saluto ai nuovi iscritti.</p>
+<form method="post" class="recenti"><input type="hidden" name="azione" value="recenti">
+<label>A chi <select name="giorni">${recenti.map((r) => `<option value="${r.giorni}">Iscritti negli ultimi ${r.giorni} giorni · ${iscritti(r.n)}</option>`).join('')}</select></label>
+<label class="spunta"><input type="checkbox" name="conferma" value="si" required> Confermo l’invio a questi iscritti</label>
+<button>Metti in coda</button></form></section>`;
+}
+
+function pagina(dati, tutte, esito = '') {
+  const { righe, totale, nuove, inviati } = dati;
   const mostrate = tutte ? righe : righe.filter((r) => !r.gestita);
   const azione = (nome, id, testo, classe = 'secondario') => `<form method="post"${tutte ? ' action="/admin/risposte?vista=tutte"' : ''}>
 <input type="hidden" name="azione" value="${nome}"><input type="hidden" name="id" value="${id}"><button class="${classe}">${testo}</button></form>`;
@@ -246,12 +327,17 @@ button.secondario{background:transparent;color:#2f6f68;border:1px solid #2f6f68;
 .et{font-size:13px;font-weight:600;color:#2f6f68;background:#e4f1ec;border-radius:999px;padding:2px 10px}.et.spento{color:#7a6a55;background:#f1ece2}
 .avviso{background:#fbeee0;border:1px solid #e8c9a3;border-radius:10px;padding:10px 14px;margin:8px 0}.vuoto{color:#5a6664;padding:18px 0}
 code{font-family:ui-monospace,Menlo,monospace;background:#f1ede4;border-radius:6px;padding:1px 6px}
+.saluto h2{font-family:Georgia,serif;font-weight:600;font-size:20px;margin:2px 0 10px}.saluto h3{font-size:16px;margin:16px 0 4px}
+.saluto form{margin:0}.riga-stato{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0}
+.recenti{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px}.recenti label{font-weight:600;font-size:14px}
+.recenti select{font:inherit;font-size:15px;padding:6px 8px;border:1px solid #cfc7b6;border-radius:8px;background:#fff;margin-left:6px}
+.recenti .spunta{font-weight:400;display:flex;gap:6px;align-items:center}
 </style></head><body><main>
 <p class="piccolo"><a href="/admin/sito">← Dashboard</a></p>
 <h1>Risposte degli studenti</h1>
 <p class="piccolo">Chi risponde all’email «Un saluto da Carmine» scrive a <code>${INDIRIZZO_RISPOSTE}</code>: i messaggi arrivano qui. «Rispondi» apre il tuo programma di posta con l’indirizzo dello studente già scritto.</p>
-${attivo ? '' : '<p class="avviso"><b>Il saluto automatico è in pausa.</b> Si accende da Dashboard → Email automatiche → Flussi e risultati, riga «Saluto ai nuovi iscritti».</p>'}
-<div class="stato"><div class="numeri"><span><b>${inviati}</b>saluti inviati</span><span><b>${totale}</b>risposte ricevute${quota}</span><span><b>${nuove}</b>da leggere</span></div></div>
+${riquadroSaluto(dati, esito)}
+<div class="stato"><div class="numeri"><span><b>${totale}</b>risposte ricevute${quota}</span><span><b>${nuove}</b>da leggere</span></div></div>
 <nav class="viste"><a href="/admin/risposte"${tutte ? '' : ' aria-current="page"'}>Da leggere (${nuove})</a><a href="/admin/risposte?vista=tutte"${tutte ? ' aria-current="page"' : ''}>Tutte (${totale})</a></nav>
 ${schede || `<p class="vuoto">${tutte || !totale ? 'Nessuna risposta per ora.' : 'Nessuna risposta da leggere.'}</p>`}
 </main></body></html>`,
