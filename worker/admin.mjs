@@ -26,7 +26,7 @@ const icona = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" st
 export function paginaAdmin(aPagamento, materie, lingua = 'it') {
   const info = materie.map((m) => ({ slug: m.slug, titolo: m.titolo, breve: m.breve, colore: m.colore, prezzo: m.prezzo, argomenti: Object.fromEntries(m.argomenti.map((a) => [a.slug, a.breve])) }));
   const viste = [['panoramica', 'Panoramica'], ['studenti', 'Studenti'], ['leghe', 'Leghe'], ['vendite', 'Vendite'], ['traffico', 'Traffico'], ['guida', 'Guida per l’esame'], ['email', 'Email e risposte'], ['post', 'Post in attesa'], ['strumenti', 'Strumenti']];
-  // «Email e risposte» (27/12/2026): una voce sola con due linguette, Email automatiche e Risposte degli studenti.
+  // «Email e risposte» (27/12/2026): una voce sola con tre linguette, Messaggi, Registro degli invii e Risposte.
   const nav = viste.map(([id, t]) => `<a href="#${id}" data-vista="${id}">${icona(id)}<span>${t}</span></a>`).join('');
   return `<!doctype html><html lang="${lingua === 'en' ? 'en' : 'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1c2625">
@@ -181,6 +181,71 @@ select.scelta{border:1px solid var(--riga);border-radius:9px;padding:.38rem .6re
 .fermo-cifre{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:1rem;margin:0}
 .fermo-cifre dt{font-size:.8rem;color:var(--ink-2);line-height:1.3}
 .fermo-cifre dd{margin:.3rem 0 0;font-size:1.65rem;font-weight:650;font-variant-numeric:tabular-nums}
+/* Email e risposte: tabella dei messaggi, pannello e registro (27/12/2026) */
+.mz-card{overflow:hidden}
+table.mz{min-width:58rem}
+table.mz thead th{padding:.6rem .9rem}
+table.mz tbody th{font-size:.95rem;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:600;background:none;border-bottom:1px solid var(--riga-2);padding:.75rem .9rem}
+table.mz tbody td{padding:.75rem .9rem}
+table.mz tbody tr:last-child th{border-bottom:0}
+table.mz tr.aperta>*{background:var(--acc-tenue)}
+.mz-freq,.mz-manda{display:flex;align-items:center;gap:.55rem}
+.mz-freq select{flex:1 1 auto;min-width:0;max-width:21rem}
+.mz-link{border:0;background:none;color:var(--acc);font-weight:600;text-decoration:underline;padding:.35rem 0;cursor:pointer}
+.mz-link.grigio{color:var(--ink-2);padding:.35rem .4rem}
+.mz-stato{font-weight:600;white-space:nowrap}.mz-stato.si{color:var(--acc)}.mz-stato.no{color:var(--ink-3)}.mz-stato.mano{color:var(--avviso)}
+.mz-manda input{width:5rem;border:1px solid var(--riga);border-radius:9px;padding:.38rem .5rem;background:var(--pannello)}
+.mz-manda span{color:var(--ink-2)}
+.bottone.mz-verde{border-color:var(--acc);color:var(--acc)}
+.mz-piede{margin:.6rem .3rem 0}
+.mz-avviso{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.8rem;border-radius:10px;padding:.75rem 1rem;background:color-mix(in srgb,var(--avviso) 14%,var(--pannello))}
+.mz-avviso span{flex:1 1 16rem}
+.mz-pannello{margin-top:1rem;padding:1.2rem 1.3rem 1.4rem;display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);scroll-margin:1rem}
+.card>.mz-testa{padding:0;align-items:center;gap:.9rem;flex-wrap:wrap}
+.mz-testa>div{flex:1 1 15rem;min-width:0}
+.card>.mz-testa h2{font:600 1.3rem/1.25 var(--num)}
+.mz-testa p{margin:.15rem 0 0;color:var(--ink-2);font-size:.92rem}
+.mz-leva{display:flex;align-items:center;gap:.55rem;border:0;background:none;font-weight:600;cursor:pointer;padding:.5rem 0}
+.mz-leva>i{width:2.6rem;height:1.5rem;border-radius:99px;background:var(--ink-3);padding:.19rem;display:flex}
+.mz-leva>i>i{width:1.12rem;height:1.12rem;border-radius:50%;background:#fff}
+.mz-leva[aria-checked=true]>i{background:var(--acc);justify-content:flex-end}
+.mz-x{margin-left:auto;border:0;background:none;color:var(--ink-2);cursor:pointer;padding:.5rem;line-height:0}
+.mz-schede{display:flex;gap:1.3rem;border-bottom:1px solid var(--riga)}
+.mz-schede button{border:0;border-bottom:3px solid transparent;background:none;padding:.5rem .1rem .55rem;font-weight:600;color:var(--ink-2);cursor:pointer}
+.mz-schede button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.mz-colonne{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:1.4rem;align-items:start}
+.mz-modulo,.mz-stretto{display:grid;gap:.85rem;min-width:0;grid-template-columns:minmax(0,1fr)}
+.mz-stretto{max-width:40rem}
+.mz-modulo .nota,.mz-stretto .nota{margin:0;color:var(--ink-2)}
+.mz-due{display:flex;gap:.7rem;flex-wrap:wrap}.mz-due .mz-campo{flex:1 1 11rem}.mz-due .mz-lingua{flex:0 1 8.5rem}
+.mz-campo{display:grid;gap:.25rem;font-size:.85rem;font-weight:600;color:var(--ink-2);min-width:0}
+.mz-campo select,.mz-campo input,.mz-campo textarea,.mz-regola select{font:400 .97rem/1.5 var(--ui);color:var(--ink);background:var(--pannello);border:1px solid var(--riga);border-radius:9px;padding:.5rem .6rem;width:100%;min-width:0}
+.mz-campo textarea{resize:vertical}
+.mz-anteprima{display:grid;gap:.35rem;min-width:0;grid-template-columns:minmax(0,1fr)}
+.mz-anteprima>span{font-size:.85rem;font-weight:600;color:var(--ink-2)}
+.mz-anteprima p{margin:0;font-size:.9rem;overflow-wrap:anywhere}
+.mz-anteprima iframe{width:100%;height:37rem;border:1px solid var(--riga);border-radius:12px;background:#faf9f6}
+.mz-regola{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding-bottom:.85rem;border-bottom:1px solid var(--riga-2)}
+.mz-regola span{flex:1 1 13rem;font-weight:600}.mz-regola select{flex:0 1 21rem;width:auto}
+.mz-riquadro{margin:0;background:var(--acc-tenue);border-radius:10px;padding:.8rem 1rem}
+.mz-invio{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}.mz-invio>span{flex:1 1 15rem}
+.mz-invio small{display:block;margin-top:.25rem;font-size:.86rem;color:var(--ink-2)}.mz-invio small[role=alert]{color:var(--giu);font-weight:600}
+.mz-invio.chiedi{background:color-mix(in srgb,var(--avviso) 18%,var(--pannello))}
+.mz-invio .bottone.primario{padding:.6rem 1.1rem;font-size:.95rem}
+.mz-quante{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.8rem}
+.mz-quante .mz-campo input{width:8rem;font:600 1.5rem/1.2 var(--num)}.mz-quante .filtri{padding-bottom:.45rem}
+.mz-spunta{display:flex;gap:.55rem;align-items:center}.mz-spunta input{width:1.1rem;height:1.1rem;accent-color:var(--acc);flex:none}
+.mz-elenco{display:grid;gap:.6rem;grid-template-columns:minmax(0,1fr)}
+.mz-lista{border:1px solid var(--riga);border-radius:10px;max-height:19rem;overflow:auto;padding:.35rem .8rem}
+.mz-lista label{display:flex;gap:.6rem;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--riga-2);cursor:pointer}
+.mz-lista label:last-of-type{border-bottom:0}.mz-lista label.fuori{opacity:.6;cursor:default}
+.mz-lista input{accent-color:var(--acc);width:1.05rem;height:1.05rem;flex:none}
+.mz-lista span{min-width:0}.mz-lista b{font-weight:600}.mz-lista small{display:block;color:var(--ink-2);overflow-wrap:anywhere}
+.mz-filtri{display:flex;flex-wrap:wrap;gap:.7rem;padding:1.1rem 1.2rem .4rem}.mz-filtri .mz-campo{flex:0 1 13.5rem}
+.mz-cifre{display:flex;flex-wrap:wrap;gap:.6rem 2.4rem;padding:.7rem 1.2rem 1rem}
+.mz-cifre b{display:block;font:600 1.5rem/1.2 var(--num)}.mz-cifre span{font-size:.86rem;color:var(--ink-2)}
+.mz-registro .mz-piede{padding:0 1.2rem 1rem}
+@media (max-width:860px){.mz-pannello{padding:1rem .9rem 1.1rem}.mz-campo select,.mz-campo input,.mz-campo textarea,.mz-regola select,.mz-manda input,.mz-freq select{font-size:16px}.mz-regola select{flex:1 1 100%}}
 .tabella-email-giorni{max-height:16rem;overflow:auto}
 .tabella-email-giorni th{position:sticky;top:0}
 .promo-campi{display:grid;gap:.75rem;border:0;padding:0;margin:0;min-width:0}
@@ -373,10 +438,10 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   };
 
   let D = null, periodo = 30, giorni = 30, vista = 'panoramica', aggiornato = null, inCorso = false;
-  let schedaEmail = 'automatiche';
+  let schedaEmail = 'messaggi', rifaiEmail = false;
   const stato = { cerca: '', filtro: 'tutti', fonte: '', ordina: 'creato', verso: -1, aperto: null };
   const statoLeghe = { dati: null, settimana: '', gruppo: '', mostraBot: false, caricamento: false, errore: false };
-  const filtriEmail = { giorni: '30', giorno: '', tipo: '', pagina: 1 };
+  const filtriEmail = { giorni: '30', giorno: '', tipo: '', modo: '', pagina: 1 };
   let pannelloPromo = null;
   try { const x = localStorage.getItem('dash-giorni'); const g = Number(x); if (x !== null && PERIODI.includes(g)) { periodo = g; if (g) giorni = g; } } catch {}
   // «Sempre» (0): tutto lo storico, dal primo dato registrato fino a oggi
@@ -1434,132 +1499,6 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     return pannello;
   }
 
-  // Offerta di 24 ore ai nuovi iscritti che non hanno ancora acquistato (richiesta di Carmine del 26/11/2026).
-  function pannelloOfferta24h() {
-    const pannello = document.createElement('section');
-    pannello.className = 'card';
-    pannello.innerHTML =
-      '<header><h2>Offerta 24 ore ai nuovi iscritti</h2><span class="nota" id="o24-conta" role="status">Caricamento…</span></header>' +
-      '<div class="corpo modulo">' +
-      '<p class="nota" style="margin:0">Email con la tua foto e uno sconto valido 24 ore sull’acquisto di una o più materie (non si somma allo sconto dei pacchetti: vale il più alto). La ricevono gli iscritti degli ultimi 10 giorni che non hanno nessuna materia nell’account e che all’iscrizione hanno spuntato la casella del consenso alle offerte via email (presente dal 26 novembre). Ognuno la riceve una sola volta; sono esclusi gli studenti dei tuoi corsi e gli account Premium e GM.</p>' +
-      '<div class="azioni promo-scelte"><label class="campo">Sconto (%)<input id="o24-sconto" type="number" min="5" max="60" step="1" value="30"></label>' +
-      '<button class="bottone" type="button" id="o24-tutti">Seleziona tutti</button><button class="bottone" type="button" id="o24-nessuno">Nessuno</button></div>' +
-      '<div class="promo-lista" id="o24-lista">Caricamento…</div>' +
-      '<p class="nota" id="o24-altri" style="margin:0"></p>' +
-      '<div class="azioni"><button class="bottone" type="button" id="o24-anteprima">Prepara anteprima</button>' +
-      '<button class="bottone" type="button" id="o24-prova">Invia una prova a me</button></div>' +
-      '<p class="nota" id="o24-esito" role="status" style="margin:0"></p>' +
-      '<div id="o24-riepilogo" hidden><div class="azioni promo-scelte">' +
-      '<label class="campo">Anteprima per<select class="scelta" id="o24-modello"></select></label>' +
-      '<button class="bottone primario" type="button" id="o24-invia">Invia l’offerta</button></div>' +
-      '<p id="o24-oggetto"></p><iframe id="o24-frame" title="Anteprima dell’offerta" sandbox style="width:100%;height:620px;border:1px solid var(--riga);border-radius:9px"></iframe></div></div>';
-    const c = (id) => $('#o24-' + id, pannello);
-    const lista = c('lista'), esito = c('esito'), sconto = c('sconto'), prepara = c('anteprima'), invia = c('invia');
-    const riepilogo = c('riepilogo'), modello = c('modello');
-    const data = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' });
-    let candidati = [], bozza = null, occupato = false, massimo = 100;
-    const scelti = () => [...lista.querySelectorAll('input:checked:not(:disabled)')].map((i) => i.value);
-    function aggiorna() {
-      bozza = null;
-      riepilogo.hidden = true;
-      const n = scelti().length;
-      prepara.textContent = n ? 'Prepara anteprima (' + n + ')' : 'Prepara anteprima';
-      prepara.disabled = !n || occupato;
-    }
-    async function carica() {
-      lista.textContent = 'Caricamento…';
-      try {
-        const r = await api('email-promo/nuovi-candidati');
-        if (!Array.isArray(r.destinatari)) throw new Error(r.errore || 'Dati non disponibili.');
-        candidati = r.destinatari;
-        massimo = r.massimoDestinatari || 100;
-        if (!r.disponibile) esito.textContent = 'Invio non disponibile: manca la chiave di Resend.';
-        c('conta').textContent = candidati.length === 1 ? '1 iscritto' : nf.format(candidati.length) + ' iscritti';
-        const altri = r.senzaConsenso || 0;
-        c('altri').textContent = altri ? (altri === 1 ? 'Un altro iscritto' : nf.format(altri) + ' altri iscritti') + ' degli ultimi 10 giorni senza materie non ' + (altri === 1 ? 'ha' : 'hanno') + ' dato il consenso alle offerte via email, quindi non ' + (altri === 1 ? 'compare' : 'compaiono') + ' qui.' : '';
-        // Tutti quelli che hanno dato il consenso, con «ha già pagato / non ha ancora pagato» (26/11/2026).
-        // Si possono selezionare solo quelli a cui l'offerta può partire; per gli altri c'è il motivo.
-        const tutti = Array.isArray(r.consensi) ? r.consensi : candidati.map((x) => ({ ...x, idoneo: true, pagato: 0 }));
-        let messi = 0;
-        const euro = (n) => n.toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
-        const pill = (testo, verde) => '<span style="display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;' +
-          (verde ? 'background:#e3f1ea;color:#1f6a45' : 'background:#f1ede6;color:#6b5a43') + '">' + esc(testo) + '</span>';
-        c('conta').textContent = (tutti.length === 1 ? '1 consenso' : nf.format(tutti.length) + ' consensi') + ' · ' +
-          (candidati.length === 1 ? '1 a cui inviare' : nf.format(candidati.length) + ' a cui inviare');
-        lista.innerHTML = tutti.length ? tutti.map((x) => {
-          const spunta = x.idoneo && messi++ < massimo;
-          return '<label' + (x.idoneo ? '' : ' style="opacity:.75"') + '><input type="checkbox" value="' + esc(x.email) + '"' + (spunta ? ' checked' : '') + (x.idoneo ? '' : ' disabled') + '> <span><b>' +
-            esc(x.nome || x.email) + '</b>' + (x.pagato > 0 ? pill('Ha già pagato · ' + euro(x.pagato), true) : pill('Non ha ancora pagato', false)) +
-            ' <span class="nota">' + esc((x.nome ? x.email + ' · ' : '') + 'iscritto il ' + data.format(new Date(x.creato)) + (x.motivo ? ' · ' + x.motivo : '')) + '</span></span></label>';
-        }).join('') : 'Nessuno ha ancora dato il consenso alle offerte.';
-      } catch (e) { lista.textContent = e.message === '401' ? 'Accedi alla dashboard.' : e.message; c('conta').textContent = ''; }
-      aggiorna();
-    }
-    lista.addEventListener('change', (e) => {
-      if (e.target.matches('input') && e.target.checked && scelti().length > massimo) {
-        e.target.checked = false;
-        esito.textContent = 'Puoi inviare fino a ' + massimo + ' email alla volta.';
-      }
-      aggiorna();
-    });
-    sconto.addEventListener('input', aggiorna);
-    c('tutti').addEventListener('click', () => { [...lista.querySelectorAll('input:not(:disabled)')].forEach((i, k) => { i.checked = k < massimo; }); aggiorna(); });
-    c('nessuno').addEventListener('click', () => { lista.querySelectorAll('input').forEach((i) => { i.checked = false; }); aggiorna(); });
-    function mostra() {
-      const m = bozza.modelli[Number(modello.value)];
-      c('oggetto').textContent = 'Oggetto: ' + m.subject;
-      c('frame').srcdoc = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src https://ripetizionidianalisi.com">' + m.html;
-    }
-    modello.addEventListener('change', mostra);
-    prepara.addEventListener('click', async () => {
-      const emails = scelti();
-      if (!emails.length || occupato) return;
-      occupato = true; prepara.disabled = true;
-      esito.textContent = 'Preparazione…';
-      try {
-        const r = await api('email-promo/nuovi-anteprima', { percentuale: Number(sconto.value), emails });
-        if (!r.token || !r.modelli?.length) throw new Error(r.errore || 'Anteprima non disponibile.');
-        bozza = { ...r, percentuale: Number(sconto.value) };
-        modello.innerHTML = r.modelli.map((m, i) => '<option value="' + i + '">' + esc(m.email) + '</option>').join('');
-        invia.textContent = 'Invia l’offerta a ' + (r.modelli.length === 1 ? '1 iscritto' : r.modelli.length + ' iscritti');
-        esito.textContent = '';
-        riepilogo.hidden = false;
-        mostra();
-      } catch (e) { esito.textContent = e.message; }
-      finally { occupato = false; prepara.disabled = !scelti().length; }
-    });
-    c('prova').addEventListener('click', async (e) => {
-      const b = e.currentTarget;
-      b.disabled = true;
-      try {
-        const r = await api('email-prova', { tipo: 'offerta-24h', percentuale: Number(sconto.value) });
-        esito.textContent = r.ok ? 'Prova inviata al tuo indirizzo (con dati di esempio).' : (r.errore || 'Invio di prova non riuscito.');
-      } catch { esito.textContent = 'Invio di prova non riuscito.'; }
-      finally { b.disabled = false; }
-    });
-    invia.addEventListener('click', async () => {
-      const d = bozza;
-      if (!d || occupato) return;
-      const n = d.modelli.length;
-      if (!(await conferma('Inviare l’offerta?', 'Sconto del ' + d.percentuale + '% per 24 ore sull’acquisto di una o più materie. ' +
-        (n === 1 ? 'Destinatario: ' + d.modelli[0].email + '.' : n + ' iscritti selezionati.'), 'Invia'))) return;
-      occupato = true; invia.disabled = prepara.disabled = true;
-      esito.textContent = 'Invio in corso…';
-      try {
-        const r = await api('email-promo/nuovi-invia', { token: d.token });
-        if (!Number.isInteger(r.inviate)) throw new Error(r.errore || 'Invio non confermato.');
-        esito.textContent = (r.inviate === 1 ? '1 offerta inviata.' : r.inviate + ' offerte inviate.') +
-          (r.saltati ? ' ' + r.saltati + ' non più disponibili (hanno comprato o si sono disiscritti).' : '') +
-          (r.rimasti ? ' Raggiunto il limite di oggi: le altre ' + r.rimasti + ' si inviano domani dallo stesso pulsante.' : '');
-        pannello.dispatchEvent(new Event('promozione-inviata', { bubbles: true }));
-        await carica();
-      } catch (e) { esito.textContent = e.message; }
-      finally { occupato = false; invia.disabled = false; prepara.disabled = !scelti().length; }
-    });
-    carica();
-    return pannello;
-  }
-
   // Pagine del Worker mostrate dentro la dashboard (/admin/risposte, /admin/instagram): da dentro nascondono titolo e
   // ritorno; l'altezza della cornice segue il contenuto.
   function cornice(indirizzo, titolo) {
@@ -1577,165 +1516,440 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   }
   const post = () => $('#vista').replaceChildren(cornice('/admin/instagram', 'Post in attesa'));
 
+  // Email e risposte (27/12/2026, versione C «Tabella» scelta da Carmine): una riga per messaggio con la frequenza da
+  // cambiare sul posto; sotto si apre il pannello con Messaggio, Frequenza e Manda ora. Dati da worker/email-ora.mjs.
+  const MZ = { d: null, tipo: null, tab: 'messaggio', lingua: 'it', fase: '0', n: '0', legaOra: false, bozze: {}, regole: {},
+    quante: {}, gruppo: {}, salta: true, scelta: 'assenza', scelti: new Map(), q: '', passo: 0, lotto: null, invia: false, esito: '' };
+  async function messaggiApi(azione, corpo) {
+    const r = await fetch('/admin/risposte?messaggi=' + azione, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo || {}) });
+    if (r.status === 401) { mostraLogin(); throw new Error('Accedi alla dashboard.'); }
+    const d = await r.json().catch(() => null);
+    if (!d) throw new Error('Il sito non ha risposto. Riprova.');
+    return d;
+  }
   function email() {
+    // I dati della dashboard si ricaricano ogni tre minuti: la linguetta aperta (e quello che si sta scrivendo) resta com'è.
+    const corpo = $('#email-corpo');
+    if (corpo && corpo.dataset.scheda === schedaEmail && !rifaiEmail) return;
+    rifaiEmail = false;
     $('#vista').innerHTML = '<div class="linguette" role="group" aria-label="Email e risposte">' +
-      [['automatiche', 'Email automatiche'], ['risposte', 'Risposte']].map(([id, t]) => '<button type="button" data-scheda="' + id + '" aria-pressed="' + (schedaEmail === id) + '">' + t + '</button>').join('') + '</div><div id="email-corpo"></div>';
-    $$('[data-scheda]').forEach((b) => b.addEventListener('click', () => { schedaEmail = b.dataset.scheda; email(); }));
+      [['messaggi', 'Messaggi'], ['registro', 'Registro degli invii'], ['risposte', 'Risposte']].map(([id, t]) => '<button type="button" data-scheda="' + id + '" aria-pressed="' + (schedaEmail === id) + '">' + t + '</button>').join('') +
+      '</div><div id="email-corpo" data-scheda="' + schedaEmail + '"></div>';
+    $$('[data-scheda]', $('.linguette')).forEach((b) => b.addEventListener('click', () => { schedaEmail = b.dataset.scheda; rifaiEmail = true; email(); }));
     if (schedaEmail === 'risposte') {
       $('#email-corpo').append(cornice('/admin/risposte', 'Risposte degli studenti'));
       api('email-stato').then(contaRisposte).catch(() => {});
-    } else emailAutomatiche();
+    } else if (schedaEmail === 'registro') registroEmail();
+    else messaggi();
   }
   function contaRisposte(d) {
-    const b = $('[data-scheda="risposte"]');
+    const b = $('.linguette [data-scheda="risposte"]');
     if (b && d.risposte) b.textContent = 'Risposte' + (d.risposte.nuove ? ' · ' + nf.format(d.risposte.nuove) + ' da leggere' : '');
   }
-  function emailAutomatiche() {
-    const modelli = {
-      studio: ['Riprendi lo studio', 'Nel primo mese senza accessi una al giorno, con una pausa ogni 2-3 giorni; poi un giorno sì e uno no fino al 56º. Dalle 8 alle 21. Testi sempre diversi e via via più delicati.'],
-      lega: ['Sorpasso in lega', 'Al primo sorpasso della settimana (al massimo una a settimana).'],
-      'offerta-24h': ['Offerta 24 ore ai nuovi iscritti', 'Dal riquadro qui sopra, una volta per iscritto.'],
-      // Saluto di Carmine (23/12/2026, worker/saluto-iscritti.mjs): le risposte si leggono in /admin/risposte.
-      saluto: ['Saluto ai nuovi iscritti', 'Circa un’ora dopo l’iscrizione, di giorno, una volta sola, a chi si iscrive in italiano e non ha materie. Per mandarlo a chi è già iscritto: linguetta «Risposte».'],
+
+  function messaggi() {
+    const casa = $('#email-corpo');
+    casa.innerHTML = '<div id="mz-tabella"><section class="card"><p class="vuoto">Caricamento…</p></section></div><div id="mz-pannello"></div>';
+    const tab = $('#mz-tabella'), pan = $('#mz-pannello');
+    const vivo = () => tab.isConnected;
+    const X = {}; // x del pannello: icona
+    const croce = '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>';
+    const persone = (n) => (n === 1 ? '1 persona' : nf.format(n) + ' persone');
+    const opzioni = (voci, valore) => voci.map(([v, t]) => '<option value="' + esc(v) + '"' + (String(v) === String(valore) ? ' selected' : '') + '>' + esc(t) + '</option>').join('');
+    const regola = (tipo, id) => MZ.d.messaggi[tipo].regole.find((r) => r.id === id);
+    const valori = (tipo) => ({ ...MZ.d.messaggi[tipo].valori, ...(MZ.regole[tipo] || {}) });
+    const nomeOpzione = (tipo, id, v) => (regola(tipo, id).opzioni.find((o) => o[0] === v) || [v, v])[1];
+    const quante = (tipo) => MZ.quante[tipo] ?? '50';
+
+    // ---- testi
+    const chiave = () => (MZ.tipo === 'saluto' ? 'saluto' : MZ.tipo === 'lega' ? (MZ.legaOra ? 'lega-ora/' : 'lega/') + MZ.lingua
+      : MZ.tipo === 'offerta' ? 'offerta/' + MZ.lingua : 'studio/' + MZ.lingua + '/' + (MZ.fase === 'ultima' ? 'ultima' : MZ.fase + '/' + MZ.n));
+    const salvato = (k) => MZ.d.testi[k] || MZ.d.originali[k];
+    const testo = (k = chiave()) => MZ.bozze[k] || salvato(k);
+    const esempi = () => ({ nome: 'Andrea', argomento: 'Limiti', materia: 'Analisi 1' });
+    const riempito = (x) => x.replace(/\{(\w+)\}/g, (m, k) => esempi()[k] ?? m);
+    const vociFase = () => Object.keys(MZ.d.originali).filter((k) => k.startsWith('studio/' + MZ.lingua + '/' + MZ.fase + '/'));
+    const segnaposto = () => {
+      const m = MZ.d.messaggi[MZ.tipo];
+      const lista = MZ.tipo === 'lega' && MZ.legaOra ? ['nome', 'lega', 'adesso'] : m.segnaposto;
+      const s = lista.map((x) => '{' + x + '}');
+      const elenco = s.length > 1 ? s.slice(0, -1).join(', ') + ' e ' + s.at(-1) : s[0];
+      return (s.length > 1 ? elenco + ' si riempiono da soli per ogni studente.' : elenco + ' diventa il nome dello studente.') +
+        (MZ.tipo === 'studio' ? ' A chi non ha ancora aperto un argomento non arriva la frase con {argomento}.' : '') +
+        (MZ.tipo === 'offerta' ? ' La foto e il conto alla rovescia restano.' : '') +
+        (MZ.tipo === 'saluto' || MZ.tipo === 'offerta' ? ' La firma «Carmine» si aggiunge da sola.' : '');
     };
-    const formatoData = new Intl.DateTimeFormat('it-IT', { dateStyle: 'medium', timeZone: 'Europe/Rome' });
-    const formatoOra = new Intl.DateTimeFormat('it-IT', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Rome' });
-    const dataGiorno = (g) => formatoData.format(new Date(g + 'T12:00:00Z'));
-    $('#email-corpo').innerHTML = '<div class="griglia">' +
-      '<div id="email-promozioni"></div>' +
-      '<section class="card"><header><h2>Flussi e risultati</h2><span class="nota">Ultimi 30 giorni</span></header><div class="corpo" id="email-flussi" role="status">Caricamento…</div></section>' +
-      '<section class="card"><header><h2>Invii giorno per giorno</h2><span class="nota">Ora italiana</span></header>' +
-      '<div class="strumenti-tab"><label for="email-periodo">Periodo</label><select class="scelta" id="email-periodo">' +
-      PERIODI.map((n) => '<option value="' + n + '">' + (n === 0 ? 'Da sempre' : 'Ultimi ' + n + ' giorni') + '</option>').join('') +
-      '</select><label for="email-tipo">Tipologia</label><select class="scelta" id="email-tipo"><option value="">Tutte le tipologie</option>' +
-      Object.entries(TIPI_EMAIL).map(([tipo, nome]) => '<option value="' + esc(tipo) + '">' + esc(nome) + '</option>').join('') +
-      '</select></div><p class="nota" style="margin:.35rem 1.2rem .7rem" id="email-copertura"></p>' +
-      '<div class="tabella tabella-email-giorni"><table aria-label="Invii per giorno"><thead><tr><th scope="col">Giorno</th><th scope="col" class="destra">Invii</th><th scope="col">Tipologie</th></tr></thead>' +
-      '<tbody id="email-giorni"><tr><td colspan="3">Caricamento…</td></tr></tbody></table></div></section>' +
-      '<section class="card"><header><h2>Email inviate</h2><span id="email-totale" class="nota" role="status"></span></header>' +
-      '<div class="strumenti-tab"><label for="email-giorno">Giorno</label><select class="scelta" id="email-giorno"><option value="">Tutti i giorni del periodo</option></select></div>' +
-      '<div class="tabella tabella-email-invii"><table><thead><tr><th scope="col">Data e ora</th><th scope="col">Tipologia</th><th scope="col">Destinatario</th><th scope="col">Oggetto</th></tr></thead>' +
-      '<tbody id="email-invii"><tr><td colspan="4">Caricamento…</td></tr></tbody></table></div>' +
-      '<div class="strumenti-tab" id="email-pagine" hidden><button type="button" class="bottone" id="email-prev">Precedente</button>' +
-      '<span class="nota" id="email-pagina" role="status"></span><button type="button" class="bottone" id="email-next">Successiva</button></div></section>' +
-      '<section class="card"><header><h2>Anteprima dei messaggi</h2></header><div class="corpo">' +
-      '<div class="azioni"><label for="email-modello">Modello</label><select id="email-modello">' +
-      Object.entries(modelli).map(([id, m]) => '<option value="' + id + '">' + esc(m[0]) + '</option>').join('') + '</select>' +
-      '<button type="button" class="bottone" id="email-prova">Invia una prova al titolare</button><span class="nota" role="status" id="email-esito"></span></div>' +
-      '<iframe id="email-anteprima" title="Anteprima dell’email" sandbox style="width:100%;height:520px;border:1px solid var(--riga);border-radius:9px;margin-top:12px"></iframe></div></section></div>';
-    const flussi = $('#email-flussi'), modello = $('#email-modello'), frame = $('#email-anteprima');
-    const periodo = $('#email-periodo'), tipologia = $('#email-tipo'), giorno = $('#email-giorno');
-    const giornalieri = $('#email-giorni'), invii = $('#email-invii'), totale = $('#email-totale'), copertura = $('#email-copertura');
-    const pagine = $('#email-pagine'), precedente = $('#email-prev'), successiva = $('#email-next');
-    periodo.value = filtriEmail.giorni;
-    tipologia.value = filtriEmail.tipo;
-    let richiesta = 0;
 
-    async function caricaStorico() {
-      const corrente = ++richiesta;
-      totale.textContent = 'Caricamento…';
-      try {
-        const d = await api('email-storico?' + new URLSearchParams(filtriEmail));
-        if (corrente !== richiesta || !invii.isConnected) return;
-        if (!Array.isArray(d.invii)) throw new Error('Dati non disponibili');
-        const perGiorno = new Map(d.giorni.map((r) => [r.giorno, []]));
-        d.conteggi.forEach((r) => perGiorno.get(r.giorno).push(r));
-        giorno.innerHTML = '<option value="">Tutti i giorni del periodo</option>' +
-          d.giorni.map((r) => '<option value="' + esc(r.giorno) + '">' + esc(dataGiorno(r.giorno)) + '</option>').join('');
-        giorno.value = filtriEmail.giorno;
-        copertura.textContent = 'Il registro degli invii accettati da Resend è attivo dal ' +
-          formatoOra.format(d.copertura) + '. Per le date precedenti sono riportati gli invii recuperabili.';
-        giornalieri.innerHTML = d.giorni.map((r) => {
-          const dettagli = perGiorno.get(r.giorno);
-          const n = somma(dettagli.map((x) => x.n));
-          return '<tr><td><button type="button" class="filtro" data-email-giorno="' + esc(r.giorno) + '" aria-pressed="' +
-            String(filtriEmail.giorno === r.giorno) + '">' + esc(dataGiorno(r.giorno)) + '</button>' +
-            (r.parziale ? ' <span class="nota">Dati parziali</span>' : '') + '</td><td class="destra"><b>' +
-            (r.parziale && !n ? '—' : nf.format(n)) + '</b></td><td>' +
-            (dettagli.map((x) => '<span class="chip">' + esc(TIPI_EMAIL[x.tipo] || x.tipo) + ' · ' + nf.format(x.n) + '</span>').join('') || '—') + '</td></tr>';
-        }).join('');
-        totale.textContent = nf.format(d.totale) + (d.totale === 1 ? ' invio registrato' : ' invii registrati');
-        invii.innerHTML = d.invii.length ? d.invii.map((r) => '<tr><td>' +
-          esc(r.solo_data ? formatoData.format(r.inviato) : formatoOra.format(r.inviato)) + '</td><td>' +
-          esc(TIPI_EMAIL[r.tipo] || r.tipo) + '</td><td>' + esc(r.email) + '</td><td>' +
-          esc(r.oggetto || '—') + '</td></tr>').join('') :
-          '<tr><td colspan="4"><div class="vuoto">Nessun invio registrato per questi filtri.</div></td></tr>';
-        filtriEmail.pagina = d.pagina;
-        pagine.hidden = d.pagine <= 1;
-        precedente.disabled = d.pagina <= 1;
-        successiva.disabled = d.pagina >= d.pagine;
-        $('#email-pagina').textContent = 'Pagina ' + d.pagina + ' di ' + d.pagine;
-      } catch {
-        if (corrente !== richiesta || !invii.isConnected) return;
-        totale.textContent = 'Impossibile caricare lo storico.';
-        giornalieri.innerHTML = '<tr><td colspan="3">Dati non disponibili.</td></tr>';
-        invii.innerHTML = '<tr><td colspan="4">Dati non disponibili.</td></tr>';
-        pagine.hidden = true;
+    // ---- tabella
+    function disegnaTabella() {
+      const nomi = { studio: 'primo', saluto: 'attesa', lega: 'massimo', offerta: 'sconto' };
+      tab.innerHTML = '<section class="card mz-card"><div class="tabella"><table class="mz"><thead><tr><th scope="col">Email</th><th scope="col">Frequenza</th><th scope="col">Stato</th><th scope="col">Messaggio</th><th scope="col">Manda ora a</th></tr></thead><tbody>' +
+        Object.entries(MZ.d.messaggi).map(([t, m]) => {
+          const r = regola(t, nomi[t]), manuale = t === 'offerta';
+          const stato = manuale ? ['mano', 'A mano'] : m.attivo ? ['si', 'Attiva'] : ['no', 'In pausa'];
+          return '<tr' + (MZ.tipo === t ? ' class="aperta"' : '') + '><th scope="row">' + esc(m.nome) + '</th>' +
+            '<td><div class="mz-freq"><select class="scelta" data-mz-riga="' + t + '" data-regola="' + r.id + '" aria-label="' + esc(r.nome + ' · ' + m.nome) + '">' +
+            opzioni(r.opzioni.map(([v, x]) => [v, manuale ? 'A mano, sconto del ' + x : x]), m.valori[r.id]) + '</select>' +
+            '<button type="button" class="mz-link" data-mz-apri="' + t + '" data-tab="frequenza">Altro</button></div></td>' +
+            '<td><b class="mz-stato ' + stato[0] + '">' + stato[1] + '</b></td>' +
+            '<td><button type="button" class="bottone" data-mz-apri="' + t + '" data-tab="messaggio">Modifica</button></td>' +
+            '<td><div class="mz-manda"><input type="number" min="1" step="1" inputmode="numeric" value="' + esc(quante(t)) + '" data-mz-quante="' + t + '" aria-label="Quante persone · ' + esc(m.nome) + '"><span>persone</span>' +
+            '<button type="button" class="bottone mz-verde" data-mz-apri="' + t + '" data-tab="ora">Manda</button></div></td></tr>';
+        }).join('') + '</tbody></table></div></section>' +
+        '<p class="nota mz-piede">Password, acquisti e lezioni hanno email proprie, che partono solo quando servono. Qui non compaiono.</p>' +
+        (MZ.d.lotto && !MZ.invia && MZ.lotto?.id !== MZ.d.lotto.id ? '<div class="mz-avviso"><span>Un invio di «' + esc(MZ.d.messaggi[MZ.d.lotto.tipo].nome) + '» è rimasto a metà: ' + nf.format(MZ.d.lotto.inviate) + ' email partite su ' + nf.format(MZ.d.lotto.totale) + '.</span>' +
+          '<button type="button" class="bottone primario" data-mz="continua">Continua</button><button type="button" class="bottone" data-mz="ferma">Ferma qui</button></div>' : '');
+    }
+
+    // ---- pannello
+    function disegnaPannello() {
+      if (!MZ.tipo) { pan.innerHTML = ''; return; }
+      const m = MZ.d.messaggi[MZ.tipo];
+      pan.innerHTML = '<section class="card mz-pannello"><header class="mz-testa"><div><h2>' + esc(m.nome) + '</h2><p>' + esc(m.chi) + '</p></div>' +
+        (m.interruttore ? '<button type="button" class="mz-leva" role="switch" aria-checked="' + m.attivo + '" data-mz="leva"><i><i></i></i><span>' + (m.attivo ? 'Attiva' : 'In pausa') + '</span></button>' : '') +
+        '<button type="button" class="mz-x" aria-label="Chiudi" data-mz="chiudi">' + croce + '</button></header>' +
+        '<div class="mz-schede" role="group" aria-label="' + esc(m.nome) + '">' + [['messaggio', 'Messaggio'], ['frequenza', 'Frequenza'], ['ora', 'Manda ora']].map(([id, t]) =>
+          '<button type="button" data-mz-tab="' + id + '" aria-pressed="' + (MZ.tab === id) + '">' + t + '</button>').join('') + '</div><div id="mz-corpo"></div></section>';
+      ({ messaggio: schedaMessaggio, frequenza: schedaFrequenza, ora: schedaOra })[MZ.tab]();
+    }
+
+    function schedaMessaggio() {
+      const t = MZ.tipo, m = MZ.d.messaggi[t];
+      if (t === 'studio' && MZ.fase !== 'ultima' && !MZ.d.originali[chiave()]) MZ.n = '0';
+      const k = chiave(), v = testo(k), mio = MZ.d.testi[k];
+      const lingua = '<label class="mz-campo mz-lingua">Lingua<select data-mz-scelta="lingua">' + opzioni([['it', 'Italiano'], ['en', 'Inglese'], ['es', 'Spagnolo']], MZ.lingua) + '</select></label>';
+      let scelte = '';
+      if (t === 'studio') {
+        const fasi = MZ.d.fasi.map((f, i) => [String(i), 'Dal ' + f.dal + 'º al ' + f.al + 'º · ' + Object.keys(MZ.d.originali).filter((x) => x.startsWith('studio/it/' + i + '/')).length + ' messaggi']);
+        scelte = '<div class="mz-due"><label class="mz-campo">Giorni di assenza<select data-mz-scelta="fase">' + opzioni([...fasi, ['ultima', 'L’ultima email prima di fermarsi']], MZ.fase) + '</select></label>' + lingua + '</div>' +
+          (MZ.fase === 'ultima' ? '' : '<label class="mz-campo">Quale messaggio<select data-mz-scelta="n">' + opzioni(vociFase().map((x, i, tutti) => [String(i), (i + 1) + ' di ' + tutti.length + ' · ' + riempito(testo(x).oggetto) + (MZ.d.testi[x] ? ' · modificato' : '')]), MZ.n) + '</select></label>');
+      } else if (t === 'lega') {
+        scelte = '<div class="mz-due"><label class="mz-campo">Quale messaggio<select data-mz-scelta="lega">' + opzioni([['no', 'Quando viene superato'], ['si', 'Quando premo «Manda ora»']], MZ.legaOra ? 'si' : 'no') + '</select></label>' + lingua + '</div>';
+      } else if (m.lingue) scelte = '<div class="mz-due">' + lingua + '</div>';
+      $('#mz-corpo').innerHTML = '<div class="mz-colonne"><div class="mz-modulo">' + scelte +
+        '<label class="mz-campo">Oggetto<input id="mz-oggetto" type="text" maxlength="200" value="' + esc(v.oggetto) + '"></label>' +
+        '<label class="mz-campo">Messaggio<textarea id="mz-testo" rows="' + (t === 'offerta' ? 20 : t === 'saluto' ? 14 : 10) + '">' + esc(v.testo) + '</textarea></label>' +
+        '<p class="nota">' + esc(segnaposto()) + '</p>' +
+        '<div class="azioni"><button type="button" class="bottone primario" data-mz="salva-testo">Salva</button><button type="button" class="bottone" data-mz="prova">Manda una prova a me</button>' +
+        '<button type="button" class="mz-link grigio" data-mz="originale">Testo originale</button></div>' +
+        '<p class="nota" id="mz-esito" role="status">' + (MZ.bozze[k] ? 'Modifiche non ancora salvate.' : mio ? 'Testo tuo, salvato il ' + esc(dataOra(mio.quando)) + '.' : 'È il testo originale.') + '</p></div>' +
+        '<div class="mz-anteprima"><span>Come la riceve Andrea</span><p id="mz-oggetto-visto"></p><iframe id="mz-frame" title="Anteprima dell’email" sandbox></iframe></div></div>';
+      anteprima(0);
+    }
+    let attesa = 0, giro = 0;
+    function anteprima(ritardo = 350) {
+      clearTimeout(attesa);
+      attesa = setTimeout(async () => {
+        const mia = ++giro, k = chiave(), v = testo(k);
+        try {
+          const r = await messaggiApi('anteprima', { chiave: k, oggetto: v.oggetto, testo: v.testo, sconto: Number(valori('offerta').sconto) });
+          const f = $('#mz-frame');
+          if (mia !== giro || !f) return;
+          if (r.errore) { $('#mz-esito').textContent = r.errore; return; }
+          $('#mz-oggetto-visto').textContent = 'Oggetto: ' + r.subject;
+          f.srcdoc = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src https://ripetizionidianalisi.com">' + r.html;
+        } catch (e) { const s = $('#mz-esito'); if (s) s.textContent = e.message; }
+      }, ritardo);
+    }
+
+    function esitoFrequenza() {
+      const v = valori(MZ.tipo), min = (id) => nomeOpzione(MZ.tipo, id, v[id]).toLowerCase();
+      if (MZ.tipo === 'studio') {
+        const fino = Number(v.fino), p = MZ.d.passi, passo = MZ.d.passoFinoA;
+        const n = p[v.primo].filter((g) => g <= Math.min(passo, fino)).length + p[v.poi].filter((g) => g > passo && g <= fino).length;
+        const testiDopo = Object.keys(MZ.d.originali).filter((x) => x.startsWith('studio/it/4/')).length;
+        const ripete = p[v.poi].filter((g) => g > 42 && g <= fino).length > testiDopo;
+        return 'Uno studente che non rientra riceve ' + n + ' email in ' + fino + ' giorni, ' + min('orario') + '. Appena rientra il conto riparte.' + (ripete ? ' Dopo il 42º giorno i testi sono ' + testiDopo + ', quindi qualcuno si ripete.' : '');
       }
+      if (MZ.tipo === 'saluto') {
+        const [da, a] = v.orario.split('-').map(Number);
+        return 'Ogni studente lo riceve una volta sola. In una giornata ne partono al massimo ' + nf.format(Number(v.oraria) * (a - da)) + '.';
+      }
+      if (MZ.tipo === 'lega') return 'Uno studente riceve al massimo ' + min('massimo') + ', anche se viene superato più volte.';
+      return 'Parte solo quando premi «Manda ora», una volta per studente. Lo sconto del ' + min('sconto') + ' vale 24 ore dal momento dell’invio.';
+    }
+    function schedaFrequenza() {
+      const v = valori(MZ.tipo);
+      $('#mz-corpo').innerHTML = '<div class="mz-stretto">' + MZ.d.messaggi[MZ.tipo].regole.map((r) =>
+        '<label class="mz-regola"><span>' + esc(r.nome) + '</span><select data-mz-regola="' + r.id + '">' + opzioni(r.opzioni, v[r.id]) + '</select></label>').join('') +
+        '<p class="mz-riquadro" id="mz-conto">' + esc(esitoFrequenza()) + '</p>' +
+        '<div class="azioni"><button type="button" class="bottone primario" data-mz="salva-regole">Salva</button><span class="nota" id="mz-esito" role="status">' + (MZ.regole[MZ.tipo] ? 'Modifiche non ancora salvate.' : '') + '</span></div></div>';
     }
 
-    function filtraStorico(nuovi) {
-      Object.assign(filtriEmail, { pagina: 1 }, nuovi);
-      caricaStorico();
+    // ---- manda ora
+    const gruppo = () => {
+      const g = MZ.d.messaggi[MZ.tipo].gruppi;
+      return g.find((x) => x.id === MZ.gruppo[MZ.tipo]) || g[MZ.tipo === 'saluto' ? 1 : 0];
+    };
+    const inElenco = () => gruppo().id === 'elenco';
+    const possibili = () => { const g = gruppo(); return MZ.salta ? g.liberi : g.tutti; };
+    const daMandare = () => (inElenco() ? MZ.scelti.size : Math.max(0, Math.min(Math.trunc(Number(quante(MZ.tipo))) || 0, possibili())));
+    function nomeMessaggio() {
+      if (MZ.tipo === 'studio' && MZ.scelta === 'assenza') return null;
+      const k = MZ.tipo === 'studio' ? 'studio/it/' + MZ.scelta : MZ.tipo === 'lega' ? 'lega-ora/it' : MZ.tipo === 'offerta' ? 'offerta/it' : 'saluto';
+      return salvato(k).oggetto.replace('{sconto}', MZ.d.messaggi.offerta.valori.sconto + '%').replace(/\{nome\}/g, 'Andrea').replace('{lega}', 'Pitagora').replace('{adesso}', '3ª').replace('{argomento}', 'Limiti').replace('{materia}', 'Analisi 1');
     }
-    periodo.addEventListener('change', () => filtraStorico({ giorni: periodo.value, giorno: '' }));
-    tipologia.addEventListener('change', () => filtraStorico({ tipo: tipologia.value }));
-    giorno.addEventListener('change', () => filtraStorico({ giorno: giorno.value }));
-    giornalieri.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-email-giorno]');
-      if (b) filtraStorico({ giorno: filtriEmail.giorno === b.dataset.emailGiorno ? '' : b.dataset.emailGiorno });
-    });
-    precedente.addEventListener('click', () => filtraStorico({ pagina: filtriEmail.pagina - 1 }));
-    successiva.addEventListener('click', () => filtraStorico({ pagina: filtriEmail.pagina + 1 }));
-    const aggiornaAnteprima = () => { frame.src = '/admin/api/email-anteprima?tipo=' + encodeURIComponent(modello.value); };
-    modello.addEventListener('change', aggiornaAnteprima);
-    aggiornaAnteprima();
-    async function caricaStato() {
+    function schedaOra() {
+      const g = gruppo(), m = MZ.d.messaggi[MZ.tipo];
+      const studio = MZ.tipo !== 'studio' ? '' : '<label class="mz-campo">Quale messaggio<select data-mz-scelta="scelta">' +
+        opzioni([['assenza', 'Per ognuno quello adatto ai suoi giorni di assenza'], ...MZ.d.fasi.flatMap((f, i) => Object.keys(MZ.d.originali).filter((x) => x.startsWith('studio/it/' + i + '/')).map((x, j) => [i + '/' + j, 'Dal ' + f.dal + 'º giorno · ' + riempito(salvato(x).oggetto)]))], MZ.scelta) + '</select></label>';
+      $('#mz-corpo').innerHTML = '<div class="mz-stretto">' + studio +
+        '<label class="mz-campo">A chi<select data-mz-scelta="gruppo">' + opzioni(m.gruppi.map((x) => [x.id, x.nome]), g.id) + '</select></label>' +
+        (inElenco() ? '<div class="mz-elenco"><label class="mz-campo">Cerca lo studente<input type="search" id="mz-cerca" placeholder="Nome o email" value="' + esc(MZ.q) + '"></label><div class="filtri" id="mz-scelti"></div><div class="mz-lista" id="mz-lista"><p class="nota">Caricamento…</p></div></div>'
+          : '<div class="mz-quante"><label class="mz-campo">Quante persone<input type="number" min="1" step="1" inputmode="numeric" id="mz-quante" value="' + esc(quante(MZ.tipo)) + '"></label><div class="filtri">' +
+            [10, 50, 100].map((n) => '<button type="button" class="filtro" data-mz-n="' + n + '">' + n + '</button>').join('') + '<button type="button" class="filtro" data-mz-n="tutti">Tutti</button></div></div>' +
+            '<p class="nota" id="mz-possibili"></p>') +
+        '<label class="mz-spunta"><input type="checkbox" id="mz-salta"' + (MZ.salta ? ' checked' : '') + '>Salta chi ha già ricevuto un’email nelle ultime 24 ore</label>' +
+        '<div class="mz-riquadro mz-invio" id="mz-invio"></div>' +
+        '<p class="nota">Restano sempre fuori gli account sospesi e chi ha disattivato queste email.' + (MZ.tipo === 'offerta' ? ' L’offerta arriva solo a chi ha dato il consenso.' : MZ.tipo === 'saluto' ? ' Chi ha già avuto il saluto non lo riceve di nuovo.' : MZ.tipo === 'lega' ? ' Il messaggio dice la posizione di adesso; il testo si cambia in «Messaggio», alla voce «Quando premo Manda ora».' : '') + '</p></div>';
+      if (inElenco()) { disegnaScelti(); cercaStudenti(0); }
+      aggiornaOra();
+    }
+    function aggiornaOra() {
+      const casella = $('#mz-invio');
+      if (!casella) return;
+      const g = gruppo(), p = $('#mz-possibili'), l = MZ.d.limiti;
+      if (p) p.textContent = (g.tutti ? 'In questo gruppo ' + (g.tutti === 1 ? 'c’è 1 persona' : 'ci sono ' + nf.format(g.tutti) + ' persone') + (g.tutti - g.liberi ? (g.liberi ? ', di cui ' + nf.format(g.tutti - g.liberi) : ', già raggiunte tutte') + (g.liberi ? ' con' : ' da') + ' un’email nelle ultime 24 ore' : '') + '. Si parte da chi è arrivato più di recente.' : 'In questo gruppo non c’è nessuno.');
+      const n = daMandare(), nome = nomeMessaggio();
+      casella.classList.toggle('chiedi', MZ.passo === 1);
+      if (MZ.lotto && MZ.lotto.tipo === MZ.tipo) {
+        const s = MZ.lotto;
+        const fatto = s ? s.inviate : 0, tot = s ? s.totale : n;
+        const altri = s ? [s.saltate && nf.format(s.saltate) + ' saltate perché non possono più riceverla', s.errori && nf.format(s.errori) + ' con indirizzo rifiutato', s.incerte && nf.format(s.incerte) + ' non confermate', s.annullate && nf.format(s.annullate) + ' fermate'].filter(Boolean) : [];
+        casella.innerHTML = '<span role="status">' + (MZ.invia ? 'Invio in corso: ' + nf.format(fatto) + ' di ' + nf.format(tot) + '…'
+          : (MZ.esito ? esc(MZ.esito) + ' ' : '') + (fatto === 1 ? 'Partita 1 email' : 'Partite ' + nf.format(fatto) + ' email') + (altri.length ? '; ' + altri.join(', ') : '') + '.' + (s && s.chiuso ? ' Le trovi nel registro degli invii.' : '')) + '</span>' +
+          (MZ.invia ? '<button type="button" class="bottone" data-mz="ferma">Ferma</button>' : s && !s.chiuso ? '<button type="button" class="bottone primario" data-mz="continua">Continua</button><button type="button" class="bottone" data-mz="ferma">Ferma qui</button>'
+            : '<button type="button" class="bottone" data-mz="altro-invio">Nuovo invio</button>');
+        return;
+      }
+      const cosa = MZ.passo === 1 ? 'Confermi l’invio a ' + persone(n) + '? Un’email partita non si può richiamare.'
+        : !n ? (inElenco() ? 'Scegli gli studenti dall’elenco.' : g.tutti && !possibili() ? 'Chi c’è in questo gruppo ha già ricevuto un’email nelle ultime 24 ore.' : 'Scrivi a quante persone mandarlo.')
+        : nome ? 'Il messaggio «' + nome + '» parte subito per ' + persone(n) + '.' : 'Parte subito per ' + persone(n) + ', ' + (n === 1 ? 'con un testo adatto ai suoi giorni di assenza.' : 'ognuna con un testo adatto ai suoi giorni di assenza.');
+      const troppe = n > l.restano;
+      const nota = troppe ? 'Oggi si possono mandare ancora ' + nf.format(l.restano) + ' email, su ' + nf.format(l.tetto) + ' al giorno.'
+        : l.consiglio !== null && n > l.consiglio ? 'Fino al 30 dicembre gli invii crescono un po’ alla volta, per non finire nello spam: ' + (l.consiglio ? 'oggi conviene restare entro ' + persone(l.consiglio) + '.' : 'per oggi ne sono già partite ' + nf.format(l.inviate) + ', conviene aspettare domani.') : '';
+      casella.innerHTML = '<span>' + esc(cosa) + (nota ? '<small>' + esc(nota) + '</small>' : '') + (MZ.esito ? '<small role="alert">' + esc(MZ.esito) + '</small>' : '') + '</span>' +
+        (MZ.passo === 1 ? '<button type="button" class="bottone" data-mz="annulla">Annulla</button>' : '') +
+        '<button type="button" class="bottone primario" data-mz="manda"' + (!n || troppe || MZ.invia || !MZ.d.disponibile ? ' disabled' : '') + '>' + (MZ.passo === 1 ? 'Sì, manda adesso' : n ? 'Manda ora a ' + persone(n) : 'Manda ora') + '</button>';
+    }
+    function disegnaScelti() {
+      const c = $('#mz-scelti');
+      if (c) c.innerHTML = [...MZ.scelti].map(([e, nome]) => '<button type="button" class="filtro" data-mz-togli="' + esc(e) + '" aria-label="Togli ' + esc(nome || e) + '">' + esc(nome || e) + ' ×</button>').join('');
+    }
+    let attesaCerca = 0, giroCerca = 0;
+    function cercaStudenti(ritardo = 300) {
+      clearTimeout(attesaCerca);
+      attesaCerca = setTimeout(async () => {
+        const mia = ++giroCerca;
+        try {
+          const r = await messaggiApi('cerca', { tipo: MZ.tipo, q: MZ.q });
+          const lista = $('#mz-lista');
+          if (mia !== giroCerca || !lista) return;
+          lista.innerHTML = r.errore ? '<p class="nota">' + esc(r.errore) + '</p>' : r.righe.length ? r.righe.map((x) => {
+            const fuori = x.no || (MZ.salta && x.daPoco ? 'Email nelle ultime 24 ore' : '');
+            return '<label' + (fuori ? ' class="fuori"' : '') + '><input type="checkbox" value="' + esc(x.email) + '" data-nome="' + esc(x.nome) + '"' + (MZ.scelti.has(x.email) ? ' checked' : '') + (fuori ? ' disabled' : '') + '><span><b>' + esc(x.nome || x.email) + '</b>' +
+              '<small>' + esc([x.nome ? x.email : '', x.pagato ? 'ha già pagato ' + eur.format(x.pagato) : '', fuori].filter(Boolean).join(' · ')) + '</small></span></label>';
+          }).join('') + (r.totale > r.righe.length ? '<p class="nota">Altri ' + nf.format(r.totale - r.righe.length) + ': scrivi il nome o l’email per trovarli.</p>' : '')
+            : '<p class="nota">Nessuno studente a cui si può mandare questo messaggio.</p>';
+        } catch (e) { const lista = $('#mz-lista'); if (lista) lista.textContent = e.message; }
+      }, ritardo);
+    }
+    // Se nel frattempo si cambia pagina della dashboard e si torna, l'avanzamento si scrive nella pagina nuova.
+    MZ.vedi = () => { if (vivo()) aggiornaOra(); };
+    MZ.ricarica = () => ricarica();
+    async function mandaBlocchi() {
+      MZ.invia = true; MZ.esito = '';
+      MZ.vedi();
+      let vuoti = 0;
       try {
-        const d = await api('email-stato');
-        if (!flussi.isConnected) return;
-        contaRisposte(d);
-        const nota = d.statoConsegne === 'permessi' ? 'La chiave di Resend può inviare ma non leggere lo stato delle consegne.' :
-          d.statoConsegne === 'ok' ? 'Le consegne sono verificate con Resend.' : 'Le consegne saranno verificate dopo i primi invii.';
-        flussi.innerHTML = '<p class="nota">' + nf.format(d.consensi || 0) + ' consensi confermati · ' + nf.format(d.revoche || 0) +
-          ' disiscrizioni o revoche · ' + esc(nota) + '</p><div class="tabella"><table><thead><tr><th>Flusso</th><th>Stato</th><th>Primo avvio registrato</th><th>In coda</th><th>Accettate</th><th>Consegnate</th><th>Errori</th><th>Acquisti</th></tr></thead><tbody>' +
-          d.flussi.filter((f) => modelli[f.tipo]).map((f) => '<tr><td><strong>' + esc(modelli[f.tipo][0]) + '</strong><br><span class="nota">' + esc(modelli[f.tipo][1]) + '</span></td>' +
-            '<td><button type="button" class="bottone" data-email-flusso="' + f.tipo + '" aria-pressed="' + f.attivo + '"' +
-            (!f.disponibile ? ' disabled' : '') + '>' + (!f.disponibile ? 'Non disponibile' : f.attivo ? 'Attivo' : 'In pausa') + '</button></td>' +
-            '<td>' + (f.avvio ? esc(formatoOra.format(f.avvio)) : 'In attesa di rilevazione') + '</td>' +
-            [f.coda, f.inviate, d.statoConsegne === 'ok' ? (f.consegnate || 0) : null, f.errori, f.acquisti].map((n) => '<td>' + (n === null ? '—' : nf.format(n || 0)) + '</td>').join('') + '</tr>').join('') +
-          '</tbody></table></div>';
-      } catch { if (flussi.isConnected) flussi.textContent = 'Impossibile caricare lo stato degli invii.'; }
+        while (MZ.invia && MZ.lotto && !MZ.lotto.chiuso) {
+          const r = await messaggiApi('invia', { id: MZ.lotto.id });
+          if (r.lotto) MZ.lotto = r.lotto;
+          if (r.errore) { MZ.esito = r.errore; break; }
+          if (r.occupato) { if (++vuoti > 30) { MZ.esito = 'L’invio è ancora in lavorazione.'; break; } await new Promise((ok) => setTimeout(ok, 2000)); }
+          else vuoti = 0;
+          MZ.vedi();
+        }
+      } catch (e) { MZ.esito = e.message; }
+      MZ.invia = false;
+      await MZ.ricarica().catch(() => {});
+      MZ.vedi();
     }
-    flussi.addEventListener('click', async (e) => {
-      const b = e.target.closest('[data-email-flusso]');
+
+    async function ricarica() {
+      const d = await messaggiApi('quadro');
+      if (!d.messaggi) throw new Error(d.errore || 'Dati non disponibili.');
+      MZ.d = d;
+      if (!vivo()) return;
+      contaRisposte(d);
+      disegnaTabella();
+    }
+    function apri(tipo, scheda) {
+      if (MZ.tipo !== tipo) { MZ.scelti = new Map(); MZ.q = ''; if (!MZ.invia) MZ.lotto = null; MZ.lingua = 'it'; MZ.legaOra = false; }
+      Object.assign(MZ, { tipo, tab: scheda, passo: 0, esito: '' });
+      disegnaTabella(); disegnaPannello();
+    }
+    const nota = (t) => { const e = $('#mz-esito'); if (e) e.textContent = t; };
+
+    casa.addEventListener('change', async (e) => {
+      const el = e.target;
+      if (el.dataset.mzRiga) {
+        el.disabled = true;
+        const tipo = el.dataset.mzRiga;
+        try {
+          const r = await messaggiApi('regole', { tipo, regole: { [el.dataset.regola]: el.value } });
+          if (r.errore) throw new Error(r.errore);
+          MZ.d.messaggi[tipo].valori = r.regole;
+          if (MZ.regole[tipo]) delete MZ.regole[tipo][el.dataset.regola];
+          avviso('Frequenza salvata');
+          if (MZ.tipo === tipo && MZ.tab !== 'messaggio') disegnaPannello();
+        } catch (x) { el.value = MZ.d.messaggi[tipo].valori[el.dataset.regola]; avviso(x.message); }
+        el.disabled = false;
+      } else if (el.dataset.mzRegola) {
+        (MZ.regole[MZ.tipo] ||= {})[el.dataset.mzRegola] = el.value;
+        $('#mz-conto').textContent = esitoFrequenza(); nota('Modifiche non ancora salvate.');
+      } else if (el.dataset.mzScelta) {
+        const s = el.dataset.mzScelta;
+        if (s === 'gruppo') { MZ.gruppo[MZ.tipo] = el.value; MZ.passo = 0; schedaOra(); return; }
+        if (s === 'scelta') { MZ.scelta = el.value; MZ.passo = 0; aggiornaOra(); return; }
+        if (s === 'lega') MZ.legaOra = el.value === 'si'; else MZ[s] = el.value;
+        if (s === 'fase') MZ.n = '0';
+        schedaMessaggio();
+      } else if (el.id === 'mz-salta') { MZ.salta = el.checked; MZ.passo = 0; if (inElenco()) cercaStudenti(0); aggiornaOra(); }
+      else if (el.closest('#mz-lista')) {
+        if (el.checked) MZ.scelti.set(el.value, el.dataset.nome); else MZ.scelti.delete(el.value);
+        MZ.passo = 0; disegnaScelti(); aggiornaOra();
+      }
+    });
+    casa.addEventListener('input', (e) => {
+      const el = e.target;
+      if (el.dataset.mzQuante) {
+        MZ.quante[el.dataset.mzQuante] = el.value;
+        if (MZ.tipo === el.dataset.mzQuante && MZ.tab === 'ora') { const q = $('#mz-quante'); if (q) q.value = el.value; MZ.passo = 0; aggiornaOra(); }
+      } else if (el.id === 'mz-quante') {
+        MZ.quante[MZ.tipo] = el.value; MZ.passo = 0; aggiornaOra();
+        const r = $('[data-mz-quante="' + MZ.tipo + '"]'); if (r) r.value = el.value;
+      } else if (el.id === 'mz-oggetto' || el.id === 'mz-testo') {
+        MZ.bozze[chiave()] = { oggetto: $('#mz-oggetto').value, testo: $('#mz-testo').value };
+        nota('Modifiche non ancora salvate.'); anteprima();
+      } else if (el.id === 'mz-cerca') { MZ.q = el.value; cercaStudenti(); }
+    });
+    casa.addEventListener('click', async (e) => {
+      const b = e.target.closest('button');
       if (!b) return;
+      if (b.dataset.mzApri) {
+        apri(b.dataset.mzApri, b.dataset.tab);
+        const p = $('.mz-pannello'); if (p) p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        return;
+      }
+      if (b.dataset.mzTab) { MZ.tab = b.dataset.mzTab; MZ.passo = 0; disegnaPannello(); return; }
+      if (b.dataset.mzN) { MZ.quante[MZ.tipo] = b.dataset.mzN === 'tutti' ? String(possibili()) : b.dataset.mzN; MZ.passo = 0; schedaOra(); disegnaTabella(); return; }
+      if (b.dataset.mzTogli) { MZ.scelti.delete(b.dataset.mzTogli); MZ.passo = 0; disegnaScelti(); cercaStudenti(0); aggiornaOra(); return; }
+      const azione = b.dataset.mz, k = MZ.tipo ? chiave() : '';
+      if (azione === 'chiudi') { MZ.tipo = null; disegnaTabella(); disegnaPannello(); return; }
+      if (azione === 'annulla') { MZ.passo = 0; aggiornaOra(); return; }
+      if (azione === 'altro-invio') { MZ.lotto = null; MZ.passo = 0; MZ.esito = ''; MZ.scelti = new Map(); schedaOra(); return; }
+      if (azione === 'manda' && MZ.passo === 0) { MZ.passo = 1; MZ.esito = ''; aggiornaOra(); $('[data-mz="manda"]')?.focus(); return; }
       b.disabled = true;
       try {
-        const r = await api('email-interruttore', { tipo: b.dataset.emailFlusso, attivo: b.getAttribute('aria-pressed') !== 'true' });
-        if (!r.ok) throw new Error('Salvataggio fallito');
-        await caricaStato();
-      } catch { avviso('Impossibile aggiornare il flusso'); }
+        if (azione === 'manda') {
+          const r = await messaggiApi('prepara', { tipo: MZ.tipo, gruppo: gruppo().id, quante: daMandare(), emails: [...MZ.scelti.keys()], salta: MZ.salta, scelta: MZ.scelta });
+          MZ.passo = 0;
+          if (r.errore) { MZ.esito = r.errore; aggiornaOra(); return; }
+          MZ.lotto = r.lotto;
+          await mandaBlocchi();
+        } else if (azione === 'continua') {
+          const l = MZ.lotto && !MZ.lotto.chiuso ? MZ.lotto : MZ.d.lotto;
+          apri(l.tipo, 'ora'); MZ.lotto = l;
+          disegnaTabella(); await mandaBlocchi();
+        } else if (azione === 'ferma') {
+          const l = MZ.lotto && !MZ.lotto.chiuso ? MZ.lotto : MZ.d.lotto;
+          MZ.invia = false;
+          const r = await messaggiApi('ferma', { id: l.id });
+          if (r.lotto && MZ.lotto) MZ.lotto = r.lotto;
+          MZ.esito = '';
+          await ricarica(); aggiornaOra(); avviso('Invio fermato');
+        } else if (azione === 'leva') {
+          const m = MZ.d.messaggi[MZ.tipo], r = await messaggiApi('interruttore', { tipo: MZ.tipo, attivo: !m.attivo });
+          if (r.errore) throw new Error(r.errore);
+          m.attivo = r.attivo;
+          disegnaTabella(); disegnaPannello(); avviso(m.attivo ? 'Attivata' : 'Messa in pausa: da sola non parte più');
+        } else if (azione === 'salva-regole') {
+          const r = await messaggiApi('regole', { tipo: MZ.tipo, regole: valori(MZ.tipo) });
+          if (r.errore) throw new Error(r.errore);
+          MZ.d.messaggi[MZ.tipo].valori = r.regole; delete MZ.regole[MZ.tipo];
+          disegnaTabella(); schedaFrequenza(); nota('Salvata: vale da adesso.');
+        } else if (azione === 'salva-testo') {
+          const v = testo(k), r = await messaggiApi('testo', { chiave: k, oggetto: v.oggetto, testo: v.testo });
+          if (r.errore) { nota(r.errore); return; }
+          if (r.mio) MZ.d.testi[k] = r.mio; else delete MZ.d.testi[k];
+          delete MZ.bozze[k];
+          schedaMessaggio(); nota(r.mio ? 'Salvato: vale dalla prossima email.' : 'È il testo originale.');
+        } else if (azione === 'originale') {
+          if (MZ.d.testi[k] && !(await conferma('Tornare al testo originale?', 'Il testo che hai salvato per questo messaggio si cancella.', 'Torna all’originale'))) return;
+          if (MZ.d.testi[k]) { const r = await messaggiApi('testo', { chiave: k, originale: true }); if (r.errore) throw new Error(r.errore); delete MZ.d.testi[k]; }
+          delete MZ.bozze[k];
+          schedaMessaggio();
+        } else if (azione === 'prova') {
+          const v = testo(k);
+          nota('Invio della prova…');
+          const r = await messaggiApi('prova', { chiave: k, oggetto: v.oggetto, testo: v.testo, sconto: Number(valori('offerta').sconto) });
+          nota(r.ok ? 'Prova partita: arriva al tuo indirizzo, con i dati di Andrea.' : r.errore);
+        }
+      } catch (x) { nota(x.message); if (azione !== 'salva-testo') avviso(x.message); }
       finally { b.disabled = false; }
     });
-    const prova = $('#email-prova'), esito = $('#email-esito');
-    prova.addEventListener('click', async () => {
-      const tipo = modello.value;
-      if (!(await conferma('Inviare un’email di prova?', 'Il modello «' + modelli[tipo][0] + '» sarà inviato all’indirizzo del titolare con dati di esempio.', 'Invia prova'))) return;
-      prova.disabled = true;
+
+    if (MZ.d) { disegnaTabella(); disegnaPannello(); }
+    ricarica().then(() => { if (vivo() && !pan.firstChild) disegnaPannello(); else if (vivo() && MZ.tab === 'ora') aggiornaOra(); })
+      .catch((e) => { if (vivo() && !MZ.d) tab.innerHTML = '<section class="card"><p class="vuoto">' + esc(e.message) + '</p></section>'; });
+  }
+
+  function registroEmail() {
+    const tipi = { studio: 'Riprendi lo studio', saluto: 'Saluto ai nuovi iscritti', lega: 'Sorpasso in lega', 'offerta-24h': 'Offerta 24 ore' };
+    const giornoBreve = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', timeZone: 'Europe/Rome' });
+    const ora = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' });
+    const voci = (lista, v) => lista.map(([id, t]) => '<option value="' + esc(id) + '"' + (id === v ? ' selected' : '') + '>' + esc(t) + '</option>').join('');
+    $('#email-corpo').innerHTML = '<section class="card mz-registro"><div class="mz-filtri">' +
+      '<label class="mz-campo">Periodo<select data-f="giorni">' + voci(PERIODI.map((n) => [String(n), n === 0 ? 'Da sempre' : 'Ultimi ' + n + ' giorni']), filtriEmail.giorni) + '</select></label>' +
+      '<label class="mz-campo">Giorno<select data-f="giorno"><option value="">Tutti</option></select></label>' +
+      '<label class="mz-campo">Email<select data-f="tipo">' + voci([['', 'Tutte'], ...Object.entries(tipi), ...Object.entries(TIPI_EMAIL).filter(([id]) => !tipi[id])], filtriEmail.tipo) + '</select></label>' +
+      '<label class="mz-campo">Come è partita<select data-f="modo">' + voci([['', 'Da sola o con «Manda ora»'], ['sola', 'Da sola'], ['ora', 'Con «Manda ora»']], filtriEmail.modo) + '</select></label></div>' +
+      '<div class="mz-cifre" id="mz-cifre" role="status">Caricamento…</div>' +
+      '<div class="tabella tabella-email-invii"><table><thead><tr><th scope="col">Data e ora</th><th scope="col">Email</th><th scope="col">Partita</th><th scope="col">A chi</th><th scope="col">Oggetto</th></tr></thead><tbody id="mz-invii"></tbody></table></div>' +
+      '<div class="strumenti-tab" id="mz-pagine" hidden><button type="button" class="bottone" data-p="-1">Precedente</button><span class="nota" id="mz-pagina" role="status"></span><button type="button" class="bottone" data-p="1">Successiva</button></div>' +
+      '<p class="nota mz-piede" id="mz-copertura"></p></section>';
+    const casa = $('.mz-registro');
+    let giro = 0;
+    async function caricaRegistro() {
+      const mio = ++giro;
       try {
-        const r = await api('email-prova', { tipo });
-        esito.textContent = r.ok ? 'Prova accettata da Resend.' : (r.errore || 'Invio di prova non riuscito.');
-        if (r.ok) caricaStorico();
-      } catch { esito.textContent = 'Invio di prova non riuscito.'; }
-      finally { prova.disabled = false; }
+        const d = await messaggiApi('storico', filtriEmail);
+        if (mio !== giro || !casa.isConnected) return;
+        if (!Array.isArray(d.invii)) throw new Error(d.errore || 'Dati non disponibili.');
+        const per = {};
+        d.conteggi.forEach((r) => { per[r.giorno] = (per[r.giorno] || 0) + r.n; });
+        $('[data-f="giorno"]', casa).innerHTML = '<option value="">Tutti</option>' + voci(d.giorni.map((g) => [g.giorno, giornoBreve.format(new Date(g.giorno + 'T12:00:00Z')) + ' · ' + nf.format(per[g.giorno] || 0)]), filtriEmail.giorno);
+        const cifra = (n, t) => '<div><b>' + nf.format(n) + '</b><span>' + t + '</span></div>';
+        $('#mz-cifre').innerHTML = cifra(d.totale, d.totale === 1 ? 'inviata' : 'inviate') + cifra(d.coda, 'in coda') + cifra(d.errori, 'con errore') + cifra(d.acquisti, 'acquisti nei 7 giorni dopo un’email');
+        const modi = { ora: 'Manda ora', mano: 'A mano', sola: 'Da sola' };
+        $('#mz-invii').innerHTML = d.invii.length ? d.invii.map((r) => '<tr><td>' + esc(r.solo_data ? giornoBreve.format(r.inviato) : ora.format(r.inviato)) + '</td><td>' + esc(tipi[r.tipo] || TIPI_EMAIL[r.tipo] || r.tipo) +
+          '</td><td>' + modi[r.modo] + '</td><td>' + esc(r.email) + '</td><td>' + esc(r.oggetto || '—') + '</td></tr>').join('') : '<tr><td colspan="5"><div class="vuoto">Nessun invio con questi filtri.</div></td></tr>';
+        filtriEmail.pagina = d.pagina;
+        $('#mz-pagine').hidden = d.pagine <= 1;
+        $('[data-p="-1"]', casa).disabled = d.pagina <= 1; $('[data-p="1"]', casa).disabled = d.pagina >= d.pagine;
+        $('#mz-pagina').textContent = 'Pagina ' + d.pagina + ' di ' + d.pagine;
+        $('#mz-copertura').textContent = 'Il registro è completo dal ' + giornoBreve.format(d.copertura) + '; per i giorni prima ci sono gli invii recuperati.';
+      } catch (e) { if (mio === giro && casa.isConnected) { $('#mz-cifre').textContent = e.message; $('#mz-invii').innerHTML = ''; } }
+    }
+    casa.addEventListener('change', (e) => {
+      const f = e.target.dataset.f;
+      if (!f) return;
+      Object.assign(filtriEmail, { pagina: 1, [f]: e.target.value }, f === 'giorni' ? { giorno: '' } : {});
+      caricaRegistro();
     });
-    // Promozioni manuali per materia spente il 18/11/2026; dal 26/11/2026 c'è solo l'offerta di 24 ore ai nuovi iscritti.
-    const posto = $('#email-promozioni');
-    posto.appendChild(pannelloOfferta24h());
-    posto.addEventListener('promozione-inviata', () => caricaStorico());
-    caricaStato();
-    caricaStorico();
+    casa.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { filtriEmail.pagina += Number(b.dataset.p); caricaRegistro(); } });
+    caricaRegistro();
   }
 
   function strumenti() {
@@ -1834,7 +2048,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   function daHash() {
     const h = location.hash.slice(1);
     const prima = vista;
-    if (h === 'risposte') schedaEmail = 'risposte';
+    if (h === 'risposte') { schedaEmail = 'risposte'; rifaiEmail = true; }
     vista = h === 'risposte' ? 'email' : VISTE[h] ? h : 'panoramica';
     if (!D) return;
     disegna();
@@ -1844,7 +2058,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   }
   window.addEventListener('hashchange', daHash);
   $$('.segmenti button').forEach((b) => b.addEventListener('click', () => { periodo = Number(b.dataset.giorni); if (D) aggiornaGiorni(); try { localStorage.setItem('dash-giorni', periodo); } catch {} disegna(); }));
-  $('#aggiorna').addEventListener('click', () => carica());
+  $('#aggiorna').addEventListener('click', () => { rifaiEmail = vista === 'email'; carica(); });
   $('#velo').addEventListener('click', chiudiStudente);
   document.addEventListener('click', (e) => { const r = e.target.closest('tr.cliccabile[data-email], .attivita li[data-email]'); if (r) apriStudente(r.dataset.email); });
   document.addEventListener('keydown', (e) => {

@@ -46,11 +46,17 @@ function banco(t) {
   };
   const utente = (email, { nome = 'Andrea', lingua = 'it', creato = ora } = {}) =>
     db.prepare('INSERT INTO utenti (email, nome, hash, lingua, creato, attivo) VALUES (?, ?, ?, ?, ?, ?)').run(email, nome, 'hash', lingua, new Date(creato).toISOString(), creato);
-  const invii = [];
+  const invii = [], blocchi = [];
+  let esitoBlocco = null;
   t.mock.method(globalThis, 'fetch', async (url, op) => {
     if (url === 'https://api.resend.com/emails') {
       invii.push({ ...JSON.parse(op.body), key: op.headers['Idempotency-Key'] });
       return Response.json({ id: 'mail-' + invii.length });
+    }
+    if (url === 'https://api.resend.com/emails/batch') {
+      const email = JSON.parse(op.body);
+      blocchi.push({ email, key: op.headers['Idempotency-Key'] });
+      return esitoBlocco ? esitoBlocco(email) : Response.json({ data: email.map((_, i) => ({ id: 'b' + i })) });
     }
     if (String(url).startsWith('https://api.resend.com/emails/mail-')) return Response.json({ last_event: 'delivered' });
     throw new Error('URL inatteso ' + url);
@@ -60,7 +66,13 @@ function banco(t) {
     to: a, from: da, rawSize: grezzo.length, raw: new Response(Uint8Array.from(grezzo, (ch) => ch.charCodeAt(0) & 0xff)).body,
   }, env, ctx);
   const apri = (url, init) => worker.fetch(new Request(url, init), env, ctx);
-  return { db, env, api, utente, invii, giro, posta, apri, get ora() { return ora; }, avanza(ms) { ora += ms; } };
+  // Richieste della linguetta «Messaggi» della dashboard (worker/email-ora.mjs)
+  const messaggi = async (azione, corpo = {}, { senzaAccesso, origine = SITO } = {}) => {
+    const r = await apri(SITO + '/admin/risposte?messaggi=' + azione, { method: 'POST', body: JSON.stringify(corpo),
+      headers: { origin: origine, 'content-type': 'application/json', ...(senzaAccesso ? {} : { cookie: 'admin=' + encodeURIComponent(await firmaToken(env, { admin: true, t: ora })) }) } });
+    return r.status === 200 ? r.json() : r.status;
+  };
+  return { db, env, api, utente, invii, blocchi, messaggi, blocco(f) { esitoBlocco = f; }, giro, posta, apri, get ora() { return ora; }, avanza(ms) { ora += ms; } };
 }
 
 // «è» in UTF-8 dentro una stringa con un carattere per byte, come il messaggio grezzo che arriva al Worker
@@ -319,4 +331,185 @@ test('partono 20 saluti ogni ora, di giorno, senza limite al giorno, prima i nuo
   await modulo(b, { azione: 'accendi' });
   b.avanza(ORA); await b.giro();
   assert.equal(saluti().length, 220);
+});
+
+// ---------- messaggi modificabili e «Manda ora» (27/12/2026, worker/email-regole.mjs e worker/email-ora.mjs) ----------
+const mandaTutto = async (b, corpo) => {
+  const p = await b.messaggi('prepara', corpo);
+  if (p.errore) return p;
+  let r = p;
+  for (let i = 0; i < 20 && !r.lotto.chiuso; i++) { r = await b.messaggi('invia', { id: p.lotto.id }); if (r.errore) return r; }
+  return r;
+};
+
+test('messaggi: solo l’amministratore, dalla dashboard', async (t) => {
+  const b = banco(t);
+  assert.equal(await b.messaggi('quadro', {}, { senzaAccesso: true }), 401);
+  assert.equal(await b.messaggi('quadro', {}, { origine: 'https://altro.test' }), 403);
+  assert.equal(await b.messaggi('inventata'), 404);
+  const q = await b.messaggi('quadro');
+  assert.deepEqual(Object.keys(q.messaggi), ['studio', 'saluto', 'lega', 'offerta']);
+  assert.deepEqual(q.messaggi.studio.valori, { primo: 'pausa', poi: 'alterni', fino: '56', orario: '8-21' });
+  assert.equal(q.messaggi.offerta.attivo, null);
+});
+
+test('il testo del saluto si cambia, si prova e torna originale', async (t) => {
+  const b = banco(t);
+  b.env.EMAIL_AVVISI = 'titolare@esempio.test';
+  const nuovo = { chiave: 'saluto', oggetto: 'Benvenuto {nome}', testo: 'Ciao {nome},\n\nquesto è un testo nuovo.\n\nA presto,\nCarmine' };
+  assert.match((await b.messaggi('testo', { ...nuovo, testo: 'Ciao {cognome}' })).errore, /\{cognome\}/);
+  assert.match((await b.messaggi('testo', { ...nuovo, oggetto: ' ' })).errore, /oggetto/);
+  assert.equal((await b.messaggi('testo', { ...nuovo, chiave: 'inventata' })).errore, 'Messaggio non trovato.');
+  assert.equal((await b.messaggi('anteprima', nuovo)).subject, 'Benvenuto Andrea');
+  assert.equal((await b.messaggi('prova', nuovo)).ok, true);
+  assert.deepEqual(b.invii[0].to, ['titolare@esempio.test']);
+  assert.ok((await b.messaggi('testo', nuovo)).mio);
+  await b.messaggi('interruttore', { tipo: 'saluto', attivo: true });
+  b.utente('giulia@esempio.test', { nome: '' });
+  b.avanza(2 * ORA); await b.giro();
+  const m = b.invii.at(-1);
+  assert.equal(m.subject, 'Benvenuto');
+  assert.match(m.text, /Ciao,\n\nquesto è un testo nuovo\./);
+  assert.equal(m.text.match(/Carmine/g).length, 1, 'la firma compare una volta sola');
+  assert.equal((await b.messaggi('testo', { chiave: 'saluto', originale: true })).ok, true);
+  assert.deepEqual((await b.messaggi('quadro')).testi, {});
+});
+
+test('le regole del saluto valgono dal giro dopo', async (t) => {
+  const b = banco(t);
+  await b.messaggi('interruttore', { tipo: 'saluto', attivo: true });
+  assert.equal((await b.messaggi('regole', { tipo: 'saluto', regole: { attesa: '2' } })).errore, 'Regola non valida.');
+  assert.equal((await b.messaggi('regole', { tipo: 'saluto', regole: { attesa: '3', oraria: '10', orario: '17-21' } })).regole.oraria, '10');
+  for (let i = 0; i < 25; i++) b.utente(`n${i}@esempio.test`);
+  b.avanza(2 * ORA); await b.giro(); // 13 in Italia, attesa non passata
+  b.avanza(2 * ORA); await b.giro(); // 15 in Italia: attesa passata, orario no
+  assert.equal(b.invii.length, 0);
+  b.avanza(2 * ORA); await b.giro(); // 17 in Italia
+  assert.equal(b.invii.length, 10);
+});
+
+test('manda ora: parte al numero scelto, dal più recente, una volta sola, anche a chi era in coda', async (t) => {
+  const b = banco(t);
+  b.env.EMAIL_MAX_GIORNO = '1500';
+  for (let i = 0; i < 140; i++) b.utente(`s${String(i).padStart(3, '0')}@esempio.test`, { creato: b.ora - i * ORA });
+  b.db.prepare('UPDATE utenti SET sospeso = ? WHERE email = ?').run('2026-12-20', 's001@esempio.test');
+  b.db.prepare('UPDATE utenti SET promemoria = 0 WHERE email = ?').run('s002@esempio.test');
+  await b.api('/saluto-recenti', { giorni: 10 }); // tutti in coda, nessuno ancora raggiunto
+  const g = (await b.messaggi('quadro')).messaggi.saluto.gruppi[0];
+  assert.deepEqual([g.tutti, g.liberi], [138, 138]);
+  const r = await mandaTutto(b, { tipo: 'saluto', gruppo: 'i10', quante: 120 });
+  assert.deepEqual([r.lotto.inviate, r.lotto.totale, r.lotto.chiuso], [120, 120, true]);
+  assert.deepEqual(b.blocchi.map((x) => x.email.length), [100, 20]);
+  assert.equal(b.blocchi[0].email[0].to[0], 's000@esempio.test');
+  assert.equal(b.blocchi[0].email[0].reply_to.includes(INDIRIZZO_RISPOSTE), true);
+  assert.ok(b.blocchi[0].email[0].headers['List-Unsubscribe']);
+  const raggiunti = new Set(b.blocchi.flatMap((x) => x.email.map((m) => m.to[0])));
+  assert.equal(raggiunti.size, 120);
+  assert.ok(!raggiunti.has('s001@esempio.test') && !raggiunti.has('s002@esempio.test'));
+  // Il giro automatico manda solo a chi resta.
+  b.avanza(ORA); await b.giro();
+  const saluti = b.invii.filter((m) => m.subject === 'Un saluto da Carmine');
+  assert.equal(saluti.length, 18);
+  for (const m of b.invii) assert.ok(!raggiunti.has(m.to[0]));
+  const s = await b.messaggi('storico', { giorni: '7', modo: 'ora' });
+  assert.deepEqual([s.totale, s.invii[0].modo], [120, 'ora']);
+  assert.equal((await b.messaggi('storico', { giorni: '7', modo: 'sola', tipo: 'saluto' })).totale, 18);
+  assert.match((await b.messaggi('prepara', { tipo: 'saluto', gruppo: 'i10', quante: 5 })).errore, /non c’è nessuno|24 ore/);
+});
+
+test('manda ora: senza risposta di Resend si ritenta lo stesso blocco, un rifiuto rimette tutto com’era', async (t) => {
+  const b = banco(t);
+  for (let i = 0; i < 5; i++) b.utente(`s${i}@esempio.test`);
+  const { lotto } = await b.messaggi('prepara', { tipo: 'saluto', gruppo: 'i10', quante: 5 });
+  assert.match((await b.messaggi('prepara', { tipo: 'saluto', gruppo: 'i10', quante: 5 })).errore, /a metà/);
+  b.blocco(() => Response.json({}, { status: 503 }));
+  assert.equal((await b.messaggi('invia', { id: lotto.id })).riprova, true);
+  assert.equal((await b.messaggi('storico', { giorni: '7' })).totale, 0);
+  await b.giro(); // il cron non deve mandare lo stesso saluto
+  assert.equal(b.invii.length, 0);
+  b.blocco(null);
+  assert.equal((await b.messaggi('invia', { id: lotto.id })).lotto.inviate, 5);
+  assert.deepEqual(b.blocchi[0], b.blocchi[1]);
+  // Rifiuto certo: nessuno risulta raggiunto; poi un indirizzo scartato da Resend non ferma gli altri.
+  for (let i = 5; i < 8; i++) b.utente(`s${i}@esempio.test`);
+  const due = (await b.messaggi('prepara', { tipo: 'saluto', gruppo: 'i10', quante: 50 })).lotto;
+  assert.equal(due.totale, 3);
+  b.blocco(() => Response.json({}, { status: 422 }));
+  assert.match((await b.messaggi('invia', { id: due.id })).errore, /rifiutato/);
+  b.blocco((email) => Response.json({ data: email.slice(1).map(() => ({ id: 'x' })), errors: [{ index: 0, message: 'no' }] }));
+  const fine = (await b.messaggi('invia', { id: due.id })).lotto;
+  assert.deepEqual([fine.inviate, fine.errori, fine.chiuso], [2, 1, true]);
+});
+
+test('manda ora: un invio si ferma e chi resta non riceve nulla; il tetto del giorno è rispettato', async (t) => {
+  const b = banco(t);
+  b.env.EMAIL_MAX_GIORNO = '150';
+  for (let i = 0; i < 200; i++) b.utente(`s${i}@esempio.test`);
+  assert.match((await b.messaggi('prepara', { tipo: 'saluto', gruppo: 'i10', quante: 200 })).errore, /ancora 150/);
+  const { lotto } = await b.messaggi('prepara', { tipo: 'saluto', gruppo: 'i10', quante: 150 });
+  await b.messaggi('invia', { id: lotto.id });
+  assert.equal((await b.messaggi('quadro')).lotto.restano, 50);
+  const f = (await b.messaggi('ferma', { id: lotto.id })).lotto;
+  assert.deepEqual([f.inviate, f.annullate, f.chiuso], [100, 50, true]);
+  assert.equal(b.blocchi.length, 1);
+  assert.equal((await b.messaggi('quadro')).lotto, null);
+});
+
+test('manda ora: l’offerta arriva solo a chi ha dato il consenso e lo sconto è valido', async (t) => {
+  const b = banco(t);
+  for (const e of ['si', 'no', 'revoca', 'sospeso']) b.utente(e + '@esempio.test');
+  for (const e of ['si', 'revoca', 'sospeso']) b.db.prepare('INSERT INTO email_preferenze (email, confermato, revocato) VALUES (?, ?, ?)').run(e + '@esempio.test', b.ora, e === 'revoca' ? b.ora : null);
+  b.db.prepare("UPDATE utenti SET sospeso = '2026-12-20' WHERE email = 'sospeso@esempio.test'").run();
+  await b.messaggi('regole', { tipo: 'offerta', regole: { sconto: '20' } });
+  const r = await mandaTutto(b, { tipo: 'offerta', gruppo: 'elenco', emails: ['si@esempio.test', 'no@esempio.test', 'revoca@esempio.test', 'sospeso@esempio.test'] });
+  assert.equal(r.lotto.totale, 1);
+  const m = b.blocchi[0].email[0];
+  assert.deepEqual(m.to, ['si@esempio.test']);
+  assert.match(m.subject, /20%/);
+  const o = await b.api('/promo-offerta', { email: 'si@esempio.test', materia: 'analisi-1' });
+  assert.equal(o.percentuale, 20);
+  assert.ok(m.html.includes('/offerta-email/tutte/' + o.id));
+  assert.match((await b.messaggi('prepara', { tipo: 'offerta', gruppo: 'recenti', quante: 5, salta: false })).errore, /nessuno/);
+});
+
+test('manda ora: promemoria adatto all’assenza o scelto, mai il congedo; per la lega la posizione di adesso', async (t) => {
+  const b = banco(t);
+  const assente = (e, giorni, argomento) => {
+    b.utente(e, { creato: b.ora - giorni * GIORNO });
+    if (argomento) b.db.prepare('INSERT INTO sessioni (email, inizio, ultimo, materia, argomento) VALUES (?, ?, ?, ?, ?)').run(e, b.ora - giorni * GIORNO, b.ora - giorni * GIORNO, 'analisi-1', argomento);
+  };
+  assente('oggi@esempio.test', 0, 'limiti'); assente('tre@esempio.test', 3, 'limiti'); assente('cento@esempio.test', 100, 'limiti'); assente('senza@esempio.test', 5);
+  await mandaTutto(b, { tipo: 'studio', gruppo: 'a2', quante: 10 });
+  const testi = Object.fromEntries(b.blocchi[0].email.map((m) => [m.to[0], m]));
+  assert.deepEqual(Object.keys(testi).sort(), ['cento@esempio.test', 'senza@esempio.test', 'tre@esempio.test']);
+  assert.doesNotMatch(testi['cento@esempio.test'].text, /ultima email di promemoria/);
+  assert.equal(b.db.prepare('SELECT COUNT(*) AS n FROM promemoria').get().n, 3);
+  // Un messaggio scelto e modificato: chi non ha un argomento non riceve la frase che lo nomina.
+  await b.messaggi('testo', { chiave: 'studio/it/0/3', oggetto: 'Ripasso di {argomento}', testo: 'Ciao {nome},\n\neri fermo a {argomento} di {materia}.\n\nBasta poco.' });
+  await mandaTutto(b, { tipo: 'studio', gruppo: 'elenco', emails: ['tre@esempio.test', 'senza@esempio.test'], salta: false, scelta: '0/3' });
+  const due = Object.fromEntries(b.blocchi[1].email.map((m) => [m.to[0], m]));
+  assert.match(due['tre@esempio.test'].subject, /^Ripasso di Limiti/);
+  assert.match(due['tre@esempio.test'].text, /eri fermo a Limiti/);
+  assert.doesNotMatch(due['senza@esempio.test'].subject, /Ripasso|\{/);
+  assert.doesNotMatch(due['senza@esempio.test'].text, /eri fermo/);
+  assert.match(due['senza@esempio.test'].text, /Basta poco/);
+  // Lega
+  const settimana = b.db.prepare("SELECT date('2026-12-21') AS s").get().s;
+  for (const [i, e] of ['oggi@esempio.test', 'tre@esempio.test'].entries()) b.db.prepare('INSERT INTO leghe (email, settimana, lega, gruppo, entrato) VALUES (?, ?, 0, 1, ?)').run(e, settimana, i + 1);
+  await mandaTutto(b, { tipo: 'lega', gruppo: 'settimana', quante: 5, salta: false });
+  const lega = b.blocchi[2].email.find((m) => m.to[0] === 'tre@esempio.test');
+  assert.match(lega.subject, /Lega Pitagora · Sei in 2ª posizione/);
+  assert.doesNotMatch(lega.text, /superato/);
+});
+
+test('la frequenza dei promemoria segue le regole salvate', async (t) => {
+  const b = banco(t);
+  b.env.EMAIL_MAX_GIORNO = '1000'; b.env.STUDIO_MAX_GIORNO = '500';
+  await b.messaggi('regole', { tipo: 'studio', regole: { primo: 'settimana', poi: 'nessuna', fino: '30', orario: '9-13' } });
+  b.utente('uno@esempio.test');
+  const giorni = [];
+  for (let h = 0; h < 40 * 24; h++) { b.avanza(ORA); const n = b.invii.length; await b.giro(); if (b.invii.length > n) giorni.push([Math.floor(b.ora / GIORNO) - Math.floor((b.ora - (h + 1) * ORA) / GIORNO), new Date(b.ora).getUTCHours()]); }
+  assert.deepEqual(giorni.map(([g]) => g), [7, 14, 21, 28]);
+  for (const [, h] of giorni) assert.ok(h >= 8 && h < 12, 'fra le 9 e le 13 italiane');
+  assert.match(b.invii.at(-1).text, /ultima email di promemoria/);
 });

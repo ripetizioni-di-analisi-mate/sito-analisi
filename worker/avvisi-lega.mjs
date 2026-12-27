@@ -1,10 +1,11 @@
 // Avvisi di sorpasso: coda SQLite persistente, invio con alarm anche a sito chiuso.
 // Ogni tentativo riusa lo stesso payload e la stessa chiave di idempotenza Resend.
 import { LEGHE, LEGHE_EN, LEGHE_ES } from '../src/data/sfide.ts';
-import { settimanaDi } from './livelli.mjs';
-import { fotografiaLega } from './sfide.mjs';
+import { giornoRoma, settimanaDi } from './livelli.mjs';
+import { fotografiaLega, inizioGiorno } from './sfide.mjs';
 import { componiEmail } from './email.mjs';
 import { registraInviiEmail } from './storico-email.mjs';
+import { inOrario, leggiRegole, leggiTesti, paragrafi, prossimoOrario, riempi, testoOriginale } from './email-regole.mjs';
 
 const SITO = 'https://ripetizionidianalisi.com';
 const ATTESA = 5000; // raggruppa i premi assegnati nella stessa azione
@@ -23,13 +24,23 @@ export function creaTabelleAvvisiLega(sql) {
   try { sql.exec('ALTER TABLE utenti ADD COLUMN avvisi_lega INTEGER'); } catch { /* già presente */ }
 }
 
+// Acceso o in pausa, quanti avvisi al massimo e in quali ore: si sceglie dalla dashboard (worker/email-regole.mjs).
+export const avvisiLegaAttivi = (ar) => ar.riga("SELECT valore FROM email_config WHERE chiave = 'lega'")?.valore !== '0';
+// Avvisi già partiti che contano per il massimo scelto (di partenza uno a settimana, scelta di Carmine del 26/11/2026).
+function raggiuntoMassimo(ar, email, settimana, massimo, escluso = '') {
+  const partiti = (dal) => ar.riga(`SELECT COUNT(*) AS n FROM leghe_avvisi WHERE email = ? AND settimana = ? AND id != ?
+    AND stato IN ('invio', 'inviato') AND COALESCE(iniziato, creato) >= ?`, email, settimana, escluso, dal)?.n || 0;
+  return massimo === 'giorno' ? partiti(inizioGiorno(giornoRoma())) >= 1 : partiti(0) >= (massimo === 'due' ? 2 : 1);
+}
+
 export function accodaSorpassi(ar, email, prima, dopo) {
   if (!prima || !dopo || prima.settimana !== dopo.settimana || prima.lega !== dopo.lega || prima.gruppo !== dopo.gruppo) return;
   const primaIo = prima.membri.findIndex((m) => m.email === email);
   const dopoIo = dopo.membri.findIndex((m) => m.email === email);
   if (primaIo < 0 || dopoIo < 0 || dopoIo >= primaIo) return;
+  if (!avvisiLegaAttivi(ar)) return;
   const posizioni = new Map(prima.membri.map((m, i) => [m.email, i + 1]));
-  const ora = Date.now();
+  const ora = Date.now(), regole = leggiRegole(ar, 'lega');
   dopo.membri.forEach((m, i) => {
     const da = posizioni.get(m.email), a = i + 1;
     if (m.email === email || !da || a <= da) return;
@@ -37,55 +48,46 @@ export function accodaSorpassi(ar, email, prima, dopo) {
     const u = ar.riga('SELECT hash, CASE WHEN sospeso IS NULL THEN COALESCE(avvisi_lega, promemoria, 1) ELSE 0 END AS attivi FROM utenti WHERE email = ?', m.email);
     // Rispetta anche chi aveva già rinunciato alle email per tornare a studiare.
     if (!u?.hash || !u.attivi) return;
-    // Un solo avviso a settimana (scelta di Carmine del 26/11/2026): dopo il primo invio i sorpassi non mandano email.
-    if (ar.riga("SELECT 1 AS x FROM leghe_avvisi WHERE email = ? AND settimana = ? AND stato IN ('invio', 'inviato')", m.email, prima.settimana)) return;
+    if (raggiuntoMassimo(ar, m.email, prima.settimana, regole.massimo)) return;
     const pendente = ar.riga("SELECT id FROM leghe_avvisi WHERE email = ? AND settimana = ? AND stato = 'attesa'", m.email, prima.settimana);
     if (pendente) ar.sql.exec('UPDATE leghe_avvisi SET a = ? WHERE id = ?', a, pendente.id);
     else ar.sql.exec(`INSERT INTO leghe_avvisi (id, email, settimana, lega, gruppo, da, a, creato, prossimo)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`, crypto.randomUUID(), m.email, prima.settimana, prima.lega, prima.gruppo, da, a, ora, ora + ATTESA);
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`, crypto.randomUUID(), m.email, prima.settimana, prima.lega, prima.gruppo, da, a, ora, prossimoOrario(regole.orario, ora + ATTESA));
     ar.avvisiLegaDaProgrammare = true;
   });
 }
 
-export function componiAvvisoLega(r, linkNo) {
-  if (r.lingua === 'es') {
-    const lega = LEGHE_ES[r.lega];
-    return componiEmail({
-      lingua: 'es', subject: `Liga ${lega} · Ahora ocupas el puesto ${r.a}`,
-      anteprima: 'Otro estudiante te ha adelantado en la clasificación semanal.',
-      titolo: 'Tu posición en la liga ha cambiado', categoria: 'Liga semanal',
-      righe: [r.nome?.trim() ? `Hola, ${r.nome.trim()}:` : 'Hola:',
-        `Otro estudiante te ha adelantado. Has pasado del puesto ${r.da} al ${r.a}.`],
-      scheda: { etichetta: `Liga ${lega}`, valore: `${r.da}.º → ${r.a}.º`, nota: 'Clasificación semanal' },
-      dopo: ['Puedes ganar más XP con las preguntas cronometradas, los ejercicios y el estudio activo.'],
-      pulsante: ['Ver la clasificación', `${SITO}/es/lega`],
-      motivo: 'Recibes este correo porque participas en la liga semanal.',
-      disattiva: ['Desactivar los avisos de la liga', linkNo],
-    });
-  }
-  const en = r.lingua === 'en';
-  const lega = (en ? LEGHE_EN : LEGHE)[r.lega];
-  const saluto = r.nome?.trim() ? `${en ? 'Hi' : 'Ciao'} ${r.nome.trim()},` : (en ? 'Hi,' : 'Ciao,');
-  const subject = en ? `League ${lega} · You are now #${r.a} among students` : `Lega ${lega} · Ora sei in ${r.a}ª posizione tra gli studenti`;
-  const anteprima = en
-    ? `Another student moved ahead of you in this week's league.`
-    : 'Un altro studente ti ha superato nella classifica settimanale.';
+const ETICHETTE = {
+  it: { titolo: 'La tua posizione è cambiata', categoria: 'Lega della settimana', lega: (l) => `Lega ${l}`, posto: (n) => `${n}ª`,
+    passaggio: (da, a) => `${da}ª → ${a}ª posizione`, ora: (a) => `${a}ª posizione`, nota: 'Classifica settimanale',
+    anteprima: 'Un altro studente ti ha superato nella classifica settimanale.', pulsante: ['Vai alla classifica', `${SITO}/lega`],
+    motivo: 'Ricevi questa email perché partecipi alla lega settimanale.', disattiva: 'Disattiva gli avvisi della lega' },
+  en: { titolo: 'Your league position has changed', categoria: 'Weekly league', lega: (l) => `${l} league`, posto: (n) => String(n),
+    passaggio: (da, a) => `#${da} → #${a}`, ora: (a) => `#${a}`, nota: 'Weekly standings',
+    anteprima: `Another student moved ahead of you in this week's league.`, pulsante: ['View the standings', `${SITO}/lega`],
+    motivo: 'You receive this email because you take part in the weekly league.', disattiva: 'Turn off league alerts' },
+  es: { titolo: 'Tu posición en la liga ha cambiado', categoria: 'Liga semanal', lega: (l) => `Liga ${l}`, posto: (n) => String(n),
+    passaggio: (da, a) => `${da}.º → ${a}.º`, ora: (a) => `${a}.º`, nota: 'Clasificación semanal',
+    anteprima: 'Otro estudiante te ha adelantado en la clasificación semanal.', pulsante: ['Ver la clasificación', `${SITO}/es/lega`],
+    motivo: 'Recibes este correo porque participas en la liga semanal.', disattiva: 'Desactivar los avisos de la liga' },
+};
+
+// r: { nome, lingua, lega, da, a }; senza «da» è il messaggio di «Manda ora», che dice solo la posizione di adesso.
+// testi: quelli modificati dalla dashboard (worker/email-regole.mjs).
+export function componiAvvisoLega(r, linkNo, testi = {}) {
+  const l = r.lingua === 'es' ? 'es' : r.lingua === 'en' ? 'en' : 'it', E = ETICHETTE[l], sorpasso = r.da !== undefined;
+  const nomeLega = { it: LEGHE, en: LEGHE_EN, es: LEGHE_ES }[l][r.lega];
+  const chiave = `${sorpasso ? 'lega' : 'lega-ora'}/${l}`, mio = testi[chiave];
+  const { oggetto, testo } = mio || testoOriginale(chiave);
+  const dati = { nome: r.nome?.trim(), lega: nomeLega, prima: sorpasso ? E.posto(r.da) : '', adesso: E.posto(r.a) };
+  const righe = paragrafi(testo, dati), subject = riempi(oggetto, dati);
   return componiEmail({
-    lingua: en ? 'en' : 'it', subject, anteprima,
-    titolo: en ? 'Your league position has changed' : 'La tua posizione è cambiata',
-    categoria: en ? 'Weekly league' : 'Lega della settimana',
-    righe: [saluto, en
-      ? `Another student overtook you. You moved from position ${r.da} to position ${r.a} among students.`
-      : `Un altro studente ti ha superato. Sei passato dalla ${r.da}ª alla ${r.a}ª posizione tra gli studenti.`],
-    scheda: {
-      etichetta: en ? `${lega} league` : `Lega ${lega}`,
-      valore: en ? `#${r.da} → #${r.a}` : `${r.da}ª → ${r.a}ª posizione`,
-      nota: en ? 'Weekly standings' : 'Classifica settimanale',
-    },
-    dopo: [en ? 'Timed questions, exercises and active study earn you more XP.' : 'Puoi guadagnare altri EXP con le domande a tempo, gli esercizi e lo studio attivo.'],
-    pulsante: [en ? 'View the standings' : 'Vai alla classifica', `${SITO}/lega`],
-    motivo: en ? 'You receive this email because you take part in the weekly league.' : 'Ricevi questa email perché partecipi alla lega settimanale.',
-    disattiva: [en ? 'Turn off league alerts' : 'Disattiva gli avvisi della lega', linkNo],
+    lingua: l, subject, anteprima: mio || !sorpasso ? righe[1] || righe[0] : E.anteprima,
+    titolo: mio || !sorpasso ? subject : E.titolo, categoria: E.categoria,
+    righe: righe.slice(0, 2),
+    scheda: { etichetta: E.lega(nomeLega), valore: sorpasso ? E.passaggio(r.da, r.a) : E.ora(r.a), nota: E.nota },
+    dopo: righe.slice(2),
+    pulsante: E.pulsante, motivo: E.motivo, disattiva: [E.disattiva, linkNo],
   });
 }
 
@@ -111,7 +113,8 @@ export async function inviaAvvisoLega(ar, env, firmaToken) {
   const u = ar.riga('SELECT nome, lingua, hash, CASE WHEN sospeso IS NULL THEN COALESCE(avvisi_lega, promemoria, 1) ELSE 0 END AS attivi FROM utenti WHERE email = ?', r.email);
   const cl = fotografiaLega(ar, r.email);
   const pos = cl?.membri.findIndex((m) => m.email === r.email) + 1;
-  const giaInviato = r.stato === 'attesa' && ar.riga("SELECT 1 AS x FROM leghe_avvisi WHERE email = ? AND settimana = ? AND id != ? AND stato IN ('invio', 'inviato')", r.email, r.settimana, r.id);
+  const regole = leggiRegole(ar, 'lega');
+  const giaInviato = r.stato === 'attesa' && (!avvisiLegaAttivi(ar) || raggiuntoMassimo(ar, r.email, r.settimana, regole.massimo, r.id));
   if (giaInviato || !u?.hash || !u.attivi || !cl || cl.lega !== r.lega || cl.gruppo !== r.gruppo || (r.stato === 'attesa' && (!pos || pos <= r.da))) {
     ar.sql.exec("UPDATE leghe_avvisi SET stato = 'annullato' WHERE id = ?", r.id);
     return;
@@ -119,6 +122,11 @@ export async function inviaAvvisoLega(ar, env, firmaToken) {
   if (!env.RESEND_API_KEY) {
     ar.sql.exec('UPDATE leghe_avvisi SET prossimo = ? WHERE id = ?', ora + 3600000, r.id);
     console.log('avvisi lega: chiave email assente');
+    return;
+  }
+  // Orario cambiato dopo l'accodamento: l'avviso aspetta la prossima ora utile.
+  if (r.stato === 'attesa' && !inOrario(regole.orario, ora)) {
+    ar.sql.exec('UPDATE leghe_avvisi SET prossimo = ? WHERE id = ?', prossimoOrario(regole.orario, ora), r.id);
     return;
   }
   // Congela i dati PRIMA dell'I/O: altri sorpassi accodano un avviso distinto.
@@ -130,7 +138,7 @@ export async function inviaAvvisoLega(ar, env, firmaToken) {
     const linkNo = `${SITO}/lega/avvisi/disattiva?t=${encodeURIComponent(token)}`;
     payload = JSON.stringify({
       from: env.MITTENTE || 'Ripetizioni di Analisi <account@ripetizionidianalisi.com>', to: [r.email],
-      ...componiAvvisoLega({ ...r, ...u, a: r.stato === 'attesa' ? pos : r.a }, linkNo),
+      ...componiAvvisoLega({ ...r, ...u, a: r.stato === 'attesa' ? pos : r.a }, linkNo, leggiTesti(ar)),
       headers: { 'List-Unsubscribe': `<${linkNo}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
     });
     ar.sql.exec('UPDATE leghe_avvisi SET payload = ? WHERE id = ?', payload, r.id);

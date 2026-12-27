@@ -23,7 +23,7 @@ const brevMateria = (m, l = 'it') => (l === 'es' && MATERIE_ES[m]?.[0]) || (l ==
 const titoloArgomento = (m, a, l = 'it') => (l === 'es' && (ARGOMENTI_ES[m + '/' + a] || ARGOMENTI_ES[a])) || (l === 'en' && MATERIE_EN[m]?.argomenti?.[a]?.titolo) || MATERIE.find((x) => x.slug === m)?.argomenti.find((x) => x.slug === a)?.titolo || a;
 
 // Inizio (in millisecondi) di un giorno 'AAAA-MM-GG' nel fuso di Roma: ora solare +01:00, ora legale +02:00.
-function inizioGiorno(g) {
+export function inizioGiorno(g) {
   for (const off of ['+01:00', '+02:00']) {
     const t = Date.parse(`${g}T00:00:00${off}`);
     if (giornoRoma(t) === g && giornoRoma(t - 1) !== g) return t;
