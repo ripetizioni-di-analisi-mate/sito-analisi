@@ -40,6 +40,8 @@ export const POST_IN_ATTESA: PostInAttesa[] = [
   { slug: 'compito-analisi-1-28-dicembre', data: '2026-12-28', ora: '13:00', dal: '2026-12-28', slide: 18, caption: 'Compito svolto: Matematica del continuo, Informatica, Statale di Milano.', pagine: 18, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto: Statale di Milano, 25 gennaio 2024', descrizione: 'La prova scritta di Matematica del continuo (Informatica, Statale di Milano) del 25 gennaio 2024: quesiti a risposta chiusa, serie geometrica, equazione in campo complesso, studio di funzione, teorema di Fermat.' },
   // In coda su Metricool per lunedì 28/12/2026 alle 20:30: la riga resta qui finché il post non è uscito.
   { slug: 'sei-errori-analisi-1', data: '2026-12-28', ora: '20:30', dal: '2026-12-28', slide: 8, caption: 'I 6 errori di Analisi 1 che ti costano l’esame.', pagine: 8, categoria: 'Analisi 1', titolo: 'I 6 errori di Analisi che ti costano l’esame', descrizione: 'Sei errori da compito di Analisi 1, ciascuno con lo svolgimento sbagliato, quello corretto e la spiegazione completa.' },
+  // In coda su Metricool per martedì 29/12/2026 alle 13:00: la riga resta qui finché il post non è uscito.
+  { slug: 'teoria-di-fisica-1', data: '2026-12-29', ora: '13:00', dal: '2026-12-29', slide: 20, caption: 'La teoria di Fisica 1, dalla cinematica', pagine: 20, categoria: 'Fisica', titolo: 'La teoria di Fisica 1', descrizione: 'Dalla cinematica all’entropia: ogni legge con ipotesi e tesi in evidenza, le dimostrazioni, un disegno e gli esempi, con tutte le formule in una pagina.' },
 ];
 
 export const POST_PDF: PostPdf[] = [
