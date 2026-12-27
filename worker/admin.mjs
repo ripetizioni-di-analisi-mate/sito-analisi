@@ -3,6 +3,7 @@
 import { TIPI_EMAIL } from './storico-email.mjs';
 import { FONTI_CHATGPT, TESTI_PROVENIENZA } from './provenienza.mjs';
 import { PERIODI_DASHBOARD, SEMPRE } from './periodi.mjs';
+import { strumentiRegole } from './email-regole.mjs';
 
 const ICONE = {
   panoramica: '<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 7h6V4h-6z"/>',
@@ -190,7 +191,7 @@ table.mz tbody td{padding:.75rem .9rem}
 table.mz tbody tr:last-child th{border-bottom:0}
 table.mz tr.aperta>*{background:var(--acc-tenue)}
 .mz-freq,.mz-manda{display:flex;align-items:center;gap:.55rem}
-.mz-freq select{flex:1 1 auto;min-width:0;max-width:21rem}
+.mz-freq>span{flex:1 1 auto;min-width:13rem}.mz-freq small{display:block;font-size:.85rem;color:var(--ink-2)}
 .mz-link{border:0;background:none;color:var(--acc);font-weight:600;text-decoration:underline;padding:.35rem 0;cursor:pointer}
 .mz-link.grigio{color:var(--ink-2);padding:.35rem .4rem}
 .mz-stato{font-weight:600;white-space:nowrap}.mz-stato.si{color:var(--acc)}.mz-stato.no{color:var(--ink-3)}.mz-stato.mano{color:var(--avviso)}
@@ -219,15 +220,27 @@ table.mz tr.aperta>*{background:var(--acc-tenue)}
 .mz-modulo .nota,.mz-stretto .nota{margin:0;color:var(--ink-2)}
 .mz-due{display:flex;gap:.7rem;flex-wrap:wrap}.mz-due .mz-campo{flex:1 1 11rem}.mz-due .mz-lingua{flex:0 1 8.5rem}
 .mz-campo{display:grid;gap:.25rem;font-size:.85rem;font-weight:600;color:var(--ink-2);min-width:0}
-.mz-campo select,.mz-campo input,.mz-campo textarea,.mz-regola select{font:400 .97rem/1.5 var(--ui);color:var(--ink);background:var(--pannello);border:1px solid var(--riga);border-radius:9px;padding:.5rem .6rem;width:100%;min-width:0}
+.mz-campo select,.mz-campo input,.mz-campo textarea,.mz-fascia input,.mz-fascia select{font:400 .97rem/1.5 var(--ui);color:var(--ink);background:var(--pannello);border:1px solid var(--riga);border-radius:9px;padding:.5rem .6rem;width:100%;min-width:0}
 .mz-campo textarea{resize:vertical}
 .mz-anteprima{display:grid;gap:.35rem;min-width:0;grid-template-columns:minmax(0,1fr)}
 .mz-anteprima>span{font-size:.85rem;font-weight:600;color:var(--ink-2)}
 .mz-anteprima p{margin:0;font-size:.9rem;overflow-wrap:anywhere}
 .mz-anteprima iframe{width:100%;height:37rem;border:1px solid var(--riga);border-radius:12px;background:#faf9f6}
-.mz-regola{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding-bottom:.85rem;border-bottom:1px solid var(--riga-2)}
-.mz-regola span{flex:1 1 13rem;font-weight:600}.mz-regola select{flex:0 1 21rem;width:auto}
+.mz-stretto.largo{max-width:50rem;gap:1.2rem}
+.mz-gruppo{display:grid;gap:.6rem;min-width:0;grid-template-columns:minmax(0,1fr)}.mz-gruppo h3{margin:0;font-size:1rem;font-weight:600}
+.mz-fascia{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.1rem}
+.mz-pezzo{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem}
+.mz-fascia input{width:4.3rem;font-weight:600}.mz-fascia select{width:auto}
+.mz-conta{margin-left:auto;color:var(--ink-2)}.mz-fascia .mz-x{margin-left:0}
+.mz-striscia{margin-top:.3rem}.mz-striscia svg{display:block;width:100%;height:1.4rem}
+.mz-striscia .si{fill:var(--acc)}.mz-striscia .no{fill:var(--riga)}
+.mz-tacche{position:relative;display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink-2);margin-top:.25rem}
+.mz-tacche [style]{position:absolute;transform:translateX(-50%)}
+.mz-settimana{display:flex;flex-wrap:wrap;gap:.4rem}
+.mz-settimana button{min-width:3.2rem;min-height:2.5rem;border:1px solid var(--riga);border-radius:9px;background:var(--pannello);color:var(--ink-2);cursor:pointer}
+.mz-settimana button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
 .mz-riquadro{margin:0;background:var(--acc-tenue);border-radius:10px;padding:.8rem 1rem}
+.mz-riquadro.errore{background:color-mix(in srgb,var(--avviso) 18%,var(--pannello));font-weight:600}
 .mz-invio{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}.mz-invio>span{flex:1 1 15rem}
 .mz-invio small{display:block;margin-top:.25rem;font-size:.86rem;color:var(--ink-2)}.mz-invio small[role=alert]{color:var(--giu);font-weight:600}
 .mz-invio.chiedi{background:color-mix(in srgb,var(--avviso) 18%,var(--pannello))}
@@ -245,7 +258,7 @@ table.mz tr.aperta>*{background:var(--acc-tenue)}
 .mz-cifre{display:flex;flex-wrap:wrap;gap:.6rem 2.4rem;padding:.7rem 1.2rem 1rem}
 .mz-cifre b{display:block;font:600 1.5rem/1.2 var(--num)}.mz-cifre span{font-size:.86rem;color:var(--ink-2)}
 .mz-registro .mz-piede{padding:0 1.2rem 1rem}
-@media (max-width:860px){.mz-pannello{padding:1rem .9rem 1.1rem}.mz-campo select,.mz-campo input,.mz-campo textarea,.mz-regola select,.mz-manda input,.mz-freq select{font-size:16px}.mz-regola select{flex:1 1 100%}}
+@media (max-width:860px){.mz-pannello{padding:1rem .9rem 1.1rem}.mz-campo select,.mz-campo input,.mz-campo textarea,.mz-fascia input,.mz-fascia select,.mz-manda input{font-size:16px}.mz-fascia input{width:3.9rem;padding:.5rem .45rem}.mz-fascia[role=group]{position:relative;padding-bottom:.55rem;border-bottom:1px solid var(--riga-2)}.mz-fascia .mz-x{position:absolute;top:0;right:0}.mz-settimana{gap:.25rem}.mz-settimana button{flex:1 1 0;min-width:0;padding:0}}
 .tabella-email-giorni{max-height:16rem;overflow:auto}
 .tabella-email-giorni th{position:sticky;top:0}
 .promo-campi{display:grid;gap:.75rem;border:0;padding:0;margin:0;min-width:0}
@@ -411,14 +424,14 @@ td.destra,th.destra{text-align:right}
 <aside class="cassetto" id="cassetto" aria-hidden="true" role="dialog" aria-label="Scheda dello studente"></aside>
 <div class="toast" id="toast" role="status"></div>
 <script>var __name = function (f) { return f; };
-(${cliente.toString()})(${JSON.stringify(info)}, ${JSON.stringify(aPagamento)}, ${JSON.stringify(TIPI_EMAIL)}, ${JSON.stringify(FONTI_CHATGPT)}, ${JSON.stringify(TESTI_PROVENIENZA)}, ${JSON.stringify(PERIODI_DASHBOARD)});</script>
+(${cliente.toString()})(${JSON.stringify(info)}, ${JSON.stringify(aPagamento)}, ${JSON.stringify(TIPI_EMAIL)}, ${JSON.stringify(FONTI_CHATGPT)}, ${JSON.stringify(TESTI_PROVENIENZA)}, ${JSON.stringify(PERIODI_DASHBOARD)}, ${strumentiRegole.toString()});</script>
 </body></html>`;
 }
 
 // ---------------------------------------------------------------------------
 // Codice eseguito nel browser. Non usa variabili esterne: riceve i dati come argomenti.
 // Il bundler di Wrangler può inserire chiamate a __name nel sorgente: la pagina ne definisce una versione vuota.
-function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIENZA, PERIODI) {
+function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIENZA, PERIODI, strumentiRegole) {
   const M = Object.fromEntries(MATERIE.map((m) => [m.slug, m]));
   // «Tutti i PDF dei post di Instagram» (08/12/2026): non è una materia, ma compare in Vendite e negli accessi dello studente
   M['post-instagram'] ||= { slug: 'post-instagram', titolo: 'Tutti i PDF dei post di Instagram', breve: 'PDF dei post', colore: '#3b5f8f', argomenti: {} };
@@ -1556,9 +1569,11 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const croce = '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>';
     const persone = (n) => (n === 1 ? '1 persona' : nf.format(n) + ' persone');
     const opzioni = (voci, valore) => voci.map(([v, t]) => '<option value="' + esc(v) + '"' + (String(v) === String(valore) ? ' selected' : '') + '>' + esc(t) + '</option>').join('');
-    const regola = (tipo, id) => MZ.d.messaggi[tipo].regole.find((r) => r.id === id);
-    const valori = (tipo) => ({ ...MZ.d.messaggi[tipo].valori, ...(MZ.regole[tipo] || {}) });
-    const nomeOpzione = (tipo, id, v) => (regola(tipo, id).opzioni.find((o) => o[0] === v) || [v, v])[1];
+    // Regole di frequenza (worker/email-regole.mjs): MZ.regole tiene quelle cambiate e non ancora salvate.
+    const R = strumentiRegole(), copia = (x) => JSON.parse(JSON.stringify(x));
+    const valori = (tipo) => MZ.regole[tipo] || MZ.d.messaggi[tipo].valori;
+    const bozza = () => (MZ.regole[MZ.tipo] ||= copia(MZ.d.messaggi[MZ.tipo].valori));
+    const maiuscola = (x) => x[0].toUpperCase() + x.slice(1);
     const quante = (tipo) => MZ.quante[tipo] ?? '50';
 
     // ---- testi
@@ -1582,15 +1597,13 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
 
     // ---- tabella
     function disegnaTabella() {
-      const nomi = { studio: 'primo', saluto: 'attesa', lega: 'massimo', offerta: 'sconto' };
       tab.innerHTML = '<section class="card mz-card"><div class="tabella"><table class="mz"><thead><tr><th scope="col">Email</th><th scope="col">Frequenza</th><th scope="col">Stato</th><th scope="col">Messaggio</th><th scope="col">Manda ora a</th></tr></thead><tbody>' +
         Object.entries(MZ.d.messaggi).map(([t, m]) => {
-          const r = regola(t, nomi[t]), manuale = t === 'offerta';
+          const v = m.valori, manuale = t === 'offerta';
           const stato = manuale ? ['mano', 'A mano'] : m.attivo ? ['si', 'Attiva'] : ['no', 'In pausa'];
           return '<tr' + (MZ.tipo === t ? ' class="aperta"' : '') + '><th scope="row">' + esc(m.nome) + '</th>' +
-            '<td><div class="mz-freq"><select class="scelta" data-mz-riga="' + t + '" data-regola="' + r.id + '" aria-label="' + esc(r.nome + ' · ' + m.nome) + '">' +
-            opzioni(r.opzioni.map(([v, x]) => [v, manuale ? 'A mano, sconto del ' + x : x]), m.valori[r.id]) + '</select>' +
-            '<button type="button" class="mz-link" data-mz-apri="' + t + '" data-tab="frequenza">Altro</button></div></td>' +
+            '<td><div class="mz-freq"><span>' + esc(R.riassunto(t, v)) + (v.giorni ? '<small>' + esc(maiuscola(R.orario(v))) + '</small>' : '') + '</span>' +
+            '<button type="button" class="bottone" data-mz-apri="' + t + '" data-tab="frequenza" aria-label="Cambia la frequenza · ' + esc(m.nome) + '">Cambia</button></div></td>' +
             '<td><b class="mz-stato ' + stato[0] + '">' + stato[1] + '</b></td>' +
             '<td><button type="button" class="bottone" data-mz-apri="' + t + '" data-tab="messaggio">Modifica</button></td>' +
             '<td><div class="mz-manda"><input type="number" min="1" step="1" inputmode="numeric" value="' + esc(quante(t)) + '" data-mz-quante="' + t + '" aria-label="Quante persone · ' + esc(m.nome) + '"><span>persone</span>' +
@@ -1620,7 +1633,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       const lingua = '<label class="mz-campo mz-lingua">Lingua<select data-mz-scelta="lingua">' + opzioni([['it', 'Italiano'], ['en', 'Inglese'], ['es', 'Spagnolo']], MZ.lingua) + '</select></label>';
       let scelte = '';
       if (t === 'studio') {
-        const fasi = MZ.d.fasi.map((f, i) => [String(i), 'Dal ' + f.dal + 'º al ' + f.al + 'º · ' + Object.keys(MZ.d.originali).filter((x) => x.startsWith('studio/it/' + i + '/')).length + ' messaggi']);
+        const fasi = MZ.d.fasi.map((f, i) => [String(i), 'Dal ' + f.dal + 'º ' + (i < MZ.d.fasi.length - 1 ? 'al ' + f.al + 'º' : 'in poi') + ' · ' + Object.keys(MZ.d.originali).filter((x) => x.startsWith('studio/it/' + i + '/')).length + ' messaggi']);
         scelte = '<div class="mz-due"><label class="mz-campo">Giorni di assenza<select data-mz-scelta="fase">' + opzioni([...fasi, ['ultima', 'L’ultima email prima di fermarsi']], MZ.fase) + '</select></label>' + lingua + '</div>' +
           (MZ.fase === 'ultima' ? '' : '<label class="mz-campo">Quale messaggio<select data-mz-scelta="n">' + opzioni(vociFase().map((x, i, tutti) => [String(i), (i + 1) + ' di ' + tutti.length + ' · ' + riempito(testo(x).oggetto) + (MZ.d.testi[x] ? ' · modificato' : '')]), MZ.n) + '</select></label>');
       } else if (t === 'lega') {
@@ -1642,7 +1655,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       attesa = setTimeout(async () => {
         const mia = ++giro, k = chiave(), v = testo(k);
         try {
-          const r = await messaggiApi('anteprima', { chiave: k, oggetto: v.oggetto, testo: v.testo, sconto: Number(valori('offerta').sconto) });
+          const r = await messaggiApi('anteprima', { chiave: k, oggetto: v.oggetto, testo: v.testo, sconto: valori('offerta').sconto });
           const f = $('#mz-frame');
           if (mia !== giro || !f) return;
           if (r.errore) { $('#mz-esito').textContent = r.errore; return; }
@@ -1652,28 +1665,75 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       }, ritardo);
     }
 
+    // ---- frequenza: fasce di giorni di assenza, giorni della settimana e ore (versione «2» scelta da Carmine il 27/12/2026)
     function esitoFrequenza() {
-      const v = valori(MZ.tipo), min = (id) => nomeOpzione(MZ.tipo, id, v[id]).toLowerCase();
-      if (MZ.tipo === 'studio') {
-        const fino = Number(v.fino), p = MZ.d.passi, passo = MZ.d.passoFinoA;
-        const n = p[v.primo].filter((g) => g <= Math.min(passo, fino)).length + p[v.poi].filter((g) => g > passo && g <= fino).length;
-        const testiDopo = Object.keys(MZ.d.originali).filter((x) => x.startsWith('studio/it/4/')).length;
-        const ripete = p[v.poi].filter((g) => g > 42 && g <= fino).length > testiDopo;
-        return 'Uno studente che non rientra riceve ' + n + ' email in ' + fino + ' giorni, ' + min('orario') + '. Appena rientra il conto riparte.' + (ripete ? ' Dopo il 42º giorno i testi sono ' + testiDopo + ', quindi qualcuno si ripete.' : '');
+      const t = MZ.tipo, v = valori(t);
+      if (t === 'offerta') return 'Parte solo quando premi «Manda ora», una volta per studente. Lo sconto del ' + v.sconto + '% vale 24 ore dal momento dell’invio.';
+      const spenti = v.giorni.length < 7, quando = 'Può partire ' + R.orario(v) + '.';
+      if (t === 'studio') {
+        const g = R.giorniDelleFasce(v.fasce);
+        if (!g.length) return 'Con questi numeri non parte nessuna email.';
+        // In ogni periodo di assenza i testi sono un certo numero: se le email sono di più, qualcuno si ripete.
+        const ripete = MZ.d.fasi.find((f, i) => g.filter((x) => x >= f.dal && (x <= f.al || i === MZ.d.fasi.length - 1) && x !== g.at(-1)).length >
+          Object.keys(MZ.d.originali).filter((k) => k.startsWith('studio/it/' + i + '/')).length);
+        return 'Uno studente che non rientra riceve ' + (spenti ? 'al massimo ' : '') + (g.length === 1 ? '1 email, il ' + g[0] + 'º giorno' : g.length + ' email, l’ultima il ' + g.at(-1) + 'º giorno') + '. Appena rientra il conto riparte. ' + quando +
+          (spenti ? ' L’email di un giorno spento parte il primo giorno acceso.' : '') + (ripete ? ' Dal ' + ripete.dal + 'º giorno le email sono più dei testi scritti, quindi qualcuno si ripete.' : '');
       }
-      if (MZ.tipo === 'saluto') {
-        const [da, a] = v.orario.split('-').map(Number);
-        return 'Ogni studente lo riceve una volta sola. In una giornata ne partono al massimo ' + nf.format(Number(v.oraria) * (a - da)) + '.';
-      }
-      if (MZ.tipo === 'lega') return 'Uno studente riceve al massimo ' + min('massimo') + ', anche se viene superato più volte.';
-      return 'Parte solo quando premi «Manda ora», una volta per studente. Lo sconto del ' + min('sconto') + ' vale 24 ore dal momento dell’invio.';
+      const aspetta = spenti || v.dalle > 0 || v.alle < 24 ? ' Fuori da questi orari l’email aspetta la prima ora accesa' + (t === 'lega' ? ', e se nel frattempo finisce la settimana della lega non parte.' : '.') : '';
+      if (t === 'saluto') return 'Ogni studente lo riceve una volta sola, ' + R.attesa(v) + '. In una giornata ne partono al massimo ' + nf.format(v.oraria * (v.alle - v.dalle)) + '. ' + quando + aspetta;
+      return 'Uno studente riceve al massimo ' + v.n + ' email ' + R.ogni(v.m) + (v.posizioni > 1 ? ', e solo se è sceso di almeno ' + v.posizioni + ' posizioni.' : ', anche se viene superato più volte.') + ' ' + quando + aspetta;
     }
-    function schedaFrequenza() {
-      const v = valori(MZ.tipo);
-      $('#mz-corpo').innerHTML = '<div class="mz-stretto">' + MZ.d.messaggi[MZ.tipo].regole.map((r) =>
-        '<label class="mz-regola"><span>' + esc(r.nome) + '</span><select data-mz-regola="' + r.id + '">' + opzioni(r.opzioni, v[r.id]) + '</select></label>').join('') +
-        '<p class="mz-riquadro" id="mz-conto">' + esc(esitoFrequenza()) + '</p>' +
-        '<div class="azioni"><button type="button" class="bottone primario" data-mz="salva-regole">Salva</button><span class="nota" id="mz-esito" role="status">' + (MZ.regole[MZ.tipo] ? 'Modifiche non ancora salvate.' : '') + '</span></div></div>';
+    // Un riquadro per ogni giorno di assenza, pieno se parte un'email.
+    function striscia(fasce) {
+      const g = new Set(R.giorniDelleFasce(fasce)), fino = Math.max(90, ...g), passo = fino <= 90 ? 30 : fino <= 180 ? 60 : 90;
+      const tacche = [1];
+      for (let x = passo; x < fino - passo / 3; x += passo) tacche.push(x);
+      tacche.push(fino);
+      return '<svg viewBox="0 0 ' + fino + ' 10" preserveAspectRatio="none" aria-hidden="true">' + Array.from({ length: fino }, (_, i) => '<rect class="' + (g.has(i + 1) ? 'si' : 'no') + '" x="' + (i + .1) + '" y="0" width=".8" height="10"/>').join('') + '</svg>' +
+        '<div class="mz-tacche" aria-hidden="true">' + tacche.map((x, i) => '<span' + (i && x !== fino ? ' style="left:' + ((x - .5) / fino * 100).toFixed(2) + '%"' : '') + '>' + x + 'º' + (i ? '' : ' giorno') + '</span>').join('') + '</div>';
+    }
+    const numero = (campo, valore, da, a, nome) => '<input type="number" inputmode="numeric" min="' + da + '" max="' + a + '" step="1" value="' + esc(valore ?? '') + '" data-mz-num="' + campo + '" aria-label="' + esc(nome) + '">';
+    const quanteEmail = (f) => R.giorniDelleFasce([f]).length + ' email';
+    function schedaFrequenza(fuoco) {
+      const t = MZ.tipo, v = valori(t), righe = [];
+      const pezzo = (x) => '<div class="mz-fascia"><span class="mz-pezzo">' + x + '</span></div>';
+      if (t === 'studio') {
+        righe.push('<h3>Quante email, secondo i giorni di assenza</h3>' + v.fasce.map((f, i) => '<div class="mz-fascia" role="group" aria-label="Fascia ' + (i + 1) + '">' +
+          '<span class="mz-pezzo">Dal giorno ' + numero('fasce.' + i + '.dal', f.dal, 1, 365, 'Primo giorno') + ' al ' + numero('fasce.' + i + '.al', f.al, 1, 365, 'Ultimo giorno') + '</span>' +
+          '<span class="mz-pezzo">' + numero('fasce.' + i + '.n', f.n, 1, 30, 'Quante email') + ' email ogni ' + numero('fasce.' + i + '.m', f.m, 1, 30, 'Ogni quanti giorni') + ' giorni</span>' +
+          '<span class="mz-conta" data-mz-conta="' + i + '"></span>' +
+          '<button type="button" class="mz-x" data-mz="togli-fascia" data-i="' + i + '" aria-label="Togli la fascia ' + (i + 1) + '">' + croce + '</button></div>').join('') +
+          '<div><button type="button" class="bottone mz-verde" data-mz="aggiungi-fascia">+ Aggiungi una fascia</button></div><div class="mz-striscia" id="mz-striscia"></div>');
+      } else if (t === 'saluto') {
+        righe.push('<h3>Quando parte</h3>' + pezzo('Dopo ' + numero('attesa', v.attesa, 1, 72, 'Quanto tempo dopo l’iscrizione') +
+          ' <select data-mz-num="unita" aria-label="Ore o giorni">' + opzioni([['ore', 'ore'], ['giorni', 'giorni']], v.unita) + '</select> dall’iscrizione, una volta sola') +
+          pezzo('Al massimo ' + numero('oraria', v.oraria, 1, 100, 'Quante all’ora') + ' email all’ora'));
+      } else if (t === 'lega') {
+        righe.push('<h3>Quante email</h3>' + pezzo('Al massimo ' + numero('n', v.n, 1, 10, 'Quante email') + ' email ogni ' + numero('m', v.m, 1, 30, 'Ogni quanti giorni') + ' giorni') +
+          pezzo('Solo se scende di almeno ' + numero('posizioni', v.posizioni, 1, 29, 'Quante posizioni') + ' posizioni'));
+      } else righe.push('<h3>Sconto</h3>' + pezzo(numero('sconto', v.sconto, 5, 50, 'Sconto in percentuale') + ' %, da 5 a 50'));
+      if (v.giorni) {
+        const ore = (da, a) => Array.from({ length: a - da + 1 }, (_, i) => [da + i, String(da + i)]);
+        righe.push('<h3>Giorni e ore in cui può partire</h3><div class="mz-settimana">' + ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'].map((x, i) =>
+          '<button type="button" data-mz="giorno" data-i="' + (i + 1) + '" aria-pressed="' + v.giorni.includes(i + 1) + '">' + x + '</button>').join('') + '</div>' +
+          pezzo('Dalle <select data-mz-num="dalle" aria-label="Dalle ore">' + opzioni(ore(0, 23), v.dalle) + '</select> alle <select data-mz-num="alle" aria-label="Alle ore">' + opzioni(ore(1, 24), v.alle) + '</select>'));
+      }
+      $('#mz-corpo').innerHTML = '<div class="mz-stretto largo">' + righe.map((x) => '<div class="mz-gruppo">' + x + '</div>').join('') + '<p class="mz-riquadro" id="mz-conto" role="status"></p>' +
+        '<div class="azioni"><button type="button" class="bottone primario" data-mz="salva-regole">Salva</button><button type="button" class="mz-link grigio" data-mz="partenza">Torna alla frequenza di partenza</button><span class="nota" id="mz-esito" role="status"></span></div></div>';
+      aggiornaFrequenza();
+      if (fuoco) $(fuoco)?.focus();
+    }
+    // Dopo ogni modifica: esito, striscia, conti delle fasce e tasto Salva. I campi non si ridisegnano mentre si scrive.
+    function aggiornaFrequenza() {
+      const t = MZ.tipo, v = valori(t), p = R.problema(t, v), c = $('#mz-conto');
+      c.textContent = p || esitoFrequenza();
+      c.classList.toggle('errore', Boolean(p));
+      $('[data-mz="salva-regole"]').disabled = Boolean(p);
+      if (t === 'studio') {
+        if (!p) $('#mz-striscia').innerHTML = striscia(v.fasce);
+        $$('[data-mz-conta]').forEach((e) => { e.textContent = p ? '' : quanteEmail(v.fasce[e.dataset.mzConta]); });
+      }
+      $('#mz-esito').textContent = MZ.regole[t] ? 'Modifiche non ancora salvate.' : '';
     }
 
     // ---- manda ora
@@ -1794,21 +1854,15 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
 
     casa.addEventListener('change', async (e) => {
       const el = e.target;
-      if (el.dataset.mzRiga) {
-        el.disabled = true;
-        const tipo = el.dataset.mzRiga;
-        try {
-          const r = await messaggiApi('regole', { tipo, regole: { [el.dataset.regola]: el.value } });
-          if (r.errore) throw new Error(r.errore);
-          MZ.d.messaggi[tipo].valori = r.regole;
-          if (MZ.regole[tipo]) delete MZ.regole[tipo][el.dataset.regola];
-          avviso('Frequenza salvata');
-          if (MZ.tipo === tipo && MZ.tab !== 'messaggio') disegnaPannello();
-        } catch (x) { el.value = MZ.d.messaggi[tipo].valori[el.dataset.regola]; avviso(x.message); }
-        el.disabled = false;
-      } else if (el.dataset.mzRegola) {
-        (MZ.regole[MZ.tipo] ||= {})[el.dataset.mzRegola] = el.value;
-        $('#mz-conto').textContent = esitoFrequenza(); nota('Modifiche non ancora salvate.');
+      if (el.dataset.mzNum) {
+        // La fascia dopo, se era attaccata a questa, si sposta con lei.
+        const [, i, campo] = el.dataset.mzNum.split('.'), f = campo === 'al' && bozza().fasce, dopo = f && f[Number(i) + 1];
+        if (dopo && el.dataset.prima && dopo.dal === Number(el.dataset.prima) + 1 && f[i].al < dopo.al) {
+          dopo.dal = f[i].al + 1;
+          $('[data-mz-num="fasce.' + (Number(i) + 1) + '.dal"]').value = dopo.dal;
+          aggiornaFrequenza();
+        }
+        delete el.dataset.prima;
       } else if (el.dataset.mzScelta) {
         const s = el.dataset.mzScelta;
         if (s === 'gruppo') { MZ.gruppo[MZ.tipo] = el.value; MZ.passo = 0; schedaOra(); return; }
@@ -1824,7 +1878,12 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     });
     casa.addEventListener('input', (e) => {
       const el = e.target;
-      if (el.dataset.mzQuante) {
+      if (el.dataset.mzNum) {
+        const strada = el.dataset.mzNum.split('.'), campo = strada.pop(), dove = strada.reduce((x, k) => x[k], bozza());
+        if (campo === 'al' && !el.dataset.prima) el.dataset.prima = dove.al;
+        dove[campo] = campo === 'unita' ? el.value : el.value === '' ? null : Number(el.value);
+        aggiornaFrequenza();
+      } else if (el.dataset.mzQuante) {
         MZ.quante[el.dataset.mzQuante] = el.value;
         if (MZ.tipo === el.dataset.mzQuante && MZ.tab === 'ora') { const q = $('#mz-quante'); if (q) q.value = el.value; MZ.passo = 0; aggiornaOra(); }
       } else if (el.id === 'mz-quante') {
@@ -1875,6 +1934,19 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
           if (r.errore) throw new Error(r.errore);
           m.attivo = r.attivo;
           disegnaTabella(); disegnaPannello(); avviso(m.attivo ? 'Attivata' : 'Messa in pausa: da sola non parte più');
+        } else if (azione === 'aggiungi-fascia') {
+          const f = bozza().fasce, dal = (f.at(-1)?.al || 0) + 1;
+          if (dal > 365) { avviso('Le fasce arrivano già a 365 giorni.'); return; }
+          f.push({ dal, al: Math.min(365, dal + 29), n: 1, m: 7 });
+          schedaFrequenza('[data-mz-num="fasce.' + (f.length - 1) + '.al"]');
+        } else if (azione === 'togli-fascia') {
+          bozza().fasce.splice(Number(b.dataset.i), 1); schedaFrequenza('[data-mz="aggiungi-fascia"]');
+        } else if (azione === 'giorno') {
+          const v = bozza(), g = Number(b.dataset.i);
+          v.giorni = v.giorni.includes(g) ? v.giorni.filter((x) => x !== g) : [...v.giorni, g].sort();
+          b.setAttribute('aria-pressed', v.giorni.includes(g)); aggiornaFrequenza();
+        } else if (azione === 'partenza') {
+          MZ.regole[MZ.tipo] = copia(MZ.d.messaggi[MZ.tipo].partenza); schedaFrequenza('[data-mz="salva-regole"]');
         } else if (azione === 'salva-regole') {
           const r = await messaggiApi('regole', { tipo: MZ.tipo, regole: valori(MZ.tipo) });
           if (r.errore) throw new Error(r.errore);
@@ -1894,7 +1966,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
         } else if (azione === 'prova') {
           const v = testo(k);
           nota('Invio della prova…');
-          const r = await messaggiApi('prova', { chiave: k, oggetto: v.oggetto, testo: v.testo, sconto: Number(valori('offerta').sconto) });
+          const r = await messaggiApi('prova', { chiave: k, oggetto: v.oggetto, testo: v.testo, sconto: valori('offerta').sconto });
           nota(r.ok ? 'Prova partita: arriva al tuo indirizzo, con i dati di Andrea.' : r.errore);
         }
       } catch (x) { nota(x.message); if (azione !== 'salva-testo') avviso(x.message); }

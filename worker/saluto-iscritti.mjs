@@ -8,7 +8,7 @@
 //    Senza la regola di Email Routing per INDIRIZZO_RISPOSTE le risposte tornano indietro: prima la regola, poi il flusso.
 import { componiEmail, SITO_EMAIL } from './email.mjs';
 import { htmlInTesto, leggiPosta } from './entrate-esterne.mjs';
-import { AZIONI_MESSAGGI, FIRMA_SALUTO, leggiRegole, MESSAGGI, oreDi, paragrafi, riempi, TESTO_SALUTO } from './email-regole.mjs';
+import { attesaScritta, AZIONI_MESSAGGI, FIRMA_SALUTO, leggiRegole, orarioScritto, oreDi, paragrafi, riempi, TESTO_SALUTO } from './email-regole.mjs';
 
 export const TIPO_SALUTO = 'saluto';
 export const INDIRIZZO_RISPOSTE = 'carmine@ripetizionidianalisi.com';
@@ -70,8 +70,9 @@ export const DESTINATARI_ORA = `${ADATTI} AND NOT ${AVUTO}`;
 // Quanti, fra gli iscritti da quel giorno, restano fuori perché l'hanno già ricevuto (scritto accanto al gruppo).
 export const salutiGiaAvuti = (ar, dal) => ar.riga(`SELECT COUNT(*) AS n FROM utenti u WHERE ${ADATTI} AND ${AVUTO} AND u.creato >= ?`, dal)?.n || 0;
 
+// pausa: giorni della settimana spenti di seguito, in cui il saluto aspetta.
 // Iscritti da accodare: creati dopo l'accensione del flusso, passata l'attesa e da meno di tre giorni (oltre l'attesa, se è di giorni).
-export function candidatiSaluto(ar, ora, dal, ore = 1) {
+export function candidatiSaluto(ar, ora, dal, ore = 1, pausa = 0) {
   const finestra = ore >= 24 ? FINESTRA + ore * ORA : FINESTRA;
   const da = new Date(Math.max(Number(dal) || 0, ora - finestra)).toISOString();
   const a = new Date(ora - ore * ORA).toISOString();
@@ -79,7 +80,7 @@ export function candidatiSaluto(ar, ora, dal, ore = 1) {
   return ar.righe(`
     SELECT u.email, u.creato FROM utenti u
     WHERE ${DESTINATARI} AND u.creato BETWEEN ? AND ?
-    ORDER BY u.creato LIMIT 40`, da, a).map((r) => ({ ...r, scadenza: Date.parse(r.creato) + finestra + GIORNO }));
+    ORDER BY u.creato LIMIT 40`, da, a).map((r) => ({ ...r, scadenza: Date.parse(r.creato) + finestra + (1 + pausa) * GIORNO }));
 }
 
 // Invio una tantum agli iscritti di prima (richiesta di Carmine del 27/12/2026: «come si manda questa mail a tutti
@@ -289,15 +290,14 @@ const iscritti = (n) => n === 1 ? '1 iscritto' : nf.format(n) + ' iscritti';
 // Riquadro «Il saluto»: acceso o in pausa, invii di oggi, coda, invio una tantum agli iscritti di prima.
 function riquadroSaluto({ attivo, inviati, oggi = 0, coda = 0, recenti = [], regole }, esito) {
   // Attesa, quantità e orario si cambiano nella linguetta «Messaggi» (worker/email-regole.mjs).
-  const scelta = (id) => MESSAGGI.saluto.regole.find((r) => r.id === id).opzioni.find(([v]) => v === regole[id])?.[1] || regole[id];
-  const quando = scelta('attesa').toLowerCase(), orario = scelta('orario').toLowerCase(), ogniOra = Number(regole.oraria);
+  const quando = attesaScritta(regole), orario = orarioScritto(regole), ogniOra = regole.oraria;
   const m = /^(coda|tolti)-(\d+)$/.exec(esito);
   const messaggio = esito === 'conferma' ? 'Per mettere in coda il saluto serve la spunta sulla casella di conferma.'
     : esito === 'errore' ? 'L’invio non è partito. Riprova.'
     : m?.[1] === 'coda' ? (Number(m[2]) ? `Fatto: il saluto è in coda per ${iscritti(Number(m[2]))}.` : 'Nessun iscritto da aggiungere: in quel periodo lo hanno già avuto tutti quelli a cui spetta.')
     : m?.[1] === 'tolti' ? `Coda svuotata: ${iscritti(Number(m[2]))} in meno.` : '';
   const comando = (nome, testo, classe = 'secondario') => `<form method="post"><input type="hidden" name="azione" value="${nome}"><button class="${classe}">${testo}</button></form>`;
-  const giorniCoda = Math.ceil(coda / (ogniOra * oreDi(regole.orario)));
+  const giorniCoda = Math.ceil(coda / (ogniOra * oreDi(regole)) * 7 / regole.giorni.length);
   return `<section class="stato saluto"><h2>Il saluto</h2>
 ${messaggio ? `<p class="avviso" role="status">${esc(messaggio)}</p>` : ''}
 <div class="riga-stato"><span><span class="et${attivo ? '' : ' spento'}">${attivo ? 'Acceso' : 'In pausa'}</span> ${attivo

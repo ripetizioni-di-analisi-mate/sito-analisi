@@ -1155,3 +1155,10 @@ Frazioni sempre in colonna (anche negli esponenti); connettivi espliciti (quindi
 - **Registro**: filtri per periodo, giorno, email e modo (`da sola`, `Manda ora`: id che comincia con `ora/`), totali, acquisti nei 7 giorni dopo una di queste email (dice solo che sono vicini nel tempo).
 - Le richieste della dashboard passano da `POST /admin/risposte?messaggi=<azione>` (sessione admin e origine controllate in `gestisciRisposte`) e nell'archivio da `/promo-ora-<azione>`: così il file principale del Worker non è stato toccato.
 - Prove: `npm run test:saluto`. **Non provato dal vivo**: un «Manda ora» vero a studenti.
+
+## Frequenza delle email a fasce, con numeri liberi (27/12/2026, scelta di Carmine: versione «2» fra Calendario, Fasce e Tipo di studente)
+- Dashboard → «Email e risposte» → Messaggi: nella tabella la frequenza è scritta in una riga con il tasto «Cambia»; i menu con scelte fisse non ci sono più.
+- **Riprendi lo studio**: fasce «dal giorno … al giorno … di assenza, n email ogni m giorni» (da 1 a 365 giorni, mai più di una al giorno), con la striscia dei giorni. **Saluto**: ore o giorni dopo l'iscrizione, email all'ora. **Lega**: n email ogni m giorni (contati all'indietro da oggi, non più per settimana della lega) e posizioni minime perse. **Offerta**: sconto da 5 a 50. Per le prime tre anche giorni della settimana e ore. «Torna alla frequenza di partenza» rimette quella decisa il 27/12 (`partenza` in `MESSAGGI`).
+- Codice: `strumentiRegole()` in `worker/email-regole.mjs` (distribuzione dei giorni, controllo dei numeri, frasi) è senza variabili esterne perché la dashboard la inserisce nella pagina come sorgente. Regole salvate in `email_config` con `v: 2`; quelle dei vecchi menu si leggono ancora (`converti`) con gli stessi giorni.
+- Giorni spenti: il promemoria e il saluto aspettano il primo giorno acceso (`giorniSpentiPrima`, `pausaMassima`); più promemoria caduti nei giorni spenti diventano uno solo. L'avviso di lega aspetta finché dura la settimana della lega.
+- Prove: `npm run test:saluto`, `node --test strumenti/avvisi-lega.test.mjs`.

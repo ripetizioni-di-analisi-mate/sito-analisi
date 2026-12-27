@@ -15,7 +15,7 @@ import { candidatiOfferta24h, componiOfferta24h, consensi, DURATA, linkOfferta, 
 import { registraInviiEmail, storicoEmail } from './storico-email.mjs';
 import { flussoAttivo, SALITA } from './email-automatiche.mjs';
 import {
-  chiaviTesti, CON_SESSIONE, controllaTesto, FASI_STUDIO, GIORNI_DEI_PASSI, leggiRegole, leggiTesti, MESSAGGI, PASSO_FINO_A,
+  chiaviTesti, CON_SESSIONE, controllaTesto, FASI_STUDIO, leggiRegole, leggiTesti, MESSAGGI, regoleDiPartenza,
   salvaRegole, salvaTesto, testoOriginale, togliTesto, ULTIMA_ATTIVITA,
 } from './email-regole.mjs';
 
@@ -287,14 +287,14 @@ function quadro(ar, ora) {
   const aperto = lottoAperto(ar);
   return {
     messaggi: Object.fromEntries(Object.entries(MESSAGGI).map(([tipo, m]) => [tipo, {
-      ...m, attivo: m.interruttore ? flussoAttivo(ar, tipo) : null, valori: leggiRegole(ar, tipo),
+      ...m, attivo: m.interruttore ? flussoAttivo(ar, tipo) : null, valori: leggiRegole(ar, tipo), partenza: regoleDiPartenza(ar, tipo),
       gruppi: [...GRUPPI[tipo].map(([id, nome]) => ({
         id, nome, ...conta(tipo, id),
         ...(tipo === TIPO_SALUTO ? { gia: salutiGiaAvuti(ar, new Date(ora - Number(id.slice(1)) * GIORNO).toISOString()) } : {}),
       })), { id: ELENCO, nome: 'Scelgo io dall’elenco degli studenti' }],
     }])),
     originali: Object.fromEntries(chiaviTesti().map((k) => [k, testoOriginale(k)])),
-    testi: leggiTesti(ar), fasi: FASI_STUDIO, passi: GIORNI_DEI_PASSI, passoFinoA: PASSO_FINO_A,
+    testi: leggiTesti(ar), fasi: FASI_STUDIO,
     limiti: limiti(ar, ora), disponibile: Boolean(ar.env.RESEND_API_KEY),
     lotto: aperto ? statoLotto(ar, aperto) : null,
     risposte: { nuove: ar.riga('SELECT COUNT(*) AS n FROM saluto_risposte WHERE gestita IS NULL')?.n || 0 },
@@ -329,7 +329,7 @@ function esempio(chiave, testi, percentuale) {
 function componiEsempio(ar, c) {
   const chiave = String(c.chiave || ''), r = controllaTesto(chiave, c.oggetto, c.testo);
   if (r.errore) return r;
-  const percentuale = percentualeValida(c.sconto) || Number(leggiRegole(ar, 'offerta').sconto);
+  const percentuale = percentualeValida(c.sconto) || leggiRegole(ar, 'offerta').sconto;
   return { mail: esempio(chiave, r.originale ? {} : { [chiave]: { oggetto: r.oggetto, testo: r.testo } }, percentuale) };
 }
 
