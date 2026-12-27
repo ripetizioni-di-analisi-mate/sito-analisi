@@ -58,7 +58,7 @@ function datiRegalo(f: FormData) {
   return { da: f.get('regaloDa'), a: f.get('regaloA'), messaggio: f.get('regaloMessaggio'), consegna,
     ...(consegna === 'email' ? { email: f.get('regaloEmail'), giorno: f.get('regaloGiorno') || '' } : {}) };
 }
-const catalogo = regalo ? '/regala' : pref + '/prezzi';
+const catalogo = pref + '/prezzi';
 const aggiornaIndirizzo = preparaIndirizzo(form.querySelector<HTMLElement>('[data-campi-fattura]')!);
 const formatta = (centesimi: number) => (centesimi / 100).toLocaleString(es ? 'es-ES' : en ? 'en-IE' : 'it-IT', {style: 'currency', currency: 'EUR'});
 const messaggioRete = es ? 'No se ha podido establecer la conexión. Inténtalo de nuevo.' : en ? 'Could not connect. Please try again.' : 'Connessione non disponibile. Riprova.';
@@ -161,6 +161,8 @@ async function richiedi(rotta: string, dati?: Record<string,unknown>) {
 }
 
 async function preventivo() {
+  // Regali non più in vendita dal 27/12/2026 (richiesta di Carmine); l'esito di quelli già pagati resta leggibile.
+  if (regalo) throw new Error('I regali non sono più disponibili sul sito.');
   const d = await richiedi('preventivo', { ...selezione, lingua: es ? 'es' : en ? 'en' : 'it', ...(codice ? { codice } : {}), ...(regalo ? { regalo: true } : {}) });
   if (!d) return;
   esitoCodice(d.codice);
@@ -206,7 +208,7 @@ async function esito(sessione: string, tentativo = 0): Promise<void> {
   if (d.stato === 'pagato' && d.regalo) {
     try { sessionStorage.removeItem('biglietto-regalo'); } catch { /* facoltativo */ }
     stato.textContent = es ? 'Pago confirmado. El regalo está listo. En la tarjeta encontrarás el código y el enlace para el destinatario. También te hemos enviado un correo con esos datos.' : 'Pagamento confermato. Il regalo è pronto: nel biglietto trovi il codice e il link per chi lo riceve. Ti è arrivata anche un’email con gli stessi dati.';
-    mostraAzione(es ? 'Abrir la tarjeta de regalo (en italiano)' : 'Apri il biglietto del regalo', new URL(d.destinazione, location.origin).pathname.startsWith('/regalo/') ? d.destinazione : '/regala');
+    mostraAzione(es ? 'Abrir la tarjeta de regalo (en italiano)' : 'Apri il biglietto del regalo', new URL(d.destinazione, location.origin).pathname.startsWith('/regalo/') ? d.destinazione : '/regalo');
     try {
       const chiave = 'misurato-' + sessione;
       const misura = (window as any).misura;
@@ -234,7 +236,7 @@ async function esito(sessione: string, tentativo = 0): Promise<void> {
   }
   if (d.stato === 'scaduto') {
     stato.textContent = es ? 'La sesión de pago ha caducado. Vuelve al catálogo para empezar de nuevo.' : en ? 'This payment session has expired. Return to the catalogue to start again.' : 'La sessione di pagamento è scaduta. Puoi ripartire dal catalogo.';
-    mostraAzione(regalo ? 'Scegli il regalo' : es ? 'Ver asignaturas' : en ? 'Browse subjects' : 'Vai alle materie', catalogo);
+    mostraAzione(es ? 'Ver asignaturas' : en ? 'Browse subjects' : 'Vai alle materie', catalogo);
     return;
   }
   if (d.stato === 'fallito') {
@@ -283,7 +285,7 @@ async function apri() {
   } else stato.textContent = '';
   if (!['materia','videocorso','materie','video','post'].includes(tipo || '')) {
     stato.textContent = es ? 'Elige una asignatura o un curso para iniciar la compra.' : en ? 'Choose a subject or course to start your order.' : 'Scegli una materia o un videocorso per iniziare l’acquisto.';
-    mostraAzione(regalo ? 'Scegli il regalo' : es ? 'Ver asignaturas' : en ? 'Browse subjects' : 'Vai alle materie', catalogo);
+    mostraAzione(es ? 'Ver asignaturas' : en ? 'Browse subjects' : 'Vai alle materie', catalogo);
     return;
   }
   await preventivo();

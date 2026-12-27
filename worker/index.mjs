@@ -1286,6 +1286,8 @@ export default {
     }
 
     // ===== regali: apertura del regalo con il codice, elenco per Carmine (worker/regali.mjs) =====
+    // «Regala una materia» tolta da Carmine il 27/12/2026: i vecchi link alla pagina portano alla home
+    if (p === '/regala' || p === '/regala/') return Response.redirect(url.origin + '/', 302);
     if (p === '/api/regalo' || p === '/api/regalo/riscatta' || p === '/admin/regali') {
       const r = await gestisciRegali(req, env, p, { aDO, utenteCollegato, leggiCookie, leggiToken });
       if (r) return r;

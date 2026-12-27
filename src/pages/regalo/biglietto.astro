@@ -2,9 +2,8 @@
 // Biglietto del regalo per chi lo ha pagato (worker/regali.mjs): codice e link da consegnare, da stampare o inoltrare.
 // Si apre dopo il pagamento e dal tasto dell'email di conferma, /regalo/biglietto?c=CODICE. Solo italiano.
 import Base from '../../layouts/Base.astro';
-import { url } from '../../lib/url';
 ---
-<Base titolo="Biglietto del regalo" descrizione="Il biglietto del regalo, con il codice e il link per chi lo riceve." lingua="it" percorso={[{ titolo: 'Regala', href: url('/regala') }, { titolo: 'Biglietto' }]} seo={{ noindex: true, senzaInglese: true }}>
+<Base titolo="Biglietto del regalo" descrizione="Il biglietto del regalo, con il codice e il link per chi lo riceve." lingua="it" percorso={[{ titolo: 'Biglietto del regalo' }]} seo={{ noindex: true, senzaInglese: true }}>
   <div class="bg" id="biglietto-regalo">
     <p class="sopratitolo bg-schermo">Regali</p>
     <h1 class="bg-schermo">Il biglietto del regalo</h1>
@@ -33,7 +32,6 @@ import { url } from '../../lib/url';
         <a class="bottone-secondario" id="bg-whatsapp" target="_blank" rel="noopener">Invia su WhatsApp</a>
       </div>
       <p class="bg-nota">Chi riceve il regalo apre il link, entra con il suo account oppure ne crea uno gratuito, e conferma. Il regalo si apre una volta sola.</p>
-      <p class="bg-nota"><a href={url('/regala')}>Fai un altro regalo</a></p>
     </div>
   </div>
 
