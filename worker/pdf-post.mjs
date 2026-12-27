@@ -20,12 +20,28 @@
 //
 // Storia: 08/12 mattina limite di 5 post a scelta, 08/12 sera tutti gratis con l'account. La tabella post_scaricati
 // resta con i dati di allora e non viene più scritta.
-import { POST_PDF, CHIAVE_TUTTI_I_POST } from '../src/data/post-instagram.ts';
+import { POST_PDF, POST_IN_ATTESA, CHIAVE_TUTTI_I_POST } from '../src/data/post-instagram.ts';
 import { materieProprie } from './demo.mjs';
-import { instagramConfigurato, chiamaInstagram, nuovoCodiceCollegamento, scriviCodice, cercaCodiceNeiDm, seguePagina, haCommentato, elencoPost, PAGINA_INSTAGRAM } from './instagram.mjs';
+import { instagramConfigurato, chiamaInstagram, nuovoCodiceCollegamento, scriviCodice, cercaCodiceNeiDm, seguePagina, haCommentato, elencoPost, postRecenti, PAGINA_INSTAGRAM } from './instagram.mjs';
 
 const PER_SLUG = new Map(POST_PDF.map((p) => [p.slug, p]));
-export const postEsiste = (slug) => PER_SLUG.has(slug);
+// Post in attesa (27/12/2026, richiesta di Carmine): PDF e copertina sono già nel sito, il post su Instagram non è
+// ancora uscito. Restano nascosti finché il sito non trova fra gli ultimi post di Instagram quello che corrisponde
+// (stesso inizio della caption, stesso numero di immagini, uscito dal giorno `dal` in poi): allora registra il suo
+// codice nella tabella post_abbinati e il post vale come gli altri. Il controllo parte quando qualcuno apre la
+// pagina o chiede il PDF, al massimo una volta ogni CONTROLLO_OGNI, e solo finché c'è un post in attesa.
+const IN_ATTESA = new Map(POST_IN_ATTESA.filter((p) => !PER_SLUG.has(p.slug)).map((p) => [p.slug, p]));
+const GIA_USATI = new Set(POST_PDF.map((p) => p.ig));
+export const CONTROLLO_OGNI = 45 * 1000;
+export const postEsiste = (slug) => PER_SLUG.has(slug) || IN_ATTESA.has(slug);
+const piano = (x) => String(x ?? '').normalize('NFKC').toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim();
+// Il post di Instagram che corrisponde a un post in attesa, fra quelli non ancora usati.
+export function postCheCorrisponde(attesa, recenti, usati = new Set()) {
+  const inizio = piano(attesa.caption), dal = Date.parse(attesa.dal + 'T00:00:00+01:00') || 0;
+  if (!inizio) return null;
+  return recenti.find((m) => !usati.has(m.shortcode) && !GIA_USATI.has(m.shortcode) && m.tipo === 'CAROUSEL_ALBUM'
+    && (!m.quando || m.quando >= dal) && piano(m.caption).startsWith(inizio) && (m.slide === null || m.slide === attesa.slide)) || null;
+}
 // Controlli su Instagram ammessi in un giorno per account (collegamento e download insieme).
 export const CONTROLLI_AL_GIORNO = 80;
 const DURATA_CODICE = 24 * 3600 * 1000;
@@ -47,6 +63,10 @@ export function creaTabellePdfPost(sql) {
     email TEXT NOT NULL, giorno TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (email, giorno));`);
   // codice breve del post → numero del post per le chiamate a Instagram
   sql.exec(`CREATE TABLE IF NOT EXISTS ig_media (shortcode TEXT PRIMARY KEY, media_id TEXT NOT NULL);`);
+  // post in attesa abbinati al post uscito su Instagram, e ora dell'ultimo controllo (chiave 'controllo')
+  sql.exec(`CREATE TABLE IF NOT EXISTS post_abbinati (
+    slug TEXT PRIMARY KEY, shortcode TEXT NOT NULL UNIQUE, media_id TEXT NOT NULL, creato TEXT NOT NULL);`);
+  sql.exec(`CREATE TABLE IF NOT EXISTS post_note (chiave TEXT PRIMARY KEY, valore TEXT NOT NULL);`);
 }
 
 const oggi = () => new Date().toISOString().slice(0, 10);
@@ -98,6 +118,19 @@ export function archivioPdfPost(o, p, c) {
     case '/pdfpost-media-salva': // { righe: [[shortcode, media_id], …] }
       for (const [s, m] of c.righe || []) o.sql.exec('INSERT INTO ig_media (shortcode, media_id) VALUES (?, ?) ON CONFLICT(shortcode) DO UPDATE SET media_id = excluded.media_id', s, m);
       return { ok: true };
+    case '/pdfpost-abbinati': // → { abbinati: [{ slug, shortcode, media_id, creato }] }
+      return { abbinati: o.righe('SELECT slug, shortcode, media_id, creato FROM post_abbinati') };
+    case '/pdfpost-controllo': { // { ora, ogni } → { via }: vero una volta ogni `ogni` millisecondi
+      const ultimo = Number(o.riga("SELECT valore FROM post_note WHERE chiave = 'controllo'")?.valore || 0);
+      if (c.ora - ultimo < c.ogni) return { via: false };
+      o.sql.exec("INSERT INTO post_note (chiave, valore) VALUES ('controllo', ?) ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore", String(c.ora));
+      return { via: true };
+    }
+    case '/pdfpost-abbina': // { slug, shortcode, media_id }: il post in attesa è uscito su Instagram
+      if (!IN_ATTESA.has(c.slug)) return { errore: 'post' };
+      o.sql.exec('INSERT OR IGNORE INTO post_abbinati (slug, shortcode, media_id, creato) VALUES (?, ?, ?, ?)', c.slug, c.shortcode, c.media_id, new Date().toISOString());
+      o.sql.exec('INSERT INTO ig_media (shortcode, media_id) VALUES (?, ?) ON CONFLICT(shortcode) DO UPDATE SET media_id = excluded.media_id', c.shortcode, c.media_id);
+      return { ok: true };
     case '/pdfpost-numeri': // per la pagina di prova della dashboard
       return {
         collegati: o.riga('SELECT count(*) AS n FROM ig_collegamenti').n,
@@ -122,8 +155,37 @@ export const haUnAcquisto = (io) => Boolean(materieProprie(io).some((m) => m !==
 const senzaRequisiti = (env, io) =>
   modoPdfPost(env, io) === 'libero' || Boolean(io?.materie?.includes(CHIAVE_TUTTI_I_POST)) || haUnAcquisto(io) || Boolean(io?.gm && interruttore(env) === '1');
 
-// Stato per la pagina /post-instagram.
+// I post in attesa già usciti su Instagram: Map slug → { shortcode, media_id }. Se ne manca qualcuno e l'ultimo
+// controllo è abbastanza vecchio, guarda gli ultimi post di Instagram e registra quelli che corrispondono.
+export async function abbinatiPost(env, h) {
+  const mappa = new Map();
+  if (!IN_ATTESA.size) return mappa;
+  const s = await h.archivio('/pdfpost-abbinati', {});
+  for (const a of s.abbinati || []) if (IN_ATTESA.has(a.slug)) mappa.set(a.slug, a);
+  const mancanti = [...IN_ATTESA.values()].filter((p) => !mappa.has(p.slug));
+  if (!mancanti.length || !instagramConfigurato(env)) return mappa;
+  if (!(await h.archivio('/pdfpost-controllo', { ora: Date.now(), ogni: CONTROLLO_OGNI })).via) return mappa;
+  try {
+    const recenti = await postRecenti(env);
+    const usati = new Set([...mappa.values()].map((a) => a.shortcode));
+    for (const p of mancanti) {
+      const m = postCheCorrisponde(p, recenti, usati);
+      if (!m) continue;
+      const r = await h.archivio('/pdfpost-abbina', { slug: p.slug, shortcode: m.shortcode, media_id: m.id });
+      if (r.ok) { usati.add(m.shortcode); mappa.set(p.slug, { slug: p.slug, shortcode: m.shortcode, media_id: m.id }); console.log('pdf-post abbinato', p.slug, m.shortcode); }
+    }
+  } catch (e) { console.log('pdf-post abbinati', e.message); }
+  return mappa;
+}
+
+// Stato per la pagina /post-instagram. `abbinati` (slug → codice del post) c'è solo se un post in attesa è uscito:
+// la pagina lo usa per mostrare la sua riga.
 export async function statoPdfPost(env, io, h) {
+  const stato = await statoAccount(env, io, h);
+  const abbinati = await abbinatiPost(env, h).catch(() => new Map());
+  return abbinati.size ? { ...stato, abbinati: Object.fromEntries([...abbinati].map(([slug, a]) => [slug, a.shortcode])) } : stato;
+}
+async function statoAccount(env, io, h) {
   if (!io) return { collegato: false, modo: modoPdfPost(env, null) };
   if (senzaRequisiti(env, io)) {
     const modo = modoPdfPost(env, io);
@@ -169,8 +231,15 @@ async function numeroDelPost(env, shortcode, h) {
 // I requisiti per scaricare il PDF di un post. { ok: true } oppure { ok: false, manca: [...] } con
 // 'collegamento', 'segui', 'commento'; oppure { ok: false, errore: 'instagram' | 'troppi' | 'post' }.
 export async function verificaPost(env, io, slug, h) {
-  const post = PER_SLUG.get(slug);
-  if (!post) return { ok: false, errore: 'post' };
+  let post = PER_SLUG.get(slug);
+  if (!post) {
+    // post in attesa: vale solo dopo che è uscito su Instagram
+    const attesa = IN_ATTESA.get(slug);
+    if (!attesa) return { ok: false, errore: 'post' };
+    const abbinato = (await abbinatiPost(env, h).catch(() => new Map())).get(slug);
+    if (!abbinato) return { ok: false, errore: 'attesa' };
+    post = { ...attesa, ig: abbinato.shortcode };
+  }
   if (senzaRequisiti(env, io)) return { ok: true };
   const s = await h.archivio('/pdfpost-stato', { email: io.email });
   if (!s.collegamento) return { ok: false, manca: ['collegamento'] };
@@ -216,9 +285,14 @@ export async function provaInstagram(env, h) {
     } catch (e) { esito = `la chiave c'è ma Instagram non risponde: ${String(e.message).replace(/[<>&]/g, '')}`; }
   }
   const n = await h.archivio('/pdfpost-numeri', {});
+  const usciti = await abbinatiPost(env, h).catch(() => new Map());
+  const pulito = (x) => String(x).replace(/[<>&"]/g, '');
+  const attesa = [...IN_ATTESA.values()].map((p) => `${pulito(p.titolo)}: ${usciti.has(p.slug)
+    ? `uscito, <a href="https://www.instagram.com/p/${pulito(usciti.get(p.slug).shortcode)}/">post su Instagram</a>, PDF visibile nel sito`
+    : 'in attesa del post su Instagram, PDF nascosto'}`).join('<br>') || 'nessuno';
   const stato = { 0: 'spento (i PDF si scaricano con il solo account)', gm: 'attivo solo per gli account GM (prova)', 1: 'attivo per tutti' }[interruttore(env)] || interruttore(env);
   return new Response(`<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Collegamento con Instagram</title>
 <body style="font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem"><h1 style="font-size:1.4rem">Collegamento con Instagram</h1>
-<table>${riga('Accesso a Instagram', esito)}${riga('PDF dei post', stato)}${riga('Profili collegati', n.collegati)}${riga('Commenti registrati', n.sbloccati)}</table>
+<table>${riga('Accesso a Instagram', esito)}${riga('PDF dei post', stato)}${riga('Profili collegati', n.collegati)}${riga('Commenti registrati', n.sbloccati)}${riga('Post caricati prima dell’uscita', attesa)}</table>
 <p><a href="/admin/sito">Torna alla dashboard</a></p></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 }

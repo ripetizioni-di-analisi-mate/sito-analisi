@@ -132,3 +132,18 @@ export async function elencoPost(env) {
   }
   return righe;
 }
+
+// Gli ultimi post pubblicati, con la caption e il numero di immagini (27/12/2026: servono ad abbinare i post in
+// attesa di worker/pdf-post.mjs). `slide` è null se Instagram non dice quante immagini ha il post; `quando` è 0 se
+// la data non si legge. Se Instagram rifiuta la richiesta con le immagini, si ripete senza.
+export async function postRecenti(env, quanti = 12) {
+  const campi = 'id,shortcode,caption,media_type,timestamp';
+  let r;
+  try { r = await chiamaInstagram(env, '/me/media', { fields: campi + ',children{id}', limit: quanti }); }
+  catch (e) { r = await chiamaInstagram(env, '/me/media', { fields: campi, limit: quanti }); }
+  return (r.data || []).filter((m) => m.shortcode && m.id).map((m) => ({
+    id: String(m.id), shortcode: String(m.shortcode), caption: String(m.caption || ''), tipo: String(m.media_type || ''),
+    quando: Date.parse(String(m.timestamp || '').replace(/([+-]\d{2})(\d{2})$/, '$1:$2')) || 0,
+    slide: Array.isArray(m.children?.data) ? m.children.data.length : null,
+  }));
+}

@@ -7,12 +7,15 @@
 // aver commentato sotto quel post. Lo studente collega una volta il suo profilo (codice da mandare in DM) e poi il
 // sito controlla da solo a ogni download. La pagina nasce nella versione «libera» e passa a quella con Instagram
 // solo se GET /api/post-pdf risponde modo = 'instagram' (classe html.pp-instagram).
+// Post in attesa (27/12/2026, POST_IN_ATTESA): la riga è nella pagina ma nascosta (classe pp-in-attesa) finché
+// GET /api/post-pdf non la elenca in `abbinati`, cioè finché il post non è uscito su Instagram.
 // Solo italiano. Elenco in src/data/post-instagram.ts.
 import Base from '../layouts/Base.astro';
-import { CATEGORIE_POST, POST_PDF, PAGINA_POST, PROFILO_INSTAGRAM, copertinaPost, dataPost, linkInstagram, pdfPost } from '../data/post-instagram';
+import { CATEGORIE_POST, POST_PDF, POST_IN_ATTESA, PAGINA_POST, PROFILO_INSTAGRAM, copertinaPost, dataPost, linkInstagram, pdfPost } from '../data/post-instagram';
 import { url } from '../lib/url';
 
 const post = [...POST_PDF].sort((a, b) => b.data.localeCompare(a.data));
+const attesa = POST_IN_ATTESA.filter((p) => !POST_PDF.some((x) => x.slug === p.slug));
 const categorie = CATEGORIE_POST.map((c) => ({ nome: c, n: post.filter((p) => p.categoria === c).length })).filter((c) => c.n);
 const pagineTotali = post.reduce((n, p) => n + p.pagine, 0);
 const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
@@ -26,7 +29,7 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
 >
   <p class="sopratitolo">Gratis con un account</p>
   <h1>PDF dei post di Instagram</h1>
-  <p class="sommario">I caroselli pubblicati su <a href="https://www.instagram.com/ripetizioni_di_analisi_mate/" rel="noopener">Instagram</a>, ciascuno in un PDF da salvare o stampare: {post.length} post, {pagineTotali} pagine. <span class="pp-solo-libero" data-pp-libero>Con l’account gratuito si scaricano tutti.</span><span class="pp-solo-ig">Per scaricare un PDF: segui la pagina Instagram e commenta sotto il suo post. Se hai fatto un acquisto sul sito, li puoi avere tutti subito.</span></p>
+  <p class="sommario">I caroselli pubblicati su <a href="https://www.instagram.com/ripetizioni_di_analisi_mate/" rel="noopener">Instagram</a>, ciascuno in un PDF da salvare o stampare: <span data-pp-n>{post.length}</span> post, <span data-pp-pagine>{pagineTotali}</span> pagine. <span class="pp-solo-libero" data-pp-libero>Con l’account gratuito si scaricano tutti.</span><span class="pp-solo-ig">Per scaricare un PDF: segui la pagina Instagram e commenta sotto il suo post. Se hai fatto un acquisto sul sito, li puoi avere tutti subito.</span></p>
 
   <section class="pp-ig" data-pp-collega hidden>
     <h2>Collega il tuo Instagram</h2>
@@ -58,6 +61,20 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
   </div>
 
   <ul class="pp-elenco" data-pp-elenco>
+    {attesa.map((p) => (
+      <li class="pp-voce pp-in-attesa" id={p.slug} data-pagine={p.pagine} data-cat={p.categoria} data-testo={`${p.titolo} ${p.descrizione} ${p.categoria}`.toLowerCase()}>
+        <img class="pp-copertina" src={copertinaPost(p.slug)} alt="" width="640" height="800" loading="lazy" decoding="async" />
+        <div class="pp-testo">
+          <p class="pp-cat">{p.categoria}</p>
+          <h2>{p.titolo}</h2>
+          <p class="pp-descr">{p.descrizione}</p>
+          <p class="pp-dati">{p.pagine} pagine · {dataPost(p.data)}</p>
+          <a class="pp-scarica solo-collegati" href={pdfPost(p.slug)}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg><span>Scarica il PDF</span></a>
+          <div class="pp-manca" data-pp-manca hidden></div>
+          <a class="pp-scarica solo-ospiti" href={`/accedi?nuovo=1&dopo=${dopo(p.slug)}`}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg>Scarica il PDF</a>
+        </div>
+      </li>
+    ))}
     {post.map((p, i) => (
       <li class="pp-voce" id={p.slug} data-ig={linkInstagram(p)} data-cat={p.categoria} data-testo={`${p.titolo} ${p.descrizione} ${p.categoria}`.toLowerCase()}>
         <img class="pp-copertina" src={copertinaPost(p.slug)} alt="" width="640" height="800" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
@@ -91,7 +108,7 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
       const parole = piano(cerca.value).split(/\s+/).filter(Boolean);
       let visibili = 0;
       voci.forEach((v, i) => {
-        const ok = (!cat || v.dataset.cat === cat) && parole.every((p) => testi[i].includes(p));
+        const ok = !v.classList.contains('pp-in-attesa') && (!cat || v.dataset.cat === cat) && parole.every((p) => testi[i].includes(p));
         v.hidden = !ok;
         if (ok) visibili++;
       });
@@ -121,7 +138,22 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
       return r.json();
     };
     const dici = (testo, tipo) => { esito.textContent = testo; esito.dataset.tipo = tipo || ''; esito.hidden = !testo; };
+    // Post in attesa usciti su Instagram: la riga compare e i conteggi si aggiornano.
+    const piu = (el, n) => { if (el) el.textContent = String((parseInt(el.textContent, 10) || 0) + n); };
+    const scopri = () => {
+      for (const [slug, codice] of Object.entries((stato && stato.abbinati) || {})) {
+        const voce = document.getElementById(slug);
+        if (!voce || !voce.classList.contains('pp-in-attesa') || !/^[\w-]+$/.test(codice)) continue;
+        voce.dataset.ig = 'https://www.instagram.com/p/' + codice + '/';
+        voce.classList.remove('pp-in-attesa');
+        piu(document.querySelector('[data-pp-n]'), 1);
+        piu(document.querySelector('[data-pp-pagine]'), Number(voce.dataset.pagine) || 0);
+        for (const b of document.querySelectorAll('[data-pp-cat]')) if (!b.dataset.ppCat || b.dataset.ppCat === voce.dataset.cat) piu(b.querySelector('span'), 1);
+        if (location.hash === '#' + slug) voce.scrollIntoView({ block: 'center' });
+      }
+    };
     const mostra = () => {
+      scopri();
       const serve = stato && stato.modo === 'instagram' && stato.collegato && !stato.tutti;
       radice.classList.toggle('pp-instagram', Boolean(stato && stato.modo === 'instagram' && !stato.tutti));
       // chi ha una materia nell'account scarica tutto senza follow né commento (13/12/2026)
@@ -296,7 +328,7 @@ const dopo = (slug: string) => encodeURIComponent(`${PAGINA_POST}#${slug}`);
   .pp-elenco { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; gap: 0; }
   @media (min-width: 58rem) { .pp-elenco { grid-template-columns: 1fr 1fr; column-gap: 2.2rem; } }
   .pp-voce { display: flex; gap: 0.95rem; padding: 1rem 0; border-bottom: 1px solid var(--riga); scroll-margin-top: 5rem; }
-  .pp-voce[hidden] { display: none; }
+  .pp-voce[hidden], .pp-voce.pp-in-attesa { display: none; }
   .pp-voce:target { background: color-mix(in srgb, var(--azione) 7%, transparent); box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--azione) 7%, transparent); border-radius: 4px; }
   .pp-copertina { flex: 0 0 auto; width: 6.4rem; height: 8rem; object-fit: cover; border: 1px solid var(--riga); border-radius: 6px; background: #fff; }
   .pp-testo { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }

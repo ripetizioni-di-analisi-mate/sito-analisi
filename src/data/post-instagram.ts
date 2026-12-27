@@ -20,6 +20,24 @@ export interface PostPdf {
   pagine: number;
 }
 
+// Post in attesa (27/12/2026, richiesta di Carmine: «un archivio che controlla i post pubblicati, li associa al
+// materiale interno e, quando corrispondono, pubblica quel post anche sul sito»). Prima di pubblicare un post su
+// Instagram si caricano PDF e copertina e si aggiunge qui una riga, senza il codice `ig`, che ancora non esiste.
+// La riga resta nascosta nella pagina. Il sito guarda gli ultimi post di Instagram (worker/pdf-post.mjs,
+// `abbinatiPost`) e, quando ne trova uno che comincia con `caption` e ha `slide` immagini, registra il suo codice:
+// da quel momento il post compare in /post-instagram e il PDF si scarica, senza una nuova pubblicazione del sito.
+// `caption` = l'inizio della caption, uguale a quello del post (maiuscole e spazi non contano);
+// `slide` = numero di immagini del carosello; `dal` = giorno da cui il post può uscire (i post più vecchi non valgono).
+// Alla pubblicazione successiva del sito la riga si sposta in POST_PDF con il suo `ig` e si toglie da qui.
+export interface PostInAttesa extends Omit<PostPdf, 'ig'> {
+  caption: string;
+  slide: number;
+  dal: string;
+}
+export const POST_IN_ATTESA: PostInAttesa[] = [
+  { slug: 'eserciziario-limiti', data: '2026-12-27', dal: '2026-12-27', slide: 10, caption: '200 limiti in ordine di difficoltà: forme determinate, forme indeterminate, limiti notevoli, sviluppi di Taylor.', pagine: 36, categoria: 'Analisi 1', titolo: 'Eserciziario sui limiti', descrizione: '200 limiti in ordine di difficoltà, dalle forme determinate agli sviluppi di Taylor, tutti svolti e spiegati.' },
+];
+
 export const POST_PDF: PostPdf[] = [
   { slug: 'esercitazione-3-esame-scritto-analisi-1', data: '2026-12-26', ig: 'DhaXlBroQRX', pagine: 67, categoria: 'Analisi 1', titolo: 'Esercitazione n. 3 per l’esame scritto di Analisi 1', descrizione: '40 esercizi e 24 domande di teoria su estremo superiore, funzioni continue, derivabilità, massimi e minimi, asintoti, aree, somma di una serie e convergenza con parametro, tutti svolti.' },
   { slug: 'fisica-del-liceo-formulario', data: '2026-12-22', ig: 'DhQO87PIbx1', pagine: 16, categoria: 'Liceo', titolo: 'La Fisica del liceo in una pagina: il formulario', descrizione: 'Le formule dei cinque anni di fisica del liceo in una pagina, poi una pagina per argomento con la spiegazione, le formule, un disegno e gli esempi con i numeri.' },
