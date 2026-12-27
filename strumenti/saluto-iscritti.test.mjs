@@ -349,7 +349,8 @@ test('messaggi: solo l’amministratore, dalla dashboard', async (t) => {
   assert.equal(await b.messaggi('inventata'), 404);
   const q = await b.messaggi('quadro');
   assert.deepEqual(Object.keys(q.messaggi), ['studio', 'saluto', 'lega', 'offerta']);
-  assert.deepEqual(q.messaggi.studio.valori, { primo: 'pausa', poi: 'alterni', fino: '56', orario: '8-21' });
+  assert.deepEqual(q.messaggi.studio.valori, { fasce: [{ dal: 1, al: 30, n: 5, m: 7 }, { dal: 31, al: 56, n: 1, m: 2 }], giorni: [1, 2, 3, 4, 5, 6, 7], dalle: 8, alle: 21 });
+  assert.deepEqual(q.messaggi.studio.partenza, q.messaggi.studio.valori);
   assert.equal(q.messaggi.offerta.attivo, null);
 });
 
@@ -378,8 +379,8 @@ test('il testo del saluto si cambia, si prova e torna originale', async (t) => {
 test('le regole del saluto valgono dal giro dopo', async (t) => {
   const b = banco(t);
   await b.messaggi('interruttore', { tipo: 'saluto', attivo: true });
-  assert.equal((await b.messaggi('regole', { tipo: 'saluto', regole: { attesa: '2' } })).errore, 'Regola non valida.');
-  assert.equal((await b.messaggi('regole', { tipo: 'saluto', regole: { attesa: '3', oraria: '10', orario: '17-21' } })).regole.oraria, '10');
+  assert.equal((await b.messaggi('regole', { tipo: 'saluto', regole: { attesa: 90 } })).errore, 'Le ore di attesa vanno da 1 a 72.');
+  assert.equal((await b.messaggi('regole', { tipo: 'saluto', regole: { attesa: 3, oraria: 10, dalle: 17, alle: 21 } })).regole.oraria, 10);
   for (let i = 0; i < 25; i++) b.utente(`n${i}@esempio.test`);
   b.avanza(2 * ORA); await b.giro(); // 13 in Italia, attesa non passata
   b.avanza(2 * ORA); await b.giro(); // 15 in Italia: attesa passata, orario no
@@ -475,7 +476,7 @@ test('manda ora: l’offerta arriva solo a chi ha dato il consenso e lo sconto �
   for (const e of ['si', 'no', 'revoca', 'sospeso']) b.utente(e + '@esempio.test');
   for (const e of ['si', 'revoca', 'sospeso']) b.db.prepare('INSERT INTO email_preferenze (email, confermato, revocato) VALUES (?, ?, ?)').run(e + '@esempio.test', b.ora, e === 'revoca' ? b.ora : null);
   b.db.prepare("UPDATE utenti SET sospeso = '2026-12-20' WHERE email = 'sospeso@esempio.test'").run();
-  await b.messaggi('regole', { tipo: 'offerta', regole: { sconto: '20' } });
+  await b.messaggi('regole', { tipo: 'offerta', regole: { sconto: 20 } });
   const r = await mandaTutto(b, { tipo: 'offerta', gruppo: 'elenco', emails: ['si@esempio.test', 'no@esempio.test', 'revoca@esempio.test', 'sospeso@esempio.test'] });
   assert.equal(r.lotto.totale, 1);
   const m = b.blocchi[0].email[0];
@@ -520,11 +521,31 @@ test('manda ora: promemoria adatto all’assenza o scelto, mai il congedo; per l
 test('la frequenza dei promemoria segue le regole salvate', async (t) => {
   const b = banco(t);
   b.env.EMAIL_MAX_GIORNO = '1000'; b.env.STUDIO_MAX_GIORNO = '500';
-  await b.messaggi('regole', { tipo: 'studio', regole: { primo: 'settimana', poi: 'nessuna', fino: '30', orario: '9-13' } });
+  await b.messaggi('regole', { tipo: 'studio', regole: { fasce: [{ dal: 1, al: 30, n: 1, m: 7 }], dalle: 9, alle: 13 } });
   b.utente('uno@esempio.test');
   const giorni = [];
   for (let h = 0; h < 40 * 24; h++) { b.avanza(ORA); const n = b.invii.length; await b.giro(); if (b.invii.length > n) giorni.push([Math.floor(b.ora / GIORNO) - Math.floor((b.ora - (h + 1) * ORA) / GIORNO), new Date(b.ora).getUTCHours()]); }
   assert.deepEqual(giorni.map(([g]) => g), [7, 14, 21, 28]);
   for (const [, h] of giorni) assert.ok(h >= 8 && h < 12, 'fra le 9 e le 13 italiane');
   assert.match(b.invii.at(-1).text, /ultima email di promemoria/);
+});
+
+test('nei giorni della settimana spenti il promemoria e il saluto aspettano il primo giorno acceso', async (t) => {
+  const b = banco(t);
+  b.env.EMAIL_MAX_GIORNO = '1000'; b.env.STUDIO_MAX_GIORNO = '500';
+  await b.messaggi('regole', { tipo: 'studio', regole: { fasce: [{ dal: 1, al: 10, n: 1, m: 2 }], giorni: [1, 2, 3, 4, 5] } });
+  b.utente('uno@esempio.test'); // mercoledì 23: i giorni 4 (domenica) e 10 (sabato) sono spenti
+  const giorni = [];
+  for (let h = 0; h < 20 * 24; h++) { b.avanza(ORA); const n = b.invii.length; await b.giro(); if (b.invii.length > n) giorni.push(Math.round((b.ora - Date.parse('2026-12-23T07:00:00Z')) / GIORNO)); }
+  assert.deepEqual(giorni, [2, 5, 6, 8, 12]);
+  assert.match(b.invii.at(-1).text, /ultima email di promemoria/);
+
+  // 12 gennaio, martedì: con il saluto acceso solo il lunedì chi si iscrive ora lo riceve il 18, non lo perde.
+  await b.messaggi('interruttore', { tipo: 'studio', attivo: false });
+  await b.messaggi('interruttore', { tipo: 'saluto', attivo: true });
+  await b.messaggi('regole', { tipo: 'saluto', regole: { giorni: [1] } });
+  b.avanza(ORA); b.utente('nuovo@esempio.test');
+  let quando = 0;
+  for (let h = 0; h < 8 * 24 && !quando; h++) { b.avanza(ORA); await b.giro(); if (b.invii.at(-1).to[0] === 'nuovo@esempio.test') quando = b.ora; }
+  assert.equal(new Date(quando).toISOString().slice(0, 10), '2027-01-18');
 });

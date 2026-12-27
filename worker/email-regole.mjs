@@ -1,6 +1,6 @@
 // Messaggi del sito modificabili dalla dashboard (27/12/2026, richiesta di Carmine: frequenza e testo di ogni email
 // indicati e modificabili dalla dashboard, qualunque sia il tipo; versione C «Tabella»).
-// Qui stanno l'elenco dei quattro messaggi, le regole di frequenza fra cui scegliere, i testi originali e quelli
+// Qui stanno l'elenco dei quattro messaggi, le regole di frequenza, i testi originali e quelli
 // salvati da Carmine. Un testo non modificato resta quello scritto nel codice. L'invio immediato sta in email-ora.mjs.
 import { FASI, GIORNO_ULTIMA, TESTI_PROMEMORIA } from './promemoria-testi.mjs';
 
@@ -16,58 +16,94 @@ export const CON_SESSIONE = `LEFT JOIN sessioni s ON s.id = (SELECT id FROM sess
   WHERE email = u.email AND materia IS NOT NULL AND argomento IS NOT NULL ORDER BY ultimo DESC LIMIT 1)`;
 
 // ---------- frequenza ----------
-// Giorni di assenza in cui parte il promemoria di studio.
-const PASSI = {
-  giorno: ['Una al giorno', () => true],
-  pausa: ['Una al giorno, con una pausa ogni 2-3 giorni', (g) => g % 7 !== 3 && g % 7 !== 0],
-  alterni: ['Un giorno sì e uno no', (g) => g % 2 === 0],
-  tre: ['Una ogni 3 giorni', (g) => g % 3 === 0],
-  settimana: ['Una a settimana', (g) => g % 7 === 0],
-  nessuna: ['Nessuna', () => false],
-};
-export const PASSO_FINO_A = 30; // «Dal 1º al 30º giorno», poi vale la seconda regola
-const MASSIMO_GIORNI = 90;
-export const GIORNI_DEI_PASSI = Object.fromEntries(Object.entries(PASSI).map(([id, [, vale]]) =>
-  [id, Array.from({ length: MASSIMO_GIORNI }, (_, i) => i + 1).filter(vale)]));
-const opzioniPassi = Object.entries(PASSI).map(([id, [nome]]) => [id, nome]);
-const ORARI = [['8-21', 'Dalle 8 alle 21'], ['9-13', 'Dalle 9 alle 13'], ['14-20', 'Dalle 14 alle 20'], ['17-21', 'Dalle 17 alle 21']];
-const senza = (r) => r.map(([id]) => id);
+// Regole libere (27/12/2026, versione «2 · Fasce» scelta da Carmine): numeri, giorni della settimana e ore li scrive lui.
+// studio: { fasce: [{ dal, al, n, m }] } = dal giorno «dal» al giorno «al» di assenza, n email ogni m giorni;
+// saluto: { attesa, unita, oraria }; lega: { n, m, posizioni }; offerta: { sconto }.
+// Le prime tre hanno anche { giorni: [1..7, 1 = lunedì], dalle, alle }: quando può partire l'email, in ora italiana.
+// Funzione senza variabili esterne: la usano il Worker e, inserita come sorgente nella pagina, la dashboard.
+export function strumentiRegole() {
+  const intero = (x, da, a) => Number.isInteger(x) && x >= da && x <= a;
+  // Email distribuite nella fascia: con 5 ogni 7 cadono nei giorni 1, 2, 4, 5, 6, 8, 9, …; con 1 ogni 3 nei giorni 3, 6, 9, …
+  function giorniDelleFasce(fasce) {
+    const giorni = [];
+    for (const { dal, al, n, m } of fasce) {
+      const k = n > 1 ? n : 0, quante = (g) => Math.floor((g * n + k) / m);
+      for (let g = 1; g <= al - dal + 1; g++) if (quante(g) > quante(g - 1)) giorni.push(dal + g - 1);
+    }
+    return giorni;
+  }
+  // Che cosa non va in una regola; stringa vuota se si può salvare.
+  function problema(tipo, r) {
+    if (!r || typeof r !== 'object') return 'Regola non valida.';
+    if (tipo === 'offerta') return intero(r.sconto, 5, 50) ? '' : 'Lo sconto va da 5 a 50, senza decimali.';
+    if (tipo === 'studio') {
+      if (!Array.isArray(r.fasce) || r.fasce.length > 20) return 'Regola non valida.';
+      if (!r.fasce.length) return 'Serve almeno una fascia. Per fermare queste email c’è l’interruttore in alto.';
+      for (let i = 0; i < r.fasce.length; i++) {
+        const f = r.fasce[i] || {}, prima = r.fasce[i - 1], nome = 'Fascia ' + (i + 1) + ': ';
+        if (!intero(f.dal, 1, 365) || !intero(f.al, 1, 365)) return nome + 'i giorni di assenza vanno da 1 a 365.';
+        if (f.al < f.dal) return nome + 'l’ultimo giorno viene prima del primo.';
+        if (!intero(f.n, 1, 30) || !intero(f.m, 1, 30)) return nome + 'il numero di email e quello dei giorni vanno da 1 a 30.';
+        if (f.n > f.m) return nome + 'si può mandare al massimo una email al giorno, quindi ' + f.n + ' email ogni ' + f.m + ' giorni sono troppe.';
+        if (prima && f.dal <= prima.al) return nome + 'deve cominciare dopo il giorno ' + prima.al + ', che è già nella fascia precedente.';
+      }
+    } else if (tipo === 'saluto') {
+      if (!['ore', 'giorni'].includes(r.unita)) return 'Regola non valida.';
+      if (!intero(r.attesa, 1, r.unita === 'ore' ? 72 : 30)) return r.unita === 'ore' ? 'Le ore di attesa vanno da 1 a 72.' : 'I giorni di attesa vanno da 1 a 30.';
+      if (!intero(r.oraria, 1, 100)) return 'Le email all’ora vanno da 1 a 100.';
+    } else if (tipo === 'lega') {
+      if (!intero(r.n, 1, 10) || !intero(r.m, 1, 30)) return 'Le email vanno da 1 a 10, i giorni da 1 a 30.';
+      if (!intero(r.posizioni, 1, 29)) return 'Le posizioni vanno da 1 a 29.';
+    } else return 'Regola non valida.';
+    if (!Array.isArray(r.giorni) || !r.giorni.length || r.giorni.some((g, i) => !intero(g, 1, 7) || r.giorni.indexOf(g) !== i)) return 'Serve almeno un giorno acceso.';
+    if (!intero(r.dalle, 0, 23) || !intero(r.alle, 1, 24)) return 'Regola non valida.';
+    return r.dalle < r.alle ? '' : 'L’ora di fine deve venire dopo quella di inizio.';
+  }
+  const uno = (n, singolare, plurale) => n + ' ' + (n === 1 ? singolare : plurale);
+  const attesa = (r) => 'dopo ' + (r.unita === 'ore' ? uno(r.attesa, 'ora', 'ore') : uno(r.attesa, 'giorno', 'giorni')) + ' dall’iscrizione';
+  const ogni = (m) => (m === 1 ? 'al giorno' : 'ogni ' + m + ' giorni');
+  // «dalle 8 alle 21», «dal lunedì al venerdì, dalle 8 alle 21», «lun, mer, dalle 8 alle 21», «a qualsiasi ora».
+  function orario(r) {
+    const nomi = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'], g = [...r.giorni].sort();
+    const estesi = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'], fila = g.length > 2 && g.at(-1) - g[0] === g.length - 1;
+    const quali = g.length === 7 ? '' : fila ? 'dal ' + estesi[g[0] - 1] + (g.at(-1) === 7 ? ' alla domenica, ' : ' al ' + estesi[g.at(-1) - 1] + ', ') : g.map((x) => nomi[x - 1]).join(', ') + ', ';
+    return quali + (r.dalle === 0 && r.alle === 24 ? 'a qualsiasi ora' : 'dalle ' + r.dalle + ' alle ' + r.alle);
+  }
+  // La frequenza in una riga, per la tabella della dashboard.
+  function riassunto(tipo, r) {
+    if (tipo === 'offerta') return 'A mano, sconto del ' + r.sconto + '%';
+    if (tipo === 'saluto') return 'Una volta sola, ' + attesa(r);
+    if (tipo === 'lega') return 'Al massimo ' + r.n + ' ' + ogni(r.m) + (r.posizioni > 1 ? ', se scende di almeno ' + r.posizioni + ' posizioni' : '');
+    const giorni = giorniDelleFasce(r.fasce);
+    return giorni.length ? uno(giorni.length, 'email', 'email') + ' in ' + giorni.at(-1) + ' giorni di assenza' : 'Nessuna email';
+  }
+  return { giorniDelleFasce, problema, attesa, ogni, orario, riassunto };
+}
+const R = strumentiRegole();
+export const attesaScritta = R.attesa, orarioScritto = R.orario;
 
-// quale: la regola che si cambia già nella riga della tabella.
+const SEMPRE = { giorni: [1, 2, 3, 4, 5, 6, 7], dalle: 0, alle: 24 }, DI_GIORNO = { ...SEMPRE, dalle: 8, alle: 21 };
+// partenza: la frequenza decisa da Carmine il 27/12/2026, a cui si torna con il tasto della dashboard.
 export const MESSAGGI = {
   studio: {
     nome: 'Riprendi lo studio', chi: 'A chi non entra nel sito da almeno un giorno.',
-    segnaposto: ['nome', 'argomento', 'materia'], lingue: true, interruttore: true, quale: 'primo',
-    regole: [
-      { id: 'primo', nome: 'Dal 1º al 30º giorno di assenza', opzioni: opzioniPassi, inizio: 'pausa' },
-      { id: 'poi', nome: 'Dal 31º giorno in poi', opzioni: opzioniPassi, inizio: 'alterni' },
-      { id: 'fino', nome: 'Si ferma dopo', opzioni: [['30', '30 giorni'], ['56', '56 giorni'], ['90', '90 giorni']], inizio: '56' },
-      { id: 'orario', nome: 'Orario', opzioni: ORARI, inizio: '8-21' },
-    ],
+    segnaposto: ['nome', 'argomento', 'materia'], lingue: true, interruttore: true,
+    partenza: { fasce: [{ dal: 1, al: 30, n: 5, m: 7 }, { dal: 31, al: 56, n: 1, m: 2 }], ...DI_GIORNO },
   },
   saluto: {
     nome: 'Saluto ai nuovi iscritti', chi: 'A chi si iscrive in italiano e non ha materie. Le risposte arrivano nella linguetta «Risposte».',
-    segnaposto: ['nome'], lingue: false, interruttore: true, quale: 'attesa',
-    regole: [
-      { id: 'attesa', nome: 'Quando parte', opzioni: [['1', 'Dopo 1 ora dall’iscrizione'], ['3', 'Dopo 3 ore dall’iscrizione'], ['24', 'Il giorno dopo l’iscrizione'], ['72', 'Dopo 3 giorni dall’iscrizione']], inizio: '1' },
-      { id: 'oraria', nome: 'Quante all’ora', opzioni: [['10', '10'], ['20', '20'], ['50', '50'], ['100', '100']], inizio: '20' },
-      { id: 'orario', nome: 'Orario', opzioni: ORARI, inizio: '8-21' },
-    ],
+    segnaposto: ['nome'], lingue: false, interruttore: true,
+    partenza: { attesa: 1, unita: 'ore', oraria: 20, ...DI_GIORNO },
   },
   lega: {
     nome: 'Sorpasso in lega', chi: 'A chi viene superato nella classifica della settimana.',
-    segnaposto: ['nome', 'lega', 'prima', 'adesso'], lingue: true, interruttore: true, quale: 'massimo',
-    regole: [
-      { id: 'massimo', nome: 'Quante al massimo', opzioni: [['settimana', 'Una a settimana'], ['due', 'Due a settimana'], ['giorno', 'Una al giorno']], inizio: 'settimana' },
-      { id: 'orario', nome: 'Orario', opzioni: [['sempre', 'A qualsiasi ora'], ...ORARI], inizio: 'sempre' },
-    ],
+    segnaposto: ['nome', 'lega', 'prima', 'adesso'], lingue: true, interruttore: true,
+    partenza: { n: 1, m: 7, posizioni: 1, ...SEMPRE },
   },
   offerta: {
     nome: 'Offerta 24 ore', chi: 'A chi si è iscritto da poco, non ha materie e ha accettato le offerte via email.',
-    segnaposto: ['nome', 'sconto'], lingue: true, interruttore: false, quale: 'sconto',
-    regole: [
-      { id: 'sconto', nome: 'Sconto', opzioni: [['10', '10%'], ['15', '15%'], ['20', '20%'], ['30', '30%'], ['40', '40%']], inizio: '30' },
-    ],
+    segnaposto: ['nome', 'sconto'], lingue: true, interruttore: false,
+    partenza: { sconto: 30 },
   },
 };
 
@@ -75,51 +111,83 @@ const chiaveRegole = (tipo) => 'regole/' + tipo;
 function regoleSalvate(ar, tipo) {
   try { return JSON.parse(ar.riga('SELECT valore FROM email_config WHERE chiave = ?', chiaveRegole(tipo))?.valore || '{}') || {}; } catch { return {}; }
 }
+// Regole salvate prima delle fasce (menu con scelte fisse, 27/12/2026): si leggono ancora, con lo stesso significato.
+const PASSI = { giorno: [1, 1], pausa: [5, 7], alterni: [1, 2], tre: [1, 3], settimana: [1, 7], nessuna: null };
+const LEGA = { settimana: [1, 7], due: [2, 7], giorno: [1, 1] };
+function converti(tipo, s) {
+  const o = /^(\d+)-(\d+)$/.exec(s.orario || ''), quando = o ? { dalle: Number(o[1]), alle: Number(o[2]) } : s.orario === 'sempre' ? { dalle: 0, alle: 24 } : {};
+  if (tipo === 'studio' && (s.primo || s.poi || s.fino)) {
+    const fino = Number(s.fino) || 56, fascia = (dal, al, p) => (p && al >= dal ? [{ dal, al, n: p[0], m: p[1] }] : []);
+    return { ...quando, fasce: [...fascia(1, Math.min(30, fino), PASSI[s.primo || 'pausa']), ...fascia(31, fino, PASSI[s.poi || 'alterni'])] };
+  }
+  if (tipo === 'saluto') {
+    const ore = Number(s.attesa), giorni = ore >= 24 && ore % 24 === 0;
+    return { ...quando, ...(ore ? { attesa: giorni ? ore / 24 : ore, unita: giorni ? 'giorni' : 'ore' } : {}), ...(Number(s.oraria) ? { oraria: Number(s.oraria) } : {}) };
+  }
+  if (tipo === 'lega') return { ...quando, ...(LEGA[s.massimo] ? { n: LEGA[s.massimo][0], m: LEGA[s.massimo][1] } : {}) };
+  return tipo === 'offerta' && Number(s.sconto) ? { sconto: Number(s.sconto) } : quando;
+}
 
 // Regole in vigore: quelle salvate, altrimenti quelle di partenza. SALUTI_ORA (wrangler.jsonc) resta il valore di
 // partenza dei saluti all'ora.
+export function regoleDiPartenza(ar, tipo) {
+  const p = structuredClone(MESSAGGI[tipo].partenza);
+  if (tipo === 'saluto' && Number(ar.env?.SALUTI_ORA) > 0) p.oraria = Math.min(100, Math.floor(Number(ar.env.SALUTI_ORA)));
+  return p;
+}
 export function leggiRegole(ar, tipo) {
-  const salvate = regoleSalvate(ar, tipo);
-  return Object.fromEntries(MESSAGGI[tipo].regole.map((r) => {
-    const partenza = r.id === 'oraria' && Number(ar.env?.SALUTI_ORA) > 0 ? String(ar.env.SALUTI_ORA) : r.inizio;
-    return [r.id, senza(r.opzioni).includes(salvate[r.id]) ? salvate[r.id] : partenza];
-  }));
+  const partenza = regoleDiPartenza(ar, tipo), s = regoleSalvate(ar, tipo);
+  if (s.v !== 2) return { ...partenza, ...converti(tipo, s) };
+  const { v, ...mie } = s;
+  return R.problema(tipo, mie) ? partenza : mie;
 }
 
 export function salvaRegole(ar, tipo, nuove) {
-  const m = Object.hasOwn(MESSAGGI, tipo) && MESSAGGI[tipo];
-  if (!m || !nuove || typeof nuove !== 'object') return { errore: 'Regola non valida.' };
-  const regole = regoleSalvate(ar, tipo);
-  for (const [id, valore] of Object.entries(nuove)) {
-    const r = m.regole.find((x) => x.id === id);
-    if (!r || !senza(r.opzioni).includes(valore)) return { errore: 'Regola non valida.' };
-    regole[id] = valore;
-  }
-  ar.sql.exec('INSERT INTO email_config (chiave, valore) VALUES (?, ?) ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore', chiaveRegole(tipo), JSON.stringify(regole));
+  if (!Object.hasOwn(MESSAGGI, tipo) || !nuove || typeof nuove !== 'object') return { errore: 'Regola non valida.' };
+  const campi = Object.keys(MESSAGGI[tipo].partenza), tutte = { ...leggiRegole(ar, tipo), ...nuove };
+  const regole = Object.fromEntries(campi.map((c) => [c, tutte[c]]));
+  const errore = R.problema(tipo, regole);
+  if (errore) return { errore };
+  if (regole.fasce) regole.fasce = regole.fasce.map(({ dal, al, n, m }) => ({ dal, al, n, m }));
+  if (regole.giorni) regole.giorni = [...regole.giorni].sort();
+  ar.sql.exec('INSERT INTO email_config (chiave, valore) VALUES (?, ?) ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore', chiaveRegole(tipo), JSON.stringify({ v: 2, ...regole }));
   return { ok: true, regole: leggiRegole(ar, tipo) };
 }
 
-export function giorniStudio(r) {
-  const fino = Number(r.fino);
-  return Array.from({ length: fino }, (_, i) => i + 1)
-    .filter((g) => PASSI[g <= PASSO_FINO_A ? r.primo : r.poi][1](g));
-}
+export const giorniStudio = (r) => R.giorniDelleFasce(r.fasce);
+export const oreAttesa = (r) => r.attesa * (r.unita === 'giorni' ? 24 : 1);
 
-// ---------- orario (ora italiana) ----------
-const oraItaliana = (t) => Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Rome' }).format(t));
-const fascia = (orario) => (/^\d+-\d+$/.test(orario) ? orario.split('-').map(Number) : [0, 24]);
-export const oreDi = (orario) => fascia(orario)[1] - fascia(orario)[0];
-export function inOrario(orario, t) {
-  const [da, a] = fascia(orario), h = oraItaliana(t);
-  return h >= da && h < a;
+// ---------- giorni e ore in cui può partire (ora italiana) ----------
+const parti = new Intl.DateTimeFormat('en-GB', { weekday: 'short', hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Rome' });
+const NOMI = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+function momento(t) {
+  const p = Object.fromEntries(parti.formatToParts(t).map((x) => [x.type, x.value]));
+  return { giorno: NOMI.indexOf(p.weekday) + 1, ora: Number(p.hour) };
 }
-// Primo momento utile: t se siamo già nella fascia, altrimenti l'inizio della prossima ora buona.
-export function prossimoOrario(orario, t) {
-  if (inOrario(orario, t)) return t;
+export const oreDi = (r) => r.alle - r.dalle;
+export function inOrario(r, t) {
+  const { giorno, ora } = momento(t);
+  return r.giorni.includes(giorno) && ora >= r.dalle && ora < r.alle;
+}
+// Primo momento utile: t se è già buono, altrimenti l'inizio della prossima ora accesa.
+export function prossimoOrario(r, t) {
+  if (inOrario(r, t)) return t;
   let x = (Math.floor(t / ORA) + 1) * ORA;
-  for (let i = 0; i < 25 && !inOrario(orario, x); i++) x += ORA;
+  for (let i = 0; i < 8 * 24 && !inOrario(r, x); i++) x += ORA;
   return x;
 }
+// Giorni spenti di seguito subito prima di oggi: un promemoria che cadeva lì parte oggi.
+export function giorniSpentiPrima(r, t) {
+  const oggi = momento(t).giorno;
+  let n = 0;
+  while (n < 6 && !r.giorni.includes((oggi - 2 - n + 14) % 7 + 1)) n++;
+  return n;
+}
+// La pausa più lunga fra due giorni accesi.
+export const pausaMassima = (r) => {
+  const g = [...r.giorni].sort();
+  return Math.max(...g.map((x, i) => (g[i + 1] ?? g[0] + 7) - x - 1));
+};
 
 // ---------- segnaposto ----------
 const maiuscola = (x) => x.replace(/^([¿¡«]*)(\p{L})/u, (_, p, c) => p + c.toUpperCase());

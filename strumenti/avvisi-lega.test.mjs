@@ -98,6 +98,35 @@ test('al massimo un avviso di sorpasso a settimana per studente', async (t) => {
   assert.deepEqual(b.invii.map((m) => JSON.parse(m.body).to[0]), ['anna@test.invalid', 'luca@test.invalid']);
 });
 
+test('le regole scelte in dashboard: quante email in quanti giorni e posizioni minime', async (t) => {
+  const b = banco(t);
+  const regole = (r) => b.db.prepare("INSERT INTO email_config (chiave, valore) VALUES ('regole/lega', ?) ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore")
+    .run(JSON.stringify({ v: 2, n: 1, m: 7, posizioni: 1, giorni: [1, 2, 3, 4, 5, 6, 7], dalle: 0, alle: 24, ...r }));
+  regole({ n: 2, posizioni: 2 });
+  b.utenti('anna@test.invalid', 100, 1); b.utenti('luca@test.invalid', 80, 2); b.utenti('mario@test.invalid', 60, 3); b.utenti('sara@test.invalid', 40, 4);
+  aggiungi(b.ar, 'luca@test.invalid', 21, 'risposta'); // Anna scende di una posizione: l'avviso resta in attesa
+  await b.api('/sfi-lega', { email: 'luca@test.invalid' });
+  assert.ok(b.alarm > Date.now() + 86400000);
+  assert.equal(b.invii.length, 0);
+  aggiungi(b.ar, 'mario@test.invalid', 60, 'risposta'); // ora di due
+  await b.api('/sfi-lega', { email: 'mario@test.invalid' });
+  assert.ok(b.alarm < Date.now() + 60000);
+  await b.sveglia();
+  assert.deepEqual(b.invii.map((m) => JSON.parse(m.body).to[0]), ['anna@test.invalid']);
+  assert.match(JSON.parse(b.invii[0].body).text, /1ª → 3ª/);
+  // Il secondo avviso ad Anna parte, il terzo no.
+  regole({ n: 2 });
+  aggiungi(b.ar, 'sara@test.invalid', 100, 'risposta');
+  await b.api('/sfi-lega', { email: 'sara@test.invalid' });
+  for (let i = 0; i < 6; i++) await b.sveglia();
+  const ad = (nome) => b.invii.filter((m) => JSON.parse(m.body).to[0] === nome + '@test.invalid').length;
+  assert.equal(ad('anna'), 2);
+  aggiungi(b.ar, 'anna@test.invalid', 200, 'risposta'); aggiungi(b.ar, 'luca@test.invalid', 400, 'risposta');
+  await b.api('/sfi-lega', { email: 'luca@test.invalid' });
+  for (let i = 0; i < 6; i++) await b.sveglia();
+  assert.equal(ad('anna'), 2);
+});
+
 test('la preferenza precedente è rispettata e si può riattivare soltanto la lega', async (t) => {
   const b = banco(t);
   b.utenti('anna@test.invalid', 80, 1, { promemoria: 0 }); b.utenti('luca@test.invalid', 60, 2);

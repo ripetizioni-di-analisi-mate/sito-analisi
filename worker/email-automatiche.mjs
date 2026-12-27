@@ -7,7 +7,7 @@ import { componiAvvisoLega } from './avvisi-lega.mjs';
 import { contaPromozioniOggi } from './promozioni-email.mjs';
 import { registraAvvioEmail, registraInviiEmail, storicoEmail } from './storico-email.mjs';
 import { TIPO_SALUTO, candidatiSaluto, componiSaluto, contaRisposte, mittenteSaluto } from './saluto-iscritti.mjs';
-import { CON_SESSIONE, creaTabellaTesti, giorniStudio, inOrario, leggiRegole, leggiTesti, oreDi, ULTIMA_ATTIVITA } from './email-regole.mjs';
+import { CON_SESSIONE, creaTabellaTesti, giorniSpentiPrima, giorniStudio, inOrario, leggiRegole, leggiTesti, oreAttesa, oreDi, pausaMassima, ULTIMA_ATTIVITA } from './email-regole.mjs';
 import { creaTabelleOra } from './email-ora.mjs';
 
 const GIORNO = 86400000;
@@ -258,7 +258,8 @@ function accodaSaluti(ar, ora) {
   if (!flussoAttivo(ar, TIPO_SALUTO) || !disponibile(ar.env, TIPO_SALUTO)) return;
   const dal = Number(ar.riga("SELECT valore FROM email_config WHERE chiave = 'saluto-dal'")?.valore);
   if (!dal) return;
-  for (const r of candidatiSaluto(ar, ora, dal, Number(leggiRegole(ar, TIPO_SALUTO).attesa))) {
+  const regole = leggiRegole(ar, TIPO_SALUTO);
+  for (const r of candidatiSaluto(ar, ora, dal, oreAttesa(regole), pausaMassima(regole))) {
     ar.sql.exec(`INSERT OR IGNORE INTO email_automatiche (id, email, tipo, evento, materia, prossimo, scadenza)
       VALUES (?, ?, ?, 'iscrizione', '', ?, ?)`, crypto.randomUUID(), r.email, TIPO_SALUTO, ora, r.scadenza);
   }
@@ -367,7 +368,10 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
 
   // Frequenze e testi scelti dalla dashboard.
   const studio = leggiRegole(ar, 'studio'), saluto = leggiRegole(ar, TIPO_SALUTO), testi = leggiTesti(ar);
-  const giorni = giorniStudio(studio), salutiOgniOra = Number(saluto.oraria);
+  const giorni = giorniStudio(studio), salutiOgniOra = saluto.oraria;
+  // Nei giorni della settimana spenti non parte niente: chi doveva riceverlo in quei giorni lo riceve oggi.
+  const spenti = giorniSpentiPrima(studio, ora);
+  const giorniOggi = [...new Set(giorni.flatMap((g) => Array.from({ length: spenti + 1 }, (_, i) => g + i)))];
   // Posti rimasti: per il saluto quelli dell'ora in corso, per le altre email automatiche quelli del giorno (maxStudio).
   // Si conta per ora di orologio: alle 17 (ora solare) ci sono due giri, quello giornaliero e quello orario.
   const quota = () => {
@@ -391,11 +395,11 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
       altre: Math.max(0, Math.min(maxStudio(ar.env) - altre, resto)),
     };
   };
-  const oraStudio = Number(inOrario(studio.orario, ora));
-  if (oraStudio) accodaStudio(ar, ora, quota().altre, giorni);
+  const oraStudio = Number(inOrario(studio, ora));
+  if (oraStudio) accodaStudio(ar, ora, quota().altre, giorniOggi);
   let inviati = 0;
   // Per giro orario: i saluti dell'ora e almeno 6 promemoria, di più quando il tetto del giorno è alto, così partono tutti entro sera.
-  const giro = { saluti: salutiOgniOra, altre: Math.max(6, Math.ceil(maxStudio(ar.env) / Math.min(8, oreDi(studio.orario)))) };
+  const giro = { saluti: salutiOgniOra, altre: Math.max(6, Math.ceil(maxStudio(ar.env) / Math.min(8, oreDi(studio)))) };
   while (abilitati.length && giro.saluti + giro.altre > 0) {
     // Il saluto aspetta il giorno anche se era già stato preso in carico; gli altri flussi ripartono a ogni ora.
     // Prima i nuovi iscritti, poi la coda dell'invio una tantum agli iscritti di prima (riferimento = 1).
@@ -405,7 +409,7 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
       AND (tipo != 'studio' OR ? = 1) AND CASE WHEN tipo = ? THEN ? > 0 ELSE ? > 0 END
       AND CASE WHEN tipo = ? THEN ? = 1 AND (iniziato IS NOT NULL OR ? > 0) ELSE (iniziato IS NOT NULL OR ? > 0) END
       ORDER BY CASE WHEN tipo != ? THEN 2 WHEN riferimento = 1 THEN 1 ELSE 0 END, prossimo LIMIT 1`,
-      Date.now(), ...abilitati, oraStudio, TIPO_SALUTO, giro.saluti, giro.altre, TIPO_SALUTO, Number(inOrario(saluto.orario, Date.now())), q.saluti, q.altre, TIPO_SALUTO);
+      Date.now(), ...abilitati, oraStudio, TIPO_SALUTO, giro.saluti, giro.altre, TIPO_SALUTO, Number(inOrario(saluto, Date.now())), q.saluti, q.altre, TIPO_SALUTO);
     if (!f) break;
     giro[f.tipo === TIPO_SALUTO ? 'saluti' : 'altre']--;
     const annulla = () => ar.sql.exec("UPDATE email_automatiche SET stato = 'annullata', payload = NULL WHERE id = ? AND stato IN ('attesa','invio')", f.id);
@@ -413,7 +417,7 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
     if (!u) { annulla(); continue; }
     // Al massimo un promemoria al giorno, contando anche quelli mandati a mano dalla dashboard, e nessuno nei giorni di
     // pausa (può succedere a un'email rimasta in coda dalla sera prima).
-    if (f.tipo === 'studio' && (!giorni.includes(giorniDiAssenza(ora, f.riferimento))
+    if (f.tipo === 'studio' && (!giorniOggi.includes(giorniDiAssenza(ora, f.riferimento))
       || ar.riga('SELECT 1 FROM promemoria WHERE email = ? AND giorno >= ?', f.email, giornoDi(ora)))) {
       annulla(); continue;
     }

@@ -9,7 +9,7 @@ import { inOrario, leggiRegole, leggiTesti, paragrafi, prossimoOrario, riempi, t
 
 const SITO = 'https://ripetizionidianalisi.com';
 const ATTESA = 5000; // raggruppa i premi assegnati nella stessa azione
-const SCADENZA = 23 * 3600000; // entro le 24 ore di idempotenza del fornitore
+const SCADENZA = 23 * 3600000; // dal primo tentativo, entro le 24 ore di idempotenza del fornitore
 
 export function creaTabelleAvvisiLega(sql) {
   sql.exec(`CREATE TABLE IF NOT EXISTS leghe_avvisi (
@@ -26,12 +26,14 @@ export function creaTabelleAvvisiLega(sql) {
 
 // Acceso o in pausa, quanti avvisi al massimo e in quali ore: si sceglie dalla dashboard (worker/email-regole.mjs).
 export const avvisiLegaAttivi = (ar) => ar.riga("SELECT valore FROM email_config WHERE chiave = 'lega'")?.valore !== '0';
-// Avvisi già partiti che contano per il massimo scelto (di partenza uno a settimana, scelta di Carmine del 26/11/2026).
-function raggiuntoMassimo(ar, email, settimana, massimo, escluso = '') {
-  const partiti = (dal) => ar.riga(`SELECT COUNT(*) AS n FROM leghe_avvisi WHERE email = ? AND settimana = ? AND id != ?
-    AND stato IN ('invio', 'inviato') AND COALESCE(iniziato, creato) >= ?`, email, settimana, escluso, dal)?.n || 0;
-  return massimo === 'giorno' ? partiti(inizioGiorno(giornoRoma())) >= 1 : partiti(0) >= (massimo === 'due' ? 2 : 1);
+// Avvisi già partiti negli ultimi «m» giorni, oggi compreso (di partenza uno ogni 7, scelta di Carmine del 26/11/2026).
+function raggiuntoMassimo(ar, email, regole, escluso = '') {
+  const dal = inizioGiorno(giornoRoma(inizioGiorno(giornoRoma()) + 12 * 3600000 - (regole.m - 1) * 86400000));
+  return (ar.riga(`SELECT COUNT(*) AS n FROM leghe_avvisi WHERE email = ? AND id != ?
+    AND stato IN ('invio', 'inviato') AND COALESCE(iniziato, creato) >= ?`, email, escluso, dal)?.n || 0) >= regole.n;
 }
+// Sceso di meno posizioni di quelle chieste: l'avviso resta in attesa e si riapre al prossimo sorpasso.
+const RINVIO = 8 * 86400000;
 
 export function accodaSorpassi(ar, email, prima, dopo) {
   if (!prima || !dopo || prima.settimana !== dopo.settimana || prima.lega !== dopo.lega || prima.gruppo !== dopo.gruppo) return;
@@ -48,11 +50,12 @@ export function accodaSorpassi(ar, email, prima, dopo) {
     const u = ar.riga('SELECT hash, CASE WHEN sospeso IS NULL THEN COALESCE(avvisi_lega, promemoria, 1) ELSE 0 END AS attivi FROM utenti WHERE email = ?', m.email);
     // Rispetta anche chi aveva già rinunciato alle email per tornare a studiare.
     if (!u?.hash || !u.attivi) return;
-    if (raggiuntoMassimo(ar, m.email, prima.settimana, regole.massimo)) return;
-    const pendente = ar.riga("SELECT id FROM leghe_avvisi WHERE email = ? AND settimana = ? AND stato = 'attesa'", m.email, prima.settimana);
-    if (pendente) ar.sql.exec('UPDATE leghe_avvisi SET a = ? WHERE id = ?', a, pendente.id);
+    if (raggiuntoMassimo(ar, m.email, regole)) return;
+    const pendente = ar.riga("SELECT id, da, prossimo FROM leghe_avvisi WHERE email = ? AND settimana = ? AND stato = 'attesa'", m.email, prima.settimana);
+    const basta = a - (pendente?.da ?? da) >= regole.posizioni, parte = basta ? prossimoOrario(regole, ora + ATTESA) : ora + RINVIO;
+    if (pendente) ar.sql.exec('UPDATE leghe_avvisi SET a = ?, prossimo = ? WHERE id = ?', a, basta ? Math.min(pendente.prossimo, parte) : pendente.prossimo, pendente.id);
     else ar.sql.exec(`INSERT INTO leghe_avvisi (id, email, settimana, lega, gruppo, da, a, creato, prossimo)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`, crypto.randomUUID(), m.email, prima.settimana, prima.lega, prima.gruppo, da, a, ora, prossimoOrario(regole.orario, ora + ATTESA));
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`, crypto.randomUUID(), m.email, prima.settimana, prima.lega, prima.gruppo, da, a, ora, parte);
     ar.avvisiLegaDaProgrammare = true;
   });
 }
@@ -107,14 +110,14 @@ export async function programmaAvvisiLega(ar) {
 export async function inviaAvvisoLega(ar, env, firmaToken) {
   const ora = Date.now();
   ar.sql.exec("DELETE FROM leghe_avvisi WHERE creato < ? AND stato IN ('inviato', 'annullato', 'errore')", ora - 30 * 86400000);
-  ar.sql.exec("UPDATE leghe_avvisi SET stato = 'annullato' WHERE stato IN ('attesa', 'invio') AND (settimana != ? OR COALESCE(iniziato, creato) < ?)", settimanaDi()[0], ora - SCADENZA);
+  ar.sql.exec("UPDATE leghe_avvisi SET stato = 'annullato' WHERE stato IN ('attesa', 'invio') AND (settimana != ? OR iniziato < ?)", settimanaDi()[0], ora - SCADENZA);
   const r = ar.riga("SELECT * FROM leghe_avvisi WHERE stato IN ('attesa', 'invio') AND prossimo <= ? ORDER BY prossimo, creato LIMIT 1", ora);
   if (!r) return;
   const u = ar.riga('SELECT nome, lingua, hash, CASE WHEN sospeso IS NULL THEN COALESCE(avvisi_lega, promemoria, 1) ELSE 0 END AS attivi FROM utenti WHERE email = ?', r.email);
   const cl = fotografiaLega(ar, r.email);
   const pos = cl?.membri.findIndex((m) => m.email === r.email) + 1;
   const regole = leggiRegole(ar, 'lega');
-  const giaInviato = r.stato === 'attesa' && (!avvisiLegaAttivi(ar) || raggiuntoMassimo(ar, r.email, r.settimana, regole.massimo, r.id));
+  const giaInviato = r.stato === 'attesa' && (!avvisiLegaAttivi(ar) || raggiuntoMassimo(ar, r.email, regole, r.id));
   if (giaInviato || !u?.hash || !u.attivi || !cl || cl.lega !== r.lega || cl.gruppo !== r.gruppo || (r.stato === 'attesa' && (!pos || pos <= r.da))) {
     ar.sql.exec("UPDATE leghe_avvisi SET stato = 'annullato' WHERE id = ?", r.id);
     return;
@@ -124,9 +127,13 @@ export async function inviaAvvisoLega(ar, env, firmaToken) {
     console.log('avvisi lega: chiave email assente');
     return;
   }
-  // Orario cambiato dopo l'accodamento: l'avviso aspetta la prossima ora utile.
-  if (r.stato === 'attesa' && !inOrario(regole.orario, ora)) {
-    ar.sql.exec('UPDATE leghe_avvisi SET prossimo = ? WHERE id = ?', prossimoOrario(regole.orario, ora), r.id);
+  if (r.stato === 'attesa' && pos - r.da < regole.posizioni) {
+    ar.sql.exec('UPDATE leghe_avvisi SET prossimo = ? WHERE id = ?', ora + RINVIO, r.id);
+    return;
+  }
+  // Giorno o ora spenti: l'avviso aspetta la prossima ora utile.
+  if (r.stato === 'attesa' && !inOrario(regole, ora)) {
+    ar.sql.exec('UPDATE leghe_avvisi SET prossimo = ? WHERE id = ?', prossimoOrario(regole, ora), r.id);
     return;
   }
   // Congela i dati PRIMA dell'I/O: altri sorpassi accodano un avviso distinto.
