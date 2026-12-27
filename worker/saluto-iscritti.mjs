@@ -252,7 +252,8 @@ export async function gestisciRisposte(req, env, p, h) {
     else if (azione === 'elimina') await h.aDO(env, '/saluto-elimina', { id });
     return Response.redirect(url.origin + '/admin/risposte' + (url.searchParams.get('vista') === 'tutte' ? '?vista=tutte' : ''), 303);
   }
-  return pagina(await h.aDO(env, '/saluto-elenco', {}), url.searchParams.get('vista') === 'tutte', url.searchParams.get('esito') || '');
+  const dati = await h.aDO(env, '/saluto-elenco', {});
+  return pagina({ ...dati, massimo: Number(env.SALUTI_MAX_GIORNO) || MAX_SALUTI }, url.searchParams.get('vista') === 'tutte', url.searchParams.get('esito') || '');
 }
 
 const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -265,23 +266,23 @@ const nf = new Intl.NumberFormat('it-IT');
 const iscritti = (n) => n === 1 ? '1 iscritto' : nf.format(n) + ' iscritti';
 
 // Riquadro «Il saluto»: acceso o in pausa, invii di oggi, coda, invio una tantum agli iscritti di prima.
-function riquadroSaluto({ attivo, inviati, oggi = 0, coda = 0, recenti = [] }, esito) {
+function riquadroSaluto({ attivo, inviati, oggi = 0, coda = 0, recenti = [], massimo = MAX_SALUTI }, esito) {
   const m = /^(coda|tolti)-(\d+)$/.exec(esito);
   const messaggio = esito === 'conferma' ? 'Per mettere in coda il saluto serve la spunta sulla casella di conferma.'
     : esito === 'errore' ? 'L’invio non è partito. Riprova.'
     : m?.[1] === 'coda' ? (Number(m[2]) ? `Fatto: il saluto è in coda per ${iscritti(Number(m[2]))}.` : 'Nessun iscritto da aggiungere: in quel periodo lo hanno già avuto tutti quelli a cui spetta.')
     : m?.[1] === 'tolti' ? `Coda svuotata: ${iscritti(Number(m[2]))} in meno.` : '';
   const comando = (nome, testo, classe = 'secondario') => `<form method="post"><input type="hidden" name="azione" value="${nome}"><button class="${classe}">${testo}</button></form>`;
-  const giorniCoda = Math.ceil(coda / MAX_SALUTI);
+  const giorniCoda = Math.ceil(coda / massimo);
   return `<section class="stato saluto"><h2>Il saluto</h2>
 ${messaggio ? `<p class="avviso" role="status">${esc(messaggio)}</p>` : ''}
 <div class="riga-stato"><span><span class="et${attivo ? '' : ' spento'}">${attivo ? 'Acceso' : 'In pausa'}</span> ${attivo
     ? 'Parte da solo a chi si iscrive, circa un’ora dopo l’iscrizione, fra le 8 e le 21.' : 'In pausa non parte nessun saluto, nemmeno quelli in coda.'}</span>
 ${attivo ? comando('pausa', 'Metti in pausa') : comando('accendi', 'Accendi', '')}</div>
-<div class="numeri"><span><b>${nf.format(inviati)}</b>inviati in tutto</span><span><b>${nf.format(oggi)}</b>inviati oggi, su ${MAX_SALUTI} al massimo</span><span><b>${nf.format(coda)}</b>in coda</span></div>
+<div class="numeri"><span><b>${nf.format(inviati)}</b>inviati in tutto</span><span><b>${nf.format(oggi)}</b>inviati oggi, su ${massimo} al massimo</span><span><b>${nf.format(coda)}</b>in coda</span></div>
 ${coda ? `<div class="riga-stato"><span class="piccolo">La coda si svuota in almeno ${giorniCoda === 1 ? 'un giorno' : giorniCoda + ' giorni'}: ogni giorno partono prima i nuovi iscritti, poi quelli in coda.</span>${comando('svuota', 'Svuota la coda', 'secondario pericolo')}</div>` : ''}
 <h3>Mandalo anche a chi è già iscritto</h3>
-<p class="piccolo">Lo ricevono, una volta sola, gli iscritti in italiano che non hanno materie e non lo hanno già avuto. Partono al massimo ${MAX_SALUTI} saluti al giorno, fra le 8 e le 21, dal più recente. Mettere in coda accende anche il saluto ai nuovi iscritti.</p>
+<p class="piccolo">Lo ricevono, una volta sola, gli iscritti in italiano che non hanno materie e non lo hanno già avuto. Partono al massimo ${massimo} saluti al giorno, fra le 8 e le 21, dal più recente. Mettere in coda accende anche il saluto ai nuovi iscritti.</p>
 <form method="post" class="recenti"><input type="hidden" name="azione" value="recenti">
 <label>A chi <select name="giorni">${recenti.map((r) => `<option value="${r.giorni}">Iscritti negli ultimi ${r.giorni} giorni · ${iscritti(r.n)}</option>`).join('')}</select></label>
 <label class="spunta"><input type="checkbox" name="conferma" value="si" required> Confermo l’invio a questi iscritti</label>

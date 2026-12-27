@@ -383,8 +383,8 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
   const diGiorno = Number(oraDiSaluto(ora));
   if (diGiorno) accodaStudio(ar, ora, quota().altre);
   let inviati = 0;
-  // Per giro orario: 6 saluti e 6 promemoria, di più quando il tetto dei promemoria è alto, così partono tutti entro sera.
-  const giro = { saluti: 6, altre: Math.max(6, Math.ceil(maxStudio(ar.env) / 8)) };
+  // Per giro orario: 6 saluti e 6 promemoria, di più quando i tetti del giorno sono alti, così partono tutti entro sera.
+  const giro = { saluti: Math.max(6, Math.ceil((Number(ar.env.SALUTI_MAX_GIORNO) || MAX_SALUTI) / 10)), altre: Math.max(6, Math.ceil(maxStudio(ar.env) / 8)) };
   while (abilitati.length && giro.saluti + giro.altre > 0) {
     // Il saluto aspetta il giorno anche se era già stato preso in carico; gli altri flussi ripartono a ogni ora.
     // Prima i nuovi iscritti, poi la coda dell'invio una tantum agli iscritti di prima (riferimento = 1).
