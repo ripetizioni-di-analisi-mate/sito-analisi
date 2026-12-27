@@ -10,6 +10,7 @@ import { POST_PDF, POST_IN_ATTESA } from '../src/data/post-instagram.ts';
 import { creaTabellePdfPost, archivioPdfPost, statoPdfPost, verificaPost, postEsiste, postCheCorrisponde, CONTROLLO_OGNI } from '../worker/pdf-post.mjs';
 
 const attesa = POST_IN_ATTESA.find((p) => !POST_PDF.some((x) => x.slug === p.slug));
+const altriInAttesa = POST_IN_ATTESA.filter((p) => p !== attesa && !POST_PDF.some((x) => x.slug === p.slug)).length;
 
 function banco(t) {
   const db = new DatabaseSync(':memory:');
@@ -85,7 +86,8 @@ test('il post esce: la riga compare e il PDF si scarica', { skip: !attesa }, asy
   b.subito();
   assert.deepEqual((await statoPdfPost(b.env, conMateria, b.h)).abbinati, { [attesa.slug]: 'DhNUOVO1234' });
   assert.deepEqual(await verificaPost(b.env, conMateria, attesa.slug, b.h), { ok: true });
-  assert.equal(b.ig.chiamate, dopo);
+  // con altri post ancora in attesa (coda dei caroselli) il sito continua a guardare Instagram per quelli
+  if (!altriInAttesa) assert.equal(b.ig.chiamate, dopo);
   // chi non ha acquisti: collegamento, follow e commento sotto il post nuovo
   assert.deepEqual(await verificaPost(b.env, studente, attesa.slug, b.h), { ok: false, manca: ['collegamento'] });
   await b.h.archivio('/pdfpost-collega', { email: studente.email, igsid: '42', username: 'utente42' });

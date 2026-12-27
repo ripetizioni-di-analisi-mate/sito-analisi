@@ -36,6 +36,8 @@ export interface PostInAttesa extends Omit<PostPdf, 'ig'> {
 }
 export const POST_IN_ATTESA: PostInAttesa[] = [
   { slug: 'eserciziario-limiti', data: '2026-12-27', dal: '2026-12-27', slide: 10, caption: '200 limiti in ordine di difficoltà: forme determinate, forme indeterminate, limiti notevoli, sviluppi di Taylor.', pagine: 36, categoria: 'Analisi 1', titolo: 'Eserciziario sui limiti', descrizione: '200 limiti in ordine di difficoltà, dalle forme determinate agli sviluppi di Taylor, tutti svolti e spiegati.' },
+  // In coda su Metricool per lunedì 28/12/2026 alle 13:00: la riga resta qui finché il post non è uscito.
+  { slug: 'compito-analisi-1-28-dicembre', data: '2026-12-28', dal: '2026-12-28', slide: 18, caption: 'Compito svolto: Matematica del continuo, Informatica, Statale di Milano.', pagine: 18, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto: Statale di Milano, 25 gennaio 2024', descrizione: 'La prova scritta di Matematica del continuo (Informatica, Statale di Milano) del 25 gennaio 2024: quesiti a risposta chiusa, serie geometrica, equazione in campo complesso, studio di funzione, teorema di Fermat.' },
 ];
 
 export const POST_PDF: PostPdf[] = [
