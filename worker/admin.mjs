@@ -1701,7 +1701,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
             '<p class="nota" id="mz-possibili"></p>') +
         '<label class="mz-spunta"><input type="checkbox" id="mz-salta"' + (MZ.salta ? ' checked' : '') + '>Salta chi ha già ricevuto un’email nelle ultime 24 ore</label>' +
         '<div class="mz-riquadro mz-invio" id="mz-invio"></div>' +
-        '<p class="nota">Restano sempre fuori gli account sospesi e chi ha disattivato queste email.' + (MZ.tipo === 'offerta' ? ' L’offerta arriva solo a chi ha dato il consenso.' : MZ.tipo === 'saluto' ? ' Chi ha già avuto il saluto non lo riceve di nuovo.' : MZ.tipo === 'lega' ? ' Il messaggio dice la posizione di adesso; il testo si cambia in «Messaggio», alla voce «Quando premo Manda ora».' : '') + '</p></div>';
+        '<p class="nota">Restano sempre fuori gli account sospesi e chi ha disattivato queste email.' + (MZ.tipo === 'offerta' ? ' L’offerta arriva solo a chi ha dato il consenso.' : MZ.tipo === 'saluto' ? ' Il saluto arriva una volta sola: chi lo ha già ricevuto non compare né nei gruppi né nell’elenco.' : MZ.tipo === 'lega' ? ' Il messaggio dice la posizione di adesso; il testo si cambia in «Messaggio», alla voce «Quando premo Manda ora».' : '') + '</p></div>';
       if (inElenco()) { disegnaScelti(); cercaStudenti(0); }
       aggiornaOra();
     }
@@ -1709,7 +1709,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       const casella = $('#mz-invio');
       if (!casella) return;
       const g = gruppo(), p = $('#mz-possibili'), l = MZ.d.limiti;
-      if (p) p.textContent = (g.tutti ? 'In questo gruppo ' + (g.tutti === 1 ? 'c’è 1 persona' : 'ci sono ' + nf.format(g.tutti) + ' persone') + (g.tutti - g.liberi ? (g.liberi ? ', di cui ' + nf.format(g.tutti - g.liberi) : ', già raggiunte tutte') + (g.liberi ? ' con' : ' da') + ' un’email nelle ultime 24 ore' : '') + '. Si parte da chi è arrivato più di recente.' : 'In questo gruppo non c’è nessuno.');
+      if (p) p.textContent = (g.tutti ? 'In questo gruppo ' + (g.tutti === 1 ? 'c’è 1 persona' : 'ci sono ' + nf.format(g.tutti) + ' persone') + (g.tutti - g.liberi ? (g.liberi ? ', di cui ' + nf.format(g.tutti - g.liberi) : ', già raggiunte tutte') + (g.liberi ? ' con' : ' da') + ' un’email nelle ultime 24 ore' : '') + '. Si parte da chi è arrivato più di recente.' : 'In questo gruppo non c’è nessuno.') +
+        (g.gia ? ' Fuori ' + (g.gia === 1 ? 'dal conto c’è 1 iscritto che lo ha' : 'dal conto ci sono ' + nf.format(g.gia) + ' iscritti che lo hanno') + ' già ricevuto.' : '');
       const n = daMandare(), nome = nomeMessaggio();
       casella.classList.toggle('chiedi', MZ.passo === 1);
       if (MZ.lotto && MZ.lotto.tipo === MZ.tipo) {

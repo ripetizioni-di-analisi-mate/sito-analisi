@@ -417,6 +417,21 @@ test('manda ora: parte al numero scelto, dal più recente, una volta sola, anche
   assert.match((await b.messaggi('prepara', { tipo: 'saluto', gruppo: 'i10', quante: 5 })).errore, /non c’è nessuno|24 ore/);
 });
 
+test('manda ora: chi ha già avuto il saluto resta fuori da gruppi, elenco e invii, e il quadro dice quanti sono', async (t) => {
+  const b = banco(t);
+  await b.messaggi('interruttore', { tipo: 'saluto', attivo: false });
+  for (const e of ['avuto', 'registro', 'nuovo']) b.utente(e + '@esempio.test', { creato: b.ora - 2 * GIORNO });
+  b.db.prepare("INSERT INTO email_automatiche (id, email, tipo, evento, materia, prossimo, scadenza, stato, inviato) VALUES ('x', 'avuto@esempio.test', 'saluto', 'iscrizione', '', 1, 2, 'inviata', ?)").run(b.ora - GIORNO);
+  // Partito, ma rimasto soltanto nel registro degli invii.
+  b.db.prepare("INSERT INTO email_inviate (id, tipo, email, inviato) VALUES ('y', 'saluto', 'registro@esempio.test', ?)").run(b.ora - 3 * GIORNO);
+  const g = (await b.messaggi('quadro')).messaggi.saluto.gruppi.find((x) => x.id === 'i10');
+  assert.deepEqual([g.tutti, g.gia], [1, 2]);
+  assert.deepEqual((await b.messaggi('cerca', { tipo: 'saluto' })).righe.map((r) => r.email), ['nuovo@esempio.test']);
+  await mandaTutto(b, { tipo: 'saluto', gruppo: 'elenco', emails: ['avuto@esempio.test', 'registro@esempio.test', 'nuovo@esempio.test'], salta: false });
+  assert.deepEqual(b.blocchi.flatMap((x) => x.email.map((m) => m.to[0])), ['nuovo@esempio.test']);
+  assert.match((await b.messaggi('prepara', { tipo: 'saluto', gruppo: 'i90', quante: 50, salta: false })).errore, /nessuno/);
+});
+
 test('manda ora: senza risposta di Resend si ritenta lo stesso blocco, un rifiuto rimette tutto com’era', async (t) => {
   const b = banco(t);
   for (let i = 0; i < 5; i++) b.utente(`s${i}@esempio.test`);

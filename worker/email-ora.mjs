@@ -10,7 +10,7 @@ import { componiPromemoria } from './promemoria.mjs';
 import { componiAvvisoLega } from './avvisi-lega.mjs';
 import { fotografiaLega } from './sfide.mjs';
 import { settimanaDi } from './livelli.mjs';
-import { componiSaluto, DESTINATARI_ORA, mittenteSaluto, TIPO_SALUTO } from './saluto-iscritti.mjs';
+import { componiSaluto, DESTINATARI_ORA, mittenteSaluto, salutiGiaAvuti, TIPO_SALUTO } from './saluto-iscritti.mjs';
 import { candidatiOfferta24h, componiOfferta24h, consensi, DURATA, linkOfferta, MATERIA_TUTTE, percentualeValida } from './offerta-nuovi-iscritti.mjs';
 import { registraInviiEmail, storicoEmail } from './storico-email.mjs';
 import { flussoAttivo, SALITA } from './email-automatiche.mjs';
@@ -46,7 +46,7 @@ export function creaTabelleOra(sql) {
 // ---------- a chi si può mandare ----------
 const GRUPPI = {
   studio: ASSENZE.map((g) => ['a' + g, `Chi non entra da almeno ${g} giorni`]),
-  saluto: [10, 30, 90].map((g) => ['i' + g, `Iscritti negli ultimi ${g} giorni senza materie`]),
+  saluto: [10, 30, 90].map((g) => ['i' + g, `Iscritti negli ultimi ${g} giorni che non lo hanno ancora ricevuto`]),
   lega: [['settimana', 'Studenti nella lega di questa settimana']],
   offerta: [['recenti', 'Iscritti negli ultimi 10 giorni senza materie, con il consenso']],
 };
@@ -288,7 +288,10 @@ function quadro(ar, ora) {
   return {
     messaggi: Object.fromEntries(Object.entries(MESSAGGI).map(([tipo, m]) => [tipo, {
       ...m, attivo: m.interruttore ? flussoAttivo(ar, tipo) : null, valori: leggiRegole(ar, tipo),
-      gruppi: [...GRUPPI[tipo].map(([id, nome]) => ({ id, nome, ...conta(tipo, id) })), { id: ELENCO, nome: 'Scelgo io dall’elenco degli studenti' }],
+      gruppi: [...GRUPPI[tipo].map(([id, nome]) => ({
+        id, nome, ...conta(tipo, id),
+        ...(tipo === TIPO_SALUTO ? { gia: salutiGiaAvuti(ar, new Date(ora - Number(id.slice(1)) * GIORNO).toISOString()) } : {}),
+      })), { id: ELENCO, nome: 'Scelgo io dall’elenco degli studenti' }],
     }])),
     originali: Object.fromEntries(chiaviTesti().map((k) => [k, testoOriginale(k)])),
     testi: leggiTesti(ar), fasi: FASI_STUDIO, passi: GIORNI_DEI_PASSI, passoFinoA: PASSO_FINO_A,

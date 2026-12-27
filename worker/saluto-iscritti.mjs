@@ -54,15 +54,21 @@ export const mittenteSaluto = (mittente) => String(mittente || '').replace(/^[^<
 
 // Chi può ricevere il saluto: account in italiano, senza materie né acquisti, non studenti dei corsi, non Premium
 // o GM, non sospesi, con i promemoria attivi, e che non l'hanno già avuto (né in coda né inviato).
-const destinatari = (giaAvuto) => `u.hash IS NOT NULL AND u.sospeso IS NULL AND COALESCE(u.promemoria, 1) = 1
+const ADATTI = `u.hash IS NOT NULL AND u.sospeso IS NULL AND COALESCE(u.promemoria, 1) = 1
       AND COALESCE(u.lingua, 'it') = 'it'
       AND COALESCE(u.corso, '') = '' AND u.premium_manuale IS NULL AND u.gm_manuale IS NULL
       AND NOT EXISTS (SELECT 1 FROM abilitazioni a WHERE a.email = u.email)
-      AND NOT EXISTS (SELECT 1 FROM acquisti q WHERE q.email = u.email)
-      AND NOT EXISTS (SELECT 1 FROM email_automatiche f WHERE f.email = u.email AND f.tipo = '${TIPO_SALUTO}'${giaAvuto})`;
-const DESTINATARI = destinatari('');
+      AND NOT EXISTS (SELECT 1 FROM acquisti q WHERE q.email = u.email)`;
+// Una volta sola per studente: vale la riga dell'invio e, per sicurezza, anche il registro delle email partite.
+const AVUTO = `(EXISTS (SELECT 1 FROM email_automatiche f WHERE f.email = u.email AND f.tipo = '${TIPO_SALUTO}'
+        AND (f.inviato IS NOT NULL OR f.iniziato IS NOT NULL OR f.stato IN ('ora', 'inviata')))
+      OR EXISTS (SELECT 1 FROM email_inviate i WHERE i.email = u.email AND i.tipo = '${TIPO_SALUTO}'))`;
+const DESTINATARI = `${ADATTI} AND NOT ${AVUTO}
+      AND NOT EXISTS (SELECT 1 FROM email_automatiche f WHERE f.email = u.email AND f.tipo = '${TIPO_SALUTO}')`;
 // «Manda ora» raggiunge anche chi è in coda e non ha ancora ricevuto nulla.
-export const DESTINATARI_ORA = destinatari(" AND (f.inviato IS NOT NULL OR f.iniziato IS NOT NULL OR f.stato IN ('ora', 'inviata'))");
+export const DESTINATARI_ORA = `${ADATTI} AND NOT ${AVUTO}`;
+// Quanti, fra gli iscritti da quel giorno, restano fuori perché l'hanno già ricevuto (scritto accanto al gruppo).
+export const salutiGiaAvuti = (ar, dal) => ar.riga(`SELECT COUNT(*) AS n FROM utenti u WHERE ${ADATTI} AND ${AVUTO} AND u.creato >= ?`, dal)?.n || 0;
 
 // Iscritti da accodare: creati dopo l'accensione del flusso, passata l'attesa e da meno di tre giorni (oltre l'attesa, se è di giorni).
 export function candidatiSaluto(ar, ora, dal, ore = 1) {
