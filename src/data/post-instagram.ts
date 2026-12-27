@@ -33,12 +33,13 @@ export interface PostInAttesa extends Omit<PostPdf, 'ig'> {
   caption: string;
   slide: number;
   dal: string;
+  ora?: string; // ora di uscita in coda, «13:00» o «20:30» (ora italiana): si legge nella dashboard, «Post in attesa»
 }
 export const POST_IN_ATTESA: PostInAttesa[] = [
   // In coda su Metricool per lunedì 28/12/2026 alle 13:00: la riga resta qui finché il post non è uscito.
-  { slug: 'compito-analisi-1-28-dicembre', data: '2026-12-28', dal: '2026-12-28', slide: 18, caption: 'Compito svolto: Matematica del continuo, Informatica, Statale di Milano.', pagine: 18, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto: Statale di Milano, 25 gennaio 2024', descrizione: 'La prova scritta di Matematica del continuo (Informatica, Statale di Milano) del 25 gennaio 2024: quesiti a risposta chiusa, serie geometrica, equazione in campo complesso, studio di funzione, teorema di Fermat.' },
+  { slug: 'compito-analisi-1-28-dicembre', data: '2026-12-28', ora: '13:00', dal: '2026-12-28', slide: 18, caption: 'Compito svolto: Matematica del continuo, Informatica, Statale di Milano.', pagine: 18, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto: Statale di Milano, 25 gennaio 2024', descrizione: 'La prova scritta di Matematica del continuo (Informatica, Statale di Milano) del 25 gennaio 2024: quesiti a risposta chiusa, serie geometrica, equazione in campo complesso, studio di funzione, teorema di Fermat.' },
   // In coda su Metricool per lunedì 28/12/2026 alle 20:30: la riga resta qui finché il post non è uscito.
-  { slug: 'sei-errori-analisi-1', data: '2026-12-28', dal: '2026-12-28', slide: 8, caption: 'I 6 errori di Analisi 1 che ti costano l’esame.', pagine: 8, categoria: 'Analisi 1', titolo: 'I 6 errori di Analisi che ti costano l’esame', descrizione: 'Sei errori da compito di Analisi 1, ciascuno con lo svolgimento sbagliato, quello corretto e la spiegazione completa.' },
+  { slug: 'sei-errori-analisi-1', data: '2026-12-28', ora: '20:30', dal: '2026-12-28', slide: 8, caption: 'I 6 errori di Analisi 1 che ti costano l’esame.', pagine: 8, categoria: 'Analisi 1', titolo: 'I 6 errori di Analisi che ti costano l’esame', descrizione: 'Sei errori da compito di Analisi 1, ciascuno con lo svolgimento sbagliato, quello corretto e la spiegazione completa.' },
 ];
 
 export const POST_PDF: PostPdf[] = [

@@ -19,15 +19,15 @@ const ICONE = {
   esami: '<path d="M8 3h6l4 4v14H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v4h4"/><path d="m9.5 14 2 2 4-4"/>',
   newsletter: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
   sito: '<path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>',
-  risposte: '<path d="M20 15a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+  post: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v4.5l3 1.8"/>',
 };
 const icona = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONE[n]}</svg>`;
 
 export function paginaAdmin(aPagamento, materie, lingua = 'it') {
   const info = materie.map((m) => ({ slug: m.slug, titolo: m.titolo, breve: m.breve, colore: m.colore, prezzo: m.prezzo, argomenti: Object.fromEntries(m.argomenti.map((a) => [a.slug, a.breve])) }));
-  const viste = [['panoramica', 'Panoramica'], ['studenti', 'Studenti'], ['leghe', 'Leghe'], ['vendite', 'Vendite'], ['traffico', 'Traffico'], ['guida', 'Guida per l’esame'], ['email', 'Email automatiche'], ['strumenti', 'Strumenti']];
-  // «Risposte degli studenti» è una pagina a parte: la voce sta subito sotto «Email automatiche».
-  const nav = viste.map(([id, t]) => `<a href="#${id}" data-vista="${id}">${icona(id)}<span>${t}</span></a>${id === 'email' ? `<a href="/admin/risposte">${icona('risposte')}<span>Risposte degli studenti</span></a>` : ''}`).join('');
+  const viste = [['panoramica', 'Panoramica'], ['studenti', 'Studenti'], ['leghe', 'Leghe'], ['vendite', 'Vendite'], ['traffico', 'Traffico'], ['guida', 'Guida per l’esame'], ['email', 'Email e risposte'], ['post', 'Post in attesa'], ['strumenti', 'Strumenti']];
+  // «Email e risposte» (27/12/2026): una voce sola con due linguette, Email automatiche e Risposte degli studenti.
+  const nav = viste.map(([id, t]) => `<a href="#${id}" data-vista="${id}">${icona(id)}<span>${t}</span></a>`).join('');
   return `<!doctype html><html lang="${lingua === 'en' ? 'en' : 'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1c2625">
 <title>Dashboard · Ripetizioni di Analisi</title>
@@ -82,6 +82,10 @@ main{padding:1.4rem clamp(16px,3vw,2.2rem) 3rem;min-width:0}
 .testa .destra{margin-left:auto;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
 .segmenti{display:inline-flex;max-width:100%;overflow-x:auto;background:var(--pannello);border:1px solid var(--riga);border-radius:9px;padding:3px}
 .segmenti button{border:0;background:none;padding:.3rem .75rem;border-radius:6px;cursor:pointer;color:var(--ink-2);font-weight:600;font-size:.88rem}
+.linguette{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 1rem}
+.linguette button{border:1px solid var(--riga);background:var(--pannello);color:var(--ink-2);border-radius:999px;padding:.4rem 1rem;font-weight:600;font-size:.92rem;cursor:pointer}
+.linguette button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.cornice{display:block;width:100%;min-height:60vh;border:0;border-radius:14px;background:transparent}
 .segmenti button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
 .bottone{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--riga);background:var(--pannello);border-radius:9px;padding:.42rem .8rem;cursor:pointer;font-weight:600;font-size:.88rem;color:var(--ink);text-decoration:none;white-space:nowrap}
 .bottone:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--riga))}
@@ -358,7 +362,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const nf = new Intl.NumberFormat('it-IT');
   const eur = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
-  const VISTE = { panoramica: 'Panoramica', studenti: 'Studenti', leghe: 'Leghe', vendite: 'Vendite', traffico: 'Traffico', guida: 'Guida per l’esame', email: 'Email automatiche', strumenti: 'Strumenti' };
+  const VISTE = { panoramica: 'Panoramica', studenti: 'Studenti', leghe: 'Leghe', vendite: 'Vendite', traffico: 'Traffico', guida: 'Guida per l’esame', email: 'Email e risposte', post: 'Post in attesa', strumenti: 'Strumenti' };
   const COL = { acc: 'var(--acc)', avviso: 'var(--avviso)', su: 'var(--su)', ink3: 'var(--ink-3)' };
   const COLORI_FONTI = { Instagram: 'var(--c6)', Google: '#4285f4', 'Diretto o app': '#8b9593', WhatsApp: '#25a35a', Facebook: '#1877f2', TikTok: '#111', Bing: '#00809d',
     [FONTI_CHATGPT.organico]: '#10a37f', [FONTI_CHATGPT.ads]: '#3b5f8f', [FONTI_CHATGPT.incerto]: '#a8762b' };
@@ -369,6 +373,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   };
 
   let D = null, periodo = 30, giorni = 30, vista = 'panoramica', aggiornato = null, inCorso = false;
+  let schedaEmail = 'automatiche';
   const stato = { cerca: '', filtro: 'tutti', fonte: '', ordina: 'creato', verso: -1, aperto: null };
   const statoLeghe = { dati: null, settimana: '', gruppo: '', mostraBot: false, caricamento: false, errore: false };
   const filtriEmail = { giorni: '30', giorno: '', tipo: '', pagina: 1 };
@@ -645,9 +650,12 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     grafici = [];
     $('#titolo-vista').textContent = VISTE[vista];
     $$('.lato a').forEach((a) => a.classList.toggle('attiva', a.dataset.vista === vista));
+    // al telefono la barra in basso scorre: la voce aperta resta in vista
+    const barra = $('.lato nav'), attiva = $('.lato nav a.attiva');
+    for (const b of [barra, barra && barra.parentElement]) if (b && attiva && b.scrollWidth > b.clientWidth + 4) b.scrollLeft += attiva.getBoundingClientRect().left - b.getBoundingClientRect().left - (b.clientWidth - attiva.offsetWidth) / 2;
     $$('.segmenti button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.giorni) === periodo)));
-    $('.segmenti').hidden = vista === 'strumenti' || vista === 'leghe' || vista === 'email';
-    ({ panoramica, studenti, leghe, vendite, traffico, guida, email, strumenti })[vista]();
+    $('.segmenti').hidden = vista === 'strumenti' || vista === 'leghe' || vista === 'email' || vista === 'post';
+    ({ panoramica, studenti, leghe, vendite, traffico, guida, email, post, strumenti })[vista]();
     segnaAggiornato();
   }
 
@@ -1552,20 +1560,48 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     return pannello;
   }
 
+  // Pagine del Worker mostrate dentro la dashboard (/admin/risposte, /admin/instagram): da dentro nascondono titolo e
+  // ritorno; l'altezza della cornice segue il contenuto.
+  function cornice(indirizzo, titolo) {
+    const f = document.createElement('iframe');
+    f.className = 'cornice'; f.title = titolo; f.src = indirizzo;
+    f.addEventListener('load', () => {
+      try {
+        const doc = f.contentDocument, misura = () => { f.style.height = Math.ceil(doc.body.getBoundingClientRect().height) + 'px'; };
+        // sessione scaduta: la pagina porta all'accesso, che va aperto a tutta finestra
+        if (!/^\/admin\/(risposte|instagram)$/.test(f.contentWindow.location.pathname)) { location.reload(); return; }
+        misura(); new f.contentWindow.ResizeObserver(misura).observe(doc.body);
+      } catch { f.style.height = '80vh'; }
+    });
+    return f;
+  }
+  const post = () => $('#vista').replaceChildren(cornice('/admin/instagram', 'Post in attesa'));
+
   function email() {
+    $('#vista').innerHTML = '<div class="linguette" role="group" aria-label="Email e risposte">' +
+      [['automatiche', 'Email automatiche'], ['risposte', 'Risposte']].map(([id, t]) => '<button type="button" data-scheda="' + id + '" aria-pressed="' + (schedaEmail === id) + '">' + t + '</button>').join('') + '</div><div id="email-corpo"></div>';
+    $$('[data-scheda]').forEach((b) => b.addEventListener('click', () => { schedaEmail = b.dataset.scheda; email(); }));
+    if (schedaEmail === 'risposte') {
+      $('#email-corpo').append(cornice('/admin/risposte', 'Risposte degli studenti'));
+      api('email-stato').then(contaRisposte).catch(() => {});
+    } else emailAutomatiche();
+  }
+  function contaRisposte(d) {
+    const b = $('[data-scheda="risposte"]');
+    if (b && d.risposte) b.textContent = 'Risposte' + (d.risposte.nuove ? ' · ' + nf.format(d.risposte.nuove) + ' da leggere' : '');
+  }
+  function emailAutomatiche() {
     const modelli = {
       studio: ['Riprendi lo studio', 'Dopo 2, 4, 7, 10 e 14 giorni di inattività, poi una a settimana fino a due mesi (al massimo una ogni due giorni).'],
       lega: ['Sorpasso in lega', 'Al primo sorpasso della settimana (al massimo una a settimana).'],
       'offerta-24h': ['Offerta 24 ore ai nuovi iscritti', 'Dal riquadro qui sopra, una volta per iscritto.'],
       // Saluto di Carmine (23/12/2026, worker/saluto-iscritti.mjs): le risposte si leggono in /admin/risposte.
-      saluto: ['Saluto ai nuovi iscritti', 'Circa un’ora dopo l’iscrizione, di giorno, una volta sola, a chi si iscrive in italiano e non ha materie. Per mandarlo a chi è già iscritto: «Risposte degli studenti».'],
+      saluto: ['Saluto ai nuovi iscritti', 'Circa un’ora dopo l’iscrizione, di giorno, una volta sola, a chi si iscrive in italiano e non ha materie. Per mandarlo a chi è già iscritto: linguetta «Risposte».'],
     };
     const formatoData = new Intl.DateTimeFormat('it-IT', { dateStyle: 'medium', timeZone: 'Europe/Rome' });
     const formatoOra = new Intl.DateTimeFormat('it-IT', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Rome' });
     const dataGiorno = (g) => formatoData.format(new Date(g + 'T12:00:00Z'));
-    $('#vista').innerHTML = '<div class="griglia">' +
-      '<section class="card"><header><h2>Risposte degli studenti</h2><span class="nota" id="email-risposte" role="status">Risposte all’email «Un saluto da Carmine»</span>' +
-      '<a class="bottone" href="/admin/risposte">Apri le risposte</a></header></section>' +
+    $('#email-corpo').innerHTML = '<div class="griglia">' +
       '<div id="email-promozioni"></div>' +
       '<section class="card"><header><h2>Flussi e risultati</h2><span class="nota">Ultimi 30 giorni</span></header><div class="corpo" id="email-flussi" role="status">Caricamento…</div></section>' +
       '<section class="card"><header><h2>Invii giorno per giorno</h2><span class="nota">Ora italiana</span></header>' +
@@ -1658,7 +1694,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       try {
         const d = await api('email-stato');
         if (!flussi.isConnected) return;
-        if (d.risposte) $('#email-risposte').textContent = nf.format(d.risposte.nuove) + ' da leggere · ' + nf.format(d.risposte.totale) + ' ricevute in tutto';
+        contaRisposte(d);
         const nota = d.statoConsegne === 'permessi' ? 'La chiave di Resend può inviare ma non leggere lo stato delle consegne.' :
           d.statoConsegne === 'ok' ? 'Le consegne sono verificate con Resend.' : 'Le consegne saranno verificate dopo i primi invii.';
         flussi.innerHTML = '<p class="nota">' + nf.format(d.consensi || 0) + ' consensi confermati · ' + nf.format(d.revoche || 0) +
@@ -1798,7 +1834,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   function daHash() {
     const h = location.hash.slice(1);
     const prima = vista;
-    vista = VISTE[h] ? h : 'panoramica';
+    if (h === 'risposte') schedaEmail = 'risposte';
+    vista = h === 'risposte' ? 'email' : VISTE[h] ? h : 'panoramica';
     if (!D) return;
     disegna();
     if ($('#app').hidden) return;

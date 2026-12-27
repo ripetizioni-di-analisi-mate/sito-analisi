@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { POST_PDF, POST_IN_ATTESA } from '../src/data/post-instagram.ts';
-import { creaTabellePdfPost, archivioPdfPost, statoPdfPost, verificaPost, postEsiste, postCheCorrisponde, CONTROLLO_OGNI } from '../worker/pdf-post.mjs';
+import { creaTabellePdfPost, archivioPdfPost, statoPdfPost, verificaPost, postEsiste, postCheCorrisponde, CONTROLLO_OGNI, codaPost, provaInstagram } from '../worker/pdf-post.mjs';
 
 const attesa = POST_IN_ATTESA.find((p) => !POST_PDF.some((x) => x.slug === p.slug));
 const altriInAttesa = POST_IN_ATTESA.filter((p) => p !== attesa && !POST_PDF.some((x) => x.slug === p.slug)).length;
@@ -102,4 +102,15 @@ test('se Instagram non dice quante immagini ha il post, basta la caption', { ski
   const b = banco(t);
   b.ig.post = [uscito({ children: undefined })];
   assert.deepEqual((await statoPdfPost(b.env, null, b.h)).abbinati, { [attesa.slug]: 'DhNUOVO1234' });
+});
+
+test('dashboard: post in attesa in ordine di uscita, con giorno, ora e stato', async (t) => {
+  const p = (slug, data, ora) => ({ slug, data, ora, dal: data, slide: 5, caption: slug, pagine: 5, categoria: 'Analisi 1', titolo: slug, descrizione: '' });
+  const quando = Date.parse('2026-12-28T13:20:00+01:00');
+  const coda = codaPost(new Map([['b', { shortcode: 'X' }]]), quando, [p('d', '2026-12-29', '13:00'), p('c', '2026-12-28', '20:30'), p('b', '2026-12-27', '13:00'), p('a', '2026-12-28', '13:00')]);
+  assert.deepEqual(coda.map((x) => [x.slug, x.stato]), [['b', 'uscito'], ['a', 'manca'], ['c', 'in coda'], ['d', 'in coda']]);
+  const b = banco(t);
+  const html = await (await provaInstagram(b.env, b.h, quando)).text();
+  for (const x of POST_IN_ATTESA) assert.ok(html.includes(x.slug + '.webp'));
+  assert.match(html, /Collegamento con Instagram/);
 });

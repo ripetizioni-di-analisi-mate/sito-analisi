@@ -332,9 +332,14 @@ code{font-family:ui-monospace,Menlo,monospace;background:#f1ede4;border-radius:6
 .recenti{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px}.recenti label{font-weight:600;font-size:14px}
 .recenti select{font:inherit;font-size:15px;padding:6px 8px;border:1px solid #cfc7b6;border-radius:8px;background:#fff;margin-left:6px}
 .recenti .spunta{font-weight:400;display:flex;gap:6px;align-items:center}
-</style></head><body><main>
-<p class="piccolo"><a href="/admin/sito">← Dashboard</a></p>
-<h1>Risposte degli studenti</h1>
+.dentro .solo-fuori{display:none}.dentro body{background:transparent;padding:0 0 4px;display:flow-root}.dentro main{margin:0;max-width:none}
+@media (prefers-color-scheme:dark){.dentro{color-scheme:dark}.dentro body{color:#e6ebe8}.dentro a{color:#6fb8ad}.dentro .piccolo,.dentro .vuoto{color:#a3aeab}
+.dentro .stato,.dentro .risposta{background:#192120;border-color:#2b3533}.dentro code,.dentro .recenti select{background:#232c2b;border-color:#2b3533;color:inherit}
+.dentro button.secondario{color:#6fb8ad;border-color:#6fb8ad}.dentro button.pericolo{color:#e3826f;border-color:#6b433a}.dentro .bottone,.dentro .viste a[aria-current]{color:#fff}
+.dentro .et{background:#1e3532;color:#8fd0c5}.dentro .et.spento{background:#2b2a25;color:#c9b99f}.dentro .avviso{background:#33291b;border-color:#6b5533}}
+</style><script>if(self!==top)document.documentElement.classList.add('dentro')</script></head><body><main>
+<p class="piccolo solo-fuori"><a href="/admin/sito#risposte">← Dashboard</a></p>
+<h1 class="solo-fuori">Risposte degli studenti</h1>
 <p class="piccolo">Chi risponde all’email «Un saluto da Carmine» scrive a <code>${INDIRIZZO_RISPOSTE}</code>: i messaggi arrivano qui. «Rispondi» apre il tuo programma di posta con l’indirizzo dello studente già scritto.</p>
 ${riquadroSaluto(dati, esito)}
 <div class="stato"><div class="numeri"><span><b>${totale}</b>risposte ricevute${quota}</span><span><b>${nuove}</b>da leggere</span></div></div>
