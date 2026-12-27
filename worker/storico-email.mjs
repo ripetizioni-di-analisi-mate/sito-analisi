@@ -110,7 +110,9 @@ export function storicoEmail(ar, c, ora) {
     };
   });
   const tipo = Object.hasOwn(TIPI_EMAIL, c.tipo) ? c.tipo : '';
-  const filtro = tipo ? ' AND tipo = ?' : '';
+  // modo: «ora» = partite con «Manda ora», «sola» = partite da sole (worker/email-ora.mjs dà alle prime un id «ora/…»).
+  const aMano = "id LIKE 'ora/%' OR tipo IN ('promemoria', 'promozione', 'offerta-24h', 'prova')";
+  const filtro = (tipo ? ' AND tipo = ?' : '') + (c.modo === 'ora' ? " AND id LIKE 'ora/%'" : c.modo === 'sola' ? ` AND NOT (${aMano})` : '');
   const argomenti = tipo ? [tipo] : [];
   const copertura = Number(ar.riga("SELECT valore FROM email_config WHERE chiave = 'storico-email-dal'")?.valore);
   const conteggi = ar.righe(`WITH giorni AS (
@@ -125,11 +127,12 @@ export function storicoEmail(ar, c, ora) {
   const totale = conteggi.reduce((n, r) => n + (!scelto || r.giorno === scelto.giorno ? r.n : 0), 0);
   const pagine = Math.max(1, Math.ceil(totale / 50));
   const pagina = Math.min(pagine, Math.max(1, Math.trunc(Number(c.pagina) || 1)));
-  const invii = ar.righe(`SELECT tipo, email, oggetto, inviato, solo_data FROM email_inviate
+  const invii = ar.righe(`SELECT tipo, email, oggetto, inviato, solo_data,
+      CASE WHEN id LIKE 'ora/%' THEN 'ora' WHEN ${aMano} THEN 'mano' ELSE 'sola' END AS modo FROM email_inviate
     WHERE inviato >= ? AND inviato < ?${filtro} ORDER BY inviato DESC, id DESC LIMIT 50 OFFSET ?`,
     ...parametri, (pagina - 1) * 50);
   return {
     copertura, giorni: calendario.map(({ giorno, inizio }) => ({ giorno, parziale: inizio < copertura })),
-    conteggi, invii, totale, pagina, pagine,
+    conteggi, invii, totale, pagina, pagine, intervallo: { da: parametri[0], a: parametri[1] },
   };
 }

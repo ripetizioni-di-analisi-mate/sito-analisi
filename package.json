@@ -6,7 +6,7 @@
   "scripts": {
     "test:lega": "node --test strumenti/avvisi-lega.test.mjs strumenti/bot-lega.test.mjs",
     "test:pacchetti": "node --test strumenti/pacchetti.test.mjs",
-    "test:saluto": "node --test strumenti/saluto-iscritti.test.mjs",
+    "test:saluto": "node --test strumenti/saluto-iscritti.test.mjs strumenti/email-regole.test.mjs",
     "test:correttore": "node --test strumenti/valuta.test.mjs",
     "test:abilita": "node --test strumenti/abilita.test.mjs",
     "test:eserciziario": "node --test strumenti/eserciziario.test.mjs",

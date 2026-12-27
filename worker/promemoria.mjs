@@ -7,7 +7,8 @@ import { MATERIALI_ES, MATERIE_ES_COMPLETE } from '../src/data/materiali-es.mjs'
 import { livelloDa, RIPASSO } from '../src/data/livelli.ts';
 import { nomeRango } from './stemmi.mjs';
 import { nomeDallEmail } from './nomi.mjs';
-import { scegliPromemoria } from './promemoria-testi.mjs';
+import { scegliPromemoria, TESTI_PROMEMORIA } from './promemoria-testi.mjs';
+import { paragrafi, riempi } from './email-regole.mjs';
 
 const SITO = 'https://ripetizionidianalisi.com';
 const TESTI = {
@@ -59,8 +60,9 @@ function nomiArgomento(materia, argomento, l) {
   return { titoloM, breveM, titoloA: en?.argomenti?.[argomento]?.titolo || a.titolo };
 }
 
-// Compone l'email per uno studente (r: riga di /promemoria-candidati).
-export function componiPromemoria(r, catalogo, linkNo) {
+// Compone l'email per uno studente (r: riga di /promemoria-candidati). testi: quelli modificati dalla dashboard
+// (worker/email-regole.mjs); ultimo e scelta: vedi scegliPromemoria.
+export function componiPromemoria(r, catalogo, linkNo, { testi = {}, ultimo, scelta } = {}) {
   const l = r.lingua === 'es' ? 'es' : r.lingua === 'en' ? 'en' : 'it';
   const T = TESTI[l];
   const pref = l === 'it' ? '' : '/' + l;
@@ -74,18 +76,26 @@ export function componiPromemoria(r, catalogo, linkNo) {
   // r.giorni: giorni di assenza; senza quel dato (invii dalla dashboard) si ricavano dall'ultima attività.
   const ultima = Number(r.riferimento || r.ultima) || 0;
   const giorni = r.giorni ?? (ultima ? (Date.now() - ultima) / 86400000 : 1);
-  const scelto = scegliPromemoria(l, giorni, r.inviati, { n: nome, a: nomi?.titoloA, m: nomi?.breveM });
-  const oggetto = pulisci(scelto.oggetto);
-  const apertura = scelto.apertura;
+  const scelto = scegliPromemoria(l, giorni, r.inviati, { n: nome, a: nomi?.titoloA, m: nomi?.breveM }, { ultimo, scelta });
+  const mio = testi[`studio/${l}/${scelto.id}`];
+  const dati = { nome, argomento: nomi?.titoloA, materia: nomi?.breveM };
+  // L'oggetto modificato che nomina l'argomento non vale per chi non ne ha ancora aperto uno: resta quello generico.
+  const oggetto = mio && (nomi || !/\{(argomento|materia)\}/.test(mio.oggetto)) ? riempi(mio.oggetto, dati) : pulisci(scelto.oggetto);
+  let righe = [T.saluto(nome), scelto.apertura, scelto.testo].filter(Boolean), ferma = scelto.ferma;
+  if (mio) {
+    righe = paragrafi(mio.testo, dati);
+    // La frase che ricorda come fermare le email resta sotto il tasto.
+    ferma = righe.length > 1 && righe.at(-1) === TESTI_PROMEMORIA[l].ferma ? righe.pop() : null;
+  }
   const link = nomi ? `${SITO}${pref}/${r.materia}/${r.argomento}${conDomande ? '/domande' : '/teoria'}` : `${SITO}${pref}/`;
   const tasto = nomi ? T.riprendi : T.scegli;
   const st = livelloDa(r.exp || 0, l);
   const num = (x) => x.toLocaleString(l === 'es' ? 'es-ES' : l === 'en' ? 'en-US' : 'it-IT');
   const m = componiEmail({
-    lingua: l, subject: oggetto, titolo: oggetto, anteprima: scelto.testo,
+    lingua: l, subject: oggetto, titolo: oggetto, anteprima: mio ? righe[1] || righe[0] : scelto.testo,
     categoria: l === 'es' ? 'Tu progreso en el estudio' : l === 'en' ? 'Your study progress' : 'Il tuo percorso di studio',
-    righe: [T.saluto(nome), apertura, scelto.testo].filter(Boolean),
-    dopo: [scelto.ferma].filter(Boolean), pulsantePrima: Boolean(scelto.ferma),
+    righe,
+    dopo: [ferma].filter(Boolean), pulsantePrima: Boolean(ferma),
     scheda: {
       etichetta: nomi?.titoloM,
       valore: `${T.livello(st.livello)} · ${nomeRango(st.livello, l)} · ${st.fascia}`,
@@ -101,12 +111,16 @@ export function componiPromemoria(r, catalogo, linkNo) {
 // della password e quelle già partite oggi.
 const postoOggi = (env, c) => Math.max(0, Math.min(Number(env.PROMEMORIA_MAX_GIORNO) || 60, tettoEmail(env) - (c.recuperiOggi || 0) - (c.inviatiOggi || 0) - (c.campagneOggi || 0)));
 
+// Testi e giorno dell'ultima email scelti dalla dashboard, anche per gli invii a mano da Strumenti.
+const testiPromemoria = (env, aDO) => aDO(env, '/em-testi', {}).then((r) => ({ testi: r?.testi || {}, ultimo: r?.ultimo })).catch(() => ({}));
+
 // Compone e invia (Resend, in blocchi da 100) le email per le righe date; registra gli invii e le toglie dalla coda.
 async function inviaRighe(env, aDO, firmaToken, catalogo, righe, oggi) {
+  const opzioni = righe.length ? await testiPromemoria(env, aDO) : {};
   const email = await Promise.all(righe.map(async (r) => {
     const token = await firmaToken(env, { scopo: 'promemoria', r: r.email, l: r.lingua });
     const linkNo = `${SITO}/promemoria/disattiva?t=${encodeURIComponent(token)}`;
-    const m = componiPromemoria(r, catalogo, linkNo);
+    const m = componiPromemoria(r, catalogo, linkNo, opzioni);
     return {
       from: env.MITTENTE || 'Ripetizioni di Analisi <account@ripetizionidianalisi.com>',
       to: [r.email], subject: m.oggetto, html: m.html, text: m.testo,
@@ -175,7 +189,7 @@ export async function provaPromemoria(env, aDO, firmaToken, catalogo, email) {
   const riga = c.righe?.[0] || { email, nome: null, exp: 310, lingua: 'it', materia: 'analisi-1', argomento: 'limiti', inviati: 0 };
   const token = await firmaToken(env, { scopo: 'promemoria', r: email, l: riga.lingua });
   const linkNo = `${SITO}/promemoria/disattiva?t=${encodeURIComponent(token)}`;
-  const m = componiPromemoria(riga, catalogo, linkNo);
+  const m = componiPromemoria(riga, catalogo, linkNo, await testiPromemoria(env, aDO));
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST', headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
     body: JSON.stringify({ from: env.MITTENTE || 'Ripetizioni di Analisi <account@ripetizionidianalisi.com>', to: [email], subject: m.oggetto, html: m.html, text: m.testo }),

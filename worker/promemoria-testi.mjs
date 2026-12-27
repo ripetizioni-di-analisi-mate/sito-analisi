@@ -281,20 +281,22 @@ export const TESTI_PROMEMORIA = {
 
 // Sceglie il testo: la fase dai giorni di assenza, la voce dal numero di promemoria già ricevuti (cresce di uno a ogni
 // invio, quindi due promemoria della stessa fase sono diversi).
-export function scegliPromemoria(lingua, giorni, inviati, dati) {
+// ultimo: giorno dell'ultima email, con il congedo (null = mai il congedo). scelta: { fase, n } indicati a mano da «Manda ora».
+export function scegliPromemoria(lingua, giorni, inviati, dati, { ultimo = GIORNO_ULTIMA, scelta = null } = {}) {
   const T = TESTI_PROMEMORIA[lingua] || TESTI_PROMEMORIA.it;
-  const g = Math.max(1, Math.floor(giorni) || 1), n = Math.max(0, inviati || 0);
-  const fase = FASI.findIndex((fino) => g <= fino);
+  const g = Math.max(1, Math.floor(giorni) || 1), n = scelta ? scelta.n : Math.max(0, inviati || 0);
+  const fase = scelta ? scelta.fase : FASI.findIndex((fino) => g <= fino);
+  const congedo = !scelta && ultimo !== null && g >= ultimo;
   const metti = (s) => s.replace(/\{([nam])\}/g, (_, k) => dati[k] || '');
   const elenco = T.fasi[fase];
-  const [oggetto, testo, oggettoGenerico] = g >= GIORNO_ULTIMA ? T.ultima : elenco[n % elenco.length];
+  const [oggetto, testo, oggettoGenerico] = congedo ? T.ultima : elenco[n % elenco.length];
   const aperture = fase >= 3 ? T.apertureDelicate : T.aperture;
   return {
-    fase,
+    fase, id: congedo ? 'ultima' : `${fase}/${n % elenco.length}`,
     oggetto: metti(dati.a ? oggetto : oggettoGenerico || oggetto),
     apertura: dati.a ? metti(aperture[n % aperture.length]) : null,
     testo,
     // Dal secondo mese ogni email ricorda anche come fermarle.
-    ferma: fase >= 3 && g < GIORNO_ULTIMA ? T.ferma : null,
+    ferma: fase >= 3 && !congedo ? T.ferma : null,
   };
 }

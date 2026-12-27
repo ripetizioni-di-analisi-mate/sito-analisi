@@ -4,6 +4,7 @@ import { MATERIE_ES } from '../src/data/materie-es.ts';
 import { componiEmail, intestazioniDisiscrizione, mittenteEmail, SITO_EMAIL, tettoEmail } from './email.mjs';
 import { registraInviiEmail } from './storico-email.mjs';
 import { archivioOfferta24h, MATERIA_TUTTE } from './offerta-nuovi-iscritti.mjs';
+import { archivioMessaggi } from './email-ora.mjs';
 
 const GIORNO = 86400000;
 const DURATA_OFFERTA = 7 * GIORNO;
@@ -219,6 +220,8 @@ export async function archivioPromozioni(ar, p, c, firmaToken, leggiToken) {
   if (p === '/promo-offerta') return offertaPromozionale(ar, c);
   // Offerta di 24 ore ai nuovi iscritti (26/11/2026): attiva anche con le promozioni manuali spente.
   if (p.startsWith('/promo-nuovi-')) return archivioOfferta24h(ar, p, c, { firmaToken, leggiToken, contaPromozioniOggi });
+  // Tabella dei messaggi e «Manda ora» (27/12/2026).
+  if (p.startsWith('/promo-ora-')) return archivioMessaggi(ar, p.slice('/promo-ora-'.length), c, firmaToken);
   if (p === '/promo-catalogo') {
     return { disponibile: disponibile(ar.env), massimoDestinatari: MAX_DESTINATARI,
       materie: [...materie.values()].map(({ slug, titolo }) => ({ slug, titolo })) };

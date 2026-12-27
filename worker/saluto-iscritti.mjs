@@ -8,44 +8,40 @@
 //    Senza la regola di Email Routing per INDIRIZZO_RISPOSTE le risposte tornano indietro: prima la regola, poi il flusso.
 import { componiEmail, SITO_EMAIL } from './email.mjs';
 import { htmlInTesto, leggiPosta } from './entrate-esterne.mjs';
+import { AZIONI_MESSAGGI, FIRMA_SALUTO, leggiRegole, MESSAGGI, oreDi, paragrafi, riempi, TESTO_SALUTO } from './email-regole.mjs';
 
 export const TIPO_SALUTO = 'saluto';
 export const INDIRIZZO_RISPOSTE = 'carmine@ripetizionidianalisi.com';
 const RISPONDI_A = 'Carmine Tornincasa <' + INDIRIZZO_RISPOSTE + '>';
 const GIORNO = 86400000;
 const ORA = GIORNO / 24;
-// L'email parte da ATTESA a FINESTRA dopo l'iscrizione; oltre, l'iscritto non la riceve più.
-const ATTESA = ORA;
+// L'email parte dopo l'attesa scelta in dashboard (un'ora in partenza) ed entro FINESTRA; oltre, l'iscritto non la riceve più.
 const FINESTRA = 3 * GIORNO;
 // Saluti ogni ora, nuovi iscritti e invio una tantum insieme, senza limite al giorno (scelta di Carmine del 27/12/2026).
-// Il conto lo fa worker/email-automatiche.mjs; i giri utili sono 13 al giorno, dalle 8 alle 21.
-const SALUTI_ORA = 20;
-const ORE_AL_GIORNO = 13;
-export const salutiOgniOra = (env) => Number(env?.SALUTI_ORA) || SALUTI_ORA;
+// Quanti, dopo quanto e in quali ore si sceglie in dashboard (worker/email-regole.mjs); il conto lo fa email-automatiche.mjs.
 // Oltre questo numero le risposte del giorno si scartano (difesa dalla posta a raffica): sta sopra i saluti di una giornata.
 const MAX_RISPOSTE_GIORNO = 300;
 const MAX_TESTO = 4000;
 
 // ---------- email ----------
-// Testo scelto da Carmine il 23/12/2026 (versione «Amichevole e breve»).
-export function componiSaluto(u, linkNo) {
+// Testo scelto da Carmine il 23/12/2026 (versione «Amichevole e breve»), in TESTO_SALUTO di worker/email-regole.mjs.
+// Dal 27/12/2026 si modifica dalla dashboard: mio = { oggetto, testo } salvato, altrimenti vale l'originale.
+export function componiSaluto(u, linkNo, mio) {
   const nome = (u?.nome || '').trim().split(/\s+/)[0];
+  const { oggetto, testo } = mio || TESTO_SALUTO;
+  const righe = paragrafi(testo, { nome }).filter((r) => r !== FIRMA_SALUTO);
+  // Il congedo («In bocca al lupo per l'esame,») sta sotto il tasto, sopra la firma.
+  const congedo = righe.length > 1 && righe.at(-1).endsWith(',') ? righe.pop() : null;
+  const subject = riempi(oggetto, { nome });
   return {
     ...componiEmail({
-      lingua: 'it',
-      subject: 'Un saluto da Carmine',
-      titolo: 'Un saluto da Carmine',
-      anteprima: 'Mi piacerebbe sapere che esame stai preparando.',
-      righe: [
-        nome ? 'Ciao ' + nome + ',' : 'Ciao,',
-        'sono Carmine. Ho visto che ti sei iscritto a ripetizionidianalisi.com e ti scrivo per ringraziarti, mi ha fatto piacere.',
-        'Mi piacerebbe sapere che esame stai preparando e come sta andando lo studio. Se ti va, rispondi a questa email e raccontamelo con calma. Le risposte le leggo io, e ti scrivo da quale parte del sito partirei al posto tuo.',
-        'Intanto, con il tuo account puoi provare l’Orientamento. Ti chiede la materia e il tempo che hai prima dell’appello, e ti prepara il percorso con gli argomenti da studiare.',
-      ],
+      lingua: 'it', subject, titolo: subject,
+      anteprima: mio ? righe[1] || righe[0] : 'Mi piacerebbe sapere che esame stai preparando.',
+      righe,
       pulsante: ['Apri l’Orientamento', SITO_EMAIL + '/orientamento'],
-      pulsantePrima: true,
-      dopo: ['In bocca al lupo per l’esame,'],
-      firma: 'Carmine',
+      pulsantePrima: Boolean(congedo),
+      dopo: congedo ? [congedo] : [],
+      firma: FIRMA_SALUTO,
       motivo: 'Ricevi questa email perché hai creato un account su ripetizionidianalisi.com.',
       disattiva: ['Non ricevere altre email come questa', linkNo],
     }),
@@ -58,22 +54,26 @@ export const mittenteSaluto = (mittente) => String(mittente || '').replace(/^[^<
 
 // Chi può ricevere il saluto: account in italiano, senza materie né acquisti, non studenti dei corsi, non Premium
 // o GM, non sospesi, con i promemoria attivi, e che non l'hanno già avuto (né in coda né inviato).
-const DESTINATARI = `u.hash IS NOT NULL AND u.sospeso IS NULL AND COALESCE(u.promemoria, 1) = 1
+const destinatari = (giaAvuto) => `u.hash IS NOT NULL AND u.sospeso IS NULL AND COALESCE(u.promemoria, 1) = 1
       AND COALESCE(u.lingua, 'it') = 'it'
       AND COALESCE(u.corso, '') = '' AND u.premium_manuale IS NULL AND u.gm_manuale IS NULL
       AND NOT EXISTS (SELECT 1 FROM abilitazioni a WHERE a.email = u.email)
       AND NOT EXISTS (SELECT 1 FROM acquisti q WHERE q.email = u.email)
-      AND NOT EXISTS (SELECT 1 FROM email_automatiche f WHERE f.email = u.email AND f.tipo = '${TIPO_SALUTO}')`;
+      AND NOT EXISTS (SELECT 1 FROM email_automatiche f WHERE f.email = u.email AND f.tipo = '${TIPO_SALUTO}'${giaAvuto})`;
+const DESTINATARI = destinatari('');
+// «Manda ora» raggiunge anche chi è in coda e non ha ancora ricevuto nulla.
+export const DESTINATARI_ORA = destinatari(" AND (f.inviato IS NOT NULL OR f.iniziato IS NOT NULL OR f.stato IN ('ora', 'inviata'))");
 
-// Iscritti da accodare: creati dopo l'accensione del flusso, da più di un'ora e da meno di tre giorni.
-export function candidatiSaluto(ar, ora, dal) {
-  const da = new Date(Math.max(Number(dal) || 0, ora - FINESTRA)).toISOString();
-  const a = new Date(ora - ATTESA).toISOString();
+// Iscritti da accodare: creati dopo l'accensione del flusso, passata l'attesa e da meno di tre giorni (oltre l'attesa, se è di giorni).
+export function candidatiSaluto(ar, ora, dal, ore = 1) {
+  const finestra = ore >= 24 ? FINESTRA + ore * ORA : FINESTRA;
+  const da = new Date(Math.max(Number(dal) || 0, ora - finestra)).toISOString();
+  const a = new Date(ora - ore * ORA).toISOString();
   if (da > a) return [];
   return ar.righe(`
     SELECT u.email, u.creato FROM utenti u
     WHERE ${DESTINATARI} AND u.creato BETWEEN ? AND ?
-    ORDER BY u.creato LIMIT 40`, da, a).map((r) => ({ ...r, scadenza: Date.parse(r.creato) + FINESTRA + GIORNO }));
+    ORDER BY u.creato LIMIT 40`, da, a).map((r) => ({ ...r, scadenza: Date.parse(r.creato) + finestra + GIORNO }));
 }
 
 // Invio una tantum agli iscritti di prima (richiesta di Carmine del 27/12/2026: «come si manda questa mail a tutti
@@ -147,6 +147,7 @@ export function archivioRisposte(o, p, c) {
     }
     case '/saluto-elenco':
       return {
+        regole: leggiRegole(o, TIPO_SALUTO),
         coda: inCoda(o),
         oggi: o.riga('SELECT COUNT(*) AS n FROM email_automatiche WHERE tipo = ? AND inviato >= ?', TIPO_SALUTO, Date.parse(new Date(ora).toISOString().slice(0, 10)))?.n || 0,
         recenti: PERIODI_RECENTI.map((giorni) => ({ giorni, n: iscrittiRecenti(o, ora, giorni).length })),
@@ -233,6 +234,16 @@ export async function gestisciRisposte(req, env, p, h) {
   const url = new URL(req.url);
   const ma = h.leggiCookie(req, 'admin');
   const sess = ma ? await h.leggiToken(env, ma) : null;
+  // Linguette «Messaggi» e «Registro degli invii» della dashboard (worker/email-ora.mjs): richieste in JSON.
+  const azioneMessaggi = url.searchParams.get('messaggi');
+  if (azioneMessaggi !== null) {
+    const risposta = (dati, status = 200) => Response.json(dati, { status, headers: { 'cache-control': 'private, no-store' } });
+    if (!sess?.admin) return risposta({ errore: 'Accedi alla dashboard.' }, 401);
+    if (req.method !== 'POST' || req.headers.get('origin') !== url.origin) return risposta({ errore: 'Origine non valida.' }, 403);
+    if (!AZIONI_MESSAGGI.includes(azioneMessaggi)) return risposta({ errore: 'Azione non valida.' }, 404);
+    const corpo = await req.json().catch(() => null);
+    return risposta(await h.aDO(env, '/promo-ora-' + azioneMessaggi, corpo && typeof corpo === 'object' ? corpo : {}));
+  }
   if (!sess?.admin) return Response.redirect(`${url.origin}/admin`, 302);
   if (req.method === 'POST') {
     if (req.headers.get('origin') !== url.origin) return new Response('Origine non valida.', { status: 403 });
@@ -257,7 +268,7 @@ export async function gestisciRisposte(req, env, p, h) {
     return Response.redirect(url.origin + '/admin/risposte' + (url.searchParams.get('vista') === 'tutte' ? '?vista=tutte' : ''), 303);
   }
   const dati = await h.aDO(env, '/saluto-elenco', {});
-  return pagina({ ...dati, ogniOra: salutiOgniOra(env) }, url.searchParams.get('vista') === 'tutte', url.searchParams.get('esito') || '');
+  return pagina(dati, url.searchParams.get('vista') === 'tutte', url.searchParams.get('esito') || '');
 }
 
 const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -270,23 +281,26 @@ const nf = new Intl.NumberFormat('it-IT');
 const iscritti = (n) => n === 1 ? '1 iscritto' : nf.format(n) + ' iscritti';
 
 // Riquadro «Il saluto»: acceso o in pausa, invii di oggi, coda, invio una tantum agli iscritti di prima.
-function riquadroSaluto({ attivo, inviati, oggi = 0, coda = 0, recenti = [], ogniOra = SALUTI_ORA }, esito) {
+function riquadroSaluto({ attivo, inviati, oggi = 0, coda = 0, recenti = [], regole }, esito) {
+  // Attesa, quantità e orario si cambiano nella linguetta «Messaggi» (worker/email-regole.mjs).
+  const scelta = (id) => MESSAGGI.saluto.regole.find((r) => r.id === id).opzioni.find(([v]) => v === regole[id])?.[1] || regole[id];
+  const quando = scelta('attesa').toLowerCase(), orario = scelta('orario').toLowerCase(), ogniOra = Number(regole.oraria);
   const m = /^(coda|tolti)-(\d+)$/.exec(esito);
   const messaggio = esito === 'conferma' ? 'Per mettere in coda il saluto serve la spunta sulla casella di conferma.'
     : esito === 'errore' ? 'L’invio non è partito. Riprova.'
     : m?.[1] === 'coda' ? (Number(m[2]) ? `Fatto: il saluto è in coda per ${iscritti(Number(m[2]))}.` : 'Nessun iscritto da aggiungere: in quel periodo lo hanno già avuto tutti quelli a cui spetta.')
     : m?.[1] === 'tolti' ? `Coda svuotata: ${iscritti(Number(m[2]))} in meno.` : '';
   const comando = (nome, testo, classe = 'secondario') => `<form method="post"><input type="hidden" name="azione" value="${nome}"><button class="${classe}">${testo}</button></form>`;
-  const giorniCoda = Math.ceil(coda / (ogniOra * ORE_AL_GIORNO));
+  const giorniCoda = Math.ceil(coda / (ogniOra * oreDi(regole.orario)));
   return `<section class="stato saluto"><h2>Il saluto</h2>
 ${messaggio ? `<p class="avviso" role="status">${esc(messaggio)}</p>` : ''}
 <div class="riga-stato"><span><span class="et${attivo ? '' : ' spento'}">${attivo ? 'Acceso' : 'In pausa'}</span> ${attivo
-    ? 'Parte da solo a chi si iscrive, circa un’ora dopo l’iscrizione, fra le 8 e le 21.' : 'In pausa non parte nessun saluto, nemmeno quelli in coda.'}</span>
+    ? `Parte da solo a chi si iscrive, ${quando}, ${orario}.` : 'In pausa non parte nessun saluto, nemmeno quelli in coda.'}</span>
 ${attivo ? comando('pausa', 'Metti in pausa') : comando('accendi', 'Accendi', '')}</div>
 <div class="numeri"><span><b>${nf.format(inviati)}</b>inviati in tutto</span><span><b>${nf.format(oggi)}</b>inviati oggi</span><span><b>${nf.format(coda)}</b>in coda</span></div>
 ${coda ? `<div class="riga-stato"><span class="piccolo">Partono ${ogniOra} saluti ogni ora, prima i nuovi iscritti e poi la coda, che si svuota in circa ${giorniCoda === 1 ? 'un giorno' : giorniCoda + ' giorni'}.</span>${comando('svuota', 'Svuota la coda', 'secondario pericolo')}</div>` : ''}
 <h3>Mandalo anche a chi è già iscritto</h3>
-<p class="piccolo">Lo ricevono, una volta sola, gli iscritti in italiano che non hanno materie e non lo hanno già avuto. Partono ${ogniOra} saluti ogni ora, fra le 8 e le 21, dal più recente, senza limite al giorno. Mettere in coda accende anche il saluto ai nuovi iscritti.</p>
+<p class="piccolo">Lo ricevono, una volta sola, gli iscritti in italiano che non hanno materie e non lo hanno già avuto. Partono ${ogniOra} saluti ogni ora, ${orario}, dal più recente, senza limite al giorno. Mettere in coda accende anche il saluto ai nuovi iscritti.</p>
 <form method="post" class="recenti"><input type="hidden" name="azione" value="recenti">
 <label>A chi <select name="giorni">${recenti.map((r) => `<option value="${r.giorni}">Iscritti negli ultimi ${r.giorni} giorni · ${iscritti(r.n)}</option>`).join('')}</select></label>
 <label class="spunta"><input type="checkbox" name="conferma" value="si" required> Confermo l’invio a questi iscritti</label>
