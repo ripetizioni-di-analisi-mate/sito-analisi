@@ -1,7 +1,7 @@
 import { MATERIE } from '../src/data/materie.ts';
 import { MATERIE_EN } from '../src/data/materie-en.ts';
 import { MATERIE_ES } from '../src/data/materie-es.ts';
-import { componiEmail, intestazioniDisiscrizione, mittenteEmail, SITO_EMAIL } from './email.mjs';
+import { componiEmail, intestazioniDisiscrizione, mittenteEmail, SITO_EMAIL, tettoEmail } from './email.mjs';
 import { registraInviiEmail } from './storico-email.mjs';
 import { archivioOfferta24h, MATERIA_TUTTE } from './offerta-nuovi-iscritti.mjs';
 
@@ -10,7 +10,6 @@ const DURATA_OFFERTA = 7 * GIORNO;
 const DURATA_ANTEPRIMA = 30 * 60000;
 const MAX_DESTINATARI = 100;
 const BLOCCO_INVIO = 30000;
-const QUOTA_INVII = 90;
 const materie = new Map(MATERIE.filter((m) => m.attiva && m.prezzo > 0).map((m) => [m.slug, m]));
 const slugs = JSON.stringify([...materie.keys()]);
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -179,7 +178,7 @@ async function inviaPromozione(ar, bozza, firmaToken) {
     return problema('La disponibilità o il consenso di uno o più destinatari è cambiato. Prepara una nuova anteprima.', 409);
   const oggi = Date.parse(new Date(ora).toISOString().slice(0, 10));
   const altriInvii = ar.riga("SELECT COUNT(*) AS n FROM email_inviate WHERE inviato >= ? AND tipo != 'promozione'", oggi)?.n || 0;
-  const residui = Math.max(0, QUOTA_INVII - altriInvii - contaPromozioniOggi(ar, ora, bozza.id));
+  const residui = Math.max(0, tettoEmail(ar.env) - altriInvii - contaPromozioniOggi(ar, ora, bozza.id));
   if (!lotto && payload.length > residui)
     return problema('Per oggi restano ' + residui + ' invii disponibili. Riduci i destinatari oppure riprova domani.', 429);
   const scade = lotto?.scade ?? ora + DURATA_OFFERTA;
