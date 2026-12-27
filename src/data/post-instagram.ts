@@ -35,7 +35,6 @@ export interface PostInAttesa extends Omit<PostPdf, 'ig'> {
   dal: string;
 }
 export const POST_IN_ATTESA: PostInAttesa[] = [
-  { slug: 'eserciziario-limiti', data: '2026-12-27', dal: '2026-12-27', slide: 10, caption: '200 limiti in ordine di difficoltà: forme determinate, forme indeterminate, limiti notevoli, sviluppi di Taylor.', pagine: 36, categoria: 'Analisi 1', titolo: 'Eserciziario sui limiti', descrizione: '200 limiti in ordine di difficoltà, dalle forme determinate agli sviluppi di Taylor, tutti svolti e spiegati.' },
   // In coda su Metricool per lunedì 28/12/2026 alle 13:00: la riga resta qui finché il post non è uscito.
   { slug: 'compito-analisi-1-28-dicembre', data: '2026-12-28', dal: '2026-12-28', slide: 18, caption: 'Compito svolto: Matematica del continuo, Informatica, Statale di Milano.', pagine: 18, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto: Statale di Milano, 25 gennaio 2024', descrizione: 'La prova scritta di Matematica del continuo (Informatica, Statale di Milano) del 25 gennaio 2024: quesiti a risposta chiusa, serie geometrica, equazione in campo complesso, studio di funzione, teorema di Fermat.' },
   // In coda su Metricool per lunedì 28/12/2026 alle 20:30: la riga resta qui finché il post non è uscito.
@@ -43,6 +42,7 @@ export const POST_IN_ATTESA: PostInAttesa[] = [
 ];
 
 export const POST_PDF: PostPdf[] = [
+  { slug: 'eserciziario-limiti', data: '2026-12-27', ig: 'Dhcs0QXFeRC', pagine: 36, categoria: 'Analisi 1', titolo: 'Eserciziario sui limiti', descrizione: '200 limiti in ordine di difficoltà, dalle forme determinate agli sviluppi di Taylor, tutti svolti e spiegati.' },
   { slug: 'esercitazione-3-esame-scritto-analisi-1', data: '2026-12-26', ig: 'DhaXlBroQRX', pagine: 67, categoria: 'Analisi 1', titolo: 'Esercitazione n. 3 per l’esame scritto di Analisi 1', descrizione: '40 esercizi e 24 domande di teoria su estremo superiore, funzioni continue, derivabilità, massimi e minimi, asintoti, aree, somma di una serie e convergenza con parametro, tutti svolti.' },
   { slug: 'fisica-del-liceo-formulario', data: '2026-12-22', ig: 'DhQO87PIbx1', pagine: 16, categoria: 'Liceo', titolo: 'La Fisica del liceo in una pagina: il formulario', descrizione: 'Le formule dei cinque anni di fisica del liceo in una pagina, poi una pagina per argomento con la spiegazione, le formule, un disegno e gli esempi con i numeri.' },
   { slug: 'compito-analisi-1-21-dicembre', data: '2026-12-21', ig: 'DhNcj-UoW4S', pagine: 17, categoria: 'Analisi 1', titolo: 'Compito di Analisi 1 svolto: Tor Vergata, 9 luglio 2026', descrizione: 'La prova scritta di Tor Vergata del 9 luglio 2026: studio di funzione con valore assoluto ed esponenziale, limite con Taylor, integrale improprio con parametro, problema di Cauchy.' },

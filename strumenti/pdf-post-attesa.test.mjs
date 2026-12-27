@@ -34,7 +34,7 @@ function banco(t) {
   return { db, env, h, ig, subito };
 }
 const uscito = (extra = {}) => ({
-  id: '900', shortcode: 'DhNUOVO1234', media_type: 'CAROUSEL_ALBUM', timestamp: new Date().toISOString().replace(/\.\d+Z$/, '+0000'),
+  id: '900', shortcode: 'DhNUOVO1234', media_type: 'CAROUSEL_ALBUM', timestamp: new Date(Math.max(Date.now(), Date.parse((attesa?.dal || '2000-01-01') + 'T12:00:00Z'))).toISOString().replace(/\.\d+Z$/, '+0000'), // mai prima del giorno `dal` del post in attesa
   caption: attesa.caption + '\n\nCommenta LIMITI se vuoi il PDF.', children: { data: Array.from({ length: attesa.slide }, (_, i) => ({ id: 'f' + i })) }, ...extra,
 });
 const studente = { email: 'studente@test.invalid', materie: [] };
