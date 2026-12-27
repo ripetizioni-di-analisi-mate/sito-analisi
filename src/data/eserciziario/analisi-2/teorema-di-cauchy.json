@@ -364,7 +364,7 @@
        "n": 51,
        "l": 1,
        "t": "$$\\begin{cases} y' = \\sqrt{|y|} \\\\[4pt] y(0) = 0 \\end{cases}$$",
-       "r": "\\text{No: la funzione non è lipschitziana rispetto a } y \\text{ vicino a } y = 0"
+       "r": "\\begin{array}{l} \\displaystyle \\text{No:} \\\\[7pt] \\displaystyle \\text{la funzione non è lipschitziana rispetto a } y \\text{ vicino a } y = 0 \\end{array}"
       },
       {
        "n": 52,
@@ -376,7 +376,7 @@
        "n": 53,
        "l": 2,
        "t": "$$\\begin{cases} y' = \\sqrt{|y - 1|} \\\\[4pt] y(0) = 1 \\end{cases}$$",
-       "r": "\\text{No: la funzione non è lipschitziana rispetto a } y \\text{ vicino a } y = 1"
+       "r": "\\begin{array}{l} \\displaystyle \\text{No:} \\\\[7pt] \\displaystyle \\text{la funzione non è lipschitziana rispetto a } y \\text{ vicino a } y = 1 \\end{array}"
       },
       {
        "n": 54,
@@ -400,7 +400,7 @@
        "n": 57,
        "l": 3,
        "t": "$$\\begin{cases} y' = \\sqrt{1 - y^{2}} \\\\[4pt] y(0) = 1 \\end{cases}$$",
-       "r": "\\text{No: la funzione non è lipschitziana rispetto a } y \\text{ vicino a } y = 1"
+       "r": "\\begin{array}{l} \\displaystyle \\text{No:} \\\\[7pt] \\displaystyle \\text{la funzione non è lipschitziana rispetto a } y \\text{ vicino a } y = 1 \\end{array}"
       },
       {
        "n": 58,
@@ -859,7 +859,7 @@
        "n": 119,
        "l": 1,
        "t": "$$y' = xy + 1$$",
-       "r": "\\text{Sì: l'equazione è lineare con coefficienti continui su } \\mathbb{R}"
+       "r": "\\begin{array}{l} \\displaystyle \\text{Sì:} \\\\[7pt] \\displaystyle \\text{l'equazione è lineare con coefficienti continui su } \\mathbb{R} \\end{array}"
       },
       {
        "n": 120,
@@ -871,19 +871,19 @@
        "n": 121,
        "l": 1,
        "t": "$$y' = \\sin(xy)$$",
-       "r": "\\text{Sì: il secondo membro è limitato e la sua derivata rispetto a } y \\text{ è continua}"
+       "r": "\\begin{array}{l} \\displaystyle \\text{Sì: il secondo membro è limitato} \\\\[7pt] \\displaystyle \\text{e la sua derivata rispetto a } y \\text{ è continua} \\end{array}"
       },
       {
        "n": 122,
        "l": 2,
        "t": "$$y' = x\\sin y$$",
-       "r": "\\text{Sì: il secondo membro ha crescita al più lineare rispetto a } y"
+       "r": "\\begin{array}{l} \\displaystyle \\text{Sì:} \\\\[7pt] \\displaystyle \\text{il secondo membro ha crescita al più lineare rispetto a } y \\end{array}"
       },
       {
        "n": 123,
        "l": 2,
        "t": "$$y' = \\arctan y + x$$",
-       "r": "\\text{Sì: il secondo membro ha crescita al più lineare rispetto a } y"
+       "r": "\\begin{array}{l} \\displaystyle \\text{Sì:} \\\\[7pt] \\displaystyle \\text{il secondo membro ha crescita al più lineare rispetto a } y \\end{array}"
       },
       {
        "n": 124,
@@ -895,7 +895,7 @@
        "n": 125,
        "l": 2,
        "t": "$$y' = \\cos x y$$",
-       "r": "\\text{Sì: l'equazione è lineare con coefficienti continui su } \\mathbb{R}"
+       "r": "\\begin{array}{l} \\displaystyle \\text{Sì:} \\\\[7pt] \\displaystyle \\text{l'equazione è lineare con coefficienti continui su } \\mathbb{R} \\end{array}"
       },
       {
        "n": 126,
@@ -907,7 +907,7 @@
        "n": 127,
        "l": 3,
        "t": "$$y' = \\frac{y}{1 + y^{2}}$$",
-       "r": "\\text{Sì: il secondo membro è limitato e la sua derivata rispetto a } y \\text{ è continua}"
+       "r": "\\begin{array}{l} \\displaystyle \\text{Sì: il secondo membro è limitato} \\\\[7pt] \\displaystyle \\text{e la sua derivata rispetto a } y \\text{ è continua} \\end{array}"
       }
      ]
     }

@@ -73,7 +73,19 @@ PROVE = [(0.71, 0.43), (1.13, 0.64), (0.38, 1.21)]
 PROVE3 = [(0.71, 0.43, 0.55), (1.13, 0.64, 0.92)]
 import attrezzi as _A
 def gruppo(p, consegna): return _A.gruppo(p, consegna.replace("\\'", "'"))
-def E(g, liv, testo, ris, prova, **k): return _A.E(g, liv, testo.replace("\\'", "'"), ris.replace("\\'", "'").replace(r' \text{}', ''), lambda: bool(prova()), **k)
+def a_capo(r):
+    """Un risultato lungo scritto a parole va su più righe: sullo schermo del telefono non uscirebbe intero."""
+    if r'\begin' in r: return r
+    p = r.split(r', \qquad ')
+    if len(p) > 2 and r'\text' in p[-1] and len(p[-1]) > 24: return _A.righe(', \\qquad '.join(p[:-1]), p[-1])
+    for inizio in ('Non è una distanza: ', 'Sì: ', 'No: '):
+        if r.startswith(r'\text{' + inizio) and len(r) > 62:
+            corpo = r[6 + len(inizio):]; k = corpo.find(' e la sua derivata')
+            if k > 0: return _A.righe(r'\text{%s}' % (inizio + corpo[:k]), r'\text{' + corpo[k + 1:])
+            return _A.righe(r'\text{%s}' % inizio.strip(), r'\text{' + corpo)
+    if r.startswith((r'\text{Continua, ', r'\text{Non continua, ')) and len(r) > 60: return _A.righe(*[r'\text{%s}' % x for x in r[6:-1].split(', ')])
+    return r
+def E(g, liv, testo, ris, prova, **k): return _A.E(g, liv, testo.replace("\\'", "'"), a_capo(ris.replace("\\'", "'").replace(r' \text{}', '')), lambda: bool(prova()), **k)
 def somma(e):
     """La formula fra parentesi se al livello più alto è una somma (serve prima di dx, dy…); vuota se è 1."""
     if e == '1': return ''

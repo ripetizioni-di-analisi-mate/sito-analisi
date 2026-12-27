@@ -1165,7 +1165,7 @@
        "n": 171,
        "l": 2,
        "t": "$$f(x, y) = \\frac{x^{2}}{\\sqrt{x^{2} + y^{2}}}$$",
-       "r": "\\text{Continua, priva di almeno una derivata parziale, non differenziabile}"
+       "r": "\\begin{array}{l} \\displaystyle \\text{Continua} \\\\[7pt] \\displaystyle \\text{priva di almeno una derivata parziale} \\\\[7pt] \\displaystyle \\text{non differenziabile} \\end{array}"
       },
       {
        "n": 172,

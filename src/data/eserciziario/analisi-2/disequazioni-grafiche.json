@@ -385,79 +385,79 @@
        "n": 52,
        "l": 1,
        "t": "$$x^{2} + y^{2} < 9$$",
-       "r": "C = \\left( 0, 0 \\right), \\qquad r = 3, \\qquad \\text{punti interni, circonferenza esclusa}"
+       "r": "\\begin{array}{l} \\displaystyle C = \\left( 0, 0 \\right), \\qquad r = 3 \\\\[7pt] \\displaystyle \\text{punti interni, circonferenza esclusa} \\end{array}"
       },
       {
        "n": 53,
        "l": 1,
        "t": "$$x^{2} + y^{2} \\geq 5$$",
-       "r": "C = \\left( 0, 0 \\right), \\qquad r = \\sqrt{5}, \\qquad \\text{punti esterni, circonferenza compresa}"
+       "r": "\\begin{array}{l} \\displaystyle C = \\left( 0, 0 \\right), \\qquad r = \\sqrt{5} \\\\[7pt] \\displaystyle \\text{punti esterni, circonferenza compresa} \\end{array}"
       },
       {
        "n": 54,
        "l": 1,
        "t": "$$(x - 1)^{2} + (y + 2)^{2} \\leq 4$$",
-       "r": "C = \\left( 1, -2 \\right), \\qquad r = 2, \\qquad \\text{punti interni, circonferenza compresa}"
+       "r": "\\begin{array}{l} \\displaystyle C = \\left( 1, -2 \\right), \\qquad r = 2 \\\\[7pt] \\displaystyle \\text{punti interni, circonferenza compresa} \\end{array}"
       },
       {
        "n": 55,
        "l": 1,
        "t": "$$x^{2} + y^{2} - 2x \\leq 0$$",
-       "r": "C = \\left( 1, 0 \\right), \\qquad r = 1, \\qquad \\text{punti interni, circonferenza compresa}"
+       "r": "\\begin{array}{l} \\displaystyle C = \\left( 1, 0 \\right), \\qquad r = 1 \\\\[7pt] \\displaystyle \\text{punti interni, circonferenza compresa} \\end{array}"
       },
       {
        "n": 56,
        "l": 1,
        "t": "$$x^{2} + y^{2} + 4y > 0$$",
-       "r": "C = \\left( 0, -2 \\right), \\qquad r = 2, \\qquad \\text{punti esterni, circonferenza esclusa}"
+       "r": "\\begin{array}{l} \\displaystyle C = \\left( 0, -2 \\right), \\qquad r = 2 \\\\[7pt] \\displaystyle \\text{punti esterni, circonferenza esclusa} \\end{array}"
       },
       {
        "n": 57,
        "l": 2,
        "t": "$$x^{2} + y^{2} - 4x + 2y \\leq 4$$",
-       "r": "C = \\left( 2, -1 \\right), \\qquad r = 3, \\qquad \\text{punti interni, circonferenza compresa}"
+       "r": "\\begin{array}{l} \\displaystyle C = \\left( 2, -1 \\right), \\qquad r = 3 \\\\[7pt] \\displaystyle \\text{punti interni, circonferenza compresa} \\end{array}"
       },
       {
        "n": 58,
        "l": 2,
        "t": "$$x^{2} + y^{2} + 6x - 2y + 6 < 0$$",
-       "r": "C = \\left( -3, 1 \\right), \\qquad r = 2, \\qquad \\text{punti interni, circonferenza esclusa}"
+       "r": "\\begin{array}{l} \\displaystyle C = \\left( -3, 1 \\right), \\qquad r = 2 \\\\[7pt] \\displaystyle \\text{punti interni, circonferenza esclusa} \\end{array}"
       },
       {
        "n": 59,
        "l": 2,
        "t": "$$x^{2} + y^{2} \\geq 2x + 2y$$",
-       "r": "C = \\left( 1, 1 \\right), \\qquad r = \\sqrt{2}, \\qquad \\text{punti esterni, circonferenza compresa}"
+       "r": "\\begin{array}{l} \\displaystyle C = \\left( 1, 1 \\right), \\qquad r = \\sqrt{2} \\\\[7pt] \\displaystyle \\text{punti esterni, circonferenza compresa} \\end{array}"
       },
       {
        "n": 60,
        "l": 2,
        "t": "$$2x^{2} + 2y^{2} \\leq 8$$",
-       "r": "C = \\left( 0, 0 \\right), \\qquad r = 2, \\qquad \\text{punti interni, circonferenza compresa}"
+       "r": "\\begin{array}{l} \\displaystyle C = \\left( 0, 0 \\right), \\qquad r = 2 \\\\[7pt] \\displaystyle \\text{punti interni, circonferenza compresa} \\end{array}"
       },
       {
        "n": 61,
        "l": 2,
        "t": "$$4 - x^{2} - y^{2} < 0$$",
-       "r": "C = \\left( 0, 0 \\right), \\qquad r = 2, \\qquad \\text{punti esterni, circonferenza esclusa}"
+       "r": "\\begin{array}{l} \\displaystyle C = \\left( 0, 0 \\right), \\qquad r = 2 \\\\[7pt] \\displaystyle \\text{punti esterni, circonferenza esclusa} \\end{array}"
       },
       {
        "n": 62,
        "l": 3,
        "t": "$$x^{2} + y^{2} - x + y \\leq \\frac{1}{2}$$",
-       "r": "C = \\left( \\frac{1}{2}, -\\frac{1}{2} \\right), \\qquad r = 1, \\qquad \\text{punti interni, circonferenza compresa}"
+       "r": "\\begin{array}{l} \\displaystyle C = \\left( \\frac{1}{2}, -\\frac{1}{2} \\right), \\qquad r = 1 \\\\[7pt] \\displaystyle \\text{punti interni, circonferenza compresa} \\end{array}"
       },
       {
        "n": 63,
        "l": 3,
        "t": "$$3x^{2} + 3y^{2} - 6x + 12y + 3 > 0$$",
-       "r": "C = \\left( 1, -2 \\right), \\qquad r = 2, \\qquad \\text{punti esterni, circonferenza esclusa}"
+       "r": "\\begin{array}{l} \\displaystyle C = \\left( 1, -2 \\right), \\qquad r = 2 \\\\[7pt] \\displaystyle \\text{punti esterni, circonferenza esclusa} \\end{array}"
       },
       {
        "n": 64,
        "l": 3,
        "t": "$$2x - x^{2} - y^{2} \\geq -3$$",
-       "r": "C = \\left( 1, 0 \\right), \\qquad r = 2, \\qquad \\text{punti interni, circonferenza compresa}"
+       "r": "\\begin{array}{l} \\displaystyle C = \\left( 1, 0 \\right), \\qquad r = 2 \\\\[7pt] \\displaystyle \\text{punti interni, circonferenza compresa} \\end{array}"
       }
      ]
     },

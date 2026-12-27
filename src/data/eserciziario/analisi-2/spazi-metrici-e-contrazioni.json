@@ -21,7 +21,7 @@
        "n": 2,
        "l": 1,
        "t": "$$d(x, y) = (x - y)^{2}, \\qquad X = \\mathbb{R}$$",
-       "r": "\\text{Non è una distanza: non è soddisfatta la disuguaglianza triangolare}"
+       "r": "\\begin{array}{l} \\displaystyle \\text{Non è una distanza:} \\\\[7pt] \\displaystyle \\text{non è soddisfatta la disuguaglianza triangolare} \\end{array}"
       },
       {
        "n": 3,
@@ -33,7 +33,7 @@
        "n": 4,
        "l": 1,
        "t": "$$d(x, y) = |x^{2} - y^{2}|, \\qquad X = \\mathbb{R}$$",
-       "r": "\\text{Non è una distanza: non è soddisfatta la condizione } d(x, y) = 0 \\iff x = y"
+       "r": "\\begin{array}{l} \\displaystyle \\text{Non è una distanza:} \\\\[7pt] \\displaystyle \\text{non è soddisfatta la condizione } d(x, y) = 0 \\iff x = y \\end{array}"
       },
       {
        "n": 5,
@@ -87,7 +87,7 @@
        "n": 13,
        "l": 2,
        "t": "$$d(x, y) = |\\sin x - \\sin y|, \\qquad X = \\mathbb{R}$$",
-       "r": "\\text{Non è una distanza: non è soddisfatta la condizione } d(x, y) = 0 \\iff x = y"
+       "r": "\\begin{array}{l} \\displaystyle \\text{Non è una distanza:} \\\\[7pt] \\displaystyle \\text{non è soddisfatta la condizione } d(x, y) = 0 \\iff x = y \\end{array}"
       },
       {
        "n": 14,
@@ -105,7 +105,7 @@
        "n": 16,
        "l": 3,
        "t": "$$d(x, y) = |x - y|^{3}, \\qquad X = \\mathbb{R}$$",
-       "r": "\\text{Non è una distanza: non è soddisfatta la disuguaglianza triangolare}"
+       "r": "\\begin{array}{l} \\displaystyle \\text{Non è una distanza:} \\\\[7pt] \\displaystyle \\text{non è soddisfatta la disuguaglianza triangolare} \\end{array}"
       }
      ]
     }
