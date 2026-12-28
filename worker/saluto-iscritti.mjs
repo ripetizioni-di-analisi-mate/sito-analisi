@@ -6,6 +6,7 @@
 //  - L'email ha come indirizzo di risposta INDIRIZZO_RISPOSTE. Cloudflare Email Routing consegna quella posta a questo
 //    Worker (gestore `email` in worker/index.mjs) e le risposte si leggono in /admin/risposte.
 //    Senza la regola di Email Routing per INDIRIZZO_RISPOSTE le risposte tornano indietro: prima la regola, poi il flusso.
+import { azioniPost } from './calendario-post.mjs';
 import { componiEmail, SITO_EMAIL } from './email.mjs';
 import { htmlInTesto, leggiPosta } from './entrate-esterne.mjs';
 import { attesaScritta, AZIONI_MESSAGGI, FIRMA_SALUTO, leggiRegole, orarioScritto, oreDi, paragrafi, riempi, TESTO_SALUTO } from './email-regole.mjs';
@@ -241,6 +242,9 @@ export async function gestisciRisposte(req, env, p, h) {
   const url = new URL(req.url);
   const ma = h.leggiCookie(req, 'admin');
   const sess = ma ? await h.leggiToken(env, ma) : null;
+  // Calendario dei post in attesa e collegamento con Metricool (worker/calendario-post.mjs)
+  const post = await azioniPost(req, env, { archivio: (q, dati) => h.aDO(env, q, dati) }, Boolean(sess?.admin));
+  if (post) return post;
   // Linguette «Messaggi» e «Registro degli invii» della dashboard (worker/email-ora.mjs): richieste in JSON.
   const azioneMessaggi = url.searchParams.get('messaggi');
   if (azioneMessaggi !== null) {
