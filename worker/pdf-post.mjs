@@ -34,7 +34,7 @@ const IN_ATTESA = new Map(POST_IN_ATTESA.filter((p) => !PER_SLUG.has(p.slug)).ma
 const GIA_USATI = new Set(POST_PDF.map((p) => p.ig));
 export const CONTROLLO_OGNI = 45 * 1000;
 export const postEsiste = (slug) => PER_SLUG.has(slug) || IN_ATTESA.has(slug);
-const piano = (x) => String(x ?? '').normalize('NFKC').toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim();
+export const piano = (x) => String(x ?? '').normalize('NFKC').toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim();
 // Il post di Instagram che corrisponde a un post in attesa, fra quelli non ancora usati.
 export function postCheCorrisponde(attesa, recenti, usati = new Set()) {
   const inizio = piano(attesa.caption), dal = Date.parse(attesa.dal + 'T00:00:00+01:00') || 0;
@@ -67,6 +67,9 @@ export function creaTabellePdfPost(sql) {
   sql.exec(`CREATE TABLE IF NOT EXISTS post_abbinati (
     slug TEXT PRIMARY KEY, shortcode TEXT NOT NULL UNIQUE, media_id TEXT NOT NULL, creato TEXT NOT NULL);`);
   sql.exec(`CREATE TABLE IF NOT EXISTS post_note (chiave TEXT PRIMARY KEY, valore TEXT NOT NULL);`);
+  // giorno e ora letti da Metricool (worker/calendario-post.mjs) quando sono diversi da quelli scritti in
+  // POST_IN_ATTESA; `riga` = data e ora della riga in quel momento: se la riga cambia, vale di nuovo la riga
+  sql.exec(`CREATE TABLE IF NOT EXISTS post_date (slug TEXT PRIMARY KEY, data TEXT NOT NULL, ora TEXT NOT NULL, riga TEXT NOT NULL);`);
 }
 
 const oggi = () => new Date().toISOString().slice(0, 10);
@@ -119,7 +122,17 @@ export function archivioPdfPost(o, p, c) {
       for (const [s, m] of c.righe || []) o.sql.exec('INSERT INTO ig_media (shortcode, media_id) VALUES (?, ?) ON CONFLICT(shortcode) DO UPDATE SET media_id = excluded.media_id', s, m);
       return { ok: true };
     case '/pdfpost-abbinati': // → { abbinati: [{ slug, shortcode, media_id, creato }] }
-      return { abbinati: o.righe('SELECT slug, shortcode, media_id, creato FROM post_abbinati') };
+      return { abbinati: o.righe('SELECT slug, shortcode, media_id, creato FROM post_abbinati'), date: o.righe('SELECT slug, data, ora, riga FROM post_date') };
+    case '/pdfpost-date-salva': // { righe: [{ slug, data, ora, riga }] }
+      for (const x of c.righe || []) o.sql.exec('INSERT INTO post_date (slug, data, ora, riga) VALUES (?, ?, ?, ?) ON CONFLICT(slug) DO UPDATE SET data = excluded.data, ora = excluded.ora, riga = excluded.riga', x.slug, x.data, x.ora, x.riga);
+      return { ok: true };
+    case '/pdfpost-metricool': { // codici di accesso a Metricool (worker/metricool.mjs): mai mandati al browser
+      const v = o.riga("SELECT valore FROM post_note WHERE chiave = 'metricool'")?.valore;
+      return { dati: v ? JSON.parse(v) : null };
+    }
+    case '/pdfpost-metricool-salva':
+      o.sql.exec("INSERT INTO post_note (chiave, valore) VALUES ('metricool', ?) ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore", JSON.stringify(c.dati));
+      return { ok: true };
     case '/pdfpost-controllo': { // { ora, ogni } → { via }: vero una volta ogni `ogni` millisecondi
       const ultimo = Number(o.riga("SELECT valore FROM post_note WHERE chiave = 'controllo'")?.valore || 0);
       if (c.ora - ultimo < c.ogni) return { via: false };
@@ -143,7 +156,7 @@ export function archivioPdfPost(o, p, c) {
 
 // ---------- Worker ----------
 // h = { archivio(percorso, dati), firma(dati), leggi(token) }
-const interruttore = (env) => (instagramConfigurato(env) ? String(env.PDF_POST_INSTAGRAM || '0') : '0');
+export const interruttore = (env) => (instagramConfigurato(env) ? String(env.PDF_POST_INSTAGRAM || '0') : '0');
 // 'instagram' = servono follow e commento; 'libero' = basta l'account
 export function modoPdfPost(env, io) {
   const m = interruttore(env);
@@ -155,6 +168,16 @@ export const haUnAcquisto = (io) => Boolean(materieProprie(io).some((m) => m !==
 const senzaRequisiti = (env, io) =>
   modoPdfPost(env, io) === 'libero' || Boolean(io?.materie?.includes(CHIAVE_TUTTI_I_POST)) || haUnAcquisto(io) || Boolean(io?.gm && interruttore(env) === '1');
 
+// I post in attesa con giorno e ora veri: quelli di Metricool se la dashboard li ha letti dopo l'ultima modifica della riga.
+export const rigaData = (p) => `${p.data} ${p.ora || ''}`;
+export function postInAttesa(date = [], righe = [...IN_ATTESA.values()]) {
+  const per = new Map(date.map((d) => [d.slug, d]));
+  return righe.map((p) => {
+    const d = per.get(p.slug);
+    return d && d.riga === rigaData(p) ? { ...p, data: d.data, ora: d.ora, dal: d.data < p.dal ? d.data : p.dal } : p;
+  });
+}
+
 // I post in attesa già usciti su Instagram: Map slug → { shortcode, media_id }. Se ne manca qualcuno e l'ultimo
 // controllo è abbastanza vecchio, guarda gli ultimi post di Instagram e registra quelli che corrispondono.
 export async function abbinatiPost(env, h) {
@@ -162,7 +185,7 @@ export async function abbinatiPost(env, h) {
   if (!IN_ATTESA.size) return mappa;
   const s = await h.archivio('/pdfpost-abbinati', {});
   for (const a of s.abbinati || []) if (IN_ATTESA.has(a.slug)) mappa.set(a.slug, a);
-  const mancanti = [...IN_ATTESA.values()].filter((p) => !mappa.has(p.slug));
+  const mancanti = postInAttesa(s.date).filter((p) => !mappa.has(p.slug));
   if (!mancanti.length || !instagramConfigurato(env)) return mappa;
   if (!(await h.archivio('/pdfpost-controllo', { ora: Date.now(), ogni: CONTROLLO_OGNI })).via) return mappa;
   try {
@@ -276,7 +299,7 @@ export async function lasciapassareValido(io, slug, token, h) {
 
 // I post in attesa in ordine di uscita (giorno, poi ora), con lo stato: «in coda», «uscito» oppure «manca» se l'ora è
 // passata da un quarto d'ora e il sito non ha ancora trovato il post su Instagram. `adesso` = «AAAA-MM-GGTHH:MM» italiano.
-const oraItaliana = (t) => new Date(t).toLocaleString('sv-SE', { timeZone: 'Europe/Rome' }).slice(0, 16).replace(' ', 'T');
+export const oraItaliana = (t) => new Date(t).toLocaleString('sv-SE', { timeZone: 'Europe/Rome' }).slice(0, 16).replace(' ', 'T');
 export function codaPost(usciti = new Map(), quando = Date.now(), righe = [...IN_ATTESA.values()]) {
   const limite = oraItaliana(quando - 15 * 60000);
   return righe.map((p) => {
@@ -285,45 +308,5 @@ export function codaPost(usciti = new Map(), quando = Date.now(), righe = [...IN
   }).sort((a, b) => a.uscita.localeCompare(b.uscita));
 }
 
-// /admin/instagram: i post in attesa con giorno e ora di uscita e, in fondo, il collegamento con Instagram.
-// Si vede anche dentro la dashboard, voce «Post in attesa» (27/12/2026, richiesta di Carmine).
-export async function provaInstagram(env, h, quando = Date.now()) {
-  const pulito = (x) => String(x ?? '').replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]);
-  let esito = 'Non configurato: manca la chiave (COMPOSIO_API_KEY) nelle impostazioni di Cloudflare';
-  if (instagramConfigurato(env)) {
-    try {
-      const io = await chiamaInstagram(env, '/me', { fields: 'username' });
-      esito = `Funziona, profilo @${String(io.username || '').replace(/[^\w.]/g, '')}`;
-    } catch (e) { esito = `La chiave c’è ma Instagram non risponde: ${pulito(e.message)}`; }
-  }
-  const n = await h.archivio('/pdfpost-numeri', {});
-  const coda = codaPost(await abbinatiPost(env, h).catch(() => new Map()), quando);
-  const oggi = oraItaliana(quando).slice(0, 10), domani = oraItaliana(quando + 864e5).slice(0, 10);
-  const giorno = (g) => {
-    const t = new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(g + 'T12:00:00Z'));
-    return g === oggi ? `Oggi, ${t}` : g === domani ? `Domani, ${t}` : t[0].toUpperCase() + t.slice(1);
-  };
-  const testo = { 'in coda': 'In attesa', uscito: 'Uscito', manca: 'Non ancora trovato su Instagram' };
-  const riga = (p) => `<li><img src="${pulito(copertinaPost(p.slug))}" alt="" width="64" height="80" loading="lazy">
-<div><p class="quando">${giorno(p.data)}${p.ora ? ` · <b>${pulito(p.ora)}</b>` : ' · ora non indicata'}</p><h3>${pulito(p.titolo)}</h3>
-<p class="nota">${pulito(p.categoria)} · carosello di ${p.slide} slide · PDF di ${p.pagine} pagine</p>
-<p><span class="et ${p.stato.replace(' ', '-')}">${testo[p.stato]}</span>${p.shortcode ? ` <a href="https://www.instagram.com/p/${pulito(p.shortcode)}/" target="_blank" rel="noopener">Apri il post</a>` : ''}</p></div></li>`;
-  const parte = (titolo, righe) => righe.length ? `<h2>${titolo}</h2><ul>${righe.map(riga).join('')}</ul>` : '';
-  const attesa = coda.filter((p) => p.stato !== 'uscito'), usciti = coda.filter((p) => p.stato === 'uscito').reverse();
-  const stato = { 0: 'Spento (i PDF si scaricano con il solo account)', gm: 'Attivo solo per gli account GM (prova)', 1: 'Attivo per tutti' }[interruttore(env)] || interruttore(env);
-  return new Response(`<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Post in attesa</title><style>
-:root{--ink:#1f2b2a;--nota:#5d6967;--riga:#e6e1d6;--fondo:#f4f2ec;--card:#fff;--acc:#2f6f68;--et:#e3efec;--ok:#2e7d4f;--no:#a3341f;--not:#fbe9e4;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--ink:#e6ebe8;--nota:#a3aeab;--riga:#2b3533;--fondo:#111615;--card:#192120;--acc:#6fb8ad;--et:#1e3532;--ok:#6cc28f;--no:#e3826f;--not:#3a241f;color-scheme:dark}}
-*{box-sizing:border-box}body{font:15px/1.5 'Source Sans 3',system-ui,sans-serif;color:var(--ink);background:var(--fondo);margin:0;padding:24px 16px}main{max-width:820px;margin:0 auto}
-.dentro .solo-fuori{display:none}.dentro body{background:transparent;padding:0 0 4px;display:flow-root}.dentro main{margin:0}.dentro h2:first-of-type{margin-top:0}
-a{color:var(--acc)}h1{font:600 1.55rem/1.2 Georgia,serif;margin:.4rem 0 1rem}h2{font-size:1rem;margin:1.6rem 0 .6rem}h3{font-size:1.02rem;line-height:1.3;margin:0}p{margin:0}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}li{display:flex;gap:.9rem;background:var(--card);border:1px solid var(--riga);border-radius:14px;padding:.8rem}li>div{display:grid;gap:.25rem;align-content:start;min-width:0}
-img{border-radius:8px;border:1px solid var(--riga);object-fit:cover;flex:none}.quando{color:var(--acc);font-weight:600}.nota,.vuoto{color:var(--nota);font-size:.88rem}
-.et{display:inline-block;font-size:.82rem;font-weight:600;border-radius:999px;padding:.1rem .65rem;background:var(--et);color:var(--acc);margin-right:.4rem}.et.uscito{color:var(--ok)}.et.manca{background:var(--not);color:var(--no)}
-details{margin-top:1.6rem}summary{cursor:pointer;color:var(--nota);font-weight:600}dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;margin:.6rem 0 0}dt{color:var(--nota)}dd{margin:0}
-</style><script>if(self!==top)document.documentElement.classList.add('dentro')</script></head><body><main>
-<p class="solo-fuori"><a href="/admin/sito#post">← Dashboard</a></p><h1 class="solo-fuori">Post in attesa</h1>
-${parte('Prossime uscite', attesa) || '<h2>Prossime uscite</h2><p class="vuoto">Nessun post in attesa.</p>'}${parte('Appena usciti', usciti)}
-<details${instagramConfigurato(env) && esito.startsWith('Funziona') ? '' : ' open'}><summary>Collegamento con Instagram</summary><dl><dt>Accesso</dt><dd>${esito}</dd><dt>PDF dei post</dt><dd>${stato}</dd><dt>Profili collegati</dt><dd>${n.collegati}</dd><dt>Commenti registrati</dt><dd>${n.sbloccati}</dd></dl></details>
-</main></body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
-}
+// La pagina /admin/instagram (voce «Post in attesa» della dashboard) è in worker/calendario-post.mjs.
+export { provaInstagram } from './calendario-post.mjs';

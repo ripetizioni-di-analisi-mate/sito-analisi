@@ -112,5 +112,6 @@ test('dashboard: post in attesa in ordine di uscita, con giorno, ora e stato', a
   const b = banco(t);
   const html = await (await provaInstagram(b.env, b.h, quando)).text();
   for (const x of POST_IN_ATTESA) assert.ok(html.includes(x.slug + '.webp'));
-  assert.match(html, /Collegamento con Instagram/);
+  assert.match(html, /<summary>Collegamenti</);
+  assert.match(html, /id="calendario"/);
 });
