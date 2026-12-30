@@ -482,7 +482,7 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
     import { LINGUE_CATALOGO } from '../data/codici-lingua.mjs';
     import { medagliaLega } from '../scripts/medaglia-lega';
     import { caricaPercorsoStudio, leggiCatalogoStudio, prossimaAttivita } from '../lib/percorso-studio.mjs';
-    import { ANTEPRIME_GM } from '../data/anteprime-gm.mjs';
+    import { ANTEPRIME_GM, ANTEPRIME_ACCESE } from '../data/anteprime-gm.mjs';
     // L'anteprima compare solo dopo la verifica GM; nessun ruolo viene dedotto
     // dall'acquisto di una materia, dal livello o da dati salvati nel browser.
     // Con ANTEPRIME_GM spento (26/12/2026) i GM vedono le pagine come ogni altro studente:
@@ -500,6 +500,7 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
           const io = risposta.ok ? await risposta.json() : null;
           if (richiesta === richiestaOrientamento && io?.gm === true) {
             document.documentElement.classList.add('conto-gm');
+            ingressiOrientamento.forEach((el) => { if (ANTEPRIME_ACCESE.includes(el.dataset.orientamentoGm || '')) el.hidden = false; });
             if (ANTEPRIME_GM) {
               ingressiOrientamento.forEach((el) => { el.hidden = false; });
               document.documentElement.classList.add('gm-anteprima');

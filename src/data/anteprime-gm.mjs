@@ -8,3 +8,7 @@
 // si tolgono `data-orientamento-gm hidden` dal suo blocco, come indicato nelle note di ciascuna.
 // Non riguarda gli strumenti di lavoro dei GM (Vista GM dei corsi nell'Account, comandi GM della lega).
 export const ANTEPRIME_GM = false;
+
+// Anteprime accese una per una anche con ANTEPRIME_GM spento: il valore dell'attributo data-orientamento-gm del blocco.
+// 30/12/2026, Carmine: «Proponiamo su GM» (Galleria, riga nella home).
+export const ANTEPRIME_ACCESE = ['galleria'];
