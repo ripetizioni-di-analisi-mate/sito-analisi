@@ -36,14 +36,16 @@ export interface PostInAttesa extends Omit<PostPdf, 'ig'> {
   ora?: string; // ora di uscita in coda, «13:00» o «20:30» (ora italiana): si legge nella dashboard, «Post in attesa»
 }
 export const POST_IN_ATTESA: PostInAttesa[] = [
-  // In coda su Metricool per lunedì 28/12/2026 alle 20:30: la riga resta qui finché il post non è uscito.
-  { slug: 'sei-errori-analisi-1', data: '2026-12-28', ora: '20:30', dal: '2026-12-28', slide: 8, caption: 'I 6 errori di Analisi 1 che ti costano l’esame.', pagine: 8, categoria: 'Analisi 1', titolo: 'I 6 errori di Analisi che ti costano l’esame', descrizione: 'Sei errori da compito di Analisi 1, ciascuno con lo svolgimento sbagliato, quello corretto e la spiegazione completa.' },
+  // In coda su Metricool per mercoledì 30/12/2026 alle 20:30 (spostato dal 28/12): la riga resta qui finché il post non è uscito.
+  { slug: 'sei-errori-analisi-1', data: '2026-12-30', ora: '20:30', dal: '2026-12-28', slide: 8, caption: 'I 6 errori di Analisi 1 che ti costano l’esame.', pagine: 8, categoria: 'Analisi 1', titolo: 'I 6 errori di Analisi che ti costano l’esame', descrizione: 'Sei errori da compito di Analisi 1, ciascuno con lo svolgimento sbagliato, quello corretto e la spiegazione completa.' },
   // In coda su Metricool per mercoledì 30/12/2026 alle 13:00: la riga resta qui finché il post non è uscito.
   { slug: 'compito-analisi-2-30-dicembre', data: '2026-12-30', ora: '13:00', dal: '2026-12-30', slide: 17, caption: 'Compito di Analisi 2 svolto: Ingegneria Gestionale, prova del 30 gennaio 2025.', pagine: 17, categoria: 'Analisi 2', titolo: 'Compito di Analisi 2 svolto: Ingegneria Gestionale, 30 gennaio 2025', descrizione: 'Sette quesiti a risposta chiusa, con il motivo per cui le altre risposte sono false, e un flusso calcolato con il teorema della divergenza e con il calcolo diretto.' },
   // In coda su Metricool per giovedì 31/12/2026 alle 13:00: la riga resta qui finché il post non è uscito.
   { slug: 'esame-geometria-31-dicembre', data: '2026-12-31', ora: '13:00', dal: '2026-12-31', slide: 17, caption: 'Esame di Geometria svolto per intero: prova del 1 giugno 2023.', pagine: 17, categoria: 'Algebra e geometria', titolo: 'Esame di Geometria svolto: 1 giugno 2023', descrizione: 'Sistema con due parametri, sottospazi, retta e piano, forma quadratica, diagonalizzazione e due domande di teoria, con la dimostrazione della formula di Grassmann.' },
   // In coda su Metricool per giovedì 31/12/2026 alle 20:30: la riga resta qui finché il post non è uscito.
   { slug: 'compito-matematica-generale-31-dicembre', data: '2026-12-31', ora: '20:30', dal: '2026-12-31', slide: 16, caption: 'Matematica generale, Economia e Management, Urbino: la prova del 26 giugno 2026', pagine: 16, categoria: 'Analisi 1', titolo: 'Compito di Matematica generale svolto: Urbino, 26 giugno 2026', descrizione: 'Studio di funzione, polinomio di Taylor con il grafico, serie con parametro, integrale generalizzato e sistema lineare con parametro.' },
+  // In coda su Metricool per sabato 02/01/2027 alle 13:00: la riga resta qui finché il post non è uscito.
+  { slug: 'math-before-university-on-one-page', data: '2027-01-02', ora: '13:00', dal: '2027-01-02', slide: 15, caption: 'Math before university on one page, from powers to integrals.', pagine: 15, categoria: 'Liceo', titolo: 'Math before university on one page', descrizione: 'La matematica del liceo in una pagina, in inglese: le formule dalle potenze agli integrali, poi una pagina per argomento con la spiegazione e un esempio svolto.' },
 ];
 
 export const POST_PDF: PostPdf[] = [
