@@ -46,6 +46,15 @@ il testo della mail
 una o due frasi rivolte a Carmine su ciò che deve verificare prima di inviare (un pagamento, un account, una decisione che spetta a lui, un dato che non hai); vuoto se non c'è nulla da verificare
 </controllare>`;
 
+// Memoria delle risposte (30/12/2026): istruzioni permanenti scritte da Carmine in dashboard, una per riga, lette a ogni bozza.
+const memoriaScritta = (testo) => `Memoria di Carmine: istruzioni permanenti, una per riga, scritte da lui per tutte le risposte.
+- Applica quelle che riguardano la mail a cui rispondi. Se contrastano con le regole di contenuto e di forma scritte sopra, prevale la memoria.
+- I fatti che contiene sono veri anche se non compaiono fra le informazioni sul sito; se una cifra o una regola è diversa, prevale la memoria.
+- Se l'indicazione data per la singola mail la contraddice, prevale l'indicazione.
+- Non citare la memoria nella risposta. Restano sempre validi il formato <risposta> e <controllare> e il divieto di inventare dati.
+
+${testo}`;
+
 const RITOCCHI = {
   breve: 'Riscrivi la bozza più breve, circa la metà, tenendo ciò che risponde alla domanda dello studente.',
   cordiale: 'Riscrivi la bozza con un tono più cordiale, senza allungarla molto e senza frasi di circostanza.',
@@ -98,7 +107,8 @@ export async function scriviBozza(env, aDO, mail, scelte = {}) {
       body: JSON.stringify({
         model: MODELLO_POSTA, max_tokens: 6000, output_config: { effort: 'medium' },
         // Istruzioni e informazioni sul sito sono uguali per ogni mail: restano in cache fra una bozza e l'altra.
-        system: [{ type: 'text', text: ISTRUZIONI + '\n\n' + sito.info(env), cache_control: { type: 'ephemeral' } }],
+        system: [{ type: 'text', text: ISTRUZIONI + '\n\n' + sito.info(env), cache_control: { type: 'ephemeral' } },
+          ...(String(mail.memoria || '').trim() ? [{ type: 'text', text: memoriaScritta(mail.memoria.trim()) }] : [])],
         messages: [{ role: 'user', content: richiestaBozza(mail, scelte) }],
       }),
       signal: AbortSignal.timeout(90000),

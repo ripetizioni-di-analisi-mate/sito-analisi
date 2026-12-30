@@ -25,6 +25,7 @@ const FINESTRA = 3 * GIORNO;
 const MAX_RISPOSTE_GIORNO = 300;
 const MAX_TESTO = 4000;
 const MAX_RISPOSTA = 6000;
+const MAX_MEMORIA = 8000;
 
 // ---------- email ----------
 // Testo scelto da Carmine il 23/12/2026 (versione «Amichevole e breve»), in TESTO_SALUTO di worker/email-regole.mjs.
@@ -123,6 +124,16 @@ const mailDi = (o, id) => o.riga(`SELECT r.id, r.quando, r.email, r.nome, r.ogge
     u.nome AS nome_account, u.creato AS iscritto
   FROM saluto_risposte r LEFT JOIN utenti u ON u.email = r.email WHERE r.id = ?`, Number(id));
 
+// Memoria delle risposte: istruzioni permanenti per l'IA, una per riga (email_config).
+const memoriaDi = (o) => o.riga("SELECT valore FROM email_config WHERE chiave = 'risposte-memoria'")?.valore || '';
+const righeDi = (testo) => String(testo || '').split(/\r?\n/).map((r) => r.replace(/\s+/g, ' ').trim()).filter(Boolean);
+function salvaMemoria(o, righe) {
+  const memoria = righe.join('\n');
+  if (memoria.length > MAX_MEMORIA) return { errore: `La memoria è troppo lunga: al massimo ${MAX_MEMORIA} caratteri.`, memoria: memoriaDi(o) };
+  o.sql.exec("INSERT INTO email_config (chiave, valore) VALUES ('risposte-memoria', ?) ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore", memoria);
+  return { ok: true, memoria };
+}
+
 export function archivioRisposte(o, p, c) {
   const ora = Date.now();
   switch (p) {
@@ -145,12 +156,23 @@ export function archivioRisposte(o, p, c) {
     case '/saluto-elimina':
       o.sql.exec('DELETE FROM saluto_risposte WHERE id = ?', Number(c.id));
       return { ok: true };
+    case '/saluto-memoria':
+      // prima = testo da cui è partita la modifica: se nel frattempo è cambiato altrove non si sovrascrive.
+      if (righeDi(c.prima).join('\n') !== memoriaDi(o)) return { errore: 'La memoria è cambiata in un’altra finestra. Ricarica la pagina e riprova.', memoria: memoriaDi(o) };
+      return salvaMemoria(o, righeDi(c.testo));
+    case '/saluto-memoria-aggiungi': {
+      const nuova = righeDi(c.testo).join(' '), righe = righeDi(memoriaDi(o));
+      if (!nuova) return { errore: 'L’istruzione è vuota.', memoria: memoriaDi(o) };
+      if (righe.some((r) => r.toLowerCase() === nuova.toLowerCase())) return { ok: true, memoria: memoriaDi(o) };
+      return salvaMemoria(o, [...righe, nuova]);
+    }
     case '/saluto-mail': {
       // Una mail con quello che serve per rispondere: account, materie e scambi precedenti con lo stesso indirizzo.
       const r = mailDi(o, c.id);
       if (!r) return { errore: 'Mail non trovata.' };
       return {
         ...r,
+        memoria: memoriaDi(o),
         materie: o.righe('SELECT materia FROM abilitazioni WHERE email = ? LIMIT 40', r.email).map((x) => x.materia),
         precedenti: o.righe(`SELECT testo, risposta FROM saluto_risposte WHERE email = ? AND id < ? ORDER BY id DESC LIMIT 3`, r.email, r.id).reverse(),
       };
@@ -189,6 +211,7 @@ export function archivioRisposte(o, p, c) {
     case '/saluto-elenco':
       return {
         regole: leggiRegole(o, TIPO_SALUTO),
+        memoria: memoriaDi(o),
         coda: inCoda(o),
         oggi: o.riga('SELECT COUNT(*) AS n FROM email_automatiche WHERE tipo = ? AND inviato >= ?', TIPO_SALUTO, Date.parse(new Date(ora).toISOString().slice(0, 10)))?.n || 0,
         recenti: PERIODI_RECENTI.map((giorni) => ({ giorni, n: iscrittiRecenti(o, ora, giorni).length })),
@@ -327,6 +350,8 @@ export async function gestisciRisposte(req, env, p, h) {
     if (req.method !== 'POST' || req.headers.get('origin') !== url.origin) return json({ errore: 'Origine non valida.' }, 403);
     const corpo = await req.json().catch(() => null) || {};
     if (azioneRisposta === 'invia') return json(await inviaRisposta(env, h.aDO, corpo));
+    if (azioneRisposta === 'memoria') return json(await h.aDO(env, '/saluto-memoria', { testo: String(corpo.testo || ''), prima: String(corpo.prima || '') }));
+    if (azioneRisposta === 'ricorda') return json(await h.aDO(env, '/saluto-memoria-aggiungi', { testo: String(corpo.testo || '') }));
     if (azioneRisposta === 'genera') {
       const mail = await h.aDO(env, '/saluto-mail', { id: corpo.id });
       if (mail.errore) return json(mail);
@@ -404,7 +429,9 @@ const BOZZA = `<div class="bozza">
 <p class="avviso controllo" hidden><b>Da controllare prima di inviare.</b> <span></span></p>
 <textarea maxlength="${MAX_RISPOSTA}"></textarea>
 <div class="fila ritocchi"><button type="button" class="secondario" data-fai="breve">Più breve</button><button type="button" class="secondario" data-fai="cordiale">Più cordiale</button><button type="button" class="secondario" data-fai="rigenera">Rigenera</button>
-<input maxlength="500" aria-label="Che cosa cambiare nella bozza" placeholder="Oppure scrivi che cosa cambiare"><button type="button" class="secondario" data-fai="nota" hidden>Cambia</button></div>
+<input maxlength="500" aria-label="Che cosa cambiare nella bozza" placeholder="Oppure scrivi che cosa cambiare"></div>
+<div class="fila scelta-nota" hidden><button type="button" class="secondario" data-fai="nota">Cambia solo questa mail</button><button type="button" class="secondario" data-fai="ricorda">Cambia e ricorda per le prossime</button></div>
+<p class="piccolo ricordata" role="status" hidden></p>
 <div class="fila finale"><button type="button" data-fai="chiedi">Invia</button><button type="button" class="secondario" data-fai="chiudi">Chiudi la bozza</button></div>
 <div class="fila conferma" hidden><b></b><button type="button" data-fai="invia">Sì, invia</button><button type="button" class="secondario" data-fai="annulla">Annulla</button></div>
 </div>`;
@@ -423,6 +450,28 @@ const cliente = String.raw`function () {
       return d && typeof d === 'object' ? d : { errore: 'Il sito non ha risposto. Riprova.' };
     } catch { return { errore: 'Il sito non ha risposto. Controlla la connessione e riprova.' }; }
   }
+  // Memoria dell'IA: testo modificabile, una istruzione per riga.
+  const memoriaIa = (() => {
+    const box = document.getElementById('memoria'), t = box.querySelector('textarea'), salva = box.querySelector('button'), esito = box.querySelector('[role=status]');
+    let salvata = t.value;
+    const conta = () => { const n = salvata.split('\n').filter((r) => r.trim()).length; box.querySelector('.quante').textContent = n ? n === 1 ? '1 istruzione' : n + ' istruzioni' : 'vuota'; };
+    const alta = () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; };
+    const stato = () => { salva.disabled = t.value === salvata; alta(); };
+    t.addEventListener('input', () => { esito.textContent = ''; stato(); });
+    box.addEventListener('toggle', alta);
+    salva.addEventListener('click', async () => {
+      salva.disabled = true; esito.textContent = '';
+      const d = await chiedi('memoria', { testo: t.value, prima: salvata });
+      if (d.errore) { esito.textContent = d.errore; salva.disabled = false; return; }
+      salvata = t.value = d.memoria; esito.textContent = 'Salvata: vale dalla prossima bozza.'; conta(); stato();
+    });
+    return { aggiorna(m) {
+      // Se c'è una modifica non salvata si tiene, con l'istruzione nuova in fondo.
+      if (t.value === salvata) t.value = m;
+      else if (m !== salvata) t.value = t.value.trimEnd() + '\n' + m.split('\n').pop();
+      salvata = m; conta(); stato();
+    } };
+  })();
   for (const scheda of document.querySelectorAll('.risposta')) {
     const id = Number(scheda.dataset.id), azioni = scheda.querySelector('.azioni');
     if (!azioni.querySelector('[data-fai]')) continue;
@@ -434,7 +483,7 @@ const cliente = String.raw`function () {
         const t = $('textarea'); t.id = 'testo-' + id; $('label').htmlFor = t.id;
         t.addEventListener('input', () => { stato.testo = t.value; memoria.scrivi(id, stato); alta(); });
         const nota = $('input');
-        nota.addEventListener('input', () => { $('[data-fai=nota]').hidden = !nota.value.trim(); });
+        nota.addEventListener('input', () => { $('.scelta-nota').hidden = !nota.value.trim(); });
         nota.addEventListener('keydown', (e) => { if (e.key === 'Enter' && nota.value.trim()) { e.preventDefault(); genera('', nota.value.trim()); } });
         scheda.append(q);
       }
@@ -457,13 +506,25 @@ const cliente = String.raw`function () {
       apri(); lavora(true); $('.attesa').hidden = false;
       const prima = Boolean(stato.testo.trim());
       if (!prima) for (const s of ['.larga', 'textarea', '.ritocchi', '.finale']) $(s).hidden = true;
+      $('.ricordata').hidden = true;
       const d = await chiedi('genera', { id, stile, nota, testo: stile || nota ? stato.testo : '' });
       lavora(false); $('.attesa').hidden = true;
       for (const s of ['.larga', 'textarea', '.ritocchi', '.finale']) $(s).hidden = false;
       if (d.errore) { mostra(); errore(d.errore); return; }
       stato = { testo: d.testo, avviso: d.avviso || '', ia: true };
       memoria.scrivi(id, stato); mostra();
-      $('input').value = ''; $('[data-fai=nota]').hidden = true;
+      $('input').value = ''; $('.scelta-nota').hidden = true;
+    }
+    // «Cambia e ricorda»: l'indicazione entra nella memoria, poi si applica anche a questa bozza.
+    async function ricorda(nota) {
+      if (occupata || !nota) return;
+      lavora(true); errore('');
+      const d = await chiedi('ricorda', { testo: nota });
+      lavora(false);
+      if (d.errore) { errore(d.errore); return; }
+      memoriaIa.aggiorna(d.memoria);
+      await genera('', nota);
+      const r = $('.ricordata'); r.textContent = 'Aggiunta alla memoria: «' + nota + '»'; r.hidden = false;
     }
     async function invia() {
       if (occupata) return;
@@ -485,6 +546,7 @@ const cliente = String.raw`function () {
       else if (fai === 'rigenera') genera('', '');
       else if (fai === 'breve' || fai === 'cordiale') genera(fai, '');
       else if (fai === 'nota') genera('', $('input').value.trim());
+      else if (fai === 'ricorda') ricorda($('input').value.trim());
       else if (fai === 'chiedi') { errore(''); if (stato.testo.trim()) conferma(true); else errore('La risposta è vuota.'); }
       else if (fai === 'annulla') conferma(false);
       else if (fai === 'invia') invia();
@@ -497,6 +559,7 @@ const cliente = String.raw`function () {
 
 function pagina(dati, tutte, esito = '') {
   const { righe, totale, nuove, inviati } = dati;
+  const nIstruzioni = righeDi(dati.memoria).length;
   const mostrate = tutte ? righe : righe.filter((r) => !r.gestita);
   const azione = (nome, id, testo, classe = 'secondario') => `<form method="post"${tutte ? ' action="/admin/risposte?vista=tutte"' : ''}>
 <input type="hidden" name="azione" value="${nome}"><input type="hidden" name="id" value="${id}"><button class="${classe}">${testo}</button></form>`;
@@ -544,15 +607,16 @@ button:disabled{opacity:.55;cursor:default}[hidden]{display:none!important}
 .bozza{background:#eef5f2;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
 .bozza .fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bozza .fila.larga{justify-content:space-between}
 .bozza label{font-weight:700}.bozza .avviso{margin:0;font-size:15px}.bozza .attesa{font-weight:600;color:#2f6f68;margin:0}
-.bozza textarea{font:inherit;font-size:16px;line-height:1.5;width:100%;box-sizing:border-box;min-height:200px;resize:vertical;border:1px solid #b9cfca;border-radius:8px;padding:12px 14px;background:#fff;color:#22302f}
+.bozza textarea,.memoria textarea{font:inherit;font-size:16px;line-height:1.5;width:100%;box-sizing:border-box;min-height:200px;resize:vertical;border:1px solid #b9cfca;border-radius:8px;padding:12px 14px;background:#fff;color:#22302f}
 .bozza input{font:inherit;font-size:15px;flex:1 1 220px;min-width:0;box-sizing:border-box;border:1px solid #b9cfca;border-radius:999px;padding:6px 15px;background:#fff;color:#22302f}
-.bozza .ritocchi button{border-color:#b9cfca}.inviata{color:#2f6f68;font-weight:600;margin:0}
+.bozza .ritocchi button,.bozza .scelta-nota button{border-color:#b9cfca}.bozza .ricordata{margin:0}
+.memoria summary{cursor:pointer;font-size:16px}.memoria textarea{min-height:130px}.memoria .fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.inviata{color:#2f6f68;font-weight:600;margin:0}
 .dentro .solo-fuori{display:none}.dentro body{background:transparent;padding:0 0 4px;display:flow-root}.dentro main{margin:0;max-width:none}
 @media (prefers-color-scheme:dark){.dentro{color-scheme:dark}.dentro body{color:#e6ebe8}.dentro a{color:#6fb8ad}.dentro .piccolo,.dentro .vuoto{color:#a3aeab}
 .dentro .stato,.dentro .risposta{background:#192120;border-color:#2b3533}.dentro code,.dentro .recenti select{background:#232c2b;border-color:#2b3533;color:inherit}
 .dentro button.secondario{color:#6fb8ad;border-color:#6fb8ad}.dentro button.pericolo{color:#e3826f;border-color:#6b433a}.dentro .bottone,.dentro .viste a[aria-current]{color:#fff}
 .dentro .et{background:#1e3532;color:#8fd0c5}.dentro .et.spento{background:#2b2a25;color:#c9b99f}.dentro .avviso{background:#33291b;border-color:#6b5533}
-.dentro .bozza,.dentro .mia{background:#1c2b29}.dentro .bozza textarea,.dentro .bozza input{background:#141b1a;border-color:#3a4a47;color:inherit}
+.dentro .bozza,.dentro .mia{background:#1c2b29}.dentro .bozza textarea,.dentro .memoria textarea,.dentro .bozza input{background:#141b1a;border-color:#3a4a47;color:inherit}
 .dentro .bozza .attesa,.dentro .inviata{color:#8fd0c5}.dentro .bozza .ritocchi button{border-color:#3a4a47}}
 </style><script>if(self!==top)document.documentElement.classList.add('dentro')</script></head><body><main>
 <p class="piccolo solo-fuori"><a href="/admin/sito#risposte">← Dashboard</a></p>
@@ -560,9 +624,13 @@ button:disabled{opacity:.55;cursor:default}[hidden]{display:none!important}
 <p class="piccolo">Chi risponde all’email «Un saluto da Carmine» scrive a <code>${INDIRIZZO_RISPOSTE}</code>: i messaggi arrivano qui. «Genera risposta IA» prepara una bozza con Opus 5.6: la leggi, la cambi e la invii da qui, dallo stesso indirizzo.</p>
 ${riquadroSaluto(dati, esito)}
 <div class="stato"><div class="numeri"><span><b>${totale}</b>risposte ricevute${quota}</span><span><b data-nuove>${nuove}</b>da leggere</span></div></div>
+<details class="stato memoria" id="memoria"><summary><b>Memoria dell’IA</b> <span class="piccolo quante">${nIstruzioni ? nIstruzioni === 1 ? '1 istruzione' : nIstruzioni + ' istruzioni' : 'vuota'}</span></summary>
+<p class="piccolo"><label for="testo-memoria">Opus 5.6 la rilegge prima di scrivere ogni risposta. Un’istruzione per riga: come rispondere, che cosa proporre, informazioni che sul sito non ci sono. Per toglierne una cancella la riga.</label></p>
+<textarea id="testo-memoria" maxlength="${MAX_MEMORIA}" rows="5" placeholder="Per esempio: Se chiedono una lezione individuale, chiedi prima la data dell’esame.">${esc(dati.memoria)}</textarea>
+<div class="fila"><button type="button" disabled>Salva la memoria</button><span class="piccolo" role="status"></span></div></details>
 <nav class="viste"><a href="/admin/risposte"${tutte ? '' : ' aria-current="page"'}>Da leggere (<span data-nuove>${nuove}</span>)</a><a href="/admin/risposte?vista=tutte"${tutte ? ' aria-current="page"' : ''}>Tutte (${totale})</a></nav>
 ${schede || `<p class="vuoto">${tutte || !totale ? 'Nessuna risposta per ora.' : 'Nessuna risposta da leggere.'}</p>`}
-</main>${schede ? `<template id="bozza">${BOZZA}</template><script>(${cliente})()</script>` : ''}</body></html>`,
+</main><template id="bozza">${BOZZA}</template><script>(${cliente})()</script></body></html>`,
     { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } },
   );
 }

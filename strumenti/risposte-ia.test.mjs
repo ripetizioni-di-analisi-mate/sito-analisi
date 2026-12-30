@@ -146,3 +146,22 @@ test('solo dalla dashboard, con l’accesso', async (t) => {
   assert.equal(await b.chiedi('altro', { id }), 404);
   assert.equal(b.claude.length + b.email.length, 0);
 });
+
+test('la memoria di Carmine si salva, si arricchisce da una mail e arriva a Opus a ogni bozza', async (t) => {
+  const b = banco(t), id = await b.mail();
+  await b.chiedi('genera', { id });
+  assert.equal(b.claude[0].system.length, 1); // vuota: nessun blocco in più
+  assert.deepEqual(await b.chiedi('memoria', { prima: '', testo: '  Firma sempre «A presto, Carmine» \n\nNiente link ' }), { ok: true, memoria: 'Firma sempre «A presto, Carmine»\nNiente link' });
+  const r = await b.chiedi('ricorda', { testo: 'Chiedi la data\ndell’esame' });
+  assert.equal(r.memoria, 'Firma sempre «A presto, Carmine»\nNiente link\nChiedi la data dell’esame');
+  assert.equal((await b.chiedi('ricorda', { testo: 'niente link' })).memoria, r.memoria); // nessun doppione
+  await b.chiedi('genera', { id });
+  assert.match(b.claude[1].system[1].text, /Memoria di Carmine[\s\S]*\nNiente link\nChiedi la data dell’esame$/);
+  assert.equal(b.claude[1].system[0].text, b.claude[0].system[0].text); // la parte in cache non cambia
+  assert.match((await b.chiedi('memoria', { prima: 'vecchia', testo: 'x' })).errore, /altra finestra/);
+  assert.match((await b.chiedi('memoria', { prima: r.memoria, testo: 'x'.repeat(8001) })).errore, /troppo lunga/);
+  assert.equal((await b.api('/saluto-elenco')).memoria, r.memoria);
+  assert.match(await b.pagina(), /3 istruzioni/);
+  assert.equal(await b.chiedi('memoria', { prima: r.memoria, testo: '' }, { senzaAccesso: true }), 401);
+  assert.equal((await b.chiedi('memoria', { prima: r.memoria, testo: '' })).memoria, '');
+});
