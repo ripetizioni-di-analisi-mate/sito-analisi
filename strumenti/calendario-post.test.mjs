@@ -165,3 +165,21 @@ test('il sito segue la data di Metricool: calendario e uscita del PDF', { skip: 
   b.ig.push({ id: '9', shortcode: 'DhSPOSTATO', media_type: 'CAROUSEL_ALBUM', timestamp: '2026-01-12T19:31:00+0000', caption: riga.caption, children: { data: Array.from({ length: riga.slide }, (_, i) => ({ id: String(i) })) } });
   assert.equal((await statoPdfPost(b.env, null, b.h)).abbinati?.[riga.slug], 'DhSPOSTATO');
 });
+
+test('post da controllare: slide e caption di Metricool, copie del ramo se la coda non si legge, PDF solo dalla dashboard', { skip: !riga }, async () => {
+  const adesso = Date.parse('2026-01-10T09:00:00+01:00'), testo = riga.caption + '\n\nTesto intero';
+  const b = banco([postFinto('u1', testo, riga.data, '13:00')]);
+  await collega(b);
+  const { codaMetricool, apriMetricool } = await import('../worker/metricool.mjs');
+  const trova = (q) => q.post.find((x) => x.slug === riga.slug);
+  const p = trova(await quadro(b.env, b.h, { adesso, collegato: true, coda: await codaMetricool(await apriMetricool(b.env, b.h), '2026-01-10') }));
+  assert.deepEqual(p.slide, b.M.post[0].media); assert.equal(p.testo, testo);
+  const senza = trova(await quadro(b.env, b.h, { adesso }));
+  assert.equal(senza.slide.length, riga.slide); assert.match(senza.slide[0], new RegExp(`/coda-instagram/${riga.slug}/01\\.jpg$`)); assert.equal(senza.testo, '');
+  b.env.ASSETS = { fetch: async (q) => new Response(new URL(q.url).pathname, { status: 200 }) };
+  const apri = (slug, sessione) => azioniPost(new Request(`${SITO}/admin/risposte?post=pdf&slug=${slug}`), b.env, b.h, sessione);
+  const pdf = await apri(riga.slug, true);
+  assert.equal(pdf.status, 200); assert.equal(pdf.headers.get('content-type'), 'application/pdf'); assert.equal(await pdf.text(), `/pdf/post/${riga.slug}.pdf`);
+  assert.equal((await apri(riga.slug, false)).status, 302);
+  for (const s of ['non-esiste', '../../index', '']) assert.equal((await apri(encodeURIComponent(s), true)).status, 404);
+});

@@ -5,13 +5,16 @@
 // worker/saluto-iscritti.mjs), così il file principale del Worker non cambia.
 import { copertinaPost } from '../src/data/post-instagram.ts';
 import { instagramConfigurato, chiamaInstagram } from './instagram.mjs';
-import { abbinatiPost, codaPost, postInAttesa, rigaData, interruttore, oraItaliana, piano } from './pdf-post.mjs';
+import { abbinatiPost, codaPost, postInAttesa, rigaData, interruttore, oraItaliana, piano, postEsiste } from './pdf-post.mjs';
 import { apriMetricool, codaMetricool, cambiaData, metricoolCollegato, indirizzoCollegamento, completaCollegamento, ErroreMetricool } from './metricool.mjs';
 
 export const POSTI = ['13:00', '20:30'];
 const MARGINE = 5; // minuti: un post che esce fra meno di così non si tocca più
 const posto = (ora) => (ora < '17:00' ? 0 : 1); // un orario diverso dai due soliti sta nella metà del giorno a cui appartiene
 const quando = (p) => p.publicationDate.dateTime.slice(0, 16);
+// Le slide da controllare sono quelle caricate su Metricool, che escono su Instagram; se la coda non si legge, le copie nel ramo coda-instagram.
+const RAMO_SLIDE = 'https://raw.githubusercontent.com/ripetizioni-di-analisi-mate/sito-analisi/coda-instagram/';
+const slideDi = (m, p) => (m ? m.media || [] : Array.from({ length: p.slide }, (_, i) => `${RAMO_SLIDE}${p.slug}/${String(i + 1).padStart(2, '0')}.jpg`));
 
 // Tutto quello che la pagina mostra. `coda` = i post letti da Metricool, oppure null (non collegato o non risponde).
 export async function quadro(env, h, { adesso = Date.now(), coda = null, collegato = false, errore = '' } = {}) {
@@ -39,13 +42,13 @@ export async function quadro(env, h, { adesso = Date.now(), coda = null, collega
     return {
       id: m?.uuid || null, slug: p.slug, titolo: p.titolo, nota: `${p.categoria} · carosello di ${p.slide} slide · PDF di ${p.pagine} pagine`,
       cop: copertinaPost(p.slug), g: p.data, o: p.ora || '', stato, link: p.shortcode ? `https://www.instagram.com/p/${p.shortcode}/` : '',
-      mobile: Boolean(m) && p.uscita > limite,
+      mobile: Boolean(m) && p.uscita > limite, slide: slideDi(m, p), testo: m?.text || '', inizio: p.caption,
     };
   });
   for (const m of coda || []) {
     if (presi.has(m.uuid)) continue;
     const [g, o] = quando(m).split('T');
-    post.push({ id: m.uuid, slug: null, titolo: String(m.text || '').split('\n')[0].slice(0, 90) || 'Post senza testo', nota: `Solo su Instagram, senza PDF sul sito · ${(m.media || []).length} slide`, cop: m.media?.[0] || '', g, o, stato: 'in coda', link: '', mobile: quando(m) > limite });
+    post.push({ id: m.uuid, slug: null, titolo: String(m.text || '').split('\n')[0].slice(0, 90) || 'Post senza testo', nota: `Solo su Instagram, senza PDF sul sito · ${(m.media || []).length} slide`, cop: m.media?.[0] || '', g, o, stato: 'in coda', link: '', mobile: quando(m) > limite, slide: slideDi(m), testo: m.text || '', inizio: '' });
   }
   post.sort((a, b) => (a.g + (a.o || '99')).localeCompare(b.g + (b.o || '99')));
   return { collegato, letto: Boolean(coda), errore, adesso: oraItaliana(adesso), posti: POSTI, post };
@@ -100,7 +103,7 @@ export async function spostaPost(env, h, { id, g, o, con }, adesso = Date.now())
   return { ok: !errore, errore, quadro: await quadro(env, h, { adesso, collegato: true, coda, errore: coda ? '' : errore }) };
 }
 
-// Azioni della pagina: /admin/risposte?post=quadro|sposta (JSON), ?post=collega e il ritorno da Metricool (?code&state).
+// Azioni della pagina: /admin/risposte?post=quadro|sposta (JSON), ?post=pdf&slug=… (il PDF di un post non ancora uscito), ?post=collega e il ritorno da Metricool (?code&state).
 const paginetta = (testo) => new Response(`<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Metricool</title></head><body style="font:17px/1.5 system-ui,sans-serif;max-width:34rem;margin:12vh auto;padding:0 1rem">${testo}</body></html>`, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
 const pulito = (x) => String(x ?? '').replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]);
 
@@ -122,6 +125,13 @@ export async function azioniPost(req, env, h, sessione) {
       return paginetta(`<p>Torno alla dashboard…</p><p><a href="${pulito(url.pathname + url.search)}">Continua</a></p><script>location.replace(document.querySelector('a').href)</script>`);
     }
     return Response.redirect(url.origin + '/admin', 302);
+  }
+  if (azione === 'pdf') {
+    // Dal sito il PDF di un post in attesa non si scarica: qui lo apre solo chi è nella dashboard.
+    const slug = url.searchParams.get('slug') || '';
+    const r = req.method === 'GET' && postEsiste(slug) ? await env.ASSETS.fetch(new Request(`${url.origin}/pdf/post/${slug}.pdf`)) : null;
+    if (r?.status !== 200) return new Response('PDF non trovato.', { status: 404, headers: { 'cache-control': 'no-store' } });
+    return new Response(r.body, { headers: { 'content-type': 'application/pdf', 'content-disposition': `inline; filename="${slug}.pdf"`, 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex' } });
   }
   const ritorno = url.origin + '/admin/risposte', fine = url.origin + '/admin/sito#post';
   try {
@@ -159,7 +169,7 @@ function cliente() {
     }
     return '<div class="posto">' + oggi.map((p) => {
       const mosso = p.id && p.id === preso, cl = 'cel' + (mosso ? ' preso' : scelto && p.mobile ? ' meta' : '') + (p.stato === 'in coda' ? '' : ' ' + p.stato);
-      return '<button type="button" class="' + cl + '"' + (p.mobile && !lavora ? ' draggable="true" aria-pressed="' + mosso + '"' : ' disabled') + ' data-id="' + esc(p.id || '') + '" title="' + esc(p.titolo) + '">' + foto(p) +
+      return '<button type="button" class="' + cl + '"' + (lavora ? ' disabled' : (p.mobile ? ' draggable="true"' : '') + (scelto ? ' aria-pressed="' + mosso + '"' : ' aria-haspopup="dialog"')) + ' data-n="' + Q.post.indexOf(p) + '"' + ' data-id="' + esc(p.id || '') + '" title="' + esc(p.titolo) + '">' + foto(p) +
         '<span><b>' + esc(p.o || 'Ora non indicata') + '</b> ' + esc(breve(p.titolo)) + (etichetta[p.stato] ? '<em>' + etichetta[p.stato] + '</em>' : '') + '</span></button>';
     }).join('') + '</div>';
   }
@@ -172,7 +182,7 @@ function cliente() {
     $('#stato').innerHTML = !Q.collegato
       ? '<div class="collega"><p><b>Per spostare i post serve il collegamento con Metricool.</b> Si fa una volta sola: si apre Metricool, accedi e dai il permesso.</p><a class="tasto" target="_top" href="/admin/risposte?post=collega">Collega Metricool</a>' + (Q.errore ? '<p class="nota">' + esc(Q.errore) + '</p>' : '') + '</div>'
       : Q.errore ? '<div class="avviso male" role="status"><span>' + esc(Q.errore) + '</span><button type="button" data-rileggi>Riprova</button></div>'
-      : '<p class="nota" role="status">' + (scelto ? 'Tocca il posto nuovo per «' + esc(breve(scelto.titolo)) + '», oppure un altro post per scambiarli.' : lavora ? 'Leggo la coda di Metricool…' : 'Tocca un post, poi il posto in cui metterlo. Al computer puoi anche trascinarlo.') + '</p>';
+      : '<p class="nota" role="status">' + (scelto ? 'Tocca il posto nuovo per «' + esc(breve(scelto.titolo)) + '», oppure un altro post per scambiarli.' : lavora ? 'Leggo la coda di Metricool…' : 'Tocca un post per vedere slide, caption e PDF e per cambiare la data. Al computer puoi anche trascinarlo in un altro posto.') + '</p>';
     let html = avviso && !avviso.g ? riquadro() : '';
     for (let k = 0; k < n; k++) {
       const g = piu(oggi, k);
@@ -219,6 +229,37 @@ function cliente() {
     else if (d.g && d.g + 'T' + d.o > Q.adesso) return muovi({ id, g: d.g, o: d.o });
     preso = ''; disegna();
   }
+  const cella = (p) => document.querySelector('.cel[data-n="' + Q.post.indexOf(p) + '"]');
+  function prendi(p) { preso = p.id; avviso = null; disegna(); const f = cella(p); if (f) f.focus({ preventScroll: true }); }
+
+  // Il post da controllare: slide, caption e PDF. Il riquadro sta nella finestra della dashboard, non nella cornice, che è
+  // alta quanto tutto il calendario; lo shadow DOM tiene separati gli stili.
+  function apri(p) {
+    const D = window.top.document, ospite = D.createElement('div'), radice = ospite.attachShadow({ mode: 'open' }), n = p.slide.length;
+    radice.innerHTML = '<style>' + $('#stile-post').content.textContent + '</style><dialog aria-labelledby="t"><header><div><p class="quando">' + esc(esteso(p.g)) + (p.o ? ' · ' + esc(p.o) : '') + '</p><h2 id="t" tabindex="-1">' + esc(p.titolo) + '</h2></div><button type="button" class="chiudi" aria-label="Chiudi">×</button></header>' +
+      '<div class="corpo"><div class="vetrina"><div class="slide" tabindex="0" aria-label="Slide del carosello">' + p.slide.map((u, i) => '<a href="' + esc(u) + '" target="_blank" rel="noopener" title="Apri la slide a piena grandezza"><img src="' + esc(u) + '" alt="Slide ' + (i + 1) + '"' + (i > 1 ? ' loading="lazy"' : '') + '></a>').join('') + '</div>' +
+      '<div class="passi"><button type="button" data-passo="-1" aria-label="Slide precedente">‹</button><span aria-live="polite"></span><button type="button" data-passo="1" aria-label="Slide successiva">›</button></div></div>' +
+      '<div class="testi"><h3>Caption</h3><p class="caption">' + esc(p.testo || (p.inizio ? p.inizio + '…' : 'Senza caption')) + '</p>' + (p.testo || !p.inizio ? '' : '<p class="nota">Il testo intero si legge quando Metricool risponde.</p>') + '</div></div>' +
+      '<footer>' + (p.slug ? '<a class="tasto" target="_blank" rel="noopener" href="/admin/risposte?post=pdf&slug=' + esc(p.slug) + '">Apri il PDF</a>' : '<span class="nota">Senza PDF sul sito</span>') +
+      (p.link ? '<a class="tasto" target="_blank" rel="noopener" href="' + esc(p.link) + '">Apri il post</a>' : '') + (p.mobile ? '<button type="button" class="tasto pieno" data-sposta>Cambia data</button>' : '') + '</footer></dialog>';
+    D.body.append(ospite);
+    const d = radice.querySelector('dialog'), s = radice.querySelector('.slide'), conta = radice.querySelector('.passi span'), passi = [...radice.querySelectorAll('[data-passo]')];
+    let k = 0, sposta = false;
+    const segna = () => { k = Math.max(0, Math.min(n - 1, Math.round(s.scrollLeft / (s.clientWidth || 1)))); conta.textContent = n ? (k + 1) + ' di ' + n : 'Nessuna slide'; passi[0].disabled = k <= 0; passi[1].disabled = k >= n - 1; };
+    const vai = (v) => s.scrollTo({ left: Math.max(0, Math.min(n - 1, k + v)) * s.clientWidth, behavior: 'smooth' });
+    s.addEventListener('scroll', segna, { passive: true });
+    for (const i of radice.querySelectorAll('img')) i.addEventListener('error', () => { i.parentNode.classList.add('rotta'); i.remove(); });
+    d.addEventListener('keydown', (e) => { const v = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (v) { e.preventDefault(); vai(v); } });
+    d.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (e.target === d || (b && b.classList.contains('chiudi'))) d.close();
+      else if (b && b.dataset.passo) vai(Number(b.dataset.passo));
+      else if (b && 'sposta' in b.dataset) { sposta = true; d.close(); }
+    });
+    d.addEventListener('close', () => { ospite.remove(); if (sposta) prendi(p); else { const f = cella(p); if (f) f.focus({ preventScroll: true }); } });
+    d.showModal(); radice.querySelector('h2').focus(); segna();
+  }
+
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b || b.disabled) return;
@@ -227,7 +268,7 @@ function cliente() {
     else if ('indietro' in b.dataset) muovi(avviso.indietro, true);
     else if (b.classList.contains('cel')) {
       if (preso) lascia(preso, b);
-      else { preso = b.dataset.id; avviso = null; disegna(); const f = [...document.querySelectorAll('.cel')].find((c) => c.dataset.id === preso); if (f) f.focus({ preventScroll: true }); }
+      else if (b.dataset.n) apri(Q.post[b.dataset.n]);
     }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && preso) { preso = ''; disegna(); } });
@@ -268,7 +309,25 @@ img{border-radius:6px;border:1px solid var(--riga);object-fit:cover;flex:none}ul
 .et{display:inline-block;font-size:.82rem;font-weight:600;border-radius:999px;padding:.1rem .65rem;background:var(--et);color:var(--ok);margin-right:.4rem}.et.manca{background:var(--not);color:var(--no)}
 details{margin-top:1.6rem}summary{cursor:pointer;color:var(--nota);font-weight:600}dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;margin:.6rem 0 0}dt{color:var(--nota)}dd{margin:0}
 @media(max-width:560px){.g{grid-template-columns:46px 1fr 1fr;gap:5px}.cel{padding:6px;gap:6px;font-size:.84rem;align-items:flex-start}.cel img{width:28px;height:35px}.cel.vuota{align-items:center}}
-</style><script>if(self!==top)document.documentElement.classList.add('dentro')</script></head><body><main>
+</style><template id="stile-post">
+:host{--ink:#1f2b2a;--nota:#5d6967;--riga:#e6e1d6;--fondo:#f4f2ec;--card:#fff;--acc:#2f6f68;--su:#fff}
+@media (prefers-color-scheme:dark){:host{--ink:#e6ebe8;--nota:#a3aeab;--riga:#2b3533;--fondo:#111615;--card:#192120;--acc:#6fb8ad;--su:#10201e}}
+*{box-sizing:border-box;min-width:0;margin:0}
+dialog{margin:auto;padding:0;border:0;border-radius:16px;width:min(920px,calc(100vw - 24px));max-width:none;height:min(760px,calc(100dvh - 24px));max-height:none;background:var(--card);color:var(--ink);font:16px/1.5 'Source Sans 3',system-ui,sans-serif;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(15,25,23,.55)}
+header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:14px 12px 12px 20px;border-bottom:1px solid var(--riga)}h2{font:600 1.2rem/1.3 Georgia,serif;outline:0}h3{font-size:.95rem;margin-bottom:.4rem}
+.quando{color:var(--acc);font-weight:600;font-size:.95rem}.quando::first-letter{text-transform:uppercase}.nota{color:var(--nota);font-size:.92rem}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}h2:focus-visible{outline:0}
+.chiudi,.passi button{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:transparent;font-size:1.7rem;line-height:1}.passi button{border:1px solid var(--riga)}.passi button:disabled{opacity:.35;cursor:default}
+.corpo{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.vetrina{display:flex;flex-direction:column;min-height:0;background:var(--fondo)}
+.slide{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slide::-webkit-scrollbar{display:none}
+.slide a{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:14px;color:var(--nota)}.slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.16)}.slide .rotta::before{content:'Slide non caricata'}
+.passi{display:flex;align-items:center;justify-content:center;gap:16px;padding:0 0 12px}.passi span{min-width:5rem;text-align:center;font-variant-numeric:tabular-nums}
+.testi{overflow-y:auto;padding:16px 20px}.caption{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;padding:12px 20px;border-top:1px solid var(--riga)}
+.tasto{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;border:1px solid var(--acc);border-radius:10px;background:transparent;color:var(--acc);font-weight:600;text-decoration:none}.pieno{background:var(--acc);color:var(--su)}
+@media(max-width:680px){dialog{width:100vw;height:100dvh;border-radius:0}header{padding-left:16px}.corpo{display:block;overflow-y:auto}.slide{flex:none;height:calc(125vw - 10px)}.slide a{padding:10px 12px}.testi{overflow:visible;padding:14px 16px}footer{padding:10px 16px;justify-content:stretch}.tasto{flex:1;justify-content:center}}
+</template><script>if(self!==top)document.documentElement.classList.add('dentro')</script></head><body><main>
 <p class="solo-fuori"><a href="/admin/sito#post">← Dashboard</a></p><h1 class="solo-fuori">Post in attesa</h1>
 <div id="stato"></div><div id="calendario"></div><button type="button" id="altri">Mostra altri giorni</button><div id="usciti"></div>
 <details${instagramConfigurato(env) && esito.startsWith('Funziona') ? '' : ' open'}><summary>Collegamenti</summary><dl><dt>Instagram</dt><dd>${esito}</dd><dt>Metricool</dt><dd>${collegato ? 'Collegato · <a target="_top" href="/admin/risposte?post=collega">Ricollega</a>' : 'Non collegato'}</dd><dt>PDF dei post</dt><dd>${stato}</dd><dt>Profili collegati</dt><dd>${n.collegati}</dd><dt>Commenti registrati</dt><dd>${n.sbloccati}</dd></dl></details>
