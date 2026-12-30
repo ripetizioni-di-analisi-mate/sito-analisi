@@ -25,6 +25,7 @@ export const TIPI_EMAIL = {
   promozione: 'Promozione manuale',
   'offerta-24h': 'Offerta 24 ore ai nuovi iscritti',
   saluto: 'Saluto ai nuovi iscritti',
+  risposta: 'Risposta a uno studente',
 };
 
 export function preparaStoricoEmail(ar, ora) {

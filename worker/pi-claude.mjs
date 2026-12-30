@@ -10,6 +10,8 @@ export const MODELLI_PI_CLAUDE = ['claude-sonnet-5-5', 'claude-haiku-5-5'];
 
 // Dollari per milione di token: entrata, uscita, lettura e scrittura della cache.
 const PREZZI = {
+  // Opus 5.6: bozze di risposta alle mail degli studenti (worker/risposte-ia.mjs), prezzi letti il 30/12/2026.
+  'claude-opus-5-6': [4, 20, 0.2, 5],
   'claude-sonnet-5-5': [2, 10, 0.1, 2.5],
   'claude-haiku-5-5': [0.1, 0.5, 0.01, 0.125],
 };
