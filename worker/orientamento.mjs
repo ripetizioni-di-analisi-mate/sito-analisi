@@ -49,6 +49,9 @@ export function tipoRisorsaOrientamento(percorso) {
   // I test (/orientamento/studio, /orientamento/universita) e la pagina inglese restano riservati ai GM.
   if (percorso === '/orientamento') return null;
   if (/^\/(?:en\/)?orientamento(?:\/|$)/.test(percorso)) return 'pagina';
+  // Galleria (30/12/2026, richiesta di Carmine): in prova per i soli account GM, con lo stesso controllo.
+  // Per aprirla a tutti basta togliere questa riga (e i segni elencati in CLAUDE.md, «Galleria»).
+  if (/^\/galleria(?:\/|$)/.test(percorso)) return 'pagina';
   return risorsaTestOrientamento(percorso) ? 'script' : null;
 }
 

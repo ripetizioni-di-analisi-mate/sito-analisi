@@ -1,0 +1,190 @@
+---
+// Galleria (30/12/2026, richiesta di Carmine; scelta A + B, solo account GM: il Worker apre /galleria soltanto a loro,
+// con lo stesso controllo dell'orientamento, vedi tipoRisorsaOrientamento in worker/orientamento.mjs).
+//  A «Le opere»: parete con le figure; un clic apre l'opera grande, con il cursore che la ridisegna.
+//  B «La tua galleria»: gli stessi quadri, uno per capitolo, grigi all'inizio e colorati con l'avanzamento vero del capitolo
+//    (stessa media della pagina della materia, dati da /api/abilita). Non si restringe con il tempo, a differenza del radar.
+// Figure e testi in src/lib/galleria-opere.mjs, comportamento in src/scripts/galleria.mjs.
+import katex from 'katex';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { materia as trovaMateria } from '../data/materie';
+import { risultatoDi } from '../lib/risposte';
+import { OPERE, svgOpera } from '../lib/galleria-opere.mjs';
+
+const formula = (tex: string, displayMode = false) => katex.renderToString(tex, { displayMode, throwOnError: true, output: 'html' });
+const conFormule = (x: string) => x.replace(/\$([^$]+)\$/g, (_, tex) => formula(tex));
+
+const slugs = [...new Set(OPERE.map((o) => o.materia))];
+const [teoria, svolti, dafare, domande] = await Promise.all([getCollection('teoria'), getCollection('svolti'), getCollection('dafare'), getCollection('domande')]);
+const teorie = new Set(teoria.map((v) => v.id));
+const conta = (lista: { id: string }[], k: string) => lista.filter((v) => v.id.startsWith(`${k}/`)).length;
+const verificabili = dafare.filter((v) => slugs.some((s) => v.id.startsWith(`${s}/`)) && risultatoDi(v));
+// Totali dei capitoli, nella forma che vuole calcolaArgomenti (src/lib/abilita.mjs), come in RadarStudente.astro.
+const totali = slugs.map((s) => trovaMateria(s)!).filter((m) => m?.attiva).map((m) => ({
+  s: m.slug, t: m.titolo, breve: m.breve,
+  a: m.argomenti.map((a) => {
+    const k = `${m.slug}/${a.slug}`;
+    return { s: a.slug, b: a.breve, t: teorie.has(k) ? 1 : 0, sv: conta(svolti, k), ve: conta(verificabili, k), d: conta(domande, k) };
+  }),
+}));
+const capitolo = (o: (typeof OPERE)[number]) => trovaMateria(o.materia)?.argomenti.find((a) => a.slug === o.capitolo);
+const opere = OPERE.filter((o) => trovaMateria(o.materia)?.attiva).map((o) => {
+  // Un'opera legata a un capitolo che non esiste più è un errore: la build si ferma.
+  if (!capitolo(o)) throw new Error(`Galleria: ${o.id} rimanda al capitolo inesistente ${o.materia}/${o.capitolo}`);
+  return { o, m: trovaMateria(o.materia)!, c: capitolo(o)! };
+});
+const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
+---
+<Base titolo="Galleria" descrizione="Figure di Analisi e Fisica che si ridisegnano con un cursore, ciascuna collegata al capitolo che la spiega." lingua="it" percorso={[{ titolo: 'Galleria' }]} seo={{ noindex: true, senzaInglese: true }}>
+  <div class="gl" data-galleria>
+    <h1>Galleria</h1>
+    <div class="gl-barra">
+      <div class="gl-schede" role="tablist" aria-label="Galleria">
+        <button type="button" role="tab" id="gl-t-opere" aria-controls="gl-opere" aria-selected="true" data-gl-scheda="opere">Le opere</button>
+        <button type="button" role="tab" id="gl-t-tua" aria-controls="gl-tua" aria-selected="false" tabindex="-1" data-gl-scheda="tua">La tua galleria</button>
+      </div>
+      <div class="gl-filtri" role="group" aria-label="Materia">
+        <button type="button" data-gl-materia="" aria-pressed="true">Tutte</button>
+        {totali.map((m) => <button type="button" data-gl-materia={m.s} aria-pressed="false">{m.breve}</button>)}
+      </div>
+    </div>
+
+    <section id="gl-opere" role="tabpanel" aria-labelledby="gl-t-opere">
+      <article class="gl-sala" data-gl-sala aria-live="off" hidden>
+        <div class="gl-tela" data-gl-tela></div>
+        <div class="gl-targa">
+          <p class="gl-dove" data-gl-dove></p>
+          <h2 tabindex="-1" data-gl-titolo></h2>
+          <div class="gl-formula" data-gl-formula></div>
+          <p class="gl-testo" data-gl-testo></p>
+          <div class="gl-cursore">
+            <label for="gl-cursore" data-gl-nome></label>
+            <input type="range" id="gl-cursore" data-gl-cursore />
+            <output for="gl-cursore" data-gl-lettura></output>
+          </div>
+          <a class="gl-vai" data-gl-vai href="/">Apri il capitolo →</a>
+        </div>
+        <div class="gl-passi">
+          <button type="button" data-gl-passo="-1">← <span>Precedente</span></button>
+          <button type="button" data-gl-chiudi>Torna alla parete</button>
+          <button type="button" data-gl-passo="1"><span>Successiva</span> →</button>
+        </div>
+      </article>
+      <ul class="gl-parete" data-gl-parete>
+        {opere.map(({ o, m, c }) => (
+          <li data-materia-opera={o.materia} data-opera={o.id} style={`--t:${o.tinta}`}>
+            <a href={`#${o.id}`}>
+              <span class="gl-fig" set:html={svgOpera(o)} />
+              <span class="gl-nome">{o.titolo}</span>
+              <span class="gl-sotto">{m.breve} · {c.breve}</span>
+            </a>
+            <template data-gl-dati data-href={`/${m.slug}/${c.slug}/teoria`}><div set:html={formula(o.tex, true)} /><p set:html={conFormule(o.testo)} /></template>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="gl-tua" role="tabpanel" aria-labelledby="gl-t-tua" hidden>
+      <p class="gl-spiega">Ogni quadro corrisponde a un capitolo e prende colore con la teoria letta, le schede svolte aperte, gli esercizi risolti e le domande a tempo indovinate.</p>
+      <div class="gl-prova" role="group" aria-label="Prova per gli account GM">
+        <span>Prova GM:</span>
+        <button type="button" data-gl-prova="" aria-pressed="true">i tuoi progressi</button>
+        <button type="button" data-gl-prova="meta" aria-pressed="false">studente a metà</button>
+        <button type="button" data-gl-prova="fine" aria-pressed="false">tutto completato</button>
+      </div>
+      <div data-gl-stanze><p class="gl-spiega" role="status">Caricamento dei progressi in corso.</p></div>
+    </section>
+    <script type="application/json" data-gl-totali set:html={dati}></script>
+  </div>
+</Base>
+
+<script>
+  import { avviaGalleria } from '../scripts/galleria.mjs';
+  avviaGalleria(document.querySelector('[data-galleria]')!);
+</script>
+
+<style is:global>
+  .pagina:has(> [data-galleria]) { max-width: 62rem; }
+  .gl { font-family: var(--ui); color: var(--inchiostro); }
+  .gl [hidden] { display: none !important; }
+  .gl h1 { margin: 0.4rem 0 0.9rem; }
+  .gl :where(button) { appearance: none; margin: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+  .gl :is(button, a, input):focus-visible { outline: 2px solid var(--azione); outline-offset: 3px; border-radius: 4px; }
+  .gl-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.2rem 1.5rem; border-bottom: 1px solid var(--riga); margin-bottom: 1.4rem; }
+  .gl-schede { display: flex; gap: 1.5rem; }
+  .gl-schede button { min-height: 2.9rem; padding: 0; font-size: 1.08rem; font-weight: 600; color: var(--inchiostro-2); border-bottom: 2.5px solid transparent; margin-bottom: -1px; }
+  .gl-schede button[aria-selected='true'] { color: var(--azione); border-color: currentColor; }
+  .gl-filtri, .gl-prova { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
+  .gl-filtri button, .gl-prova button { min-height: 2.3rem; padding: 0.2rem 0.85rem; border-radius: 999px; font-size: 0.95rem; color: var(--inchiostro-2); }
+  .gl-filtri button[aria-pressed='true'], .gl-prova button[aria-pressed='true'] { background: color-mix(in srgb, var(--azione) 12%, #fff); color: var(--azione); font-weight: 600; }
+
+  .gl-parete { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.7rem 1.3rem; }
+  .gl-parete li { margin: 0; min-width: 0; }
+  .gl-parete a { display: grid; color: inherit; text-decoration: none; }
+  .gl-fig, .gl-tela, .gl-strato { background: color-mix(in srgb, var(--t) 9%, #fff); }
+  .gl-fig { display: block; border-radius: 4px; padding: 0.5rem; transition: background-color 0.2s; }
+  .gl a:hover .gl-fig { background: color-mix(in srgb, var(--t) 17%, #fff); }
+  .gl svg { display: block; width: 100%; height: auto; }
+  .gl .op-t { font-family: var(--testo); }
+  .gl .op-h { paint-order: stroke; stroke: color-mix(in srgb, var(--t) 9%, #fff); stroke-width: 4px; stroke-linejoin: round; }
+  .gl-nome { margin-top: 0.6rem; font: 600 1.12rem/1.3 var(--titoli); }
+  .gl a:hover .gl-nome { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .gl-sotto { font-size: 0.9rem; line-height: 1.4; color: var(--inchiostro-2); }
+
+  .gl-sala { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 0 2rem; margin-bottom: 2.6rem; scroll-margin-top: calc(var(--altezza-testata) + 1rem); }
+  .gl-tela { border-radius: 4px; padding: clamp(0.5rem, 2vw, 1.4rem); align-self: start; }
+  .gl-dove { margin: 0; font-size: 0.92rem; color: var(--inchiostro-2); }
+  .gl-targa h2 { margin: 0.15rem 0 0; font-size: 1.6rem; line-height: 1.2; }
+  .gl-targa h2:focus { outline: 0; }
+  .gl-formula { margin: 0.9rem 0; overflow-x: auto; overflow-y: hidden; }
+  .gl-formula .katex-display { margin: 0; text-align: left; }
+  .gl-formula .katex-display .katex-html { text-align: left; }
+  .gl-testo { margin: 0; font: 400 1.02rem/1.6 var(--testo); }
+  .gl-cursore { margin: 1.1rem 0 0.9rem; }
+  .gl-cursore label { display: block; font-size: 0.92rem; font-weight: 600; }
+  .gl-cursore input { display: block; width: 100%; height: 2.4rem; margin: 0; accent-color: var(--t); cursor: pointer; touch-action: pan-y; }
+  .gl-cursore output { display: block; min-height: 3em; font-size: 0.98rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .gl-cursore .fr { display: inline-grid; vertical-align: middle; text-align: center; line-height: 1.15; font-size: 0.86em; margin: 0 0.1em; }
+  .gl-cursore .fr span + span { border-top: 1px solid currentColor; }
+  .gl .gl-vai { font-weight: 600; color: var(--azione); text-underline-offset: 3px; }
+  .gl-passi { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--riga); }
+  .gl-passi button { min-height: 2.75rem; padding: 0 0.3rem; font-weight: 600; color: var(--azione); }
+  .gl-passi button:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 800px) {
+    /* Al telefono il cursore sta subito sotto la figura, così si vede mentre cambia. */
+    .gl-sala { display: flex; flex-direction: column; }
+    .gl-tela { align-self: stretch; }
+    .gl-targa { display: contents; }
+    .gl-cursore { order: 1; margin: 0.6rem 0 0.9rem; }
+    .gl-targa > :not(.gl-cursore), .gl-passi { order: 2; }
+    .gl .gl-vai { margin-top: 0.8rem; align-self: flex-start; }
+    .gl-cursore output { min-height: 1.5em; }
+  }
+  @media (max-width: 560px) {
+    .gl-parete { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 0.8rem; }
+    .gl-fig { padding: 0.2rem; }
+    .gl-nome { font-size: 1rem; }
+    .gl-sotto { font-size: 0.84rem; }
+    .gl-barra { gap: 0; }
+    .gl-filtri { padding: 0.3rem 0 0.5rem; }
+    .gl-filtri button { padding: 0.2rem 0.65rem; }
+  }
+
+  .gl-spiega { margin: 0 0 0.9rem; font: 400 1.02rem/1.55 var(--testo); color: var(--inchiostro-2); max-width: 44rem; }
+  .gl-prova { margin: 0 0 1.4rem; font-size: 0.9rem; color: var(--inchiostro-2); }
+  .gl-prova button { font-size: 0.9rem; }
+  .gl-stanza { margin: 0 0 2.4rem; }
+  .gl-stanza header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin-bottom: 0.8rem; }
+  .gl-stanza h2 { margin: 0; font-size: 1.35rem; }
+  .gl-stanza header p { margin: 0; font-size: 0.95rem; color: var(--inchiostro-2); }
+  .gl-quadro { position: relative; display: block; border-radius: 4px; overflow: hidden; background: #fff; }
+  .gl-strato { display: block; padding: 0.5rem; }
+  .gl-strato.grigio { filter: grayscale(1); opacity: 0.38; }
+  .gl-strato.colore { position: absolute; inset: 0; clip-path: inset(calc(100% - var(--q) * 100%) 0 0 0); transition: clip-path 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .gl-stato { display: flex; justify-content: space-between; gap: 0.6rem; font-size: 0.9rem; line-height: 1.45; color: var(--inchiostro-2); }
+  .gl-stato b { font-weight: 600; color: var(--inchiostro); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .gl-tuo > a:hover .gl-nome { text-decoration: underline; }
+  @media (max-width: 560px) { .gl-strato { padding: 0.2rem; } .gl-stato { flex-direction: column; gap: 0; } }
+  @media (prefers-reduced-motion: reduce) { .gl-strato.colore, .gl-fig { transition: none; } }
+</style>
