@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { creaTabellePdfPost, archivioPdfPost, postInAttesa, statoPdfPost } from '../worker/pdf-post.mjs';
-import { azioniPost, spostaPost, quadro, provaInstagram } from '../worker/calendario-post.mjs';
-import { postConData } from '../worker/metricool.mjs';
+import { azioniPost, spostaPost, pubblicaPost, cambiaCaption, quadro, provaInstagram } from '../worker/calendario-post.mjs';
+import { postCon } from '../worker/metricool.mjs';
 import { POST_IN_ATTESA } from '../src/data/post-instagram.ts';
 
 export const SITO = 'https://ripetizionidianalisi.com';
@@ -109,7 +109,7 @@ test('spostamento: cambia solo la data, tutto il resto torna a Metricool com’e
   assert.equal(ora.publicationDate.dateTime, `${giorno(5)}T13:00:00`);
   for (const k of ['text', 'media', 'instagramData', 'autoPublish', 'draft', 'firstCommentText']) assert.deepEqual(ora[k], prima[k]);
   assert.deepEqual(ora.brandTags, ['Esami']);
-  assert.equal('twitterData' in postConData(prima, 'x'), false);
+  assert.equal('twitterData' in postCon(prima, { quando: 'x' }), false);
 });
 
 test('posto occupato, passato, giorno inesistente, post che sta per uscire: nessuna modifica', async () => {
@@ -182,4 +182,57 @@ test('post da controllare: slide e caption di Metricool, copie del ramo se la co
   assert.equal(pdf.status, 200); assert.equal(pdf.headers.get('content-type'), 'application/pdf'); assert.equal(await pdf.text(), `/pdf/post/${riga.slug}.pdf`);
   assert.equal((await apri(riga.slug, false)).status, 302);
   for (const s of ['non-esiste', '../../index', '']) assert.equal((await apri(encodeURIComponent(s), true)).status, 404);
+});
+
+test('pubblica ora: il post passa a fra due minuti, una volta sola; il PDF si apre anche se esce prima del giorno previsto', { skip: !riga }, async () => {
+  const adesso = Date.parse('2026-01-10T11:30:20+01:00'), testo = riga.caption + '\n\nTesto';
+  const b = banco([postFinto('u1', testo, riga.data, '12:50')]);
+  await collega(b);
+  assert.equal((await chiedi(b, 'pubblica', { id: 'u1' }, false)).status, 401);
+  const r = await pubblicaPost(b.env, b.h, { id: 'u1' }, adesso);
+  assert.equal(r.ok, true, r.errore);
+  assert.equal(b.M.post[0].publicationDate.dateTime, '2026-01-10T11:32:00'); assert.equal(b.M.post[0].text, testo);
+  assert.match((await pubblicaPost(b.env, b.h, { id: 'u1' }, adesso + 1000)).errore, /già per uscire/);
+  assert.match((await pubblicaPost(b.env, b.h, { id: 'zz' }, adesso)).errore, /non è più in coda/);
+  // uscito: Metricool lo toglie dalla coda, il calendario non dice «Non è su Metricool»
+  b.M.post[0].providers[0].status = 'PUBLISHED';
+  const q = await quadro(b.env, b.h, { adesso: adesso + 240000, collegato: true, coda: [] });
+  assert.equal(q.post.find((x) => x.slug === riga.slug).stato, 'in coda');
+  b.db.exec("DELETE FROM post_note WHERE chiave = 'controllo'");
+  b.ig.push({ id: '9', shortcode: 'DhSUBITO', media_type: 'CAROUSEL_ALBUM', timestamp: '2026-01-10T10:33:00+0000', caption: testo, children: { data: Array.from({ length: riga.slide }, (_, i) => ({ id: String(i) })) } });
+  assert.equal((await statoPdfPost(b.env, null, b.h)).abbinati?.[riga.slug], 'DhSUBITO');
+  // un post che non esce da solo non viene mandato
+  b.M.post = [postFinto('u3', 'Terzo', '2026-01-12', '12:50', { autoPublish: false })];
+  assert.match((await pubblicaPost(b.env, b.h, { id: 'u3' }, adesso)).errore, /uscire da solo/);
+});
+
+test('caption: cambia solo il testo e il sito riconosce il post anche con un inizio nuovo', { skip: !riga }, async () => {
+  const adesso = Date.parse('2026-01-10T09:00:00+01:00'), prima = riga.caption + '\n\nTesto';
+  const b = banco([postFinto('u1', prima, '2026-01-12', '12:50'), postFinto('u22', 'Un altro post\n\nx', '2026-01-13', '12:50')]);
+  await collega(b);
+  const com = structuredClone(b.M.post[0]), cambia = (testo, p = b.M.post[0].text) => cambiaCaption(b.env, b.h, { id: 'u1', testo, prima: p }, adesso);
+  for (const [t, m, p] of [['', /vuota/], ['a'.repeat(2201), /2200/], ['Un altro post x e poi altro', /Comincia come/], ['Nuova', /Nel frattempo/, 'vecchia'], ['x ' + '#a1 '.repeat(31), /30 hashtag/]]) {
+    const r = await cambia(t, p); assert.equal(r.ok, false); assert.match(r.errore, m);
+  }
+  assert.equal(b.M.chiamate.includes('updateScheduledPost'), false);
+  const nuova = 'Tutt’altro inizio, scritto dalla dashboard 😀\n\nTesto nuovo';
+  const r = await cambia(nuova);
+  assert.equal(r.ok, true, r.errore);
+  for (const k of ['media', 'publicationDate', 'instagramData', 'autoPublish']) assert.deepEqual(b.M.post[0][k], com[k]);
+  const p = r.quadro.post.find((x) => x.slug === riga.slug);
+  assert.deepEqual([p.id, p.testo, p.stato], ['u1', nuova, 'in coda']);
+  // il post esce con la caption nuova: il PDF si apre
+  b.db.exec("DELETE FROM post_note WHERE chiave = 'controllo'");
+  b.ig.push({ id: '9', shortcode: 'DhNUOVA', media_type: 'CAROUSEL_ALBUM', timestamp: '2026-01-12T11:51:00+0000', caption: nuova, children: { data: Array.from({ length: riga.slide }, (_, i) => ({ id: String(i) })) } });
+  assert.equal((await statoPdfPost(b.env, null, b.h)).abbinati?.[riga.slug], 'DhNUOVA');
+});
+
+test('caption: tornando all’inizio di prima vale di nuovo la riga del sito', { skip: !riga }, async () => {
+  const adesso = Date.parse('2026-01-10T09:00:00+01:00'), prima = riga.caption + '\n\nTesto';
+  const b = banco([postFinto('u1', prima, '2026-01-12', '12:50')]);
+  await collega(b);
+  assert.equal((await cambiaCaption(b.env, b.h, { id: 'u1', testo: 'Inizio provvisorio', prima }, adesso)).ok, true);
+  assert.equal((await b.h.archivio('/pdfpost-abbinati', {})).inizi.length, 1);
+  assert.equal((await cambiaCaption(b.env, b.h, { id: 'u1', testo: prima, prima: 'Inizio provvisorio' }, adesso)).ok, true);
+  assert.equal((await b.h.archivio('/pdfpost-abbinati', {})).inizi.length, 0);
 });
