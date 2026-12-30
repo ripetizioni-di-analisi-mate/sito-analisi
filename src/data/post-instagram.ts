@@ -50,6 +50,8 @@ export const POST_IN_ATTESA: PostInAttesa[] = [
   { slug: 'math-before-university-on-one-page', data: '2027-01-02', ora: '13:00', dal: '2027-01-02', slide: 15, caption: 'Math before university on one page, from powers to integrals.', pagine: 15, categoria: 'Liceo', titolo: 'Math before university on one page', descrizione: 'La matematica del liceo in una pagina, in inglese: le formule dalle potenze agli integrali, poi una pagina per argomento con la spiegazione e un esempio svolto.' },
   // In coda su Metricool per domenica 03/01/2027 alle 13:00: la riga resta qui finché il post non è uscito.
   { slug: 'nucleo-e-immagine', data: '2027-01-03', ora: '13:00', dal: '2027-01-03', slide: 17, caption: 'Nucleo e immagine di un\'applicazione lineare: dieci esempi svolti con il rango, il disegno e un metodo alternativo.', pagine: 17, categoria: 'Algebra e geometria', titolo: 'Nucleo e immagine di un’applicazione lineare', descrizione: 'Dieci esempi svolti con il calcolo tramite il rango, il disegno quando è possibile e un metodo alternativo: rette e piani, rotazione, prodotto vettoriale, quattro incognite, derivata, trasposta, matrice con parametro.' },
+  // In coda su Metricool per lunedì 04/01/2027 alle 13:00: la riga resta qui finché il post non è uscito.
+  { slug: 'eserciziario-fisica-1', data: '2027-01-04', ora: '13:00', dal: '2027-01-04', slide: 12, caption: '40 esercizi di Meccanica, ognuno con il suo disegno: dal moto rettilineo alla gravitazione, in ordine di difficoltà.', pagine: 22, categoria: 'Fisica', titolo: 'Eserciziario di Fisica 1', descrizione: '40 esercizi di Meccanica con il disegno, in ordine di difficoltà: dal moto rettilineo alla gravitazione, tutti svolti e spiegati.' },
 ];
 
 export const POST_PDF: PostPdf[] = [
