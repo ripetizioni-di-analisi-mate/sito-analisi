@@ -10,6 +10,8 @@ import { MATERIE } from '../src/data/materie.ts';
 import { MATERIE_ES, ARGOMENTI_ES } from '../src/data/materie-es.ts';
 import { VIDEOCORSI, valoreMateriale } from '../src/data/videocorsi.ts';
 import { LEZIONI, MATERIE_LEZIONI } from '../src/data/lezioni.ts';
+import PREZZI from '../src/data/prezzi.json';
+import { usaSito } from './risposte-ia.mjs';
 import { MODELLI_PI_CLAUDE, claudeDisponibile, chiediClaude, messaggiClaude } from './pi-claude.mjs';
 
 // Testo: Gemma 4 (veloce ed economico), riserva gpt-oss-120b (più lento perché ragiona prima di rispondere).
@@ -133,6 +135,9 @@ ${VIDEOCORSI.map((v) => `- ${v.titolo}: ${v.lezioni} lezioni, ${v.prezzo} euro; 
 Corsi di gruppo dal vivo (Analisi matematica 1, Analisi matematica 2, Matematica generale): lezioni online, 2 o 3 incontri a settimana da un'ora, tutte registrate; il programma segue le tracce d'esame degli iscritti; pagamento ogni 5 o 6 lezioni svolte, nessun obbligo di seguire tutto. Ci si iscrive dalla pagina https://ripetizionidianalisi.com/corsi-di-gruppo e si aspetta che il gruppo si formi (Carmine scrive su WhatsApp con il calendario); nel frattempo, dalla pagina personale il cui link arriva per email, si inviano le tracce d'esame e la data dell'esame. Il prezzo per lezione non è indicato: per saperlo scrivere a Carmine su WhatsApp.
 Materie in preparazione (non ancora acquistabili): ${prossime.map((m) => m.titolo).join(', ')}.`;
 }
+
+// Le stesse informazioni servono alle bozze di risposta alle mail degli studenti (worker/risposte-ia.mjs).
+usaSito({ info: (env) => infoSito(null, PREZZI, env), materie: MATERIE });
 
 export async function rispondiAssistente(req, env, io, aDO, aPagamento, prezzi = {}) {
   const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });

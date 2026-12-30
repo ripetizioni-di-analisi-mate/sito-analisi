@@ -219,7 +219,8 @@ test('le risposte arrivano in dashboard e si segnano come lette', async (t) => {
   assert.equal(pagina.status, 200);
   const html = await pagina.text();
   assert.match(html, /Giulia Bianchi/);
-  assert.match(html, /mailto:giulia\.bianchi@esempio\.test\?subject=Re%3A%20Un%20saluto%20da%20Carmine/);
+  assert.match(html, /data-email="giulia\.bianchi@esempio\.test"/);
+  assert.match(html, /data-fai="genera">Genera risposta IA/);
   assert.match(html, /In pausa<\/span> In pausa non parte nessun saluto/);
 
   const corpo = new URLSearchParams({ azione: 'gestita', id: String(e.righe[0].id) });
