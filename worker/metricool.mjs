@@ -159,17 +159,20 @@ export async function codaMetricool(chiama, oggi) {
     && (p.providers || []).some((x) => x.network === 'instagram' && x.status !== 'PUBLISHED'));
 }
 
-// Metricool sostituisce il post intero: si rimanda tutto com'era, cambiando solo la data.
+// Metricool sostituisce il post intero: si rimanda tutto com'era, cambiando solo la data o solo il testo.
 const CAMPI = ['autoPublish', 'descendants', 'draft', 'firstCommentText', 'hasNotReadNotes', 'location', 'media', 'videoThumbnailUrl', 'videoCoverMilliseconds', 'shortener', 'smartLinkData', 'text'];
-export function postConData(p, quando) {
+export function postCon(p, { quando = null, testo = null }) {
   const info = {};
   for (const c of CAMPI) if (p[c] !== undefined && p[c] !== null) info[c] = p[c];
   info.mediaAltText = (p.mediaAltText || []).some(Boolean) ? p.mediaAltText : [];
   info.providers = p.providers.map((x) => ({ network: x.network }));
   for (const { network } of info.providers) if (p[network + 'Data']) info[network + 'Data'] = p[network + 'Data'];
   if (p.brandTags?.length) info.brandTags = p.brandTags.map((t) => (typeof t === 'string' ? t : t.name)).filter(Boolean);
-  info.publicationDate = { dateTime: `${quando}:00`, timezone: FUSO };
+  info.publicationDate = quando ? { dateTime: `${quando}:00`, timezone: FUSO } : { dateTime: p.publicationDate.dateTime, timezone: p.publicationDate.timezone };
+  if (testo !== null) info.text = testo;
   return info;
 }
-export const cambiaData = (chiama, p, quando) =>
-  chiama('updateScheduledPost', { id: String(p.id), uuid: String(p.uuid), blogId: MARCHIO, info: JSON.stringify(postConData(p, quando)) });
+const aggiorna = (chiama, p, cosa) =>
+  chiama('updateScheduledPost', { id: String(p.id), uuid: String(p.uuid), blogId: MARCHIO, info: JSON.stringify(postCon(p, cosa)) });
+export const cambiaData = (chiama, p, quando) => aggiorna(chiama, p, { quando });
+export const cambiaTesto = (chiama, p, testo) => aggiorna(chiama, p, { testo });

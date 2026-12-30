@@ -70,6 +70,9 @@ export function creaTabellePdfPost(sql) {
   // giorno e ora letti da Metricool (worker/calendario-post.mjs) quando sono diversi da quelli scritti in
   // POST_IN_ATTESA; `riga` = data e ora della riga in quel momento: se la riga cambia, vale di nuovo la riga
   sql.exec(`CREATE TABLE IF NOT EXISTS post_date (slug TEXT PRIMARY KEY, data TEXT NOT NULL, ora TEXT NOT NULL, riga TEXT NOT NULL);`);
+  // inizio della caption cambiata dalla dashboard (30/12/2026): prende il posto di `caption` della riga, altrimenti il
+  // sito non riconoscerebbe più il post; `riga` = la caption della riga in quel momento
+  sql.exec(`CREATE TABLE IF NOT EXISTS post_inizi (slug TEXT PRIMARY KEY, inizio TEXT NOT NULL, riga TEXT NOT NULL);`);
 }
 
 const oggi = () => new Date().toISOString().slice(0, 10);
@@ -122,9 +125,13 @@ export function archivioPdfPost(o, p, c) {
       for (const [s, m] of c.righe || []) o.sql.exec('INSERT INTO ig_media (shortcode, media_id) VALUES (?, ?) ON CONFLICT(shortcode) DO UPDATE SET media_id = excluded.media_id', s, m);
       return { ok: true };
     case '/pdfpost-abbinati': // → { abbinati: [{ slug, shortcode, media_id, creato }] }
-      return { abbinati: o.righe('SELECT slug, shortcode, media_id, creato FROM post_abbinati'), date: o.righe('SELECT slug, data, ora, riga FROM post_date') };
+      return { abbinati: o.righe('SELECT slug, shortcode, media_id, creato FROM post_abbinati'), date: o.righe('SELECT slug, data, ora, riga FROM post_date'), inizi: o.righe('SELECT slug, inizio, riga FROM post_inizi') };
     case '/pdfpost-date-salva': // { righe: [{ slug, data, ora, riga }] }
       for (const x of c.righe || []) o.sql.exec('INSERT INTO post_date (slug, data, ora, riga) VALUES (?, ?, ?, ?) ON CONFLICT(slug) DO UPDATE SET data = excluded.data, ora = excluded.ora, riga = excluded.riga', x.slug, x.data, x.ora, x.riga);
+      return { ok: true };
+    case '/pdfpost-inizio-salva': // { slug, inizio, riga }; inizio vuoto = vale di nuovo quello della riga
+      if (!c.inizio) o.sql.exec('DELETE FROM post_inizi WHERE slug = ?', c.slug);
+      else o.sql.exec('INSERT INTO post_inizi (slug, inizio, riga) VALUES (?, ?, ?) ON CONFLICT(slug) DO UPDATE SET inizio = excluded.inizio, riga = excluded.riga', c.slug, c.inizio, c.riga);
       return { ok: true };
     case '/pdfpost-metricool': { // codici di accesso a Metricool (worker/metricool.mjs): mai mandati al browser
       const v = o.riga("SELECT valore FROM post_note WHERE chiave = 'metricool'")?.valore;
@@ -168,11 +175,13 @@ export const haUnAcquisto = (io) => Boolean(materieProprie(io).some((m) => m !==
 const senzaRequisiti = (env, io) =>
   modoPdfPost(env, io) === 'libero' || Boolean(io?.materie?.includes(CHIAVE_TUTTI_I_POST)) || haUnAcquisto(io) || Boolean(io?.gm && interruttore(env) === '1');
 
-// I post in attesa con giorno e ora veri: quelli di Metricool se la dashboard li ha letti dopo l'ultima modifica della riga.
+// I post in attesa con giorno, ora e inizio della caption veri: quelli di Metricool se la dashboard li ha letti (o cambiati)
+// dopo l'ultima modifica della riga.
 export const rigaData = (p) => `${p.data} ${p.ora || ''}`;
-export function postInAttesa(date = [], righe = [...IN_ATTESA.values()]) {
-  const per = new Map(date.map((d) => [d.slug, d]));
-  return righe.map((p) => {
+export function postInAttesa(date = [], righe = [...IN_ATTESA.values()], inizi = []) {
+  const per = new Map(date.map((d) => [d.slug, d])), nuovi = new Map((inizi || []).map((x) => [x.slug, x]));
+  return righe.map((riga) => {
+    const t = nuovi.get(riga.slug), p = t && t.riga === riga.caption ? { ...riga, caption: t.inizio } : riga;
     const d = per.get(p.slug);
     return d && d.riga === rigaData(p) ? { ...p, data: d.data, ora: d.ora, dal: d.data < p.dal ? d.data : p.dal } : p;
   });
@@ -185,7 +194,7 @@ export async function abbinatiPost(env, h) {
   if (!IN_ATTESA.size) return mappa;
   const s = await h.archivio('/pdfpost-abbinati', {});
   for (const a of s.abbinati || []) if (IN_ATTESA.has(a.slug)) mappa.set(a.slug, a);
-  const mancanti = postInAttesa(s.date).filter((p) => !mappa.has(p.slug));
+  const mancanti = postInAttesa(s.date, undefined, s.inizi).filter((p) => !mappa.has(p.slug));
   if (!mancanti.length || !instagramConfigurato(env)) return mappa;
   if (!(await h.archivio('/pdfpost-controllo', { ora: Date.now(), ogni: CONTROLLO_OGNI })).via) return mappa;
   try {
