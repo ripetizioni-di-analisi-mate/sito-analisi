@@ -45,17 +45,19 @@ const dafare = defineCollection({
 // Eserciziario (26/12/2026, richiesta di Carmine: centinaia di esercizi per ogni parte del programma, come in un libro di testo).
 // Qui stanno gli esercizi guida svolti: src/content/eserciziario/<materia>/<argomento>/<paragrafo>/<n>.md.
 // Gli esercizi con il risultato sono dati: src/data/eserciziario/<materia>/<argomento>.json (vedi src/lib/eserciziario.ts).
+// In una build limitata ad Analisi 3 servono anche le guide comuni di Analisi 2.
+const escludiGuide = escludi.filter(s => s !== '!analisi-2/**' || IN_PREPARAZIONE.includes('analisi-3'));
 const eserciziario = defineCollection({
-  loader: glob({ pattern: ['*/*/*/*.md', ...escludi], base: './src/content/eserciziario' }),
+  loader: glob({ pattern: ['*/*/*/*.md', ...escludiGuide], base: './src/content/eserciziario' }),
   schema: z.object({ titolo: z.string() }),
 });
 
 const eserciziario_en = defineCollection({
-  loader: glob({ pattern: ['*/*/*/*.md', ...escludi], base: './src/content-en/eserciziario' }),
+  loader: glob({ pattern: ['*/*/*/*.md', ...escludiGuide], base: './src/content-en/eserciziario' }),
   schema: eserciziario.schema,
 });
 const eserciziario_es = defineCollection({
-  loader: glob({ pattern: ['*/*/*/*.md', ...escludi], base: './src/content-es/eserciziario' }),
+  loader: glob({ pattern: ['*/*/*/*.md', ...escludiGuide], base: './src/content-es/eserciziario' }),
   schema: eserciziario.schema,
 });
 

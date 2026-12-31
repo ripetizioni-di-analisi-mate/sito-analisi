@@ -1,0 +1,65 @@
+// Da eseguire dopo gli script dei capitoli condivisi, dalla radice del progetto.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, globSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import katex from 'katex';
+import { compilaBanca } from '../src/lib/banca-eserciziario.mjs';
+
+const pulisci = s => s.replace(/\\text\{[^{}]*\}/g, '\\text{}').replace(/\s/g, '');
+function controlla(tex) {
+  katex.renderToString(tex, { strict: false, throwOnError: true, displayMode: true });
+  assert.doesNotMatch(tex, /[\x00-\x08\x0b-\x1f]|NaN|undefined/);
+  return pulisci(tex);
+}
+function formule(s) {
+  const parti = s.split('$');
+  assert.equal(parti.length % 2, 1, s);
+  return parti.filter((_,i) => i%2).map(controlla);
+}
+const percorsi = globSync('strumenti/eserciziario/corsi/*/*.mjs');
+assert.ok(percorsi.length);
+for (const path of percorsi) {
+  const id = path.split('/').slice(-2).join('/').replace(/\.mjs$/, '');
+  test(id + ' · tracce, livelli, guide, rimandi e formule IT/EN/ES', async () => {
+    const banca = (await import(pathToFileURL(resolve(path)))).default;
+    let riferimento;
+    for (const lingua of ['it', 'en', 'es']) {
+      const origine = lingua === 'it' ? 'src/content' : 'src/content-' + lingua;
+      const teoria = readFileSync(origine + '/teoria/' + id + '.md', 'utf8');
+      const dati = compilaBanca(banca, lingua);
+      const viste = new Set();
+      const struttura = [];
+      let n = 0;
+      for (const p of dati.paragrafi) {
+        const livelli = new Set();
+        for (const a of p.teoria) assert.ok(teoria.includes('{#' + a + ' ') || teoria.includes('{#' + a + '}'), lingua + ' #' + a);
+        struttura.push([p.slug, p.teoria]);
+        assert.equal(p.guide.length,2);
+        for (const g of p.guide) {
+          assert.ok(g.passaggi.length >= 3, p.slug + ': mostrare i passaggi intermedi');
+          struttura.push([formule(g.domanda),g.passaggi.map(controlla),formule(g.spiegazione)]);
+        }
+        for (const g of p.gruppi) {
+          struttura.push(formule(g.consegna));
+          for (const e of g.esercizi) {
+            assert.equal(e.n,++n);
+            livelli.add(e.l);
+            const t = e.t.slice(2,-2);
+            const chiave = g.consegna + ' ' + t.replace(/\s+/g,'');
+            assert.ok(!viste.has(chiave), lingua + ' #' + n + ' doppione: ' + chiave);
+            viste.add(chiave);
+            struttura.push([e.n,e.l,controlla(t),controlla(e.r)]);
+          }
+        }
+        assert.equal(livelli.size,3,p.slug);
+      }
+      if (!riferimento) riferimento = struttura;
+      else {
+        assert.equal(struttura.length,riferimento.length);
+        struttura.forEach((v,i) => assert.deepEqual(v,riferimento[i],lingua + ' voce ' + i));
+      }
+    }
+  });
+}

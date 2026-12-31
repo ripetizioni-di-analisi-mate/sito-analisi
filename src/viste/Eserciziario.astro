@@ -8,7 +8,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { argomentoL, materiaL, link } from '../i18n';
 import { testiEserciziario } from '../lib/testi-eserciziario.mjs';
-import { nomeEserciziario, eserciziarioDi, esercizi as tuttiGliEsercizi, parteLibera } from '../lib/eserciziario';
+import { nomeEserciziario, eserciziarioDi, esercizi as tuttiGliEsercizi, parteLibera, origineGuide } from '../lib/eserciziario';
 import FiltroLivelli from '../components/FiltroLivelli.astro';
 import TeoriaEsercizio from '../components/TeoriaEsercizio.astro';
 import { nomiLivelli, tacche, type Livello } from '../lib/livelli-esercizi';
@@ -16,14 +16,15 @@ import { nomiLivelli, tacche, type Livello } from '../lib/livelli-esercizi';
 interface Props { materia: string; argomento: string; lingua?: 'it' | 'en' | 'es' }
 const { materia, argomento, lingua = 'it' } = Astro.props;
 const nome = nomeEserciziario(lingua);
-const testo = testiEserciziario(lingua);
+const dati = eserciziarioDi(materia, argomento, lingua)!;
+// Le nuove banche arrivano già nella lingua richiesta.
+const testo = testiEserciziario(dati.paragrafi[0].guide ? 'it' : lingua);
 const L = {
   it: { esercizi: 'esercizi', guide: 'Esercizi guida', guida: 'Esercizio guida', passi: 'svolto passo per passo', risultato: 'Risultato' },
   en: { esercizi: 'exercises', guide: 'Worked examples', guida: 'Example', passi: 'step-by-step solution', risultato: 'Answer' },
   es: { esercizi: 'ejercicios', guide: 'Ejercicios guiados', guida: 'Ejercicio guiado', passi: 'resuelto paso a paso', risultato: 'Resultado' },
 }[lingua];
 const arg = argomentoL(lingua, materia, argomento);
-const dati = eserciziarioDi(materia, argomento)!;
 const base = `/${materia}/${argomento}`;
 
 // Testo con formule: $$…$$ in riga propria, $…$ nel testo.
@@ -34,16 +35,25 @@ const conFormule = (t: string) => t.split(/(\$\$[\s\S]+?\$\$|\$[^$]+\$)/g).map((
 
 // Esercizi guida: due per paragrafo, resi con gli stessi blocchi delle schede svolte.
 const raccolta = { it: 'eserciziario', en: 'eserciziario_en', es: 'eserciziario_es' } as const;
-const guide = (await getCollection(raccolta[lingua])).filter((v) => v.id.startsWith(`${materia}/${argomento}/`));
-const guidePer: Record<string, { n: number; Content: any }[]> = {};
+const sorgente = origineGuide(materia + '/' + argomento);
+const guide = dati.paragrafi[0].guide ? [] : (await getCollection(raccolta[lingua])).filter((v) => v.id.startsWith(sorgente + '/'));
+const guidePer: Record<string, { n: number; Content?: any; html?: string }[]> = {};
 for (const v of guide) {
   const [, , paragrafo, n] = v.id.split('/');
   (guidePer[paragrafo] ??= []).push({ n: Number(n), Content: (await render(v)).Content });
 }
 for (const elenco of Object.values(guidePer)) elenco.sort((a, b) => a.n - b.n);
+for (const p of dati.paragrafi) {
+  if (p.guide) guidePer[p.slug] = p.guide.map((g, i) => ({
+    n: i + 1,
+    html: '<p>' + conFormule(g.domanda) + '</p>' + g.passaggi.map(tex => formula(tex, true)).join('') +
+      '<div class="spiegazione"><p>' + conFormule(g.spiegazione) + '</p></div>',
+  }));
+  if (guidePer[p.slug]?.length !== 2) throw new Error('Guide incomplete: ' + base + '/' + p.slug + ' (' + lingua + ')');
+}
 
 const tutti = tuttiGliEsercizi(dati);
-const nGuide = guide.length;
+const nGuide = Object.values(guidePer).flat().length;
 const corso = materiaL(lingua, materia).titolo;
 const descrizione = {
   it: `${tutti.length} esercizi con il risultato e ${nGuide} esercizi guida svolti su ${arg.titolo}, ${corso}: divisi per parte del programma e per livello.`,
@@ -91,10 +101,12 @@ const due = (n: number) => String(n).padStart(2, '0');
               {guidePer[p.slug]?.length > 0 && (
                 <div class="ez-guide" id={`guida-${p.slug}`}>
                   <p class="ez-et">{L.guide}</p>
-                  {guidePer[p.slug].map(({ n, Content }) => (
+                  {guidePer[p.slug].map(({ n, Content, html }) => (
                     <details class="ez-guida">
                       <summary><span class="ez-guida-ic" set:html={I.foglio} />{L.guida} {n}<small>{L.passi}</small><span class="ez-frec" set:html={I.giu} /></summary>
-                      <div class="testo-studio">{libera ? <Content /> : <ez-riservato><Content /></ez-riservato>}</div>
+                      <div class="testo-studio">{libera
+                        ? (Content ? <Content /> : <Fragment set:html={html} />)
+                        : <ez-riservato>{Content ? <Content /> : <Fragment set:html={html} />}</ez-riservato>}</div>
                     </details>
                   ))}
                 </div>
