@@ -26,6 +26,7 @@ import { apriPagamento, eventoAula, riconciliaAula } from './aula-stripe.mjs';
 // Orario prenotabile dagli studenti individuali (22/12/2026): archivio in aula-orario.mjs, pagine e Google in aula-orario-api.mjs.
 import { creaTabelleOrario, archivioOrario } from './aula-orario.mjs';
 import { quadroOrario, azioneOrario, apiOrarioStudente } from './aula-orario-api.mjs';
+import { creaTabelleSolleciti, quadroSolleciti, segnaSollecito, azioneSollecito } from './aula-solleciti.mjs';
 
 export const AULA = {
   gruppo: { prezzo: 15, ogni: 5 },   // ogni = lezioni non pagate che fanno scattare l'arancione (oltre: rosso)
@@ -70,6 +71,7 @@ export function creaTabelleAula(sql) {
     CREATE TABLE IF NOT EXISTS aula_stripe (sessione TEXT PRIMARY KEY, studente TEXT, corso TEXT, importo REAL, lezioni INTEGER, arretrate REAL,
       stato TEXT DEFAULT 'aperto', metodo TEXT, istruzioni TEXT, pagamento TEXT, url TEXT, creato TEXT, aggiornato TEXT);
   `);
+  creaTabelleSolleciti(sql);
   // Registro delle lezioni (15/12/2026): contenuto, video e PDF su Drive; email Google dello studente per i video.
   for (const colonna of ['aula_lezioni ADD COLUMN contenuto TEXT', 'aula_lezioni ADD COLUMN video TEXT', 'aula_lezioni ADD COLUMN pdf TEXT',
     'aula_lezioni ADD COLUMN riassunto INTEGER DEFAULT 0', 'aula_studenti ADD COLUMN google TEXT', 'aula_studenti ADD COLUMN stripe TEXT',
@@ -630,7 +632,7 @@ export function archivioAula(o, pathname, c) {
           pagamenti: conta('SELECT COUNT(*) AS n FROM aula_pagamenti WHERE studente = ?', c.id) };
         esegui = () => {
           o.sql.exec('DELETE FROM aula_presenze WHERE chi = ?', c.id);
-          for (const t of ['aula_sblocchi', 'aula_nascoste', 'aula_pagamenti', 'aula_iscrizioni', 'aula_accessi']) o.sql.exec(`DELETE FROM ${t} WHERE studente = ?`, c.id);
+          for (const t of ['aula_sblocchi', 'aula_nascoste', 'aula_pagamenti', 'aula_iscrizioni', 'aula_accessi', 'aula_solleciti']) o.sql.exec(`DELETE FROM ${t} WHERE studente = ?`, c.id);
           o.sql.exec('DELETE FROM aula_studenti WHERE id = ?', c.id);
         };
       } else if (c.tipo === 'lezione') {
@@ -655,6 +657,7 @@ export function archivioAula(o, pathname, c) {
       esegui();
       return { ok: true, ...quadro };
     }
+    case '/aula-sollecito-segna': return segnaSollecito(o, c, ora); // sollecito di pagamento mandato dal pannello (worker/aula-solleciti.mjs)
     case '/aula-paga': {
       if (!o.riga('SELECT 1 FROM aula_iscrizioni WHERE corso = ? AND studente = ?', c.corso, c.studente)) return { ok: false };
       if (c.fonte === 'sms' && c.testo && o.riga("SELECT 1 FROM aula_pagamenti WHERE fonte = 'sms' AND testo = ?", c.testo)) return { ok: false, doppio: true };
@@ -1133,7 +1136,7 @@ export function archivioAula(o, pathname, c) {
       const rubrica = [...studenti.values()].map((s) => ({ id: s.id, nome: s.nome, cognome: s.cognome, email: s.email, telefono: s.telefono, creato: s.creato,
         invito: s.invito || null, account: conAccount(s.email) }));
       const meetErrore = o.riga("SELECT valore FROM aula_impostazioni WHERE chiave = 'meet_errore'")?.valore || null;
-      return { oggi, corsi: elenco, righe, pagamenti, mesi, bonifici, pdfAttesa, lezioniRecenti, rubrica, meetErrore, invitoIndividuali: invitoIndividuali(true) };
+      return { oggi, corsi: elenco, righe, pagamenti, mesi, bonifici, pdfAttesa, lezioniRecenti, rubrica, meetErrore, invitoIndividuali: invitoIndividuali(true), solleciti: quadroSolleciti(o) };
     }
   }
   return archivioOrario(o, pathname, c);
@@ -1148,7 +1151,7 @@ function unisciStudenti(o, da, a) {
       o.sql.exec('DELETE FROM aula_iscrizioni WHERE corso = ? AND studente = ?', isc.corso, da);
     } else o.sql.exec('UPDATE aula_iscrizioni SET studente = ? WHERE corso = ? AND studente = ?', a, isc.corso, da);
   }
-  for (const t of ['aula_pagamenti', 'aula_stripe']) o.sql.exec(`UPDATE ${t} SET studente = ? WHERE studente = ?`, a, da);
+  for (const t of ['aula_pagamenti', 'aula_stripe', 'aula_solleciti']) o.sql.exec(`UPDATE ${t} SET studente = ? WHERE studente = ?`, a, da);
   o.sql.exec('UPDATE OR IGNORE aula_presenze SET chi = ? WHERE chi = ?', a, da);
   o.sql.exec('DELETE FROM aula_presenze WHERE chi = ?', da);
   for (const t of ['aula_sblocchi', 'aula_nascoste', 'aula_accessi']) { o.sql.exec(`UPDATE OR IGNORE ${t} SET studente = ? WHERE studente = ?`, a, da); o.sql.exec(`DELETE FROM ${t} WHERE studente = ?`, da); }
@@ -1387,6 +1390,10 @@ export async function gestisciAula(req, env, ctx, p, h) {
       case 'anticipo': { // ore pagate in anticipo fuori dal sito: le prossime lezioni risultano saldate da sole
         const r = await aDO(env, '/aula-anticipo', { corso: String(c.corso || ''), studente: String(c.studente || ''), ore: Number(String(c.ore ?? '').replace(',', '.')) });
         return json(r, r.ok ? 200 : 400);
+      }
+      case 'sollecita': { // avviso a chi deve saldare: email dal sito, oppure la chat di WhatsApp aperta da Carmine da registrare
+        const r = await azioneSollecito(env, aDO, c, origine);
+        return json(r, r.errore ? 400 : 200);
       }
       case 'pagamento-annulla': return json(await aDO(env, '/aula-pagamento-annulla', { id: String(c.id || '') }));
       case 'studente-modifica': {
