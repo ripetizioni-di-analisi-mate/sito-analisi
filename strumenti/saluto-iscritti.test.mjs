@@ -202,13 +202,16 @@ test('le risposte arrivano in dashboard e si segnano come lette', async (t) => {
   await b.posta(INDIRIZZO_RISPOSTE, 'giulia.bianchi@esempio.test', RISPOSTA_GMAIL); // la stessa email consegnata due volte
   await b.posta(INDIRIZZO_RISPOSTE, 'luca@esempio.test', 'From: luca@esempio.test\r\nSubject: Fuori sede\r\nAuto-Submitted: auto-replied\r\n\r\nTorno a gennaio.');
   let e = await b.api('/saluto-elenco');
-  assert.equal(e.righe.length, 1);
   assert.equal(e.nuove, 1);
-  assert.equal(e.righe[0].email, 'giulia.bianchi@esempio.test');
-  assert.equal(e.righe[0].nome, 'Giulia Bianchi');
-  assert.equal(e.righe[0].materie, 0);
-  assert.ok(e.righe[0].iscritto);
-  assert.match(e.righe[0].testo, /Analisi 1/);
+  const { righe } = await b.api('/saluto-posta', { vista: 'nuove' });
+  assert.equal(righe.length, 1);
+  assert.equal(righe[0].email, 'giulia.bianchi@esempio.test');
+  assert.equal(righe[0].nome, 'Giulia Bianchi');
+  const c = await b.api('/saluto-conversazione', { email: 'giulia.bianchi@esempio.test' });
+  assert.equal(c.materie, 0);
+  assert.ok(c.iscritto);
+  assert.equal(c.messaggi.length, 1);
+  assert.match(c.messaggi[0].testo, /Analisi 1/);
   assert.equal((await b.api('/em-dashboard')).risposte.nuove, 1);
 
   // la pagina è riservata a chi ha fatto l'accesso alla dashboard
@@ -219,15 +222,13 @@ test('le risposte arrivano in dashboard e si segnano come lette', async (t) => {
   assert.equal(pagina.status, 200);
   const html = await pagina.text();
   assert.match(html, /Giulia Bianchi/);
-  assert.match(html, /data-email="giulia\.bianchi@esempio\.test"/);
-  assert.match(html, /data-fai="genera">Genera risposta IA/);
+  assert.match(html, /"email":"giulia\.bianchi@esempio\.test"/);
+  assert.doesNotMatch(html, /Analisi 1 a/, 'nell’elenco ci sono solo nome e indirizzo, non il testo');
   assert.match(html, /In pausa<\/span> In pausa non parte nessun saluto/);
 
-  const corpo = new URLSearchParams({ azione: 'gestita', id: String(e.righe[0].id) });
-  const altrove = await b.apri(SITO + '/admin/risposte', { method: 'POST', body: corpo, headers: { cookie, origin: 'https://altro.test' } });
-  assert.equal(altrove.status, 403);
-  const fatto = await b.apri(SITO + '/admin/risposte', { method: 'POST', body: corpo, headers: { cookie, origin: SITO }, redirect: 'manual' });
-  assert.equal(fatto.status, 303);
+  const archivia = (origin) => b.apri(SITO + '/admin/risposte?risposta=archivia', { method: 'POST', body: JSON.stringify({ email: c.email, ultima: c.ultima }), headers: { cookie, origin, 'content-type': 'application/json' } });
+  assert.equal((await archivia('https://altro.test')).status, 403);
+  assert.equal((await (await archivia(SITO)).json()).ok, true);
   e = await b.api('/saluto-elenco');
   assert.equal(e.nuove, 0);
   assert.equal(e.totale, 1);

@@ -297,7 +297,7 @@ function quadro(ar, ora) {
     testi: leggiTesti(ar), fasi: FASI_STUDIO,
     limiti: limiti(ar, ora), disponibile: Boolean(ar.env.RESEND_API_KEY),
     lotto: aperto ? statoLotto(ar, aperto) : null,
-    risposte: { nuove: ar.riga('SELECT COUNT(*) AS n FROM saluto_risposte WHERE gestita IS NULL')?.n || 0 },
+    risposte: { nuove: ar.riga('SELECT COUNT(DISTINCT email) AS n FROM saluto_risposte WHERE gestita IS NULL')?.n || 0 },
   };
 }
 

@@ -72,7 +72,7 @@ export function richiestaBozza(mail, { stile, nota, testo } = {}) {
     mail.iscritto ? `Ha un account sul sito${materie.length ? ' con: ' + [...new Set(materie)].join(', ') : ' e nessuna materia acquistata'}.`
       : 'L’indirizzo da cui scrive non corrisponde a un account del sito.',
   ];
-  const scambi = (mail.precedenti || []).map((p) => `Studente: ${dato(p.testo, 1200)}${p.risposta ? `\nCarmine: ${dato(p.risposta, 1200)}` : ''}`);
+  const scambi = (mail.scambi || []).map((m) => `${m.mio ? 'Carmine' : 'Studente'}: ${dato(m.testo, 1200)}`);
   if (scambi.length) righe.push(`<scambi>\n${scambi.join('\n\n')}\n</scambi>`);
   righe.push(`<mail oggetto="${dato(mail.oggetto, 200).replace(/["<>]/g, '')}">\n${dato(mail.testo, 4000)}\n</mail>`);
   const bozza = dato(testo, MAX_BOZZA), cambia = dato(nota, 500) || RITOCCHI[stile] || '';

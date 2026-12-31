@@ -9,6 +9,7 @@
 import { azioniPost } from './calendario-post.mjs';
 import { componiEmail, inviaEmailResend, SITO_EMAIL } from './email.mjs';
 import { htmlInTesto, leggiPosta } from './entrate-esterne.mjs';
+import { paginaPosta } from './posta-pagina.mjs';
 import { scriviBozza } from './risposte-ia.mjs';
 import { attesaScritta, AZIONI_MESSAGGI, FIRMA_SALUTO, leggiRegole, orarioScritto, oreDi, paragrafi, riempi, TESTO_SALUTO } from './email-regole.mjs';
 
@@ -113,16 +114,66 @@ export function creaTabelleRisposte(sql) {
   for (const colonna of ['risposta TEXT', 'risposta_il INTEGER', 'invio INTEGER']) {
     try { sql.exec('ALTER TABLE saluto_risposte ADD COLUMN ' + colonna); } catch { /* già presente */ }
   }
+  // Conversazioni (31/12/2026): le risposte di Carmine stanno in una tabella loro, così in una conversazione se ne può
+  // mandare più di una. Quelle inviate prima, scritte accanto alla mail, si copiano una volta sola.
+  sql.exec(`
+    CREATE INDEX IF NOT EXISTS saluto_risposte_email ON saluto_risposte(email);
+    CREATE TABLE IF NOT EXISTS posta_inviate (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL, quando INTEGER NOT NULL, testo TEXT NOT NULL, su INTEGER
+    );
+    CREATE INDEX IF NOT EXISTS posta_inviate_email ON posta_inviate(email);
+    CREATE INDEX IF NOT EXISTS posta_inviate_su ON posta_inviate(su);
+    INSERT INTO posta_inviate (email, quando, testo, su)
+      SELECT r.email, r.risposta_il, r.risposta, r.id FROM saluto_risposte r
+      WHERE r.risposta_il IS NOT NULL AND r.risposta IS NOT NULL AND NOT EXISTS (SELECT 1 FROM posta_inviate p WHERE p.su = r.id);
+  `);
 }
 
-export const contaRisposte = (o) => ({
-  totale: o.riga('SELECT COUNT(*) AS n FROM saluto_risposte')?.n || 0,
-  nuove: o.riga('SELECT COUNT(*) AS n FROM saluto_risposte WHERE gestita IS NULL')?.n || 0,
-});
+// totale = mail ricevute, persone = conversazioni, nuove = conversazioni con almeno una mail da leggere.
+export const contaRisposte = (o) => o.riga(`SELECT COUNT(*) AS totale, COUNT(DISTINCT email) AS persone,
+  COUNT(DISTINCT CASE WHEN gestita IS NULL THEN email END) AS nuove FROM saluto_risposte`) || { totale: 0, persone: 0, nuove: 0 };
 
-const mailDi = (o, id) => o.riga(`SELECT r.id, r.quando, r.email, r.nome, r.oggetto, r.testo, r.mid, r.risposta_il, r.invio,
-    u.nome AS nome_account, u.creato AS iscritto
-  FROM saluto_risposte r LEFT JOIN utenti u ON u.email = r.email WHERE r.id = ?`, Number(id));
+// ---------- conversazioni: una per indirizzo, con le mail dello studente e le risposte di Carmine ----------
+const POSTA_PAGINA = 50;
+const indirizzo = (x) => String(x || '').trim().toLowerCase();
+const ultimaMail = (o, email) => o.riga('SELECT id, oggetto, mid, invio FROM saluto_risposte WHERE email = ? ORDER BY id DESC LIMIT 1', email);
+const quanteInviate = (o, email) => o.riga('SELECT COUNT(*) AS n FROM posta_inviate WHERE email = ?', email)?.n || 0;
+
+// vista = 'nuove' (almeno una mail da leggere) oppure 'archivio' (tutte lette o con risposta).
+function elencoPosta(o, { vista, q, da }) {
+  const cerca = String(q || '').trim().toLowerCase().slice(0, 80), inizio = Math.max(0, Math.trunc(Number(da)) || 0);
+  const righe = o.righe(`
+    SELECT * FROM (
+      SELECT r.email, COALESCE((SELECT x.nome FROM saluto_risposte x WHERE x.email = r.email AND x.nome IS NOT NULL ORDER BY x.id DESC LIMIT 1), MAX(u.nome), '') AS nome,
+        COUNT(*) AS ricevute, SUM(CASE WHEN r.gestita IS NULL THEN 1 ELSE 0 END) AS aperte, MAX(r.quando) AS arrivata,
+        (SELECT COUNT(*) FROM posta_inviate p WHERE p.email = r.email) AS inviate,
+        MAX(MAX(r.quando), COALESCE((SELECT MAX(p.quando) FROM posta_inviate p WHERE p.email = r.email), 0)) AS ultimo
+      FROM saluto_risposte r LEFT JOIN utenti u ON u.email = r.email GROUP BY r.email
+    ) WHERE aperte ${vista === 'archivio' ? '= 0' : '> 0'}${cerca ? ' AND (instr(lower(email), ?) > 0 OR instr(lower(nome), ?) > 0)' : ''}
+    ORDER BY ${vista === 'archivio' ? 'ultimo' : 'arrivata'} DESC, email LIMIT ${POSTA_PAGINA + 1} OFFSET ${inizio}`, ...(cerca ? [cerca, cerca] : []));
+  const { persone, nuove } = contaRisposte(o);
+  return { righe: righe.slice(0, POSTA_PAGINA), altre: righe.length > POSTA_PAGINA, nuove, archivio: persone - nuove };
+}
+
+// In ordine di arrivo; a parità di istante la risposta viene subito dopo la mail a cui risponde.
+const inOrdine = (x, y) => x.quando - y.quando || x.posto - y.posto;
+
+function conversazione(o, chi) {
+  const email = indirizzo(chi);
+  const mail = o.righe('SELECT id, quando, nome, testo, gestita FROM saluto_risposte WHERE email = ? ORDER BY id', email);
+  if (!mail.length) return { errore: 'Conversazione non trovata.' };
+  const mie = o.righe('SELECT quando, testo, su FROM posta_inviate WHERE email = ? ORDER BY id', email);
+  const u = o.riga('SELECT nome, creato FROM utenti WHERE email = ?', email);
+  return {
+    email, nome: mail.findLast((m) => m.nome)?.nome || u?.nome || '', iscritto: u?.creato || null,
+    materie: o.riga('SELECT COUNT(*) AS n FROM abilitazioni WHERE email = ?', email)?.n || 0,
+    saluto: o.riga('SELECT MAX(inviato) AS q FROM email_automatiche WHERE email = ? AND tipo = ?', email, TIPO_SALUTO)?.q || null,
+    messaggi: [...mail.map((m) => ({ mio: false, quando: m.quando, posto: m.id, testo: m.testo, nuova: !m.gestita })),
+      ...mie.map((m) => ({ mio: true, quando: m.quando, posto: m.su + 0.5, testo: m.testo }))].sort(inOrdine),
+    // Fotografia della conversazione: con l'invio torna indietro, così non si risponde a un messaggio non ancora letto.
+    ultima: mail.at(-1).id, inviate: mie.length, aperta: mail.some((m) => !m.gestita),
+  };
+}
 
 // Memoria delle risposte: istruzioni permanenti per l'IA, una per riga (email_config).
 const memoriaDi = (o) => o.riga("SELECT valore FROM email_config WHERE chiave = 'risposte-memoria'")?.valore || '';
@@ -147,15 +198,22 @@ export function archivioRisposte(o, p, c) {
       if (oggi >= MAX_RISPOSTE_GIORNO) return { ok: false, scartata: 'limite' };
       o.sql.exec('INSERT INTO saluto_risposte (quando, email, nome, oggetto, testo, mid) VALUES (?, ?, ?, ?, ?, ?)',
         ora, email, String(c.nome || '').trim().slice(0, 120) || null, String(c.oggetto || '').trim().slice(0, 200) || null, testo, mid);
-      o.sql.exec('DELETE FROM saluto_risposte WHERE id NOT IN (SELECT id FROM saluto_risposte ORDER BY id DESC LIMIT 2000)');
+      o.sql.exec('DELETE FROM saluto_risposte WHERE id NOT IN (SELECT id FROM saluto_risposte ORDER BY id DESC LIMIT 20000)');
       return { ok: true };
     }
+    case '/saluto-posta':
+      return elencoPosta(o, c);
+    case '/saluto-conversazione':
+      return conversazione(o, c.email);
     case '/saluto-gestita':
-      o.sql.exec('UPDATE saluto_risposte SET gestita = ? WHERE id = ?', c.gestita ? ora : null, Number(c.id));
-      return { ok: true };
+      // Archivia fino all'ultima mail letta; «Rimetti fra le nuove» riapre l'ultima.
+      if (c.gestita) o.sql.exec('UPDATE saluto_risposte SET gestita = ? WHERE email = ? AND gestita IS NULL AND id <= ?', ora, indirizzo(c.email), Number(c.ultima));
+      else o.sql.exec('UPDATE saluto_risposte SET gestita = NULL WHERE id = ?', ultimaMail(o, indirizzo(c.email))?.id || 0);
+      return { ok: true, ...contaRisposte(o) };
     case '/saluto-elimina':
-      o.sql.exec('DELETE FROM saluto_risposte WHERE id = ?', Number(c.id));
-      return { ok: true };
+      o.sql.exec('DELETE FROM posta_inviate WHERE email = ?', indirizzo(c.email));
+      o.sql.exec('DELETE FROM saluto_risposte WHERE email = ?', indirizzo(c.email));
+      return { ok: true, ...contaRisposte(o) };
     case '/saluto-memoria':
       // prima = testo da cui è partita la modifica: se nel frattempo è cambiato altrove non si sovrascrive.
       if (righeDi(c.prima).join('\n') !== memoriaDi(o)) return { errore: 'La memoria è cambiata in un’altra finestra. Ricarica la pagina e riprova.', memoria: memoriaDi(o) };
@@ -167,28 +225,38 @@ export function archivioRisposte(o, p, c) {
       return salvaMemoria(o, [...righe, nuova]);
     }
     case '/saluto-mail': {
-      // Una mail con quello che serve per rispondere: account, materie e scambi precedenti con lo stesso indirizzo.
-      const r = mailDi(o, c.id);
-      if (!r) return { errore: 'Mail non trovata.' };
+      // Quello che serve per la bozza: le mail ancora senza risposta (in mancanza, l'ultima), l'account e gli scambi precedenti.
+      const email = indirizzo(c.email), v = conversazione(o, email);
+      if (v.errore) return v;
+      const mail = o.righe('SELECT id, oggetto, testo, gestita FROM saluto_risposte WHERE email = ? ORDER BY id', email);
+      const aperte = mail.filter((m) => !m.gestita), daLeggere = aperte.length ? aperte : [mail.at(-1)], dentro = new Set(daLeggere.map((m) => m.id));
       return {
-        ...r,
+        nome: v.nome, nome_account: o.riga('SELECT nome FROM utenti WHERE email = ?', email)?.nome || '', iscritto: v.iscritto,
+        oggetto: daLeggere.at(-1).oggetto, testo: daLeggere.map((m) => m.testo).join('\n\n').slice(-MAX_TESTO),
         memoria: memoriaDi(o),
-        materie: o.righe('SELECT materia FROM abilitazioni WHERE email = ? LIMIT 40', r.email).map((x) => x.materia),
-        precedenti: o.righe(`SELECT testo, risposta FROM saluto_risposte WHERE email = ? AND id < ? ORDER BY id DESC LIMIT 3`, r.email, r.id).reverse(),
+        materie: o.righe('SELECT materia FROM abilitazioni WHERE email = ? LIMIT 40', email).map((x) => x.materia),
+        scambi: v.messaggi.filter((m) => m.mio || !dentro.has(m.posto)).slice(-8).map(({ mio, testo }) => ({ mio, testo })),
       };
     }
     case '/saluto-invio-prendi': {
-      // Una risposta sola per mail: chi preme due volte, o da due finestre, non fa partire due email.
-      const r = mailDi(o, c.id);
-      if (!r) return { errore: 'Mail non trovata.' };
-      if (r.risposta_il) return { errore: 'A questa mail hai già risposto.' };
+      // Si risponde solo alla conversazione che Carmine ha davanti: se è cambiata (mail nuova, risposta da un'altra
+      // finestra) l'invio si ferma. Chi preme due volte non fa partire due email.
+      const email = indirizzo(c.email), r = ultimaMail(o, email), n = quanteInviate(o, email);
+      if (!r) return { errore: 'Conversazione non trovata.' };
+      if (r.id !== Number(c.ultima)) return { errore: 'Nel frattempo è arrivata un’altra mail da questa persona. Leggila, poi invia.', aggiorna: true };
+      if (n !== Number(c.inviate)) return { errore: 'A questa mail hai già risposto da un’altra finestra. La conversazione è stata aggiornata.', aggiorna: true };
       if (r.invio && ora - r.invio < 60000) return { errore: 'La risposta sta già partendo.' };
       o.sql.exec('UPDATE saluto_risposte SET invio = ? WHERE id = ?', ora, r.id);
-      return r;
+      return { id: r.id, email, oggetto: r.oggetto, n, mid: r.mid,
+        catena: o.righe('SELECT mid FROM saluto_risposte WHERE email = ? AND mid IS NOT NULL ORDER BY id DESC LIMIT 6', email).map((x) => x.mid).reverse() };
     }
     case '/saluto-invio-esito':
-      if (c.testo) o.sql.exec('UPDATE saluto_risposte SET risposta = ?, risposta_il = ?, invio = NULL, gestita = COALESCE(gestita, ?) WHERE id = ?', String(c.testo).slice(0, MAX_RISPOSTA), ora, ora, Number(c.id));
-      else o.sql.exec('UPDATE saluto_risposte SET invio = NULL WHERE id = ?', Number(c.id));
+      o.sql.exec('UPDATE saluto_risposte SET invio = NULL WHERE id = ?', Number(c.id));
+      if (c.testo) {
+        const email = indirizzo(c.email);
+        o.sql.exec('INSERT INTO posta_inviate (email, quando, testo, su) VALUES (?, ?, ?, ?)', email, ora, String(c.testo).slice(0, MAX_RISPOSTA), Number(c.id));
+        o.sql.exec('UPDATE saluto_risposte SET gestita = ? WHERE email = ? AND gestita IS NULL AND id <= ?', ora, email, Number(c.id));
+      }
       return { ok: true, ...contaRisposte(o) };
     case '/saluto-recenti': {
       const giorni = Number(c.giorni);
@@ -215,12 +283,6 @@ export function archivioRisposte(o, p, c) {
         coda: inCoda(o),
         oggi: o.riga('SELECT COUNT(*) AS n FROM email_automatiche WHERE tipo = ? AND inviato >= ?', TIPO_SALUTO, Date.parse(new Date(ora).toISOString().slice(0, 10)))?.n || 0,
         recenti: PERIODI_RECENTI.map((giorni) => ({ giorni, n: iscrittiRecenti(o, ora, giorni).length })),
-        righe: o.righe(`
-          SELECT r.id, r.quando, r.email, r.nome, r.oggetto, r.testo, r.gestita, r.risposta, r.risposta_il,
-            u.nome AS nome_account, u.creato AS iscritto,
-            (SELECT COUNT(*) FROM abilitazioni a WHERE a.email = r.email) AS materie
-          FROM saluto_risposte r LEFT JOIN utenti u ON u.email = r.email
-          ORDER BY r.quando DESC, r.id DESC LIMIT 300`),
         ...contaRisposte(o),
         inviati: o.riga('SELECT COUNT(*) AS n FROM email_automatiche WHERE tipo = ? AND inviato IS NOT NULL', TIPO_SALUTO)?.n || 0,
         attivo: o.riga('SELECT valore FROM email_config WHERE chiave = ?', TIPO_SALUTO)?.valore === '1',
@@ -298,12 +360,13 @@ const oggettoRisposta = (oggetto) => /^re:/i.test(oggetto || '') ? oggetto : 'Re
 export function componiRisposta(mail, testo) {
   const html = testo.split(/\n{2,}/).map((p) => `<p style="margin:0 0 14px">${esc(p)
     .replace(/https:\/\/[^\s<>"]*[^\s<>".,;:!?)»]/g, (l) => `<a href="${l}">${l}</a>`).replace(/\n/g, '<br>')}</p>`).join('');
-  const mid = /^<[^<>\s]+>$/.test(mail.mid || '') ? mail.mid : null;
+  const buono = (x) => /^<[^<>\s]+>$/.test(x || ''), mid = buono(mail.mid) ? mail.mid : null;
+  const catena = [...new Set((mail.catena || []).filter(buono))];
   return {
     from: RISPONDI_A, reply_to: RISPONDI_A, subject: oggettoRisposta(mail.oggetto), text: testo,
     html: `<div style="font:16px/1.55 Arial,sans-serif;color:#23302e">${html}</div>`,
     // Con queste intestazioni la risposta compare nella stessa conversazione dello studente.
-    ...(mid ? { headers: { 'In-Reply-To': mid, References: mid } } : {}),
+    ...(mid ? { headers: { 'In-Reply-To': mid, References: catena.includes(mid) ? catena.join(' ') : mid } } : {}),
   };
 }
 
@@ -311,13 +374,13 @@ async function inviaRisposta(env, aDO, c) {
   const testo = String(c?.testo || '').replace(/\r\n?/g, '\n').trim();
   if (!testo) return { errore: 'La risposta è vuota.' };
   if (testo.length > MAX_RISPOSTA) return { errore: `La risposta è troppo lunga: al massimo ${MAX_RISPOSTA} caratteri.` };
-  const mail = await aDO(env, '/saluto-invio-prendi', { id: c.id });
+  const mail = await aDO(env, '/saluto-invio-prendi', { email: c.email, ultima: c.ultima, inviate: c.inviate });
   if (mail.errore) return mail;
   // Stessa chiave per lo stesso testo: se la conferma di Resend si perde, riprovare non fa partire una seconda email.
   const impronta = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(testo)))].slice(0, 8).map((b) => b.toString(16).padStart(2, '0')).join('');
-  const r = await inviaEmailResend(env, mail.email, componiRisposta(mail, testo), `risposta/${mail.id}/${impronta}`, 'risposta');
-  const conto = await aDO(env, '/saluto-invio-esito', { id: mail.id, testo: r.ok ? testo : '' });
-  return r.ok ? { ok: true, nuove: conto.nuove } : { errore: r.stato === 503 && env.RESEND_API_KEY
+  const r = await inviaEmailResend(env, mail.email, componiRisposta(mail, testo), `risposta/${mail.id}/${mail.n}/${impronta}`, 'risposta');
+  const conto = await aDO(env, '/saluto-invio-esito', { id: mail.id, email: mail.email, testo: r.ok ? testo : '' });
+  return r.ok ? { ok: true, nuove: conto.nuove, persone: conto.persone } : { errore: r.stato === 503 && env.RESEND_API_KEY
     ? 'Non è arrivata la conferma dell’invio. Riprova senza cambiare il testo: se la mail è già partita non ne parte una seconda.'
     : 'La risposta non è partita. Il testo è ancora qui: riprova fra poco.' };
 }
@@ -349,11 +412,16 @@ export async function gestisciRisposte(req, env, p, h) {
     if (!sess?.admin) return json({ errore: 'La sessione è scaduta: accedi di nuovo alla dashboard.' }, 401);
     if (req.method !== 'POST' || req.headers.get('origin') !== url.origin) return json({ errore: 'Origine non valida.' }, 403);
     const corpo = await req.json().catch(() => null) || {};
+    if (azioneRisposta === 'elenco') return json(await h.aDO(env, '/saluto-posta', { vista: corpo.vista, q: corpo.q, da: corpo.da }));
+    if (azioneRisposta === 'conversazione') return json(await h.aDO(env, '/saluto-conversazione', { email: corpo.email }));
+    if (azioneRisposta === 'archivia') return json(await h.aDO(env, '/saluto-gestita', { email: corpo.email, ultima: corpo.ultima, gestita: true }));
+    if (azioneRisposta === 'riapri') return json(await h.aDO(env, '/saluto-gestita', { email: corpo.email, gestita: false }));
+    if (azioneRisposta === 'elimina') return json(await h.aDO(env, '/saluto-elimina', { email: corpo.email }));
     if (azioneRisposta === 'invia') return json(await inviaRisposta(env, h.aDO, corpo));
     if (azioneRisposta === 'memoria') return json(await h.aDO(env, '/saluto-memoria', { testo: String(corpo.testo || ''), prima: String(corpo.prima || '') }));
     if (azioneRisposta === 'ricorda') return json(await h.aDO(env, '/saluto-memoria-aggiungi', { testo: String(corpo.testo || '') }));
     if (azioneRisposta === 'genera') {
-      const mail = await h.aDO(env, '/saluto-mail', { id: corpo.id });
+      const mail = await h.aDO(env, '/saluto-mail', { email: corpo.email });
       if (mail.errore) return json(mail);
       return json(await scriviBozza(env, h.aDO, mail, corpo));
     }
@@ -363,7 +431,7 @@ export async function gestisciRisposte(req, env, p, h) {
   if (req.method === 'POST') {
     if (req.headers.get('origin') !== url.origin) return new Response('Origine non valida.', { status: 403 });
     const f = await req.formData();
-    const azione = String(f.get('azione') || ''), id = Number(f.get('id'));
+    const azione = String(f.get('azione') || '');
     if (azione === 'recenti') {
       // Invio una tantum agli iscritti di prima: serve la casella di conferma.
       if (f.get('conferma') !== 'si') return Response.redirect(url.origin + '/admin/risposte?esito=conferma', 303);
@@ -376,22 +444,19 @@ export async function gestisciRisposte(req, env, p, h) {
     }
     if (azione === 'accendi' || azione === 'pausa') {
       await h.aDO(env, '/em-interruttore', { tipo: TIPO_SALUTO, attivo: azione === 'accendi' });
-      return Response.redirect(url.origin + '/admin/risposte', 303);
+      return Response.redirect(url.origin + '/admin/risposte?vista=impostazioni', 303);
     }
-    if (azione === 'gestita' || azione === 'riapri') await h.aDO(env, '/saluto-gestita', { id, gestita: azione === 'gestita' });
-    else if (azione === 'elimina') await h.aDO(env, '/saluto-elimina', { id });
-    return Response.redirect(url.origin + '/admin/risposte' + (url.searchParams.get('vista') === 'tutte' ? '?vista=tutte' : ''), 303);
+    return Response.redirect(url.origin + '/admin/risposte', 303);
   }
+  const esito = url.searchParams.get('esito') || '', chiesta = url.searchParams.get('vista');
+  const vista = esito || chiesta === 'impostazioni' ? 'impostazioni' : chiesta === 'archivio' ? 'archivio' : 'nuove';
   const dati = await h.aDO(env, '/saluto-elenco', {});
-  return pagina(dati, url.searchParams.get('vista') === 'tutte', url.searchParams.get('esito') || '');
+  const posta = await h.aDO(env, '/saluto-posta', { vista: vista === 'archivio' ? 'archivio' : 'nuove' });
+  return paginaPosta({ vista, posta, memoria: dati.memoria, istruzioni: righeDi(dati.memoria).length, maxMemoria: MAX_MEMORIA, maxRisposta: MAX_RISPOSTA,
+    indirizzo: INDIRIZZO_RISPOSTE, saluto: riquadroSaluto(dati, esito), stile: ['a', 'b', 'c'].includes(url.searchParams.get('stile')) ? url.searchParams.get('stile') : 'b' });
 }
 
 const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const dataOra = (t) => t ? new Intl.DateTimeFormat('it-IT', {
-  timeZone: 'Europe/Rome', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
-}).format(new Date(t)) : '';
-const giornoDi = (t) => t ? new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(t)) : '';
-
 const nf = new Intl.NumberFormat('it-IT');
 const iscritti = (n) => n === 1 ? '1 iscritto' : nf.format(n) + ' iscritti';
 
@@ -419,218 +484,4 @@ ${coda ? `<div class="riga-stato"><span class="piccolo">Partono ${ogniOra} salut
 <label>A chi <select name="giorni">${recenti.map((r) => `<option value="${r.giorni}">Iscritti negli ultimi ${r.giorni} giorni · ${iscritti(r.n)}</option>`).join('')}</select></label>
 <label class="spunta"><input type="checkbox" name="conferma" value="si" required> Confermo l’invio a questi iscritti</label>
 <button>Metti in coda</button></form></section>`;
-}
-
-// Riquadro della bozza, copiato dentro la scheda quando serve.
-const BOZZA = `<div class="bozza">
-<p class="attesa" role="status" hidden>Opus 5.6 sta scrivendo la risposta…</p>
-<p class="avviso errore" role="alert" hidden></p>
-<div class="fila larga"><label>La tua risposta</label><span class="piccolo chi"></span></div>
-<p class="avviso controllo" hidden><b>Da controllare prima di inviare.</b> <span></span></p>
-<textarea maxlength="${MAX_RISPOSTA}"></textarea>
-<div class="fila ritocchi"><button type="button" class="secondario" data-fai="breve">Più breve</button><button type="button" class="secondario" data-fai="cordiale">Più cordiale</button><button type="button" class="secondario" data-fai="rigenera">Rigenera</button>
-<input maxlength="500" aria-label="Che cosa cambiare nella bozza" placeholder="Oppure scrivi che cosa cambiare"></div>
-<div class="fila scelta-nota" hidden><button type="button" class="secondario" data-fai="nota">Cambia solo questa mail</button><button type="button" class="secondario" data-fai="ricorda">Cambia e ricorda per le prossime</button></div>
-<p class="piccolo ricordata" role="status" hidden></p>
-<div class="fila finale"><button type="button" data-fai="chiedi">Invia</button><button type="button" class="secondario" data-fai="chiudi">Chiudi la bozza</button></div>
-<div class="fila conferma" hidden><b></b><button type="button" data-fai="invia">Sì, invia</button><button type="button" class="secondario" data-fai="annulla">Annulla</button></div>
-</div>`;
-
-// Codice del browser, inserito come sorgente nella pagina: nessun riferimento a variabili del modulo.
-// La bozza resta nella scheda del browser (sessionStorage), così non si perde se la pagina si ricarica.
-const cliente = String.raw`function () {
-  const memoria = {
-    leggi: (id) => { try { return JSON.parse(sessionStorage.getItem('risposta-' + id)); } catch { return null; } },
-    scrivi: (id, v) => { try { v ? sessionStorage.setItem('risposta-' + id, JSON.stringify(v)) : sessionStorage.removeItem('risposta-' + id); } catch { /* memoria non disponibile */ } },
-  };
-  async function chiedi(azione, corpo) {
-    try {
-      const r = await fetch('/admin/risposte?risposta=' + azione, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
-      const d = await r.json();
-      return d && typeof d === 'object' ? d : { errore: 'Il sito non ha risposto. Riprova.' };
-    } catch { return { errore: 'Il sito non ha risposto. Controlla la connessione e riprova.' }; }
-  }
-  // Memoria dell'IA: testo modificabile, una istruzione per riga.
-  const memoriaIa = (() => {
-    const box = document.getElementById('memoria'), t = box.querySelector('textarea'), salva = box.querySelector('button'), esito = box.querySelector('[role=status]');
-    let salvata = t.value;
-    const conta = () => { const n = salvata.split('\n').filter((r) => r.trim()).length; box.querySelector('.quante').textContent = n ? n === 1 ? '1 istruzione' : n + ' istruzioni' : 'vuota'; };
-    const alta = () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; };
-    const stato = () => { salva.disabled = t.value === salvata; alta(); };
-    t.addEventListener('input', () => { esito.textContent = ''; stato(); });
-    box.addEventListener('toggle', alta);
-    salva.addEventListener('click', async () => {
-      salva.disabled = true; esito.textContent = '';
-      const d = await chiedi('memoria', { testo: t.value, prima: salvata });
-      if (d.errore) { esito.textContent = d.errore; salva.disabled = false; return; }
-      salvata = t.value = d.memoria; esito.textContent = 'Salvata: vale dalla prossima bozza.'; conta(); stato();
-    });
-    return { aggiorna(m) {
-      // Se c'è una modifica non salvata si tiene, con l'istruzione nuova in fondo.
-      if (t.value === salvata) t.value = m;
-      else if (m !== salvata) t.value = t.value.trimEnd() + '\n' + m.split('\n').pop();
-      salvata = m; conta(); stato();
-    } };
-  })();
-  for (const scheda of document.querySelectorAll('.risposta')) {
-    const id = Number(scheda.dataset.id), azioni = scheda.querySelector('.azioni');
-    if (!azioni.querySelector('[data-fai]')) continue;
-    let q = null, stato = { testo: '', avviso: '', ia: false }, occupata = false;
-    const $ = (s) => q.querySelector(s);
-    function apri() {
-      if (!q) {
-        q = document.getElementById('bozza').content.firstElementChild.cloneNode(true);
-        const t = $('textarea'); t.id = 'testo-' + id; $('label').htmlFor = t.id;
-        t.addEventListener('input', () => { stato.testo = t.value; memoria.scrivi(id, stato); alta(); });
-        const nota = $('input');
-        nota.addEventListener('input', () => { $('.scelta-nota').hidden = !nota.value.trim(); });
-        nota.addEventListener('keydown', (e) => { if (e.key === 'Enter' && nota.value.trim()) { e.preventDefault(); genera('', nota.value.trim()); } });
-        scheda.append(q);
-      }
-      q.hidden = false; azioni.hidden = true; conferma(false); errore('');
-    }
-    function alta() { const t = $('textarea'); t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; }
-    function errore(x) { const e = $('.errore'); e.textContent = x; e.hidden = !x; }
-    function conferma(si) { $('.conferma').hidden = !si; $('.finale').hidden = si; if (si) $('.conferma b').textContent = 'Inviare a ' + scheda.dataset.email + '?'; }
-    function mostra() {
-      $('textarea').value = stato.testo; alta();
-      $('.chi').textContent = stato.ia ? 'Bozza di Opus 5.6, la puoi modificare' : 'Scritta da te';
-      $('.controllo span').textContent = stato.avviso || ''; $('.controllo').hidden = !stato.avviso;
-    }
-    function lavora(si) {
-      occupata = si;
-      for (const x of q.querySelectorAll('button, textarea, input')) x.disabled = si;
-    }
-    async function genera(stile, nota) {
-      if (occupata) return;
-      apri(); lavora(true); $('.attesa').hidden = false;
-      const prima = Boolean(stato.testo.trim());
-      if (!prima) for (const s of ['.larga', 'textarea', '.ritocchi', '.finale']) $(s).hidden = true;
-      $('.ricordata').hidden = true;
-      const d = await chiedi('genera', { id, stile, nota, testo: stile || nota ? stato.testo : '' });
-      lavora(false); $('.attesa').hidden = true;
-      for (const s of ['.larga', 'textarea', '.ritocchi', '.finale']) $(s).hidden = false;
-      if (d.errore) { mostra(); errore(d.errore); return; }
-      stato = { testo: d.testo, avviso: d.avviso || '', ia: true };
-      memoria.scrivi(id, stato); mostra();
-      $('input').value = ''; $('.scelta-nota').hidden = true;
-    }
-    // «Cambia e ricorda»: l'indicazione entra nella memoria, poi si applica anche a questa bozza.
-    async function ricorda(nota) {
-      if (occupata || !nota) return;
-      lavora(true); errore('');
-      const d = await chiedi('ricorda', { testo: nota });
-      lavora(false);
-      if (d.errore) { errore(d.errore); return; }
-      memoriaIa.aggiorna(d.memoria);
-      await genera('', nota);
-      const r = $('.ricordata'); r.textContent = 'Aggiunta alla memoria: «' + nota + '»'; r.hidden = false;
-    }
-    async function invia() {
-      if (occupata) return;
-      lavora(true); errore('');
-      const d = await chiedi('invia', { id, testo: stato.testo });
-      lavora(false);
-      if (d.errore) { conferma(false); errore(d.errore); return; }
-      memoria.scrivi(id, null);
-      const fine = document.createElement('p');
-      fine.className = 'inviata'; fine.setAttribute('role', 'status'); fine.textContent = 'Risposta inviata, mail segnata come fatta';
-      q.replaceChildren(fine);
-      for (const n of document.querySelectorAll('[data-nuove]')) n.textContent = d.nuove;
-    }
-    scheda.addEventListener('click', (e) => {
-      const fai = e.target.closest('[data-fai]')?.dataset.fai;
-      if (!fai) return;
-      if (fai === 'genera') genera('', '');
-      else if (fai === 'mano') { apri(); mostra(); $('textarea').focus(); }
-      else if (fai === 'rigenera') genera('', '');
-      else if (fai === 'breve' || fai === 'cordiale') genera(fai, '');
-      else if (fai === 'nota') genera('', $('input').value.trim());
-      else if (fai === 'ricorda') ricorda($('input').value.trim());
-      else if (fai === 'chiedi') { errore(''); if (stato.testo.trim()) conferma(true); else errore('La risposta è vuota.'); }
-      else if (fai === 'annulla') conferma(false);
-      else if (fai === 'invia') invia();
-      else if (fai === 'chiudi') { q.hidden = true; azioni.hidden = false; stato = { testo: '', avviso: '', ia: false }; memoria.scrivi(id, null); }
-    });
-    const salvata = memoria.leggi(id);
-    if (salvata && typeof salvata.testo === 'string' && salvata.testo) { stato = salvata; apri(); mostra(); }
-  }
-}`;
-
-function pagina(dati, tutte, esito = '') {
-  const { righe, totale, nuove, inviati } = dati;
-  const nIstruzioni = righeDi(dati.memoria).length;
-  const mostrate = tutte ? righe : righe.filter((r) => !r.gestita);
-  const azione = (nome, id, testo, classe = 'secondario') => `<form method="post"${tutte ? ' action="/admin/risposte?vista=tutte"' : ''}>
-<input type="hidden" name="azione" value="${nome}"><input type="hidden" name="id" value="${id}"><button class="${classe}">${testo}</button></form>`;
-  const schede = mostrate.map((r) => {
-    const nome = r.nome || r.nome_account || '';
-    const stato = !r.iscritto ? '<span class="et spento">Indirizzo non iscritto al sito</span>'
-      : `<span class="et${r.materie ? '' : ' spento'}">${r.materie ? (r.materie === 1 ? 'Ha 1 materia' : 'Ha ' + r.materie + ' materie') : 'Nessuna materia'}</span>
-<span class="piccolo">Iscritto il ${esc(giornoDi(r.iscritto))}</span>`;
-    return `<article class="risposta${r.gestita ? ' fatta' : ''}" data-id="${r.id}" data-email="${esc(r.email)}">
-<header><div><b>${esc(nome || r.email)}</b>${nome ? ` <span class="piccolo">${esc(r.email)}</span>` : ''}</div><span class="piccolo">${esc(dataOra(r.quando))}</span></header>
-<p class="stato-studente">${stato}</p>
-<div class="testo">${esc(r.testo)}</div>
-${r.risposta_il ? `<div class="mia"><p class="piccolo">Hai risposto ${esc(dataOra(r.risposta_il))}</p><div>${esc(r.risposta)}</div></div>` : ''}
-<div class="azioni">${r.risposta_il ? '' : `<button type="button" data-fai="genera">Genera risposta IA</button><button type="button" class="secondario" data-fai="mano">Scrivo io</button>`}
-${r.gestita ? azione('riapri', r.id, 'Rimetti fra quelle da leggere') : azione('gestita', r.id, 'Fatto')}
-${azione('elimina', r.id, 'Elimina', 'secondario pericolo')}</div></article>`;
-  }).join('');
-  const quota = inviati ? ` (${new Intl.NumberFormat('it-IT', { style: 'percent', maximumFractionDigits: 0 }).format(Math.min(1, totale / inviati))} dei saluti)` : '';
-  return new Response(
-    `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>Risposte degli studenti</title><style>
-body{font-family:'Source Sans 3',system-ui,sans-serif;background:#faf8f2;color:#22302f;margin:0;padding:24px 16px;line-height:1.45}
-main{max-width:820px;margin:0 auto}h1{font-family:Georgia,serif;font-weight:600;margin:0 0 6px}a{color:#2f6f68}
-.piccolo{font-size:13px;color:#5a6664}.stato{background:#fff;border:1px solid #ddd6c8;border-radius:12px;padding:12px 16px;margin:14px 0}
-.numeri{display:flex;flex-wrap:wrap;gap:8px 26px;margin:4px 0 0}.numeri b{font-family:Georgia,serif;font-size:22px;font-weight:600;margin-right:6px}
-.viste{display:flex;gap:8px;margin:18px 0 10px}.viste a{font-weight:600;font-size:14px;text-decoration:none;border:1px solid #2f6f68;border-radius:999px;padding:5px 14px}
-.viste a[aria-current]{background:#2f6f68;color:#fff}
-.risposta{background:#fff;border:1px solid #ddd6c8;border-radius:12px;padding:14px 16px;margin:0 0 12px}.risposta.fatta{opacity:.72}
-.risposta header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-.stato-studente{margin:6px 0 10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.testo{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #c9dcd6;padding:2px 0 2px 12px;margin:0 0 12px;font-size:16px}
-.azioni{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.azioni form{margin:0}
-button,.bottone{font:inherit;font-weight:600;background:#2f6f68;color:#fff;border:0;border-radius:999px;padding:7px 16px;cursor:pointer;text-decoration:none;font-size:14px}
-button.secondario{background:transparent;color:#2f6f68;border:1px solid #2f6f68;padding:6px 14px}button.pericolo{color:#8a4a3a;border-color:#d9b9ae}
-.et{font-size:13px;font-weight:600;color:#2f6f68;background:#e4f1ec;border-radius:999px;padding:2px 10px}.et.spento{color:#7a6a55;background:#f1ece2}
-.avviso{background:#fbeee0;border:1px solid #e8c9a3;border-radius:10px;padding:10px 14px;margin:8px 0}.vuoto{color:#5a6664;padding:18px 0}
-code{font-family:ui-monospace,Menlo,monospace;background:#f1ede4;border-radius:6px;padding:1px 6px}
-.saluto h2{font-family:Georgia,serif;font-weight:600;font-size:20px;margin:2px 0 10px}.saluto h3{font-size:16px;margin:16px 0 4px}
-.saluto form{margin:0}.riga-stato{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0}
-.recenti{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px}.recenti label{font-weight:600;font-size:14px}
-.recenti select{font:inherit;font-size:15px;padding:6px 8px;border:1px solid #cfc7b6;border-radius:8px;background:#fff;margin-left:6px}
-.recenti .spunta{font-weight:400;display:flex;gap:6px;align-items:center}
-button:disabled{opacity:.55;cursor:default}[hidden]{display:none!important}
-.mia{background:#eef5f2;border-radius:10px;padding:10px 14px;margin:0 0 12px}.mia p{margin:0 0 4px}.mia div{white-space:pre-wrap;overflow-wrap:anywhere}
-.bozza{background:#eef5f2;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
-.bozza .fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bozza .fila.larga{justify-content:space-between}
-.bozza label{font-weight:700}.bozza .avviso{margin:0;font-size:15px}.bozza .attesa{font-weight:600;color:#2f6f68;margin:0}
-.bozza textarea,.memoria textarea{font:inherit;font-size:16px;line-height:1.5;width:100%;box-sizing:border-box;min-height:200px;resize:vertical;border:1px solid #b9cfca;border-radius:8px;padding:12px 14px;background:#fff;color:#22302f}
-.bozza input{font:inherit;font-size:15px;flex:1 1 220px;min-width:0;box-sizing:border-box;border:1px solid #b9cfca;border-radius:999px;padding:6px 15px;background:#fff;color:#22302f}
-.bozza .ritocchi button,.bozza .scelta-nota button{border-color:#b9cfca}.bozza .ricordata{margin:0}
-.memoria summary{cursor:pointer;font-size:16px}.memoria textarea{min-height:130px}.memoria .fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.inviata{color:#2f6f68;font-weight:600;margin:0}
-.dentro .solo-fuori{display:none}.dentro body{background:transparent;padding:0 0 4px;display:flow-root}.dentro main{margin:0;max-width:none}
-@media (prefers-color-scheme:dark){.dentro{color-scheme:dark}.dentro body{color:#e6ebe8}.dentro a{color:#6fb8ad}.dentro .piccolo,.dentro .vuoto{color:#a3aeab}
-.dentro .stato,.dentro .risposta{background:#192120;border-color:#2b3533}.dentro code,.dentro .recenti select{background:#232c2b;border-color:#2b3533;color:inherit}
-.dentro button.secondario{color:#6fb8ad;border-color:#6fb8ad}.dentro button.pericolo{color:#e3826f;border-color:#6b433a}.dentro .bottone,.dentro .viste a[aria-current]{color:#fff}
-.dentro .et{background:#1e3532;color:#8fd0c5}.dentro .et.spento{background:#2b2a25;color:#c9b99f}.dentro .avviso{background:#33291b;border-color:#6b5533}
-.dentro .bozza,.dentro .mia{background:#1c2b29}.dentro .bozza textarea,.dentro .memoria textarea,.dentro .bozza input{background:#141b1a;border-color:#3a4a47;color:inherit}
-.dentro .bozza .attesa,.dentro .inviata{color:#8fd0c5}.dentro .bozza .ritocchi button{border-color:#3a4a47}}
-</style><script>if(self!==top)document.documentElement.classList.add('dentro')</script></head><body><main>
-<p class="piccolo solo-fuori"><a href="/admin/sito#risposte">← Dashboard</a></p>
-<h1 class="solo-fuori">Risposte degli studenti</h1>
-<p class="piccolo">Chi risponde all’email «Un saluto da Carmine» scrive a <code>${INDIRIZZO_RISPOSTE}</code>: i messaggi arrivano qui. «Genera risposta IA» prepara una bozza con Opus 5.6: la leggi, la cambi e la invii da qui, dallo stesso indirizzo.</p>
-${riquadroSaluto(dati, esito)}
-<div class="stato"><div class="numeri"><span><b>${totale}</b>risposte ricevute${quota}</span><span><b data-nuove>${nuove}</b>da leggere</span></div></div>
-<details class="stato memoria" id="memoria"><summary><b>Memoria dell’IA</b> <span class="piccolo quante">${nIstruzioni ? nIstruzioni === 1 ? '1 istruzione' : nIstruzioni + ' istruzioni' : 'vuota'}</span></summary>
-<p class="piccolo"><label for="testo-memoria">Opus 5.6 la rilegge prima di scrivere ogni risposta. Un’istruzione per riga: come rispondere, che cosa proporre, informazioni che sul sito non ci sono. Per toglierne una cancella la riga.</label></p>
-<textarea id="testo-memoria" maxlength="${MAX_MEMORIA}" rows="5" placeholder="Per esempio: Se chiedono una lezione individuale, chiedi prima la data dell’esame.">${esc(dati.memoria)}</textarea>
-<div class="fila"><button type="button" disabled>Salva la memoria</button><span class="piccolo" role="status"></span></div></details>
-<nav class="viste"><a href="/admin/risposte"${tutte ? '' : ' aria-current="page"'}>Da leggere (<span data-nuove>${nuove}</span>)</a><a href="/admin/risposte?vista=tutte"${tutte ? ' aria-current="page"' : ''}>Tutte (${totale})</a></nav>
-${schede || `<p class="vuoto">${tutte || !totale ? 'Nessuna risposta per ora.' : 'Nessuna risposta da leggere.'}</p>`}
-</main><template id="bozza">${BOZZA}</template><script>(${cliente})()</script></body></html>`,
-    { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } },
-  );
 }
