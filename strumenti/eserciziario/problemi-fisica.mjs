@@ -1,6 +1,19 @@
 // I dati della traccia e quelli sostituiti nella formula provengono dalla stessa riga.
 // Ogni serie ha sei tracce. L'eventuale settima riga è riservata alla guida svolta.
 const T=String.raw;
+// Costanti di Fisica 2 nelle formule delle guide, in unità SI.
+const costanti={
+  k:['k',T`8{,}99\cdot10^{9}`],
+  eps:[T`\varepsilon_0`,T`8{,}85\cdot10^{-12}`],
+  mu:[T`\mu_0`,T`4\pi\cdot10^{-7}`],
+  e:['e',T`1{,}60\cdot10^{-19}`],
+  me:['m_e',T`9{,}11\cdot10^{-31}`],
+  c:['c',T`3{,}00\cdot10^{8}`],
+};
+const espandi=(formula,numerica)=>formula.replace(/@([a-z]+)/g,(_,k)=>{
+  if(!Object.hasOwn(costanti,k))throw Error('Costante non prevista: '+k);
+  return numerica?'('+costanti[k][1]+')':costanti[k][0];
+});
 const numero=(x,ris=false)=>{
   if(!Number.isFinite(x)) throw Error('Grandezza non finita');
   if(!x)return '0';
@@ -34,13 +47,16 @@ export function problemi({guida,gruppo,es}){
       const linee=elementi.length<3?[elementi.join(T`,\quad `)]:coppie(elementi);
       if(i<6)es(liv,righe(linee),risultato);
       else {
-        const letterale=formula.replaceAll('9{,}81',' g ').replaceAll('6{,}67\\cdot10^{-11}',' G ').replace(/@(\d)/g,(_,n)=>dati[n-1].nome);
-        const numerica=formula.replace(/@(\d)/g,(_,n)=>{
+        const letterale=espandi(formula,false).replaceAll('9{,}81',' g ').replaceAll('6{,}67\\cdot10^{-11}',' G ').replace(/@(\d)/g,(_,n)=>dati[n-1].nome);
+        const numerica=espandi(formula,true).replace(/@(\d)/g,(_,n)=>{
           const x=valori[n-1],s=numero(x);
           if(dati[n-1].un==="°")return s+unita("°");
           return x<0||s.includes('cdot')?'('+s+')':s;
         });
-        guida(testo,[...linee,legge,simbolo+'='+letterale,simbolo+'='+numerica+unita(u),risultato],nota);
+        // Il simbolo di grado compare sugli angoli forniti e sul valore finale.
+        // Non va aggiunto una seconda volta a un angolo o all'inversa trigonometrica.
+        const sostituzione=simbolo+'='+numerica+(u==='°'?'':unita(u));
+        guida(testo,[...linee,legge,simbolo+'='+letterale,sostituzione,risultato],nota);
       }
     }
   };
