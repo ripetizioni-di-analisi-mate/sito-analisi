@@ -27,7 +27,7 @@ execFileSync(process.execPath, [
   '--logLevel',
   'silent',
 ]);
-const { creaTabelleStripeDigitale, archivioStripeDigitale, gestisciAcquisti, eventoDigitale, recuperaOrdiniDigitali } =
+const { creaTabelleStripeDigitale, archivioStripeDigitale, gestisciAcquisti, eventoDigitale, recuperaOrdiniDigitali, contaFattureMancanti, emettiFattureMancanti } =
   await import(pathToFileURL(bundle));
 const fattura = {
   nome: 'Persona',
@@ -573,4 +573,20 @@ test('fatture arretrate: data del pagamento, ordine di prova escluso, una sola f
   const create = b.fic.chiamate.filter(([m, p]) => m === 'POST' && p === '/c/7/issued_documents');
   assert.equal(create.length, 1);
   assert.equal(create[0][2].data.date, '2026-11-09');
+});
+
+test('tasto «Emetti ora»: conta le mancanti, le emette una volta, un guasto non si ripete nello stesso clic', async (t) => {
+  const b = banco(t);
+  Object.assign(b.env, { FIC_TOKEN: 'token-test', AULA_FIC_INVIO: '1', FATTURE_DIGITALI: '1', FATTURE_DIGITALI_DAL: '2999-01-01T00:00:00.000Z' });
+  await b.call('checkout', acquista({ tipo: 'materia', slug: 'analisi-1' }, 4900));
+  const [s] = b.sessioni.values();
+  Object.assign(s, { status: 'complete', payment_status: 'paid', payment_intent: 'pi_ora' });
+  await eventoDigitale(b.env, b.h, { type: 'checkout.session.completed', data: { object: s } });
+  b.env.FATTURE_DIGITALI_DAL = '2000-01-01T00:00:00.000Z';
+  assert.equal(await contaFattureMancanti(b.env, b.h), 1);
+  b.fic.guasto = 1;
+  assert.deepEqual(await emettiFattureMancanti(b.env, b.h), { fatte: 0, errori: 1 });
+  assert.deepEqual(await emettiFattureMancanti(b.env, b.h), { fatte: 1, errori: 0 });
+  assert.equal(await contaFattureMancanti(b.env, b.h), 0);
+  assert.deepEqual(await emettiFattureMancanti(b.env, b.h), { fatte: 0, errori: 0 });
 });

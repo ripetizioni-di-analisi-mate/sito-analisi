@@ -147,6 +147,9 @@ export function archivioStripeDigitale(o, p, c) {
       return { righe: o.righe(`SELECT * FROM ordini_stripe WHERE stato='pagato' AND fattura IS NULL AND pagato>=?
         AND id NOT IN (SELECT value FROM json_each(?))
         AND COALESCE(fattura_tentativi,0)<5 ORDER BY pagato LIMIT 6`, c.dal, JSON.stringify(c.esclusi || [])).map(parse) };
+    case '/dig-fatture-mancanti':
+      return { n: o.riga(`SELECT COUNT(*) AS n FROM ordini_stripe WHERE stato='pagato' AND fattura IS NULL AND pagato>=?
+        AND id NOT IN (SELECT value FROM json_each(?)) AND COALESCE(fattura_tentativi,0)<5`, c.dal, JSON.stringify(c.esclusi || [])).n };
     case '/dig-sessione': {
       o.sql.exec('UPDATE ordini_stripe SET sessione=COALESCE(sessione,?) WHERE id=?', c.sessione, c.id);
       return { ok: true };
@@ -568,6 +571,27 @@ export async function fatturaOrdine(env, h, r) {
     await h.aDO(env, '/dig-fattura', { id: r.id, stato: 'errore: ' + msg });
     return { ok: false, errore: msg };
   }
+}
+
+// Tasto «Emetti ora» della pagina Vendite digitali (31/12/2026, richiesta di Carmine): stesse fatture del controllo orario,
+// senza aspettarlo. Ogni ordine si prova una volta sola per clic.
+export async function contaFattureMancanti(env, h) {
+  if (!fattureDigitali(env)) return 0;
+  return (await h.aDO(env, '/dig-fatture-mancanti', { dal: env.FATTURE_DIGITALI_DAL, esclusi: ordiniEsclusi(env) }))?.n || 0;
+}
+export async function emettiFattureMancanti(env, h, max = 12) {
+  const esito = { fatte: 0, errori: 0 }, provati = new Set();
+  while (fattureDigitali(env) && provati.size < max) {
+    const { righe } = await h.aDO(env, '/dig-da-fatturare', { dal: env.FATTURE_DIGITALI_DAL, esclusi: ordiniEsclusi(env) });
+    const nuovi = righe.filter((r) => !provati.has(r.id)).slice(0, max - provati.size);
+    if (!nuovi.length) break;
+    for (const r of nuovi) {
+      provati.add(r.id);
+      const x = await fatturaOrdine(env, h, r).catch(() => ({ ok: false, errore: 'interrotta' }));
+      if (x.ok) esito.fatte++; else if (!x.gia) esito.errori++;
+    }
+  }
+  return esito;
 }
 
 export async function eventoDigitale(env, h, ev) {

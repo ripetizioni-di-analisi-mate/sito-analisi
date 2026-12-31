@@ -1,6 +1,7 @@
 import { componiEmail, inviaEmailResend } from './email.mjs';
 import { annullaRegaloDiOrdine } from './regali.mjs';
 import { stripe } from './prenotazioni.mjs';
+import { contaFattureMancanti, emettiFattureMancanti } from './stripe-digitale.mjs';
 
 const ADMIN = '/admin/vendite-stripe';
 const SUPPORTO = 'carminetornincasa98@gmail.com';
@@ -166,7 +167,7 @@ export async function sincronizzaPostvendita(env,aDO) {
 export async function gestisciPostvendita(req,env,p,h) {
   const u=new URL(req.url), post=req.method==='POST';
   if (post && req.headers.get('origin')!==u.origin) return json({errore:'Origine non valida'},403);
-  if (p===ADMIN || p===ADMIN+'/rimborsa' || p===ADMIN+'/aggiorna') {
+  if (p===ADMIN || p===ADMIN+'/rimborsa' || p===ADMIN+'/aggiorna' || p===ADMIN+'/fatture') {
     const cookie=h.leggiCookie(req,'admin');
     const sessione=cookie && await h.leggiToken(env,cookie);
     const eta=Date.now()-Number(sessione?.t);
@@ -174,6 +175,11 @@ export async function gestisciPostvendita(req,env,p,h) {
     if (p===ADMIN && req.method==='GET') return paginaVendite(env,h.aDO,u);
     if (!post || p===ADMIN) return json({errore:'Metodo non consentito'},405);
     const f=await req.formData().catch(()=>null);
+    if (p===ADMIN+'/fatture') {
+      const e=await emettiFattureMancanti(env,h);
+      const mese=/^\d{4}-\d{2}$/.test(String(f?.get('mese')))?String(f.get('mese')):'';
+      return Response.redirect(u.origin+ADMIN+'?'+new URLSearchParams({...(mese?{mese}:{}),fatte:String(e.fatte),errori:String(e.errori)}),303);
+    }
     const x=await h.aDO(env,'/postvendita-vendita',{id:String(f?.get('id')||'')});
     if (!x) return json({errore:'Ordine non trovato'},404);
     try {
@@ -211,6 +217,10 @@ async function paginaVendite(env,aDO,url) {
   const mese=/^\d{4}-(0[1-9]|1[0-2])$/.test(input)?input:new Date().toISOString().slice(0,7);
   const fine=new Date(mese+'-01T00:00:00Z');fine.setUTCMonth(fine.getUTCMonth()+1);
   const dati=await aDO(env,'/postvendita-admin',{da:mese+'-01',a:fine.toISOString().slice(0,10)});
+  const mancanti=await contaFattureMancanti(env,{aDO});
+  const num=k=>Math.max(0,Math.trunc(Number(url.searchParams.get(k)))||0);
+  const esito=url.searchParams.has('fatte')?`<p role="status"><b>Fatture emesse ora: ${num('fatte')}.</b>${num('errori')?` Non riuscite: ${num('errori')} (il motivo è scritto nell’ordine).`:''}</p>`:'';
+  const tastoFatture=mancanti?`<form method="post" action="${ADMIN}/fatture"><input type="hidden" name="mese" value="${esc(mese)}"><p>Fatture ancora da emettere: <b>${mancanti}</b>. Partono da sole a ogni ora, 6 per volta.</p><button>Emetti ora (fino a 12)</button></form>`:'';
   const vendite=dati.map(x=>{
     const f=parse(x.fatturazione),ordine=parse(x.ordine),t=ordine.titolo;
     const fattura=[f.nome+' '+f.cognome,f.indirizzo,[f.cap,f.comune,f.provincia,f.paese].filter(Boolean).join(' '),f.cf&&'CF '+f.cf].filter(Boolean);
@@ -227,5 +237,6 @@ async function paginaVendite(env,aDO,url) {
   return new Response(`<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vendite digitali Stripe</title>
     <style>body{font:16px/1.5 system-ui;background:#f7f7f3;color:#263d38;margin:0}main{max-width:48rem;margin:auto;padding:1.3rem}article{background:white;border:1px solid #d5ded8;border-radius:.65rem;margin:1rem 0;padding:1rem;overflow-wrap:anywhere}a,summary{color:#205950}summary,button{cursor:pointer}h2{font-size:1.1rem}form,details{margin:.65rem 0}button,input{font:inherit;padding:.3rem .6rem}button{margin:.4rem}</style><main><a href="/admin/sito#vendite">← Dashboard</a><h1>Vendite digitali Stripe</h1><p>Le richieste di recesso aperte compaiono anche se l’acquisto risale a un altro mese.</p>
     <form><label>Mese dell’acquisto <input name="mese" type="month" required value="${esc(mese)}"></label><button>Mostra</button></form>
+    ${esito}${tastoFatture}
     ${vendite||'<p>Nessuna vendita digitale Stripe per questo mese.</p>'}</main></html>`,{headers:{...noStore,'content-type':'text/html; charset=utf-8'}});
 }

@@ -18,10 +18,10 @@ function prepara(t) {
   const db=new DatabaseSync(':memory:'); t.after(()=>db.close());
   const sql={exec:(q,...a)=>a.length?db.prepare(q).run(...a):db.exec(q)};
   const o={sql,riga:(q,...a)=>db.prepare(q).get(...a)??null,righe:(q,...a)=>db.prepare(q).all(...a)};
-  sql.exec('CREATE TABLE ordini_stripe(id TEXT PRIMARY KEY,email TEXT,in_centesimi INTEGER,ordine TEXT,fatturazione TEXT,pagato TEXT,pagamento TEXT,stato TEXT);CREATE TABLE abilitazioni(email TEXT, materia TEXT, origine TEXT);');
+  sql.exec('CREATE TABLE ordini_stripe(id TEXT PRIMARY KEY,email TEXT,in_centesimi INTEGER,ordine TEXT,fatturazione TEXT,pagato TEXT,pagamento TEXT,stato TEXT,fattura TEXT,fattura_stato TEXT);CREATE TABLE abilitazioni(email TEXT, materia TEXT, origine TEXT);');
   creaTabellePostvendita(sql);
   function ordine(id,chiavi) {
-    sql.exec('INSERT INTO ordini_stripe VALUES(?,?,?,?,?,?,?,?)',id,'u@example.test',4900,JSON.stringify({titolo:'Analisi',chiavi,abilitazioni:chiavi}),JSON.stringify({nome:'Persona',cognome:'Esempio',indirizzo:'Via di prova',cf:'CF-RISERVATO'}),new Date().toISOString(),'pi_'+id,'pagato');
+    sql.exec('INSERT INTO ordini_stripe(id,email,in_centesimi,ordine,fatturazione,pagato,pagamento,stato) VALUES(?,?,?,?,?,?,?,?)',id,'u@example.test',4900,JSON.stringify({titolo:'Analisi',chiavi,abilitazioni:chiavi}),JSON.stringify({nome:'Persona',cognome:'Esempio',indirizzo:'Via di prova',cf:'CF-RISERVATO'}),new Date().toISOString(),'pi_'+id,'pagato');
   }
   ordine('uno',['uno','condivisa','manuale','paddle']);ordine('due',['condivisa']);
   for(const [k,ori] of [['uno','stripe:uno'],['condivisa','stripe:uno'],['manuale','manuale'],['paddle','paddle']])sql.exec('INSERT INTO abilitazioni VALUES(?,?,?)','u@example.test',k,ori);

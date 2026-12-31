@@ -1197,3 +1197,4 @@ Frazioni sempre in colonna (anche negli esponenti); connettivi espliciti (quindi
 - `FATTURE_DIGITALI_DAL` portato all'inizio di novembre: il controllo orario (cron al minuto 58) ne emette al massimo 6 alla volta, dalla più vecchia. La data della fattura è quella del pagamento, quindi il numero progressivo segue quelli già usati.
 - `FATTURE_DIGITALI_ESCLUSI` (id separati da virgole): ordini da non fatturare. Contiene l'acquisto di prova del 20/11 (29 €).
 - Restano a mano, per scelta di Carmine: la fattura n. 491 scartata dallo SdI (il sito la considera inviata e non la rifà) e la lezione di `/prenota` del 27/11, pagata prima dell'inizio della fattura automatica delle lezioni.
+- Tasto «Emetti ora (fino a 12)» in `/admin/vendite-stripe` (stesso giorno, «falle ora»): compare solo se mancano fatture ed emette subito quelle che il controllo orario farebbe da solo (`emettiFattureMancanti` in `worker/stripe-digitale.mjs`).
