@@ -1,7 +1,7 @@
 // Tutorial del sito: finestra di apertura, tappe con freccia sulle parti vere delle pagine, schermata finale.
 // Le tappe attraversano più pagine (home → esercizi svolti → domande → materia): lo stato sta in sessionStorage.
 // Regole e materie di esempio in src/data/tutorial.mjs, avvio in src/components/TutorialSito.astro.
-import { MATERIA_ESEMPIO, CAPITOLO_ESEMPIO } from '../../data/tutorial.mjs';
+import { TUTORIAL, MATERIA_ESEMPIO, CAPITOLO_ESEMPIO } from '../../data/tutorial.mjs';
 import { DOMANDE_SESSIONE, PUNTI } from '../../data/livelli';
 
 const CHIAVE = 'tutorial-sito';
@@ -339,7 +339,9 @@ function finale(s) {
   const inizio = document.querySelector('.pm-ap-btn')?.getAttribute('href') || document.querySelector('.pm-voci a')?.getAttribute('href');
   const sblocca = document.querySelector('.pm-ap .pm-sblocca');
   const copre = document.querySelector('.pm-ap-compat')?.getAttribute('href');
-  const daComprare = Boolean(p?.getClientRects().length && sblocca);
+  // In prova il GM vede il finale di chi non ha comprato, anche se la materia è già nel suo account.
+  const prova = TUTORIAL.chi === 'gm' && rad.classList.contains('conto-gm');
+  const daComprare = Boolean(sblocca && (prova || p?.getClientRects().length));
   mostraScheda('apertura tu-finale', `${TASTO_X}
     <h2 id="tu-titolo" tabindex="-1">Comincia da ${testo(s.nome)}</h2>
     <p>${daComprare ? testo(p.querySelector('p').textContent.trim()) : collegato() ? 'Il materiale è già aperto nel tuo account.' : 'Questa materia è gratuita: per aprirla tutta basta l’account.'}</p>

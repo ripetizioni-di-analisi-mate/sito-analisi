@@ -1,7 +1,7 @@
 ---
 // Tutorial del sito (richiesta di Carmine del 31/12/2026). Regole in src/data/tutorial.mjs, guida in src/scripts/tutorial/.
-// Con TUTORIAL.aperto = false i visitatori non vedono nulla e non scaricano la guida; si prova con ?tutorial=a, b o c.
-// Aperto: compare una volta, sulla home e sulle pagine delle materie, a chi non ha acquistato nessuna materia,
+// TUTORIAL.chi: 'gm' solo account GM (gli altri non vedono nulla e non scaricano la guida), 'tutti', 'nessuno'.
+// Si prova anche con ?tutorial=a, b o c. Compare una volta, sulla home e sulle pagine delle materie, a chi non ha acquistato nessuna materia,
 // dopo la scelta sui cookie. Si riapre da ogni link con data-tutorial-apri.
 import { TUTORIAL } from '../data/tutorial.mjs';
 ---
@@ -36,26 +36,38 @@ import { TUTORIAL } from '../data/tutorial.mjs';
     void carica().then((g) => g.riprendi()).catch(() => rad.classList.remove('tutorial-attesa'));
   } else if (prova && /^[abc]$/.test(prova)) {
     void apri(prova);
-  } else if (regole.aperto && !leggi(localStorage, 'tutorial-visto') && !rad.dataset.materie
+  } else if (regole.chi !== 'nessuno' && !leggi(localStorage, 'tutorial-visto')
     && (location.pathname === '/' || document.querySelector('[data-programma-materia]'))) {
     // Prima la scelta sui cookie, poi il tutorial; mai sopra un'altra finestra.
     const tenta = () => {
       if (rad.classList.contains('con-consenso') || document.hidden || document.querySelector('dialog[open]')) return void setTimeout(tenta, 700);
       void apri();
     };
-    setTimeout(tenta, 1200);
+    if (regole.chi === 'tutti') {
+      if (!rad.dataset.materie) setTimeout(tenta, 1200);
+    } else if (rad.classList.contains('conto-gm')) setTimeout(tenta, 1200);
+    else {
+      // La classe la mette Base.astro dopo aver verificato il ruolo con /api/io.
+      const attesa = new MutationObserver(() => {
+        if (!rad.classList.contains('conto-gm')) return;
+        attesa.disconnect();
+        setTimeout(tenta, 1200);
+      });
+      attesa.observe(rad, { attributes: true, attributeFilter: ['class'] });
+    }
   }
 
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest?.('[data-tutorial-apri]');
-    if (!a) return;
+    // Fuori dalla home e dalle pagine delle materie il link porta alla home, dove si sceglie la materia.
+    if (!a || !(document.querySelector('.percorsi-home') || document.querySelector('[data-programma-materia]'))) return;
     e.preventDefault();
     // Al telefono la voce sta nel cassetto dell'Indice, che coprirebbe il tutorial.
     a.closest('dialog')?.close();
     void apri();
   });
   document.addEventListener('tutorial-chiuso', () => {
-    if (!regole.aperto && !prova) return;
+    if (!document.querySelector('.indice-tutorial:not([hidden])')) return;
     const p = document.createElement('p');
     p.className = 'tu-avviso'; p.setAttribute('role', 'status');
     p.textContent = 'Il tutorial resta nell’Indice, alla voce «Come funziona il sito».';

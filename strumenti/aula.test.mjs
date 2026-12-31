@@ -971,3 +971,36 @@ test('link unico per i nuovi studenti individuali: l\'aula nasce all\'iscrizione
   d = await (await chiedi('/api/aula/invito?i=' + g.corso.invito, io)).json();
   assert.equal(d.corso.id, 'g'); assert.equal(d.corso.nuovo, undefined); assert.equal(d.corso.prezzo, 15);
 });
+
+test('ore: una lezione di 2 ore prende due numeri («3+4») e il quadro dice le ore pagate', () => {
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec(q, ...p) { if (!p.length && q.trim().split(';').filter((x) => x.trim()).length > 1) { db.exec(q); return []; }
+    const st = db.prepare(q); return /^\s*(SELECT|WITH)/i.test(q) || /RETURNING/i.test(q) ? st.all(...p.map((x) => x === undefined ? null : x)) : (st.run(...p.map((x) => x === undefined ? null : x)), []); } };
+  const o = { sql, righe: (q, ...p) => [...sql.exec(q, ...p)], riga(q, ...p) { return this.righe(q, ...p)[0] ?? null; } };
+  A.creaTabelleAula(sql);
+  const call = (path, c = {}) => JSON.parse(JSON.stringify(A.archivioAula(o, path, c)));
+  const g = call('/aula-crea-corso', { id: 'g', tipo: 'gruppo', nome: 'Gruppo ore', materia: 'Analisi 1', prezzo: 15, ogni: 5 });
+  const oggi = '2026-12-31';
+  call('/aula-storico-lezioni', { corso: 'g', n: 5, date: ['2026-12-01', '2026-12-03', '2026-12-05', '2026-12-08', '2026-12-10'], ore: [1, 1, 2, 1, 3], oggi });
+  const st = call('/aula-iscrivi', { codice: g.corso.invito, email: 'ore@x.it', nome: 'Ada', cognome: 'Ore', telefono: '1', fatturazione: {}, oggi }).studente;
+  const io = () => call('/aula-studente', { id: st, oggi }).iscrizioni[0], riga = () => call('/aula-quadro', { oggi }).righe[0];
+  assert.deepEqual(io().lezioni.map((l) => l.n), ['6+7+8', 5, '3+4', 2, 1]);
+  assert.equal(call('/aula-quadro', { oggi }).corsi[0].lezioniFatte, 8, 'il totale è il numero dell’ultima lezione');
+  assert.deepEqual([riga().ore, riga().orePagate, riga().nonPagate, riga().lezioniPrima], [8, 0, 8, 8]);
+
+  // pagamento libero (3 ore) più una lezione di 2 ore segnata saldata
+  call('/aula-paga', { corso: 'g', studente: st, importo: 45, data: oggi, fonte: 'manuale' });
+  const due = io().lezioni.find((l) => l.n === '3+4').id;
+  call('/aula-lezione-pagata', { lezione: due, studente: st, importo: 30, oggi });
+  assert.deepEqual([riga().ore, riga().orePagate, riga().nonPagate, riga().credito], [8, 5, 3, 0]);
+  // ore in anticipo: contano fra le pagate
+  call('/aula-paga', { corso: 'g', studente: st, importo: 75, data: oggi, fonte: 'manuale' });
+  assert.deepEqual([riga().ore, riga().orePagate, riga().nonPagate, riga().credito], [8, 10, 0, 2]);
+
+  // «oscura le prime N» segue i numeri: una lezione di 2 ore non si divide
+  call('/aula-lezione-pagata', { lezione: due, studente: st, importo: null, oggi });
+  const no = call('/aula-oscura', { corso: 'g', studente: st, n: 3, oggi });
+  assert.equal(no.ok, false); assert.match(no.errore, /3\+4 è una sola: scrivi 2 oppure 4/);
+  assert.equal(call('/aula-oscura', { corso: 'g', studente: st, n: 4, oggi }).oscurate, 4);
+  assert.deepEqual([riga().oscurate, riga().dalN, riga().vede, riga().vedeOre], [4, 5, 2, 4]);
+});

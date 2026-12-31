@@ -5,6 +5,8 @@ const es = typeof document !== 'undefined' && document.documentElement?.lang ===
 const testo = (it, spagnolo) => es ? spagnolo : it;
 const euro = (n) => new Intl.NumberFormat(testo('it-IT', 'es-ES'), { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 const data = (g) => new Date(g + 'T12:00:00').toLocaleDateString(testo('it-IT', 'es-ES'), { weekday: 'short', day: 'numeric', month: 'short' });
+// Una lezione di 2 ore ha due numeri («16+17», 31/12/2026, Carmine) e nei totali vale 2 lezioni, come nel saldo.
+const oreLezioni = (l) => l.reduce((x, y) => x + (y.ore || 1), 0);
 const lezioni = (n) => `${n} ${(es ? (n === 1 ? 'clase' : 'clases') : n === 1 ? 'lezione' : 'lezioni')}`;
 const VIDEO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>';
 const PDF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>';
@@ -176,7 +178,7 @@ function registro(i) {
   // Lezioni dello storico (svolte prima dell'Aula, inserite da Carmine): niente «in arrivo», e senza data vera «prima dell'Aula».
   const vuoto = (l) => (l.prima ? '<span class="cdv-arrivo">—</span>' : `<span class="cdv-arrivo">${testo('in arrivo', 'próximamente')}</span>`);
   const righe = i.lezioni.map((l) => `<tr><td class="cdv-n">${l.n ?? ''}</td>
-    <td class="cdv-t">${l.contenuto ? esc(l.contenuto) : l.prima ? testo('Lezione svolta prima dell’Aula', 'Clase impartida antes de usar el aula virtual') : `<span class="cdv-attesa">${testo('Argomenti in arrivo', 'Temas pendientes de publicación')}</span>`}<small>${esc(quandoLezione(l))}${l.ore > 1 ? ` · ${l.ore} ${testo('ore', 'horas')}` : ''}</small></td>
+    <td class="cdv-t">${l.contenuto ? esc(l.contenuto) : l.prima ? testo('Lezione svolta prima dell’Aula', 'Clase impartida antes de usar el aula virtual') : `<span class="cdv-attesa">${testo('Argomenti in arrivo', 'Temas pendientes de publicación')}</span>`}<small>${esc(quandoLezione(l))}</small></td>
     <td class="cdv-c">${l.video ? `<a class="cdv-tasto" href="/aula/video/${esc(l.id)}${gm}" target="_blank" rel="noopener" aria-label="${testo('Video della lezione', 'Vídeo de la clase')} ${l.n ?? ''}">${VIDEO}</a>` : vuoto(l)}</td>
     <td class="cdv-c">${l.pdf ? `<a class="cdv-tasto" href="${esc(l.pdf)}" target="_blank" rel="noopener" aria-label="${testo('PDF della lezione', 'PDF de la clase')} ${l.n ?? ''}">${PDF}</a>` : vuoto(l)}</td></tr>`).join('');
   return `<table class="cdv-registro"><thead><tr><th scope="col">${testo('N°', 'N.º')}</th><th scope="col">${testo('Che cosa abbiamo fatto', 'Temas tratados')}</th><th scope="col" class="cdv-c">${testo('Video', 'Vídeo')}</th><th scope="col" class="cdv-c">PDF</th></tr></thead><tbody>${righe}</tbody></table>`;
@@ -280,7 +282,7 @@ function corpoCorso(d, i, account) {
   const h = account ? 'h3' : 'h2';
   return `${attivo ? `<a class="cdv-entra" href="/aula/entra/${esc(c.id)}" target="_blank" rel="noopener">${VIDEO} ${testo('Entra in lezione', 'Entrar en clase')}</a>` : ''}
     <div class="cdv-soldi">${saldo(d, i)}${attesa(d, i)}</div>
-    <${h} class="cdv-sez">${testo('Lezioni svolte', 'Clases impartidas')} <span>${i.lezioni.length}</span></${h}>
+    <${h} class="cdv-sez">${testo('Lezioni svolte', 'Clases impartidas')} <span>${oreLezioni(i.lezioni)}</span></${h}>
     ${i.lezioni.length ? avvisi() : ''}${precedenti(i)}${registro(i)}
     ${i.lezioni.some((l) => l.video) || attivo ? rigaGoogle(d) : ''}
     ${pagamenti.length ? `<${h} class="cdv-sez">${testo('Pagamenti', 'Pagos')}</${h}><ul class="cdv-pagamenti">${pagamenti.map((p) => `<li><span>${esc(data(p.data))} · ${esc(metodoPagamento(p.come))}</span><b>${euro(p.importo)}</b></li>`).join('')}</ul>` : ''}
@@ -333,7 +335,7 @@ function corpoGm(i, account) {
     <p class="cdv-nota cdv-gm-nota">${es ? 'Desde aquí entras en la sala sin contabilizar la clase. Para que cuente, pulsa «Apri l’aula» en el panel italiano.' : "Da qui entri nella stanza senza registrare la lezione: la lezione la conta «Apri l'aula» dal pannello."}</p>` : ''}
     <div class="cdv-gm-quadro"><p><b>${i.iscritti.length ? (i.iscritti.length === 1 ? testo('1 iscritto', '1 inscrito') : i.iscritti.length + testo(' iscritti', ' inscritos')) : testo('Nessun iscritto', 'Ningún inscrito')}</b>${i.iscritti.length ? ': ' + esc(i.iscritti.join(', ')) : ''}</p>
       <p class="${senzaPdf || senzaVideo ? 'cdv-gm-manca' : 'cdv-gm-ok'}">${esc(controllo)}</p></div>
-    <${h} class="cdv-sez">${testo('Lezioni svolte', 'Clases impartidas')} <span>${l.length}</span></${h}>
+    <${h} class="cdv-sez">${testo('Lezioni svolte', 'Clases impartidas')} <span>${oreLezioni(l)}</span></${h}>
     ${registro(i)}`;
 }
 

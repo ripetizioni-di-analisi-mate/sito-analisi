@@ -10,5 +10,5 @@
 export const ANTEPRIME_GM = false;
 
 // Anteprime accese una per una anche con ANTEPRIME_GM spento: il valore dell'attributo data-orientamento-gm del blocco.
-// 30/12/2026, Carmine: «Proponiamo su GM» (Galleria, riga nella home).
-export const ANTEPRIME_ACCESE = ['galleria'];
+// 30/12/2026, Carmine: «Proponiamo su GM» (Galleria, riga nella home). 31/12/2026: tutorial del sito, voce dell'Indice.
+export const ANTEPRIME_ACCESE = ['galleria', 'tutorial'];

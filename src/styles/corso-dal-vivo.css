@@ -51,7 +51,7 @@
 .cdv-prec-lista label { display: flex; align-items: center; gap: 0.7rem; min-height: 2.9rem; padding: 0.5rem 0; cursor: pointer; }
 .cdv-prec-lista li.chiesta label { cursor: default; }
 .cdv-prec-lista input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--azione); }
-.cdv-prec-lista .cdv-pn { width: 1.6rem; flex: none; font-family: var(--titoli); font-size: 1.1rem; font-weight: 700; color: var(--inchiostro-2); }
+.cdv-prec-lista .cdv-pn { min-width: 1.6rem; white-space: nowrap; flex: none; font-family: var(--titoli); font-size: 1.1rem; font-weight: 700; color: var(--inchiostro-2); }
 .cdv-prec-lista .cdv-pt { flex: 1; min-width: 0; font-size: 0.94rem; line-height: 1.3; }
 .cdv-prec-lista .cdv-pt small { display: block; margin-top: 0.15rem; font-size: 0.8rem; color: var(--inchiostro-2); }
 .cdv-attesa-b { order: 9; flex: none; font-size: 0.76rem; font-weight: 600; border-radius: 999px; padding: 0.15rem 0.6rem; background: #fbf0d0; color: #7a5200; }
@@ -87,7 +87,7 @@
 .cdv-registro th { padding: 0 0 0.4rem; border-bottom: 2px solid var(--inchiostro); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--inchiostro-2); text-align: left; }
 .cdv-registro th.cdv-c, .cdv-registro td.cdv-c { width: 3.1rem; text-align: center; padding-left: 0.35rem; }
 .cdv-registro td { padding: 0.6rem 0; border-bottom: 1px solid var(--riga); vertical-align: middle; }
-.cdv-registro td.cdv-n { width: 2rem; font-family: var(--titoli); font-size: 1.1rem; font-weight: 700; color: var(--accento); }
+.cdv-registro td.cdv-n { width: 2rem; padding-right: 0.6rem; white-space: nowrap; font-family: var(--titoli); font-size: 1.1rem; font-weight: 700; color: var(--accento); }
 .cdv-registro td.cdv-t { padding-right: 0.5rem; font-size: 0.96rem; font-weight: 500; line-height: 1.3; }
 .cdv-registro td.cdv-t small { display: block; margin-top: 0.15rem; font-size: 0.8rem; font-weight: 400; color: var(--inchiostro-2); }
 .cdv-registro td.cdv-t .cdv-attesa { font-weight: 400; color: var(--inchiostro-2); }

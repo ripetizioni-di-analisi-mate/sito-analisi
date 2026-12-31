@@ -1,10 +1,11 @@
 // Tutorial del sito (richiesta di Carmine del 31/12/2026): finestra «avvia il tutorial» a chi entra, poi una guida
 // con frecce sulle parti principali. Si chiude in ogni momento con la X.
-// `aperto`: false = i visitatori non vedono nulla; si prova con ?tutorial=a (oppure b, c).
-// `apertura`: A finestra al centro, B finestra con la scelta della materia, C cartoncino in basso.
+// Apertura scelta da Carmine il 31/12/2026 fra tre: B, la finestra che chiede area e materia.
+// `chi`: 'gm' = solo account GM (in prova), 'tutti' = ogni visitatore senza acquisti, 'nessuno' = spento.
+// `apertura`: a finestra con un tasto solo, b finestra con la scelta della materia, c cartoncino in basso.
 export const TUTORIAL = {
-  aperto: false,
-  apertura: 'a',
+  chi: 'gm',
+  apertura: 'b',
 };
 
 // Materia usata come esempio quando il visitatore non ne ha scelta una.

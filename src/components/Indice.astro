@@ -236,8 +236,9 @@ const regoleVideo = VIDEOCORSI.map((v) => `html[data-materie~="${chiaveVideo(v.s
       )}
     </>
   )}
-  {/* Tutorial del sito (31/12/2026): la voce compare solo quando il tutorial è aperto ai visitatori. */}
-  {lingua === 'it' && !usa && TUTORIAL.aperto && <p class="indice-contatti indice-tutorial"><a href="/?tutorial=a" data-tutorial-apri>Come funziona il sito</a></p>}
+  {/* Tutorial del sito (31/12/2026): finché è in prova la voce la vedono solo i GM (ANTEPRIME_ACCESE), poi tutti. */}
+  {lingua === 'it' && !usa && TUTORIAL.chi === 'gm' && <p class="indice-contatti indice-tutorial" data-orientamento-gm="tutorial" hidden><a href="/?tutorial=b" data-tutorial-apri>Come funziona il sito</a></p>}
+  {lingua === 'it' && !usa && TUTORIAL.chi === 'tutti' && <p class="indice-contatti indice-tutorial"><a href="/?tutorial=b" data-tutorial-apri>Come funziona il sito</a></p>}
   <p class="indice-contatti"><a href={link(lingua, '/contatti')}>{t.contatti}</a></p>
 </nav>
 <script>
