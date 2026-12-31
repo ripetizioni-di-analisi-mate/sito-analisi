@@ -24,13 +24,13 @@ export function strumentiSolleciti() {
         importo: 0, ore: 0, prec: 0, righe: [] };
       v.importo = Math.round((v.importo + r.daPagare) * 100) / 100;
       v.ore += r.nonPagate || 0;
-      v.prec += r.arretrate ? Math.max(0, (r.arretrate.richieste || 0) - (r.arretrate.n || 0)) : 0;
+      v.prec += (r.arretrate && r.arretrate.oreAttesa) || 0;
       v.righe.push(r);
       m.set(r.studente, v);
     }
     return [...m.values()].map((v) => {
       const lezioni = unisci(v.righe.map((r) => (r.tipo === 'gruppo' ? (/^gruppo/i.test(r.corsoNome || '') ? 'del ' : 'del gruppo ') + r.corsoNome : 'individuali' + (r.materia ? ' di ' + r.materia : ''))));
-      const ore = [v.ore ? v.ore + (v.ore === 1 ? ' ora' : ' ore') + ' di lezione' : '', v.prec ? v.prec + (v.prec === 1 ? ' lezione precedente' : ' lezioni precedenti') : ''].filter(Boolean).join(' e ');
+      const ore = [v.ore ? v.ore + (v.ore === 1 ? ' ora' : ' ore') + ' di lezione' : '', v.prec ? v.prec + (v.prec === 1 ? ' ora' : ' ore') + ' di lezioni precedenti' : ''].filter(Boolean).join(' e ');
       // chi non ha ancora l'account sul sito riceve il suo link personale, con cui si iscrive e trova le sue lezioni
       const senza = v.righe.find((r) => !r.account && r.invito), co = senza && corsi.find((c) => c.id === senza.corso);
       const link = co && co.invito ? origine + '/aula/invito/' + co.invito + '?p=' + senza.invito : origine + '/account';

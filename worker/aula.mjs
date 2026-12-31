@@ -34,7 +34,7 @@ export const AULA = {
   giorniRosso: 3,       // giorni di giallo prima del rosso
   giorniChiusura: 10,   // giorni senza lezioni dopo i quali un corso si chiude
   assenzeAvviso: 3,     // lezioni di fila senza entrare: «forse ha lasciato?»
-  arretrata: 12,        // gruppi: prezzo di una lezione svolta prima dell'iscrizione, sbloccata dallo studente
+  arretrata: 12,        // gruppi: prezzo di un'ora di lezione svolta prima dell'iscrizione, sbloccata dallo studente (2 ore = 24 €)
   intestatario: 'Carmine Tornincasa',
   whatsapp: '393885680393',
 };
@@ -193,9 +193,9 @@ export function calcolaIscrizione(isc, corso, lezioni, pagato, presenze, oggi, s
   let resto = pagato;
   const aiBlocchi = Math.min(resto, scadute); resto -= aiBlocchi;
   const sbloccate = [];
-  let attesa = 0, importoSbloccate = 0;
+  let attesa = 0, oreAttesa = 0, importoSbloccate = 0;
   for (const sb of [...sblocchi].sort((a, b) => String(a.creato).localeCompare(String(b.creato)) || String(a.giorno).localeCompare(String(b.giorno)))) {
-    if (resto + 0.005 >= sb.importo) { resto -= sb.importo; importoSbloccate += sb.importo; sbloccate.push(sb.lezione); } else attesa += sb.importo;
+    if (resto + 0.005 >= sb.importo) { resto -= sb.importo; importoSbloccate += sb.importo; sbloccate.push(sb.lezione); } else { attesa += sb.importo; oreAttesa += peso(sb); }
   }
   const perLezioni = aiBlocchi + resto;
   const coperte = Math.floor((perLezioni + 0.005) / prezzo);
@@ -236,7 +236,7 @@ export function calcolaIscrizione(isc, corso, lezioni, pagato, presenze, oggi, s
     vede: sue.length, vedeOre: sommaOre(sue), nascoste: nelPeriodo.length - sue.length,
     fatte, ore, orePagate, pagato: tondo(totale), dovuto, nonPagate, lezioniNonPagate, credito, gialloDal, ritardo, colore, assenze, perLezione, legate: tondo(totLegate),
     // lezioni precedenti: aperte (pagate) e in attesa del bonifico
-    arretrate: { n: sbloccate.length, importo: tondo(importoSbloccate), pagate: sbloccate, richieste: sblocchi.length, daPagare: tondo(attesa), prezzo: AULA.arretrata },
+    arretrate: { n: sbloccate.length, importo: tondo(importoSbloccate), pagate: sbloccate, richieste: sblocchi.length, daPagare: tondo(attesa), oreAttesa, prezzo: AULA.arretrata },
     verso: corso.tipo === 'gruppo' ? Math.min(nonPagate, ogni) : null, ogni, prezzo,
     // importo della prossima scadenza: tutte le lezioni non pagate (almeno un blocco)
     daPagare: tondo(dovuto + attesa),
@@ -300,7 +300,7 @@ export function archivioAula(o, pathname, c) {
       legate.set(p.lezione, g ? { id: g.id, importo: g.importo + p.importo } : { id: p.id, importo: p.importo });
     }
     const pres = new Set(o.righe('SELECT p.lezione FROM aula_presenze p JOIN aula_lezioni l ON l.id = p.lezione WHERE l.corso = ? AND p.chi = ?', co.id, isc.studente).map((r) => r.lezione));
-    const sb = o.righe(`SELECT s.lezione, s.importo, s.creato, l.giorno FROM aula_sblocchi s JOIN aula_lezioni l ON l.id = s.lezione
+    const sb = o.righe(`SELECT s.lezione, s.importo, s.creato, l.giorno, l.ore FROM aula_sblocchi s JOIN aula_lezioni l ON l.id = s.lezione
       WHERE s.corso = ? AND s.studente = ? AND l.annullata = 0`, co.id, isc.studente);
     return calcolaIscrizione(isc, co, lez, pag, pres, oggi, sb, legate, nascosteDi(co.id, isc.studente));
   };
@@ -450,7 +450,7 @@ export function archivioAula(o, pathname, c) {
         const precedenti = co.tipo === 'gruppo' && isc.stato === 'attivo'
           // le lezioni dello storico senza video né PDF non hanno nulla da aprire: non si propongono
           ? tutte.filter((l) => l.giorno < isc.dal && !sbloccate.has(l.id) && (!l.storico || l.video || l.pdf))
-            .map((l) => ({ id: l.id, n: num.get(l.id), giorno: l.giorno, contenuto: l.contenuto || '', ...prima(l), ...(richieste.has(l.id) ? { richiesta: true } : {}) })) : [];
+            .map((l) => ({ id: l.id, n: num.get(l.id), giorno: l.giorno, contenuto: l.contenuto || '', ore: peso(l), ...prima(l), ...(richieste.has(l.id) ? { richiesta: true } : {}) })) : [];
         return { corso: { id: co.id, tipo: co.tipo, nome: co.nome, materia: co.materia, orari: co.orari, stato: co.stato, prezzo: co.prezzo, ogni: co.ogni, meet: Boolean(co.meet) },
           stato: isc.stato, dal: isc.dal, al: isc.al, causale: isc.causale, quadro, lezioni: lez,
           precedenti, prezzoArretrata: AULA.arretrata };
@@ -480,7 +480,7 @@ export function archivioAula(o, pathname, c) {
         .map((l) => ({ id: l.id, n: num.get(l.id), giorno: l.giorno, contenuto: l.contenuto || '', video: Boolean(l.video), pdf: l.pdf || '', ...(peso(l) > 1 ? { ore: peso(l) } : {}),
           ...(l.storico ? { prima: true, ...(l.data_finta ? { senzaData: true } : {}) } : {}), verifica: l.verifica || null, durata: l.durata ?? null }));
       const quadro = { fatte: lez.length, pagato: 0, dovuto: 0, nonPagate: 0, lezioniNonPagate: 0, credito: 0, gialloDal: null, ritardo: 0, colore: 'verde', assenze: 0,
-        arretrate: { n: 0, importo: 0, pagate: [], richieste: 0, daPagare: 0, prezzo: AULA.arretrata }, verso: co.tipo === 'gruppo' ? 0 : null, ogni: co.ogni, prezzo: co.prezzo, daPagare: 0 };
+        arretrate: { n: 0, importo: 0, pagate: [], richieste: 0, daPagare: 0, oreAttesa: 0, prezzo: AULA.arretrata }, verso: co.tipo === 'gruppo' ? 0 : null, ogni: co.ogni, prezzo: co.prezzo, daPagare: 0 };
       const iscritti = o.righe(`SELECT s.nome, s.cognome FROM aula_iscrizioni i JOIN aula_studenti s ON s.id = i.studente
         WHERE i.corso = ? AND i.stato = 'attivo' ORDER BY s.cognome, s.nome`, co.id).map((s) => `${s.nome} ${s.cognome}`.trim());
       return { corsi, iscrizione: {
@@ -514,8 +514,8 @@ export function archivioAula(o, pathname, c) {
       const isc = co && o.riga("SELECT * FROM aula_iscrizioni WHERE corso = ? AND studente = ? AND stato = 'attivo'", co.id, c.studente);
       if (!isc || co.tipo !== 'gruppo') return { ok: false };
       const ids = new Set(Array.isArray(c.lezioni) ? c.lezioni.map(String) : []);
-      const da = o.righe('SELECT id FROM aula_lezioni WHERE corso = ? AND annullata = 0 AND giorno < ?', co.id, isc.dal).filter((l) => c.tutte || ids.has(l.id));
-      for (const l of da) o.sql.exec('INSERT OR IGNORE INTO aula_sblocchi (corso, studente, lezione, importo, creato) VALUES (?, ?, ?, ?, ?)', co.id, isc.studente, l.id, AULA.arretrata, ora);
+      const da = o.righe('SELECT id, ore FROM aula_lezioni WHERE corso = ? AND annullata = 0 AND giorno < ?', co.id, isc.dal).filter((l) => c.tutte || ids.has(l.id));
+      for (const l of da) o.sql.exec('INSERT OR IGNORE INTO aula_sblocchi (corso, studente, lezione, importo, creato) VALUES (?, ?, ?, ?, ?)', co.id, isc.studente, l.id, AULA.arretrata * peso(l), ora);
       return { ok: true, sbloccate: da.length };
     }
     case '/aula-entra': { // prima entrata del giorno = lezione registrata
@@ -1067,7 +1067,7 @@ export function archivioAula(o, pathname, c) {
     }
     case '/aula-oscura': { // gruppi: le prime N lezioni oscurate per uno studente entrato a corso iniziato (22/12/2026, Carmine)
       // N = 0: vede tutte le lezioni (quelle non saldate risultano da pagare). Le lezioni oscurate restano «Lezioni prima della tua
-      // iscrizione»: lo studente le apre pagandole (AULA.arretrata l'una) oppure continua da dove è. N segue i numeri delle lezioni
+      // iscrizione»: lo studente le apre pagandole (AULA.arretrata per ogni ora) oppure continua da dove è. N segue i numeri delle lezioni
       // (una lezione di 2 ore ne ha due e non si divide).
       const co = corso(c.corso), isc = co && o.riga('SELECT * FROM aula_iscrizioni WHERE corso = ? AND studente = ?', co.id, c.studente);
       if (!isc || co.tipo !== 'gruppo') return { ok: false, errore: 'Studente o gruppo non trovati.' };

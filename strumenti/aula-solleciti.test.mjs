@@ -124,3 +124,21 @@ test('email non partita: non si segna; WhatsApp: si segna senza inviare email; i
   a.call('/aula-elimina', { tipo: 'studente', id: a.anna });
   assert.equal(a.o.righe('SELECT * FROM aula_solleciti').length, 0);
 });
+
+test('una lezione precedente di 2 ore costa 24 € (12 € per ogni ora) e apre solo quando è pagata per intero', () => {
+  const a = archivio(), { call, luca } = a;
+  call('/aula-lezione-aggiungi', { corso: 'gru', giorno: g(-10), ore: 2 }); // prima lezione del gruppo: numeri 1+2
+  assert.equal(call('/aula-oscura', { corso: 'gru', studente: luca, n: 2 }).ok, true);
+  const st = () => call('/aula-studente', { id: luca }).iscrizioni.find((i) => i.corso.id === 'gru');
+  assert.deepEqual(st().precedenti.map((l) => [l.n, l.ore]), [['1+2', 2]]);
+  call('/aula-sblocca', { corso: 'gru', studente: luca, tutte: true });
+  assert.equal(st().quadro.arretrate.daPagare, 24);
+  assert.equal(st().quadro.arretrate.oreAttesa, 2);
+  const q = call('/aula-quadro'), v = SOL.voci(q.righe, q.corsi, 'https://sito').find((x) => x.studente === luca);
+  assert.equal(v.importo, 39);
+  assert.equal(v.testoOre, '1 ora di lezione e 2 ore di lezioni precedenti');
+  call('/aula-paga', { corso: 'gru', studente: luca, importo: 12, data: g(0), fonte: 'manuale' });
+  assert.equal(st().quadro.arretrate.n, 0, 'con 12 € resta chiusa');
+  call('/aula-paga', { corso: 'gru', studente: luca, importo: 12, data: g(0), fonte: 'manuale' });
+  assert.equal(st().quadro.arretrate.n, 1);
+});

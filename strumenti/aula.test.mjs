@@ -165,7 +165,7 @@ test('lezioni precedenti all\'iscrizione (12 € l\'una) e lezione del giorno di
   d = call('/aula-studente', { id: dora, oggi: '2026-12-12' }).iscrizioni[0];
   assert.deepEqual(d.lezioni.map((l) => l.n), [6, 5], 'chiesta ma non pagata: ancora chiusa');
   assert.ok(d.precedenti.find((l) => l.n === 2).richiesta);
-  assert.deepEqual(d.quadro.arretrate, { n: 0, importo: 0, pagate: [], richieste: 1, daPagare: 12, prezzo: 12 });
+  assert.deepEqual(d.quadro.arretrate, { n: 0, importo: 0, pagate: [], richieste: 1, daPagare: 12, oreAttesa: 1, prezzo: 12 });
   assert.equal(d.quadro.dovuto, 30, 'le richieste non pagate non fanno parte del debito delle lezioni');
   assert.equal(d.quadro.colore, 'verde');
   o.sql.exec("UPDATE aula_lezioni SET video = 'VV' WHERE id = ?", L(2));

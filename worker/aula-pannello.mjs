@@ -325,12 +325,12 @@ function cliente() {
   }
   const oreTel = (r) => '<span class="solo-tel"><small style="display:block;font-weight:600;color:#334155;white-space:nowrap">' + testoOre(orePag(r)) + (orePag(r) === 1 ? ' pagata' : ' pagate') + '</small></span>';
   // Ore da saldare accanto al saldo (22/12/2026, Carmine: «oltre al saldo devono uscire anche quante lezioni corrispettive
-  // devono essere saldate»). `ore` = ore contate non ancora saldate; `prec` = lezioni precedenti chieste dallo studente e non ancora pagate.
-  const precAttesa = (r) => (r.arretrate ? Math.max(0, (r.arretrate.richieste || 0) - (r.arretrate.n || 0)) : 0);
+  // devono essere saldate»). `ore` = ore contate non ancora saldate; `prec` = ore delle lezioni precedenti chieste dallo studente e non ancora pagate.
+  const precAttesa = (r) => ((r.arretrate && r.arretrate.oreAttesa) || 0);
   const contaLez = (r) => (r.soloPrec ? { ore: 0, prec: precAttesa(r) } : { ore: r.nonPagate || 0, prec: precAttesa(r) });
   const sommaLez = (l) => l.reduce((s, r) => { const c = contaLez(r); return { ore: s.ore + c.ore, prec: s.prec + c.prec }; }, { ore: 0, prec: 0 });
   function testoLez(c) {
-    if (!c.ore && c.prec) return c.prec + (c.prec === 1 ? ' lezione precedente' : ' lezioni precedenti');
+    if (!c.ore && c.prec) return testoOre(c.prec) + (c.prec === 1 ? ' precedente' : ' precedenti');
     return testoOre(c.ore) + (c.prec ? ' + ' + c.prec + (c.prec === 1 ? ' precedente' : ' precedenti') : '');
   }
   // Saldo e, sotto, le ore a cui corrisponde: sempre tutti e due, anche a zero. Nelle tabelle le lezioni
@@ -1813,7 +1813,7 @@ function cliente() {
         if (!(n >= 0 && n <= tot)) { nota.textContent = 'Scrivi un numero da 0 a ' + tot + '.'; return; }
         nota.innerHTML = n === 0 ? 'Vede <b>tutte le ' + parti(tot) + '</b>. Quelle non saldate risultano da pagare.'
           : (n === tot ? 'Non vede <b>nessuna</b> delle lezioni già svolte: vedrà le prossime.' : 'Vede le lezioni <b>dalla ' + (n + 1) + ' in poi</b>.')
-            + ' ' + (n === 1 ? 'La prima è oscurata e non entra nel saldo: per aprirla la paga ' : 'Le prime ' + n + ' sono oscurate e non entrano nel saldo: per aprirle le paga ') + euro(Q.regole.arretrata) + (n === 1 ? '' : ' l’una') + '.';
+            + ' ' + (n === 1 ? 'La prima è oscurata e non entra nel saldo: per aprirla la paga ' : 'Le prime ' + n + ' sono oscurate e non entrano nel saldo: per aprirle le paga ') + euro(Q.regole.arretrata) + ' per ogni ora.';
       };
       const salva = async (n, b) => {
         if (!(n >= 0 && n <= tot)) { dlg.querySelector('#os-e').textContent = 'Scrivi un numero da 0 a ' + tot + '.'; return; }
