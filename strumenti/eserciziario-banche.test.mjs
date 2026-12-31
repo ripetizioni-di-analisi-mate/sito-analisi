@@ -6,13 +6,27 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import katex from 'katex';
 import { compilaBanca } from '../src/lib/banca-eserciziario.mjs';
+import { problemi } from './eserciziario/problemi-fisica.mjs';
 
 const pulisci = s => s.replace(/(\d)\{,\}(?=\d)/g, '$1.').replace(/\\text\{[^{}]*\}/g, '\\text{}').replace(/\s/g, '');
 function controlla(tex) {
   katex.renderToString(tex, { strict: false, throwOnError: true, displayMode: true });
-  assert.doesNotMatch(tex, /[\x00-\x08\x0b-\x1f]|NaN|undefined/);
+  assert.doesNotMatch(tex, /[\x00-\x08\x0b-\x1f]|NaN|undefined|@[a-z0-9]/i);
   return pulisci(tex);
 }
+test('Sostituzioni in unità SI e angoli in gradi negli esempi di fisica', () => {
+  const T=String.raw;
+  const guide=[];
+  const {serie,col}=problemi({gruppo(){},es(){},guida:(_,passi)=>guide.push(passi)});
+  const valori=col('10 15 45 60 40 20 30');
+  serie(1,'',[[T`\alpha:°`,valori]],T`\theta:°`,a=>90-a,'',T`90^\circ-@1`,'angoli');
+  serie(1,'',[['d:m',valori]],'t:s',d=>d/3e8,'',T`\frac{@1}{@c}`,'tempo');
+  assert.equal(guide[0].at(-2),T`\theta=90^\circ-30^\circ`);
+  assert.equal(guide[0].at(-1),T`\theta=60^\circ`);
+  assert.equal(guide[1].at(-3),T`t=\frac{d}{c}`);
+  assert.equal(guide[1].at(-2),T`t=\frac{30}{(3{,}00\cdot10^{8})}\,\mathrm{s}`);
+  assert.equal(guide[1].at(-1),T`t=1\cdot10^{-7}\,\mathrm{s}`);
+});
 function formule(s) {
   const parti = s.split('$');
   assert.equal(parti.length % 2, 1, s);
