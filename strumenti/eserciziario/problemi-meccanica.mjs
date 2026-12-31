@@ -1,17 +1,27 @@
 // In Meccanica razionale il risultato riporta prima la soluzione in funzione dei dati.
 // Nelle guide compare già prima della sostituzione numerica.
 import { problemi as serieFisiche } from './problemi-fisica.mjs';
-function risposta(simbolo, formula, valore, unita, traccia) {
+function risposta(simbolo, formula, valore, unita, traccia, cifreMinime = 0) {
   if (!Number.isFinite(valore)) throw Error('Risultato non finito per '+simbolo);
   const x = Number(valore.toPrecision(13));
   const e = Math.abs(x) < 0.01 && x !== 0 ? Math.floor(Math.log10(Math.abs(x))) : 0;
   const mantissa = x / (10**e);
-  const arrotondato = Math.sign(mantissa)*Math.round(Math.abs(mantissa)*100+1e-10)/100;
+  const decimali = cifreMinime && mantissa
+    ? Math.max(2, cifreMinime - 1 - Math.floor(Math.log10(Math.abs(mantissa))))
+    : 2;
+  const scala = 10 ** decimali;
+  const arrotondato = Math.sign(mantissa)*Math.round(Math.abs(mantissa)*scala+1e-10)/scala;
   const segno = Math.abs(mantissa-arrotondato)<1e-11 ? '=' : '\\simeq ';
-  const cifre = (Number.isInteger(arrotondato) && segno==='=' ? String(arrotondato) : arrotondato.toFixed(2)).replace('.','{,}');
+  const cifre = (Number.isInteger(arrotondato) && segno==='=' ? String(arrotondato) : arrotondato.toFixed(decimali)).replace('.','{,}');
   const risultato = simbolo + segno + cifre + (e ? '\\cdot10^{'+e+'}' : '') + unita;
   return traccia ? '\\begin{gathered}'+simbolo+'='+formula+'\\\\'+risultato+'\\end{gathered}' : risultato;
 }
 export function problemi(banca) {
   return serieFisiche(banca, {risposta});
+}
+
+// Le rotazioni, le frecce in metri e le energie in kN m possono essere molto piccole.
+// Conservare quattro cifre significative anche se le prime cifre decimali sono zeri.
+export function problemiStrutture(banca) {
+  return serieFisiche(banca, {risposta: (...args) => risposta(...args, 4)});
 }

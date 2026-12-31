@@ -60,7 +60,7 @@ for (const path of percorsi) {
         assert.equal(p.guide.length,2);
         for (const g of p.guide) {
           assert.ok(g.passaggi.length >= 3, p.slug + ': mostrare i passaggi intermedi');
-          if (id.startsWith('statica/') || id.startsWith('meccanica-razionale/')) {
+          if (['statica','meccanica-razionale','scienza-delle-costruzioni'].includes(id.split('/')[0])) {
             assert.ok(g.schema, p.slug + ': disegno della guida');
           }
           if (g.schema) assert.ok(p.gruppi.some(gr => gr.schema === g.schema && gr.consegna === g.domanda));
@@ -73,7 +73,7 @@ for (const path of percorsi) {
             assert.equal(e.n,++n);
             livelli.add(e.l);
             const t = e.t.slice(2,-2);
-            if (id.startsWith('meccanica-razionale/')) {
+            if (id.startsWith('meccanica-razionale/') || id.startsWith('scienza-delle-costruzioni/')) {
               assert.match(e.r, /^\\begin\{gathered\}.+?=.+?\\\\.+?(?:=|\\simeq ).+?\\end\{gathered\}$/);
             }
             const chiave = g.consegna + ' ' + t.replace(/\s+/g,'');
@@ -126,4 +126,16 @@ test('Meccanica razionale · forma simbolica e arrotondamento dei risultati', as
   assert.ok(tracce[5].includes(T`a=1\cdot10^{-3}`));
   assert.equal(guide[0].at(-3),T`a=\frac{F}{m}`);
   assert.equal(guide[0].at(-1),T`a\simeq 1{,}67\,\mathrm{m/s^2}`);
+});
+
+test('Scienza delle costruzioni · precisione di piccoli valori di energia e freccia', async () => {
+  const {problemiStrutture} = await import('./eserciziario/problemi-meccanica.mjs');
+  const risposte=[];
+  const {serie,col}=problemiStrutture({gruppo(){},es:(_,t,r)=>risposte.push(r)});
+  const valori=col('0.03125 0.000123456 -0.035167 0 0.33 1.2345 12');
+  serie(1,'',[['d:m',valori]],'v:m',d=>d,null,'@1');
+  assert.ok(risposte[0].includes('v=0{,}03125'));
+  assert.ok(risposte[1].includes('v\\simeq 1{,}235\\cdot10^{-4}'));
+  assert.ok(risposte[2].includes('v\\simeq -0{,}03517'));
+  assert.ok(risposte[3].includes('v=0\\,'));
 });
