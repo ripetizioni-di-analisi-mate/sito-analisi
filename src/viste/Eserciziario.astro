@@ -4,6 +4,8 @@
 // passo per passo, poi decine di esercizi con il risultato e la verifica della risposta), quinta linguetta del capitolo,
 // circa 200 esercizi per capitolo, prima un capitolo di prova (Analisi 1 · Limiti e continuità).
 import katex from 'katex';
+import { struttura } from '../plugins/struttura.mjs';
+import type { SchemaE } from '../lib/eserciziario';
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { argomentoL, materiaL, link } from '../i18n';
@@ -33,6 +35,10 @@ const protetto = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<'
 const conFormule = (t: string) => t.split(/(\$\$[\s\S]+?\$\$|\$[^$]+\$)/g).map((x) =>
   /^\$\$[\s\S]+\$\$$/.test(x) ? formula(x.slice(2, -2), true) : /^\$[^$]+\$$/.test(x) ? formula(x.slice(1, -1), false) : protetto(x)).join('');
 
+// Ogni occorrenza ha identificativi SVG propri, anche nella parte gratuita.
+const disegna = (schema?: SchemaE) => schema
+  ? struttura({ ...schema, spagnolo: lingua === 'es' }, lingua === 'en') : '';
+
 // Esercizi guida: due per paragrafo, resi con gli stessi blocchi delle schede svolte.
 const raccolta = { it: 'eserciziario', en: 'eserciziario_en', es: 'eserciziario_es' } as const;
 const sorgente = origineGuide(materia + '/' + argomento);
@@ -46,7 +52,7 @@ for (const elenco of Object.values(guidePer)) elenco.sort((a, b) => a.n - b.n);
 for (const p of dati.paragrafi) {
   if (p.guide) guidePer[p.slug] = p.guide.map((g, i) => ({
     n: i + 1,
-    html: '<p>' + conFormule(g.domanda) + '</p>' + g.passaggi.map(tex => formula(tex, true)).join('') +
+    html: '<p>' + conFormule(g.domanda) + '</p>' + disegna(g.schema) + g.passaggi.map(tex => formula(tex, true)).join('') +
       '<div class="spiegazione"><p>' + conFormule(g.spiegazione) + '</p></div>',
   }));
   if (guidePer[p.slug]?.length !== 2) throw new Error('Guide incomplete: ' + base + '/' + p.slug + ' (' + lingua + ')');
@@ -115,6 +121,7 @@ const due = (n: number) => String(n).padStart(2, '0');
               {p.gruppi.map((g) => (
                 <div class="ez-gruppo">
                   <p class="ez-consegna" set:html={conFormule(testo.consegna(g.consegna))} />
+                  {g.schema && <Fragment set:html={disegna(g.schema)} />}
                   <ol class="ez-lista">
                     {g.esercizi.map((e) => (
                       <li class="ez-es" id={`esercizio-${e.n}`} data-n={e.n} data-livello={e.l}>
@@ -205,6 +212,18 @@ const due = (n: number) => String(n).padStart(2, '0');
   .ez-ris-et { margin: 0.2rem 0 0; }
   .ez-ris { margin-top: 0.45rem; }
   ez-riservato { display: contents; }
+  .ez .ez-scala { display: none; }
+  @media (max-width: 640px) {
+    .ez .ez-scala {
+      display: block; margin: 0.3rem auto 0; border: 1px solid var(--riga); border-radius: 0.55rem;
+      padding: 0.5rem 0.9rem; background: var(--carta); color: var(--verde); cursor: pointer;
+      font: 600 0.85rem var(--ui);
+    }
+    .ez .struttura { overflow-x: auto; margin: 0.8rem 0 0.2rem; }
+    .ez .struttura.ez-ampia > svg { width: 185%; max-width: 640px !important; }
+    .ez .ez-scala + .ez-lista { margin-top: 1rem; }
+  }
+  @media print { .ez .ez-scala { display: none; } }
   .ez .soluzione-riservata { margin: 0.6rem 0; }
   .ez-ris:has(.soluzione-riservata) { padding: 0; background: none; box-shadow: none; }
   .ez .ez-ris .katex-display { margin: 0.7rem 0; text-align: left; }
@@ -220,9 +239,24 @@ const due = (n: number) => String(n).padStart(2, '0');
 </style>
 
 <script>
-  // Eserciziario: gli esercizi si aprono e si chiudono da soli (details); qui restano i collegamenti interni.
   const ez = document.querySelector<HTMLElement>('.ez');
   if (ez) {
+    // Lo schema rimane nella pagina e, ingrandito su telefono, scorre orizzontalmente.
+    const scala = document.documentElement.lang === 'en' ? ['Enlarge diagram', 'Fit to width']
+      : document.documentElement.lang === 'es' ? ['Ampliar esquema', 'Ajustar al ancho']
+      : ['Ingrandisci schema', 'Adatta alla larghezza'];
+    for (const figura of ez.querySelectorAll<HTMLElement>('.ez-gruppo > figure.struttura, .ez-guida figure.struttura')) {
+      const tasto = document.createElement('button');
+      tasto.type = 'button';
+      tasto.className = 'ez-scala';
+      tasto.textContent = scala[0];
+      tasto.addEventListener('click', () => {
+        const ampia = figura.classList.toggle('ez-ampia');
+        tasto.textContent = scala[ampia ? 1 : 0];
+        figura.scrollLeft = ampia ? (figura.scrollWidth - figura.clientWidth) / 2 : 0;
+      });
+      figura.after(tasto);
+    }
     // «Esercizi guida» apre il primo esercizio guida della parte; un link a #esercizio-N apre la parte e l'esercizio.
     ez.addEventListener('click', (e) => {
       const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.ez-aiuto[href^="#guida-"]');

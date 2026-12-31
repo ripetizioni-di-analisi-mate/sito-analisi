@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import katex from 'katex';
 import { compilaBanca } from '../src/lib/banca-eserciziario.mjs';
 import { problemi } from './eserciziario/problemi-fisica.mjs';
+import { struttura } from '../src/plugins/struttura.mjs';
 
 const pulisci = s => s.replace(/(\d)\{,\}(?=\d)/g, '$1.').replace(/\\text\{[^{}]*\}/g, '\\text{}').replace(/\s/g, '');
 function controlla(tex) {
@@ -33,6 +34,12 @@ function formule(s) {
   return parti.filter((_,i) => i%2).map(controlla);
 }
 const percorsi = globSync('strumenti/eserciziario/corsi/*/*.mjs');
+function controllaSchema(schema, lingua) {
+  if (!schema) return;
+  const figura = struttura({ ...schema, spagnolo: lingua === 'es' }, lingua === 'en');
+  assert.match(figura, /<svg [^>]+role="img" aria-label="[^"]+"/);
+  assert.doesNotMatch(figura, /NaN|undefined|Infinity|katex-error/);
+}
 assert.ok(percorsi.length);
 for (const path of percorsi) {
   const id = path.split('/').slice(-2).join('/').replace(/\.mjs$/, '');
@@ -53,10 +60,13 @@ for (const path of percorsi) {
         assert.equal(p.guide.length,2);
         for (const g of p.guide) {
           assert.ok(g.passaggi.length >= 3, p.slug + ': mostrare i passaggi intermedi');
+          if (id.startsWith('statica/')) assert.ok(g.schema, p.slug + ': disegno della guida');
+          if (g.schema) assert.ok(p.gruppi.some(gr => gr.schema === g.schema && gr.consegna === g.domanda));
           struttura.push([formule(g.domanda),g.passaggi.map(controlla),formule(g.spiegazione)]);
         }
         for (const g of p.gruppi) {
-          struttura.push(formule(g.consegna));
+          controllaSchema(g.schema, lingua);
+          struttura.push([formule(g.consegna),g.schema]);
           for (const e of g.esercizi) {
             assert.equal(e.n,++n);
             livelli.add(e.l);

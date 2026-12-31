@@ -4,7 +4,7 @@ export function compilaBanca(scrivi, lingua = 'it') {
   const indice = ['it', 'en', 'es'].indexOf(lingua);
   if (indice < 0) throw new Error('Lingua sconosciuta: ' + lingua);
   const paragrafi = [];
-  let p, g, n = 0;
+  let p, g, disegno, n = 0;
   // Nei dati fisici la virgola decimale è protetta da parentesi graffe.
   // Le virgole che separano coordinate, indici e intervalli rimangono invariate.
   const decimali = s => lingua === 'en' ? s.replace(/(\d)\{,\}(?=\d)/g, '$1.') : s;
@@ -21,16 +21,29 @@ export function compilaBanca(scrivi, lingua = 'it') {
     return decimali(s);
   }
   scrivi({
+    // Schema quotato comune alle varianti del gruppo e alla relativa guida.
+    schema(attributi) {
+      if (disegno || !attributi || !Object.keys(attributi).length) throw new Error('Schema mancante o ripetuto');
+      disegno = { ...attributi };
+    },
     parte(slug, titolo, teoria) {
+      if (disegno) throw new Error('Schema senza consegna prima di ' + slug);
       p = { slug, titolo: localizza(titolo), teoria, scheda: null, gruppi: [], guide: [] };
       paragrafi.push(p);
       g = undefined;
     },
     guida(domanda, passaggi, spiegazione) {
-      p.guide.push({ domanda: localizza(domanda), passaggi: passaggi.map(formula), spiegazione: localizza(spiegazione) });
+      const testo = localizza(domanda);
+      const guida = { domanda: testo, passaggi: passaggi.map(formula), spiegazione: localizza(spiegazione) };
+      if (g?.schema && g.consegna === testo) guida.schema = g.schema;
+      p.guide.push(guida);
     },
     gruppo(consegna) {
       g = { consegna: localizza(consegna), esercizi: [] };
+      if (disegno) {
+        g.schema = disegno;
+        disegno = undefined;
+      }
       p.gruppi.push(g);
     },
     es(l, t, r) {
@@ -38,6 +51,7 @@ export function compilaBanca(scrivi, lingua = 'it') {
       g.esercizi.push({ n: ++n, l, t: '$$' + formula(t) + '$$', r: formula(r) });
     },
   });
+  if (disegno) throw new Error('Schema senza consegna');
   const unici = new Set();
   for (const parte of paragrafi) {
     if (!/^[a-z0-9-]+$/.test(parte.slug) || unici.has(parte.slug) || !parte.teoria?.length ||
