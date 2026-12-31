@@ -1,0 +1,12 @@
+---
+// Iscrizione a un corso dal vivo con l'account del sito (15/12/2026). Il link del gruppo che Carmine manda su
+// WhatsApp (/aula/invito/<codice>) porta qui con ?i=<codice>. Senza account la pagina propone di crearlo e torna qui.
+// Dati per la fattura obbligatori; email Google per i video delle lezioni. API: /api/aula/invito, /api/aula/iscriviti.
+// Link unico dei nuovi studenti individuali (23/12/2026): lo stesso indirizzo per tutti; lo studente scrive anche la materia
+// e la sua aula individuale nasce all'invio del modulo (corso.nuovo nella risposta di /api/aula/invito).
+import Base from '../../../layouts/Base.astro';
+import IscrizioneAula from '../../../components/IscrizioneAula.astro';
+---
+<Base lingua="en" titolo="Live course registration" descrizione="Register for a live course in Italian with Carmine Tornincasa using your account." seo={{ noindex: true }}>
+  <IscrizioneAula lingua="en" />
+</Base>

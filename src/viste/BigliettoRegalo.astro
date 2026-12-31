@@ -1,0 +1,128 @@
+---
+// Riscatto dei codici esistenti. La pagina per acquistare nuovi regali resta disattivata.
+import Base from '../layouts/Base.astro';
+import { prefisso } from '../i18n';
+interface Props { lingua: 'it' | 'en' | 'es' }
+const { lingua } = Astro.props;
+const pref = prefisso(lingua);
+const t = (it: string, en: string, es: string) => ({ it, en, es })[lingua];
+const titolo = t("Biglietto del regalo", "Gift card", "Tarjeta de regalo");
+const descrizione = t("Il biglietto del regalo, con il codice e il link per chi lo riceve.", "A printable gift card with the code and link for the recipient.", "Tarjeta de regalo para imprimir con el código y el enlace para el destinatario.");
+const testi = {
+  codice: t("Codice non valido.", "Invalid gift code.", "Código de regalo no válido."),
+  rete: t("Connessione non disponibile. Riprova.", "Connection unavailable. Please try again.", "No hay conexión. Inténtalo de nuevo."),
+  annullato: t("Questo regalo è stato annullato.", "This gift has been cancelled.", "Se ha cancelado este regalo."),
+  manca: t("Manca il codice del regalo: apri il biglietto dal tasto dell’email di conferma.", "Gift code missing. Open the card using the button in your confirmation email.", "Falta el código del regalo. Abre la tarjeta con el botón del correo de confirmación."),
+  per: t("Un regalo per ", "A gift for ", "Un regalo para "),
+  perTe: t("Un regalo per te", "A gift for you", "Un regalo para ti"),
+  da: t("da ", "from ", "de "),
+  riscattato: t("Questo regalo è già stato aperto.", "This gift has already been redeemed.", "Este regalo ya se ha canjeado."),
+  inviato: t(" L’email è partita.", " The email has been sent.", " Ya se ha enviado el correo."),
+  copiato: t("Link copiato", "Link copied", "Enlace copiado"),
+  copia: t("Copia il link del regalo", "Copy the gift link", "Copia el enlace del regalo"),
+  messaggio: t("ti ho fatto un regalo: ", "I’ve sent you a gift of ", "te he regalado "),
+  apri: t(" su ripetizionidianalisi.com. Si apre da qui: ", " on ripetizionidianalisi.com. Open it here: ", " en ripetizionidianalisi.com. Abre el regalo aquí: "),
+};
+---
+<Base {lingua} {titolo} {descrizione} percorso={[{ titolo }]} seo={{ noindex: true }}>
+  <div class="bg" id="biglietto-regalo">
+    <p class="sopratitolo bg-schermo">{t("Regali", "Gifts", "Regalos")}</p>
+    <h1 class="bg-schermo">{t("Il biglietto del regalo", "Your gift card", "Tu tarjeta de regalo")}</h1>
+    <p id="bg-stato" class="bg-schermo" role="status" aria-live="polite">{t("Caricamento del biglietto…", "Loading your gift card…", "Cargando la tarjeta de regalo…")}</p>
+
+    <article class="bg-carta" id="bg-carta" hidden>
+      <p class="bg-sito">ripetizionidianalisi.com</p>
+      <svg class="bg-fiocco" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="19" width="34" height="22" rx="2.500"/><path d="M4.500 12.500h39v6.500h-39zM24 12.500V41M24 12.500c-3-7.500-12-7.500-11-2 .6 3 6 3 11 2Zm0 0c3-7.500 12-7.500 11-2-.6 3-6 3-11 2Z"/></svg>
+      <p class="bg-per" id="bg-per"></p>
+      <h2 id="bg-titolo"></h2>
+      <p class="bg-prodotti" id="bg-prodotti" hidden></p>
+      <blockquote id="bg-messaggio" hidden></blockquote>
+      <p class="bg-da" id="bg-da"></p>
+      <div class="bg-codice">
+        <span>{t("Codice del regalo", "Gift code", "Código de regalo")}</span>
+        <b id="bg-codice"></b>
+        <small>{t("Si apre su ", "Redeem at ", "Canjéalo en ")}<u>ripetizionidianalisi.com{pref}/regalo</u></small>
+      </div>
+    </article>
+
+    <div class="bg-schermo" id="bg-comandi" hidden>
+      <p class="bg-consegna" id="bg-consegna" hidden></p>
+      <div class="bg-tasti">
+        <button class="bottone-primario" type="button" id="bg-stampa">{t("Stampa il biglietto", "Print gift card", "Imprimir la tarjeta")}</button>
+        <button class="bottone-secondario" type="button" id="bg-copia">{t("Copia il link", "Copy link", "Copiar enlace")}</button>
+        <a class="bottone-secondario" id="bg-whatsapp" target="_blank" rel="noopener">{t("Invia su WhatsApp", "Send via WhatsApp", "Enviar por WhatsApp")}</a>
+      </div>
+      <p class="bg-nota">{t("Chi riceve il regalo apre il link, entra con il suo account oppure ne crea uno gratuito, e conferma. Il regalo si apre una volta sola.", "The recipient follows the link, signs in or creates a free account and confirms. Each gift can be redeemed only once.", "El destinatario abre el enlace, inicia sesión o crea una cuenta gratuita y confirma. Cada regalo solo se puede canjear una vez.")}</p>
+    </div>
+  </div>
+
+  <script>
+    import { mantieniCodiceRegalo } from '../scripts/lingua-regalo';
+    mantieniCodiceRegalo();
+  </script>
+  <script is:inline define:vars={{ lingua, pref, testi }}>
+    (async () => {
+      const $ = (id) => document.getElementById(id);
+      const stato = $('bg-stato');
+      const codice = String(new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!codice) { stato.textContent = testi.manca; return; }
+      let d;
+      try {
+        const r = await fetch('/api/regalo?l=' + lingua + '&c=' + encodeURIComponent(codice), { cache: 'no-store' });
+        d = await r.json();
+        if (!r.ok) { stato.textContent = d.errore || testi.codice; return; }
+      } catch { stato.textContent = testi.rete; return; }
+      $('bg-per').textContent = d.a ? testi.per + d.a : testi.perTe;
+      $('bg-titolo').textContent = d.titolo;
+      if (Array.isArray(d.prodotti) && d.prodotti.length > 1) { $('bg-prodotti').textContent = d.prodotti.join(' · '); $('bg-prodotti').hidden = false; }
+      if (d.messaggio) { $('bg-messaggio').textContent = d.messaggio; $('bg-messaggio').hidden = false; }
+      $('bg-da').textContent = testi.da + d.da;
+      $('bg-codice').textContent = d.codice;
+      $('bg-carta').hidden = false;
+      $('bg-comandi').hidden = false;
+      stato.textContent = d.stato === 'riscattato' ? testi.riscattato : d.stato === 'annullato' ? testi.annullato : '';
+      if (d.mio?.consegna && d.stato === 'attivo') {
+        $('bg-consegna').textContent = d.mio.consegna + (d.mio.inviato ? testi.inviato : '');
+        $('bg-consegna').hidden = false;
+      }
+      const link = location.origin + pref + '/regalo?c=' + codice;
+      $('bg-stampa').addEventListener('click', () => print());
+      $('bg-copia').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(link); $('bg-copia').textContent = testi.copiato; }
+        catch { prompt(testi.copia, link); }
+      });
+      $('bg-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent((d.a ? d.a + ', ' : '') + testi.messaggio + d.titolo + testi.apri + link);
+    })();
+  </script>
+
+  <style>
+    .bg { max-width: 36rem; font-family: var(--ui); }
+    .bg [hidden] { display: none !important; }
+    #bg-stato:empty { display: none; }
+    .bg-carta { margin: 1rem 0 0; padding: 1.5rem 1.4rem 1.6rem; text-align: center; background: #fff; border: 1px solid var(--riga); border-radius: 16px; box-shadow: 0 6px 22px rgba(40, 34, 24, .06); }
+    .bg-sito { margin: 0 0 .9rem; font: 600 .78rem/1.3 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--inchiostro-2); }
+    .bg-fiocco { width: 3rem; height: 3rem; color: #a3262a; }
+    .bg-per { margin: .5rem 0 .2rem; color: var(--inchiostro-2); }
+    .bg-carta h2 { margin: 0; font: 600 1.7rem/1.2 var(--titoli); }
+    .bg-prodotti { margin: .4rem 0 0; font-size: .95rem; color: var(--inchiostro-2); }
+    .bg-carta blockquote { margin: 1rem auto 0; max-width: 26rem; padding: 0; border: 0; font: italic 400 1.08rem/1.5 var(--titoli); white-space: pre-line; }
+    .bg-carta blockquote::before { content: '«'; } .bg-carta blockquote::after { content: '»'; }
+    .bg-da { margin: .7rem 0 0; }
+    .bg-codice { display: grid; gap: .15rem; margin: 1.3rem auto 0; padding: .9rem 1rem; max-width: 22rem; border: 1px dashed #c9bfae; border-radius: 12px; background: #faf7f0; }
+    .bg-codice span { font: 600 .74rem/1.3 var(--ui); letter-spacing: .1em; text-transform: uppercase; color: var(--inchiostro-2); }
+    .bg-codice b { font: 700 1.6rem/1.2 ui-monospace, Menlo, monospace; letter-spacing: .1em; }
+    .bg-codice small { font-size: .86rem; color: var(--inchiostro-2); }
+    .bg-codice u { text-decoration: none; font-weight: 600; color: var(--inchiostro); }
+    .bg-consegna { margin: 1.1rem 0 0; padding: .7rem .9rem; border-radius: 10px; background: #edf6f2; border: 1px solid #cbded7; font-size: .95rem; line-height: 1.45; }
+    .bg-tasti { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1.1rem 0 .9rem; }
+    .bg-tasti .bottone-primario { background: var(--azione); }
+    .bg-tasti a { text-decoration: none; }
+    .bg-nota { margin: .5rem 0 0; font-size: .9rem; line-height: 1.45; color: var(--inchiostro-2); }
+    /* In stampa resta solo il biglietto. */
+    @media print {
+      :global(body *) { visibility: hidden !important; }
+      .bg-carta, .bg-carta * { visibility: visible !important; }
+      .bg-carta { position: absolute; left: 50%; top: 2cm; transform: translateX(-50%); width: 13cm; box-shadow: none; border: 1px solid #999; }
+    }
+  </style>
+</Base>

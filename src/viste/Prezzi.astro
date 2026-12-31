@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { materieL, link, T, type Lingua } from '../i18n';
 import SchedaVideocorso from '../components/SchedaVideocorso.astro';
+import { videocorsoEn } from '../data/videocorsi-en';
 import { videocorsoEs } from '../data/videocorsi-es';
 import { VIDEOCORSI } from '../data/videocorsi';
 import { paginaLocalizzata } from '../lib/lingue-sito';
@@ -61,6 +62,12 @@ const schemaFaq = { '@type': 'FAQPage', mainEntity: domande.map((x) => ({ '@type
   <h1>{t.prezzi}</h1>
   <p class="sommario">{t.prezziSommario}</p>
 
+  {en && <section id="pacchetti">
+    <h2>Bundles and discounts</h2>
+    <p>2 subjects −15% · 3 subjects −20% · 4 or more subjects −25%.</p>
+    <p><a class="bottone-primario" href="/en/pacchetti">Choose your bundle →</a></p>
+    <h2>Individual subjects</h2>
+  </section>}
   {es && <section id="pacchetti">
     <h2>Paquetes y descuentos</h2>
     <p>2 asignaturas −15 % · 3 asignaturas −20 % · 4 o más −25 %.</p>
@@ -81,12 +88,12 @@ const schemaFaq = { '@type': 'FAQPage', mainEntity: domande.map((x) => ({ '@type
     ))}
   </ul>
 
-  {(lingua === 'it' || es) && (
+  {(lingua === 'it' || es || en) && (
     <>
-      <h2>{es ? 'Cursos en vídeo individuales' : 'Videocorsi singoli'}</h2>
-      <p>{es ? 'Vídeos y PDF en italiano, con acceso al material de estudio de la web en español.' : 'Video, PDF e materie del sito incluse.'}</p>
+      <h2>{en ? 'Individual video courses' : es ? 'Cursos en vídeo individuales' : 'Videocorsi singoli'}</h2>
+      <p>{en ? 'Videos and PDFs in Italian, with access to the site’s study materials in English.' : es ? 'Vídeos y PDF en italiano, con acceso al material de estudio de la web en español.' : 'Video, PDF e materie del sito incluse.'}</p>
       <ul class="elenco-video-prezzi">
-        {VIDEOCORSI.filter((v) => !v.pacchettoDi).map((v) => <li><SchedaVideocorso v={es ? videocorsoEs(v) : v} es={es} compatta /></li>)}
+        {VIDEOCORSI.filter((v) => !v.pacchettoDi).map((v) => <li><SchedaVideocorso en={en} v={en ? videocorsoEn(v) : es ? videocorsoEs(v) : v} es={es} compatta /></li>)}
       </ul>
     </>
   )}

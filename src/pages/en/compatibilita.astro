@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import CompatibilitaEsame from '../../components/CompatibilitaEsame.astro';
+const titolo = 'Check your exam coverage';
+---
+<Base lingua="en" titolo={titolo} percorso={[{ titolo }]}
+  descrizione="Find out which topics in your exam paper or course syllabus our materials cover and where to practise each one.">
+  <div class="pagina-compat">
+    <p class="sopratitolo">University exams</p>
+    <h1>{titolo}</h1>
+    <p class="sommario">Upload an exam paper or course syllabus in English, Spanish or Italian. See how much we cover and where to study each topic in English. Questions and topics stay in the language of your document.</p>
+    <CompatibilitaEsame en />
+  </div>
+</Base>
+
+<style is:global>
+  .pagina-compat { max-width: 44rem; }
+</style>

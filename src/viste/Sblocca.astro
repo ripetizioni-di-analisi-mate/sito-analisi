@@ -95,8 +95,8 @@ const js = testiJs(lingua);
 const pref = prefisso(lingua);
 const hrefMateria = usa ? url(courseUrl(materia)) : link(lingua, '/' + materia);
 
-// «Compatibilità con il tuo esame» prima dell'acquisto: link sotto il tasto, solo materie universitarie, documenti in italiano.
-const conCompat = (lingua === 'it' || es) && MATERIE_COMPATIBILITA.includes(materia);
+// «Compatibilità con il tuo esame» prima dell'acquisto: link sotto il tasto, solo materie universitarie.
+const conCompat = !usa && MATERIE_COMPATIBILITA.includes(materia);
 const compat = conCompat ? `${pref}/compatibilita?materia=${materia}` : '';
 const video = lingua === 'it' ? VIDEOCORSI.filter((v) => v.sblocca.includes(materia)) : [];
 // «Invita un amico»: righe sullo sconto, mostrate dallo script solo a chi ne ha diritto.
@@ -141,7 +141,7 @@ const invito = es ? {
       {scienza && <li><strong>{domande} {es ? 'preguntas cronometradas' : en ? 'timed questions' : 'domande a tempo'}</strong> {es ? 'con explicaciones y un repaso de todos los temas' : en ? 'with explanations and a review covering all topics' : 'con spiegazione e ripasso su tutti gli argomenti'}</li>}
       {bocconi && <>
         <li><strong>{domande} {es ? 'preguntas cronometradas' : en ? 'timed questions' : 'domande a tempo'}</strong> {es ? 'con explicaciones' : en ? 'with explanations' : 'con spiegazione'}</li>
-        <li><strong>{BOCCONI.simulazioni} {es ? 'simulacros completos' : en ? 'full mock tests' : 'simulazioni complete'}</strong> {es ? 'con soluciones comentadas en italiano e inglés' : en ? 'with worked solutions in Italian and English' : 'con correzione ragionata in italiano e in inglese'}</li>
+        <li><strong>{BOCCONI.simulazioni} {es ? 'simulacros completos' : en ? 'full mock tests' : 'simulazioni complete'}</strong> {es ? 'con soluciones comentadas en español, italiano e inglés' : en ? 'with worked solutions in English, Spanish and Italian' : 'con correzione ragionata in italiano, inglese e spagnolo'}</li>
       </>}
     </>}
   </ul>
@@ -173,7 +173,7 @@ const invito = es ? {
       <ConsensoOfferte lingua={lingua} />
       <p class="esito-modulo" id="esito-acquisto" role="status"></p>
       <button class="bottone-primario" type="submit" id="invia-acquisto">{js.creaEPaga}</button>
-      {compat && <a class="tasto-compat" href={compat}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h6l4 4v14H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v4h4"/><path d="m9.5 14 2 2 4-4"/></svg><span>{es ? "Compara el temario de tu examen" : "Controlla la compatibilità con il tuo esame"}</span></a>}
+      {compat && <a class="tasto-compat" href={compat}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h6l4 4v14H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v4h4"/><path d="m9.5 14 2 2 4-4"/></svg><span>{lingua === 'en' ? "Check your exam coverage" : es ? "Compara el temario de tu examen" : "Controlla la compatibilità con il tuo esame"}</span></a>}
       <p class="nota-accesso">{js.haiAccount} <a id="link-accedi" href={`${pref}/accedi`}>{js.accedi}</a></p>
     </form>
     <p class="nota-termini-breve">{es ? <span set:html={t.notaTermini} /> : lingua === 'it' ? <>Acquistando accetti i <a href="/termini">termini d’uso</a>.</> : <>By purchasing you accept the <a href="/en/termini">terms of use</a>.</>}</p>
@@ -247,7 +247,7 @@ const invito = es ? {
           return false;
         }
         azione.innerHTML = `${premessa}<button type="button" class="bottone-primario" id="compra">${js.sbloccaOra}</button>
-          ${compat ? `<a class="tasto-compat" href="${compat}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h6l4 4v14H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v4h4"/><path d="m9.5 14 2 2 4-4"/></svg><span>${es ? "Compara el temario de tu examen" : "Controlla la compatibilità con il tuo esame"}</span></a>` : ''}
+          ${compat ? `<a class="tasto-compat" href="${compat}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h6l4 4v14H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v4h4"/><path d="m9.5 14 2 2 4-4"/></svg><span>${lingua === 'en' ? "Check your exam coverage" : es ? "Compara el temario de tu examen" : "Controlla la compatibilità con il tuo esame"}</span></a>` : ''}
           <p class="nota-accesso"><span data-account></span></p>`;
         azione.querySelector('[data-account]').textContent = f(js.acquistoCollegato, io.email);
         document.getElementById('compra').addEventListener('click', paga);

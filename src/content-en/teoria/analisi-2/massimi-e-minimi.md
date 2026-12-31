@@ -79,7 +79,7 @@ A symmetric matrix $H$ of order $2$ is called
 For a matrix of order $2$ its definiteness can be determined from the determinant and the first entry, *without* computing the eigenvalues: since $\det H$ is the product of the eigenvalues, $\det H > 0$ means eigenvalues of the same sign, with the common sign given by the sign of $f_{xx}$, while $\det H < 0$ means eigenvalues of opposite signs. In $n$ variables the same criterion uses the leading principal minors (Sylvester's criterion), for which we refer to the linear algebra course.
 :::
 
-:::teorema{#criterio-della-hessiana titolo="Classification with the Hessian matrix"}
+::::teorema{#criterio-della-hessiana titolo="Classification with the Hessian matrix"}
 Let $f$ be of class $C^2$ and let $(x_0, y_0)$ be a critical point with Hessian $H = H_f(x_0, y_0)$.
 
 - If $\det H > 0$ and $f_{xx}(x_0, y_0) > 0$, then $(x_0, y_0)$ is a **local minimum point**.
@@ -87,8 +87,28 @@ Let $f$ be of class $C^2$ and let $(x_0, y_0)$ be a critical point with Hessian 
 - If $\det H < 0$, then $(x_0, y_0)$ is a **saddle point**.
 - If $\det H = 0$, the criterion is *inconclusive* and the point must be studied directly.
 
-The proof uses Taylor's formula to second order: near the critical point the difference $f(x, y) - f(x_0, y_0)$ has the sign of the quadratic form associated with the Hessian; we refer to the chapter on differential calculus in several variables. In computations the criterion is applied as follows: each critical point is found by solving the system $\nabla f = (0, 0)$, the three second derivatives are computed at the point, and one looks at $\det H$ and $f_{xx}$.
+To apply the criterion, find all critical points by solving $\nabla f = (0, 0)$. At each point, compute the three second partial derivatives and examine $\det H$ and $f_{xx}$.
+
+:::dimostrazione
+Near the critical point, the leading term of the difference $f(x_0 + h, y_0 + k) - f(x_0, y_0)$ is determined by the quadratic form associated with the Hessian. Let
+$$
+q(h, k) = f_{xx}(x_0, y_0)\, h^2 + 2 f_{xy}(x_0, y_0)\, h k + f_{yy}(x_0, y_0)\, k^2 .
+$$
+At a critical point the first derivatives vanish, so the **second-order Taylor formula** gives
+$$
+f(x_0 + h, y_0 + k) - f(x_0, y_0) = \frac{1}{2}\, q(h, k) + o\bigl(h^2 + k^2\bigr) \qquad \text{for } (h, k) \to (0, 0) .
+$$
+Let $\lambda_1 \leq \lambda_2$ be the eigenvalues of $H$. By linear algebra, the quadratic form satisfies $\lambda_1 (h^2 + k^2) \leq q(h, k) \leq \lambda_2 (h^2 + k^2)$. If $H$ is positive definite, then $\lambda_1 > 0$ and
+$$
+f(x_0 + h, y_0 + k) - f(x_0, y_0) \geq \bigl(h^2 + k^2\bigr) \left( \frac{\lambda_1}{2} + \frac{o\bigl(h^2 + k^2\bigr)}{h^2 + k^2} \right) .
+$$
+The second factor tends to $\dfrac{\lambda_1}{2} > 0$, so by **preservation of sign** it is positive in a punctured neighborhood of $(0, 0)$. The difference is therefore positive for sufficiently small $(h, k) \neq (0, 0)$, giving a local minimum. If $H$ is negative definite, apply this result to $-f$. If $H$ is indefinite, take eigenvectors $v_1$ and $v_2$ of norm $1$ corresponding to $\lambda_1 < 0$ and $\lambda_2 > 0$. Along the lines through $(x_0, y_0)$ in the directions $v_1$ and $v_2$ we have $q(t v_i) = \lambda_i t^2$, so
+$$
+f\bigl((x_0, y_0) + t\, v_i\bigr) - f(x_0, y_0) = t^2 \left( \frac{\lambda_i}{2} + \frac{o(t^2)}{t^2} \right) ,
+$$
+which, for sufficiently small $t$ different from $0$, is negative for $i = 1$ and positive for $i = 2$. In every neighborhood of the point the function takes values both below and above $f(x_0, y_0)$, so the point is a saddle point.
 :::
+::::
 
 :::esempio{titolo="Applying the criterion"}
 $f(x, y) = x^2 + 3y^2 - 6y$. The system $f_x = 2x = 0$, $f_y = 6y - 6 = 0$ has the unique solution $(0, 1)$. The second derivatives are $f_{xx} = 2$, $f_{yy} = 6$, $f_{xy} = 0$, hence $\det H = 12 > 0$ and $f_{xx} = 2 > 0$: the point $(0, 1)$ is a **local minimum point**, with $f(0, 1) = -3$.

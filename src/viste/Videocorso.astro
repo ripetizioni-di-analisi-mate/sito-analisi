@@ -4,23 +4,25 @@ import Base from '../layouts/Base.astro';
 import Presentazione from '../components/Presentazione.astro';
 import ProgrammaVideocorso from '../components/ProgrammaVideocorso.astro';
 import { materieL } from '../i18n';
+import { videocorsoEn } from '../data/videocorsi-en';
 import { videocorsoEs } from '../data/videocorsi-es';
 import { VIDEOCORSI as originali, MINUTI_LEZIONE, chiaveVideo, oreTotali, prezzoSeparato, valoreMateriale, type Videocorso } from '../data/videocorsi';
 import { SITO } from '../lib/seo';
 
-interface Props { lingua: 'it' | 'es'; v: Videocorso }
+interface Props { lingua: 'it' | 'en' | 'es'; v: Videocorso }
 const { lingua } = Astro.props;
 const es = lingua === 'es';
-const pref = es ? '/es' : '';
-const v = es ? videocorsoEs(Astro.props.v) : Astro.props.v;
-const VIDEOCORSI = es ? originali.map(videocorsoEs) : originali;
+const en = lingua === 'en';
+const pref = en ? "/en" : es ? '/es' : '';
+const v = en ? videocorsoEn(Astro.props.v) : es ? videocorsoEs(Astro.props.v) : Astro.props.v;
+const VIDEOCORSI = en ? originali.map(videocorsoEn) : es ? originali.map(videocorsoEs) : originali;
 const MATERIE = materieL(lingua);
 const sblocca = v.sblocca.map((s) => MATERIE.find((m) => m.slug === s)!).filter(Boolean);
 const separato = prezzoSeparato(v);
 const materiale = valoreMateriale(v);
 const una = sblocca.length === 1;
-const nomiMaterie = sblocca.map((m) => m.breve).join(', ').replace(/, ([^,]*)$/, es ? ' y $1' : ' e $1');
-const nomiOppure = sblocca.map((m) => m.breve).join(', ').replace(/, ([^,]*)$/, ' o $1');
+const nomiMaterie = sblocca.map((m) => m.breve).join(', ').replace(/, ([^,]*)$/, en ? " and $1" : es ? ' y $1' : ' e $1');
+const nomiOppure = sblocca.map((m) => m.breve).join(', ').replace(/, ([^,]*)$/, en ? ' or $1' : ' o $1');
 // Corsi del pacchetto, per il conto del risparmio reale (prezzi dei corsi venduti da soli).
 const pacchetto = (v.pacchettoDi || []).map((s) => VIDEOCORSI.find((c) => c.slug === s)!).filter(Boolean);
 const chiave = chiaveVideo(v.slug);
@@ -32,14 +34,17 @@ const schema = [{
   hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: `PT${oreTotali(v)}H` },
 }];
 ---
-<Base titolo={v.titolo} percorso={[{ titolo: es ? 'Cursos en vídeo' : 'Videocorsi', href: pref + '/videocorsi' }, { titolo: v.breve }]} descrizione={es ? `${v.titolo}. ${v.lezioni} clases en italiano con PDF y acceso a las asignaturas de la web en español.` : `${v.titolo}: ${v.lezioni} lezioni con video e PDF. L'acquisto sblocca in automatico sul sito ${sblocca.map((m) => m.breve).join(', ')}.`} lingua={lingua} seo={{ senzaInglese: true, schema }}>
+<Base titolo={v.titolo} percorso={[{ titolo: en ? "Video courses" : es ? 'Cursos en vídeo' : 'Videocorsi', href: pref + '/videocorsi' }, { titolo: v.breve }]} descrizione={en ? `${v.titolo}. ${v.lezioni} lessons in Italian with PDFs and access to the corresponding subjects in English on this site.` : es ? `${v.titolo}. ${v.lezioni} clases en italiano con PDF y acceso a las asignaturas de la web en español.` : `${v.titolo}: ${v.lezioni} lezioni con video e PDF. L'acquisto sblocca in automatico sul sito ${sblocca.map((m) => m.breve).join(', ')}.`} lingua={lingua} seo={{ schema }}>
   <div class="testa-video" style={`--accento: ${v.colore}`}>
-    <p class="sopratitolo">{es ? 'Curso en vídeo · Vídeos y PDF en italiano' : 'Videocorso'}</p>
+    <p class="sopratitolo">{en ? "Video course · Videos and PDFs in Italian" : es ? 'Curso en vídeo · Vídeos y PDF en italiano' : 'Videocorso'}</p>
     <h1>{v.titolo}</h1>
     <p class="sommario">{v.sommario}</p>
-    <Presentazione lingua={lingua} titolo={es ? 'Clases impartidas por el ingeniero Carmine Tornincasa' : 'Le lezioni sono dell’Ing. Carmine Tornincasa'} />
+    <Presentazione lingua={lingua} titolo={en ? "Taught by Carmine Tornincasa, engineer" : es ? 'Clases impartidas por el ingeniero Carmine Tornincasa' : 'Le lezioni sono dell’Ing. Carmine Tornincasa'} />
     <ul class="fatti-video">
-      {es ? <><li><strong>{v.lezioni}</strong> clases</li>
+      {en ? <><li><strong>{v.lezioni}</strong> lessons</li>
+      <li>About <strong>{MINUTI_LEZIONE} minutes</strong> each</li>
+      <li>About <strong>{oreTotali(v)} hours</strong> in total</li>
+      <li>A <strong>PDF</strong> for each lesson</li></> : es ? <><li><strong>{v.lezioni}</strong> clases</li>
       <li><strong>{MINUTI_LEZIONE} min</strong> por clase aprox.</li>
       <li>Unas <strong>{oreTotali(v)} horas</strong> en total</li>
       <li>Un <strong>PDF</strong> por clase</li></> : <><li><strong>{v.lezioni}</strong> lezioni</li>
@@ -50,31 +55,43 @@ const schema = [{
   </div>
 
   <div class="sblocco-video" style={`--accento: ${v.colore}`}>
-    <p class="omaggio">{es ? <>Se incluye el acceso a la teoría y los ejercicios de {nomiMaterie} en español, sin coste adicional. Por separado, este material cuesta <strong>{materiale}&nbsp;€</strong>.</> : una
+    <p class="omaggio">{en ? <>Access to theory and exercises in English for {nomiMaterie} is included at no extra charge. This material costs <strong>€{materiale}</strong> separately.</> : es ? <>Se incluye el acceso a la teoría y los ejercicios de {nomiMaterie} en español, sin coste adicional. Por separado, este material cuesta <strong>{materiale}&nbsp;€</strong>.</> : una
       ? <>Comprando il videocorso si attiva in automatico anche la sezione di teoria ed esercizi collegata, senza spendere nulla in più. Questa sezione, che da sola costa <strong>{materiale}&nbsp;€</strong>, è quindi <strong>in omaggio</strong>.</>
       : <>Comprando il videocorso si attivano in automatico anche le sezioni di teoria ed esercizi collegate ({nomiMaterie}), senza spendere nulla in più. Queste sezioni, che da sole costano <strong>{materiale}&nbsp;€</strong>, sono quindi <strong>in omaggio</strong>.</>}</p>
-    {una && <p class="vedi-materia"><a href={`${pref}/${sblocca[0].slug}`}>{es ? "Ver una muestra gratuita" : "Guarda gratis un'anteprima della sezione"}</a></p>}
+    {una && <p class="vedi-materia"><a href={`${pref}/${sblocca[0].slug}`}>{en ? "Preview the subject for free" : es ? "Ver una muestra gratuita" : "Guarda gratis un'anteprima della sezione"}</a></p>}
   </div>
 
   <div class="riquadro-acquisto" style={`--accento: ${v.colore}`}>
-    <p class="prezzo"><strong>{v.prezzo} €</strong> <span>{es ? "pago único" : "una volta sola"}</span></p>
+    <p class="prezzo"><strong>{v.prezzo} €</strong> <span>{en ? "one-time payment" : es ? "pago único" : "una volta sola"}</span></p>
     {separato > v.prezzo && (
       <table class="conto-pacchetto">
-        {pacchetto.map((c) => <tr><td>{c.titolo}{es ? ", por separado" : ", venduto da solo"}</td><td>{c.prezzo} €</td></tr>)}
-        <tr class="totale"><td>{es ? "Ahorro al comprarlos juntos" : "Comprandoli insieme si risparmiano"}</td><td>{separato - v.prezzo} €</td></tr>
+        {pacchetto.map((c) => <tr><td>{c.titolo}{en ? ", bought separately" : es ? ", por separado" : ", venduto da solo"}</td><td>{c.prezzo} €</td></tr>)}
+        <tr class="totale"><td>{en ? "Savings when bought together" : es ? "Ahorro al comprarlos juntos" : "Comprandoli insieme si risparmiano"}</td><td>{separato - v.prezzo} €</td></tr>
       </table>
     )}
-    {materiale > 0 && <p class="risparmio-video">{es ? "Incluye la teoría y los ejercicios del sitio" : "Con la teoria e gli esercizi del sito in omaggio"}</p>}
-    <div id="azione"><p class="esito-modulo">Un momento…</p></div>
-    <p class="vedi-programma"><a href="#programma"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7.5 5.5h9M7.5 10h9M7.5 14.5h9"/><circle cx="3.8" cy="5.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="3.8" cy="10" r="0.9" fill="currentColor" stroke="none"/><circle cx="3.8" cy="14.5" r="0.9" fill="currentColor" stroke="none"/></svg>{es ? "Ver el temario antes de comprar" : "Vuoi vedere gli argomenti prima dell’acquisto? Guarda il programma"}</a></p>
-    <p class="metodi-pagamento">{es ? "Haz un único pago con uno de los métodos que ofrece Stripe." : "Paghi una volta sola tramite Stripe con uno dei metodi disponibili al momento del pagamento."}</p>
-    {sblocca.length > 0 && <p class="credito">{es ? <>¿Ya has comprado {nomiOppure}? Antes de pagar el curso en vídeo, escribe a Carmine por <a href={`https://wa.me/393885680393?text=${encodeURIComponent(`Hola, Carmine. Ya he comprado una asignatura y me gustaría consultar el descuento para el curso de ${v.breve}.`)}`} target="_blank" rel="noopener">WhatsApp</a>. Comprobará lo que ya pagaste, te enviará un enlace personal de Stripe con el importe acordado y activará el curso una vez recibido el pago. El botón de esta página aplica el precio completo.</> : <>Hai già acquistato {nomiOppure}? Prima di pagare il videocorso, scrivi a Carmine su <a href={`https://wa.me/393885680393?text=${encodeURIComponent(`Ciao Carmine, ho già comprato una materia del sito e vorrei lo sconto sul ${v.titolo}`)}`} target="_blank" rel="noopener">WhatsApp</a>. Carmine verifica quanto hai già pagato, ti invia un link Stripe personale per il prezzo concordato e attiva il videocorso dopo il pagamento. Il pulsante di acquisto su questa pagina applica il prezzo di listino.</>}</p>}
-    <p class="nota-termini">{es ? <>Al comprar aceptas las <a href="/termini?lingua=it">condiciones de uso (en italiano)</a>. El acceso a los vídeos y a las asignaturas es personal. No se permite compartir ni difundir el material.</> : <>Con l'acquisto accetti i <a href="/termini">termini d'uso</a>: l'accesso ai video e alle materie è personale e il materiale non può essere condiviso né diffuso.</>}</p>
+    {materiale > 0 && <p class="risparmio-video">{en ? "Includes the theory and exercises on this site" : es ? "Incluye la teoría y los ejercicios del sitio" : "Con la teoria e gli esercizi del sito in omaggio"}</p>}
+    <div id="azione"><p class="esito-modulo">{en ? 'Loading…' : 'Un momento…'}</p></div>
+    <p class="vedi-programma"><a href="#programma"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7.5 5.5h9M7.5 10h9M7.5 14.5h9"/><circle cx="3.8" cy="5.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="3.8" cy="10" r="0.9" fill="currentColor" stroke="none"/><circle cx="3.8" cy="14.5" r="0.9" fill="currentColor" stroke="none"/></svg>{en ? "Check the syllabus before you buy" : es ? "Ver el temario antes de comprar" : "Vuoi vedere gli argomenti prima dell’acquisto? Guarda il programma"}</a></p>
+    <p class="metodi-pagamento">{en ? "Pay once using one of the methods offered by Stripe." : es ? "Haz un único pago con uno de los métodos que ofrece Stripe." : "Paghi una volta sola tramite Stripe con uno dei metodi disponibili al momento del pagamento."}</p>
+    {sblocca.length > 0 && <p class="credito">{en ? <>Already bought {nomiOppure}? Before buying the video course, ask Carmine on <a href={`https://wa.me/393885680393?text=${encodeURIComponent(`Hi Carmine, I already own a subject and would like to ask about the ${v.breve} video course.`)}`} target="_blank" rel="noopener">WhatsApp</a> about credit for your previous purchase.</> : es ? <>¿Ya has comprado {nomiOppure}? Antes de pagar el curso en vídeo, escribe a Carmine por <a href={`https://wa.me/393885680393?text=${encodeURIComponent(`Hola, Carmine. Ya he comprado una asignatura y me gustaría consultar el descuento para el curso de ${v.breve}.`)}`} target="_blank" rel="noopener">WhatsApp</a>. Comprobará lo que ya pagaste, te enviará un enlace personal de Stripe con el importe acordado y activará el curso una vez recibido el pago. El botón de esta página aplica el precio completo.</> : <>Hai già acquistato {nomiOppure}? Prima di pagare il videocorso, scrivi a Carmine su <a href={`https://wa.me/393885680393?text=${encodeURIComponent(`Ciao Carmine, ho già comprato una materia del sito e vorrei lo sconto sul ${v.titolo}`)}`} target="_blank" rel="noopener">WhatsApp</a>. Carmine verifica quanto hai già pagato, ti invia un link Stripe personale per il prezzo concordato e attiva il videocorso dopo il pagamento. Il pulsante di acquisto su questa pagina applica il prezzo di listino.</>}</p>}
+    <p class="nota-termini">{en ? <>By purchasing you agree to the <a href="/en/termini">terms of use</a>. Video and subject access is for personal use only. You may not share or distribute the material.</> : es ? <>Al comprar aceptas las <a href="/es/termini">condiciones de uso</a>. El acceso a los vídeos y a las asignaturas es personal. No se permite compartir ni difundir el material.</> : <>Con l'acquisto accetti i <a href="/termini">termini d'uso</a>: l'accesso ai video e alle materie è personale e il materiale non può essere condiviso né diffuso.</>}</p>
   </div>
 
-  <ProgrammaVideocorso es={es} slug={v.slug} lezioni={v.lezioni} />
+  <ProgrammaVideocorso en={en} es={es} slug={v.slug} lezioni={v.lezioni} />
 
-  {es ? <><h2>Qué incluye</h2>
+  {en ? <><h2>What’s included</h2>
+  <ul class="cosa-include">
+    <li><strong>{v.lezioni} lessons</strong> of about {MINUTI_LEZIONE} minutes each, in the order Carmine teaches them.</li>
+    <li><strong>One PDF per lesson</strong> alongside the video.</li>
+    <li><strong>Worked examples with explanations</strong> to prepare for written and oral exams.</li>
+    <li><strong>For students of engineering, economics, physics, maths and related subjects</strong>, including beginners and those who find the subject challenging.</li>
+  </ul>
+  <h2>How to access the videos</h2>
+  <ol class="passi-video">
+    <li>After payment, your account will show a link to the course folder on Google Drive.</li>
+    <li>Request access with the same email address you use for this site. Carmine will approve the request as soon as possible.</li>
+    <li>The corresponding subjects on the site unlock when you pay. Access has no expiry date.</li>
+  </ol></> : es ? <><h2>Qué incluye</h2>
   <ul class="cosa-include">
     <li><strong>{v.lezioni} clases</strong> de unos {MINUTI_LEZIONE} minutos, en el orden en que las imparte Carmine.</li>
     <li><strong>Un PDF por clase</strong> junto al vídeo.</li>
@@ -102,16 +119,16 @@ const schema = [{
   </ol>
 
   </>}<div class="prova-video">
-    <p>{es ? <><strong>El temario cambia según la universidad.</strong> Antes de comprar, puedes preguntar a Carmine si el curso cubre el contenido de tu examen.</> : <><strong>Il programma cambia da un'università all'altra.</strong> Prima di comprare puoi scrivere a Carmine per verificare che il corso copra quello del tuo esame.</>}</p>
-    <a class="bottone-secondario" href={`https://wa.me/393885680393?text=${encodeURIComponent(es ? `Hola, Carmine. Me gustaría recibir información sobre el curso de ${v.breve}.` : `Ciao Carmine, vorrei informazioni sul ${v.titolo}`)}`} target="_blank" rel="noopener">{es ? "Escribe a Carmine por WhatsApp" : "Scrivi a Carmine su WhatsApp"}</a>
+    <p>{en ? <><strong>Course requirements vary between universities.</strong> Before you buy, ask Carmine whether this course covers your exam syllabus.</> : es ? <><strong>El temario cambia según la universidad.</strong> Antes de comprar, puedes preguntar a Carmine si el curso cubre el contenido de tu examen.</> : <><strong>Il programma cambia da un'università all'altra.</strong> Prima di comprare puoi scrivere a Carmine per verificare che il corso copra quello del tuo esame.</>}</p>
+    <a class="bottone-secondario" href={`https://wa.me/393885680393?text=${encodeURIComponent(en ? `Hi Carmine, I’d like to learn more about the ${v.breve} video course.` : es ? `Hola, Carmine. Me gustaría recibir información sobre el curso de ${v.breve}.` : `Ciao Carmine, vorrei informazioni sul ${v.titolo}`)}`} target="_blank" rel="noopener">{en ? "Message Carmine on WhatsApp" : es ? "Escribe a Carmine por WhatsApp" : "Scrivi a Carmine su WhatsApp"}</a>
   </div>
 
-  <h2>{es ? "Otros cursos en vídeo" : "Gli altri videocorsi"}</h2>
+  <h2>{en ? "Other video courses" : es ? "Otros cursos en vídeo" : "Gli altri videocorsi"}</h2>
   <ul class="altri-video">
-    {altri.map((x) => <li><a href={`${pref}/videocorsi/${x.slug}`} style={`--accento: ${x.colore}`}><span>{x.titolo}</span><span>{x.lezioni} {es ? 'clases' : 'lezioni'} · {x.prezzo} €</span></a></li>)}
+    {altri.map((x) => <li><a href={`${pref}/videocorsi/${x.slug}`} style={`--accento: ${x.colore}`}><span>{x.titolo}</span><span>{x.lezioni} {en ? "lessons" : es ? 'clases' : 'lezioni'} · {x.prezzo} €</span></a></li>)}
   </ul>
 
-  <script is:inline define:vars={{ slug: v.slug, chiave, es, pref }}>
+  <script is:inline define:vars={{ slug: v.slug, chiave, es, en, pref }}>
     (async () => {
       const azione = document.getElementById('azione');
       const qui = location.pathname;
@@ -120,25 +137,25 @@ const schema = [{
       const attivo = Boolean(rConf?.ok && (await rConf.json()).stripe);
 
       if (!io) {
-        azione.innerHTML = `<a class="bottone-primario" href="${pref}/accedi?nuovo=1&dopo=${encodeURIComponent(qui)}">${es ? "Crea una cuenta y compra" : "Crea un account e acquista"}</a>
-          <p class="nota-accesso">${es ? "¿Ya tienes una cuenta?" : "Hai già un account?"} <a href="${pref}/accedi?dopo=${encodeURIComponent(qui)}">${es ? "Inicia sesión" : "Accedi"}</a></p>`;
+        azione.innerHTML = `<a class="bottone-primario" href="${pref}/accedi?nuovo=1&dopo=${encodeURIComponent(qui)}">${en ? "Sign up and buy" : es ? "Crea una cuenta y compra" : "Crea un account e acquista"}</a>
+          <p class="nota-accesso">${en ? "Already have an account?" : es ? "¿Ya tienes una cuenta?" : "Hai già un account?"} <a href="${pref}/accedi?dopo=${encodeURIComponent(qui)}">${en ? "Sign in" : es ? "Inicia sesión" : "Accedi"}</a></p>`;
         return;
       }
       if (io.materie.includes(chiave)) {
-        azione.innerHTML = `<p class="stato-ok">${es ? "Ya tienes este curso en vídeo." : "Hai già questo videocorso."}</p><a class="bottone-primario" href="${pref}/account">${es ? "Ir a tu cuenta" : "Vai al tuo account"}</a>`;
+        azione.innerHTML = `<p class="stato-ok">${en ? "You already own this video course." : es ? "Ya tienes este curso en vídeo." : "Hai già questo videocorso."}</p><a class="bottone-primario" href="${pref}/account">${en ? "Go to your account" : es ? "Ir a tu cuenta" : "Vai al tuo account"}</a>`;
         return;
       }
       if (!attivo) {
-        azione.textContent = (es ? "El pago no está disponible en este momento. Inténtalo de nuevo más tarde." : "Il pagamento è temporaneamente indisponibile. Riprova tra poco.");
+        azione.textContent = (en ? "Payment is currently unavailable. Please try again later." : es ? "El pago no está disponible en este momento. Inténtalo de nuevo más tarde." : "Il pagamento è temporaneamente indisponibile. Riprova tra poco.");
         return;
       }
       const compra = document.createElement('a');
       compra.className = 'bottone-primario';
       compra.href = pref + '/acquisto?' + new URLSearchParams({ tipo: 'videocorso', slug });
-      compra.textContent = (es ? "Comprar el curso en vídeo" : "Acquista il videocorso");
+      compra.textContent = (en ? "Buy the video course" : es ? "Comprar el curso en vídeo" : "Acquista il videocorso");
       const conto = document.createElement('p');
       conto.className = 'nota-accesso';
-      conto.textContent = (es ? "Compra vinculada a tu cuenta " : "Acquisto collegato al tuo account ") + io.email + '.';
+      conto.textContent = (en ? "Purchase linked to your account " : es ? "Compra vinculada a tu cuenta " : "Acquisto collegato al tuo account ") + io.email + '.';
       azione.replaceChildren(compra, conto);
     })();
   </script>

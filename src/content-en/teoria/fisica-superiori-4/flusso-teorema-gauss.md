@@ -46,7 +46,7 @@ On a curved surface or in a varying field, take area elements small enough for b
 :::teorema{#gauss titolo="Total flux and enclosed charge"}
 For any closed surface oriented with outward normals, the total electric flux is
 $$
-\Phi_{E,\mathrm{chiusa}}=\frac{Q_{\mathrm{int}}}{\varepsilon_0},
+\Phi_{E,\mathrm{closed}}=\frac{Q_{\mathrm{int}}}{\varepsilon_0},
 \qquad
 \varepsilon_0=8.85\cdot10^{-12}\,\mathrm{C^2/(N\,m^2)}.
 $$
@@ -56,7 +56,7 @@ Here $Q_{\mathrm{int}}$ is the **algebraic sum** of the enclosed charges. Charge
 :::esempio{titolo="Signed net charge"}
 A closed surface encloses charges of $+4\,\mathrm{nC}$ and $-6\,\mathrm{nC}$. Their sum is $-2\,\mathrm{nC}$. Since $1\,\mathrm{nC}=10^{-9}\,\mathrm{C}$, the total flux is
 $$
-\Phi_{E,\mathrm{chiusa}}=
+\Phi_{E,\mathrm{closed}}=
 \frac{-2\cdot10^{-9}}{8.85\cdot10^{-12}}\,\mathrm{N\,m^2/C}
 \simeq -226\,\mathrm{N\,m^2/C}.
 $$
@@ -193,8 +193,8 @@ The field points toward the wire if $\lambda_q<0$. The model describes the centr
 Translations along the wire and rotations about it make every point on the curved side of a coaxial cylinder equivalent. Reflection in the plane perpendicular to the wire through the point rules out an axial component. Reflection in the plane containing both the wire and the point rules out a tangential component around the axis. The field is normal to the curved side and tangent to the end caps. Therefore
 $$
 \begin{aligned}
-\Phi_{\mathrm{basi}} &=0,\\[6pt]
-\Phi_{\mathrm{mantello}}&=E_r\,2\pi rL
+\Phi_{\mathrm{bases}} &=0,\\[6pt]
+\Phi_{\mathrm{lateral}}&=E_r\,2\pi rL
 =\frac{\lambda_qL}{\varepsilon_0}.
 \end{aligned}
 $$

@@ -241,7 +241,7 @@ If $k=\dfrac{AD}{AB}$ for nested triangles with $DE\parallel BC$, the small tria
 ## Scales and applications
 
 :::osservazione{#scale titolo="Lengths on paper and in reality"}
-A **scale** $1:N$, read "one to $N$", means that a length on the drawing is $\dfrac1N$ of the corresponding real length, with both lengths in the same unit. Thus $l_{\mathrm{reale}}=N\cdot l_{\mathrm{carta}}$.
+A **scale** $1:N$, read "one to $N$", means that a length on the drawing is $\dfrac1N$ of the corresponding real length, with both lengths in the same unit. Thus $l_{\mathrm{actual}}=N\cdot l_{\mathrm{map}}$.
 
 At scale $1:200$, a segment of $3\,\mathrm{cm}$ represents $200\cdot3=600\,\mathrm{cm}$, that is, $6\,\mathrm m$, because $1\,\mathrm m=100\,\mathrm{cm}$. The drawing and reality are similar figures with ratio $N$, so areas are in the ratio $1:N^2$, and converting an area uses the square of the factor.
 

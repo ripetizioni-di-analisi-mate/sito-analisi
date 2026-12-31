@@ -165,16 +165,16 @@ Las regiones situadas por encima del eje de tiempos contribuyen positivamente y 
 :::teorema{#frenata titolo="Tiempo de frenada y distancia de frenada"}
 Se considera un cuerpo que inicialmente se mueve en el sentido positivo con velocidad $v_0>0$ y que frena con aceleración constante $a<0$. Su velocidad es cero cuando se detiene, por lo que
 $$
-0=v_0+at_{\mathrm{arresto}},
+0=v_0+at_{\mathrm{parada}},
 \qquad
- t_{\mathrm{arresto}}=-\frac{v_0}{a}.
+ t_{\mathrm{parada}}=-\frac{v_0}{a}.
 $$
 Durante la frenada, la velocidad media es $\dfrac{v_0}{2}$, por lo que la distancia de frenada es
 $$
-s_{\mathrm{frenata}}=\frac{v_0}{2}\,t_{\mathrm{arresto}}
+s_{\mathrm{frenado}}=\frac{v_0}{2}\,t_{\mathrm{parada}}
 =-\frac{v_0^2}{2a}.
 $$
-Ambos resultados son positivos porque $a$ es negativa. Con $v_0=12\,\mathrm{m/s}$ y $a=-3\,\mathrm{m/s^2}$, se obtiene $t_{\mathrm{arresto}}=4\,\mathrm{s}$ y $s_{\mathrm{frenata}}=24\,\mathrm{m}$. Estas relaciones describen la frenada *hasta el instante en que el cuerpo se detiene*.
+Ambos resultados son positivos porque $a$ es negativa. Con $v_0=12\,\mathrm{m/s}$ y $a=-3\,\mathrm{m/s^2}$, se obtiene $t_{\mathrm{parada}}=4\,\mathrm{s}$ y $s_{\mathrm{frenado}}=24\,\mathrm{m}$. Estas relaciones describen la frenada *hasta el instante en que el cuerpo se detiene*.
 :::
 
 :::attenzione{titolo="El intervalo en el que se aplica la ecuación"}

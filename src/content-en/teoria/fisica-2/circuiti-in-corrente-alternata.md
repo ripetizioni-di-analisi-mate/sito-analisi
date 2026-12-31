@@ -86,7 +86,7 @@ The equation $\ddot{x} + 2\gamma\dot{x} + \omega_0^2 x = 0$, with $\gamma > 0$ a
 Consider a capacitor of capacitance $C$ with initial charge $Q_0$ that discharges through an inductor of inductance $L$ and a resistor of resistance $R$, connected in series. The charge satisfies the equation
 $$
 L\,\frac{d^2 q}{dt^2} + R\,\frac{dq}{dt} + \frac{q}{C} = 0 ,
-\qquad\text{cioè}\qquad
+\qquad\text{that is}\qquad
 \ddot{q} + 2\gamma\,\dot{q} + \omega_0^2\, q = 0 ,
 \qquad
 \gamma = \frac{R}{2L} , \quad \omega_0 = \frac{1}{\sqrt{LC}} .
@@ -379,7 +379,7 @@ with the sign fixed by the winding direction, and the same ratio holds between t
 :::osservazione{#trasporto-energia titolo="High-voltage transmission of electrical energy"}
 A power plant that sends the power $P$ along a line of resistance $R_\ell$, with rms voltage $V$ and power factor $1$, drives the rms current $I = \dfrac{P}{V}$ through the line and loses in it the power
 $$
-P_{\text{persa}} = R_\ell\, I^2 = \frac{R_\ell\, P^2}{V^2} .
+P_{\text{loss}} = R_\ell\, I^2 = \frac{R_\ell\, P^2}{V^2} .
 $$
 For the same transmitted power, the losses are inversely proportional to the square of the voltage. For $P = 1{,}0\,\mathrm{MW}$ and $R_\ell = 5{,}0\,\Omega$, $50\,\mathrm{kW}$ are lost at $10\,\mathrm{kV}$ and only $500\,\mathrm{W}$ at $100\,\mathrm{kV}$. For this reason electrical energy is transmitted at high voltage; transformers step up the voltage at the output of the power plant and step it down near the users, and the possibility of doing so is one of the reasons why the distribution grid operates in alternating current.
 :::

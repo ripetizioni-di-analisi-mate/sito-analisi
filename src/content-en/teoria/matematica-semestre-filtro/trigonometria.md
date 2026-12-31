@@ -54,8 +54,8 @@ A full turn measures $360^\circ$. In a circle of radius $r>0$, a central angle s
 The circumference is $2\pi r$, so a full turn measures $2\pi\,\mathrm{rad}$. A straight angle therefore measures $180^\circ=\pi\,\mathrm{rad}$. The two measures describe the same angle. The ratio of the radian measure to the degree measure is therefore constant.
 $$
 \begin{aligned}
-\theta_{\mathrm{rad}}&=\theta_{\mathrm{gradi}}\frac{\pi}{180},\\[6pt]
-\theta_{\mathrm{gradi}}&=\theta_{\mathrm{rad}}\frac{180}{\pi}.
+\theta_{\mathrm{rad}}&=\theta_{\mathrm{deg}}\frac{\pi}{180},\\[6pt]
+\theta_{\mathrm{deg}}&=\theta_{\mathrm{rad}}\frac{180}{\pi}.
 \end{aligned}
 $$
 :::

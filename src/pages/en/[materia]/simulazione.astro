@@ -1,4 +1,7 @@
 ---
+import SimulazioneTolcI from '../../../viste/SimulazioneTolcI.astro';
+import SimulazioneTiec from '../../../viste/SimulazioneTiec.astro';
+import SimulazioneConcorsi from '../../../viste/SimulazioneConcorsi.astro';
 import Simulazione from '../../../viste/Simulazione.astro';
 import SimulazioneBocconi from '../../../viste/SimulazioneBocconi.astro';
 import { BOCCONI } from '../../../data/bocconi.mjs';
@@ -10,5 +13,7 @@ export async function getStaticPaths() {
     .map((m) => ({ params: { materia: m.slug } }));
 }
 const materia = Astro.params.materia!;
+const concorso = MATERIE.find((m) => m.slug === materia)?.gruppo === 'Concorsi';
+const lingua = "en";
 ---
-{materia === BOCCONI.slug ? <SimulazioneBocconi lingua="en" /> : <Simulazione lingua="en" materia={materia} />}
+{materia === BOCCONI.slug ? <SimulazioneBocconi lingua={lingua} /> : materia === 'tiec' ? <SimulazioneTiec lingua={lingua} /> : ['tolc-i', 'tolc-s', 'tolc-e'].includes(materia) ? <SimulazioneTolcI materia={materia} lingua={lingua} /> : concorso ? <SimulazioneConcorsi materia={materia} lingua={lingua} /> : <Simulazione lingua={lingua} materia={materia} />}

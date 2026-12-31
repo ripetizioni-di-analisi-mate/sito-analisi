@@ -53,6 +53,14 @@ As $h \to 0$ the point $(x_0 + h, f(x_0 + h))$ approaches $(x_0, f(x_0))$ and th
 
 :::
 
+:::esempio{titolo="Instantaneous velocity as a derivative"}
+A particle moves along a straight line, and $s(t)$ gives its position at time $t$. Between times $t_0$ and $t_0 + h$ its displacement is $s(t_0 + h) - s(t_0)$. Its **average velocity** over that time interval is the difference quotient
+$$
+\frac{s(t_0 + h) - s(t_0)}{h} .
+$$
+The **instantaneous velocity** at time $t_0$ is the limit of the average velocity as $h \to 0$, that is, the derivative $v(t_0) = s'(t_0)$. Similarly, **acceleration** is the derivative of velocity, $a(t_0) = v'(t_0)$. For a body in free fall starting from rest, the distance fallen is $s(t) = \dfrac{1}{2}\, g\, t^2$, where $g$ is constant. Since the derivative of $t^2$ is $2t$, the velocity is $v(t) = g\,t$ and the acceleration is $a(t) = g$. In general, if a quantity $y$ depends on a quantity $x$, the derivative $y'(x_0)$ is the **rate of change** of $y$ with respect to $x$ at $x_0$. For example, power is the derivative of energy with respect to time, and electric current is the derivative of charge with respect to time.
+:::
+
 ## Differentiability and continuity
 
 ::::teorema{#derivabile-implica-continua titolo="Differentiable implies continuous"}
@@ -94,7 +102,7 @@ $$
 \begin{gathered}
 (f + g)'(x) = f'(x) + g'(x), \qquad (c\,f)'(x) = c\, f'(x), \\[6pt]
 (f\,g)'(x) = f'(x)\, g(x) + f(x)\, g'(x), \\[6pt]
-\left( \frac{f}{g} \right)'(x) = \frac{f'(x)\, g(x) - f(x)\, g'(x)}{g(x)^2} \quad \text{se } g(x) \neq 0 .
+\left( \frac{f}{g} \right)'(x) = \frac{f'(x)\, g(x) - f(x)\, g'(x)}{g(x)^2} \quad \text{if } g(x) \neq 0 .
 \end{gathered}
 $$
 With these rules and the table of elementary derivatives, every function built with the four operations can be differentiated *without* going back to the definition.
@@ -113,13 +121,29 @@ As $h \to 0$ the difference quotient of $f$ tends to $f'(x)$ and that of $g$ to 
 If $f$ is differentiable at $x_0$, then $f$ is continuous at $x_0$.
 :::
 
-:::teorema{#derivata-della-composta titolo="Derivative of a composite function"}
+::::teorema{#derivata-della-composta titolo="Derivative of a composite function"}
 If $g$ is differentiable at $x$ and $f$ is differentiable at $g(x)$, then $f \circ g$ is differentiable at $x$ and
 $$
 (f \circ g)'(x) = f'(g(x)) \cdot g'(x) .
 $$
 One differentiates the **outer function** leaving the argument unchanged, then multiplies by the **derivative of the argument**: the derivative of $e^{x^2}$ is $e^{x^2} \cdot 2x$. With repeated compositions the rule is applied **in a chain**, from the outside in.
+
+:::dimostrazione
+Set $y_0 = g(x)$. We write the increment of $f$ as the product of the increment of its argument and a function that tends to $f'(y_0)$. This avoids dividing by $g(x + h) - g(x)$, which may vanish. Define
+$$
+\varphi(y) =
+\begin{cases}
+\dfrac{f(y) - f(y_0)}{y - y_0} & \text{if } y \neq y_0 \\[10pt]
+f'(y_0) & \text{if } y = y_0
+\end{cases}
+$$
+Since $f$ is differentiable at $y_0$, we have $\varphi(y) \to f'(y_0) = \varphi(y_0)$ as $y \to y_0$, so $\varphi$ is **continuous** at $y_0$. Moreover, for every $y$ we have $f(y) - f(y_0) = \varphi(y)\,(y - y_0)$. For $y \neq y_0$ this follows from the definition of $\varphi$, and for $y = y_0$ both sides are zero. Taking $y = g(x + h)$ and dividing by $h \neq 0$ gives
+$$
+\frac{f(g(x + h)) - f(g(x))}{h} = \varphi(g(x + h)) \cdot \frac{g(x + h) - g(x)}{h} .
+$$
+The function $g$ is differentiable at $x$ and therefore continuous at $x$. Thus $g(x + h) \to y_0$ as $h \to 0$. Since $\varphi$ is continuous at $y_0$, we have $\varphi(g(x + h)) \to \varphi(y_0) = f'(g(x))$. The second factor tends to $g'(x)$. By the **limit laws**, the difference quotient of $f \circ g$ tends to $f'(g(x)) \cdot g'(x)$.
 :::
+::::
 
 :::teorema{#derivata-dell-inversa titolo="Derivative of the inverse function"}
 Let $f$ be invertible and differentiable at $x_0$ with $f'(x_0) \neq 0$, with inverse $f^{-1}$ continuous at $y_0 = f(x_0)$. Then $f^{-1}$ is **differentiable** at $y_0$ and
@@ -214,7 +238,7 @@ from $g'(c) = 0$ it follows that $f'(c) = \dfrac{f(b) - f(a)}{b - a}$.
 If $f$ is continuous on $[a, b]$, differentiable on $(a, b)$ and $f(a) = f(b)$, then there exists $c \in (a, b)$ with $f'(c) = 0$.
 :::
 
-:::teorema{#teorema-di-cauchy titolo="Cauchy's mean value theorem"}
+::::teorema{#teorema-di-cauchy titolo="Cauchy's mean value theorem"}
 Let $f$ and $g$ be continuous on $[a, b]$ and differentiable on $(a, b)$. Then there exists $c \in (a, b)$ such that
 $$
 \bigl( f(b) - f(a) \bigr)\, g'(c) = \bigl( g(b) - g(a) \bigr)\, f'(c) .
@@ -223,8 +247,24 @@ If moreover $g'(x) \neq 0$ on $(a, b)$, then $g(b) \neq g(a)$ by **Rolle's theor
 $$
 \frac{f'(c)}{g'(c)} = \frac{f(b) - f(a)}{g(b) - g(a)} .
 $$
-For $g(x) = x$ one recovers the **mean value theorem**. The proof applies Rolle's theorem to the function $h(x) = \bigl( f(b) - f(a) \bigr) g(x) - \bigl( g(b) - g(a) \bigr) f(x)$. Cauchy's mean value theorem is the step through which L'Hôpital's rule is proved.
+Taking $g(x) = x$ recovers the **mean value theorem**. Cauchy's theorem is a key step in proving L'Hôpital's rule.
+
+:::dimostrazione
+The function
+$$
+h(x) = \bigl( f(b) - f(a) \bigr)\, g(x) - \bigl( g(b) - g(a) \bigr)\, f(x)
+$$
+is continuous on $[a, b]$ and differentiable on $(a, b)$ because it is a linear combination of $f$ and $g$. Expanding the products shows that its values at the endpoints agree.
+$$
+h(a) = f(b)\, g(a) - g(b)\, f(a) = h(b) .
+$$
+The hypotheses of **Rolle's theorem** hold, so there is a point $c \in (a, b)$ with $h'(c) = 0$. In other words,
+$$
+\bigl( f(b) - f(a) \bigr)\, g'(c) - \bigl( g(b) - g(a) \bigr)\, f'(c) = 0 ,
+$$
+which gives the first equality. Now suppose $g'(x) \neq 0$ on $(a, b)$. If $g(b) = g(a)$, Rolle's theorem applied to $g$ would give a point in $(a, b)$ at which $g'$ vanishes, contradicting the hypothesis. Thus $g(b) \neq g(a)$. Dividing by $g'(c)\, \bigl( g(b) - g(a) \bigr)$ gives the second equality.
 :::
+::::
 
 ## Consequences of the mean value theorem
 
@@ -265,14 +305,46 @@ The hypothesis that the domain is an interval *cannot* be dropped: $f(x) = \dfra
 Let $f$ be continuous at $x_0$ and differentiable in a neighborhood of $x_0$, except possibly at $x_0$. If $f'(x) \to L \in \mathbb{R}$ as $x \to x_0$, then $f$ is **differentiable** at $x_0$ and $f'(x_0) = L$; the version with one-sided limits gives the one-sided derivatives. It is proved by applying the **mean value theorem** on the interval with endpoints $x_0$ and $x$. This criterion is used to study the differentiability of piecewise functions: one differentiates each expression and computes the one-sided limits of the derivative at the junction points. If the limit of $f'$ does not exist, the criterion **gives no information** and one goes back to the difference quotient.
 :::
 
+:::definizione{#funzione-lipschitziana titolo="Lipschitz continuity"}
+A function $f : I \to \mathbb{R}$, where $I$ is an interval, is **Lipschitz continuous** on $I$ if there is a constant $K \geq 0$ such that
+$$
+|f(x_1) - f(x_2)| \leq K\,|x_1 - x_2| \qquad \text{for every } x_1, x_2 \in I .
+$$
+Any $K$ with this property is a **Lipschitz constant** for $f$. For $x_1 \neq x_2$ the condition is $\left| \dfrac{f(x_1) - f(x_2)}{x_1 - x_2} \right| \leq K$, so the absolute values of the slopes of all secant lines to the graph are bounded by $K$. A Lipschitz function is **continuous** because $|f(x) - f(x_0)| \leq K\,|x - x_0|$ implies $f(x) \to f(x_0)$ as $x \to x_0$. A Lipschitz function need not be differentiable. For example, $|x|$ is Lipschitz continuous on $\mathbb{R}$ with $K = 1$ by the inequality $\bigl|\, |x_1| - |x_2| \,\bigr| \leq |x_1 - x_2|$, but it is not differentiable at $0$. Lipschitz continuity is a hypothesis in the existence and uniqueness theorem for the initial value problem for differential equations.
+:::
+
+::::teorema{#lipschitzianita-e-derivata titolo="Bounded derivatives and Lipschitz continuity"}
+Let $f$ be differentiable on an interval $I$ and let $K \geq 0$. Then $f$ is Lipschitz continuous on $I$ with constant $K$ *if and only if*
+$$
+|f'(x)| \leq K \qquad \text{for every } x \in I .
+$$
+This criterion reduces the problem to bounding the derivative. Since $|\cos x| \leq 1$, the function $\sin x$ is Lipschitz continuous on $\mathbb{R}$ with $K = 1$, which gives $|\sin x_1 - \sin x_2| \leq |x_1 - x_2|$. The derivative of $x^2$ is $2x$. Its absolute value is bounded by $2$ on $[-1, 1]$ and unbounded on $\mathbb{R}$. Thus $x^2$ is Lipschitz continuous on $[-1, 1]$ with $K = 2$ and **fails to be Lipschitz continuous** on $\mathbb{R}$.
+
+:::dimostrazione
+Suppose $|f'(x)| \leq K$ on $I$ and let $x_1 < x_2$ be points in $I$. By the **mean value theorem** on $[x_1, x_2]$ there exists $c \in (x_1, x_2)$ such that $f(x_2) - f(x_1) = f'(c)\,(x_2 - x_1)$, so
+$$
+|f(x_2) - f(x_1)| = |f'(c)|\,|x_2 - x_1| \leq K\,|x_2 - x_1| .
+$$
+Conversely, suppose $f$ is Lipschitz continuous with constant $K$ and let $x_0 \in I$. For every $x \in I$ with $x \neq x_0$, the difference quotient satisfies $\left| \dfrac{f(x) - f(x_0)}{x - x_0} \right| \leq K$. As $x \to x_0$, the quotient tends to $f'(x_0)$ and its absolute value tends to $|f'(x_0)|$. Since a non-strict inequality is preserved in the limit, $|f'(x_0)| \leq K$.
+:::
+::::
+
+:::attenzione
+A continuous function on a closed, bounded interval *need not* be Lipschitz continuous. For $f(x) = \sqrt{x}$ on $[0, 1]$, the difference quotient at the points $0$ and $x > 0$ is
+$$
+\frac{\sqrt{x} - \sqrt{0}}{x - 0} = \frac{1}{\sqrt{x}} ,
+$$
+and tends to $+\infty$ as $x \to 0^{+}$. Thus no constant $K$ satisfies the definition. Consistently with the criterion, the derivative $\dfrac{1}{2\sqrt{x}}$ is unbounded on $(0, 1]$.
+:::
+
 ## L'Hôpital's rule
 
-:::teorema{#de-l-hopital titolo="L'Hôpital's rule"}
+::::teorema{#de-l-hopital titolo="L'Hôpital's rule"}
 Let $x_0 \in \mathbb{R} \cup \{\pm\infty\}$ and let $U$ be a neighborhood of $x_0$. If
 $$
 \begin{cases}
-f \text{ e } g \text{ derivabili in } U \setminus \{x_0\}, \text{ con } g'(x) \neq 0 \text{ in } U \setminus \{x_0\} \\[4pt]
-f(x) \to 0 \text{ e } g(x) \to 0 \text{ per } x \to x_0, \text{ oppure } |f(x)| \to +\infty \text{ e } |g(x)| \to +\infty \\[4pt]
+f \text{ and } g \text{ differentiable on } U \setminus \{x_0\}, \text{ with } g'(x) \neq 0 \text{ in } U \setminus \{x_0\} \\[4pt]
+f(x) \to 0 \text{ and } g(x) \to 0 \text{ as } x \to x_0, \text{ or } |f(x)| \to +\infty \text{ and } |g(x)| \to +\infty \\[4pt]
 \displaystyle \lim_{x \to x_0} \frac{f'(x)}{g'(x)} = L \in \mathbb{R} \cup \{\pm\infty\}
 \end{cases}
 $$
@@ -280,7 +352,23 @@ then
 $$
 \lim_{x \to x_0} \frac{f(x)}{g(x)} = L .
 $$
-The same holds for one-sided limits. The theorem is used on the **indeterminate forms** $\dfrac{0}{0}$ and $\dfrac{\infty}{\infty}$; the forms $0 \cdot \infty$ and $\infty - \infty$ are reduced to them by algebraic transformations, the exponential forms $1^{\infty}$, $0^{0}$, $\infty^{0}$ by writing $f(x)^{g(x)} = e^{g(x) \ln f(x)}$. The proof uses Cauchy's mean value theorem and is omitted. This theorem is used to prove the **hierarchy of growth rates** stated in the chapter on limits.
+The same holds for one-sided limits. The rule applies to the **indeterminate forms** $\dfrac{0}{0}$ and $\dfrac{\infty}{\infty}$. Algebraic manipulations reduce $0 \cdot \infty$ and $\infty - \infty$ to these forms, while the exponential forms $1^{\infty}$, $0^{0}$ and $\infty^{0}$ can be treated by writing $f(x)^{g(x)} = e^{g(x) \ln f(x)}$. We prove the rule using Cauchy's mean value theorem for the form $\dfrac{0}{0}$ with $x_0$ finite. L'Hôpital's rule also proves the **hierarchy of growth rates** stated in the chapter on limits.
+
+:::dimostrazione
+Let $x_0 \in \mathbb{R}$, with $f(x) \to 0$ and $g(x) \to 0$ as $x \to x_0$. The limit of the quotient is independent of the function values at $x_0$, so we may set $f(x_0) = g(x_0) = 0$. This makes $f$ and $g$ **continuous** at $x_0$. Take $x \in U$ with $x > x_0$. Both functions are continuous on $[x_0, x]$ and differentiable on $(x_0, x)$, where $g'$ never vanishes. By **Cauchy's mean value theorem**, there exists $c_x \in (x_0, x)$ such that
+$$
+\frac{f(x)}{g(x)} = \frac{f(x) - f(x_0)}{g(x) - g(x_0)} = \frac{f'(c_x)}{g'(c_x)} .
+$$
+Let $V$ be a neighborhood of $L$, that is, an interval $(L - \varepsilon, L + \varepsilon)$ if $L$ is finite or a half-line if $L = \pm\infty$. By the hypothesis on the limit of $\dfrac{f'}{g'}$, there is a $\delta > 0$ such that $\dfrac{f'(t)}{g'(t)} \in V$ for every $t$ satisfying $0 < |t - x_0| < \delta$. If $x_0 < x < x_0 + \delta$, then $c_x$ also satisfies $x_0 < c_x < x_0 + \delta$, so
+$$
+\frac{f(x)}{g(x)} = \frac{f'(c_x)}{g'(c_x)} \in V .
+$$
+By the definition of a limit, $\dfrac{f(x)}{g(x)} \to L$ as $x \to x_0^{+}$. For $x < x_0$, the same argument on $[x, x_0]$ gives the same limit from the left. Thus the limit as $x \to x_0$ exists and equals $L$. The case $x_0 = \pm\infty$ reduces to the one just proved by the substitution $x = \dfrac{1}{t}$. The case $\dfrac{\infty}{\infty}$ also follows from Cauchy's mean value theorem with a longer estimate, which we omit.
+:::
+::::
+
+:::richiamo{titolo="Cauchy's mean value theorem"}
+If $f$ and $g$ are continuous on $[a, b]$ and differentiable on $(a, b)$, with $g'(x) \neq 0$ on $(a, b)$, there exists $c \in (a, b)$ such that $\dfrac{f'(c)}{g'(c)} = \dfrac{f(b) - f(a)}{g(b) - g(a)}$.
 :::
 
 :::esempio
@@ -358,7 +446,7 @@ $$
 \begin{gathered}
 o(x^n) + o(x^n) = o(x^n) , \qquad c \cdot o(x^n) = o(x^n) , \\[6pt]
 x^m \cdot o(x^n) = o(x^{m+n}) , \qquad o(x^m) \cdot o(x^n) = o(x^{m+n}) , \\[6pt]
-o(x^m) = o(x^n) \quad \text{per } m > n .
+o(x^m) = o(x^n) \quad \text{for } m > n .
 \end{gathered}
 $$
 Each equality is read *from left to right*: the sum of two quantities negligible with respect to $x^n$ is negligible with respect to $x^n$, and likewise for the others. The last rule **lowers the order** of a remainder to match it with the other terms. In composite functions one substitutes the **expansion of the inner function** for the variable of the outer expansion, as the worked examples on expansions of composite functions show.

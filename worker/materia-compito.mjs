@@ -3,12 +3,12 @@
 // sulla scelta dello studente quando il testo non consente di distinguerle.
 const normalizza = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const TITOLI = {
-  'analisi-1': /\banalisi\s+(?:matematica\s+)?(?:i|1|uno|prima)\b/,
-  'analisi-2': /\banalisi\s+(?:matematica\s+)?(?:ii|2|due|seconda)\b/,
-  'algebra-lineare': /\balgebra\s+lineare\b|\bgeometria\s+analitica\b/,
-  'fisica-1': /\bfisica\s+(?:generale\s+)?(?:i|1|uno|prima)\b/,
-  'fisica-2': /\bfisica\s+(?:generale\s+)?(?:ii|2|due|seconda)\b/,
-  'matematica-generale': /\bmatematica\s+(?:generale|per\s+economia)\b/,
+  'analisi-1': /\b(?:analisis?\s+(?:matematic[ao]\s+)?|(?:calculus|calculo|mathematical analysis)\s+)(?:i|1|uno|prima)\b/,
+  'analisi-2': /\b(?:analisis?\s+(?:matematic[ao]\s+)?|(?:calculus|calculo|mathematical analysis)\s+)(?:ii|2|due|segunda|seconda)\b/,
+  'algebra-lineare': /\b(?:algebra\s+linea(?:re|l)|linear\s+algebra)\b|\bgeometria\s+analitica\b/,
+  'fisica-1': /\b(?:fisica\s+(?:generale?\s+)?|(?:general\s+)?physics\s+)(?:i|1|uno|prima)\b/,
+  'fisica-2': /\b(?:fisica\s+(?:generale?\s+)?|(?:general\s+)?physics\s+)(?:ii|2|due|seconda)\b/,
+  'matematica-generale': /\b(?:matematicas?\s+(?:generale?s?|per\s+economia|para\s+economia)|general mathematics|mathematics for economics)\b/,
 };
 const INDIZI = {
   'analisi-1': [/\blimit[ei]\b|\\lim\b/, /\bderivat[ae]\b/, /\b(?:integral[ei]|primitiv[ae])\b|\\int\b/, /\bstudio (?:completo )?(?:di |della )?funzion/, /\bserie\s+(?:numeric|a segni|a termini)/],
@@ -22,8 +22,8 @@ const INDIZI = {
 export function riconosciMateriaCompito(testo, scelta, abilitate) {
   const t = normalizza(testo);
   // Non trasformare in esame universitario un documento di un altro percorso.
-  if (/\b(?:tolc|liceo|scuola superiore|semestre filtro|test d.ingresso|concorso pubblico)\b/.test(t.slice(0, 500))) return { materia: scelta, fonte: null };
-  if (/\b(?:analisi(?: matematica)?|fisica(?: generale)?)\s+(?:i|1)\s*(?:e|\/|-)\s*(?:ii|2)\b/.test(t.slice(0, 1200))) return { materia: scelta, fonte: null };
+  if (/\b(?:tolc|liceo|scuola superiore|semestre filtro|test d.ingresso|concorso pubblico|high school|entrance (?:test|exam)|prueba de acceso|bachillerato|oposiciones)\b/.test(t.slice(0, 500))) return { materia: scelta, fonte: null };
+  if (/\b(?:analisis?(?: matematic[ao])?|fisica(?: generale?)?|calculus|calculo|mathematical analysis|physics)\s+(?:i|1)\s*(?:e|and|y|\/|-)\s*(?:ii|2)\b/.test(t.slice(0, 1200))) return { materia: scelta, fonte: null };
   const titoli = Object.entries(TITOLI).filter(([slug, re]) => abilitate.includes(slug) && re.test(t.slice(0, 1200)));
   if (titoli.length === 1) return { materia: titoli[0][0], fonte: 'titolo' };
   if (titoli.length > 1) return { materia: scelta, fonte: null };

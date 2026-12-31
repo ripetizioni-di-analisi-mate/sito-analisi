@@ -116,7 +116,7 @@ that is, $|f(x) - L| < \varepsilon$.
 :::teorema{#limitata-per-infinitesima titolo="Product of a bounded function and an infinitesimal function"}
 If $|f(x)| \leq C$ in a neighborhood of $x_0$ and $g(x) \to 0$, then $f(x)\,g(x) \to 0$. This follows from the **squeeze theorem**: $0 \leq |f(x) g(x)| \leq C\,|g(x)| \to 0$.
 $$
-\lim_{x \to +\infty} \frac{\sin x}{x} = 0 \qquad\text{perché } |\sin x| \leq 1 \text{ e } \frac{1}{x} \to 0 .
+\lim_{x \to +\infty} \frac{\sin x}{x} = 0 \qquad\text{because } |\sin x| \leq 1 \text{ and } \frac{1}{x} \to 0 .
 $$
 The limit of $\sin x$ as $x \to +\infty$ does not exist; the theorem requires *only* that $\sin x$ be **bounded**.
 
@@ -131,7 +131,7 @@ If $f(x) \to L$ and $g(x) \to M$ with $L, M \in \mathbb{R}$, then
 $$
 \begin{gathered}
 f(x) + g(x) \to L + M, \qquad f(x)\,g(x) \to L M, \\[4pt]
-\frac{f(x)}{g(x)} \to \frac{L}{M} \quad \text{se } M \neq 0 .
+\frac{f(x)}{g(x)} \to \frac{L}{M} \quad \text{if } M \neq 0 .
 \end{gathered}
 $$
 With infinite limits the following rules hold ($L \in \mathbb{R}$; $0^{+}$ denotes a quantity that tends to $0$ while remaining positive; the cases with the signs changed are symmetric):
@@ -348,7 +348,7 @@ They hold for $f$ continuous on a closed and bounded interval $[a, b]$; without 
 ::::teorema{#teorema-degli-zeri titolo="Bolzano's theorem"}
 If $f$ is continuous on $[a, b]$ and $f(a)\, f(b) < 0$, there exists $c \in (a, b)$ with $f(c) = 0$. It guarantees a solution of $f(x) = 0$ *without* solving the equation: it locates the roots of equations that cannot be solved algebraically, such as $x = \cos x$, and counts the zeros in curve sketching.
 $$
-x^3 + x - 1 = 0 \text{ ha una soluzione in } (0, 1): \quad f(0) = -1 < 0, \ f(1) = 1 > 0 .
+x^3 + x - 1 = 0 \text{ has a solution in } (0, 1): \quad f(0) = -1 < 0, \ f(1) = 1 > 0 .
 $$
 
 ::grafico{f="x^3+x-1" xmin=-0.5 xmax=1.5 ymin=-2 ymax=2 punti="0,-1,pieno;1,1,pieno;0.6823,0,pieno,c" titolo="$f(x) = x^3 + x - 1$ is continuous, $f(0) = -1 < 0$ and $f(1) = 1 > 0$: the graph crosses the $x$-axis at a point $c \in (0, 1)$"}
@@ -369,11 +369,60 @@ Without continuity the theorem **does not apply**: $f(x) = -1$ for $x \in [0, 1)
 
 :::
 
-:::teorema{#teorema-di-weierstrass titolo="Extreme value theorem"}
-If $f$ is continuous on $[a, b]$, it attains a **maximum and a minimum**: there exist $x_m, x_M \in [a, b]$ with $f(x_m) \leq f(x) \leq f(x_M)$ for every $x \in [a, b]$. It guarantees that the maximum and minimum problem on a closed and bounded interval has a solution; differential calculus establishes where to look for it. The proof, which uses the Bolzano-Weierstrass theorem on sequences, is not included.
+::::teorema{#metodo-di-bisezione titolo="Bisection method"}
+Let $f$ be continuous on $[a, b]$ with $f(a)\, f(b) < 0$. Set $a_0 = a$ and $b_0 = b$. For each $n \geq 0$, compute the midpoint
+$$
+c_n = \frac{a_n + b_n}{2} .
+$$
+If $f(c_n) = 0$, then $c_n$ is a zero of $f$ and the procedure stops. Otherwise, $f$ has opposite signs at the endpoints of *exactly one* of the intervals $[a_n, c_n]$ and $[c_n, b_n]$. Take this interval as $[a_{n+1}, b_{n+1}]$. If the procedure never stops, the sequences $(a_n)$ and $(b_n)$ converge to the same point $\xi \in [a, b]$, with $f(\xi) = 0$ and
+$$
+|c_n - \xi| \leq \frac{b - a}{2^{n+1}} \qquad \text{for every } n .
+$$
+The method approximates a zero to any desired accuracy. Each step halves the error bound. To determine how many steps guarantee an error less than $\varepsilon$, solve $\dfrac{b - a}{2^{n+1}} < \varepsilon$. The argument also gives a second proof of the existence of a zero.
+
+:::dimostrazione
+By construction, for every $n$ we have
+$$
+a_n \leq a_{n+1} \leq b_{n+1} \leq b_n , \qquad b_n - a_n = \frac{b - a}{2^n} , \qquad f(a_n)\, f(b_n) < 0 .
+$$
+The sequence $(a_n)$ is nondecreasing and bounded above by $b$, while $(b_n)$ is nonincreasing and bounded below by $a$. Both converge by the **monotone convergence theorem**. Let $\xi$ and $\eta$ be their limits. Since $b_n - a_n \to 0$, we have $\eta - \xi = 0$. Thus both sequences have the same limit $\xi$, which belongs to $[a, b]$. The function $f$ is continuous at $\xi$, so $f(a_n) \to f(\xi)$ and $f(b_n) \to f(\xi)$. The product $f(a_n)\, f(b_n)$ therefore tends to $f(\xi)^2$. Every term of the product sequence is negative, so its limit satisfies $f(\xi)^2 \leq 0$ and hence $f(\xi) = 0$. Finally, $\xi$ and $c_n$ both belong to $[a_n, b_n]$, and $c_n$ is its midpoint, so
+$$
+|c_n - \xi| \leq \frac{b_n - a_n}{2} = \frac{b - a}{2^{n+1}} .
+$$
+:::
+::::
+
+:::richiamo{titolo="Monotone convergence theorem"}
+Every bounded monotone sequence converges.
+:::
+
+:::esempio{titolo="Approximating a square root"}
+The number $\sqrt{2}$ is the positive zero of the continuous function $f(x) = x^2 - 2$, with $f(1) = -1 < 0$ and $f(2) = 2 > 0$. Applying bisection on $[1, 2]$ gives
+$$
+\begin{aligned}
+c_0 &= \frac{3}{2} , & f(c_0) &= \frac{1}{4} > 0 , & [a_1, b_1] &= \left[ 1, \frac{3}{2} \right] \\[8pt]
+c_1 &= \frac{5}{4} , & f(c_1) &= -\frac{7}{16} < 0 , & [a_2, b_2] &= \left[ \frac{5}{4}, \frac{3}{2} \right] \\[8pt]
+c_2 &= \frac{11}{8} , & f(c_2) &= -\frac{7}{64} < 0 , & [a_3, b_3] &= \left[ \frac{11}{8}, \frac{3}{2} \right] \\[8pt]
+c_3 &= \frac{23}{16} , & f(c_3) &= \frac{17}{256} > 0 , & [a_4, b_4] &= \left[ \frac{11}{8}, \frac{23}{16} \right] \\[8pt]
+c_4 &= \frac{45}{32} , & f(c_4) &= -\frac{23}{1024} < 0 , & [a_5, b_5] &= \left[ \frac{45}{32}, \frac{23}{16} \right]
+\end{aligned}
+$$
+After five steps, $\dfrac{45}{32} \leq \sqrt{2} \leq \dfrac{23}{16}$, or equivalently $1.40625 \leq \sqrt{2} \leq 1.4375$. The midpoint $c_5 = \dfrac{91}{64} \approx 1.4219$ approximates $\sqrt{2}$ with an error of at most $\dfrac{1}{64}$. To guarantee an error less than $\dfrac{1}{1000}$ we need $2^{n+1} > 1000$, which holds from $n = 9$ onward because $2^{10} = 1024$. Applying the same procedure to $f(x) = x^2 - k$ with $k > 0$ gives an approximation to $\sqrt{k}$.
+:::
+
+::::teorema{#teorema-di-weierstrass titolo="Extreme value theorem"}
+If $f$ is continuous on $[a, b]$, it attains a **maximum and a minimum**. In other words, there exist $x_m, x_M \in [a, b]$ such that $f(x_m) \leq f(x) \leq f(x_M)$ for every $x \in [a, b]$. This theorem guarantees that a continuous function on a closed, bounded interval has both extrema. Differential calculus tells us where to look for them.
 
 - $f(x) = x$ on $(0, 1)$: continuous, with neither maximum nor minimum, since the interval is *not* closed.
 - $f(x) = \dfrac{1}{x}$ on $(0, 1]$: continuous, with no maximum, since the interval is not closed at $0$ and the function is unbounded.
+
+:::dimostrazione
+We construct a sequence of points at which the values of $f$ approach the supremum, then extract a convergent subsequence. Let $M = \sup \{ f(x) : x \in [a, b] \}$, which may be finite or $+\infty$. By the properties of the supremum, there exists a sequence $(x_n)$ of points in $[a, b]$ such that $f(x_n) \to M$. The sequence $(x_n)$ is bounded, so the **Bolzano-Weierstrass theorem** gives a subsequence $(x_{n_k})$ converging to a point $x_M$. Passing to the limit in $a \leq x_{n_k} \leq b$ gives $a \leq x_M \leq b$, so $x_M \in [a, b]$. Since $f$ is continuous at $x_M$, we have $f(x_{n_k}) \to f(x_M)$. On the other hand, $\left( f(x_{n_k}) \right)$ is a subsequence of $\left( f(x_n) \right)$, so it tends to $M$. By **uniqueness of limits**, $M = f(x_M)$. Thus the supremum is finite and attained by the function, so it is the maximum. Apply the same argument to $-f$ to obtain the minimum.
+:::
+::::
+
+:::richiamo{titolo="Bolzano-Weierstrass theorem"}
+Every bounded sequence has a convergent subsequence. The proof appears in the chapter on sequences.
 :::
 
 ::::teorema{#valori-intermedi titolo="Intermediate value theorem"}

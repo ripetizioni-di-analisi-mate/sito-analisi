@@ -225,3 +225,43 @@ test('più materie con lo sconto del pacchetto, videocorso, materiale già prese
   assert.equal((await no.json()).stato, 'posseduto');
   assert.equal(b.o.riga('SELECT stato FROM regali WHERE codice=?', doppio.codice).stato, 'attivo');
 });
+
+for (const [lingua, titolo, consegna, account, gia] of [
+  ['en', 'Mathematical Analysis 1', /recipient/, /Sign in/, /already been redeemed/],
+  ['es', 'Cálculo I', /destinatario/, /Inicia sesión/, /Ya se ha canjeado/],
+]) {
+  test(`Biglietto, riscatto e accesso ripetuto in ${lingua} senza cambiare codice o messaggio`, async (t) => {
+    const b = banco(t);
+    const { codice } = await b.paga({ tipo: 'materia', slug: 'analisi-1' }, { da: 'Anna', a: 'Luca', messaggio: 'Buono studio!', consegna: 'mano' });
+    const leggi = async () => (await b.regali(`/api/regalo?l=${lingua}&c=${codice}`)).json();
+    const apri = async () => (await b.regali(`/api/regalo/riscatta?l=${lingua}`, { codice })).json();
+    const biglietto = await leggi();
+    assert.equal(biglietto.titolo, titolo);
+    assert.deepEqual(biglietto.prodotti, [titolo]);
+    assert.match(biglietto.mio.consegna, consegna);
+    assert.equal(biglietto.messaggio, 'Buono studio!');
+    b.entra(null);
+    assert.equal((await leggi()).mio, undefined);
+    assert.match((await apri()).errore, account);
+    b.entra(CHI_RICEVE);
+    assert.deepEqual(await apri(), { ok: true, titolo, destinazione: `/${lingua}/analisi-1` });
+    assert.equal((await leggi()).aperto, `/${lingua}/analisi-1`);
+    assert.equal((await (await b.regali('/api/regalo?c=' + codice)).json()).aperto, '/analisi-1');
+    b.entra('terzo@example.test');
+    assert.match((await apri()).errore, gia);
+    assert.deepEqual(b.o.materieDi('terzo@example.test'), []);
+  });
+}
+
+test('I videocorsi riscattati restano in italiano e rimandano all’account localizzato', async (t) => {
+  const b = banco(t);
+  const { codice } = await b.paga({ tipo: 'videocorso', slug: 'analisi-1' }, { da: 'Anna', consegna: 'mano' });
+  b.entra(CHI_RICEVE);
+  const video = await (await b.regali('/api/regalo/riscatta?l=en', { codice })).json();
+  assert.equal(video.destinazione, '/en/account#videocorsi');
+  assert.match(video.titolo, /in Italian/);
+  const es = await (await b.regali('/api/regalo?l=es&c=' + codice)).json();
+  assert.equal(es.aperto, '/es/account#videocorsi');
+  assert.match(es.titolo, /en italiano/);
+  assert.equal(es.prodotti.length, 1);
+});

@@ -22,11 +22,7 @@ import { ETICHETTE_ESERCIZI_FISICA_SUPERIORI_ES } from '../data/etichette-eserci
 import { ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_4_ES } from '../data/etichette-esercizi-matematica-superiori-4-es';
 import { ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_5_ES } from '../data/etichette-esercizi-matematica-superiori-5-es';
 import { ETICHETTE_ESERCIZI_ANALISI_1_ES } from '../data/etichette-esercizi-analisi-1-es';
-import { ETICHETTE_ESERCIZI_ANALISI_STATISTICA_FINANZIARIA_EN } from '../data/etichette-esercizi-analisi-statistica-finanziaria-en';
-import { ETICHETTE_ESERCIZI_INGEGNERIA_EN } from '../data/etichette-esercizi-ingegneria-en';
-import { ETICHETTE_ESERCIZI_BIENNIO_EN } from '../data/etichette-esercizi-biennio-en';
-import { ETICHETTE_ESERCIZI_FISICA_PRIMO_ANNO_EN } from '../data/etichette-esercizi-fisica-primo-anno-en';
-import { ETICHETTE_ESERCIZI_FISICA_SECONDO_ANNO_EN } from '../data/etichette-esercizi-fisica-secondo-anno-en';
+import { etichetteEserciziEn, unitaEn } from '../data/etichette-esercizi-en';
 import katex from 'katex';
 type Casella = { e: string; t: string; u?: string; vars?: string[]; primitiva?: boolean; n?: number; ordine?: boolean; giro?: boolean; righe?: number; colonne?: number; opzioni?: string[]; var?: string };
 interface Props { id: string; tipo?: 'numero' | 'funzione' | 'scelta' | 'multi'; primitiva?: boolean; unita?: string; campi?: Casella[]; lingua: Lingua; mostraIndizio?: boolean }
@@ -37,20 +33,8 @@ const conFormule = (t: string) => t.split(/(\$[^$]+\$)/g).map((x) => (/^\$[^$]+\
   : x.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!))).join('');
 const en = lingua === 'en';
 const es = lingua === 'es';
-const etichettePerMateria: Record<string, Readonly<Record<string, string>>> = {
-  'analisi-3': ETICHETTE_ESERCIZI_ANALISI_STATISTICA_FINANZIARIA_EN,
-  'statistica': ETICHETTE_ESERCIZI_ANALISI_STATISTICA_FINANZIARIA_EN,
-  'matematica-finanziaria': ETICHETTE_ESERCIZI_ANALISI_STATISTICA_FINANZIARIA_EN,
-  'statica': ETICHETTE_ESERCIZI_INGEGNERIA_EN,
-  'scienza-delle-costruzioni': ETICHETTE_ESERCIZI_INGEGNERIA_EN,
-  'idraulica': ETICHETTE_ESERCIZI_INGEGNERIA_EN,
-  'matematica-superiori-1': ETICHETTE_ESERCIZI_BIENNIO_EN,
-  'matematica-superiori-2': ETICHETTE_ESERCIZI_BIENNIO_EN,
-  'fisica-superiori-1': ETICHETTE_ESERCIZI_FISICA_PRIMO_ANNO_EN,
-  'fisica-superiori-2': ETICHETTE_ESERCIZI_FISICA_SECONDO_ANNO_EN,
-};
 const materia = id.split('/', 1)[0];
-const etichette: Readonly<Record<string, string>> | undefined = en ? etichettePerMateria[materia]
+const etichette: Readonly<Record<string, string>> | undefined = en ? etichetteEserciziEn[materia]
   : es && materia === 'matematica-superiori-2' ? ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_2_ES
   : es && materia === 'matematica-superiori-1' ? ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_1_ES
   : es && materia === 'matematica-superiori-3' ? ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_3_ES
@@ -78,7 +62,7 @@ const unidadesEs: Readonly<Record<string, string>> = {
   elettroni: 'electrones', spire: 'espiras', fotoni: 'fotones', anni: 'años',
   gradi: 'grados', modi: 'formas', numeri: 'números', euro: 'euros',
 };
-const leggibile = (u?: string) => u && (es ? (unidadesEs[u] ?? testoCasella(u)) : u).replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\^-1/g, '⁻¹').replace(/\^-2/g, '⁻²');
+const leggibile = (u?: string) => u && (en ? (unitaEn[u] ?? u) : es ? (unidadesEs[u] ?? testoCasella(u)) : u).replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\^-1/g, '⁻¹').replace(/\^-2/g, '⁻²');
 const unitaLeggibile = leggibile(unita);
 const campo = `verifica-${id.replace(/[^a-z0-9]+/gi, '-')}`;
 const esempio = tipo === 'numero'

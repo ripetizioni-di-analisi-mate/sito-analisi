@@ -269,10 +269,10 @@ Consider a flat homogeneous wall of thickness $d$ and area $A$. The **thermal co
 Then the magnitude of the conducted power, that is, of the energy crossing the wall each second, is
 
 $$
-P=\frac{kA(T_{\mathrm{calda}}-T_{\mathrm{fredda}})}{d}.
+P=\frac{kA(T_{\mathrm{hot}}-T_{\mathrm{cold}})}{d}.
 $$
 
-Inside the wall the temperature falls along a straight line from the hot face to the cold face. The temperature difference divided by the thickness, $\dfrac{T_{\mathrm{calda}}-T_{\mathrm{fredda}}}{d}$, is the magnitude of the **temperature gradient**, that is, the slope of that line, and it is measured in $\mathrm{K/m}$. The power is proportional to the area and to the temperature difference and is **inversely proportional** to the thickness, that is, double the thickness gives half the power. Indeed, for the same temperature difference, doubling the thickness halves the gradient.
+Inside the wall the temperature falls along a straight line from the hot face to the cold face. The temperature difference divided by the thickness, $\dfrac{T_{\mathrm{hot}}-T_{\mathrm{cold}}}{d}$, is the magnitude of the **temperature gradient**, that is, the slope of that line, and it is measured in $\mathrm{K/m}$. The power is proportional to the area and to the temperature difference and is **inversely proportional** to the thickness, that is, double the thickness gives half the power. Indeed, for the same temperature difference, doubling the thickness halves the gradient.
 
 For $k=0.04\,\mathrm{W/(m\,K)}$, $A=5\,\mathrm{m^2}$, $d=0.10\,\mathrm m$ and a difference of $20\,\mathrm K$ one obtains
 
@@ -286,7 +286,7 @@ Dividing by the area gives the power crossing each square metre, $\dfrac{40}{5}=
 :::
 
 :::osservazione{#resistenza-termica titolo="Layers in series"}
-The wall relation can be written $P=\dfrac{T_{\mathrm{calda}}-T_{\mathrm{fredda}}}{R}$ with $R=\dfrac{d}{kA}$. The number $R$ is the **thermal resistance** of the layer; it is measured in $\mathrm{K/W}$ and indicates how many kelvin of difference are needed to make one watt pass. From this, the temperature drop across a layer is $\Delta T=PR$.
+The wall relation can be written $P=\dfrac{T_{\mathrm{hot}}-T_{\mathrm{cold}}}{R}$ with $R=\dfrac{d}{kA}$. The number $R$ is the **thermal resistance** of the layer; it is measured in $\mathrm{K/W}$ and indicates how many kelvin of difference are needed to make one watt pass. From this, the temperature drop across a layer is $\Delta T=PR$.
 
 Two layers with the same area are **in series** when heat passes through them one after the other. In steady state the same power $P$ crosses each layer, because no layer stores energy. The total drop is the sum of the drops across the two layers, $PR_1+PR_2=P(R_1+R_2)$, so the resistances add. With $R_1=0.25\,\mathrm{K/W}$, $R_2=0.75\,\mathrm{K/W}$ and a total difference of $20\,\mathrm K$, one has $P=\dfrac{20}{0.25+0.75}\,\mathrm W=20\,\mathrm W$. The drops across the two layers are $20\cdot0.25=5\,\mathrm K$ and $20\cdot0.75=15\,\mathrm K$.
 

@@ -535,7 +535,7 @@ export const MATERIE_EN: Record<string, { titolo: string; breve: string; descriz
   },
   'tolc-i': {
     titolo: 'TOLC-I (Engineering)', breve: 'TOLC-I',
-    descrizione: 'Preparation for the TOLC-I for Engineering: mathematics, logic, physics, chemistry, reading comprehension and English. Illustrated theory, worked exercises with explained steps and 810 five-option questions with explanations, in English, Italian and Spanish. Section-timed simulations in Italian.',
+    descrizione: 'Preparation for the TOLC-I for Engineering: mathematics, logic, physics, chemistry, reading comprehension and English. Illustrated theory, worked exercises with explained steps and 810 five-option questions with explanations, in English, Italian and Spanish. Mock tests with a timer for each section.',
     argomenti: {
       'aritmetica-e-algebra': { titolo: 'Mathematics · Arithmetic and algebra', breve: 'Arithmetic and algebra' },
       geometria: { titolo: 'Mathematics · Plane, solid and coordinate geometry', breve: 'Geometry' },
@@ -548,10 +548,23 @@ export const MATERIE_EN: Record<string, { titolo: string; breve: string; descriz
       inglese: { titolo: 'English', breve: 'English' },
     },
   },
-  'tolc-e': { titolo: 'TOLC-E (Economics)', breve: 'TOLC-E', descrizione: 'The mathematics, logic and reading comprehension of the TOLC-E, the CISIA test for Economics degree programmes.', argomenti: {} },
+  'tolc-e': { titolo: 'TOLC-E (Economics)', breve: 'TOLC-E', descrizione: 'The mathematics, logic and reading comprehension of the TOLC-E, the CISIA test for Economics degree programmes.',
+    argomenti: {
+      'numeri-percentuali-potenze-e-radici': { titolo: 'Mathematics · Numbers, percentages, powers and roots', breve: 'Numbers and percentages' },
+      'polinomi-e-calcolo-letterale': { titolo: 'Mathematics · Polynomials and algebraic expressions', breve: 'Polynomials' },
+      'equazioni-disequazioni-e-sistemi': { titolo: 'Mathematics · Equations, inequalities and systems', breve: 'Equations and inequalities' },
+      'esponenziali-e-logaritmi': { titolo: 'Mathematics · Exponentials and logarithms', breve: 'Exponentials and logarithms' },
+      'geometria-analitica': { titolo: 'Mathematics · Analytic geometry', breve: 'Analytic geometry' },
+      'geometria-piana-e-solida': { titolo: 'Mathematics · Plane and solid geometry', breve: 'Plane and solid geometry' },
+      'funzioni-e-grafici': { titolo: 'Mathematics · Functions and graphs', breve: 'Functions and graphs' },
+      'logica': { titolo: 'Logic', breve: 'Logic' },
+      'comprensione-verbale': { titolo: 'Reading comprehension', breve: 'Reading comprehension' },
+      'inglese': { titolo: 'English', breve: 'English' },
+    },
+  },
   'tiec': {
     titolo: 'TIEC Cattolica (Economics)', breve: 'TIEC Cattolica',
-    descrizione: 'Prepare for the TIEC, the entrance test for economics programs at Università Cattolica. Five mathematics chapters cover the university’s syllabus, followed by logic, reading comprehension, and English. Lessons, worked examples, exercises, and four-option practice questions are available in English, Italian and Spanish. The Italian-language mock test has 48 questions, a 60-minute time limit, and a minimum score for each section.',
+    descrizione: 'Prepare for the TIEC, the entrance test for economics programs at Università Cattolica. Five mathematics chapters cover the university’s syllabus, followed by logic, reading comprehension, and English. Lessons, worked examples, exercises, and four-option practice questions are available in English, Italian and Spanish. The mock test has 48 questions, a 60-minute time limit, and a minimum score for each section.',
     argomenti: {
       'insiemi-numeri-e-percentuali': { titolo: 'Mathematics · Sets, numbers, and percentages', breve: 'Sets and percentages' },
       'potenze-esponenziali-e-logaritmi': { titolo: 'Mathematics · Powers, exponentials, and logarithms', breve: 'Powers and logarithms' },
@@ -565,7 +578,7 @@ export const MATERIE_EN: Record<string, { titolo: string; breve: string; descriz
   },
   'tolc-s': {
     titolo: 'TOLC-S (Science)', breve: 'TOLC-S',
-    descrizione: 'Preparation for the TOLC-S for science degrees: mathematics, reasoning and reading comprehension, biology, chemistry, physics, Earth science and English. Illustrated theory, worked exercises with explained steps and 1,080 five-option questions with explanations, in English, Italian and Spanish. Section-timed simulations in Italian.',
+    descrizione: 'Preparation for the TOLC-S for science degrees: mathematics, reasoning and reading comprehension, biology, chemistry, physics, Earth science and English. Illustrated theory, worked exercises with explained steps and 1,080 five-option questions with explanations, in English, Italian and Spanish. Mock tests with a timer for each section.',
     argomenti: {
       'aritmetica-e-algebra': { titolo: 'Mathematics · Numbers, equations and algebra', breve: 'Numbers and algebra' },
       geometria: { titolo: 'Mathematics · Plane, solid and coordinate geometry', breve: 'Geometry' },

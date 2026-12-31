@@ -255,7 +255,7 @@ The variable $x$ is the upper limit of integration; the integration variable $t$
 ::::teorema{#teorema-fondamentale titolo="Fundamental theorem of calculus"}
 Let $f$ be continuous on $[a, b]$. Then the integral function $F(x) = \displaystyle\int_a^x f(t)\, dt$ is differentiable on $[a, b]$ and
 $$
-F'(x) = f(x) \qquad \text{per ogni } x \in [a, b] ,
+F'(x) = f(x) \qquad \text{for every } x \in [a, b] ,
 $$
 where at the endpoints $a$ and $b$ the right and the left derivative are meant. Therefore *every* continuous function on an interval **has antiderivatives**, and the integral function is one of them. The theorem links differentiation and integration, and the Newton–Leibniz formula follows from it.
 

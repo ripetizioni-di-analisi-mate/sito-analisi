@@ -242,8 +242,8 @@ Let $P$ be an invertible matrix with columns $v_1, \dots, v_n$ and let $D$ be di
 Let $A \in M_n(\mathbb{R})$. Then $A$ is diagonalizable if and only if both conditions are satisfied
 $$
 \begin{cases}
-p_A \text{ ha } n \text{ radici reali, contate con la loro molteplicità} \\[4pt]
-m_g(\lambda) = m_a(\lambda) \text{ per ogni autovalore } \lambda
+p_A \text{ has } n \text{ real roots counted with multiplicity} \\[4pt]
+m_g(\lambda) = m_a(\lambda) \text{ for every eigenvalue } \lambda
 \end{cases}
 $$
 The criterion is applied in two steps. One factors the characteristic polynomial, and if there are non-real roots the matrix **is not diagonalizable**; then, for each eigenvalue with $m_a \geq 2$, one computes the rank of $A - \lambda I_n$. Simple eigenvalues require no checks, because for them $m_g = m_a = 1$.

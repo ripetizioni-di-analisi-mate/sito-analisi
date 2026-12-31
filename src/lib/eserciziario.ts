@@ -19,6 +19,9 @@ for (const [percorso, dati] of Object.entries(file)) {
   TUTTI[`${materia}/${nome.replace(/\.json$/, '')}`] = dati;
 }
 
+// Le intestazioni e le linguette usano lo stesso nome in ogni vista.
+export const nomeEserciziario = (lingua: string) => lingua === 'en' ? 'Workbook' : lingua === 'es' ? 'Cuaderno de ejercicios' : 'Eserciziario';
+
 export const eserciziarioDi = (materia: string, argomento: string): Eserciziario | undefined => TUTTI[`${materia}/${argomento}`];
 export const haEserciziario = (materia: string, argomento: string) => `${materia}/${argomento}` in TUTTI;
 export const coppieEserciziario = () => Object.keys(TUTTI).map((k) => { const [materia, argomento] = k.split('/'); return { materia, argomento }; });

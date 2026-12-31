@@ -88,7 +88,7 @@ Let $C_0>0$ and suppose $F_k\geq 0$ for every $k$, with at least one $F_k>0$. As
 
 Moreover, at a given rate $i>-1$, NPV is positive precisely when $i<i^*$. In this case, comparing the IRR with the valuation rate determines the sign of NPV.
 
-::grafico{f="-300+165/(1+x/100)+181.5/(1+x/100)^2" xmin=-40 xmax=160 ymin=-400 ymax=600 asintoti="y=-300" punti="0,46.5,pieno;10,0,pieno" etichette="17,70,i* = 10%" nomi="i,VAN" legenda="\operatorname{NPV}(i)" titolo="NPV in euros for an outlay of $300$ euros and receipts of $165$ and $181.5$ euros at dates $1$ and $2$, with $i$ in percentage points. The function decreases, equals $46.5$ euros at $i=0$, vanishes at the unique IRR $i^*=10\%$, and approaches $-300$ euros as $i\to+\infty$."}
+::grafico{f="-300+165/(1+x/100)+181.5/(1+x/100)^2" xmin=-40 xmax=160 ymin=-400 ymax=600 asintoti="y=-300" punti="0,46.5,pieno;10,0,pieno" etichette="17,70,i* = 10%" nomi="i,NPV" legenda="\operatorname{NPV}(i)" titolo="NPV in euros for an outlay of $300$ euros and receipts of $165$ and $181.5$ euros at dates $1$ and $2$, with $i$ in percentage points. The function decreases, equals $46.5$ euros at $i=0$, vanishes at the unique IRR $i^*=10\%$, and approaches $-300$ euros as $i\to+\infty$."}
 
 :::dimostrazione
 Each positive receipt loses present value as the rate rises. Formally, the derivative with respect to $i$ is
@@ -105,7 +105,7 @@ An investment costs $260\,\mathrm{EUR}$ and pays $150\,\mathrm{EUR}$ at the end 
 
 The midpoint is $10\%$. At this rate NPV is $-260+\dfrac{150}{1.1}+\dfrac{150}{1.1^2}\approx0.33\,\mathrm{EUR}$. Since it is positive and NPV is decreasing, retain the interval from $10\%$ to $20\%$. Each iteration halves the width of the interval. The search ends when the two endpoints agree to the required precision.
 
-::grafico{f="-260+150/(1+x/100)+150/(1+x/100)^2" xmin=0 xmax=20 ymin=-40 ymax=60 punti="0,40,pieno;10,0.33,pieno;20,-30.83,pieno" segmenti="10,-40,10,60;20,-40,20,60" nomi="i,VAN" legenda="\operatorname{NPV}(i)" titolo="NPV in euros for the $260$-euro project with two receipts of $150$ euros, with $i$ in percentage points. NPV is $40$ euros at $i=0$, approximately $0.33$ euros at $i=10\%$, and approximately $-30.83$ euros at $i=20\%$. The dashed lines mark the interval retained after the first step."}
+::grafico{f="-260+150/(1+x/100)+150/(1+x/100)^2" xmin=0 xmax=20 ymin=-40 ymax=60 punti="0,40,pieno;10,0.33,pieno;20,-30.83,pieno" segmenti="10,-40,10,60;20,-40,20,60" nomi="i,NPV" legenda="\operatorname{NPV}(i)" titolo="NPV in euros for the $260$-euro project with two receipts of $150$ euros, with $i$ in percentage points. NPV is $40$ euros at $i=0$, approximately $0.33$ euros at $i=10\%$, and approximately $-30.83$ euros at $i=20\%$. The dashed lines mark the interval retained after the first step."}
 :::
 
 ## Cash flows with multiple sign changes
@@ -126,7 +126,7 @@ $$
 NPV is always negative and there is no IRR. Both examples have two changes of sign, so the number of sign changes alone does not determine the number of admissible roots.
 :::
 
-::grafico{f="-100+230/(1+x)-132/(1+x)^2" xmin=0 xmax=0.31 ymin=-2.2 ymax=0.45 punti="0.1,0;0.2,0" etichette="0.105,-0.5,10%;0.205,-0.5,20%" nomi="i,VAN" legenda="\operatorname{NPV}(i)" titolo="NPV of a cash flow stream with two IRRs"}
+::grafico{f="-100+230/(1+x)-132/(1+x)^2" xmin=0 xmax=0.31 ymin=-2.2 ymax=0.45 punti="0.1,0;0.2,0" etichette="0.105,-0.5,10%;0.205,-0.5,20%" nomi="i,NPV" legenda="\operatorname{NPV}(i)" titolo="NPV of a cash flow stream with two IRRs"}
 
 :::osservazione
 For the cash flow stream $(-100,230,-132)$, the product $-(11v-10)(12v-10)$ is positive when $v$ lies between $\dfrac{5}{6}$ and $\dfrac{10}{11}$. Since $i=v^{-1}-1$ decreases as $v>0$ increases, NPV is positive precisely for $10\%<i<20\%$.
@@ -157,7 +157,7 @@ $$
 $$
 The NPV of $B$ is higher by $\dfrac{300}{11}\,\mathrm{EUR}$. Switching from $A$ to $B$ costs $400\,\mathrm{EUR}$ today and generates an additional $470\,\mathrm{EUR}$ in one year. The return on the extra investment is $17.5\%$, above the valuation rate. The incremental comparison explains why $B$ is preferred at $10\%$.
 
-::grafico{f="-100+130/(1+x/100);-500+600/(1+x/100)" xmin=0 xmax=45 ymin=-100 ymax=100 punti="10,18.18,pieno;10,45.45,pieno;17.5,10.64,vuoto;20,0,pieno;30,0,pieno" segmenti="10,0,10,45.45" nomi="i,VAN" legenda="\operatorname{NPV}_A(i);\operatorname{NPV}_B(i)" titolo="NPVs in euros of projects $A$ and $B$ as functions of $i$, in percentage points. The zeros are the IRRs, $30\%$ for $A$ and $20\%$ for $B$. The curves intersect at $i=17.5\%$ (open circle). At $10\%$, project $B$ has the higher NPV."}
+::grafico{f="-100+130/(1+x/100);-500+600/(1+x/100)" xmin=0 xmax=45 ymin=-100 ymax=100 punti="10,18.18,pieno;10,45.45,pieno;17.5,10.64,vuoto;20,0,pieno;30,0,pieno" segmenti="10,0,10,45.45" nomi="i,NPV" legenda="\operatorname{NPV}_A(i);\operatorname{NPV}_B(i)" titolo="NPVs in euros of projects $A$ and $B$ as functions of $i$, in percentage points. The zeros are the IRRs, $30\%$ for $A$ and $20\%$ for $B$. The curves intersect at $i=17.5\%$ (open circle). At $10\%$, project $B$ has the higher NPV."}
 :::
 
 :::osservazione

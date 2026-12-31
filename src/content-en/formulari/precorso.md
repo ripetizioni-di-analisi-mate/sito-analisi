@@ -1,7 +1,7 @@
 ---
-titolo: "Formulario del Precorso di Analisi 1"
-sommario: "Le formule del Precorso con le condizioni di validità: logica, potenze e radici, prodotti notevoli e Ruffini, equazioni e disequazioni di ogni tipo, logaritmi, esponenziali, goniometria, retta e coniche."
-descrizione: "Formulario del Precorso di Analisi 1 in PDF: prodotti notevoli, Ruffini, logaritmi, valori notevoli, formule goniometriche, retta e coniche."
+titolo: "Precalculus formula sheet"
+sommario: "Precalculus formulas and their conditions of validity for logic, powers and roots, algebraic identities and Ruffini’s rule, equations and inequalities of all types, logarithms, exponentials, trigonometry, lines and conic sections."
+descrizione: "Preparatory course formula sheet (PDF): algebraic identities, Ruffini’s rule, logarithms, standard values, trigonometric identities, lines and conic sections."
 ---
 
 ## Logic and quantifiers
@@ -13,10 +13,10 @@ $$
 \begin{array}{c|c|c|c|c|c}
 p & q & \lnot p & p \land q & p \lor q & p \Rightarrow q \\
 \hline
-\text{V} & \text{V} & \text{F} & \text{V} & \text{V} & \text{V} \\
-\text{V} & \text{F} & \text{F} & \text{F} & \text{V} & \text{F} \\
-\text{F} & \text{V} & \text{V} & \text{F} & \text{V} & \text{V} \\
-\text{F} & \text{F} & \text{V} & \text{F} & \text{F} & \text{V}
+\text{T} & \text{T} & \text{F} & \text{T} & \text{T} & \text{T} \\
+\text{T} & \text{F} & \text{F} & \text{F} & \text{T} & \text{F} \\
+\text{F} & \text{T} & \text{T} & \text{F} & \text{T} & \text{T} \\
+\text{F} & \text{F} & \text{T} & \text{F} & \text{F} & \text{T}
 \end{array}
 $$
 The disjunction $p \lor q$ is inclusive, that is, it is true also when $p$ and $q$ are both true. The implication is false *only if* the hypothesis is true and the conclusion is false.
@@ -49,8 +49,8 @@ The contrapositive $\lnot q \Rightarrow \lnot p$ is equivalent to the original i
 :::formula{#condizione-necessaria-sufficiente titolo="Necessary and sufficient condition"}
 $$
 \begin{aligned}
-p \Rightarrow q \quad &\iff \quad p \ \text{è sufficiente per} \ q \ \text{e} \ q \ \text{è necessaria per} \ p \\
-p \Leftrightarrow q \quad &\iff \quad p \ \text{è necessaria e sufficiente per} \ q
+p \Rightarrow q \quad &\iff \quad p \ \text{is sufficient for} \ q \ \text{and} \ q \ \text{is necessary for} \ p \\
+p \Leftrightarrow q \quad &\iff \quad p \ \text{is necessary and sufficient for} \ q
 \end{aligned}
 $$
 From the contrapositive it follows that, if the necessary condition $q$ is false, then $p$ is also false. For example "$n$ is a multiple of $4$" is sufficient for "$n$ is even", while "$n$ is even" is necessary for "$n$ is a multiple of $4$".
@@ -69,9 +69,9 @@ With several quantifiers all of them are exchanged, from the outermost to the in
 :::formula{#schemi-di-dimostrazione titolo="Proof methods"}
 $$
 \begin{aligned}
-&\text{diretta:} && p \Rightarrow \dots \Rightarrow q \\
-&\text{per contronominale:} && \lnot q \Rightarrow \lnot p \\
-&\text{per assurdo:} && p \land \lnot q \Rightarrow \text{contraddizione}
+&\text{direct proof:} && p \Rightarrow \dots \Rightarrow q \\
+&\text{by contraposition:} && \lnot q \Rightarrow \lnot p \\
+&\text{by contradiction:} && p \land \lnot q \Rightarrow \text{a contradiction}
 \end{aligned}
 $$
 The three methods prove the same implication $p \Rightarrow q$. Proof by contradiction is based on the equivalence $\lnot(p \Rightarrow q) \equiv p \land \lnot q$.
@@ -92,8 +92,8 @@ They hold for $a \neq 0$, $b \neq 0$ and $n$ a natural number. The expression $0
 $$
 (-a)^n =
 \begin{cases}
-a^n & \text{se } n \text{ è pari} \\
--a^n & \text{se } n \text{ è dispari}
+a^n & \text{if } n \text{ is even} \\
+-a^n & \text{if } n \text{ is odd}
 \end{cases}
 $$
 It holds for every real $a$ and natural number $n$. The expression $-2^4$ denotes the negative of $2^4$, that is, $-16$, while $(-2)^4 = 16$.
@@ -138,13 +138,13 @@ The domain restrictions and the three cases of rationalization are explained in 
 :::formula{#radice-n-esima titolo="n-th root and domain restrictions"}
 $$
 \begin{gathered}
-\sqrt[n]{a} = x \iff x^n = a \qquad (n \text{ dispari},\ a \in \mathbb{R}), \\[6pt]
+\sqrt[n]{a} = x \iff x^n = a \qquad (n \text{ odd},\ a \in \mathbb{R}), \\[6pt]
 \sqrt[n]{a} = x \iff
 \begin{cases}
 x \geq 0 \\
 x^n = a
 \end{cases}
-\qquad (n \text{ pari},\ a \geq 0).
+\qquad (n \text{ even},\ a \geq 0).
 \end{gathered}
 $$
 With an even index the root exists *only if* the radicand is greater than or equal to zero, and its value is greater than or equal to zero. For example $\sqrt{49} = 7$, while the equation $x^2 = 49$ has the solutions $x = \pm 7$; with an odd index $\sqrt[3]{-8} = -2$.
@@ -287,7 +287,7 @@ With the principle one determines unknown coefficients, for example from $x^2 + 
 $$
 \begin{cases}
 A(x) = B(x)\,Q(x) + R(x) \\[4pt]
-R(x) = 0 \ \text{ oppure } \ \deg R < \deg B
+R(x) = 0 \ \text{ or } \ \deg R < \deg B
 \end{cases}
 $$
 For every nonzero divisor $B$ the quotient $Q$ and the remainder $R$ exist and are unique. If $\deg A \geq \deg B$, the quotient has degree $\deg A - \deg B$; if $R = 0$, the polynomial $B$ divides $A$.
@@ -297,7 +297,7 @@ For every nonzero divisor $B$ the quotient $Q$ and the remainder $R$ exist and a
 $$
 \begin{gathered}
 P(x) = (x - c)\,Q(x) + P(c), \\[4pt]
-(x - c) \ \text{divide} \ P(x) \iff P(c) = 0 .
+(x - c) \ \text{divides} \ P(x) \iff P(c) = 0 .
 \end{gathered}
 $$
 The remainder of the division by $x - c$ is therefore $P(c)$ and is computed without carrying out the division. For a divisor $ax - b$ with $a \neq 0$ the remainder is $P\left(\dfrac{b}{a}\right)$.
@@ -316,7 +316,7 @@ In the first row the coefficients are written in decreasing order of degree, wit
 
 :::formula{#radici-razionali titolo="Rational roots of a polynomial"}
 $$
-P\left(\frac{p}{q}\right) = 0 \implies p \mid a_0 \ \text{ e } \ q \mid a_n
+P\left(\frac{p}{q}\right) = 0 \implies p \mid a_0 \ \text{ and } \ q \mid a_n
 $$
 It holds for $P(x) = a_n x^n + \dots + a_0$ with integer coefficients and $a_0 \neq 0$, and for $\dfrac{p}{q}$ in lowest terms. The rational roots are therefore sought among a finite number of candidates; if $a_n = 1$, they are integers that divide the constant term.
 :::
@@ -408,9 +408,9 @@ Multiplying both sides by a negative quantity reverses the direction of the ineq
 :::formula{#segno-del-trinomio titolo="Sign of the quadratic trinomial"}
 $$
 \begin{aligned}
-\Delta > 0 &\implies ax^2 + bx + c > 0 \ \text{ per } x < x_1 \vee x > x_2 \\
-\Delta = 0 &\implies ax^2 + bx + c > 0 \ \text{ per } x \neq x_0 \\
-\Delta < 0 &\implies ax^2 + bx + c > 0 \ \text{ per ogni } x
+\Delta > 0 &\implies ax^2 + bx + c > 0 \ \text{ for } x < x_1 \vee x > x_2 \\
+\Delta = 0 &\implies ax^2 + bx + c > 0 \ \text{ for } x \neq x_0 \\
+\Delta < 0 &\implies ax^2 + bx + c > 0 \ \text{ for every } x
 \end{aligned}
 $$
 They hold for $a > 0$, with $x_1 < x_2$ the roots of the trinomial and $x_0$ the double root; for $x_1 < x < x_2$ the trinomial is negative. For $a < 0$ the signs are the opposite, and alternatively one multiplies by $-1$ reversing the direction of the inequality.
@@ -418,7 +418,7 @@ They hold for $a > 0$, with $x_1 < x_2$ the roots of the trinomial and $x_0$ the
 
 :::formula{#segno-prodotto-quoziente titolo="Sign of a product and of a quotient"}
 $$
-\operatorname{segno}\left(\frac{N(x)}{D(x)}\right) = \operatorname{segno}\bigl(N(x)\,D(x)\bigr) \qquad (D(x) \neq 0)
+\operatorname{sgn}\left(\frac{N(x)}{D(x)}\right) = \operatorname{sgn}\bigl(N(x)\,D(x)\bigr) \qquad (D(x) \neq 0)
 $$
 A product is positive where the number of negative factors is even and negative where it is odd; in the sign chart each factor occupies one row. A factor $(x - c)^m$ with $m$ even is positive for $x \neq c$, with $m$ odd it has the sign of $x - c$.
 :::
@@ -471,8 +471,8 @@ Every solution method follows from the piecewise definition, as shown in the cha
 $$
 |x| =
 \begin{cases}
-x & \text{se } x \geq 0 \\
--x & \text{se } x < 0
+x & \text{if } x \geq 0 \\
+-x & \text{if } x < 0
 \end{cases}
 $$
 The absolute value is always greater than or equal to zero and equals zero *only if* $x = 0$. The number $|x - c|$ is the distance between $x$ and $c$ on the real line; for an expression $A$ we have $|A| = A$ where $A \geq 0$ and $|A| = -A$ where $A < 0$.
@@ -773,7 +773,7 @@ The examples with the two bases and with the substitution are in the chapter [Ex
 
 :::formula{#funzione-esponenziale titolo="Exponential function"}
 $$
-y = a^x, \qquad a^x > 0 \ \text{ per ogni } x \in \mathbb{R}
+y = a^x, \qquad a^x > 0 \ \text{ for every } x \in \mathbb{R}
 $$
 It holds for $a > 0$, $a \neq 1$. The graph passes through $(0, 1)$ and has the horizontal asymptote $y = 0$; the function is strictly increasing for $a > 1$ and strictly decreasing for $0 < a < 1$. Moreover $\left(\dfrac{1}{a}\right)^x = a^{-x}$ holds.
 :::
@@ -818,7 +818,7 @@ With a base greater than $1$ the direction of the inequality is preserved, with 
 
 :::formula{#esponenziale-secondo-membro-negativo titolo="Inequalities with a negative or zero right-hand side"}
 $$
-a^A > k \ \text{ in tutto il dominio di } A, \qquad a^A < k \ \text{ mai}
+a^A > k \ \text{ throughout the domain of } A, \qquad a^A < k \ \text{ never}
 $$
 They hold for $a > 0$ and $k \leq 0$, because $a^A > 0$. Likewise $a^A \geq k$ is always satisfied and $a^A \leq k$ has no solutions.
 :::
@@ -1195,9 +1195,9 @@ The first holds for every real $k$, the second for $A \neq 0$. By completing the
 :::formula{#retta-e-circonferenza titolo="Position of a line relative to a circle"}
 $$
 \begin{aligned}
-d(C, s) < r &\iff s \ \text{è secante} \\
-d(C, s) = r &\iff s \ \text{è tangente} \\
-d(C, s) > r &\iff s \ \text{è esterna}
+d(C, s) < r &\iff s \ \text{is a secant} \\
+d(C, s) = r &\iff s \ \text{is tangent} \\
+d(C, s) > r &\iff s \ \text{lies outside the circle}
 \end{aligned}
 $$
 Here $d(C, s)$ is the distance from the center $C$ to the line $s$, computed with the formula for the distance from a point to a line, and $r$ is the radius.

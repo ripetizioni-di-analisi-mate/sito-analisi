@@ -1,4 +1,9 @@
 ---
+interface Props { lingua?: 'it' | 'en' | 'es' }
+const { lingua = 'it' } = Astro.props;
+const prefisso = lingua === 'it' ? '' : '/' + lingua;
+const trTest = testiTest(lingua);
+import { testiTest, sezioneTest } from '../data/test-lingue.mjs';
 import Base from '../layouts/Base.astro';
 import { TOLC } from '../data/tolc.mjs';
 import { materia as materiaIt } from '../data/materie';
@@ -8,37 +13,39 @@ const materia = 'tiec';
 const conf = TOLC[materia];
 const prezzo = materiaIt(materia).prezzo;
 ---
-<Base titolo={`Simulazione ${conf.nome}`} descrizione={`Simulazione del TIEC dell'Università Cattolica: ${conf.quesiti} quesiti a quattro risposte in ${conf.minuti} minuti, 12 per area, con le soglie minime di ogni area e le spiegazioni finali.`} materia={materia} sezione="simulazione" lingua="it" seo={{ soloQuestaLingua: true, senzaInglese: true }}>
-  <div class="tiec-simulazione" data-materia={materia} data-minuti={conf.minuti}>
-    <p class="sopratitolo">Preparati a {conf.area}</p>
-    <h1>Simulazione TIEC</h1>
-    <p class="sommario">Una prova completa come il test della Cattolica. Alla fine trovi le risposte esatte di ogni area, il confronto con le soglie minime e le spiegazioni.</p>
+<Base titolo={trTest(`Simulazione ${conf.nome}`, `${conf.nome} mock test`, `Simulacro de ${conf.nome}`)} descrizione={trTest(`Simulazione ${conf.nome} con spiegazioni e correzione finale.`, `Timed ${conf.nome} mock test with scoring and explanations.`, `Simulacro cronometrado de ${conf.nome} con corrección y explicaciones.`)} materia={materia} sezione="simulazione" lingua={lingua} seo={{ soloQuestaLingua: false, senzaInglese: false }}>
+  <div class="tiec-simulazione" data-materia={materia} data-lingua={lingua} data-minuti={conf.minuti}>
+    <p class="sopratitolo">{trTest("Preparati a", "Prepare for", "Prepárate para")} {sezioneTest(conf.area, lingua)}</p>
+    <h1>{trTest("Simulazione TIEC", "TIEC mock test", "Simulacro del TIEC")}</h1>
+    <p class="sommario">{trTest("Una prova completa come il test della Cattolica. Alla fine trovi le risposte esatte di ogni area, il confronto con le soglie minime e le spiegazioni.", "Take a full practice test in the format used by Università Cattolica. Review the correct answers, minimum scores and explanations for each area.", "Haz una prueba completa con el formato de la Università Cattolica. Al final verás los aciertos por área, la comparación con los mínimos y las explicaciones.")}</p>
     <section id="tiec-inizio">
-      <div class="tiec-specifiche"><strong>{conf.quesiti} quesiti · {conf.minuti} minuti · 4 risposte per quesito</strong><span>Un solo tempo per tutta la prova: puoi passare da un'area all'altra e tornare indietro fino alla consegna.</span></div>
-      <table><thead><tr><th>Area</th><th>Quesiti</th><th>Soglia minima</th></tr></thead><tbody>{conf.sezioni.map((s) => <tr><td>{s.titolo}</td><td>{s.numero}</td><td>{s.soglia} esatte{s.vpi ? ` · VPI ${s.vpi}` : ''}</td></tr>)}</tbody></table>
-      <p class="tiec-dettaglio">La Matematica vale anche come VPI (verifica della preparazione iniziale): con meno di {conf.sezioni.find((s) => s.vpi)?.vpi} risposte esatte la Cattolica assegna un OFA. Il punteggio di ammissione comprende anche i voti scolastici e le certificazioni: la simulazione misura soltanto la parte del test.</p>
-      <form id="tiec-form"><button class="bottone-primario" type="submit">Inizia la simulazione</button></form>
-      <p class="tiec-dettaglio">La simulazione completa è inclusa nell’<a href={`/${materia}/sblocca`}>accesso TIEC · {prezzo} €</a>. Puoi iniziare gratuitamente dai <a href={`/${materia}/prove-d-esame/domande`}>dieci quiz dimostrativi</a>.</p>
-      <p class="tiec-dettaglio">Quesiti originali di allenamento, non quesiti ufficiali della Cattolica. <a href={conf.fonte} target="_blank" rel="noopener noreferrer">Struttura e soglie pubblicate dalla Cattolica ↗</a></p>
+      <div class="tiec-specifiche"><strong>{conf.quesiti} {trTest("quesiti ·", "questions ·", "preguntas ·")} {conf.minuti} {trTest("minuti · 4 risposte per quesito", "minutes · 4 choices per question", "minutos · 4 opciones por pregunta")}</strong><span>{trTest("Un solo tempo per tutta la prova: puoi passare da un'area all'altra e tornare indietro fino alla consegna.", "One timer covers the whole test. You can switch sections and go back until you submit.", "Hay un único límite de tiempo para toda la prueba. Puedes cambiar de área y volver atrás hasta la entrega.")}</span></div>
+      <table><thead><tr><th>{trTest("Area", "Area", "Área")}</th><th>{trTest("Quesiti", "Questions", "Preguntas")}</th><th>{trTest("Soglia minima", "Minimum score", "Mínimo")}</th></tr></thead><tbody>{conf.sezioni.map((s) => <tr><td>{sezioneTest(s.titolo, lingua)}</td><td>{s.numero}</td><td>{s.soglia} {trTest("esatte", "correct", "aciertos")}{s.vpi ? ` · VPI ${s.vpi}` : ''}</td></tr>)}</tbody></table>
+      <p class="tiec-dettaglio">{trTest("La Matematica vale anche come VPI (verifica della preparazione iniziale): con meno di", "Mathematics also counts as an initial skills assessment (VPI). With fewer than", "Las matemáticas también sirven para evaluar la preparación inicial (VPI). Con menos de")} {conf.sezioni.find((s) => s.vpi)?.vpi} {trTest("risposte esatte la Cattolica assegna un OFA. Il punteggio di ammissione comprende anche i voti scolastici e le certificazioni: la simulazione misura soltanto la parte del test.", "correct answers, Cattolica assigns an additional study requirement (OFA). Admission also depends on school grades and certificates. This mock test measures only the test component.", "aciertos, la Cattolica asigna una obligación formativa adicional (OFA). La admisión depende también de las notas y certificaciones. Este simulacro solo mide la parte del examen.")}</p>
+      <form id="tiec-form"><button class="bottone-primario" type="submit">{trTest("Inizia la simulazione", "Start mock test", "Empezar el simulacro")}</button></form>
+      <p class="tiec-dettaglio">{trTest("La simulazione completa è inclusa nell’", "The full mock test is included in the ", "El simulacro completo está incluido en el ")}<a href={`${prefisso}/${materia}/sblocca`}>{trTest("accesso TIEC ·", "TIEC course ·", "acceso al TIEC ·")} {prezzo} €</a>{trTest(". Puoi iniziare gratuitamente dai", ". Start for free with", ". Puedes empezar gratis con")} <a href={`${prefisso}/${materia}/prove-d-esame/domande`}>{trTest("dieci quiz dimostrativi", "ten sample questions", "diez preguntas de muestra")}</a>.</p>
+      <p class="tiec-dettaglio">{trTest("Quesiti originali di allenamento, non quesiti ufficiali della Cattolica.", "Original practice questions prepared independently of Università Cattolica.", "Preguntas originales de práctica, sin carácter oficial de la Cattolica.")} <a href={conf.fonte} target="_blank" rel="noopener noreferrer">{trTest("Struttura e soglie pubblicate dalla Cattolica ↗", "Test format and thresholds published by Cattolica ↗", "Estructura y mínimos publicados por la Cattolica ↗")}</a></p>
     </section>
     <p id="tiec-messaggio" role="status" hidden></p>
-    <section id="tiec-prova" hidden aria-label="Prova in corso">
-      <div class="tiec-barra"><nav id="tiec-aree" aria-label="Aree della prova"></nav><div class="tiec-tempo"><small>Tempo rimasto</small><strong id="tiec-clock" role="timer">—</strong></div></div>
+    <section id="tiec-prova" hidden aria-label={trTest("Prova in corso", "Test in progress", "Prueba en curso")}>
+      <div class="tiec-barra"><nav id="tiec-aree" aria-label={trTest("Aree della prova", "Test areas", "Áreas de la prueba")}></nav><div class="tiec-tempo"><small>{trTest("Tempo rimasto", "Time remaining", "Tiempo restante")}</small><strong id="tiec-clock" role="timer">—</strong></div></div>
       <p id="tiec-conta"></p>
-      <nav id="tiec-numeri" aria-label="Quesiti dell'area"></nav>
+      <nav id="tiec-numeri" aria-label={trTest("Quesiti dell'area", "Questions in this area", "Preguntas del área")}></nav>
       <div id="tiec-domanda"></div>
-      <div class="tiec-muovi"><button id="tiec-prev" type="button" class="bottone-secondario">← Precedente</button><button id="tiec-clear" type="button" class="bottone-secondario">Togli risposta</button><button id="tiec-next" type="button" class="bottone-secondario">Successiva →</button></div>
-      <button id="tiec-chiudi" type="button" class="bottone-primario">Consegna la prova</button>
-      <div id="tiec-conferma" role="alert" hidden><p id="tiec-conferma-testo"></p><button id="tiec-si" class="bottone-primario" type="button">Consegna</button> <button id="tiec-no" class="bottone-secondario" type="button">Continua la prova</button></div>
-      <p class="tiec-dettaglio">La sessione si conserva in questo browser. Se chiudi la pagina, il tempo continua a scorrere.</p>
+      <div class="tiec-muovi"><button id="tiec-prev" type="button" class="bottone-secondario">{trTest("← Precedente", "← Previous", "← Anterior")}</button><button id="tiec-clear" type="button" class="bottone-secondario">{trTest("Togli risposta", "Clear answer", "Borrar respuesta")}</button><button id="tiec-next" type="button" class="bottone-secondario">{trTest("Successiva →", "Next →", "Siguiente →")}</button></div>
+      <button id="tiec-chiudi" type="button" class="bottone-primario">{trTest("Consegna la prova", "Submit test", "Entregar la prueba")}</button>
+      <div id="tiec-conferma" role="alert" hidden><p id="tiec-conferma-testo"></p><button id="tiec-si" class="bottone-primario" type="button">{trTest("Consegna", "Submit", "Entregar")}</button> <button id="tiec-no" class="bottone-secondario" type="button">{trTest("Continua la prova", "Continue test", "Continuar la prueba")}</button></div>
+      <p class="tiec-dettaglio">{trTest("La sessione si conserva in questo browser. Se chiudi la pagina, il tempo continua a scorrere.", "This browser saves your session. The timer keeps running if you close the page.", "La sesión se guarda en este navegador. El tiempo sigue corriendo si cierras la página.")}</p>
     </section>
-    <section id="tiec-risultato" hidden aria-label="Risultati della simulazione"><h2>Il tuo risultato</h2><p id="tiec-voto"></p><div class="tiec-tabella"><table><thead><tr><th>Area</th><th>Esatte</th><th>Errate</th><th>Omesse</th><th>Soglia</th></tr></thead><tbody id="tiec-conto"></tbody></table></div><p id="tiec-vpi"></p><p class="tiec-dettaglio">Il risultato serve a scegliere che cosa ripassare. L’ammissione dipende anche da voti scolastici, certificazioni e posti disponibili.</p><div id="tiec-revisione"></div></section>
-    <button id="tiec-riprova" type="button" class="bottone-primario" hidden>Riprova la correzione</button>
-    <p id="tiec-riparti" hidden><button type="button" class="bottone-secondario">Nuova simulazione</button> <a href={`/${materia}`}>Torna al percorso</a></p>
-    <noscript><p>Per avviare la simulazione occorre attivare JavaScript. Puoi leggere <a href={`/${materia}`}>teoria ed esercizi del percorso</a>.</p></noscript>
+    <section id="tiec-risultato" hidden aria-label={trTest("Risultati della simulazione", "Mock test results", "Resultados del simulacro")}><h2>{trTest("Il tuo risultato", "Your result", "Tu resultado")}</h2><p id="tiec-voto"></p><div class="tiec-tabella"><table><thead><tr><th>{trTest("Area", "Area", "Área")}</th><th>{trTest("Esatte", "Correct", "Aciertos")}</th><th>{trTest("Errate", "Incorrect", "Incorrectas")}</th><th>{trTest("Omesse", "Skipped", "En blanco")}</th><th>{trTest("Soglia", "Threshold", "Mínimo")}</th></tr></thead><tbody id="tiec-conto"></tbody></table></div><p id="tiec-vpi"></p><p class="tiec-dettaglio">{trTest("Il risultato serve a scegliere che cosa ripassare. L’ammissione dipende anche da voti scolastici, certificazioni e posti disponibili.", "Use the result to plan your review. Admission also depends on grades, certificates and places available.", "Usa el resultado para decidir qué repasar. La admisión depende también de las notas, las certificaciones y las plazas disponibles.")}</p><div id="tiec-revisione"></div></section>
+    <button id="tiec-riprova" type="button" class="bottone-primario" hidden>{trTest("Riprova la correzione", "Try grading again", "Reintentar la corrección")}</button>
+    <p id="tiec-riparti" hidden><button type="button" class="bottone-secondario">{trTest("Nuova simulazione", "New mock test", "Nuevo simulacro")}</button> <a href={`${prefisso}/${materia}`}>{trTest("Torna al percorso", "Back to course", "Volver al curso")}</a></p>
+    <noscript><p>{trTest("Per avviare la simulazione occorre attivare JavaScript. Puoi leggere", "Enable JavaScript to start the mock test. You can also read the", "Activa JavaScript para iniciar el simulacro. También puedes consultar la")} <a href={`${prefisso}/${materia}`}>{trTest("teoria ed esercizi del percorso", "course theory and exercises", "teoría y los ejercicios del curso")}</a>.</p></noscript>
   </div>
+  {lingua !== 'it' && materia && <p class="sommario"><a href={`${prefisso}/${materia}/pratica`}>{trTest('Esercitazione personalizzata', 'Custom practice with exercises', 'Práctica personalizada con ejercicios')}</a></p>}
 </Base>
 <script>
+  import { testiTest } from '../data/test-lingue.mjs';
   type Q = { id: string; testo: string; scelte: string[] };
   type S = { slug: string; titolo: string; domande: Q[] };
   type Stato = { token: string; sezioni: S[]; risposte: (number | null)[][]; sezione: number; domanda: number; fine: number; creata: number; conclusa: boolean; esito?: Esito };
@@ -47,9 +54,12 @@ const prezzo = materiaIt(materia).prezzo;
   type Esito = { sezioni: Riga[]; tiec: { aree: Area[]; idoneo: boolean; corrette: number; massimo: number } };
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(`tiec-${id}`) as T;
   const radice = document.querySelector<HTMLElement>('.tiec-simulazione')!;
+  const lingua = radice.dataset.lingua || 'it';
+  const prefisso = lingua === 'it' ? '' : '/' + lingua;
+  const trTest = testiTest(lingua);
   const materia = radice.dataset.materia!;
   const MINUTI = Number(radice.dataset.minuti);
-  const KEY = `${materia}-sessione-v1`;
+  const KEY = `${materia}-sessione-v1` + prefisso;
   const LETTERE = 'ABCD';
   let stato: Stato | null = null, timer = 0, invio = false;
   const salva = () => { try { localStorage.setItem(KEY, JSON.stringify(stato)); } catch { /* La prova funziona anche senza salvataggio locale. */ } };
@@ -66,18 +76,18 @@ const prezzo = materiaIt(materia).prezzo;
       b.addEventListener('click', () => { if (!controllaTempo()) return; stato!.sezione = k; stato!.domanda = 0; salva(); mostraDomanda(); });
       return b;
     }));
-    $('conta').textContent = `${s.titolo} · quesito ${i + 1} di ${s.domande.length}`;
+    $('conta').textContent = `${s.titolo} ${trTest("· quesito", "· question", "· pregunta")} ${i + 1} ${trTest("di", "of", "de")} ${s.domande.length}`;
     $('numeri').replaceChildren(...s.domande.map((_, n) => {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = String(n + 1);
       const data = stato!.risposte[stato!.sezione][n] !== null;
-      b.setAttribute('aria-label', `Quesito ${n + 1}${data ? ', risposta data' : ', senza risposta'}`);
+      b.setAttribute('aria-label', `${trTest("Quesito", "Question", "Pregunta")} ${n + 1}${data ? trTest(", risposta data", ", answered", ", respondida") : trTest(", senza risposta", ", unanswered", ", sin responder")}`);
       if (n === i) b.setAttribute('aria-current', 'true');
       b.classList.toggle('risposta-data', data);
       b.addEventListener('click', () => { if (!controllaTempo()) return; stato!.domanda = n; salva(); mostraDomanda(); });
       return b;
     }));
     const box = $('domanda'); box.innerHTML = `<div class="testo-domanda">${q.testo}</div>`;
-    const fs = document.createElement('fieldset'); const legend = document.createElement('legend'); legend.textContent = 'Scegli una risposta'; fs.append(legend);
+    const fs = document.createElement('fieldset'); const legend = document.createElement('legend'); legend.textContent = trTest("Scegli una risposta", "Choose an answer", "Selecciona una respuesta"); fs.append(legend);
     q.scelte.forEach((scelta, n) => {
       const l = document.createElement('label'); l.className = 'tiec-scelta';
       const input = document.createElement('input'); input.type = 'radio'; input.name = 'risposta'; input.value = String(n); input.checked = stato!.risposte[stato!.sezione][i] === n;
@@ -95,7 +105,7 @@ const prezzo = materiaIt(materia).prezzo;
   function aggiornaClock() { if (!stato) return; const t = Math.max(0, Math.ceil((stato.fine - Date.now()) / 1000)); $('clock').textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; $('clock').classList.toggle('in-scadenza', t < 300); }
   function controllaTempo() {
     if (!stato || stato.conclusa) return false;
-    if (Date.now() >= stato.fine) { stato.conclusa = true; salva(); avvisa('Tempo scaduto: la prova è stata consegnata con le risposte date.'); void correggi(); return false; }
+    if (Date.now() >= stato.fine) { stato.conclusa = true; salva(); avvisa(trTest("Tempo scaduto: la prova è stata consegnata con le risposte date.", "Time is up. The test was submitted with your current answers.", "Se acabó el tiempo. La prueba se ha entregado con las respuestas marcadas.")); void correggi(); return false; }
     aggiornaClock(); return true;
   }
   function attiva() {
@@ -103,13 +113,13 @@ const prezzo = materiaIt(materia).prezzo;
     clearInterval(timer); controllaTempo(); if (stato && !stato.conclusa) timer = window.setInterval(controllaTempo, 1000);
   }
   $('form').addEventListener('submit', async (e) => {
-    e.preventDefault(); const b = $('form').querySelector('button')!; b.disabled = true; b.textContent = 'Preparazione dei quesiti…'; avvisa('');
+    e.preventDefault(); const b = $('form').querySelector('button')!; b.disabled = true; b.textContent = trTest("Preparazione dei quesiti…", "Preparing questions…", "Preparando las preguntas…"); avvisa('');
     try {
-      const r = await fetch(`/api/${materia}/inizia`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
-      const d = await r.json(); if (!r.ok) throw new Error(d.errore || 'Impossibile iniziare la simulazione.');
+      const r = await fetch(`/api/${materia}/inizia`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lingua }) });
+      const d = await r.json(); if (!r.ok) throw new Error(d.errore || trTest("Impossibile iniziare la simulazione.", "Could not start the mock test.", "No se ha podido iniciar el simulacro."));
       stato = { token: d.token, sezioni: d.sezioni, risposte: d.sezioni.map((s: S) => s.domande.map(() => null)), sezione: 0, domanda: 0, fine: Date.now() + MINUTI * 60000, creata: Date.now(), conclusa: false }; salva(); attiva();
-    } catch (e) { avvisa(e instanceof Error ? e.message : 'Le domande non si sono caricate. Riprova.'); }
-    finally { b.disabled = false; b.textContent = 'Inizia la simulazione'; }
+    } catch (e) { avvisa(e instanceof Error ? e.message : trTest("Le domande non si sono caricate. Riprova.", "Could not load questions. Please try again.", "No se han cargado las preguntas. Vuelve a intentarlo.")); }
+    finally { b.disabled = false; b.textContent = trTest("Inizia la simulazione", "Start mock test", "Empezar el simulacro"); }
   });
   $('prev').addEventListener('click', () => {
     if (!controllaTempo() || !stato) return;
@@ -125,42 +135,42 @@ const prezzo = materiaIt(materia).prezzo;
   $('chiudi').addEventListener('click', () => {
     if (!controllaTempo() || !stato) return;
     const vuote = stato.risposte.flat().filter((r) => r === null).length;
-    $('conferma-testo').textContent = vuote ? `Hai ${vuote} quesiti senza risposta. Dopo la consegna non potrai modificare le risposte.` : 'Dopo la consegna non potrai modificare le risposte.';
+    $('conferma-testo').textContent = vuote ? `${trTest("Hai", "You have", "Tienes")} ${vuote} ${trTest("quesiti senza risposta. Dopo la consegna non potrai modificare le risposte.", "unanswered questions. You cannot change your answers once you submit.", "preguntas sin responder. No podrás cambiar las respuestas después de la entrega.")}` : trTest("Dopo la consegna non potrai modificare le risposte.", "You cannot change your answers once you submit.", "No podrás cambiar las respuestas después de la entrega.");
     $('conferma').hidden = false; $('si').focus();
   });
   $('no').addEventListener('click', () => { $('conferma').hidden = true; $('chiudi').focus(); });
   $('si').addEventListener('click', () => { if (!controllaTempo() || !stato) return; $('conferma').hidden = true; stato.conclusa = true; salva(); void correggi(); });
   async function correggi() {
-    if (!stato || invio) return; invio = true; clearInterval(timer); $('prova').hidden = true; $('riprova').hidden = true; avvisa('Correzione della simulazione…');
+    if (!stato || invio) return; invio = true; clearInterval(timer); $('prova').hidden = true; $('riprova').hidden = true; avvisa(trTest("Correzione della simulazione…", "Grading your mock test…", "Corrigiendo el simulacro…"));
     try {
-      const r = await fetch(`/api/${materia}/correggi`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: stato.token, risposte: stato.risposte }) }); const d = await r.json();
-      if (!r.ok) throw new Error(d.errore || 'La correzione non è arrivata.'); stato.esito = d; salva(); risultato(d);
-    } catch (e) { avvisa((e instanceof Error ? e.message : 'Connessione non disponibile.') + ' Le risposte sono conservate in questo browser.'); $('riprova').hidden = false; }
+      const r = await fetch(`/api/${materia}/correggi`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lingua, token: stato.token, risposte: stato.risposte }) }); const d = await r.json();
+      if (!r.ok) throw new Error(d.errore || trTest("La correzione non è arrivata.", "Your results could not be retrieved.", "No se ha recibido la corrección.")); stato.esito = d; salva(); risultato(d);
+    } catch (e) { avvisa((e instanceof Error ? e.message : trTest("Connessione non disponibile.", "No connection.", "No hay conexión.")) + trTest(" Le risposte sono conservate in questo browser.", " Your answers are saved in this browser.", " Tus respuestas se guardan en este navegador.")); $('riprova').hidden = false; }
     finally { invio = false; }
   }
   function risultato(d: Esito) {
     if (!stato) return; $('inizio').hidden = true; $('prova').hidden = true; $('risultato').hidden = false; $('riparti').hidden = false; avvisa('');
     const t = d.tiec;
-    $('voto').textContent = `${t.corrette} / ${t.massimo} risposte esatte · ${t.idoneo ? 'soglie superate in tutte le aree' : 'soglia non raggiunta in ' + t.aree.filter((a) => !a.superata).length + (t.aree.filter((a) => !a.superata).length === 1 ? ' area' : ' aree')}`;
-    $('conto').innerHTML = d.sezioni.map((s) => { const a = t.aree.find((x) => x.slug === s.slug)!; return `<tr><th scope="row">${s.titolo}</th><td><strong>${s.corrette}</strong> / ${s.massimo}</td><td>${s.errate}</td><td>${s.omesse}</td><td class="${a.superata ? 'tiec-ok' : 'tiec-no'}">${a.superata ? '✓' : '✗'} almeno ${a.soglia}</td></tr>`; }).join('');
+    $('voto').textContent = `${t.corrette} / ${t.massimo} ${trTest("risposte esatte ·", "correct answers ·", "aciertos ·")} ${t.idoneo ? trTest("soglie superate in tutte le aree", "all thresholds met", "mínimos alcanzados en todas las áreas") : trTest("soglia non raggiunta in ", "below the threshold in ", "no se ha alcanzado el mínimo en ") + t.aree.filter((a) => !a.superata).length + (t.aree.filter((a) => !a.superata).length === 1 ? trTest(" area", " area", " área") : trTest(" aree", " areas", " áreas"))}`;
+    $('conto').innerHTML = d.sezioni.map((s) => { const a = t.aree.find((x) => x.slug === s.slug)!; return `<tr><th scope="row">${s.titolo}</th><td><strong>${s.corrette}</strong> / ${s.massimo}</td><td>${s.errate}</td><td>${s.omesse}</td><td class="${a.superata ? 'tiec-ok' : 'tiec-no'}">${a.superata ? '✓' : '✗'} ${trTest("almeno", "at least", "al menos")} ${a.soglia}</td></tr>`; }).join('');
     const m = t.aree.find((a) => a.vpi);
-    $('vpi').textContent = m ? (m.vpiSuperata ? `VPI di matematica superata: ${m.corrette} risposte esatte su almeno ${m.vpi}.` : `VPI di matematica non superata: servono almeno ${m.vpi} risposte esatte, ne hai date ${m.corrette}. Con questo risultato la Cattolica assegnerebbe un OFA.`) : '';
+    $('vpi').textContent = m ? (m.vpiSuperata ? `${trTest("VPI di matematica superata:", "Mathematics VPI passed with", "VPI de matemáticas superada con")} ${m.corrette} ${trTest("risposte esatte su almeno", "correct answers. Minimum required", "aciertos. Mínimo necesario")} ${m.vpi}.` : `${trTest("VPI di matematica non superata: servono almeno", "Mathematics VPI not passed. Minimum correct answers required", "VPI de matemáticas no superada. Mínimo de aciertos necesario")} ${m.vpi} ${trTest("risposte esatte, ne hai date", "and you got", "y has conseguido")} ${m.corrette}${trTest(". Con questo risultato la Cattolica assegnerebbe un OFA.", ". With this result Cattolica would assign an additional study requirement (OFA).", ". Con este resultado la Cattolica asignaría una obligación formativa adicional (OFA).")}`) : '';
     const rev = $('revisione'); rev.replaceChildren();
     d.sezioni.forEach((s, i) => {
-      const group = document.createElement('details'); const summary = document.createElement('summary'); summary.textContent = `${s.titolo} · Rivedi le risposte`; group.append(summary);
+      const group = document.createElement('details'); const summary = document.createElement('summary'); summary.textContent = `${s.titolo} ${trTest("· Rivedi le risposte", "· Review answers", "· Revisar respuestas")}`; group.append(summary);
       s.esiti.forEach((es, j) => {
         const q = stato!.sezioni[i].domande[j], r = stato!.risposte[i][j]; const article = document.createElement('article');
-        const esito = r === null ? 'Omessa' : r === es.corretta - 1 ? 'Esatta' : 'Errata';
-        article.innerHTML = `<h3>Quesito ${j + 1} · ${esito}</h3><div class="testo-domanda">${q.testo}</div><p>La tua risposta: ${r === null ? 'non data' : `${LETTERE[r]}. ${q.scelte[r]}`}</p><p><strong>Risposta corretta: ${LETTERE[es.corretta - 1]}.</strong> ${q.scelte[es.corretta - 1]}</p><div>${es.spiegazione}</div><p><a href="/${materia}/${q.id.split('/')[0]}/teoria">Ripassa questo argomento →</a></p>`; group.append(article);
+        const esito = r === null ? trTest("Omessa", "Skipped", "En blanco") : r === es.corretta - 1 ? trTest("Esatta", "Correct", "Correcta") : trTest("Errata", "Incorrect", "Incorrecta");
+        article.innerHTML = `${trTest("<h3>Quesito", "<h3>Question", "<h3>Pregunta")} ${j + 1} · ${esito}</h3><div class="testo-domanda">${q.testo}${trTest("</div><p>La tua risposta:", "</div><p>Your answer:", "</div><p>Tu respuesta:")} ${r === null ? trTest("non data", "unanswered", "sin responder") : `${LETTERE[r]}. ${q.scelte[r]}`}${trTest("</p><p><strong>Risposta corretta:", "</p><p><strong>Correct answer:", "</p><p><strong>Respuesta correcta:")} ${LETTERE[es.corretta - 1]}.</strong> ${q.scelte[es.corretta - 1]}</p><div>${es.spiegazione}</div><p><a href="${prefisso}/${materia}/${q.id.split('/')[0]}${trTest("/teoria\">Ripassa questo argomento →</a></p>", "/teoria\">Review this topic →</a></p>", "/teoria\">Repasar este tema →</a></p>")}`; group.append(article);
       }); rev.append(group);
     });
   }
   $('riprova').addEventListener('click', () => void correggi());
   $('riparti').querySelector('button')!.addEventListener('click', () => {
-    if (stato && !stato.conclusa) { avvisa('Consegna la prova in corso prima di avviare una nuova simulazione.'); return; }
+    if (stato && !stato.conclusa) { avvisa(trTest("Consegna la prova in corso prima di avviare una nuova simulazione.", "Submit your current test before starting another one.", "Entrega la prueba actual antes de iniciar otro simulacro.")); return; }
     clearInterval(timer); stato = null; try { localStorage.removeItem(KEY); } catch {} location.reload();
   });
-  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && typeof d.token === 'string' && Array.isArray(d.sezioni) && Array.isArray(d.risposte) && Number.isFinite(d.fine) && Date.now() - d.creata < 6 * 3600000) { stato = d; if (stato!.conclusa) { if (stato!.esito) risultato(stato!.esito); else void correggi(); } else { avvisa('Sessione ripresa: il tempo continua dalla precedente apertura.'); attiva(); } } } catch { /* Nessuna sessione da riprendere. */ }
+  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && typeof d.token === 'string' && Array.isArray(d.sezioni) && Array.isArray(d.risposte) && Number.isFinite(d.fine) && Date.now() - d.creata < 6 * 3600000) { stato = d; if (stato!.conclusa) { if (stato!.esito) risultato(stato!.esito); else void correggi(); } else { avvisa(trTest("Sessione ripresa: il tempo continua dalla precedente apertura.", "Session resumed. The timer has kept running.", "Sesión reanudada. El tiempo ha seguido corriendo.")); attiva(); } } } catch { /* Nessuna sessione da riprendere. */ }
 </script>
 <style>
   .tiec-simulazione{font-family:var(--ui)}.tiec-simulazione h1,.tiec-simulazione h2,.tiec-simulazione h3{font-family:var(--titoli)}

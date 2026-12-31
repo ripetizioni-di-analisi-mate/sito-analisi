@@ -94,6 +94,7 @@ export function raccontaInStreaming(env, esito, { salva, conta, fetchFn = fetch 
   const istruzioni = esito.lingua === 'es'
     ? ISTRUZIONI_RACCONTO.replace('Italiano matematico', 'Spagnolo matematico') +
       '\nEscribe el comentario exclusivamente en español, con la terminología matemática de un manual universitario. Usa «Estudio guiado» y «simulacro de examen».'
+    : esito.lingua === 'en' ? ISTRUZIONI_RACCONTO.replace('Italiano matematico', 'Inglese matematico') + '\nWrite only in English. Use university-level mathematical terminology, “Guided study” and “mock exam”.'
     : ISTRUZIONI_RACCONTO;
   const messaggio = JSON.stringify(datiRacconto(esito));
   const { readable, writable } = new TransformStream();
@@ -161,6 +162,7 @@ export async function capisciBlocco(env, testo, catalogo, { conta, fetchFn = fet
   const istruzioni = lingua === 'es'
     ? ISTRUZIONI_BLOCCO.replace('in italiano matematico corretto', 'in spagnolo matematico corretto') +
       '\nRedacta el campo «frase» exclusivamente en español. Conserva las claves del JSON y los identificadores de los temas.'
+    : lingua === 'en' ? ISTRUZIONI_BLOCCO.replace('in italiano matematico corretto', 'in inglese matematico corretto') + '\nWrite the frase field only in English. Keep the JSON keys and topic identifiers unchanged.'
     : ISTRUZIONI_BLOCCO;
   const elenco = catalogo.map((c) => `${c.slug} (${c.titolo}): ${c.abilita.map((a, i) => `${i} ${a}`).join('; ')}`).join('\n');
   const messaggio = `Capitoli:\n${elenco}\n\nFrase dello studente: «${String(testo).replace(/[«»]/g, '"')}»`;

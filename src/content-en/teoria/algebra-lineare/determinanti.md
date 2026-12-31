@@ -92,7 +92,7 @@ The definition is recursive: a determinant of order $n$ reduces to $n$ determina
 Let $A \in M_n(\mathbb{R})$ with $n \geq 2$. For *every* row $i$ and *every* column $j$,
 $$
 \det A = \sum_{k=1}^{n} a_{ik} C_{ik}
-\qquad \text{e} \qquad
+\qquad \text{and} \qquad
 \det A = \sum_{k=1}^{n} a_{kj} C_{kj} .
 $$
 Hence the determinant can be expanded along any row or any column, with the same result. In computations one chooses the row or column with the **most zeros**, because the terms with $a_{ik} = 0$ do not require computing the cofactor. The proof uses the expression of the determinant as a sum over the permutations of the indices and is omitted.
@@ -229,7 +229,7 @@ If $E$ is the elementary matrix of a row operation, then $EA$ is the matrix obta
 ::::teorema{#invertibilita-e-determinante titolo="Invertibility criterion"}
 Let $A \in M_n(\mathbb{R})$. Then
 $$
-A \text{ è invertibile} \iff \det A \neq 0 .
+A \text{ is invertible} \iff \det A \neq 0 .
 $$
 Matrices with zero determinant are called **singular**. The criterion reduces the question of invertibility to the computation of a single number, and it is the starting point for the formula of the inverse and for the discussion of matrices with a parameter. For example $\begin{pmatrix} 2 & 1 \\ 4 & 2 \end{pmatrix}$ **is not invertible**, since its determinant is $0$.
 

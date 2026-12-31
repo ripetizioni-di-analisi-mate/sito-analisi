@@ -55,7 +55,7 @@ Indeed, the number of favorable outcomes is at least $0$ and at most the total n
 :::attenzione
 The classical definition applies *only* when the possible outcomes are equally likely. When two dice are rolled, the possible sums are the $11$ numbers from $2$ to $12$, but the probability of a sum of $7$ is *not* $\dfrac{1}{11}$. A sum of $2$ occurs only with the pair $(1, 1)$, whereas six pairs give a sum of $7$, so the sums are not equally likely. The $36$ ordered pairs are equally likely, so count the favorable outcomes among these pairs.
 
-::grafico{poligoni="1.6,0 2.4,0 2.4,1 1.6,1;2.6,0 3.4,0 3.4,2 2.6,2;3.6,0 4.4,0 4.4,3 3.6,3;4.6,0 5.4,0 5.4,4 4.6,4;5.6,0 6.4,0 6.4,5 5.6,5;6.6,0 7.4,0 7.4,6 6.6,6;7.6,0 8.4,0 8.4,5 7.6,5;8.6,0 9.4,0 9.4,4 8.6,4;9.6,0 10.4,0 10.4,3 9.6,3;10.6,0 11.4,0 11.4,2 10.6,2;11.6,0 12.4,0 12.4,1 11.6,1" xmin=0 xmax=13 ymin=0 ymax=7 nomi="s,casi" titolo="The vertical axis counts the ordered pairs, out of $36$, that give each sum $s$ from $2$ to $12$ for two dice. A sum of $7$ has $6$ favorable outcomes. Each of the sums $2$ and $12$ has only one."}
+::grafico{poligoni="1.6,0 2.4,0 2.4,1 1.6,1;2.6,0 3.4,0 3.4,2 2.6,2;3.6,0 4.4,0 4.4,3 3.6,3;4.6,0 5.4,0 5.4,4 4.6,4;5.6,0 6.4,0 6.4,5 5.6,5;6.6,0 7.4,0 7.4,6 6.6,6;7.6,0 8.4,0 8.4,5 7.6,5;8.6,0 9.4,0 9.4,4 8.6,4;9.6,0 10.4,0 10.4,3 9.6,3;10.6,0 11.4,0 11.4,2 10.6,2;11.6,0 12.4,0 12.4,1 11.6,1" xmin=0 xmax=13 ymin=0 ymax=7 nomi="s,cases" titolo="The vertical axis counts the ordered pairs, out of $36$, that give each sum $s$ from $2$ to $12$ for two dice. A sum of $7$ has $6$ favorable outcomes. Each of the sums $2$ and $12$ has only one."}
 
 :::
 

@@ -226,7 +226,7 @@ $$
 
 The first formula gives the average power over a time interval. The second gives the power at an instant, as the product of force and velocity. A motor doing $600\,\mathrm{J}$ of work in $20\,\mathrm{s}$ has an average power of $30\,\mathrm{W}$.
 
-Someone holding a weight still with their arm does no work on the weight, because the displacement is zero. The muscles nevertheless consume energy to stay contracted. **Efficiency** $\eta=\dfrac{E_{\mathrm{utile}}}{E_{\mathrm{in}}}$ is the fraction of the energy supplied that is converted into useful energy. It is a number between 0 and 1. A muscle with efficiency $0.25$ consumes $400\,\mathrm{J}$ to do $100\,\mathrm{J}$ of work, and the rest becomes heat.
+Someone holding a weight still with their arm does no work on the weight, because the displacement is zero. The muscles nevertheless consume energy to stay contracted. **Efficiency** $\eta=\dfrac{E_{\mathrm{useful}}}{E_{\mathrm{in}}}$ is the fraction of the energy supplied that is converted into useful energy. It is a number between 0 and 1. A muscle with efficiency $0.25$ consumes $400\,\mathrm{J}$ to do $100\,\mathrm{J}$ of work, and the rest becomes heat.
 
 ![Force–position graph increasing from zero to 12 N over 3 m; triangular area 18 J.](/figure/fisica-semestre-filtro/meccanica/lavoro-en.svg)
 

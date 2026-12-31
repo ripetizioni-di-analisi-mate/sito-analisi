@@ -67,7 +67,7 @@ const ETICHETTE = {
     motivo: 'Ricevi questa email perché partecipi alla lega settimanale.', disattiva: 'Disattiva gli avvisi della lega' },
   en: { titolo: 'Your league position has changed', categoria: 'Weekly league', lega: (l) => `${l} league`, posto: (n) => String(n),
     passaggio: (da, a) => `#${da} → #${a}`, ora: (a) => `#${a}`, nota: 'Weekly standings',
-    anteprima: `Another student moved ahead of you in this week's league.`, pulsante: ['View the standings', `${SITO}/lega`],
+    anteprima: `Another student moved ahead of you in this week's league.`, pulsante: ['View the standings', `${SITO}/en/lega`],
     motivo: 'You receive this email because you take part in the weekly league.', disattiva: 'Turn off league alerts' },
   es: { titolo: 'Tu posición en la liga ha cambiado', categoria: 'Liga semanal', lega: (l) => `Liga ${l}`, posto: (n) => String(n),
     passaggio: (da, a) => `${da}.º → ${a}.º`, ora: (a) => `${a}.º`, nota: 'Clasificación semanal',
@@ -172,12 +172,17 @@ export async function inviaAvvisoLega(ar, env, firmaToken) {
 }
 
 export function paginaAvvisiDisattivati(ok, fatto, lingua) {
-  const es = lingua === 'es', titolo = es ? 'Avisos de la liga' : 'Avvisi della lega';
-  return `<!doctype html><html lang="${es ? 'es' : 'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${titolo}</title></head><body style="max-width:32rem;margin:12vh auto;padding:20px;font:18px/1.6 Georgia,serif;color:#22302f;background:#faf8f2">
-<h1>${titolo}</h1>${es ? (!ok
+  const es = lingua === 'es', en = lingua === 'en', titolo = en ? 'League notifications' : es ? 'Avisos de la liga' : 'Avvisi della lega';
+  return `<!doctype html><html lang="${en ? 'en' : es ? 'es' : 'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${titolo}</title></head><body style="max-width:32rem;margin:12vh auto;padding:20px;font:18px/1.6 Georgia,serif;color:#22302f;background:#faf8f2">
+<h1>${titolo}</h1>${en ? (!ok
+  ? '<p>This link is invalid.</p>'
+  : fatto
+    ? '<p>You will no longer receive emails when you drop in the standings. You can turn them back on from the league page.</p>'
+    : '<p>Stop receiving emails when you drop in the standings?</p><form method="post"><button type="submit">Turn off notifications</button></form>')
+: es ? (!ok
   ? '<p>Este enlace no es válido.</p>'
   : fatto
     ? '<p>Ya no recibirás correos cuando bajes en la clasificación. Puedes reactivarlos en la página de la liga.</p>'
     : '<p>¿Quieres dejar de recibir correos cuando bajes en la clasificación?</p><form method="post"><button type="submit">Desactivar los avisos</button></form>')
-: !ok ? '<p>Il link non è valido.</p>' : fatto ? '<p>Gli avvisi email sui sorpassi sono disattivati. Puoi riattivarli dalla pagina della lega.</p>' : '<p>Vuoi disattivare le email che ti avvisano quando scendi in classifica?</p><form method="post"><button type="submit">Disattiva gli avvisi</button></form>'}<p><a href="${es ? '/es/lega' : '/lega'}">${es ? 'Ver la liga' : 'Apri la lega'}</a></p></body></html>`;
+: !ok ? '<p>Il link non è valido.</p>' : fatto ? '<p>Gli avvisi email sui sorpassi sono disattivati. Puoi riattivarli dalla pagina della lega.</p>' : '<p>Vuoi disattivare le email che ti avvisano quando scendi in classifica?</p><form method="post"><button type="submit">Disattiva gli avvisi</button></form>'}<p><a href="${en ? '/en/lega' : es ? '/es/lega' : '/lega'}">${en ? 'View the league' : es ? 'Ver la liga' : 'Apri la lega'}</a></p></body></html>`;
 }

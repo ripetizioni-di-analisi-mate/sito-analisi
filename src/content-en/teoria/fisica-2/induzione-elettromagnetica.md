@@ -206,8 +206,8 @@ An infinite straight solenoid of radius $a$ contains a uniform magnetic field $B
 $$
 E(r) =
 \begin{cases}
-\dfrac{r}{2} \left| \dfrac{dB}{dt} \right| & \text{se } r \leq a \\[10pt]
-\dfrac{a^2}{2 r} \left| \dfrac{dB}{dt} \right| & \text{se } r \geq a
+\dfrac{r}{2} \left| \dfrac{dB}{dt} \right| & \text{if } r \leq a \\[10pt]
+\dfrac{a^2}{2 r} \left| \dfrac{dB}{dt} \right| & \text{if } r \geq a
 \end{cases}
 $$
 The field grows linearly inside, is maximum at the surface of the solenoid and decreases as $\dfrac{1}{r}$ outside, where the magnetic field is zero. With $a = 2{,}0\,\mathrm{cm}$ and $\left| \dfrac{dB}{dt} \right| = 0{,}50\,\mathrm{T/s}$, the field equals $2{,}5\,\mathrm{mV/m}$ both at $1{,}0\,\mathrm{cm}$ and at $4{,}0\,\mathrm{cm}$ from the axis, and $5{,}0\,\mathrm{mV/m}$ at the surface.
@@ -218,7 +218,7 @@ The field grows linearly inside, is maximum at the surface of the solenoid and d
 The system is invariant under rotations about the axis and translations along the axis, so the field lines of the induced field are coaxial circles and the magnitude $E$ depends only on $r$. We apply **Faraday's law in integral form** to the circle of radius $r$, oriented so that the normal to the disk is in the same direction as $\vec{B}$. The field $\vec{E}$ is tangent and has constant magnitude along the circle, therefore the circulation equals $2\pi r\,E$, up to sign. The magnetic flux is $\pi r^2 B$ if $r \leq a$, and $\pi a^2 B$ if $r \geq a$, since outside the solenoid the field is zero. Equating the magnitudes we obtain
 $$
 2\pi r\,E = \pi r^2 \left| \frac{dB}{dt} \right|
-\quad \text{oppure} \quad
+\quad \text{or} \quad
 2\pi r\,E = \pi a^2 \left| \frac{dB}{dt} \right| ,
 $$
 from which the two expressions of $E(r)$ follow.

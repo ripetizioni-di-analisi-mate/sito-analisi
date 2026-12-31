@@ -1,0 +1,2762 @@
+{
+  "titolo": {
+    "Derivate delle funzioni elementari": {
+      "en": "Derivatives of elementary functions",
+      "es": "Derivadas de funciones elementales"
+    },
+    "Derivata di un prodotto": {
+      "en": "The product rule",
+      "es": "Regla del producto"
+    },
+    "Derivata di un quoziente": {
+      "en": "The quotient rule",
+      "es": "Regla del cociente"
+    },
+    "Derivata della funzione composta": {
+      "en": "Derivatives of composite functions",
+      "es": "Derivadas de funciones compuestas"
+    },
+    "Derivate con più regole": {
+      "en": "Combining differentiation rules",
+      "es": "Combinación de reglas de derivación"
+    },
+    "Derivata in un punto e retta tangente": {
+      "en": "Derivative at a point and tangent line",
+      "es": "Derivada en un punto y recta tangente"
+    },
+    "Derivabilità e punti di non derivabilità": {
+      "en": "Differentiability and points of non-differentiability",
+      "es": "Derivabilidad y puntos donde no existe la derivada"
+    },
+    "Derivate successive": {
+      "en": "Higher-order derivatives",
+      "es": "Derivadas sucesivas"
+    },
+    "Monotonia ed estremi locali": {
+      "en": "Monotonicity and local extrema",
+      "es": "Monotonía y extremos locales"
+    },
+    "Teoremi di Rolle e di Lagrange": {
+      "en": "Rolle’s theorem and the mean value theorem",
+      "es": "Teoremas de Rolle y del valor medio"
+    },
+    "Limiti con il teorema di de l'Hôpital": {
+      "en": "Limits using L’Hôpital’s rule",
+      "es": "Límites con la regla de L’Hôpital"
+    },
+    "Polinomi di Taylor e di McLaurin": {
+      "en": "Taylor and Maclaurin polynomials",
+      "es": "Polinomios de Taylor y de Maclaurin"
+    },
+    "Limiti con la formula di Taylor": {
+      "en": "Limits using Taylor’s formula",
+      "es": "Límites con la fórmula de Taylor"
+    },
+    "Massimo e minimo assoluti su un intervallo": {
+      "en": "Absolute maximum and minimum on an interval",
+      "es": "Máximo y mínimo absolutos en un intervalo"
+    },
+    "Equazioni a variabili separabili": {
+      "en": "Separable equations",
+      "es": "Ecuaciones de variables separables"
+    },
+    "Problemi di Cauchy a variabili separabili": {
+      "en": "Initial value problems for separable equations",
+      "es": "Problemas de valor inicial con variables separables"
+    },
+    "Equazioni lineari del primo ordine": {
+      "en": "First-order linear equations",
+      "es": "Ecuaciones lineales de primer orden"
+    },
+    "Problemi di Cauchy lineari del primo ordine": {
+      "en": "First-order linear initial value problems",
+      "es": "Problemas de valor inicial lineales de primer orden"
+    },
+    "Equazioni di Bernoulli": {
+      "en": "Bernoulli equations",
+      "es": "Ecuaciones de Bernoulli"
+    },
+    "Equazioni lineari omogenee a coefficienti costanti": {
+      "en": "Homogeneous linear equations with constant coefficients",
+      "es": "Ecuaciones lineales homogéneas con coeficientes constantes"
+    },
+    "Equazioni non omogenee: metodo di somiglianza": {
+      "en": "Undetermined coefficients for nonhomogeneous equations",
+      "es": "Método de coeficientes indeterminados para ecuaciones no homogéneas"
+    },
+    "Problemi di Cauchy del secondo ordine": {
+      "en": "Second-order initial value problems",
+      "es": "Problemas de valor inicial de segundo orden"
+    },
+    "Operazioni tra insiemi": {
+      "en": "Set operations",
+      "es": "Operaciones con conjuntos"
+    },
+    "Estremo superiore ed estremo inferiore": {
+      "en": "Supremum and infimum",
+      "es": "Supremo e ínfimo"
+    },
+    "Disequazioni con valore assoluto e con radici": {
+      "en": "Inequalities involving absolute values and radicals",
+      "es": "Inecuaciones con valor absoluto y radicales"
+    },
+    "Equazioni e disequazioni esponenziali e logaritmiche": {
+      "en": "Exponential and logarithmic equations and inequalities",
+      "es": "Ecuaciones e inecuaciones exponenciales y logarítmicas"
+    },
+    "Equazioni e disequazioni trigonometriche": {
+      "en": "Trigonometric equations and inequalities",
+      "es": "Ecuaciones e inecuaciones trigonométricas"
+    },
+    "Dominio di una funzione": {
+      "en": "Domain of a function",
+      "es": "Dominio de una función"
+    },
+    "Sommatorie, coefficienti binomiali e binomio di Newton": {
+      "en": "Summation, binomial coefficients and the binomial theorem",
+      "es": "Sumatorios, coeficientes binomiales y binomio de Newton"
+    },
+    "Funzione inversa e funzione composta": {
+      "en": "Inverse and composite functions",
+      "es": "Funciones inversas y compuestas"
+    },
+    "Funzioni pari, dispari e periodiche": {
+      "en": "Even, odd and periodic functions",
+      "es": "Funciones pares, impares y periódicas"
+    },
+    "Immagine di una funzione": {
+      "en": "Range of a function",
+      "es": "Imagen de una función"
+    },
+    "Integrali su intervalli illimitati": {
+      "en": "Integrals over unbounded intervals",
+      "es": "Integrales en intervalos no acotados"
+    },
+    "Integrali di funzioni illimitate": {
+      "en": "Integrals of unbounded functions",
+      "es": "Integrales de funciones no acotadas"
+    },
+    "Carattere di integrali su intervalli illimitati": {
+      "en": "Convergence of integrals over unbounded intervals",
+      "es": "Convergencia de integrales en intervalos no acotados"
+    },
+    "Carattere di integrali di funzioni illimitate": {
+      "en": "Convergence of integrals of unbounded functions",
+      "es": "Convergencia de integrales de funciones no acotadas"
+    },
+    "Integrali con parametro su intervalli illimitati": {
+      "en": "Integrals with a parameter over unbounded intervals",
+      "es": "Integrales con parámetro en intervalos no acotados"
+    },
+    "Integrali con parametro e funzione illimitata": {
+      "en": "Integrals of unbounded functions with a parameter",
+      "es": "Integrales con parámetro y función no acotada"
+    },
+    "Integrali con due punti critici": {
+      "en": "Integrals with two improper endpoints",
+      "es": "Integrales con dos puntos problemáticos"
+    },
+    "Integrali immediati": {
+      "en": "Basic integration formulas",
+      "es": "Integrales inmediatas"
+    },
+    "Integrali quasi immediati": {
+      "en": "Integrals using the reverse chain rule",
+      "es": "Integrales inmediatas de funciones compuestas"
+    },
+    "Integrazione per parti": {
+      "en": "Integration by parts",
+      "es": "Integración por partes"
+    },
+    "Integrazione per sostituzione": {
+      "en": "Integration by substitution",
+      "es": "Integración por sustitución"
+    },
+    "Integrali di funzioni razionali": {
+      "en": "Integrals of rational functions",
+      "es": "Integrales de funciones racionales"
+    },
+    "Integrali di funzioni goniometriche": {
+      "en": "Integrals of trigonometric functions",
+      "es": "Integrales de funciones trigonométricas"
+    },
+    "Integrali definiti": {
+      "en": "Definite integrals",
+      "es": "Integrales definidas"
+    },
+    "Integrali definiti per parti e per sostituzione": {
+      "en": "Definite integrals by parts and by substitution",
+      "es": "Integrales definidas por partes y por sustitución"
+    },
+    "Integrali con valore assoluto e simmetrie": {
+      "en": "Absolute values and symmetry in integrals",
+      "es": "Integrales con valor absoluto y simetrías"
+    },
+    "Aree di regioni piane": {
+      "en": "Areas of plane regions",
+      "es": "Áreas de regiones planas"
+    },
+    "Media integrale": {
+      "en": "Average value of a function",
+      "es": "Valor medio de una función"
+    },
+    "Funzioni integrali": {
+      "en": "Functions defined by integrals",
+      "es": "Funciones definidas por integrales"
+    },
+    "Calcolo diretto e limiti laterali": {
+      "en": "Direct evaluation and one-sided limits",
+      "es": "Cálculo directo y límites laterales"
+    },
+    "Rapporti di polinomi in un punto": {
+      "en": "Ratios of polynomials at a point",
+      "es": "Cocientes de polinomios en un punto"
+    },
+    "Limiti all'infinito di polinomi e funzioni razionali": {
+      "en": "Limits of polynomials and rational functions at infinity",
+      "es": "Límites en el infinito de polinomios y funciones racionales"
+    },
+    "Limiti con razionalizzazione": {
+      "en": "Limits by rationalisation",
+      "es": "Límites por racionalización"
+    },
+    "Forme infinito meno infinito con radici": {
+      "en": "Infinity minus infinity with radicals",
+      "es": "Indeterminaciones infinito menos infinito con radicales"
+    },
+    "Limiti notevoli trigonometrici": {
+      "en": "Standard trigonometric limits",
+      "es": "Límites trigonométricos notables"
+    },
+    "Limiti notevoli esponenziali e logaritmici": {
+      "en": "Standard exponential and logarithmic limits",
+      "es": "Límites exponenciales y logarítmicos notables"
+    },
+    "Forme 1 elevato a infinito e limiti di potenze": {
+      "en": "One to the power of infinity and limits of powers",
+      "es": "La indeterminación uno elevado a infinito y los límites de potencias"
+    },
+    "Limiti con la gerarchia degli infiniti": {
+      "en": "Limits using relative rates of growth",
+      "es": "Límites por comparación de órdenes de crecimiento"
+    },
+    "Limiti con funzioni asintotiche": {
+      "en": "Limits using asymptotic equivalents",
+      "es": "Límites con equivalentes asintóticos"
+    },
+    "Teorema del confronto e funzioni limitate": {
+      "en": "The squeeze theorem and bounded functions",
+      "es": "Teorema del sándwich y funciones acotadas"
+    },
+    "Ricerca degli asintoti": {
+      "en": "Finding asymptotes",
+      "es": "Cálculo de asíntotas"
+    },
+    "Continuità e punti di discontinuità": {
+      "en": "Continuity and points of discontinuity",
+      "es": "Continuidad y puntos de discontinuidad"
+    },
+    "Teoremi sulle funzioni continue": {
+      "en": "Theorems on continuous functions",
+      "es": "Teoremas sobre funciones continuas"
+    },
+    "Operazioni in forma algebrica": {
+      "en": "Operations in algebraic form",
+      "es": "Operaciones en forma algebraica"
+    },
+    "Modulo, coniugato, parte reale e parte immaginaria": {
+      "en": "Modulus, conjugate, real and imaginary parts",
+      "es": "Módulo, conjugado, parte real y parte imaginaria"
+    },
+    "Forma trigonometrica ed esponenziale": {
+      "en": "Trigonometric and exponential forms",
+      "es": "Formas trigonométrica y exponencial"
+    },
+    "Potenze con la formula di De Moivre": {
+      "en": "Powers using De Moivre’s formula",
+      "es": "Potencias con la fórmula de De Moivre"
+    },
+    "Radici n-esime": {
+      "en": "Nth roots",
+      "es": "Raíces enésimas"
+    },
+    "Equazioni algebriche in campo complesso": {
+      "en": "Algebraic equations over the complex numbers",
+      "es": "Ecuaciones algebraicas en el cuerpo de los complejos"
+    },
+    "Equazioni con il coniugato e con il modulo": {
+      "en": "Equations involving the conjugate and modulus",
+      "es": "Ecuaciones con el conjugado y el módulo"
+    },
+    "Luoghi geometrici nel piano di Gauss": {
+      "en": "Loci in the complex plane",
+      "es": "Lugares geométricos en el plano complejo"
+    },
+    "Somme di serie geometriche": {
+      "en": "Sums of geometric series",
+      "es": "Sumas de series geométricas"
+    },
+    "Somme di serie telescopiche": {
+      "en": "Sums of telescoping series",
+      "es": "Sumas de series telescópicas"
+    },
+    "Condizione necessaria e confronto asintotico": {
+      "en": "Necessary condition for convergence and the limit comparison test",
+      "es": "Condición necesaria de convergencia y comparación por paso al límite"
+    },
+    "Criterio del rapporto": {
+      "en": "Ratio test",
+      "es": "Criterio del cociente"
+    },
+    "Criterio della radice": {
+      "en": "Root test",
+      "es": "Criterio de la raíz"
+    },
+    "Serie a segni alterni e convergenza assoluta": {
+      "en": "Alternating series and absolute convergence",
+      "es": "Series alternadas y convergencia absoluta"
+    },
+    "Serie con parametro": {
+      "en": "Series with a parameter",
+      "es": "Series con parámetro"
+    },
+    "Serie di potenze": {
+      "en": "Power series",
+      "es": "Series de potencias"
+    },
+    "Somme con le serie di Taylor": {
+      "en": "Summation using Taylor series",
+      "es": "Sumas mediante series de Taylor"
+    },
+    "Dominio e segno": {
+      "en": "Domain and sign",
+      "es": "Dominio y signo"
+    },
+    "Asintoti": {
+      "en": "Asymptotes",
+      "es": "Asíntotas"
+    },
+    "Intervalli di monotonia": {
+      "en": "Intervals of monotonicity",
+      "es": "Intervalos de monotonía"
+    },
+    "Massimi e minimi relativi": {
+      "en": "Local maxima and minima",
+      "es": "Máximos y mínimos relativos"
+    },
+    "Massimi e minimi assoluti su un intervallo": {
+      "en": "Absolute maxima and minima on an interval",
+      "es": "Máximos y mínimos absolutos en un intervalo"
+    },
+    "Convessità e punti di flesso": {
+      "en": "Convexity and inflection points",
+      "es": "Convexidad y puntos de inflexión"
+    },
+    "Numero di soluzioni di un'equazione": {
+      "en": "Number of solutions of an equation",
+      "es": "Número de soluciones de una ecuación"
+    },
+    "Studio completo": {
+      "en": "Complete analysis of a function",
+      "es": "Estudio completo de una función"
+    },
+    "Rapporti di polinomi e di radici": {
+      "en": "Ratios of polynomials and radicals",
+      "es": "Cocientes de polinomios y radicales"
+    },
+    "Differenze di radici": {
+      "en": "Differences of radicals",
+      "es": "Diferencias de radicales"
+    },
+    "Teorema dei carabinieri e successioni limitate": {
+      "en": "The squeeze theorem and bounded sequences",
+      "es": "Teorema del sándwich y sucesiones acotadas"
+    },
+    "Limiti con il numero di Nepero": {
+      "en": "Limits involving Euler’s number",
+      "es": "Límites con el número de Euler"
+    },
+    "Gerarchia degli infiniti e criterio del rapporto": {
+      "en": "Relative rates of growth and the ratio test",
+      "es": "Órdenes de crecimiento y criterio del cociente"
+    },
+    "Limiti con radici n-esime": {
+      "en": "Limits involving nth roots",
+      "es": "Límites con raíces enésimas"
+    },
+    "Limiti notevoli applicati alle successioni": {
+      "en": "Standard limits for sequences",
+      "es": "Límites notables aplicados a sucesiones"
+    },
+    "Carattere di una successione e successioni estratte": {
+      "en": "Behaviour of a sequence and its subsequences",
+      "es": "Comportamiento de una sucesión y subsucesiones"
+    },
+    "Verifiche del limite con la definizione": {
+      "en": "Proving limits from the definition",
+      "es": "Comprobación de límites mediante la definición"
+    },
+    "Monotonia, estremo superiore ed estremo inferiore": {
+      "en": "Monotonicity, supremum and infimum",
+      "es": "Monotonía, supremo e ínfimo"
+    },
+    "Derivate parziali e gradiente": {
+      "en": "Partial derivatives and the gradient",
+      "es": "Derivadas parciales y gradiente"
+    },
+    "Derivate direzionali e massima crescita": {
+      "en": "Directional derivatives and steepest ascent",
+      "es": "Derivadas direccionales y máxima pendiente"
+    },
+    "Piano tangente al grafico": {
+      "en": "Tangent plane to a graph",
+      "es": "Plano tangente a una gráfica"
+    },
+    "Regola della catena": {
+      "en": "Chain rule",
+      "es": "Regla de la cadena"
+    },
+    "Derivate seconde e matrice hessiana": {
+      "en": "Second derivatives and the Hessian matrix",
+      "es": "Derivadas segundas y matriz hessiana"
+    },
+    "Polinomio di Taylor del secondo ordine": {
+      "en": "Second-order Taylor polynomial",
+      "es": "Polinomio de Taylor de segundo orden"
+    },
+    "Differenziabilità nell'origine": {
+      "en": "Differentiability at the origin",
+      "es": "Diferenciabilidad en el origen"
+    },
+    "Campi irrotazionali": {
+      "en": "Irrotational fields",
+      "es": "Campos irrotacionales"
+    },
+    "Campi conservativi e potenziale": {
+      "en": "Conservative fields and potentials",
+      "es": "Campos conservativos y potenciales"
+    },
+    "Lavoro di un campo conservativo": {
+      "en": "Work done by a conservative field",
+      "es": "Trabajo de un campo conservativo"
+    },
+    "Lavoro di campi non conservativi": {
+      "en": "Work done by nonconservative fields",
+      "es": "Trabajo de campos no conservativos"
+    },
+    "Campi irrotazionali su domini non semplicemente connessi": {
+      "en": "Irrotational fields on domains that are not simply connected",
+      "es": "Campos irrotacionales en dominios que no son simplemente conexos"
+    },
+    "Circuitazioni con il teorema di Green": {
+      "en": "Circulation using Green’s theorem",
+      "es": "Circulación mediante el teorema de Green"
+    },
+    "Aree con la formula di Green": {
+      "en": "Areas using Green’s formula",
+      "es": "Áreas mediante la fórmula de Green"
+    },
+    "Vettore tangente e curve regolari": {
+      "en": "Tangent vectors and regular curves",
+      "es": "Vectores tangentes y curvas regulares"
+    },
+    "Retta tangente a una curva": {
+      "en": "Tangent line to a curve",
+      "es": "Recta tangente a una curva"
+    },
+    "Lunghezza di una curva": {
+      "en": "Arc length",
+      "es": "Longitud de una curva"
+    },
+    "Integrali di linea di prima specie": {
+      "en": "Scalar line integrals",
+      "es": "Integrales de línea de primera especie"
+    },
+    "Massa e baricentro di un filo": {
+      "en": "Mass and centre of mass of a wire",
+      "es": "Masa y centro de masas de un alambre"
+    },
+    "Lavoro di un campo lungo una curva": {
+      "en": "Work done by a field along a curve",
+      "es": "Trabajo de un campo a lo largo de una curva"
+    },
+    "Integrali su curve regolari a tratti": {
+      "en": "Integrals along piecewise regular curves",
+      "es": "Integrales sobre curvas regulares a trozos"
+    },
+    "Semipiani e strisce": {
+      "en": "Half-planes and strips",
+      "es": "Semiplanos y franjas"
+    },
+    "Sistemi di disequazioni lineari e vertici": {
+      "en": "Systems of linear inequalities and vertices",
+      "es": "Sistemas de inecuaciones lineales y vértices"
+    },
+    "Prodotti, quozienti e valori assoluti": {
+      "en": "Products, quotients and absolute values",
+      "es": "Productos, cocientes y valores absolutos"
+    },
+    "Cerchi, regioni esterne e corone": {
+      "en": "Discs, exterior regions and annuli",
+      "es": "Discos, regiones exteriores y coronas circulares"
+    },
+    "Parabole con asse verticale e orizzontale": {
+      "en": "Parabolas with vertical or horizontal axes",
+      "es": "Parábolas de eje vertical u horizontal"
+    },
+    "Ellissi e iperboli": {
+      "en": "Ellipses and hyperbolas",
+      "es": "Elipses e hipérbolas"
+    },
+    "Riconoscere la conica": {
+      "en": "Identifying conic sections",
+      "es": "Identificación de cónicas"
+    },
+    "Disequazioni con logaritmi, esponenziali e radici": {
+      "en": "Inequalities with logarithms, exponentials and radicals",
+      "es": "Inecuaciones con logaritmos, exponenciales y radicales"
+    },
+    "Domini normali rispetto agli assi": {
+      "en": "Simple regions relative to the coordinate axes",
+      "es": "Dominios simples respecto de los ejes"
+    },
+    "Equazioni omogenee a coefficienti costanti": {
+      "en": "Homogeneous equations with constant coefficients",
+      "es": "Ecuaciones homogéneas con coeficientes constantes"
+    },
+    "Equazioni non omogenee del secondo ordine": {
+      "en": "Second-order nonhomogeneous equations",
+      "es": "Ecuaciones no homogéneas de segundo orden"
+    },
+    "Esponenziale di una matrice": {
+      "en": "Matrix exponential",
+      "es": "Exponencial de una matriz"
+    },
+    "Sistemi lineari a coefficienti costanti": {
+      "en": "Linear systems with constant coefficients",
+      "es": "Sistemas lineales con coeficientes constantes"
+    },
+    "Domini di funzioni di due variabili": {
+      "en": "Domains of functions of two variables",
+      "es": "Dominios de funciones de dos variables"
+    },
+    "Curve di livello": {
+      "en": "Level curves",
+      "es": "Curvas de nivel"
+    },
+    "Non esistenza di limiti con le restrizioni": {
+      "en": "Disproving the existence of a limit along different paths",
+      "es": "Inexistencia de límites por distintos caminos"
+    },
+    "Limiti con le coordinate polari": {
+      "en": "Limits using polar coordinates",
+      "es": "Límites en coordenadas polares"
+    },
+    "Limiti con maggiorazioni e limiti notevoli": {
+      "en": "Limits using bounds and standard limits",
+      "es": "Límites mediante acotaciones y límites notables"
+    },
+    "Continuità nell'origine": {
+      "en": "Continuity at the origin",
+      "es": "Continuidad en el origen"
+    },
+    "Insiemi del piano: aperti, chiusi, limitati, compatti": {
+      "en": "Open, closed, bounded and compact sets in the plane",
+      "es": "Conjuntos abiertos, cerrados, acotados y compactos del plano"
+    },
+    "Derivata prima della funzione implicita": {
+      "en": "First derivative of an implicit function",
+      "es": "Derivada primera de una función implícita"
+    },
+    "Retta tangente a una curva definita implicitamente": {
+      "en": "Tangent line to an implicitly defined curve",
+      "es": "Recta tangente a una curva definida implícitamente"
+    },
+    "Derivata seconda e studio locale": {
+      "en": "Second derivative and local behaviour",
+      "es": "Derivada segunda y estudio local"
+    },
+    "Punti singolari e applicabilità del teorema di Dini": {
+      "en": "Singular points and applicability of the implicit function theorem",
+      "es": "Puntos singulares y aplicabilidad del teorema de la función implícita"
+    },
+    "Superfici di livello e piano tangente": {
+      "en": "Level surfaces and tangent planes",
+      "es": "Superficies de nivel y planos tangentes"
+    },
+    "Integrali doppi su rettangoli": {
+      "en": "Double integrals over rectangles",
+      "es": "Integrales dobles sobre rectángulos"
+    },
+    "Integrali doppi su domini normali": {
+      "en": "Double integrals over simple regions",
+      "es": "Integrales dobles sobre dominios simples"
+    },
+    "Scambio dell'ordine di integrazione": {
+      "en": "Changing the order of integration",
+      "es": "Cambio del orden de integración"
+    },
+    "Integrali doppi in coordinate polari": {
+      "en": "Double integrals in polar coordinates",
+      "es": "Integrales dobles en coordenadas polares"
+    },
+    "Cambiamenti di variabile": {
+      "en": "Changes of variables",
+      "es": "Cambios de variable"
+    },
+    "Integrali tripli per fili e per strati": {
+      "en": "Triple integrals by lines and by slices",
+      "es": "Integrales triples por rectas y por secciones"
+    },
+    "Coordinate cilindriche e sferiche": {
+      "en": "Cylindrical and spherical coordinates",
+      "es": "Coordenadas cilíndricas y esféricas"
+    },
+    "Aree, volumi e baricentri": {
+      "en": "Areas, volumes and centroids",
+      "es": "Áreas, volúmenes y centroides"
+    },
+    "Punti critici di funzioni polinomiali": {
+      "en": "Critical points of polynomial functions",
+      "es": "Puntos críticos de funciones polinómicas"
+    },
+    "Punti critici di funzioni con esponenziali e logaritmi": {
+      "en": "Critical points of functions involving exponentials and logarithms",
+      "es": "Puntos críticos de funciones con exponenciales y logaritmos"
+    },
+    "Punti critici con matrice hessiana degenere": {
+      "en": "Critical points with a singular Hessian",
+      "es": "Puntos críticos con matriz hessiana degenerada"
+    },
+    "Estremi assoluti su rettangoli e triangoli": {
+      "en": "Absolute extrema on rectangles and triangles",
+      "es": "Extremos absolutos en rectángulos y triángulos"
+    },
+    "Estremi assoluti su cerchi e circonferenze": {
+      "en": "Absolute extrema on discs and circles",
+      "es": "Extremos absolutos en discos y circunferencias"
+    },
+    "Moltiplicatori di Lagrange con un vincolo": {
+      "en": "Lagrange multipliers with one constraint",
+      "es": "Multiplicadores de Lagrange con una restricción"
+    },
+    "Problemi geometrici di ottimizzazione": {
+      "en": "Geometric optimisation problems",
+      "es": "Problemas geométricos de optimización"
+    },
+    "Onde quadre e funzioni a gradino": {
+      "en": "Square waves and step functions",
+      "es": "Ondas cuadradas y funciones escalonadas"
+    },
+    "Funzioni pari e funzioni dispari": {
+      "en": "Even and odd functions",
+      "es": "Funciones pares e impares"
+    },
+    "Polinomi e funzioni definite a tratti": {
+      "en": "Polynomials and piecewise functions",
+      "es": "Polinomios y funciones definidas a trozos"
+    },
+    "Convergenza e valore della somma": {
+      "en": "Convergence and value of the sum",
+      "es": "Convergencia y valor de la suma"
+    },
+    "Uguaglianza di Parseval e somme di serie": {
+      "en": "Parseval’s identity and sums of series",
+      "es": "Identidad de Parseval y sumas de series"
+    },
+    "Funzioni di periodo generico": {
+      "en": "Functions with arbitrary period",
+      "es": "Funciones de periodo arbitrario"
+    },
+    "Raggio e insieme di convergenza con il criterio del rapporto": {
+      "en": "Radius and set of convergence using the ratio test",
+      "es": "Radio y conjunto de convergencia mediante el criterio del cociente"
+    },
+    "Raggio di convergenza con il criterio della radice": {
+      "en": "Radius of convergence using the root test",
+      "es": "Radio de convergencia mediante el criterio de la raíz"
+    },
+    "Serie con centro diverso da zero e serie lacunari": {
+      "en": "Series centred away from zero and lacunary series",
+      "es": "Series con centro distinto de cero y series lacunares"
+    },
+    "Serie riconducibili a serie di potenze": {
+      "en": "Series reducible to power series",
+      "es": "Series que se reducen a series de potencias"
+    },
+    "Sviluppi di MacLaurin per sostituzione": {
+      "en": "Maclaurin expansions by substitution",
+      "es": "Desarrollos de Maclaurin por sustitución"
+    },
+    "Sviluppi per derivazione e integrazione termine a termine": {
+      "en": "Expansions by termwise differentiation and integration",
+      "es": "Desarrollos por derivación e integración término a término"
+    },
+    "Serie di Taylor con centro diverso da zero": {
+      "en": "Taylor series centred away from zero",
+      "es": "Series de Taylor con centro distinto de cero"
+    },
+    "Somme di serie con gli sviluppi notevoli": {
+      "en": "Summing series using standard expansions",
+      "es": "Sumas de series mediante desarrollos conocidos"
+    },
+    "Assiomi di distanza": {
+      "en": "Metric axioms",
+      "es": "Axiomas de una distancia"
+    },
+    "Distanze in Rⁿ e fra funzioni continue": {
+      "en": "Distances in Rⁿ and between continuous functions",
+      "es": "Distancias en Rⁿ y entre funciones continuas"
+    },
+    "Palle, insiemi aperti e insiemi chiusi": {
+      "en": "Balls, open sets and closed sets",
+      "es": "Bolas, conjuntos abiertos y conjuntos cerrados"
+    },
+    "Completezza di sottoinsiemi": {
+      "en": "Completeness of subsets",
+      "es": "Completitud de subconjuntos"
+    },
+    "Funzioni lipschitziane e contrazioni": {
+      "en": "Lipschitz functions and contractions",
+      "es": "Funciones lipschitzianas y contracciones"
+    },
+    "Punto fisso, iterate e stime dell'errore": {
+      "en": "Fixed points, iterates and error bounds",
+      "es": "Puntos fijos, iteraciones y cotas de error"
+    },
+    "Sistemi lineari e contrazioni in Rⁿ": {
+      "en": "Linear systems and contractions in Rⁿ",
+      "es": "Sistemas lineales y contracciones en Rⁿ"
+    },
+    "Equazioni integrali di Fredholm e di Volterra": {
+      "en": "Fredholm and Volterra integral equations",
+      "es": "Ecuaciones integrales de Fredholm y de Volterra"
+    },
+    "Convergenza puntuale di successioni di funzioni": {
+      "en": "Pointwise convergence of sequences of functions",
+      "es": "Convergencia puntual de sucesiones de funciones"
+    },
+    "Convergenza uniforme con il criterio del sup": {
+      "en": "Uniform convergence using the supremum criterion",
+      "es": "Convergencia uniforme mediante el criterio del supremo"
+    },
+    "Convergenza uniforme su sottointervalli": {
+      "en": "Uniform convergence on subintervals",
+      "es": "Convergencia uniforme en subintervalos"
+    },
+    "Convergenza puntuale di serie di funzioni": {
+      "en": "Pointwise convergence of series of functions",
+      "es": "Convergencia puntual de series de funciones"
+    },
+    "Convergenza totale": {
+      "en": "Normal convergence",
+      "es": "Convergencia normal"
+    },
+    "Limiti e serie sotto il segno di integrale": {
+      "en": "Limits and series under the integral sign",
+      "es": "Límites y series bajo el signo integral"
+    },
+    "Somma di una serie di funzioni e derivazione termine a termine": {
+      "en": "Summing a series of functions and differentiating term by term",
+      "es": "Suma de una serie de funciones y derivación término a término"
+    },
+    "Vettore normale e piano tangente": {
+      "en": "Normal vector and tangent plane",
+      "es": "Vector normal y plano tangente"
+    },
+    "Area di superfici cartesiane": {
+      "en": "Area of surfaces given as graphs",
+      "es": "Área de superficies dadas como gráficas"
+    },
+    "Area di superfici parametriche e di rotazione": {
+      "en": "Area of parametric surfaces and surfaces of revolution",
+      "es": "Área de superficies paramétricas y de revolución"
+    },
+    "Integrali di superficie": {
+      "en": "Surface integrals",
+      "es": "Integrales de superficie"
+    },
+    "Divergenza e rotore": {
+      "en": "Divergence and curl",
+      "es": "Divergencia y rotacional"
+    },
+    "Flussi con il calcolo diretto": {
+      "en": "Direct computation of flux",
+      "es": "Cálculo directo de flujos"
+    },
+    "Flussi con il teorema della divergenza": {
+      "en": "Flux using the divergence theorem",
+      "es": "Flujo mediante el teorema de la divergencia"
+    },
+    "Circuitazioni con il teorema di Stokes": {
+      "en": "Circulation using Stokes’ theorem",
+      "es": "Circulación mediante el teorema de Stokes"
+    },
+    "Formulazione integrale e riduzione a sistema": {
+      "en": "Integral formulation and reduction to a system",
+      "es": "Formulación integral y reducción a un sistema"
+    },
+    "Funzioni lipschitziane rispetto a y": {
+      "en": "Functions that are Lipschitz in y",
+      "es": "Funciones lipschitzianas respecto de y"
+    },
+    "Ipotesi del teorema e intervallo di esistenza": {
+      "en": "Hypotheses of the theorem and interval of existence",
+      "es": "Hipótesis del teorema e intervalo de existencia"
+    },
+    "Iterate di Picard": {
+      "en": "Picard iterates",
+      "es": "Iteraciones de Picard"
+    },
+    "Problemi di Cauchy senza unicità": {
+      "en": "Initial value problems without uniqueness",
+      "es": "Problemas de valor inicial sin unicidad"
+    },
+    "Soluzione massimale ed esplosione": {
+      "en": "Maximal solution and blow-up",
+      "es": "Solución maximal y explosión"
+    },
+    "Studio qualitativo ed esistenza globale": {
+      "en": "Qualitative analysis and global existence",
+      "es": "Estudio cualitativo y existencia global"
+    },
+    "Lemma di Gronwall e dipendenza dai dati": {
+      "en": "Gronwall’s lemma and dependence on the data",
+      "es": "Lema de Gronwall y dependencia de los datos"
+    }
+  },
+  "consegna": {
+    "Calcolare la derivata delle seguenti funzioni.": {
+      "en": "Differentiate the following functions.",
+      "es": "Calcula la derivada de las siguientes funciones."
+    },
+    "Calcolare la derivata della funzione nel punto @ indicato.": {
+      "en": "Find the derivative of the function at the given point @.",
+      "es": "Calcula la derivada de la función en el punto @ indicado."
+    },
+    "Scrivere l'equazione della retta tangente al grafico della funzione nel punto di ascissa @.": {
+      "en": "Find the equation of the tangent line to the graph at the point with x-coordinate @.",
+      "es": "Escribe la ecuación de la recta tangente a la gráfica en el punto de abscisa @."
+    },
+    "Determinare le ascisse dei punti del grafico in cui la retta tangente è orizzontale.": {
+      "en": "Find the x-coordinates of the points on the graph where the tangent line is horizontal.",
+      "es": "Determina las abscisas de los puntos de la gráfica donde la tangente es horizontal."
+    },
+    "Determinare l'ascissa del punto del grafico in cui la retta tangente è parallela alla retta assegnata.": {
+      "en": "Find the x-coordinate of the point on the graph where the tangent is parallel to the given line.",
+      "es": "Halla la abscisa del punto de la gráfica donde la tangente es paralela a la recta dada."
+    },
+    "La funzione è continua ma non derivabile nel punto @. Classificare il punto.": {
+      "en": "The function is continuous but not differentiable at @. Classify this point.",
+      "es": "La función es continua pero no derivable en @. Clasifica este punto."
+    },
+    "Stabilire se la funzione è derivabile in @.": {
+      "en": "Determine whether the function is differentiable at @.",
+      "es": "Determina si la función es derivable en @."
+    },
+    "Determinare i valori dei parametri reali @ e @ per cui la funzione è derivabile in @.": {
+      "en": "Find the values of the real parameters @ and @ for which the function is differentiable at @.",
+      "es": "Determina los valores de los parámetros reales @ y @ para los que la función es derivable en @."
+    },
+    "Calcolare la derivata seconda delle seguenti funzioni.": {
+      "en": "Find the second derivatives of the following functions.",
+      "es": "Calcula la derivada segunda de las siguientes funciones."
+    },
+    "Calcolare il valore della derivata indicata.": {
+      "en": "Evaluate the indicated derivative.",
+      "es": "Calcula el valor de la derivada indicada."
+    },
+    "Determinare gli intervalli in cui la funzione è strettamente crescente.": {
+      "en": "Find the intervals on which the function is strictly increasing.",
+      "es": "Determina los intervalos en los que la función es estrictamente creciente."
+    },
+    "Determinare i punti di massimo locale e i punti di minimo locale della funzione.": {
+      "en": "Find the points where the function has a local maximum or a local minimum.",
+      "es": "Determina los puntos de máximo local y de mínimo local de la función."
+    },
+    "La funzione ha un solo punto di estremo locale. Determinarlo e stabilirne la natura.": {
+      "en": "The function has exactly one local extremum. Find it and classify it.",
+      "es": "La función tiene un único extremo local. Encuéntralo y clasifícalo."
+    },
+    "Stabilire se le ipotesi del teorema di Rolle sono soddisfatte nell'intervallo indicato.": {
+      "en": "Check whether the hypotheses of Rolle’s theorem hold on the given interval.",
+      "es": "Comprueba si se cumplen las hipótesis del teorema de Rolle en el intervalo indicado."
+    },
+    "Le ipotesi del teorema di Rolle sono soddisfatte nell'intervallo indicato. Determinare il punto @ del teorema.": {
+      "en": "The hypotheses of Rolle’s theorem hold on the given interval. Find the point @ guaranteed by the theorem.",
+      "es": "Se cumplen las hipótesis del teorema de Rolle en el intervalo indicado. Determina el punto @ que garantiza el teorema."
+    },
+    "Determinare il punto @ del teorema di Lagrange nell'intervallo indicato.": {
+      "en": "Find the point @ guaranteed by the mean value theorem on the given interval.",
+      "es": "Halla el punto @ del teorema del valor medio en el intervalo indicado."
+    },
+    "Calcolare i seguenti limiti.": {
+      "en": "Evaluate the following limits.",
+      "es": "Calcula los siguientes límites."
+    },
+    "Scrivere il polinomio di McLaurin della funzione, dell'ordine @ indicato.": {
+      "en": "Find the Maclaurin polynomial of the function of the indicated order @.",
+      "es": "Escribe el polinomio de Maclaurin de la función del orden @ indicado."
+    },
+    "Scrivere il polinomio di Taylor della funzione centrato in @, dell'ordine @ indicato.": {
+      "en": "Find the Taylor polynomial of the function centred at @ of the indicated order @.",
+      "es": "Escribe el polinomio de Taylor de la función centrado en @, del orden @ indicado."
+    },
+    "Determinare il minimo e il massimo assoluti della funzione nell'intervallo indicato.": {
+      "en": "Find the absolute minimum and maximum of the function on the given interval.",
+      "es": "Determina el mínimo y el máximo absolutos de la función en el intervalo indicado."
+    },
+    "Determinare l'integrale generale delle seguenti equazioni a variabili separabili (@ indica una costante reale arbitraria).": {
+      "en": "Find the general solution of each separable equation below. Here @ denotes an arbitrary real constant.",
+      "es": "Halla la solución general de las siguientes ecuaciones de variables separables. El símbolo @ representa una constante real arbitraria."
+    },
+    "Risolvere i seguenti problemi di Cauchy.": {
+      "en": "Solve the following initial value problems.",
+      "es": "Resuelve los siguientes problemas de valor inicial."
+    },
+    "Determinare l'integrale generale delle seguenti equazioni lineari del primo ordine.": {
+      "en": "Find the general solution of each of the following first-order linear equations.",
+      "es": "Halla la solución general de las siguientes ecuaciones lineales de primer orden."
+    },
+    "Determinare l'integrale generale delle seguenti equazioni di Bernoulli.": {
+      "en": "Find the general solution of each of the following Bernoulli equations.",
+      "es": "Halla la solución general de las siguientes ecuaciones de Bernoulli."
+    },
+    "Determinare l'integrale generale delle seguenti equazioni lineari omogenee del secondo ordine (@ e @ indicano costanti reali arbitrarie).": {
+      "en": "Find the general solution of each second-order homogeneous linear equation below. Here @ and @ denote arbitrary real constants.",
+      "es": "Halla la solución general de las siguientes ecuaciones lineales homogéneas de segundo orden. Los símbolos @ y @ representan constantes reales arbitrarias."
+    },
+    "Determinare l'integrale generale delle seguenti equazioni lineari omogenee di ordine superiore al secondo.": {
+      "en": "Find the general solution of each of the following homogeneous linear equations of order greater than two.",
+      "es": "Halla la solución general de las siguientes ecuaciones lineales homogéneas de orden superior a dos."
+    },
+    "Determinare l'integrale generale delle seguenti equazioni lineari non omogenee del secondo ordine.": {
+      "en": "Find the general solution of each of the following nonhomogeneous second-order linear equations.",
+      "es": "Halla la solución general de las siguientes ecuaciones lineales no homogéneas de segundo orden."
+    },
+    "Determinare @, @ e @.": {
+      "en": "Find @, @ and @.",
+      "es": "Determina @, @ y @."
+    },
+    "Determinare l'estremo inferiore e l'estremo superiore dell'insieme @ e stabilire se sono minimo e massimo.": {
+      "en": "Find the infimum and supremum of @ and determine whether they are the minimum and maximum, respectively.",
+      "es": "Halla el ínfimo y el supremo del conjunto @ y determina si son el mínimo y el máximo, respectivamente."
+    },
+    "Determinare l'estremo inferiore e l'estremo superiore dell'insieme @ e stabilire se sono minimo e massimo (@ indica un numero naturale, @).": {
+      "en": "Find the infimum and supremum of @ and determine whether they are the minimum and maximum, respectively. Here @ is a natural number, @.",
+      "es": "Halla el ínfimo y el supremo del conjunto @ y determina si son el mínimo y el máximo, respectivamente. Aquí @ es un número natural, @."
+    },
+    "Risolvere le seguenti disequazioni.": {
+      "en": "Solve the following inequalities.",
+      "es": "Resuelve las siguientes inecuaciones."
+    },
+    "Risolvere le seguenti equazioni.": {
+      "en": "Solve the following equations.",
+      "es": "Resuelve las siguientes ecuaciones."
+    },
+    "Risolvere le seguenti equazioni nell'intervallo @.": {
+      "en": "Solve the following equations on the interval @.",
+      "es": "Resuelve las siguientes ecuaciones en el intervalo @."
+    },
+    "Risolvere le seguenti disequazioni nell'intervallo @.": {
+      "en": "Solve the following inequalities on the interval @.",
+      "es": "Resuelve las siguientes inecuaciones en el intervalo @."
+    },
+    "Determinare il dominio delle seguenti funzioni.": {
+      "en": "Find the domain of each of the following functions.",
+      "es": "Determina el dominio de las siguientes funciones."
+    },
+    "Calcolare le seguenti somme.": {
+      "en": "Evaluate the following sums.",
+      "es": "Calcula las siguientes sumas."
+    },
+    "Calcolare i seguenti numeri.": {
+      "en": "Evaluate the following numbers.",
+      "es": "Calcula los siguientes números."
+    },
+    "Determinare il coefficiente della potenza indicata nello sviluppo del binomio.": {
+      "en": "Find the coefficient of the indicated power in the binomial expansion.",
+      "es": "Determina el coeficiente de la potencia indicada en el desarrollo del binomio."
+    },
+    "Determinare l'espressione della funzione inversa @.": {
+      "en": "Find a formula for the inverse function @.",
+      "es": "Halla la expresión de la función inversa @."
+    },
+    "Determinare le espressioni delle funzioni composte @ e @.": {
+      "en": "Find formulas for the composite functions @ and @.",
+      "es": "Halla las expresiones de las funciones compuestas @ y @."
+    },
+    "Stabilire se la funzione è pari, dispari oppure né pari né dispari.": {
+      "en": "Determine whether the function is even, odd or neither.",
+      "es": "Determina si la función es par, impar o ni par ni impar."
+    },
+    "Determinare il periodo minimo della funzione.": {
+      "en": "Find the least positive period of the function.",
+      "es": "Determina el periodo mínimo positivo de la función."
+    },
+    "Determinare l'immagine delle seguenti funzioni.": {
+      "en": "Find the range of each of the following functions.",
+      "es": "Determina la imagen de las siguientes funciones."
+    },
+    "Calcolare i seguenti integrali impropri.": {
+      "en": "Evaluate the following improper integrals.",
+      "es": "Calcula las siguientes integrales impropias."
+    },
+    "Stabilire il carattere dei seguenti integrali impropri.": {
+      "en": "Determine whether the following improper integrals converge or diverge.",
+      "es": "Determina si las siguientes integrales impropias convergen o divergen."
+    },
+    "Determinare i valori del parametro reale @ per cui l'integrale converge.": {
+      "en": "Find the values of the real parameter @ for which the integral converges.",
+      "es": "Determina los valores del parámetro real @ para los que converge la integral."
+    },
+    "Calcolare i seguenti integrali indefiniti.": {
+      "en": "Evaluate the following indefinite integrals.",
+      "es": "Calcula las siguientes integrales indefinidas."
+    },
+    "Calcolare i seguenti integrali definiti.": {
+      "en": "Evaluate the following definite integrals.",
+      "es": "Calcula las siguientes integrales definidas."
+    },
+    "Calcolare l'area della regione limitata compresa tra le curve indicate.": {
+      "en": "Find the area of the bounded region between the given curves.",
+      "es": "Calcula el área de la región acotada comprendida entre las curvas indicadas."
+    },
+    "Calcolare l'area della regione delimitata dalle curve e dalle rette indicate.": {
+      "en": "Find the area of the region bounded by the given curves and lines.",
+      "es": "Calcula el área de la región delimitada por las curvas y rectas indicadas."
+    },
+    "Calcolare la media integrale della funzione nell'intervallo indicato.": {
+      "en": "Find the average value of the function on the given interval.",
+      "es": "Calcula el valor medio de la función en el intervalo indicado."
+    },
+    "Determinare il punto @ dell'intervallo in cui la funzione assume il valore della sua media integrale.": {
+      "en": "Find the point @ in the interval where the function attains its average value.",
+      "es": "Halla el punto @ del intervalo donde la función alcanza su valor medio."
+    },
+    "Calcolare la derivata delle seguenti funzioni integrali.": {
+      "en": "Differentiate the following functions defined by integrals.",
+      "es": "Calcula la derivada de las siguientes funciones definidas por integrales."
+    },
+    "Determinare i punti di massimo locale e i punti di minimo locale della funzione integrale.": {
+      "en": "Find the local maximum and minimum points of the function defined by the integral.",
+      "es": "Determina los puntos de máximo local y de mínimo local de la función definida por la integral."
+    },
+    "La funzione integrale ha un solo punto di estremo locale. Determinarlo e stabilirne la natura.": {
+      "en": "The function defined by the integral has exactly one local extremum. Find it and classify it.",
+      "es": "La función definida por la integral tiene un único extremo local. Encuéntralo y clasifícalo."
+    },
+    "Determinare la costante @ per cui vale la relazione indicata, per @.": {
+      "en": "Find the constant @ for which the given relation holds for @.",
+      "es": "Determina la constante @ para la que se cumple la relación indicada cuando @."
+    },
+    "Determinare gli asintoti del grafico delle seguenti funzioni.": {
+      "en": "Find the asymptotes of the graphs of the following functions.",
+      "es": "Halla las asíntotas de las gráficas de las siguientes funciones."
+    },
+    "Determinare il valore del parametro @ per cui la funzione è continua in @.": {
+      "en": "Find the value of the parameter @ for which the function is continuous at @.",
+      "es": "Halla el valor del parámetro @ para el que la función es continua en @."
+    },
+    "Determinare i valori dei parametri @ e @ per cui la funzione è continua in @.": {
+      "en": "Find the values of @ and @ for which the function is continuous at @.",
+      "es": "Halla los valores de los parámetros @ y @ para los que la función es continua en @."
+    },
+    "Classificare il punto di discontinuità @ della funzione.": {
+      "en": "Classify the discontinuity of the function at @.",
+      "es": "Clasifica la discontinuidad de la función en @."
+    },
+    "Stabilire se le ipotesi del teorema degli zeri sono soddisfatte nell'intervallo indicato.": {
+      "en": "Check whether the hypotheses of Bolzano’s theorem on the existence of a zero hold on the given interval.",
+      "es": "Comprueba si se cumplen las hipótesis del teorema de Bolzano en el intervalo indicado."
+    },
+    "L'equazione ha una sola soluzione reale. Determinare l'intero @ per cui la soluzione appartiene all'intervallo @.": {
+      "en": "The equation has a unique real solution. Find the integer @ for which this solution lies in the interval @.",
+      "es": "La ecuación tiene una única solución real. Determina el entero @ para el que la solución pertenece al intervalo @."
+    },
+    "Determinare il numero di soluzioni reali dell'equazione.": {
+      "en": "Find the number of real solutions of the equation.",
+      "es": "Determina el número de soluciones reales de la ecuación."
+    },
+    "Il metodo di bisezione si applica a una funzione continua sull'intervallo indicato, con valori di segno opposto agli estremi. Determinare il minimo @ per cui la stima @ dell'errore @ non supera il valore assegnato.": {
+      "en": "The bisection method is applied to a continuous function on the given interval. Its values at the endpoints have opposite signs. Find the smallest @ for which the bound @ on the error @ does not exceed the specified value.",
+      "es": "Se aplica el método de bisección a una función continua en el intervalo indicado, con valores de signo opuesto en los extremos. Determina el menor @ para el que la cota @ del error @ no supera el valor dado."
+    },
+    "La funzione è continua sull'intervallo chiuso e limitato indicato, quindi per il teorema di Weierstrass ha minimo e massimo. Determinarli.": {
+      "en": "The function is continuous on the given closed, bounded interval, so the extreme value theorem guarantees a minimum and a maximum. Find both.",
+      "es": "La función es continua en el intervalo cerrado y acotado indicado. Por el teorema de Weierstrass tiene mínimo y máximo. Halla ambos."
+    },
+    "Determinare l'immagine della funzione sull'insieme indicato.": {
+      "en": "Find the image of the given set under the function.",
+      "es": "Determina la imagen del conjunto indicado por la función."
+    },
+    "Scrivere in forma algebrica i seguenti numeri complessi.": {
+      "en": "Write the following complex numbers in algebraic form.",
+      "es": "Escribe los siguientes números complejos en forma algebraica."
+    },
+    "Calcolare le seguenti quantità.": {
+      "en": "Compute the following quantities.",
+      "es": "Calcula las siguientes cantidades."
+    },
+    "Scrivere in forma trigonometrica i seguenti numeri complessi, con l'argomento @.": {
+      "en": "Write the following complex numbers in trigonometric form, using the argument @.",
+      "es": "Escribe los siguientes números complejos en forma trigonométrica, con argumento @."
+    },
+    "Calcolare le seguenti potenze e scrivere il risultato in forma algebrica.": {
+      "en": "Evaluate the following powers and express each result in algebraic form.",
+      "es": "Calcula las siguientes potencias y expresa el resultado en forma algebraica."
+    },
+    "Determinare le radici @-esime del numero complesso @, cioè le soluzioni di @.": {
+      "en": "Find the @th roots of the complex number @, that is, all solutions of @.",
+      "es": "Halla las raíces de orden @ del número complejo @, es decir, las soluciones de @."
+    },
+    "Risolvere in @ le seguenti equazioni.": {
+      "en": "Solve the following equations in @.",
+      "es": "Resuelve en @ las siguientes ecuaciones."
+    },
+    "Determinare tutte le soluzioni complesse delle seguenti equazioni, a coefficienti reali.": {
+      "en": "Find all complex solutions of the following equations with real coefficients.",
+      "es": "Halla todas las soluciones complejas de las siguientes ecuaciones con coeficientes reales."
+    },
+    "L'equazione rappresenta una circonferenza nel piano di Gauss. Determinarne il centro e il raggio.": {
+      "en": "The equation describes a circle in the complex plane. Find its centre and radius.",
+      "es": "La ecuación representa una circunferencia en el plano complejo. Determina el centro y el radio."
+    },
+    "L'equazione rappresenta una retta nel piano di Gauss. Scriverne l'equazione cartesiana, con @.": {
+      "en": "The equation describes a line in the complex plane. Write its Cartesian equation with @.",
+      "es": "La ecuación representa una recta en el plano complejo. Escribe su ecuación cartesiana con @."
+    },
+    "Calcolare la somma delle seguenti serie.": {
+      "en": "Find the sum of each of the following series.",
+      "es": "Calcula la suma de las siguientes series."
+    },
+    "Stabilire il carattere delle seguenti serie con la condizione necessaria o con la serie armonica generalizzata.": {
+      "en": "Test the following series for convergence using the necessary condition for convergence or the p-series test.",
+      "es": "Estudia la convergencia de las siguientes series mediante la condición necesaria de convergencia o las series armónicas generalizadas."
+    },
+    "Stabilire il carattere delle seguenti serie con il confronto o con il confronto asintotico.": {
+      "en": "Test the following series for convergence using direct comparison or limit comparison.",
+      "es": "Estudia la convergencia de las siguientes series mediante comparación directa o comparación por paso al límite."
+    },
+    "Stabilire il carattere delle seguenti serie.": {
+      "en": "Test the following series for convergence.",
+      "es": "Estudia la convergencia de las siguientes series."
+    },
+    "Stabilire se la serie converge assolutamente, converge semplicemente oppure non converge.": {
+      "en": "Determine whether the series converges absolutely, converges conditionally or diverges.",
+      "es": "Determina si la serie converge absolutamente, converge condicionalmente o diverge."
+    },
+    "Determinare i valori del parametro reale @ per cui la serie converge.": {
+      "en": "Find the values of the real parameter @ for which the series converges.",
+      "es": "Determina los valores del parámetro real @ para los que converge la serie."
+    },
+    "Determinare il raggio di convergenza e l'insieme di convergenza delle seguenti serie di potenze.": {
+      "en": "Find the radius and set of convergence of each of the following power series.",
+      "es": "Halla el radio y el conjunto de convergencia de las siguientes series de potencias."
+    },
+    "Calcolare la somma delle seguenti serie, riconoscendo lo sviluppo in serie di una funzione elementare.": {
+      "en": "Evaluate the following series by recognising the series expansion of an elementary function.",
+      "es": "Calcula la suma de las siguientes series identificando el desarrollo en serie de una función elemental."
+    },
+    "Determinare il dominio della funzione e stabilire per quali valori di @ la funzione è positiva.": {
+      "en": "Find the domain of the function and the values of @ for which the function is positive.",
+      "es": "Determina el dominio de la función y los valores de @ para los que la función es positiva."
+    },
+    "Determinare gli asintoti verticali, orizzontali e obliqui della funzione.": {
+      "en": "Find the vertical, horizontal and oblique asymptotes of the function.",
+      "es": "Halla las asíntotas verticales, horizontales y oblicuas de la función."
+    },
+    "Determinare gli intervalli in cui la funzione è crescente.": {
+      "en": "Find the intervals on which the function is increasing.",
+      "es": "Determina los intervalos en los que la función es creciente."
+    },
+    "Determinare i punti di massimo relativo e di minimo relativo della funzione, con i corrispondenti valori.": {
+      "en": "Find the local maximum and minimum points of the function and the corresponding function values.",
+      "es": "Halla los puntos de máximo y mínimo relativos de la función y sus valores correspondientes."
+    },
+    "Determinare il massimo e il minimo assoluti della funzione nell'intervallo indicato.": {
+      "en": "Find the absolute maximum and minimum of the function on the given interval.",
+      "es": "Determina el máximo y el mínimo absolutos de la función en el intervalo indicado."
+    },
+    "Determinare gli intervalli in cui la funzione è convessa e i punti di flesso.": {
+      "en": "Find the intervals on which the function is convex and locate its inflection points.",
+      "es": "Determina los intervalos en los que la función es convexa y halla los puntos de inflexión."
+    },
+    "Determinare il numero di soluzioni reali dell'equazione, studiando una funzione opportuna.": {
+      "en": "Find the number of real solutions of the equation by analysing a suitable function.",
+      "es": "Determina el número de soluciones reales de la ecuación estudiando una función adecuada."
+    },
+    "Studiare la funzione e tracciarne il grafico qualitativo. Nel risultato sono riportati il dominio, gli asintoti, i punti di massimo e di minimo relativo e i punti di flesso.": {
+      "en": "Analyse the function and sketch its graph. The answer gives the domain, asymptotes, local maximum and minimum points, and inflection points.",
+      "es": "Estudia la función y esboza su gráfica. El resultado incluye el dominio, las asíntotas, los puntos de máximo y mínimo relativos y los puntos de inflexión."
+    },
+    "Stabilire il carattere delle seguenti successioni.": {
+      "en": "Determine the limiting behaviour of the following sequences.",
+      "es": "Estudia el comportamiento en el límite de las siguientes sucesiones."
+    },
+    "La successione @ converge a @. Determinare il più piccolo numero naturale @ tale che @ per ogni @.": {
+      "en": "The sequence @ converges to @. Find the smallest natural number @ such that @ for every @.",
+      "es": "La sucesión @ converge a @. Halla el menor número natural @ tal que @ para todo @."
+    },
+    "La successione @ diverge a @. Determinare il più piccolo numero naturale @ tale che @ per ogni @.": {
+      "en": "The sequence @ diverges to @. Find the smallest natural number @ such that @ for every @.",
+      "es": "La sucesión @ diverge a @. Halla el menor número natural @ tal que @ para todo @."
+    },
+    "Determinare l'estremo inferiore e l'estremo superiore della successione, definita per @.": {
+      "en": "Find the infimum and supremum of the sequence defined for @.",
+      "es": "Halla el ínfimo y el supremo de la sucesión definida para @."
+    },
+    "Stabilire se la successione, definita per @, è strettamente crescente, strettamente decrescente oppure non è monotona.": {
+      "en": "Determine whether the sequence defined for @ is strictly increasing, strictly decreasing or not monotone.",
+      "es": "Determina si la sucesión definida para @ es estrictamente creciente, estrictamente decreciente o no monótona."
+    },
+    "Calcolare le derivate parziali della funzione.": {
+      "en": "Find the partial derivatives of the function.",
+      "es": "Calcula las derivadas parciales de la función."
+    },
+    "Calcolare le derivate parziali della funzione di tre variabili.": {
+      "en": "Find the partial derivatives of the function of three variables.",
+      "es": "Calcula las derivadas parciales de la función de tres variables."
+    },
+    "Calcolare il gradiente della funzione nel punto indicato.": {
+      "en": "Find the gradient of the function at the given point.",
+      "es": "Calcula el gradiente de la función en el punto indicado."
+    },
+    "Calcolare la derivata direzionale della funzione nel punto @, nella direzione del versore di @.": {
+      "en": "Find the directional derivative of the function at @ along the unit vector in the direction of @.",
+      "es": "Calcula la derivada direccional de la función en @ según el vector unitario en la dirección de @."
+    },
+    "Determinare il versore della direzione di massima crescita della funzione nel punto @ e il valore massimo della derivata direzionale.": {
+      "en": "Find the unit vector in the direction of steepest ascent at @ and the maximum value of the directional derivative.",
+      "es": "Determina el vector unitario en la dirección de máximo crecimiento de la función en @ y el valor máximo de la derivada direccional."
+    },
+    "Scrivere l'equazione del piano tangente al grafico della funzione nel punto corrispondente a @.": {
+      "en": "Write the equation of the tangent plane to the graph at the point corresponding to @.",
+      "es": "Escribe la ecuación del plano tangente a la gráfica de la función en el punto correspondiente a @."
+    },
+    "Determinare i punti del grafico in cui il piano tangente è orizzontale.": {
+      "en": "Find the points on the graph where the tangent plane is horizontal.",
+      "es": "Determina los puntos de la gráfica donde el plano tangente es horizontal."
+    },
+    "Calcolare la derivata @ della funzione composta @.": {
+      "en": "Compute the derivative @ of the composite function @.",
+      "es": "Calcula la derivada @ de la función compuesta @."
+    },
+    "Sia @. Calcolare le derivate parziali di @.": {
+      "en": "Let @. Find the partial derivatives of @.",
+      "es": "Sea @. Calcula las derivadas parciales de @."
+    },
+    "Scrivere la matrice hessiana della funzione.": {
+      "en": "Write down the Hessian matrix of the function.",
+      "es": "Escribe la matriz hessiana de la función."
+    },
+    "Calcolare la matrice hessiana della funzione nel punto @.": {
+      "en": "Evaluate the Hessian matrix of the function at @.",
+      "es": "Calcula la matriz hessiana de la función en el punto @."
+    },
+    "Scrivere il polinomio di Taylor del secondo ordine della funzione con centro nel punto indicato.": {
+      "en": "Find the second-order Taylor polynomial of the function centred at the given point.",
+      "es": "Escribe el polinomio de Taylor de segundo orden de la función centrado en el punto indicado."
+    },
+    "La funzione è prolungata ponendo @. Stabilire se nell'origine è continua, se esistono le derivate parziali e se è differenziabile.": {
+      "en": "The function is extended by setting @. Determine whether it is continuous at the origin, whether its partial derivatives exist there and whether it is differentiable there.",
+      "es": "Se extiende la función definiendo @. Determina si es continua en el origen, si existen allí las derivadas parciales y si es diferenciable en ese punto."
+    },
+    "Stabilire se il campo è irrotazionale.": {
+      "en": "Determine whether the field is irrotational.",
+      "es": "Determina si el campo es irrotacional."
+    },
+    "Determinare i valori dei parametri reali per i quali il campo è irrotazionale in tutto il suo dominio.": {
+      "en": "Find the values of the real parameters for which the field is irrotational throughout its domain.",
+      "es": "Determina los valores de los parámetros reales para los que el campo es irrotacional en todo su dominio."
+    },
+    "Il campo è conservativo. Determinare un potenziale @, a meno della costante additiva @.": {
+      "en": "The field is conservative. Find a potential @ up to an additive constant @.",
+      "es": "El campo es conservativo. Determina un potencial @ salvo una constante aditiva @."
+    },
+    "Il campo di @ è conservativo. Determinare un potenziale @, a meno della costante additiva @.": {
+      "en": "The field on @ is conservative. Find a potential @ up to an additive constant @.",
+      "es": "El campo en @ es conservativo. Determina un potencial @ salvo una constante aditiva @."
+    },
+    "Il campo è conservativo. Calcolare il lavoro lungo una curva regolare a tratti qualsiasi che va da @ a @.": {
+      "en": "The field is conservative. Compute the work along any piecewise regular curve from @ to @.",
+      "es": "El campo es conservativo. Calcula el trabajo a lo largo de cualquier curva regular a trozos que vaya de @ a @."
+    },
+    "Il campo è conservativo. Calcolare il lavoro lungo la curva @ usando un potenziale.": {
+      "en": "The field is conservative. Use a potential to compute the work along the curve @.",
+      "es": "El campo es conservativo. Calcula el trabajo a lo largo de la curva @ usando un potencial."
+    },
+    "Calcolare il lavoro del campo @ lungo la curva @, nel verso delle @ crescenti.": {
+      "en": "Calculate the work done by the field @ along the curve @ in the direction of increasing @.",
+      "es": "Calcula el trabajo del campo @ a lo largo de la curva @ en el sentido de los valores crecientes de @."
+    },
+    "Il campo è irrotazionale nel suo dominio. Calcolare la circuitazione lungo la circonferenza assegnata, percorsa una volta in verso antiorario, e stabilire se il campo è conservativo nel dominio.": {
+      "en": "The field is irrotational on its domain. Compute its circulation once anticlockwise around the given circle and determine whether the field is conservative on its domain.",
+      "es": "El campo es irrotacional en su dominio. Calcula su circulación a lo largo de la circunferencia dada, recorrida una vez en sentido antihorario, y determina si es conservativo en su dominio."
+    },
+    "Calcolare con il teorema di Green la circuitazione del campo @ lungo il bordo di @, percorso in verso antiorario.": {
+      "en": "Use Green’s theorem to compute the circulation of the field @ around the boundary of @, traversed anticlockwise.",
+      "es": "Usa el teorema de Green para calcular la circulación del campo @ a lo largo de la frontera de @, recorrida en sentido antihorario."
+    },
+    "Calcolare con una formula di Green l'area della regione racchiusa dalla curva chiusa @.": {
+      "en": "Use Green’s formula to find the area enclosed by the closed curve @.",
+      "es": "Usa una fórmula de Green para calcular el área de la región encerrada por la curva cerrada @."
+    },
+    "Calcolare con una formula di Green l'area del poligono di vertici assegnati, in ordine antiorario.": {
+      "en": "Use Green’s formula to compute the area of the polygon whose vertices are given in anticlockwise order.",
+      "es": "Usa una fórmula de Green para calcular el área del polígono cuyos vértices se dan en sentido antihorario."
+    },
+    "Calcolare il vettore tangente @ e il suo modulo @.": {
+      "en": "Compute the tangent vector @ and its magnitude @.",
+      "es": "Calcula el vector tangente @ y su módulo @."
+    },
+    "Determinare i valori di @ in cui la curva non è regolare, cioè i valori in cui @.": {
+      "en": "Find the values of @ at which the curve is not regular, that is, where @.",
+      "es": "Determina los valores de @ para los que la curva no es regular, es decir, aquellos en los que @."
+    },
+    "Scrivere le equazioni parametriche della retta tangente alla curva nel punto corrispondente a @ (@ è il parametro della retta).": {
+      "en": "Write parametric equations of the tangent line to the curve at the point corresponding to @. Use @ as the parameter of the line.",
+      "es": "Escribe las ecuaciones paramétricas de la recta tangente a la curva en el punto correspondiente a @. Usa @ como parámetro de la recta."
+    },
+    "Calcolare la lunghezza della curva.": {
+      "en": "Find the length of the curve.",
+      "es": "Calcula la longitud de la curva."
+    },
+    "Calcolare la lunghezza del grafico della funzione.": {
+      "en": "Find the arc length of the graph of the function.",
+      "es": "Calcula la longitud de la gráfica de la función."
+    },
+    "Calcolare l'integrale di linea @.": {
+      "en": "Evaluate the line integral @.",
+      "es": "Calcula la integral de línea @."
+    },
+    "Calcolare la massa del filo che ha la forma della curva @ e densità lineare @.": {
+      "en": "Find the mass of a wire shaped like the curve @ with linear density @.",
+      "es": "Calcula la masa del alambre que tiene la forma de la curva @ y densidad lineal @."
+    },
+    "Determinare il baricentro del filo omogeneo che ha la forma della curva @.": {
+      "en": "Find the centre of mass of a uniform wire shaped like the curve @.",
+      "es": "Determina el centro de masas del alambre homogéneo que tiene la forma de la curva @."
+    },
+    "Calcolare il lavoro del campo @ lungo la poligonale che unisce nell'ordine i punti assegnati.": {
+      "en": "Calculate the work done by the field @ along the polygonal path joining the given points in order.",
+      "es": "Calcula el trabajo del campo @ a lo largo de la línea poligonal que une los puntos dados en el orden indicado."
+    },
+    "Calcolare l'integrale di linea di prima specie della funzione @ sulla poligonale che unisce nell'ordine i punti assegnati.": {
+      "en": "Evaluate the scalar line integral of @ along the polygonal path joining the given points in order.",
+      "es": "Calcula la integral de línea de primera especie de la función @ sobre la línea poligonal que une los puntos dados en el orden indicado."
+    },
+    "Scrivere la disequazione isolando @ (oppure @, se @ non compare) e stabilire se la retta di frontiera è compresa nell'insieme delle soluzioni.": {
+      "en": "Rearrange the inequality to isolate @ (or @ if @ is absent) and decide whether the boundary line belongs to the solution set.",
+      "es": "Despeja @ en la inecuación (o @ si no aparece @) y determina si la recta frontera está incluida en el conjunto de soluciones."
+    },
+    "Scrivere la striscia nella forma @, @ oppure @ compresa fra due rette parallele.": {
+      "en": "Express the strip between the two parallel lines in the form @, @ or @.",
+      "es": "Escribe la franja comprendida entre las dos rectas paralelas en la forma @, @ o @."
+    },
+    "Il sistema rappresenta un poligono. Determinarne i vertici e l'area.": {
+      "en": "The system describes a polygon. Find its vertices and area.",
+      "es": "El sistema representa un polígono. Determina sus vértices y su área."
+    },
+    "Scrivere l'insieme delle soluzioni come unione di due sistemi.": {
+      "en": "Express the solution set as the union of the solution sets of two systems.",
+      "es": "Escribe el conjunto de soluciones como unión de los conjuntos de soluciones de dos sistemas."
+    },
+    "Scrivere l'insieme delle soluzioni senza il valore assoluto.": {
+      "en": "Express the solution set without absolute values.",
+      "es": "Escribe el conjunto de soluciones sin valores absolutos."
+    },
+    "Determinare il centro @ e il raggio @ della circonferenza di frontiera e stabilire se le soluzioni sono i punti interni o i punti esterni.": {
+      "en": "Find the centre @ and radius @ of the boundary circle and determine whether the solutions lie inside or outside it.",
+      "es": "Halla el centro @ y el radio @ de la circunferencia que forma la frontera y determina si las soluciones son los puntos interiores o los exteriores."
+    },
+    "Calcolare l'area della regione.": {
+      "en": "Find the area of the region.",
+      "es": "Calcula el área de la región."
+    },
+    "Determinare il vertice @ della parabola di frontiera e descrivere la posizione delle soluzioni rispetto alla parabola.": {
+      "en": "Find the vertex @ of the boundary parabola and describe where the solutions lie relative to it.",
+      "es": "Determina el vértice @ de la parábola que forma la frontera y describe la posición de las soluciones respecto a ella."
+    },
+    "La regione è compresa fra due curve. Determinare i punti di intersezione delle curve e calcolare l'area della regione.": {
+      "en": "The region lies between two curves. Find their points of intersection and calculate the area of the region.",
+      "es": "La región está comprendida entre dos curvas. Halla sus puntos de intersección y calcula el área de la región."
+    },
+    "Determinare il centro e i semiassi @ (orizzontale) e @ (verticale) dell'ellisse di frontiera e stabilire se le soluzioni sono i punti interni o i punti esterni.": {
+      "en": "Find the centre and the horizontal and vertical semi-axes @ and @ of the boundary ellipse. Determine whether the solutions lie inside or outside it.",
+      "es": "Determina el centro y los semiejes @ (horizontal) y @ (vertical) de la elipse que forma la frontera. Indica si las soluciones son los puntos interiores o los exteriores."
+    },
+    "Determinare i vertici e gli asintoti dell'iperbole di frontiera e stabilire se le soluzioni sono i punti compresi fra i due rami (regione che contiene il centro) o i punti delle altre due regioni.": {
+      "en": "Find the vertices and asymptotes of the boundary hyperbola. Decide whether the solutions lie between the two branches, in the region containing the centre, or in the other two regions.",
+      "es": "Determina los vértices y las asíntotas de la hipérbola que forma la frontera. Indica si las soluciones se encuentran entre las dos ramas, en la región que contiene el centro, o en las otras dos regiones."
+    },
+    "Riconoscere l'insieme rappresentato dall'equazione.": {
+      "en": "Identify the set described by the equation.",
+      "es": "Identifica el conjunto representado por la ecuación."
+    },
+    "Riscrivere la disequazione come sistema di disequazioni algebriche o con @ isolata.": {
+      "en": "Rewrite the inequality as a system of algebraic inequalities or isolate @.",
+      "es": "Reescribe la inecuación como un sistema de inecuaciones algebraicas o despeja @."
+    },
+    "Scrivere la regione come dominio normale rispetto all'asse @ (@ compresa fra due numeri, @ fra due funzioni di @).": {
+      "en": "Describe the region as a simple region with respect to the @-axis, with @ between two numbers and @ between two functions of @.",
+      "es": "Escribe la región como un dominio simple respecto del eje @, con @ entre dos números y @ entre dos funciones de @."
+    },
+    "Determinare l'integrale generale delle seguenti equazioni (@, @, @ indicano costanti reali arbitrarie).": {
+      "en": "Find the general solution of the following equations. Here @, @ and @ are arbitrary real constants.",
+      "es": "Halla la solución general de las siguientes ecuaciones. Los símbolos @, @ y @ representan constantes reales arbitrarias."
+    },
+    "Determinare l'integrale generale delle seguenti equazioni.": {
+      "en": "Find the general solution of the following equations.",
+      "es": "Halla la solución general de las siguientes ecuaciones."
+    },
+    "Calcolare la matrice @.": {
+      "en": "Compute the matrix @.",
+      "es": "Calcula la matriz @."
+    },
+    "Determinare l'integrale generale del sistema, scrivendolo con gli autovalori e gli autovettori della matrice dei coefficienti.": {
+      "en": "Find the general solution of the system in terms of the eigenvalues and eigenvectors of the coefficient matrix.",
+      "es": "Halla la solución general del sistema en función de los valores y vectores propios de la matriz de coeficientes."
+    },
+    "Risolvere il sistema con le condizioni iniziali assegnate.": {
+      "en": "Solve the system with the given initial conditions.",
+      "es": "Resuelve el sistema con las condiciones iniciales dadas."
+    },
+    "Determinare il dominio della funzione.": {
+      "en": "Find the domain of the function.",
+      "es": "Determina el dominio de la función."
+    },
+    "Scrivere l'equazione della curva di livello @ indicato, nella forma più semplice, e riconoscere la curva.": {
+      "en": "Write the equation of the curve for the given level @ in its simplest form and identify the curve.",
+      "es": "Escribe en su forma más sencilla la ecuación de la curva de nivel @ indicada e identifica la curva."
+    },
+    "Il limite non esiste. Calcolare i limiti delle restrizioni alle due curve indicate, che sono diversi.": {
+      "en": "The limit does not exist. Compute the two different limits obtained by restricting the function to the two given curves.",
+      "es": "El límite no existe. Calcula los límites de las restricciones a las dos curvas indicadas y comprueba que son distintos."
+    },
+    "Calcolare i seguenti limiti con le coordinate polari.": {
+      "en": "Evaluate the following limits using polar coordinates.",
+      "es": "Calcula los siguientes límites en coordenadas polares."
+    },
+    "Determinare i valori del parametro reale @ per i quali la funzione, prolungata ponendo @, è continua nell'origine.": {
+      "en": "Find the values of the real parameter @ for which the function, extended by setting @, is continuous at the origin.",
+      "es": "Determina los valores del parámetro real @ para los que la función, extendida al definir @, es continua en el origen."
+    },
+    "La funzione è prolungata ponendo @. Determinare i valori di @ per i quali è continua nell'origine.": {
+      "en": "The function is extended by setting @. Find the values of @ for which it is continuous at the origin.",
+      "es": "Se extiende la función definiendo @. Determina los valores de @ para los que es continua en el origen."
+    },
+    "Stabilire se l'insieme è aperto, chiuso, limitato e compatto.": {
+      "en": "Determine whether the set is open, closed, bounded and compact.",
+      "es": "Determina si el conjunto es abierto, cerrado, acotado y compacto."
+    },
+    "L'equazione definisce implicitamente una funzione @ in un intorno del punto @. Calcolare @, dove @ è l'ascissa di @.": {
+      "en": "The equation implicitly defines a function @ near the point @. Calculate @, where @ is the x-coordinate of @.",
+      "es": "La ecuación define implícitamente una función @ en un entorno del punto @. Calcula @, donde @ es la abscisa de @."
+    },
+    "L'equazione definisce implicitamente una funzione @ dove il teorema di Dini si applica. Scrivere @ in funzione di @ e di @.": {
+      "en": "The equation implicitly defines a function @ wherever the implicit function theorem applies. Express @ in terms of @ and @.",
+      "es": "La ecuación define implícitamente una función @ allí donde se aplica el teorema de la función implícita. Expresa @ en función de @ y de @."
+    },
+    "Scrivere l'equazione della retta tangente alla curva nel punto @.": {
+      "en": "Write the equation of the tangent line to the curve at @.",
+      "es": "Escribe la ecuación de la recta tangente a la curva en el punto @."
+    },
+    "L'equazione definisce implicitamente una funzione @ in un intorno del punto @. Calcolare @ e @, dove @ è l'ascissa di @.": {
+      "en": "The equation implicitly defines a function @ near the point @. Calculate @ and @, where @ is the x-coordinate of @.",
+      "es": "La ecuación define implícitamente una función @ en un entorno del punto @. Calcula @ y @, donde @ es la abscisa de @."
+    },
+    "L'equazione definisce implicitamente una funzione @ in un intorno del punto @, la cui ascissa @ è un punto stazionario di @. Calcolare @ e stabilire se @ è un punto di massimo o di minimo relativo.": {
+      "en": "The equation implicitly defines a function @ near the point @, whose x-coordinate @ is a stationary point of @. Compute @ and decide whether @ is a local maximum or minimum point.",
+      "es": "La ecuación define implícitamente una función @ en un entorno del punto @, cuya abscisa @ es un punto estacionario de @. Calcula @ y determina si @ es un punto de máximo o mínimo relativo."
+    },
+    "Determinare i punti singolari della curva, cioè i punti della curva in cui il gradiente si annulla.": {
+      "en": "Find the singular points of the curve, that is, the points on the curve where the gradient vanishes.",
+      "es": "Determina los puntos singulares de la curva, es decir, los puntos de la curva donde se anula el gradiente."
+    },
+    "Stabilire se in un intorno del punto @ il teorema di Dini assicura che l'equazione definisce una funzione @, una funzione @ o entrambe.": {
+      "en": "Determine whether the implicit function theorem guarantees that near @ the equation defines a function @, a function @ or both.",
+      "es": "Determina si en un entorno del punto @ el teorema de la función implícita garantiza que la ecuación define una función @, una función @ o ambas."
+    },
+    "Scrivere l'equazione del piano tangente alla superficie nel punto @.": {
+      "en": "Write the equation of the tangent plane to the surface at @.",
+      "es": "Escribe la ecuación del plano tangente a la superficie en el punto @."
+    },
+    "L'equazione definisce implicitamente una funzione @ in un intorno del punto @. Calcolare il gradiente di @ nel punto @ corrispondente a @.": {
+      "en": "The equation implicitly defines a function @ near the point @. Find the gradient of @ at the point @ corresponding to @.",
+      "es": "La ecuación define implícitamente una función @ en un entorno del punto @. Calcula el gradiente de @ en el punto @ correspondiente a @."
+    },
+    "Calcolare i seguenti integrali doppi sul rettangolo @.": {
+      "en": "Evaluate the following double integrals over the rectangle @.",
+      "es": "Calcula las siguientes integrales dobles sobre el rectángulo @."
+    },
+    "Calcolare i seguenti integrali doppi sul dominio @, normale rispetto a uno degli assi.": {
+      "en": "Evaluate the following double integrals over the region @, which is simple with respect to one of the axes.",
+      "es": "Calcula las siguientes integrales dobles sobre el dominio @, simple respecto de uno de los ejes."
+    },
+    "Calcolare i seguenti integrali doppi sul triangolo @ di vertici assegnati.": {
+      "en": "Evaluate the following double integrals over the triangle @ with the given vertices.",
+      "es": "Calcula las siguientes integrales dobles sobre el triángulo @ de vértices dados."
+    },
+    "Scambiare l'ordine di integrazione.": {
+      "en": "Reverse the order of integration.",
+      "es": "Cambia el orden de integración."
+    },
+    "Calcolare l'integrale dopo avere scambiato l'ordine di integrazione.": {
+      "en": "Evaluate the integral after reversing the order of integration.",
+      "es": "Calcula la integral después de cambiar el orden de integración."
+    },
+    "Calcolare i seguenti integrali doppi con le coordinate polari.": {
+      "en": "Evaluate the following double integrals using polar coordinates.",
+      "es": "Calcula las siguientes integrales dobles en coordenadas polares."
+    },
+    "Calcolare i seguenti integrali doppi con un cambiamento di variabili.": {
+      "en": "Evaluate the following double integrals using a change of variables.",
+      "es": "Calcula las siguientes integrales dobles mediante un cambio de variables."
+    },
+    "Calcolare i seguenti integrali tripli.": {
+      "en": "Evaluate the following triple integrals.",
+      "es": "Calcula las siguientes integrales triples."
+    },
+    "Calcolare i seguenti integrali tripli con le coordinate cilindriche o sferiche.": {
+      "en": "Evaluate the following triple integrals using cylindrical or spherical coordinates.",
+      "es": "Calcula las siguientes integrales triples en coordenadas cilíndricas o esféricas."
+    },
+    "Calcolare l'area della regione piana.": {
+      "en": "Find the area of the plane region.",
+      "es": "Calcula el área de la región plana."
+    },
+    "Calcolare il volume del solido.": {
+      "en": "Find the volume of the solid.",
+      "es": "Calcula el volumen del sólido."
+    },
+    "Determinare il baricentro della lamina piana omogenea che occupa la regione @.": {
+      "en": "Find the centre of mass of the uniform plane lamina occupying the region @.",
+      "es": "Determina el centro de masas de la lámina plana homogénea que ocupa la región @."
+    },
+    "Determinare i punti di massimo relativo, di minimo relativo e di sella della funzione. I risultati sono scritti nella forma @.": {
+      "en": "Find the local maximum points, local minimum points and saddle points of the function. Answers are given in the form @.",
+      "es": "Determina los puntos de máximo relativo, de mínimo relativo y de silla de la función. Los resultados se expresan en la forma @."
+    },
+    "L'origine è un punto critico della funzione con @. Stabilire la natura dell'origine.": {
+      "en": "The origin is a critical point of the function with @. Classify this critical point.",
+      "es": "El origen es un punto crítico de la función con @. Clasifica este punto crítico."
+    },
+    "Determinare il massimo e il minimo assoluti della funzione nel rettangolo @.": {
+      "en": "Find the absolute maximum and minimum of the function on the rectangle @.",
+      "es": "Determina el máximo y el mínimo absolutos de la función en el rectángulo @."
+    },
+    "Determinare il massimo e il minimo assoluti della funzione nel triangolo chiuso @ di vertici assegnati.": {
+      "en": "Find the absolute maximum and minimum of the function on the closed triangle @ with the given vertices.",
+      "es": "Determina el máximo y el mínimo absolutos de la función en el triángulo cerrado @ de vértices dados."
+    },
+    "Determinare il massimo e il minimo assoluti della funzione sulla circonferenza @ di equazione assegnata.": {
+      "en": "Find the absolute maximum and minimum of the function on the circle @ given by the equation.",
+      "es": "Determina el máximo y el mínimo absolutos de la función sobre la circunferencia @ de ecuación dada."
+    },
+    "Determinare il massimo e il minimo assoluti della funzione nel cerchio chiuso @.": {
+      "en": "Find the absolute maximum and minimum of the function on the closed disc @.",
+      "es": "Determina el máximo y el mínimo absolutos de la función en el disco cerrado @."
+    },
+    "Determinare il massimo e il minimo assoluti della funzione sul vincolo assegnato.": {
+      "en": "Find the absolute maximum and minimum of the function subject to the given constraint.",
+      "es": "Determina el máximo y el mínimo absolutos de la función bajo la restricción dada."
+    },
+    "Determinare il punto del vincolo in cui la funzione assume il valore minimo e calcolare il minimo.": {
+      "en": "Find the point on the constraint at which the function attains its minimum and compute this minimum.",
+      "es": "Halla el punto de la restricción en el que la función alcanza su valor mínimo y calcula dicho mínimo."
+    },
+    "Risolvere i seguenti problemi.": {
+      "en": "Solve the following problems.",
+      "es": "Resuelve los siguientes problemas."
+    },
+    "La funzione è prolungata con periodo @. Scrivere la sua serie di Fourier.": {
+      "en": "The function is extended periodically with period @. Write its Fourier series.",
+      "es": "Se prolonga la función con periodo @. Escribe su serie de Fourier."
+    },
+    "La funzione è prolungata con periodo @. Calcolare i coefficienti di Fourier indicati.": {
+      "en": "The function is extended periodically with period @. Calculate the indicated Fourier coefficients.",
+      "es": "Se prolonga la función con periodo @. Calcula los coeficientes de Fourier indicados."
+    },
+    "La funzione è prolungata con periodo @. Stabilire se è pari o dispari (a meno del valore in @) e scrivere la sua serie di Fourier.": {
+      "en": "The function is extended periodically with period @. Determine whether it is even or odd, ignoring its value at @, and write its Fourier series.",
+      "es": "Se prolonga la función con periodo @. Determina si es par o impar, sin tener en cuenta el valor en @, y escribe su serie de Fourier."
+    },
+    "La funzione è definita in @. Scrivere il suo sviluppo in serie di soli seni.": {
+      "en": "The function is defined on @. Find its Fourier sine series.",
+      "es": "La función está definida en @. Escribe su desarrollo en serie de senos."
+    },
+    "La funzione è definita in @. Scrivere il suo sviluppo in serie di soli coseni.": {
+      "en": "The function is defined on @. Find its Fourier cosine series.",
+      "es": "La función está definida en @. Escribe su desarrollo en serie de cosenos."
+    },
+    "Scrivere la serie di Fourier del polinomio trigonometrico, cioè esprimerlo come combinazione di @ e @.": {
+      "en": "Write the Fourier series of the trigonometric polynomial by expressing it as a linear combination of @ and @.",
+      "es": "Escribe la serie de Fourier del polinomio trigonométrico expresándolo como combinación lineal de @ y @."
+    },
+    "La funzione è prolungata con periodo @. Calcolare la somma della sua serie di Fourier nel punto @.": {
+      "en": "The function is extended periodically with period @. Find the sum of its Fourier series at @.",
+      "es": "Se prolonga la función con periodo @. Calcula la suma de su serie de Fourier en el punto @."
+    },
+    "La funzione è prolungata con periodo @. Stabilire se la sua serie di Fourier converge uniformemente su @.": {
+      "en": "The function is extended periodically with period @. Determine whether its Fourier series converges uniformly on @.",
+      "es": "Se prolonga la función con periodo @. Determina si su serie de Fourier converge uniformemente en @."
+    },
+    "Usare lo sviluppo assegnato, valutato nel punto indicato, per calcolare la somma della serie numerica.": {
+      "en": "Evaluate the given expansion at the indicated point to find the sum of the numerical series.",
+      "es": "Evalúa el desarrollo dado en el punto indicado para calcular la suma de la serie numérica."
+    },
+    "Usare l'uguaglianza di Parseval per la funzione @, prolungata con periodo @, e calcolare la somma della serie numerica.": {
+      "en": "Use Parseval’s identity for the function @, extended periodically with period @, to compute the sum of the numerical series.",
+      "es": "Usa la identidad de Parseval para la función @, prolongada con periodo @, y calcula la suma de la serie numérica."
+    },
+    "Calcolare l'integrale con l'uguaglianza di Parseval.": {
+      "en": "Use Parseval’s identity to evaluate the integral.",
+      "es": "Calcula la integral mediante la identidad de Parseval."
+    },
+    "La funzione è prolungata per periodicità, con periodo uguale all'ampiezza dell'intervallo assegnato. Scrivere la sua serie di Fourier.": {
+      "en": "The function is extended periodically with period equal to the length of the given interval. Write its Fourier series.",
+      "es": "Se prolonga la función por periodicidad, con periodo igual a la longitud del intervalo dado. Escribe su serie de Fourier."
+    },
+    "Determinare il raggio di convergenza @ e l'insieme di convergenza della serie di potenze.": {
+      "en": "Find the radius of convergence @ and the set of convergence of the power series.",
+      "es": "Determina el radio de convergencia @ y el conjunto de convergencia de la serie de potencias."
+    },
+    "Determinare il raggio di convergenza @ della serie di potenze.": {
+      "en": "Find the radius of convergence @ of the power series.",
+      "es": "Determina el radio de convergencia @ de la serie de potencias."
+    },
+    "Determinare l'insieme dei valori di @ per i quali la serie converge, ponendo @ uguale alla funzione di @ opportuna.": {
+      "en": "Find the set of values of @ for which the series converges by setting @ equal to a suitable function of @.",
+      "es": "Determina el conjunto de valores de @ para los que converge la serie igualando @ a una función adecuada de @."
+    },
+    "Scrivere lo sviluppo in serie di MacLaurin della funzione e indicare dove vale.": {
+      "en": "Write the Maclaurin series expansion of the function and state where it represents the function.",
+      "es": "Escribe el desarrollo en serie de Maclaurin de la función e indica dónde es válido."
+    },
+    "Scrivere lo sviluppo in serie di MacLaurin della funzione derivando o integrando uno sviluppo noto.": {
+      "en": "Find the Maclaurin series of the function by differentiating or integrating a known expansion.",
+      "es": "Obtén el desarrollo en serie de Maclaurin de la función derivando o integrando un desarrollo conocido."
+    },
+    "Scrivere lo sviluppo in serie di MacLaurin della funzione integrale @. Lo sviluppo vale per ogni @ reale.": {
+      "en": "Find the Maclaurin series of the function defined by the integral @. The expansion holds for every real @.",
+      "es": "Escribe el desarrollo en serie de Maclaurin de la función integral @. El desarrollo es válido para todo @ real."
+    },
+    "Scrivere lo sviluppo in serie di Taylor della funzione con il centro @ indicato e dire dove vale.": {
+      "en": "Find the Taylor series of the function about the given centre @ and state where the expansion holds.",
+      "es": "Escribe el desarrollo en serie de Taylor de la función con el centro @ indicado y señala dónde es válido."
+    },
+    "Calcolare la somma delle seguenti serie numeriche.": {
+      "en": "Find the sum of each of the following numerical series.",
+      "es": "Calcula la suma de las siguientes series numéricas."
+    },
+    "Determinare la funzione somma della serie di potenze per @.": {
+      "en": "Find the function represented by the power series for @.",
+      "es": "Determina la función suma de la serie de potencias para @."
+    },
+    "Stabilire se la funzione @ è una distanza nell'insieme @ indicato. In caso negativo indicare un assioma che non è soddisfatto.": {
+      "en": "Determine whether @ defines a metric on the given set @. If not, identify one axiom that fails.",
+      "es": "Determina si la función @ es una distancia en el conjunto @ indicado. En caso negativo, señala un axioma que no se cumpla."
+    },
+    "Calcolare le distanze @, @ e @ fra i punti @ e @.": {
+      "en": "Calculate the distances @, @ and @ between the points @ and @.",
+      "es": "Calcula las distancias @, @ y @ entre los puntos @ y @."
+    },
+    "Calcolare nello spazio @ la distanza del sup @ e la distanza integrale @.": {
+      "en": "In the space @, compute the supremum distance @ and the integral distance @.",
+      "es": "Calcula en el espacio @ la distancia del supremo @ y la distancia integral @."
+    },
+    "Stabilire se il punto @ appartiene alla palla aperta @ di @ rispetto a ciascuna delle distanze @, @, @.": {
+      "en": "Determine whether @ belongs to the open ball @ in @ for each of the metrics @, @ and @.",
+      "es": "Determina si el punto @ pertenece a la bola abierta @ de @ con cada una de las distancias @, @ y @."
+    },
+    "In @ con la distanza usuale determinare l'interno, la frontiera e la chiusura dell'insieme @, e stabilire se @ è aperto o chiuso.": {
+      "en": "In @ with the usual metric, find the interior, boundary and closure of the set @ and determine whether @ is open or closed.",
+      "es": "En @ con la distancia usual, halla el interior, la frontera y la clausura del conjunto @ y determina si @ es abierto o cerrado."
+    },
+    "Stabilire se l'insieme @, con la distanza usuale, è uno spazio metrico completo e se è compatto.": {
+      "en": "Determine whether the set @ with the usual metric is a complete metric space and whether it is compact.",
+      "es": "Determina si el conjunto @ con la distancia usual es un espacio métrico completo y si es compacto."
+    },
+    "La successione è formata da elementi di @, con la distanza usuale. Stabilire se è di Cauchy e se converge in @.": {
+      "en": "The sequence consists of elements of @ with the usual metric. Determine whether it is Cauchy and whether it converges in @.",
+      "es": "La sucesión está formada por elementos de @ con la distancia usual. Determina si es de Cauchy y si converge en @."
+    },
+    "Determinare la più piccola costante di Lipschitz @ della funzione nell'intervallo @, se esiste, e stabilire se la funzione è una contrazione di @, cioè se @ e @.": {
+      "en": "Find the smallest Lipschitz constant @ of the function on the interval @, if it exists. Determine whether the function is a contraction on @, that is, whether @ and @.",
+      "es": "Halla la menor constante de Lipschitz @ de la función en el intervalo @, si existe. Determina si la función es una contracción de @, es decir, si @ y @."
+    },
+    "La funzione è una contrazione di @. Calcolare le iterate @, @, @ e il punto fisso @.": {
+      "en": "The function is a contraction on @. Compute the iterates @, @, @ and the fixed point @.",
+      "es": "La función es una contracción de @. Calcula las iteraciones @, @, @ y el punto fijo @."
+    },
+    "La funzione @ è una contrazione con costante @ e @. Determinare il più piccolo @ per cui la stima a priori @ è minore o uguale a @.": {
+      "en": "The function @ is a contraction with constant @ and @. Find the smallest @ for which the a priori error bound @ is less than or equal to @.",
+      "es": "La función @ es una contracción con constante @ y @. Halla el menor @ para el que la cota a priori @ es menor o igual que @."
+    },
+    "Determinare quanti punti fissi ha la funzione in @ e calcolarli.": {
+      "en": "Find the number of fixed points of the function in @ and compute them.",
+      "es": "Determina cuántos puntos fijos tiene la función en @ y calcúlalos."
+    },
+    "Sia @. Calcolare la costante di Lipschitz di @ rispetto alla distanza @ (la più grande somma dei valori assoluti di una riga di @) e rispetto alla distanza @ (la più grande somma di una colonna), e stabilire per quali delle due distanze @ è una contrazione.": {
+      "en": "Let @. Compute the Lipschitz constant of @ for the metric @ (the largest sum of absolute values in any row of @) and for the metric @ (the largest sum of absolute values in any column). Determine for which of the two metrics @ is a contraction.",
+      "es": "Sea @. Halla la constante de Lipschitz de @ para la distancia @ (la mayor suma de valores absolutos de una fila de @) y para la distancia @ (la mayor suma de valores absolutos de una columna). Determina para cuáles de las dos distancias @ es una contracción."
+    },
+    "Il sistema @ ha una e una sola soluzione. Calcolare le iterate @ e @ a partire da @ e la soluzione esatta @.": {
+      "en": "The system @ has a unique solution. Compute the iterates @ and @ starting from @ and find the exact solution @.",
+      "es": "El sistema @ tiene una única solución. Calcula las iteraciones @ y @ a partir de @ y la solución exacta @."
+    },
+    "Determinare la soluzione continua dell'equazione integrale di Fredholm.": {
+      "en": "Find the continuous solution of the Fredholm integral equation.",
+      "es": "Determina la solución continua de la ecuación integral de Fredholm."
+    },
+    "Determinare la soluzione dell'equazione integrale di Volterra, derivando i due membri e risolvendo il problema di Cauchy ottenuto.": {
+      "en": "Solve the Volterra integral equation by differentiating both sides and solving the resulting initial value problem.",
+      "es": "Resuelve la ecuación integral de Volterra derivando ambos miembros y resolviendo el problema de valor inicial resultante."
+    },
+    "Determinare il limite puntuale @ della successione di funzioni nell'insieme indicato.": {
+      "en": "Find the pointwise limit @ of the sequence of functions on the given set.",
+      "es": "Determina el límite puntual @ de la sucesión de funciones en el conjunto indicado."
+    },
+    "Determinare l'insieme dei valori di @ reali per i quali la successione di funzioni converge.": {
+      "en": "Find the set of real values of @ for which the sequence of functions converges.",
+      "es": "Determina el conjunto de valores reales de @ para los que converge la sucesión de funciones."
+    },
+    "La successione converge puntualmente a @ nell'insieme indicato. Calcolare @ e stabilire se la convergenza è uniforme.": {
+      "en": "The sequence converges pointwise to @ on the given set. Compute @ and decide whether convergence is uniform.",
+      "es": "La sucesión converge puntualmente a @ en el conjunto indicado. Calcula @ y determina si la convergencia es uniforme."
+    },
+    "Stabilire se la successione di funzioni converge uniformemente in ciascuno dei due insiemi.": {
+      "en": "Determine whether the sequence of functions converges uniformly on each of the two sets.",
+      "es": "Determina si la sucesión de funciones converge uniformemente en cada uno de los dos conjuntos."
+    },
+    "Determinare l'insieme dei valori di @ per i quali la serie converge.": {
+      "en": "Find the set of values of @ for which the series converges.",
+      "es": "Determina el conjunto de valores de @ para los que converge la serie."
+    },
+    "Calcolare @ nell'insieme indicato e stabilire se la serie @ converge totalmente.": {
+      "en": "Compute @ on the given set and determine whether the series @ converges normally.",
+      "es": "Calcula @ en el conjunto indicado y determina si la serie @ converge normalmente."
+    },
+    "La convergenza è uniforme nell'intervallo di integrazione. Calcolare il limite.": {
+      "en": "Convergence is uniform on the interval of integration. Evaluate the limit.",
+      "es": "La convergencia es uniforme en el intervalo de integración. Calcula el límite."
+    },
+    "La successione converge puntualmente a zero in @. Calcolare il limite degli integrali e stabilire se coincide con l'integrale del limite.": {
+      "en": "The sequence converges pointwise to zero on @. Find the limit of the integrals and decide whether it equals the integral of the limit.",
+      "es": "La sucesión converge puntualmente a cero en @. Calcula el límite de las integrales y determina si coincide con la integral del límite."
+    },
+    "Integrare termine a termine e scrivere il risultato come serie numerica.": {
+      "en": "Integrate term by term and express the result as a numerical series.",
+      "es": "Integra término a término y expresa el resultado como serie numérica."
+    },
+    "Determinare la somma della serie nell'insieme di convergenza indicato.": {
+      "en": "Find the sum of the series on the given set of convergence.",
+      "es": "Determina la suma de la serie en el conjunto de convergencia indicado."
+    },
+    "La serie si può derivare termine a termine. Scrivere la derivata della somma @ come serie.": {
+      "en": "The series can be differentiated term by term. Express the derivative of its sum @ as a series.",
+      "es": "La serie se puede derivar término a término. Expresa la derivada de la suma @ como serie."
+    },
+    "Calcolare il vettore normale @.": {
+      "en": "Compute the normal vector @.",
+      "es": "Calcula el vector normal @."
+    },
+    "Scrivere l'equazione del piano tangente alla superficie nel punto corrispondente a @.": {
+      "en": "Write the equation of the tangent plane to the surface at the point corresponding to @.",
+      "es": "Escribe la ecuación del plano tangente a la superficie en el punto correspondiente a @."
+    },
+    "Calcolare l'area della superficie cartesiana definita sulla regione @.": {
+      "en": "Find the area of the surface given as a graph over the region @.",
+      "es": "Calcula el área de la superficie dada como gráfica sobre la región @."
+    },
+    "Calcolare l'area della superficie parametrica.": {
+      "en": "Find the area of the parametric surface.",
+      "es": "Calcula el área de la superficie paramétrica."
+    },
+    "Calcolare l'area della superficie ottenuta dalla rotazione completa del grafico attorno all'asse @.": {
+      "en": "Find the area of the surface obtained by revolving the graph one full turn about the @-axis.",
+      "es": "Calcula el área de la superficie que se obtiene al girar la gráfica una vuelta completa alrededor del eje @."
+    },
+    "Calcolare l'integrale di superficie @.": {
+      "en": "Evaluate the surface integral @.",
+      "es": "Calcula la integral de superficie @."
+    },
+    "Calcolare la divergenza e il rotore del campo.": {
+      "en": "Compute the divergence and curl of the field.",
+      "es": "Calcula la divergencia y el rotacional del campo."
+    },
+    "Calcolare il flusso del campo @ attraverso la superficie @, orientata nel modo indicato.": {
+      "en": "Compute the flux of the field @ through the surface @ with the given orientation.",
+      "es": "Calcula el flujo del campo @ a través de la superficie @ con la orientación indicada."
+    },
+    "Calcolare con il teorema della divergenza il flusso uscente del campo @ dal bordo del solido @.": {
+      "en": "Use the divergence theorem to find the outward flux of the field @ across the boundary of the solid @.",
+      "es": "Usa el teorema de la divergencia para calcular el flujo saliente del campo @ a través de la frontera del sólido @."
+    },
+    "Calcolare con il teorema di Stokes la circuitazione del campo @ lungo il bordo della superficie @. La superficie è orientata con la normale di terza componente positiva e il bordo ha l'orientazione coerente.": {
+      "en": "Use Stokes’ theorem to compute the circulation of the field @ around the boundary of the surface @. Orient the surface using the normal with positive third component and give the boundary the induced orientation.",
+      "es": "Aplica el teorema de Stokes para calcular la circulación del campo @ a lo largo de la frontera de la superficie @. Orienta la superficie con la normal de tercera componente positiva y toma la orientación inducida en la frontera."
+    },
+    "Scrivere l'equazione integrale di Volterra equivalente al problema di Cauchy.": {
+      "en": "Write the Volterra integral equation equivalent to the initial value problem.",
+      "es": "Escribe la ecuación integral de Volterra equivalente al problema de valor inicial."
+    },
+    "Scrivere il problema di Cauchy equivalente all'equazione integrale.": {
+      "en": "Write the initial value problem equivalent to the integral equation.",
+      "es": "Escribe el problema de valor inicial equivalente a la ecuación integral."
+    },
+    "Ridurre l'equazione a un sistema del primo ordine, ponendo @, @ (e @ per il terzo ordine).": {
+      "en": "Reduce the equation to a first-order system by setting @, @ (and @ for a third-order equation).",
+      "es": "Reduce la ecuación a un sistema de primer orden tomando @, @ (y @ para una ecuación de tercer orden)."
+    },
+    "Determinare la più piccola costante di Lipschitz rispetto a @, uniforme in @, della funzione nel rettangolo @, oppure stabilire che non esiste.": {
+      "en": "Find the smallest Lipschitz constant in @, uniform in @, for the function on the rectangle @, or show that no such constant exists.",
+      "es": "Determina la menor constante de Lipschitz respecto de @, uniforme en @, de la función en el rectángulo @ o demuestra que no existe."
+    },
+    "Sia @. Calcolare @ e @, che determina l'intervallo di esistenza @.": {
+      "en": "Let @. Compute @ and @, which determines the interval of existence @.",
+      "es": "Sea @. Calcula @ y @, que determina el intervalo de existencia @."
+    },
+    "Stabilire se il teorema di Cauchy-Lipschitz garantisce l'esistenza e l'unicità locale della soluzione.": {
+      "en": "Determine whether the Picard–Lindelöf theorem guarantees local existence and uniqueness of the solution.",
+      "es": "Determina si el teorema de Cauchy-Lipschitz garantiza la existencia y unicidad local de la solución."
+    },
+    "Calcolare le iterate di Picard @, @, @ a partire dalla funzione costante @.": {
+      "en": "Compute the Picard iterates @, @ and @ starting from the constant function @.",
+      "es": "Calcula las iteraciones de Picard @, @ y @ a partir de la función constante @."
+    },
+    "Calcolare le iterate di Picard @ e @ a partire dalla funzione costante @.": {
+      "en": "Compute the Picard iterates @ and @ starting from the constant function @.",
+      "es": "Calcula las iteraciones de Picard @ y @ a partir de la función constante @."
+    },
+    "Il problema ha la soluzione costante @. Determinare per @ una seconda soluzione, strettamente crescente.": {
+      "en": "The problem admits the constant solution @. For @, find a second solution that is strictly increasing.",
+      "es": "El problema admite la solución constante @. Para @, halla una segunda solución estrictamente creciente."
+    },
+    "Determinare per quali valori di @ il problema ha più di una soluzione.": {
+      "en": "Find the values of @ for which the problem has more than one solution.",
+      "es": "Determina para qué valores de @ el problema tiene más de una solución."
+    },
+    "Determinare la soluzione massimale e il suo intervallo di definizione.": {
+      "en": "Find the maximal solution and its interval of definition.",
+      "es": "Determina la solución maximal y su intervalo de definición."
+    },
+    "Determinare per quali valori di @ la soluzione del problema è definita su tutto @.": {
+      "en": "Find the values of @ for which the solution of the problem is defined on all of @.",
+      "es": "Determina para qué valores de @ la solución del problema está definida en todo @."
+    },
+    "Senza risolvere l'equazione, determinare le soluzioni costanti e, per la soluzione del problema, la monotonia e i limiti per @ e per @.": {
+      "en": "Without solving the equation, find the constant solutions. For the solution of the given problem, determine its monotonicity and its limits as @ and as @.",
+      "es": "Sin resolver la ecuación, determina las soluciones constantes. Para la solución del problema, estudia la monotonía y calcula los límites cuando @ y cuando @."
+    },
+    "Stabilire se tutte le soluzioni dell'equazione, per ogni dato iniziale @, sono definite su tutto @.": {
+      "en": "Determine whether all solutions of the equation, for every initial condition @, are defined on all of @.",
+      "es": "Determina si todas las soluciones de la ecuación, para cada dato inicial @, están definidas en todo @."
+    },
+    "La funzione @ è continua e non negativa e soddisfa la disuguaglianza per ogni @. Scrivere la stima di @ che si ottiene con il lemma di Gronwall.": {
+      "en": "The function @ is continuous and nonnegative and satisfies the inequality for every @. Give the bound on @ obtained from Gronwall’s lemma.",
+      "es": "La función @ es continua y no negativa y satisface la desigualdad para todo @. Escribe la cota de @ que se obtiene con el lema de Gronwall."
+    },
+    "Le soluzioni @ e @ della stessa equazione, con costante di Lipschitz @ rispetto a @, soddisfano @. Scrivere la stima di @ valida in @ e il suo valore massimo.": {
+      "en": "The solutions @ and @ of the same equation, with Lipschitz constant @ in @, satisfy @. Give the bound on @ valid on @ and its maximum value.",
+      "es": "Las soluciones @ y @ de la misma ecuación, con constante de Lipschitz @ respecto de @, satisfacen @. Escribe la cota de @ válida en @ y su valor máximo."
+    },
+    "Sia @ la soluzione del problema con dato iniziale @. Calcolare @ in funzione di @.": {
+      "en": "Let @ be the solution of the problem with initial condition @. Express @ as a function of @.",
+      "es": "Sea @ la solución del problema con dato inicial @. Calcula @ en función de @."
+    }
+  },
+  "traccia": {
+    "Determinare i lati del rettangolo di perimetro @ che ha area massima e calcolare l'area.": {
+      "en": "Find the side lengths of the rectangle of perimeter @ with the largest area and compute its area.",
+      "es": "Halla los lados del rectángulo de perímetro @ con área máxima y calcula su área."
+    },
+    "Determinare due numeri positivi con somma @ e prodotto massimo, e calcolare il prodotto.": {
+      "en": "Find two positive numbers with sum @ whose product is as large as possible, and compute their product.",
+      "es": "Halla dos números positivos cuya suma sea @ y cuyo producto sea máximo, y calcula el producto."
+    },
+    "Determinare i lati del rettangolo di area @ che ha perimetro minimo e calcolare il perimetro.": {
+      "en": "Find the side lengths of the rectangle of area @ with the smallest perimeter and compute its perimeter.",
+      "es": "Halla los lados del rectángulo de área @ con perímetro mínimo y calcula su perímetro."
+    },
+    "Calcolare la distanza minima del punto @ dalla parabola @.": {
+      "en": "Find the minimum distance from the point @ to the parabola @.",
+      "es": "Calcula la distancia mínima del punto @ a la parábola @."
+    },
+    "Calcolare la distanza dell'origine dal piano @ e il punto di minima distanza.": {
+      "en": "Find the distance from the origin to the plane @ and the point on the plane closest to the origin.",
+      "es": "Calcula la distancia del origen al plano @ y halla el punto del plano más próximo al origen."
+    },
+    "Determinare il rettangolo di area massima con i lati paralleli agli assi inscritto nella circonferenza @, e calcolare l'area.": {
+      "en": "Find the rectangle of largest area inscribed in the circle @ with sides parallel to the coordinate axes and compute its area.",
+      "es": "Determina el rectángulo de área máxima inscrito en la circunferencia @ con lados paralelos a los ejes y calcula su área."
+    },
+    "Determinare tre numeri positivi con somma @ e prodotto massimo, e calcolare il prodotto.": {
+      "en": "Find three positive numbers with sum @ whose product is as large as possible, and compute their product.",
+      "es": "Halla tres números positivos cuya suma sea @ y cuyo producto sea máximo, y calcula el producto."
+    },
+    "Determinare le dimensioni della scatola rettangolare chiusa di volume @ che ha superficie totale minima, e calcolare la superficie.": {
+      "en": "Find the dimensions of the closed rectangular box of volume @ with the smallest total surface area and compute that area.",
+      "es": "Determina las dimensiones de la caja rectangular cerrada de volumen @ con superficie total mínima y calcula dicha superficie."
+    },
+    "Determinare i cateti del triangolo rettangolo di ipotenusa @ che ha area massima, e calcolare l'area.": {
+      "en": "Find the legs of the right triangle with hypotenuse @ and largest area, and compute its area.",
+      "es": "Halla los catetos del triángulo rectángulo de hipotenusa @ y área máxima, y calcula su área."
+    },
+    "Determinare il rettangolo di area massima con i lati paralleli agli assi inscritto nell'ellisse @, e calcolare l'area.": {
+      "en": "Find the rectangle of largest area inscribed in the ellipse @ with sides parallel to the coordinate axes and compute its area.",
+      "es": "Determina el rectángulo de área máxima inscrito en la elipse @ con lados paralelos a los ejes y calcula su área."
+    },
+    "Determinare le dimensioni della scatola rettangolare aperta in alto di volume @ che ha superficie minima, e calcolare la superficie.": {
+      "en": "Find the dimensions of the open-topped rectangular box of volume @ with the smallest surface area and compute that area.",
+      "es": "Determina las dimensiones de la caja rectangular sin tapa de volumen @ con superficie mínima y calcula dicha superficie."
+    },
+    "Determinare il volume massimo di un parallelepipedo rettangolo inscritto nella sfera di raggio @.": {
+      "en": "Find the maximum volume of a rectangular box inscribed in a sphere of radius @.",
+      "es": "Determina el volumen máximo de un ortoedro inscrito en una esfera de radio @."
+    },
+    "Determinare il raggio e l'altezza del cilindro chiuso di volume @ che ha superficie totale minima, e calcolare la superficie.": {
+      "en": "Find the radius and height of the closed cylinder of volume @ with the smallest total surface area and compute that area.",
+      "es": "Halla el radio y la altura del cilindro cerrado de volumen @ con superficie total mínima y calcula dicha superficie."
+    },
+    "Calcolare la distanza minima fra la retta @ e la circonferenza @.": {
+      "en": "Find the minimum distance between the line @ and the circle @.",
+      "es": "Calcula la distancia mínima entre la recta @ y la circunferencia @."
+    }
+  },
+  "formula": {
+    "punto angoloso:": {
+      "en": "corner:",
+      "es": "punto anguloso:"
+    },
+    "flesso a tangente verticale: il rapporto incrementale tende a": {
+      "en": "inflection point with a vertical tangent: the difference quotient tends to",
+      "es": "inflexión con tangente vertical: el cociente incremental tiende a"
+    },
+    "da entrambi i lati": {
+      "en": "from both sides",
+      "es": "por ambos lados"
+    },
+    "cuspide: il rapporto incrementale tende a": {
+      "en": "cusp: the difference quotient tends to",
+      "es": "cúspide: el cociente incremental tiende a"
+    },
+    "da destra e a": {
+      "en": "from the right and to",
+      "es": "por la derecha y a"
+    },
+    "da sinistra": {
+      "en": "from the left",
+      "es": "por la izquierda"
+    },
+    "È derivabile:": {
+      "en": "Differentiable:",
+      "es": "Es derivable:"
+    },
+    "se": {
+      "en": "if",
+      "es": "si"
+    },
+    "Non è derivabile: il rapporto incrementale": {
+      "en": "Not differentiable: the difference quotient",
+      "es": "No es derivable: el cociente incremental"
+    },
+    "non ha limite per": {
+      "en": "has no limit as",
+      "es": "no tiene límite cuando"
+    },
+    "oppure": {
+      "en": "or",
+      "es": "o"
+    },
+    "massimo locale in": {
+      "en": "local maximum at",
+      "es": "máximo local en"
+    },
+    "minimo locale in": {
+      "en": "local minimum at",
+      "es": "mínimo local en"
+    },
+    "e in": {
+      "en": "and at",
+      "es": "y en"
+    },
+    "punto di minimo locale": {
+      "en": "local minimum point",
+      "es": "punto de mínimo local"
+    },
+    "punto di massimo locale": {
+      "en": "local maximum point",
+      "es": "punto de máximo local"
+    },
+    "Sono soddisfatte:": {
+      "en": "The hypotheses hold:",
+      "es": "Se cumplen:"
+    },
+    "è continua e derivabile e": {
+      "en": "is continuous and differentiable and",
+      "es": "es continua y derivable y"
+    },
+    "Non sono soddisfatte:": {
+      "en": "The hypotheses fail:",
+      "es": "No se cumplen:"
+    },
+    "non è derivabile in": {
+      "en": "is not differentiable at",
+      "es": "no es derivable en"
+    },
+    "non è definita in": {
+      "en": "is undefined at",
+      "es": "no está definida en"
+    },
+    "è continua in": {
+      "en": "is continuous on",
+      "es": "es continua en"
+    },
+    "derivabile in": {
+      "en": "differentiable on",
+      "es": "derivable en"
+    },
+    "e": {
+      "en": "and",
+      "es": "y"
+    },
+    "non esiste": {
+      "en": "does not exist",
+      "es": "no existe"
+    },
+    "termine noto": {
+      "en": "constant term",
+      "es": "término independiente"
+    },
+    "dispari": {
+      "en": "odd",
+      "es": "impar"
+    },
+    "pari": {
+      "en": "even",
+      "es": "par"
+    },
+    "né pari né dispari": {
+      "en": "neither even nor odd",
+      "es": "ni par ni impar"
+    },
+    "L’integrale converge:": {
+      "en": "The integral converges:",
+      "es": "La integral converge:"
+    },
+    "per": {
+      "en": "for",
+      "es": "para"
+    },
+    "L’integrale diverge:": {
+      "en": "The integral diverges:",
+      "es": "La integral diverge:"
+    },
+    "L’integrale converge assolutamente:": {
+      "en": "The integral converges absolutely:",
+      "es": "La integral converge absolutamente:"
+    },
+    "ha limite finito per": {
+      "en": "has a finite limit as",
+      "es": "tiene límite finito cuando"
+    },
+    "Il limite non esiste: il limite destro vale": {
+      "en": "The limit does not exist: the right-hand limit is",
+      "es": "El límite no existe: el límite por la derecha es"
+    },
+    "e il limite sinistro vale": {
+      "en": "and the left-hand limit is",
+      "es": "y el límite por la izquierda es"
+    },
+    "Il limite non esiste": {
+      "en": "The limit does not exist",
+      "es": "El límite no existe"
+    },
+    "eliminabile: il limite vale": {
+      "en": "removable: the limit is",
+      "es": "evitable: el límite es"
+    },
+    "di seconda specie: i limiti laterali sono infiniti": {
+      "en": "of the second kind: the one-sided limits are infinite",
+      "es": "de segunda especie: los límites laterales son infinitos"
+    },
+    "di salto: i limiti laterali valgono": {
+      "en": "jump: the one-sided limits are",
+      "es": "de salto: los límites laterales son"
+    },
+    "di seconda specie: il limite destro è": {
+      "en": "of the second kind: the right-hand limit is",
+      "es": "de segunda especie: el límite por la derecha es"
+    },
+    "di seconda specie: i limiti laterali non esistono": {
+      "en": "of the second kind: neither one-sided limit exists",
+      "es": "de segunda especie: no existen los límites laterales"
+    },
+    "è continua,": {
+      "en": "is continuous,",
+      "es": "es continua,"
+    },
+    "hanno lo stesso segno": {
+      "en": "have the same sign",
+      "es": "tienen el mismo signo"
+    },
+    "errore non superiore a": {
+      "en": "error at most",
+      "es": "error no superior a"
+    },
+    "La serie diverge, perché": {
+      "en": "The series diverges because",
+      "es": "La serie diverge porque"
+    },
+    "La serie converge, perché": {
+      "en": "The series converges because",
+      "es": "La serie converge porque"
+    },
+    "La serie converge per il criterio di Leibniz; la serie dei valori assoluti diverge": {
+      "en": "The series converges by the alternating series test. The series of absolute values diverges",
+      "es": "La serie converge por el criterio de Leibniz. La serie de los valores absolutos diverge"
+    },
+    "La serie converge assolutamente": {
+      "en": "The series converges absolutely",
+      "es": "La serie converge absolutamente"
+    },
+    "La serie non converge, perché": {
+      "en": "The series does not converge because",
+      "es": "La serie no converge porque"
+    },
+    "massimo relativo:": {
+      "en": "local maximum:",
+      "es": "máximo relativo:"
+    },
+    "minimo relativo:": {
+      "en": "local minimum:",
+      "es": "mínimo relativo:"
+    },
+    "minimi relativi:": {
+      "en": "local minima:",
+      "es": "mínimos relativos:"
+    },
+    "in": {
+      "en": "at",
+      "es": "en"
+    },
+    "convessa in:": {
+      "en": "convex on:",
+      "es": "convexa en:"
+    },
+    "flesso:": {
+      "en": "inflection point:",
+      "es": "punto de inflexión:"
+    },
+    "flessi:": {
+      "en": "inflection points:",
+      "es": "puntos de inflexión:"
+    },
+    "nessun punto di flesso": {
+      "en": "no inflection points",
+      "es": "ningún punto de inflexión"
+    },
+    "3 soluzioni": {
+      "en": "3 solutions",
+      "es": "3 soluciones"
+    },
+    "1 soluzione": {
+      "en": "1 solution",
+      "es": "1 solución"
+    },
+    "2 soluzioni": {
+      "en": "2 solutions",
+      "es": "2 soluciones"
+    },
+    "4 soluzioni": {
+      "en": "4 solutions",
+      "es": "4 soluciones"
+    },
+    "Dominio:": {
+      "en": "Domain:",
+      "es": "Dominio:"
+    },
+    "Asintoti:": {
+      "en": "Asymptotes:",
+      "es": "Asíntotas:"
+    },
+    "nessuno": {
+      "en": "none",
+      "es": "ninguna"
+    },
+    "Massimo relativo:": {
+      "en": "Local maximum:",
+      "es": "Máximo relativo:"
+    },
+    "Minimo relativo:": {
+      "en": "Local minimum:",
+      "es": "Mínimo relativo:"
+    },
+    "Flesso:": {
+      "en": "Inflection point:",
+      "es": "Punto de inflexión:"
+    },
+    "Minimi relativi:": {
+      "en": "Local minima:",
+      "es": "Mínimos relativos:"
+    },
+    "Flessi:": {
+      "en": "Inflection points:",
+      "es": "Puntos de inflexión:"
+    },
+    "Flessi: nessuno": {
+      "en": "Inflection points: none",
+      "es": "Puntos de inflexión: ninguno"
+    },
+    "Massimi e minimi relativi: nessuno": {
+      "en": "No local maxima or minima",
+      "es": "No hay máximos ni mínimos relativos"
+    },
+    "La successione è indeterminata:": {
+      "en": "The sequence has no limit:",
+      "es": "La sucesión no tiene límite:"
+    },
+    "La successione è crescente": {
+      "en": "The sequence is increasing",
+      "es": "La sucesión es creciente"
+    },
+    "La successione è decrescente": {
+      "en": "The sequence is decreasing",
+      "es": "La sucesión es decreciente"
+    },
+    "La successione non è monotona": {
+      "en": "The sequence is not monotone",
+      "es": "La sucesión no es monótona"
+    },
+    "Non continua, derivabile, non differenziabile": {
+      "en": "Discontinuous, with partial derivatives, but not differentiable",
+      "es": "Discontinua, con derivadas parciales, pero no diferenciable"
+    },
+    "Continua, derivabile e differenziabile": {
+      "en": "Continuous, with partial derivatives, and differentiable",
+      "es": "Continua, con derivadas parciales y diferenciable"
+    },
+    "Continua, derivabile, non differenziabile": {
+      "en": "Continuous, with partial derivatives, but not differentiable",
+      "es": "Continua, con derivadas parciales, pero no diferenciable"
+    },
+    "Continua": {
+      "en": "Continuous",
+      "es": "Continua"
+    },
+    "priva di almeno una derivata parziale": {
+      "en": "missing at least one partial derivative",
+      "es": "falta al menos una derivada parcial"
+    },
+    "non differenziabile": {
+      "en": "not differentiable",
+      "es": "no diferenciable"
+    },
+    "Irrotazionale": {
+      "en": "Irrotational",
+      "es": "Irrotacional"
+    },
+    "Non irrotazionale": {
+      "en": "Not irrotational",
+      "es": "No irrotacional"
+    },
+    "Non conservativo nel dominio": {
+      "en": "Not conservative on the domain",
+      "es": "No conservativo en el dominio"
+    },
+    "Conservativo nel dominio": {
+      "en": "Conservative on the domain",
+      "es": "Conservativo en el dominio"
+    },
+    "triangolo di vertici": {
+      "en": "triangle with vertices",
+      "es": "triángulo de vértices"
+    },
+    "Area": {
+      "en": "Area",
+      "es": "Área"
+    },
+    "La curva è regolare per ogni": {
+      "en": "The curve is regular for every",
+      "es": "La curva es regular para todo"
+    },
+    "semipiano inferiore, frontiera compresa": {
+      "en": "lower half-plane, including the boundary",
+      "es": "semiplano inferior, incluida la frontera"
+    },
+    "semipiano superiore, frontiera esclusa": {
+      "en": "upper half-plane, excluding the boundary",
+      "es": "semiplano superior, sin la frontera"
+    },
+    "semipiano destro, frontiera compresa": {
+      "en": "right half-plane, including the boundary",
+      "es": "semiplano derecho, incluida la frontera"
+    },
+    "semipiano inferiore, frontiera esclusa": {
+      "en": "lower half-plane, excluding the boundary",
+      "es": "semiplano inferior, sin la frontera"
+    },
+    "semipiano superiore, frontiera compresa": {
+      "en": "upper half-plane, including the boundary",
+      "es": "semiplano superior, incluida la frontera"
+    },
+    "punti interni, circonferenza esclusa": {
+      "en": "inside the circle, excluding the boundary",
+      "es": "interior del círculo, sin la circunferencia"
+    },
+    "punti esterni, circonferenza compresa": {
+      "en": "outside the circle, including the boundary",
+      "es": "exterior del círculo, incluida la circunferencia"
+    },
+    "punti interni, circonferenza compresa": {
+      "en": "inside the circle, including the boundary",
+      "es": "interior del círculo, incluida la circunferencia"
+    },
+    "punti esterni, circonferenza esclusa": {
+      "en": "outside the circle, excluding the boundary",
+      "es": "exterior del círculo, sin la circunferencia"
+    },
+    "punti al di sopra, frontiera compresa": {
+      "en": "points above, including the boundary",
+      "es": "puntos por encima, incluida la frontera"
+    },
+    "punti al di sotto, frontiera esclusa": {
+      "en": "points below, excluding the boundary",
+      "es": "puntos por debajo, sin la frontera"
+    },
+    "punti al di sopra, frontiera esclusa": {
+      "en": "points above, excluding the boundary",
+      "es": "puntos por encima, sin la frontera"
+    },
+    "punti a destra, frontiera compresa": {
+      "en": "points to the right, including the boundary",
+      "es": "puntos a la derecha, incluida la frontera"
+    },
+    "punti a sinistra, frontiera esclusa": {
+      "en": "points to the left, excluding the boundary",
+      "es": "puntos a la izquierda, sin la frontera"
+    },
+    "punti al di sotto, frontiera compresa": {
+      "en": "points below, including the boundary",
+      "es": "puntos por debajo, incluida la frontera"
+    },
+    "punti interni, ellisse compresa": {
+      "en": "inside the ellipse, including the boundary",
+      "es": "interior de la elipse, incluida la frontera"
+    },
+    "punti interni, ellisse esclusa": {
+      "en": "inside the ellipse, excluding the boundary",
+      "es": "interior de la elipse, sin la frontera"
+    },
+    "punti esterni, ellisse compresa": {
+      "en": "outside the ellipse, including the boundary",
+      "es": "exterior de la elipse, incluida la frontera"
+    },
+    "punti esterni, ellisse esclusa": {
+      "en": "outside the ellipse, excluding the boundary",
+      "es": "exterior de la elipse, sin la frontera"
+    },
+    "vertici": {
+      "en": "vertices",
+      "es": "vértices"
+    },
+    "asintoti": {
+      "en": "asymptotes",
+      "es": "asíntotas"
+    },
+    "punti compresi fra i due rami": {
+      "en": "points between the two branches",
+      "es": "puntos entre las dos ramas"
+    },
+    "punti delle altre due regioni": {
+      "en": "points in the other two regions",
+      "es": "puntos de las otras dos regiones"
+    },
+    "circonferenza": {
+      "en": "circle",
+      "es": "circunferencia"
+    },
+    "ellisse": {
+      "en": "ellipse",
+      "es": "elipse"
+    },
+    "iperbole": {
+      "en": "hyperbola",
+      "es": "hipérbola"
+    },
+    "parabola": {
+      "en": "parabola",
+      "es": "parábola"
+    },
+    "due rette incidenti": {
+      "en": "two intersecting lines",
+      "es": "dos rectas secantes"
+    },
+    "un punto": {
+      "en": "a point",
+      "es": "un punto"
+    },
+    "insieme vuoto": {
+      "en": "empty set",
+      "es": "conjunto vacío"
+    },
+    "iperbole equilatera": {
+      "en": "rectangular hyperbola",
+      "es": "hipérbola equilátera"
+    },
+    "due rette parallele": {
+      "en": "two parallel lines",
+      "es": "dos rectas paralelas"
+    },
+    "retta": {
+      "en": "line",
+      "es": "recta"
+    },
+    "Nessun valore di": {
+      "en": "No value of",
+      "es": "Ningún valor de"
+    },
+    "(il limite non esiste)": {
+      "en": "(the limit does not exist)",
+      "es": "(el límite no existe)"
+    },
+    "Aperto, limitato, non compatto": {
+      "en": "Open, bounded, not compact",
+      "es": "Abierto, acotado, no compacto"
+    },
+    "Chiuso, non limitato, non compatto": {
+      "en": "Closed, unbounded, not compact",
+      "es": "Cerrado, no acotado, no compacto"
+    },
+    "Aperto, non limitato, non compatto": {
+      "en": "Open, unbounded, not compact",
+      "es": "Abierto, no acotado, no compacto"
+    },
+    "Chiuso, limitato, compatto": {
+      "en": "Closed, bounded, compact",
+      "es": "Cerrado, acotado, compacto"
+    },
+    "Né aperto né chiuso, limitato, non compatto": {
+      "en": "Neither open nor closed, bounded, not compact",
+      "es": "Ni abierto ni cerrado, acotado, no compacto"
+    },
+    "Né aperto né chiuso, non limitato, non compatto": {
+      "en": "Neither open nor closed, unbounded, not compact",
+      "es": "Ni abierto ni cerrado, no acotado, no compacto"
+    },
+    "punto di massimo relativo": {
+      "en": "local maximum point",
+      "es": "punto de máximo relativo"
+    },
+    "punto di minimo relativo": {
+      "en": "local minimum point",
+      "es": "punto de mínimo relativo"
+    },
+    "Nessun punto singolare": {
+      "en": "No singular points",
+      "es": "Ningún punto singular"
+    },
+    "Soltanto": {
+      "en": "Only",
+      "es": "Solo"
+    },
+    "Entrambe:": {
+      "en": "Both:",
+      "es": "Ambas:"
+    },
+    "Il teorema di Dini non si applica in": {
+      "en": "The implicit function theorem does not apply at",
+      "es": "El teorema de la función implícita no se aplica en"
+    },
+    "di vertici": {
+      "en": "with vertices",
+      "es": "de vértices"
+    },
+    "Volume": {
+      "en": "Volume",
+      "es": "Volumen"
+    },
+    "Punto di sella:": {
+      "en": "Saddle point:",
+      "es": "Punto de silla:"
+    },
+    "Punti di sella:": {
+      "en": "Saddle points:",
+      "es": "Puntos de silla:"
+    },
+    "Massimi relativi:": {
+      "en": "Local maxima:",
+      "es": "Máximos relativos:"
+    },
+    "Punto di minimo relativo": {
+      "en": "Local minimum point",
+      "es": "Punto de mínimo relativo"
+    },
+    "Punto di sella": {
+      "en": "Saddle point",
+      "es": "Punto de silla"
+    },
+    "Punto di massimo relativo": {
+      "en": "Local maximum point",
+      "es": "Punto de máximo relativo"
+    },
+    "lati": {
+      "en": "sides",
+      "es": "lados"
+    },
+    "nel punto": {
+      "en": "at the point",
+      "es": "en el punto"
+    },
+    "quadrato di lato": {
+      "en": "square of side length",
+      "es": "cuadrado de lado"
+    },
+    "cubo di lato": {
+      "en": "cube of edge length",
+      "es": "cubo de arista"
+    },
+    "cateti": {
+      "en": "legs",
+      "es": "catetos"
+    },
+    "base": {
+      "en": "base",
+      "es": "base"
+    },
+    "altezza": {
+      "en": "height",
+      "es": "altura"
+    },
+    "Converge uniformemente": {
+      "en": "Converges uniformly",
+      "es": "Converge uniformemente"
+    },
+    "Non converge uniformemente": {
+      "en": "Does not converge uniformly",
+      "es": "No converge uniformemente"
+    },
+    "converge per": {
+      "en": "converges for",
+      "es": "converge para"
+    },
+    "converge soltanto in": {
+      "en": "converges only at",
+      "es": "converge solo en"
+    },
+    "È una distanza": {
+      "en": "It is a metric",
+      "es": "Es una distancia"
+    },
+    "Non è una distanza:": {
+      "en": "It is not a metric:",
+      "es": "No es una distancia:"
+    },
+    "non è soddisfatta la disuguaglianza triangolare": {
+      "en": "the triangle inequality fails",
+      "es": "no se cumple la desigualdad triangular"
+    },
+    "Non è una distanza: non è soddisfatta la simmetria": {
+      "en": "It is not a metric: symmetry fails",
+      "es": "No es una distancia: no se cumple la simetría"
+    },
+    "non è soddisfatta la condizione": {
+      "en": "the following condition fails:",
+      "es": "no se cumple la condición"
+    },
+    "no": {
+      "en": "no",
+      "es": "no"
+    },
+    "sì": {
+      "en": "yes",
+      "es": "sí"
+    },
+    "chiuso": {
+      "en": "closed",
+      "es": "cerrado"
+    },
+    "aperto": {
+      "en": "open",
+      "es": "abierto"
+    },
+    "né aperto né chiuso": {
+      "en": "neither open nor closed",
+      "es": "ni abierto ni cerrado"
+    },
+    "Completo, compatto": {
+      "en": "Complete, compact",
+      "es": "Completo, compacto"
+    },
+    "Non completo, non compatto": {
+      "en": "Incomplete, not compact",
+      "es": "Incompleto, no compacto"
+    },
+    "Completo, non compatto": {
+      "en": "Complete, not compact",
+      "es": "Completo, no compacto"
+    },
+    "È di Cauchy e non converge in": {
+      "en": "It is Cauchy but does not converge in",
+      "es": "Es de Cauchy y no converge en"
+    },
+    "È di Cauchy e converge in": {
+      "en": "It is Cauchy and converges in",
+      "es": "Es de Cauchy y converge en"
+    },
+    "a": {
+      "en": "to",
+      "es": "a"
+    },
+    "Non è di Cauchy, quindi non converge": {
+      "en": "It is not Cauchy, so it does not converge",
+      "es": "No es de Cauchy, por lo que no converge"
+    },
+    "contrazione": {
+      "en": "contraction",
+      "es": "contracción"
+    },
+    "non è una contrazione": {
+      "en": "not a contraction",
+      "es": "no es una contracción"
+    },
+    "Non è lipschitziana": {
+      "en": "Not Lipschitz",
+      "es": "No es lipschitziana"
+    },
+    "Due punti fissi:": {
+      "en": "Two fixed points:",
+      "es": "Dos puntos fijos:"
+    },
+    "Un punto fisso:": {
+      "en": "One fixed point:",
+      "es": "Un punto fijo:"
+    },
+    "Nessun punto fisso": {
+      "en": "No fixed points",
+      "es": "Ningún punto fijo"
+    },
+    "Tre punti fissi:": {
+      "en": "Three fixed points:",
+      "es": "Tres puntos fijos:"
+    },
+    "contrazione per entrambe": {
+      "en": "a contraction for both",
+      "es": "contracción para ambas"
+    },
+    "contrazione solo per": {
+      "en": "a contraction only for",
+      "es": "contracción solo para"
+    },
+    "convergenza uniforme": {
+      "en": "uniform convergence",
+      "es": "convergencia uniforme"
+    },
+    "convergenza non uniforme": {
+      "en": "nonuniform convergence",
+      "es": "convergencia no uniforme"
+    },
+    "uniforme": {
+      "en": "uniform",
+      "es": "uniforme"
+    },
+    "non uniforme": {
+      "en": "not uniform",
+      "es": "no uniforme"
+    },
+    "converge totalmente": {
+      "en": "converges normally",
+      "es": "converge normalmente"
+    },
+    "non converge totalmente": {
+      "en": "does not converge normally",
+      "es": "no converge normalmente"
+    },
+    "non coincide": {
+      "en": "does not agree",
+      "es": "no coincide"
+    },
+    "coincide": {
+      "en": "agrees",
+      "es": "coincide"
+    },
+    "normale con terza componente positiva": {
+      "en": "normal with positive third component",
+      "es": "normal con tercera componente positiva"
+    },
+    "normale uscente dall'asse": {
+      "en": "normal pointing away from the axis",
+      "es": "normal dirigida hacia el exterior respecto del eje"
+    },
+    "normale uscente dalla sfera": {
+      "en": "outward normal to the sphere",
+      "es": "normal exterior a la esfera"
+    },
+    "Non è lipschitziana rispetto a": {
+      "en": "Not Lipschitz in",
+      "es": "No es lipschitziana respecto de"
+    },
+    "Sì": {
+      "en": "Yes",
+      "es": "Sí"
+    },
+    "No:": {
+      "en": "No:",
+      "es": "No:"
+    },
+    "la funzione non è lipschitziana rispetto a": {
+      "en": "the function is not Lipschitz in",
+      "es": "la función no es lipschitziana respecto de"
+    },
+    "vicino a": {
+      "en": "near",
+      "es": "cerca de"
+    },
+    "No: la funzione non è definita per": {
+      "en": "No: the function is undefined for",
+      "es": "No: la función no está definida para"
+    },
+    "soluzioni costanti:": {
+      "en": "constant solutions:",
+      "es": "soluciones constantes:"
+    },
+    "crescente": {
+      "en": "increasing",
+      "es": "creciente"
+    },
+    "decrescente": {
+      "en": "decreasing",
+      "es": "decreciente"
+    },
+    "Sì:": {
+      "en": "Yes:",
+      "es": "Sí:"
+    },
+    "l'equazione è lineare con coefficienti continui su": {
+      "en": "the equation is linear with continuous coefficients on",
+      "es": "la ecuación es lineal con coeficientes continuos en"
+    },
+    "No: alcune soluzioni esplodono in tempo finito": {
+      "en": "No: some solutions blow up in finite time",
+      "es": "No: algunas soluciones explotan en tiempo finito"
+    },
+    "Sì: il secondo membro è limitato": {
+      "en": "Yes: the right-hand side is bounded",
+      "es": "Sí: el segundo miembro está acotado"
+    },
+    "e la sua derivata rispetto a": {
+      "en": "and its derivative with respect to",
+      "es": "y su derivada respecto de"
+    },
+    "è continua": {
+      "en": "is continuous",
+      "es": "es continua"
+    },
+    "il secondo membro ha crescita al più lineare rispetto a": {
+      "en": "the right-hand side grows at most linearly in",
+      "es": "el segundo miembro crece a lo sumo linealmente respecto de"
+    }
+  }
+}

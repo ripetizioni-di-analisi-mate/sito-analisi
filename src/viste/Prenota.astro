@@ -16,7 +16,7 @@ const gruppiEs: Record<string, string> = {
 ---
 <Base lingua={lingua} titolo={es ? 'Reservar una clase' : 'Prenota una lezione'} percorso={es ? [{ titolo: 'Reservar una clase' }] : [{ titolo: 'Ripetizioni online', href: '/ripetizioni-analisi' }, { titolo: 'Prenota una lezione' }]}
   descrizione={es ? `Reserva una clase particular de matemáticas en italiano con Carmine Tornincasa. Elige la asignatura y el horario. Una hora por Google Meet por ${LEZIONI.prezzo} €.` : `Prenota una lezione individuale di matematica con Carmine Tornincasa. Scegli la materia e l’orario. Un’ora su Google Meet, ${LEZIONI.prezzo} €.`}
-  seo={{ titolo: es ? 'Reserva una clase particular en italiano | Ripetizioni di Analisi' : 'Prenota una lezione individuale online | Ripetizioni di Analisi', senzaInglese: true }}>
+  seo={{ titolo: es ? 'Reserva una clase particular en italiano | Ripetizioni di Analisi' : 'Prenota una lezione individuale online | Ripetizioni di Analisi' }}>
   <StileLezioni />
   <div class="prenota">
     <header class="prenota-intro">
@@ -78,7 +78,7 @@ const gruppiEs: Record<string, string> = {
         <h2 id="titolo-fattura" class="prenota-titolo"><span aria-hidden="true">4</span>{es ? 'Datos de facturación' : 'Dati per la fattura'}</h2>
         <p class="nota-passo">{es ? 'Indica los datos de la persona a cuyo nombre se emitirá la factura. Si compras la clase para tu hijo o hija y quieres la factura a tu nombre, introduce aquí tus datos.' : 'Indica i dati della persona a cui intestare la fattura. Se acquisti la lezione per tuo figlio e vuoi la fattura a tuo nome, inserisci qui i tuoi dati.'}</p>
         <CampiFattura lingua={lingua} />
-        <p class="nota-termini">{es ? <>Estos datos se usan para facturar la clase. <a href="/privacy?lingua=it#fatturazione" hreflang="it">Cómo tratamos tus datos (en italiano)</a></> : <>Questi dati servono per la fatturazione della lezione. <a href="/privacy#fatturazione">Come vengono trattati i dati</a></>}</p>
+        <p class="nota-termini">{es ? <>Estos datos se usan para facturar la clase. <a href="/es/privacy#fatturazione">Cómo tratamos tus datos</a></> : <>Questi dati servono per la fatturazione della lezione. <a href="/privacy#fatturazione">Come vengono trattati i dati</a></>}</p>
       </section>
 
       <div class="riquadro-acquisto prenota-pagamento">
@@ -381,7 +381,7 @@ const gruppiEs: Record<string, string> = {
       const r = await fetch('/api/prenota/inizia', {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          materia, inizio: scelto.inizio, condizioni: true,
+          lingua: document.documentElement.lang, materia, inizio: scelto.inizio, condizioni: true,
           nome: String(f.get('nome') || '').trim() || [datiFattura.nome, datiFattura.cognome].join(' '),
           email: f.get('email'), telefono: f.get('telefono'),
           universita: f.get('universita'), note: f.get('note'), fatturazione: datiFattura,

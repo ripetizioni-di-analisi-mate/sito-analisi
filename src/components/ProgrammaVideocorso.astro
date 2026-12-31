@@ -10,27 +10,27 @@ const PAGINE: Record<string, number[][]> = {
   'matematica-generale': [[789, 963], [789, 1113], [789, 1086], [789, 677]],
   algebra: [[789, 794]],
 };
-interface Props { slug: string; lezioni: number; es?: boolean }
-const { slug, lezioni, es = false } = Astro.props;
+interface Props { slug: string; lezioni: number; es?: boolean; en?: boolean }
+const { slug, lezioni, es = false, en = false } = Astro.props;
 const pagine = PAGINE[slug] || [];
 const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg>';
 ---
 {pagine.length > 0 && (
   <section class="pv" id="programma" aria-labelledby="pv-titolo">
-    <h2 id="pv-titolo">{es ? "Programa del curso" : "Programma del videocorso"}</h2>
-    <p class="pv-intro">{lezioni}{es ? " clases. El programa original en italiano indica los temas de cada clase." : " lezioni. Per ogni lezione sono indicati gli argomenti trattati."}</p>
+    <h2 id="pv-titolo">{en ? "Course syllabus" : es ? "Programa del curso" : "Programma del videocorso"}</h2>
+    <p class="pv-intro">{lezioni}{en ? " lessons. The original syllabus in Italian lists the topics for each lesson." : es ? " clases. El programa original en italiano indica los temas de cada clase." : " lezioni. Per ogni lezione sono indicati gli argomenti trattati."}</p>
     <div class="pv-pagine" data-pv data-pagina="1">
       <div class="pv-foglio">
         {pagine.map(([w, h], i) => (
           <img src={`/videocorsi/programma/${slug}-${i + 1}.webp`} width={w} height={h} loading="lazy" decoding="async"
-            alt={es ? `Programa en italiano, página ${i + 1} de ${pagine.length}` : `Programma del videocorso, pagina ${i + 1} di ${pagine.length}`} hidden={i > 0} data-pv-img />
+            alt={en ? `Syllabus in Italian, page ${i + 1} of ${pagine.length}` : es ? `Programa en italiano, página ${i + 1} de ${pagine.length}` : `Programma del videocorso, pagina ${i + 1} di ${pagine.length}`} hidden={i > 0} data-pv-img />
         ))}
       </div>
       {pagine.length > 1 && (
         <div class="pv-barra">
-          <button type="button" class="pv-passo pv-indietro" data-pv-va="-1" aria-label={es ? "Página anterior" : "Pagina precedente"} disabled><Fragment set:html={freccia} /></button>
-          <p class="pv-conto" aria-live="polite">{es ? "Página " : "Pagina "}<span data-pv-n>1</span>{es ? " de " : " di "}{pagine.length}</p>
-          <button type="button" class="pv-passo pv-dopo" data-pv-va="1" aria-label={es ? "Página siguiente" : "Pagina successiva"}><Fragment set:html={freccia} /></button>
+          <button type="button" class="pv-passo pv-indietro" data-pv-va="-1" aria-label={en ? "Previous page" : es ? "Página anterior" : "Pagina precedente"} disabled><Fragment set:html={freccia} /></button>
+          <p class="pv-conto" aria-live="polite">{en ? "Page " : es ? "Página " : "Pagina "}<span data-pv-n>1</span>{en ? " of " : es ? " de " : " di "}{pagine.length}</p>
+          <button type="button" class="pv-passo pv-dopo" data-pv-va="1" aria-label={en ? "Next page" : es ? "Página siguiente" : "Pagina successiva"}><Fragment set:html={freccia} /></button>
         </div>
       )}
     </div>

@@ -7,6 +7,9 @@ const GIORNI_LUNGHI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'gioved�
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 const MESI_BREVI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
 
+const inglese = () => typeof document !== 'undefined' && document.documentElement.lang === 'en';
+const GIORNI_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MESI_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const GIORNI_ES = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 const MESI_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
@@ -18,6 +21,10 @@ const piu = (g: string, n: number) => { const d = data(g); d.setUTCDate(d.getUTC
 export function descriviOrario(o: Orario, es = false) {
   const d = data(o.giorno);
   const [h] = o.ora.split(':').map(Number);
+  if (inglese()) {
+    const giorno = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    return `${giorno}, ${o.ora}–${String(h + 1).padStart(2, '0')}:00 (Italian time)`;
+  }
   if (es) {
     const giorno = d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
     return `${giorno}, de ${o.ora} a ${String(h + 1).padStart(2, '0')}:00 (hora de Italia)`;
@@ -26,6 +33,7 @@ export function descriviOrario(o: Orario, es = false) {
 }
 function etichettaSettimana(lun: string, es: boolean) {
   const a = data(lun), b = data(piu(lun, 5));
+  if (inglese()) return new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', timeZone: 'UTC'}).formatRange(a, b);
   if (es) return a.getUTCMonth() === b.getUTCMonth()
     ? `${a.getUTCDate()}–${b.getUTCDate()} de ${MESI_ES[b.getUTCMonth()]}`
     : `${a.getUTCDate()} de ${MESI_ES[a.getUTCMonth()]} – ${b.getUTCDate()} de ${MESI_ES[b.getUTCMonth()]}`;
@@ -37,6 +45,7 @@ function etichettaSettimana(lun: string, es: boolean) {
 // iniziale = inizio di un orario da mostrare già scelto (arrivo dal riquadro delle lezioni in home): se è ancora libero
 // il calendario si apre sulla sua settimana.
 export function calendario(radice: HTMLElement, orari: Orario[], quandoScelto: (o: Orario) => void, es = false, iniziale: number | null = null) {
+  const en = inglese();
   const perGiorno = new Map<string, Orario[]>();
   for (const o of orari) perGiorno.set(o.giorno, [...(perGiorno.get(o.giorno) ?? []), o]);
   const settimane = [...new Set(orari.map((o) => lunedi(o.giorno)))].sort();
@@ -48,16 +57,16 @@ export function calendario(radice: HTMLElement, orari: Orario[], quandoScelto: (
   const disegna = () => {
     radice.innerHTML = '';
     if (!settimane.length) {
-      radice.innerHTML = es ? '<p class="cal-vuoto">No hay horarios disponibles para las próximas semanas.</p>'
+      radice.innerHTML = en ? '<p class="cal-vuoto">No available times in the coming weeks.</p>' : es ? '<p class="cal-vuoto">No hay horarios disponibles para las próximas semanas.</p>'
         : '<p class="cal-vuoto">In questo momento non ci sono orari liberi nelle prossime settimane.</p>';
       return;
     }
     const lun = settimane[indice];
     const testa = document.createElement('div');
     testa.className = 'cal-testa';
-    testa.innerHTML = `<button type="button" class="cal-freccia" data-dir="-1" aria-label="${es ? 'Semana anterior' : 'Settimana precedente'}" ${indice === 0 ? 'disabled' : ''}>‹</button>
+    testa.innerHTML = `<button type="button" class="cal-freccia" data-dir="-1" aria-label="${en ? 'Previous week' : es ? 'Semana anterior' : 'Settimana precedente'}" ${indice === 0 ? 'disabled' : ''}>‹</button>
       <span class="cal-settimana">${etichettaSettimana(lun, es)}</span>
-      <button type="button" class="cal-freccia" data-dir="1" aria-label="${es ? 'Semana siguiente' : 'Settimana successiva'}" ${indice === settimane.length - 1 ? 'disabled' : ''}>›</button>`;
+      <button type="button" class="cal-freccia" data-dir="1" aria-label="${en ? 'Next week' : es ? 'Semana siguiente' : 'Settimana successiva'}" ${indice === settimane.length - 1 ? 'disabled' : ''}>›</button>`;
     radice.append(testa);
     const elenco = document.createElement('div');
     elenco.className = 'cal-giorni';
@@ -68,7 +77,7 @@ export function calendario(radice: HTMLElement, orari: Orario[], quandoScelto: (
       const d = data(g);
       const riga = document.createElement('div');
       riga.className = 'cal-giorno';
-      riga.innerHTML = `<span class="cal-data"><b>${(es ? GIORNI_ES : GIORNI)[d.getUTCDay()]}</b> ${d.getUTCDate()} ${es ? MESI_ES[d.getUTCMonth()].slice(0, 3) : MESI_BREVI[d.getUTCMonth()]}</span>`;
+      riga.innerHTML = `<span class="cal-data"><b>${(en ? GIORNI_EN : es ? GIORNI_ES : GIORNI)[d.getUTCDay()]}</b> ${d.getUTCDate()} ${en ? MESI_EN[d.getUTCMonth()].slice(0, 3) : es ? MESI_ES[d.getUTCMonth()].slice(0, 3) : MESI_BREVI[d.getUTCMonth()]}</span>`;
       const ore = document.createElement('span');
       ore.className = 'cal-ore';
       for (const o of liberi) {

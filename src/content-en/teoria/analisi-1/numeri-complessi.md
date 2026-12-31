@@ -84,7 +84,7 @@ which is zero *only* for $z = 0$. For every $z, w \in \mathbb{C}$ the following 
 $$
 \begin{gathered}
 z \cdot \bar{z} = |z|^2, \qquad |z \cdot w| = |z| \, |w|, \qquad \left| \frac{z}{w} \right| = \frac{|z|}{|w|} \ \ (w \neq 0), \\[6pt]
-|z + w| \leq |z| + |w| \quad \text{(disuguaglianza triangolare)}.
+|z + w| \leq |z| + |w| \quad \text{(triangle inequality)}.
 \end{gathered}
 $$
 The identity $z \bar{z} = |z|^2$ is verified by computation: $(a + ib)(a - ib) = a^2 + b^2$. From it follow the **reciprocal formula**, $\dfrac{1}{z} = \dfrac{\bar{z}}{|z|^2}$, and the **multiplicativity of the modulus**: $|zw|^2 = zw \, \overline{zw} = z \bar{z} \, w \bar{w} = |z|^2 |w|^2$. The trigonometric form and the loci in the plane described by equations such as $|z - z_0| = r$ are based on the modulus.
@@ -127,11 +127,11 @@ where $\theta$, called the **argument** of $z$, is the angle that the vector of 
 $$
 \theta =
 \begin{cases}
-\arctan \dfrac{b}{a} & \text{se } a > 0 \\[10pt]
-\arctan \dfrac{b}{a} + \pi & \text{se } a < 0,\ b \geq 0 \\[10pt]
-\arctan \dfrac{b}{a} - \pi & \text{se } a < 0,\ b < 0 \\[10pt]
-\dfrac{\pi}{2} & \text{se } a = 0,\ b > 0 \\[10pt]
--\dfrac{\pi}{2} & \text{se } a = 0,\ b < 0
+\arctan \dfrac{b}{a} & \text{if } a > 0 \\[10pt]
+\arctan \dfrac{b}{a} + \pi & \text{if } a < 0,\ b \geq 0 \\[10pt]
+\arctan \dfrac{b}{a} - \pi & \text{if } a < 0,\ b < 0 \\[10pt]
+\dfrac{\pi}{2} & \text{if } a = 0,\ b > 0 \\[10pt]
+-\dfrac{\pi}{2} & \text{if } a = 0,\ b < 0
 \end{cases}
 $$
 The correction is necessary because the arctangent returns *only* angles in $\left(-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right)$, that is points with positive real part. The trigonometric form is the representation suited to products, powers and roots.
@@ -262,8 +262,8 @@ The two solutions are **conjugate**, as *always* happens for polynomials with re
 An equation in which $\bar{z}$, $|z|$, $\operatorname{Re}(z)$ or $\operatorname{Im}(z)$ appear is *not* algebraic in $z$ alone and is solved by setting $z = x + iy$ with $x, y \in \mathbb{R}$: substituting $\bar{z} = x - iy$ and $|z| = \sqrt{x^2 + y^2}$, the equation splits into **real part and imaginary part** and becomes the system
 $$
 \begin{cases}
-\operatorname{Re}(\text{primo membro}) = \operatorname{Re}(\text{secondo membro}) \\[4pt]
-\operatorname{Im}(\text{primo membro}) = \operatorname{Im}(\text{secondo membro})
+\operatorname{Re}(\text{left-hand side}) = \operatorname{Re}(\text{right-hand side}) \\[4pt]
+\operatorname{Im}(\text{left-hand side}) = \operatorname{Im}(\text{right-hand side})
 \end{cases}
 $$
 of two **real equations** in the unknowns $x$ and $y$. Equations of the form $z^n = w$ are instead solved with the formula for $n$-th roots, *without* going through $x$ and $y$.

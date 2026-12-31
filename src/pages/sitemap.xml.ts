@@ -57,16 +57,17 @@ export async function GET() {
       for (const v of tracce) due(`${base}/${a.slug}/${SEZIONI_USA.esercizi}/${v.id.split('/').pop()}`, 0.5, false, dUs('dafare', v.id));
     }
   }
+  due('/materie', 0.8);
   due('/chi-sono', 0.5);
-  due('/recensioni', 0.5, false);
-  due('/concorsi', 0.6, false);
+  due('/recensioni', 0.5);
+  due('/concorsi', 0.6);
   due('/domande-a-tempo', 0.6);
-  due('/gratis', 0.7, false);
-  due('/post-instagram', 0.7, false);
+  due('/gratis', 0.7);
+  due('/post-instagram', 0.7);
   // indici generali di tutti i teoremi e di tutte le definizioni
   due('/teoremi', 0.8);
   due('/definizioni', 0.7);
-  due('/concorsi/simulazione', 0.5, false);
+  due('/concorsi/simulazione', 0.5);
   // formulari gratuiti, in italiano e in inglese (quelli tradotti)
   const formulari = await getCollection('formulari');
   const formulariEn = new Set((await getCollection('formulari_en')).map((v) => v.id));
@@ -74,13 +75,13 @@ export async function GET() {
   const dFormEn = formulari.map((v) => dataDi('content-en/formulari', v.id));
   due('/formulari', 0.7, formulariEn.size > 0, piuRecente(...dForm), piuRecente(...dFormEn));
   formulari.forEach((v, k) => due(`/formulari/${v.id}`, 0.8, formulariEn.has(v.id), dForm[k], dFormEn[k]));
-  due('/ripetizioni-analisi', 0.8, false);
-  due('/prenota', 0.7, false);
-  due('/corsi-di-gruppo', 0.7, false);
-  due('/compatibilita', 0.7, false);
-  due('/videocorsi', 0.7, false);
-  due('/pacchetti', 0.5, false);
-  for (const v of VIDEOCORSI) due(`/videocorsi/${v.slug}`, 0.6, false);
+  due('/ripetizioni-analisi', 0.8);
+  due('/prenota', 0.7);
+  due('/corsi-di-gruppo', 0.7);
+  due('/compatibilita', 0.7);
+  due('/videocorsi', 0.7);
+  due('/pacchetti', 0.5);
+  for (const v of VIDEOCORSI) due(`/videocorsi/${v.slug}`, 0.6);
   for (const p of ['/prezzi', '/contatti']) due(p, 0.3);
   due('/livelli-e-punti', 0.2);
   for (const p of ['/privacy', '/termini', '/rimborsi']) due(p, 0.1);

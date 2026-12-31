@@ -196,11 +196,11 @@ A hoist that does $600\,\mathrm{J}$ of work in $3\,\mathrm{s}$ delivers $P_m=200
 :::
 
 :::definizione{#rendimento titolo="Efficiency"}
-A machine receives energy $E_{\mathrm{ass}}$ and transfers a portion $E_{\mathrm{utile}}$ in the desired form. The **efficiency** is
+A machine receives energy $E_{\mathrm{ass}}$ and transfers a portion $E_{\mathrm{useful}}$ in the desired form. The **efficiency** is
 $$
-\eta=\frac{E_{\mathrm{utile}}}{E_{\mathrm{ass}}}.
+\eta=\frac{E_{\mathrm{useful}}}{E_{\mathrm{ass}}}.
 $$
 The Greek letter $\eta$ is read as “eta.” The ratio has no units and can also be expressed as a percentage. For a machine whose stored energy does not change, $0\leq\eta\leq1$. A value of $1$ represents the ideal case in which all the input energy goes into the chosen useful output.
 
-If a machine takes in $500\,\mathrm{J}$ and delivers $350\,\mathrm{J}$ of useful energy, its efficiency is $\eta=0.70=70\%$. The remaining $150\,\mathrm{J}$ is transferred in other forms. For average powers measured over the same interval, we also have $\eta=\dfrac{P_{\mathrm{utile}}}{P_{\mathrm{ass}}}$.
+If a machine takes in $500\,\mathrm{J}$ and delivers $350\,\mathrm{J}$ of useful energy, its efficiency is $\eta=0.70=70\%$. The remaining $150\,\mathrm{J}$ is transferred in other forms. For average powers measured over the same interval, we also have $\eta=\dfrac{P_{\mathrm{useful}}}{P_{\mathrm{ass}}}$.
 :::

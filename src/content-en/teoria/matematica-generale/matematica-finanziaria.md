@@ -372,11 +372,11 @@ The total interest is $1500$ euros. In the French schedule the debt decreases mo
 :::definizione{#van titolo="Net present value"}
 An investment is described by the cash flows $a_0, a_1, \dots, a_n$ at times $0, 1, \dots, n$, with outflows negative and inflows positive. The **net present value** (NPV, denoted by VAN in the formulas) at the discount rate $i$ is
 $$
-\operatorname{VAN}(i) = \sum_{k=0}^{n} a_k\,(1 + i)^{-k} = a_0 + \frac{a_1}{1 + i} + \dots + \frac{a_n}{(1 + i)^{n}} .
+\operatorname{NPV}(i) = \sum_{k=0}^{n} a_k\,(1 + i)^{-k} = a_0 + \frac{a_1}{1 + i} + \dots + \frac{a_n}{(1 + i)^{n}} .
 $$
-The rate $i$ is the return on the available alternatives, for example the rate at which one can invest in a risk-free security. According to the **NPV criterion** the investment is worthwhile if $\operatorname{VAN}(i) > 0$, because the inflows, brought back to today, exceed the outflows; the investment with the higher NPV is preferred when comparing two alternatives. An investment that costs $1000$ euros and returns $400$ euros at the end of each of the following three years has, at $5\%$,
+The rate $i$ is the return on the available alternatives, for example the rate at which one can invest in a risk-free security. According to the **NPV criterion** the investment is worthwhile if $\operatorname{NPV}(i) > 0$, because the inflows, brought back to today, exceed the outflows; the investment with the higher NPV is preferred when comparing two alternatives. An investment that costs $1000$ euros and returns $400$ euros at the end of each of the following three years has, at $5\%$,
 $$
-\operatorname{VAN}(0{,}05) = -1000 + 400\,a_{\overline{3}|0{,}05} \approx 89{,}30 \text{ euros} ,
+\operatorname{NPV}(0{,}05) = -1000 + 400\,a_{\overline{3}|0{,}05} \approx 89{,}30 \text{ euros} ,
 $$
 so it is worthwhile compared with investing at $5\%$.
 :::
@@ -384,7 +384,7 @@ so it is worthwhile compared with investing at $5\%$.
 :::definizione{#tir titolo="Internal rate of return"}
 The **internal rate of return** (IRR) of an investment is the rate $i^* > -1$ that makes the net present value zero:
 $$
-\operatorname{VAN}(i^*) = 0 .
+\operatorname{NPV}(i^*) = 0 .
 $$
 At the rate $i^*$ the inflows and the outflows are financially equivalent, so $i^*$ is the return of the investment itself. According to the **IRR criterion** the investment is worthwhile if its IRR exceeds the return available on alternatives. With only two periods the equation is quadratic in the unknown $v = (1 + i^*)^{-1}$; for example $-100 + 60\,v + 60\,v^{2} = 0$ gives $v = \dfrac{-3 + \sqrt{69}}{6} \approx 0{,}8844$, so $i^* \approx 13{,}07\%$. In general the equation cannot be solved with a formula, and the IRR is approximated.
 :::
@@ -398,21 +398,21 @@ Consider an investment with $a_0 < 0$, with $a_k \geq 0$ for $k = 1, \dots, n$ a
 $$
 a_0 + a_1 + \dots + a_n > 0 .
 $$
-Then the function $\operatorname{VAN}(i)$ is continuous and strictly decreasing for $i \geq 0$, and it has one and only one zero $i^* > 0$. Moreover $\operatorname{VAN}(i) > 0$ for $0 \leq i < i^*$ and $\operatorname{VAN}(i) < 0$ for $i > i^*$.
+Then the function $\operatorname{NPV}(i)$ is continuous and strictly decreasing for $i \geq 0$, and it has one and only one zero $i^* > 0$. Moreover $\operatorname{NPV}(i) > 0$ for $0 \leq i < i^*$ and $\operatorname{NPV}(i) < 0$ for $i > i^*$.
 
 For an investment of this type, with an initial outflow followed only by inflows that exceed it in total, the two criteria therefore give the same answer, because the NPV at the rate $i$ is positive *if and only if* $i < i^*$. Moreover the IRR can be approximated with the **bisection method**, because the NPV is continuous and changes sign.
 
-::grafico{f="-1000+400/(1+x/100)+400/(1+x/100)^2+400/(1+x/100)^3+0*sqrt(x)" punti="0,200,pieno;5,89.3,pieno;9.701,0,vuoto" segmenti="5,0,5,89.3" xmin=-4 xmax=36 ymin=-500 ymax=500 nomi="i,VAN" legenda="\operatorname{VAN}(i) = -1000 + 400\,a_{\overline{3}|i}" titolo="The NPV of the investment $(-1000, 400, 400, 400)$ decreases as the rate increases, equals $89{,}30$ euros at $5\%$ and vanishes at the IRR $i^* \approx 9{,}70\%$ (rate as a percentage on the horizontal axis)"}
+::grafico{f="-1000+400/(1+x/100)+400/(1+x/100)^2+400/(1+x/100)^3+0*sqrt(x)" punti="0,200,pieno;5,89.3,pieno;9.701,0,vuoto" segmenti="5,0,5,89.3" xmin=-4 xmax=36 ymin=-500 ymax=500 nomi="i,NPV" legenda="\operatorname{NPV}(i) = -1000 + 400\,a_{\overline{3}|i}" titolo="The NPV of the investment $(-1000, 400, 400, 400)$ decreases as the rate increases, equals $89{,}30$ euros at $5\%$ and vanishes at the IRR $i^* \approx 9{,}70\%$ (rate as a percentage on the horizontal axis)"}
 
 :::dimostrazione
-The idea is to apply the intermediate value theorem for zeros on an interval $[0, b]$ with $b$ large enough, and to obtain uniqueness from monotonicity. Each term $a_k\,(1 + i)^{-k}$ is continuous for $i > -1$, so $\operatorname{VAN}$ is continuous. For $k \geq 1$ with $a_k > 0$ the term $a_k\,(1 + i)^{-k}$ is strictly decreasing, because $(1 + i)^{k}$ is increasing; the terms with $a_k = 0$ are zero. At least one $a_k$ is positive, therefore $\operatorname{VAN}$ is strictly decreasing.
+The idea is to apply the intermediate value theorem for zeros on an interval $[0, b]$ with $b$ large enough, and to obtain uniqueness from monotonicity. Each term $a_k\,(1 + i)^{-k}$ is continuous for $i > -1$, so $\operatorname{NPV}$ is continuous. For $k \geq 1$ with $a_k > 0$ the term $a_k\,(1 + i)^{-k}$ is strictly decreasing, because $(1 + i)^{k}$ is increasing; the terms with $a_k = 0$ are zero. At least one $a_k$ is positive, therefore $\operatorname{NPV}$ is strictly decreasing.
 
-For $i = 0$ one has $\operatorname{VAN}(0) = a_0 + a_1 + \dots + a_n > 0$ by hypothesis. As $i \to +\infty$ each term with $k \geq 1$ tends to $0$, so $\operatorname{VAN}(i) \to a_0 < 0$, and by the definition of limit there exists $b > 0$ with $\operatorname{VAN}(b) < 0$. The intermediate value theorem for zeros applies to the function $\operatorname{VAN}$ on the interval $[0, b]$, and guarantees a zero $i^* \in (0, b)$. A strictly decreasing function takes each value at most once, so the zero is unique, and the sign of $\operatorname{VAN}$ is positive before $i^*$ and negative after.
+For $i = 0$ one has $\operatorname{NPV}(0) = a_0 + a_1 + \dots + a_n > 0$ by hypothesis. As $i \to +\infty$ each term with $k \geq 1$ tends to $0$, so $\operatorname{NPV}(i) \to a_0 < 0$, and by the definition of limit there exists $b > 0$ with $\operatorname{NPV}(b) < 0$. The intermediate value theorem for zeros applies to the function $\operatorname{NPV}$ on the interval $[0, b]$, and guarantees a zero $i^* \in (0, b)$. A strictly decreasing function takes each value at most once, so the zero is unique, and the sign of $\operatorname{NPV}$ is positive before $i^*$ and negative after.
 :::
 ::::
 
 :::esempio{titolo="IRR with the bisection method"}
-For the investment $(-1000, 400, 400, 400)$ one has $\operatorname{VAN}(0) = 200 > 0$ and $\operatorname{VAN}(0{,}2) \approx -157{,}41 < 0$, so the IRR lies in $(0;\ 0{,}2)$. At each step the NPV is evaluated at the midpoint, and the half whose endpoints have opposite NPV signs is retained.
+For the investment $(-1000, 400, 400, 400)$ one has $\operatorname{NPV}(0) = 200 > 0$ and $\operatorname{NPV}(0{,}2) \approx -157{,}41 < 0$, so the IRR lies in $(0;\ 0{,}2)$. At each step the NPV is evaluated at the midpoint, and the half whose endpoints have opposite NPV signs is retained.
 
 | interval | midpoint | NPV at the midpoint | half retained |
 | --- | --- | --- | --- |
@@ -428,10 +428,10 @@ After five steps the IRR lies in $[0{,}09375;\ 0{,}1]$, an interval of width $0{
 :::attenzione
 If the cash flows change sign more than once, the IRR may not be unique. The transaction $(-10\,000,\ 26\,000,\ -16\,800)$ has
 $$
-\operatorname{VAN}(i) = -10\,000 + 26\,000\,v - 16\,800\,v^{2}, \qquad v = (1 + i)^{-1},
+\operatorname{NPV}(i) = -10\,000 + 26\,000\,v - 16\,800\,v^{2}, \qquad v = (1 + i)^{-1},
 $$
 which vanishes for $v = \dfrac{5}{6}$ and for $v = \dfrac{5}{7}$, that is, for $i = 20\%$ and for $i = 40\%$. In this case the IRR criterion yields no unique return, so the NPV criterion is used.
 
-::grafico{f="-10000+26000/(1+x/100)-16800/(1+x/100)^2+0*sqrt((x-10)*(50-x))" punti="20,0,vuoto;40,0,vuoto" xmin=0 xmax=50 ymin=-400 ymax=100 nomi="i,VAN" legenda="\operatorname{VAN}(i)" titolo="The NPV of the transaction $(-10\,000,\ 26\,000,\ -16\,800)$, with the rate as a percentage on the horizontal axis, vanishes for $i = 20\%$ and for $i = 40\%$"}
+::grafico{f="-10000+26000/(1+x/100)-16800/(1+x/100)^2+0*sqrt((x-10)*(50-x))" punti="20,0,vuoto;40,0,vuoto" xmin=0 xmax=50 ymin=-400 ymax=100 nomi="i,NPV" legenda="\operatorname{NPV}(i)" titolo="The NPV of the transaction $(-10\,000,\ 26\,000,\ -16\,800)$, with the rate as a percentage on the horizontal axis, vanishes for $i = 20\%$ and for $i = 40\%$"}
 
 :::

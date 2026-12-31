@@ -19,7 +19,7 @@ The vector $\vec{n}$ is called a **normal vector** to the plane. A plane is ther
 ::::teorema{#equazione-cartesiana-piano titolo="Cartesian equation of the plane"}
 Every plane in space is the solution set of an equation
 $$
-ax + by + cz + d = 0 \qquad \text{con } (a, b, c) \neq (0, 0, 0),
+ax + by + cz + d = 0 \qquad \text{with } (a, b, c) \neq (0, 0, 0),
 $$
 and the vector $(a, b, c)$ is normal to the plane. Conversely, every equation of this kind represents a plane with normal vector $(a, b, c)$. The components of a normal vector can therefore be read off the equation, and a point and a normal vector are enough to write the equation. The plane through $P_0 = (1, 2, -1)$ with $\vec{n} = (2, -1, 3)$ has equation $2(x - 1) - (y - 2) + 3(z + 1) = 0$, that is, $2x - y + 3z + 3 = 0$.
 
@@ -82,7 +82,7 @@ $$
 a_1 x + b_1 y + c_1 z + d_1 = 0 \\[4pt]
 a_2 x + b_2 y + c_2 z + d_2 = 0
 \end{cases}
-\qquad \text{con } \operatorname{rk} \begin{pmatrix} a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \end{pmatrix} = 2 .
+\qquad \text{with } \operatorname{rk} \begin{pmatrix} a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \end{pmatrix} = 2 .
 $$
 The two equations are called **Cartesian equations** of the line. The rank condition says that the normal vectors $\vec{n}_1$ and $\vec{n}_2$ are not parallel; by the **Rouché-Capelli theorem** the system then has $\infty^1$ solutions, which form a line. The Cartesian equations of a line are *not* unique, because any pair of distinct planes containing it represents it; the set of all these planes is the pencil of planes having the line as its axis.
 :::

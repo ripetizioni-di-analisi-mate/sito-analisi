@@ -42,7 +42,7 @@ The constant $\alpha$ is the **coefficient of linear expansion**; it is measured
 :::teorema{#dilatazione-volumica titolo="Area and volume expansion"}
 Let a homogeneous and isotropic solid have coefficient of linear expansion $\alpha$. For small changes in temperature, an area $S_0$ and a volume $V_0$ of the solid change by
 $$
-\Delta S = 2\alpha\, S_0\, \Delta T, \qquad \Delta V = \beta\, V_0\, \Delta T \quad \text{con } \beta = 3\alpha .
+\Delta S = 2\alpha\, S_0\, \Delta T, \qquad \Delta V = \beta\, V_0\, \Delta T \quad \text{with } \beta = 3\alpha .
 $$
 Indeed, for a cube of edge $\ell_0$ one has $V = \ell_0^3\,(1 + \alpha\,\Delta T)^3 = V_0\,(1 + 3\alpha\,\Delta T + 3\alpha^2 \Delta T^2 + \alpha^3 \Delta T^3)$, and since $\alpha\,\Delta T$ is of the order of $10^{-3}$ the terms with $\alpha^2$ and $\alpha^3$ are negligible; for the area the reasoning is the same with the square. A hole in a plate expands as if it were filled with the same material, and the fitting of heated metal rings onto a shaft is based on this fact. For liquids only volume expansion is considered, with a coefficient $\beta$ measured directly and generally larger than that of solids. When a liquid fills a container to the brim and the two are heated together, the volume that overflows is $(\beta_{\ell} - 3\alpha_r)\,V_0\,\Delta T$, where $\beta_{\ell}$ is the coefficient of the liquid and $\alpha_r$ that of the container.
 :::
@@ -144,9 +144,9 @@ An **ideal gas** is a model of a gas in which the molecules have negligible volu
 :::teorema{#leggi-dei-gas titolo="Boyle's, Charles's and Gay-Lussac's laws"}
 For a fixed amount of ideal gas the following experimental laws hold.
 
-- **Boyle's law**, at constant temperature: $pV = \text{costante}$.
-- **Charles's law**, at constant pressure: $V = V_0\,(1 + \alpha_0\, t_C)$, that is, $\dfrac{V}{T} = \text{costante}$.
-- **Gay-Lussac's law**, at constant volume: $p = p_0\,(1 + \alpha_0\, t_C)$, that is, $\dfrac{p}{T} = \text{costante}$.
+- **Boyle's law**, at constant temperature: $pV = \text{constant}$.
+- **Charles's law**, at constant pressure: $V = V_0\,(1 + \alpha_0\, t_C)$, that is, $\dfrac{V}{T} = \text{constant}$.
+- **Gay-Lussac's law**, at constant volume: $p = p_0\,(1 + \alpha_0\, t_C)$, that is, $\dfrac{p}{T} = \text{constant}$.
 
 Here $V_0$ and $p_0$ are the values at $0\,^\circ\mathrm{C}$, and $\alpha_0 = \dfrac{1}{273{,}15}\,\mathrm{K^{-1}}$ is the same for all gases. Extrapolated, the laws of Charles and Gay-Lussac give zero volume and zero pressure at $t_C = -273{,}15\,^\circ\mathrm{C}$; this is the origin of the Kelvin scale, on which the laws become direct proportionalities. A gas enclosed in a rigid container at $27\,^\circ\mathrm{C}$ and brought to $327\,^\circ\mathrm{C}$ doubles its pressure, because the absolute temperature goes from $300\,\mathrm{K}$ to $600\,\mathrm{K}$.
 :::
@@ -225,7 +225,7 @@ It is an experimental result, obtained by Joule with **free expansion**. A raref
 :::definizione{#calori-molari titolo="Molar heat capacities"}
 The **molar heat capacity** of a gas is the heat needed to raise the temperature of one mole by $1\,\mathrm{K}$. Its value depends on the process, and two are used:
 $$
-c_V = \frac{1}{n}\,\frac{\delta Q}{dT}\ \text{ a volume costante}, \qquad c_p = \frac{1}{n}\,\frac{\delta Q}{dT}\ \text{ a pressione costante},
+c_V = \frac{1}{n}\,\frac{\delta Q}{dT}\ \text{ at constant volume}, \qquad c_p = \frac{1}{n}\,\frac{\delta Q}{dT}\ \text{ at constant pressure},
 $$
 measured in $\mathrm{J/(mol\cdot K)}$. For an ideal gas the molar heat capacities are constant, with values that depend on the structure of the molecules:
 
@@ -268,7 +268,7 @@ and dividing by $n\,dT$ gives $c_V = c_p - R$, that is, the claim.
 :::teorema{#trasformazione-isocora titolo="Isochoric process"}
 In a constant-volume process of $n$ moles of ideal gas
 $$
-\frac{p}{T} = \text{costante}, \qquad L = 0, \qquad Q = \Delta U = n\,c_V\,\Delta T .
+\frac{p}{T} = \text{constant}, \qquad L = 0, \qquad Q = \Delta U = n\,c_V\,\Delta T .
 $$
 The work is zero because $dV = 0$, and the first law gives $Q = \Delta U$. In the $(V, p)$ plane the isochoric process is a vertical segment, and all the heat absorbed increases the internal energy. A rigid container with $1{,}0\,\mathrm{mol}$ of air heated by $10\,\mathrm{K}$ absorbs $Q = \dfrac{5}{2} \cdot 8{,}314 \cdot 10\,\mathrm{J} \approx 208\,\mathrm{J}$.
 :::
@@ -276,7 +276,7 @@ The work is zero because $dV = 0$, and the first law gives $Q = \Delta U$. In th
 :::teorema{#trasformazione-isobara titolo="Isobaric process"}
 In a constant-pressure process of $n$ moles of ideal gas
 $$
-\frac{V}{T} = \text{costante}, \qquad L = p\,\Delta V = nR\,\Delta T, \qquad \Delta U = n\,c_V\,\Delta T, \qquad Q = n\,c_p\,\Delta T .
+\frac{V}{T} = \text{constant}, \qquad L = p\,\Delta V = nR\,\Delta T, \qquad \Delta U = n\,c_V\,\Delta T, \qquad Q = n\,c_p\,\Delta T .
 $$
 The work is the integral of a constant, and $p\,\Delta V = nR\,\Delta T$ by the equation of state. In the $(V, p)$ plane the isobaric process is a horizontal segment. For a diatomic gas the three terms are in the ratio $L : \Delta U : Q = 2 : 5 : 7$, therefore $\dfrac{2}{7}$ of the heat absorbed becomes work.
 :::
@@ -284,7 +284,7 @@ The work is the integral of a constant, and $p\,\Delta V = nR\,\Delta T$ by the 
 ::::teorema{#trasformazione-isoterma titolo="Isothermal process"}
 In a quasi-static process at constant temperature $T$ of $n$ moles of ideal gas, from the volume $V_i$ to the volume $V_f$,
 $$
-pV = \text{costante}, \qquad \Delta U = 0, \qquad Q = L = nRT \ln\frac{V_f}{V_i} .
+pV = \text{constant}, \qquad \Delta U = 0, \qquad Q = L = nRT \ln\frac{V_f}{V_i} .
 $$
 In an isothermal expansion the gas absorbs heat and returns all of it as work; in a compression it releases to the surroundings, as heat, the work it receives. Since $p_i V_i = p_f V_f$, the ratio of the volumes can be replaced by $\dfrac{p_i}{p_f}$. For $1{,}0\,\mathrm{mol}$ at $300\,\mathrm{K}$ that doubles its volume, $L = 8{,}314 \cdot 300 \cdot \ln 2\,\mathrm{J} \approx 1{,}73\,\mathrm{kJ}$.
 
@@ -299,7 +299,7 @@ $$
 ::::teorema{#trasformazione-adiabatica titolo="Adiabatic process"}
 In a quasi-static adiabatic process of $n$ moles of ideal gas
 $$
-pV^{\gamma} = \text{costante}, \qquad TV^{\gamma - 1} = \text{costante}, \qquad Q = 0 ,
+pV^{\gamma} = \text{constant}, \qquad TV^{\gamma - 1} = \text{constant}, \qquad Q = 0 ,
 $$
 and the work done by the gas from the state $(p_i, V_i, T_i)$ to the state $(p_f, V_f, T_f)$ is
 $$
@@ -307,7 +307,7 @@ L = -\Delta U = n\,c_V\,(T_i - T_f) = \frac{p_i V_i - p_f V_f}{\gamma - 1} .
 $$
 Since $\gamma > 1$, in the $(V, p)$ plane the adiabat through a point is steeper than the isotherm through the same point. In an adiabatic expansion the gas does work and cools down; in a compression it heats up, like the air in a bicycle pump. A diatomic gas compressed adiabatically to half its volume goes from $300\,\mathrm{K}$ to $300 \cdot 2^{0{,}40}\,\mathrm{K} \approx 396\,\mathrm{K}$.
 
-::grafico{f="4/x;2*(2/x)^1.4" punti="2,2,pieno,A" xmin=0 xmax=6 ymin=0 ymax=6 nomi="V,p" etichette="4.8,1.05,isotherm;4.4,0.3,adiabat" titolo="Isotherm $pV = \text{costante}$ and adiabat $pV^{\gamma} = \text{costante}$ with $\gamma = 1{,}4$ through the same state $A$, in arbitrary units; the adiabat is steeper"}
+::grafico{f="4/x;2*(2/x)^1.4" punti="2,2,pieno,A" xmin=0 xmax=6 ymin=0 ymax=6 nomi="V,p" etichette="4.8,1.05,isotherm;4.4,0.3,adiabat" titolo="Isotherm $pV = \text{constant}$ and adiabat $pV^{\gamma} = \text{constant}$ with $\gamma = 1{,}4$ through the same state $A$, in arbitrary units; the adiabat is steeper"}
 
 :::dimostrazione
 The heat exchanged is zero, therefore by the first law $dU = -p\,dV$; moreover, by the formula for the change in internal energy of the ideal gas, $dU = n\,c_V\,dT$. Substituting $p = \dfrac{nRT}{V}$ gives

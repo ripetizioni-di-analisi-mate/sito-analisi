@@ -554,7 +554,8 @@ export async function gestisciPrenotazioni(req, env, ctx, p, h) {
       ? 'Ci sono già prenotazioni in attesa di pagamento da questo indirizzo. Completa quelle o riprova tra mezz’ora.'
       : 'Questo orario non è più libero. Scegline un altro.', occupato: b.motivo === 'occupato' }, 409);
 
-    const annulla = `${origine}/prenota?annullata=${encodeURIComponent(await h.firmaToken(env, { l: id, scopo: 'annulla' }))}`;
+    const prefisso = c.lingua === 'es' ? '/es' : '';
+    const annulla = `${origine}${prefisso}/prenota?annullata=${encodeURIComponent(await h.firmaToken(env, { l: id, scopo: 'annulla' }))}`;
     try {
       const sessione = await stripe(env, 'POST', '/checkout/sessions', {
         mode: 'payment', locale: 'it', customer_email: email, client_reference_id: id, expires_at: scadeStripe,
@@ -563,7 +564,7 @@ export async function gestisciPrenotazioni(req, env, ctx, p, h) {
           product_data: { name: `Lezione individuale di ${titoloMateria(dati.materia)}`, description: `${quando(scelto.inizio, scelto.fine)} · online su Google Meet` } } } },
         metadata: { prenotazione: id },
         payment_intent_data: { metadata: { prenotazione: id }, description: `Lezione di ${titoloMateria(dati.materia)} · ${quando(scelto.inizio, scelto.fine)} · ${dati.nome}` },
-        success_url: `${origine}/prenota/confermata?s={CHECKOUT_SESSION_ID}`,
+        success_url: `${origine}${prefisso}/prenota/confermata?s={CHECKOUT_SESSION_ID}`,
         cancel_url: annulla,
       }, 'sessione-' + id);
       await aDO(env, '/pren-sessione', { id, sessione: sessione.id });

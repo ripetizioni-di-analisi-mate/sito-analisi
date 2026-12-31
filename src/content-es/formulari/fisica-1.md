@@ -277,7 +277,7 @@ t_c = \sqrt{\frac{2h}{g}},
 \qquad
 d = v_0\,\sqrt{\frac{2h}{g}},
 \qquad
-v_{\mathrm{suolo}} = \sqrt{v_0^2 + 2gh}
+v_{\mathrm{suelo}} = \sqrt{v_0^2 + 2gh}
 $$
 El cuerpo parte de una altura $h$ con velocidad horizontal $v_0$ y la resistencia del aire es despreciable. El tiempo de caída es el mismo que el de un cuerpo que se deja caer desde el reposo a la misma altura.
 :::
@@ -387,11 +387,11 @@ N = m g \cos\alpha,
 a = g \sin\alpha
 $$
 $$
-a_{\mathrm{discesa}} = g\,(\sin\alpha - \mu_d \cos\alpha),
+a_{\mathrm{bajada}} = g\,(\sin\alpha - \mu_d \cos\alpha),
 \qquad
-a_{\mathrm{salita}} = g\,(\sin\alpha + \mu_d \cos\alpha)
+a_{\mathrm{subida}} = g\,(\sin\alpha + \mu_d \cos\alpha)
 $$
-La primera fila es válida en un plano liso con inclinación $\alpha$, sin otras fuerzas perpendiculares al plano. Con rozamiento cinético, $a_{\mathrm{discesa}}$ es la aceleración de un cuerpo que baja y $a_{\mathrm{salita}}$ es el módulo de la desaceleración de un cuerpo que sube. En ambos casos la aceleración se dirige hacia abajo a lo largo del plano.
+La primera fila es válida en un plano liso con inclinación $\alpha$, sin otras fuerzas perpendiculares al plano. Con rozamiento cinético, $a_{\mathrm{bajada}}$ es la aceleración de un cuerpo que baja y $a_{\mathrm{subida}}$ es el módulo de la desaceleración de un cuerpo que sube. En ambos casos la aceleración se dirige hacia abajo a lo largo del plano.
 :::
 
 :::formula{#angolo-limite titolo="Ángulo límite de rozamiento"}
@@ -435,9 +435,9 @@ v_{\mathrm{alto}} \geq \sqrt{g\,r},
 \qquad
 N_{\mathrm{alto}} = m\,\frac{v^2}{r} - m g,
 \qquad
-N_{\mathrm{basso}} = m g + m\,\frac{v^2}{r}
+N_{\mathrm{bajo}} = m g + m\,\frac{v^2}{r}
 $$
-El cuerpo recorre el interior de una guía circular vertical de radio $r$. En cada fórmula $v$ es la velocidad en el punto considerado. La primera condición es necesaria y suficiente para mantener el contacto en el punto más alto. Si la guía es lisa, por la conservación de la energía mecánica se obtiene $v_{\mathrm{basso}}^2 = v_{\mathrm{alto}}^2 + 4gr$, por lo que en el punto más bajo se requiere $v \geq \sqrt{5gr}$.
+El cuerpo recorre el interior de una guía circular vertical de radio $r$. En cada fórmula $v$ es la velocidad en el punto considerado. La primera condición es necesaria y suficiente para mantener el contacto en el punto más alto. Si la guía es lisa, por la conservación de la energía mecánica se obtiene $v_{\mathrm{bajo}}^2 = v_{\mathrm{alto}}^2 + 4gr$, por lo que en el punto más bajo se requiere $v \geq \sqrt{5gr}$.
 :::
 
 :::formula{#macchina-di-atwood titolo="Máquina de Atwood"}
@@ -1034,13 +1034,13 @@ El cero de la energía potencial se sitúa a una distancia infinita, por lo que 
 
 :::formula{#guscio-e-sfera titolo="Capa esférica y esfera homogénea"}
 $$
-g_{\mathrm{guscio}}(r) =
+g_{\mathrm{capa}}(r) =
 \begin{cases}
 \dfrac{GM}{r^2} & \text{si } r > R \\[10pt]
 0 & \text{si } r < R
 \end{cases}
 \qquad
-g_{\mathrm{sfera}}(r) =
+g_{\mathrm{esfera}}(r) =
 \begin{cases}
 \dfrac{GM}{r^2} & \text{si } r \geq R \\[10pt]
 \dfrac{GM}{R^3}\,r & \text{si } r \leq R
@@ -1506,7 +1506,7 @@ Las fórmulas se deducen de la variación de entropía del gas ideal. La igualda
 $$
 \Delta S_{\mathrm{serb}} = \frac{Q}{T},
 \qquad
-\Delta S_{\mathrm{corpo}} = m c \ln\frac{T_B}{T_A},
+\Delta S_{\mathrm{cuerpo}} = m c \ln\frac{T_B}{T_A},
 \qquad
 \Delta S = \pm\,\frac{m \lambda}{T}
 $$

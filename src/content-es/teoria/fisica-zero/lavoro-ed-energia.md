@@ -196,11 +196,11 @@ Un elevador que realiza $600\,\mathrm{J}$ de trabajo en $3\,\mathrm{s}$ desarrol
 :::
 
 :::definizione{#rendimento titolo="Rendimiento"}
-Una máquina recibe una cantidad de energía $E_{\mathrm{ass}}$ y transfiere una parte de ella, $E_{\mathrm{utile}}$, en la forma que necesitamos. El **rendimiento** es la proporción de energía recibida que se aprovecha.
+Una máquina recibe una cantidad de energía $E_{\mathrm{ass}}$ y transfiere una parte de ella, $E_{\mathrm{útil}}$, en la forma que necesitamos. El **rendimiento** es la proporción de energía recibida que se aprovecha.
 $$
-\eta=\frac{E_{\mathrm{utile}}}{E_{\mathrm{ass}}}.
+\eta=\frac{E_{\mathrm{útil}}}{E_{\mathrm{ass}}}.
 $$
 La letra griega $\eta$ se lee «eta». El cociente no tiene unidades y también puede expresarse en porcentaje. Si la energía almacenada en la máquina no varía, se cumple $0\leq\eta\leq1$. Un rendimiento de $1$ es el caso ideal en el que se aprovecha toda la energía recibida.
 
-Si la máquina recibe $500\,\mathrm{J}$ y proporciona $350\,\mathrm{J}$ de energía útil, su rendimiento es $\eta=0{,}70=70\%$. Los $150\,\mathrm{J}$ restantes se transfieren de otras formas. También puede calcularse como $\eta=\dfrac{P_{\mathrm{utile}}}{P_{\mathrm{ass}}}$ si ambas potencias medias se refieren al mismo intervalo de tiempo.
+Si la máquina recibe $500\,\mathrm{J}$ y proporciona $350\,\mathrm{J}$ de energía útil, su rendimiento es $\eta=0{,}70=70\%$. Los $150\,\mathrm{J}$ restantes se transfieren de otras formas. También puede calcularse como $\eta=\dfrac{P_{\mathrm{útil}}}{P_{\mathrm{ass}}}$ si ambas potencias medias se refieren al mismo intervalo de tiempo.
 :::

@@ -468,7 +468,7 @@ Las soluciones de un sistema son los puntos que satisfacen *todas* las inecuacio
 
 ::grafico{regione="y>=x^2; y<=x+2" xmin=-3 xmax=4 ymin=-1 ymax=6 uguale=1 punti="-1,1,pieno;2,4,pieno" titolo="$y \geq x^2$ e $y \leq x + 2$: las curvas se cortan en $(-1, 1)$ y $(2, 4)$"}
 
-::grafico{regione="x^2+y^2>=1; x^2+y^2<=4; x>=0; y>=0" xmin=-1 xmax=3 ymin=-1 ymax=3 uguale=1 titolo="$1 \leq x^2 + y^2 \leq 4$ con $x \geq 0$ e $y \geq 0$"}
+::grafico{regione="x^2+y^2>=1; x^2+y^2<=4; x>=0; y>=0" xmin=-1 xmax=3 ymin=-1 ymax=3 uguale=1 titolo="$1 \leq x^2 + y^2 \leq 4$ con $x \geq 0$ y $y \geq 0$"}
 
 ::grafico{regione="x>=y^2; x<4" xmin=-1 xmax=6 ymin=-3.5 ymax=3.5 uguale=1 punti="4,2,vuoto;4,-2,vuoto" titolo="$x \geq y^2$ y $x < 4$: se excluyen los puntos $(4, \pm 2)$"}
 

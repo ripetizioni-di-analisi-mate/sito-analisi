@@ -4,6 +4,11 @@
 // Si prova anche con ?tutorial=a, b o c. Compare una volta, sulla home e sulle pagine delle materie, a chi non ha acquistato nessuna materia,
 // dopo la scelta sui cookie. Si riapre da ogni link con data-tutorial-apri.
 import { TUTORIAL } from '../data/tutorial.mjs';
+import { TESTI_TUTORIAL } from '../data/tutorial-lingue.mjs';
+import type { Lingua } from '../i18n';
+interface Props { lingua?: Lingua }
+const { lingua = 'it' } = Astro.props;
+const linguaGuida = lingua === 'en' || lingua === 'es' ? lingua : 'it';
 ---
 <script is:inline>
   // Fra una tappa e l'altra il velo c'è dal primo istante, prima che si carichi la guida.
@@ -12,11 +17,14 @@ import { TUTORIAL } from '../data/tutorial.mjs';
 <style is:global>
   html.tutorial-attesa body::after { content: ''; position: fixed; inset: 0; z-index: 69; background: rgb(18 34 33 / 64%); }
 </style>
-<script is:inline type="application/json" id="tutorial-regole" set:html={JSON.stringify(TUTORIAL)}></script>
+<script is:inline type="application/json" id="tutorial-regole" data-lingua={linguaGuida} set:html={JSON.stringify({ ...TUTORIAL, avviso: TESTI_TUTORIAL[linguaGuida].avviso })}></script>
 <script>
   import stile from '../scripts/tutorial/stile.css?url';
   const regole = JSON.parse(document.getElementById('tutorial-regole')!.textContent || '{}');
   const rad = document.documentElement;
+  const lingua = document.getElementById('tutorial-regole')!.dataset.lingua;
+  const home = lingua === 'en' || lingua === 'es' ? '/' + lingua : '/';
+  const percorso = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
   const leggi = (d: Storage, k: string) => { try { return d.getItem(k); } catch { return null; } };
   let foglio: Promise<void> | undefined;
   const carica = async () => {
@@ -37,7 +45,7 @@ import { TUTORIAL } from '../data/tutorial.mjs';
   } else if (prova && /^[abc]$/.test(prova)) {
     void apri(prova);
   } else if (regole.chi !== 'nessuno' && !leggi(localStorage, 'tutorial-visto')
-    && (location.pathname === '/' || document.querySelector('[data-programma-materia]'))) {
+    && (percorso === home || document.querySelector('[data-programma-materia]'))) {
     // Prima la scelta sui cookie, poi il tutorial; mai sopra un'altra finestra.
     const tenta = () => {
       if (rad.classList.contains('con-consenso') || document.hidden || document.querySelector('dialog[open]')) return void setTimeout(tenta, 700);
@@ -70,7 +78,7 @@ import { TUTORIAL } from '../data/tutorial.mjs';
     if (!document.querySelector('.indice-tutorial:not([hidden])')) return;
     const p = document.createElement('p');
     p.className = 'tu-avviso'; p.setAttribute('role', 'status');
-    p.textContent = 'Il tutorial resta nell’Indice, alla voce «Come funziona il sito».';
+    p.textContent = regole.avviso;
     document.body.append(p);
     setTimeout(() => p.remove(), 5000);
   });

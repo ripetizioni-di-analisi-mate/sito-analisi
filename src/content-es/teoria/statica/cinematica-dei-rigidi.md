@@ -109,7 +109,7 @@ D = (4, 2) &: \quad u_D = -0{,}002 \cdot (2 - 3)\,\mathrm{m} = 2\,\mathrm{mm} , 
 $$
 Los puntos $A$ y $B$ tienen la misma coordenada vertical y, por tanto, la misma $u$. Los puntos $B$ y $D$ tienen la misma coordenada horizontal y, por tanto, la misma $v$. Como comprobación, $|\vec{s}_A| = \sqrt{6^2 + 2^2}\,\mathrm{mm} \approx 6{,}32\,\mathrm{mm}$ es igual a $\varphi\,\overline{CA} = 0{,}002 \cdot \sqrt{10}\,\mathrm{m} \approx 6{,}32\,\mathrm{mm}$.
 
-::struttura{nodi="A,0,0;B,4,0;D,4,2" aste="A-B;B-D" punti="1,3,C,centro" linee="1,3 0,0;1,3 4,0;1,3 4,2" frecce="0,0,1.05,-0.35,s_A;4,0,4.9,0.9,s_B;4,2,4.3,2.9,s_D" tratteggi="0.36,-0.12 4.36,0.36 4.12,2.36" titolo="Los desplazamientos de $A$, $B$ y $D$ sonperpendiculares a los tramos que los unen al centro $C$. El contorno de trazos muestra la configuración desplazada condesplazamientos exagerados"}
+::struttura{nodi="A,0,0;B,4,0;D,4,2" aste="A-B;B-D" punti="1,3,C,centro" linee="1,3 0,0;1,3 4,0;1,3 4,2" frecce="0,0,1.05,-0.35,s_A;4,0,4.9,0.9,s_B;4,2,4.3,2.9,s_D" tratteggi="0.36,-0.12 4.36,0.36 4.12,2.36" titolo="Los desplazamientos de $A$, $B$ y $D$ son perpendiculares a los tramos que los unen al centro $C$. El contorno de trazos muestra la configuración desplazada con desplazamientos exagerados"}
 
 :::
 

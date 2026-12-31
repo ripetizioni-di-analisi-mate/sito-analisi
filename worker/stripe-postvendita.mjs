@@ -101,10 +101,15 @@ export function archivioPostvendita(o, p, c) {
 }
 
 async function notificheRecesso(env, x, aDO) {
-  const en = x.lingua_recesso === 'en', titolo = parse(x.ordine).titolo;
+  const en = x.lingua_recesso === 'en', es = x.lingua_recesso === 'es', titolo = parse(x.ordine).titolo;
   if (!x.conferma) {
-    const ora = dataOra(x.inviato,en);
-    const righe = en ? [
+    const ora = es ? new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Rome' }).format(new Date(x.inviato)) : dataOra(x.inviato,en);
+    const righe = es ? [
+      `Hemos recibido tu declaración de desistimiento el ${ora} (hora de Roma).`,
+      `«Yo, ${x.dichiarante}, comunico mi desistimiento del contrato de ${titolo}.»`,
+      `Pedido ${x.id}. Correo de confirmación: ${x.recapito}.`,
+      'Te comunicaremos el resultado. Conserva este correo.',
+    ] : en ? [
       `We received your withdrawal declaration on ${ora} (Rome time).`,
       `“I, ${x.dichiarante}, give notice that I withdraw from my contract for ${titolo}.”`,
       `Order ${x.id}. Acknowledgement address: ${x.recapito}.`,
@@ -115,7 +120,7 @@ async function notificheRecesso(env, x, aDO) {
       `Ordine ${x.id}. Recapito per la conferma: ${x.recapito}.`,
       'Ti contatteremo per comunicarti l’esito. Conserva questa email.',
     ];
-    const msg = componiEmail({ subject: en ? 'Your withdrawal declaration was received' : 'Abbiamo ricevuto la tua dichiarazione di recesso', lingua:x.lingua_recesso, righe });
+    const msg = componiEmail({ subject: es ? 'Hemos recibido tu declaración de desistimiento' : en ? 'Your withdrawal declaration was received' : 'Abbiamo ricevuto la tua dichiarazione di recesso', lingua:x.lingua_recesso, righe });
     if ((await inviaEmailResend(env,x.recapito,msg,'recesso-cliente-'+x.id,'recesso')).ok) await aDO(env,'/postvendita-email-ok',{id:x.id,tipo:'cliente'});
   }
   if (!x.avviso) {
@@ -204,7 +209,7 @@ export async function gestisciPostvendita(req,env,p,h) {
     const nome=typeof c?.nome==='string' ? c.nome.trim() : '', recapito=typeof c?.recapito==='string' ? c.recapito.trim() : '';
     if (typeof c?.id!=='string'||c.id.length>80||c.conferma!==true||!nome||nome.length>180||/[\u0000-\u001f]/.test(nome)||recapito.length>200||!/^\S+@[^\s@]+\.[^\s@]+$/.test(recapito)||/[<>,;\r\n]/.test(recapito))
       return json({errore:'Dati della dichiarazione non validi'},400);
-    const x=await h.aDO(env,'/postvendita-recesso',{id:c.id,email:io.email,nome,recapito,lingua:c.lingua==='en'?'en':'it'});
+    const x=await h.aDO(env,'/postvendita-recesso',{id:c.id,email:io.email,nome,recapito,lingua:c.lingua==='es'?'es':c.lingua==='en'?'en':'it'});
     if (!x) return json({errore:'Ordine non trovato'},404);
     await notificheRecesso(env,x,h.aDO);
     return json({id:x.id,inviato:x.inviato,nome:x.dichiarante,recapito:x.recapito,titolo:parse(x.ordine).titolo});

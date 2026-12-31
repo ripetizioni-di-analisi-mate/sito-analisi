@@ -117,7 +117,7 @@ If the container has appreciable heat capacity $C_r$ and is initially at $t_r$, 
 :::esempio{titolo="Same energy, different substances"}
 A quantity of $10\,\mathrm{kJ}$ is supplied to $1.0\,\mathrm{kg}$ of water and to $1.0\,\mathrm{kg}$ of copper, with $c_{\mathrm{rame}}=385\,\mathrm{J/(kg\,K)}$. From $\Delta T=\dfrac{Q}{mc}$,
 $$
-\Delta T_{\mathrm{acqua}}=\frac{10\,000}{1.0\cdot4180}\,\mathrm K\simeq2.4\,\mathrm K,
+\Delta T_{\mathrm{water}}=\frac{10\,000}{1.0\cdot4180}\,\mathrm K\simeq2.4\,\mathrm K,
 \qquad
 \Delta T_{\mathrm{rame}}=\frac{10\,000}{1.0\cdot385}\,\mathrm K\simeq26.0\,\mathrm K.
 $$
@@ -141,7 +141,7 @@ For $x=1.0$ the result is $\dfrac{32}{1.2}\,{}^\circ\mathrm C\simeq26.7\,{}^\cir
 ## Phase changes
 
 :::definizione{#calore-latente titolo="Latent heat and heating curves"}
-At the equilibrium pressure a pure substance melts at a fixed temperature. While solid and liquid coexist, the energy absorbed turns some of the solid into liquid. The **specific latent heat of fusion** $\ell_f$ is the energy per unit mass transformed, so $Q=m_{\mathrm{fusa}}\ell_f$. When the same mass freezes, the magnitude of the heat released is the same. The relation applies during the phase change. Intervals in which a single phase warms are calculated separately using $Q=mc\Delta T$.
+At the equilibrium pressure a pure substance melts at a fixed temperature. While solid and liquid coexist, the energy absorbed turns some of the solid into liquid. The **specific latent heat of fusion** $\ell_f$ is the energy per unit mass transformed, so $Q=m_{\mathrm{melted}}\ell_f$. When the same mass freezes, the magnitude of the heat released is the same. The relation applies during the phase change. Intervals in which a single phase warms are calculated separately using $Q=mc\Delta T$.
 
 To turn $0.10\,\mathrm{kg}$ of ice at $0\,{}^\circ\mathrm C$ into water at $20\,{}^\circ\mathrm C$ requires
 $$
@@ -183,21 +183,21 @@ whereas warming the same mass from $0$ to $100\,{}^\circ\mathrm C$ requires $0.1
 :::
 
 :::richiamo{titolo="Latent heat of fusion and specific heat capacity"}
-A mass $m_{\mathrm{fusa}}$ of a pure substance that melts at constant temperature absorbs the heat $Q=m_{\mathrm{fusa}}\ell_f$. A mass $m$ that stays in the same phase and changes temperature by $\Delta T$ exchanges the heat $Q=mc\Delta T$.
+A mass $m_{\mathrm{melted}}$ of a pure substance that melts at constant temperature absorbs the heat $Q=m_{\mathrm{melted}}\ell_f$. A mass $m$ that stays in the same phase and changes temperature by $\Delta T$ exchanges the heat $Q=mc\Delta T$.
 :::
 
 ::::teorema{#equilibrio-con-ghiaccio titolo="Equilibrium between water and ice"}
 In an insulated container of negligible heat capacity, at standard atmospheric pressure, a mass $m_a$ of water at $t_a>0\,{}^\circ\mathrm C$ is mixed with a mass $m_g$ of ice at $0\,{}^\circ\mathrm C$. Let $c$ be the specific heat capacity of water, $Q_{\mathrm{disp}}=m_ac\,t_a$ the heat the water releases in cooling to $0\,{}^\circ\mathrm C$, and $Q_{\mathrm{fus}}=m_g\ell_f$ the heat needed to melt all the ice. Then
 $$
 \begin{cases}
-Q_{\mathrm{disp}}\le Q_{\mathrm{fus}}\ \Rightarrow\ t_f=0\,{}^\circ\mathrm C\ \text{and}\ m_{\mathrm{fusa}}=\dfrac{Q_{\mathrm{disp}}}{\ell_f},\\[10pt]
+Q_{\mathrm{disp}}\le Q_{\mathrm{fus}}\ \Rightarrow\ t_f=0\,{}^\circ\mathrm C\ \text{and}\ m_{\mathrm{melted}}=\dfrac{Q_{\mathrm{disp}}}{\ell_f},\\[10pt]
 Q_{\mathrm{disp}}>Q_{\mathrm{fus}}\ \Rightarrow\ t_f=\dfrac{m_ac\,t_a-m_g\ell_f}{(m_a+m_g)\,c}.
 \end{cases}
 $$
 The comparison between $Q_{\mathrm{disp}}$ and $Q_{\mathrm{fus}}$ establishes which of the two cases occurs before the balance is written.
 
 :::dimostrazione
-If $Q_{\mathrm{disp}}\le Q_{\mathrm{fus}}$, the water cooling to $0\,{}^\circ\mathrm C$ does not release enough energy to melt all the ice. Water and ice can coexist in equilibrium only at $0\,{}^\circ\mathrm C$, so $t_f=0\,{}^\circ\mathrm C$. All the heat released serves to melt part of the ice, hence $m_{\mathrm{fusa}}\ell_f=Q_{\mathrm{disp}}$ and $m_{\mathrm{fusa}}$ follows.
+If $Q_{\mathrm{disp}}\le Q_{\mathrm{fus}}$, the water cooling to $0\,{}^\circ\mathrm C$ does not release enough energy to melt all the ice. Water and ice can coexist in equilibrium only at $0\,{}^\circ\mathrm C$, so $t_f=0\,{}^\circ\mathrm C$. All the heat released serves to melt part of the ice, hence $m_{\mathrm{melted}}\ell_f=Q_{\mathrm{disp}}$ and $m_{\mathrm{melted}}$ follows.
 
 If $Q_{\mathrm{disp}}>Q_{\mathrm{fus}}$, the ice melts completely and the leftover energy warms the water. When equilibrium is reached, all the water is liquid at the temperature $t_f>0\,{}^\circ\mathrm C$. The initial water releases $m_ac(t_a-t_f)$. The ice absorbs $m_g\ell_f$ to melt and then $m_gc\,t_f$ to bring the resulting water from $0\,{}^\circ\mathrm C$ to $t_f$. Since the container is insulated, the heat released equals the heat absorbed:
 $$

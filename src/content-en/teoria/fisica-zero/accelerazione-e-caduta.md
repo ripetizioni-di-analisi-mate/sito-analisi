@@ -165,16 +165,16 @@ Regions above the time axis contribute positively, and those below contribute ne
 :::teorema{#frenata titolo="Braking time and braking distance"}
 Consider an object initially moving in the positive direction with velocity $v_0>0$ and slowing down with constant acceleration $a<0$. Its velocity is zero when it stops, so
 $$
-0=v_0+at_{\mathrm{arresto}},
+0=v_0+at_{\mathrm{stop}},
 \qquad
- t_{\mathrm{arresto}}=-\frac{v_0}{a}.
+ t_{\mathrm{stop}}=-\frac{v_0}{a}.
 $$
 During braking, the average velocity is $\dfrac{v_0}{2}$, so the braking distance is
 $$
-s_{\mathrm{frenata}}=\frac{v_0}{2}\,t_{\mathrm{arresto}}
+s_{\mathrm{braking}}=\frac{v_0}{2}\,t_{\mathrm{stop}}
 =-\frac{v_0^2}{2a}.
 $$
-Both results are positive because $a$ is negative. With $v_0=12\,\mathrm{m/s}$ and $a=-3\,\mathrm{m/s^2}$, we obtain $t_{\mathrm{arresto}}=4\,\mathrm{s}$ and $s_{\mathrm{frenata}}=24\,\mathrm{m}$. These relations describe braking *up to the instant the object stops*.
+Both results are positive because $a$ is negative. With $v_0=12\,\mathrm{m/s}$ and $a=-3\,\mathrm{m/s^2}$, we obtain $t_{\mathrm{stop}}=4\,\mathrm{s}$ and $s_{\mathrm{braking}}=24\,\mathrm{m}$. These relations describe braking *up to the instant the object stops*.
 :::
 
 :::attenzione{titolo="The interval over which the equation applies"}

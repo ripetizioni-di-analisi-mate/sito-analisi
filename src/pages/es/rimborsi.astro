@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LEZIONI } from '../../data/lezioni';
+---
+<Base lingua="es" titolo="Política de reembolso y derecho de desistimiento" percorso={[{ titolo: 'Reembolsos y desistimiento' }]} descrizione="Cómo solicitar el reembolso de asignaturas, paquetes y videocursos comprados en línea o cancelar una clase con Carmine.">
+  <p class="sopratitolo">Ayuda con las compras</p>
+  <h1>Política de reembolso y derecho de desistimiento</h1>
+  <p class="sommario">Para las compras digitales, comprueba el nombre del vendedor en la confirmación del pedido. Para las clases individuales en directo, utiliza el enlace de reserva del correo de confirmación. Esta traducción es informativa. Prevalece la <a href="/rimborsi?lingua=it" hreflang="it">versión italiana</a>.</p>
+
+  <h2>Asignaturas, paquetes y videocursos pregrabados</h2>
+  <p>Para compras a Carmine Tornincasa pagadas mediante Stripe, inicia sesión con la cuenta que utilizaste para pagar y selecciona el pedido. Introduce o confirma tu nombre y correo electrónico y luego confirma el desistimiento. Recibirás por correo una copia de tu declaración con la fecha y la hora del envío.</p>
+  <p><a class="bottone-primario" href="/es/recesso">Desistir del contrato aquí</a></p>
+  <p>También puedes escribir a <a href="mailto:carminetornincasa98@gmail.com">Carmine Tornincasa</a> para comunicar tu decisión. Por ejemplo, «Deseo desistir de la compra de [producto], pedido [referencia] del [fecha]». Indica tu nombre, apellidos y el correo que utilizaste para la compra. También puedes escribir si no consigues acceder a tu cuenta.</p>
+  <p>Si compras como consumidor en la Unión Europea, por regla general dispones de <strong>14 días desde la celebración del contrato</strong> para desistir sin indicar el motivo. En el caso de contenidos digitales suministrados en línea, una vez iniciado el suministro solo pierdes este derecho si has solicitado expresamente que empiece de inmediato, has reconocido que al hacerlo pierdes el derecho de desistimiento y has recibido la confirmación del contrato y de ambas declaraciones en un soporte duradero, por ejemplo por correo electrónico.</p>
+  <p>Si ejerces válidamente el derecho de desistimiento, Carmine te reembolsará el importe en los 14 días siguientes a la comunicación y con el mismo medio de pago utilizado para la compra, salvo que aceptes expresamente otra modalidad. Se mantienen tus derechos legales en caso de contenidos defectuosos o distintos de los descritos.</p>
+
+  <h2>Compras anteriores a través de Paddle</h2>
+  <p>Si Paddle figura como vendedor en el recibo, solicita el reembolso mediante el enlace de asistencia del recibo o el <a href="https://paddle.net/">servicio de atención al comprador de Paddle</a>. Para los pedidos que cumplan los requisitos, el portal de Paddle también ofrece la opción de desistir dentro del plazo previsto. A estos pedidos se aplican la <a href="https://www.paddle.com/legal/refund-policy">política de reembolso de Paddle</a> y las garantías legales irrenunciables.</p>
+
+  <h2>Problemas con el acceso o los contenidos</h2>
+  <p>Si no puedes acceder al material que compraste, es defectuoso o difiere de la descripción, escribe a <a href="mailto:carminetornincasa98@gmail.com">Carmine Tornincasa</a> e indica el producto, el correo utilizado para la compra y el problema detectado. Conservas tus derechos legales en caso de falta de conformidad.</p>
+
+  <h2>Clases individuales y cursos en grupo en directo</h2>
+  <p>Las clases individuales se reservan en el sitio y se pagan mediante Stripe. Para cambiar o cancelar una clase, abre el enlace del correo de confirmación. Si cancelas con al menos {LEZIONI.rimborsoOre} horas de antelación, recibirás el reembolso íntegro en la tarjeta utilizada para pagar. Las cancelaciones posteriores se rigen por las <a href="/es/prenota#condizioni">condiciones de reserva</a>, sin perjuicio de tus derechos legales.</p>
+  <p>En los cursos en grupo en directo, Carmine gestiona los pagos directamente. Para cancelar o solicitar un reembolso relacionado con tu grupo, <a href="/es/contatti">contacta con Carmine</a> e indica el curso y la fecha de pago.</p>
+  <p><small>Actualizada el 9 de noviembre de 2026.</small></p>
+</Base>

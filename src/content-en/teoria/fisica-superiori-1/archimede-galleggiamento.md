@@ -151,9 +151,9 @@ Applying the same formula at $5\,\mathrm L$ would give $45\,\mathrm N-50\,\mathr
 :::
 
 :::osservazione{titolo="When buoyancy from air also matters"}
-When a stationary body of volume $V$ is weighed in air, the scale reads $T_\mathrm{aria}=P-\rho_\mathrm{aria} Vg$. In water, with the body fully submerged and free of contacts, it reads $T_\mathrm{acqua}=P-\rho_\mathrm{acqua}Vg$. The subscripts «aria» and «acqua» are the Italian words for air and water. Subtracting the second reading from the first cancels the weight $P$. The difference between the readings is therefore
+When a stationary body of volume $V$ is weighed in air, the scale reads $T_\mathrm{air}=P-\rho_\mathrm{air} Vg$. In water, with the body fully submerged and free of contacts, it reads $T_\mathrm{water}=P-\rho_\mathrm{water}Vg$. The subscripts «aria» and «acqua» are the Italian words for air and water. Subtracting the second reading from the first cancels the weight $P$. The difference between the readings is therefore
 $$
-T_\mathrm{aria}-T_\mathrm{acqua}=(\rho_\mathrm{acqua}-\rho_\mathrm{aria})Vg.
+T_\mathrm{air}-T_\mathrm{water}=(\rho_\mathrm{water}-\rho_\mathrm{air})Vg.
 $$
 For a body of volume $0.005\,\mathrm m^3$, with $g=10\,\mathrm{N/kg}$ and water and air densities of $1000$ and $1.2\,\mathrm{kg/m^3}$, respectively, the difference is
 $$
@@ -342,7 +342,7 @@ A litre that passes from the oil to the water displaces $10\,\mathrm N$ of water
 
 If a single density is used, it must be the average weighted by the displaced volumes in the two liquids.
 $$
-\rho_\mathrm{media}=\frac{2\cdot1+3\cdot0.8}{5}\,\mathrm{kg/L}=0.88\,\mathrm{kg/L}.
+\rho_\mathrm{avg}=\frac{2\cdot1+3\cdot0.8}{5}\,\mathrm{kg/L}=0.88\,\mathrm{kg/L}.
 $$
 
 ::grafico{linee="0,40 5,50" punti="0,40,pieno;2,44,pieno,A;5,50,pieno" xmin=0 xmax=5.5 ymin=36 ymax=53 nomi="volume in water (L),buoyant force (N)" titolo="The body always displaces 5 L. Replacing a litre of oil with a litre of water increases buoyancy."}

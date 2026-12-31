@@ -1,3 +1,4 @@
+import { tr, lingua } from './testi.mjs';
 // Percorso verso l'esame (anteprima, richieste di Carmine del 28-29/11/2026): una guida personale in una finestra.
 //   Il tuo esame    corso di laurea · data e crediti · tipo di prova e obiettivo · argomenti del programma
 //   Da dove parti   scuola, voto, diploma · prerequisiti · lezioni, tentativi, dove ci si blocca · capitoli
@@ -46,36 +47,36 @@ import {
 } from './diagnosi.mjs';
 
 const GIORNI = [
-  [1, 'Lun'],
-  [2, 'Mar'],
-  [3, 'Mer'],
-  [4, 'Gio'],
-  [5, 'Ven'],
-  [6, 'Sab'],
-  [0, 'Dom'],
+  [1, tr("Lun")],
+  [2, tr("Mar")],
+  [3, tr("Mer")],
+  [4, tr("Gio")],
+  [5, tr("Ven")],
+  [6, tr("Sab")],
+  [0, tr("Dom")],
 ];
-const NOMI_GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
-const BASI = { solide: 'Solide', lacune: 'Con lacune', deboli: 'Da ricostruire' };
-const LIVELLO_PROVA = { alto: 'alto', medio: 'medio', base: 'di base' };
+const NOMI_GIORNI = [tr("domenica"), tr("lunedì"), tr("martedì"), tr("mercoledì"), tr("giovedì"), tr("venerdì"), tr("sabato")];
+const BASI = { solide: tr("Solide"), lacune: tr("Con lacune"), deboli: tr("Da ricostruire") };
+const LIVELLO_PROVA = { alto: tr("alto"), medio: tr("medio"), base: tr("di base") };
 // Ricerca di una voce del programma: senza accenti né apostrofi, parole generiche escluse, finale di parola
 // libera così «integrali» trova «integrale».
 const norma = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-const GENERICHE = new Set('di del dello della dei degli delle il lo la le gli un una uno ed con per in da su tra fra al allo alla ai alle nel nella che teorema teoremi formula formule regola regole criterio criteri definizione definizioni metodo metodi'.split(' '));
-const radice = (t) => (t.length >= 5 ? t.replace(/[aeio]$/, '') : t);
+const GENERICHE = new Set((lingua === 'en' ? 'the of and for with from theorem theorems formula formulas rule rules criterion criteria definition definitions method methods' : lingua === 'es' ? 'de del los las una con por para en que teorema teoremas formula formulas regla reglas criterio criterios definicion definiciones metodo metodos' : 'di del dello della dei degli delle il lo la le gli un una uno ed con per in da su tra fra al allo alla ai alle nel nella che teorema teoremi formula formule regola regole criterio criteri definizione definizioni metodo metodi').split(' '));
+const radice = (t) => (t.length >= 5 ? t.replace(lingua === 'it' ? /[aeio]$/ : /s$/, '') : t);
 
 const html = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const euro = (cent) => (cent / 100).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
-const fmt = (opzioni) => new Intl.DateTimeFormat('it-IT', opzioni);
+const euro = (cent) => (cent / 100).toLocaleString(tr("it-IT"), { style: 'currency', currency: 'EUR' });
+const fmt = (opzioni) => new Intl.DateTimeFormat(tr("it-IT"), opzioni);
 const dataBreve = (d) => fmt({ day: 'numeric', month: 'short' }).format(d).replace(/\./g, '');
 const dataLunga = (d) => fmt({ weekday: 'long', day: 'numeric', month: 'long' }).format(d);
 const dataMese = (d) => fmt({ day: 'numeric', month: 'long' }).format(d);
 const plurale = (n, uno, molti) => `${n} ${n === 1 ? uno : molti}`;
 const oreTonde = (minuti) => Math.max(1, Math.round(minuti / 60));
-const ore = (minuti) => plurale(oreTonde(minuti), 'ora', 'ore');
-const durataBreve = (m) => ({ 30: '30 min', 60: '1 ora', 90: '1 ora e mezza' })[m] || `${m / 60} ore`;
-const durata = (m) => ({ 30: '30 minuti', 60: 'un’ora', 90: 'un’ora e mezza' })[m] || `${m / 60} ore`;
+const ore = (minuti) => plurale(oreTonde(minuti), tr("ora"), tr("ore"));
+const durataBreve = (m) => ({ 30: '30 min', 60: tr("1 ora"), 90: tr("1 ora e mezza") })[m] || `${m / 60} ${tr("ore")}`;
+const durata = (m) => ({ 30: tr("30 minuti"), 60: tr("un’ora"), 90: tr("un’ora e mezza") })[m] || `${m / 60} ${tr("ore")}`;
 const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-const elenco = (v) => (v.length <= 1 ? v.join('') : `${v.slice(0, -1).join(', ')} ${/^e/i.test(v.at(-1)) ? 'ed' : 'e'} ${v.at(-1)}`);
+const elenco = (v) => (v.length <= 1 ? v.join('') : `${v.slice(0, -1).join(', ')} ${/^e/i.test(v.at(-1)) ? tr("ed") : tr("e")} ${v.at(-1)}`);
 const minuscola = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 
 const IC = {
@@ -117,7 +118,7 @@ export async function attivaPercorso(avvio, opzioni = {}) {
   const conCrediti = tipo === 'esame';
   const FASI = [...TIPI[tipo].fasi, 'guida', 'accesso'];
   const DOMANDE = TIPI[tipo].fasi.length; // numero di schermate con domande
-  const SEZIONI = { corso: TIPI[tipo].sezione, data: TIPI[tipo].sezione, prova: TIPI[tipo].sezione, programma: TIPI[tipo].sezione, scuola: 'Da dove parti', basi: 'Da dove parti', studio: 'Da dove parti', capitoli: 'Da dove parti', tempo: 'Il tuo tempo', guida: 'La tua guida', accesso: 'Accesso completo' };
+  const SEZIONI = { corso: TIPI[tipo].sezione, data: TIPI[tipo].sezione, prova: TIPI[tipo].sezione, programma: TIPI[tipo].sezione, scuola: tr("Da dove parti"), basi: tr("Da dove parti"), studio: tr("Da dove parti"), capitoli: tr("Da dove parti"), tempo: tr("Il tuo tempo"), guida: tr("La tua guida"), accesso: tr("Accesso completo") };
   const W = () => paroleDi(catalogo, p);
   const chiedeLezioni = conCrediti || tipo === 'verifica';
   const chiedeTentativi = conCrediti || tipo === 'test' || tipo === 'concorso';
@@ -184,12 +185,12 @@ export async function attivaPercorso(avvio, opzioni = {}) {
   dialogo.setAttribute('aria-labelledby', 'pe-titolo');
   dialogo.innerHTML = `
     <header class="pe-testa">
-      <div class="pe-avanzamento"><span class="pe-sezione"></span><span class="pe-passo"></span><i role="progressbar" aria-label="Avanzamento" aria-valuemin="0" aria-valuemax="100"></i></div>
-      <button type="button" class="pe-chiudi" data-act="chiudi" aria-label="Chiudi">${IC.chiudi}</button>
+      <div class="pe-avanzamento"><span class="pe-sezione"></span><span class="pe-passo"></span><i role="progressbar" aria-label="${tr("Avanzamento")}" aria-valuemin="0" aria-valuemax="100"></i></div>
+      <button type="button" class="pe-chiudi" data-act="chiudi" aria-label="${tr("Chiudi")}">${IC.chiudi}</button>
     </header>
     <div class="pe-corpo" tabindex="-1"></div>
     <footer class="pe-piede">
-      <button type="button" class="pe-indietro" data-act="indietro">Indietro</button>
+      <button type="button" class="pe-indietro" data-act="indietro">${tr("Indietro")}</button>
       <span class="pe-nota-piede"></span>
       <button type="button" class="pe-avanti" data-act="avanti"></button>
     </footer>`;
@@ -239,33 +240,33 @@ export async function attivaPercorso(avvio, opzioni = {}) {
   /* ---------- Il tuo esame ---------- */
   function vistaCorso() {
     return `
-      <h2 id="pe-titolo" tabindex="-1">Che corso di laurea frequenti?</h2>
-      <p class="pe-sotto">Il livello della prova di ${html(catalogo.nome)} cambia da un corso all’altro.</p>
+      <h2 id="pe-titolo" tabindex="-1">${tr("Che corso di laurea frequenti?")}</h2>
+      <p class="pe-sotto">${tr("Il livello della prova di")} ${html(catalogo.nome)} ${tr("cambia da un corso all’altro.")}</p>
       ${lista('corso', corsiDi(catalogo), p.corso, { colonne: 2 })}
-      ${altro('corsoAltro', 'Scrivi il tuo corso di laurea', 'Per esempio: Scienze geologiche')}`;
+      ${altro('corsoAltro', tr("Scrivi il tuo corso di laurea"), tr("Per esempio: Scienze geologiche"))}`;
   }
   function vistaData() {
     const oggi = mezzanotte(adesso());
     const rapide =
       tipo === 'verifica'
-        ? [[7, 'Tra una settimana'], [14, 'Tra 2 settimane'], [21, 'Tra 3 settimane'], [30, 'Tra un mese']]
-        : [[14, 'Tra 2 settimane'], [30, 'Tra un mese'], [60, 'Tra 2 mesi'], [90, 'Tra 3 mesi']];
+        ? [[7, tr("Tra una settimana")], [14, tr("Tra 2 settimane")], [21, tr("Tra 3 settimane")], [30, tr("Tra un mese")]]
+        : [[14, tr("Tra 2 settimane")], [30, tr("Tra un mese")], [60, tr("Tra 2 mesi")], [90, tr("Tra 3 mesi")]];
     return `
-      <h2 id="pe-titolo" tabindex="-1">${tipo === 'precorso' ? 'Quando cominciano i corsi?' : `Quando hai ${W().il}?`}</h2>
+      <h2 id="pe-titolo" tabindex="-1">${tipo === 'precorso' ? tr("Quando cominciano i corsi?") : `${tr("Quando hai")} ${W().il}?`}</h2>
       <div class="pe-data">
-        <label class="pe-campo-data"><span>${conCrediti ? 'Data dell’appello' : 'Data'}</span>
+        <label class="pe-campo-data"><span>${conCrediti ? tr("Data dell’appello") : tr("Data")}</span>
           <input type="date" name="esame" min="${iso(aggiungi(oggi, 2))}" max="${iso(aggiungi(oggi, 365))}" value="${html(p.esame)}"></label>
-        <div class="pe-rapide" role="group" aria-label="Scelte rapide">
+        <div class="pe-rapide" role="group" aria-label="${tr("Scelte rapide")}">
           ${rapide.map(([n, t]) => `<button type="button" data-act="rapida" data-giorni="${n}">${t}</button>`).join('')}
         </div>
       </div>
-      <label class="pe-senza"><input type="checkbox" name="senza" ${p.senzaData ? 'checked' : ''}> Non ho ancora una data</label>
+      <label class="pe-senza"><input type="checkbox" name="senza" ${p.senzaData ? 'checked' : ''}> ${tr("Non ho ancora una data")}</label>
       <div class="pe-esito-data" aria-live="polite">${esitoData()}</div>
       ${
         conCrediti
-          ? `<fieldset class="pe-gruppo"><legend>Crediti dell’esame (CFU)</legend>
-        ${scala('cfu', [...CFU_POSSIBILI.map((c) => [c, String(c)]), ['altro', 'Altro'], ['0', 'Non lo so']], p.cfuNonSo ? '0' : p.cfuAltro ? 'altro' : p.cfu || '')}
-        <label class="pe-altro numero"><span>Quanti crediti vale il tuo esame?</span><input type="number" name="cfuScritto" min="${CFU_MINIMI}" max="${CFU_MASSIMI}" step="1" inputmode="numeric" value="${p.cfuAltro && p.cfu ? p.cfu : ''}"></label>
+          ? `<fieldset class="pe-gruppo"><legend>${tr("Crediti dell’esame (CFU)")}</legend>
+        ${scala('cfu', [...CFU_POSSIBILI.map((c) => [c, String(c)]), ['altro', tr("Altro")], ['0', tr("Non lo so")]], p.cfuNonSo ? '0' : p.cfuAltro ? 'altro' : p.cfu || '')}
+        <label class="pe-altro numero"><span>${tr("Quanti crediti vale il tuo esame?")}</span><input type="number" name="cfuScritto" min="${CFU_MINIMI}" max="${CFU_MASSIMI}" step="1" inputmode="numeric" value="${p.cfuAltro && p.cfu ? p.cfu : ''}"></label>
       </fieldset>`
           : ''
       }`;
@@ -273,24 +274,24 @@ export async function attivaPercorso(avvio, opzioni = {}) {
   function esitoData() {
     if (p.senzaData || !p.esame) return '';
     const n = giorniFra(mezzanotte(adesso()), daIso(p.esame));
-    return `<p class="pe-conto"><b>${n}</b><span>${n === 1 ? 'giorno' : 'giorni'} ${W().al}<small>${html(dataLunga(daIso(p.esame)))}</small></span></p>`;
+    return `<p class="pe-conto"><b>${n}</b><span>${n === 1 ? tr("giorno") : tr("giorni")} ${W().al}<small>${html(dataLunga(daIso(p.esame)))}</small></span></p>`;
   }
   function vistaProva() {
     const voto = (domanda) => `<fieldset class="pe-gruppo"><legend>${domanda}</legend>${scala('obiettivo', obiettiviDi(catalogo).map(([v, t, , d]) => [v, `${t}, ${d}`]), p.obiettivo, 'alta')}</fieldset>`;
     if (tipo === 'verifica')
       return `
-      <h2 id="pe-titolo" tabindex="-1">Che cosa devi preparare?</h2>
+      <h2 id="pe-titolo" tabindex="-1">${tr("Che cosa devi preparare?")}</h2>
       ${lista('prova', proveSuperiori(catalogo).map(([v, t]) => [v, t]), p.prova, { colonne: 2 })}
-      ${voto('A che voto punti?')}`;
+      ${voto(tr("A che voto punti?"))}`;
     if (!conCrediti)
       return `
-      <h2 id="pe-titolo" tabindex="-1">A che punteggio punti?</h2>
+      <h2 id="pe-titolo" tabindex="-1">${tr("A che punteggio punti?")}</h2>
       ${scala('obiettivo', obiettiviDi(catalogo).map(([v, t, , d]) => [v, `${t}, ${d}`]), p.obiettivo, 'alta')}`;
     return `
-      <h2 id="pe-titolo" tabindex="-1">Com’è fatta la prova?</h2>
+      <h2 id="pe-titolo" tabindex="-1">${tr("Com’è fatta la prova?")}</h2>
       ${lista('prova', PROVE, p.prova, { colonne: 2 })}
-      ${altro('provaAltro', 'Descrivi la tua prova', 'Per esempio: due prove parziali e un orale')}
-      ${voto('A che voto punti?')}`;
+      ${altro('provaAltro', tr("Descrivi la tua prova"), tr("Per esempio: due prove parziali e un orale"))}
+      ${voto(tr("A che voto punti?"))}`;
   }
   // Indice per la ricerca: titoli dei capitoli, paragrafi e voci della teoria (con i nomi alternativi), schede.
   const INDICE = catalogo.capitoli
@@ -336,37 +337,37 @@ export async function attivaPercorso(avvio, opzioni = {}) {
     if (!trovati) return '';
     if (!trovati.length) {
       const giaAggiunto = p.aggiunti.some((a) => norma(a) === norma(testo));
-      return `<p>«${html(testo)}» non compare fra i titoli di teoria ed esercizi di ${html(catalogo.nome)}.</p>
-        ${giaAggiunto ? '' : `<button type="button" class="pe-link" data-act="aggiungi">${conCrediti ? 'Aggiungilo al mio programma' : 'Aggiungilo ai miei argomenti'}</button>`}`;
+      return `<p>«${html(testo)}${tr("» non compare fra i titoli di teoria ed esercizi di")} ${html(catalogo.nome)}.</p>
+        ${giaAggiunto ? '' : `<button type="button" class="pe-link" data-act="aggiungi">${conCrediti ? tr("Aggiungilo al mio programma") : tr("Aggiungilo ai miei argomenti")}</button>`}`;
     }
     const riga = (r) => {
       const c = catalogo.capitoli[r.i];
-      const dove = r.voce.capitolo ? '' : `: ${html(r.voce.t)}${r.voce.come ? ` (${html(r.voce.come)})` : r.voce.scheda ? ' (scheda svolta)' : ''}`;
+      const dove = r.voce.capitolo ? '' : `: ${html(r.voce.t)}${r.voce.come ? ` (${html(r.voce.come)})` : r.voce.scheda ? ` ${tr("(scheda svolta)")}` : ''}`;
       const fuori = !p.programma.includes(c.slug);
-      return `<p><b>${r.i + 1}. ${html(c.titolo)}</b>${dove}${fuori ? ` <button type="button" class="pe-link" data-act="rimetti" data-slug="${c.slug}">${conCrediti ? 'Rimettilo nel programma' : 'Aggiungilo'}</button>` : ''}</p>`;
+      return `<p><b>${r.i + 1}. ${html(c.titolo)}</b>${dove}${fuori ? ` <button type="button" class="pe-link" data-act="rimetti" data-slug="${c.slug}">${conCrediti ? tr("Rimettilo nel programma") : tr("Aggiungilo")}</button>` : ''}</p>`;
     };
-    return `<p>«${html(testo)}» è ${trovati.length === 1 ? 'in questo argomento' : 'in questi argomenti'}.</p>${trovati.map(riga).join('')}`;
+    return `<p>«${html(testo)}${tr("» è")} ${trovati.length === 1 ? tr("in questo argomento") : tr("in questi argomenti")}.</p>${trovati.map(riga).join('')}`;
   }
   const listaAggiunti = () =>
     p.aggiunti.length
-      ? `<span>Aggiunti da te</span>${p.aggiunti.map((a, k) => `<button type="button" data-act="togli" data-k="${k}" aria-label="Togli ${html(a)}">${html(a)}<i aria-hidden="true">×</i></button>`).join('')}`
+      ? `<span>${tr("Aggiunti da te")}</span>${p.aggiunti.map((a, k) => `<button type="button" data-act="togli" data-k="${k}" aria-label="${tr("Togli")} ${html(a)}">${html(a)}<i aria-hidden="true">×</i></button>`).join('')}`
       : '';
   // Nelle superiori, per una verifica o un'interrogazione, gli argomenti partono vuoti e lo studente sceglie i suoi.
   const elencoArgomenti = () => lista('programma', catalogo.capitoli.map((c) => [c.slug, c.titolo]), p.programma, { multipla: true, libera: suPochi(), colonne: 2, numerata: true });
   function vistaProgramma() {
-    const titolo = conCrediti ? 'Quali argomenti sono nel tuo programma?' : suPochi() ? `Su quali argomenti è ${W().il}?` : 'Quali argomenti devi preparare?';
-    const sotto = conCrediti ? 'Sono tutti selezionati. Togli quelli che il tuo docente non chiede all’esame.' : suPochi() ? 'Scegli gli argomenti che devi preparare.' : 'Sono tutti selezionati. Togli quelli che non ti servono.';
+    const titolo = conCrediti ? tr("Quali argomenti sono nel tuo programma?") : suPochi() ? `${tr("Su quali argomenti è")} ${W().il}?` : tr("Quali argomenti devi preparare?");
+    const sotto = conCrediti ? tr("Sono tutti selezionati. Togli quelli che il tuo docente non chiede all’esame.") : suPochi() ? tr("Scegli gli argomenti che devi preparare.") : tr("Sono tutti selezionati. Togli quelli che non ti servono.");
     return `
       <h2 id="pe-titolo" tabindex="-1">${titolo}</h2>
       <p class="pe-sotto">${sotto}</p>
       <div class="pe-argomenti">${elencoArgomenti()}</div>
       <p class="pe-conta" aria-live="polite">${contaProgramma()}</p>
-      <label class="pe-cerca"><span>${conCrediti ? 'Non trovi una voce del tuo programma? Cercala' : 'Non trovi un argomento? Cercalo'}</span>
-        <input type="search" name="cerca" maxlength="60" autocomplete="off" value="${html(ricerca)}" placeholder="Per esempio: ${html((catalogo.capitoli.flatMap((c) => c.voci || [])[0]?.t || catalogo.capitoli[0].titolo).toLowerCase())}"></label>
+      <label class="pe-cerca"><span>${conCrediti ? tr("Non trovi una voce del tuo programma? Cercala") : tr("Non trovi un argomento? Cercalo")}</span>
+        <input type="search" name="cerca" maxlength="60" autocomplete="off" value="${html(ricerca)}" placeholder="${tr("Per esempio:")} ${html((catalogo.capitoli.flatMap((c) => c.voci || [])[0]?.t || catalogo.capitoli[0].titolo).toLowerCase())}"></label>
       <div class="pe-trova" aria-live="polite">${esitoRicerca()}</div>
       <div class="pe-aggiunti">${listaAggiunti()}</div>`;
   }
-  const contaProgramma = () => `${plurale(p.programma.length, 'argomento', 'argomenti')} su ${catalogo.capitoli.length} ${conCrediti ? 'nel tuo programma' : 'da preparare'}.`;
+  const contaProgramma = () => `${plurale(p.programma.length, tr("argomento"), tr("argomenti"))} ${tr("su")} ${catalogo.capitoli.length} ${conCrediti ? tr("nel tuo programma") : tr("da preparare")}.`;
   // Dopo una scelta nella schermata del programma si ridisegnano solo elenco, esito della ricerca e conteggio.
   function aggiornaProgramma() {
     const metti = (selettore, contenuto) => {
@@ -382,60 +383,60 @@ export async function attivaPercorso(avvio, opzioni = {}) {
   /* ---------- Da dove parti ---------- */
   function vistaScuola() {
     const elenco = `${lista('scuola', SCUOLE, p.scuola, { colonne: 2 })}
-      ${altro('scuolaAltro', 'Scrivi la tua scuola o il tuo diploma', 'Per esempio: liceo sportivo, diploma conseguito in Romania')}`;
+      ${altro('scuolaAltro', tr("Scrivi la tua scuola o il tuo diploma"), tr("Per esempio: liceo sportivo, diploma conseguito in Romania"))}`;
     if (tipo === 'verifica')
       return `
-      <h2 id="pe-titolo" tabindex="-1">Che scuola frequenti?</h2>
+      <h2 id="pe-titolo" tabindex="-1">${tr("Che scuola frequenti?")}</h2>
       ${elenco}
-      <fieldset class="pe-gruppo"><legend>Voto di ${html(catalogo.disciplina || 'matematica')} nell’ultima pagella</legend>${scala('voto', VOTI, p.voto)}</fieldset>`;
+      <fieldset class="pe-gruppo"><legend>${tr("Voto di")} ${html(tr(catalogo.disciplina || 'matematica'))} ${tr("nell’ultima pagella")}</legend>${scala('voto', VOTI, p.voto)}</fieldset>`;
     return `
-      <h2 id="pe-titolo" tabindex="-1">${conCrediti ? 'Che scuola hai fatto?' : 'Che scuola hai fatto o stai finendo?'}</h2>
+      <h2 id="pe-titolo" tabindex="-1">${conCrediti ? tr("Che scuola hai fatto?") : tr("Che scuola hai fatto o stai finendo?")}</h2>
       ${elenco}
-      <fieldset class="pe-gruppo"><legend>${conCrediti ? 'Voto di matematica all’ultimo anno' : 'Ultimo voto di matematica in pagella'}</legend>${scala('voto', VOTI, p.voto)}</fieldset>
-      <fieldset class="pe-gruppo"><legend>${conCrediti ? 'Sei diplomato' : 'Il diploma'}</legend>${scala('diploma', diplomaDi(catalogo), p.diploma)}</fieldset>`;
+      <fieldset class="pe-gruppo"><legend>${conCrediti ? tr("Voto di matematica all’ultimo anno") : tr("Ultimo voto di matematica in pagella")}</legend>${scala('voto', VOTI, p.voto)}</fieldset>
+      <fieldset class="pe-gruppo"><legend>${conCrediti ? tr("Sei diplomato") : tr("Il diploma")}</legend>${scala('diploma', diplomaDi(catalogo), p.diploma)}</fieldset>`;
   }
   function vistaBasi() {
     return `
-      <h2 id="pe-titolo" tabindex="-1">Come ti trovi con le basi?</h2>
-      <p class="pe-sotto">Sono gli strumenti che ${html(catalogo.nome)} dà per noti fin dalla prima lezione.</p>
+      <h2 id="pe-titolo" tabindex="-1">${tr("Come ti trovi con le basi?")}</h2>
+      <p class="pe-sotto">${tr("Sono gli strumenti che")} ${html(catalogo.nome)} ${tr("dà per noti fin dalla prima lezione.")}</p>
       ${tabella('pre', prerequisitiDi(catalogo), SICUREZZA, p.prerequisiti)}`;
   }
   function vistaStudio() {
-    const titolo = conCrediti ? `Com’è andata finora con ${html(catalogo.nome)}?` : tipo === 'verifica' ? 'Come va con questi argomenti?' : chiedeTentativi ? 'Com’è andata finora?' : 'Dove ti blocchi?';
-    const lezioni = chiedeLezioni ? `<fieldset class="pe-gruppo"><legend>${conCrediti ? 'Lezioni del corso che hai seguito' : 'Lezioni in classe che hai seguito su questi argomenti'}</legend>${scala('lezioni', LEZIONI, p.lezioni)}</fieldset>` : '';
-    const tentativi = chiedeTentativi ? `<fieldset class="pe-gruppo"><legend>${{ esame: 'L’esame', test: 'Il test', concorso: 'Il concorso' }[tipo]}</legend>${scala('tentativi', TENTATIVI, p.tentativi)}</fieldset>` : '';
+    const titolo = conCrediti ? `${tr("Com’è andata finora con")} ${html(catalogo.nome)}?` : tipo === 'verifica' ? tr("Come va con questi argomenti?") : chiedeTentativi ? tr("Com’è andata finora?") : tr("Dove ti blocchi?");
+    const lezioni = chiedeLezioni ? `<fieldset class="pe-gruppo"><legend>${conCrediti ? tr("Lezioni del corso che hai seguito") : tr("Lezioni in classe che hai seguito su questi argomenti")}</legend>${scala('lezioni', LEZIONI, p.lezioni)}</fieldset>` : '';
+    const tentativi = chiedeTentativi ? `<fieldset class="pe-gruppo"><legend>${{ esame: tr("L’esame"), test: tr("Il test"), concorso: tr("Il concorso") }[tipo]}</legend>${scala('tentativi', TENTATIVI, p.tentativi)}</fieldset>` : '';
     return `
       <h2 id="pe-titolo" tabindex="-1">${titolo}</h2>
       ${lezioni}${tentativi}
-      <fieldset class="pe-gruppo"><legend>Dove ti blocchi <i>Anche più di una risposta</i></legend>${lista('blocco', BLOCCHI.map(([v, t]) => [v, t]), p.blocchi, { multipla: true, libera: true, colonne: 2 })}
-        ${altro('bloccoAltro', 'Scrivi dove ti blocchi', 'Per esempio: capisco gli esercizi svolti, ma da solo non parto')}</fieldset>`;
+      <fieldset class="pe-gruppo"><legend>${tr("Dove ti blocchi")} <i>${tr("Anche più di una risposta")}</i></legend>${lista('blocco', BLOCCHI.map(([v, t]) => [v, t]), p.blocchi, { multipla: true, libera: true, colonne: 2 })}
+        ${altro('bloccoAltro', tr("Scrivi dove ti blocchi"), tr("Per esempio: capisco gli esercizi svolti, ma da solo non parto"))}</fieldset>`;
   }
   const delProgramma = () => catalogo.capitoli.filter((c) => p.programma.includes(c.slug));
   function vistaCapitoli() {
     return `
-      <h2 id="pe-titolo" tabindex="-1">A che punto sei, argomento per argomento?</h2>
-      <p class="pe-sotto">Una risposta per riga. Chi non ha ancora cominciato lascia «${html(LIVELLI[0][1])}».</p>
+      <h2 id="pe-titolo" tabindex="-1">${tr("A che punto sei, argomento per argomento?")}</h2>
+      <p class="pe-sotto">${tr("Una risposta per riga. Chi non ha ancora cominciato lascia «")}${html(LIVELLI[0][1])}».</p>
       ${tabella('cap', delProgramma().map((c) => [c.slug, c.titolo, catalogo.capitoli.indexOf(c) + 1]), LIVELLI, p.capitoli, LIVELLI[0][0])}`;
   }
 
   /* ---------- Il tuo tempo ---------- */
   function vistaTempo() {
     return `
-      <h2 id="pe-titolo" tabindex="-1">Quanto tempo hai per studiare?</h2>
-      <fieldset class="pe-gruppo"><legend>Giorni della settimana</legend>
+      <h2 id="pe-titolo" tabindex="-1">${tr("Quanto tempo hai per studiare?")}</h2>
+      <fieldset class="pe-gruppo"><legend>${tr("Giorni della settimana")}</legend>
         <div class="pe-scala giorni" style="--n:7">${GIORNI.map(([g, n]) => `<label><input type="checkbox" name="giorno" value="${g}" ${p.giorni.includes(g) ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div>
       </fieldset>
-      <fieldset class="pe-gruppo"><legend>Quanto studi ${html(catalogo.nome)} in un giorno</legend>
+      <fieldset class="pe-gruppo"><legend>${tr("Quanto studi")} ${html(catalogo.nome)} ${tr("in un giorno")}</legend>
         ${scala('minuti', MINUTI_POSSIBILI.map((m) => [m, durataBreve(m)]), p.minuti)}
       </fieldset>
       <div class="pe-ritmo" aria-live="polite">${ritmo()}</div>
-      <label class="pe-nota"><span>Vuoi aggiungere qualcosa sulla tua situazione? <i>Facoltativo</i></span>
-        <textarea name="nota" rows="2" maxlength="240" placeholder="Per esempio: in settimana lavoro, oppure il docente non chiede le dimostrazioni.">${html(p.nota || '')}</textarea></label>`;
+      <label class="pe-nota"><span>${tr("Vuoi aggiungere qualcosa sulla tua situazione?")} <i>${tr("Facoltativo")}</i></span>
+        <textarea name="nota" rows="2" maxlength="240" placeholder="${tr("Per esempio: in settimana lavoro, oppure il docente non chiede le dimostrazioni.")}">${html(p.nota || '')}</textarea></label>`;
   }
   function ritmo() {
     const oggi = mezzanotte(adesso());
     const date = giorniDiStudio(oggi, p.esame ? daIso(p.esame) : null, p.giorni);
-    if (!date.length) return `<p class="pe-ritmo-testo">Scegli almeno un giorno della settimana.</p>`;
+    if (!date.length) return `<p class="pe-ritmo-testo">${tr("Scegli almeno un giorno della settimana.")}</p>`;
     const inizio = aggiungi(oggi, -((oggi.getDay() + 6) % 7));
     const fine = p.esame ? daIso(p.esame) : aggiungi(oggi, 6 * 7);
     const chiavi = new Set(date.map(iso));
@@ -446,7 +447,7 @@ export async function attivaPercorso(avvio, opzioni = {}) {
     }
     return `
       <div class="pe-calendario" aria-hidden="true">${caselle}</div>
-      <p class="pe-ritmo-testo">${p.esame ? `Da domani ${W().al}` : 'Nelle prossime sei settimane'} hai <b>${plurale(date.length, 'giorno di studio', 'giorni di studio')}</b>, ${ore(date.length * p.minuti)} in tutto.</p>`;
+      <p class="pe-ritmo-testo">${p.esame ? `${tr("Da domani")} ${W().al}` : tr("Nelle prossime sei settimane")} ${tr("hai")} <b>${plurale(date.length, tr("giorno di studio"), tr("giorni di studio"))}</b>, ${ore(date.length * p.minuti)} ${tr("in tutto.")}</p>`;
   }
 
   /* ---------- La tua guida ---------- */
@@ -480,87 +481,87 @@ export async function attivaPercorso(avvio, opzioni = {}) {
       rimedi = [];
     // Rimedi che riportano a una domanda già fatta: da lì «Aggiorna la guida» torna a questa schermata.
     const torna = (ic, faseDi, testo) => `<button type="button" data-act="rimedio" data-fase="${faseDi}">${simbolo(G[ic])}${testo}</button>`;
-    const altraData = torna('bandiera', 'data', conCrediti ? 'Un appello più lontano' : 'Un’altra data');
+    const altraData = torna('bandiera', 'data', conCrediti ? tr("Un appello più lontano") : tr("Un’altra data"));
     if (!x.giorniDisponibili) {
-      titolo = `Ti servono ${servono} ore di studio.`;
-      rimedi = [torna('calendario', 'tempo', 'Altri giorni della settimana'), x.esame ? altraData : ''];
+      titolo = `${tr("Ti servono")} ${servono} ${tr("ore di studio.")}`;
+      rimedi = [torna('calendario', 'tempo', tr("Altri giorni della settimana")), x.esame ? altraData : ''];
     } else if (!x.esame) {
-      titolo = `Ti servono ${servono} ore di studio.`;
+      titolo = `${tr("Ti servono")} ${servono} ${tr("ore di studio.")}`;
     } else if (x.basta) {
-      titolo = `Ti servono ${servono} ore di studio. Ne hai ${hai}: il tempo basta.`;
+      titolo = `${tr("Ti servono")} ${servono} ${tr("ore di studio. Ne hai")} ${hai}${tr(": il tempo basta.")}`;
     } else {
-      const anche = (nuovi) => (nuovi.length === 1 ? `${nuovi[0] === 0 ? 'la' : 'il'} ${NOMI_GIORNI[nuovi[0]]}` : elenco(nuovi.map((g) => NOMI_GIORNI[g])));
+      const anche = (nuovi) => (nuovi.length === 1 ? `${nuovi[0] === 0 ? tr("la") : tr("il")} ${NOMI_GIORNI[nuovi[0]]}` : elenco(nuovi.map((g) => NOMI_GIORNI[g])));
       // Sul ritmo: più ore, più giorni, una via di mezzo. Si applicano subito e la guida si ricalcola.
       const ritmi = aggiustamenti(catalogo, p, adesso()).map((a) => {
         const dati = `${a.giorni ? ` data-giorni="${a.giorni.join(',')}"` : ''}${a.minuti ? ` data-minuti="${a.minuti}"` : ''}`;
-        const testo = maiuscola(a.tipo === 'giorni' ? `anche ${anche(a.nuovi)}` : a.tipo === 'minuti' ? `${durata(a.minuti)} al giorno` : `${durata(a.minuti)} al giorno, anche ${anche(a.nuovi)}`);
+        const testo = maiuscola(a.tipo === 'giorni' ? `${tr("anche")} ${anche(a.nuovi)}` : a.tipo === 'minuti' ? `${durata(a.minuti)} ${tr("al giorno")}` : `${durata(a.minuti)} ${tr("al giorno, anche")} ${anche(a.nuovi)}`);
         return `<button type="button" data-act="aggiusta"${dati}>${simbolo(G[a.tipo === 'giorni' ? 'calendario' : 'cronometro'])}${testo}</button>`;
       });
-      titolo = `Ti servono ${servono} ore di studio. Fino ${P.al} ne hai ${hai}.`;
-      rimedi = [...ritmi, altraData, delProgramma().length > 1 ? torna('libro', 'programma', 'Meno argomenti') : ''];
+      titolo = `${tr("Ti servono")} ${servono} ${tr("ore di studio. Fino")} ${P.al}${tr(" ne hai ")}${hai}.`;
+      rimedi = [...ritmi, altraData, delProgramma().length > 1 ? torna('libro', 'programma', tr("Meno argomenti")) : ''];
     }
     rimedi = rimedi.filter(Boolean);
-    const tasti = rimedi.length ? `<div class="pg-rimedi"><p>${rimedi.length > 1 ? 'Come rimediare: scegli un modo' : 'Come rimediare'}</p><div class="pe-aggiusta">${rimedi.join('')}</div></div>` : '';
+    const tasti = rimedi.length ? `<div class="pg-rimedi"><p>${rimedi.length > 1 ? tr("Come rimediare: scegli un modo") : tr("Come rimediare")}</p><div class="pe-aggiusta">${rimedi.join('')}</div></div>` : '';
 
     // Tre cifre: quanto serve, quanto c'è, quando finisce. Sotto, il ritmo scelto in una riga.
     const fine = x.fineStudio || x.finisceIl;
     const cifre = `
       <div class="pe-cifre">
-        <p><b>${servono}</b><span>ore di studio che servono</span></p>
-        ${x.esame && x.giorniDisponibili ? `<p class="${x.basta ? 'ok' : 'no'}"><b>${hai}</b><span>ore che hai fino ${P.al}</span></p>` : ''}
-        ${fine ? `<p><b>${html(dataBreve(fine))}</b><span>${x.basta || !x.esame ? 'fine del percorso' : 'fine del percorso a questo ritmo'}</span></p>` : ''}
+        <p><b>${servono}</b><span>${tr("ore di studio che servono")}</span></p>
+        ${x.esame && x.giorniDisponibili ? `<p class="${x.basta ? 'ok' : 'no'}"><b>${hai}</b><span>${tr("ore che hai fino")} ${P.al}</span></p>` : ''}
+        ${fine ? `<p><b>${html(dataBreve(fine))}</b><span>${x.basta || !x.esame ? tr("fine del percorso") : tr("fine del percorso a questo ritmo")}</span></p>` : ''}
       </div>`;
     const ritmo = !x.giorniDisponibili
-      ? `Fra oggi e ${P.il} non cade nessuno dei giorni della settimana che hai scelto.`
-      : `${simbolo(G.calendario)}${x.esame ? `${plurale(x.giorniDisponibili, 'giorno', 'giorni')} × ${durataBreve(p.minuti)}` : `${plurale(p.giorni.length, 'giorno', 'giorni')} a settimana × ${durataBreve(p.minuti)}`}${
-          x.basta && x.giorniDiMargine ? ` · ${plurale(x.giorniDiMargine, 'giorno', 'giorni')} di margine` : ''
+      ? `${tr("Fra oggi e")} ${P.il} ${tr("non cade nessuno dei giorni della settimana che hai scelto.")}`
+      : `${simbolo(G.calendario)}${x.esame ? `${plurale(x.giorniDisponibili, tr("giorno"), tr("giorni"))} × ${durataBreve(p.minuti)}` : `${plurale(p.giorni.length, tr("giorno"), tr("giorni"))} ${tr("a settimana ×")} ${durataBreve(p.minuti)}`}${
+          x.basta && x.giorniDiMargine ? ` · ${plurale(x.giorniDiMargine, tr("giorno"), tr("giorni"))} ${tr("di margine")}` : ''
         }`;
 
     // Dove sei oggi: scale con la casella dello studente accesa, conteggi scritti con la barra che si riempie.
     const pezzo = (ic, testo) => `<li>${simbolo(G[ic])}<span>${testo}</span></li>`;
     const gradini = (ic, etichetta, voci, qui) => `<li class="pg-quanto"><p>${simbolo(G[ic])}<span>${etichetta}</span></p><span class="pg-scala">${voci.map((v, k) => `<i${k === qui ? ' class="qui"' : ''}>${v}</i>`).join('')}</span></li>`;
     const quanto = (ic, etichetta, n, su, extra = '') =>
-      `<li class="pg-quanto"><p>${simbolo(G[ic])}<span>${etichetta}</span><b>${n} su ${su}</b></p><span class="pg-carica" aria-hidden="true"><i style="width:${(100 * n) / Math.max(1, su)}%"></i>${extra}</span></li>`;
+      `<li class="pg-quanto"><p>${simbolo(G[ic])}<span>${etichetta}</span><b>${n} ${tr("su")} ${su}</b></p><span class="pg-carica" aria-hidden="true"><i style="width:${(100 * n) / Math.max(1, su)}%"></i>${extra}</span></li>`;
     const nPre = prerequisitiDi(catalogo).length,
       nRip = x.prerequisitiDaRipassare.length;
     const nArg = x.daStudiare + x.daConsolidare + x.daRipassare;
-    const tentativo = { prima: '1º tentativo', una: '2º tentativo', piu: '3º tentativo o più' }[p.tentativi];
+    const tentativo = { prima: tr("1º tentativo"), una: tr("2º tentativo"), piu: tr("3º tentativo o più") }[p.tentativi];
     const oggi = [
-      gradini('basi', 'Basi', ['da ricostruire', 'con lacune', 'solide'], { deboli: 0, lacune: 1, solide: 2 }[x.basi]),
-      nPre ? quanto('ripasso', 'Prerequisiti sicuri', nPre - nRip, nPre) : '',
-      nArg ? quanto('libro', 'Argomenti che sai già', x.daRipassare, nArg, x.daConsolidare ? `<i class="meta" style="width:${(100 * x.daConsolidare) / nArg}%"></i>` : '') : '',
-      nArg && x.daConsolidare ? `<li class="pg-nota-quanto">più ${x.daConsolidare} da consolidare</li>` : '',
-      chiedeLezioni && p.lezioni ? gradini('lezioni', 'Lezioni seguite', ['nessuna', 'meno di metà', 'più di metà', 'tutte'], { no: 0, poche: 1, molte: 2, tutte: 3 }[p.lezioni]) : '',
+      gradini('basi', tr("Basi"), [tr("da ricostruire"), tr("con lacune"), tr("solide")], { deboli: 0, lacune: 1, solide: 2 }[x.basi]),
+      nPre ? quanto('ripasso', tr("Prerequisiti sicuri"), nPre - nRip, nPre) : '',
+      nArg ? quanto('libro', tr("Argomenti che sai già"), x.daRipassare, nArg, x.daConsolidare ? `<i class="meta" style="width:${(100 * x.daConsolidare) / nArg}%"></i>` : '') : '',
+      nArg && x.daConsolidare ? `<li class="pg-nota-quanto">${tr("più")} ${x.daConsolidare} ${tr("da consolidare")}</li>` : '',
+      chiedeLezioni && p.lezioni ? gradini('lezioni', tr("Lezioni seguite"), [tr("nessuna"), tr("meno di metà"), tr("più di metà"), tr("tutte")], { no: 0, poche: 1, molte: 2, tutte: 3 }[p.lezioni]) : '',
       chiedeTentativi && tentativo ? pezzo('tentativi', tentativo) : '',
     ].join('');
 
     // Dove devi arrivare: data, prova, livello, obiettivo, programma.
-    const nomeProva = P.il.replace(/^(l’|il |la |lo )/, '').replace(/^./, (c) => c.toUpperCase());
+    const nomeProva = P.il.replace(/^(l’|il |la |lo |the |el )/, '').replace(/^./, (c) => c.toUpperCase());
     const meta = [
-      pezzo('calendario', x.esame ? `${nomeProva} il ${html(dataMese(x.esame))}` : 'Senza una data'),
+      pezzo('calendario', x.esame ? `${nomeProva} ${tr("il")} ${html(dataMese(x.esame))}` : tr("Senza una data")),
       conCrediti ? pezzo('prova', html(x.prova)) : '',
-      conCrediti ? pezzo('salita', `Prova di livello ${LIVELLO_PROVA[x.livelloProva]}`) : '',
-      tipo === 'precorso' ? '' : pezzo('bersaglio', `Obiettivo: ${html(minuscola(x.obiettivo))}${x.obiettivoVoto ? `, ${html(minuscola(x.obiettivoVoto))}` : ''}`),
-      pezzo('libro', `${plurale(x.capitoliNelProgramma, 'argomento', 'argomenti')} in programma${x.capitoliEsclusi ? ` su ${catalogo.capitoli.length}` : ''}${conCrediti ? ` · ${x.cfu} CFU${x.cfuDichiarati ? '' : ' (non indicati da te)'}` : ''}`),
+      conCrediti ? pezzo('salita', `${tr("Prova di livello")} ${LIVELLO_PROVA[x.livelloProva]}`) : '',
+      tipo === 'precorso' ? '' : pezzo('bersaglio', `${tr("Obiettivo:")} ${html(minuscola(x.obiettivo))}${x.obiettivoVoto ? `, ${html(minuscola(x.obiettivoVoto))}` : ''}`),
+      pezzo('libro', `${plurale(x.capitoliNelProgramma, tr("argomento"), tr("argomenti"))} ${tr("in programma")}${x.capitoliEsclusi ? ` ${tr("su")} ${catalogo.capitoli.length}` : ''}${conCrediti ? ` · ${x.cfu} CFU${x.cfuDichiarati ? '' : ` ${tr("(non indicati da te)")}`}` : ''}`),
     ].join('');
-    const aggiunti = x.aggiunti.length ? `<p class="pg-avviso">Aggiunti da te: ${html(x.aggiunti.join(', '))}. Non compaiono fra i titoli di ${html(catalogo.nome)}, quindi nel conto delle ore non ci sono.</p>` : '';
+    const aggiunti = x.aggiunti.length ? `<p class="pg-avviso">${tr("Aggiunti da te:")} ${html(x.aggiunti.join(', '))}${tr(". Non compaiono fra i titoli di")} ${html(catalogo.nome)}${tr(", quindi nel conto delle ore non ci sono.")}</p>` : '';
     const nota = String(p.nota || '').trim();
-    const precisazioni = nota ? `<section class="pe-precisazioni"><h3>Hai aggiunto</h3><p>«${html(nota)}»</p></section>` : '';
+    const precisazioni = nota ? `<section class="pe-precisazioni"><h3>${tr("Hai aggiunto")}</h3><p>«${html(nota)}»</p></section>` : '';
 
     // Il percorso: una strada da oggi alla prova. Su ogni tappa i simboli con il numero da raggiungere e le ore.
     const freccia = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const meta1 = (ic, n, cosa) => `<span class="pg-meta" title="${cosa}">${simbolo(G[ic])}<b>${n}</b><span class="pe-solo-lettori"> ${cosa}</span></span>`;
     const mete = (t) => {
-      if (t.tipo === 'prerequisiti') return `<details class="pg-elenco"><summary>${plurale(t.argomenti.length, 'argomento', 'argomenti')}${freccia}</summary><span>${html(t.argomenti.map((a, k) => (k ? minuscola(a) : a)).join(', '))}</span></details>`;
-      if (t.tipo === 'simulazioni') return `<span class="pg-meta">${simbolo(G.cronometro)}prove a tempo</span>`;
-      if (t.livello === 'so') return t.domande ? meta1('cronometro', t.domande, 'domande a tempo') : '';
+      if (t.tipo === 'prerequisiti') return `<details class="pg-elenco"><summary>${plurale(t.argomenti.length, tr("argomento"), tr("argomenti"))}${freccia}</summary><span>${html(t.argomenti.map((a, k) => (k ? minuscola(a) : a)).join(', '))}</span></details>`;
+      if (t.tipo === 'simulazioni') return `<span class="pg-meta">${simbolo(G.cronometro)}${tr("prove a tempo")}</span>`;
+      if (t.livello === 'so') return t.domande ? meta1('cronometro', t.domande, tr("domande a tempo")) : '';
       const paragrafi = catalogo.capitoli.find((c) => c.slug === t.slug)?.teoria?.length || 0;
-      return `${t.livello === 'errori' || !paragrafi ? '' : meta1('libro', paragrafi, 'paragrafi di teoria')}${meta1('scheda', t.schede, 'schede svolte')}${t.dafare ? meta1('matita', t.dafare, 'esercizi da fare') : ''}`;
+      return `${t.livello === 'errori' || !paragrafi ? '' : meta1('libro', paragrafi, tr("paragrafi di teoria"))}${meta1('scheda', t.schede, tr("schede svolte"))}${t.dafare ? meta1('matita', t.dafare, tr("esercizi da fare")) : ''}`;
     };
     const conDomande = x.tappe.some((t) => t.livello === 'so' && t.domande);
     const piuLunga = Math.max(...x.tappe.map((t) => t.minuti));
     let segnato = false;
-    const nodoProva = (dopo) => `<li class="pg-nodo ${dopo ? 'no' : 'ok'}"><span class="pg-n">${simbolo(G.bandiera)}</span><p><b>${nomeProva}</b>${x.esame ? ` · ${html(dataMese(x.esame))}` : ''}${dopo ? '<small>le tappe sotto restano fuori</small>' : ''}</p></li>`;
+    const nodoProva = (dopo) => `<li class="pg-nodo ${dopo ? 'no' : 'ok'}"><span class="pg-n">${simbolo(G.bandiera)}</span><p><b>${nomeProva}</b>${x.esame ? ` · ${html(dataMese(x.esame))}` : ''}${dopo ? `<small>${tr("le tappe sotto restano fuori")}</small>` : ''}</p></li>`;
     const strada = x.tappe
       .map((t, i) => {
         const date = !t.inizio ? '' : iso(t.inizio) === iso(t.fine) ? html(dataBreve(t.inizio)) : `${html(dataBreve(t.inizio))} – ${html(dataBreve(t.fine))}`;
@@ -576,9 +577,9 @@ export async function attivaPercorso(avvio, opzioni = {}) {
           <p class="pg-dx"><b>${ore(t.minuti)}</b>${date ? `<time>${date}</time>` : ''}</p></li>`;
       })
       .join('');
-    const arrivo = segnato ? '' : x.esame ? nodoProva(false) : `<li class="pg-nodo ok"><span class="pg-n">${simbolo(G.bandiera)}</span><p><b>Fine del percorso</b>${fine ? ` · ${html(dataMese(fine))}` : ''}</p></li>`;
+    const arrivo = segnato ? '' : x.esame ? nodoProva(false) : `<li class="pg-nodo ok"><span class="pg-n">${simbolo(G.bandiera)}</span><p><b>${tr("Fine del percorso")}</b>${fine ? ` · ${html(dataMese(fine))}` : ''}</p></li>`;
     // Le difficoltà indicate: che cosa la guida mette al centro; quella scritta a mano si riporta.
-    const centro = [x.blocchi.length ? `Al centro: ${html(elenco(x.blocchi.map((b) => b.insiste)))}` : '', x.bloccoScritto ? `«${html(x.bloccoScritto)}»` : '']
+    const centro = [x.blocchi.length ? `${tr("Al centro:")} ${html(elenco(x.blocchi.map((b) => b.insiste)))}` : '', x.bloccoScritto ? `«${html(x.bloccoScritto)}»` : '']
       .filter(Boolean)
       .map((t) => `<p class="pg-centro">${simbolo(G.centro)}${t}</p>`)
       .join('');
@@ -589,21 +590,21 @@ export async function attivaPercorso(avvio, opzioni = {}) {
       <div class="pg-ritmo"><p>${ritmo}</p></div>
       ${tasti}
       <div class="pg-ponte">
-        <section><h3>${simbolo(G.partenza)}Dove sei oggi</h3><ul>${oggi}</ul></section>
+        <section><h3>${simbolo(G.partenza)}${tr("Dove sei oggi")}</h3><ul>${oggi}</ul></section>
         <span class="pg-arco" aria-hidden="true"><svg viewBox="0 0 40 16" width="40" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h34M30 2l6 6-6 6"/></svg></span>
-        <section><h3>${simbolo(G.bandiera)}Dove devi arrivare</h3><ul>${meta}</ul></section>
+        <section><h3>${simbolo(G.bandiera)}${tr("Dove devi arrivare")}</h3><ul>${meta}</ul></section>
       </div>
       ${aggiunti}${precisazioni}
       <section class="pg-percorso">
-        <h3>${simbolo(G.strada)}Il tuo percorso<small>${x.tappe.length} tappe · ${plurale(servono, 'ora', 'ore')}</small></h3>
+        <h3>${simbolo(G.strada)}${tr("Il tuo percorso")}<small>${x.tappe.length} ${tr("tappe ·")} ${plurale(servono, tr("ora"), tr("ore"))}</small></h3>
         ${centro}
-        <p class="pg-legenda"><span>${simbolo(G.libro)}paragrafi di teoria</span><span>${simbolo(G.scheda)}schede svolte</span><span>${simbolo(G.matita)}esercizi da fare</span>${conDomande ? `<span>${simbolo(G.cronometro)}domande a tempo</span>` : ''}</p>
+        <p class="pg-legenda"><span>${simbolo(G.libro)}${tr("paragrafi di teoria")}</span><span>${simbolo(G.scheda)}${tr("schede svolte")}</span><span>${simbolo(G.matita)}${tr("esercizi da fare")}</span>${conDomande ? `<span>${simbolo(G.cronometro)}${tr("domande a tempo")}</span>` : ''}</p>
         <ol class="pg-strada">
-          <li class="pg-nodo via"><span class="pg-n">${simbolo(G.partenza)}</span><p><b>Oggi</b></p></li>
+          <li class="pg-nodo via"><span class="pg-n">${simbolo(G.partenza)}</span><p><b>${tr("Oggi")}</b></p></li>
           ${strada}${arrivo}
         </ol>
       </section>
-      ${possiede ? '' : '<p class="pg-vuoi">Vuoi seguire questo percorso?</p>'}`;
+      ${possiede ? '' : `<p class="pg-vuoi">${tr("Vuoi seguire questo percorso?")}</p>`}`;
   }
 
   /* ---------- Accesso completo ---------- */
@@ -612,28 +613,28 @@ export async function attivaPercorso(avvio, opzioni = {}) {
     const sc = scontoAttuale();
     const pr = prezzo(catalogo, { primoAcquisto, offerta: sc });
     const comprende = [
-      `la teoria di ${tot.capitoli} capitoli`,
-      `${tot.schede} schede svolte`,
-      tot.dafare ? `${tot.dafare} esercizi da fare` : '',
-      tot.domande ? `${tot.domande} domande a tempo` : '',
-      tot.domande ? { esame: 'la simulazione d’esame', verifica: 'la simulazione di verifica' }[tipo] || 'le simulazioni a tempo' : '',
-      catalogo.studioGuidato ? 'lo Studio guidato' : '',
+      `${tr("la teoria di")} ${tot.capitoli} ${tr("capitoli")}`,
+      `${tot.schede} ${tr("schede svolte")}`,
+      tot.dafare ? `${tot.dafare} ${tr("esercizi da fare")}` : '',
+      tot.domande ? `${tot.domande} ${tr("domande a tempo")}` : '',
+      tot.domande ? { esame: tr("la simulazione d’esame"), verifica: tr("la simulazione di verifica") }[tipo] || tr("le simulazioni a tempo") : '',
+      catalogo.studioGuidato ? tr("lo Studio guidato") : '',
     ].filter(Boolean);
-    const titolo = `Il percorso si segue con ${html(catalogo.nome)} completa${sc ? `, con il ${sc.percentuale}% di sconto` : ''}`;
+    const titolo = `${tr("Il percorso si segue con")} ${html(catalogo.nome)}${tr(" completa")}${sc ? `${tr(", con il")} ${sc.percentuale}${tr("% di sconto")}` : ''}`;
     return `
       <h2 id="pe-titolo" tabindex="-1">${titolo}</h2>
-      <p class="pe-sotto">${plurale(x.tappe.length, 'tappa', 'tappe')}, ${plurale(oreTonde(x.minutiNecessari), 'ora', 'ore')} di studio: teoria, schede svolte ed esercizi di ogni argomento.</p>
+      <p class="pe-sotto">${plurale(x.tappe.length, tr("tappa"), tr("tappe"))}, ${plurale(oreTonde(x.minutiNecessari), tr("ora"), tr("ore"))} ${tr("di studio: teoria, schede svolte ed esercizi di ogni argomento.")}</p>
       <div class="pe-cassa">
-        ${sc ? `<div class="pe-biglietto"><p><b>−${sc.percentuale}%</b></p><p class="pe-scade">Scade tra <b data-conto></b></p></div>` : ''}
+        ${sc ? `<div class="pe-biglietto"><p><b>−${sc.percentuale}%</b></p><p class="pe-scade">${tr("Scade tra")} <b data-conto></b></p></div>` : ''}
         <dl>
           <div><dt>${html(catalogo.titolo)}</dt><dd>${euro(pr.pieno)}</dd></div>
-          ${pr.perc ? `<div><dt>${pr.daOfferta ? 'Offerta riservata' : 'Sconto primo acquisto'} (${pr.perc}%)</dt><dd>−${euro(pr.sconto)}</dd></div>` : ''}
-          <div class="tot"><dt>Totale</dt><dd>${euro(pr.totale)}</dd></div>
+          ${pr.perc ? `<div><dt>${pr.daOfferta ? tr("Offerta riservata") : tr("Sconto primo acquisto")} (${pr.perc}%)</dt><dd>−${euro(pr.sconto)}</dd></div>` : ''}
+          <div class="tot"><dt>${tr("Totale")}</dt><dd>${euro(pr.totale)}</dd></div>
         </dl>
-        <p class="pe-cassa-nota">Pagamento unico, accesso senza scadenza.</p>
+        <p class="pe-cassa-nota">${tr("Pagamento unico, accesso senza scadenza.")}</p>
       </div>
-      <p class="pe-comprende">Comprende ${elenco(comprende)}.</p>
-      <p class="pe-confronto">Una lezione individuale di ${catalogo.lezioneMinuti === 60 || !catalogo.lezioneMinuti ? 'un’ora' : `${catalogo.lezioneMinuti} minuti`} costa ${euro(catalogo.lezione * 100)}.</p>`;
+      <p class="pe-comprende">${tr("Comprende")} ${elenco(comprende)}.</p>
+      <p class="pe-confronto">${tr("Una lezione individuale di")} ${catalogo.lezioneMinuti === 60 || !catalogo.lezioneMinuti ? tr("un’ora") : `${catalogo.lezioneMinuti} ${tr("minuti")}`} ${tr("costa")} ${euro(catalogo.lezione * 100)}.</p>`;
   }
 
   /* ---------- Disegno e passaggi ---------- */
@@ -655,8 +656,8 @@ export async function attivaPercorso(avvio, opzioni = {}) {
   let daRimedio = false;
   function disegna() {
     const i = FASI.indexOf(fase);
-    sezione.textContent = fase !== 'guida' ? SEZIONI[fase] : conCrediti ? `La tua guida per l’esame di ${catalogo.nome}` : `La tua guida · ${catalogo.nome}`;
-    passo.textContent = i < DOMANDE ? `${i + 1} di ${DOMANDE}` : '';
+    sezione.textContent = fase !== 'guida' ? SEZIONI[fase] : conCrediti ? `${tr("La tua guida per l’esame di")} ${catalogo.nome}` : `${tr("La tua guida ·")} ${catalogo.nome}`;
+    passo.textContent = i < DOMANDE ? `${i + 1} ${tr("di")} ${DOMANDE}` : '';
     const q = Math.min(1, (i + 1) / DOMANDE);
     barra.style.setProperty('--q', q);
     barra.setAttribute('aria-valuenow', Math.round(q * 100));
@@ -679,14 +680,14 @@ export async function attivaPercorso(avvio, opzioni = {}) {
     if (dialogo.open) corpo.querySelector('h2')?.focus({ preventScroll: true });
   }
   function aggiornaPiede() {
-    let testo = 'Continua',
+    let testo = tr("Continua"),
       nota = '';
-    if (fase === 'tempo') testo = 'Prepara la mia guida';
-    if (daRimedio && fase !== 'guida' && fase !== 'accesso') testo = 'Aggiorna la guida';
-    if (fase === 'guida') testo = possiede ? 'Chiudi' : 'Sì, lo voglio';
+    if (fase === 'tempo') testo = tr("Prepara la mia guida");
+    if (daRimedio && fase !== 'guida' && fase !== 'accesso') testo = tr("Aggiorna la guida");
+    if (fase === 'guida') testo = possiede ? tr("Chiudi") : tr("Sì, lo voglio");
     if (fase === 'accesso') {
-      testo = `Sblocca ${catalogo.nome} · ${euro(prezzo(catalogo, { primoAcquisto, offerta: scontoAttuale() }).totale)}`;
-      nota = '<button type="button" class="pe-link pe-resta" data-act="chiudi">Continuo con le schede gratuite</button>';
+      testo = `${tr("Sblocca")} ${catalogo.nome} · ${euro(prezzo(catalogo, { primoAcquisto, offerta: scontoAttuale() }).totale)}`;
+      nota = `<button type="button" class="pe-link pe-resta" data-act="chiudi">${tr("Continuo con le schede gratuite")}</button>`;
     }
     avanti.textContent = testo;
     avanti.disabled = completa[fase] ? !completa[fase]() : false;
@@ -844,7 +845,7 @@ export async function attivaPercorso(avvio, opzioni = {}) {
     if (fase === 'guida') return possiede ? dialogo.close() : vai('accesso');
     if (fase === 'accesso') {
       misura('acquisto');
-      const indirizzo = `/acquisto?${new URLSearchParams({ tipo: 'materia', slug: materia })}`;
+      const indirizzo = `${lingua === 'it' ? '' : '/' + lingua}/acquisto?${new URLSearchParams({ tipo: 'materia', slug: materia })}`;
       return opzioni.vaiA ? opzioni.vaiA(indirizzo) : location.assign(indirizzo);
     }
     return vai(FASI[FASI.indexOf(fase) + 1]);
@@ -863,14 +864,14 @@ export async function attivaPercorso(avvio, opzioni = {}) {
   const apri = avvio.querySelector('[data-pe-apri]');
   function aggiornaAvvio() {
     if (!p.fatto) {
-      etichetta.textContent = conCrediti ? `Una guida personale per l’esame di ${catalogo.nome}: ore di studio e tappe sul tuo programma` : `Una guida personale per ${tipo === 'test' || tipo === 'precorso' ? 'il ' : ''}${catalogo.nome}: ore di studio e tappe sui tuoi argomenti`;
-      apri.textContent = 'Prepara la guida';
+      etichetta.textContent = conCrediti ? `${tr("Una guida personale per l’esame di")} ${catalogo.nome}${tr(": ore di studio e tappe sul tuo programma")}` : `${tr("Una guida personale per")} ${tipo === 'test' || tipo === 'precorso' ? tr("il ") : ''}${catalogo.nome}${tr(": ore di studio e tappe sui tuoi argomenti")}`;
+      apri.textContent = tr("Prepara la guida");
       return;
     }
     const x = dx();
     const prima = x.tappe.find((t) => t.inizio);
-    etichetta.innerHTML = prima ? `La tua guida: ${ore(x.minutiNecessari)} in ${x.tappe.length} tappe. Si parte da <b>${html(prima.nome)}</b>.` : 'La tua guida';
-    apri.textContent = 'Apri la guida';
+    etichetta.innerHTML = prima ? `${tr("La tua guida:")} ${ore(x.minutiNecessari)} ${tr("in")} ${x.tappe.length} ${tr("tappe. Si parte da")} <b>${html(prima.nome)}</b>.` : tr("La tua guida");
+    apri.textContent = tr("Apri la guida");
   }
   aggiornaAvvio();
   avvio.hidden = false;
@@ -978,23 +979,23 @@ export async function attivaPercorso(avvio, opzioni = {}) {
       smetti();
       carta = document.createElement('aside');
       carta.className = 'pe-invito';
-      carta.setAttribute('aria-label', `Guida per ${catalogo.nome}`);
+      carta.setAttribute('aria-label', `${tr("Guida per")} ${catalogo.nome}`);
       const fino = TIPI[tipo].parole.al;
       const domanda = {
-        esame: catalogo.corsi?.length ? 'Hai un esame del semestre filtro?' : `Hai l’esame di ${html(catalogo.nome)}?`,
-        verifica: `Hai una verifica di ${html(catalogo.disciplina || 'matematica')}?`,
-        test: `Stai preparando il ${html(catalogo.nome)}?`,
-        concorso: 'Stai preparando un concorso?',
-        precorso: 'Stai per cominciare l’università?',
+        esame: catalogo.corsi?.length ? tr("Hai un esame del semestre filtro?") : `${tr("Hai l’esame di")} ${html(catalogo.nome)}?`,
+        verifica: `${tr("Hai una verifica di")} ${html(tr(catalogo.disciplina || 'matematica'))}?`,
+        test: `${tr("Stai preparando il")} ${html(catalogo.nome)}?`,
+        concorso: tr("Stai preparando un concorso?"),
+        precorso: tr("Stai per cominciare l’università?"),
       }[tipo];
       carta.innerHTML = `
         <p class="pe-invito-titolo">${domanda}</p>
         <p class="pe-invito-testo">${
           alLucchetto
-            ? `Prima di decidere, guarda quante ore di studio ti servono e quali tappe ti portano ${fino}.`
-            : `Ti preparo una guida personale: le ore di studio che ti servono e le tappe fino ${fino}.`
+            ? `${tr("Prima di decidere, guarda quante ore di studio ti servono e quali tappe ti portano")} ${fino}.`
+            : `${tr("Ti preparo una guida personale: le ore di studio che ti servono e le tappe fino")} ${fino}.`
         }</p>
-        <div><button type="button" class="pe-invito-si">Prepara la guida</button><button type="button" class="pe-invito-no">Non ora</button></div>`;
+        <div><button type="button" class="pe-invito-si">${tr("Prepara la guida")}</button><button type="button" class="pe-invito-no">${tr("Non ora")}</button></div>`;
       document.body.append(carta);
       misura('invito');
       carta.querySelector('.pe-invito-si').addEventListener('click', () => {

@@ -206,7 +206,7 @@ Let $\vec{u} \neq \vec{0}$ and $\vec{v}$ be two vectors. There exists a unique p
 $$
 \begin{cases}
 \vec{v} = \vec{v}_{\parallel} + \vec{v}_{\perp} \\[4pt]
-\vec{v}_{\parallel} = \lambda\,\vec{u} \ \text{ per qualche } \lambda \in \mathbb{R} \\[4pt]
+\vec{v}_{\parallel} = \lambda\,\vec{u} \ \text{ for some } \lambda \in \mathbb{R} \\[4pt]
 \vec{v}_{\perp} \cdot \vec{u} = 0
 \end{cases}
 $$
@@ -441,7 +441,7 @@ Three vectors $\vec{u}$, $\vec{v}$, $\vec{w}$ are called **coplanar** if, when a
 ::::teorema{#criterio-di-complanarita titolo="Coplanarity criterion"}
 Let $\vec{u}$, $\vec{v}$, $\vec{w}$ be vectors in space. Then
 $$
-\vec{u}, \vec{v}, \vec{w} \ \text{complanari}
+\vec{u}, \vec{v}, \vec{w} \ \text{coplanar}
 \quad\Longleftrightarrow\quad
 \vec{u} \cdot (\vec{v} \times \vec{w}) = 0 .
 $$

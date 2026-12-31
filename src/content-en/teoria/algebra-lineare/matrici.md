@@ -794,7 +794,7 @@ $$
 Let $A \in M_n(\mathbb{R})$ be invertible. The equations in the unknown $X$
 $$
 AX = B
-\qquad \text{e} \qquad
+\qquad \text{and} \qquad
 XA = B
 $$
 have respectively the unique solutions $X = A^{-1} B$ and $X = B A^{-1}$: in the first case one multiplies on the left by $A^{-1}$, in the second on the right, and the two results are in general different because the product is not commutative. For $AX = B$ one can avoid computing $A^{-1}$ by reducing the augmented matrix $\left( A \mid B \right)$ to $\left( I_n \mid X \right)$, by the same argument as in the Gauss-Jordan theorem. When $A$ is *not* invertible, one writes $X$ with unknown entries and solves the resulting linear system; the solutions may not exist or may be infinitely many.

@@ -60,7 +60,7 @@ This construction is called the **tip-to-tail rule**. Moving a vector to constru
 
 A path that runs $3\,\mathrm{m}$ east and then $4\,\mathrm{m}$ north ends northeast of the starting point. The distance traveled is $7\,\mathrm{m}$, while the length of the arrow from start to finish is $5\,\mathrm{m}$. The two quantities describe different aspects of the path.
 
-::grafico{vettori="0,0,3,0,A;3,0,3,4,B;0,0,3,4,R" uguale=1 xmin=-1 xmax=5 ymin=-1 ymax=6 nomi="est,nord" titolo="Sum of a displacement of $3\,\mathrm{m}$ east and a displacement of $4\,\mathrm{m}$ north. Each unit on the axes represents $1\,\mathrm{m}$."}
+::grafico{vettori="0,0,3,0,A;3,0,3,4,B;0,0,3,4,R" uguale=1 xmin=-1 xmax=5 ymin=-1 ymax=6 nomi="east,north" titolo="Sum of a displacement of $3\,\mathrm{m}$ east and a displacement of $4\,\mathrm{m}$ north. Each unit on the axes represents $1\,\mathrm{m}$."}
 :::
 
 ::::teorema{#somma-perpendicolare titolo="Sum of perpendicular vectors"}

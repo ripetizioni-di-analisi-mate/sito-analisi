@@ -331,7 +331,7 @@ Let a conic be given with $I_3 = 0$.
 To write the two lines, factor the polynomial, for example by solving the equation as a quadratic equation in one of the two variables, whose discriminant turns out to be a perfect square.
 
 :::dimostrazione
-If $I_2 \neq 0$, the canonical form is $\lambda_1 X^2 + \lambda_2 Y^2 = 0$. With eigenvalues of opposite signs the left-hand side factors as $\left( \sqrt{|\lambda_1|}\, X - \sqrt{|\lambda_2|}\, Y \right)\left( \sqrt{|\lambda_1|}\, X + \sqrt{|\lambda_2|}\, Y \right)$, a product of two real linear factors; with eigenvalues of the same sign the only real solution is $X = Y = 0$. If $I_2 = 0$, with the rotation used for the parabola the equation becomes $I_1 Y^2 + 2\beta X + 2\gamma Y + \delta = 0$ with $-I_1 \beta^2 = I_3 = 0$, hence $\beta = 0$ and the equation $I_1 Y^2 + 2\gamma Y + \delta = 0$ contains only $Y$; its two roots, real and distinct, coincident, or complex, give two lines $Y = \text{costante}$.
+If $I_2 \neq 0$, the canonical form is $\lambda_1 X^2 + \lambda_2 Y^2 = 0$. With eigenvalues of opposite signs the left-hand side factors as $\left( \sqrt{|\lambda_1|}\, X - \sqrt{|\lambda_2|}\, Y \right)\left( \sqrt{|\lambda_1|}\, X + \sqrt{|\lambda_2|}\, Y \right)$, a product of two real linear factors; with eigenvalues of the same sign the only real solution is $X = Y = 0$. If $I_2 = 0$, with the rotation used for the parabola the equation becomes $I_1 Y^2 + 2\beta X + 2\gamma Y + \delta = 0$ with $-I_1 \beta^2 = I_3 = 0$, hence $\beta = 0$ and the equation $I_1 Y^2 + 2\gamma Y + \delta = 0$ contains only $Y$; its two roots, real and distinct, coincident, or complex, give two lines $Y = \text{constant}$.
 :::
 ::::
 
@@ -411,9 +411,9 @@ The proof repeats the one for conics with the matrix of the orientation-preservi
 The non-degenerate quadrics, in canonical form with $a, b, c > 0$, are the following.
 
 - **Ellipsoid**: $\dfrac{X^2}{a^2} + \dfrac{Y^2}{b^2} + \dfrac{Z^2}{c^2} = 1$; the sections by planes parallel to the coordinate planes are ellipses, or a single point or the empty set for the planes farther from the center. If two semi-axes are equal it is an ellipsoid of revolution, if all three are equal it is a sphere.
-- **Hyperboloid of one sheet**: $\dfrac{X^2}{a^2} + \dfrac{Y^2}{b^2} - \dfrac{Z^2}{c^2} = 1$; the sections with $Z = \text{costante}$ are ellipses, those with $X = 0$ or $Y = 0$ are hyperbolas. It is a connected surface.
+- **Hyperboloid of one sheet**: $\dfrac{X^2}{a^2} + \dfrac{Y^2}{b^2} - \dfrac{Z^2}{c^2} = 1$; the sections with $Z = \text{constant}$ are ellipses, those with $X = 0$ or $Y = 0$ are hyperbolas. It is a connected surface.
 - **Hyperboloid of two sheets**: $\dfrac{X^2}{a^2} + \dfrac{Y^2}{b^2} - \dfrac{Z^2}{c^2} = -1$; it has no points with $|Z| < c$, so it consists of two separate parts.
-- **Elliptic paraboloid**: $\dfrac{X^2}{a^2} + \dfrac{Y^2}{b^2} = 2Z$; the sections with $Z = \text{costante} > 0$ are ellipses.
+- **Elliptic paraboloid**: $\dfrac{X^2}{a^2} + \dfrac{Y^2}{b^2} = 2Z$; the sections with $Z = \text{constant} > 0$ are ellipses.
 - **Hyperbolic paraboloid** (saddle): $\dfrac{X^2}{a^2} - \dfrac{Y^2}{b^2} = 2Z$; the sections with $X = 0$ and with $Y = 0$ are parabolas opening in opposite directions.
 
 There is also the imaginary ellipsoid $\dfrac{X^2}{a^2} + \dfrac{Y^2}{b^2} + \dfrac{Z^2}{c^2} = -1$, with no real points.

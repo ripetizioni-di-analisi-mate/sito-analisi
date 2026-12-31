@@ -93,7 +93,7 @@ export function prossimaAttivita(dati, catalogo, lingua = 'it') {
     testo: ultima.domande ? domande : (es ? 'Continuar estudiando' : en ? 'Continue studying' : 'Riprendi lo studio'),
   };
   return {
-    href: es ? '/es' : `${en ? '/en' : ''}/domande-a-tempo`,
+    href: `${es ? '/es' : en ? '/en' : ''}/domande-a-tempo`,
     testo: es ? 'Elige un tema para empezar' : en ? 'Choose a topic and start' : 'Scegli un argomento e inizia',
   };
 }

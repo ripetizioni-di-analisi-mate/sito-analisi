@@ -123,9 +123,9 @@ If $g$ is continuous on $[a, b]$ and differentiable on $(a, b)$, there exists $c
 :::osservazione
 The condition of the theorem is *sufficient* and the converse is **false**: there exist functions that are differentiable at a point with partial derivatives discontinuous at that point, such as $f(x, y) = (x^2 + y^2) \sin \dfrac{1}{\sqrt{x^2 + y^2}}$ extended with $f(0,0) = 0$, which is differentiable at the origin with zero differential. The scheme of implications between the notions of this chapter is therefore
 $$
-C^1 \implies \text{differenziabile} \implies \text{continua},
+C^1 \implies \text{differentiable} \implies \text{continuous},
 \qquad
-\text{differenziabile} \implies \text{derivabile},
+\text{differentiable} \implies \text{partial derivatives exist},
 $$
 and *none* of the arrows can be reversed, as the counterexamples of this chapter show.
 :::
@@ -212,6 +212,46 @@ $$
 The **direct check** confirms the result: $F(t) = t^2 \cdot 9t^2 = 9t^4$, so $F'(t) = 36 t^3$.
 :::
 
+::::teorema{#teorema-del-valor-medio titolo="Mean value theorem"}
+Let $f$ be differentiable on the open set $A \subseteq \mathbb{R}^2$, and let $P$ and $Q$ be distinct points such that the line segment joining $P$ and $Q$ lies in $A$. Then there is a point $C$ in the interior of the segment such that
+$$
+f(Q) - f(P) = \nabla f(C) \cdot (Q - P) .
+$$
+Consequently, if $\|\nabla f\| \leq M$ at every point of the segment, we have the inequality
+$$
+|f(Q) - f(P)| \leq M\, \|Q - P\| ,
+$$
+known as the **mean value inequality**. This theorem extends the mean value theorem from Calculus 1 to functions of several variables. It uses the gradient to bound the change in $f$ between two points.
+
+:::dimostrazione
+We reduce the problem to one variable by restricting $f$ to the segment. Set $F(t) = f\bigl(P + t\,(Q - P)\bigr)$ for $t \in [0, 1]$, so that $F(0) = f(P)$ and $F(1) = f(Q)$. By the **chain rule**, $F$ is differentiable and
+$$
+F'(t) = \nabla f\bigl(P + t\,(Q - P)\bigr) \cdot (Q - P) .
+$$
+Applying the **mean value theorem** to $F$ on $[0, 1]$ gives $t_0 \in (0, 1)$ with $F(1) - F(0) = F'(t_0)$. Setting $C = P + t_0\,(Q - P)$ yields the stated equality. The inequality follows from the **Cauchy-Schwarz inequality**, since $|\nabla f(C) \cdot (Q - P)| \leq \|\nabla f(C)\|\, \|Q - P\| \leq M\, \|Q - P\|$.
+:::
+::::
+
+:::attenzione
+The equality in the mean value theorem need not hold for vector-valued functions. The function $\gamma(t) = (\cos t, \sin t)$ satisfies $\gamma(2\pi) - \gamma(0) = (0, 0)$, yet $\gamma'(t) = (-\sin t, \cos t)$ has norm $1$ for every $t$ and hence never vanishes. Thus there is no $t_0$ such that $\gamma(2\pi) - \gamma(0) = 2\pi\, \gamma'(t_0)$. For vector-valued functions, *only* the mean value inequality remains valid in general.
+:::
+
+::::teorema{#gradiente-nullo titolo="Functions with zero gradient"}
+Let $f$ be differentiable on a **connected** open set $A \subseteq \mathbb{R}^2$. If $\nabla f(x, y) = (0, 0)$ for every $(x, y) \in A$, then $f$ is **constant** on $A$. This extends the result from Calculus 1 on functions with zero derivative on an interval. It also shows that two potentials of the same vector field differ by a constant.
+
+:::dimostrazione
+We apply the mean value theorem along a polygonal path joining two points. Any two points $P$ and $Q$ in a connected open set can be joined by a polygonal path contained in $A$ with vertices $P = P_0, P_1, \dots, P_m = Q$. We use this property of connected open sets without proof. On each segment from $P_{i-1}$ to $P_i$, the **mean value theorem** gives
+$$
+f(P_i) - f(P_{i-1}) = \nabla f(C_i) \cdot (P_i - P_{i-1}) = 0 ,
+$$
+because the gradient is zero everywhere. Hence $f(P_0) = f(P_1) = \dots = f(P_m)$, that is, $f(P) = f(Q)$.
+:::
+::::
+
+:::attenzione
+Without connectedness the conclusion can fail. The open set $A = \{ (x, y) : x \neq 0 \}$ consists of two disjoint half-planes. The function that equals $1$ for $x > 0$ and $-1$ for $x < 0$ has zero gradient everywhere but is not constant.
+:::
+
 ## Second derivatives and Hessian matrix
 
 :::definizione{#derivate-parziali-seconde titolo="Second partial derivatives"}
@@ -225,13 +265,33 @@ $$
 In the symbol $f_{xy}$ one differentiates first with respect to $x$ and then with respect to $y$; $f_{xy}$ and $f_{yx}$ are called **mixed second derivatives**. $f$ is **of class** $C^2(A)$ if *all* the second derivatives exist and are continuous on $A$. The second derivatives describe the curvature of the graph and appear in the Taylor formula and in the study of maxima and minima.
 :::
 
-:::teorema{#teorema-di-schwarz titolo="Schwarz's theorem"}
+::::teorema{#teorema-di-schwarz titolo="Schwarz's theorem"}
 If the mixed second derivatives $f_{xy}$ and $f_{yx}$ exist in a neighborhood of $(x_0, y_0)$ and are continuous at $(x_0, y_0)$, then
 $$
 f_{xy}(x_0, y_0) = f_{yx}(x_0, y_0).
 $$
-In particular, for a function of class $C^2$ the **order of differentiation** does *not* matter. In the exercises the theorem halves the computations, since of the four second derivatives three are enough, and in exercises with regular functions the comparison between $f_{xy}$ and $f_{yx}$ serves as a **check on the computations**. The proof applies the mean value theorem twice to the double increment $f(x_0 + h, y_0 + k) - f(x_0 + h, y_0) - f(x_0, y_0 + k) + f(x_0, y_0)$, and we refer to the reference texts.
+In particular, for a function of class $C^2$ the **order of differentiation** does *not* matter. In practice, we only need to compute three of the four second partial derivatives. For smooth functions, comparing $f_{xy}$ and $f_{yx}$ provides a useful **check on the calculations**.
+
+:::dimostrazione
+We express the same double increment in two ways, each time applying the mean value theorem twice. For sufficiently small $h \neq 0$ and $k \neq 0$, set
+$$
+\Delta(h, k) = f(x_0 + h, y_0 + k) - f(x_0 + h, y_0) - f(x_0, y_0 + k) + f(x_0, y_0) .
+$$
+Taking $\varphi(x) = f(x, y_0 + k) - f(x, y_0)$ gives $\Delta(h, k) = \varphi(x_0 + h) - \varphi(x_0)$. By the **mean value theorem**, there exists $\xi$ between $x_0$ and $x_0 + h$ such that
+$$
+\Delta(h, k) = h\, \varphi'(\xi) = h \bigl[ f_x(\xi, y_0 + k) - f_x(\xi, y_0) \bigr] .
+$$
+Applying the mean value theorem again to $y \mapsto f_x(\xi, y)$ gives $\eta$ between $y_0$ and $y_0 + k$ with
+$$
+\Delta(h, k) = h\, k\, f_{xy}(\xi, \eta) .
+$$
+Now interchange the roles of the variables. Taking $\psi(y) = f(x_0 + h, y) - f(x_0, y)$ gives $\Delta(h, k) = \psi(y_0 + k) - \psi(y_0)$. Applying the mean value theorem twice yields a point $(\xi', \eta')$, with $\xi'$ between $x_0$ and $x_0 + h$ and $\eta'$ between $y_0$ and $y_0 + k$, such that
+$$
+\Delta(h, k) = h\, k\, f_{yx}(\xi', \eta') .
+$$
+Since $h k \neq 0$, comparing the two expressions gives $f_{xy}(\xi, \eta) = f_{yx}(\xi', \eta')$. As $(h, k) \to (0, 0)$, the points $(\xi, \eta)$ and $(\xi', \eta')$ tend to $(x_0, y_0)$. The mixed partial derivatives are continuous at $(x_0, y_0)$, so passing to the limit gives $f_{xy}(x_0, y_0) = f_{yx}(x_0, y_0)$.
 :::
+::::
 
 :::definizione{#matrice-hessiana titolo="Hessian matrix"}
 If $f$ has all its second derivatives at $(x_0, y_0)$, the **Hessian matrix** of $f$ at $(x_0, y_0)$ is

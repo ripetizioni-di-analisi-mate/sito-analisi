@@ -11,7 +11,7 @@ const cursos = MATERIE_GRUPPI.map((m) => ({ slug: m.slug, titulo: MATERIE_ES[m.s
 ---
 <Base lingua="es" titolo="Cursos en grupo" percorso={[{ titolo: 'Cursos en grupo' }]}
   descrizione="Cursos en grupo de Cálculo I, Cálculo II y Matemáticas para Economía con Carmine Tornincasa. Clases en línea en italiano, con grabaciones y un programa basado en exámenes anteriores."
-  seo={{ titolo: 'Cursos en grupo en italiano | Ripetizioni di Analisi', soloQuestaLingua: true, senzaInglese: true }}>
+  seo={{ titolo: 'Cursos en grupo en italiano | Ripetizioni di Analisi' }}>
   <StileLezioni />
   <div class="prenota gruppi">
     <p class="sopratitolo">Clases en directo por internet</p>
@@ -58,7 +58,7 @@ const cursos = MATERIE_GRUPPI.map((m) => ({ slug: m.slug, titulo: MATERIE_ES[m.s
         <label class="largo"><span>Notas <small>opcional</small></span><textarea name="note" maxlength="800" placeholder="Por ejemplo, los temas que más te cuestan o las convocatorias a las que quieres presentarte"></textarea></label>
         <label class="largo"><span>Exámenes anteriores <small>opcional, hasta {FILE_GRUPPI.maxFile} archivos PDF o fotos</small></span><span class="bottone-secondario archivos"><span id="nombre-archivos">Seleccionar archivos</span><input name="tracce" type="file" multiple accept="application/pdf,image/*" /></span></label>
       </div>
-      <p class="nota-termini">Usamos tus datos para organizar el curso y crear el grupo de WhatsApp. Consulta la <a href="/privacy?lingua=it">política de privacidad (en italiano)</a>.</p>
+      <p class="nota-termini">Usamos tus datos para organizar el curso y crear el grupo de WhatsApp. Consulta la <a href="/es/privacy">política de privacidad</a>.</p>
       <div class="tasti"><button type="submit" class="bottone-primario" id="invia">Inscribirme</button></div>
       <p class="esito-modulo" id="esito" role="status"></p>
     </form>

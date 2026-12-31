@@ -50,6 +50,16 @@ export const MATERIE_ES: Record<string, [string, string]> = {
 };
 
 export const ARGOMENTI_ES: Record<string, string> = {
+  'tolc-e/numeri-percentuali-potenze-e-radici': 'Matemáticas · Números, porcentajes, potencias y raíces',
+  'tolc-e/polinomi-e-calcolo-letterale': 'Matemáticas · Polinomios y expresiones algebraicas',
+  'tolc-e/equazioni-disequazioni-e-sistemi': 'Matemáticas · Ecuaciones, inecuaciones y sistemas',
+  'tolc-e/esponenziali-e-logaritmi': 'Matemáticas · Exponenciales y logaritmos',
+  'tolc-e/geometria-analitica': 'Matemáticas · Geometría analítica',
+  'tolc-e/geometria-piana-e-solida': 'Matemáticas · Geometría plana y del espacio',
+  'tolc-e/funzioni-e-grafici': 'Matemáticas · Funciones y gráficas',
+  'tolc-e/logica': 'Lógica',
+  'tolc-e/comprensione-verbale': 'Comprensión lectora',
+  'tolc-e/inglese': 'Inglés',
   'tiec/insiemi-numeri-e-percentuali': 'Matemáticas · Conjuntos, números y porcentajes',
   'tiec/potenze-esponenziali-e-logaritmi': 'Matemáticas · Potencias, exponenciales y logaritmos',
   'tiec/calcolo-letterale-e-frazioni-algebriche': 'Matemáticas · Expresiones y fracciones algebraicas',

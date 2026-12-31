@@ -9,6 +9,7 @@
 // Le materie a pagamento sono quelle elencate in src/data/prezzi.json.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { MATERIE_EN } from '../src/data/materie-en.ts';
 import { MATERIE_ES, ARGOMENTI_ES } from '../src/data/materie-es.ts';
 import { MATERIE_FR, ARGOMENTI_FR } from '../src/data/materie-fr.ts';
 import { MATERIE_DE, ARGOMENTI_DE } from '../src/data/materie-de.ts';
@@ -38,8 +39,13 @@ function perMateria(file, inizio, campoTitolo, voceArgomento) {
   return { titoli, argomenti };
 }
 const DATI_IT = perMateria('../src/data/materie.ts', /^ {4}slug: '([a-z0-9-]+)',$/m, /^ {4}titolo: '([^']*)'/m, /\{ slug: '([a-z0-9-]+)', titolo: '[^']*', breve: '([^']*)' \}/g);
-const DATI_EN = perMateria('../src/data/materie-en.ts', /^ {2}'?([a-z0-9-]+)'?: \{$/m, /^ {4}titolo: '([^']*)'/m, /^ {6}'?([a-z0-9-]+)'?: \{ titolo: '[^']*', breve: '([^']*)' \}/gm);
-const BREVE_EN = nomiBrevi('../src/data/materie-en.ts', /^ {2}'?([a-z0-9-]+)'?: \{\s*titolo: '[^']*',\s*breve: '([^']*)'/gm);
+const DATI_EN = {
+  titoli: Object.fromEntries(Object.entries(MATERIE_EN).map(([slug, m]) => [slug, m.titolo])),
+  argomenti: Object.fromEntries(Object.entries(MATERIE_EN).map(([slug, m]) => [slug,
+    Object.fromEntries(Object.entries(m.argomenti).map(([id, a]) => [id, a.breve])),
+  ])),
+};
+const BREVE_EN = Object.fromEntries(Object.entries(MATERIE_EN).map(([slug, m]) => [slug, m.breve]));
 const contaPagine = (cartella) => (existsSync(cartella) ? readdirSync(cartella).filter((f) => /^\d+\.html$/.test(f)).length : 0);
 // Testo del titolo di un paragrafo: si tiene l'HTML interno dell'<h2> (anche le formule), senza l'eventuale ancora.
 const titoloH2 = (html, da) => html.slice(html.indexOf('>', da) + 1, html.indexOf('</h2>', da)).replace(/<a class="ancora"[\s\S]*?<\/a>/g, '').trim();
@@ -127,28 +133,28 @@ const LINGUE = [
   { pref: '/en', sblocca: 'Unlock now',
     breve: BREVE_EN, nomi: DATI_EN.titoli, argomenti: DATI_EN.argomenti, fine: 'End of the free preview',
     titolo: (n) => (n === 1 ? 'The theory of this topic continues with one more section' : `The theory of this topic continues with ${n} more sections`),
-    resto: (schede, esercizi) => `Full access also includes the other ${schede} worked example${schede === 1 ? '' : 's'} of this topic and the solutions of the ${esercizi} practice exercises.`,
+    resto: (schede, esercizi) => `Full access also includes the remaining ${schede} sheet${schede === 1 ? '' : 's'} of worked examples for this topic and solutions to all ${esercizi} practice exercises.`,
     restoAnteprimaUnica: (schede) => `Full access includes the ${schede === 1 ? 'worked sheet' : `${schede} worked sheets`} for this topic.`,
     tasto: (nome, prezzo) => `Unlock ${nome} · €${prezzo}`,
-    gratis: (url) => `Read the first ${SCHEDE_LIBERE} <a href="${url}">worked examples</a> in this chapter for free.`,
+    gratis: (url) => `Read the first ${SCHEDE_LIBERE} <a href="${url}">sheets of worked examples</a> in this chapter for free.`,
     riservata: 'Solution available to those who have unlocked the subject.', soluzione: 'Full course access includes the worked solution to this exercise.',
-    svolgimento: 'Step-by-step solution in full access.',
+    svolgimento: 'Full access includes the step-by-step solution.',
     dimostrazione: 'The proof is available to those who have unlocked the subject.',
     schedaSopra: 'Part of full access',
     schedaTitolo: (titolo) => `You can read the problems for free. Full access to ${titolo} includes the worked solutions.`,
-    schedaResto: (schede, argomenti, esercizi) => `The first ${SCHEDE_LIBERE} worked examples of each topic are free. Full access includes all ${schede} worked examples, the complete theory of the ${argomenti} topic${argomenti === 1 ? '' : 's'} and the solutions of the ${esercizi} practice exercises.`,
+    schedaResto: (schede, argomenti, esercizi) => `The first ${SCHEDE_LIBERE} sheets of worked examples for each topic are free. Full access includes all ${schede} sheets, the complete theory for ${argomenti} topic${argomenti === 1 ? '' : 's'} and solutions to all ${esercizi} practice exercises.`,
     schedaRestoAnteprimaUnica: (schede, argomenti) => `Full access includes all ${schede} worked sheets, the theory for all ${argomenti} topics and all timed questions.`,
     schedaGratis: (arg) => `Free worked sheet for ${arg} →`,
     schedeGratis: (arg) => `Free worked examples on ${arg} →`,
     acc: { sblocca: 'Create a free account',
-      resto: (schede, esercizi) => `With a free account you can also read the other sections, the other ${schede} worked example${schede === 1 ? '' : 's'} of this topic and the solutions of the ${esercizi} practice exercises.`,
+      resto: (schede, esercizi) => `A free account gives you the rest of the theory, the remaining ${schede} sheet${schede === 1 ? '' : 's'} of worked examples for this topic and solutions to all ${esercizi} practice exercises.`,
       tasto: () => 'Create a free account',
       riservata: 'Solution available with a free account.', soluzione: 'The full solution of this exercise is available with a free account.',
       svolgimento: 'Step-by-step solution with a free account.',
       dimostrazione: 'The proof is available with a free account.',
       schedaSopra: 'Free with an account',
-      schedaTitolo: (titolo) => `You can read the problems for free; the worked solutions of ${titolo} are available with a free account`,
-      schedaResto: (schede, argomenti, esercizi) => `The first ${SCHEDE_LIBERE} worked examples of each topic are open. A free account gives you all ${schede} worked examples, the complete theory of the ${argomenti} topics and the solutions of the ${esercizi} practice exercises.`,
+      schedaTitolo: (titolo) => `You can read the problems here. Create a free account to see the worked solutions for ${titolo}.`,
+      schedaResto: (schede, argomenti, esercizi) => `You can read the first ${SCHEDE_LIBERE} sheets of worked examples for each topic without an account. A free account gives you all ${schede} sheets, the complete theory for ${argomenti} topics and solutions to all ${esercizi} practice exercises.`,
       gia: (href) => `<p class="velo-gratis">Already have an account? <a href="${href}">Log in</a></p>` },
   },
   { pref: '/es', sblocca: 'Acceso completo',
@@ -161,7 +167,7 @@ const LINGUE = [
     resto: () => 'El acceso completo incluye la teoría de este tema y las soluciones de los ejercicios.',
     restoAnteprimaUnica: () => 'El acceso completo incluye los ejercicios resueltos de este tema.',
     tasto: (nombre, precio) => `Acceso a ${nombre} por ${precio} €`,
-    gratis: (url) => `Puedes consultar las primeras fichas gratis en <a href="${url}">Ejercicios resueltos</a>.`,
+    gratis: (url) => `Puedes consultar gratis las ${SCHEDE_LIBERE} primeras fichas en <a href="${url}">Ejercicios resueltos</a>.`,
     riservata: 'Solución incluida en el acceso completo.',
     soluzione: 'La solución de este ejercicio está incluida en el acceso completo.',
     svolgimento: 'Solución paso a paso incluida en el acceso completo.',

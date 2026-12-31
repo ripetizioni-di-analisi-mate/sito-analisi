@@ -1,5 +1,5 @@
 // Soli corsi pubblicati con tutte le sezioni in spagnolo.
-export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-2', 'analisi-3', 'fisica-1', 'fisica-2', 'matematica-superiori-1', 'matematica-superiori-2', 'matematica-superiori-3', 'fisica-superiori-1', 'fisica-superiori-2', 'fisica-superiori-3', 'fisica-superiori-4', 'fisica-superiori-5', 'matematica-superiori-4', 'matematica-superiori-5', 'algebra-lineare', 'statistica', 'matematica-generale', 'precorso', 'fisica-zero', 'matematica-da-zero', 'statica', 'meccanica-razionale', 'scienza-delle-costruzioni', 'idraulica', 'matematica-finanziaria', 'matematica-semestre-filtro', 'fisica-semestre-filtro', 'matematica-concorsi', 'logica-concorsi', 'tiec', 'test-bocconi', 'tolc-i', 'tolc-s'];
+export const MATERIE_ES_COMPLETE = ['analisi-1', 'analisi-2', 'analisi-3', 'fisica-1', 'fisica-2', 'matematica-superiori-1', 'matematica-superiori-2', 'matematica-superiori-3', 'fisica-superiori-1', 'fisica-superiori-2', 'fisica-superiori-3', 'fisica-superiori-4', 'fisica-superiori-5', 'matematica-superiori-4', 'matematica-superiori-5', 'algebra-lineare', 'statistica', 'matematica-generale', 'precorso', 'fisica-zero', 'matematica-da-zero', 'statica', 'meccanica-razionale', 'scienza-delle-costruzioni', 'idraulica', 'matematica-finanziaria', 'matematica-semestre-filtro', 'fisica-semestre-filtro', 'matematica-concorsi', 'logica-concorsi', 'tiec', 'test-bocconi', 'tolc-i', 'tolc-e', 'tolc-s'];
 
 const numeri = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const capitolo = (svolti, esercizi, quiz) => ({
@@ -7,6 +7,16 @@ const capitolo = (svolti, esercizi, quiz) => ({
 });
 
 export const MATERIALI_ES = {
+  'tolc-e/numeri-percentuali-potenze-e-radici': capitolo(8, 14, 90),
+  'tolc-e/polinomi-e-calcolo-letterale': capitolo(8, 14, 90),
+  'tolc-e/equazioni-disequazioni-e-sistemi': capitolo(8, 14, 90),
+  'tolc-e/esponenziali-e-logaritmi': capitolo(8, 14, 90),
+  'tolc-e/geometria-analitica': capitolo(8, 14, 90),
+  'tolc-e/geometria-piana-e-solida': capitolo(8, 14, 90),
+  'tolc-e/funzioni-e-grafici': capitolo(8, 14, 90),
+  'tolc-e/logica': capitolo(8, 14, 90),
+  'tolc-e/comprensione-verbale': capitolo(8, 14, 90),
+  'tolc-e/inglese': capitolo(8, 14, 90),
   'analisi-3/successioni-e-serie-di-funzioni': capitolo(7, 14, 90),
   'analisi-3/serie-di-potenze': capitolo(8, 14, 90),
   'analisi-3/serie-di-fourier': capitolo(6, 12, 90),

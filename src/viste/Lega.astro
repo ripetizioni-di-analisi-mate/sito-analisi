@@ -2,62 +2,66 @@
 // Lega della settimana: classifica del gruppo dello studente (fino a 30 studenti della stessa lega),
 // con l'EXP guadagnato da lunedì. Dati da /api/lega (worker/sfide.mjs).
 import Base from '../layouts/Base.astro';
-import { LEGHE as LEGHE_IT, LEGHE_ES, LEGA_GRUPPO, quoteLega } from '../data/sfide';
-interface Props { lingua?: 'it' | 'es' }
+import { LEGHE as LEGHE_IT, LEGHE_ES, LEGHE_EN, LEGA_GRUPPO, quoteLega } from '../data/sfide';
+interface Props { lingua?: 'it' | 'es' | 'en' }
 const { lingua = 'it' } = Astro.props;
-const es = lingua === 'es';
-const LEGHE = es ? LEGHE_ES : LEGHE_IT;
-const titolo = es ? 'Liga de la semana' : 'Lega della settimana';
+const es = lingua === 'es', en = lingua === 'en';
+const LEGHE = en ? LEGHE_EN : es ? LEGHE_ES : LEGHE_IT;
+const titolo = en ? 'Weekly league' : es ? 'Liga de la semana' : 'Lega della settimana';
 const q = quoteLega(LEGA_GRUPPO, 4);
 ---
-<Base titolo={titolo} descrizione={es ? "Clasificación semanal de estudiantes en diez ligas con grupos de hasta treinta participantes. Los primeros ascienden y los últimos descienden." : "La classifica settimanale degli studenti: dieci leghe, gruppi di trenta, i primi salgono e gli ultimi scendono."} percorso={[{ titolo }]}
-  lingua={lingua} seo={{ noindex: true, senzaInglese: true }}>
+<Base titolo={titolo} descrizione={en ? "Weekly standings in ten leagues, with up to thirty students per group. The top students move up and those at the bottom move down." : es ? "Clasificación semanal de estudiantes en diez ligas con grupos de hasta treinta participantes. Los primeros ascienden y los últimos descienden." : "La classifica settimanale degli studenti: dieci leghe, gruppi di trenta, i primi salgono e gli ultimi scendono."} percorso={[{ titolo }]}
+  lingua={lingua} seo={{ noindex: true }}>
   <div class="lega" data-leghe={JSON.stringify(LEGHE)}>
     <div class="lega-barra">
       <p class="sopratitolo">{titolo}</p>
       <div class="lega-gm" hidden>
-        <button type="button" class="lega-gm-apri" aria-label={es ? "Abrir los controles de GM" : "Apri i comandi GM"} aria-expanded="false" aria-controls="lega-gm-pannello">GM</button>
-        <div class="lega-gm-pannello" id="lega-gm-pannello" role="group" aria-label={es ? "Controles de GM" : "Comandi GM"} hidden>
-          <div class="lega-gm-titolo"><strong>{es ? "Ver una liga" : "Visualizza una lega"}</strong><button type="button" class="lega-gm-chiudi" aria-label={es ? "Cerrar los controles de GM" : "Chiudi i comandi GM"}>×</button></div>
-          <label>{es ? "Liga" : "Lega"}<select id="lega-gm-lega"><option value="mia">{es ? "Mi liga" : "La mia lega"}</option>{LEGHE.map((nome, i) => <option value={i}>{nome}</option>)}</select></label>
-          <label class="lega-gm-gruppo" hidden>{es ? "Grupo" : "Gruppo"}<select id="lega-gm-gruppo"></select></label>
+        <button type="button" class="lega-gm-apri" aria-label={en ? "Open GM controls" : es ? "Abrir los controles de GM" : "Apri i comandi GM"} aria-expanded="false" aria-controls="lega-gm-pannello">GM</button>
+        <div class="lega-gm-pannello" id="lega-gm-pannello" role="group" aria-label={en ? "GM controls" : es ? "Controles de GM" : "Comandi GM"} hidden>
+          <div class="lega-gm-titolo"><strong>{en ? "View a league" : es ? "Ver una liga" : "Visualizza una lega"}</strong><button type="button" class="lega-gm-chiudi" aria-label={en ? "Close GM controls" : es ? "Cerrar los controles de GM" : "Chiudi i comandi GM"}>×</button></div>
+          <label>{en ? "League" : es ? "Liga" : "Lega"}<select id="lega-gm-lega"><option value="mia">{en ? "My league" : es ? "Mi liga" : "La mia lega"}</option>{LEGHE.map((nome, i) => <option value={i}>{nome}</option>)}</select></label>
+          <label class="lega-gm-gruppo" hidden>{en ? "Group" : es ? "Grupo" : "Gruppo"}<select id="lega-gm-gruppo"></select></label>
           <p class="lega-gm-esito" role="status" aria-live="polite"></p>
-          <div class="lega-gm-azioni"><button type="button" class="lega-gm-riprova" hidden>{es ? "Volver a intentar" : "Riprova"}</button><button type="button" class="lega-gm-mia">{es ? "Volver a mi liga" : "Torna alla mia lega"}</button><button type="button" class="lega-gm-foto">{es ? "Preparar captura de pantalla" : "Prepara screenshot"}</button></div>
-          <p class="lega-gm-nota">{es ? "Para volver a ver los controles tras la captura, pulsa Esc o toca el escudo de la liga." : "Per rivedere i comandi dopo lo screenshot, premi Esc o tocca lo stemma della lega."}</p>
+          <div class="lega-gm-azioni"><button type="button" class="lega-gm-riprova" hidden>{en ? "Try again" : es ? "Volver a intentar" : "Riprova"}</button><button type="button" class="lega-gm-mia">{en ? "Back to my league" : es ? "Volver a mi liga" : "Torna alla mia lega"}</button><button type="button" class="lega-gm-foto">{en ? "Prepare screenshot" : es ? "Preparar captura de pantalla" : "Prepara screenshot"}</button></div>
+          <p class="lega-gm-nota">{en ? "To show the controls again after taking a screenshot, press Esc or tap the league badge." : es ? "Para volver a ver los controles tras la captura, pulsa Esc o toca el escudo de la liga." : "Per rivedere i comandi dopo lo screenshot, premi Esc o tocca lo stemma della lega."}</p>
         </div>
       </div>
     </div>
     <div class="lega-testa">
       <div class="lega-medaglia" aria-hidden="true"></div>
       <div>
-        <h1 class="lega-nome">{es ? "Clasificación" : "Classifica"}</h1>
+        <h1 class="lega-nome">{en ? "Standings" : es ? "Clasificación" : "Classifica"}</h1>
         <p class="lega-tempo"></p>
       </div>
-      <button type="button" class="lega-foto-ritorna" aria-label={es ? "Volver a mostrar los controles de GM" : "Mostra di nuovo i comandi GM"} hidden></button>
+      <button type="button" class="lega-foto-ritorna" aria-label={en ? "Show GM controls again" : es ? "Volver a mostrar los controles de GM" : "Mostra di nuovo i comandi GM"} hidden></button>
     </div>
-    <ol class="lega-scala" aria-label={es ? "Las diez ligas" : "Le dieci leghe"}>{LEGHE.map((n, i) => <li data-i={i}><span>{n}</span></li>)}</ol>
+    <ol class="lega-scala" aria-label={en ? "The ten leagues" : es ? "Las diez ligas" : "Le dieci leghe"}>{LEGHE.map((n, i) => <li data-i={i}><span>{n}</span></li>)}</ol>
 
     <p class="lega-esito" hidden></p>
 
     <div class="lega-ospite" hidden>
-      <p>{es ? "La liga está vinculada a tu cuenta gratuita. Entrarás en un grupo cuando ganes tus primeros XP de la semana." : "La lega si collega all'account: con un account gratuito si entra in un gruppo appena si guadagnano i primi EXP della settimana."}</p>
-      <p><a class="bottone-primario" href={es ? '/es/accedi?nuovo=1&dopo=/es/lega' : '/accedi?nuovo=1&dopo=/lega'}>{es ? "Crear una cuenta gratuita" : "Crea un account gratuito"}</a> <a class="bottone-secondario" href={es ? '/es/accedi?dopo=/es/lega' : '/accedi?dopo=/lega'}>{es ? "Iniciar sesión" : "Accedi"}</a></p>
+      <p>{en ? "The league is linked to your free account. You join a group when you earn your first XP of the week." : es ? "La liga está vinculada a tu cuenta gratuita. Entrarás en un grupo cuando ganes tus primeros XP de la semana." : "La lega si collega all'account: con un account gratuito si entra in un gruppo appena si guadagnano i primi EXP della settimana."}</p>
+      <p><a class="bottone-primario" href={en ? '/en/accedi?nuovo=1&dopo=/en/lega' : es ? '/es/accedi?nuovo=1&dopo=/es/lega' : '/accedi?nuovo=1&dopo=/lega'}>{en ? "Create a free account" : es ? "Crear una cuenta gratuita" : "Crea un account gratuito"}</a> <a class="bottone-secondario" href={en ? '/en/accedi?dopo=/en/lega' : es ? '/es/accedi?dopo=/es/lega' : '/accedi?dopo=/lega'}>{en ? "Log in" : es ? "Iniciar sesión" : "Accedi"}</a></p>
     </div>
 
-    <p class="lega-attesa" hidden>{es ? "Para entrar en el grupo de esta semana, gana tus primeros XP. Basta con acertar una pregunta cronometrada o estudiar unos minutos." : "Il gruppo di questa settimana si forma con i primi EXP: basta una risposta corretta a una domanda a tempo o qualche minuto di studio."} <a href={es ? '/es/domande-a-tempo' : '/domande-a-tempo'}>{es ? "Preguntas cronometradas" : "Domande a tempo"}</a></p>
-    <p class="lega-vuota" hidden>{es ? "Todavía no hay grupos en esta liga para esta semana." : "In questa lega non ci sono ancora gruppi per la settimana in corso."}</p>
+    <p class="lega-attesa" hidden>{en ? "Earn your first XP to join this week’s group. Answer a timed question correctly or study for a few minutes." : es ? "Para entrar en el grupo de esta semana, gana tus primeros XP. Basta con acertar una pregunta cronometrada o estudiar unos minutos." : "Il gruppo di questa settimana si forma con i primi EXP: basta una risposta corretta a una domanda a tempo o qualche minuto di studio."} <a href={en ? '/en/domande-a-tempo' : es ? '/es/domande-a-tempo' : '/domande-a-tempo'}>{en ? "Timed questions" : es ? "Preguntas cronometradas" : "Domande a tempo"}</a></p>
+    <p class="lega-vuota" hidden>{en ? "There are no groups in this league yet this week." : es ? "Todavía no hay grupos en esta liga para esta semana." : "In questa lega non ci sono ancora gruppi per la settimana in corso."}</p>
 
     <div class="lega-classifica" hidden>
       <p class="lega-gruppo" hidden></p>
-      <table aria-label={es ? "Clasificación de tu grupo" : "Classifica del tuo gruppo"}>
-        <thead><tr><th scope="col" aria-label={es ? "Puesto" : "Posizione"}>#</th><th scope="col">{es ? "Participante" : "Partecipante"}</th><th scope="col" class="num">{es ? "XP de la semana" : "EXP della settimana"}</th></tr></thead>
+      <table aria-label={en ? "Your group standings" : es ? "Clasificación de tu grupo" : "Classifica del tuo gruppo"}>
+        <thead><tr><th scope="col" aria-label={en ? "Rank" : es ? "Puesto" : "Posizione"}>#</th><th scope="col">{en ? "Participant" : es ? "Participante" : "Partecipante"}</th><th scope="col" class="num">{en ? "Weekly XP" : es ? "XP de la semana" : "EXP della settimana"}</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
 
     <section class="lega-regole">
-      <h2>{es ? "Cómo funciona" : "Come funziona"}</h2>
-      {es ? <>
+      <h2>{en ? "How it works" : es ? "Cómo funciona" : "Come funziona"}</h2>
+      {en ? <>
+        <p>There are ten leagues, from {LEGHE[0]} to {LEGHE[LEGHE.length - 1]}. Each week runs from Monday through Sunday. When you earn your first XP of the week, you join a group of up to {LEGA_GRUPPO} students in your league. Your score includes all the XP you earn that week from active study, timed questions, graded exercises and duels. See <a href="/en/livelli-e-punti">Levels and points</a> for details.</p>
+        <p>Small groups may include simulated opponents. They earn XP from time to time and can reach higher scores in the upper leagues. Only your rank among students counts for promotion and relegation.</p>
+        <p>The standings close at midnight at the end of Sunday, Rome time. In a full group of {LEGA_GRUPPO} students, the top {q.sale} move up one league and the bottom {q.scende} move down one league. These numbers decrease proportionally in smaller groups. If there are fewer than 10 students, nobody moves down. When two students have the same XP, the student who joined the group first ranks higher.</p>
+      </> : es ? <>
         <p>Hay diez ligas, desde {LEGHE[0]} hasta {LEGHE[LEGHE.length - 1]}. Cada semana, de lunes a domingo, cuando ganas tus primeros XP entras en un grupo de hasta {LEGA_GRUPPO} estudiantes de tu liga. Para la clasificación se suman los XP que ganas durante la semana con el estudio activo, las preguntas cronometradas, los ejercicios verificados y los duelos. Consulta el detalle en <a href="/es/livelli-e-punti">Niveles y puntos</a>.</p>
         <p>En los grupos pequeños puedes encontrar rivales simulados. Ganan XP de vez en cuando y en las ligas superiores pueden alcanzar puntuaciones más altas. Para ascender o descender de liga cuenta tu posición entre los estudiantes.</p>
         <p>La clasificación se cierra al terminar el domingo, a medianoche, según la hora de Roma. En un grupo completo de {LEGA_GRUPPO} estudiantes, los primeros {q.sale} ascienden a la liga siguiente y los últimos {q.scende} descienden a la anterior. En grupos más pequeños, las plazas se ajustan proporcionalmente. Si hay menos de 10 estudiantes, nadie desciende. En caso de empate, queda por delante quien entró antes en el grupo.</p>
@@ -69,14 +73,14 @@ const q = quoteLega(LEGA_GRUPPO, 4);
     </section>
 
     <section class="lega-nome-pubblico" hidden>
-      <h2>{es ? "Tus preferencias" : "Le tue preferenze"}</h2>
+      <h2>{en ? "Your preferences" : es ? "Tus preferencias" : "Le tue preferenze"}</h2>
       <form>
-        <label>{es ? "Nombre que verán los demás estudiantes" : "Nome mostrato agli altri studenti"} <input type="text" name="soprannome" maxlength="24" placeholder="" autocomplete="nickname" /></label>
-        <label class="spunta"><input type="checkbox" name="pubblico" /> {es ? "Mostrar mi nombre en las clasificaciones y en la lista de estudiantes en línea para los duelos" : "Mostra il mio nome nelle classifiche e nell'elenco degli studenti online dei duelli"}</label>
-        <p class="nota">{es ? "Si desmarcas la casilla, aparecerás como «Estudiante» y tu nombre no figurará en la lista de estudiantes en línea. Podrás seguir participando en los duelos mediante un enlace." : "Senza la spunta il tuo nome compare come «Studente» e non sei nell'elenco degli studenti online; puoi comunque giocare i duelli con un link."}</p>
-        <label class="spunta"><input type="checkbox" name="avvisiLega" /> {es ? "Avisarme por correo electrónico cuando otro estudiante me supere y baje de puesto en la clasificación" : "Avvisami via email quando uno studente mi supera e scendo in classifica"}</label>
-        <button type="submit" class="bottone-secondario">{es ? "Guardar" : "Salva"}</button> <span class="salvato" hidden>{es ? "Preferencias guardadas." : "Salvato."}</span>
-        <span class="errore-salvataggio" role="alert" hidden>{es ? "No se han podido guardar las preferencias. Vuelve a intentarlo." : "Le preferenze non sono state salvate. Riprova."}</span>
+        <label>{en ? "Name shown to other students" : es ? "Nombre que verán los demás estudiantes" : "Nome mostrato agli altri studenti"} <input type="text" name="soprannome" maxlength="24" placeholder="" autocomplete="nickname" /></label>
+        <label class="spunta"><input type="checkbox" name="pubblico" /> {en ? "Show my name in the standings and in the list of students online for duels" : es ? "Mostrar mi nombre en las clasificaciones y en la lista de estudiantes en línea para los duelos" : "Mostra il mio nome nelle classifiche e nell'elenco degli studenti online dei duelli"}</label>
+        <p class="nota">{en ? "If you uncheck this box, your name will appear as “Student” and you will not be listed among the students online. You can still join duels by following a link." : es ? "Si desmarcas la casilla, aparecerás como «Estudiante» y tu nombre no figurará en la lista de estudiantes en línea. Podrás seguir participando en los duelos mediante un enlace." : "Senza la spunta il tuo nome compare come «Studente» e non sei nell'elenco degli studenti online; puoi comunque giocare i duelli con un link."}</p>
+        <label class="spunta"><input type="checkbox" name="avvisiLega" /> {en ? "Email me when another student overtakes me and I drop in the standings" : es ? "Avisarme por correo electrónico cuando otro estudiante me supere y baje de puesto en la clasificación" : "Avvisami via email quando uno studente mi supera e scendo in classifica"}</label>
+        <button type="submit" class="bottone-secondario">{en ? "Save" : es ? "Guardar" : "Salva"}</button> <span class="salvato" hidden>{en ? "Preferences saved." : es ? "Preferencias guardadas." : "Salvato."}</span>
+        <span class="errore-salvataggio" role="alert" hidden>{en ? "Could not save your preferences. Please try again." : es ? "No se han podido guardar las preferencias. Vuelve a intentarlo." : "Le preferenze non sono state salvate. Riprova."}</span>
       </form>
     </section>
   </div>
@@ -155,18 +159,25 @@ const q = quoteLega(LEGA_GRUPPO, 4);
   import { stemmaSVG, rangoDi, gradoDi } from '../../worker/stemmi.mjs';
   import { medagliaLega } from '../scripts/medaglia-lega';
   const radice = document.querySelector<HTMLElement>('.lega')!;
-  const es = document.documentElement.lang === 'es';
-  const apiLega = es ? '/api/lega?l=es' : '/api/lega';
-  const titolo = es ? 'Liga de la semana' : 'Lega della settimana';
-  const erroreGruppo = es ? 'El grupo ya no está disponible. Vuelve a elegir la liga.' : 'Il gruppo non è più disponibile. Scegli di nuovo la lega.';
-  const erroreClassifica = es ? 'No se ha podido cargar la clasificación. Vuelve a intentarlo.' : 'Non è stato possibile caricare la classifica. Riprova.';
+  const lingua = document.documentElement.lang;
+  const es = lingua === 'es', en = lingua === 'en';
+  const apiLega = en ? '/api/lega?l=en' : es ? '/api/lega?l=es' : '/api/lega';
+  const titolo = en ? 'Weekly league' : es ? 'Liga de la semana' : 'Lega della settimana';
+  const erroreGruppo = en ? 'This group is no longer available. Choose the league again.' : es ? 'El grupo ya no está disponible. Vuelve a elegir la liga.' : 'Il gruppo non è più disponibile. Scegli di nuovo la lega.';
+  const erroreClassifica = en ? 'Could not load the standings. Please try again.' : es ? 'No se ha podido cargar la clasificación. Vuelve a intentarlo.' : 'Non è stato possibile caricare la classifica. Riprova.';
   const $ = <T extends HTMLElement>(s: string) => radice.querySelector<T>(s)!;
-  const num = (x: number) => x.toLocaleString(es ? 'es-ES' : 'it-IT');
+  const num = (x: number) => x.toLocaleString(en ? 'en-US' : es ? 'es-ES' : 'it-IT');
   const esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
   function mancano(fine: number) {
     const r = Math.max(0, fine - Date.now());
     const g = Math.floor(r / 86400000), h = Math.floor((r % 86400000) / 3600000), m = Math.floor((r % 3600000) / 60000);
+    if (en) {
+      const hours = `${h} ${h === 1 ? 'hour' : 'hours'}`;
+      const minutes = `${m} ${m === 1 ? 'minute' : 'minutes'}`;
+      if (g > 0) return `${g} ${g === 1 ? 'day' : 'days'} and ${hours}`;
+      return h > 0 ? `${hours} and ${minutes}` : minutes;
+    }
     if (es) {
       const horas = `${h} ${h === 1 ? 'hora' : 'horas'}`;
       const minutos = `${m} ${m === 1 ? 'minuto' : 'minutos'}`;
@@ -243,14 +254,14 @@ const q = quoteLega(LEGA_GRUPPO, 4);
     gm.hidden = !autorizzato;
     if (!autorizzato) foto(false, false);
     scegliLega.value = scelta ? String(scelta.lega) : 'mia';
-    scegliGruppo.replaceChildren(...(d.gruppi || []).map((g: any) => new Option(es ? `Grupo ${g.numero} · ${g.membri} ${g.membri === 1 ? 'estudiante' : 'estudiantes'}` : `Gruppo ${g.numero} · ${g.membri} studenti`, String(g.numero))));
+    scegliGruppo.replaceChildren(...(d.gruppi || []).map((g: any) => new Option(en ? `Group ${g.numero} · ${g.membri} ${g.membri === 1 ? 'student' : 'students'}` : es ? `Grupo ${g.numero} · ${g.membri} ${g.membri === 1 ? 'estudiante' : 'estudiantes'}` : `Gruppo ${g.numero} · ${g.membri} studenti`, String(g.numero))));
     scegliGruppo.value = d.gruppoNumero ? String(d.gruppoNumero) : '';
     $('.lega-gm-gruppo').hidden = !osservazione || (d.gruppi || []).length < 2;
-    $('.lega-classifica table').setAttribute('aria-label', es ? (osservazione ? `Clasificación de la liga ${d.nomeLega}, grupo ${d.gruppoNumero || 1}` : 'Clasificación de tu grupo') : osservazione ? `Classifica della lega ${d.nomeLega}, gruppo ${d.gruppoNumero || 1}` : 'Classifica del tuo gruppo');
+    $('.lega-classifica table').setAttribute('aria-label', en ? (osservazione ? `${d.nomeLega} League standings, group ${d.gruppoNumero || 1}` : 'Your group standings') : es ? (osservazione ? `Clasificación de la liga ${d.nomeLega}, grupo ${d.gruppoNumero || 1}` : 'Clasificación de tu grupo') : osservazione ? `Classifica della lega ${d.nomeLega}, gruppo ${d.gruppoNumero || 1}` : 'Classifica del tuo gruppo');
     $('.lega-ospite').hidden = true;
-    $('.lega-nome').textContent = es ? `Liga ${d.nomeLega}` : `Lega ${d.nomeLega}`;
-    $('.lega-medaglia').innerHTML = medagliaLega(d.lega, d.leghe[d.lega], 'ml', es ? 'Liga' : 'Lega');
-    $('.lega-tempo').textContent = es ? `La clasificación se cierra al terminar el domingo (hora de Roma). Tiempo restante: ${mancano(d.fine)}.` : `La classifica si chiude domenica a mezzanotte: mancano ${mancano(d.fine)}.`;
+    $('.lega-nome').textContent = en ? `${d.nomeLega} League` : es ? `Liga ${d.nomeLega}` : `Lega ${d.nomeLega}`;
+    $('.lega-medaglia').innerHTML = medagliaLega(d.lega, d.leghe[d.lega], 'ml', en ? 'League' : es ? 'Liga' : 'Lega');
+    $('.lega-tempo').textContent = en ? `Standings close at the end of Sunday, Rome time. Time remaining: ${mancano(d.fine)}.` : es ? `La clasificación se cierra al terminar el domingo (hora de Roma). Tiempo restante: ${mancano(d.fine)}.` : `La classifica si chiude domenica a mezzanotte: mancano ${mancano(d.fine)}.`;
     radice.querySelectorAll<HTMLElement>('.lega-scala li').forEach((li, i) => { li.classList.toggle('attuale', i === d.lega); li.classList.toggle('passata', i < d.lega); });
     $('.lega-scala').classList.toggle('vicino-fine', d.lega >= d.leghe.length - 2);
     $('.lega-scala').classList.toggle('vicino-inizio', d.lega <= 1);
@@ -258,7 +269,9 @@ const q = quoteLega(LEGA_GRUPPO, 4);
     if (!osservazione && d.esito) {
       const e = d.esito, el = $('.lega-esito');
       const dove = e.a > e.da ? `e sei salito nella lega ${e.nomeA}` : e.a < e.da ? `e sei sceso nella lega ${e.nomeA}` : `e sei rimasto nella lega ${e.nomeA}`;
-      el.textContent = es
+      el.textContent = en
+        ? `Last week you ranked #${e.posizione} among students in your ${e.nomeDa} League group. ${e.a > e.da ? 'You moved up to' : e.a < e.da ? 'You moved down to' : 'You stayed in'} the ${e.nomeA} League.`
+        : es
         ? `La semana pasada terminaste en el puesto ${e.posizione} entre los estudiantes de tu grupo en la liga ${e.nomeDa}. ${e.a > e.da ? 'Has ascendido a la liga' : e.a < e.da ? 'Has descendido a la liga' : 'Sigues en la liga'} ${e.nomeA}.`
         : `La settimana scorsa hai chiuso al ${e.posizione}° posto tra gli studenti del tuo gruppo nella lega ${e.nomeDa} ${dove}.`;
       el.classList.toggle('sale', e.a > e.da);
@@ -274,18 +287,20 @@ const q = quoteLega(LEGA_GRUPPO, 4);
       const io = !osservazione && d.gruppo.find((m: any) => m.io);
       notaGruppo.hidden = !d.conSimulati || !io;
       if (d.conSimulati && io) {
-        const zona = es
+        const zona = en
+          ? (io.zona === 'sale' ? ' · Promotion zone' : io.zona === 'scende' ? ' · Relegation zone' : '')
+          : es
           ? (io.zona === 'sale' ? ' · En zona de ascenso' : io.zona === 'scende' ? ' · En zona de descenso' : '')
           : io.zona === 'sale' ? ' · In zona promozione' : io.zona === 'scende' ? ' · In zona retrocessione' : '';
-        notaGruppo.textContent = es ? `Ocupas el puesto ${io.posizioneStudente} entre los estudiantes${zona}.` : `Tra gli studenti sei al ${io.posizioneStudente}° posto${zona}.`;
+        notaGruppo.textContent = en ? `Your rank among students is #${io.posizioneStudente}${zona}.` : es ? `Ocupas el puesto ${io.posizioneStudente} entre los estudiantes${zona}.` : `Tra gli studenti sei al ${io.posizioneStudente}° posto${zona}.`;
       }
       d.gruppo.forEach((m: any, i: number) => {
-        if (!d.conSimulati && d.sale && i === 0) righe.push(`<tr class="confine sale"><td colspan="3">${es ? 'Ascienden a la liga' : 'Salgono nella lega'} ${esc(d.leghe[d.lega + 1] || '')}</td></tr>`);
-        if (!d.conSimulati && d.scende && i === n - d.scende) righe.push(`<tr class="confine scende"><td colspan="3">${es ? 'Descienden a la liga' : 'Scendono nella lega'} ${esc(d.leghe[d.lega - 1] || '')}</td></tr>`);
+        if (!d.conSimulati && d.sale && i === 0) righe.push(`<tr class="confine sale"><td colspan="3">${en ? 'Promotion to league' : es ? 'Ascienden a la liga' : 'Salgono nella lega'} ${esc(d.leghe[d.lega + 1] || '')}</td></tr>`);
+        if (!d.conSimulati && d.scende && i === n - d.scende) righe.push(`<tr class="confine scende"><td colspan="3">${en ? 'Relegation to league' : es ? 'Descienden a la liga' : 'Scendono nella lega'} ${esc(d.leghe[d.lega - 1] || '')}</td></tr>`);
         const rg = rangoDi(m.livello);
         const zona = d.conSimulati ? '' : m.zona || '';
         const sonoIo = !osservazione && m.io;
-        righe.push(`<tr class="${sonoIo ? 'io ' : ''}${zona}"><td class="pos">${m.pos}</td><td><span class="chi"><span class="mini">${stemmaSVG(rg, { perc: 100, id: `l${i}`, grado: gradoDi(m.livello) })}</span><span>${esc(m.nome)}${sonoIo ? (es ? ' <small>(tú)</small>' : ' <small>(tu)</small>') : ''} <small>· ${es ? 'Nivel' : 'Liv.'} ${m.livello}</small></span></span></td><td class="num">${num(m.exp)}</td></tr>`);
+        righe.push(`<tr class="${sonoIo ? 'io ' : ''}${zona}"><td class="pos">${m.pos}</td><td><span class="chi"><span class="mini">${stemmaSVG(rg, { perc: 100, id: `l${i}`, grado: gradoDi(m.livello) })}</span><span>${esc(m.nome)}${sonoIo ? (en ? ' <small>(you)</small>' : es ? ' <small>(tú)</small>' : ' <small>(tu)</small>') : ''} <small>· ${en ? 'Level' : es ? 'Nivel' : 'Liv.'} ${m.livello}</small></span></span></td><td class="num">${num(m.exp)}</td></tr>`);
       });
       $('.lega-classifica tbody').innerHTML = righe.join('');
     }
@@ -294,7 +309,7 @@ const q = quoteLega(LEGA_GRUPPO, 4);
     if (!sez.hidden && !rileggiPreferenze) return;
     const f = sez.querySelector('form')!;
     (f.elements.namedItem('soprannome') as HTMLInputElement).value = d.soprannome;
-    (f.elements.namedItem('soprannome') as HTMLInputElement).placeholder = d.pubblico ? d.nome : es ? 'Estudiante' : 'Studente';
+    (f.elements.namedItem('soprannome') as HTMLInputElement).placeholder = d.pubblico ? d.nome : en ? 'Student' : es ? 'Estudiante' : 'Studente';
     (f.elements.namedItem('pubblico') as HTMLInputElement).checked = d.pubblico;
     (f.elements.namedItem('avvisiLega') as HTMLInputElement).checked = d.avvisiLega;
     sez.hidden = false;
@@ -307,12 +322,12 @@ const q = quoteLega(LEGA_GRUPPO, 4);
     ultimaRichiesta = destinazione;
     const timeout = setTimeout(() => controller.abort(), 12000);
     occupato(true);
-    esitoGM.textContent = es ? 'Cargando…' : 'Caricamento…';
+    esitoGM.textContent = en ? 'Loading…' : es ? 'Cargando…' : 'Caricamento…';
     esitoGM.classList.remove('errore');
     $('.lega-gm-riprova').hidden = true;
     try {
       const parametri = destinazione ? new URLSearchParams({ lega: String(destinazione.lega), ...(destinazione.gruppo ? { gruppo: String(destinazione.gruppo) } : {}) }) : null;
-      if (es && parametri) parametri.set('l', 'es');
+      if ((en || es) && parametri) parametri.set('l', lingua);
       const percorso = parametri ? '/api/lega/gm?' + parametri : apiLega;
       const opzioni = { credentials: 'same-origin' as const, cache: 'no-store' as const, signal: controller.signal };
       let r = await fetch(percorso, opzioni);
@@ -345,8 +360,8 @@ const q = quoteLega(LEGA_GRUPPO, 4);
     } catch (errore) {
       if (turno !== sequenza) return;
       const testo = controller.signal.aborted
-        ? (es ? 'La conexión es lenta. Vuelve a elegir la liga para intentarlo de nuevo.' : 'La connessione è lenta. Scegli di nuovo la lega per riprovare.')
-        : (errore instanceof Error && (!es || errore.message === erroreGruppo) ? errore.message : erroreClassifica);
+        ? (en ? 'The connection is slow. Choose the league again to retry.' : es ? 'La conexión es lenta. Vuelve a elegir la liga para intentarlo de nuevo.' : 'La connessione è lenta. Scegli di nuovo la lega per riprovare.')
+        : (errore instanceof Error && ((!es && !en) || errore.message === erroreGruppo) ? errore.message : erroreClassifica);
       scegliLega.value = scelta ? String(scelta.lega) : 'mia';
       scegliGruppo.value = scelta?.gruppo ? String(scelta.gruppo) : '';
       if (autorizzato) {
@@ -354,7 +369,7 @@ const q = quoteLega(LEGA_GRUPPO, 4);
         esitoGM.classList.add('errore');
         $('.lega-gm-riprova').hidden = false;
         mostraGM(false);
-      } else if ($('.lega-nome-pubblico').hidden && $('.lega-ospite').hidden) $('.lega-tempo').textContent = es ? 'La clasificación no está disponible en este momento.' : 'La classifica è temporaneamente indisponibile.';
+      } else if ($('.lega-nome-pubblico').hidden && $('.lega-ospite').hidden) $('.lega-tempo').textContent = en ? 'The standings are temporarily unavailable.' : es ? 'La clasificación no está disponible en este momento.' : 'La classifica è temporaneamente indisponibile.';
     } finally {
       clearTimeout(timeout);
       if (turno === sequenza) { richiesta = undefined; occupato(false); }
@@ -380,9 +395,9 @@ const q = quoteLega(LEGA_GRUPPO, 4);
     const f = e.target as HTMLFormElement;
     f.querySelector<HTMLElement>('.salvato')!.hidden = true;
     f.querySelector<HTMLElement>('.errore-salvataggio')!.hidden = true;
-    const r = await fetch(es ? '/api/lega/nome?l=es' : '/api/lega/nome', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+    const r = await fetch(en ? '/api/lega/nome?l=en' : es ? '/api/lega/nome?l=es' : '/api/lega/nome', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
       soprannome: (f.elements.namedItem('soprannome') as HTMLInputElement).value, pubblico: (f.elements.namedItem('pubblico') as HTMLInputElement).checked }) }).catch(() => null);
-    const avvisi = await fetch(es ? '/api/lega/avvisi?l=es' : '/api/lega/avvisi', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ attivi: (f.elements.namedItem('avvisiLega') as HTMLInputElement).checked }) }).catch(() => null);
+    const avvisi = await fetch(en ? '/api/lega/avvisi?l=en' : es ? '/api/lega/avvisi?l=es' : '/api/lega/avvisi', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ attivi: (f.elements.namedItem('avvisiLega') as HTMLInputElement).checked }) }).catch(() => null);
     if (r?.ok && avvisi?.ok) { f.querySelector<HTMLElement>('.salvato')!.hidden = false; carica(true); }
     else f.querySelector<HTMLElement>('.errore-salvataggio')!.hidden = false;
   });

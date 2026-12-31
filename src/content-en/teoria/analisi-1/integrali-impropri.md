@@ -83,10 +83,10 @@ The comparison tests reduce every integral to a few **reference integrals**, com
 For $\alpha \in \mathbb{R}$:
 $$
 \int_1^{+\infty} \frac{dx}{x^{\alpha}}
-\ \text{converge se e solo se } \alpha > 1,
+\ \text{converges if and only if } \alpha > 1,
 \qquad
 \int_0^{1} \frac{dx}{x^{\alpha}}
-\ \text{converge se e solo se } \alpha < 1 .
+\ \text{converges if and only if } \alpha < 1 .
 $$
 In case of convergence the values are $\dfrac{1}{\alpha - 1}$ and $\dfrac{1}{1 - \alpha}$. At infinity the powers that converge are those that tend to $0$ *faster* than $\dfrac{1}{x}$; near $0$ the powers that converge are those that tend to infinity *more slowly* than $\dfrac{1}{x}$. The two conditions are incompatible, therefore $\displaystyle\int_0^{+\infty} \frac{dx}{x^{\alpha}}$ **does not converge** for any value of $\alpha$. These integrals are the terms of comparison of the comparison tests.
 
@@ -117,7 +117,7 @@ The area under $y = \dfrac{1}{x^{2}}$ over $[1, +\infty)$ is **finite** and equa
 ::::teorema{#campione-logaritmico titolo="Benchmark integral with the logarithm"}
 For $\beta \in \mathbb{R}$:
 $$
-\int_2^{+\infty} \frac{dx}{x\,(\ln x)^{\beta}} \ \text{converge se e solo se } \beta > 1 .
+\int_2^{+\infty} \frac{dx}{x\,(\ln x)^{\beta}} \ \text{converges if and only if } \beta > 1 .
 $$
 For $\beta > 0$ the integrand tends to $0$ faster than $\dfrac{1}{x}$ and more slowly than every $\dfrac{1}{x^{\alpha}}$ with $\alpha > 1$, therefore comparison with powers leaves the behavior *undetermined*; this benchmark covers the **intermediate cases**.
 
@@ -143,7 +143,7 @@ The statement also holds for a finite singular point, with the inequalities requ
 :::dimostrazione
 The integral function $F(t) = \displaystyle\int_a^{t} f(x)\,dx$ is increasing, since for $t_1 < t_2$ the difference $F(t_2) - F(t_1) = \displaystyle\int_{t_1}^{t_2} f(x)\,dx$ is nonnegative, given that $f \geq 0$. Suppose that the integral of $g$ converges with value $S$. The function $G(t) = \displaystyle\int_a^{t} g(x)\,dx$ is also increasing, because $g \geq f \geq 0$; since $G$ is increasing and tends to $S$, one has $G(t) \leq S$ for every $t$. The monotonicity of the integral with respect to the integrand then gives
 $$
-F(t) \leq G(t) \leq S \qquad \text{per ogni } t > a ,
+F(t) \leq G(t) \leq S \qquad \text{for every } t > a ,
 $$
 therefore $F$ is **increasing and bounded above**. Setting $\Lambda = \sup F \in \mathbb{R}$, for every $\varepsilon > 0$ there exists $t_0$ with $F(t_0) > \Lambda - \varepsilon$, and for every $t > t_0$ monotonicity gives
 $$

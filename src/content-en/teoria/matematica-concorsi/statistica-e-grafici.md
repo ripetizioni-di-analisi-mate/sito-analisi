@@ -47,7 +47,7 @@ $$
 $$
 The mean is the value each observation would have if they all had the same value and their sum stayed the same. The scores $6$, $7$, $7$, $8$, $9$, and $5$ add up to $42$, so their mean is $\dfrac{42}{6} = 7$. Six scores all equal to $7$ have the same sum, $42$. The mean always lies between the smallest and largest values, which provides an initial check on the result.
 
-::grafico{poligoni="0.7,0 0.7,6 1.3,6 1.3,0;1.7,0 1.7,7 2.3,7 2.3,0;2.7,0 2.7,7 3.3,7 3.3,0;3.7,0 3.7,8 4.3,8 4.3,0;4.7,0 4.7,9 5.3,9 5.3,0;5.7,0 5.7,5 6.3,5 6.3,0" segmenti="0.4,7,6.6,7" etichette="6.9,7.5,mean 7" xmin=0 xmax=7.6 ymin=0 ymax=10 nomi="i,voto" legenda=0 titolo="The six scores $6$, $7$, $7$, $8$, $9$, and $5$ and their mean $\bar{x} = 7$. The portions of the bars above the dashed line balance the shortfalls below it"}
+::grafico{poligoni="0.7,0 0.7,6 1.3,6 1.3,0;1.7,0 1.7,7 2.3,7 2.3,0;2.7,0 2.7,7 3.3,7 3.3,0;3.7,0 3.7,8 4.3,8 4.3,0;4.7,0 4.7,9 5.3,9 5.3,0;5.7,0 5.7,5 6.3,5 6.3,0" segmenti="0.4,7,6.6,7" etichette="6.9,7.5,mean 7" xmin=0 xmax=7.6 ymin=0 ymax=10 nomi="i,grade" legenda=0 titolo="The six scores $6$, $7$, $7$, $8$, $9$, and $5$ and their mean $\bar{x} = 7$. The portions of the bars above the dashed line balance the shortfalls below it"}
 
 :::
 
@@ -199,7 +199,7 @@ In a **bar chart**, each value is represented by a bar whose height equals its f
 :::definizione{#istogramma titolo="Histograms"}
 When a quantitative variable has many values, the observations are grouped into **classes**, or intervals such as “ages $20$ to $30$.” A **histogram** represents each class with a rectangle whose base spans the interval. For classes of equal width, the height represents the class frequency, and adjacent rectangles touch. The histogram shows the ages of the $50$ participants in a course in classes $10$ years wide. By convention, each class includes its left endpoint and excludes its right endpoint.
 
-::grafico{poligoni="20,0 20,10 30,10 30,0;30,0 30,16 40,16 40,0;40,0 40,12 50,12 50,0;50,0 50,8 60,8 60,0;60,0 60,4 70,4 70,0" xmin=0 xmax=91 ymin=0 ymax=18 nomi="età,n" legenda=0 titolo="Number $n$ of participants by age group, out of $50$ participants. There are $10$ from $20$ to under $30$ years old, $16$ from $30$ to under $40$, $12$ from $40$ to under $50$, $8$ from $50$ to under $60$, and $4$ from $60$ to under $70$"}
+::grafico{poligoni="20,0 20,10 30,10 30,0;30,0 30,16 40,16 40,0;40,0 40,12 50,12 50,0;50,0 50,8 60,8 60,0;60,0 60,4 70,4 70,0" xmin=0 xmax=91 ymin=0 ymax=18 nomi="age,n" legenda=0 titolo="Number $n$ of participants by age group, out of $50$ participants. There are $10$ from $20$ to under $30$ years old, $16$ from $30$ to under $40$, $12$ from $40$ to under $50$, $8$ from $50$ to under $60$, and $4$ from $60$ to under $70$"}
 
 Among those aged $40$ or older, there are $12 + 8 + 4 = 24$ participants, or $\dfrac{24}{50} = 48\%$ of the total. Grouped data do not give an exact mean. To estimate it, use the midpoint of each class as its representative value:
 $$

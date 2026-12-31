@@ -1,48 +1,54 @@
 ---
+const { lingua = 'it' } = Astro.props;
+const prefisso = lingua === 'it' ? '' : '/' + lingua;
+const trTest = testiTest(lingua);
+import { testiTest, sezioneTest } from '../data/test-lingue.mjs';
 import Base from '../layouts/Base.astro';
 import { TOLC } from '../data/tolc.mjs';
 import { materia as materiaIt } from '../data/materie';
-interface Props { materia?: string }
+interface Props { materia?: string; lingua?: 'it' | 'en' | 'es' }
 const { materia = 'tolc-i' } = Astro.props;
 const conf = TOLC[materia];
 const prezzo = materiaIt(materia).prezzo;
 ---
-<Base titolo={`Simulazione ${conf.nome}`} descrizione={`Allenamento al ${conf.nome} per ${conf.area}: tempi separati per sezione, cinque alternative, correzione e spiegazioni finali.`} materia={materia} sezione="simulazione" lingua="it" seo={{ soloQuestaLingua: true, senzaInglese: true }}>
-  <div class="tolc-simulazione" data-materia={materia} data-massimo={conf.quesiti}>
-    <p class="sopratitolo">Preparati a {conf.area}</p>
-    <h1>Simulazione {conf.nome}</h1>
-    <p class="sommario">Concentrati su una sezione alla volta. Alla fine trovi punteggio, risposte spiegate e argomenti da ripassare.</p>
+<Base titolo={trTest(`Simulazione ${conf.nome}`, `${conf.nome} mock test`, `Simulacro de ${conf.nome}`)} descrizione={trTest(`Simulazione ${conf.nome} con spiegazioni e correzione finale.`, `Timed ${conf.nome} mock test with scoring and explanations.`, `Simulacro cronometrado de ${conf.nome} con corrección y explicaciones.`)} materia={materia} sezione="simulazione" lingua={lingua} seo={{ soloQuestaLingua: false, senzaInglese: false }}>
+  <div class="tolc-simulazione" data-materia={materia} data-lingua={lingua} data-massimo={conf.quesiti}>
+    <p class="sopratitolo">{trTest("Preparati a", "Prepare for", "Prepárate para")} {sezioneTest(conf.area, lingua)}</p>
+    <h1>{trTest("Simulazione", "Mock test ·", "Simulacro de")} {conf.nome}</h1>
+    <p class="sommario">{trTest("Concentrati su una sezione alla volta. Alla fine trovi punteggio, risposte spiegate e argomenti da ripassare.", "Focus on one section at a time. At the end you’ll see your score, explanations and topics to review.", "Céntrate en una sección cada vez. Al final verás tu puntuación, las respuestas explicadas y los temas que debes repasar.")}</p>
     <section id="tolc-inizio">
-      <div class="tolc-specifiche"><strong>{conf.quesiti} quesiti · {conf.minuti} minuti</strong><span>+1 corretta · −0,25 errata · 0 omessa</span></div>
-      <table><thead><tr><th>Sezione</th><th>Quesiti</th><th>Tempo</th></tr></thead><tbody>{conf.sezioni.map((s) => <tr><td>{s.titolo}</td><td>{s.numero}</td><td>{s.minuti} min</td></tr>)}</tbody></table>
-      <p>Puoi rivedere le risposte nella sezione aperta. Quando passi alla successiva, perdi il tempo rimasto e la sezione precedente si chiude. Alla scadenza il passaggio è automatico.</p>
+      <div class="tolc-specifiche"><strong>{conf.quesiti} {trTest("quesiti ·", "questions ·", "preguntas ·")} {conf.minuti} {trTest("minuti", "minutes", "minutos")}</strong><span>{trTest("+1 corretta · −0,25 errata · 0 omessa", "+1 correct · −0.25 incorrect · 0 skipped", "+1 correcta · −0,25 incorrecta · 0 en blanco")}</span></div>
+      <table><thead><tr><th>{trTest("Sezione", "Section", "Sección")}</th><th>{trTest("Quesiti", "Questions", "Preguntas")}</th><th>{trTest("Tempo", "Time", "Tiempo")}</th></tr></thead><tbody>{conf.sezioni.map((s) => <tr><td>{sezioneTest(s.titolo, lingua)}</td><td>{s.numero}</td><td>{s.minuti} min</td></tr>)}</tbody></table>
+      <p>{trTest("Puoi rivedere le risposte nella sezione aperta. Quando passi alla successiva, perdi il tempo rimasto e la sezione precedente si chiude. Alla scadenza il passaggio è automatico.", "Review your answers while the section is open. Moving on closes this section and forfeits any time left. The next section starts automatically when time runs out.", "Puedes revisar las respuestas de la sección abierta. Al avanzar, se cierra esa sección y pierdes el tiempo sobrante. Cuando se agote el tiempo, pasarás automáticamente a la siguiente.")}</p>
       <form id="tolc-form">
-        <label class="tolc-inglese"><input type="checkbox" name="inglese" checked /> Aggiungi inglese · 30 quesiti in 15 minuti</label>
-        <p class="tolc-dettaglio">L’inglese ha un risultato separato su 30, senza penalità per gli errori. Totale con inglese: {conf.quesiti + 30} quesiti in {conf.minuti + 15} minuti.</p>
-        <button class="bottone-primario" type="submit">Inizia la simulazione</button>
+        <label class="tolc-inglese"><input type="checkbox" name="inglese" checked /> {trTest("Aggiungi inglese · 30 quesiti in 15 minuti", "Include English · 30 questions in 15 minutes", "Añadir inglés · 30 preguntas en 15 minutos")}</label>
+        <p class="tolc-dettaglio">{trTest("L’inglese ha un risultato separato su 30, senza penalità per gli errori. Totale con inglese:", "English is scored separately out of 30 with no penalty for wrong answers. Including English, you have", "El inglés se puntúa por separado sobre 30, sin penalización por errores. Con inglés tendrás")} {conf.quesiti + 30} {trTest("quesiti in", "questions in", "preguntas en")} {conf.minuti + 15} {trTest("minuti.", "minutes.", "minutos.")}</p>
+        <button class="bottone-primario" type="submit">{trTest("Inizia la simulazione", "Start mock test", "Empezar el simulacro")}</button>
       </form>
-      <p class="tolc-dettaglio">La simulazione completa è inclusa nell’<a href={`/${materia}/sblocca`}>accesso {conf.nome} · {prezzo} €</a>. Puoi iniziare gratuitamente dai <a href={`/${materia}/prove-d-esame/domande`}>dieci quiz dimostrativi</a>.</p>
-      <p class="tolc-dettaglio">Quesiti originali di allenamento, non test ufficiali CISIA. <a href={conf.fonte} target="_blank" rel="noopener noreferrer">Struttura di riferimento ↗</a>. Le soglie di ammissione dipendono dal bando del tuo ateneo.</p>
+      <p class="tolc-dettaglio">{trTest("La simulazione completa è inclusa nell’", "The full mock test is included in the ", "El simulacro completo está incluido en el ")}<a href={`${prefisso}/${materia}/sblocca`}>{trTest("accesso", "course for", "acceso a")} {conf.nome} · {prezzo} €</a>{trTest(". Puoi iniziare gratuitamente dai", ". Start for free with", ". Puedes empezar gratis con")} <a href={`${prefisso}/${materia}/prove-d-esame/domande`}>{trTest("dieci quiz dimostrativi", "ten sample questions", "diez preguntas de muestra")}</a>.</p>
+      <p class="tolc-dettaglio">{trTest("Quesiti originali di allenamento, non test ufficiali CISIA.", "These original practice questions are independent of the official CISIA tests.", "Preguntas originales de práctica, sin carácter oficial del CISIA.")} <a href={conf.fonte} target="_blank" rel="noopener noreferrer">{trTest("Struttura di riferimento ↗", "Test format ↗", "Estructura de la prueba ↗")}</a>{trTest(". Le soglie di ammissione dipendono dal bando del tuo ateneo.", ". Check your university’s admissions notice for the applicable thresholds.", ". Consulta los requisitos de admisión de tu universidad para conocer las notas mínimas.")}</p>
     </section>
     <p id="tolc-messaggio" role="status" hidden></p>
-    <section id="tolc-prova" hidden aria-label="Prova in corso">
-      <ol id="tolc-tappe" aria-label="Sezioni della simulazione"></ol>
-      <div class="tolc-barra"><div><small>Sezione in corso</small><h2 id="tolc-sezione"></h2></div><div class="tolc-tempo"><small>Tempo rimasto</small><strong id="tolc-clock" role="timer">—</strong></div></div>
+    <section id="tolc-prova" hidden aria-label={trTest("Prova in corso", "Test in progress", "Prueba en curso")}>
+      <ol id="tolc-tappe" aria-label={trTest("Sezioni della simulazione", "Mock test sections", "Secciones del simulacro")}></ol>
+      <div class="tolc-barra"><div><small>{trTest("Sezione in corso", "Current section", "Sección actual")}</small><h2 id="tolc-sezione"></h2></div><div class="tolc-tempo"><small>{trTest("Tempo rimasto", "Time remaining", "Tiempo restante")}</small><strong id="tolc-clock" role="timer">—</strong></div></div>
       <p id="tolc-conta"></p>
-      <nav id="tolc-numeri" aria-label="Quesiti della sezione"></nav>
+      <nav id="tolc-numeri" aria-label={trTest("Quesiti della sezione", "Questions in this section", "Preguntas de la sección")}></nav>
       <div id="tolc-domanda"></div>
-      <div class="tolc-muovi"><button id="tolc-prev" type="button" class="bottone-secondario">← Precedente</button><button id="tolc-clear" type="button" class="bottone-secondario">Togli risposta</button><button id="tolc-next" type="button" class="bottone-secondario">Successiva →</button></div>
-      <button id="tolc-chiudi" type="button" class="bottone-primario">Chiudi la sezione</button>
-      <div id="tolc-conferma" role="alert" hidden><p>Confermando chiudi questa sezione, comprese le domande senza risposta, e perdi il tempo rimasto. Non potrai tornare indietro.</p><button id="tolc-si" class="bottone-primario" type="button">Conferma e continua</button> <button id="tolc-no" class="bottone-secondario" type="button">Continua la sezione</button></div>
-      <p class="tolc-dettaglio">La sessione si conserva in questo browser. Se chiudi la pagina, il tempo continua a scorrere.</p>
+      <div class="tolc-muovi"><button id="tolc-prev" type="button" class="bottone-secondario">{trTest("← Precedente", "← Previous", "← Anterior")}</button><button id="tolc-clear" type="button" class="bottone-secondario">{trTest("Togli risposta", "Clear answer", "Borrar respuesta")}</button><button id="tolc-next" type="button" class="bottone-secondario">{trTest("Successiva →", "Next →", "Siguiente →")}</button></div>
+      <button id="tolc-chiudi" type="button" class="bottone-primario">{trTest("Chiudi la sezione", "Finish section", "Cerrar la sección")}</button>
+      <div id="tolc-conferma" role="alert" hidden><p>{trTest("Confermando chiudi questa sezione, comprese le domande senza risposta, e perdi il tempo rimasto. Non potrai tornare indietro.", "Confirming closes this section, including unanswered questions. Any time left will be lost and you won’t be able to go back.", "Al confirmar cerrarás esta sección, incluidas las preguntas sin responder. Perderás el tiempo restante y no podrás volver atrás.")}</p><button id="tolc-si" class="bottone-primario" type="button">{trTest("Conferma e continua", "Confirm and continue", "Confirmar y continuar")}</button> <button id="tolc-no" class="bottone-secondario" type="button">{trTest("Continua la sezione", "Continue this section", "Continuar con la sección")}</button></div>
+      <p class="tolc-dettaglio">{trTest("La sessione si conserva in questo browser. Se chiudi la pagina, il tempo continua a scorrere.", "This browser saves your session. The timer keeps running if you close the page.", "La sesión se guarda en este navegador. El tiempo sigue corriendo si cierras la página.")}</p>
     </section>
-    <section id="tolc-risultato" hidden aria-label="Risultati della simulazione"><h2>Il tuo risultato</h2><p id="tolc-voto"></p><div class="tolc-tabella"><table><thead><tr><th>Sezione</th><th>Corrette</th><th>Errate</th><th>Omesse</th><th>Punti</th></tr></thead><tbody id="tolc-conto"></tbody></table></div><p>Usa il risultato per scegliere che cosa ripassare. Non indica da solo l’ammissione a un corso di laurea.</p><div id="tolc-revisione"></div></section>
-    <button id="tolc-riprova" type="button" class="bottone-primario" hidden>Riprova la correzione</button>
-    <p id="tolc-riparti" hidden><button type="button" class="bottone-secondario">Nuova simulazione</button> <a href={`/${materia}`}>Torna al percorso</a></p>
-    <noscript><p>Per avviare la simulazione occorre attivare JavaScript. Puoi leggere <a href={`/${materia}`}>teoria ed esercizi del percorso</a>.</p></noscript>
+    <section id="tolc-risultato" hidden aria-label={trTest("Risultati della simulazione", "Mock test results", "Resultados del simulacro")}><h2>{trTest("Il tuo risultato", "Your result", "Tu resultado")}</h2><p id="tolc-voto"></p><div class="tolc-tabella"><table><thead><tr><th>{trTest("Sezione", "Section", "Sección")}</th><th>{trTest("Corrette", "Correct", "Correctas")}</th><th>{trTest("Errate", "Incorrect", "Incorrectas")}</th><th>{trTest("Omesse", "Skipped", "En blanco")}</th><th>{trTest("Punti", "Points", "Puntos")}</th></tr></thead><tbody id="tolc-conto"></tbody></table></div><p>{trTest("Usa il risultato per scegliere che cosa ripassare. Non indica da solo l’ammissione a un corso di laurea.", "Use this result to decide what to review. Admission to a degree programme depends on other factors too.", "Usa el resultado para decidir qué repasar. La admisión a un grado depende también de otros factores.")}</p><div id="tolc-revisione"></div></section>
+    <button id="tolc-riprova" type="button" class="bottone-primario" hidden>{trTest("Riprova la correzione", "Try grading again", "Reintentar la corrección")}</button>
+    <p id="tolc-riparti" hidden><button type="button" class="bottone-secondario">{trTest("Nuova simulazione", "New mock test", "Nuevo simulacro")}</button> <a href={`${prefisso}/${materia}`}>{trTest("Torna al percorso", "Back to course", "Volver al curso")}</a></p>
+    <noscript><p>{trTest("Per avviare la simulazione occorre attivare JavaScript. Puoi leggere", "Enable JavaScript to start the mock test. You can also read the", "Activa JavaScript para iniciar el simulacro. También puedes consultar la")} <a href={`${prefisso}/${materia}`}>{trTest("teoria ed esercizi del percorso", "course theory and exercises", "teoría y los ejercicios del curso")}</a>.</p></noscript>
   </div>
+  {lingua !== 'it' && materia && <p class="sommario"><a href={`${prefisso}/${materia}/pratica`}>{trTest('Esercitazione personalizzata', 'Custom practice with exercises', 'Práctica personalizada con ejercicios')}</a></p>}
 </Base>
 <script>
+  import { testiTest } from '../data/test-lingue.mjs';
   type Q = { id: string; testo: string; scelte: string[] };
   type S = { slug: string; titolo: string; minuti: number; domande: Q[] };
   type Stato = { token: string; sezioni: S[]; risposte: (number | null)[][]; sezione: number; domanda: number; fine: number; creata: number; conclusa: boolean; esito?: Esito };
@@ -50,10 +56,13 @@ const prezzo = materiaIt(materia).prezzo;
   type Esito = { punti: number; massimo: number; inglese: number | null; sezioni: Riga[] };
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(`tolc-${id}`) as T;
   const radice = document.querySelector<HTMLElement>('.tolc-simulazione')!;
+  const lingua = radice.dataset.lingua || 'it';
+  const prefisso = lingua === 'it' ? '' : '/' + lingua;
+  const trTest = testiTest(lingua);
   const materia = radice.dataset.materia!;
-  const KEY = `${materia}-sessione-v1`;
+  const KEY = `${materia}-sessione-v1` + prefisso;
   let stato: Stato | null = null, timer = 0, invio = false;
-  const numero = (n: number) => n.toLocaleString('it-IT', { maximumFractionDigits: 2 });
+  const numero = (n: number) => n.toLocaleString(trTest('it-IT', 'en-GB', 'es-ES'), { maximumFractionDigits: 2 });
   const salva = () => { try { localStorage.setItem(KEY, JSON.stringify(stato)); } catch { /* La prova funziona anche senza salvataggio locale. */ } };
   const avvisa = (t: string) => { $('messaggio').textContent = t; $('messaggio').hidden = !t; };
   function mostraDomanda() {
@@ -67,16 +76,16 @@ const prezzo = materiaIt(materia).prezzo;
       return li;
     }));
     $('sezione').textContent = s.titolo;
-    $('conta').textContent = `Quesito ${i + 1} di ${s.domande.length} · ${stato.risposte[stato.sezione].filter((r) => r !== null).length} risposte date`;
+    $('conta').textContent = `${trTest("Quesito", "Question", "Pregunta")} ${i + 1} ${trTest("di", "of", "de")} ${s.domande.length} · ${stato.risposte[stato.sezione].filter((r) => r !== null).length} ${trTest("risposte date", "answered", "respondidas")}`;
     $('numeri').replaceChildren(...s.domande.map((_, n) => {
       const b = document.createElement('button');b.type='button';b.textContent=String(n+1);
-      b.setAttribute('aria-label', `Quesito ${n+1}${stato!.risposte[stato!.sezione][n] !== null ? ', risposta data' : ', senza risposta'}`);
+      b.setAttribute('aria-label', `${trTest("Quesito", "Question", "Pregunta")} ${n+1}${stato!.risposte[stato!.sezione][n] !== null ? trTest(", risposta data", ", answered", ", respondida") : trTest(", senza risposta", ", unanswered", ", sin responder")}`);
       if (n===i) b.setAttribute('aria-current','true');
       b.classList.toggle('risposta-data', stato!.risposte[stato!.sezione][n] !== null);
       b.addEventListener('click',()=>{if(!controllaTempo())return;stato!.domanda=n;salva();mostraDomanda();});return b;
     }));
-    const box = $('domanda');box.innerHTML=`<h3>Quesito ${i+1}</h3><div class="testo-domanda">${q.testo}</div>`;
-    const fs=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent='Scegli una risposta';fs.append(legend);
+    const box = $('domanda');box.innerHTML=`${trTest("<h3>Quesito", "<h3>Question", "<h3>Pregunta")} ${i+1}</h3><div class="testo-domanda">${q.testo}</div>`;
+    const fs=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=trTest("Scegli una risposta", "Choose an answer", "Selecciona una respuesta");fs.append(legend);
     q.scelte.forEach((scelta,n)=>{
       const l=document.createElement('label');l.className='tolc-scelta';
       const input=document.createElement('input');input.type='radio';input.name='risposta';input.value=String(n);input.checked=stato!.risposte[stato!.sezione][i]===n;
@@ -85,14 +94,14 @@ const prezzo = materiaIt(materia).prezzo;
     });box.append(fs);
     $('prev').toggleAttribute('disabled',i===0);$('next').toggleAttribute('disabled',i===s.domande.length-1);
     $('clear').toggleAttribute('disabled',stato.risposte[stato.sezione][i]===null);
-    $('chiudi').textContent=stato.sezione===stato.sezioni.length-1?'Consegna la simulazione':'Chiudi la sezione e continua →';
+    $('chiudi').textContent=stato.sezione===stato.sezioni.length-1?trTest("Consegna la simulazione", "Submit mock test", "Entregar el simulacro"):trTest("Chiudi la sezione e continua →", "Finish this section and continue →", "Cerrar la sección y continuar →");
     aggiornaClock();
   }
   function aggiornaRisposte(){
     if(!stato || stato.conclusa)return;
     const s=stato.sezioni[stato.sezione];
-    $('conta').textContent=`Quesito ${stato.domanda+1} di ${s.domande.length} · ${stato.risposte[stato.sezione].filter(r=>r!==null).length} risposte date`;
-    $('numeri').querySelectorAll('button').forEach((b,n)=>{const data=stato!.risposte[stato!.sezione][n]!==null;b.classList.toggle('risposta-data',data);b.setAttribute('aria-label',`Quesito ${n+1}${data?', risposta data':', senza risposta'}`);});
+    $('conta').textContent=`${trTest("Quesito", "Question", "Pregunta")} ${stato.domanda+1} ${trTest("di", "of", "de")} ${s.domande.length} · ${stato.risposte[stato.sezione].filter(r=>r!==null).length} ${trTest("risposte date", "answered", "respondidas")}`;
+    $('numeri').querySelectorAll('button').forEach((b,n)=>{const data=stato!.risposte[stato!.sezione][n]!==null;b.classList.toggle('risposta-data',data);b.setAttribute('aria-label',`${trTest("Quesito", "Question", "Pregunta")} ${n+1}${data?trTest(", risposta data", ", answered", ", respondida"):trTest(", senza risposta", ", unanswered", ", sin responder")}`);});
     $('clear').toggleAttribute('disabled',stato.risposte[stato.sezione][stato.domanda]===null);
   }
   function aggiornaClock(){if(!stato)return;const t=Math.max(0,Math.ceil((stato.fine-Date.now())/1000));$('clock').textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;$('clock').classList.toggle('in-scadenza',t<60);}
@@ -103,7 +112,7 @@ const prezzo = materiaIt(materia).prezzo;
       if(stato.sezione===stato.sezioni.length-1){stato.conclusa=true;salva();void correggi();return false;}
       stato.sezione++;stato.domanda=0;stato.fine+=stato.sezioni[stato.sezione].minuti*60000;cambiata=true;
     }
-    if(cambiata){salva();avvisa('Tempo scaduto: sei passato alla sezione successiva. Le risposte precedenti sono state conservate.');mostraDomanda();return false;}
+    if(cambiata){salva();avvisa(trTest("Tempo scaduto: sei passato alla sezione successiva. Le risposte precedenti sono state conservate.", "Time is up. Your answers were saved and the next section has started.", "Se acabó el tiempo. Tus respuestas se han guardado y has pasado a la sección siguiente."));mostraDomanda();return false;}
     aggiornaClock();return true;
   }
   function attiva(){
@@ -111,13 +120,13 @@ const prezzo = materiaIt(materia).prezzo;
     clearInterval(timer);controllaTempo();if(stato && !stato.conclusa)timer=window.setInterval(controllaTempo,1000);
   }
   $('form').addEventListener('submit',async(e)=>{
-    e.preventDefault();const b=$('form').querySelector('button')!;b.disabled=true;b.textContent='Preparazione dei quesiti…';avvisa('');
+    e.preventDefault();const b=$('form').querySelector('button')!;b.disabled=true;b.textContent=trTest("Preparazione dei quesiti…", "Preparing questions…", "Preparando las preguntas…");avvisa('');
     try{
-      const r=await fetch(`/api/${materia}/inizia`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({inglese:($('form') as HTMLFormElement).querySelector<HTMLInputElement>('[name=inglese]')!.checked})});
-      const d=await r.json();if(!r.ok)throw new Error(d.errore||'Impossibile iniziare la simulazione.');
+      const r=await fetch(`/api/${materia}/inizia`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lingua,inglese:($('form') as HTMLFormElement).querySelector<HTMLInputElement>('[name=inglese]')!.checked})});
+      const d=await r.json();if(!r.ok)throw new Error(d.errore||trTest("Impossibile iniziare la simulazione.", "Could not start the mock test.", "No se ha podido iniciar el simulacro."));
       stato={...d,risposte:d.sezioni.map((s:S)=>s.domande.map(()=>null)),sezione:0,domanda:0,fine:Date.now()+d.sezioni[0].minuti*60000,creata:Date.now(),conclusa:false};salva();attiva();
-    }catch(e){avvisa(e instanceof Error?e.message:'Le domande non si sono caricate. Riprova.');}
-    finally{b.disabled=false;b.textContent='Inizia la simulazione';}
+    }catch(e){avvisa(e instanceof Error?e.message:trTest("Le domande non si sono caricate. Riprova.", "Could not load questions. Please try again.", "No se han cargado las preguntas. Vuelve a intentarlo."));}
+    finally{b.disabled=false;b.textContent=trTest("Inizia la simulazione", "Start mock test", "Empezar el simulacro");}
   });
   $('prev').addEventListener('click',()=>{if(!controllaTempo())return;if(stato && stato.domanda>0){stato.domanda--;salva();mostraDomanda();}});
   $('next').addEventListener('click',()=>{if(!controllaTempo())return;if(stato && stato.domanda<stato.sezioni[stato.sezione].domande.length-1){stato.domanda++;salva();mostraDomanda();}});
@@ -130,33 +139,33 @@ const prezzo = materiaIt(materia).prezzo;
     stato.sezione++;stato.domanda=0;stato.fine=Date.now()+stato.sezioni[stato.sezione].minuti*60000;salva();mostraDomanda();$('sezione').setAttribute('tabindex','-1');$('sezione').focus();
   });
   async function correggi(){
-    if(!stato||invio)return;invio=true;clearInterval(timer);$('prova').hidden=true;$('riprova').hidden=true;avvisa('Correzione della simulazione…');
+    if(!stato||invio)return;invio=true;clearInterval(timer);$('prova').hidden=true;$('riprova').hidden=true;avvisa(trTest("Correzione della simulazione…", "Grading your mock test…", "Corrigiendo el simulacro…"));
     try{
-      const r=await fetch(`/api/${materia}/correggi`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:stato.token,risposte:stato.risposte})});const d=await r.json();
-      if(!r.ok)throw new Error(d.errore||'La correzione non è arrivata.');stato.esito=d;salva();risultato(d);
-    }catch(e){avvisa((e instanceof Error?e.message:'Connessione non disponibile.')+' Le risposte sono conservate in questo browser.');$('riprova').hidden=false;}
+      const r=await fetch(`/api/${materia}/correggi`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lingua,token:stato.token,risposte:stato.risposte})});const d=await r.json();
+      if(!r.ok)throw new Error(d.errore||trTest("La correzione non è arrivata.", "Your results could not be retrieved.", "No se ha recibido la corrección."));stato.esito=d;salva();risultato(d);
+    }catch(e){avvisa((e instanceof Error?e.message:trTest("Connessione non disponibile.", "No connection.", "No hay conexión."))+trTest(" Le risposte sono conservate in questo browser.", " Your answers are saved in this browser.", " Tus respuestas se guardan en este navegador."));$('riprova').hidden=false;}
     finally{invio=false;}
   }
   function risultato(d:Esito){
     if(!stato)return;$('inizio').hidden=true;$('prova').hidden=true;$('risultato').hidden=false;$('riparti').hidden=false;avvisa('');
-    $('voto').textContent=`${numero(d.punti)} / ${d.massimo}${d.inglese===null?'':` · Inglese ${numero(d.inglese)} / 30`}`;
+    $('voto').textContent=`${numero(d.punti)} / ${d.massimo}${d.inglese===null?'':` ${trTest("· Inglese", "· English", "· Inglés")} ${numero(d.inglese)} / 30`}`;
     $('conto').innerHTML=d.sezioni.map(s=>`<tr><th scope="row">${s.titolo}</th><td>${s.corrette}</td><td>${s.errate}</td><td>${s.omesse}</td><td><strong>${numero(s.punti)} / ${s.massimo}</strong></td></tr>`).join('');
     const rev=$('revisione');rev.replaceChildren();
     d.sezioni.forEach((s,i)=>{
-      const group=document.createElement('details');const summary=document.createElement('summary');summary.textContent=`${s.titolo} · Rivedi le risposte`;group.append(summary);
+      const group=document.createElement('details');const summary=document.createElement('summary');summary.textContent=`${s.titolo} ${trTest("· Rivedi le risposte", "· Review answers", "· Revisar respuestas")}`;group.append(summary);
       s.esiti.forEach((es,j)=>{
         const q=stato!.sezioni[i].domande[j],r=stato!.risposte[i][j];const article=document.createElement('article');
-        const esito=r===null?'Omessa':r===es.corretta-1?'Corretta':'Errata';
-        article.innerHTML=`<h3>Quesito ${j+1} · ${esito}</h3><div class="testo-domanda">${q.testo}</div><p>La tua risposta: ${r===null?'non data':`${'ABCDE'[r]}. ${q.scelte[r]}`}</p><p><strong>Risposta corretta: ${'ABCDE'[es.corretta-1]}.</strong> ${q.scelte[es.corretta-1]}</p><div>${es.spiegazione}</div><p><a href="/${materia}/${q.id.split('/')[0]}/teoria">Ripassa questo argomento →</a></p>`;group.append(article);
+        const esito=r===null?trTest("Omessa", "Skipped", "En blanco"):r===es.corretta-1?trTest("Corretta", "Correct", "Correcta"):trTest("Errata", "Incorrect", "Incorrecta");
+        article.innerHTML=`${trTest("<h3>Quesito", "<h3>Question", "<h3>Pregunta")} ${j+1} · ${esito}</h3><div class="testo-domanda">${q.testo}${trTest("</div><p>La tua risposta:", "</div><p>Your answer:", "</div><p>Tu respuesta:")} ${r===null?trTest("non data", "unanswered", "sin responder"):`${'ABCDE'[r]}. ${q.scelte[r]}`}${trTest("</p><p><strong>Risposta corretta:", "</p><p><strong>Correct answer:", "</p><p><strong>Respuesta correcta:")} ${'ABCDE'[es.corretta-1]}.</strong> ${q.scelte[es.corretta-1]}</p><div>${es.spiegazione}</div><p><a href="${prefisso}/${materia}/${q.id.split('/')[0]}${trTest("/teoria\">Ripassa questo argomento →</a></p>", "/teoria\">Review this topic →</a></p>", "/teoria\">Repasar este tema →</a></p>")}`;group.append(article);
       });rev.append(group);
     });
   }
   $('riprova').addEventListener('click',()=>void correggi());
   $('riparti').querySelector('button')!.addEventListener('click',()=>{
-    if(stato&&!stato.conclusa){avvisa('Completa la sessione in corso prima di avviare una nuova simulazione.');return;}
+    if(stato&&!stato.conclusa){avvisa(trTest("Completa la sessione in corso prima di avviare una nuova simulazione.", "Finish your current session before starting another mock test.", "Termina la sesión actual antes de iniciar otro simulacro."));return;}
     clearInterval(timer);stato=null;try{localStorage.removeItem(KEY);}catch{}location.reload();
   });
-  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d.token==='string'&&Array.isArray(d.sezioni)&&Array.isArray(d.risposte)&&Number.isFinite(d.fine)&&Date.now()-d.creata<6*3600000){stato=d;if(stato!.conclusa){if(stato!.esito)risultato(stato!.esito);else void correggi();}else{avvisa('Sessione ripresa: il tempo continua dalla precedente apertura.');attiva();}}}catch{/* Nessuna sessione da riprendere. */}
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d.token==='string'&&Array.isArray(d.sezioni)&&Array.isArray(d.risposte)&&Number.isFinite(d.fine)&&Date.now()-d.creata<6*3600000){stato=d;if(stato!.conclusa){if(stato!.esito)risultato(stato!.esito);else void correggi();}else{avvisa(trTest("Sessione ripresa: il tempo continua dalla precedente apertura.", "Session resumed. The timer has kept running.", "Sesión reanudada. El tiempo ha seguido corriendo."));attiva();}}}catch{/* Nessuna sessione da riprendere. */}
 </script>
 <style>
   .tolc-simulazione{font-family:var(--ui)}.tolc-simulazione h1,.tolc-simulazione h2,.tolc-simulazione h3{font-family:var(--titoli)}

@@ -39,8 +39,9 @@ function banco(t) {
   const env = { CHIAVE_ACCESSO: 'studio-guidato-test', VENDITA: '1' };
   env.ASSETS = { fetch: async (req) => {
     // I file veri della build, pezzi compresi: così il Worker li riunisce come in produzione.
-    const m = new URL(req.url).pathname.match(/^\/dati-domande\/([a-z0-9-]+?)(--\d+)?\.json$/);
-    return m && DATI[m[1]] ? new Response(readFileSync(join(root, 'dist/dati-domande', `${m[1]}${m[2] ?? ''}.json`)), { headers: { 'content-type': 'application/json' } })
+    const m = new URL(req.url).pathname.match(/^\/dati-domande\/((?:en\/|es\/)?[a-z0-9-]+?)(--\d+)?\.json$/);
+    const file = m && join(root, 'dist/dati-domande', `${m[1]}${m[2] ?? ''}.json`);
+    return file && existsSync(file) ? new Response(readFileSync(file), { headers: { 'content-type': 'application/json' } })
       : new Response('no', { status: 404 });
   } };
   const ar = new Archivio(state, env);
@@ -236,5 +237,64 @@ test('Successioni, Test Bocconi e Fisica zero: ogni capitolo senza errori e con 
     const male = await giro(b, tok, { materia: m, argomento: a }, [...tutte, ...basi]);
     assert.ok(male.esito.lacune.length > 0, `${m}/${a}: nessuna lacuna`);
     assert.ok(male.esito.lacune.every((l) => l.teoria.length && l.teoria.every((x) => x.titolo && x.href)), `${m}/${a}: rimandi`);
+  }
+});
+
+test('Studio guidato in inglese e in spagnolo: domande, risultati, link e progressi della lingua scelta', async (t) => {
+  const b = banco(t);
+  const tok = await b.utente('gm-lingue@test.invalid', true);
+  const storico = async (lingua) => (await b.api(tok, '/api/studio-guidato?materia=analisi-1&lingua=' + lingua)).d;
+  for (const lingua of ['en', 'es']) {
+    const risorse = Object.fromEntries(['analisi-1', 'precorso'].map((m) => [m, dati(lingua + '/' + m)]));
+    assert.equal((await storico(lingua)).progresso, null);
+    let r = await b.api(tok, '/api/studio-guidato/inizia', { lingua, materia: 'analisi-1', argomento: 'limiti' });
+    assert.equal(r.status, 200);
+    const scambio = await b.api(tok, '/api/studio-guidato/rispondi', { lingua: lingua === 'es' ? 'en' : 'es', token: r.d.token, scelta: 1 });
+    assert.notEqual(scambio.status, 200);
+    let n = 0;
+    while (!r.d.fine) {
+      assert.equal(r.status, 200, r.d.errore);
+      const { token, domanda } = r.d;
+      assert.ok(domanda.abilita && domanda.motivo && !('corretta' in domanda));
+      const { s } = JSON.parse(Buffer.from(token.split('.')[0], 'base64url'));
+      assert.equal(s.lingua, lingua);
+      const { id, m, k } = s.q;
+      const origine = risorse[m].argomenti[id.split('/')[0]].find((d) => d.id === id);
+      assert.equal(domanda.testo, origine.testo);
+      assert.deepEqual(domanda.scelte, origine.scelte);
+      const errata = ['analisi-1/limiti#0', 'precorso/polinomi#5'].includes(k);
+      const scelta = errata ? origine.corretta % 4 : origine.corretta - 1;
+      r = await b.api(tok, '/api/studio-guidato/rispondi', { lingua, token, scelta });
+      assert.ok(++n <= 12);
+    }
+    assert.equal(r.d.esito.lingua, lingua);
+    assert.deepEqual(r.d.esito.lacune.map((l) => l.k), ['precorso/polinomi#5', 'analisi-1/limiti#0']);
+    for (const l of r.d.esito.lacune) {
+      assert.ok(l.nome && l.teoria.length && l.schede.length);
+      for (const x of [...l.teoria, ...l.schede]) assert.ok(x.titolo && x.href.startsWith('/' + lingua + '/'), x.href);
+    }
+    assert.equal((await storico(lingua)).progresso.test, 1);
+    assert.equal((await storico('it')).progresso, null);
+  }
+  assert.equal((await storico('en')).ultimo.lingua, 'en');
+  assert.equal((await storico('es')).ultimo.lingua, 'es');
+});
+
+test('Account dello studente: messaggi e sessione nella lingua della pagina', async (t) => {
+  const b = banco(t);
+  const tok = await b.utente('account-lingue@test.invalid', true);
+  for (const [lingua, login, messaggio] of [
+    ['en', 'Sign in.', 'Your new password must be between 8 and 200 characters long.'],
+    ['es', 'Inicia sesión.', 'La nueva contraseña debe tener entre 8 y 200 caracteres.'],
+  ]) {
+    const fuori = await b.api('', '/api/io?l=' + lingua);
+    assert.equal(fuori.status, 401);
+    assert.equal(fuori.d.errore, login);
+    const accedi = await b.api(tok, '/api/io?l=' + lingua);
+    assert.equal(accedi.status, 200);
+    assert.ok(accedi.d.livello);
+    const r = await b.api(tok, '/api/password?l=' + lingua, { nuova: '' });
+    assert.equal(r.status, 400);
+    assert.equal(r.d.errore, messaggio);
   }
 });

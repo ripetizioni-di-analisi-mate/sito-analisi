@@ -12,7 +12,7 @@
 // con «Sblocca tutto» e «Copre il tuo esame?»), Studio guidato sotto; nei capitoli la Teoria è la prima delle quattro voci.
 // Vale anche per le pagine inglesi (prop lingua); lo Studio guidato e la compatibilità restano in italiano.
 import NotaBocconi from './NotaBocconi.astro';
-import { eserciziarioDi, esercizi as eserciziE } from '../lib/eserciziario';
+import { nomeEserciziario, eserciziarioDi, esercizi as eserciziE } from '../lib/eserciziario';
 import { BOCCONI } from '../data/bocconi.mjs';
 
 interface Argomento { slug: string; titolo: string; riassunto?: string; pronto: boolean; svolti: number; dafare: number; verificabili: number; domande: number }
@@ -48,7 +48,7 @@ const L = es ? {
   accesso: 'Acceso completo', chiudi: 'Cerrar', totale: 'Total', paga: 'Continuar con la compra', compatDlg: '¿Quieres comprobar la compatibilidad antes de comprar?', provaDlg: 'Prueba primero la vista previa gratuita',
   dataEsame: 'Fecha del examen',
 } : en ? {
-  sg: 'Guided study', sgInfo: 'How Guided study works', sgInfoBreve: 'How it works', sgFrase: 'The level of the questions adapts to your answers. The test is in Italian.',
+  sg: 'Guided study', sgInfo: 'How Guided study works', sgInfoBreve: 'How it works', sgFrase: 'The level of the questions adapts to your answers.',
   sgInizia: 'Start the test', sgPrep: 'Coming soon', passi: [['Answer the questions', 'Questions'], ['Find your gaps and their cause', 'Gaps'], ['Follow the path', 'Path']],
   apTitolo: 'Free preview', apTesto: 'For each topic, read the beginning of the theory and the first 3 sheets of worked examples for free, no account needed.',
   apInizia: 'Start with the preview', sblocca: 'Unlock everything', copre: 'Does it cover your exam?', attivo: 'Full access active', demo: 'Free trial',
@@ -90,8 +90,8 @@ const I = {
   chiudi: ic('<path d="M6 6l12 12M18 6 6 18"/>'),
 };
 const pre = es ? '/es' : en ? '/en' : '';
-// Eserciziario (27/12/2026, richiesta di Carmine: la voce mancava fra quelle del capitolo): solo in italiano, nei capitoli che lo hanno.
-const nEserciziario = (slug: string) => { const e = lingua === 'it' ? eserciziarioDi(materia, slug) : undefined; return e ? eserciziE(e).length : 0; };
+// Eserciziario (27/12/2026, richiesta di Carmine: la voce mancava fra quelle del capitolo): nei capitoli che lo hanno.
+const nEserciziario = (slug: string) => { const e = eserciziarioDi(materia, slug); return e ? eserciziE(e).length : 0; };
 const href = (slug: string, sezione: string) => `${sezione === 'domande' && linguaDomande === 'it' ? '' : pre}/${materia}/${slug}/${sezione}`;
 ---
 <div class:list={['pm', { 'pm-en': en, 'pm-es': es }]} data-programma-materia={materia} data-lingua={lingua}>
@@ -130,7 +130,7 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
     <button type="button" class="pm-info" aria-expanded="false" aria-controls="pm-sg-info" aria-label={L.sgInfo} title={L.sgInfoBreve} data-pm-info set:html={I.info}></button>
     <p>{L.sgFrase}</p>
     {studioGuidato
-      ? <a class="pm-btn" href={`${es ? '/es' : ''}/studio-guidato/${materia}`}>{L.sgInizia}<span set:html={I.freccia} /></a>
+      ? <a class="pm-btn" href={`${lingua === 'en' ? '/en' : es ? '/es' : ''}/studio-guidato/${materia}`}>{L.sgInizia}<span set:html={I.freccia} /></a>
       : <span class="pm-btn pm-btn-off">{L.sgPrep}</span>}
     <ol class="pm-sg2" id="pm-sg-info" hidden>
       <li><span set:html={I.matita} /><span class="pm-lungo">{L.passi[0][0]}</span><span class="pm-corto">{L.passi[0][1]}</span></li>
@@ -159,7 +159,7 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
             <a class="pm-v" href={href(a.slug, 'teoria')} data-voce="teoria"><span class="pm-vr"><span set:html={I.libro} /><span class="pm-vn">{L.teoria}</span><span class="pm-vc"></span><span set:html={I.avanti} /></span><span class="pm-barra"><i></i></span></a>
             {a.svolti > 0 && <a class="pm-v" href={href(a.slug, 'esercizi-svolti')} data-voce="schede"><span class="pm-vr"><span set:html={I.svolti} /><span class="pm-vn"><span class="pm-lungo">{L.svolti[0]}</span><span class="pm-corto">{L.svolti[1]}</span></span><span class="pm-vc">{a.svolti}</span><span set:html={I.avanti} /></span><span class="pm-barra"><i></i></span></a>}
             {a.dafare > 0 && <a class="pm-v" href={href(a.slug, 'esercizi')} data-voce="esercizi"><span class="pm-vr"><span set:html={I.dafare} /><span class="pm-vn"><span class="pm-lungo">{L.dafare[0]}</span><span class="pm-corto">{L.dafare[1]}</span></span><span class="pm-vc">{a.dafare}</span><span set:html={I.avanti} /></span><span class="pm-barra"><i></i></span></a>}
-            {nEserciziario(a.slug) > 0 && <a class="pm-v" href={`/${materia}/${a.slug}/eserciziario`} data-voce="eserciziario"><span class="pm-vr"><span set:html={I.elenco} /><span class="pm-vn">Eserciziario</span><span class="pm-vc">{nEserciziario(a.slug)}</span><span set:html={I.avanti} /></span><span class="pm-barra"></span></a>}
+            {nEserciziario(a.slug) > 0 && <a class="pm-v" href={href(a.slug, 'eserciziario')} data-voce="eserciziario"><span class="pm-vr"><span set:html={I.elenco} /><span class="pm-vn">{nomeEserciziario(lingua)}</span><span class="pm-vc">{nEserciziario(a.slug)}</span><span set:html={I.avanti} /></span><span class="pm-barra"></span></a>}
             {a.domande > 0 && <a class="pm-v" href={href(a.slug, 'domande')} data-voce="domande"><span class="pm-vr"><span set:html={I.domande} /><span class="pm-vn"><span class="pm-lungo">{L.domande[0]}</span><span class="pm-corto">{L.domande[1]}</span></span><span class="pm-vc">{a.domande}</span><span set:html={I.avanti} /></span><span class="pm-barra"><i></i></span></a>}
           </div>
         ) : <em class="pm-stato pm-stato-prep">{L.prep}</em>}

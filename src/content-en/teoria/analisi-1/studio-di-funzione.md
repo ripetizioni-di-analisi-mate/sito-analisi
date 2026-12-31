@@ -150,7 +150,7 @@ Let $f$ be twice differentiable on an interval $I$. $f$ is **convex** on $I$ *if
 :::teorema{#convessita-e-tangente titolo="Position with respect to the tangent"}
 Let $f$ be differentiable on an interval $I$. $f$ is convex on $I$ *if and only if* for every $x_0 \in I$ the graph lies **above the tangent line** at $x_0$, that is
 $$
-f(x) \geq f(x_0) + f'(x_0)\,(x - x_0) \qquad \text{per ogni } x \in I ;
+f(x) \geq f(x_0) + f'(x_0)\,(x - x_0) \qquad \text{for every } x \in I ;
 $$
 for a concave function the graph lies **below every tangent**. Inequalities follow from the theorem: $e^x$ is convex on $\mathbb{R}$ because its second derivative $e^x$ is positive, and the tangent at $0$ is the line $y = 1 + x$, therefore $e^x \geq 1 + x$ for every $x \in \mathbb{R}$.
 :::
@@ -160,6 +160,46 @@ $f(x) = e^x$ and the tangent at $0$. The graph touches the line $y = 1 + x$ *onl
 
 ::grafico{f="exp(x);1+x" xmin=-3 xmax=2.5 ymin=-2 ymax=8 punti="0,1,pieno" titolo="$y = e^x$ is convex: the graph lies above the tangent at $0$, $y = 1 + x$ (dashed)"}
 
+:::
+
+::::teorema{#metodo-di-newton titolo="Newton's method"}
+Let $f$ be twice differentiable on $[a, b]$ and satisfy the conditions
+$$
+\begin{cases}
+f(a) < 0 < f(b) \\[4pt]
+f'(x) > 0 \quad \text{for every } x \in [a, b] \\[4pt]
+f''(x) \geq 0 \quad \text{for every } x \in [a, b]
+\end{cases}
+$$
+Then $f$ has a *unique* zero $\xi$ in $(a, b)$, and the sequence defined by
+$$
+x_0 = b , \qquad x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
+$$
+is nonincreasing and converges to $\xi$. The value $x_{n+1}$ gives the intersection with the $x$-axis of the tangent line to the graph at $(x_n, f(x_n))$, which is why this procedure is also called the **method of tangents**. For other constant sign combinations of $f'$ and $f''$, convergence follows by starting at the endpoint where $f$ has the same sign as $f''$. The method approximates solutions of equations that cannot be solved algebraically. It usually achieves the same accuracy as bisection in far fewer steps.
+
+:::dimostrazione
+The function $f$ is continuous and strictly increasing on $[a, b]$ because $f' > 0$. By the **intermediate value theorem** it has a zero $\xi \in (a, b)$, which is unique. Since $f'' \geq 0$, the function is convex and its graph lies on or above every tangent line. For every $n$ such that $x_n \in [a, b]$ we have
+$$
+f(x) \geq f(x_n) + f'(x_n)\,(x - x_n) \qquad \text{for every } x \in [a, b] .
+$$
+We prove by induction that $\xi \leq x_n \leq b$ for every $n$. The claim holds for $n = 0$ because $x_0 = b$. Now suppose $\xi \leq x_n \leq b$. Since $f$ is increasing, $f(x_n) \geq f(\xi) = 0$, so $x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)} \leq x_n \leq b$. Moreover, evaluating the tangent line inequality at $x = \xi$ gives $0 = f(\xi) \geq f(x_n) + f'(x_n)\,(\xi - x_n)$. Dividing by $f'(x_n) > 0$ yields $\xi \leq x_n - \dfrac{f(x_n)}{f'(x_n)} = x_{n+1}$. The sequence is therefore nonincreasing and bounded below by $\xi$. By the **monotone convergence theorem**, it converges to a limit $\ell \in [\xi, b]$. The functions $f$ and $f'$ are continuous and $f'(\ell) > 0$, so passing to the limit in the recurrence for $x_{n+1}$ gives $\ell = \ell - \dfrac{f(\ell)}{f'(\ell)}$, or $f(\ell) = 0$. Uniqueness of the zero implies $\ell = \xi$.
+:::
+::::
+
+:::richiamo{titolo="Monotone convergence theorem"}
+Every bounded monotone sequence converges.
+:::
+
+:::esempio{titolo="Computing a square root by Newton's method"}
+For $f(x) = x^2 - 2$ on $[1, 2]$ we have $f(1) = -1 < 0 < 2 = f(2)$, $f'(x) = 2x > 0$ and $f''(x) = 2 > 0$. Thus the hypotheses hold and the zero is $\sqrt{2}$. The formula becomes
+$$
+x_{n+1} = x_n - \frac{x_n^2 - 2}{2x_n} = \frac{1}{2} \left( x_n + \frac{2}{x_n} \right) ,
+$$
+and starting from $x_0 = 2$ gives
+$$
+x_1 = \frac{3}{2} , \qquad x_2 = \frac{17}{12} \approx 1.41667 , \qquad x_3 = \frac{577}{408} \approx 1.414216 .
+$$
+Since $\sqrt{2} = 1.414213\ldots$, the third iterate is already accurate to five decimal places. Taking $f(x) = x^2 - k$ with $k > 0$ gives the formula $x_{n+1} = \dfrac{1}{2} \left( x_n + \dfrac{k}{x_n} \right)$ for approximating $\sqrt{k}$.
 :::
 
 ## Inflection points
@@ -192,7 +232,7 @@ $$
  & x < -1 & -1 & -1 < x < 0 & 0 & 0 < x < 1 & 1 & x > 1 \\ \hline
 f' & + & 0 & - & - & - & 0 & + \\
 f'' & - & - & - & 0 & + & + & + \\
-f & \nearrow\ \cap & \text{max} & \searrow\ \cap & \text{flesso} & \searrow\ \cup & \text{min} & \nearrow\ \cup
+f & \nearrow\ \cap & \text{max} & \searrow\ \cap & \text{inflection} & \searrow\ \cup & \text{min} & \nearrow\ \cup
 \end{array}
 $$
 The chart gives the **relative maximum** at $-1$ with $f(-1) = 2$, the **relative minimum** at $1$ with $f(1) = -2$ and the inflection point at $0$, with tangent $y = -3x$ because $f'(0) = -3$.

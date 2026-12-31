@@ -9,7 +9,7 @@ sommario: How a physical quantity is measured in the International System, how f
 A **physical quantity** is a property of a body or of a phenomenon that can be measured, that is, compared with a standard of the same kind chosen as the **unit of measurement**. The measurement is the number that expresses how many times the unit is contained in the quantity, and the value of the quantity is written as the product of that number and the unit:
 $$
 \ell = 2{,}5\,\mathrm{m}
-\quad\text{significa}\quad
+\quad\text{means}\quad
 \ell = 2{,}5 \cdot (1\,\mathrm{m}) .
 $$
 The number depends on the chosen unit, because the same length is $2{,}5$ in meters and $250$ in centimeters. For this reason a numerical result in physics is complete *only* when it is accompanied by its unit of measurement.

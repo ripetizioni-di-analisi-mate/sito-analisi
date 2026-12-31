@@ -188,7 +188,7 @@ and the $y$-axis also gives $0$; along the parabola $y = x^2$, however, $f(x, x^
 If in a neighborhood of $P_0$ (excluding at most $P_0$) we have
 $$
 |f(x, y) - L| \leq g(x, y)
-\qquad \text{con} \qquad
+\qquad \text{with} \qquad
 \lim_{(x, y) \to P_0} g(x, y) = 0 ,
 $$
 then $f(x, y) \to L$ as $(x, y) \to P_0$. The proof is identical to the one in one variable, and we refer to the chapter on limits in Mathematical Analysis 1. It is the tool with which one proves that a limit *exists*: one bounds $|f - L|$ from above by a simpler function that tends to $0$.
@@ -235,8 +235,8 @@ $$
 where $\rho = \lVert (x, y) - P_0 \rVert$ is the distance from the point. If there exists a function $g(\rho)$, independent of $\theta$, such that
 $$
 \begin{cases}
-|f(x_0 + \rho \cos\theta,\; y_0 + \rho \sin\theta) - L| \leq g(\rho) \ \text{ per ogni } \theta \\[4pt]
-g(\rho) \to 0 \ \text{ per } \rho \to 0^+
+|f(x_0 + \rho \cos\theta,\; y_0 + \rho \sin\theta) - L| \leq g(\rho) \ \text{ for every } \theta \\[4pt]
+g(\rho) \to 0 \ \text{ as } \rho \to 0^+
 \end{cases}
 $$
 then $\displaystyle\lim_{(x, y) \to P_0} f(x, y) = L$. The method is convenient when the **denominator** is $x^2 + y^2$: with $P_0$ at the origin it becomes $\rho^2$ and simplifies, since $\cos^2\theta + \sin^2\theta = 1$. The bound *independent* of $\theta$ guarantees that the approach to $L$ is **uniform** in all directions, as the definition of limit requires.
@@ -298,7 +298,7 @@ exists, the function $\tilde{f}$ that coincides with $f$ on $A$ and takes the va
 :::esempio{titolo="Extension to the origin"}
 $f(x, y) = \dfrac{\ln(1 + x^2 + y^2)}{x^2 + y^2}$ is defined on $\mathbb{R}^2 \setminus \{(0,0)\}$. In polar coordinates the quantity $x^2 + y^2$ becomes $\rho^2$, so
 $$
-f = \frac{\ln(1 + \rho^2)}{\rho^2} \to 1 \qquad \text{per } \rho \to 0^+ ,
+f = \frac{\ln(1 + \rho^2)}{\rho^2} \to 1 \qquad \text{as } \rho \to 0^+ ,
 $$
 by the **standard limit of the logarithm** with argument $\rho^2 \to 0$; the expression depends only on $\rho$, so the convergence is uniform in $\theta$. Therefore $f$ **extends continuously** by setting $\tilde{f}(0, 0) = 1$.
 :::
@@ -308,7 +308,7 @@ by the **standard limit of the logarithm** with argument $\rho^2 \to 0$; the exp
 :::teorema{#weierstrass-piu-variabili titolo="Extreme value theorem in several variables"}
 If $K \subset \mathbb{R}^n$ is compact, that is, closed and bounded, and $f : K \to \mathbb{R}$ is continuous, then $f$ attains an **absolute maximum and minimum** on $K$: there exist $P_m, P_M \in K$ such that
 $$
-f(P_m) \leq f(P) \leq f(P_M) \qquad \text{per ogni } P \in K .
+f(P_m) \leq f(P) \leq f(P_M) \qquad \text{for every } P \in K .
 $$
 The statement extends the extreme value theorem of Mathematical Analysis 1, with the **compact set** $K$ in place of the interval $[a, b]$. It guarantees that problems of absolute maximum and minimum on a compact set have a solution; the points at which to look for it are determined with partial derivatives and Lagrange multipliers, and we refer to the chapter on maxima and minima. The proof uses sequences in $\mathbb{R}^n$ and is omitted.
 :::

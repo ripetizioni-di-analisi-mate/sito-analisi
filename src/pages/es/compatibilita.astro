@@ -3,12 +3,12 @@ import Base from '../../layouts/Base.astro';
 import CompatibilitaEsame from '../../components/CompatibilitaEsame.astro';
 const titolo = 'Compara el temario de tu examen';
 ---
-<Base lingua="es" titolo={titolo} percorso={[{ titolo }]} seo={{ senzaInglese: true }}
-  descrizione="Comprueba qué temas de un examen universitario o de un programa en italiano se estudian en el sitio y dónde practicar en español.">
+<Base lingua="es" titolo={titolo} percorso={[{ titolo }]}
+  descrizione="Comprueba qué temas de un examen universitario o de un programa se estudian en el sitio y dónde practicar en español.">
   <div class="pagina-compat">
     <p class="sopratitolo">Exámenes universitarios</p>
     <h1>{titolo}</h1>
-    <p class="sommario">Sube un examen o el programa de tu asignatura en italiano. Verás qué parte cubrimos y dónde estudiar cada tema en español. Los enunciados conservarán el idioma del documento.</p>
+    <p class="sommario">Sube un examen o el programa de tu asignatura en español, inglés o italiano. Verás qué parte cubrimos y dónde estudiar cada tema en español. Los enunciados conservarán el idioma del documento.</p>
     <CompatibilitaEsame es />
   </div>
 </Base>

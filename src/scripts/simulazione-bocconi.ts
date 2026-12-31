@@ -1,6 +1,6 @@
 import { AREE_BOCCONI, BOCCONI, PROVE_BOCCONI } from '../data/bocconi.mjs';
 
-type Lingua = 'it' | 'en';
+type Lingua = 'it' | 'en' | 'es';
 type Area = keyof typeof AREE_BOCCONI;
 type Domanda = { id: string; area: Area; capitolo: string; ancora: string; testo: string; scelte: string[] };
 type Avvio = { token: string; scadenza: number | null; domande: Domanda[] };
@@ -9,11 +9,11 @@ type Esito = { massimo: number; punti: number; sezioni: Sezione[]; esiti: { corr
 type Stato = Avvio & { prova: string; pagina: number; risposte: (number | null)[]; consegnata: boolean; esito?: Esito };
 
 const radice = document.querySelector<HTMLElement>('[data-bocconi]')!;
-const lingua: Lingua = radice.dataset.lingua === 'en' ? 'en' : 'it';
-const corso = (lingua === 'en' ? '/en/' : '/') + BOCCONI.slug;
+const lingua: Lingua = radice.dataset.lingua === 'en' || radice.dataset.lingua === 'es' ? radice.dataset.lingua : 'it';
+const corso = (lingua === 'it' ? '/' : '/' + lingua + '/') + BOCCONI.slug;
 const chiave = 'bocconi-prove-v2-' + lingua;
 const accessoCompleto = radice.hasAttribute('data-accesso-completo');
-const traduci = (it: string, en: string) => lingua === 'en' ? en : it;
+const traduci = (it: string, en: string, es: string) => lingua === 'es' ? es : lingua === 'en' ? en : it;
 const elemento = <T extends HTMLElement = HTMLElement>(nome: string) => document.getElementById('boc-' + nome) as T;
 const introduzione = elemento('inizio');
 const provaInCorso = elemento('prova');
@@ -32,7 +32,7 @@ const riprendiSimulazione = elemento<HTMLButtonElement>('riprendi-simulazioni');
 const form = elemento<HTMLFormElement>('form');
 const numero = elemento<HTMLSelectElement>('numero');
 const avviaSimulazione = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-const formato = new Intl.NumberFormat(lingua === 'en' ? 'en-GB' : 'it-IT', { maximumFractionDigits: 2 });
+const formato = new Intl.NumberFormat(lingua === 'es' ? 'es-ES' : lingua === 'en' ? 'en-GB' : 'it-IT', { maximumFractionDigits: 2 });
 const nomiCapitoli = JSON.parse(radice.dataset.capitoli ?? '{}') as Record<string, string>;
 
 const tentativi: Partial<Record<string, Stato>> = {};
@@ -79,10 +79,10 @@ async function richiedi<T>(azione: string, dati: Record<string, unknown>): Promi
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ ...dati, lingua }),
-  }).catch(() => { throw new Error(traduci('Connessione interrotta. Riprova.', 'Connection interrupted. Please try again.')); });
+  }).catch(() => { throw new Error(traduci('Connessione interrotta. Riprova.', 'Connection interrupted. Please try again.', 'Se ha interrumpido la conexión. Vuelve a intentarlo.')); });
   const esito = await risposta.json().catch(() => null);
   if (!risposta.ok || !esito) {
-    throw new ErroreProva(esito?.errore || traduci('La prova non si è caricata. Riprova.', 'The test did not load. Please try again.'), risposta.status);
+    throw new ErroreProva(esito?.errore || traduci('La prova non si è caricata. Riprova.', 'The test did not load. Please try again.', 'No se ha podido cargar la prueba. Vuelve a intentarlo.'), risposta.status);
   }
   return esito;
 }
@@ -106,6 +106,7 @@ function aggiornaConto() {
   elemento('conto').textContent = traduci(
     'Risposte date ' + date + ' su ' + stato.domande.length,
     date + ' of ' + stato.domande.length + ' answered',
+    date + ' de ' + stato.domande.length + ' preguntas contestadas',
   );
 }
 
@@ -123,10 +124,10 @@ function controllaTempo() {
 function mostraQuesito(q: Domanda, indice: number, scelta: number | null) {
   const scheda = nodo('article', '');
   scheda.className = 'boc-quesito';
-  const titolo = nodo('h3', traduci('Quesito ', 'Question ') + (indice + 1));
+  const titolo = nodo('h3', traduci('Quesito ', 'Question ', 'Pregunta ') + (indice + 1));
   const opzioni = nodo('fieldset', '');
-  opzioni.append(nodo('legend', traduci('Seleziona una risposta', 'Choose one answer')));
-  const togli = nodo('button', traduci('Togli risposta', 'Clear answer'));
+  opzioni.append(nodo('legend', traduci('Seleziona una risposta', 'Choose one answer', 'Elige una respuesta')));
+  const togli = nodo('button', traduci('Togli risposta', 'Clear answer', 'Borrar respuesta'));
   togli.type = 'button';
   togli.className = 'bottone-secondario';
   togli.disabled = scelta === null;
@@ -172,7 +173,7 @@ function mostraPagina() {
   const partenza = stato.pagina * BOCCONI.perPagina;
   const limite = Math.min(partenza + BOCCONI.perPagina, stato.domande.length);
   const ultimaPagina = limite === stato.domande.length;
-  elemento('pagina').textContent = traduci('Pagina ', 'Page ') + (stato.pagina + 1) + ' / ' + Math.ceil(stato.domande.length / BOCCONI.perPagina);
+  elemento('pagina').textContent = traduci('Pagina ', 'Page ', 'Página ') + (stato.pagina + 1) + ' / ' + Math.ceil(stato.domande.length / BOCCONI.perPagina);
   elemento('domande').replaceChildren(...stato.domande.slice(partenza, limite).map((q, i) =>
     mostraQuesito(q, partenza + i, stato!.risposte[partenza + i])));
   avanti.hidden = ultimaPagina;
@@ -185,12 +186,12 @@ function mostraPagina() {
 async function inizia(codice: string) {
   if (richiestaInCorso) return;
   inAttesa(true);
-  avvisa(traduci('Caricamento dei quesiti…', 'Loading questions…'));
+  avvisa(traduci('Caricamento dei quesiti…', 'Loading questions…', 'Cargando preguntas…'));
   let dati: Avvio;
   try {
     dati = await richiedi<Avvio>('inizia', { prova: codice });
   } catch (errore) {
-    avvisa(errore instanceof Error ? errore.message : traduci('Connessione da riprovare.', 'Please check your connection and retry.'),
+    avvisa(errore instanceof Error ? errore.message : traduci('Connessione da riprovare.', 'Please check your connection and retry.', 'Comprueba tu conexión y vuelve a intentarlo.'),
       errore instanceof ErroreProva && errore.stato === 403);
     return;
   } finally {
@@ -200,7 +201,7 @@ async function inizia(codice: string) {
 }
 
 function linkTeoria(q: Domanda, capitolo = false) {
-  const a = nodo('a', capitolo ? nomiCapitoli[q.capitolo] : traduci('Ripassa la lezione', 'Review the lesson'));
+  const a = nodo('a', capitolo ? nomiCapitoli[q.capitolo] : traduci('Ripassa la lezione', 'Review the lesson', 'Repasar la lección'));
   a.href = corso + '/' + q.capitolo + '/teoria' + (capitolo ? '' : '/' + q.ancora);
   return a;
 }
@@ -213,7 +214,7 @@ function mostraRisultato(esito: Esito) {
   riprova.hidden = true;
   menu.hidden = false;
   avvisa('');
-  elemento('punti').textContent = (stato.prova === 'diagnostico' ? traduci('Risposte corrette ', 'Correct answers ') : traduci('Punteggio ', 'Score ')) +
+  elemento('punti').textContent = (stato.prova === 'diagnostico' ? traduci('Risposte corrette ', 'Correct answers ', 'Aciertos ') : traduci('Punteggio ', 'Score ', 'Puntuación ')) +
     formato.format(esito.punti) + ' / ' + esito.massimo;
   elemento('aree').replaceChildren(...esito.sezioni.map((s) => {
     const tr = nodo('tr', '');
@@ -241,16 +242,16 @@ function mostraRisultato(esito: Esito) {
       gruppi.set(q.area, gruppo);
     }
     const articolo = nodo('article', '');
-    const giudizio = scelta === null ? traduci('Omessa', 'Skipped') : giusta ? traduci('Corretta', 'Correct') : traduci('Errata', 'Wrong');
-    articolo.append(nodo('h4', traduci('Quesito ', 'Question ') + (i + 1) + ' · ' + giudizio), testoReso(q.testo));
-    if (scelta !== null && !giusta) articolo.append(nodo('strong', traduci('La tua risposta', 'Your answer')), testoReso(q.scelte[scelta]));
-    articolo.append(nodo('strong', traduci('Risposta corretta', 'Correct answer')), testoReso(q.scelte[e.corretta]), testoReso(e.spiegazione), linkTeoria(q));
+    const giudizio = scelta === null ? traduci('Omessa', 'Skipped', 'Sin contestar') : giusta ? traduci('Corretta', 'Correct', 'Correcta') : traduci('Errata', 'Wrong', 'Incorrecta');
+    articolo.append(nodo('h4', traduci('Quesito ', 'Question ', 'Pregunta ') + (i + 1) + ' · ' + giudizio), testoReso(q.testo));
+    if (scelta !== null && !giusta) articolo.append(nodo('strong', traduci('La tua risposta', 'Your answer', 'Tu respuesta')), testoReso(q.scelte[scelta]));
+    articolo.append(nodo('strong', traduci('Risposta corretta', 'Correct answer', 'Respuesta correcta')), testoReso(q.scelte[e.corretta]), testoReso(e.spiegazione), linkTeoria(q));
     gruppo.append(articolo);
   }
   elemento('focus').hidden = capitoli.size === 0;
   elemento('focus-lista').replaceChildren(...[...capitoli.values()].sort((a, b) => b.daRiprendere - a.daRiprendere).map((voce) => {
     const li = nodo('li', '');
-    li.append(linkTeoria(voce.domanda, true), ' · ' + voce.daRiprendere + traduci(' da rivedere', ' to review'));
+    li.append(linkTeoria(voce.domanda, true), ' · ' + voce.daRiprendere + traduci(' da rivedere', ' to review', ' para repasar'));
     return li;
   }));
   elemento('correzione').replaceChildren(...Object.keys(AREE_BOCCONI).map((area) => gruppi.get(area as Area)!));
@@ -268,13 +269,13 @@ async function correggi() {
   provaInCorso.hidden = true;
   riprova.hidden = true;
   menu.hidden = true;
-  avvisa(traduci('Correzione in corso…', 'Marking your answers…'));
+  avvisa(traduci('Correzione in corso…', 'Marking your answers…', 'Corrigiendo las respuestas…'));
   try {
     stato.esito = await richiedi<Esito>('correggi', { prova: stato.prova, token: stato.token, risposte: stato.risposte });
     salva();
     mostraRisultato(stato.esito);
   } catch (errore) {
-    const messaggio = errore instanceof Error ? errore.message : traduci('Correzione da riprovare.', 'Please retry marking.');
+    const messaggio = errore instanceof Error ? errore.message : traduci('Correzione da riprovare.', 'Please retry marking.', 'Vuelve a intentar la corrección.');
     const codice = errore instanceof ErroreProva ? errore.stato : 0;
     if ([400, 409].includes(codice)) {
       const prova = stato.prova;
@@ -303,15 +304,15 @@ function aggiornaRiprese() {
   const libero = tentativi.diagnostico;
   riprendiDiagnostico.hidden = !libero;
   riprendiDiagnostico.textContent = libero?.esito
-    ? traduci('Rivedi il risultato', 'View your result') : traduci('Riprendi il diagnostico', 'Resume diagnostic');
+    ? traduci('Rivedi il risultato', 'View your result', 'Ver tu resultado') : traduci('Riprendi il diagnostico', 'Resume diagnostic', 'Reanudar el diagnóstico');
   diagnostico.textContent = libero
-    ? traduci('Ricomincia il diagnostico', 'Restart diagnostic') : traduci('Inizia il diagnostico', 'Start the diagnostic');
+    ? traduci('Ricomincia il diagnostico', 'Restart diagnostic', 'Reiniciar el diagnóstico') : traduci('Inizia il diagnostico', 'Start the diagnostic', 'Empezar el diagnóstico');
   const simulazione = accessoCompleto ? tentativi[numero.value] : undefined;
   riprendiSimulazione.hidden = !simulazione;
   riprendiSimulazione.textContent = simulazione?.esito
-    ? traduci('Rivedi il risultato', 'View your result') : traduci('Riprendi la simulazione', 'Resume mock test');
+    ? traduci('Rivedi il risultato', 'View your result', 'Ver tu resultado') : traduci('Riprendi la simulazione', 'Resume mock test', 'Reanudar el simulacro');
   avviaSimulazione.textContent = simulazione
-    ? traduci('Ricomincia la simulazione', 'Restart mock test') : traduci('Inizia la simulazione', 'Start the mock test');
+    ? traduci('Ricomincia la simulazione', 'Restart mock test', 'Reiniciar el simulacro') : traduci('Inizia la simulazione', 'Start the mock test', 'Empezar el simulacro');
 }
 
 function tornaAlleProve(prova: string) {
@@ -373,8 +374,8 @@ consegna.addEventListener('click', () => {
   if (!stato || !controllaTempo()) return;
   const omesse = stato.risposte.filter((r) => r === null).length;
   elemento('dialog-testo').textContent = omesse
-    ? traduci('Quesiti senza risposta: ', 'Unanswered questions: ') + omesse + '.'
-    : traduci('Hai risposto a tutti i quesiti.', 'You have answered all the questions.');
+    ? traduci('Quesiti senza risposta: ', 'Unanswered questions: ', 'Preguntas sin contestar: ') + omesse + '.'
+    : traduci('Hai risposto a tutti i quesiti.', 'You have answered all the questions.', 'Has contestado todas las preguntas.');
   conferma.returnValue = '';
   conferma.showModal();
 });

@@ -136,8 +136,8 @@ Consider a thin spherical shell of radius $R$ with charge $Q$ distributed unifor
 $$
 \vec{E} =
 \begin{cases}
-\vec{0} & \text{se } r < R \\[8pt]
-\dfrac{1}{4\pi\varepsilon_0}\,\dfrac{Q}{r^2}\,\hat{r} & \text{se } r > R
+\vec{0} & \text{if } r < R \\[8pt]
+\dfrac{1}{4\pi\varepsilon_0}\,\dfrac{Q}{r^2}\,\hat{r} & \text{if } r > R
 \end{cases}
 $$
 where $\hat{r}$ is the radial unit vector pointing outward from the center. Outside, the shell produces the same field as a point charge $Q$ placed at the center, and inside the field is zero. With $Q = 5{,}0\,\mathrm{nC}$ and $R = 0{,}20\,\mathrm{m}$, at $0{,}40\,\mathrm{m}$ from the center the field is $\dfrac{8{,}99 \cdot 10^9 \cdot 5{,}0 \cdot 10^{-9}}{0{,}40^2}\,\mathrm{N/C} \approx 281\,\mathrm{N/C}$, and at every interior point it is zero. The same result holds for the gravitational force of a shell of mass; see the topic on gravitation in Physics 1.
@@ -158,8 +158,8 @@ Consider a sphere of radius $R$ with charge $Q$ distributed uniformly throughout
 $$
 E(r) =
 \begin{cases}
-\dfrac{1}{4\pi\varepsilon_0}\,\dfrac{Q\,r}{R^3} = \dfrac{\rho\, r}{3\varepsilon_0} & \text{se } r \leq R \\[12pt]
-\dfrac{1}{4\pi\varepsilon_0}\,\dfrac{Q}{r^2} & \text{se } r \geq R
+\dfrac{1}{4\pi\varepsilon_0}\,\dfrac{Q\,r}{R^3} = \dfrac{\rho\, r}{3\varepsilon_0} & \text{if } r \leq R \\[12pt]
+\dfrac{1}{4\pi\varepsilon_0}\,\dfrac{Q}{r^2} & \text{if } r \geq R
 \end{cases}
 $$
 The magnitude of the field grows linearly from the center to the surface, where it reaches the maximum value $\dfrac{kQ}{R^2}$, and outside it coincides with that of a point charge $Q$ placed at the center. For a sphere with $Q = 10\,\mathrm{nC}$ and $R = 10\,\mathrm{cm}$ the field is about $8{,}99 \cdot 10^3\,\mathrm{N/C}$ at the surface and half of that, about $4{,}5 \cdot 10^3\,\mathrm{N/C}$, at $5{,}0\,\mathrm{cm}$ from the center.
@@ -216,8 +216,8 @@ Consider an infinite cylinder of radius $R$ with charge distributed uniformly th
 $$
 E(r) =
 \begin{cases}
-\dfrac{\rho\, r}{2\varepsilon_0} & \text{se } r \leq R \\[12pt]
-\dfrac{\lambda}{2\pi\varepsilon_0 r} = \dfrac{\rho R^2}{2\varepsilon_0 r} & \text{se } r \geq R
+\dfrac{\rho\, r}{2\varepsilon_0} & \text{if } r \leq R \\[12pt]
+\dfrac{\lambda}{2\pi\varepsilon_0 r} = \dfrac{\rho R^2}{2\varepsilon_0 r} & \text{if } r \geq R
 \end{cases}
 $$
 Outside, the cylinder produces the same field as a wire placed on the axis with the same charge per unit length; inside, the field grows linearly from the axis to the surface. For $\rho = 1{,}0\,\mathrm{\mu C/m^3}$ and $R = 1{,}0\,\mathrm{cm}$ the field at the surface is $\dfrac{1{,}0 \cdot 10^{-6} \cdot 0{,}010}{2 \cdot 8{,}85 \cdot 10^{-12}}\,\mathrm{N/C} \approx 565\,\mathrm{N/C}$.
@@ -240,9 +240,9 @@ An infinite cylindrical surface of radius $R$, with charge $\lambda$ per unit le
 $$
 E(r) =
 \begin{cases}
-0 & \text{se } r < a \\[8pt]
-\dfrac{\lambda_1}{2\pi\varepsilon_0 r} & \text{se } a < r < b \\[12pt]
-\dfrac{\lambda_1 + \lambda_2}{2\pi\varepsilon_0 r} & \text{se } r > b
+0 & \text{if } r < a \\[8pt]
+\dfrac{\lambda_1}{2\pi\varepsilon_0 r} & \text{if } a < r < b \\[12pt]
+\dfrac{\lambda_1 + \lambda_2}{2\pi\varepsilon_0 r} & \text{if } r > b
 \end{cases}
 $$
 When $\lambda_2 = -\lambda_1$ the field is nonzero only between the two surfaces. For the coaxial cable as a capacitor, see the topic on conductors, capacitors and dielectrics.
@@ -288,9 +288,9 @@ Consider an infinite slab of thickness $d$ with charge distributed uniformly thr
 $$
 E_x(x) =
 \begin{cases}
--\dfrac{\rho\, d}{2\varepsilon_0} & \text{se } x \leq -\dfrac{d}{2} \\[12pt]
-\dfrac{\rho\, x}{\varepsilon_0} & \text{se } -\dfrac{d}{2} \leq x \leq \dfrac{d}{2} \\[12pt]
-\dfrac{\rho\, d}{2\varepsilon_0} & \text{se } x \geq \dfrac{d}{2}
+-\dfrac{\rho\, d}{2\varepsilon_0} & \text{if } x \leq -\dfrac{d}{2} \\[12pt]
+\dfrac{\rho\, x}{\varepsilon_0} & \text{if } -\dfrac{d}{2} \leq x \leq \dfrac{d}{2} \\[12pt]
+\dfrac{\rho\, d}{2\varepsilon_0} & \text{if } x \geq \dfrac{d}{2}
 \end{cases}
 $$
 Outside, the slab produces the same field as a plane with surface density $\sigma = \rho d$, equal to the charge per unit area of the slab; inside, the field varies linearly and is zero on the midplane. For $\rho = 1{,}0 \cdot 10^{-5}\,\mathrm{C/m^3}$ and $d = 1{,}0\,\mathrm{cm}$ the outside field is about $5{,}6 \cdot 10^3\,\mathrm{N/C}$.

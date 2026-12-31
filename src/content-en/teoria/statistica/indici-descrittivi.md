@@ -246,7 +246,7 @@ D=D_1+D_2+n_1(\bar x_1-\bar x)^2+n_2(\bar x_2-\bar x)^2.
 $$
 To derive it, for an observation in the first group write $x_i-\bar x=(x_i-\bar x_1)+(\bar x_1-\bar x)$ and sum the squares over the group:
 $$
-\sum_{i\in\text{gr. 1}}(x_i-\bar x)^2=D_1+2(\bar x_1-\bar x)\sum_{i\in\text{gr. 1}}(x_i-\bar x_1)+n_1(\bar x_1-\bar x)^2=D_1+n_1(\bar x_1-\bar x)^2.
+\sum_{i\in\text{group 1}}(x_i-\bar x)^2=D_1+2(\bar x_1-\bar x)\sum_{i\in\text{group 1}}(x_i-\bar x_1)+n_1(\bar x_1-\bar x)^2=D_1+n_1(\bar x_1-\bar x)^2.
 $$
 The middle term is zero because the deviations from the group's own mean sum to zero. The same calculation holds for the second group, and adding the two results gives the formula. The overall spread therefore combines the spread within the groups and the distance between the group means and the overall mean.
 :::

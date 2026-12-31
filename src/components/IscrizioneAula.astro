@@ -6,104 +6,130 @@
 // API: /api/aula/invito, /api/aula/iscriviti; dal sito il codice è la parola «sito» (vale anche se Carmine cambia il link).
 import '../styles/corso-dal-vivo.css';
 import { LEZIONI } from '../data/lezioni';
-interface Props { sito?: boolean }
-const { sito = false } = Astro.props;
+interface Props { sito?: boolean; lingua?: 'it' | 'en' | 'es' }
+const { sito = false, lingua = 'it' } = Astro.props;
+const pref = lingua === 'it' ? '' : '/' + lingua;
+const t = (it: string, en: string, es: string) => lingua === 'en' ? en : lingua === 'es' ? es : it;
 ---
 <div class="cdv-pagina" id="cdv-iscrizione" data-sito={sito ? "" : undefined}>
-  <p class="sopratitolo" id="ci-sopra">{sito ? 'Lezioni individuali' : 'Corso dal vivo'}</p>
-  <h1 id="ci-titolo">{sito ? 'Lezioni individuali con Carmine' : 'Iscrizione al corso'}</h1>
-  <p class="cdv-orari" id="ci-orari" hidden={!sito}>{sito && `Un’ora per lezione, su Google Meet · ${LEZIONI.prezzo} €`}</p>
-  <p class="cdv-nota" id="ci-stato" role="status">Caricamento…</p>
+  <p class="sopratitolo" id="ci-sopra">{sito ? t("Lezioni individuali", "Private lessons in Italian", "Clases particulares en italiano") : t("Corso dal vivo", "Live course in Italian", "Curso en directo en italiano")}</p>
+  <h1 id="ci-titolo">{sito ? t("Lezioni individuali con Carmine", "Private lessons with Carmine", "Clases particulares con Carmine") : t("Iscrizione al corso", "Course registration", "Inscripción en el curso")}</h1>
+  <p class="cdv-orari" id="ci-orari" hidden={!sito}>{sito && `${t('Un’ora per lezione, su Google Meet', 'One-hour lessons on Google Meet', 'Clases de una hora por Google Meet')} · ${LEZIONI.prezzo} €`}</p>
+  {sito && lingua === 'en' && <p class="cdv-nota" id="condizioni">Lessons are taught in Italian. You’ll need an Italian tax code and billing address to register. Pay after the lesson. Cancel from your account before the lesson starts to avoid being charged. Until your first payment you may have only one booking at a time. <a href="/en/contatti">Contact Carmine for help.</a></p>}
+  <p class="cdv-nota" id="ci-stato" role="status">{t("Caricamento…", "Loading…", "Cargando…")}</p>
 
   <div class="cdv-avviso" id="ci-accesso" hidden>
-    <p id="ci-accesso-testo">Per iscriverti al corso serve l'account del sito: lì trovi poi il link delle lezioni, i video, i PDF e i pagamenti.</p>
-    <div class="cdv-azioni"><a class="bottone-primario" id="ci-crea" href="/accedi?nuovo=1">Crea un account gratuito</a><a class="bottone-secondario" id="ci-accedi" href="/accedi">Ho già un account</a></div>
+    <p id="ci-accesso-testo">{t("Per iscriverti al corso serve l'account del sito: lì trovi poi il link delle lezioni, i video, i PDF e i pagamenti.", "You need an account to register for the course. Your account will contain the link to join lessons, videos, PDFs and payments.", "Necesitas una cuenta del sitio para inscribirte. Allí encontrarás el enlace de las clases, los vídeos, los PDF y los pagos.")}</p>
+    <div class="cdv-azioni"><a class="bottone-primario" id="ci-crea" href={pref + "/accedi?nuovo=1"}>{t("Crea un account gratuito", "Create a free account", "Crear una cuenta gratuita")}</a><a class="bottone-secondario" id="ci-accedi" href={pref + "/accedi"}>{t("Ho già un account", "I already have an account", "Ya tengo una cuenta")}</a></div>
   </div>
 
   <div id="ci-modulo" hidden>
     <p class="cdv-condizioni" id="ci-condizioni"></p>
     <form class="cdv-iscrizione" id="ci-form" autocomplete="on" novalidate>
       <div class="cdv-due">
-        <label>Nome<input id="ci-nome" name="given-name" autocomplete="given-name" required /></label>
-        <label>Cognome<input id="ci-cognome" name="family-name" autocomplete="family-name" required /></label>
+        <label>{t("Nome", "First name", "Nombre")}<input id="ci-nome" name="given-name" autocomplete="given-name" required /></label>
+        <label>{t("Cognome", "Surname", "Apellidos")}<input id="ci-cognome" name="family-name" autocomplete="family-name" required /></label>
       </div>
-      <label>Telefono WhatsApp<input id="ci-telefono" type="tel" autocomplete="tel" required /></label>
-      <label id="ci-materia-riga" hidden>Materia da preparare<small>Università o superiori. Per le superiori scrivi anche l'anno: per esempio Analisi 1, oppure Matematica 4° anno di liceo scientifico.</small><input id="ci-materia" list="ci-materie" maxlength="80" />
-        <datalist id="ci-materie"><option value="Analisi 1"></option><option value="Analisi 2"></option><option value="Algebra lineare e geometria"></option><option value="Matematica generale"></option><option value="Matematica delle superiori"></option></datalist>
+      <label>{t("Telefono WhatsApp", "WhatsApp number", "Teléfono de WhatsApp")}<input id="ci-telefono" type="tel" autocomplete="tel" required /></label>
+      <label id="ci-materia-riga" hidden>{t("Materia da preparare", "Subject to study", "Asignatura que quieres preparar")}<small>{t("Università o superiori. Per le superiori scrivi anche l'anno: per esempio Analisi 1, oppure Matematica 4° anno di liceo scientifico.", "University or secondary school. For school subjects, include the year. For example, Calculus 1 or fourth-year maths at an Italian science high school.", "Universidad o secundaria. Para secundaria, indica también el curso. Por ejemplo, Cálculo I o Matemáticas de cuarto de bachillerato científico italiano.")}</small><input id="ci-materia" list="ci-materie" maxlength="80" />
+        <datalist id="ci-materie"><option value={t("Analisi 1", "Calculus 1", "Cálculo I")}></option><option value={t("Analisi 2", "Multivariable Calculus", "Cálculo II")}></option><option value={t("Algebra lineare e geometria", "Linear algebra and geometry", "Álgebra lineal y geometría")}></option><option value={t("Matematica generale", "General mathematics", "Matemáticas generales")}></option><option value={t("Matematica delle superiori", "Secondary school mathematics", "Matemáticas de secundaria")}></option></datalist>
       </label>
-      <label>Email Google per i video<small>Con questa email chiedi l'accesso ai video delle lezioni su Google Drive: viene accettato da solo.</small><input id="ci-google" type="email" autocomplete="email" required /></label>
-      <h2>Dati per la fattura</h2>
-      <label>Codice fiscale<input id="ci-cf" autocapitalize="characters" required /></label>
-      <label>Indirizzo<input id="ci-indirizzo" autocomplete="street-address" required /></label>
+      <label>{t("Email Google per i video", "Google email for videos", "Correo de Google para los vídeos")}<small>{t("Con questa email chiedi l'accesso ai video delle lezioni su Google Drive: viene accettato da solo.", "Use this email to request access to the lesson videos in Google Drive. Access is approved automatically.", "Usa este correo para solicitar acceso a los vídeos de las clases en Google Drive. Tu solicitud se aprobará automáticamente.")}</small><input id="ci-google" type="email" autocomplete="email" required /></label>
+      <h2>{t("Dati per la fattura", "Billing details for Italy", "Datos de facturación en Italia")}</h2>
+      <label>{t("Codice fiscale", "Italian tax code", "Código fiscal italiano")}<input id="ci-cf" autocapitalize="characters" required /></label>
+      <label>{t("Indirizzo", "Street address", "Dirección")}<input id="ci-indirizzo" autocomplete="street-address" required /></label>
       <div class="cdv-due">
-        <label>CAP<input id="ci-cap" inputmode="numeric" autocomplete="postal-code" required /></label>
-        <label>Comune<input id="ci-comune" autocomplete="address-level2" required /></label>
+        <label>{t("CAP", "Postcode", "Código postal")}<input id="ci-cap" inputmode="numeric" autocomplete="postal-code" required /></label>
+        <label>{t("Comune", "Town or city", "Municipio")}<input id="ci-comune" autocomplete="address-level2" required /></label>
       </div>
-      <label>Provincia (sigla)<input id="ci-provincia" maxlength="2" autocapitalize="characters" required /></label>
+      <label>{t("Provincia (sigla)", "Province code", "Código de provincia")}<input id="ci-provincia" maxlength="2" autocapitalize="characters" required /></label>
       <details>
-        <summary>La fattura va intestata a un'altra persona (per esempio un genitore)</summary>
+        <summary>{t("La fattura va intestata a un'altra persona (per esempio un genitore)", "Bill someone else, such as a parent", "Emitir la factura a nombre de otra persona, por ejemplo tu padre o madre")}</summary>
         <div>
           <div class="cdv-due">
-            <label>Nome dell'intestatario<input id="ci-f-nome" /></label>
-            <label>Cognome dell'intestatario<input id="ci-f-cognome" /></label>
+            <label>{t("Nome dell'intestatario", "First name of the person being billed", "Nombre del titular de la factura")}<input id="ci-f-nome" /></label>
+            <label>{t("Cognome dell'intestatario", "Surname of the person being billed", "Apellidos del titular de la factura")}<input id="ci-f-cognome" /></label>
           </div>
-          <p class="cdv-nota">Codice fiscale e indirizzo qui sopra vanno allora riferiti all'intestatario.</p>
+          <p class="cdv-nota">{t("Codice fiscale e indirizzo qui sopra vanno allora riferiti all'intestatario.", "Enter that person’s tax code and address above.", "En ese caso, indica arriba el código fiscal y la dirección de esa persona.")}</p>
         </div>
       </details>
-      <label class="cdv-spunta"><input id="ci-ok" type="checkbox" /><span>I miei dati servono per le lezioni e per la fattura. Accetto le condizioni del corso descritte qui sopra e l'<a href="/privacy" target="_blank" rel="noopener">informativa sulla privacy</a>.<span id="ci-consenso"></span></span></label>
+      <label class="cdv-spunta"><input id="ci-ok" type="checkbox" /><span>{t("I miei dati servono per le lezioni e per la fattura. Accetto le condizioni del corso descritte qui sopra e l'", "My details are used for lessons and invoicing. I accept the course conditions above and the ", "Mis datos se usan para las clases y la facturación. Acepto las condiciones del curso indicadas arriba y la ")}<a href={pref + "/privacy"} target="_blank" rel="noopener">{t("informativa sulla privacy", "privacy policy", "política de privacidad")}</a>.<span id="ci-consenso"></span></span></label>
       <p class="cdv-errore" id="ci-errore" role="alert"></p>
-      <button class="bottone-primario" type="submit" id="ci-invia">Iscriviti al corso</button>
+      <button class="bottone-primario" type="submit" id="ci-invia">{t("Iscriviti al corso", "Register for the course", "Inscribirme en el curso")}</button>
       <p class="cdv-nota" id="ci-account"></p>
     </form>
   </div>
 </div>
 
 <script>
+  import { aggiornaLingueServizio } from '../scripts/lingua-servizi.mjs';
+  import { errorePrenotazioneEn, errorePrenotazioneEs } from '../lib/prenotazione-lingua';
+  const lingua = document.documentElement.lang;
+  const pref = lingua === 'en' ? '/en' : lingua === 'es' ? '/es' : '';
+  const t = (it: string, en: string, es: string) => lingua === 'en' ? en : lingua === 'es' ? es : it;
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
   const campo = (id: string) => document.getElementById(id) as HTMLInputElement;
   const sito = 'sito' in $('cdv-iscrizione').dataset; // pagina /prenota
   const codice = sito ? 'sito' : new URLSearchParams(location.search).get('i') || '';
   // link personale di chi Carmine seguiva già prima dell'Aula: l'iscrizione si aggancia al suo storico
   const personale = sito ? '' : new URLSearchParams(location.search).get('p') || '';
-  const euro = (n: number) => new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+  if (!sito && codice) {
+    const invito = new URLSearchParams({ i: codice });
+    if (personale) invito.set('p', personale);
+    aggiornaLingueServizio('/corso-dal-vivo/iscrizione', invito);
+  }
+  const euro = (n: number) => new Intl.NumberFormat(t('it-IT', 'en-GB', 'es-ES'), { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+  function erroreAula(messaggio: string) {
+    if (!pref) return messaggio || 'Qualcosa non ha funzionato. Riprova.';
+    const errori: Record<string, string[]> = {
+      'Per iscriverti al corso accedi con il tuo account del sito.': ['Sign in to register for the course.', 'Inicia sesión para inscribirte en el curso.'],
+      'Scrivi un indirizzo email Google valido per i video.': ['Enter a valid Google email address for videos.', 'Indica un correo de Google válido para los vídeos.'],
+      'Per iscriverti devi accettare le condizioni.': ['Accept the conditions to register.', 'Acepta las condiciones para inscribirte.'],
+      'Scrivi la materia che devi preparare.': ['Enter your subject.', 'Indica la asignatura que quieres preparar.'],
+      'Oggi le registrazioni sono al completo. Scrivi a Carmine su WhatsApp.': ['Registration is full today. Message Carmine on WhatsApp.', 'Se ha alcanzado el límite de inscripciones de hoy. Escribe a Carmine por WhatsApp.'],
+      'Il link non è più valido. Chiedi a Carmine un link nuovo.': ['The link has expired. Ask Carmine for a new one.', 'El enlace ha caducado. Pide a Carmine uno nuevo.'],
+      'Invito non valido.': ['Invalid invitation.', 'Invitación no válida.'],
+    };
+    return errori[messaggio]?.[lingua === 'en' ? 0 : 1] || (lingua === 'en' ? errorePrenotazioneEn(messaggio) : errorePrenotazioneEs(messaggio));
+  }
   (async () => {
     const r = await fetch('/api/aula/invito?i=' + encodeURIComponent(codice) + (personale ? '&p=' + encodeURIComponent(personale) : ''), { credentials: 'same-origin', cache: 'no-store' }).catch(() => null);
     const d = r ? await r.json().catch(() => ({})) : {};
     if (!r || !r.ok || !d.corso) {
-      $('ci-stato').textContent = r && r.status === 404 ? 'Il link d’iscrizione non è corretto. Chiedi a Carmine un link nuovo.' : 'La pagina non risponde in questo momento. Riprova fra poco.';
+      $('ci-stato').textContent = r && r.status === 404 ? t("Il link d’iscrizione non è corretto. Chiedi a Carmine un link nuovo.", "The registration link is invalid. Ask Carmine for a new one.", "El enlace de inscripción no es válido. Pide a Carmine uno nuevo.") : t("La pagina non risponde in questo momento. Riprova fra poco.", "The page is not responding. Please try again shortly.", "La página no responde. Vuelve a intentarlo en unos instantes.");
       return;
     }
     const c = d.corso;
     // link unico dei nuovi studenti individuali: non c'è ancora un corso, lo crea questo modulo
     const nuovo = c.nuovo === true;
-    $('ci-titolo').textContent = nuovo ? 'Lezioni individuali con Carmine' : c.nome;
+    $('ci-titolo').textContent = nuovo ? t("Lezioni individuali con Carmine", "Private lessons with Carmine", "Clases particulares con Carmine") : c.nome;
     if (nuovo) {
-      if (!sito) document.title = 'Registrazione alle lezioni individuali';
-      $('ci-sopra').textContent = 'Lezioni individuali';
-      $('ci-accesso-testo').textContent = 'Per registrarti serve l’account del sito: da lì prenoti l’ora della lezione, entri in lezione e trovi video, PDF e pagamenti.';
-      $('ci-invia').textContent = 'Registrati';
-      if (sito) $('ci-accesso-testo').textContent = 'Per prenotare serve l’account del sito, gratuito. Dopo la registrazione scegli giorno e ora della lezione: non paghi alla prenotazione, ma dopo aver fatto la lezione.';
-      if (sito) $('ci-consenso').textContent = ' Chiedo che le lezioni si svolgano nelle date che scelgo, anche prima della fine dei 14 giorni previsti per il recesso.';
+      if (!sito) document.title = t("Registrazione alle lezioni individuali", "Register for private lessons", "Inscripción en clases particulares");
+      $('ci-sopra').textContent = t("Lezioni individuali", "Private lessons in Italian", "Clases particulares en italiano");
+      $('ci-accesso-testo').textContent = t("Per registrarti serve l’account del sito: da lì prenoti l’ora della lezione, entri in lezione e trovi video, PDF e pagamenti.", "You need a site account to register. Use it to book and join lessons, access videos and PDFs and manage payments.", "Necesitas una cuenta del sitio para registrarte. Desde ella puedes reservar y acceder a las clases, consultar los vídeos y PDF y gestionar los pagos.");
+      $('ci-invia').textContent = t("Registrati", "Register", "Registrarme");
+      if (sito) $('ci-accesso-testo').textContent = t("Per prenotare serve l’account del sito, gratuito. Dopo la registrazione scegli giorno e ora della lezione: non paghi alla prenotazione, ma dopo aver fatto la lezione.", "Create a free account to book your lesson, then choose a date and time. You pay after the lesson. No advance payment is required.", "Crea una cuenta gratuita y elige día y hora. Pagarás después de la clase, sin anticipo al reservar.");
+      if (sito) $('ci-consenso').textContent = t(" Chiedo che le lezioni si svolgano nelle date che scelgo, anche prima della fine dei 14 giorni previsti per il recesso.", " I request that lessons take place on the dates I select, even if they fall within the 14-day withdrawal period.", " Solicito que las clases se impartan en las fechas elegidas, incluso si es antes de finalizar el plazo de desistimiento de 14 días.");
     }
-    const riga = nuovo ? 'Un’ora per lezione, su Google Meet' + (c.prezzo ? ` · ${euro(c.prezzo)}` : '') : [c.materia && !c.nome.includes(c.materia) ? c.materia : '', c.orari, 'su Google Meet'].filter(Boolean).join(' · ');
+    const riga = nuovo ? t("Un’ora per lezione, su Google Meet", "One-hour lessons on Google Meet", "Clases de una hora por Google Meet") + (c.prezzo ? ` · ${euro(c.prezzo)}` : '') : [c.materia && !c.nome.includes(c.materia) ? c.materia : '', c.orari, t("su Google Meet", "on Google Meet", "por Google Meet")].filter(Boolean).join(' · ');
     $('ci-orari').textContent = riga; $('ci-orari').hidden = false;
-    if (d.iscritto && !d.daCompletare) { location.replace(sito ? '/account#prenota-lezione' : '/corso-dal-vivo?c=' + encodeURIComponent(c.id)); return; }
+    if (d.iscritto && !d.daCompletare) { location.replace(pref + (sito ? '/account#prenota-lezione' : '/corso-dal-vivo?c=' + encodeURIComponent(c.id))); return; }
     $('ci-stato').hidden = true;
     if (!d.account) {
       const qui = encodeURIComponent(location.pathname + location.search);
-      ($('ci-crea') as HTMLAnchorElement).href = '/accedi?nuovo=1&dopo=' + qui;
-      ($('ci-accedi') as HTMLAnchorElement).href = '/accedi?dopo=' + qui;
+      ($('ci-crea') as HTMLAnchorElement).href = pref + '/accedi?nuovo=1&dopo=' + qui;
+      ($('ci-accedi') as HTMLAnchorElement).href = pref + '/accedi?dopo=' + qui;
       $('ci-accesso').hidden = false;
       return;
     }
     // chi ha già la sua aula individuale completa soltanto i dati: la materia non serve
     if (nuovo && !d.iscritto) { $('ci-materia-riga').hidden = false; campo('ci-materia').required = true; }
     $('ci-condizioni').textContent = nuovo
-      ? sito ? `Una lezione costa ${euro(c.prezzo)} e si paga dal sito dopo averla fatta, non alla prenotazione. Se hai un imprevisto disdici dal tuo account fino all’inizio della lezione. Un’ora prenotata e non disdetta conta come lezione svolta. Fino al primo pagamento puoi avere una sola lezione prenotata alla volta.`
-      : 'Dal tuo account prenoti l’ora della lezione ed entri in lezione; dopo ogni lezione trovi lì il video e il PDF. Le lezioni svolte si pagano dal sito, al prezzo concordato con Carmine, anche più lezioni insieme.'
+      ? sito ? t(`Una lezione costa ${euro(c.prezzo)} e si paga dal sito dopo averla fatta, non alla prenotazione. Se hai un imprevisto disdici dal tuo account fino all’inizio della lezione. Un’ora prenotata e non disdetta conta come lezione svolta. Fino al primo pagamento puoi avere una sola lezione prenotata alla volta.`, `Each lesson costs ${euro(c.prezzo)}. Pay on this site after the lesson. You can cancel in your account until the lesson starts. A booking you do not cancel counts as a completed lesson. Until your first payment you may have only one booking at a time.`, `Cada clase cuesta ${euro(c.prezzo)} y se paga en el sitio después de la clase. Puedes cancelar desde tu cuenta hasta que empiece. Una reserva sin cancelar cuenta como clase impartida. Hasta el primer pago solo puedes tener una reserva a la vez.`)
+      : t("Dal tuo account prenoti l’ora della lezione ed entri in lezione; dopo ogni lezione trovi lì il video e il PDF. Le lezioni svolte si pagano dal sito, al prezzo concordato con Carmine, anche più lezioni insieme.", "Book and join lessons from your account. After each lesson you’ll find its video and PDF there. Pay on the site after the lesson at the rate agreed with Carmine. You can pay for several lessons together.", "Desde tu cuenta puedes reservar y entrar en clase. Después de cada clase encontrarás allí el vídeo y el PDF. Las clases impartidas se pagan en el sitio al precio acordado con Carmine. Puedes pagar varias a la vez.")
       : c.tipo === 'gruppo'
-      ? `${euro(c.prezzo)} a lezione, con bonifico ogni ${c.ogni} lezioni. La prima lezione la paghi solo se decidi di continuare. Puoi lasciare il corso quando vuoi: paghi solo le lezioni fatte fino a quel giorno, anche quelle a cui non hai partecipato.`
-      : `${euro(c.prezzo)} a lezione, con bonifico. Puoi pagare anche più lezioni insieme: restano come credito.`;
+      ? t(`${euro(c.prezzo)} a lezione, con bonifico ogni ${c.ogni} lezioni. La prima lezione la paghi solo se decidi di continuare. Puoi lasciare il corso quando vuoi: paghi solo le lezioni fatte fino a quel giorno, anche quelle a cui non hai partecipato.`, `${euro(c.prezzo)} per lesson, payable by bank transfer every ${c.ogni} lessons. You pay for the first lesson only if you decide to continue. You may leave at any time. You pay for all lessons held up to then, including any you missed.`, `${euro(c.prezzo)} por clase, mediante transferencia cada ${c.ogni} clases. Solo pagas la primera si decides continuar. Puedes darte de baja cuando quieras. Pagas las clases impartidas hasta ese día, incluso si no has asistido.`)
+      : t(`${euro(c.prezzo)} a lezione, con bonifico. Puoi pagare anche più lezioni insieme: restano come credito.`, `${euro(c.prezzo)} per lesson by bank transfer. You can pay for several lessons at once and keep the balance as credit.`, `${euro(c.prezzo)} por clase mediante transferencia bancaria. Puedes pagar varias clases a la vez y conservar el saldo como crédito.`);
     const s = d.studente || {}, f = s.fatturazione || {};
     const parti = String(d.account.nome || '').trim().split(/\s+/);
     campo('ci-nome').value = s.nome || parti[0] || '';
@@ -114,11 +140,11 @@ const { sito = false } = Astro.props;
     if (s.google) {
       campo('ci-google').readOnly = true;
       const nota = campo('ci-google').previousElementSibling;
-      if (nota) nota.textContent = 'È l’email con cui guardi già i video e non si può cambiare.';
+      if (nota) nota.textContent = t("È l’email con cui guardi già i video e non si può cambiare.", "This is the email you already use to watch videos. It cannot be changed.", "Este es el correo que ya utilizas para ver los vídeos. No se puede cambiar.");
     }
     campo('ci-cf').value = f.cf || ''; campo('ci-indirizzo').value = f.indirizzo || ''; campo('ci-cap').value = f.cap || '';
     campo('ci-comune').value = f.comune || ''; campo('ci-provincia').value = f.provincia || '';
-    $('ci-account').textContent = `${nuovo ? 'Ti registri' : 'Ti iscrivi'} con l'account ${d.account.email}.`;
+    $('ci-account').textContent = t(`${nuovo ? 'Ti registri' : 'Ti iscrivi'} con l'account ${d.account.email}.`, `You’re registering with the account ${d.account.email}.`, `Te registras con la cuenta ${d.account.email}.`);
     $('ci-modulo').hidden = false;
     $('ci-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -130,10 +156,10 @@ const { sito = false } = Astro.props;
         f_nome: v('ci-f-nome'), f_cognome: v('ci-f-cognome'), accetto: campo('ci-ok').checked };
       const invio = await fetch('/api/aula/iscriviti', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) }).catch(() => null);
       const esito = invio ? await invio.json().catch(() => ({})) : {};
-      if (!invio || !invio.ok) { $('ci-errore').textContent = esito.errore || 'Qualcosa non ha funzionato. Riprova.'; ($('ci-invia') as HTMLButtonElement).disabled = false; return; }
+      if (!invio || !invio.ok) { $('ci-errore').textContent = erroreAula(esito.errore); ($('ci-invia') as HTMLButtonElement).disabled = false; return; }
       // appena registrato: i promemoria «nessun corso» del browser non valgono più (richiamo nell'indice, riquadro delle lezioni in home)
       try { localStorage.removeItem('rc-aula-nessuno'); localStorage.removeItem('lz-senza-aula'); sessionStorage.removeItem('rc-aula'); } catch { /* niente */ }
-      location.href = esito.dove || '/corso-dal-vivo?c=' + encodeURIComponent(esito.corso);
+      location.href = pref + (esito.dove || '/corso-dal-vivo?c=' + encodeURIComponent(esito.corso));
     });
   })();
 </script>

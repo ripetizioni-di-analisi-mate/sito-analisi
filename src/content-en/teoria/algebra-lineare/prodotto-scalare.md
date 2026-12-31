@@ -87,8 +87,8 @@ Two vectors $u, v \in \mathbb{R}^n$ are **orthogonal**, written $u \perp v$, if 
 $$
 \langle v_i, v_j \rangle =
 \begin{cases}
-1 & \text{se } i = j \\[4pt]
-0 & \text{se } i \neq j
+1 & \text{if } i = j \\[4pt]
+0 & \text{if } i \neq j
 \end{cases}
 $$
 The zero vector is orthogonal to every vector. In $\mathbb{R}^4$ the vectors $(1, 1, 2, -1)$ and $(2, 1, -1, 1)$ are orthogonal, because $2 + 1 - 2 - 1 = 0$.
@@ -189,6 +189,43 @@ $$
 The difference $v - P_W(v) = (-1, 2, 1)$ is orthogonal to both spanning vectors, as the theorem predicts, and the distance of $v$ from $W$ is $\|(-1, 2, 1)\| = \sqrt{6}$.
 :::
 
+::::teorema{#matrice-di-proiezione titolo="Matrix of an orthogonal projection"}
+Let $W \subseteq \mathbb{R}^n$ be a subspace with orthonormal basis $\{ q_1, \dots, q_k \}$, and let $Q$ be the $n \times k$ matrix with columns $q_1, \dots, q_k$. Writing vectors as columns, we have
+$$
+P_W(v) = Q Q^T v \qquad \text{for every } v \in \mathbb{R}^n ,
+$$
+so orthogonal projection onto $W$ is the linear map whose matrix in the standard basis is $P = Q Q^T$. The matrix $P$ is symmetric and satisfies $P^2 = P$. Its only possible eigenvalues are $1$ and $0$. The eigenspace for $1$ is $W$, the eigenspace for $0$ consists of the vectors orthogonal to $W$, and $P$ is diagonalizable. For a line $W = \langle u \rangle$, the formula becomes $P = \dfrac{u\, u^T}{u^T u}$. If $W$ is the subspace of vectors orthogonal to a vector $n \neq 0$, given by the equation $\langle n, x \rangle = 0$, we obtain the projection by subtracting from $v$ its projection onto $n$. Thus
+$$
+P = I_n - \frac{n\, n^T}{n^T n} .
+$$
+
+:::dimostrazione
+The entries of $Q^T v$ are the inner products $\langle q_1, v \rangle, \dots, \langle q_k, v \rangle$, so
+$$
+Q Q^T v = \langle v, q_1 \rangle\, q_1 + \dots + \langle v, q_k \rangle\, q_k ,
+$$
+which is the formula for projection onto $W$ in an orthonormal basis, where $\langle q_i, q_i \rangle = 1$. The matrix $P$ is symmetric because $(Q Q^T)^T = Q Q^T$. The columns of $Q$ are orthonormal, so $Q^T Q = I_k$ and $P^2 = Q\,(Q^T Q)\,Q^T = Q Q^T = P$. If $w \in W$, its projection onto $W$ is $w$ itself, hence $P w = w$. If $v$ is orthogonal to $W$, then $Q^T v = 0$ and $P v = 0$. Every vector can be written as $v = P_W(v) + \bigl( v - P_W(v) \bigr)$, the sum of a vector in $W$ and a vector orthogonal to $W$. Thus eigenvectors for $1$ and $0$ span $\mathbb{R}^n$, and $P$ is diagonalizable. For the last formula, the vector $v - \operatorname{pr}_n(v)$ is orthogonal to $n$ and therefore belongs to $W$. The difference between $v$ and this vector is $\operatorname{pr}_n(v)$, which is orthogonal to $W$. By uniqueness of the projection,
+$$
+P_W(v) = v - \frac{\langle v, n \rangle}{\langle n, n \rangle}\, n = \left( I_n - \frac{n\, n^T}{n^T n} \right) v .
+$$
+:::
+::::
+
+:::esempio{titolo="Matrix of the projection onto a plane"}
+Let $W$ be the plane in $\mathbb{R}^3$ with equation $x + y - 2z = 0$. Its normal vector $n = (1, 1, -2)$ satisfies $n^T n = 6$. Then
+$$
+P = I_3 - \frac{1}{6}
+\begin{pmatrix} 1 & 1 & -2 \\ 1 & 1 & -2 \\ -2 & -2 & 4 \end{pmatrix}
+= \frac{1}{6}
+\begin{pmatrix} 5 & -1 & 2 \\ -1 & 5 & 2 \\ 2 & 2 & 2 \end{pmatrix} .
+$$
+The eigenspace for $1$ is $W = \langle (1, -1, 0), (2, 0, 1) \rangle$, and the eigenspace for $0$ is $\langle (1, 1, -2) \rangle$. Taking these three vectors as columns gives a matrix that diagonalizes $P$.
+$$
+M = \begin{pmatrix} 1 & 2 & 1 \\ -1 & 0 & 1 \\ 0 & 1 & -2 \end{pmatrix} , \qquad
+M^{-1} P\, M = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix} .
+$$
+:::
+
 ## The Gram-Schmidt process
 
 ::::teorema{#gram-schmidt titolo="Gram-Schmidt process"}
@@ -227,7 +264,7 @@ The projections do not change if a vector $u_i$ is replaced by a nonzero multipl
 :::definizione{#complemento-ortogonale titolo="Orthogonal complement"}
 Let $W \subseteq \mathbb{R}^n$ be a subspace. The **orthogonal complement** of $W$ is the set
 $$
-W^\perp = \{ v \in \mathbb{R}^n : \langle v, w \rangle = 0 \ \text{ per ogni } w \in W \} .
+W^\perp = \{ v \in \mathbb{R}^n : \langle v, w \rangle = 0 \ \text{ for every } w \in W \} .
 $$
 It is a subspace of $\mathbb{R}^n$, by the bilinearity of the inner product. If $W = \langle w_1, \dots, w_k \rangle$, a vector is orthogonal to all of $W$ if and only if it is orthogonal to the spanning vectors, therefore $W^\perp$ is the solution set of the homogeneous system $\langle v, w_1 \rangle = 0, \dots, \langle v, w_k \rangle = 0$, whose coefficient matrix is the matrix with the spanning vectors as rows. For $W = \langle (1, 1, 0) \rangle$ in $\mathbb{R}^3$ one has $W^\perp = \{ x + y = 0 \} = \langle (1, -1, 0), (0, 0, 1) \rangle$.
 :::
@@ -253,11 +290,64 @@ If $A \in M_{k,n}(\mathbb{R})$, the solution set of the system $Ax = 0$ is a sub
 :::osservazione{#complemento-forma-cartesiana titolo="Complement of a subspace in Cartesian form"}
 If $W$ is given in Cartesian form, that is, as the solution set of $Ax = 0$, each equation says that $x$ is orthogonal to a row of $A$. So $W$ is the orthogonal complement of the subspace spanned by the rows of $A$ and, by the property $(W^\perp)^\perp = W$,
 $$
-W^\perp = \langle \text{righe di } A \rangle ,
+W^\perp = \langle \text{rows of } A \rangle ,
 $$
 of dimension $\operatorname{rk} A$. The two conversions from parametric to Cartesian form and vice versa thus become a computation of complements: the plane $W = \{ x + y - z = 0 \}$ of $\mathbb{R}^3$ has complement $W^\perp = \langle (1, 1, -1) \rangle$, and the vector $(1, 1, -1)$ is the normal vector to the plane.
 
 ::grafico{f="x/2;-2*x" vettori="0,0,2,1;0,0,-1,2,n" etichette="1.3,0.2,w;2.3,1.55,W;-0.7,2.7,W⊥" xmin=-3 xmax=3 ymin=-3 ymax=3 uguale=1 titolo="In $\mathbb{R}^2$ the orthogonal complement of the line $W = \langle (2, 1) \rangle$ is the line $W^\perp = \langle (-1, 2) \rangle$, with equation $2x + y = 0$"}
+
+:::
+
+:::definizione{#minimi-quadrati titolo="Least squares solution"}
+Let $A \in M_{m,n}(\mathbb{R})$ and $b \in \mathbb{R}^m$. When the system $Ax = b$ has no solution, we seek a vector $x$ for which $Ax$ is as close as possible to $b$. A vector $\hat{x} \in \mathbb{R}^n$ is a **least squares solution** of the system if
+$$
+\|A\hat{x} - b\| \leq \|Ax - b\| \qquad \text{for every } x \in \mathbb{R}^n .
+$$
+The name comes from the fact that $\|Ax - b\|^2$ is the sum of the squares of the differences between the two sides of the $m$ equations. If the system is consistent, its least squares solutions are precisely its exact solutions, since these give zero residuals.
+:::
+
+::::teorema{#equazioni-normali titolo="Normal equations"}
+Let $A \in M_{m,n}(\mathbb{R})$ and $b \in \mathbb{R}^m$, and let $W$ be the subspace of $\mathbb{R}^m$ spanned by the columns of $A$. A vector $\hat{x}$ is a least squares solution of $Ax = b$ *if and only if* it solves the system of **normal equations**
+$$
+A^T A\, \hat{x} = A^T b ,
+$$
+which is always consistent. Every solution satisfies $A\hat{x} = P_W(b)$. If the columns of $A$ are linearly independent, then $A^T A$ is invertible and the unique solution is
+$$
+\hat{x} = (A^T A)^{-1} A^T b .
+$$
+This theorem lets us fit a model to experimental data. The components of $x$ are the unknown model coefficients, and each measurement supplies one equation. There are usually more measurements than coefficients.
+
+:::dimostrazione
+The vectors $Ax$, as $x \in \mathbb{R}^n$ varies, are precisely the linear combinations of the columns of $A$, that is, the vectors in $W$. By the theorem on **distance from a subspace**, the unique vector in $W$ closest to $b$ is $P_W(b)$. Thus $\hat{x}$ is a least squares solution if and only if $A\hat{x} = P_W(b)$. Such a vector $\hat{x}$ exists because $P_W(b) \in W$. By the projection theorem, the equality $A\hat{x} = P_W(b)$ means that $b - A\hat{x}$ is orthogonal to $W$, or equivalently to every column of $A$. The inner products of the columns of $A$ with $b - A\hat{x}$ are the components of $A^T (b - A\hat{x})$, so this condition is $A^T (b - A\hat{x}) = 0$, or $A^T A\, \hat{x} = A^T b$. Now suppose that the columns of $A$ are linearly independent and that $A^T A\, x = 0$. Then $\|Ax\|^2 = x^T A^T A\, x = 0$, so $Ax = 0$ and, by linear independence of the columns, $x = 0$. The homogeneous system $A^T A\, x = 0$ has only the zero solution, so the square matrix $A^T A$ is invertible.
+:::
+::::
+
+:::richiamo{titolo="Distance from a subspace"}
+If $W \subseteq \mathbb{R}^n$ is a subspace and $v \in \mathbb{R}^n$, then $\|v - P_W(v)\| \leq \|v - w\|$ for every $w \in W$, with equality only if $w = P_W(v)$.
+:::
+
+:::esempio{titolo="Least squares line"}
+We seek the line $y = c_0 + c_1 t$ that best fits the points $(0, 1)$, $(1, 2)$ and $(2, 4)$. Requiring it to pass through all three points gives an inconsistent system in the unknowns $c_0$ and $c_1$.
+$$
+\begin{cases}
+c_0 = 1 \\
+c_0 + c_1 = 2 \\
+c_0 + 2c_1 = 4
+\end{cases}
+\qquad
+A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix} , \quad
+b = \begin{pmatrix} 1 \\ 2 \\ 4 \end{pmatrix} .
+$$
+We compute $A^T A = \begin{pmatrix} 3 & 3 \\ 3 & 5 \end{pmatrix}$ and $A^T b = \begin{pmatrix} 7 \\ 10 \end{pmatrix}$, so the normal equations are
+$$
+\begin{cases}
+3c_0 + 3c_1 = 7 \\
+3c_0 + 5c_1 = 10
+\end{cases}
+$$
+Subtracting the first equation from the second gives $2c_1 = 3$, so $c_1 = \dfrac{3}{2}$ and $c_0 = \dfrac{7}{3} - \dfrac{3}{2} = \dfrac{5}{6}$. The least squares line is $y = \dfrac{5}{6} + \dfrac{3}{2}\, t$. The residual vector $A\hat{x} - b = \left( -\dfrac{1}{6}, \dfrac{1}{3}, -\dfrac{1}{6} \right)$ is orthogonal to both columns of $A$, as the theorem predicts.
+
+::grafico{f="5/6+3*x/2" xmin=-0.5 xmax=2.8 ymin=-0.5 ymax=5.2 punti="0,1,pieno;1,2,pieno;2,4,pieno" titolo="The line $y = \dfrac{5}{6} + \dfrac{3}{2}\, t$ minimizes the sum of the squared vertical distances from the three points $(0, 1)$, $(1, 2)$ and $(2, 4)$"}
 
 :::
 
@@ -364,7 +454,7 @@ For a symmetric matrix $A$ with distinct eigenvalues $\lambda_1, \dots, \lambda_
 $$
 \mathbb{R}^n = V_{\lambda_1} \oplus \dots \oplus V_{\lambda_r},
 \qquad
-V_{\lambda_i} \perp V_{\lambda_j} \ \text{ per } i \neq j ,
+V_{\lambda_i} \perp V_{\lambda_j} \ \text{ for } i \neq j ,
 $$
 and $m_a(\lambda_i) = m_g(\lambda_i)$ for every $i$. When there are two distinct eigenvalues, each eigenspace is the orthogonal complement of the other: $V_{\lambda_2} = V_{\lambda_1}^\perp$. It is therefore enough to compute the smaller eigenspace and obtain the other as its orthogonal complement, without a second system. For the matrix $\begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}$, with eigenvalues $4$ and $1$, one gets $V_4 = \langle (1, 1, 1) \rangle$ and therefore $V_1 = \{ x + y + z = 0 \}$.
 :::
@@ -443,4 +533,98 @@ $$
 x^T A x = \lambda_1 y_1^2 + \dots + \lambda_n y_n^2 ,
 $$
 therefore $x^T A x > 0$ for every $x \neq 0$ if and only if all the eigenvalues are positive. The classification of critical points with the Hessian matrix and the reduction to canonical form are based on this fact; for the latter we refer to the topic on conics and quadrics.
+:::
+
+## Bilinear forms and quadratic forms
+
+An inner product is a special case of a symmetric bilinear form. The associated quadratic forms describe the terms of degree two in the equations of conics and quadrics.
+
+:::definizione{#forma-bilineare titolo="Bilinear forms and their matrices"}
+A **bilinear form** on $\mathbb{R}^n$ is a function $\varphi : \mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R}$ that is linear in each of its two arguments. This means that
+$$
+\begin{gathered}
+\varphi(\alpha u + \beta w, v) = \alpha\, \varphi(u, v) + \beta\, \varphi(w, v) , \\[6pt]
+\varphi(u, \alpha v + \beta w) = \alpha\, \varphi(u, v) + \beta\, \varphi(u, w) .
+\end{gathered}
+$$
+The form is **symmetric** if $\varphi(u, v) = \varphi(v, u)$ for all $u, v$. The **matrix associated** with $\varphi$ in the standard basis $\{ e_1, \dots, e_n \}$ is the matrix $A$ with entries $a_{ij} = \varphi(e_i, e_j)$. Expanding $x = x_1 e_1 + \dots + x_n e_n$ and $y = y_1 e_1 + \dots + y_n e_n$ by bilinearity gives
+$$
+\varphi(x, y) = \sum_{i, j = 1}^{n} a_{ij}\, x_i\, y_j = x^T A\, y ,
+$$
+so the matrix determines the form, and the form is symmetric *if and only if* $A$ is symmetric. The standard inner product is the symmetric bilinear form with matrix $I_n$. The form $\varphi(x, y) = x_1 y_1 + 2 x_1 y_2 + 2 x_2 y_1 - 3 x_2 y_2$ on $\mathbb{R}^2$ has matrix $\begin{pmatrix} 1 & 2 \\ 2 & -3 \end{pmatrix}$ and is symmetric.
+:::
+
+::::teorema{#cambio-di-base-forma-bilineare titolo="Change of basis for a bilinear form"}
+Let $\varphi$ be a bilinear form on $\mathbb{R}^n$ with matrix $A$ in the standard basis, and let $\mathcal{B} = \{ v_1, \dots, v_n \}$ be another basis. The matrix of $\varphi$ in $\mathcal{B}$, namely the matrix with entries $\varphi(v_i, v_j)$, is
+$$
+A' = P^T A\, P ,
+$$
+where $P$ is the invertible matrix with columns $v_1, \dots, v_n$. Two matrices related in this way are **congruent**. For a linear map, the change of basis gives $P^{-1} A\, P$. The two rules agree when $P$ is orthogonal, since then $P^T = P^{-1}$. This is why the orthogonal matrix $P$ supplied by the spectral theorem diagonalizes a symmetric matrix both as a linear map and as a bilinear form.
+
+:::dimostrazione
+If $x'$ and $y'$ are the coordinate columns of two vectors in $\mathcal{B}$, their coordinates in the standard basis are $x = P x'$ and $y = P y'$. Substitution gives
+$$
+\varphi(x, y) = (P x')^T A\, (P y') = x'^T \left( P^T A\, P \right) y' ,
+$$
+so the matrix of the form in $\mathcal{B}$ is $P^T A\, P$. Taking $x' = e_i$ and $y' = e_j$ gives $x = v_i$ and $y = v_j$, so entry $(i, j)$ of $P^T A\, P$ is $\varphi(v_i, v_j)$.
+:::
+::::
+
+:::definizione{#forma-quadratica titolo="Quadratic form"}
+The **quadratic form** associated with a symmetric bilinear form $\varphi$ with matrix $A$ is the function
+$$
+q(x) = \varphi(x, x) = x^T A\, x = \sum_{i = 1}^{n} a_{ii}\, x_i^2 + 2 \sum_{i < j} a_{ij}\, x_i\, x_j .
+$$
+It is a homogeneous polynomial of degree two in the components of $x$. Conversely, every homogeneous polynomial of degree two is a quadratic form. To write its symmetric matrix, place the coefficients of the squared terms on the diagonal and *half* the coefficient of each cross term in the corresponding off-diagonal entries. For example,
+$$
+q(x, y) = 2x^2 + 6xy + y^2 \qquad \text{has matrix} \qquad A = \begin{pmatrix} 2 & 3 \\ 3 & 1 \end{pmatrix} .
+$$
+We can recover the bilinear form from the quadratic form using $\varphi(x, y) = \dfrac{1}{2} \bigl( q(x + y) - q(x) - q(y) \bigr)$. The terms of degree two in the equation of a conic or a quadric form a quadratic form. This observation underlies the classification presented in the chapter on conics and quadrics.
+:::
+
+:::definizione{#segno-forma-quadratica titolo="Definiteness of a quadratic form"}
+We classify a quadratic form $q$ on $\mathbb{R}^n$ and its symmetric matrix $A$ according to the signs of the values of the form.
+
+- **Positive definite** if $q(x) > 0$ for every $x \neq 0$.
+- **Positive semidefinite** if $q(x) \geq 0$ for every $x$.
+- **Negative definite** if $q(x) < 0$ for every $x \neq 0$.
+- **Negative semidefinite** if $q(x) \leq 0$ for every $x$.
+- **Indefinite** if the form takes both positive and negative values.
+
+A symmetric bilinear form is an **inner product** *if and only if* its quadratic form is positive definite. On $\mathbb{R}^2$, the form $x^2 + y^2$ is positive definite. The form $x^2$ is positive semidefinite but fails to be positive definite because it vanishes on vectors of the form $(0, y)$. The form $x^2 - y^2$ is indefinite.
+:::
+
+::::teorema{#segno-e-autovalori titolo="Definiteness and eigenvalues"}
+Let $A$ be a real symmetric matrix of order $n$ with eigenvalues $\lambda_1, \dots, \lambda_n$, and let $q(x) = x^T A\, x$. The eigenvalues determine the definiteness of $q$.
+
+- The form is positive definite *if and only if* all the eigenvalues are positive.
+- It is positive semidefinite if and only if all the eigenvalues are $\geq 0$.
+- It is negative definite if and only if all the eigenvalues are negative, and negative semidefinite if and only if they are all $\leq 0$.
+- It is indefinite if and only if $A$ has both a positive and a negative eigenvalue.
+
+We can therefore determine definiteness from the roots of the characteristic polynomial without computing any eigenvectors. For a matrix of order $2$, consider the determinant, which is the product of the two eigenvalues. If $\det A < 0$, the eigenvalues have opposite signs and the form is indefinite. If $\det A > 0$, the eigenvalues have the same sign. The inequality $a_{11}\, a_{22} > a_{12}^2 \geq 0$ shows that $a_{11}$ and $a_{22}$ have the same sign as each other and hence as the trace $\lambda_1 + \lambda_2$. Thus the form is positive definite if $a_{11} > 0$ and negative definite if $a_{11} < 0$. In general we have the **leading principal minor criterion**, which we state without proof. Let $D_k$ be the determinant of the submatrix formed by the first $k$ rows and the first $k$ columns of $A$. The matrix $A$ is positive definite if and only if $D_1, \dots, D_n$ are all positive. It is negative definite if and only if their signs alternate starting with $D_1 < 0$, that is, $D_1 < 0$, $D_2 > 0$, $D_3 < 0$ and so on.
+
+:::dimostrazione
+By the **spectral theorem**, there is an orthogonal matrix $P$ such that $P^T A\, P = D$, where $D$ is the diagonal matrix of eigenvalues. The change of variables $x = P y$ gives
+$$
+q(x) = y^T P^T A\, P\, y = \lambda_1 y_1^2 + \dots + \lambda_n y_n^2 ,
+$$
+and $x \neq 0$ if and only if $y \neq 0$ because $P$ is invertible. If all the eigenvalues are positive, the sum is positive for every $y \neq 0$, so $q$ is positive definite. Conversely, if an eigenvalue $\lambda_i$ is $\leq 0$, then the vector $x = P e_i$ is nonzero and corresponds to $y = e_i$. Hence $q(x) = \lambda_i \leq 0$ and $q$ is not positive definite. The other cases follow in the same way by choosing $y = e_i$ with $\lambda_i$ of the required sign.
+:::
+::::
+
+:::richiamo{titolo="Real spectral theorem"}
+If $A$ is a real symmetric matrix, there is an orthogonal matrix $P$ such that $P^T A\, P$ is diagonal, with the eigenvalues of $A$ on its diagonal.
+:::
+
+:::teorema{#segnatura titolo="Signature and Sylvester's law of inertia"}
+Let $q$ be a quadratic form on $\mathbb{R}^n$ with symmetric matrix $A$. In every basis in which the matrix of $q$ is diagonal, the number $p$ of positive diagonal entries, the number $r$ of negative entries and the number of zero entries are the same (**Sylvester's law of inertia**). The pair $(p, r)$ is the **signature** of $q$, and $p + r = \operatorname{rk} A$. Orthogonal diagonalization provides one such basis, so $p$ and $r$ count the positive and negative eigenvalues of $A$, respectively, with multiplicity. We omit the proof. Two quadratic forms on the same space are related by a change of basis if and only if they have the same signature. A form is positive definite when its signature is $(n, 0)$, and indefinite when $p \geq 1$ and $r \geq 1$.
+:::
+
+:::esempio{titolo="Definiteness, signature and a nonstandard inner product"}
+The matrix of the form $q(x, y, z) = x^2 + 2y^2 + 5z^2$ is diagonal with entries $1$, $2$ and $5$. Since all three are positive, the form is positive definite and has signature $(3, 0)$. The associated bilinear form
+$$
+\langle u, v \rangle_{A} = u_1 v_1 + 2 u_2 v_2 + 5 u_3 v_3
+$$
+is therefore a nonstandard inner product on $\mathbb{R}^3$. With respect to this inner product, $(2, 1, 0)$ and $(1, -1, 0)$ are orthogonal because $2 \cdot 1 + 2 \cdot 1 \cdot (-1) + 0 = 0$, whereas their standard inner product is $1$. The form $q(x, y) = 2x^2 + 6xy + y^2$ has matrix $\begin{pmatrix} 2 & 3 \\ 3 & 1 \end{pmatrix}$ with determinant $2 - 9 = -7 < 0$. Thus the two eigenvalues have opposite signs and the form is **indefinite**, with signature $(1, 1)$.
 :::

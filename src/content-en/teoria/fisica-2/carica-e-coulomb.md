@@ -34,7 +34,7 @@ excess electrons. Since $e$ is very small, in macroscopic bodies $n$ is enormous
 :::teorema{#conservazione-della-carica titolo="Conservation of charge"}
 It is an experimental principle, verified in all known processes, including reactions between elementary particles, according to which in an isolated system the algebraic sum of the charges remains constant in time,
 $$
-\sum_i q_i = \text{costante} .
+\sum_i q_i = \text{constant} .
 $$
 Charge moves from one body to another and its algebraic sum stays the same; new charges appear only in pairs of opposite sign, as in the creation of an electron and a positron from a high-energy photon.
 

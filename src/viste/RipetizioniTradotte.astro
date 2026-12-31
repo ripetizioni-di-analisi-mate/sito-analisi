@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { link } from '../i18n';
+import { LEZIONI } from '../data/lezioni';
+interface Props { lingua: 'en' | 'es' }
+const { lingua } = Astro.props;
+const es = lingua === 'es';
+const href = (path: string) => link(lingua, path);
+const titolo = es ? 'Clases online de Análisis Matemático 1 y 2' : 'Online tutoring in Calculus 1 and 2';
+const gruppo = 15;
+const prenota = es ? 'Reservar una clase' : 'Book a lesson';
+const domande = es ? [
+  ['¿Las clases son online?', 'Sí, todas las clases se imparten online en italiano.'],
+  ['¿Puedo apuntarme a un grupo si me falta base?', 'Sí. También puedes repasar los requisitos previos en el curso preparatorio.'],
+  ['¿Tengo que asistir al curso completo?', 'Puedes asistir solo a una parte de las clases.'],
+  ['¿Cuánto cuesta el curso en grupo?', `Cada clase cuesta ${gruppo} €. Se paga cada cinco o seis clases realizadas.`],
+  ['¿Cuánto cuesta una clase individual?', `Una clase individual de una hora cuesta ${LEZIONI.prezzo} €. El pago se realiza online al reservar.`],
+  ['¿Cómo reservo una clase individual?', 'Elige la asignatura, el día y la hora en la página de reservas y completa el pago online.'],
+  ['¿Cómo me apunto a un grupo?', 'Inscríbete en la página de clases en grupo. Mientras se forma el grupo puedes enviar modelos de examen y la fecha de tu prueba.'],
+] : [
+  ['Are lessons online?', 'Yes. All lessons are taught online in Italian.'],
+  ['Can I join a group if I need to review the basics?', 'Yes. The preparatory course on this site also covers the prerequisites.'],
+  ['Do I have to attend the whole course?', 'You can attend just the lessons you need.'],
+  ['How much do group lessons cost?', `Each lesson costs €${gruppo}. You pay after every five or six lessons.`],
+  ['How much is a one-to-one lesson?', `A one-hour lesson costs €${LEZIONI.prezzo}. You pay online after the lesson.`],
+  ['How do I book a one-to-one lesson?', 'Register on the booking page and choose a date and time in your account. There is no charge when you book.'],
+  ['How do I join a group?', 'Sign up on the group courses page. While the group is forming you can send past papers and your exam date.'],
+];
+---
+<Base lingua={lingua} titolo={titolo} descrizione={es ? 'Clases individuales y en grupo de Análisis Matemático con Carmine Tornincasa. Consulta los precios, horarios y materiales.' : 'One-to-one and group calculus lessons with Carmine Tornincasa. Find prices, schedules and study materials.'} percorso={[{ titolo }]}>
+  <div class="ripetizioni">
+    <h1>{titolo}</h1>
+    <p class="sommario">{es ? 'Soy Carmine Tornincasa y enseño análisis matemático a estudiantes universitarios. Imparto las clases online en italiano. He dado más de diez mil horas de clase a más de mil estudiantes de toda Italia.' : 'I’m Carmine Tornincasa. I teach calculus to university students online in Italian. I’ve taught over ten thousand hours of lessons to more than a thousand students across Italy.'}</p>
+    <h2>{es ? 'Clases individuales' : 'One-to-one tutoring'}</h2>
+    <p>{es ? 'Adapto la clase a tu nivel y al programa de tu asignatura. Normalmente partimos de exámenes anteriores de tu profesor para trabajar los temas que necesitas.' : 'I plan each lesson around your current skills and syllabus. We usually start with past papers from your lecturer and work on the topics you need for that exam.'}</p>
+    <p>{es ? `Una hora cuesta ${LEZIONI.prezzo} €. Elige un horario disponible y completa el pago online al reservar.` : `An hour costs €${LEZIONI.prezzo}. Registration requires an Italian tax code and billing address. Choose an available time in your account and pay online after the lesson.`} <a href={href('/prenota')}>{prenota}</a></p>
+    <h2>{es ? 'Clases en grupo' : 'Group courses'}</h2>
+    <p>{es ? `Los cursos de Análisis 1, Análisis 2 y Matemáticas generales se organizan a partir de los exámenes que envían los estudiantes. Hay dos o tres clases de una hora por semana, unas 30 en Análisis 1 y 20 en Análisis 2. Puedes recuperar una clase con la grabación. Cada clase cuesta ${gruppo} € y pagas cada cinco o seis clases realizadas, sin tener que asistir al curso completo. Inscríbete y espera a que se forme el grupo. El teléfono se usa para el grupo de WhatsApp.` : `The Calculus 1, Calculus 2 and General Mathematics courses follow exam papers submitted by students. We meet two or three times a week for an hour. Calculus 1 usually takes about 30 lessons and Calculus 2 about 20. You can catch up on missed lessons with the recordings. Each lesson costs €${gruppo}, payable every five or six lessons. You can attend just part of a course. Sign up and wait for a group to form. Your phone number is used for the WhatsApp group.`} <a href={href('/corsi-di-gruppo')}>{es ? 'Ver los grupos' : 'View group courses'}</a></p>
+    <h2>{es ? 'Videocursos' : 'Video courses'}</h2>
+    <p><a href={href('/videocorsi')}>{es ? 'Cursos grabados en italiano' : 'Recorded courses in Italian'}</a> · {es ? 'Estudia a tu ritmo con un vídeo y un PDF por clase.' : 'Study at your own pace with a video and PDF for each lesson.'}</p>
+    <h2>{es ? 'Teoría y ejercicios' : 'Theory and exercises'}</h2>
+    <p>{es ? 'Cada curso incluye teoría con demostraciones, ejercicios resueltos paso a paso y ejercicios con solución. Las primeras fichas de cada tema son gratuitas.' : 'Each course includes theory with proofs, worked examples and practice exercises with solutions. The first worksheets for each topic are free.'}</p>
+    <p><a href={href('/analisi-1')}>{es ? 'Análisis 1' : 'Calculus 1'}</a> · <a href={href('/analisi-2')}>{es ? 'Análisis 2' : 'Calculus 2'}</a> · <a href={href('/precorso')}>{es ? 'Curso preparatorio' : 'Preparatory course'}</a></p>
+    <h2>{es ? 'Preguntas frecuentes' : 'Frequently asked questions'}</h2>
+    <dl class="domande">{domande.map(([d, r]) => <><dt>{d}</dt><dd>{r}</dd></>)}</dl>
+    <p class="azione"><a class="bottone-scrivimi" href={href('/prenota')}>{prenota}</a> <a class="bottone-scrivimi secondario" href="https://wa.me/393885680393" target="_blank" rel="noopener">{es ? 'Escríbeme por WhatsApp' : 'Message me on WhatsApp'}</a></p>
+    <p class="altro"><a href={href('/chi-sono')}>{es ? 'Sobre mí, los resultados de los estudiantes y sus universidades' : 'About me, students’ results and their universities'}</a></p>
+  </div>
+</Base>
+<style>
+  .ripetizioni { max-width: 46rem; }
+  .domande dt { font-weight: 700; margin-top: 0.9rem; }
+  .domande dd { margin: 0.2rem 0 0; }
+  .azione { margin: 1.8rem 0 1rem; }
+  .bottone-scrivimi { display: inline-block; font-family: var(--ui); font-weight: 700; padding: 0.7rem 1.2rem; border-radius: var(--raggio); background: var(--accento); color: white; text-decoration: none; }
+  .bottone-scrivimi:hover { filter: brightness(1.08); }
+  .bottone-scrivimi.secondario { background: white; color: var(--accento); border: 1px solid var(--accento); margin-left: 0.4rem; }
+  .azione { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .azione .secondario { margin-left: 0; }
+  .altro { font-family: var(--ui); font-size: 0.92rem; }
+</style>

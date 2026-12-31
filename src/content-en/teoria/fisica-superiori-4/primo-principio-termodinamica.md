@@ -262,7 +262,7 @@ The reversible isotherm between the same volumes would give $400\ln2\,\mathrm{J}
 :::definizione{#ciclo titolo="Energy balance for a cycle"}
 A **cycle** brings the system back to its initial state. The internal energy returns to its starting value, so
 $$
-\Delta U_{\mathrm{ciclo}}=0,\qquad Q_{\mathrm{tot}}=W_{\mathrm{tot}}.
+\Delta U_{\mathrm{cycle}}=0,\qquad Q_{\mathrm{tot}}=W_{\mathrm{tot}}.
 $$
 In a clockwise rectangular cycle, the gas expands at pressure $p_h$ and is compressed at pressure $p_l<p_h$. Let $V_h$ and $V_l$ denote the larger and smaller volumes, respectively. The horizontal segments give $p_h(V_h-V_l)$ and $-p_l(V_h-V_l)$. The work along the vertical sides is zero. The total work is therefore the enclosed area, $(p_h-p_l)(V_h-V_l)$. When the cycle is counterclockwise, each segment is traversed in reverse and the total work changes sign.
 :::

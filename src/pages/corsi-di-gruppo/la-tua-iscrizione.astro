@@ -5,7 +5,7 @@ import StileLezioni from '../../components/StileLezioni.astro';
 import { FILE_GRUPPI } from '../../data/gruppi';
 ---
 <Base lingua="it" titolo="La tua iscrizione" percorso={[{ titolo: 'Corsi di gruppo', href: '/corsi-di-gruppo' }, { titolo: 'La tua iscrizione' }]}
-  seo={{ noindex: true, soloQuestaLingua: true, senzaInglese: true }}>
+  seo={{ noindex: true }}>
   <StileLezioni />
   <div class="prenota gruppi" data-max={FILE_GRUPPI.maxFile}>
     <p class="sopratitolo">Corsi di gruppo</p>
@@ -105,9 +105,9 @@ import { FILE_GRUPPI } from '../../data/gruppi';
     catch (err: any) { esito.classList.add('errore'); esito.textContent = err.message; }
   });
 
-  // Mantieni il frammento privato solo nel passaggio tra le due versioni di questa pagina.
+  // Mantieni il frammento privato solo nel passaggio tra le versioni di questa pagina.
   if (t) document.querySelectorAll<HTMLAnchorElement>('a[data-lingua]').forEach((a) => {
-    if (a.origin === location.origin && a.pathname === '/es/corsi-di-gruppo/la-tua-iscrizione') a.hash = new URLSearchParams({ t }).toString();
+    if (a.origin === location.origin && ['/corsi-di-gruppo/la-tua-iscrizione', '/en/corsi-di-gruppo/la-tua-iscrizione', '/es/corsi-di-gruppo/la-tua-iscrizione'].includes(a.pathname)) a.hash = new URLSearchParams({ t }).toString();
   });
 
   if (!t) $('sommario').textContent = 'Il link non è completo. Apri di nuovo il link dall’email di iscrizione.';

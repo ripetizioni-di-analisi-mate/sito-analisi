@@ -13,8 +13,8 @@ import { courseUrl } from '../data/stem-usa/catalog.mjs';
 import { materiaUsa, linkArgomentoUsa } from '../data/stem-usa/catalog-view';
 import { usSimulationTopics } from '../lib/stem-usa-study-pages';
 import { url } from '../lib/url';
-interface Props { lingua: Lingua; materia: string; usa?: boolean }
-const { lingua, materia, usa = false } = Astro.props;
+interface Props { lingua: Lingua; materia: string; usa?: boolean; pratica?: boolean }
+const { lingua, materia, usa = false, pratica = false } = Astro.props;
 const en = lingua === 'en';
 const es = lingua === 'es';
 const m = usa ? materiaUsa(materia)! : materiaL(lingua, materia);
@@ -40,7 +40,7 @@ const argomenti = datiArgomenti.filter(a => a.n > 0).map(a => ({ ...a, href: usa
 const tradotte = (en || es) && !usa ? new Set((await getCollection(es ? 'dafare_es' : 'dafare_en', (v) => v.id.startsWith(materia + '/'))).map((v) => v.id)) : undefined;
 const pronta = !usa && argomenti.length > 0 && (!tradotte || dafare.filter((v) => v.id.startsWith(materia + '/')).every((v) => tradotte.has(v.id)));
 const hrefMateria = (section: string) => usa ? url(courseUrl(materia) + '/' + section) : link(lingua, `/${materia}/${section}`);
-const hrefSblocca = es && !m.prezzo ? link('es', `/accedi?nuovo=1&dopo=${encodeURIComponent(hrefMateria('simulazione'))}`) : hrefMateria('sblocca');
+const hrefSblocca = es && !m.prezzo ? link('es', `/accedi?nuovo=1&dopo=${encodeURIComponent(hrefMateria(pratica ? 'pratica' : 'simulazione'))}`) : hrefMateria('sblocca');
 const T = es ? {
   titolo: nomiProve.simulazione, sopra: nomiProve.ripasso,
   sommario: `Examen con tiempo limitado y ejercicios de distintos temas de ${m.titolo}, elegidos al azar entre los ejercicios para practicar. Al entregar el examen, se muestran las soluciones si has desbloqueado la asignatura. Evalúa cada ejercicio como correcto, parcialmente correcto o incorrecto. La puntuación se expresa sobre 30.`,
@@ -72,7 +72,7 @@ const T = es ? {
   originale: 'Apri l’esercizio nella materia',
   confronto: 'Il tuo punteggio è più alto del § delle simulazioni di questa materia valutate sul sito (# simulazioni).',
 };
-if (superiori) {
+if (superiori && !es) {
   T.sommario = en ? `A timed class test with exercises from different topics of ${m.titolo}, chosen at random among the practice exercises. At the end the solutions appear (for those who have unlocked the subject) and you mark each exercise as correct, partly correct or wrong: the score is out of 30.` : `Una verifica in classe a tempo con esercizi di argomenti diversi di ${m.titolo}, scelti a caso tra gli esercizi da fare. Alla consegna compaiono le soluzioni (per chi ha sbloccato la materia) e ogni esercizio si valuta come corretto, parziale o sbagliato: il punteggio è su 30.`;
   T.inizia = en ? 'Start the class test' : 'Inizia la verifica';
   T.nuova = en ? 'New class test simulation' : 'Nuova simulazione di verifica';
@@ -90,6 +90,15 @@ if (semestreFiltro && es) {
   T.inizia = en ? 'Start practice' : 'Inizia l’allenamento';
   T.nuova = en ? 'New practice paper' : 'Nuovo allenamento';
 }
+if (pratica) {
+  T.titolo = es ? 'Práctica personalizada con ejercicios' : 'Custom exercise practice';
+  T.sommario = es
+    ? `Elige los temas de ${m.titolo} y resuelve una selección de ejercicios con límite de tiempo. Al finalizar, podrás consultar las soluciones disponibles y evaluar tus respuestas.`
+    : `Choose topics from ${m.titolo} and work through a timed selection of exercises. When you finish, you can review the available solutions and assess your answers.`;
+  T.inizia = es ? 'Empezar la práctica' : 'Start practice';
+  T.nuova = es ? 'Nueva práctica' : 'New practice session';
+  T.storico = es ? 'Prácticas anteriores' : 'Previous practice sessions';
+}
 ---
 <Base titolo={`${T.titolo}`} descrizione={T.sommario} percorso={[{ titolo: T.sopra }, { titolo: T.titolo }]}
   materia={materia} sezione="simulazione" lingua={lingua} usa={usa} seo={{ titolo: T.titolo + ' · ' + m.titolo, noindex: !pronta, senzaInglese }}>
@@ -100,10 +109,8 @@ if (semestreFiltro && es) {
     {semestreFiltro && materia !== 'matematica-semestre-filtro' && <NotaSemestreFiltro lingua={lingua} materia={materia} />}
     {materia === 'matematica-semestre-filtro' && <p>{es ? 'Ejercicios de matemáticas para preparar el semestre de selección.' : en ? 'A preparatory mathematics practice paper for the filter semester.' : 'Compito di matematica preparatoria per il semestre filtro.'}</p>}
 
-    {es && materia === 'test-bocconi' && <p>Para el Test Bocconi también tienes una prueba de diagnóstico gratuita de 18 preguntas y, con el curso completo, cuatro simulacros de 50 preguntas cada uno. Puedes hacerlos <a href="/test-bocconi/simulazione?lingua=it#diagnostico" hreflang="it">en italiano</a> o <a href="/en/test-bocconi/simulazione?lingua=en#diagnostico" hreflang="en">en inglés</a>.</p>}
-    {es && ['tolc-i', 'tolc-s'].includes(materia) && <p>En esta práctica puedes elegir el número de ejercicios y la duración. También tienes el <a href={`/${materia}/simulazione?lingua=it`} hreflang="it">simulacro completo del {materia.toUpperCase()} en italiano</a>, con tiempo limitado por sección.</p>}
-    {es && materia === 'tiec' && <p>En esta práctica puedes elegir el número de ejercicios y la duración. También tienes el <a href="/tiec/simulazione?lingua=it" hreflang="it">simulacro completo del TIEC en italiano</a>, con 48 preguntas en 60 minutos.</p>}
-    {es && materia.endsWith('-concorsi') && <p>Para practicar las dos asignaturas a la vez, abre el <a href="/concorsi/simulazione?lingua=it" hreflang="it">simulacro conjunto de matemáticas y lógica en italiano</a>.</p>}
+    {(en || es) && !usa && ['tolc-i', 'tolc-s', 'tolc-e', 'tiec', 'test-bocconi', 'logica-concorsi', 'matematica-concorsi'].includes(materia) &&
+      <p><a href={hrefMateria('simulazione')}>{es ? 'Abrir el simulacro completo' : 'Open the full mock test'}</a></p>}
     <form class="sim-impostazioni">
       <div class="sim-scelte">
         <label>{T.quanti}

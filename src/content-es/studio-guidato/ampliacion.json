@@ -1,0 +1,2266 @@
+{
+  "abilita": {
+    "fisica-zero/grandezze-e-unita": [
+      "Magnitudes físicas y unidades del SI",
+      "Prefijos y conversión de longitudes",
+      "Conversión de unidades de tiempo",
+      "Conversión de masas",
+      "Áreas y conversión de unidades",
+      "Volúmenes y litros",
+      "Densidad",
+      "Notación científica"
+    ],
+    "fisica-zero/misure-formule-e-grafici": [
+      "Alcance, resolución y lectura de escalas",
+      "Expresión de una medida con su incertidumbre",
+      "Media y semidispersión",
+      "Incertidumbre relativa y porcentual",
+      "Redondeo y cifras significativas",
+      "Despeje de fórmulas",
+      "Proporcionalidad directa e inversa",
+      "Lectura y construcción de gráficas"
+    ],
+    "fisica-zero/vettori-e-forze": [
+      "Escalares, vectores y dibujo a escala",
+      "Suma de vectores en una recta",
+      "Suma de vectores perpendiculares",
+      "Componentes cartesianas de un vector",
+      "Fuerzas y lectura del dinamómetro",
+      "Masa y peso",
+      "Fuerza elástica y ley de Hooke"
+    ],
+    "fisica-zero/moto-rettilineo": [
+      "Posición y sistema de referencia",
+      "Desplazamiento y distancia recorrida",
+      "Instantes e intervalos de tiempo",
+      "Velocidad media y rapidez media",
+      "Conversión de velocidades",
+      "Ecuación del movimiento uniforme",
+      "Gráficas de posición y tiempo",
+      "Encuentros y alcances"
+    ],
+    "fisica-zero/accelerazione-e-caduta": [
+      "Aceleración media y signos",
+      "Velocidad con aceleración constante",
+      "Ecuación del movimiento acelerado",
+      "Velocidad y desplazamiento sin el tiempo",
+      "Desplazamiento a partir de la gráfica de velocidad y tiempo",
+      "Tiempo y distancia de frenado",
+      "Caída libre desde el reposo",
+      "Lanzamiento vertical hacia arriba"
+    ],
+    "fisica-zero/dinamica-ed-equilibrio": [
+      "Fuerzas externas y resultante",
+      "Primera ley de Newton e inercia",
+      "Segunda ley de Newton",
+      "Tercera ley de Newton, acción y reacción",
+      "Equilibrio y fuerza normal",
+      "Tensión de una cuerda",
+      "Rozamiento estático",
+      "Rozamiento cinético y aceleración"
+    ],
+    "fisica-zero/lavoro-ed-energia": [
+      "Trabajo de una fuerza constante",
+      "Energía cinética",
+      "Teorema de la energía cinética",
+      "Energía potencial y trabajo del peso",
+      "Fuerza y energía de un muelle",
+      "Conservación de la energía mecánica",
+      "Rozamiento y energía disipada",
+      "Potencia y rendimiento"
+    ],
+    "fisica-zero/pressione-e-fluidi": [
+      "Densidad, masa y volumen",
+      "Presión media sobre una superficie",
+      "Fuerzas de presión y presión relativa",
+      "Ley de Stevin",
+      "Vasos comunicantes",
+      "Principio de Pascal y prensa hidráulica",
+      "Empuje de Arquímedes",
+      "Flotación y peso aparente"
+    ],
+    "fisica-zero/temperatura-e-calore": [
+      "Equilibrio térmico y calor",
+      "Conversión entre grados Celsius y kelvin",
+      "Ley de la calorimetría",
+      "Capacidad calorífica",
+      "Mezclas y temperatura de equilibrio",
+      "Cambios de estado y calor latente",
+      "Transformaciones en varias etapas",
+      "Conducción, convección y radiación"
+    ],
+    "fisica-zero/elettricita-e-circuiti": [
+      "Carga eléctrica y su conservación",
+      "Conductores y circuito cerrado",
+      "Intensidad y sentido de la corriente",
+      "Tensión y energía por unidad de carga",
+      "Resistencia y ley de Ohm",
+      "Resistencias en serie",
+      "Resistencias en paralelo y circuitos mixtos",
+      "Potencia y energía eléctrica"
+    ],
+    "analisi-2/spazi-metrici-e-contrazioni": [
+      "Axiomas de la distancia y normas",
+      "Cálculo de distancias en ℝⁿ y entre funciones",
+      "Bolas, conjuntos abiertos y cerrados",
+      "Sucesiones de Cauchy y completitud",
+      "Funciones lipschitzianas y contracciones",
+      "Hipótesis y contraejemplos del teorema de la contracción",
+      "Iteraciones y estimaciones del error",
+      "Sistemas lineales y ecuaciones integrales"
+    ],
+    "analisi-2/teorema-di-cauchy": [
+      "Formulación integral y sistemas",
+      "Funciones lipschitzianas respecto de y",
+      "Teorema de Cauchy-Lipschitz e intervalo garantizado",
+      "Iteraciones de Picard",
+      "Teorema de Peano y problemas sin unicidad",
+      "Unicidad y estudio cualitativo",
+      "Intervalo maximal, existencia global y explosión",
+      "Lema de Gronwall y dependencia continua"
+    ]
+  },
+  "errori": {
+    "precorso/esponenziali": [
+      {
+        "id": "valori-di-t-come-soluzioni",
+        "nome": "Dar como soluciones los valores de la variable auxiliar $t$ sin volver a la variable $x$",
+        "fatto": "Después de la sustitución $t = a^{x}$ cada valor aceptable de $t$ da la solución $x = \\log_a t$, que es diferente a $t$.",
+        "abilita": 4
+      },
+      {
+        "id": "radici-segno-scambiato",
+        "nome": "Recaudar las raíces de un trinomio descompuesto con el signo cambiado en comparación con los factores",
+        "fatto": "El producto $(t - \\alpha)(t - \\beta)$ se cancela por $t = \\alpha$ y $t = \\beta$, por lo que $(t + 3)(t - 2)$ se cancela por $t = -3$ y $t = 2$.",
+        "abilita": 4
+      },
+      {
+        "id": "sostituzione-senza-fattore",
+        "nome": "Reemplazar $a^{x+k}$ por $t$, olvidando el factor $a^{k}$",
+        "fatto": "Para las propiedades de las potencias $a^{x+k} = a^{k} \\cdot a^{x}$, entonces con $t = a^{x}$ se tiene $a^{x+k} = a^{k} t$.",
+        "abilita": 4
+      },
+      {
+        "id": "intervallo-t-come-soluzione",
+        "nome": "Dar como soluciones el intervalo encontrado para la variable auxiliar $t$ sin volver a la variable $x$",
+        "fatto": "Después de la sustitución $t = a^{x}$ las condiciones encontradas en $t$ se traducen en condiciones de $x$ resolviendo las ecuaciones exponenciales correspondientes.",
+        "abilita": 6
+      }
+    ],
+    "precorso/geometria-analitica": [
+      {
+        "id": "distanza-retta-somma-coefficienti",
+        "nome": "Dividir para la suma de los coeficientes de $x$ y $y$ en lugar de para $\\sqrt{a^2 + b^2}$",
+        "fatto": "La distancia de $P(x_0, y_0)$ a $ax + by + c = 0$ es $\\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$.",
+        "abilita": 3
+      },
+      {
+        "id": "distanza-retta-senza-radice",
+        "nome": "Dividir por $a^2 + b^2$ en lugar de $\\sqrt{a^2 + b^2}$ en la distancia de un punto de una línea",
+        "fatto": "La distancia de $P(x_0, y_0)$ a $ax + by + c = 0$ es $\\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$.",
+        "abilita": 3
+      }
+    ],
+    "precorso/goniometriche": [
+      {
+        "id": "seno-pi-piu-alfa",
+        "nome": "Tome el ángulo $\\pi + \\alpha$ en lugar de $\\pi - \\alpha$ como segundo ángulo con el mismo seno de $\\alpha$",
+        "fatto": "Los ángulos que tienen el mismo seno que $\\alpha$ son $\\alpha$ y $\\pi - \\alpha$, a menos de múltiples de $2\\pi$, mientras que $\\sin(\\pi + \\alpha) = -\\sin\\alpha$.",
+        "abilita": 3
+      },
+      {
+        "id": "una-sola-alternativa",
+        "nome": "Imponer sólo la igualdad de argumentos en $\\sin A = \\sin B$ o $\\cos A = \\cos B$, olvidando la segunda alternativa",
+        "fatto": "La ecuación $\\sin A = \\sin B$ equivale a $A = B + 2n\\pi$ ó $A = \\pi - B + 2n\\pi$, y la ecuación $\\cos A = \\cos B$ equivale a $A = \\pm B + 2n\\pi$.",
+        "abilita": 4
+      },
+      {
+        "id": "perdere-un-fattore",
+        "nome": "Perder las soluciones que anulan un factor, por ejemplo dividiendo por $\\sin x$ o $\\cos x$",
+        "fatto": "Un producto es nulo si y sólo si es nulo al menos uno de los factores, por lo que las soluciones son la unión de las soluciones de los factores individuales.",
+        "abilita": 4
+      },
+      {
+        "id": "radici-segno-scambiato",
+        "nome": "Cambiar el signo de las raíces de la ecuación de segundo grado en la incógnita auxiliar",
+        "fatto": "Las raíces de $at^2 + bt + c = 0$ son $t = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$.",
+        "abilita": 5
+      },
+      {
+        "id": "radice-un-solo-segno",
+        "nome": "Considere sólo la raíz positiva para resolver una ecuación de tipo $t^2 = c$",
+        "fatto": "Para $c > 0$ la ecuación $t^2 = c$ tiene las dos soluciones $t = \\sqrt{c}$ y $t = -\\sqrt{c}$.",
+        "abilita": 5
+      },
+      {
+        "id": "massimo-somma-coefficienti",
+        "nome": "Tome como máximo $a\\sin x + b\\cos x$ la suma $a + b$ de los coeficientes",
+        "fatto": "Con el método del ángulo añadido $a\\sin x + b\\cos x = \\sqrt{a^2 + b^2}\\,\\sin(x + \\varphi)$, entonces el máximo es $\\sqrt{a^2 + b^2}$.",
+        "abilita": 6
+      },
+      {
+        "id": "ampiezza-senza-radice",
+        "nome": "Olvidar la raíz cuadrada en la anchura $\\sqrt{a^2 + b^2}$ del método del ángulo añadido",
+        "fatto": "Con el método del ángulo añadido $a\\sin x + b\\cos x = \\sqrt{a^2 + b^2}\\,\\sin(x + \\varphi)$, entonces el máximo es $\\sqrt{a^2 + b^2}$.",
+        "abilita": 6
+      },
+      {
+        "id": "massimo-uguale-a-uno",
+        "nome": "Asignar a $a\\sin x + b\\cos x$ el máximo $1$ del pecho, descuidando los coeficientes",
+        "fatto": "Con el método del ángulo añadido $a\\sin x + b\\cos x = \\sqrt{a^2 + b^2}\\,\\sin(x + \\varphi)$, entonces el máximo es $\\sqrt{a^2 + b^2}$.",
+        "abilita": 6
+      },
+      {
+        "id": "estremi-disequazione",
+        "nome": "Incluir o excluir los extremos sin tener en cuenta si la desigualdad es amplia o estrecha",
+        "fatto": "En una ecuación con desigualdad amplia, los ángulos en los que vale la igualdad son soluciones, con desigualdad estrecha son excluidos.",
+        "abilita": 7
+      },
+      {
+        "id": "arco-opposto",
+        "nome": "Elija el arco opuesto de la circunferencia goniométrica, es decir, resolver la ecuación con el verso invertido",
+        "fatto": "Las soluciones de $\\sin x > k$ son los ángulos de los puntos con orden superior a $k$, y los de $\\cos x > k$ los ángulos de los puntos con asce superior a $k$.",
+        "abilita": 7
+      }
+    ],
+    "precorso/irrazionali": [
+      {
+        "id": "b-non-elevato",
+        "nome": "Igualar el enraizamiento al segundo miembro sin elevarlo a la potencia del índice",
+        "fatto": "Para $B \\geq 0$ la ecuación $\\sqrt{A} = B$ equivale a $A = B^2$, y la ecuación $\\sqrt[3]{A} = B$ equivale a $A = B^3$.",
+        "abilita": 2
+      },
+      {
+        "id": "trasporto-segno",
+        "nome": "Transportar un término de un miembro a otro sin cambiar su signo",
+        "fatto": "Un término transportado de un miembro a otro de una ecuación cambia de signo.",
+        "abilita": 2
+      },
+      {
+        "id": "quadrato-come-doppio",
+        "nome": "Calcular el cuadrado del segundo miembro multiplicandolo por $2$",
+        "fatto": "El cuadrado de un número es el producto del número por sí mismo, es decir, $B^2 = B \\cdot B$.",
+        "abilita": 2
+      },
+      {
+        "id": "scarta-x-negativo",
+        "nome": "Descartar las soluciones negativas como si la incógnita fuera no negativa",
+        "fatto": "Las condiciones de una ecuación irracional sólo afectan al arraigado y al segundo miembro, por lo que las soluciones pueden ser también negativas.",
+        "abilita": 2
+      },
+      {
+        "id": "doppio-prodotto-dimenticato",
+        "nome": "Olvidar el doble producto en el desarrollo del cuadrado de un binomio",
+        "fatto": "El cuadrado de un binomio es $(a + b)^2 = a^2 + 2ab + b^2$.",
+        "abilita": 3
+      },
+      {
+        "id": "eq-due-radici-senza-ce",
+        "nome": "Aceptar la solución de la igualdad de los arraigados sin controlar la condición de existencia",
+        "fatto": "La ecuación $\\sqrt{A} = \\sqrt{B}$ equivale al sistema de $A = B$ y $B \\geq 0$.",
+        "abilita": 3
+      },
+      {
+        "id": "ce-dimenticata",
+        "nome": "Omitir la condición de existencia del arraigado en una ecuación irracional",
+        "fatto": "Las soluciones de una ecuación con $\\sqrt{A}$ satisfacen $A \\geq 0$, porque la raíz cuadrada se define sólo donde el arraigado no es negativo.",
+        "abilita": 4
+      },
+      {
+        "id": "dis-minore-senza-b",
+        "nome": "Omitir la condición $B > 0$ en la ecuación $\\sqrt{A} < B$",
+        "fatto": "La ecuación $\\sqrt{A} < B$ requiere $B > 0$, porque una raíz cuadrada no es menor que un número negativo o nulo.",
+        "abilita": 4
+      },
+      {
+        "id": "quadrato-senza-condizioni",
+        "nome": "Elevar al cuadrado a los dos miembros de una ecuación sin controlar la señal del segundo miembro",
+        "fatto": "La elevación al cuadrado conserva el verso de una ecuación solamente donde los dos miembros son no negativos.",
+        "abilita": 4
+      },
+      {
+        "id": "estremo-uguaglianza",
+        "nome": "Error en la inclusión del extremo en el que los dos miembros de la ecuación son iguales",
+        "fatto": "El extremo en el que los dos miembros son iguales se incluye en las ecuaciones anchas y excluidas en las estrechas.",
+        "abilita": 4
+      },
+      {
+        "id": "verso-non-invertito",
+        "nome": "Dejar sin cambios el verso de la inecuación después de cambiar de signo a los dos miembros",
+        "fatto": "Multiplicando los dos miembros de una ecuación por un número negativo el verso se invierte.",
+        "abilita": 4
+      },
+      {
+        "id": "verso-invertito-quadrato",
+        "nome": "Invertir el verso de la ecuación elevando al cuadrado dos miembros no negativos",
+        "fatto": "Si los dos miembros son no negativos, la elevación al cuadrado conserva el verso de la ecuación.",
+        "abilita": 5
+      },
+      {
+        "id": "dis-maggiore-primo-sistema",
+        "nome": "Omitir el sistema con $B < 0$ en la ecuación $\\sqrt{A} > B$",
+        "fatto": "La ecuación $\\sqrt{A} > B$ también se satisface donde $B < 0$ y $A \\geq 0$, porque allí la raíz es no negativa y el segundo miembro es negativo.",
+        "abilita": 5
+      },
+      {
+        "id": "radice-sempre-positiva",
+        "nome": "Considerar la raíz cuadrada siempre positiva, descuidando los puntos donde vale cero",
+        "fatto": "La raíz cuadrada es mayor o igual a cero y vale $0$ donde el enraizamiento se cancela.",
+        "abilita": 6
+      },
+      {
+        "id": "cubica-condizione-segno",
+        "nome": "Impore a la raíz cúbica las condiciones de existencia o de signo de la raíz cuadrada",
+        "fatto": "La raíz cúbica se define para cada número real y también asume valores negativos.",
+        "abilita": 7
+      },
+      {
+        "id": "cubica-quadrato",
+        "nome": "Elevar al cuadrado en lugar del cubo para eliminar una raíz cúbica",
+        "fatto": "Elevando al cubo los dos miembros se elimina la raíz cúbica, por lo que $\\sqrt[3]{A} = B$ equivale a $A = B^3$.",
+        "abilita": 7
+      },
+      {
+        "id": "cubo-negativo-segno",
+        "nome": "Calcular el cubo de un número negativo como si fuera positivo",
+        "fatto": "El cubo de un número negativo es negativo, ya que $(-a)^3 = -a^3$.",
+        "abilita": 7
+      }
+    ],
+    "precorso/logaritmiche": [
+      {
+        "id": "ce-dopo-proprieta",
+        "nome": "Recaudar las condiciones de existencia después de aplicar las propiedades de los logaritmos",
+        "fatto": "Las condiciones de existencia se obtienen de la expresión de partida, porque las propiedades de los logaritmos sólo se aplican a argumentos positivos.",
+        "abilita": 2
+      },
+      {
+        "id": "manca-ritorno-variabile",
+        "nome": "Detener a los valores de $t$ sin volver a la variable $x$",
+        "fatto": "Después de la sustitución $t = \\log_a x$ las soluciones en $x$ se obtienen de $x = a^{t}$.",
+        "abilita": 5
+      },
+      {
+        "id": "verso-sbagliato",
+        "nome": "Error en el verso de pasar a los argumentos sin tener en cuenta la base",
+        "fatto": "En el paso a los argumentos, el verso se mantiene si la base es superior a $1$ y se invierte si está entre $0$ y $1$.",
+        "abilita": 6
+      },
+      {
+        "id": "disequazione-senza-ce",
+        "nome": "Resolver una ecuación logarítmica sin las condiciones de existencia de los argumentos",
+        "fatto": "Las soluciones de una ecuación logarítmica son uno de los valores por los que todos los argumentos son positivos.",
+        "abilita": 6
+      },
+      {
+        "id": "ce-argomento-sbagliato",
+        "nome": "Imponer la positividad del argumento principal en lugar de la del argumento menor",
+        "fatto": "En la comparación entre dos argumentos, la positividad del menor implica la del otro, por lo que en el sistema aparece la condición sobre el tema menor.",
+        "abilita": 6
+      },
+      {
+        "id": "estremo-stretto-incluso",
+        "nome": "Incluir en las soluciones de una ecuación estrecha el valor que hace iguales a los dos miembros",
+        "fatto": "En una ecuación estrecha, los valores que hacen iguales a los dos miembros no son soluciones.",
+        "abilita": 6
+      }
+    ],
+    "precorso/logica": [
+      {
+        "id": "predicato-come-proposizione",
+        "nome": "Se debe proponer un enunciado que contenga una variable libre",
+        "fatto": "Un enunciado con una variable libre es un predicado y sólo se convierte en una proposición cuando se asigna un valor a la variable o se cuantifica.",
+        "abilita": 0
+      },
+      {
+        "id": "scambiare-congiunzione-disgiunzione",
+        "nome": "Confundir la conjunción $\\land$ con la disyunción $\\lor$",
+        "fatto": "La conjunción $p \\land q$ es cierta sólo cuando $p$ y $q$ son ciertas, mientras que la disolución $p \\lor q$ es cierta cuando al menos una de ellas es verdadera.",
+        "abilita": 0
+      },
+      {
+        "id": "segno-soluzioni-scomposizione",
+        "nome": "Recaudar de una división $(x-a)(x-b)$ las soluciones $-a$ y $-b$ en lugar de $a$ y $b$",
+        "fatto": "El producto $(x-a)(x-b)$ se cancela por $x=a$ y $x=b$.",
+        "abilita": 0
+      },
+      {
+        "id": "negazione-implicazione-ipotesi-negata",
+        "nome": "Negar una implicación negando la hipótesis en lugar de la tesis",
+        "fatto": "La negación de $A \\Rightarrow B$ es $A \\land \\lnot B$, en la que la hipótesis $A$ permanece sin cambios y la tesis $B$ es rechazada.",
+        "abilita": 1
+      }
+    ],
+    "precorso/potenze-e-radici": [
+      {
+        "id": "confronto-parziale",
+        "nome": "Comparar potencias o raíces diferentes mirando solamente las bases, exponentes o índices",
+        "fatto": "Potencias con bases y exponentes diferentes se comparan después de haberlas llevado al mismo exponente, y raíces con índices diferentes después de haberlas llevado al mismo índice.",
+        "abilita": 4
+      },
+      {
+        "id": "confronto-verso",
+        "nome": "Mantener el verso de la comparación entre potencias con una base menor que uno o exponente negativo",
+        "fatto": "Con base $0 < a < 1$ la potencia disminuye al crecer el exponente, y con exponente negativo la comparación entre las bases se invierte.",
+        "abilita": 4
+      }
+    ],
+    "precorso/valore-assoluto": [
+      {
+        "id": "un-solo-caso-equazione",
+        "nome": "Resolver sólo uno de los dos casos $A(x)=c$ y $A(x)=-c$ de la ecuación $|A(x)|=c$",
+        "fatto": "Para $c>0$ la ecuación $|A(x)|=c$ equivale a $A(x)=c \\vee A(x)=-c$, y las soluciones son las de ambos casos.",
+        "abilita": 1
+      },
+      {
+        "id": "opposta-di-una-soluzione",
+        "nome": "Tome como soluciones la solución de un solo caso y su opuesta",
+        "fatto": "Las soluciones de $|A(x)|=c$ son las soluciones de $A(x)=c$ y $A(x)=-c$, que en general no son opuestas.",
+        "abilita": 1
+      },
+      {
+        "id": "modulo-uguale-negativo",
+        "nome": "Resuelve $|A(x)|=c$ con $c<0$ como si $c$ fuera positivo",
+        "fatto": "El valor absoluto es siempre mayor o igual a cero, por lo que la ecuación $|A(x)|=c$ con $c<0$ no tiene soluciones.",
+        "abilita": 1
+      },
+      {
+        "id": "due-moduli-un-solo-caso",
+        "nome": "Considerar sólo el caso $A(x)=B(x)$ en la ecuación $|A(x)|=|B(x)|$, descuidando $A(x)=-B(x)$",
+        "fatto": "La ecuación $|A(x)|=|B(x)|$ es $A(x)=B(x) \\vee A(x)=-B(x)$.",
+        "abilita": 3
+      },
+      {
+        "id": "opposto-solo-primo-termine",
+        "nome": "Cambiar la marca sólo al primer término al escribir lo contrario de una expresión",
+        "fatto": "Lo opuesto de $a+b$ es $-a-b$, porque el cambio de signo afecta a todos los términos de la expresión.",
+        "abilita": 3
+      },
+      {
+        "id": "senza-condizione-secondo-membro",
+        "nome": "Aceptar soluciones de $|A(x)|=B(x)$ sin verificar que es $B(x)\\geq 0$",
+        "fatto": "Puesto que $|A(x)|\\geq 0$, un valor es solución de $|A(x)|=B(x)$ sólo si en él $B(x)\\geq 0$.",
+        "abilita": 2
+      },
+      {
+        "id": "unione-intersezione-scambiate",
+        "nome": "Intercambiar unión y intersección para combinar las dos desigualdades de $|A(x)|<B(x)$ o $|A(x)|>B(x)$",
+        "fatto": "$|A(x)|<B(x)$ equivale al sistema de $A(x)<B(x)$ y $A(x)>-B(x)$, mientras que $|A(x)|>B(x)$ es igual a $A(x)>B(x) \\vee A(x)<-B(x)$.",
+        "abilita": 5
+      },
+      {
+        "id": "solo-argomento-positivo",
+        "nome": "Examine únicamente el caso en que el argumento del valor absoluto es positivo",
+        "fatto": "El caso $A(x)<0$, en el que $|A(x)|=-A(x)$, también proporciona soluciones, que se unen a las del caso $A(x)\\geq 0$.",
+        "abilita": 5
+      },
+      {
+        "id": "condizione-secondo-membro-in-maggiore",
+        "nome": "Impore $B(x)\\geq 0$ también en la ecuación $|A(x)|>B(x)$, descartando soluciones",
+        "fatto": "Donde $B(x)<0$ la ecuación $|A(x)|>B(x)$ está satisfecha, porque $|A(x)|\\geq 0$.",
+        "abilita": 5
+      }
+    ],
+    "precorso/polinomi": [
+      {
+        "id": "grado-prodotto-senza-somma",
+        "nome": "Calcular el grado de producto de dos polinomios sin sumar los grados de los factores",
+        "fatto": "El grado del producto de dos polinomios no nulos es la suma de los grados de los factores.",
+        "abilita": 1
+      },
+      {
+        "id": "esponente-fattore-trascurato",
+        "nome": "Desatender el exponente de un factor elevado a la potencia en el cálculo del grado y coeficiente director",
+        "fatto": "El polinomio $Q(x)^n$ tiene un grado $n \\cdot \\deg Q$ y un coeficiente director igual a la potencia $n$-ésima del coeficiente director de $Q$.",
+        "abilita": 1
+      },
+      {
+        "id": "grado-solo-coefficiente-massimo",
+        "nome": "Cancelar sólo el coeficiente de grado máximo cuando se imponga el grado de polinomio",
+        "fatto": "Un polinomio tiene grado $n$ cuando los coeficientes de todos los términos de grado superior a $n$ son nulos y el coeficiente de $x^n$ es diferente a $0$.",
+        "abilita": 1
+      },
+      {
+        "id": "grado-quoziente-somma",
+        "nome": "Sumar grados de dividendo y divisor para obtener el grado del cociente",
+        "fatto": "El grado del cociente es la diferencia entre el grado del dividendo y el grado del divisor.",
+        "abilita": 1
+      },
+      {
+        "id": "differenza-quadrati-senza-radice",
+        "nome": "Desenmascarar una diferencia de cuadrados usando el término $B^2$ en lugar de su base $B$",
+        "fatto": "Vale $A^2 - B^2 = (A - B)(A + B)$, donde $A$ y $B$ son las bases de los dos cuadrados.",
+        "abilita": 4
+      },
+      {
+        "id": "falso-quadrato-con-doppio-prodotto",
+        "nome": "Escriba el producto doble $2AB$ en lugar del producto $AB$ en el cuadrado falso",
+        "fatto": "En la suma y la diferencia de cubos, el segundo factor es el falso cuadrado $A^2 \\mp AB + B^2$, que contiene el producto $AB$.",
+        "abilita": 4
+      },
+      {
+        "id": "cubo-solo-termini-estremi",
+        "nome": "Desenmascarar como diferencia de cubos un cuatrinomio mirando solamente sus términos extremos",
+        "fatto": "Un cuatrinomio con términos extremos $A^3$ y $-B^3$ es el cubo $(A - B)^3$ cuando los términos centrales son $-3A^2B$ y $3AB^2$.",
+        "abilita": 4
+      },
+      {
+        "id": "somma-quadrati-scomponibile",
+        "nome": "Considerar que una suma de cuadrados es descomponible en factores reales de primer grado",
+        "fatto": "La suma de cuadrados $x^2 + B^2$, con $B \\neq 0$, es positiva para cada $x$ real y no se descompone en factores reales de primer grado.",
+        "abilita": 4
+      }
+    ]
+  },
+  "rimandi": {
+    "analisi-2/spazi-metrici-e-contrazioni": [
+      {
+        "t": [
+          {
+            "id": "distancia-y-espacio-métrico",
+            "titolo": "Distancia y espacio métrico"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Comprobación de los axiomas de una distancia"
+          }
+        ],
+        "b": [
+          "analisi-1/insiemi#7",
+          "analisi-2/funzioni-di-piu-variabili#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "distancia-y-espacio-métrico",
+            "titolo": "Distancia y espacio métrico"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Distancias en ℝⁿ y entre funciones continuas"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#4",
+          "analisi-1/derivate#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "bolas-conjuntos-abiertos-y-conjuntos-cerrados",
+            "titolo": "Bolas, conjuntos abiertos y conjuntos cerrados"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Bolas, conjuntos abiertos y conjuntos cerrados"
+          }
+        ],
+        "b": [
+          "analisi-2/funzioni-di-piu-variabili#0",
+          "analisi-2/spazi-metrici-e-contrazioni#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "sucesiones-convergentes-y-sucesiones-de-cauchy",
+            "titolo": "Sucesiones convergentes y sucesiones de Cauchy"
+          },
+          {
+            "id": "espacios-métricos-completos",
+            "titolo": "Espacios métricos completos"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Sucesiones de Cauchy y completitud"
+          }
+        ],
+        "b": [
+          "analisi-1/successioni#0",
+          "analisi-2/successioni-e-serie-di-funzioni#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "funciones-continuas-funciones-lipschitzianas-y-contracciones",
+            "titolo": "Funciones continuas, funciones lipschitzianas y contracciones"
+          },
+          {
+            "id": "criterios-basados-en-la-derivada-y-contracciones-de-las-iteradas",
+            "titolo": "Criterios basados en la derivada y contracciones de las iteradas"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Funciones lipschitzianas y contracciones"
+          }
+        ],
+        "b": [
+          "analisi-1/derivate#3",
+          "analisi-1/derivate#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-teorema-del-punto-fijo-de-banach",
+            "titolo": "El teorema del punto fijo de Banach"
+          },
+          {
+            "id": "las-hipótesis-del-teorema-contraejemplos",
+            "titolo": "Las hipótesis del teorema: contraejemplos"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Funciones lipschitzianas y contracciones"
+          },
+          {
+            "n": 6,
+            "titolo": "Iteradas y estimaciones del error"
+          }
+        ],
+        "b": [
+          "analisi-2/spazi-metrici-e-contrazioni#3",
+          "analisi-2/spazi-metrici-e-contrazioni#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-teorema-del-punto-fijo-de-banach",
+            "titolo": "El teorema del punto fijo de Banach"
+          },
+          {
+            "id": "aplicaciones-ecuaciones-escalares-y-sistemas-lineales",
+            "titolo": "Aplicaciones: ecuaciones escalares y sistemas lineales"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Iteradas y estimaciones del error"
+          }
+        ],
+        "b": [
+          "analisi-2/spazi-metrici-e-contrazioni#4",
+          "analisi-1/successioni#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "aplicaciones-ecuaciones-escalares-y-sistemas-lineales",
+            "titolo": "Aplicaciones: ecuaciones escalares y sistemas lineales"
+          },
+          {
+            "id": "aplicaciones-ecuaciones-integrales",
+            "titolo": "Aplicaciones: ecuaciones integrales"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Sistemas lineales y contracciones en ℝⁿ"
+          },
+          {
+            "n": 8,
+            "titolo": "Ecuaciones integrales de Fredholm y de Volterra"
+          }
+        ],
+        "b": [
+          "analisi-2/spazi-metrici-e-contrazioni#5",
+          "analisi-1/integrali#4"
+        ]
+      }
+    ],
+    "analisi-2/teorema-di-cauchy": [
+      {
+        "t": [
+          {
+            "id": "problema-de-cauchy-y-formulación-integral",
+            "titolo": "Problema de Cauchy y formulación integral"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Formulación integral y reducción a un sistema"
+          }
+        ],
+        "b": [
+          "analisi-1/integrali#5",
+          "analisi-1/equazioni-differenziali#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "funciones-lipschitzianas-respecto-de-y",
+            "titolo": "Funciones lipschitzianas respecto de y"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Funciones lipschitzianas respecto de y"
+          }
+        ],
+        "b": [
+          "analisi-2/spazi-metrici-e-contrazioni#4",
+          "analisi-2/calcolo-differenziale#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teorema-de-existencia-y-unicidad-local",
+            "titolo": "Teorema de existencia y unicidad local"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Hipótesis del teorema e intervalo de existencia"
+          }
+        ],
+        "b": [
+          "analisi-2/teorema-di-cauchy#1",
+          "analisi-2/spazi-metrici-e-contrazioni#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "iteradas-de-picard",
+            "titolo": "Iteradas de Picard"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Iteradas de Picard"
+          }
+        ],
+        "b": [
+          "analisi-2/teorema-di-cauchy#0",
+          "analisi-1/integrali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "teorema-de-peano-y-embudo-de-peano",
+            "titolo": "Teorema de Peano y embudo de Peano"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Problemas de Cauchy sin unicidad"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#0",
+          "analisi-2/teorema-di-cauchy#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "consecuencias-de-la-unicidad",
+            "titolo": "Consecuencias de la unicidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Estudio cualitativo y existencia global"
+          }
+        ],
+        "b": [
+          "analisi-2/teorema-di-cauchy#2",
+          "analisi-1/derivate#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "prolongación-y-solución-maximal",
+            "titolo": "Prolongación y solución maximal"
+          },
+          {
+            "id": "existencia-global-y-explosión-en-tiempo-finito",
+            "titolo": "Existencia global y explosión en tiempo finito"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Intervalo maximal y explosión"
+          },
+          {
+            "n": 7,
+            "titolo": "Estudio cualitativo y existencia global"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#0",
+          "analisi-1/equazioni-differenziali#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "lema-de-gronwall",
+            "titolo": "Lema de Gronwall"
+          },
+          {
+            "id": "dependencia-continua-de-los-datos",
+            "titolo": "Dependencia continua de los datos"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Lema de Gronwall y dependencia de los datos"
+          }
+        ],
+        "b": [
+          "analisi-1/equazioni-differenziali#2",
+          "analisi-2/teorema-di-cauchy#1"
+        ]
+      }
+    ],
+    "fisica-zero/grandezze-e-unita": [
+      {
+        "t": [
+          {
+            "id": "magnitudes-y-medidas",
+            "titolo": "Magnitudes y medidas"
+          },
+          {
+            "id": "el-sistema-internacional-de-unidades",
+            "titolo": "El Sistema Internacional de Unidades"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "múltiplos-submúltiplos-y-longitudes",
+            "titolo": "Múltiplos, submúltiplos y longitudes"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Conversión y suma de longitudes"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "tiempo-y-masa",
+            "titolo": "Tiempo y masa"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Conversión de intervalos de tiempo"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "tiempo-y-masa",
+            "titolo": "Tiempo y masa"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Conversión y suma de masas"
+          }
+        ],
+        "b": [
+          "fisica-zero/grandezze-e-unita#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "áreas",
+            "titolo": "Áreas"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Conversión y cálculo de áreas"
+          }
+        ],
+        "b": [
+          "fisica-zero/grandezze-e-unita#1",
+          "precorso/potenze-e-radici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "volúmenes-y-litros",
+            "titolo": "Volúmenes y litros"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Conversión de volúmenes y capacidades"
+          }
+        ],
+        "b": [
+          "fisica-zero/grandezze-e-unita#1",
+          "fisica-zero/grandezze-e-unita#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "masa-volumen-y-densidad",
+            "titolo": "Masa, volumen y densidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Cálculo y conversión de densidades"
+          },
+          {
+            "n": 7,
+            "titolo": "Cálculo de la masa y del volumen a partir de la densidad"
+          }
+        ],
+        "b": [
+          "fisica-zero/grandezze-e-unita#5",
+          "precorso/equazioni-polinomiali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "escritura-de-números-en-notación-científica",
+            "titolo": "Escritura de números en notación científica"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Escritura de números en notación científica"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
+      }
+    ],
+    "fisica-zero/misure-formule-e-grafici": [
+      {
+        "t": [
+          {
+            "id": "instrumentos-de-medida",
+            "titolo": "Instrumentos de medida"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Lectura de escalas graduadas"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "expresión-de-una-medida",
+            "titolo": "Expresión de una medida"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Expresión de medidas con su incertidumbre"
+          }
+        ],
+        "b": [
+          "fisica-zero/grandezze-e-unita#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "medidas-repetidas",
+            "titolo": "Medidas repetidas"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Media y semidispersión de medidas"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "comparación-de-incertidumbres",
+            "titolo": "Comparación de incertidumbres"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Comparación de incertidumbres relativas"
+          }
+        ],
+        "b": [
+          "fisica-zero/grandezze-e-unita#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "redondeo",
+            "titolo": "Redondeo"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Redondeo de resultados"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "fórmulas-y-magnitudes-desconocidas",
+            "titolo": "Fórmulas y magnitudes desconocidas"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Despeje en las fórmulas del área y de la densidad"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0",
+          "fisica-zero/grandezze-e-unita#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "proporcionalidad",
+            "titolo": "Proporcionalidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Relaciones de proporcionalidad"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "tablas-y-gráficas",
+            "titolo": "Tablas y gráficas"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Lectura y construcción de gráficas"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1"
+        ]
+      }
+    ],
+    "fisica-zero/vettori-e-forze": [
+      {
+        "t": [
+          {
+            "id": "magnitudes-escalares-y-vectoriales",
+            "titolo": "Magnitudes escalares y vectoriales"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Dibujo de vectores a escala"
+          }
+        ],
+        "b": [
+          "fisica-zero/misure-formule-e-grafici#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "vectores-sobre-una-recta",
+            "titolo": "Vectores sobre una recta"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Sumas de vectores colineales"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "suma-de-vectores-en-el-plano",
+            "titolo": "Suma de vectores en el plano"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Sumas de vectores perpendiculares"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "las-componentes-de-un-vector",
+            "titolo": "Las componentes de un vector"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Suma de vectores mediante componentes cartesianas"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "las-fuerzas-y-su-medida",
+            "titolo": "Las fuerzas y su medida"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Lectura de dinamómetros de muelle"
+          }
+        ],
+        "b": [
+          "fisica-zero/misure-formule-e-grafici#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "masa-y-peso",
+            "titolo": "Masa y peso"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Cálculo de masa y peso"
+          }
+        ],
+        "b": [
+          "fisica-zero/grandezze-e-unita#3",
+          "fisica-zero/misure-formule-e-grafici#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerza-elástica",
+            "titolo": "Fuerza elástica"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Fuerzas elásticas y alargamientos"
+          },
+          {
+            "n": 8,
+            "titolo": "Fórmulas inversas de la ley de Hooke"
+          }
+        ],
+        "b": [
+          "fisica-zero/grandezze-e-unita#1",
+          "fisica-zero/misure-formule-e-grafici#6"
+        ]
+      }
+    ],
+    "fisica-zero/moto-rettilineo": [
+      {
+        "t": [
+          {
+            "id": "el-sistema-de-referencia",
+            "titolo": "El sistema de referencia"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-zero/vettori-e-forze#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "desplazamiento-y-distancia-recorrida",
+            "titolo": "Desplazamiento y distancia recorrida"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Desplazamientos y distancias recorridas"
+          }
+        ],
+        "b": [
+          "fisica-zero/vettori-e-forze#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "intervalos-de-tiempo",
+            "titolo": "Intervalos de tiempo"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-zero/grandezze-e-unita#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "velocidad-media-y-rapidez-media",
+            "titolo": "Velocidad media y rapidez media"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Velocidades medias a partir de posiciones e instantes"
+          },
+          {
+            "n": 7,
+            "titolo": "Recorridos con paradas y cambios de sentido"
+          }
+        ],
+        "b": [
+          "fisica-zero/misure-formule-e-grafici#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "conversión-de-unidades-de-velocidad",
+            "titolo": "Conversión de unidades de velocidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Conversión de unidades de velocidad y de tiempo"
+          }
+        ],
+        "b": [
+          "fisica-zero/grandezze-e-unita#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimiento-rectilíneo-uniforme",
+            "titolo": "Movimiento rectilíneo uniforme"
+          },
+          {
+            "id": "encuentros-y-salidas-retrasadas",
+            "titolo": "Encuentros y salidas retrasadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Posiciones en el movimiento rectilíneo uniforme"
+          },
+          {
+            "n": 5,
+            "titolo": "Tiempo para alcanzar una posición dada"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0",
+          "fisica-zero/misure-formule-e-grafici#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "gráficas-posición-tiempo",
+            "titolo": "Gráficas posición-tiempo"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Lectura de gráficas posición-tiempo"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1",
+          "fisica-zero/misure-formule-e-grafici#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "encuentros-y-salidas-retrasadas",
+            "titolo": "Encuentros y salidas retrasadas"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Encuentros y alcances"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
+      }
+    ],
+    "fisica-zero/accelerazione-e-caduta": [
+      {
+        "t": [
+          {
+            "id": "cambios-de-velocidad",
+            "titolo": "Cambios de velocidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Aceleraciones medias y sus signos"
+          }
+        ],
+        "b": [
+          "fisica-zero/moto-rettilineo#3",
+          "fisica-zero/moto-rettilineo#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "movimiento-con-aceleración-constante",
+            "titolo": "Movimiento con aceleración constante"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Velocidades y tiempos con aceleración constante"
+          }
+        ],
+        "b": [
+          "fisica-zero/misure-formule-e-grafici#5",
+          "fisica-zero/moto-rettilineo#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "posición-en-el-movimiento-acelerado",
+            "titolo": "Posición en el movimiento acelerado"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Posiciones y desplazamientos en el movimiento acelerado"
+          }
+        ],
+        "b": [
+          "fisica-zero/moto-rettilineo#5",
+          "fisica-zero/moto-rettilineo#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "velocidad-y-desplazamiento-cuando-no-se-conoce-el-tiempo",
+            "titolo": "Velocidad y desplazamiento cuando no se conoce el tiempo"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-zero/misure-formule-e-grafici#5",
+          "precorso/potenze-e-radici#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "desplazamiento-a-partir-de-una-gráfica-velocidad-tiempo",
+            "titolo": "Desplazamiento a partir de una gráfica velocidad-tiempo"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Desplazamientos y distancias a partir de gráficas"
+          }
+        ],
+        "b": [
+          "fisica-zero/moto-rettilineo#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "frenada-y-detención",
+            "titolo": "Frenada y detención"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Tiempos y distancias de frenada"
+          },
+          {
+            "n": 8,
+            "titolo": "Movimiento en dos intervalos de tiempo"
+          }
+        ],
+        "b": [
+          "fisica-zero/misure-formule-e-grafici#5",
+          "fisica-zero/moto-rettilineo#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "caída-desde-el-reposo",
+            "titolo": "Caída desde el reposo"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Caída desde el reposo"
+          }
+        ],
+        "b": [
+          "fisica-zero/misure-formule-e-grafici#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "lanzamiento-de-un-cuerpo-hacia-arriba",
+            "titolo": "Lanzamiento de un cuerpo hacia arriba"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Lanzamiento de objetos verticalmente hacia arriba"
+          }
+        ],
+        "b": [
+          "fisica-zero/moto-rettilineo#3",
+          "fisica-zero/moto-rettilineo#1"
+        ]
+      }
+    ],
+    "fisica-zero/dinamica-ed-equilibrio": [
+      {
+        "t": [
+          {
+            "id": "el-cuerpo-en-estudio-y-las-fuerzas-externas-que-actúan-sobre-él",
+            "titolo": "El cuerpo en estudio y las fuerzas externas que actúan sobre él"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Fuerzas resultantes, masas y aceleraciones"
+          }
+        ],
+        "b": [
+          "fisica-zero/vettori-e-forze#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "primera-ley-de-newton",
+            "titolo": "Primera ley de Newton"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Fuerzas compensadas y velocidades constantes"
+          }
+        ],
+        "b": [
+          "fisica-zero/moto-rettilineo#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "segunda-ley-de-newton",
+            "titolo": "Segunda ley de Newton"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Fuerzas resultantes, masas y aceleraciones"
+          },
+          {
+            "n": 8,
+            "titolo": "Fuerzas constantes y leyes del movimiento"
+          }
+        ],
+        "b": [
+          "fisica-zero/accelerazione-e-caduta#0",
+          "fisica-zero/misure-formule-e-grafici#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tercera-ley-de-newton",
+            "titolo": "Tercera ley de Newton"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Interacciones entre dos cuerpos"
+          }
+        ],
+        "b": [
+          "fisica-zero/vettori-e-forze#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "equilibrio-y-fuerza-normal",
+            "titolo": "Equilibrio y fuerza normal"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Fuerzas normales sobre superficies horizontales"
+          },
+          {
+            "n": 3,
+            "titolo": "Fuerzas compensadas y velocidades constantes"
+          }
+        ],
+        "b": [
+          "fisica-zero/vettori-e-forze#5",
+          "fisica-zero/vettori-e-forze#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "tensión-de-una-cuerda",
+            "titolo": "Tensión de una cuerda"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Tensiones en cuerdas verticales"
+          }
+        ],
+        "b": [
+          "fisica-zero/vettori-e-forze#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "rozamiento-estático",
+            "titolo": "Rozamiento estático"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Rozamiento estático y comienzo del deslizamiento"
+          }
+        ],
+        "b": [
+          "fisica-zero/vettori-e-forze#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "rozamiento-cinético-y-aceleración",
+            "titolo": "Rozamiento cinético y aceleración"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Fuerzas de tracción y rozamiento cinético"
+          },
+          {
+            "n": 8,
+            "titolo": "Fuerzas constantes y leyes del movimiento"
+          }
+        ],
+        "b": [
+          "fisica-zero/accelerazione-e-caduta#5",
+          "fisica-zero/vettori-e-forze#5"
+        ]
+      }
+    ],
+    "fisica-zero/lavoro-ed-energia": [
+      {
+        "t": [
+          {
+            "id": "el-trabajo-de-una-fuerza",
+            "titolo": "El trabajo de una fuerza"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Trabajo de fuerzas paralelas al desplazamiento"
+          },
+          {
+            "n": 2,
+            "titolo": "Suma de trabajos y elevación con rapidez constante"
+          }
+        ],
+        "b": [
+          "fisica-zero/vettori-e-forze#1",
+          "fisica-zero/grandezze-e-unita#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-cinética",
+            "titolo": "Energía cinética"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Energía cinética y rapidez"
+          }
+        ],
+        "b": [
+          "fisica-zero/moto-rettilineo#4",
+          "fisica-zero/misure-formule-e-grafici#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "el-trabajo-y-los-cambios-de-rapidez",
+            "titolo": "El trabajo y los cambios de rapidez"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Cambios de rapidez y frenado"
+          }
+        ],
+        "b": [
+          "fisica-zero/dinamica-ed-equilibrio#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-potencial-gravitatoria",
+            "titolo": "Energía potencial gravitatoria"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Alturas y energías potenciales"
+          }
+        ],
+        "b": [
+          "fisica-zero/vettori-e-forze#5",
+          "fisica-zero/moto-rettilineo#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "energía-de-un-resorte",
+            "titolo": "Energía de un resorte"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Resortes y energía elástica"
+          }
+        ],
+        "b": [
+          "fisica-zero/vettori-e-forze#6",
+          "fisica-zero/grandezze-e-unita#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "conservación-de-la-energía-mecánica",
+            "titolo": "Conservación de la energía mecánica"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Conservación de la energía en caídas y lanzamientos verticales"
+          }
+        ],
+        "b": [
+          "fisica-zero/misure-formule-e-grafici#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "rozamiento-y-transformaciones-de-energía",
+            "titolo": "Rozamiento y transformaciones de energía"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Cambios de rapidez y frenado"
+          }
+        ],
+        "b": [
+          "fisica-zero/dinamica-ed-equilibrio#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "potencia-y-rendimiento",
+            "titolo": "Potencia y rendimiento"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Potencia y rendimiento de las máquinas"
+          }
+        ],
+        "b": [
+          "fisica-zero/grandezze-e-unita#2",
+          "fisica-zero/misure-formule-e-grafici#5"
+        ]
+      }
+    ],
+    "fisica-zero/pressione-e-fluidi": [
+      {
+        "t": [
+          {
+            "id": "fluidos-y-densidad",
+            "titolo": "Fluidos y densidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Densidad, masa y volumen de líquidos"
+          }
+        ],
+        "b": [
+          "fisica-zero/grandezze-e-unita#5",
+          "fisica-zero/misure-formule-e-grafici#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "fuerza-y-superficie-de-contacto",
+            "titolo": "Fuerza y superficie de contacto"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Presión sobre superficies de contacto"
+          }
+        ],
+        "b": [
+          "fisica-zero/grandezze-e-unita#4",
+          "fisica-zero/dinamica-ed-equilibrio#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "presión-en-un-fluido-en-reposo",
+            "titolo": "Presión en un fluido en reposo"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Fuerza y área a partir de una presión conocida"
+          }
+        ],
+        "b": [
+          "fisica-zero/vettori-e-forze#1"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "presión-y-profundidad",
+            "titolo": "Presión y profundidad"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Presión a distintas profundidades"
+          },
+          {
+            "n": 5,
+            "titolo": "Presión sobre el fondo de los recipientes y niveles en vasos comunicantes"
+          }
+        ],
+        "b": [
+          "fisica-zero/grandezze-e-unita#1",
+          "fisica-zero/misure-formule-e-grafici#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "niveles-en-vasos-comunicantes",
+            "titolo": "Niveles en vasos comunicantes"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Presión sobre el fondo de los recipientes y niveles en vasos comunicantes"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "transmisión-de-la-presión",
+            "titolo": "Transmisión de la presión"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Fuerzas en las prensas hidráulicas"
+          }
+        ],
+        "b": [
+          "fisica-zero/misure-formule-e-grafici#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "empuje",
+            "titolo": "Empuje"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Empuje y lecturas del dinamómetro"
+          }
+        ],
+        "b": [
+          "fisica-zero/vettori-e-forze#5",
+          "fisica-zero/grandezze-e-unita#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "flotación-y-peso-aparente",
+            "titolo": "Flotación y peso aparente"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Volumen sumergido y flotación"
+          },
+          {
+            "n": 7,
+            "titolo": "Empuje y lecturas del dinamómetro"
+          }
+        ],
+        "b": [
+          "fisica-zero/dinamica-ed-equilibrio#4",
+          "fisica-zero/vettori-e-forze#4"
+        ]
+      }
+    ],
+    "fisica-zero/temperatura-e-calore": [
+      {
+        "t": [
+          {
+            "id": "temperatura-y-equilibrio-térmico",
+            "titolo": "Temperatura y equilibrio térmico"
+          },
+          {
+            "id": "calor-y-energía-interna",
+            "titolo": "Calor y energía interna"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-zero/lavoro-ed-energia#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "las-escalas-celsius-y-kelvin",
+            "titolo": "Las escalas Celsius y Kelvin"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Conversiones y diferencias de temperatura"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "calor-específico-y-calentamiento",
+            "titolo": "Calor específico y calentamiento"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Cálculo del calor absorbido y cedido"
+          },
+          {
+            "n": 3,
+            "titolo": "Temperaturas finales y masas desconocidas"
+          }
+        ],
+        "b": [
+          "fisica-zero/misure-formule-e-grafici#5",
+          "fisica-zero/grandezze-e-unita#3"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "capacidad-calorífica",
+            "titolo": "Capacidad calorífica"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Capacidad calorífica y calentamiento"
+          }
+        ],
+        "b": [
+          "fisica-zero/misure-formule-e-grafici#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "contacto-térmico-y-mezclas",
+            "titolo": "Contacto térmico y mezclas"
+          },
+          {
+            "id": "capacidad-calorífica",
+            "titolo": "Capacidad calorífica"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Mezclas de muestras de la misma sustancia"
+          },
+          {
+            "n": 6,
+            "titolo": "Contacto térmico entre materiales distintos"
+          }
+        ],
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "cambios-entre-estados-de-la-materia",
+            "titolo": "Cambios entre estados de la materia"
+          }
+        ],
+        "s": [
+          {
+            "n": 7,
+            "titolo": "La fusión y la masa que cambia de estado"
+          }
+        ],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "cambios-entre-estados-de-la-materia",
+            "titolo": "Cambios entre estados de la materia"
+          },
+          {
+            "id": "calor-específico-y-calentamiento",
+            "titolo": "Calor específico y calentamiento"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Procesos térmicos en varias etapas"
+          }
+        ],
+        "b": [
+          "fisica-zero/misure-formule-e-grafici#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "formas-de-transmisión-del-calor",
+            "titolo": "Formas de transmisión del calor"
+          }
+        ],
+        "s": [],
+        "b": [
+          "fisica-zero/pressione-e-fluidi#0"
+        ]
+      }
+    ],
+    "fisica-zero/elettricita-e-circuiti": [
+      {
+        "t": [
+          {
+            "id": "la-carga-eléctrica",
+            "titolo": "La carga eléctrica"
+          }
+        ],
+        "s": [
+          {
+            "n": 1,
+            "titolo": "Balances de carga eléctrica"
+          }
+        ],
+        "b": [
+          "fisica-zero/grandezze-e-unita#7"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "conductores-y-circuitos",
+            "titolo": "Conductores y circuitos"
+          }
+        ],
+        "s": [],
+        "b": []
+      },
+      {
+        "t": [
+          {
+            "id": "la-corriente-en-un-circuito",
+            "titolo": "La corriente en un circuito"
+          }
+        ],
+        "s": [
+          {
+            "n": 2,
+            "titolo": "Corriente y carga transferida"
+          }
+        ],
+        "b": [
+          "fisica-zero/grandezze-e-unita#2",
+          "fisica-zero/misure-formule-e-grafici#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "la-tensión-entre-dos-puntos",
+            "titolo": "La tensión entre dos puntos"
+          }
+        ],
+        "s": [
+          {
+            "n": 3,
+            "titolo": "Tensión y energía por unidad de carga"
+          }
+        ],
+        "b": [
+          "fisica-zero/misure-formule-e-grafici#5",
+          "fisica-zero/elettricita-e-circuiti#2"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "resistencia-y-ley-de-ohm",
+            "titolo": "Resistencia y ley de Ohm"
+          }
+        ],
+        "s": [
+          {
+            "n": 4,
+            "titolo": "Aplicaciones de la ley de Ohm"
+          }
+        ],
+        "b": [
+          "fisica-zero/misure-formule-e-grafici#5",
+          "fisica-zero/misure-formule-e-grafici#6"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "resistores-en-serie",
+            "titolo": "Resistores en serie"
+          }
+        ],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Resistores conectados en serie"
+          },
+          {
+            "n": 7,
+            "titolo": "Circuitos mixtos serie-paralelo"
+          }
+        ],
+        "b": [
+          "fisica-zero/elettricita-e-circuiti#4"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "resistores-en-paralelo",
+            "titolo": "Resistores en paralelo"
+          }
+        ],
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Resistores conectados en paralelo"
+          },
+          {
+            "n": 7,
+            "titolo": "Circuitos mixtos serie-paralelo"
+          }
+        ],
+        "b": [
+          "fisica-zero/elettricita-e-circuiti#4",
+          "fisica-zero/elettricita-e-circuiti#5"
+        ]
+      },
+      {
+        "t": [
+          {
+            "id": "potencia-y-energía-eléctrica",
+            "titolo": "Potencia y energía eléctrica"
+          }
+        ],
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Potencia y energía en los circuitos"
+          }
+        ],
+        "b": [
+          "fisica-zero/lavoro-ed-energia#7",
+          "fisica-zero/elettricita-e-circuiti#4"
+        ]
+      }
+    ]
+  }
+}

@@ -210,11 +210,11 @@ from which the two formulas follow.
 ::::teorema{#piano-inclinato-con-attrito titolo="Inclined plane with friction"}
 A point particle slides along a plane inclined at $\alpha$, with coefficient of kinetic friction $\mu_d$. Then the acceleration along the plane has magnitude
 $$
-a_{\text{discesa}} = g\,(\sin\alpha - \mu_d \cos\alpha)
+a_{\text{down}} = g\,(\sin\alpha - \mu_d \cos\alpha)
 $$
 if the body slides down, and it is directed downward; it has magnitude
 $$
-a_{\text{salita}} = g\,(\sin\alpha + \mu_d \cos\alpha)
+a_{\text{up}} = g\,(\sin\alpha + \mu_d \cos\alpha)
 $$
 if the body moves up, and in this case too it is directed downward, therefore the body slows down. On a $30^\circ$ plane with $\mu_d = 0{,}20$ a body slides down with $a = 9{,}81\,(0{,}500 - 0{,}173)\,\mathrm{m/s^2} = 3{,}21\,\mathrm{m/s^2}$.
 

@@ -83,6 +83,30 @@ The same sequence can converge uniformly on one set and not on another. $f_n(x) 
 The study of a sequence of functions follows a two-step scheme. First one computes the pointwise limit $f$, point by point, distinguishing cases when the expression requires it. Then one studies $M_n = \sup |f_n - f|$ on the given set and on any subsets on which the convergence improves, as in the examples $[0, a] \subset [0, 1)$ or $[\delta, +\infty) \subset (0, +\infty)$.
 :::
 
+::::teorema{#condizione-di-cauchy-uniforme titolo="Cauchy criterion for uniform convergence"}
+The sequence $(f_n)$ converges uniformly on $A$ *if and only if* for every $\varepsilon > 0$ there exists $N$ such that
+$$
+|f_n(x) - f_m(x)| < \varepsilon \qquad \text{for every } n, m \geq N \text{ and every } x \in A .
+$$
+This condition involves only the terms of the sequence, so we can use it to prove uniform convergence even when the limit function is unknown.
+
+:::dimostrazione
+Suppose $(f_n)$ converges uniformly to $f$. Given $\varepsilon > 0$, there is an $N$ such that $|f_n(x) - f(x)| < \dfrac{\varepsilon}{2}$ for every $n \geq N$ and every $x \in A$. For $n, m \geq N$ the triangle inequality gives
+$$
+|f_n(x) - f_m(x)| \leq |f_n(x) - f(x)| + |f(x) - f_m(x)| < \varepsilon .
+$$
+Conversely, suppose the condition holds. For each fixed $x \in A$, the numerical sequence $\bigl(f_n(x)\bigr)$ satisfies the Cauchy criterion and therefore converges. Denote its limit by $f(x)$. Fix $\varepsilon > 0$ and the corresponding $N$. In the inequality $|f_n(x) - f_m(x)| < \varepsilon$, hold $n \geq N$ fixed and let $m$ tend to $+\infty$. We obtain
+$$
+|f_n(x) - f(x)| \leq \varepsilon \qquad \text{for every } n \geq N \text{ and every } x \in A ,
+$$
+with the same $N$ for all points. Since the tolerance can be arbitrarily small, this proves uniform convergence.
+:::
+::::
+
+:::richiamo{titolo="Cauchy criterion for numerical sequences"}
+A sequence of real numbers $(a_n)$ converges if and only if for every $\varepsilon > 0$ there exists $N$ such that $|a_n - a_m| < \varepsilon$ for all $n, m \geq N$.
+:::
+
 ## Continuity of the uniform limit
 
 ::::teorema{#continuita-del-limite-uniforme titolo="Continuity of the uniform limit"}

@@ -1,9 +1,12 @@
+import { aggiornaLingueServizio } from './lingua-servizi.mjs';
 import { riepilogoMaterie, riepilogoVideo, videoSovrapposti, euro } from '../data/pacchetti.mjs';
 
+import { NOMI_PACCHETTI_EN } from '../data/offerte-en.mjs';
 import { NOMI_PACCHETTI_ES } from '../data/offerte-es.mjs';
 
 const es = document.documentElement.lang === 'es';
-const pref = es ? '/es' : '';
+const en = document.documentElement.lang === 'en';
+const pref = en ? "/en" : es ? '/es' : '';
 const app = document.getElementById('pacchetti-app');
 if (app) avvia();
 async function avvia() {
@@ -25,7 +28,18 @@ async function avvia() {
   const disponibile = (q) => q && attivo && (q.tipo === 'materie'
     ? q.chiavi.every((s) => !io?.materie.includes(s))
     : !videoSovrapposti(q.chiavi, io?.materie || [], video));
+  function conservaScelta() {
+    const selezione = new URLSearchParams();
+    if (app.dataset.view === 'video') {
+      selezione.set('tipo', 'video');
+      if (selezioneVideo) selezione.set('pacchetto', selezioneVideo);
+    } else if (scelte().length) {
+      selezione.set('materie', scelte().join(','));
+    }
+    aggiornaLingueServizio('/pacchetti', selezione);
+  }
   function aggiorna() {
+    conservaScelta();
     const m = riepilogo('materie'), v = riepilogo('video');
     app.querySelector('#riepilogo-materie').hidden = !m;
     app.querySelector('#riepilogo-video').hidden = !v;
@@ -38,7 +52,7 @@ async function avvia() {
       const etichetta = b.querySelector('[data-etichetta-scelta]');
       const segno = b.querySelector('[data-segno-scelta]');
       if (b.dataset.bloccato !== '1' && etichetta && segno) {
-        etichetta.textContent = selezionato ? (es ? "Seleccionado" : "Selezionato") : (es ? "Elegir" : "Scegli");
+        etichetta.textContent = selezionato ? (en ? "Selected" : es ? "Seleccionado" : "Selezionato") : (en ? "Choose" : es ? "Elegir" : "Scegli");
         segno.textContent = selezionato ? '✓' : '→';
       }
       b.setAttribute('aria-label', `${b.dataset.titolo}: ${etichetta?.textContent || b.textContent}`);
@@ -52,23 +66,24 @@ async function avvia() {
       if (rMaterie.parentElement !== percorsoMaterie) percorsoMaterie.append(rMaterie);
     } else if (rMaterie.previousElementSibling !== compositore) compositore.after(rMaterie);
     if (percorsoVideo && rVideo.parentElement !== percorsoVideo) percorsoVideo.append(rVideo);
-    scrivi('[data-nomi-materie]', scelte().length ? scelte().map((s) => materie.find((m) => m.slug === s).titolo).join(' + ') : (es ? "Elige un paquete o las asignaturas que necesites." : "Scegli un pacchetto o le materie che ti servono."));
+    scrivi('[data-nomi-materie]', scelte().length ? scelte().map((s) => materie.find((m) => m.slug === s).titolo).join(' + ') : (en ? "Choose a bundle or the subjects you need." : es ? "Elige un paquete o las asignaturas que necesites." : "Scegli un pacchetto o le materie che ti servono."));
     scrivi('[data-totale-materie]', m ? euro(m.totale) : '—');
-    scrivi('[data-risparmio-materie]', m ? es ? `Ahorras ${euro(m.risparmio)} · Descuento del ${m.percentuale} % incluido` : `Risparmi ${euro(m.risparmio)} · sconto del ${m.percentuale}% incluso` : '');
-    scrivi('[data-titolo-video]', (es ? NOMI_PACCHETTI_ES[v?.id] : v?.titolo) || (es ? "Tu paquete de cursos en vídeo" : "Il tuo pacchetto video"));
-    scrivi('[data-nomi-video]', v ? v.video.map((s) => video.find((v) => v.slug === s).breve).join(' + ') : (es ? "Elige el paquete que te interesa." : "Scegli il pacchetto che ti interessa."));
+    scrivi('[data-risparmio-materie]', m ? en ? `You save ${euro(m.risparmio)} · ${m.percentuale}% discount included` : es ? `Ahorras ${euro(m.risparmio)} · Descuento del ${m.percentuale} % incluido` : `Risparmi ${euro(m.risparmio)} · sconto del ${m.percentuale}% incluso` : '');
+    scrivi('[data-titolo-video]', (en ? NOMI_PACCHETTI_EN[v?.id] : es ? NOMI_PACCHETTI_ES[v?.id] : v?.titolo) || (en ? "Your video course bundle" : es ? "Tu paquete de cursos en vídeo" : "Il tuo pacchetto video"));
+    scrivi('[data-nomi-video]', v ? v.video.map((s) => video.find((v) => v.slug === s).breve).join(' + ') : (en ? "Choose the bundle you want." : es ? "Elige el paquete que te interesa." : "Scegli il pacchetto che ti interessa."));
     scrivi('[data-totale-video]', v ? euro(v.totale) : '—');
-    scrivi('[data-risparmio-video]', v ? es ? `Ahorras ${euro(v.risparmio)} · Material didáctico incluido` : `Risparmi ${euro(v.risparmio)} · materiale del sito incluso` : '');
+    scrivi('[data-risparmio-video]', v ? en ? `You save ${euro(v.risparmio)} · Study materials included` : es ? `Ahorras ${euro(v.risparmio)} · Material didáctico incluido` : `Risparmi ${euro(v.risparmio)} · materiale del sito incluso` : '');
     bottoni.forEach((b) => {
       const q = b.dataset.compra === 'materie' ? m : v;
       b.disabled = caricando || !disponibile(q);
-      b.textContent = caricando ? 'Un momento…' : !q
-        ? b.dataset.compra === 'materie' ? (es ? "Elige al menos dos asignaturas" : "Scegli almeno due materie") : (es ? "Elige un paquete" : "Scegli un pacchetto")
-        : !attivo ? (es ? "Pago no disponible" : "Pagamento non disponibile") : !disponibile(q) ? (es ? "Ya tienes este paquete o no está disponible" : "Pacchetto già posseduto o non disponibile") : `${io ? (es ? "Comprar" : "Acquista") : (es ? "Inicia sesión y compra" : "Accedi e acquista")} · ${euro(q.totale)}`;
+      b.textContent = caricando ? (en ? 'Please wait…' : 'Un momento…') : !q
+        ? b.dataset.compra === 'materie' ? (en ? "Choose at least two subjects" : es ? "Elige al menos dos asignaturas" : "Scegli almeno due materie") : (en ? "Choose a bundle" : es ? "Elige un paquete" : "Scegli un pacchetto")
+        : !attivo ? (en ? "Payment unavailable" : es ? "Pago no disponible" : "Pagamento non disponibile") : !disponibile(q) ? (en ? "You already own this bundle or it is unavailable" : es ? "Ya tienes este paquete o no está disponible" : "Pacchetto già posseduto o non disponibile") : `${io ? (en ? "Buy" : es ? "Comprar" : "Acquista") : (en ? "Sign in and buy" : es ? "Inicia sesión y compra" : "Accedi e acquista")} · ${euro(q.totale)}`;
     });
   }
   function scheda(tipo) {
     app.dataset.view = tipo;
+    conservaScelta();
     tabs.forEach((t) => { const attiva = t.dataset.tab === tipo; t.setAttribute('aria-selected', String(attiva)); t.tabIndex = attiva ? 0 : -1; });
     app.querySelector('#pannello-materie').hidden = tipo !== 'materie';
     app.querySelector('#pannello-video').hidden = tipo !== 'video';
@@ -119,15 +134,15 @@ async function avvia() {
   aggiorna();
   try {
     const [rIo, rConf] = await Promise.all([fetch('/api/io', { cache: 'no-store' }), fetch('/api/config', { cache: 'no-store' })]);
-    if (!rIo.ok && rIo.status !== 401) throw new Error((es ? "No se ha podido verificar tu cuenta. Vuelve a cargar la página." : "Non riesco a verificare il tuo account. Ricarica la pagina."));
-    if (!rConf.ok) throw new Error((es ? "No se han podido cargar los precios. Vuelve a cargar la página." : "Non riesco a caricare i prezzi. Ricarica la pagina."));
+    if (!rIo.ok && rIo.status !== 401) throw new Error((en ? "We couldn’t verify your account. Reload this page." : es ? "No se ha podido verificar tu cuenta. Vuelve a cargar la página." : "Non riesco a verificare il tuo account. Ricarica la pagina."));
+    if (!rConf.ok) throw new Error((en ? "We couldn’t load the prices. Reload this page." : es ? "No se han podido cargar los precios. Vuelve a cargar la página." : "Non riesco a caricare i prezzi. Ricarica la pagina."));
     io = rIo.ok ? await rIo.json() : null;
     attivo = Boolean((await rConf.json()).stripe);
     caselle.forEach((c) => {
       const tuo = io?.materie.includes(c.value), pronto = attivo;
       c.disabled = Boolean(tuo || !pronto);
       if (c.disabled) c.checked = false;
-      if (tuo || !pronto) app.querySelector(`[data-stato-materia="${c.value}"]`).textContent = tuo ? (es ? "Ya en tu cuenta" : "Già nel tuo account") : (es ? "Próximamente" : "In attivazione");
+      if (tuo || !pronto) app.querySelector(`[data-stato-materia="${c.value}"]`).textContent = tuo ? (en ? "Already in your account" : es ? "Ya en tu cuenta" : "Già nel tuo account") : (en ? "Coming soon" : es ? "Próximamente" : "In attivazione");
     });
     app.querySelectorAll('[data-scegli-materie]').forEach((b) => {
       const elenco = b.dataset.scegliMaterie.split(',');
@@ -135,7 +150,7 @@ async function avvia() {
       const pronto = attivo;
       b.disabled = tuo || !pronto;
       b.dataset.bloccato = b.disabled ? '1' : '0';
-      if (tuo || !pronto) b.textContent = tuo ? (es ? "Incluye cursos que ya tienes" : "Include corsi già tuoi") : (es ? "Próximamente" : "In attivazione");
+      if (tuo || !pronto) b.textContent = tuo ? (en ? "Includes courses you already own" : es ? "Incluye cursos que ya tienes" : "Include corsi già tuoi") : (en ? "Coming soon" : es ? "Próximamente" : "In attivazione");
     });
     app.querySelectorAll('[data-scegli-video]').forEach((b) => {
       const q = riepilogoVideo(b.dataset.scegliVideo, video);
@@ -143,8 +158,8 @@ async function avvia() {
       const pronto = attivo;
       b.disabled = tuo || !pronto;
       b.dataset.bloccato = b.disabled ? '1' : '0';
-      if (tuo || !pronto) b.textContent = tuo ? (es ? "Incluye cursos que ya tienes" : "Include corsi già tuoi") : (es ? "Próximamente" : "In attivazione");
+      if (tuo || !pronto) b.textContent = tuo ? (en ? "Includes courses you already own" : es ? "Incluye cursos que ya tienes" : "Include corsi già tuoi") : (en ? "Coming soon" : es ? "Próximamente" : "In attivazione");
     });
-  } catch (e) { avviso(es ? (e.message?.startsWith('No se ha') ? e.message : 'Error de conexión. Vuelve a cargar la página.') : e.message || 'Errore di connessione. Ricarica la pagina.'); }
+  } catch (e) { avviso(en ? (e.message?.startsWith('We couldn’t') ? e.message : 'Connection error. Reload the page.') : es ? (e.message?.startsWith('No se ha') ? e.message : 'Error de conexión. Vuelve a cargar la página.') : e.message || 'Errore di connessione. Ricarica la pagina.'); }
   finally { caricando = false; aggiorna(); }
 }

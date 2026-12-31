@@ -7,11 +7,11 @@ import { processoreMarkdown, percorsoFinto } from '../../../../lib/resa';
 
 export function getStaticPaths() {
   if (!MATERIE.some((m) => m.slug === BOCCONI.slug && m.attiva)) return [];
-  return (['it', 'en'] as const).flatMap((lingua) => PROVE_BOCCONI.map((prova) => ({ params: { lingua, prova } })));
+  return (['it', 'en', 'es'] as const).flatMap((lingua) => PROVE_BOCCONI.map((prova) => ({ params: { lingua, prova } })));
 }
 
 export const GET: APIRoute = async ({ params }) => {
-  const lingua = params.lingua === 'en' ? 'en' : 'it';
+  const lingua = params.lingua === 'en' || params.lingua === 'es' ? params.lingua : 'it';
   const prova = params.prova as keyof typeof banca;
   const originali = banca[prova];
   const processore = await processoreMarkdown();
@@ -29,6 +29,9 @@ export const GET: APIRoute = async ({ params }) => {
       spiegazione: await render(q.explanation[lingua]),
     };
   }));
-  const versione = createHash('sha256').update(JSON.stringify(originali)).digest('hex').slice(0, 16);
+  // L’aggiunta dello spagnolo non deve invalidare le prove già avviate in italiano e inglese.
+  const chiaveVersione = JSON.stringify(originali, (chiave, valore) =>
+    lingua !== 'es' && chiave === 'es' ? undefined : valore);
+  const versione = createHash('sha256').update(chiaveVersione).digest('hex').slice(0, 16);
   return Response.json({ versione, domande });
 };

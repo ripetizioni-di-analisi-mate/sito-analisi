@@ -1,3 +1,4 @@
+import AMPLIACION from '../src/content-es/studio-guidato/ampliacion.json' with { type: 'json' };
 import SG_BOCCONI from '../src/content-es/studio-guidato/test-bocconi.json' with { type: 'json' };
 import SG_LOGICA_CONCORSI from '../src/content-es/studio-guidato/logica-concorsi.json' with { type: 'json' };
 import SG_STATICA from '../src/content-es/studio-guidato/statica.json' with { type: 'json' };
@@ -23,18 +24,18 @@ import { ARGOMENTI_ES, MATERIE_ES } from '../src/data/materie-es.ts';
 
 // I dati del corso completo hanno precedenza sulle traduzioni delle sole basi.
 export const DATI_ES = {
-  abilita: { ...SG_BOCCONI.abilita, ...SG_LOGICA_CONCORSI.abilita, ...SG_STATICA.abilita, ...SG_MECCANICA_RAZIONALE.abilita, ...SG_SCIENZA_DELLE_COSTRUZIONI.abilita, ...SG_IDRAULICA.abilita, ...SG_MATEMATICA_GENERALE.abilita, ...SG_ALGEBRA_LINEARE.abilita, ...BASES_FISICA_II.abilita, ...FISICA_II.abilita, ...FISICA.abilita, ...BASES_III.abilita, ...ANALISIS_III.abilita, ...CALCULO_II.abilita, ...CALCULO.abilita, ...BASES.abilita },
+  abilita: { ...AMPLIACION.abilita, ...SG_BOCCONI.abilita, ...SG_LOGICA_CONCORSI.abilita, ...SG_STATICA.abilita, ...SG_MECCANICA_RAZIONALE.abilita, ...SG_SCIENZA_DELLE_COSTRUZIONI.abilita, ...SG_IDRAULICA.abilita, ...SG_MATEMATICA_GENERALE.abilita, ...SG_ALGEBRA_LINEARE.abilita, ...BASES_FISICA_II.abilita, ...FISICA_II.abilita, ...FISICA.abilita, ...BASES_III.abilita, ...ANALISIS_III.abilita, ...CALCULO_II.abilita, ...CALCULO.abilita, ...BASES.abilita },
   errori: { ...SG_MATEMATICA_GENERALE.errori, ...SG_ALGEBRA_LINEARE.errori, ...FISICA_II.errori, ...FISICA.errori, ...ANALISIS_III.errori, ...CALCULO_II.errori, ...CALCULO.errori, ...BASES.errori },
-  rimandi: { ...SG_BOCCONI.rimandi, ...SG_LOGICA_CONCORSI.rimandi, ...SG_STATICA.rimandi, ...SG_MECCANICA_RAZIONALE.rimandi, ...SG_SCIENZA_DELLE_COSTRUZIONI.rimandi, ...SG_IDRAULICA.rimandi, ...SG_MATEMATICA_GENERALE.rimandi, ...SG_ALGEBRA_LINEARE.rimandi, ...BASES_FISICA_II.rimandi, ...FISICA_II.rimandi, ...FISICA.rimandi, ...BASES_III.rimandi, ...ANALISIS_III.rimandi, ...CALCULO_II.rimandi, ...CALCULO.rimandi, ...BASES.rimandi },
+  rimandi: { ...AMPLIACION.rimandi, ...SG_BOCCONI.rimandi, ...SG_LOGICA_CONCORSI.rimandi, ...SG_STATICA.rimandi, ...SG_MECCANICA_RAZIONALE.rimandi, ...SG_SCIENZA_DELLE_COSTRUZIONI.rimandi, ...SG_IDRAULICA.rimandi, ...SG_MATEMATICA_GENERALE.rimandi, ...SG_ALGEBRA_LINEARE.rimandi, ...BASES_FISICA_II.rimandi, ...FISICA_II.rimandi, ...FISICA.rimandi, ...BASES_III.rimandi, ...ANALISIS_III.rimandi, ...CALCULO_II.rimandi, ...CALCULO.rimandi, ...BASES.rimandi },
 };
-for (const basi of [BASES_II, BASES_MATEMATICA_GENERALE, BASES_ALGEBRA_LINEARE, BASES_FISICA, BASES_III, BASES_FISICA_II]) {
+for (const basi of [BASES_II, BASES_MATEMATICA_GENERALE, BASES_ALGEBRA_LINEARE, BASES_FISICA, BASES_III, BASES_FISICA_II, AMPLIACION]) {
   for (const [ma, integrazioni] of Object.entries(basi.errori)) {
     const esistenti = DATI_ES.errori[ma] ?? [];
     DATI_ES.errori[ma] = [...esistenti, ...integrazioni.filter((x) => !esistenti.some((y) => y.id === x.id))];
   }
 }
 export const guidatoEs = (materia) => MATERIE_ES_COMPLETE.includes(materia);
-export const titoliEs = { nomi: {} };
+export const titoliEs = { nomi: Object.fromEntries(Object.entries(MATERIE_ES).map(([m, voce]) => [m, voce[0]])) };
 for (const ma of Object.keys(DATI_ES.abilita)) {
   const [m, a] = ma.split('/');
   (titoliEs[m] ??= {})[a] = ARGOMENTI_ES[ma] ?? ARGOMENTI_ES[a] ?? a;

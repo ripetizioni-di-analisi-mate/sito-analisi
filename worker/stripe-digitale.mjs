@@ -1,6 +1,8 @@
 // Acquisti una tantum. Il browser sceglie i prodotti; listino, sconti e accessi sono decisi dal server.
 import { riepilogoMaterie, riepilogoVideo, videoPosseduti, videoSovrapposti } from '../src/data/pacchetti.mjs';
 import { materieProprie } from './demo.mjs';
+import { MATERIE_EN } from '../src/data/materie-en.ts';
+import { NOMI_PACCHETTI_EN, NOMI_VIDEO_EN } from '../src/data/offerte-en.mjs';
 import { MATERIE_ES } from '../src/data/materie-es.ts';
 import { NOMI_PACCHETTI_ES, NOMI_VIDEO_ES } from '../src/data/offerte-es.mjs';
 import { VIDEOCORSI } from '../src/data/videocorsi.ts';
@@ -31,6 +33,17 @@ const formatoEuro = (n, en, es = false) =>
 const linguaCliente = (q) => q.linguaInterfaccia === 'es' ? 'es' : q.lingua;
 const prefissoCliente = (q) => linguaCliente(q) === 'es' ? '/es' : q.lingua === 'en' ? '/en' : '';
 function descrizioneCliente(q) {
+  if (linguaCliente(q) === 'en' && !q.regalo && Array.isArray(q.chiavi)) {
+    const prodotti = q.chiavi.map((chiave, i) => {
+      const nome = NOMI_VIDEO_EN[chiave.replace(/^video-/, '')];
+      if (chiave.startsWith('video-') && nome) return `${nome} video course (in Italian)`;
+      return MATERIE_EN[chiave]?.titolo || q.prodotti[i];
+    });
+    const titolo = q.tipo === 'materie' ? `${prodotti.length} subjects`
+      : q.tipo === 'video' ? `${NOMI_PACCHETTI_EN[q.selezione.pacchetto] || q.titolo} video course bundle (in Italian)`
+      : prodotti[0] || q.titolo;
+    return { titolo, prodotti };
+  }
   if (linguaCliente(q) !== 'es') return { titolo: q.titolo, prodotti: q.prodotti };
   const video = q.tipo === 'video' || q.tipo === 'videocorso';
   const prodotti = q.chiavi.map((chiave, i) => {
@@ -471,6 +484,7 @@ async function confermaOrdine(env, h, r) {
       paginaLegale('/termini'),
       paginaLegale('/rimborsi'),
       paginaLegale('/recesso'),
+      ...(es ? ['Traducción al español', SITO_EMAIL + '/es/termini', SITO_EMAIL + '/es/rimborsi', SITO_EMAIL + '/es/recesso'] : []),
       'Carmine Tornincasa · P. IVA 04779350612 · carminetornincasa98@gmail.com',
     ],
     pulsante: q.tipo === 'post'
@@ -686,6 +700,48 @@ export async function recuperaOrdiniDigitali(env, h) {
   }
 }
 
+const erroriEN = {
+  'Controlla i dati di fatturazione inseriti.': 'Check your billing details.',
+  'Seleziona il Paese di residenza dell’intestatario.': 'Select the country of residence of the person being billed.',
+  'Completa nome, cognome, indirizzo e comune di residenza dell’intestatario.': 'Enter the first name, surname, address and town of the person being billed.',
+  'Il CAP italiano deve avere cinque cifre.': 'Italian postcodes must have five digits.',
+  'Inserisci la sigla della provincia (due lettere).': 'Enter the two-letter province code.',
+  'Controlla il codice fiscale dell’intestatario della fattura.': 'Check the Italian tax code of the person being billed.',
+  'Ricarica la pagina per leggere le condizioni di vendita aggiornate.': 'Reload the page to read the updated terms of sale.',
+  'Accetta le condizioni di vendita per continuare.': 'Accept the terms of sale to continue.',
+  'Il prezzo è cambiato. Aggiorna il riepilogo prima di pagare.': 'The price has changed. Refresh your order summary before paying.',
+  'Hai già acquistato questo materiale.': 'You have already purchased these materials.',
+  'Hai già accesso a questo materiale. Controlla il tuo account prima di acquistare.': 'You already have access to these materials. Check your account before purchasing.',
+  'Il tuo account è cambiato. Aggiorna il riepilogo prima di pagare.': 'Your account has changed. Refresh the summary before paying.',
+  'Pagamento già aperto o limite di tentativi raggiunto. Riprova più tardi.': 'Checkout is already open or the attempt limit has been reached. Try again later.',
+  'Hai già un pagamento aperto per questo acquisto o sconto. Puoi annullarlo prima di riprovare.': 'You already have a pending payment for this purchase or discount. You can cancel it before trying again.',
+  'Verifica lo stato del pagamento prima di riprovare.': 'Check the payment status before trying again.',
+  'Pagamento temporaneamente non disponibile.': 'Payments are temporarily unavailable.',
+  'Non è stato possibile aprire il pagamento. Riprova tra poco.': 'Unable to open checkout. Please try again shortly.',
+  'Ordine non trovato.': 'Order not found.',
+  'Sessione non valida.': 'Invalid session.',
+  'Verifica del pagamento in corso. Riprova.': 'Payment verification in progress. Try again.',
+  'Sessione in preparazione. Riprova tra due minuti.': 'Preparing checkout. Please try again in two minutes.',
+  'Verifica il tuo ordine.': 'Check your order.',
+  'Verifica il tuo ordine prima di riprovare.': 'Check your order before trying again.',
+  'Tutti i PDF dei post si scaricano gratis con un account.': 'All Instagram post PDFs are free to download with an account.',
+  'Richiesta non consentita.': 'Request not allowed.',
+  'Accedi al tuo account per continuare.': 'Sign in to your account to continue.',
+  'Metodo non consentito.': 'Method not allowed.',
+  'Formato non valido.': 'Invalid format.',
+  'Richiesta non valida.': 'Invalid request.',
+  'Richiesta troppo grande.': 'Request too large.',
+  'Pagina non trovata.': 'Page not found.',
+  'Prodotto non acquistabile.': 'This product is unavailable.',
+  'Questo prodotto non si può regalare.': 'This product cannot be given as a gift.',
+  'Con il tuo account scarichi già tutti i PDF dei post.': 'Your account already has access to all post PDFs.',
+  'Scegli un prodotto.': 'Choose a product.',
+  'Scegli almeno due materie diverse.': 'Choose at least two different subjects.',
+  'Una delle materie scelte non è acquistabile.': 'One of the selected subjects is not available for purchase.',
+  'Scegli un pacchetto di videocorsi.': 'Choose a video course bundle.',
+  'Pacchetto non disponibile.': 'This bundle is unavailable.',
+  'Il prezzo del pacchetto deve essere aggiornato.': 'The bundle price needs to be updated.',
+};
 const erroriES = {
   'Controlla i dati di fatturazione inseriti.': 'Revisa los datos de facturación.',
   'Seleziona il Paese di residenza dell’intestatario.': 'Selecciona el país de residencia del titular de la factura.',
@@ -732,8 +788,9 @@ const erroriES = {
 export async function gestisciAcquisti(req, env, p, h) {
   const url = new URL(req.url),
     origine = url.origin;
+  let en = url.searchParams.get('lingua') === 'en';
   let es = url.searchParams.get('lingua') === 'es';
-  const messaggio = (s) => es ? (erroriES[s] || 'Este pedido no está disponible. Revisa tu selección e inténtalo de nuevo.') : s;
+  const messaggio = (s) => en ? (erroriEN[s] || 'This order is unavailable. Check your selection and try again.') : es ? (erroriES[s] || 'Este pedido no está disponible. Revisa tu selección e inténtalo de nuevo.') : s;
   const errore = (s, stato) => risposta({ errore: messaggio(s) }, stato);
   if (
     req.method !== 'GET' &&
@@ -794,6 +851,7 @@ export async function gestisciAcquisti(req, env, p, h) {
   }
   if (!c || typeof c !== 'object' || Array.isArray(c)) return errore('Richiesta non valida.', 400);
   if (c.lingua === 'es') es = true;
+  if (c.lingua === 'en') en = true;
   if (p === '/api/acquisti/annulla') {
     const { r } = await h.aDO(env, '/dig-leggi', { id: typeof c.id === 'string' ? c.id : '' });
     if (!r || r.email !== io.email) return errore('Ordine non trovato.', 404);

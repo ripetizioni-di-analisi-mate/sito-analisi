@@ -4,6 +4,8 @@
 // Guida per l'esame, con il tasto per sbloccare la materia al prezzo normale. Dopo «Sblocca» o «Non ora»
 // il sito lo segna come visto (/api/demo/vista) e non compare più.
 
+import { leggiCatalogoStudio } from '../lib/percorso-studio.mjs';
+
 interface Finita { s: string; t: string; b?: string; p: number | null }
 
 // Pagine in cui un cartoncino disturberebbe: lì non compare e resta per la pagina dopo.
@@ -47,9 +49,12 @@ function mostra() {
   const f = finite[0];
   if (!f || !f.s) return;
   const en = document.documentElement.lang === 'en';
+  const es = document.documentElement.lang === 'es';
+  const materia = es || en ? leggiCatalogoStudio()[f.s]?.titolo || f.t : f.t;
   const prezzo = typeof f.p === 'number' ? ` · ${f.p} €` : '';
   const t = en
-    ? { occhiello: 'Free trial', titolo: `Your free trial of ${f.t} has ended.`, testo: 'The subject is back to the free preview. Your progress stays in your account.', si: `Unlock ${f.b || f.t}${prezzo}`, no: 'Not now' }
+    ? { occhiello: 'Free trial', titolo: `Your free trial of ${materia} has ended.`, testo: 'The subject is back to the free preview. Your progress stays in your account.', si: `Unlock ${materia}${prezzo}`, no: 'Not now' }
+    : es ? { occhiello: 'Prueba gratuita', titolo: `Tu prueba gratuita de ${materia} ha terminado.`, testo: 'Vuelves a tener acceso a la vista previa gratuita. Tu progreso queda guardado en tu cuenta.', si: `Desbloquear ${materia}${prezzo}`, no: 'Ahora no' }
     : { occhiello: 'Prova gratuita', titolo: `La prova gratuita di ${f.t} è terminata.`, testo: 'La materia è tornata in anteprima. I progressi fatti restano nel tuo account.', si: `Sblocca ${f.b || f.t}${prezzo}`, no: 'Non ora' };
 
   const stile = document.createElement('style');
@@ -73,7 +78,7 @@ function mostra() {
   azioni.className = 'demo-fine-azioni';
   const si = document.createElement('a');
   si.className = 'demo-fine-si';
-  si.href = `${en ? '/en' : ''}/${f.s}/sblocca`;
+  si.href = `${en ? '/en' : es ? '/es' : ''}/${f.s}/sblocca`;
   si.textContent = t.si;
   const no = document.createElement('button');
   no.type = 'button';

@@ -119,7 +119,7 @@ For $\varphi = 2\pi$ we recover the field at the center of the loop. The radial 
 :::dimostrazione
 For each segment of the arc the vector $\vec{r}$ going from the segment to $C$ is directed along the radius and has magnitude $R$, while $d\vec{l}$ is tangent; hence $|d\vec{l} \times \hat{r}| = dl$, and all the contributions are perpendicular to the plane of the arc with the same direction. Summing the magnitudes along the arc, of length $R\varphi$,
 $$
-B = \frac{\mu_0 I}{4\pi R^2} \int_{\text{arco}} dl = \frac{\mu_0 I}{4\pi R^2}\,R\varphi = \frac{\mu_0 I \varphi}{4\pi R} .
+B = \frac{\mu_0 I}{4\pi R^2} \int_{\text{arc}} dl = \frac{\mu_0 I}{4\pi R^2}\,R\varphi = \frac{\mu_0 I \varphi}{4\pi R} .
 $$
 :::
 ::::

@@ -19,7 +19,7 @@ const nome = m.breve || m.titolo;
 ---
 <Base lingua="es" titolo={`Estudio guiado · ${m.titolo}`} percorso={[{ titolo: m.titolo, href: `/es/${materia}` }, { titolo: 'Estudio guiado' }]}
   descrizione="Una prueba breve sobre el capítulo elegido identifica las destrezas que debes repasar y te indica por dónde empezar en la teoría y las fichas de ejercicios resueltos."
-  seo={{ titolo: `Estudio guiado · ${m.titolo}`, noindex: true, soloQuestaLingua: true, senzaInglese: true }}>
+  seo={{ titolo: `Estudio guiado · ${m.titolo}`, noindex: true }}>
   <div class="sg-pagina" id="studio-guidato" data-materia={materia} data-nome={nome} data-corsi-es={MATERIE_ES_COMPLETE.join(',')}>
     <section data-sg-intro>
       <header class="sg-testa"><h1>Estudio guiado</h1><p>Elige el capítulo en el que te has atascado.</p></header>

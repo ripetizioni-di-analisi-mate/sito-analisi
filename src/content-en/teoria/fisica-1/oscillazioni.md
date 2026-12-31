@@ -45,7 +45,7 @@ The formulas follow by differentiating the position function twice with the chai
 Time is eliminated from the expressions for $x$ and $v$. Setting $\alpha = \omega t + \varphi$, we have $\cos\alpha = \dfrac{x}{A}$ and $\sin\alpha = -\dfrac{v}{A\omega}$; since $\cos^2\alpha + \sin^2\alpha = 1$, it follows that
 $$
 \frac{x^2}{A^2} + \frac{v^2}{A^2\omega^2} = 1,
-\qquad\text{quindi}\qquad
+\qquad\text{hence}\qquad
 |v| = \omega\sqrt{A^2 - x^2} .
 $$
 The formula gives the magnitude of the velocity at every position without knowing the instant; the direction depends on the part of the oscillation the particle is traveling. For $A = 0{,}10\,\mathrm{m}$ and $\omega = 4\,\mathrm{rad/s}$, at the position $x = 0{,}06\,\mathrm{m}$ we have $|v| = 4 \cdot 0{,}08\,\mathrm{m/s} = 0{,}32\,\mathrm{m/s}$.
@@ -117,7 +117,7 @@ The period depends only on the mass and the spring constant and does *not* depen
 The forces acting on the body are the weight, the normal force of the plane and the elastic force. The plane is smooth, so there is no friction; the motion is horizontal, so the weight and the normal force balance. Along $x$ only the elastic force remains, which by Hooke's law is $F_x = -kx$ (see the topic on Newton's laws). Newton's second law along $x$ gives
 $$
 m\ddot{x} = -kx,
-\qquad\text{cioè}\qquad
+\qquad\text{that is}\qquad
 \ddot{x} = -\frac{k}{m}\,x .
 $$
 The equation has the form $\ddot{x} = -\omega^2 x$ with $\omega^2 = \dfrac{k}{m}$, therefore by the **equation of harmonic motion** the motion is harmonic with $\omega = \sqrt{\dfrac{k}{m}}$ and period $T = \dfrac{2\pi}{\omega} = 2\pi\sqrt{\dfrac{m}{k}}$.
@@ -223,7 +223,7 @@ The period does *not* depend on the mass and, in the limit of small oscillations
 The forces acting on the particle are the weight $m\vec{g}$ and the tension of the string $\vec{T}$. The tension is directed along the string, so it is perpendicular to the path and has no tangential component. The component of the weight along the tangent, in the direction in which $\theta$ increases, is $-mg\sin\theta$. The tangential acceleration of a motion along a circle of radius $\ell$ is $\ddot{s} = \ell\ddot{\theta}$, therefore Newton's second law along the tangent gives
 $$
 m\ell\ddot{\theta} = -mg\sin\theta,
-\qquad\text{cioè}\qquad
+\qquad\text{that is}\qquad
 \ddot{\theta} = -\frac{g}{\ell}\sin\theta .
 $$
 The mass cancels because it appears both in the weight and in the product of mass and acceleration. For small angles $\sin\theta$ is replaced by $\theta$, since $\sin\theta = \theta + o(\theta)$ as $\theta \to 0$, and we obtain $\ddot{\theta} = -\dfrac{g}{\ell}\,\theta$. By the **equation of harmonic motion** the angle oscillates with $\omega = \sqrt{\dfrac{g}{\ell}}$, so $T_0 = 2\pi\sqrt{\dfrac{\ell}{g}}$.
@@ -241,7 +241,7 @@ $$
 Along the string the component of the weight is $mg\cos\theta$, pointing outward, and the acceleration is the centripetal acceleration $\dfrac{v^2}{\ell}$, pointing toward $O$. Newton's second law along the string gives
 $$
 T - mg\cos\theta = m\,\frac{v^2}{\ell},
-\qquad\text{quindi}\qquad
+\qquad\text{hence}\qquad
 T = mg\cos\theta + m\,\frac{v^2}{\ell} .
 $$
 The tension is greatest at the lowest point, where $\cos\theta = 1$ and the speed is greatest, and smallest at the extremes, where $v = 0$. For a pendulum that starts from rest at the angle $\theta_0$, the conservation of mechanical energy gives the speed at the lowest point, $v^2 = 2g\ell\,(1 - \cos\theta_0)$. For the centripetal force see the topic on Newton's laws.
@@ -293,7 +293,7 @@ Here the approximation $\sin\theta \approx \theta$ is not needed, and the formul
 A mass-spring oscillator moving through a fluid at low speed is also subject to a viscous force $\vec{F}_v = -b\,\vec{v}$, opposite to the velocity, with $b > 0$ the damping coefficient in $\mathrm{kg/s}$. Newton's second law along $x$ gives the equation of the **damped oscillator**
 $$
 m\ddot{x} + b\dot{x} + kx = 0,
-\qquad\text{cioè}\qquad
+\qquad\text{that is}\qquad
 \ddot{x} + 2\gamma\dot{x} + \omega_0^2 x = 0,
 $$
 where $\omega_0 = \sqrt{\dfrac{k}{m}}$ is the **natural angular frequency**, the one the system would have without damping, and $\gamma = \dfrac{b}{2m}$ is the damping constant, in $\mathrm{s^{-1}}$. The factor $2$ in front of $\gamma$ simplifies the roots of the characteristic equation. For $m = 0{,}50\,\mathrm{kg}$, $k = 50\,\mathrm{N/m}$ and $b = 1{,}0\,\mathrm{kg/s}$ we have $\omega_0 = 10\,\mathrm{rad/s}$ and $\gamma = 1{,}0\,\mathrm{s^{-1}}$.
@@ -335,7 +335,7 @@ and in this way $\gamma$ is measured from recorded oscillations.
 A damped oscillator also subject to a sinusoidal external force $F(t) = F_0\cos(\Omega t)$ is a **driven oscillator**; the angular frequency $\Omega$ of the driving force is in general different from the natural angular frequency $\omega_0$. The equation of motion is
 $$
 m\ddot{x} + b\dot{x} + kx = F_0\cos(\Omega t),
-\qquad\text{cioè}\qquad
+\qquad\text{that is}\qquad
 \ddot{x} + 2\gamma\dot{x} + \omega_0^2 x = \frac{F_0}{m}\cos(\Omega t) .
 $$
 It is a nonhomogeneous linear equation, so its general solution is the sum of the general solution of the associated homogeneous equation, which describes the damped motion, and of a particular solution.

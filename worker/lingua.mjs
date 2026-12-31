@@ -1,3 +1,4 @@
+import { percorsoGuida } from '../src/data/guida-esame.mjs';
 import { CODICI_LINGUA, LINGUE_CATALOGO, LINGUE_TRADOTTE, prefissoLingua } from '../src/data/codici-lingua.mjs';
 
 // Preferenza esplicita nel cookie, altrimenti lingua del browser.
@@ -83,7 +84,8 @@ export async function versoLaLinguaGiusta(req, env, url) {
   const prefisso = prefissoLingua(percorso);
   const corrente = prefisso.slice(1) || 'it';
   if (corrente === voluta) return null;
-  const italiano = percorso.slice(prefisso.length) || '/';
+  const guida = percorso === percorsoGuida(corrente);
+  const italiano = guida ? '/guida-esame' : percorso.slice(prefisso.length) || '/';
   if (ESCLUSI.test(italiano)) return null;
   const tradotte = await pagineTradotte(env);
   // Un link a un catalogo tradotto mantiene la lingua in assenza di una scelta esplicita.
@@ -94,7 +96,7 @@ export async function versoLaLinguaGiusta(req, env, url) {
   if (lingua === corrente || (corrente === 'en' && lingua === 'it' && !tradotte.en?.has(italiano))) return null;
 
   const meta = new URL(url);
-  meta.pathname = lingua === 'it' ? italiano : `/${lingua}${italiano === '/' ? '' : italiano}`;
+  meta.pathname = guida ? percorsoGuida(lingua) : lingua === 'it' ? italiano : `/${lingua}${italiano === '/' ? '' : italiano}`;
   return new Response(null, {
     status: 302,
     headers: { location: meta.pathname + meta.search + meta.hash, 'cache-control': 'private, no-store', vary: 'Accept-Language, Cookie' },

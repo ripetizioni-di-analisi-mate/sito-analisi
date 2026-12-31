@@ -116,7 +116,7 @@ It is the reference scale for limit comparison: the behavior of many series is d
 ::::teorema{#condizione-necessaria titolo="Necessary condition for convergence"}
 If $\displaystyle\sum_{n=1}^{\infty} a_n$ converges, then $a_n \to 0$. Equivalently: if the general term does *not* tend to $0$, the series **does not converge**. It is the first check to perform on every series, because it immediately rules out convergence when the general term is not infinitesimal.
 $$
-\sum_{n=1}^{\infty} \frac{n}{n+1} \quad\text{non converge, perché } \frac{n}{n+1} \to 1 \neq 0 ;
+\sum_{n=1}^{\infty} \frac{n}{n+1} \quad\text{does not converge because } \frac{n}{n+1} \to 1 \neq 0 ;
 $$
 the terms are positive, therefore the partial sums increase and the series **diverges** to $+\infty$.
 
@@ -204,7 +204,7 @@ It is the test suited to the case in which the general term is an $n$-th **power
 :::teorema{#criterio-dell-integrale titolo="Integral test"}
 Let $f : [n_0, +\infty) \to \mathbb{R}$ be *nonnegative* and *decreasing*, with $a_n = f(n)$. Then
 $$
-\sum_{n=n_0}^{\infty} a_n \ \text{converge} \iff \int_{n_0}^{+\infty} f(x)\, dx \ \text{converge} .
+\sum_{n=n_0}^{\infty} a_n \ \text{converges} \iff \int_{n_0}^{+\infty} f(x)\, dx \ \text{converges} .
 $$
 The test connects series to **improper integrals**, for which see the corresponding chapter; with $f(x) = \dfrac{1}{x^{\alpha}}$ it yields the generalized harmonic series. For example $\displaystyle\sum_{n=2}^{\infty} \frac{1}{n \ln n}$ **diverges**, because the integral of $\dfrac{1}{x \ln x}$ over $[2, +\infty)$ equals $\displaystyle\lim_{t \to +\infty} \bigl( \ln \ln t - \ln \ln 2 \bigr) = +\infty$.
 
@@ -227,8 +227,8 @@ Let $(b_n)$ be a sequence with
 
 $$
 \begin{cases}
-b_n \geq 0 \ \text{per ogni } n \\[4pt]
-b_{n+1} \leq b_n \ \text{per ogni } n \\[4pt]
+b_n \geq 0 \ \text{for every } n \\[4pt]
+b_{n+1} \leq b_n \ \text{for every } n \\[4pt]
 b_n \to 0
 \end{cases}
 $$
@@ -282,7 +282,7 @@ At the two endpoints $x = x_0 - R$ and $x = x_0 + R$ the behavior depends on the
 If the coefficients are eventually nonzero and
 $$
 \lim_{n \to +\infty} \frac{|c_{n+1}|}{|c_n|} = \ell
-\qquad\text{oppure}\qquad
+\qquad\text{or}\qquad
 \lim_{n \to +\infty} \sqrt[n]{|c_n|} = \ell ,
 $$
 exists, finite or $+\infty$, then $R = \dfrac{1}{\ell}$, with the conventions $R = +\infty$ for $\ell = 0$ and $R = 0$ for $\ell = +\infty$. The statement follows by applying the **ratio test** or the **root test** to the series of absolute values. For example $\displaystyle\sum_{n=0}^{\infty} \frac{x^n}{n!}$ has $\dfrac{|c_{n+1}|}{|c_n|} = \dfrac{1}{n+1} \to 0$, therefore $R = +\infty$: the series **converges** for *every* $x \in \mathbb{R}$.
@@ -305,7 +305,7 @@ $$
 For $|x| < 1$:
 $$
 \frac{1}{1 - x} = \sum_{n=0}^{\infty} x^n , \qquad
-\ln(1 + x) = \sum_{n=1}^{\infty} \frac{(-1)^{n+1}\, x^n}{n} \quad (\text{valida anche in } x = 1).
+\ln(1 + x) = \sum_{n=1}^{\infty} \frac{(-1)^{n+1}\, x^n}{n} \quad (\text{also valid at } x = 1).
 $$
 These equalities follow from **Taylor's formula with remainder**, treated in the chapter on derivatives, and are assumed here. They make it possible to compute **exact sums** of numerical series by substitution: with $x = 1$ in the first one obtains $\displaystyle\sum_{n=0}^{\infty} \frac{1}{n!} = e$; with $x = 1$ in the last, $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n} = \ln 2$.
 

@@ -38,7 +38,7 @@ The graph of a function $f : [a, b] \to \mathbb{R}$ is the trace of the curve $\
 :::definizione{#curva-regolare titolo="Regular curve"}
 A curve $\gamma : [a, b] \to \mathbb{R}^n$ is **regular** if it is of class $C^1$ and $\gamma'(t) \neq \mathbf{0}$ for *every* $t \in (a, b)$, where
 $$
-\gamma'(t) = (x'(t), y'(t)) \qquad \text{oppure} \qquad \gamma'(t) = (x'(t), y'(t), z'(t)).
+\gamma'(t) = (x'(t), y'(t)) \qquad \text{or} \qquad \gamma'(t) = (x'(t), y'(t), z'(t)).
 $$
 If $\gamma(t)$ is the position of a point at time $t$, the vector $\gamma'(t)$ is its velocity. The condition $\gamma'(t) \neq \mathbf{0}$ guarantees that at every point the curve has a well-defined direction of motion, hence a tangent line; it is this condition that makes the construction of line integrals possible.
 :::
@@ -86,7 +86,7 @@ The vanishing of $\gamma'$ at a point does *not* imply that the trace has a sing
 :::definizione{#curve-equivalenti titolo="Equivalent curves"}
 Two regular curves $\gamma : [a, b] \to \mathbb{R}^n$ and $\delta : [c, d] \to \mathbb{R}^n$ are **equivalent** if there exists a function $\varphi : [c, d] \to [a, b]$ of class $C^1$, bijective and with $\varphi'(u) \neq 0$ for every $u$, such that
 $$
-\delta(u) = \gamma(\varphi(u)) \qquad \text{per ogni } u \in [c, d].
+\delta(u) = \gamma(\varphi(u)) \qquad \text{for every } u \in [c, d].
 $$
 The function $\varphi$ is called a **change of parameter** and the curve $\delta$ a **reparametrization** of $\gamma$. Two equivalent curves have the same trace, traversed with different laws. The notion serves to give meaning to line integrals: the geometric and physical quantities of the chapter, such as length and mass, do *not* depend on the chosen parametrization, and this independence must be verified.
 :::
@@ -119,7 +119,7 @@ $$
 that is, in components,
 $$
 L(\gamma) = \int_a^b \sqrt{x'(t)^2 + y'(t)^2} \, dt
-\qquad \text{oppure} \qquad
+\qquad \text{or} \qquad
 L(\gamma) = \int_a^b \sqrt{x'(t)^2 + y'(t)^2 + z'(t)^2} \, dt .
 $$
 For a Cartesian curve $\gamma(t) = (t, f(t))$, $t \in [a, b]$, the formula becomes

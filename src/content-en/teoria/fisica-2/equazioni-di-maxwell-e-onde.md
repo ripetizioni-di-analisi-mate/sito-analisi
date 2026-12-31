@@ -378,7 +378,7 @@ With $I = 1{,}36\,\mathrm{kW/m^2}$ and an absorbing surface we have $p_{\text{ra
 :::dimostrazione
 In the time $\Delta t$ the energy $U = I A\, \Delta t$ reaches the surface, and by the theorem on the momentum of an electromagnetic wave it carries the momentum $\dfrac{U}{c} = \dfrac{I A\, \Delta t}{c}$, perpendicular to the surface. If the surface absorbs the radiation, this momentum is transferred to the surface. If it reflects it, the reflected wave has momentum opposite to that of the incident wave; so the momentum of the radiation changes by $\dfrac{2U}{c}$ in magnitude, and the surface receives an equal and opposite momentum. By the **impulse-momentum theorem** the average force is the momentum received divided by $\Delta t$, hence
 $$
-F = \frac{I A}{c} \quad \text{(assorbimento)} , \qquad F = \frac{2 I A}{c} \quad \text{(riflessione)} ,
+F = \frac{I A}{c} \quad \text{(absorption)} , \qquad F = \frac{2 I A}{c} \quad \text{(reflection)} ,
 $$
 and dividing by $A$ gives the two pressures.
 :::

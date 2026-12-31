@@ -21,7 +21,7 @@ Let $(x_0, y_0) \in Z$. A function $\varphi : I \to \mathbb{R}$, with $I$ a neig
 $$
 \begin{cases}
 \varphi(x_0) = y_0 \\[4pt]
-F(x, \varphi(x)) = 0 \quad \text{per ogni } x \in I .
+F(x, \varphi(x)) = 0 \quad \text{for every } x \in I .
 \end{cases}
 $$
 The notion is **local**: the same equation can define different functions near different points of the curve, and near some points it may define none.
@@ -57,7 +57,7 @@ The theorem is used in two stages: first the two conditions are checked at the g
 :::dimostrazione
 Let $F_y(x_0, y_0) > 0$ (in the opposite case one applies the argument to $-F$). Since $F_y$ is continuous, by the **sign preservation property** there exists a rectangle $R = [x_0 - a, x_0 + a] \times [y_0 - b, y_0 + b] \subseteq A$ on which $F_y > 0$. For each fixed $x$ the function $y \mapsto F(x, y)$ is therefore strictly increasing on $[y_0 - b, y_0 + b]$. Since $F(x_0, y_0) = 0$, we have $F(x_0, y_0 - b) < 0 < F(x_0, y_0 + b)$; by the continuity of $F$ there then exists $\delta \in (0, a]$ such that
 $$
-F(x, y_0 - b) < 0 < F(x, y_0 + b) \qquad \text{per ogni } x \in I = (x_0 - \delta,\, x_0 + \delta) .
+F(x, y_0 - b) < 0 < F(x, y_0 + b) \qquad \text{for every } x \in I = (x_0 - \delta,\, x_0 + \delta) .
 $$
 For fixed $x \in I$, the continuous function $y \mapsto F(x, y)$ changes sign at the endpoints of $[y_0 - b, y_0 + b]$, hence by **Bolzano's theorem** there exists $y \in (y_0 - b, y_0 + b)$ with $F(x, y) = 0$; such a $y$ is unique by strict monotonicity, and we set $\varphi(x) = y$.
 
@@ -151,7 +151,7 @@ If $F_y(x_0, y_0) \neq 0$ this line coincides with the tangent to the graph of t
 Tangent line to the curve $x^2 + 3y^2 = 4$ at the point $(1, 1)$. Setting $F(x, y) = x^2 + 3y^2 - 4$, we have $F(1, 1) = 0$, $F_x(1, 1) = 2$ and $F_y(1, 1) = 6$, therefore the tangent is
 $$
 2(x - 1) + 6(y - 1) = 0,
-\qquad \text{cioè} \qquad
+\qquad \text{that is} \qquad
 x + 3y = 4 .
 $$
 
@@ -198,7 +198,7 @@ This form holds at every point of the surface with $\nabla F(P_0) \neq (0,0,0)$,
 Tangent plane to the sphere $x^2 + y^2 + z^2 = 9$ at the point $(1, 2, 2)$. Setting $F(x, y, z) = x^2 + y^2 + z^2 - 9$, we have $F(1, 2, 2) = 0$ and $\nabla F(1, 2, 2) = (2, 4, 4) \neq (0,0,0)$, therefore the tangent plane is
 $$
 2(x - 1) + 4(y - 2) + 4(z - 2) = 0,
-\qquad \text{cioè} \qquad
+\qquad \text{that is} \qquad
 x + 2y + 2z = 9 .
 $$
 Since $F_z(1,2,2) = 4 \neq 0$, near the point the sphere is the **graph of a function** $z = g(x, y)$ with $g_x(1, 2) = -\dfrac{2}{4} = -\dfrac{1}{2}$ and $g_y(1, 2) = -1$.

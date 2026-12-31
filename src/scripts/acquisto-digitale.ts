@@ -145,7 +145,7 @@ function accesso() {
 }
 
 async function richiedi(rotta: string, dati?: Record<string,unknown>) {
-  if (es) rotta += (rotta.includes('?') ? '&' : '?') + 'lingua=es';
+  if (es || en) rotta += (rotta.includes('?') ? '&' : '?') + (es ? 'lingua=es' : 'lingua=en');
   const r = await fetch('/api/acquisti/' + rotta, dati ? {
     method: 'POST', cache: 'no-store', headers: { 'content-type': 'application/json' }, body: JSON.stringify(dati),
   } : { cache: 'no-store' });
@@ -176,7 +176,7 @@ async function preventivo() {
     elenco.textContent = materie.map((s) => nomi[s] || s).join(' · ');
     elenco.hidden = false;
   } else if (tipo === 'post') {
-    elenco.textContent = es ? 'Todos los PDF de los carruseles publicados en Instagram, sin límite de descargas.' : 'I PDF di tutti i caroselli pubblicati su Instagram, senza limite di download.';
+    elenco.textContent = en ? 'All PDFs of Instagram carousel posts, with unlimited downloads.' : es ? 'Todos los PDF de los carruseles publicados en Instagram, sin límite de descargas.' : 'I PDF di tutti i caroselli pubblicati su Instagram, senza limite di download.';
     elenco.hidden = false;
   }
   const sconto = document.getElementById('sconto-digitale')!;
@@ -207,8 +207,10 @@ async function esito(sessione: string, tentativo = 0): Promise<void> {
   if (!d) return;
   if (d.stato === 'pagato' && d.regalo) {
     try { sessionStorage.removeItem('biglietto-regalo'); } catch { /* facoltativo */ }
-    stato.textContent = es ? 'Pago confirmado. El regalo está listo. En la tarjeta encontrarás el código y el enlace para el destinatario. También te hemos enviado un correo con esos datos.' : 'Pagamento confermato. Il regalo è pronto: nel biglietto trovi il codice e il link per chi lo riceve. Ti è arrivata anche un’email con gli stessi dati.';
-    mostraAzione(es ? 'Abrir la tarjeta de regalo (en italiano)' : 'Apri il biglietto del regalo', new URL(d.destinazione, location.origin).pathname.startsWith('/regalo/') ? d.destinazione : '/regalo');
+    stato.textContent = en ? 'Payment confirmed. Your gift card is ready with a code and a link for the recipient. We have also sent you an email with these details.' : es ? 'Pago confirmado. El regalo está listo. En la tarjeta encontrarás el código y el enlace para el destinatario. También te hemos enviado un correo con esos datos.' : 'Pagamento confermato. Il regalo è pronto: nel biglietto trovi il codice e il link per chi lo riceve. Ti è arrivata anche un’email con gli stessi dati.';
+    const biglietto = new URL(d.destinazione, location.origin);
+    mostraAzione(en ? 'Open your gift card' : es ? 'Abrir la tarjeta de regalo' : 'Apri il biglietto del regalo',
+      pref + (biglietto.pathname === '/regalo/biglietto' ? biglietto.pathname + biglietto.search : '/regalo'));
     try {
       const chiave = 'misurato-' + sessione;
       const misura = (window as any).misura;
@@ -260,8 +262,8 @@ async function esito(sessione: string, tentativo = 0): Promise<void> {
 }
 
 async function apri() {
-  // Il biglietto regalo è disponibile solo in italiano. Non convertirlo in un acquisto personale.
-  if (es && params.get('regalo') === '1') {
+  // Il vecchio modulo per pagare un regalo è solo italiano. Non convertirlo in un acquisto personale.
+  if ((es || en) && params.get('regalo') === '1') {
     params.set('lingua', 'it');
     location.replace('/acquisto?' + params);
     return;

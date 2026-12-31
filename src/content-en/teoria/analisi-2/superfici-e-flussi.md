@@ -39,7 +39,7 @@ $$
 $$
 The surface is **regular** if $\mathbf{r}$ is injective on the interior of $D$ and if
 $$
-\mathbf{r}_u \wedge \mathbf{r}_v \neq \mathbf{0} \qquad \text{nei punti interni di } D.
+\mathbf{r}_u \wedge \mathbf{r}_v \neq \mathbf{0} \qquad \text{at interior points of } D.
 $$
 The vector $\mathbf{r}_u$ is tangent to the coordinate line with $v$ fixed, the vector $\mathbf{r}_v$ to the one with $u$ fixed. The condition $\mathbf{r}_u \wedge \mathbf{r}_v \neq \mathbf{0}$ says that the two tangent vectors are *not* parallel, so at every interior point the surface has a well-defined **tangent plane**, with no cusps or edges. All the formulas of this chapter, from area to flux, are built with the vector $\mathbf{r}_u \wedge \mathbf{r}_v$, therefore regularity is the hypothesis present in every statement.
 :::

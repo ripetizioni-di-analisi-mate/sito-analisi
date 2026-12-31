@@ -7,14 +7,16 @@
 // senza acquisti (a loro arriva anche l'invito discreto, con le sue regole), al tocco per tutti gli altri.
 // Gli account GM la vedono come uno studente senza acquisti e non mandano conteggi. ?anteprima-esame=1 mostra
 // l'invito dopo pochi secondi, ?anteprima-esame=apri apre subito la guida.
+import { catalogoGuida } from '../data/guida-esame.mjs';
+import type { Lingua } from '../i18n';
 import { url } from '../lib/url';
-interface Props { materia: string; argomento: string }
-const { materia, argomento } = Astro.props;
+interface Props { lingua: Lingua; materia: string; argomento: string }
+const { lingua, materia, argomento } = Astro.props;
 ---
 <div class="pe-avvio" id="percorso-esame" hidden data-materia={materia} data-argomento={argomento}
-  data-catalogo={url(`/anteprime/percorso-esame/${materia}.json`)}>
-  <span data-pe-testo>Una guida personale per questa materia: ore di studio e tappe sui tuoi argomenti</span>
-  <button type="button" data-pe-apri>Prepara la guida</button>
+  data-catalogo={url(`/anteprime/percorso-esame/${catalogoGuida(lingua, materia)}.json`)}>
+  <span data-pe-testo>{lingua === 'en' ? 'Your personal study plan with estimated hours and steps for each topic' : lingua === 'es' ? 'Tu plan de estudio personal con horas y etapas para cada tema' : 'Una guida personale per questa materia: ore di studio e tappe sui tuoi argomenti'}</span>
+  <button type="button" data-pe-apri>{lingua === 'en' ? 'Create study plan' : lingua === 'es' ? 'Crear el plan' : 'Prepara la guida'}</button>
 </div>
 <span data-orientamento-gm hidden></span>
 <script>

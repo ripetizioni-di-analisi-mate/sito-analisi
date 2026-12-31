@@ -283,7 +283,7 @@ Dos componentes de $120\,\mathrm{g}$ cada uno tienen densidades $2$ y $6\,\mathr
 La media aritmética de las densidades, $\dfrac{2+6}{2}=4\,\mathrm{g/cm^3}$, se obtendría si los dos volúmenes fueran iguales. Para comprobarlo, se representa por $f$ la **fracción de volumen** del componente más denso, es decir, su volumen dividido entre el volumen total. El componente menos denso ocupa la fracción restante, $1-f$. En un centímetro cúbico de mezcla hay $f\,\mathrm{cm^3}$ del componente más denso, con una masa de $6f$ gramos, y $(1-f)\,\mathrm{cm^3}$ del otro, con una masa de $2(1-f)$ gramos. Por tanto,
 $$
 \rho_{\mathrm{mix}}=2(1-f)+6f=2+4f
-\qquad\text{in }\mathrm{g/cm^3}.
+\qquad\text{en }\mathrm{g/cm^3}.
 $$
 En el ejemplo, $f=\dfrac{20}{80}=\dfrac14$ y la fórmula da $2+4\cdot\dfrac14=3$. Si se quiere alcanzar $4\,\mathrm{g/cm^3}$, es necesario que $2+4f=4$, es decir, $4f=2$ y $f=\dfrac12$.
 

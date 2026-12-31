@@ -139,7 +139,7 @@ Under the same hypotheses, let $P$ be a point of the perpendicular bisector of t
 $$
 E = \frac{k\,p}{\left( r^2 + \dfrac{d^2}{4} \right)^{\frac{3}{2}}} ,
 \qquad
-\vec{E} \approx -\frac{k\,\vec{p}}{r^3} \quad \text{per } r \gg d .
+\vec{E} \approx -\frac{k\,\vec{p}}{r^3} \quad \text{for } r \gg d .
 $$
 At equal distance the field on the perpendicular bisector is about half the field on the axis of the dipole. For the dipole with $p = 8{,}0 \cdot 10^{-12}\,\mathrm{C\cdot m}$, at $10\,\mathrm{cm}$ from the center on the perpendicular bisector we have $E \approx 72\,\mathrm{N/C}$.
 
@@ -305,8 +305,8 @@ Consider two parallel infinite planes with densities $+\sigma$ and $-\sigma$. Ea
 $$
 E =
 \begin{cases}
-\dfrac{\sigma}{\varepsilon_0} & \text{tra i piani} \\[8pt]
-0 & \text{all'esterno}
+\dfrac{\sigma}{\varepsilon_0} & \text{between the planes} \\[8pt]
+0 & \text{outside}
 \end{cases}
 $$
 and between the planes the field is uniform. With $\sigma = 8{,}85\,\mathrm{nC/m^2}$ the field between the planes is $1{,}00 \cdot 10^{3}\,\mathrm{N/C}$. This is the configuration of the parallel-plate capacitor, for which we refer to the topic on conductors, capacitors and dielectrics.

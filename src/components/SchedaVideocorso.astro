@@ -2,31 +2,31 @@
 // Scheda di un videocorso: usata in home, nella pagina dei videocorsi e nei prezzi.
 import { materieL } from '../i18n';
 import { oreTotali, prezzoSeparato, valoreMateriale, type Videocorso } from '../data/videocorsi';
-interface Props { v: Videocorso; compatta?: boolean; es?: boolean }
-const { v, compatta = false, es = false } = Astro.props;
-const MATERIE = materieL(es ? 'es' : 'it');
+interface Props { v: Videocorso; compatta?: boolean; es?: boolean; en?: boolean }
+const { v, compatta = false, es = false, en = false } = Astro.props;
+const MATERIE = materieL(en ? "en" : es ? 'es' : 'it');
 const sblocca = v.sblocca.map((s) => MATERIE.find((m) => m.slug === s)).filter(Boolean);
 const separato = prezzoSeparato(v);
 const materiale = valoreMateriale(v);
 ---
-<a class:list={['scheda-video', { compatta }]} href={`${es ? '/es' : ''}/videocorsi/${v.slug}`} style={`--accento: ${v.colore}`}>
+<a class:list={['scheda-video', { compatta }]} href={`${en ? "/en" : es ? '/es' : ''}/videocorsi/${v.slug}`} style={`--accento: ${v.colore}`}>
   <span class="video-icona" aria-hidden="true">
     <span class="video-pi">π</span>
     <svg class="video-play" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" /><path d="M8 6.2v7.6l6-3.8z" fill="white" /></svg>
   </span>
   <span class="video-corpo">
     <span class="video-titolo">{v.titolo}</span>
-    <span class="video-dati">{es ? <>{v.lezioni} clases · unas {oreTotali(v)} horas · vídeos y PDF en italiano</> : <>{v.lezioni} lezioni · circa {oreTotali(v)} ore · video e PDF</>}</span>
+    <span class="video-dati">{en ? <>{v.lezioni} lessons · about {oreTotali(v)} hours · videos and PDFs in Italian</> : es ? <>{v.lezioni} clases · unas {oreTotali(v)} horas · vídeos y PDF en italiano</> : <>{v.lezioni} lezioni · circa {oreTotali(v)} ore · video e PDF</>}</span>
     {!compatta && <span class="video-sommario">{v.sommario}</span>}
     <span class="video-sblocca">
-      <span class="video-sblocca-etichetta">{es ? "Acceso inmediato a" : "Sblocca subito sul sito"}</span>
+      <span class="video-sblocca-etichetta">{en ? "Immediate access to" : es ? "Acceso inmediato a" : "Sblocca subito sul sito"}</span>
       {sblocca.map((m) => <span class="video-chip" style={`--c: ${m!.colore}`}>{m!.breve}</span>)}
     </span>
-    {materiale > 0 && <span class="video-materiale">{es ? <>Ahorras {materiale} € en material didáctico</> : <>Risparmi {materiale} € di materiale didattico</>}</span>}
+    {materiale > 0 && <span class="video-materiale">{en ? <>Save €{materiale} on study materials</> : es ? <>Ahorras {materiale} € en material didáctico</> : <>Risparmi {materiale} € di materiale didattico</>}</span>}
     <span class="video-piede">
       <span class="video-prezzo">{v.prezzo} €</span>
-      {separato > v.prezzo && <span class="video-risparmio">{es ? <>en lugar de {separato} € por separado</> : <>invece di {separato} € comprando i corsi separati</>}</span>}
-      <span class="video-vai">{es ? "Ver el curso →" : "Scopri il corso →"}</span>
+      {separato > v.prezzo && <span class="video-risparmio">{en ? <>instead of €{separato} separately</> : es ? <>en lugar de {separato} € por separado</> : <>invece di {separato} € comprando i corsi separati</>}</span>}
+      <span class="video-vai">{en ? "View course →" : es ? "Ver el curso →" : "Scopri il corso →"}</span>
     </span>
   </span>
 </a>

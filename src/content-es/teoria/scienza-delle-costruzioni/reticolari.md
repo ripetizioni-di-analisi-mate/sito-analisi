@@ -141,7 +141,7 @@ La sección mostrada corta el cordón inferior $AB$, la diagonal $DB$ y el cord�
 
 Con $P_E=12\,\mathrm{kN}$ y $P_F=18\,\mathrm{kN}$, el resultado es $V_A=6\,\mathrm{kN}$. Aislar la parte izquierda y asumir las fuerzas en las barras de corte apuntan hacia la derecha a lo largo de sus respectivas líneas de acción. El momento de $V_A$, respecto a $B$, es en sentido horario e igual a $-4V_A$ en las unidades indicadas. El momento de la fuerza horizontal $N_{DE}$ es $-3N_{DE}$. $N_{DE}=-8\,\mathrm{kN}$. La componente vertical de la fuerza diagonal hacia fuera es $-\dfrac35 N_{DB}$, dando $6-\dfrac35N_{DB}=0$ y $N_{DB}=10\,\mathrm{kN}$. La componente horizontal de la fuerza diagonal es $8\,\mathrm{kN}$ y equilibra la fuerza en el cordón superior. El cordón inferior $AB$ lleva fuerza cero.
 
-::struttura{nodi="A,0,0;D,0,3;B,4,0;U,2,0,-;V,2,1.5,-;W,2,3,-" aste="A-D;A-U;D-V;D-W" reazioni="A,0,0.85,V_A" frecce="2,0,3.05,0,N_AB;2,1.5,3.05,0.7125,N_DB;2,3,3.05,3,N_DE" tratteggi="2,-0.65 2,3.75;3.05,0.7125 4,0" punti="4,0,O,centro" titolo="Cuerpo libre izquierdo con las fuerzas de los barras cortados y el centro de momento $O=B$"}
+::struttura{nodi="A,0,0;D,0,3;B,4,0;U,2,0,-;V,2,1.5,-;W,2,3,-" aste="A-D;A-U;D-V;D-W" reazioni="A,0,0.85,V_A" frecce="2,0,3.05,0,N_AB;2,1.5,3.05,0.7125,N_DB;2,3,3.05,3,N_DE" tratteggi="2,-0.65 2,3.75;3.05,0.7125 4,0" punti="4,0,O,centro" titolo="Cuerpo libre izquierdo con las fuerzas de las barras cortadas y el centro de momento $O=B$"}
 :::
 
 ## Comprobación de los esfuerzos calculados en las barras

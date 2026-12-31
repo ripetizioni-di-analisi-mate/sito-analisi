@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import { link, materieL } from '../i18n';
+interface Props { lingua: 'en' | 'es' }
+const { lingua } = Astro.props;
+const es = lingua === 'es';
+const href = (path: string) => link(lingua, path);
+const materie = materieL(lingua).filter((m) => ['matematica-concorsi', 'logica-concorsi'].includes(m.slug));
+const titolo = es ? 'Qué estudiar para una oposición en Italia' : 'What to study for Italian civil service exams';
+const descrizione = es ? 'Muchos procesos selectivos incluyen preguntas de opción múltiple de matemáticas y lógica. Aquí puedes consultar los temas más frecuentes y dónde estudiarlos.' : 'Many recruitment exams include multiple-choice questions on mathematics and logic. Find the topics that come up most often and where to study them.';
+const quesiti = es ? [
+  ['Razonamiento numérico', 'cálculos rápidos, porcentajes, proporciones y problemas con datos reales, a menudo con tiempo limitado.'],
+  ['Lógica deductiva', 'decidir si una conclusión es verdadera, falsa o imposible de deducir a partir de las premisas.'],
+  ['Lógica verbal', 'negaciones, enunciados equivalentes, condiciones necesarias y suficientes, analogías, frases incompletas y comprensión de textos.'],
+  ['Series', 'identificar la regla y completar sucesiones de números o letras.'],
+  ['Interpretación de datos', 'calcular medias, porcentajes y variaciones a partir de tablas y gráficas.'],
+  ['Razonamiento abstracto', 'series y matrices de figuras, rotaciones, reflexiones y desarrollos planos del cubo.'],
+] : [
+  ['Numerical reasoning', 'quick calculations, percentages, proportions and problems with real data, often under time pressure.'],
+  ['Deductive logic', 'decide if a conclusion follows from given premises, contradicts them or cannot be deduced.'],
+  ['Verbal reasoning', 'negation, equivalent statements, necessary and sufficient conditions, word analogies, sentence completion and reading comprehension.'],
+  ['Sequences', 'identify the pattern and complete a sequence of numbers or letters.'],
+  ['Data interpretation', 'derive averages, percentages and changes from tables and graphs.'],
+  ['Abstract reasoning', 'complete sequences and matrices of figures, recognise rotations and reflections, and work with cube nets.'],
+];
+const tipi = es ? [
+  ['Administraciones y entidades locales', 'Ayuntamientos, regiones, ministerios, agencias y servicios sanitarios', 'Las pruebas de preselección suelen combinar derecho y preguntas de lógica y matemáticas. Muchas incorporan también situaciones prácticas. Repasa porcentajes, proporciones, magnitudes, conjuntos, negaciones, condiciones necesarias y suficientes y deducciones.'],
+  ['Fuerzas armadas y policía', 'Ejército, Armada, Fuerza Aérea, Carabinieri, Policía del Estado y Guardia di Finanza', 'Además de cultura general, suelen incluir matemáticas y razonamiento lógico, numérico y verbal. Practica series, fracciones, porcentajes, ecuaciones lineales y geometría. Las pruebas de aptitud también pueden incluir matrices de figuras y desarrollos del cubo.'],
+  ['Acceso a la universidad', 'TOLC y pruebas de acceso a grados con plazas limitadas', 'Repasa álgebra, ecuaciones, porcentajes, geometría, combinatoria, probabilidad, silogismos y textos breves. Para el TOLC-I y el TOLC-S prepara también exponenciales, logaritmos, trigonometría y geometría analítica.'],
+  ['Selección en bancos y grandes empresas', 'Pruebas numéricas y de lógica', 'Practica la lectura rápida de tablas y gráficas, porcentajes, variaciones y medias. Repasa las series numéricas y la deducción de conclusiones a partir de premisas.'],
+] : [
+  ['Public administration and local government', 'Municipalities, regions, ministries, agencies and health authorities', 'Screening tests often combine law with logic and mathematics. Many now include situational judgement questions. Review percentages, proportions, quantities, sets, negations, necessary and sufficient conditions, and deductions.'],
+  ['Armed forces and police', 'Army, Navy, Air Force, Carabinieri, State Police and Guardia di Finanza', 'Written tests often combine general knowledge with basic mathematics and logical, numerical and verbal reasoning. Practise sequences, fractions, percentages, linear equations and geometry. Aptitude tests may also include shape matrices and cube nets.'],
+  ['University admissions', 'TOLC and other tests for courses with limited places', 'Review algebra, equations, percentages, geometry, combinatorics, probability, syllogisms, deductions and short passages. For TOLC-I and TOLC-S, also cover exponentials, logarithms, trigonometry and analytic geometry.'],
+  ['Banks and large employers', 'Numerical and logical reasoning tests', 'Practise reading tables and charts quickly and calculating percentages, changes and averages. Review number sequences and how to draw conclusions from premises.'],
+];
+---
+<Base lingua={lingua} titolo={titolo} descrizione={descrizione} percorso={[{ titolo: es ? 'Oposiciones' : 'Public exams' }]}>
+  <div class="guida-concorsi">
+    <p class="sopratitolo">{es ? 'Oposiciones · Guía gratuita' : 'Public exams · Free guide'}</p>
+    <h1>{titolo}</h1>
+    <p class="sommario">{descrizione}</p>
+    <p class="avviso-guida">{es ? 'Esta guía es orientativa. Consulta la convocatoria oficial de tu oposición para confirmar las asignaturas, el número de preguntas y el tiempo disponible.' : 'This is a general guide. Check the official notice for your exam to confirm the subjects, number of questions and time limit.'}</p>
+    <h2>{es ? 'Tipos de preguntas' : 'Question types'}</h2>
+    <ul class="elenco-quesiti">{quesiti.map(([n, t]) => <li><strong>{n}</strong> · {t}</li>)}</ul>
+    <h2>{es ? 'Temas por tipo de prueba' : 'Topics by exam type'}</h2>
+    {tipi.map(([nome, esempi, testo]) => <section class="tipo-concorso"><h3>{nome}</h3><p class="esempi">{esempi}</p><p>{testo}</p></section>)}
+    <h2>{es ? 'Dónde estudiar' : 'Where to study'}</h2>
+    <p>{es ? 'Cada capítulo empieza con los conceptos básicos y explica métodos rápidos para las pruebas cronometradas.' : 'Each chapter starts with the basics and explains time-saving methods for timed tests.'}</p>
+    <div class="materie-concorsi">
+      {materie.map((m) => <div class="scheda-concorsi" style={`--accento: ${m.colore}`}>
+        <h3>{m.titolo}</h3><ol>{m.argomenti.map((a) => <li>{a.titolo}</li>)}</ol>
+        <p class="stato-concorsi">{m.attiva ? <a href={href('/'+m.slug)}>{es ? 'Abrir asignatura' : 'Open course'}</a> : es ? 'En preparación' : 'Coming soon'}</p>
+      </div>)}
+    </div>
+    <h2>{es ? 'Simulacro de examen' : 'Mock test'}</h2>
+    <p>{es ? 'Combina matemáticas y lógica en una prueba cronometrada con corrección automática. Elige la duración, el número de preguntas y la puntuación según tu convocatoria.' : 'Combine mathematics and logic in a timed test with automatic grading. Set the duration, number of questions and scores to match your exam notice.'}</p>
+    <p><a href={href('/concorsi/simulazione')}>{es ? 'Abrir el simulacro' : 'Open mock test'}</a></p>
+    <p>{es ? 'Repasa fracciones, porcentajes, potencias y ecuaciones en el curso gratuito' : 'Review fractions, percentages, powers and equations in the free course'} <a href={href('/matematica-da-zero')}>{es ? 'Matemáticas desde cero' : 'Mathematics from scratch'}</a>. <a href={href('/prenota')}>{es ? 'Reservar una clase individual' : 'Book a one-to-one lesson'}</a></p>
+  </div>
+</Base>
+<style>
+  .guida-concorsi { max-width: 46rem; }
+  .avviso-guida { font-family: var(--ui); font-size: 0.92rem; padding: 0.7rem 0.9rem; border-left: 3px solid var(--accento); background: var(--carta-2); border-radius: 0 var(--raggio) var(--raggio) 0; }
+  .elenco-quesiti li { margin-bottom: 0.35rem; }
+  .tipo-concorso { margin: 1.4rem 0; padding-bottom: 1.2rem; border-bottom: 1px solid var(--riga); }
+  .tipo-concorso h3 { margin: 0 0 0.15rem; }
+  .tipo-concorso .esempi { margin: 0 0 0.5rem; font-family: var(--ui); font-size: 0.88rem; color: color-mix(in srgb, var(--inchiostro) 65%, transparent); }
+  .argomenti-chiave { font-family: var(--ui); font-size: 0.92rem; }
+  .argomenti-chiave span { display: block; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; color: var(--accento); }
+  .materie-concorsi { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 1rem 0 1.4rem; }
+  .scheda-concorsi { border: 1px solid var(--riga); border-top: 3px solid var(--accento); border-radius: var(--raggio); padding: 0.9rem 1rem; background: white; }
+  .scheda-concorsi h3 { margin: 0 0 0.5rem; color: var(--accento); }
+  .scheda-concorsi ol { margin: 0 0 0.6rem; padding-left: 1.3rem; font-size: 0.95rem; }
+  .stato-concorsi { margin: 0; font-family: var(--ui); font-size: 0.85rem; font-weight: 600; color: color-mix(in srgb, var(--inchiostro) 60%, transparent); }
+</style>

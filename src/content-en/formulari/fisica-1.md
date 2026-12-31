@@ -1,7 +1,7 @@
 ---
-titolo: "Formulario di Fisica 1"
-sommario: "Le formule di Fisica 1 con le condizioni di validità: cinematica e moto del proiettile, leggi di Newton, lavoro ed energia, oscillazioni, urti, corpo rigido, gravitazione, fluidi, primo e secondo principio della termodinamica."
-descrizione: "Formulario di Fisica 1 in PDF: proiettile, leggi di Newton, energia, urti, momento d'inerzia, gravitazione, Bernoulli, gas perfetto, Carnot, entropia."
+titolo: "Physics 1 formula sheet"
+sommario: "Formulas and their conditions of validity for kinematics and projectile motion, Newton’s laws, work and energy, oscillations, collisions, rigid bodies, gravitation, fluids and the first and second laws of thermodynamics."
+descrizione: "Physics 1 formula sheet (PDF): projectile motion, Newton’s laws, energy, collisions, inertia, gravity, Bernoulli’s equation, gases, the Carnot cycle and entropy."
 ---
 
 ## Units of measurement and vectors
@@ -277,7 +277,7 @@ t_c = \sqrt{\frac{2h}{g}},
 \qquad
 d = v_0\,\sqrt{\frac{2h}{g}},
 \qquad
-v_{\mathrm{suolo}} = \sqrt{v_0^2 + 2gh}
+v_{\mathrm{ground}} = \sqrt{v_0^2 + 2gh}
 $$
 The body is launched from height $h$ with horizontal velocity $v_0$ and negligible air resistance. Its fall takes the same time as that of a body released from rest from the same height.
 :::
@@ -387,11 +387,11 @@ N = m g \cos\alpha,
 a = g \sin\alpha
 $$
 $$
-a_{\mathrm{discesa}} = g\,(\sin\alpha - \mu_d \cos\alpha),
+a_{\mathrm{down}} = g\,(\sin\alpha - \mu_d \cos\alpha),
 \qquad
-a_{\mathrm{salita}} = g\,(\sin\alpha + \mu_d \cos\alpha)
+a_{\mathrm{up}} = g\,(\sin\alpha + \mu_d \cos\alpha)
 $$
-The first line applies to a smooth plane inclined at $\alpha$, with no other forces perpendicular to the plane. With kinetic friction, $a_{\mathrm{discesa}}$ is the acceleration of a body sliding down and $a_{\mathrm{salita}}$ is the magnitude of the deceleration of a body sliding up. Both accelerations point down the plane.
+The first line applies to a smooth plane inclined at $\alpha$, with no other forces perpendicular to the plane. With kinetic friction, $a_{\mathrm{down}}$ is the acceleration of a body sliding down and $a_{\mathrm{up}}$ is the magnitude of the deceleration of a body sliding up. Both accelerations point down the plane.
 :::
 
 :::formula{#angolo-limite titolo="Angle of repose"}
@@ -431,13 +431,13 @@ The first formula gives the maximum speed on a flat curve of radius $r$, where s
 
 :::formula{#giro-della-morte titolo="Vertical loop"}
 $$
-v_{\mathrm{alto}} \geq \sqrt{g\,r},
+v_{\mathrm{top}} \geq \sqrt{g\,r},
 \qquad
-N_{\mathrm{alto}} = m\,\frac{v^2}{r} - m g,
+N_{\mathrm{top}} = m\,\frac{v^2}{r} - m g,
 \qquad
-N_{\mathrm{basso}} = m g + m\,\frac{v^2}{r}
+N_{\mathrm{bottom}} = m g + m\,\frac{v^2}{r}
 $$
-The body travels along the inside of a vertical circular track of radius $r$. In each formula, $v$ is the speed at the point under consideration. The first condition is necessary and sufficient to stay in contact at the highest point. If the track is smooth, conservation of mechanical energy gives $v_{\mathrm{basso}}^2 = v_{\mathrm{alto}}^2 + 4gr$, so $v \geq \sqrt{5gr}$ is required at the lowest point.
+The body travels along the inside of a vertical circular track of radius $r$. In each formula, $v$ is the speed at the point under consideration. The first condition is necessary and sufficient to stay in contact at the highest point. If the track is smooth, conservation of mechanical energy gives $v_{\mathrm{bottom}}^2 = v_{\mathrm{top}}^2 + 4gr$, so $v \geq \sqrt{5gr}$ is required at the lowest point.
 :::
 
 :::formula{#macchina-di-atwood titolo="Atwood machine"}
@@ -576,7 +576,7 @@ U(x) \leq E,
 \qquad
 U'(x_0) = 0,
 \qquad
-U''(x_0) > 0 \implies \text{equilibrio stabile}
+U''(x_0) > 0 \implies \text{stable equilibrium}
 $$
 Motion with constant mechanical energy $E$ occurs only where $U(x) \leq E$, and the points where $U(x) = E$ are turning points. Equilibrium positions are the stationary points of $U$. If $U''(x_0) < 0$, the equilibrium is unstable. The criterion requires $U$ to be twice differentiable with $U''$ continuous.
 :::
@@ -787,7 +787,7 @@ $\vec{F}_{\mathrm{est}}$ is the net external force, since internal forces cancel
 
 :::formula{#conservazione-quantita-di-moto titolo="Conservation of momentum"}
 $$
-\vec{P} = \sum_i m_i\,\vec{v}_i = \text{costante},
+\vec{P} = \sum_i m_i\,\vec{v}_i = \text{constant},
 \qquad
 m_1\,\Delta x_1 + m_2\,\Delta x_2 = 0
 $$
@@ -1034,16 +1034,16 @@ Potential energy is zero at infinite distance, so $U < 0$ for every finite $r$. 
 
 :::formula{#guscio-e-sfera titolo="Spherical shell and uniform sphere"}
 $$
-g_{\mathrm{guscio}}(r) =
+g_{\mathrm{shell}}(r) =
 \begin{cases}
-\dfrac{GM}{r^2} & \text{se } r > R \\[10pt]
-0 & \text{se } r < R
+\dfrac{GM}{r^2} & \text{if } r > R \\[10pt]
+0 & \text{if } r < R
 \end{cases}
 \qquad
-g_{\mathrm{sfera}}(r) =
+g_{\mathrm{sphere}}(r) =
 \begin{cases}
-\dfrac{GM}{r^2} & \text{se } r \geq R \\[10pt]
-\dfrac{GM}{R^3}\,r & \text{se } r \leq R
+\dfrac{GM}{r^2} & \text{if } r \geq R \\[10pt]
+\dfrac{GM}{R^3}\,r & \text{if } r \leq R
 \end{cases}
 $$
 The shell and sphere are uniform, with mass $M$ and radius $R$. Outside the body, the field is the same as that of a point mass at the center.
@@ -1093,7 +1093,7 @@ The escape speed refers to the surface of a planet of radius $R$, with the atmos
 
 :::formula{#seconda-legge-di-keplero titolo="Kepler's second law"}
 $$
-\frac{dA}{dt} = \frac{|\vec{L}|}{2m} = \text{costante},
+\frac{dA}{dt} = \frac{|\vec{L}|}{2m} = \text{constant},
 \qquad
 r_p v_p = r_a v_a
 $$
@@ -1314,11 +1314,11 @@ The equation applies to equilibrium states, with $p$ in pascals, $V$ in cubic me
 
 :::formula{#leggi-dei-gas titolo="Boyle's, Charles's, and Gay-Lussac's laws"}
 $$
-pV = \text{costante},
+pV = \text{constant},
 \qquad
-\frac{V}{T} = \text{costante},
+\frac{V}{T} = \text{constant},
 \qquad
-\frac{p}{T} = \text{costante}
+\frac{p}{T} = \text{constant}
 $$
 The three laws apply to a fixed amount of ideal gas at constant temperature, pressure, and volume, respectively. For two states they can be written as $\dfrac{p_1 V_1}{T_1} = \dfrac{p_2 V_2}{T_2}$.
 :::
@@ -1331,7 +1331,7 @@ In the equation of state and in Charles's and Gay-Lussac's laws, temperature mus
 $$
 L = \int_{V_i}^{V_f} p\, dV,
 \qquad
-L = p\,(V_f - V_i) \ \text{ a pressione costante}
+L = p\,(V_f - V_i) \ \text{ at constant pressure}
 $$
 $L$ is the work done by the system in a quasistatic process and is positive during expansion. In the $(V, p)$ plane, the work is the area under the process curve, with the sign of $dV$.
 :::
@@ -1354,26 +1354,26 @@ c_p - c_V = R,
 \gamma = \frac{c_p}{c_V}
 $$
 $$
-\text{monoatomico: } c_V = \frac{3}{2}R, \ \gamma = \frac{5}{3};
+\text{monatomic gas: } c_V = \frac{3}{2}R, \ \gamma = \frac{5}{3};
 \qquad
-\text{biatomico: } c_V = \frac{5}{2}R, \ \gamma = \frac{7}{5}
+\text{diatomic gas: } c_V = \frac{5}{2}R, \ \gamma = \frac{7}{5}
 $$
 The internal energy of an ideal gas depends only on temperature, so the first formula applies to *every* process, even when the volume changes. The values for diatomic gases apply at room temperature.
 :::
 
 :::formula{#trasformazione-isocora-isobara titolo="Isochoric and isobaric processes"}
 $$
-\text{isocora:} \quad \frac{p}{T} = \text{costante}, \qquad L = 0, \qquad Q = n\,c_V\,\Delta T
+\text{isochoric process:} \quad \frac{p}{T} = \text{constant}, \qquad L = 0, \qquad Q = n\,c_V\,\Delta T
 $$
 $$
-\text{isobara:} \quad \frac{V}{T} = \text{costante}, \qquad L = p\,\Delta V = nR\,\Delta T, \qquad Q = n\,c_p\,\Delta T
+\text{isobaric process:} \quad \frac{V}{T} = \text{constant}, \qquad L = p\,\Delta V = nR\,\Delta T, \qquad Q = n\,c_p\,\Delta T
 $$
 The formulas apply to $n$ moles of ideal gas in quasistatic processes. In both cases, $\Delta U = n\,c_V\,\Delta T$.
 :::
 
 :::formula{#trasformazione-isoterma titolo="Isothermal process"}
 $$
-pV = \text{costante},
+pV = \text{constant},
 \qquad
 \Delta U = 0,
 \qquad
@@ -1384,11 +1384,11 @@ The formulas apply to an ideal gas undergoing a quasistatic isothermal process a
 
 :::formula{#trasformazione-adiabatica titolo="Adiabatic process"}
 $$
-pV^{\gamma} = \text{costante},
+pV^{\gamma} = \text{constant},
 \qquad
-TV^{\gamma - 1} = \text{costante},
+TV^{\gamma - 1} = \text{constant},
 \qquad
-T p^{\frac{1 - \gamma}{\gamma}} = \text{costante}
+T p^{\frac{1 - \gamma}{\gamma}} = \text{constant}
 $$
 $$
 Q = 0,
@@ -1493,10 +1493,10 @@ The formula applies between two equilibrium states for any process, including an
 :::formula{#entropia-casi-particolari titolo="Entropy in ideal gas processes"}
 $$
 \begin{aligned}
-&\text{isoterma:} && \Delta S = nR \ln\frac{V_B}{V_A} = \frac{Q}{T} \\[4pt]
-&\text{isocora:} && \Delta S = n c_V \ln\frac{T_B}{T_A} \\[4pt]
-&\text{isobara:} && \Delta S = n c_p \ln\frac{T_B}{T_A} \\[4pt]
-&\text{adiabatica reversibile:} && \Delta S = 0
+&\text{isothermal process:} && \Delta S = nR \ln\frac{V_B}{V_A} = \frac{Q}{T} \\[4pt]
+&\text{isochoric process:} && \Delta S = n c_V \ln\frac{T_B}{T_A} \\[4pt]
+&\text{isobaric process:} && \Delta S = n c_p \ln\frac{T_B}{T_A} \\[4pt]
+&\text{reversible adiabatic process:} && \Delta S = 0
 \end{aligned}
 $$
 The formulas follow from the change in entropy of an ideal gas. The equality $\Delta S = \dfrac{Q}{T}$ for an isothermal process requires a reversible path.
@@ -1506,7 +1506,7 @@ The formulas follow from the change in entropy of an ideal gas. The equality $\D
 $$
 \Delta S_{\mathrm{serb}} = \frac{Q}{T},
 \qquad
-\Delta S_{\mathrm{corpo}} = m c \ln\frac{T_B}{T_A},
+\Delta S_{\mathrm{body}} = m c \ln\frac{T_B}{T_A},
 \qquad
 \Delta S = \pm\,\frac{m \lambda}{T}
 $$

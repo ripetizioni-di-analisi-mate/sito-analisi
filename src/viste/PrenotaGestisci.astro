@@ -3,25 +3,27 @@
 import Base from '../layouts/Base.astro';
 import StileLezioni from '../components/StileLezioni.astro';
 import { LEZIONI, MATERIE_LEZIONI } from '../data/lezioni';
+import { MATERIE_EN } from '../data/materie-en';
 import { MATERIE_ES } from '../data/materie-es';
-interface Props { lingua: 'it' | 'es' }
+interface Props { lingua: 'it' | 'en' | 'es' }
 const { lingua } = Astro.props;
 const es = lingua === 'es';
-const materieEs = es ? JSON.stringify(Object.fromEntries(MATERIE_LEZIONI.map((m) => [m.titolo, MATERIE_ES[m.slug][0]]))) : undefined;
+const en = lingua === 'en';
+const nomiMaterie = es || en ? JSON.stringify(Object.fromEntries(MATERIE_LEZIONI.map((m) => [m.titolo, en ? MATERIE_EN[m.slug].titolo : MATERIE_ES[m.slug][0]]))) : undefined;
 ---
-<Base lingua={lingua} titolo={es ? 'Tu clase' : 'La tua lezione'} percorso={[{ titolo: es ? 'Reservar una clase' : 'Prenota una lezione', href: es ? '/es/prenota' : '/prenota' }, { titolo: es ? 'Tu clase' : 'La tua lezione' }]}
-  seo={{ noindex: true, senzaInglese: true }}>
+<Base lingua={lingua} titolo={en ? "Your lesson" : es ? 'Tu clase' : 'La tua lezione'} percorso={[{ titolo: en ? "Book a lesson" : es ? 'Reservar una clase' : 'Prenota una lezione', href: en ? "/en/prenota" : es ? '/es/prenota' : '/prenota' }, { titolo: en ? "Your lesson" : es ? 'Tu clase' : 'La tua lezione' }]}
+  seo={{ noindex: true }}>
   <StileLezioni />
-  <div class="prenota" data-materie-es={materieEs} data-durata={LEZIONI.durata} data-fuso={LEZIONI.fusoOrario} data-ore={LEZIONI.rimborsoOre} data-prezzo={LEZIONI.prezzo}>
-    <p class="sopratitolo">{es ? 'Clase particular en línea · Se imparte en italiano' : 'Lezione individuale online'}</p>
-    <h1>{es ? 'Tu clase' : 'La tua lezione'}</h1>
-    <div id="scheda"><p class="sommario">{es ? 'Cargando la reserva…' : 'Caricamento della prenotazione…'}</p></div>
+  <div class="prenota" data-materie={nomiMaterie} data-durata={LEZIONI.durata} data-fuso={LEZIONI.fusoOrario} data-ore={LEZIONI.rimborsoOre} data-prezzo={LEZIONI.prezzo}>
+    <p class="sopratitolo">{en ? "Private online lesson · Taught in Italian" : es ? 'Clase particular en línea · Se imparte en italiano' : 'Lezione individuale online'}</p>
+    <h1>{en ? "Your lesson" : es ? 'Tu clase' : 'La tua lezione'}</h1>
+    <div id="scheda"><p class="sommario">{en ? "Loading your booking…" : es ? 'Cargando la reserva…' : 'Caricamento della prenotazione…'}</p></div>
     <div id="azioni"></div>
     <section id="spostamento" class="passo" hidden>
-      <h2>{es ? 'Nueva fecha y hora' : 'Nuovo giorno e ora'}</h2>
-      <p class="nota-passo">{es ? `Elige un horario disponible con al menos ${LEZIONI.preavvisoSpostamentoOre} horas de antelación. Los horarios se indican en la hora de Italia.` : `Gli orari mostrati sono quelli ancora liberi, almeno ${LEZIONI.preavvisoSpostamentoOre} ore da adesso.`}</p>
-      <div id="calendario" class="calendario-lezioni"><p class="cal-carico">{es ? 'Consultando los horarios disponibles…' : 'Caricamento degli orari liberi…'}</p></div>
-      <div class="tasti"><button type="button" class="bottone-primario" id="conferma-sposta" disabled>{es ? 'Cambiar la fecha' : 'Sposta la lezione'}</button><button type="button" class="bottone-secondario" id="annulla-sposta">{es ? 'Volver' : 'Annulla'}</button></div>
+      <h2>{en ? "New date and time" : es ? 'Nueva fecha y hora' : 'Nuovo giorno e ora'}</h2>
+      <p class="nota-passo">{en ? `Choose an available slot at least ${LEZIONI.preavvisoSpostamentoOre} hours in advance. All times are shown in Italian local time.` : es ? `Elige un horario disponible con al menos ${LEZIONI.preavvisoSpostamentoOre} horas de antelación. Los horarios se indican en la hora de Italia.` : `Gli orari mostrati sono quelli ancora liberi, almeno ${LEZIONI.preavvisoSpostamentoOre} ore da adesso.`}</p>
+      <div id="calendario" class="calendario-lezioni"><p class="cal-carico">{en ? "Checking available times…" : es ? 'Consultando los horarios disponibles…' : 'Caricamento degli orari liberi…'}</p></div>
+      <div class="tasti"><button type="button" class="bottone-primario" id="conferma-sposta" disabled>{en ? "Reschedule" : es ? 'Cambiar la fecha' : 'Sposta la lezione'}</button><button type="button" class="bottone-secondario" id="annulla-sposta">{en ? "Back" : es ? 'Volver' : 'Annulla'}</button></div>
     </section>
     <p class="esito-modulo" id="esito" role="status"></p>
   </div>
@@ -30,7 +32,7 @@ const materieEs = es ? JSON.stringify(Object.fromEntries(MATERIE_LEZIONI.map((m)
 <script>
   import { calendario, descriviOrario, type Orario } from '../lib/calendario-lezioni';
 
-  import { conservaRiferimento, errorePrenotazioneEs, orarioEs } from '../lib/prenotazione-lingua';
+  import { conservaRiferimento, errorePrenotazioneEn, errorePrenotazioneEs, orarioLocalizzato } from '../lib/prenotazione-lingua';
   const radiceP = document.querySelector<HTMLElement>('.prenota')!;
   const ORE = Number(radiceP.dataset.ore);
   const PREZZO = Number(radiceP.dataset.prezzo);
@@ -41,17 +43,18 @@ const materieEs = es ? JSON.stringify(Object.fromEntries(MATERIE_LEZIONI.map((m)
   const conferma = document.getElementById('conferma-sposta') as HTMLButtonElement;
   const esito = document.getElementById('esito')!;
   const es = document.documentElement.lang === 'es';
+  const en = document.documentElement.lang === 'en';
   const datos = document.querySelector<HTMLElement>('.prenota')!.dataset;
-  const titulos: Record<string, string> = JSON.parse(datos.materieEs || '{}');
-  const asignatura = (d: any) => es ? titulos[d.materia] || 'Matemáticas' : d.materia;
-  const horario = (d: any) => es ? orarioEs(d.inizio, Number(datos.durata), datos.fuso!) : d.quando;
+  const titulos: Record<string, string> = JSON.parse(datos.materie || '{}');
+  const asignatura = (d: any) => es || en ? titulos[d.materia] || (en ? 'Mathematics' : 'Matemáticas') : d.materia;
+  const horario = (d: any) => es || en ? orarioLocalizzato(d.inizio, Number(datos.durata), datos.fuso!, en) : d.quando;
   const esc = (x: string) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
   conservaRiferimento('gestisci', t);
   const chiama = async (percorso: string, extra = {}) => {
     const r = await fetch(percorso, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t, ...extra }) })
-      .catch((e) => { throw es ? new Error('No hay conexión. Vuelve a intentarlo en unos minutos.') : e; });
+      .catch((e) => { throw en ? new Error('Unable to connect. Please try again in a few minutes.') : es ? new Error('No hay conexión. Vuelve a intentarlo en unos minutos.') : e; });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(es ? errorePrenotazioneEs(d.errore, ORE) : d.errore || 'Qualcosa non ha funzionato. Riprova tra poco.');
+    if (!r.ok) throw new Error(en ? errorePrenotazioneEn(d.errore, ORE) : es ? errorePrenotazioneEs(d.errore, ORE) : d.errore || 'Qualcosa non ha funzionato. Riprova tra poco.');
     return d;
   };
   const errore = (m: string) => { esito.classList.add('errore'); esito.textContent = m; };
@@ -59,23 +62,23 @@ const materieEs = es ? JSON.stringify(Object.fromEntries(MATERIE_LEZIONI.map((m)
   let nuovo: Orario | null = null;
 
   function mostra(d: any) {
-    const stati: Record<string, string> = es ? { pagata: 'Confirmada', disdetta: 'Cancelada y reembolsada' } : { pagata: 'Confermata', disdetta: 'Disdetta e rimborsata' };
-    scheda.innerHTML = `<div class="scheda-lezione"><dl><dt>${es ? 'Asignatura' : 'Materia'}</dt><dd>${esc(asignatura(d))}</dd><dt>${es ? 'Fecha y hora' : 'Quando'}</dt><dd>${esc(horario(d))}</dd>
-      <dt>${es ? 'Estado' : 'Stato'}</dt><dd>${esc(stati[d.stato] || d.stato)}</dd>
-      ${d.stato === 'pagata' ? `<dt>${es ? 'Lugar' : 'Dove'}</dt><dd>${d.meet ? `<a href="${esc(d.meet)}" target="_blank" rel="noopener">Google Meet</a>` : es ? 'Google Meet, enlace en la invitación' : 'Google Meet, link nell’invito'}</dd>` : ''}</dl></div>`;
+    const stati: Record<string, string> = en ? { pagata: 'Confirmed', disdetta: 'Cancelled and refunded' } : es ? { pagata: 'Confirmada', disdetta: 'Cancelada y reembolsada' } : { pagata: 'Confermata', disdetta: 'Disdetta e rimborsata' };
+    scheda.innerHTML = `<div class="scheda-lezione"><dl><dt>${en ? "Subject" : es ? 'Asignatura' : 'Materia'}</dt><dd>${esc(asignatura(d))}</dd><dt>${en ? "Date and time" : es ? 'Fecha y hora' : 'Quando'}</dt><dd>${esc(horario(d))}</dd>
+      <dt>${en ? "Status" : es ? 'Estado' : 'Stato'}</dt><dd>${esc(stati[d.stato] || d.stato)}</dd>
+      ${d.stato === 'pagata' ? `<dt>${en ? "Location" : es ? 'Lugar' : 'Dove'}</dt><dd>${d.meet ? `<a href="${esc(d.meet)}" target="_blank" rel="noopener">Google Meet</a>` : en ? "Google Meet, link in the invitation" : es ? 'Google Meet, enlace en la invitación' : 'Google Meet, link nell’invito'}</dd>` : ''}</dl></div>`;
     spostamento.hidden = true;
-    if (d.stato !== 'pagata') { azioni.innerHTML = es ? '<div class="tasti"><a class="bottone-primario" href="/es/prenota">Reservar otra clase</a></div>' : '<div class="tasti"><a class="bottone-primario" href="/prenota">Prenota un’altra lezione</a></div>'; return; }
+    if (d.stato !== 'pagata') { azioni.innerHTML = en ? "<div class=\"tasti\"><a class=\"bottone-primario\" href=\"/en/prenota\">Book another lesson</a></div>" : es ? '<div class="tasti"><a class="bottone-primario" href="/es/prenota">Reservar otra clase</a></div>' : '<div class="tasti"><a class="bottone-primario" href="/prenota">Prenota un’altra lezione</a></div>'; return; }
     if (!d.rimborsabile) {
-      azioni.innerHTML = `<p>${es ? `Faltan menos de ${ORE} horas para la clase. Ya no puedes cambiar la fecha ni cancelar desde la web. Si necesitas ayuda, escríbeme por` : `Mancano meno di ${ORE} ore alla lezione, perciò dal sito non si può più spostare né disdire. Per qualsiasi necessità scrivimi su`} <a href="https://wa.me/393885680393" target="_blank" rel="noopener">WhatsApp</a>.</p>`;
+      azioni.innerHTML = `<p>${en ? `Your lesson starts in less than ${ORE} hours. You can no longer reschedule or cancel online. For help, message me on` : es ? `Faltan menos de ${ORE} horas para la clase. Ya no puedes cambiar la fecha ni cancelar desde la web. Si necesitas ayuda, escríbeme por` : `Mancano meno di ${ORE} ore alla lezione, perciò dal sito non si può più spostare né disdire. Per qualsiasi necessità scrivimi su`} <a href="https://wa.me/393885680393" target="_blank" rel="noopener">WhatsApp</a>.</p>`;
       return;
     }
-    azioni.innerHTML = `<p>${es ? `Hasta ${ORE} horas antes del inicio puedes cambiar la fecha o cancelar la clase con reembolso íntegro.` : `La lezione si può spostare o disdire con rimborso completo fino a ${ORE} ore prima dell’inizio.`}</p>
-      <div class="tasti"><button type="button" class="bottone-primario" id="sposta">${es ? 'Cambiar la fecha' : 'Sposta la lezione'}</button><button type="button" class="bottone-secondario rosso" id="disdici">${es ? 'Cancelar y solicitar el reembolso' : 'Disdici e chiedi il rimborso'}</button></div>`;
+    azioni.innerHTML = `<p>${en ? `You can reschedule or cancel for a full refund up to ${ORE} hours before the lesson.` : es ? `Hasta ${ORE} horas antes del inicio puedes cambiar la fecha o cancelar la clase con reembolso íntegro.` : `La lezione si può spostare o disdire con rimborso completo fino a ${ORE} ore prima dell’inizio.`}</p>
+      <div class="tasti"><button type="button" class="bottone-primario" id="sposta">${en ? "Reschedule" : es ? 'Cambiar la fecha' : 'Sposta la lezione'}</button><button type="button" class="bottone-secondario rosso" id="disdici">${en ? "Cancel and request a refund" : es ? 'Cancelar y solicitar el reembolso' : 'Disdici e chiedi il rimborso'}</button></div>`;
     document.getElementById('sposta')!.addEventListener('click', apriSpostamento);
     document.getElementById('disdici')!.addEventListener('click', async () => {
-      if (!confirm(es ? `¿Quieres cancelar la clase del ${horario(d)}? Se reembolsarán ${PREZZO} € en la tarjeta que usaste para pagar.` : `Disdire la lezione di ${d.quando}? I ${PREZZO} € tornano sulla carta usata per il pagamento.`)) return;
-      ok((es ? 'Cancelando la clase…' : 'Disdetta in corso…'));
-      try { mostra(await chiama('/api/prenota/disdici')); ok((es ? 'Clase cancelada. El reembolso suele aparecer en el extracto bancario en un plazo de 5 a 10 días laborables.' : 'Lezione disdetta. Il rimborso compare sull’estratto conto di solito entro 5-10 giorni lavorativi.')); }
+      if (!confirm(en ? `Cancel the lesson on ${horario(d)}? €${PREZZO} will be refunded to the card you used to pay.` : es ? `¿Quieres cancelar la clase del ${horario(d)}? Se reembolsarán ${PREZZO} € en la tarjeta que usaste para pagar.` : `Disdire la lezione di ${d.quando}? I ${PREZZO} € tornano sulla carta usata per il pagamento.`)) return;
+      ok((en ? "Cancelling your lesson…" : es ? 'Cancelando la clase…' : 'Disdetta in corso…'));
+      try { mostra(await chiama('/api/prenota/disdici')); ok((en ? "Lesson cancelled. Refunds usually appear on your statement within 5–10 working days." : es ? 'Clase cancelada. El reembolso suele aparecer en el extracto bancario en un plazo de 5 a 10 días laborables.' : 'Lezione disdetta. Il rimborso compare sull’estratto conto di solito entro 5-10 giorni lavorativi.')); }
       catch (e: any) { errore(e.message); }
     });
   }
@@ -87,18 +90,18 @@ const materieEs = es ? JSON.stringify(Object.fromEntries(MATERIE_LEZIONI.map((m)
     const radice = document.getElementById('calendario')!;
     try {
       const d = await chiama('/api/prenota/orari-spostamento');
-      calendario(radice, d.orari, (o) => { nuovo = o; conferma.disabled = false; conferma.textContent = es ? `Cambiar al ${descriviOrario(o, true)}` : `Sposta a ${descriviOrario(o)}`; }, es);
+      calendario(radice, d.orari, (o) => { nuovo = o; conferma.disabled = false; conferma.textContent = en ? `Reschedule for ${descriviOrario(o)}` : es ? `Cambiar al ${descriviOrario(o, true)}` : `Sposta a ${descriviOrario(o)}`; }, es);
     } catch (e: any) { radice.innerHTML = `<p class="cal-vuoto">${esc(e.message)}</p>`; }
   }
   conferma.addEventListener('click', async () => {
     if (!nuovo) return;
     conferma.disabled = true;
-    ok((es ? 'Cambiando la fecha…' : 'Spostamento in corso…'));
-    try { mostra(await chiama('/api/prenota/sposta', { inizio: nuovo.inizio })); ok((es ? 'Se ha cambiado la fecha de la clase. Google Calendar actualizará la invitación con el nuevo horario.' : 'Lezione spostata. Google Calendar aggiorna l’invito con il nuovo orario.')); }
+    ok((en ? "Rescheduling…" : es ? 'Cambiando la fecha…' : 'Spostamento in corso…'));
+    try { mostra(await chiama('/api/prenota/sposta', { inizio: nuovo.inizio })); ok((en ? "Lesson rescheduled. Google Calendar will update your invitation with the new time." : es ? 'Se ha cambiado la fecha de la clase. Google Calendar actualizará la invitación con el nuevo horario.' : 'Lezione spostata. Google Calendar aggiorna l’invito con il nuovo orario.')); }
     catch (e: any) { errore(e.message); conferma.disabled = false; }
   });
   document.getElementById('annulla-sposta')!.addEventListener('click', () => { spostamento.hidden = true; });
 
-  if (!t) scheda.innerHTML = es ? '<p class="sommario">El enlace está incompleto. Abre de nuevo el enlace del correo de confirmación.</p>' : '<p class="sommario">Il link non è completo. Apri di nuovo il link dall’email di conferma.</p>';
-  else chiama('/api/prenota/dettaglio').then(mostra).catch((e) => { scheda.innerHTML = `<p class="sommario">${esc(e.message)} ${es ? 'Abre de nuevo el enlace del correo de confirmación.' : 'Apri di nuovo il link dall’email di conferma.'}</p>`; });
+  if (!t) scheda.innerHTML = en ? "<p class=\"sommario\">The link is incomplete. Reopen the link in your confirmation email.</p>" : es ? '<p class="sommario">El enlace está incompleto. Abre de nuevo el enlace del correo de confirmación.</p>' : '<p class="sommario">Il link non è completo. Apri di nuovo il link dall’email di conferma.</p>';
+  else chiama('/api/prenota/dettaglio').then(mostra).catch((e) => { scheda.innerHTML = `<p class="sommario">${esc(e.message)} ${en ? "Reopen the link in your confirmation email." : es ? 'Abre de nuevo el enlace del correo de confirmación.' : 'Apri di nuovo il link dall’email di conferma.'}</p>`; });
 </script>

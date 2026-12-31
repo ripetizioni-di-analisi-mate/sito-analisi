@@ -317,7 +317,7 @@ The gradient of a differentiable function $f(x, y, z)$ is the vector $\nabla f =
 ::::teorema{#campo-gradiente-potenziale titolo="Field as the gradient of the potential"}
 If the potential $V$ is differentiable, the electrostatic field is
 $$
-\vec{E} = -\nabla V , \qquad \text{cioè} \qquad E_x = -\frac{\partial V}{\partial x} , \quad E_y = -\frac{\partial V}{\partial y} , \quad E_z = -\frac{\partial V}{\partial z} .
+\vec{E} = -\nabla V , \qquad \text{that is} \qquad E_x = -\frac{\partial V}{\partial x} , \quad E_y = -\frac{\partial V}{\partial y} , \quad E_z = -\frac{\partial V}{\partial z} .
 $$
 If $V$ depends only on the distance $r$ from a center, the field is radial with component $E_r = -\dfrac{dV}{dr}$. The theorem makes it possible to compute first the potential, which is a sum of scalars, and then the field with a differentiation. For example, from the potential of a ring on its axis one obtains
 $$
@@ -335,7 +335,7 @@ In a region free of charges the potential is $V(x, y) = a\,(x^2 - y^2)$ with $a 
 $$
 E_x = -\frac{\partial V}{\partial x} = -2ax , \qquad E_y = -\frac{\partial V}{\partial y} = 2ay .
 $$
-At the point with coordinates $(1{,}0\,\mathrm{m};\ 0{,}50\,\mathrm{m})$ one has $\vec{E} = (-80\,\hat{\imath} + 40\,\hat{\jmath})\,\mathrm{V/m}$, with magnitude $\sqrt{80^2 + 40^2}\,\mathrm{V/m} \approx 89\,\mathrm{V/m}$. The equipotential lines $x^2 - y^2 = \text{costante}$ are hyperbolas, and the field is perpendicular to them at every point.
+At the point with coordinates $(1{,}0\,\mathrm{m};\ 0{,}50\,\mathrm{m})$ one has $\vec{E} = (-80\,\hat{\imath} + 40\,\hat{\jmath})\,\mathrm{V/m}$, with magnitude $\sqrt{80^2 + 40^2}\,\mathrm{V/m} \approx 89\,\mathrm{V/m}$. The equipotential lines $x^2 - y^2 = \text{constant}$ are hyperbolas, and the field is perpendicular to them at every point.
 :::
 
 ## Energy of a system of charges

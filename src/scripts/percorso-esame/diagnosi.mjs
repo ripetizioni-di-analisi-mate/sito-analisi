@@ -1,3 +1,4 @@
+import { tr } from './testi.mjs';
 // Percorso verso l'esame: il modello della diagnosi. Nessun accesso alla pagina, così si prova da solo con Node.
 //
 // In ingresso le risposte dello studente su due fronti:
@@ -40,32 +41,32 @@ export const MATERIALE = {
 //   test      test di ingresso · concorso: materie per concorsi · precorso: prima dell'inizio dei corsi
 const articoli = (il, al, del) => ({ il, al, del });
 export const TIPI = {
-  esame: { fasi: ['corso', 'data', 'prova', 'programma', 'scuola', 'basi', 'studio', 'capitoli', 'tempo'], sezione: 'Il tuo esame', parole: articoli('l’esame', 'all’esame', 'dell’esame'), simulazioni: 'Simulazioni d’esame' },
-  verifica: { fasi: ['prova', 'data', 'programma', 'scuola', 'studio', 'capitoli', 'tempo'], sezione: 'La tua verifica', parole: articoli('la verifica', 'alla verifica', 'della verifica'), simulazioni: 'Simulazioni di verifica' },
-  test: { fasi: ['data', 'prova', 'programma', 'scuola', 'studio', 'capitoli', 'tempo'], sezione: 'Il tuo test', parole: articoli('il test', 'al test', 'del test'), simulazioni: 'Simulazioni del test' },
-  concorso: { fasi: ['data', 'prova', 'programma', 'scuola', 'studio', 'capitoli', 'tempo'], sezione: 'Il tuo concorso', parole: articoli('il concorso', 'al concorso', 'del concorso'), simulazioni: 'Simulazioni della prova' },
-  precorso: { fasi: ['data', 'programma', 'scuola', 'studio', 'capitoli', 'tempo'], sezione: 'Il tuo traguardo', parole: articoli('l’inizio dei corsi', 'all’inizio dei corsi', 'dell’inizio dei corsi'), simulazioni: 'Prove a tempo' },
+  esame: { fasi: ['corso', 'data', 'prova', 'programma', 'scuola', 'basi', 'studio', 'capitoli', 'tempo'], sezione: tr("Il tuo esame"), parole: articoli(tr("l’esame"), tr("all’esame"), tr("dell’esame")), simulazioni: tr("Simulazioni d’esame") },
+  verifica: { fasi: ['prova', 'data', 'programma', 'scuola', 'studio', 'capitoli', 'tempo'], sezione: tr("La tua verifica"), parole: articoli(tr("la verifica"), tr("alla verifica"), tr("della verifica")), simulazioni: tr("Simulazioni di verifica") },
+  test: { fasi: ['data', 'prova', 'programma', 'scuola', 'studio', 'capitoli', 'tempo'], sezione: tr("Il tuo test"), parole: articoli(tr("il test"), tr("al test"), tr("del test")), simulazioni: tr("Simulazioni del test") },
+  concorso: { fasi: ['data', 'prova', 'programma', 'scuola', 'studio', 'capitoli', 'tempo'], sezione: tr("Il tuo concorso"), parole: articoli(tr("il concorso"), tr("al concorso"), tr("del concorso")), simulazioni: tr("Simulazioni della prova") },
+  precorso: { fasi: ['data', 'programma', 'scuola', 'studio', 'capitoli', 'tempo'], sezione: tr("Il tuo traguardo"), parole: articoli(tr("l’inizio dei corsi"), tr("all’inizio dei corsi"), tr("dell’inizio dei corsi")), simulazioni: tr("Prove a tempo") },
 };
 export const tipoDi = (catalogo) => (TIPI[catalogo.tipo] ? catalogo.tipo : 'esame');
 // Superiori: che cosa prepara lo studente. Verifica e interrogazione riguardano pochi argomenti, scelti da lui;
 // recupero e maturità partono da tutti gli argomenti dell'anno. Il quarto valore sono le parole usate nei testi.
 export const PROVE_SUPERIORI = [
-  ['verifica', 'Una verifica scritta', 1, articoli('la verifica', 'alla verifica', 'della verifica')],
-  ['interrogazione', 'Un’interrogazione', 1, articoli('l’interrogazione', 'all’interrogazione', 'dell’interrogazione')],
-  ['recupero', 'Il recupero del debito', 1, articoli('l’esame di recupero', 'all’esame di recupero', 'dell’esame di recupero')],
-  ['maturita', 'L’esame di maturità', 1, articoli('la maturità', 'alla maturità', 'della maturità')],
+  ['verifica', tr("Una verifica scritta"), 1, articoli(tr("la verifica"), tr("alla verifica"), tr("della verifica"))],
+  ['interrogazione', tr("Un’interrogazione"), 1, articoli(tr("l’interrogazione"), tr("all’interrogazione"), tr("dell’interrogazione"))],
+  ['recupero', tr("Il recupero del debito"), 1, articoli(tr("l’esame di recupero"), tr("all’esame di recupero"), tr("dell’esame di recupero"))],
+  ['maturita', tr("L’esame di maturità"), 1, articoli(tr("la maturità"), tr("alla maturità"), tr("della maturità"))],
 ];
 export const proveSuperiori = (catalogo) => PROVE_SUPERIORI.filter((v) => v[0] !== 'maturita' || catalogo.maturita);
 export const SU_POCHI_ARGOMENTI = ['verifica', 'interrogazione'];
 export const OBIETTIVI_SUPERIORI = [
-  ['passare', 'La sufficienza', 0.85, '6'],
-  ['buono', 'Un buon voto', 1, '7 o 8'],
-  ['alto', 'Un voto alto', 1.2, '9 o 10'],
+  ['passare', tr("La sufficienza"), 0.85, '6'],
+  ['buono', tr("Un buon voto"), 1, tr("7 o 8")],
+  ['alto', tr("Un voto alto"), 1.2, tr("9 o 10")],
 ];
 export const OBIETTIVI_TEST = [
-  ['passare', 'Superare la soglia', 0.85, 'il minimo richiesto'],
-  ['buono', 'Un punteggio sicuro', 1, 'sopra la soglia con margine'],
-  ['alto', 'Un punteggio alto', 1.2, 'per la graduatoria'],
+  ['passare', tr("Superare la soglia"), 0.85, tr("il minimo richiesto")],
+  ['buono', tr("Un punteggio sicuro"), 1, tr("sopra la soglia con margine")],
+  ['alto', tr("Un punteggio alto"), 1.2, tr("per la graduatoria")],
 ];
 export const obiettiviDi = (catalogo) => ({ esame: OBIETTIVI, verifica: OBIETTIVI_SUPERIORI })[tipoDi(catalogo)] || OBIETTIVI_TEST;
 // Parole per ciò che si prepara: nelle superiori dipendono dalla scelta dello studente.
@@ -75,39 +76,39 @@ export const corsiDi = (catalogo) => (catalogo.corsi?.length ? [...catalogo.cors
 
 // Ogni voce: [valore, testo, peso o fattore, descrizione].
 export const CORSI = [
-  ['ingegneria', 'Ingegneria', 1],
-  ['matematica', 'Matematica o Fisica', 1.2],
-  ['informatica', 'Informatica', 1],
-  ['economia', 'Economia o Statistica', 0.85],
-  ['scienze', 'Chimica, Biologia, Farmacia o Scienze naturali', 0.8],
-  ['architettura', 'Architettura o Design', 0.8],
-  ['altro', 'Un altro corso di laurea', 1],
+  ['ingegneria', tr("Ingegneria"), 1],
+  ['matematica', tr("Matematica o Fisica"), 1.2],
+  ['informatica', tr("Informatica"), 1],
+  ['economia', tr("Economia o Statistica"), 0.85],
+  ['scienze', tr("Chimica, Biologia, Farmacia o Scienze naturali"), 0.8],
+  ['architettura', tr("Architettura o Design"), 0.8],
+  ['altro', tr("Un altro corso di laurea"), 1],
 ];
 export const CFU_POSSIBILI = [6, 8, 9, 10, 12];
 export const PROVE = [
-  ['scritto', 'Scritto con soli esercizi', 1],
-  ['teoria', 'Scritto con esercizi e domande di teoria', 1.1],
-  ['orale', 'Scritto e orale', 1.2],
-  ['altra', 'Un’altra modalità', 1.1],
-  ['nonso', 'Non lo so ancora', 1.1],
+  ['scritto', tr("Scritto con soli esercizi"), 1],
+  ['teoria', tr("Scritto con esercizi e domande di teoria"), 1.1],
+  ['orale', tr("Scritto e orale"), 1.2],
+  ['altra', tr("Un’altra modalità"), 1.1],
+  ['nonso', tr("Non lo so ancora"), 1.1],
 ];
 export const OBIETTIVI = [
-  ['passare', 'Passare l’esame', 0.85, 'dal 18 in su'],
-  ['buono', 'Un buon voto', 1, '24 o più'],
-  ['alto', 'Un voto alto', 1.2, '27 o più'],
+  ['passare', tr("Passare l’esame"), 0.85, tr("dal 18 in su")],
+  ['buono', tr("Un buon voto"), 1, tr("24 o più")],
+  ['alto', tr("Un voto alto"), 1.2, tr("27 o più")],
 ];
 export const SCUOLE = [
-  ['scientifico', 'Liceo scientifico', 2],
-  ['applicate', 'Liceo scientifico, scienze applicate', 2],
-  ['classico', 'Liceo classico', 1],
-  ['umanistico', 'Liceo linguistico, artistico o delle scienze umane', 0.5],
-  ['tecnologico', 'Istituto tecnico tecnologico', 1.5],
-  ['economico', 'Istituto tecnico economico', 1],
-  ['professionale', 'Istituto professionale', 0.5],
-  ['altro', 'Altra scuola o diploma estero', 1],
+  ['scientifico', tr("Liceo scientifico"), 2],
+  ['applicate', tr("Liceo scientifico, scienze applicate"), 2],
+  ['classico', tr("Liceo classico"), 1],
+  ['umanistico', tr("Liceo linguistico, artistico o delle scienze umane"), 0.5],
+  ['tecnologico', tr("Istituto tecnico tecnologico"), 1.5],
+  ['economico', tr("Istituto tecnico economico"), 1],
+  ['professionale', tr("Istituto professionale"), 0.5],
+  ['altro', tr("Altra scuola o diploma estero"), 1],
 ];
 export const VOTI = [
-  ['5', '5 o meno', 0],
+  ['5', tr("5 o meno"), 0],
   ['6', '6', 0.5],
   ['7', '7', 1],
   ['8', '8', 1.5],
@@ -115,51 +116,51 @@ export const VOTI = [
   ['10', '10', 2],
 ];
 export const DIPLOMA = [
-  ['scuola', 'Sono ancora a scuola', 0],
-  ['ora', 'Da meno di 2 anni', 0],
-  ['medio', 'Da 2 o 3 anni', -0.5],
-  ['lungo', 'Da più di 3 anni', -1],
+  ['scuola', tr("Sono ancora a scuola"), 0],
+  ['ora', tr("Da meno di 2 anni"), 0],
+  ['medio', tr("Da 2 o 3 anni"), -0.5],
+  ['lungo', tr("Da più di 3 anni"), -1],
 ];
 // Basi generali di matematica, per le materie di cui il catalogo non indica le basi richieste.
 export const PREREQUISITI = [
-  ['disequazioni', 'Equazioni e disequazioni'],
-  ['logaritmi', 'Esponenziali e logaritmi'],
-  ['trigonometria', 'Trigonometria'],
-  ['analitica', 'Rette e parabole nel piano'],
+  ['disequazioni', tr("Equazioni e disequazioni")],
+  ['logaritmi', tr("Esponenziali e logaritmi")],
+  ['trigonometria', tr("Trigonometria")],
+  ['analitica', tr("Rette e parabole nel piano")],
 ];
 export const SICUREZZA = [
-  ['sicuro', 'Sicuro', 1],
-  ['incerto', 'Incerto', 0.5],
-  ['difficolta', 'In difficoltà', 0],
+  ['sicuro', tr("Sicuro"), 1],
+  ['incerto', tr("Incerto"), 0.5],
+  ['difficolta', tr("In difficoltà"), 0],
 ];
 export const LEZIONI = [
-  ['tutte', 'Tutte', 1],
-  ['molte', 'Più della metà', 0.7],
-  ['poche', 'Meno della metà', 0.3],
-  ['no', 'Nessuna', 0],
+  ['tutte', tr("Tutte"), 1],
+  ['molte', tr("Più della metà"), 0.7],
+  ['poche', tr("Meno della metà"), 0.3],
+  ['no', tr("Nessuna"), 0],
 ];
 // Il terzo valore è la quota delle ore riservata alle simulazioni d'esame finali.
 export const TENTATIVI = [
-  ['prima', 'È la prima volta', 0.1],
-  ['una', 'L’ho già provato una volta', 0.12],
-  ['piu', 'L’ho provato più volte', 0.15],
+  ['prima', tr("È la prima volta"), 0.1],
+  ['una', tr("L’ho già provato una volta"), 0.12],
+  ['piu', tr("L’ho provato più volte"), 0.15],
 ];
 // Dove lo studente si blocca: può indicare più difficoltà (Carmine, 29/11/2026). Il quarto valore è ciò su cui
 // il percorso insiste in ogni tappa.
 export const BLOCCHI = [
-  ['teoria', 'Capire la teoria', 0, 'più tempo sulla teoria prima delle schede'],
-  ['impostare', 'Impostare l’esercizio davanti al foglio bianco', 0, 'schede svolte un passaggio alla volta'],
-  ['calcoli', 'Arrivare in fondo ai calcoli senza errori', 0, 'esercizi da fare con la verifica della risposta'],
-  ['tempo', 'Finire nel tempo della prova', 0, 'domande a tempo'],
-  ['inizio', 'Non so da dove cominciare', 0, 'un ordine preciso, una tappa alla volta'],
-  ['altro', 'Un’altra difficoltà', 0, ''],
+  ['teoria', tr("Capire la teoria"), 0, tr("più tempo sulla teoria prima delle schede")],
+  ['impostare', tr("Impostare l’esercizio davanti al foglio bianco"), 0, tr("schede svolte un passaggio alla volta")],
+  ['calcoli', tr("Arrivare in fondo ai calcoli senza errori"), 0, tr("esercizi da fare con la verifica della risposta")],
+  ['tempo', tr("Finire nel tempo della prova"), 0, tr("domande a tempo")],
+  ['inizio', tr("Non so da dove cominciare"), 0, tr("un ordine preciso, una tappa alla volta")],
+  ['altro', tr("Un’altra difficoltà"), 0, ''],
 ];
 // Livello dichiarato per ogni capitolo: il terzo valore è la parte delle ore del capitolo che resta da fare.
 export const LIVELLI = [
-  ['mai', 'Mai visto', 1, 'da studiare'],
-  ['lezione', 'Visto a lezione', 0.8, 'da studiare, già visto a lezione'],
-  ['errori', 'Esercizi con errori', 0.5, 'da consolidare'],
-  ['so', 'Lo so fare', 0.2, 'ripasso'],
+  ['mai', tr("Mai visto"), 1, tr("da studiare")],
+  ['lezione', tr("Visto a lezione"), 0.8, tr("da studiare, già visto a lezione")],
+  ['errori', tr("Esercizi con errori"), 0.5, tr("da consolidare")],
+  ['so', tr("Lo so fare"), 0.2, tr("ripasso")],
 ];
 // Da mezz'ora a quattro ore al giorno (Carmine, 28/11/2026: c'è chi studia tre o quattro ore).
 // Crediti che si possono scrivere a mano quando l'esame non ne vale 6, 8, 9, 10 o 12.
@@ -251,8 +252,8 @@ export function diagnosi(catalogo, p, adesso = new Date()) {
       fase: 'basi',
       tipo: 'prerequisiti',
       slug: 'prerequisiti',
-      nome: 'Prerequisiti',
-      stato: 'da ripassare',
+      nome: tr("Prerequisiti"),
+      stato: tr("da ripassare"),
       argomenti: daRipassare.map((r) => r.nome),
       minuti: mezzeOre(daRipassare.reduce((a, r) => a + M.orePrerequisito[r.risposta], 0)),
     });
@@ -275,7 +276,7 @@ export function diagnosi(catalogo, p, adesso = new Date()) {
       domande: c.domande,
     });
   }
-  tappe.push({ fase: 'esame', tipo: 'simulazioni', slug: 'simulazioni', nome: TIPI[tipo].simulazioni, stato: 'prova finale', minuti: Math.max(30, mezzeOre(oreProgramma * quotaSimulazioni)) });
+  tappe.push({ fase: 'esame', tipo: 'simulazioni', slug: 'simulazioni', nome: TIPI[tipo].simulazioni, stato: tr("prova finale"), minuti: Math.max(30, mezzeOre(oreProgramma * quotaSimulazioni)) });
 
   // 4. Calendario: le tappe si mettono in fila nei giorni di studio; quelle che non entrano restano senza date.
   const date = giorniDiStudio(oggi, esame, p.giorni);

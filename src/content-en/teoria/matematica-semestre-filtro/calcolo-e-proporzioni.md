@@ -162,7 +162,7 @@ $$
 The value lies between $3$ and $4$, so there are three whole portions. To find the remainder, subtract the volume of the three portions from the initial volume.
 $$
 \begin{aligned}
-V_{\mathrm{avanzo}}
+V_{\mathrm{leftover}}
 &=\left(\frac{3}{4}-3\cdot\frac{1}{5}\right)\,\mathrm{L}\\[6pt]
 &=\left(\frac{15}{20}-\frac{12}{20}\right)\,\mathrm{L}
 =\frac{3}{20}\,\mathrm{L}.

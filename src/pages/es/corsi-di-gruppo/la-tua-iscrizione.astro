@@ -7,7 +7,7 @@ import { MATERIE_ES } from '../../../data/materie-es';
 const cursos = Object.fromEntries(MATERIE_GRUPPI.map((m) => [m.titolo, MATERIE_ES[m.slug][0]]));
 ---
 <Base lingua="es" titolo="Tu inscripción" percorso={[{ titolo: 'Cursos en grupo', href: '/es/corsi-di-gruppo' }, { titolo: 'Tu inscripción' }]}
-  seo={{ noindex: true, soloQuestaLingua: true, senzaInglese: true }}>
+  seo={{ noindex: true }}>
   <StileLezioni />
   <div class="prenota gruppi" data-max={FILE_GRUPPI.maxFile}>
     <p class="sopratitolo">Cursos en grupo</p>
@@ -113,9 +113,9 @@ const cursos = Object.fromEntries(MATERIE_GRUPPI.map((m) => [m.titolo, MATERIE_E
     catch (err: any) { esito.classList.add('errore'); esito.textContent = mensaje(err); }
   });
 
-  // Mantieni il frammento privato solo nel passaggio tra le due versioni di questa pagina.
+  // Mantieni il frammento privato solo nel passaggio tra le versioni di questa pagina.
   if (t) document.querySelectorAll<HTMLAnchorElement>('a[data-lingua]').forEach((a) => {
-    if (a.origin === location.origin && a.pathname === '/corsi-di-gruppo/la-tua-iscrizione') a.hash = new URLSearchParams({ t }).toString();
+    if (a.origin === location.origin && ['/corsi-di-gruppo/la-tua-iscrizione', '/en/corsi-di-gruppo/la-tua-iscrizione', '/es/corsi-di-gruppo/la-tua-iscrizione'].includes(a.pathname)) a.hash = new URLSearchParams({ t }).toString();
   });
 
   if (!t) $('sommario').textContent = 'El enlace está incompleto. Vuelve a abrirlo desde el correo de inscripción.';

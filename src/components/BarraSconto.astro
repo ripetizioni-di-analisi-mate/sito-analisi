@@ -12,7 +12,15 @@ interface Props { lingua: Lingua }
 const { lingua } = Astro.props;
 const en = lingua === 'en';
 const p = SCONTO_BENVENUTO;
-const s = en ? {
+const s = lingua === 'es' ? {
+  titolo: 'Avanza en tus estudios.', benvenuto: 'Te damos la bienvenida', offerta: 'en tu primera asignatura',
+  sotto: 'Crea tu cuenta gratuita. El descuento se aplica automáticamente si tu primera compra es una sola asignatura.', apri: 'Activar mi descuento',
+  nome: 'Nombre', email: 'Correo electrónico', password: 'Contraseña (mínimo 8 caracteres)', crea: 'Crear cuenta gratuita', chiudi: 'Cerrar',
+  nota: 'Consulta cómo tratamos los datos de tu cuenta.', privacy: 'Política de privacidad', gia: '¿Ya tienes una cuenta?', accedi: 'Iniciar sesión',
+  nomeNo: 'Escribe tu nombre.', emailNo: 'Escribe un correo válido.', passwordNo: 'La contraseña debe tener al menos 8 caracteres.',
+  esiste: 'Ya existe una cuenta con este correo.', rete: 'Error de conexión. Vuelve a intentarlo.',
+  fatto: 'Cuenta creada.', fattoSotto: `El ${p} % de descuento se aplica automáticamente si tu primera compra es una sola asignatura.`, scegli: 'Elegir asignatura',
+} : en ? {
   titolo: 'Give your studies a head start.', benvenuto: 'A welcome gift for you', offerta: 'on your first subject',
   sotto: 'Create your free account. Your discount is applied automatically to your first purchase.', apri: 'Unlock my discount',
   nome: 'Name', email: 'Email', password: 'Password (at least 8 characters)', crea: 'Create free account', chiudi: 'Close',

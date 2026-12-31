@@ -2,9 +2,13 @@
 import { link } from '../i18n';
 import { url } from '../lib/url';
 
-interface Props { lingua: 'it' | 'en' }
+interface Props { lingua: 'it' | 'en' | 'es' }
 const { lingua } = Astro.props;
-const t = lingua === 'en' ? {
+const t = lingua === 'es' ? {
+  titolo: 'Sigue estudiando',
+  testo: 'Con una cuenta gratuita podrás retomar el estudio desde esta página y consultar tu progreso cuando vuelvas.',
+  iscrizione: 'Registrarme gratis', gia: '¿Ya tienes una cuenta?', accesso: 'Iniciar sesión',
+} : lingua === 'en' ? {
   titolo: 'Keep studying',
   testo: 'With a free account, you can pick up where you left off and see your progress next time you visit.',
   iscrizione: 'Sign up for free', gia: 'Already have an account?', accesso: 'Sign in',

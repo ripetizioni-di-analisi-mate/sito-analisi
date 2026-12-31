@@ -284,7 +284,7 @@ A quantity is **extensive** if it is additive over disjoint subsystems. When two
 
 For a homogeneous sample of mass $m$ and volume $V$, a portion occupying a fraction $f$ of the volume has mass $fm$. The density of the portion is
 $$
-\rho_{\mathrm{porzione}}=\frac{fm}{fV}=\frac{m}{V}=\rho,
+\rho_{\mathrm{portion}}=\frac{fm}{fV}=\frac{m}{V}=\rho,
 \qquad 0<f\leq 1.
 $$
 The mass and volume of the portion change in the same proportion. Their ratio retains its value. Concentration behaves in the same way when a portion of a homogeneous solution is taken.
@@ -294,10 +294,10 @@ The mass and volume of the portion change in the same proportion. Their ratio re
 A homogeneous solution of volume $300\,\mathrm{mL}$ contains $0.12\,\mathrm{mol}$ of solute. A sample of $75\,\mathrm{mL}$ represents one-quarter of the volume. Since the solute is distributed uniformly, the sample contains one-quarter of the initial amount, or $0.030\,\mathrm{mol}$.
 $$
 \begin{aligned}
-c_{\mathrm{soluzione}}
+c_{\mathrm{solution}}
 &=\frac{0.12\,\mathrm{mol}}{0.300\,\mathrm{L}}
 =0.40\,\mathrm{mol/L}\\[6pt]
-c_{\mathrm{prelievo}}
+c_{\mathrm{sample}}
 &=\frac{0.030\,\mathrm{mol}}{0.075\,\mathrm{L}}
 =0.40\,\mathrm{mol/L}.
 \end{aligned}
@@ -310,7 +310,7 @@ The points in the figure lie on the same straight line. The ratio of the vertica
 :::osservazione{titolo="Mixing solutions and weighting by volume"}
 When two solutions of the same solute are mixed and the final volume is known, find the final concentration by dividing the total amount of solute by that volume. If volumes are additive and the solute is conserved, the formula is
 $$
-c_{\mathrm{finale}}=\frac{c_1V_1+c_2V_2}{V_1+V_2}.
+c_{\mathrm{final}}=\frac{c_1V_1+c_2V_2}{V_1+V_2}.
 $$
 This is a weighted average of the two concentrations. A larger portion therefore contributes more to the result. Mixing $100\,\mathrm{mL}$ at $0.20\,\mathrm{mol/L}$ with $300\,\mathrm{mL}$ at $0.60\,\mathrm{mol/L}$ gives $0.020\,\mathrm{mol}+0.180\,\mathrm{mol}=0.200\,\mathrm{mol}$ of solute. The final volume is $0.400\,\mathrm{L}$ and the concentration is $0.50\,\mathrm{mol/L}$. The value lies between the initial concentrations and is closer to the concentration of the larger portion.
 :::
@@ -318,9 +318,9 @@ This is a weighted average of the two concentrations. A larger portion therefore
 ::::teorema{#miscela-compresa titolo="The concentration of a mixture lies between the initial concentrations"}
 Two solutions of the same solute have volumes $V_1>0$ and $V_2>0$ and concentrations $c_1\leq c_2$. If the solutions are mixed, the volumes are additive, and the solute is conserved, the final concentration satisfies
 $$
-c_1\leq c_{\mathrm{finale}}\leq c_2,
+c_1\leq c_{\mathrm{final}}\leq c_2,
 \qquad
-\frac{c_{\mathrm{finale}}-c_1}{c_2-c_{\mathrm{finale}}}=\frac{V_2}{V_1}\quad (c_1<c_2).
+\frac{c_{\mathrm{final}}-c_1}{c_2-c_{\mathrm{final}}}=\frac{V_2}{V_1}\quad (c_1<c_2).
 $$
 This result provides a check on mixture calculations. A value outside the interval $[c_1,c_2]$ indicates an error in the amounts of solute or the volumes. Mixing $100\,\mathrm{mL}$ at $0.20\,\mathrm{mol/L}$ with $300\,\mathrm{mL}$ at $0.60\,\mathrm{mol/L}$ gives $0.50\,\mathrm{mol/L}$. The differences from the initial concentrations are $0.30$ and $0.10\,\mathrm{mol/L}$. Their ratio $3$ equals $\dfrac{300}{100}$.
 
@@ -328,15 +328,15 @@ This result provides a check on mixture calculations. A value outside the interv
 Subtract $c_1$ from the final concentration, expressing $c_1$ with denominator $V_1+V_2$.
 $$
 \begin{aligned}
-c_{\mathrm{finale}}-c_1
+c_{\mathrm{final}}-c_1
 &=\frac{c_1V_1+c_2V_2-c_1(V_1+V_2)}{V_1+V_2}\\[6pt]
 &=\frac{V_2\,(c_2-c_1)}{V_1+V_2}.
 \end{aligned}
 $$
-The volumes are positive and $c_2-c_1\geq0$, so the difference is greater than or equal to zero and $c_{\mathrm{finale}}\geq c_1$. The same procedure gives
+The volumes are positive and $c_2-c_1\geq0$, so the difference is greater than or equal to zero and $c_{\mathrm{final}}\geq c_1$. The same procedure gives
 $$
-c_2-c_{\mathrm{finale}}=\frac{V_1\,(c_2-c_1)}{V_1+V_2}\geq0,
+c_2-c_{\mathrm{final}}=\frac{V_1\,(c_2-c_1)}{V_1+V_2}\geq0,
 $$
-so $c_{\mathrm{finale}}\leq c_2$. If $c_1<c_2$, the ratio of the two differences is $\dfrac{V_2}{V_1}$ because the factor $\dfrac{c_2-c_1}{V_1+V_2}$ cancels. It follows that the final concentration is closer to the concentration of the solution with the larger volume.
+so $c_{\mathrm{final}}\leq c_2$. If $c_1<c_2$, the ratio of the two differences is $\dfrac{V_2}{V_1}$ because the factor $\dfrac{c_2-c_1}{V_1+V_2}$ cancels. It follows that the final concentration is closer to the concentration of the solution with the larger volume.
 :::
 ::::

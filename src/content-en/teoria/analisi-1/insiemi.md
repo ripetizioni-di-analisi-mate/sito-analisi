@@ -36,9 +36,9 @@ The symbols $\in$ and $\subseteq$ have **different** meanings: $\in$ relates an 
 For $A$ and $B$ subsets of a universal set $E$:
 $$
 \begin{gathered}
-A \cup B = \{x : x \in A \text{ oppure } x \in B\}, \qquad
-A \cap B = \{x : x \in A \text{ e } x \in B\}, \\[6pt]
-A \setminus B = \{x : x \in A \text{ e } x \notin B\}, \qquad
+A \cup B = \{x : x \in A \text{ or } x \in B\}, \qquad
+A \cap B = \{x : x \in A \text{ and } x \in B\}, \\[6pt]
+A \setminus B = \{x : x \in A \text{ and } x \notin B\}, \qquad
 A^{c} = E \setminus A .
 \end{gathered}
 $$
@@ -101,6 +101,19 @@ Suppose, **by contradiction**, that there exists a rational number whose square 
 :::
 ::::
 
+:::definizione{#assiomi-dei-reali titolo="Axioms of the real numbers"}
+All properties of $\mathbb{R}$ follow from three groups of **axioms**, which we accept without proof.
+
+- **Field axioms.** Addition and multiplication are defined on $\mathbb{R}$. Both operations are associative and commutative, and the distributive law $a\,(b + c) = a\,b + a\,c$ holds. There are identity elements $0$ and $1$, with $0 \neq 1$, such that $a + 0 = a$ and $a \cdot 1 = a$. Every $a$ has an additive inverse $-a$ satisfying $a + (-a) = 0$, and every $a \neq 0$ has a reciprocal $a^{-1}$ satisfying $a \cdot a^{-1} = 1$.
+- **Order axioms.** The set $\mathbb{R}$ carries an order relation $\leq$. For any two numbers, either $a \leq b$ or $b \leq a$ holds. If both hold, then $a = b$. From $a \leq b$ and $b \leq c$ it follows that $a \leq c$. The order is compatible with the operations. In particular, $a \leq b$ implies $a + c \leq b + c$ for every $c$, and $0 \leq a$ and $0 \leq b$ imply $0 \leq a\,b$.
+- **Completeness axiom.** Let $A$ and $B$ be nonempty subsets of $\mathbb{R}$ such that $a \leq b$ for every $a \in A$ and every $b \in B$. Then there exists at least one real number $c$, called a **separating element**, such that
+$$
+a \leq c \leq b \qquad \text{for every } a \in A \text{ and every } b \in B .
+$$
+
+The rules of algebra and inequalities follow from the first two groups of axioms. Examples include $a \cdot 0 = 0$, the rules of signs and the reversal of an inequality when multiplying by a negative number. The set $\mathbb{Q}$ also satisfies the field and order axioms, but it does *not* satisfy the completeness axiom. Indeed, $A = \{x \in \mathbb{Q} : x > 0,\ x^2 < 2\}$ and $B = \{x \in \mathbb{Q} : x > 0,\ x^2 > 2\}$ satisfy the hypothesis, and their only separating element is $\sqrt{2}$, which is irrational. The completeness axiom ensures the existence of the supremum.
+:::
+
 ## Intervals
 
 :::definizione{#intervalli titolo="Intervals and their notation"}
@@ -135,7 +148,7 @@ $$
 M = \max A \iff
 \begin{cases}
 M \in A \\[2pt]
-a \leq M \quad \text{per ogni } a \in A
+a \leq M \quad \text{for every } a \in A
 \end{cases}
 $$
 The **minimum** is defined analogously with lower bounds. The maximum, when it exists, is **unique**: if $M_1$ and $M_2$ are both maxima, then $M_1 \leq M_2$ because $M_2$ is an upper bound and $M_1 \in A$, and $M_2 \leq M_1$ for the same reason, so $M_1 = M_2$.
@@ -155,8 +168,8 @@ Let $A \subseteq \mathbb{R}$ be nonempty. The **supremum** of $A$, denoted by $\
 Let $A \subseteq \mathbb{R}$ be nonempty and $L \in \mathbb{R}$. Then $L = \sup A$ *if and only if*
 $$
 \begin{cases}
-a \leq L \quad \text{per ogni } a \in A \\[4pt]
-\text{per ogni } \varepsilon > 0 \ \text{esiste } a \in A \ \text{tale che } a > L - \varepsilon
+a \leq L \quad \text{for every } a \in A \\[4pt]
+\text{for every } \varepsilon > 0 \ \text{there exists } a \in A \ \text{such that } a > L - \varepsilon
 \end{cases}
 $$
 Analogously, $\ell = \inf A$ if and only if $\ell \leq a$ for every $a \in A$ and for every $\varepsilon > 0$ there exists $a \in A$ such that $a < \ell + \varepsilon$. The first condition says that $L$ is an **upper bound**; the second says that, going below $L$ by *any* amount $\varepsilon$, the set contains an element beyond $L - \varepsilon$. In verifications the second condition becomes an inequality in the variable that describes the elements of $A$.
@@ -176,8 +189,16 @@ $A = \left\{ \dfrac{1}{n} : n \in \mathbb{N},\ n \geq 1 \right\}$. The supremum 
 
 ## The completeness of R
 
-:::teorema{#completezza titolo="Completeness of R"}
-Every nonempty subset of $\mathbb{R}$ that is bounded above has a **supremum** in $\mathbb{R}$; every nonempty subset that is bounded below has an infimum. This property is called **completeness** and is *taken* as an axiom of the real numbers. It distinguishes $\mathbb{R}$ from $\mathbb{Q}$ and is the hypothesis on which the existence theorems of analysis depend: the proof of Bolzano's theorem, in the chapter on limits and continuity, constructs the zero precisely as the supremum of a set.
+::::teorema{#completezza titolo="Completeness of R"}
+Every nonempty subset of $\mathbb{R}$ that is bounded above has a **supremum** in $\mathbb{R}$. Every nonempty subset that is bounded below has an infimum. This property, called **completeness**, follows from the completeness axiom for the real numbers. It distinguishes $\mathbb{R}$ from $\mathbb{Q}$ and underlies the existence theorems of analysis. For example, the proof of Bolzano’s theorem in the chapter on limits and continuity constructs a zero as the supremum of a set.
+
+:::dimostrazione
+Let $A$ be nonempty and bounded above, and let $B$ be the set of upper bounds of $A$, which is nonempty by hypothesis. By definition of an upper bound, $a \leq b$ for every $a \in A$ and every $b \in B$. By the **completeness axiom**, there is a real number $c$ such that $a \leq c \leq b$ for every $a \in A$ and every $b \in B$. The first inequality says that $c$ is an upper bound of $A$, so $c \in B$. The second says that $c$ is less than or equal to every element of $B$. Thus $c$ is the **least upper bound** of $A$, that is, $c = \sup A$. If $A$ is nonempty and bounded below, the same argument applied to the set of lower bounds of $A$ and the set $A$ gives a separating element that is the greatest lower bound, namely $\inf A$.
+:::
+::::
+
+:::richiamo{titolo="Completeness axiom"}
+If $A$ and $B$ are nonempty subsets of $\mathbb{R}$ with $a \leq b$ for every $a \in A$ and every $b \in B$, there exists $c \in \mathbb{R}$ such that $a \leq c \leq b$ for every $a \in A$ and every $b \in B$.
 :::
 
 :::osservazione
@@ -190,8 +211,8 @@ In $\mathbb{Q}$ completeness **does not hold**. Let $A = \{x \in \mathbb{Q} : x 
 Let $P(n)$ be a statement that depends on a natural number $n$ and let $n_0 \in \mathbb{N}$. If
 $$
 \begin{cases}
-P(n_0) \ \text{è vera} \\[4pt]
-\text{per ogni } n \geq n_0, \ \text{se } P(n) \ \text{è vera allora } P(n+1) \ \text{è vera}
+P(n_0) \ \text{is true} \\[4pt]
+\text{for every } n \geq n_0, \ \text{if } P(n) \ \text{is true then } P(n+1) \ \text{is true}
 \end{cases}
 $$
 then $P(n)$ is true for *every* $n \geq n_0$. The first condition is called the **base case**, the second the **inductive step**; in the step, the statement $P(n)$ that is assumed true is called the **inductive hypothesis**. The principle is taken as a property of the set $\mathbb{N}$. It is used to prove identities, inequalities and divisibility properties that depend on a natural index, and every proof by induction is organized in the same two points: verification of the base case and verification of the step. The first applications are the formula for the sum of the first $n$ natural numbers and Bernoulli's inequality.
@@ -312,7 +333,7 @@ so a set with $n$ elements has $2^n$ **subsets** in total, since $\dbinom{n}{k}$
 :::definizione{#funzione titolo="Function, domain, codomain and range"}
 A function $f : A \to B$ is a rule that assigns to each element $x \in A$ *one and only one* element $f(x) \in B$. The set $A$ is the **domain**, $B$ is the **codomain**; the **range** is the set of values attained,
 $$
-f(A) = \{ y \in B : y = f(x) \ \text{per qualche}\ x \in A \} \subseteq B .
+f(A) = \{ y \in B : y = f(x) \ \text{for some}\ x \in A \} \subseteq B .
 $$
 The **graph** of $f$ is the set of points $(x, f(x))$ of the plane, as $x \in A$ varies. Since each $x$ corresponds to a single value, every vertical line $x = c$ with $c \in A$ meets the graph in *exactly* one point. In this course $A$ and $B$ are subsets of $\mathbb{R}$; limits, derivatives and integrals are defined for functions of this type, therefore domain, range and graph are the starting point of every following chapter.
 :::
@@ -344,7 +365,7 @@ On the graph, injectivity is read with **horizontal lines**: $f$ is injective if
 :::definizione{#funzione-inversa titolo="Inverse function"}
 If $f : A \to B$ is bijective, for every $y \in B$ there exists one and only one $x \in A$ with $f(x) = y$; the **inverse function** $f^{-1} : B \to A$ associates $y$ with this $x$. The following hold:
 $$
-f^{-1}(f(x)) = x \ \text{per ogni}\ x \in A, \qquad f(f^{-1}(y)) = y \ \text{per ogni}\ y \in B .
+f^{-1}(f(x)) = x \ \text{for every}\ x \in A, \qquad f(f^{-1}(y)) = y \ \text{for every}\ y \in B .
 $$
 The point $(a, b)$ belongs to the graph of $f$ *if and only if* $(b, a)$ belongs to the graph of $f^{-1}$, so the graph of $f^{-1}$ is the **reflection** of the graph of $f$ across the bisector $y = x$. When $f$ is injective but the codomain is larger than the range, the **codomain is restricted** to the range and the function so obtained is inverted. With this construction the roots, the logarithm and the inverse trigonometric functions of this chapter are defined.
 :::
@@ -505,7 +526,7 @@ x & 0 & \dfrac{\pi}{6} & \dfrac{\pi}{4} & \dfrac{\pi}{3} & \dfrac{\pi}{2} \\[8pt
 \hline
 \sin x & 0 & \dfrac{1}{2} & \dfrac{\sqrt{2}}{2} & \dfrac{\sqrt{3}}{2} & 1 \\[10pt]
 \cos x & 1 & \dfrac{\sqrt{3}}{2} & \dfrac{\sqrt{2}}{2} & \dfrac{1}{2} & 0 \\[10pt]
-\tan x & 0 & \dfrac{\sqrt{3}}{3} & 1 & \sqrt{3} & \text{n.d.}
+\tan x & 0 & \dfrac{\sqrt{3}}{3} & 1 & \sqrt{3} & \text{undefined}
 \end{array}
 $$
 These values, together with the symmetries and periodicity, make it possible to write in closed form the solutions of the trigonometric equations in the exercises.
@@ -582,7 +603,7 @@ $$
 x - 1 > 0 \\[4pt]
 4 - x^2 > 0
 \end{cases}
-\qquad\text{cioè}\qquad
+\qquad\text{that is}\qquad
 \begin{cases}
 x > 1 \\[4pt]
 -2 < x < 2

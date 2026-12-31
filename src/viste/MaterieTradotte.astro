@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { link, materieL } from '../i18n';
+import { GRUPPI_EN } from '../data/materie-en';
+import { GRUPPI_ES } from '../data/materie-es';
+interface Props { lingua: 'en' | 'es' }
+const { lingua } = Astro.props;
+const es = lingua === 'es';
+const materie = materieL(lingua).filter((m) => m.attiva);
+const gruppi = [...new Set(materie.map((m) => m.gruppo))];
+const G = es ? GRUPPI_ES : GRUPPI_EN;
+const descrizioni = {
+  [G.Università]: es ? 'Programas de matemáticas, física, economía e ingeniería con teoría y ejercicios resueltos por tema.' : 'Mathematics, physics, economics and engineering courses with theory and worked examples by topic.',
+  [G.Superiori]: es ? 'Matemáticas y física por curso escolar con explicaciones y ejercicios para los exámenes.' : 'Mathematics and physics by school year with explanations and practice for tests.',
+  [G.Concorsi]: es ? 'Cálculo y razonamiento lógico para las pruebas de las oposiciones en Italia.' : 'Calculations and logical reasoning for Italian civil service tests.',
+  [G['Percorso per principianti']]: es ? 'Cursos gratuitos para repasar las operaciones, las ecuaciones y las leyes básicas de la física.' : 'Free courses reviewing arithmetic, equations and fundamental laws of physics.',
+  [G['Semestre filtro']]: es ? 'Fundamentos de matemáticas y física para el semestre de selección de Medicina en Italia.' : 'Mathematics and physics foundations for the Italian medical school selection semester.',
+  [G['TOLC, OFA e test di ingresso']]: es ? 'Prepara las pruebas de acceso con repasos por tema, preguntas explicadas y simulacros.' : 'Prepare for admission tests with topic reviews, explained answers and mock exams.',
+};
+const titolo = es ? 'Todas las asignaturas' : 'All subjects';
+const sommario = es ? 'cursos con teoría, ejercicios resueltos y preguntas de repaso. En cada asignatura encontrarás el programa y las muestras disponibles.' : 'courses with theory, worked examples and review questions. Each subject page lists the syllabus and available previews.';
+---
+<Base titolo={titolo} lingua={lingua} descrizione={materie.length + ' ' + sommario} percorso={[{ titolo }]}>
+  <h1>{es ? 'Asignaturas, programas y ejercicios resueltos' : 'Subjects, syllabuses and worked examples'}</h1>
+  <p class="sommario">{materie.length} {sommario}</p>
+  <nav aria-label={es ? 'Itinerarios de estudio' : 'Study paths'}>
+    <ul>{gruppi.map((g, i) => <li><a href={`#gruppo-${i}`}>{g}</a></li>)}</ul>
+  </nav>
+  {gruppi.map((g, i) => <section aria-labelledby={`gruppo-${i}`}>
+    <h2 id={`gruppo-${i}`}>{g}</h2><p>{descrizioni[g]}</p>
+    <ul class="catalogo-materie">
+      {materie.filter((m) => m.gruppo === g).map((m) => <li>
+        <h3><a href={link(lingua, '/' + m.slug)}>{m.titolo}</a></h3>
+        <p>{m.descrizione}</p>
+        <p class="nota">{m.argomenti.length} {es ? 'capítulos' : 'chapters'} · {m.prezzo ? es ? 'Muestras gratuitas y acceso completo de pago' : 'Free previews and paid full access' : es ? 'Acceso gratuito' : 'Free access'}</p>
+      </li>)}
+    </ul>
+  </section>)}
+</Base>
+<style>
+  section { margin-top: 2.5rem; }
+  .catalogo-materie { padding: 0; list-style: none; }
+  .catalogo-materie > li { padding: 1.1rem 0; border-bottom: 1px solid var(--bordo, #ddd8cd); }
+  .catalogo-materie h3, .catalogo-materie p { margin: .35rem 0; }
+</style>

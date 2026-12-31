@@ -58,7 +58,7 @@ $$
 :::definizione{#campo-conservativo titolo="Conservative field and potential"}
 A vector field $F$ continuous on a connected open set $A$ is said to be **conservative** in $A$ if there *exists* a function $U : A \to \mathbb{R}$ of class $C^1$ such that
 $$
-\nabla U(x) = F(x) \qquad \text{per ogni } x \in A .
+\nabla U(x) = F(x) \qquad \text{for every } x \in A .
 $$
 The function $U$ is called a **potential** of $F$ in $A$. In the plane the condition means $U_x = F_1$ and $U_y = F_2$; in space one adds $U_z = F_3$. The property **depends on the set** $A$: the same field can be conservative on an open set and fail to be so on a larger open set, as the counterexample of the rotation field shows.
 :::
@@ -130,7 +130,7 @@ If $F = \nabla U$ on $A$ and $\gamma$ is a piecewise regular curve in $A$ from $
 :::definizione{#campo-irrotazionale titolo="Irrotational field (closed field)"}
 A field $F = (F_1, F_2)$ of class $C^1$ on an open set $A \subseteq \mathbb{R}^2$ is said to be **irrotational**, or **closed**, if
 $$
-\frac{\partial F_1}{\partial y}(x, y) = \frac{\partial F_2}{\partial x}(x, y) \qquad \text{per ogni } (x, y) \in A .
+\frac{\partial F_1}{\partial y}(x, y) = \frac{\partial F_2}{\partial x}(x, y) \qquad \text{for every } (x, y) \in A .
 $$
 In space the **curl** of a field $F = (F_1, F_2, F_3)$ of class $C^1$ is the vector field
 $$
@@ -193,9 +193,9 @@ Let $F$ be a field of class $C^1$ that is irrotational on a simply connected ope
 $$
 \begin{cases}
 \dfrac{\partial F_1}{\partial y} = \dfrac{\partial F_2}{\partial x} \ \text{in } A \\[10pt]
-A \ \text{semplicemente connesso}
+A \ \text{simply connected}
 \end{cases}
-\implies F \ \text{conservativo in } A .
+\implies F \ \text{conservative on } A .
 $$
 In the plane, for a domain whose boundary is a closed curve contained in $A$ together with the enclosed region, the proof follows from **Green's theorem**: the circulation is the double integral of $\dfrac{\partial F_2}{\partial x} - \dfrac{\partial F_1}{\partial y}$, which is the zero function, hence every circulation of this type is zero. The general proof requires homotopy theory and is omitted. The counterexample of the rotation field shows that the hypothesis on the domain *cannot* be removed; on an open set that is not simply connected the theorem gives no information and the analysis proceeds by direct computation of the circulations around the holes.
 :::

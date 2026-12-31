@@ -107,14 +107,14 @@ Heat exchanges occur only along the isotherms, at the same temperature as the re
 :::
 
 :::richiamo{titolo="Reversible adiabatic process of the ideal gas"}
-In a reversible adiabatic process of an ideal gas $T V^{\gamma - 1} = \text{costante}$ holds, with $\gamma = \dfrac{c_p}{c_V}$. See the topic on the first law of thermodynamics.
+In a reversible adiabatic process of an ideal gas $T V^{\gamma - 1} = \text{constant}$ holds, with $\gamma = \dfrac{c_p}{c_V}$. See the topic on the first law of thermodynamics.
 :::
 
 ::::teorema{#rendimento-di-carnot titolo="Efficiency of the Carnot cycle"}
 Let an ideal gas go through a Carnot cycle between the reservoirs at temperatures $T_1 > T_2$. Then
 $$
 \frac{Q_2}{Q_1} = -\frac{T_2}{T_1}
-\qquad\text{e}\qquad
+\qquad\text{and}\qquad
 \eta_C = 1 - \frac{T_2}{T_1} .
 $$
 The efficiency depends only on the temperatures of the two reservoirs, expressed in kelvins. For a Carnot engine between $T_1 = 800\,\mathrm{K}$ and $T_2 = 300\,\mathrm{K}$ one obtains $\eta_C = 1 - \dfrac{3}{8} = 0{,}625$. The first relation can be written $\dfrac{Q_1}{T_1} + \dfrac{Q_2}{T_2} = 0$, and from this form the Clausius inequality and entropy arise.
@@ -185,7 +185,7 @@ with the equality sign *only* for reversible engines. This relation is the pract
 :::definizione{#temperatura-termodinamica titolo="Thermodynamic temperature"}
 By Carnot's theorem the ratio $\dfrac{|Q_2|}{Q_1}$ is the same for all reversible engines between two reservoirs, and it therefore depends only on the reservoirs and on no property of the working fluid. The **thermodynamic temperature** is the scale defined by the relation
 $$
-\frac{T_2}{T_1} = \frac{|Q_2|}{Q_1} \qquad \text{(macchina reversibile tra } T_1 \text{ e } T_2\text{)} ,
+\frac{T_2}{T_1} = \frac{|Q_2|}{Q_1} \qquad \text{(reversible engine operating between } T_1 \text{ and } T_2\text{)} ,
 $$
 with the unit fixed by assigning $T = 273{,}16\,\mathrm{K}$ to the triple point of water. The scale does not depend on any thermometric substance. The **efficiency of the Carnot cycle** computed for the ideal gas shows that the ratio of the amounts of heat coincides with the ratio of the ideal-gas temperatures, therefore the two scales coincide and the kelvin of the gas thermometer is the thermodynamic kelvin.
 :::

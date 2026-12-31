@@ -147,14 +147,14 @@ Consider a thin spherical shell with center $O$, radius $R$ and mass $M$ uniform
 $$
 V(r) =
 \begin{cases}
--\,\dfrac{GM}{r} & \text{se } r > R \\[10pt]
--\,\dfrac{GM}{R} & \text{se } r < R
+-\,\dfrac{GM}{r} & \text{if } r > R \\[10pt]
+-\,\dfrac{GM}{R} & \text{if } r < R
 \end{cases}
 \qquad
 g(r) =
 \begin{cases}
-\dfrac{GM}{r^2} & \text{se } r > R \\[10pt]
-0 & \text{se } r < R
+\dfrac{GM}{r^2} & \text{if } r > R \\[10pt]
+0 & \text{if } r < R
 \end{cases}
 $$
 Outside, the shell attracts as if all its mass were concentrated at the center; inside, the field is zero. The theorem justifies using the distance from the center in the law of gravitation when the bodies are spheres, such as the planets, even if their sizes are not small compared with the distance.
@@ -177,8 +177,8 @@ Consider a solid sphere of radius $R$ and mass $M$ with uniform density, and let
 $$
 g(r) =
 \begin{cases}
-\dfrac{GM}{r^2} & \text{se } r \geq R \\[10pt]
-\dfrac{GM}{R^3}\,r & \text{se } r \leq R
+\dfrac{GM}{r^2} & \text{if } r \geq R \\[10pt]
+\dfrac{GM}{R^3}\,r & \text{if } r \leq R
 \end{cases}
 $$
 Outside, the sphere behaves like a point mass placed at the center; inside, the field grows linearly with $r$ and is zero at the center. The external result holds for every sphere whose density depends only on the distance from the center, so it applies to a good approximation to the Earth and the planets. For example, in the uniform model, halfway between the surface and the center of the Earth the field is $\dfrac{g_0}{2} = 4{,}9\,\mathrm{m/s^2}$.
@@ -346,7 +346,7 @@ For two vectors $\vec{u}$ and $\vec{v}$ forming the angle $\theta$ we have $|\ve
 ::::teorema{#seconda-legge-di-keplero titolo="Kepler's second law"}
 Let $m$ be a point mass subject only to the gravitational force of a mass $M$ at rest at the origin. Then the **angular momentum** $\vec{L} = \vec{r} \times m\vec{v}$ about the origin is constant, the motion takes place in the plane through the origin perpendicular to $\vec{L}$, and the area $A$ swept out by the position vector satisfies
 $$
-\frac{dA}{dt} = \frac{|\vec{L}|}{2m} = \text{costante} .
+\frac{dA}{dt} = \frac{|\vec{L}|}{2m} = \text{constant} .
 $$
 The quantity $\dfrac{dA}{dt}$ is the **areal velocity**. At the points of the orbit where the velocity is perpendicular to the position vector, perihelion and aphelion, we have $|\vec{L}| = m r v$, so
 $$

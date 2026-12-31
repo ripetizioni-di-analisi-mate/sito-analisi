@@ -289,7 +289,7 @@ Let $f(x)=ax^2+bx+c$ with $a\ne0$. The tangent parallel to the chord joining the
 Divide the change in ordinates by $v-u$ to get the chord's slope.
 $$
 \begin{aligned}
-m_{\mathrm{corda}}&=\frac{f(v)-f(u)}{v-u}\\[4pt]
+m_{\mathrm{chord}}&=\frac{f(v)-f(u)}{v-u}\\[4pt]
 &=\frac{(v-u)\bigl(a(v+u)+b\bigr)}{v-u}\\[4pt]
 &=a(v+u)+b.
 \end{aligned}

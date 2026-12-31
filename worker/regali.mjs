@@ -9,6 +9,10 @@
 //    aveva riscattato (worker/stripe-postvendita.mjs).
 // Prezzo: listino, con lo sconto dei pacchetti per più materie e i codici promozionali; il 10% del primo acquisto,
 // l'invito e le offerte personali non si applicano, perché riguardano il materiale di chi compra.
+import { MATERIE_EN } from '../src/data/materie-en.ts';
+import { MATERIE_ES } from '../src/data/materie-es.ts';
+import { NOMI_VIDEO_EN } from '../src/data/offerte-en.mjs';
+import { NOMI_VIDEO_ES } from '../src/data/offerte-es.mjs';
 import { componiEmail, inviaEmailResend, SITO_EMAIL } from './email.mjs';
 
 const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -32,8 +36,8 @@ const EMAIL = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/i;
 const GIORNI_MAX = 90;
 const oggiRoma = (t = Date.now()) =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(t);
-const dataLunga = (giorno) =>
-  new Intl.DateTimeFormat('it-IT', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(Date.parse(giorno + 'T12:00:00Z'));
+const dataLunga = (giorno, lingua = 'it') =>
+  new Intl.DateTimeFormat({ it: 'it-IT', en: 'en-GB', es: 'es-ES' }[lingua], { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(Date.parse(giorno + 'T12:00:00Z'));
 
 // Dati del regalo scritti nella pagina di acquisto. Restituisce { dati } oppure { errore }.
 export function leggiRegalo(input, adesso = Date.now()) {
@@ -65,7 +69,15 @@ export function leggiRegalo(input, adesso = Date.now()) {
 }
 
 // Riga del riepilogo su come arriva il regalo (email di conferma, biglietto, dashboard).
-export function fraseConsegna(d) {
+export function fraseConsegna(d, lingua = 'it') {
+  if (lingua === 'en') {
+    if (d.consegna !== 'email') return 'Give the recipient the code and link printed on this card.';
+    return d.giorno ? `Scheduled delivery to ${d.email} on the morning of ${dataLunga(d.giorno, lingua)}.` : `Immediate email delivery to ${d.email}.`;
+  }
+  if (lingua === 'es') {
+    if (d.consegna !== 'email') return 'Entrega al destinatario el código y el enlace de esta tarjeta.';
+    return d.giorno ? `Envío programado a ${d.email} la mañana del ${dataLunga(d.giorno, lingua)}.` : `Envío inmediato por correo a ${d.email}.`;
+  }
   if (d.consegna !== 'email') return 'Lo consegni tu: nel biglietto trovi il codice e il link da dare a chi lo riceve.';
   return d.giorno
     ? `Il sito scrive a ${d.email} la mattina del ${dataLunga(d.giorno)}.`
@@ -187,47 +199,91 @@ export async function inviaRegaliProgrammati(env, aDO) {
 
 // ---------- pagine e API ----------
 const risposta = (d, status = 200) => Response.json(d, { status, headers: { 'cache-control': 'private, no-store' } });
-const TESTI = {
-  inesistente: 'Questo codice non corrisponde a nessun regalo. Controlla di averlo scritto per intero.',
-  annullato: 'Questo regalo è stato annullato. Per informazioni scrivi a Carmine dalla pagina Contatti.',
-  riscattato: 'Questo regalo è già stato aperto con un altro account.',
-  posseduto: 'Nel tuo account c’è già tutto il materiale di questo regalo. Scrivi a Carmine dalla pagina Contatti per cambiarlo con un’altra materia.',
-  account: 'Accedi al tuo account per aprire il regalo.',
+const ERRORI = {
+  en: {
+    inesistente: 'We couldn’t find a gift for this code. Check that you entered the full code.',
+    annullato: 'This gift has been cancelled. Contact Carmine for more information.',
+    riscattato: 'This gift has already been redeemed by another account.',
+    posseduto: 'You already have all the materials in this gift. Contact Carmine to exchange it for another subject.',
+    account: 'Sign in to redeem your gift.',
+    vietato: 'Request not allowed.',
+  },
+  es: {
+    inesistente: 'No hay ningún regalo con este código. Comprueba que lo has escrito entero.',
+    annullato: 'Se ha cancelado este regalo. Escribe a Carmine para más información.',
+    riscattato: 'Ya se ha canjeado este regalo con otra cuenta.',
+    posseduto: 'Ya tienes todo el material de este regalo. Escribe a Carmine para cambiarlo por otra asignatura.',
+    account: 'Inicia sesión para canjear tu regalo.',
+    vietato: 'Solicitud no permitida.',
+  },
+  it: {
+    vietato: 'Richiesta non consentita.',
+    inesistente: 'Questo codice non corrisponde a nessun regalo. Controlla di averlo scritto per intero.',
+    annullato: 'Questo regalo è stato annullato. Per informazioni scrivi a Carmine dalla pagina Contatti.',
+    riscattato: 'Questo regalo è già stato aperto con un altro account.',
+    posseduto: 'Nel tuo account c’è già tutto il materiale di questo regalo. Scrivi a Carmine dalla pagina Contatti per cambiarlo con un’altra materia.',
+    account: 'Accedi al tuo account per aprire il regalo.',
+  },
 };
 
+// Cambiano soltanto i nomi mostrati. L’ordine, il messaggio del mittente e le abilitazioni restano invariati.
+function descrizioneRegalo(r, lingua) {
+  if (lingua === 'it') return { titolo: r.titolo, prodotti: r.prodotti };
+  const en = lingua === 'en';
+  // Le materie incluse nei video non sono prodotti acquistati separatamente.
+  const video = r.abilitazioni.filter((k) => k.startsWith('video-'));
+  const chiavi = video.length ? video : r.abilitazioni;
+  const prodotti = r.prodotti.map((originale, i) => {
+    const k = chiavi[i];
+    if (!k) return originale;
+    if (!video.length) return (en ? MATERIE_EN[k]?.titolo : MATERIE_ES[k]?.[0]) || originale;
+    const nome = (en ? NOMI_VIDEO_EN : NOMI_VIDEO_ES)[k.slice(6)];
+    return nome ? en ? `${nome} video course (in Italian)` : `Videocurso de ${nome} (en italiano)` : originale;
+  });
+  const titolo = prodotti.length === 1 ? prodotti[0]
+    : video.length ? en ? 'Video course bundle (in Italian)' : 'Paquete de videocursos (en italiano)'
+    : prodotti.length > 3 ? `${prodotti.length} ${en ? 'subjects' : 'asignaturas'}`
+    : new Intl.ListFormat(lingua).format(prodotti);
+  return { titolo: titolo || r.titolo, prodotti };
+}
+
 // Dove porta il regalo dopo l'apertura: la materia, il videocorso oppure l'account.
-function destinazione(r) {
+function destinazione(r, lingua) {
+  const pref = lingua === 'it' ? '' : '/' + lingua;
   const video = r.abilitazioni.find((k) => k.startsWith('video-'));
-  if (video) return '/account#videocorsi';
-  return r.abilitazioni.length === 1 ? '/' + r.abilitazioni[0] : '/account';
+  if (video) return pref + '/account#videocorsi';
+  return pref + (r.abilitazioni.length === 1 ? '/' + r.abilitazioni[0] : '/account');
 }
 
 // h = { aDO, utenteCollegato, leggiCookie, leggiToken }
 export async function gestisciRegali(req, env, p, h) {
   const url = new URL(req.url);
   if (p === '/admin/regali') return paginaAdmin(req, env, h);
+  const richiesta = url.searchParams.get('l');
+  const lingua = richiesta === 'es' || richiesta === 'en' ? richiesta : 'it';
+  const TESTI = ERRORI[lingua];
   if (p === '/api/regalo' && req.method === 'GET') {
     const codice = normalizzaCodiceRegalo(url.searchParams.get('c'));
     const { r } = codice ? await h.aDO(env, '/regalo-leggi', { codice }) : {};
     if (!r) return risposta({ errore: TESTI.inesistente, stato: 'inesistente' }, 404);
     const io = await h.utenteCollegato(env, req).catch(() => null);
     return risposta({
-      codice: mostraCodiceRegalo(r.codice), stato: r.stato, titolo: r.titolo, prodotti: r.prodotti,
+      codice: mostraCodiceRegalo(r.codice), stato: r.stato, ...descrizioneRegalo(r, lingua),
       da: r.dati.da, a: r.dati.a, messaggio: r.dati.messaggio,
       // chi ha pagato vede anche come arriva il regalo (pagina del biglietto)
-      mio: io?.email === r.da_email ? { consegna: fraseConsegna(r.dati), inviato: Boolean(r.inviato) } : undefined,
-      aperto: r.stato === 'riscattato' && io?.email === r.riscattato_da ? destinazione(r) : undefined,
+      mio: io?.email === r.da_email ? { consegna: fraseConsegna(r.dati, lingua), inviato: Boolean(r.inviato) } : undefined,
+      aperto: r.stato === 'riscattato' && io?.email === r.riscattato_da ? destinazione(r, lingua) : undefined,
     });
   }
   if (p === '/api/regalo/riscatta' && req.method === 'POST') {
     if (req.headers.get('origin') !== url.origin || req.headers.get('sec-fetch-site') === 'cross-site')
-      return risposta({ errore: 'Richiesta non consentita.' }, 403);
+      return risposta({ errore: TESTI.vietato }, 403);
     const io = await h.utenteCollegato(env, req).catch(() => null);
     if (!io) return risposta({ errore: TESTI.account, accedi: true }, 401);
     const c = await req.json().catch(() => ({}));
     const esito = await h.aDO(env, '/regalo-riscatta', { codice: c?.codice, email: io.email });
     if (!esito.ok) return risposta({ errore: TESTI[esito.errore] || TESTI.inesistente, stato: esito.errore }, esito.errore === 'inesistente' ? 404 : 409);
-    return risposta({ ok: true, titolo: esito.r.titolo, destinazione: destinazione(esito.r) });
+    return risposta({ ok: true, titolo: descrizioneRegalo(esito.r, lingua).titolo, destinazione: destinazione(esito.r, lingua) });
   }
   return null;
 }

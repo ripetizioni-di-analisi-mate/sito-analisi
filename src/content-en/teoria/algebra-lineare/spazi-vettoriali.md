@@ -40,8 +40,8 @@ Let $V$ be a vector space and let $W \subseteq V$. Then $W$ is a subspace of $V$
 $$
 \begin{cases}
 0 \in W \\[4pt]
-u + v \in W \quad \text{per ogni } u, v \in W \\[4pt]
-\lambda u \in W \quad \text{per ogni } u \in W, \ \lambda \in \mathbb{R}
+u + v \in W \quad \text{for every } u, v \in W \\[4pt]
+\lambda u \in W \quad \text{for every } u \in W, \ \lambda \in \mathbb{R}
 \end{cases}
 $$
 The criterion reduces the verification of the axioms to three checks. To rule out that $W$ is a subspace, a counterexample to *one* of the three conditions is sufficient, and the quickest one to check is $0 \in W$.

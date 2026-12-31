@@ -153,7 +153,7 @@ The masses are constant, so differentiating with respect to time the definition 
 Let a system of particles have constant total mass $M$ and let $\vec{F}_{\mathrm{est}}$ be the resultant of the external forces only. Then
 $$
 \frac{d\vec{P}}{dt} = \vec{F}_{\mathrm{est}},
-\qquad\text{cioè}\qquad
+\qquad\text{that is}\qquad
 M\,\vec{a}_{cm} = \vec{F}_{\mathrm{est}} .
 $$
 This equation is the **linear momentum balance** for systems of particles. The center of mass moves like a particle of mass $M$ acted on by the resultant of the external forces, whatever the internal forces are. For example, the center of mass of a projectile that explodes in flight keeps following the parabola it would have followed without the explosion, until a fragment touches the ground, because the forces of the explosion are internal and the resultant of the external forces remains the total weight $M\vec{g}$.
@@ -187,9 +187,9 @@ A projectile is launched from horizontal ground and, neglecting air resistance, 
 ::::teorema{#conservazione-quantita-di-moto titolo="Conservation of momentum"}
 Let a system of particles be such that the resultant of the external forces is zero at every instant of a time interval. Then over that interval the total momentum is constant:
 $$
-\vec{P} = \sum_i m_i\,\vec{v}_i = \text{costante},
+\vec{P} = \sum_i m_i\,\vec{v}_i = \text{constant},
 \qquad
-\vec{v}_{cm} = \text{costante} .
+\vec{v}_{cm} = \text{constant} .
 $$
 A system on which no external forces act is called **isolated**, and conservation holds in particular for isolated systems. The law does not require knowledge of the internal forces, which in collisions and explosions are complicated and unknown; it is enough to equate the total momentum before and after the interaction. Internal forces can dissipate energy, therefore the total kinetic energy can change even when $\vec{P}$ is conserved.
 

@@ -7,14 +7,21 @@ import katex from 'katex';
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { argomentoL, materiaL, link } from '../i18n';
-import { eserciziarioDi, esercizi as tuttiGliEsercizi, parteLibera } from '../lib/eserciziario';
+import { testiEserciziario } from '../lib/testi-eserciziario.mjs';
+import { nomeEserciziario, eserciziarioDi, esercizi as tuttiGliEsercizi, parteLibera } from '../lib/eserciziario';
 import FiltroLivelli from '../components/FiltroLivelli.astro';
 import TeoriaEsercizio from '../components/TeoriaEsercizio.astro';
 import { nomiLivelli, tacche, type Livello } from '../lib/livelli-esercizi';
 
-interface Props { materia: string; argomento: string }
-const { materia, argomento } = Astro.props;
-const lingua = 'it';
+interface Props { materia: string; argomento: string; lingua?: 'it' | 'en' | 'es' }
+const { materia, argomento, lingua = 'it' } = Astro.props;
+const nome = nomeEserciziario(lingua);
+const testo = testiEserciziario(lingua);
+const L = {
+  it: { esercizi: 'esercizi', guide: 'Esercizi guida', guida: 'Esercizio guida', passi: 'svolto passo per passo', risultato: 'Risultato' },
+  en: { esercizi: 'exercises', guide: 'Worked examples', guida: 'Example', passi: 'step-by-step solution', risultato: 'Answer' },
+  es: { esercizi: 'ejercicios', guide: 'Ejercicios guiados', guida: 'Ejercicio guiado', passi: 'resuelto paso a paso', risultato: 'Resultado' },
+}[lingua];
 const arg = argomentoL(lingua, materia, argomento);
 const dati = eserciziarioDi(materia, argomento)!;
 const base = `/${materia}/${argomento}`;
@@ -26,7 +33,8 @@ const conFormule = (t: string) => t.split(/(\$\$[\s\S]+?\$\$|\$[^$]+\$)/g).map((
   /^\$\$[\s\S]+\$\$$/.test(x) ? formula(x.slice(2, -2), true) : /^\$[^$]+\$$/.test(x) ? formula(x.slice(1, -1), false) : protetto(x)).join('');
 
 // Esercizi guida: due per paragrafo, resi con gli stessi blocchi delle schede svolte.
-const guide = (await getCollection('eserciziario')).filter((v) => v.id.startsWith(`${materia}/${argomento}/`));
+const raccolta = { it: 'eserciziario', en: 'eserciziario_en', es: 'eserciziario_es' } as const;
+const guide = (await getCollection(raccolta[lingua])).filter((v) => v.id.startsWith(`${materia}/${argomento}/`));
 const guidePer: Record<string, { n: number; Content: any }[]> = {};
 for (const v of guide) {
   const [, , paragrafo, n] = v.id.split('/');
@@ -36,6 +44,12 @@ for (const elenco of Object.values(guidePer)) elenco.sort((a, b) => a.n - b.n);
 
 const tutti = tuttiGliEsercizi(dati);
 const nGuide = guide.length;
+const corso = materiaL(lingua, materia).titolo;
+const descrizione = {
+  it: `${tutti.length} esercizi con il risultato e ${nGuide} esercizi guida svolti su ${arg.titolo}, ${corso}: divisi per parte del programma e per livello.`,
+  en: `${arg.titolo} · ${corso}. Explore ${tutti.length} exercises with answers and ${nGuide} worked examples, organised by topic and difficulty.`,
+  es: `${arg.titolo} · ${corso}. Practica con ${tutti.length} ejercicios con resultado y ${nGuide} ejercicios guiados, organizados por tema y nivel.`,
+}[lingua];
 const conteggi = { 1: 0, 2: 0, 3: 0 } as Record<Livello, number>;
 for (const e of tutti) conteggi[e.l]++;
 const nomiLiv = nomiLivelli(materia, lingua);
@@ -47,14 +61,14 @@ const I = {
 const due = (n: number) => String(n).padStart(2, '0');
 ---
 <Base
-  titolo={`${arg.titolo} · Eserciziario`}
-  descrizione={`${tutti.length} esercizi con il risultato e ${nGuide} esercizi guida svolti su ${arg.titolo}, ${materiaL(lingua, materia).titolo}: divisi per parte del programma e per livello.`}
-  seo={{ soloQuestaLingua: true, noindex: true }}
-  percorso={[{ titolo: arg.breve, href: link(lingua, `${base}/teoria`) }, { titolo: 'Eserciziario' }]}
+  titolo={`${arg.titolo} · ${nome}`}
+  descrizione={descrizione}
+  seo={{ noindex: true }}
+  percorso={[{ titolo: arg.breve, href: link(lingua, `${base}/teoria`) }, { titolo: nome }]}
   materia={materia} argomento={argomento} sezione="eserciziario"
   lingua={lingua}
 >
-  <h1 class="ez-lettori">{arg.titolo} · Eserciziario</h1>
+  <h1 class="ez-lettori">{arg.titolo} · {nome}</h1>
   <div class="ez" data-materia={materia} data-argomento={argomento}>
     <FiltroLivelli materia={materia} lingua={lingua} conteggi={conteggi} modo="filtra" contenitore=".ez" />
 
@@ -67,8 +81,8 @@ const due = (n: number) => String(n).padStart(2, '0');
           <details open={k === 0}>
             <summary class="ez-par-riga">
               <span class="ez-par-num">{due(k + 1)}</span>
-              <h2>{p.titolo}</h2>
-              <span class="ez-par-conta">{nPar} esercizi</span>
+              <h2>{testo.titolo(p.titolo)}</h2>
+              <span class="ez-par-conta">{nPar} {L.esercizi}</span>
               <span class="ez-frec" set:html={I.giu} />
             </summary>
             <div class="ez-par-corpo">
@@ -76,10 +90,10 @@ const due = (n: number) => String(n).padStart(2, '0');
 
               {guidePer[p.slug]?.length > 0 && (
                 <div class="ez-guide" id={`guida-${p.slug}`}>
-                  <p class="ez-et">Esercizi guida</p>
+                  <p class="ez-et">{L.guide}</p>
                   {guidePer[p.slug].map(({ n, Content }) => (
                     <details class="ez-guida">
-                      <summary><span class="ez-guida-ic" set:html={I.foglio} />Esercizio guida {n}<small>svolto passo per passo</small><span class="ez-frec" set:html={I.giu} /></summary>
+                      <summary><span class="ez-guida-ic" set:html={I.foglio} />{L.guida} {n}<small>{L.passi}</small><span class="ez-frec" set:html={I.giu} /></summary>
                       <div class="testo-studio">{libera ? <Content /> : <ez-riservato><Content /></ez-riservato>}</div>
                     </details>
                   ))}
@@ -88,23 +102,23 @@ const due = (n: number) => String(n).padStart(2, '0');
 
               {p.gruppi.map((g) => (
                 <div class="ez-gruppo">
-                  <p class="ez-consegna" set:html={conFormule(g.consegna)} />
+                  <p class="ez-consegna" set:html={conFormule(testo.consegna(g.consegna))} />
                   <ol class="ez-lista">
                     {g.esercizi.map((e) => (
                       <li class="ez-es" id={`esercizio-${e.n}`} data-n={e.n} data-livello={e.l}>
                         <details name={`ez-${p.slug}`}>
                           <summary class="ez-riga">
                             <span class="ez-num">{e.n}</span>
-                            <span class="ez-testo" set:html={conFormule(e.t)} />
+                            <span class="ez-testo" set:html={conFormule(testo.traccia(e.t))} />
                             <span class="lv-et"><Fragment set:html={tacche(e.l)} /><span>{nomiLiv[e.l - 1]}</span></span>
                             <span class="ez-frec" set:html={I.giu} />
                           </summary>
                           {/* Parte solo esercitativa (scelta di Carmine del 26/12/2026): aprendo l'esercizio si legge il risultato, senza casella della risposta. */}
                           <div class="ez-corpo">
-                            <p class="ez-et ez-ris-et">Risultato</p>
-                            <div class="ez-ris">{libera ? <Fragment set:html={formula(e.r, true)} /> : <ez-riservato><Fragment set:html={formula(e.r, true)} /></ez-riservato>}</div>
+                            <p class="ez-et ez-ris-et">{L.risultato}</p>
+                            <div class="ez-ris">{libera ? <Fragment set:html={formula(testo.formula(e.r), true)} /> : <ez-riservato><Fragment set:html={formula(testo.formula(e.r), true)} /></ez-riservato>}</div>
                             {guidePer[p.slug]?.length > 0 && (
-                              <div class="ez-aiuti"><a class="ez-aiuto" href={`#guida-${p.slug}`}><Fragment set:html={I.foglio} />Esercizi guida</a></div>
+                              <div class="ez-aiuti"><a class="ez-aiuto" href={`#guida-${p.slug}`}><Fragment set:html={I.foglio} />{L.guide}</a></div>
                             )}
                           </div>
                         </details>

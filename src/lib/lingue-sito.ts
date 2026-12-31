@@ -1,3 +1,4 @@
+import { coppieEserciziario } from './eserciziario';
 import { VIDEOCORSI } from '../data/videocorsi';
 import { STUDIO_GUIDATO } from '../data/studio-guidato.mjs';
 import { FORMULARI_ES } from '../data/formulari';
@@ -50,8 +51,13 @@ const pagine = Object.fromEntries(LINGUE_CATALOGO.map((lingua) => [lingua, new S
 ])])) as Record<LinguaCatalogo, Set<string>>;
 
 for (const path of ['/formulari', '/teoremi', '/definizioni', '/domande-a-tempo', '/acquisto',
-  '/pacchetti', '/videocorsi', ...VIDEOCORSI.map((v) => '/videocorsi/' + v.slug), '/invito', '/offerta', '/livelli-e-punti', '/lega', '/404',
-  '/compatibilita', '/prenota', '/prenota/confermata', '/prenota/gestisci', '/corsi-di-gruppo', '/corsi-di-gruppo/la-tua-iscrizione']) pagine.es.add(path);
+  '/post-instagram', '/privacy', '/termini', '/rimborsi', '/recesso', '/corso-dal-vivo', '/corso-dal-vivo/iscrizione',
+  '/pacchetti', '/videocorsi', ...VIDEOCORSI.map((v) => '/videocorsi/' + v.slug), '/invito', '/offerta', '/livelli-e-punti', '/lega', '/duelli', '/404',
+  '/compatibilita', '/guida-esame', '/regalo', '/regalo/biglietto', '/prenota', '/prenota/confermata', '/prenota/gestisci', '/corsi-di-gruppo', '/corsi-di-gruppo/la-tua-iscrizione']) pagine.es.add(path);
+for (const path of ['/materie', '/recensioni', '/gratis', '/ripetizioni-analisi', '/concorsi', '/concorsi/simulazione']) pagine.es.add(path);
+for (const m of ['tolc-i', 'tolc-e', 'tolc-s', 'tiec', 'test-bocconi', 'matematica-concorsi', 'logica-concorsi']) {
+  if (pagine.es.has('/' + m)) pagine.es.add(`/${m}/pratica`);
+}
 for (const m of MATERIE_ES_COMPLETE) {
   if (!pagine.es.has('/' + m)) continue;
   for (const path of [
@@ -61,6 +67,11 @@ for (const m of MATERIE_ES_COMPLETE) {
     `/${m}/teoremi`, `/${m}/simulazione`, `/${m}/esercizi-svolti-gratuiti`,
     `/${m}/${RIPASSO}/domande`, `/${m}/${RIPASSO_OGGI}/domande`,
   ]) pagine.es.add(path);
+}
+for (const { materia, argomento } of coppieEserciziario()) {
+  if (pagine.es.has('/' + materia) && MATERIE_ES_COMPLETE.includes(materia)) {
+    pagine.es.add(`/${materia}/${argomento}/eserciziario`);
+  }
 }
 export function paginaLocalizzata(lingua: LinguaCatalogo, path: string) {
   if (pagine[lingua].has(path)) return true;

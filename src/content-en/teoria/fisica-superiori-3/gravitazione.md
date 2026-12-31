@@ -226,9 +226,9 @@ negative relative to zero at infinity. The system is called **bound**.
 
 The **minimum escape speed** is the minimum speed with which a body directed outwards can reach infinite distance, where its speed tends to zero. Atmosphere, obstacles and further thrust are neglected. At infinity $U=0$ and $K=0$, so one sets $E=0$, that is, $\dfrac12mv^2=\dfrac{GMm}{r}$, which gives
 $$
-v_{\mathrm{fuga}}=\sqrt{\frac{2GM}{r}}.
+v_{\mathrm{escape}}=\sqrt{\frac{2GM}{r}}.
 $$
-At a given radius escape speed is $\sqrt2$ times circular speed, because it requires twice the kinetic energy of circular motion. With positive initial energy, a kinetic energy equal to $E$ remains at infinity and the speed tends to a nonzero value $v_\infty$; from $\dfrac12mv^2-\dfrac{GMm}{r}=\dfrac12mv_\infty^2$ one obtains $v^2=v_{\mathrm{fuga}}^2+v_\infty^2$. For example, with $v_{\mathrm{fuga}}=8\,\mathrm{km/s}$ and $v_\infty=6\,\mathrm{km/s}$ the required speed is $v=\sqrt{64+36}\,\mathrm{km/s}=10\,\mathrm{km/s}$. With negative energy the body cannot reach infinite distance.
+At a given radius escape speed is $\sqrt2$ times circular speed, because it requires twice the kinetic energy of circular motion. With positive initial energy, a kinetic energy equal to $E$ remains at infinity and the speed tends to a nonzero value $v_\infty$; from $\dfrac12mv^2-\dfrac{GMm}{r}=\dfrac12mv_\infty^2$ one obtains $v^2=v_{\mathrm{escape}}^2+v_\infty^2$. For example, with $v_{\mathrm{escape}}=8\,\mathrm{km/s}$ and $v_\infty=6\,\mathrm{km/s}$ the required speed is $v=\sqrt{64+36}\,\mathrm{km/s}=10\,\mathrm{km/s}$. With negative energy the body cannot reach infinite distance.
 
 A **geostationary** orbit is an orbit that keeps the satellite always above the same point of the Earth's surface. For this reason the orbit is:
 - circular;
