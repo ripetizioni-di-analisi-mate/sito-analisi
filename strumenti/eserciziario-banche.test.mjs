@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import katex from 'katex';
 import { compilaBanca } from '../src/lib/banca-eserciziario.mjs';
 
-const pulisci = s => s.replace(/\\text\{[^{}]*\}/g, '\\text{}').replace(/\s/g, '');
+const pulisci = s => s.replace(/(\d)\{,\}(?=\d)/g, '$1.').replace(/\\text\{[^{}]*\}/g, '\\text{}').replace(/\s/g, '');
 function controlla(tex) {
   katex.renderToString(tex, { strict: false, throwOnError: true, displayMode: true });
   assert.doesNotMatch(tex, /[\x00-\x08\x0b-\x1f]|NaN|undefined/);
@@ -63,3 +63,23 @@ for (const path of percorsi) {
     }
   });
 }
+
+test('Virgole decimali e separatori delle coordinate nelle tre lingue', () => {
+  function dati({parte,gruppo,es,guida}) {
+    for (const slug of ['prima','seconda']) {
+      const t = 'Calcolare $2{,}5t$.|Calculate $2{,}5t$.|Calcular $2{,}5t$.';
+      parte(slug,'Prova|Test|Prueba',['a']);
+      gruppo(t);
+      es(1,'(1,2{,}5)','(1,2{,}5)');
+      for(const k of [1,2]) guida(t,['x=2{,}5',String(k),'x=2{,}5'],t);
+    }
+  }
+  for(const [lingua,num] of [['it','2{,}5'],['en','2.5'],['es','2{,}5']]) {
+    const {gruppi:[g], guide:[guida]} = compilaBanca(dati, lingua).paragrafi[0];
+    assert.ok(g.consegna.includes(num));
+    assert.ok(guida.domanda.includes(num) && guida.spiegazione.includes(num));
+    assert.equal(guida.passaggi[0], 'x='+num);
+    assert.equal(g.esercizi[0].t, '$$(1,'+num+')$$');
+    assert.equal(g.esercizi[0].r, '(1,'+num+')');
+  }
+});

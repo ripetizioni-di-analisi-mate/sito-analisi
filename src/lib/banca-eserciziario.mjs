@@ -5,17 +5,20 @@ export function compilaBanca(scrivi, lingua = 'it') {
   if (indice < 0) throw new Error('Lingua sconosciuta: ' + lingua);
   const paragrafi = [];
   let p, g, n = 0;
+  // Nei dati fisici la virgola decimale è protetta da parentesi graffe.
+  // Le virgole che separano coordinate, indici e intervalli rimangono invariate.
+  const decimali = s => lingua === 'en' ? s.replace(/(\d)\{,\}(?=\d)/g, '$1.') : s;
   function localizza(valore) {
     const v = Array.isArray(valore) ? valore : valore.split(/\|(?=(?:[^$]*\$[^$]*\$)*[^$]*$)/);
     if (v.length !== 3 || v.some(s => typeof s !== 'string' || !s.trim())) {
       throw new Error('Traduzione incompleta: ' + valore);
     }
-    return v[indice].trim();
+    return decimali(v[indice].trim());
   }
   function formula(valore) {
     const s = Array.isArray(valore) ? localizza(valore) : String(valore).trim();
     if (!s || /\$|undefined|NaN|\[object Object\]/.test(s)) throw new Error('Formula non valida: ' + s);
-    return s;
+    return decimali(s);
   }
   scrivi({
     parte(slug, titolo, teoria) {
