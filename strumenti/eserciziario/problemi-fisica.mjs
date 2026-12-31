@@ -1,0 +1,48 @@
+// I dati della traccia e quelli sostituiti nella formula provengono dalla stessa riga.
+// Ogni serie ha sei tracce. L'eventuale settima riga è riservata alla guida svolta.
+const T=String.raw;
+const numero=(x,ris=false)=>{
+  if(!Number.isFinite(x)) throw Error('Grandezza non finita');
+  if(!x)return '0';
+  if(x<0)return '-'+numero(-x,ris);
+  const a=Number(x.toPrecision(ris?3:12));
+  if(a<0.001||a>=10000){
+    const [m,e]=a.toExponential().split('e');
+    return T`${m.replace('.','{,}')}\cdot10^{${Number(e)}}`;
+  }
+  return String(a).replace('.','{,}');
+};
+const unita=u=>u?u==='°'?T`^\circ`:T`\,\mathrm{${u}}`:'';
+const righe=xs=>xs.length===1?xs[0]:T`\begin{gathered}${xs.join(T`\\`)}\end{gathered}`;
+const coppie=xs=>xs.length<3?xs:[xs.slice(0,2).join(T`,\quad `),xs.slice(2).join(T`,\quad `)];
+export function problemi({guida,gruppo,es}){
+  // Ogni colonna dei dati è una serie di sette misure, una per riga.
+  const col=(s,f=1)=>s.split(' ').map(x=>Number((Number(x)*f).toPrecision(12)));
+  const serie=(liv,testo,campi,uscita,calcolo,legge,formula,nota)=>{
+    const [simbolo,u]=uscita.split(':');
+    const dati=campi.map(([campo,x])=>{
+      const [nome,un]=campo.split(':');
+      if(!nome||x.length!==7)throw Error('Dati incompleti per '+campo);
+      return {nome,un,x};
+    });
+    gruppo(testo);
+    for(let i=0;i<6+(nota?1:0);i++){
+      const valori=dati.map(d=>d.x[i]);
+      const valore=calcolo(...valori);
+      const risultato=simbolo+(Number(valore.toPrecision(3))===Number(valore.toPrecision(12))?'=':T`\simeq `)+numero(valore,true)+unita(u);
+      const elementi=dati.map(({nome,un},j)=>nome+'='+numero(valori[j])+unita(un));
+      const linee=elementi.length<3?[elementi.join(T`,\quad `)]:coppie(elementi);
+      if(i<6)es(liv,righe(linee),risultato);
+      else {
+        const letterale=formula.replaceAll('9{,}81',' g ').replaceAll('6{,}67\\cdot10^{-11}',' G ').replace(/@(\d)/g,(_,n)=>dati[n-1].nome);
+        const numerica=formula.replace(/@(\d)/g,(_,n)=>{
+          const x=valori[n-1],s=numero(x);
+          if(dati[n-1].un==="°")return s+unita("°");
+          return x<0||s.includes('cdot')?'('+s+')':s;
+        });
+        guida(testo,[...linee,legge,simbolo+'='+letterale,simbolo+'='+numerica+unita(u),risultato],nota);
+      }
+    }
+  };
+  return {serie,col};
+}
