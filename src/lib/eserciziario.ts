@@ -1,15 +1,17 @@
 // Eserciziario del capitolo (26/12/2026, richiesta di Carmine): per ogni parte del programma due esercizi guida svolti
-// e decine di esercizi con il risultato e la verifica della risposta, in tre livelli, come in un libro di testo.
+// e decine di esercizi con il risultato, in tre livelli, come in un libro di testo.
 // Dati: src/data/eserciziario/<materia>/<argomento>.json, scritti e verificati con strumenti/eserciziario/.
 // Esercizi guida: collezione «eserciziario», src/content/eserciziario/<materia>/<argomento>/<paragrafo>/<n>.md.
 import type { Livello } from './livelli-esercizi';
+import { compilaBanca } from './banca-eserciziario.mjs';
 import { compilaChiave } from '../../worker/valuta.mjs';
 import { PARTI_LIBERE_ESERCIZIARIO, PUNTI_ESERCIZIARIO } from '../data/eserciziario-regole.mjs';
 
 export type CasellaChiave = { e: string; t: string; v: unknown; opzioni?: string[]; fisso?: boolean; var?: string | string[]; ordine?: boolean };
 export interface EsercizioE { n: number; l: Livello; t: string; r: string; chiave?: { campi: CasellaChiave[] } }
 export interface GruppoE { consegna: string; esercizi: EsercizioE[] }
-export interface ParagrafoE { slug: string; titolo: string; teoria: string[]; scheda: number | null; gruppi: GruppoE[] }
+export interface GuidaE { domanda: string; passaggi: string[]; spiegazione: string }
+export interface ParagrafoE { slug: string; titolo: string; teoria: string[]; scheda: number | null; gruppi: GruppoE[]; guide?: GuidaE[] }
 export interface Eserciziario { paragrafi: ParagrafoE[] }
 
 const file = import.meta.glob('../data/eserciziario/*/*.json', { eager: true, import: 'default' }) as Record<string, Eserciziario>;
@@ -19,10 +21,34 @@ for (const [percorso, dati] of Object.entries(file)) {
   TUTTI[`${materia}/${nome.replace(/\.json$/, '')}`] = dati;
 }
 
+// Come per la teoria, le serie hanno una sola sorgente. URL e accesso restano quelli del corso acquistato.
+const comuni = new Map<string, string>();
+for (const a of ['successioni-e-serie-di-funzioni', 'serie-di-potenze', 'serie-di-fourier']) {
+  comuni.set('analisi-3/' + a, 'analisi-2/' + a);
+}
+for (const [dest, origine] of comuni) TUTTI[dest] = TUTTI[origine];
+export const origineGuide = (id: string) => comuni.get(id) ?? id;
+
+// Le banche con esempi e consegne nelle tre lingue vengono elaborate solo nella build statica.
+const banche = new Map<string, Parameters<typeof compilaBanca>[0]>();
+if (import.meta.env.SSR) {
+  const moduli = import.meta.glob('../../strumenti/eserciziario/corsi/*/*.mjs', { eager: true, import: 'default' });
+  for (const [path, scrivi] of Object.entries(moduli)) {
+    const id = path.split('/').slice(-2).join('/').replace(/\.mjs$/, '');
+    if (id in TUTTI) throw new Error('Doppia sorgente per ' + id);
+    banche.set(id, scrivi);
+    TUTTI[id] = compilaBanca(scrivi);
+  }
+}
+
 // Le intestazioni e le linguette usano lo stesso nome in ogni vista.
 export const nomeEserciziario = (lingua: string) => lingua === 'en' ? 'Workbook' : lingua === 'es' ? 'Cuaderno de ejercicios' : 'Eserciziario';
 
-export const eserciziarioDi = (materia: string, argomento: string): Eserciziario | undefined => TUTTI[`${materia}/${argomento}`];
+export function eserciziarioDi(materia: string, argomento: string, lingua = 'it'): Eserciziario | undefined {
+  const id = materia + '/' + argomento;
+  const banca = banche.get(id);
+  return banca && lingua !== 'it' ? compilaBanca(banca, lingua) : TUTTI[id];
+}
 export const haEserciziario = (materia: string, argomento: string) => `${materia}/${argomento}` in TUTTI;
 export const coppieEserciziario = () => Object.keys(TUTTI).map((k) => { const [materia, argomento] = k.split('/'); return { materia, argomento }; });
 export const esercizi = (e: Eserciziario) => e.paragrafi.flatMap((p) => p.gruppi.flatMap((g) => g.esercizi));
