@@ -182,7 +182,9 @@ const due = (n: number) => String(n).padStart(2, '0');
   .ez-guida > .testo-studio { padding: 0.2rem 1.1rem 1rem; border-top: 1px solid var(--riga); background: #fff; border-radius: 0 0 12px 12px; }
 
   /* Esercizi con il risultato. */
-  .ez-gruppo + .ez-gruppo { margin-top: 1.5rem; }
+  /* Se il livello selezionato esclude l'intero gruppo, nascondi anche la consegna. */
+  .ez-gruppo:not(:has(.ez-es:not([hidden]))) { display: none; }
+  .ez-gruppo:has(.ez-es:not([hidden])) ~ .ez-gruppo { margin-top: 1.5rem; }
   .ez-consegna { margin: 0 0 0.5rem; font: 600 0.98rem/1.45 var(--ui); color: var(--inchiostro); }
   .ez-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--riga) 75%, transparent); }
   .ez-es { margin: 0; border-bottom: 1px solid color-mix(in srgb, var(--riga) 75%, transparent); scroll-margin-top: 5rem; }
