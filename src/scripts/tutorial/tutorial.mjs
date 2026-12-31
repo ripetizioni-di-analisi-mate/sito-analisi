@@ -166,10 +166,16 @@ export function apri(versione = 'a') {
 const aree = () => [...document.querySelectorAll('.percorsi-home a')].map((a) => ({
   id: a.hash.slice(1), nome: a.querySelector('strong')?.textContent.trim(), sotto: a.querySelector('small')?.textContent.trim(), icona: a.querySelector('.icona-percorso')?.outerHTML || '',
 })).filter((a) => materieDi(a.id).length);
+// Nelle superiori la scheda dice solo «1° anno»: davanti va il sottogruppo (Matematica o Fisica).
+const nomeDi = (li) => {
+  const nome = li.querySelector('h3')?.textContent.trim() || '';
+  const sotto = li.closest('.sottogruppo')?.querySelector('.nome-sottogruppo h3')?.textContent.trim();
+  return /^\d/.test(nome) && sotto ? `${sotto} ${nome}` : nome;
+};
 const materieDi = (id) => {
   const viste = new Set();
   return [...(document.getElementById(id)?.querySelectorAll('li[data-materia]:not(.in-preparazione)') || [])]
-    .map((li) => ({ slug: li.dataset.materia, nome: li.querySelector('h3')?.textContent.trim(), colore: li.style.getPropertyValue('--accento') }))
+    .map((li) => ({ slug: li.dataset.materia, nome: nomeDi(li), colore: li.style.getPropertyValue('--accento') }))
     .filter((m) => !viste.has(m.slug) && viste.add(m.slug));
 };
 function scegliArea() {
@@ -215,7 +221,8 @@ function vai(s, verso = 1) {
   const t = tappe[s.n];
   if (!t) return finale(s);
   if (qui() !== t.pagina(s)) { cambiaPagina(t.pagina(s)); return; }
-  if (!s.capitolo) Object.assign(s, { capitolo: materiaDellaPagina()?.capitolo });
+  // Scelta dalla home: il capitolo di esempio si conosce solo qui e va salvato prima di cambiare pagina.
+  if (!s.capitolo) { s.capitolo = materiaDellaPagina()?.capitolo; salva(s); }
   t.prima?.(s);
   const elementi = t.cerca(s).filter(Boolean);
   // Una parte che la materia non ha (per esempio lo Studio guidato in preparazione) si salta.
@@ -343,7 +350,7 @@ function finale(s) {
   const prova = TUTORIAL.chi === 'gm' && rad.classList.contains('conto-gm');
   const daComprare = Boolean(sblocca && (prova || p?.getClientRects().length));
   mostraScheda('apertura tu-finale', `${TASTO_X}
-    <h2 id="tu-titolo" tabindex="-1">Comincia da ${testo(s.nome)}</h2>
+    <h2 id="tu-titolo" tabindex="-1">Comincia da ${testo(materiaDellaPagina()?.nome || s.nome)}</h2>
     <p>${daComprare ? testo(p.querySelector('p').textContent.trim()) : collegato() ? 'Il materiale è già aperto nel tuo account.' : 'Questa materia è gratuita: per aprirla tutta basta l’account.'}</p>
     <a class="tu-si" href="${testo(inizio)}" data-tu="fine">${daComprare ? 'Inizia con l’anteprima gratuita' : 'Inizia dal primo capitolo'}${icona('avanti')}</a>
     ${daComprare ? `<a class="tu-compra" href="${testo(sblocca.getAttribute('href'))}" data-tu="fine">${icona('lucchetto')}${testo(sblocca.textContent.trim())}</a>
