@@ -61,7 +61,6 @@ const cliente = String.raw`function () {
   function disegnaElenco() {
     main.dataset.spazio = vista;
     const fuoco = D.activeElement?.closest?.('.riga')?.dataset.email;
-    lettura.remove(); // il riquadro aperto non si ridisegna: si sposta
     lista.innerHTML = righe.length ? '<ul>' + righe.map(riga).join('') + '</ul>' + (altre ? '<p><button type="button" class="secondario" id="altre">Mostra altre</button></p>' : '')
       : '<p class="vuoto">' + (q ? 'Nessun risultato per «' + esc(q) + '».' : vista === 'nuove' ? 'Nessuna mail da leggere.' : 'L’archivio è vuoto.') + '</p>';
     colloca();
@@ -70,9 +69,6 @@ const cliente = String.raw`function () {
   function colloca() {
     main.classList.toggle('aperta', Boolean(C));
     for (const b of lista.querySelectorAll('.riga')) b.setAttribute('aria-expanded', b.dataset.email === C?.email);
-    const mia = C && lista.querySelector('[data-email="' + CSS.escape(C.email) + '"]')?.parentElement;
-    if (main.dataset.stile === 'a' && mia) mia.append(lettura); else $('#spazi').append(lettura);
-    lettura.hidden = !C && main.dataset.stile !== 'b';
     if (!C) lettura.innerHTML = '<p class="vuoto">' + (righe.length ? 'Tocca una riga per leggere la conversazione.' : '') + '</p>';
   }
   async function carica(da = 0) {
@@ -113,7 +109,6 @@ const cliente = String.raw`function () {
   }
   const prossima = () => vista !== 'nuove' ? null : righe.find((r) => r.email !== C?.email && !finite.has(r.email));
   async function apri(email) {
-    if (C?.email === email && main.dataset.stile === 'a') { C = null; colloca(); return; }
     C = { email }; q_ = null; B = vuota(); colloca();
     lettura.innerHTML = '<p class="vuoto">Caricamento…</p>';
     const d = await chiedi('conversazione', { email });
@@ -299,13 +294,11 @@ button.secondario{background:transparent;color:var(--verde)}button.pericolo{colo
 .bozza,.bozza .corpo{display:flex;flex-direction:column;gap:12px}.bozza{background:var(--tenue);border-radius:12px;padding:14px 16px}.fila.larga{justify-content:space-between}.bozza label{font-weight:700}.bozza p{margin:0}.bozza .avviso{font-size:15px}.attesa{font-weight:600;color:var(--verde)}
 textarea{font:inherit;font-size:16px;line-height:1.5;width:100%;min-height:180px;resize:vertical;border:1px solid var(--orlo);border-radius:8px;padding:12px 14px;background:var(--campo);color:inherit}
 .bozza input{font:inherit;font-size:16px;flex:1 1 220px;min-width:0;border:1px solid var(--orlo);border-radius:999px;padding:6px 15px;background:var(--campo);color:inherit}
-main[data-stile=a] #lettura{border-top:1px solid var(--filo);background:var(--fondo)}main[data-stile=a] :is(.torna,#lettura h2){display:none}
-main[data-stile=c] #lettura{background:var(--carta);border:1px solid var(--filo);border-radius:12px}main[data-stile=c].aperta :is(#lista,#cerca){display:none}
-main[data-stile=b] #lettura{background:var(--carta);border:1px solid var(--filo);border-radius:12px}
-@media(min-width:761px){main[data-stile=b] #spazi{display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);gap:14px;align-items:start}main[data-stile=b] #lista{max-height:var(--alta,70vh);overflow-y:auto}
-main[data-stile=b] .riga{grid-template-columns:minmax(0,1fr) auto}main[data-stile=b] .nome{order:1}main[data-stile=b] .quando{order:2}main[data-stile=b] .mail{order:3}main[data-stile=b] .segno{order:4;text-align:right}main[data-stile=b] .torna{display:none}}
+#lettura{background:var(--carta);border:1px solid var(--filo);border-radius:12px}
+@media(min-width:761px){#spazi{display:grid;grid-template-columns:minmax(260px,34%) minmax(0,1fr);gap:14px;align-items:start}#lista{max-height:var(--alta,70vh);overflow-y:auto}
+.riga{grid-template-columns:minmax(0,1fr) auto}.nome{order:1}.quando{order:2}.mail{order:3}.segno{order:4;text-align:right}.torna{display:none}}
 @media(max-width:760px){.riga{grid-template-columns:minmax(0,1fr) auto;padding:12px 14px}.nome{order:1}.quando{order:2}.mail{order:3}.segno{order:4;text-align:right}.testata .ultima{margin-left:0}#cerca{max-width:none}
-main[data-stile=b].aperta :is(#lista,#cerca),main[data-stile=b]:not(.aperta) #lettura{display:none}.chat li{max-width:94%}#lettura{padding:14px}}
+main.aperta :is(#lista,#cerca),main:not(.aperta) #lettura{display:none}.chat li{max-width:94%}#lettura{padding:14px}}
 .stato{background:var(--carta);border:1px solid var(--filo);border-radius:12px;padding:12px 16px;margin:0 0 14px}.stato h2{font-size:20px;margin:2px 0 10px}.stato h3{font-size:16px;margin:16px 0 4px}.stato form{margin:0}
 .numeri{display:flex;flex-wrap:wrap;gap:8px 26px;margin:4px 0 0}.numeri b{font-family:Georgia,serif;font-size:22px;font-weight:600;margin-right:6px}
 .riga-stato{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0}.et{font-size:13px;font-weight:600;color:var(--verde);background:var(--tenue);border-radius:999px;padding:2px 10px}.et.spento{color:var(--grigio)}
@@ -315,15 +308,15 @@ main[data-stile=b].aperta :is(#lista,#cerca),main[data-stile=b]:not(.aperta) #le
 @media(prefers-color-scheme:dark){.dentro{color-scheme:dark;--fondo:#141b1a;--carta:#192120;--testo:#e6ebe8;--grigio:#a3aeab;--filo:#2b3533;--verde:#8fd0c5;--tenue:#1c2b29;--rosso:#e3826f;--campo:#141b1a;--orlo:#3a4a47}
 .dentro button:not(.secondario,.riga,.testata button){background:#2f6f68;border-color:#2f6f68}.dentro button.pieno{background:#8a4a3a;border-color:#8a4a3a}.dentro button.pericolo.secondario{border-color:#6b433a}.dentro .avviso{background:#33291b;border-color:#6b5533}}`;
 
-// d = { vista, posta, memoria, istruzioni, maxMemoria, maxRisposta, indirizzo, saluto (HTML del riquadro «Il saluto»), stile }
+// d = { vista, posta, memoria, istruzioni, maxMemoria, maxRisposta, indirizzo, saluto (HTML del riquadro «Il saluto») }
 export function paginaPosta(d) {
   const linguetta = (v, testo, n) => `<button type="button" data-vista="${v}"${n === undefined ? ' class="ultima"' : ''}>${testo}${n === undefined ? '' : `<span data-n="${v}">${n}</span>`}</button>`;
   return new Response(`<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>Risposte degli studenti</title><style>${CSS}</style><script>if(self!==top)document.documentElement.classList.add('dentro')</script></head><body><main data-stile="${d.stile}">
+<meta name="robots" content="noindex"><title>Risposte degli studenti</title><style>${CSS}</style><script>if(self!==top)document.documentElement.classList.add('dentro')</script></head><body><main>
 <p class="piccolo solo-fuori"><a href="/admin/sito#risposte">← Dashboard</a></p><h1 class="solo-fuori">Risposte degli studenti</h1>
 <div class="testata" role="group" aria-label="Posta">${linguetta('nuove', 'Nuove mail', d.posta.nuove)}${linguetta('archivio', 'Archivio', d.posta.archivio)}${linguetta('impostazioni', 'Impostazioni')}</div>
 <section id="posta"><input type="search" id="cerca" maxlength="80" placeholder="Cerca un nome o un indirizzo" aria-label="Cerca un nome o un indirizzo" autocomplete="off">
-<div id="spazi"><div id="lista"></div><section id="lettura" aria-label="Conversazione" hidden></section></div></section>
+<div id="spazi"><div id="lista"></div><section id="lettura" aria-label="Conversazione"></section></div></section>
 <section id="impostazioni" hidden>${d.saluto}
 <section class="stato memoria" id="memoria"><h2>Memoria dell’IA</h2><p class="piccolo quante">${d.istruzioni ? d.istruzioni === 1 ? '1 istruzione' : d.istruzioni + ' istruzioni' : 'vuota'}</p>
 <p class="piccolo"><label for="testo-memoria">Opus 5.6 la rilegge prima di scrivere ogni risposta. Un’istruzione per riga: come rispondere, che cosa proporre, informazioni che sul sito non ci sono. Per toglierne una cancella la riga.</label></p>

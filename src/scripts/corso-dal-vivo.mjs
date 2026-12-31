@@ -47,7 +47,7 @@ function spiega(i) {
   const c = i.corso, q = i.quadro, parti = [];
   if (q.nonPagate) parti.push((es ? `${lezioni(q.nonPagate)} de ${euro(q.prezzo)} ${q.nonPagate === 1 ? 'pendiente' : 'pendientes'} de pago` : `${lezioni(q.nonPagate)} da ${euro(q.prezzo)} non ancora ${q.nonPagate === 1 ? 'pagata' : 'pagate'}`));
   const att = q.arretrate?.daPagare || 0;
-  if (att) { const n = Math.round(att / (q.arretrate.prezzo || 12)); parti.push((es ? `${lezioni(n)} ${n === 1 ? 'anterior' : 'anteriores'} por desbloquear` : `${n} ${n === 1 ? 'lezione precedente' : 'lezioni precedenti'} da sbloccare`)); }
+  if (att) { const n = q.arretrate.oreAttesa || Math.round(att / (q.arretrate.prezzo || 12)); parti.push((es ? `${lezioni(n)} ${n === 1 ? 'anterior' : 'anteriores'} por desbloquear` : `${n} ${n === 1 ? 'lezione precedente' : 'lezioni precedenti'} da sbloccare`)); }
   if (!parti.length && es) return q.credito ? `Tienes ${lezioni(q.credito)} ${q.credito === 1 ? 'pagada' : 'pagadas'} por adelantado. Se descontará una cada vez que tengas clase.` : 'No tienes clases pendientes de pago.';
   if (!parti.length) return q.credito ? `Hai ${lezioni(q.credito)} già ${q.credito === 1 ? 'pagata' : 'pagate'}: a ogni lezione ne scala una.` : 'Nessuna lezione da pagare.';
   return maiuscola(parti.join(testo(' e ', ' y '))) + '.';
@@ -193,13 +193,13 @@ function precedenti(i) {
   let chiuso = false;
   try { chiuso = !chieste.length && localStorage.getItem(chiaveContinua(i)) === String(p.length); } catch { /* niente */ }
   const righe = p.map((l) => `<li${l.richiesta ? ' class="chiesta"' : ''}><label>
-    ${l.richiesta ? `<span class="cdv-attesa-b">${testo('In attesa del bonifico', 'Transferencia pendiente')}</span>` : `<input type="checkbox" value="${esc(l.id)}">`}
+    ${l.richiesta ? `<span class="cdv-attesa-b">${testo('In attesa del bonifico', 'Transferencia pendiente')}</span>` : `<input type="checkbox" value="${esc(l.id)}" data-ore="${l.ore || 1}">`}
     <span class="cdv-pn">${l.n ?? ''}</span><span class="cdv-pt">${l.contenuto ? esc(l.contenuto) : testo('Lezione', 'Clase')}<small>${esc(quandoLezione(l))}</small></span></label></li>`).join('');
   const nota = es
-    ? (libere.length ? `El curso ya había empezado cuando te inscribiste. Elige las clases que quieras desbloquear por ${euro(i.prezzoArretrata)} cada una o continúa donde estás. Tendrás acceso a los vídeos y los PDF en cuanto pagues las clases elegidas.` : 'Paga las clases que has elegido junto con el saldo que aparece arriba. En cuanto se registre el pago, podrás acceder a los vídeos y los PDF.')
-    : (libere.length ? `Il corso era già iniziato quando ti sei iscritto. Scegli le lezioni da sbloccare, ${euro(i.prezzoArretrata)} l'una, oppure continua da dove sei. Le lezioni scelte si aprono, con video e PDF, appena sono pagate.` : 'Le lezioni scelte si aprono, con video e PDF, appena sono pagate. Si pagano con il saldo qui sopra.');
+    ? (libere.length ? `El curso ya había empezado cuando te inscribiste. Elige las clases que quieras desbloquear, a ${euro(i.prezzoArretrata)} por cada hora, o continúa donde estás. Tendrás acceso a los vídeos y los PDF en cuanto pagues las clases elegidas.` : 'Paga las clases que has elegido junto con el saldo que aparece arriba. En cuanto se registre el pago, podrás acceder a los vídeos y los PDF.')
+    : (libere.length ? `Il corso era già iniziato quando ti sei iscritto. Scegli le lezioni da sbloccare, ${euro(i.prezzoArretrata)} per ogni ora, oppure continua da dove sei. Le lezioni scelte si aprono, con video e PDF, appena sono pagate.` : 'Le lezioni scelte si aprono, con video e PDF, appena sono pagate. Si pagano con il saldo qui sopra.');
   return `<section class="cdv-prec"${chiuso ? ' data-chiuso' : ''}>
-    <div class="cdv-prec-testa"><b>${testo('Lezioni prima della tua iscrizione', 'Clases anteriores a tu inscripción')}</b><span>${lezioni(p.length)}</span></div>
+    <div class="cdv-prec-testa"><b>${testo('Lezioni prima della tua iscrizione', 'Clases anteriores a tu inscripción')}</b><span>${lezioni(oreLezioni(p))}</span></div>
     <button type="button" class="cdv-prec-mostra" data-mostra>${testo('Mostra', 'Mostrar')}</button>
     <div class="cdv-prec-corpo">
       <p class="cdv-nota">${nota}</p>
@@ -218,10 +218,11 @@ function attivaPrecedenti(contenitore, i, dopo) {
   const tasto = box.querySelector('[data-sblocca]');
   const scelte = () => caselle.filter((c) => c.checked);
   const aggiorna = () => {
-    const n = scelte().length;
+    // le lezioni si contano a ore, come i loro numeri («16+17» sono due)
+    const n = scelte().reduce((s, c) => s + Number(c.dataset.ore), 0);
     if (tasto) { tasto.disabled = !n; tasto.textContent = n ? `${testo('Sblocca', 'Desbloquear')} ${lezioni(n)} · ${euro(n * prezzo)}` : testo('Scegli le lezioni', 'Elige las clases'); }
     const t = box.querySelector('[data-tutte]');
-    if (t) t.textContent = n === caselle.length ? testo('Togli la selezione', 'Quitar la selección') : testo('Seleziona tutte', 'Seleccionar todas');
+    if (t) t.textContent = scelte().length === caselle.length ? testo('Togli la selezione', 'Quitar la selección') : testo('Seleziona tutte', 'Seleccionar todas');
   };
   caselle.forEach((c) => c.addEventListener('change', aggiorna));
   box.querySelector('[data-tutte]')?.addEventListener('click', () => { const tutte = scelte().length < caselle.length; caselle.forEach((c) => { c.checked = tutte; }); aggiorna(); });
@@ -250,7 +251,7 @@ function attivaPrecedenti(contenitore, i, dopo) {
     });
   };
   tasto?.addEventListener('click', () => {
-    const n = scelte().length;
+    const n = scelte().reduce((s, c) => s + Number(c.dataset.ore), 0);
     chiedi((es ? `Has elegido ${lezioni(n)}. Al confirmar, el importe se añadirá al saldo que aparece arriba. Tendrás acceso en cuanto se registre el pago.` : `Sblocchi ${lezioni(n)}. Dopo la conferma si aggiungono al saldo qui sopra: le lezioni si aprono appena sono pagate.`), testo('Conferma', 'Confirmar'),
       '/api/aula/sblocca', { lezioni: scelte().map((c) => c.value) });
   });

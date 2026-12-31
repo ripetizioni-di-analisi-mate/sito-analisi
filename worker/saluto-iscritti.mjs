@@ -146,6 +146,11 @@ function salutoInviato(o, email, nome) {
   return { quando, testo: paragrafi((mio || TESTO_SALUTO).testo, { nome: String(nome || '').trim().split(/\s+/)[0] }).join('\n\n'), cambiato: Boolean(mio && mio.quando > quando) };
 }
 
+// I solleciti di pagamento dell'Aula (worker/aula-solleciti.mjs): le risposte a quelle email arrivano qui, quindi si vedono nella conversazione.
+const sollecitiMandati = (o, email) => o.righe(`SELECT s.canale, s.importo, s.creato FROM aula_solleciti s JOIN aula_studenti a ON a.id = s.studente
+  WHERE lower(a.email) = ? ORDER BY s.creato`, email).map((s) => ({ mio: true, avviso: true, quando: Date.parse(s.creato), posto: 0,
+  testo: `Sollecito di pagamento ${s.canale === 'whatsapp' ? 'preparato su WhatsApp' : 'via email'}: ${String(s.importo).replace('.', ',')} € da saldare.` }));
+
 // ---------- conversazioni: una per indirizzo, con le mail dello studente e le risposte di Carmine ----------
 const POSTA_PAGINA = 50;
 const indirizzo = (x) => String(x || '').trim().toLowerCase();
@@ -182,7 +187,7 @@ function conversazione(o, chi) {
     materie: o.riga('SELECT COUNT(*) AS n FROM abilitazioni WHERE email = ?', email)?.n || 0,
     saluto: salutoInviato(o, email, u?.nome),
     messaggi: [...mail.map((m) => ({ mio: false, quando: m.quando, posto: m.id, testo: m.testo, nuova: !m.gestita })),
-      ...mie.map((m) => ({ mio: true, quando: m.quando, posto: m.su + 0.5, testo: m.testo }))].sort(inOrdine),
+      ...mie.map((m) => ({ mio: true, quando: m.quando, posto: m.su + 0.5, testo: m.testo })), ...sollecitiMandati(o, email)].sort(inOrdine),
     // Fotografia della conversazione: con l'invio torna indietro, così non si risponde a un messaggio non ancora letto.
     ultima: mail.at(-1).id, inviate: mie.length, aperta: mail.some((m) => !m.gestita),
   };
@@ -469,7 +474,7 @@ export async function gestisciRisposte(req, env, p, h) {
   const dati = await h.aDO(env, '/saluto-elenco', {});
   const posta = await h.aDO(env, '/saluto-posta', { vista: vista === 'archivio' ? 'archivio' : 'nuove' });
   return paginaPosta({ vista, posta, memoria: dati.memoria, istruzioni: righeDi(dati.memoria).length, maxMemoria: MAX_MEMORIA, maxRisposta: MAX_RISPOSTA,
-    indirizzo: INDIRIZZO_RISPOSTE, saluto: riquadroSaluto(dati, esito), stile: ['a', 'b', 'c'].includes(url.searchParams.get('stile')) ? url.searchParams.get('stile') : 'b' });
+    indirizzo: INDIRIZZO_RISPOSTE, saluto: riquadroSaluto(dati, esito) });
 }
 
 const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

@@ -214,6 +214,16 @@ test('la conversazione comincia dal saluto mandato, con il suo testo', async (t)
   assert.deepEqual((await b.vedi()).saluto, { quando: 1000, testo: 'Testo nuovo per Giulia', cambiato: true });
 });
 
+test('nella conversazione c’è anche il sollecito di pagamento a cui lo studente risponde', async (t) => {
+  const b = banco(t); await b.mail();
+  b.db.prepare("INSERT INTO aula_studenti (id, email, nome, cognome) VALUES ('st1', 'giulia@esempio.test', 'Giulia', 'Bianchi')").run();
+  b.db.prepare("INSERT INTO aula_solleciti (id, studente, corsi, canale, importo, creato) VALUES ('x1', 'st1', '[]', 'email', 80, '2026-01-01T10:00:00.000Z')").run();
+  const c = await b.vedi();
+  assert.deepEqual(c.messaggi.map((m) => m.testo), ['Sollecito di pagamento via email: 80 € da saldare.', 'Ciao, sugli integrali sono indietro.']);
+  assert.equal(c.inviate, 0);
+  assert.equal((await b.manda('Ciao Giulia')).ok, true);
+});
+
 test('le risposte inviate prima delle conversazioni restano, copiate una volta sola', async (t) => {
   const b = banco(t); await b.mail();
   b.db.prepare("UPDATE saluto_risposte SET risposta = 'Risposta vecchia', risposta_il = quando + 1000, gestita = quando + 1000").run();

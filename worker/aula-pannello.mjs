@@ -3,6 +3,7 @@
 // mondo dei Gruppi con elenco e dettaglio (come la B), a tutto schermo. Dati da /admin/aula/api/quadro, azioni da /admin/aula/api/<azione>.
 // Il codice del browser è la funzione `cliente`, inserita come sorgente: il bundler può inserire chiamate a __name,
 // che la pagina definisce vuote.
+import { strumentiSolleciti } from './aula-solleciti.mjs';
 
 const CSS = `
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -119,6 +120,9 @@ textarea{height:auto;padding:10px 12px}.griglia2{display:grid;grid-template-colu
 .copia{display:flex;align-items:center;gap:10px;background:#f6f7f9;border-radius:12px;padding:10px 12px;margin-top:8px;word-break:break-all;font-weight:600}
 dialog{border:0;border-radius:18px;padding:20px;max-width:460px;width:calc(100% - 32px)}dialog::backdrop{background:rgba(15,23,42,.35)}
 dialog h2{margin:0 0 6px;font-size:18px}dialog.largo{max-width:660px}
+.so-striscia{display:flex;justify-content:space-between;align-items:center;gap:10px}.so-striscia .tasto{flex:none}
+.so-l{max-height:min(270px,34vh);overflow:auto;border:1px solid #e2e8f0;border-radius:12px}dialog label.so-r,.so-r{display:flex;align-items:center;gap:12px;margin:0;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#0f172a;font-weight:400;cursor:pointer}.so-l .so-r:last-child{border:0}.so-r input{width:16px;height:16px;flex:none;margin:0}.so-r .t1{flex:1;min-width:0;display:flex;flex-direction:column}.so-r b{font-size:14px}.so-r small{font-size:12px;color:#64748b}.so-r.no{opacity:.55;cursor:default}
+.so-ant{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5;color:#475569;background:#f6f7f9;border-radius:10px;padding:10px 12px;margin:8px 0 0;max-height:150px;overflow:auto}.so-tasti{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .pagl{display:inline-flex;align-items:center;gap:2px;height:24px;border-radius:12px;background:#f1f5f9;color:#475569;font-size:11.5px;font-weight:600;flex:none;white-space:nowrap}
 .pagl button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px 0 4px;border-radius:12px}
 .pagl button.imp{padding:0 8px 0 2px;text-decoration:underline dotted;text-underline-offset:2px}
@@ -263,6 +267,7 @@ export function paginaPannello() {
 <dialog id="dlg"></dialog>
 <dialog id="visore" class="visore" aria-label="Video e PDF della lezione"></dialog>
 <script>var __name = function (f) { return f; };
+var SOL = (${strumentiSolleciti.toString()})();
 (${cliente.toString()})();</script>
 </body></html>`;
 }
@@ -333,12 +338,12 @@ function cliente() {
   }
   const oreTel = (r) => '<span class="solo-tel"><small style="display:block;font-weight:600;color:#334155;white-space:nowrap">' + testoOre(orePag(r)) + (orePag(r) === 1 ? ' pagata' : ' pagate') + '</small></span>';
   // Ore da saldare accanto al saldo (22/12/2026, Carmine: «oltre al saldo devono uscire anche quante lezioni corrispettive
-  // devono essere saldate»). `ore` = ore contate non ancora saldate; `prec` = lezioni precedenti chieste dallo studente e non ancora pagate.
-  const precAttesa = (r) => (r.arretrate ? Math.max(0, (r.arretrate.richieste || 0) - (r.arretrate.n || 0)) : 0);
+  // devono essere saldate»). `ore` = ore contate non ancora saldate; `prec` = ore delle lezioni precedenti chieste dallo studente e non ancora pagate.
+  const precAttesa = (r) => ((r.arretrate && r.arretrate.oreAttesa) || 0);
   const contaLez = (r) => (r.soloPrec ? { ore: 0, prec: precAttesa(r) } : { ore: r.nonPagate || 0, prec: precAttesa(r) });
   const sommaLez = (l) => l.reduce((s, r) => { const c = contaLez(r); return { ore: s.ore + c.ore, prec: s.prec + c.prec }; }, { ore: 0, prec: 0 });
   function testoLez(c) {
-    if (!c.ore && c.prec) return c.prec + (c.prec === 1 ? ' lezione precedente' : ' lezioni precedenti');
+    if (!c.ore && c.prec) return testoOre(c.prec) + (c.prec === 1 ? ' precedente' : ' precedenti');
     return testoOre(c.ore) + (c.prec ? ' + ' + c.prec + (c.prec === 1 ? ' precedente' : ' precedenti') : '');
   }
   // Saldo e, sotto, le ore a cui corrisponde: sempre tutti e due, anche a zero. Nelle tabelle le lezioni
@@ -658,7 +663,7 @@ function cliente() {
   function vIndividuali() {
     const tutti = individuali();
     const lista = filtra(tutti);
-    let h = kpi(tutti.filter((r) => !inattivo(r) || r.daPagare > 0)) + barraFiltri(tutti);
+    let h = kpi(tutti.filter((r) => !inattivo(r) || r.daPagare > 0)) + barraFiltri(tutti) + strisciaSoll('individuali');
     if (!tutti.length) return h + '<div class="scatola vuoto">Nessuno studente individuale. In «+ Nuovo studente» trovi il link da mandare ai ragazzi: si registrano da soli e la scheda nasce da sola.</div>';
     h += '<div class="scatola tabella"><table class="t"><thead><tr><th scope="col" style="width:27%">Studente</th><th scope="col" class="solo-pc">Ore</th><th scope="col" class="solo-pc">Ultima lezione</th><th scope="col">Pagamento</th><th scope="col">Saldo</th><th scope="col">Azioni</th></tr></thead><tbody>';
     h += lista.slice(0, S.mostra).map((r) => {
@@ -669,7 +674,8 @@ function cliente() {
         + '<td>' + chipPagamento(r) + '</td><td>' + saldoRiga(r) + '</td>'
         + '<td><div class="azioni">' + (co?.meet ? '<a class="ico" data-stop href="/admin/aula/entra/' + r.corso + '" target="_blank" rel="noopener" aria-label="Entra in lezione" title="Entra in lezione">' + ICO.meet + '</a>' : '')
         + '<a class="ico" data-stop href="' + esc(linkWa(r, r.daPagare > 0 ? messaggio(r) : '')) + '" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">' + ICO.wa + '</a>'
-        + (dovutoOra(r) > 0 ? '<button class="tasto p" data-act="paga" data-a="' + r.corso + '" data-b="' + r.studente + '" data-c="' + r.daPagare + '">Pagato</button>' : '') + '</div></td></tr>';
+        + (dovutoOra(r) > 0 ? '<button class="tasto p" data-act="paga" data-a="' + r.corso + '" data-b="' + r.studente + '" data-c="' + r.daPagare + '">Pagato</button>' : '')
+        + (r.daPagare > 0 ? '<button class="tasto chiaro p" data-act="sollecita-uno" data-a="' + r.studente + '" data-b="' + r.corso + '" title="' + esc(testoUltimo(r.studente)) + '">Sollecita</button>' : '') + '</div></td></tr>';
     }).join('') + '</tbody></table>' + (lista.length ? '' : '<p class="vuoto">Nessuno in questo filtro.</p>') + '</div>';
     h += '<div class="piede"><span>' + Math.min(lista.length, S.mostra) + ' di ' + lista.length + '</span>' + (lista.length > S.mostra ? '<button class="tasto chiaro p" data-act="altri">Mostra altri ' + (lista.length - S.mostra) + '</button>' : '') + '</div>';
     return h;
@@ -700,7 +706,7 @@ function cliente() {
         + '<div class="num4"><div><b>' + c.lezioniFatte + '</b><span>ore di lezione</span></div><div><b>' + attiviI.length + '</b><span>iscritti attivi</span></div><div><b>' + nonContate + '</b><span>' + (nonContate === 1 ? 'lezione non contata' : 'lezioni non contate') + '</span></div>'
         + '<div style="' + (debito(c) > 0 ? 'background:#fdecec' : '') + '"><b style="color:' + (debito(c) > 0 ? '#b91c1c' : '#166534') + '">' + euro(debito(c)) + '</b><span>da incassare</span>'
         + '<span class="n4l"' + (debito(c) > 0 ? '' : ' style="color:#64748b;font-weight:400"') + '>' + testoLez(sommaLez(c.iscritti.filter((i) => dovutoOra(i) > 0))) + '</span></div></div>'
-        + '<div class="linguette">' + [['iscritti', 'Iscritti'], ['lezioni', 'Lezioni'], ['pagamenti', 'Pagamenti'], ['usciti', 'Usciti · ' + usciti.length]].map(([k, t]) => '<button class="' + (S.tabGruppo === k ? 'sel' : '') + '" data-act="tab" data-a="' + k + '">' + t + '</button>').join('') + '</div>';
+        + strisciaSoll(c.id) + '<div class="linguette">' + [['iscritti', 'Iscritti'], ['lezioni', 'Lezioni'], ['pagamenti', 'Pagamenti'], ['usciti', 'Usciti · ' + usciti.length]].map(([k, t]) => '<button class="' + (S.tabGruppo === k ? 'sel' : '') + '" data-act="tab" data-a="' + k + '">' + t + '</button>').join('') + '</div>';
       if (S.tabGruppo === 'iscritti' || S.tabGruppo === 'usciti') h += tabellaIscritti(c, S.tabGruppo === 'iscritti' ? attiviI : usciti)
         + (S.tabGruppo === 'iscritti' ? '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="tasto chiaro p" data-act="gruppo-gia" data-a="' + c.id + '">+ Studente che seguo già</button></div>' : '');
       else if (S.tabGruppo === 'lezioni') h += '<div>' + (c.recenti.map(rigaLezione).join('') || '<p class="vuoto">Nessuna lezione.</p>') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="tasto chiaro p" data-act="aggiungi-lezione" data-a="' + c.id + '">+ Lezione fatta fuori dall’aula</button><button class="tasto chiaro p" data-act="storico-lezioni" data-a="' + c.id + '">+ Lezioni fatte prima dell’Aula</button>'
@@ -784,7 +790,7 @@ function cliente() {
       + esc([r.materia, (r.dalSito ? 'dal sito, il ' : 'dal tuo link, il ') + data(r.iscritto), euro(r.prezzo) + ' a lezione'].filter(Boolean).join(' · ')) + (r.senzaMeet ? ' · <span style="color:#b91c1c">stanza di Meet non creata: aggiungila dalla sua scheda</span>' : '') + '</small></div>'
       + '<button class="tasto p" data-act="link-visto" data-a="' + r.corso + '" data-b="' + r.studente + '">Va bene così</button><button class="tasto chiaro p" data-act="link-rimuovi" data-a="' + r.corso + '" data-b="' + r.studente + '">Rimuovi</button></div>').join('') + '</div>';
     const lista = (t, l) => '<h2 class="sez">' + t + '</h2><div class="scatola">' + (l.map(rigaBreve).join('') || '<p class="vuoto">Nessuno.</p>') + '</div>';
-    h += lista('In ritardo', rossi) + lista('Devono pagare', gialli);
+    h += strisciaSoll('tutti') + lista('In ritardo', rossi) + lista('Devono pagare', gialli);
     const arretrate = tutte.filter((r) => r.arretrate && r.arretrate.daPagare > 0 && r.colore !== 'giallo' && r.colore !== 'rosso');
     if (arretrate.length) h += lista('Lezioni precedenti da pagare', arretrate.map((r) => ({ ...r, daPagare: r.arretrate.daPagare, soloPrec: true })));
     const avvisi = tutte.filter((r) => r.assenze >= Q.regole.assenzeAvviso && r.stato === 'attivo');
@@ -812,7 +818,7 @@ function cliente() {
   function vPagamenti() {
     const daInc = Q.righe.reduce((s, r) => s + r.daPagare, 0);
     return '<div class="kpi" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="k-v" data-act="nulla"><span>Incassato questo mese</span><b>' + euro(Q.mesi.find((m) => m.mese === Q.oggi.slice(0, 7))?.totale || 0) + '</b></button>'
-      + '<button class="k-g" data-act="filtro" data-a="pagare"><span>Da incassare</span><b>' + euro(daInc) + '</b><small>' + testoLez(sommaLez(Q.righe.filter((r) => r.daPagare > 0))) + '</small></button></div>'
+      + '<button class="k-g" data-act="filtro" data-a="pagare"><span>Da incassare</span><b>' + euro(daInc) + '</b><small>' + testoLez(sommaLez(Q.righe.filter((r) => r.daPagare > 0))) + '</small></button></div>' + strisciaSoll('tutti')
       + '<h2 class="sez">Per mese</h2><div class="scatola">' + (Q.mesi.map((m) => '<div class="riga"><div class="t1"><b>' + new Date(m.mese + '-15').toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }) + '</b><small>' + m.n + (m.n === 1 ? ' pagamento' : ' pagamenti') + '</small></div><b>' + euro(m.totale) + '</b></div>').join('') || '<p class="vuoto">Nessun incasso ancora.</p>') + '</div>'
       + '<h2 class="sez">Ultimi pagamenti</h2><div class="scatola">' + tabellaPagamenti(Q.pagamenti.slice(0, 120)) + '</div>';
   }
@@ -885,6 +891,7 @@ function cliente() {
       + '<button class="tasto p" data-act="copia-personale" data-a="' + esc(corsoDi(senzaAccount.corso)?.invito || '') + '" data-b="' + esc(senzaAccount.invito) + '">Copia il link</button></div>';
     if (deve > 0) h += '<div class="blocco ' + (peggio?.colore === 'rosso' ? 'r' : 'g') + '" style="flex-direction:row;justify-content:space-between;align-items:center"><div><b style="font-size:15px;color:' + (peggio?.colore === 'rosso' ? '#b91c1c' : '#92400e') + '">Deve ' + euro(deve) + ' · ' + testoLez(sommaLez(rr.filter((r) => dovutoOra(r) > 0))) + '</b>'
       + '<div style="font-size:12px">' + (peggio ? (peggio.colore === 'rosso' ? 'in ritardo da ' + peggio.ritardo + ' giorni' : 'scadenza raggiunta') : '') + '</div></div></div>';
+    if (rr.some((r) => r.daPagare > 0)) h += '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><small style="font-size:12px;color:#64748b">' + (testoUltimo(id).charAt(0).toUpperCase() + testoUltimo(id).slice(1)) + '</small><button class="tasto chiaro p" data-act="sollecita-uno" data-a="' + id + '">Sollecita</button></div>';
     for (const r of rr) {
       const co = corsoDi(r.corso);
       // tutte le lezioni dello studente, anche nei gruppi (20/12/2026, Carmine: con gli interruttori Visibile e Saldata
@@ -957,6 +964,117 @@ function cliente() {
   });
   $('#risultati').addEventListener('click', (e) => { const b = e.target.closest('button[data-k]'); if (b) scegli(risultati[Number(b.dataset.k)]); });
   document.addEventListener('click', (e) => { if (!e.target.closest('.cerca')) $('#risultati').hidden = true; });
+
+  // ---------- solleciti di pagamento (31/12/2026, Carmine: versione A) ----------
+  // Una voce per studente con un saldo; testo, segnaposto e raggruppamento in worker/aula-solleciti.mjs (SOL).
+  const vociSoll = (righe) => SOL.voci(righe, Q.corsi, location.origin).sort((a, b) => b.importo - a.importo);
+  const ultimoSoll = (id) => (Q.solleciti && Q.solleciti.ultimi[id]) || null;
+  const giornoIso = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso));
+  const sollOggi = (id) => { const u = ultimoSoll(id); return Boolean(u && giornoIso(u.creato) === Q.oggi); };
+  function testoUltimo(id) {
+    const u = ultimoSoll(id);
+    return u ? 'ultimo sollecito ' + (sollOggi(id) ? 'oggi' : data(giornoIso(u.creato))) + ', ' + (u.canale === 'whatsapp' ? 'WhatsApp' : 'email') : 'mai sollecitato';
+  }
+  // Striscia «N devono saldare · X €» con il tasto; `ambito`: tutti, individuali oppure l'id di un gruppo.
+  const righeAmbito = (a) => (a === 'tutti' ? Q.righe : a === 'individuali' ? individuali() : Q.righe.filter((r) => r.corso === a));
+  function strisciaSoll(ambito) {
+    const v = vociSoll(righeAmbito(ambito));
+    if (!v.length) return '';
+    return '<div class="avviso ' + (v.some((x) => x.colore === 'rosso') ? 'r' : 'g') + ' so-striscia"><span><b>' + v.length + (v.length === 1 ? ' deve saldare' : ' devono saldare') + '</b> · ' + euro(v.reduce((x, y) => x + y.importo, 0)) + '</span>'
+      + '<button class="tasto p" data-act="sollecita" data-a="' + ambito + '">' + (v.length === 1 ? 'Sollecita' : 'Sollecita tutti') + '</button></div>';
+  }
+  const puoSoll = (v, wa) => (wa ? tel(v.telefono).length >= 8 : Boolean(v.email));
+  function apriSoll(voci, uno) {
+    if (!voci.length) { alert('Nessuno deve saldare in questo momento.'); return; }
+    const so = { voci, uno, wa: uno && !voci[0].email, ritardo: false, sel: new Set(voci.filter((v) => uno || !sollOggi(v.studente)).map((v) => v.studente)),
+      testo: uno ? SOL.riempi(Q.solleciti.testo || SOL.TESTO, voci[0]) : Q.solleciti.testo || SOL.TESTO,
+      richiesta: crypto.randomUUID() };
+    disegnaSoll(so);
+  }
+  const corpoSoll = (so, v) => ({ canale: so.wa ? 'whatsapp' : 'email', testo: so.testo, richiesta: so.richiesta, collettivo: !so.uno, voci: v.map((x) => ({ studente: x.studente, corsi: x.corsi })) });
+  function disegnaSoll(so) {
+    const q = (k) => dlg.querySelector('#so-' + k);
+    const viste = so.voci.filter((v) => !so.ritardo || v.colore === 'rosso');
+    const scelte = () => viste.filter((v) => so.sel.has(v.studente) && puoSoll(v, so.wa));
+    const v0 = so.voci[0], nRit = so.voci.filter((v) => v.colore === 'rosso').length;
+    const riga = (v) => {
+      const ok = puoSoll(v, so.wa), scad = v.colore === 'verde' ? ' · non ancora in scadenza' : '';
+      return '<label class="so-r' + (ok ? '' : ' no') + '">' + (so.uno ? '' : '<input type="checkbox" data-s="' + v.studente + '"' + (ok && so.sel.has(v.studente) ? ' checked' : '') + (ok ? '' : ' disabled') + '>')
+        + '<span class="pall" style="width:10px;height:10px;flex:none;background:' + (COL[v.colore] || '#94a3b8') + '"></span><span class="t1"><b>' + esc(v.nome + ' ' + v.cognome) + '</b><small>' + esc(v.righe.map(nomeCorso).join(' · ')) + scad + ' · '
+        + (ok ? testoUltimo(v.studente) : so.wa ? 'manca il numero di telefono' : 'manca l’email') + '</small></span>'
+        + '<span class="saldo" style="align-items:flex-end;flex:none"><b>' + euro(v.importo) + '</b><small class="so">' + (v.ore ? testoOre(v.ore) : v.prec + ' prec.') + '</small></span></label>';
+    };
+    mostra('<h2>' + (so.uno ? 'Sollecita ' + esc(v0.nome + ' ' + v0.cognome) : 'Sollecita chi deve saldare') + '</h2>'
+      + '<div class="segm" style="display:inline-flex;margin:8px 0 10px"><button type="button" id="so-email" class="' + (so.wa ? '' : 'sel') + '" aria-pressed="' + !so.wa + '">Email</button><button type="button" id="so-wa" class="' + (so.wa ? 'sel' : '') + '" aria-pressed="' + Boolean(so.wa) + '">WhatsApp</button></div>'
+      + (so.uno || !nRit || nRit === so.voci.length ? '' : '<div class="filtri" style="margin-bottom:8px"><button type="button" id="so-tutti" class="filtro' + (so.ritardo ? '' : ' sel') + '">Tutti · ' + so.voci.length + '</button><button type="button" id="so-rit" class="filtro' + (so.ritardo ? ' sel' : '') + '">Solo in ritardo · ' + nRit + '</button></div>')
+      + '<div class="so-l">' + viste.map(riga).join('') + '</div>'
+      + '<label for="so-testo">Messaggio' + (so.uno ? '' : ' · le parole fra graffe cambiano da sole per ogni studente') + '</label><textarea id="so-testo" rows="6">' + esc(so.testo) + '</textarea>'
+      + (so.uno ? '' : '<p class="so-ant" id="so-ant"></p>')
+      + '<p style="margin:8px 0 0;font-size:13px;color:#64748b">' + (so.wa ? (so.uno ? 'Si apre la chat con il messaggio già scritto: l’invio lo fai tu.' : 'Le chat si aprono una alla volta con il messaggio già scritto: tu premi Invia e passi alla successiva.') : 'Nell’email il link diventa il tasto «Apri la tua area». Le risposte arrivano in «Email e risposte».') + '</p>'
+      + '<p id="so-e" class="errore"></p><div class="so-tasti">' + (so.uno && so.wa ? '<a class="tasto" id="so-ok" data-stop target="_blank" rel="noopener">Apri WhatsApp</a>' : '<button type="button" class="tasto" id="so-ok"></button>')
+      + (so.uno ? '' : '<button type="button" class="tasto chiaro" id="so-base">Rimetti il testo di partenza</button>') + chiudiDlg + '</div>', true);
+    const aggiorna = () => {
+      so.testo = q('testo').value;
+      const l = scelte();
+      if (!so.uno) q('base').style.display = so.testo === SOL.TESTO ? 'none' : '';
+      if (!so.uno) q('ant').textContent = l[0] ? 'Esempio, per ' + l[0].nome + ':\n' + SOL.riempi(so.testo, l[0]) : 'Nessuno selezionato.';
+      const b = q('ok');
+      if (b.tagName === 'BUTTON') { b.disabled = !l.length; b.textContent = so.wa ? 'Comincia · 1 di ' + l.length : so.uno ? 'Invia l’email' : l.length === 1 ? 'Invia 1 email' : 'Invia ' + l.length + ' email'; }
+    };
+    const errore = (t) => { q('e').textContent = t; };
+    const cambia = (f) => () => { so.testo = q('testo').value; f(); disegnaSoll(so); };
+    q('email').onclick = cambia(() => { so.wa = false; }); q('wa').onclick = cambia(() => { so.wa = true; });
+    if (q('tutti')) { q('tutti').onclick = cambia(() => { so.ritardo = false; }); q('rit').onclick = cambia(() => { so.ritardo = true; }); }
+    if (q('base')) q('base').onclick = () => { so.testo = SOL.TESTO; disegnaSoll(so); };
+    dlg.querySelectorAll('.so-l input').forEach((x) => { x.onchange = () => { if (x.checked) so.sel.add(x.dataset.s); else so.sel.delete(x.dataset.s); aggiorna(); }; });
+    q('testo').oninput = aggiorna;
+    aggiorna();
+    q('ok').onclick = async (ev) => {
+      const e = SOL.controlla(so.testo), l = scelte();
+      if (e) { ev.preventDefault(); errore(e); return; }
+      if (!l.length) { ev.preventDefault(); errore(so.wa ? 'Manca il numero di telefono: aggiungilo dalla scheda dello studente.' : 'Manca l’email dello studente.'); return; }
+      if (so.wa && so.uno) { ev.currentTarget.href = linkWa(l[0], SOL.riempi(so.testo, l[0])); segnaWa(so, l[0]); setTimeout(() => { dlg.close(); }, 300); return; }
+      if (so.wa) { chatSoll(so, l, 0, 0); return; }
+      inviaSoll(so, l);
+    };
+  }
+  async function segnaWa(so, v) {
+    const d = await api('sollecita', { ...corpoSoll(so, [v]) }).catch(() => ({ errore: 'rete' }));
+    if (!d.errore) carica();
+  }
+  // Email a gruppi di 10: se la rete cade, «Riprova» usa la stessa richiesta e chi l'ha già ricevuta non la riceve due volte.
+  async function inviaSoll(so, l) {
+    const b = dlg.querySelector('#so-ok'), esiti = {};
+    dlg.querySelectorAll('button,input,textarea').forEach((x) => { x.disabled = true; });
+    for (let i = 0; i < l.length; i += 10) {
+      b.textContent = l.length > 10 ? 'Invio in corso · ' + i + ' di ' + l.length : 'Invio in corso';
+      const pezzo = l.slice(i, i + 10);
+      const d = await api('sollecita', corpoSoll(so, pezzo)).catch(() => ({ errore: 'Connessione assente.' }));
+      pezzo.forEach((v) => { esiti[v.studente] = (d.esiti || []).find((x) => x.studente === v.studente)?.esito || 'errore'; });
+    }
+    const con = (k) => l.filter((v) => esiti[v.studente] === k), nomi = (x) => esc(x.map((v) => v.nome + ' ' + v.cognome).join(', '));
+    const ok = con('ok'), male = con('errore'), saldati = con('saldato'), senza = con('senza-email');
+    mostra('<h2>' + (ok.length ? (ok.length === 1 ? 'Email inviata' : ok.length + ' email inviate') : 'Nessuna email inviata') + '</h2>'
+      + (ok.length ? '<p style="font-size:14px;margin:6px 0">A ' + nomi(ok) + '.</p>' : '')
+      + (saldati.length ? '<p style="font-size:14px;margin:6px 0">Non inviata a ' + nomi(saldati) + ': nel frattempo il saldo è a zero.</p>' : '')
+      + (senza.length ? '<p style="font-size:14px;margin:6px 0">Non inviata a ' + nomi(senza) + ': l’email manca o non è valida.</p>' : '')
+      + (male.length ? '<p class="errore" style="font-size:14px;margin:6px 0">Non partita per ' + nomi(male) + '.</p>' : '')
+      + '<div class="so-tasti">' + (male.length ? '<button type="button" class="tasto" id="so-ri">Riprova</button>' : '') + '<button class="tasto' + (male.length ? ' chiaro' : '') + '" data-act="chiudi-dlg">Chiudi</button></div>');
+    if (male.length) dlg.querySelector('#so-ri').onclick = (e) => { e.target.id = 'so-ok'; inviaSoll(so, male); };
+    carica();
+  }
+  // WhatsApp a più studenti: una chat per volta. Il sollecito si segna quando si apre la chat.
+  function chatSoll(so, l, i, aperte) {
+    if (i >= l.length) {
+      mostra('<h2>Fatto</h2><p style="font-size:14px">' + (aperte === 1 ? 'Hai aperto 1 chat' : 'Hai aperto ' + aperte + ' chat') + ' su ' + l.length + '.</p><div class="so-tasti"><button class="tasto" data-act="chiudi-dlg">Chiudi</button></div>');
+      return;
+    }
+    const v = l[i], testo = SOL.riempi(so.testo, v);
+    mostra('<h2>WhatsApp · ' + (i + 1) + ' di ' + l.length + '</h2><p style="font-size:15px;margin:4px 0 0"><b>' + esc(v.nome + ' ' + v.cognome) + '</b> · ' + euro(v.importo) + '</p><p class="so-ant" style="max-height:none">' + esc(testo) + '</p>'
+      + '<div class="so-tasti"><a class="tasto" id="so-apri" data-stop target="_blank" rel="noopener" href="' + esc(linkWa(v, testo)) + '">Apri la chat</a><button type="button" class="tasto chiaro" id="so-salta">' + (i + 1 < l.length ? 'Salta' : 'Salta e finisci') + '</button><button class="tasto chiaro" data-act="chiudi-dlg">Interrompi</button></div>');
+    dlg.querySelector('#so-apri').onclick = () => { segnaWa(so, v); setTimeout(() => chatSoll(so, l, i + 1, aperte + 1), 300); };
+    dlg.querySelector('#so-salta').onclick = () => chatSoll(so, l, i + 1, aperte);
+  }
 
   // ---------- azioni ----------
   const dlg = $('#dlg');
@@ -1388,6 +1506,8 @@ function cliente() {
   document.addEventListener('pointercancel', lasciaTr);
 
   const AZIONI = {
+    sollecita: (ambito) => apriSoll(vociSoll(righeAmbito(ambito))),
+    'sollecita-uno': (studente, corso) => apriSoll(vociSoll(Q.righe.filter((r) => r.studente === studente && (!corso || r.corso === corso))), true),
     // ----- Orario prenotabile (22/12/2026) -----
     'or-sett': (n) => { S.orSett = Number(n) ? S.orSett + Number(n) : 0; S.orGiorno = ''; disegna(); },
     'or-modo': (m) => { S.orModo = m; disegna(); },
@@ -1708,7 +1828,7 @@ function cliente() {
         if (!(n >= 0 && n <= tot)) { nota.textContent = 'Scrivi un numero da 0 a ' + tot + '.'; return; }
         nota.innerHTML = n === 0 ? 'Vede <b>tutte le ' + parti(tot) + '</b>. Quelle non saldate risultano da pagare.'
           : (n === tot ? 'Non vede <b>nessuna</b> delle lezioni già svolte: vedrà le prossime.' : 'Vede le lezioni <b>dalla ' + (n + 1) + ' in poi</b>.')
-            + ' ' + (n === 1 ? 'La prima è oscurata e non entra nel saldo: per aprirla la paga ' : 'Le prime ' + n + ' sono oscurate e non entrano nel saldo: per aprirle le paga ') + euro(Q.regole.arretrata) + (n === 1 ? '' : ' l’una') + '.';
+            + ' ' + (n === 1 ? 'La prima è oscurata e non entra nel saldo: per aprirla la paga ' : 'Le prime ' + n + ' sono oscurate e non entrano nel saldo: per aprirle le paga ') + euro(Q.regole.arretrata) + ' per ogni ora.';
       };
       const salva = async (n, b) => {
         if (!(n >= 0 && n <= tot)) { dlg.querySelector('#os-e').textContent = 'Scrivi un numero da 0 a ' + tot + '.'; return; }
