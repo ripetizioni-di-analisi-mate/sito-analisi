@@ -1,4 +1,5 @@
 ---
+import { TUTORIAL } from '../data/tutorial.mjs';
 import { materieL, materiaL, sezioniL, gruppiL, link, T, type Lingua, blocchiGruppo } from '../i18n';
 import { GRUPPI_DE } from '../data/materie-de';
 import { GRUPPI_ES } from '../data/materie-es';
@@ -235,6 +236,8 @@ const regoleVideo = VIDEOCORSI.map((v) => `html[data-materie~="${chiaveVideo(v.s
       )}
     </>
   )}
+  {/* Tutorial del sito (31/12/2026): la voce compare solo quando il tutorial è aperto ai visitatori. */}
+  {lingua === 'it' && !usa && TUTORIAL.aperto && <p class="indice-contatti indice-tutorial"><a href="/?tutorial=a" data-tutorial-apri>Come funziona il sito</a></p>}
   <p class="indice-contatti"><a href={link(lingua, '/contatti')}>{t.contatti}</a></p>
 </nav>
 <script>

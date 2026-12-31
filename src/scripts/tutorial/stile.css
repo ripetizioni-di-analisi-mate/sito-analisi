@@ -1,0 +1,92 @@
+/* Tutorial del sito: velo, luce sulla parte mostrata, freccia e scheda. */
+.tu { position: fixed; inset: 0; z-index: 70; pointer-events: none; font-family: var(--ui); --tu-oro: #f1d58c; }
+.tu svg { width: 1.15em; height: 1.15em; flex: none; }
+.tu-velo { position: fixed; inset: 0; background: rgb(18 34 33 / 64%); opacity: 0; transition: opacity .2s ease; }
+html.tutorial-attivo .tu-velo { opacity: 1; pointer-events: auto; }
+.tu[data-vista="cartoncino"] .tu-velo, .tu[data-vista=""] .tu-velo { opacity: 0 !important; pointer-events: none !important; }
+.tu-luce { position: fixed; border-radius: 12px; box-shadow: 0 0 0 2px var(--tu-oro), 0 0 0 7px rgb(241 213 140 / 26%); pointer-events: auto; }
+.tu-libera .tu-luce { pointer-events: none; }
+.tu .tu-freccia { position: fixed; inset: 0; width: 100%; height: 100%; }
+.tu-freccia[hidden] { display: none; }
+.tu-freccia path { fill: none; stroke: var(--tu-oro); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.tu-scheda { position: fixed; pointer-events: auto; display: none; margin: 0; padding: 1.1rem 1.15rem 1rem; border: 0; border-radius: 16px; background: #fffefb; color: var(--inchiostro); box-shadow: 0 1rem 3rem rgb(10 26 25 / 32%); font: 400 1.02rem/1.45 var(--ui); max-width: none; max-height: none; }
+.tu-scheda[open] { display: block; }
+.tu-scheda h2 { margin: 0 3rem .4rem 0; font: 600 1.3rem/1.22 var(--titoli); color: var(--inchiostro); letter-spacing: -.01em; }
+.tu-scheda h2:focus { outline: none; }
+.tu-scheda p { margin: 0; color: #46534f; }
+.tu-scheda button, .tu-scheda a { font: inherit; cursor: pointer; }
+.tu-x { position: absolute; top: .6rem; right: .6rem; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1.5px solid #c9c3b6; border-radius: 50%; background: #fff; color: var(--inchiostro); }
+.tu-x svg { width: 1.35rem; height: 1.35rem; stroke-width: 2.4; }
+.tu-x:hover { background: var(--carta-2); }
+.tu-scheda .tu-si { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .5rem 1.25rem; border: 0; border-radius: 999px; background: var(--azione); color: #fff; font-weight: 600; text-decoration: none; }
+.tu-scheda .tu-si:hover { background: #173f40; }
+.tu-scheda .tu-no, .tu-scheda .tu-dietro, .tu-scheda .tu-torna { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: .3rem .5rem; border: 0; background: none; color: var(--inchiostro-2); font-weight: 600; }
+.tu-scheda :is(button, a):focus-visible { outline: 3px solid var(--bronzo-dettaglio); outline-offset: 2px; }
+
+/* Tappe */
+.tu-tappa { width: 22rem; }
+.tu-conto { display: flex; align-items: center; gap: .6rem; margin: 0 3rem .55rem 0 !important; color: var(--bronzo) !important; font-size: .88rem; font-weight: 600; min-height: 1.6rem; }
+.tu-segni { display: flex; gap: .22rem; }
+.tu-segni i { width: .95rem; height: .28rem; border-radius: 9px; background: #e3ddcf; }
+.tu-segni i.fatto { background: var(--bronzo-dettaglio); }
+.tu-passi { display: flex; align-items: center; justify-content: space-between; margin-top: .9rem; }
+.tu-dietro { margin-left: -.5rem; }
+.tu-figura { display: block; width: 100%; height: auto; margin: .2rem 0 .65rem; border: 1px solid var(--riga); border-radius: 10px; }
+
+/* Finestra di apertura e finale */
+.tu-apertura { left: 50%; top: calc(50% - var(--tu-sotto, 0px) / 2); transform: translate(-50%, -50%); width: min(27rem, calc(100vw - 1.5rem)); padding: 1.6rem 1.5rem 1.2rem; max-height: calc(100dvh - var(--tu-sotto, 0px) - 1.5rem); overflow: auto; overscroll-behavior: contain; }
+.tu-apertura h2 { font-size: 1.65rem; margin-bottom: .5rem; }
+.tu-apertura > .tu-si, .tu-apertura > .tu-compra { width: 100%; margin-top: 1.15rem; min-height: 3.1rem; font-size: 1.08rem; }
+.tu-apertura > .tu-no { width: 100%; justify-content: center; margin-top: .25rem; }
+.tu-foto { display: block; width: 4.5rem; height: 4.5rem; margin-bottom: .8rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fffefb, 0 0 0 4px var(--bronzo-dettaglio); }
+html.con-consenso .tu { --tu-sotto: calc(var(--altezza-consenso, 0px) + 1rem); }
+@media (min-width: 60rem) { html.con-consenso .tu { --tu-sotto: 0px; } }
+html.con-consenso .consenso { z-index: 71; }
+
+.tu-aree { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: 1rem; }
+.tu-aree button { display: flex; align-items: center; gap: .6rem; min-height: 3.7rem; padding: .5rem .7rem; border: 1px solid var(--riga); border-radius: 10px; background: #fff; color: var(--inchiostro); text-align: left; }
+.tu-aree button:hover, .tu-materie button:hover { border-color: var(--azione); background: #f2f6f4; }
+.tu .tu-aree svg { width: 1.45rem; height: 1.45rem; color: var(--azione); }
+.tu-aree b { display: block; font-size: 1rem; line-height: 1.2; }
+.tu-aree small { display: block; margin-top: .1rem; color: var(--inchiostro-2); font-size: .78rem; line-height: 1.25; }
+.tu-torna { margin: -.6rem 0 .1rem -.5rem; }
+.tu-materie { display: grid; gap: .1rem; margin-top: .7rem; max-height: calc(100dvh - var(--tu-sotto, 0px) - 13.5rem); overflow: auto; overscroll-behavior: contain; } /* scorre l'elenco, la X resta ferma */
+.tu-materie button { display: flex; align-items: center; gap: .65rem; min-height: 2.85rem; padding: .3rem .5rem; border: 1px solid transparent; border-bottom-color: var(--riga); background: none; color: var(--inchiostro); font-weight: 600; text-align: left; }
+.tu-materie i { width: .7rem; height: .7rem; border-radius: 50%; flex: none; }
+.tu-materie svg { margin-left: auto; color: var(--inchiostro-2); }
+
+.tu-scheda .tu-compra { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 1.5px solid var(--bronzo-dettaglio); border-radius: 999px; background: var(--bronzo-fondo); color: var(--bronzo-scuro); font-weight: 600; text-decoration: none; }
+.tu-finale > .tu-compra { margin-top: .6rem; }
+.tu-scheda .tu-nota { margin-top: .5rem; text-align: center; font-size: .92rem; color: var(--bronzo); }
+.tu-altri { display: grid; gap: .1rem; margin-top: .9rem; padding-top: .6rem; border-top: 1px solid var(--riga); }
+.tu-altri a { display: flex; align-items: center; gap: .6rem; min-height: 2.6rem; color: var(--azione); font-weight: 600; text-decoration: none; }
+.tu-altri a:hover { text-decoration: underline; }
+
+/* Cartoncino in basso (versione C): la pagina resta usabile */
+.tu-cartoncino { right: 1.2rem; bottom: 1.2rem; left: auto; width: min(24rem, calc(100vw - 1.5rem)); border: 1px solid var(--bronzo-bordo); }
+.tu-cartoncino .tu-si { margin-top: .8rem; }
+
+/* Avviso dopo la chiusura */
+.tu-avviso { position: fixed; left: 50%; bottom: 1.2rem; z-index: 72; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 1.5rem); padding: .7rem 1.1rem; border-radius: 12px; background: #1d3130; color: #fff; font: 500 .98rem/1.35 var(--ui); box-shadow: 0 .6rem 2rem rgb(10 26 25 / 30%); }
+
+/* Una pagina che sborda di lato sposterebbe la scheda fuori dallo schermo del telefono. */
+html.tutorial-attivo, html.tutorial-attivo body { overflow-x: clip; }
+/* Durante la guida spariscono i tasti fissi e le altre barre. */
+html.tutorial-attivo :is(.bottoni-fissi, .barra-sconto) { visibility: hidden; }
+html.tutorial-attivo:has(.tu[data-vista="tappa"]) .consenso { visibility: hidden; }
+
+@media (max-width: 759px) {
+  .tu-tappa { width: calc(100vw - 24px); }
+  .tu-tappa h2 { font-size: 1.2rem; }
+  .tu-cartoncino { left: .75rem; right: .75rem; bottom: calc(var(--altezza-consenso, 0px) * 0 + .75rem); width: auto; }
+  html.con-consenso .tu-cartoncino { bottom: calc(var(--altezza-consenso, 0px) + 1.4rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tu-entra .tu-asta { stroke-dasharray: 600; animation: tu-tratto .55s ease-out .1s both; }
+  .tu-entra .tu-punta { animation: tu-appare .2s ease-out .5s both; }
+  .tu-entra .tu-luce, .tu-apertura, .tu-cartoncino { animation: tu-appare .25s ease-out; }
+  @keyframes tu-tratto { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+  @keyframes tu-appare { from { opacity: 0; } }
+}
+@media print { .tu, .tu-avviso { display: none; } }

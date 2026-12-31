@@ -1,0 +1,65 @@
+---
+// Tutorial del sito (richiesta di Carmine del 31/12/2026). Regole in src/data/tutorial.mjs, guida in src/scripts/tutorial/.
+// Con TUTORIAL.aperto = false i visitatori non vedono nulla e non scaricano la guida; si prova con ?tutorial=a, b o c.
+// Aperto: compare una volta, sulla home e sulle pagine delle materie, a chi non ha acquistato nessuna materia,
+// dopo la scelta sui cookie. Si riapre da ogni link con data-tutorial-apri.
+import { TUTORIAL } from '../data/tutorial.mjs';
+---
+<script is:inline>
+  // Fra una tappa e l'altra il velo c'è dal primo istante, prima che si carichi la guida.
+  try { if (sessionStorage.getItem('tutorial-sito')) document.documentElement.classList.add('tutorial-attesa'); } catch (e) { /* senza memoria */ }
+</script>
+<style is:global>
+  html.tutorial-attesa body::after { content: ''; position: fixed; inset: 0; z-index: 69; background: rgb(18 34 33 / 64%); }
+</style>
+<script is:inline type="application/json" id="tutorial-regole" set:html={JSON.stringify(TUTORIAL)}></script>
+<script>
+  import stile from '../scripts/tutorial/stile.css?url';
+  const regole = JSON.parse(document.getElementById('tutorial-regole')!.textContent || '{}');
+  const rad = document.documentElement;
+  const leggi = (d: Storage, k: string) => { try { return d.getItem(k); } catch { return null; } };
+  let foglio: Promise<void> | undefined;
+  const carica = async () => {
+    foglio ??= new Promise((fatto) => {
+      const l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = stile;
+      l.onload = l.onerror = () => fatto();
+      document.head.append(l);
+    });
+    const [guida] = await Promise.all([import('../scripts/tutorial/tutorial.mjs'), foglio]);
+    return guida;
+  };
+  const apri = async (versione = regole.apertura) => (await carica()).apri(versione);
+
+  const prova = new URLSearchParams(location.search).get('tutorial');
+  if (leggi(sessionStorage, 'tutorial-sito')) {
+    void carica().then((g) => g.riprendi()).catch(() => rad.classList.remove('tutorial-attesa'));
+  } else if (prova && /^[abc]$/.test(prova)) {
+    void apri(prova);
+  } else if (regole.aperto && !leggi(localStorage, 'tutorial-visto') && !rad.dataset.materie
+    && (location.pathname === '/' || document.querySelector('[data-programma-materia]'))) {
+    // Prima la scelta sui cookie, poi il tutorial; mai sopra un'altra finestra.
+    const tenta = () => {
+      if (rad.classList.contains('con-consenso') || document.hidden || document.querySelector('dialog[open]')) return void setTimeout(tenta, 700);
+      void apri();
+    };
+    setTimeout(tenta, 1200);
+  }
+
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest?.('[data-tutorial-apri]');
+    if (!a) return;
+    e.preventDefault();
+    // Al telefono la voce sta nel cassetto dell'Indice, che coprirebbe il tutorial.
+    a.closest('dialog')?.close();
+    void apri();
+  });
+  document.addEventListener('tutorial-chiuso', () => {
+    if (!regole.aperto && !prova) return;
+    const p = document.createElement('p');
+    p.className = 'tu-avviso'; p.setAttribute('role', 'status');
+    p.textContent = 'Il tutorial resta nell’Indice, alla voce «Come funziona il sito».';
+    document.body.append(p);
+    setTimeout(() => p.remove(), 5000);
+  });
+</script>
