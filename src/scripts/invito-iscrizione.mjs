@@ -162,8 +162,16 @@ export function avviaInvito(dialogo) {
       try { sessionStorage.setItem(POSIZIONE, JSON.stringify({ pagina: paginaCorrente(), y: window.scrollY })); } catch {}
     }
   });
-  misuraVisita(() => {
+  // Durante il tutorial del sito l'invito aspetta la fine della guida (al più altri 5 minuti).
+  const tutorialInCorso = () => {
+    try { if (sessionStorage.getItem('tutorial-sito')) return true; } catch {}
+    return Boolean(document.querySelector('.tu-scheda[open]'));
+  };
+  let limiteAttesa = 0;
+  function mostra() {
     if (aggiornaSessione() || dialogo.open) return;
+    limiteAttesa ||= Date.now() + DURATA;
+    if (tutorialInCorso() && Date.now() < limiteAttesa) { setTimeout(mostra, 1000); return; }
     for (const link of dialogo.querySelectorAll('a')) {
       const destinazione = new URL(link.href);
       destinazione.searchParams.set('dopo', paginaCorrente());
@@ -173,7 +181,9 @@ export function avviaInvito(dialogo) {
     if (globalThis.navigator && !navigator.webdriver) {
       fetch('/api/fermo-iscrizione/mostrato', { method: 'POST', keepalive: true }).catch(() => {});
     }
-  }, () => {
+  }
+  misuraVisita(mostra, () => {
+    limiteAttesa = 0;
     if (dialogo.open) dialogo.close();
   });
 }

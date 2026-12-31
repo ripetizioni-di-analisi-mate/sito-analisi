@@ -37,7 +37,7 @@ html.tutorial-attivo .tu-velo { opacity: 1; pointer-events: auto; }
 /* Finestra di apertura e finale */
 .tu-apertura { left: 50%; top: calc(50% - var(--tu-sotto, 0px) / 2); transform: translate(-50%, -50%); width: min(27rem, calc(100vw - 1.5rem)); padding: 1.6rem 1.5rem 1.2rem; max-height: calc(100dvh - var(--tu-sotto, 0px) - 1.5rem); overflow: auto; overscroll-behavior: contain; }
 .tu-apertura h2 { font-size: 1.65rem; margin-bottom: .5rem; }
-.tu-apertura > .tu-si, .tu-apertura > .tu-compra { width: 100%; margin-top: 1.15rem; min-height: 3.1rem; font-size: 1.08rem; }
+.tu-apertura > .tu-si { width: 100%; margin-top: 1.15rem; min-height: 3.1rem; font-size: 1.08rem; }
 .tu-apertura > .tu-no { width: 100%; justify-content: center; margin-top: .25rem; }
 .tu-foto { display: block; width: 4.5rem; height: 4.5rem; margin-bottom: .8rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fffefb, 0 0 0 4px var(--bronzo-dettaglio); }
 html.con-consenso .tu { --tu-sotto: calc(var(--altezza-consenso, 0px) + 1rem); }
@@ -56,9 +56,6 @@ html.con-consenso .consenso { z-index: 71; }
 .tu-materie i { width: .7rem; height: .7rem; border-radius: 50%; flex: none; }
 .tu-materie svg { margin-left: auto; color: var(--inchiostro-2); }
 
-.tu-scheda .tu-compra { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 1.5px solid var(--bronzo-dettaglio); border-radius: 999px; background: var(--bronzo-fondo); color: var(--bronzo-scuro); font-weight: 600; text-decoration: none; }
-.tu-finale > .tu-compra { margin-top: .6rem; }
-.tu-scheda .tu-nota { margin-top: .5rem; text-align: center; font-size: .92rem; color: var(--bronzo); }
 .tu-altri { display: grid; gap: .1rem; margin-top: .9rem; padding-top: .6rem; border-top: 1px solid var(--riga); }
 .tu-altri a { display: flex; align-items: center; gap: .6rem; min-height: 2.6rem; color: var(--azione); font-weight: 600; text-decoration: none; }
 .tu-altri a:hover { text-decoration: underline; }

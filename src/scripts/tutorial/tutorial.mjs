@@ -20,7 +20,6 @@ const ICONE = {
   indietro: '<path d="M19 12H5M10 7l-5 5 5 5"/>',
   occhio: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/>',
   foglio: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="m9.5 14 2 2 3.5-4"/>',
-  lucchetto: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>',
   griglia: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
 };
 const icona = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONE[n]}</svg>`;
@@ -344,18 +343,16 @@ function finale(s) {
   scrollTo({ top: 0, behavior: 'instant' });
   const p = document.querySelector('.pm-ap');
   const inizio = document.querySelector('.pm-ap-btn')?.getAttribute('href') || document.querySelector('.pm-voci a')?.getAttribute('href');
-  const sblocca = document.querySelector('.pm-ap .pm-sblocca');
   const copre = document.querySelector('.pm-ap-compat')?.getAttribute('href');
-  // In prova il GM vede il finale di chi non ha comprato, anche se la materia è già nel suo account.
+  // La guida finisce con lo studio: nessun prezzo e nessun invito all'acquisto (richiesta di Carmine, 31/12/2026).
+  // In prova il GM legge la frase di chi non ha la materia, anche se è già nel suo account.
   const prova = TUTORIAL.chi === 'gm' && rad.classList.contains('conto-gm');
-  const daComprare = Boolean(sblocca && (prova || p?.getClientRects().length));
+  const daAprire = Boolean(p && (prova || p.getClientRects().length));
   mostraScheda('apertura tu-finale', `${TASTO_X}
     <h2 id="tu-titolo" tabindex="-1">Comincia da ${testo(materiaDellaPagina()?.nome || s.nome)}</h2>
-    <p>${daComprare ? testo(p.querySelector('p').textContent.trim()) : collegato() ? 'Il materiale è già aperto nel tuo account.' : 'Questa materia è gratuita: per aprirla tutta basta l’account.'}</p>
-    <a class="tu-si" href="${testo(inizio)}" data-tu="fine">${daComprare ? 'Inizia con l’anteprima gratuita' : 'Inizia dal primo capitolo'}${icona('avanti')}</a>
-    ${daComprare ? `<a class="tu-compra" href="${testo(sblocca.getAttribute('href'))}" data-tu="fine">${icona('lucchetto')}${testo(sblocca.textContent.trim())}</a>
-    ${collegato() ? '' : '<p class="tu-nota">Con l’account gratuito il primo acquisto di una materia costa il 10% in meno.</p>'}` : ''}
-    <div class="tu-altri">${daComprare && copre ? `<a href="${testo(copre)}" data-tu="fine">${icona('foglio')}Il sito copre il tuo esame?</a>` : ''}
+    <p>${daAprire ? testo(p.querySelector('p').textContent.trim()) : collegato() ? 'Il materiale è già aperto nel tuo account.' : 'Questa materia è gratuita: per aprirla tutta basta l’account.'}</p>
+    <a class="tu-si" href="${testo(inizio)}" data-tu="fine">Inizia dal primo capitolo${icona('avanti')}</a>
+    <div class="tu-altri">${copre ? `<a href="${testo(copre)}" data-tu="fine">${icona('foglio')}Il sito copre il tuo esame?</a>` : ''}
       <a href="/?lingua=it#materie-home" data-tu="fine">${icona('griglia')}Scegli un’altra materia</a></div>`);
 }
 
