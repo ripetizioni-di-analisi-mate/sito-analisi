@@ -60,7 +60,7 @@ for (const path of percorsi) {
         assert.equal(p.guide.length,2);
         for (const g of p.guide) {
           assert.ok(g.passaggi.length >= 3, p.slug + ': mostrare i passaggi intermedi');
-          if (['statica','meccanica-razionale','scienza-delle-costruzioni'].includes(id.split('/')[0])) {
+          if (['statica','meccanica-razionale','scienza-delle-costruzioni','idraulica'].includes(id.split('/')[0])) {
             assert.ok(g.schema, p.slug + ': disegno della guida');
           }
           if (g.schema) assert.ok(p.gruppi.some(gr => gr.schema === g.schema && gr.consegna === g.domanda));
@@ -73,7 +73,7 @@ for (const path of percorsi) {
             assert.equal(e.n,++n);
             livelli.add(e.l);
             const t = e.t.slice(2,-2);
-            if (id.startsWith('meccanica-razionale/') || id.startsWith('scienza-delle-costruzioni/')) {
+            if (['meccanica-razionale','scienza-delle-costruzioni','idraulica'].includes(id.split('/')[0])) {
               assert.match(e.r, /^\\begin\{gathered\}.+?=.+?\\\\.+?(?:=|\\simeq ).+?\\end\{gathered\}$/);
             }
             const chiave = g.consegna + ' ' + t.replace(/\s+/g,'');
@@ -138,4 +138,21 @@ test('Scienza delle costruzioni · precisione di piccoli valori di energia e fre
   assert.ok(risposte[1].includes('v\\simeq 1{,}235\\cdot10^{-4}'));
   assert.ok(risposte[2].includes('v\\simeq -0{,}03517'));
   assert.ok(risposte[3].includes('v=0\\,'));
+});
+
+test('Idraulica · peso specifico, densità, viscosità e cifre significative', async () => {
+  const {problemiIdraulica} = await import('./eserciziario/problemi-meccanica.mjs');
+  const righe=[], esempi=[];
+  const {serie,col}=problemiIdraulica({gruppo(){},es:(_,t,r)=>righe.push(r),guida:(_,g)=>esempi.push(g)});
+  const T=String.raw;
+  const h=['h:m',col('1.23 0.000321 0.32 12.9 1 4 2')];
+  serie(1,'',[h],'p:kPa',h=>9.81*h,'p=\\gamma h',T`@gamma\cdot @1`,'pressione');
+  assert.ok(righe[0].includes(T`p\simeq 12{,}1`));
+  assert.ok(righe[1].includes(T`p\simeq 3{,}15\cdot10^{-3}`));
+  assert.ok(righe[3].includes(T`p\simeq 127`));
+  assert.equal(esempi[0].at(-3),T`p=\gamma\cdot h`);
+  assert.equal(esempi[0].at(-2),T`p=(9{,}81)\cdot 2\,\mathrm{kPa}`);
+  serie(2,'',[h],'a:kg/s',h=>1000*1e-6*h,'a=\\rho\\nu h',T`@rho\cdot @nu\cdot @1`,'viscosità');
+  assert.equal(esempi[1].at(-3),T`a=\rho\cdot \nu\cdot h`);
+  assert.equal(esempi[1].at(-2),T`a=(1000)\cdot (10^{-6})\cdot 2\,\mathrm{kg/s}`);
 });
