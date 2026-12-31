@@ -552,3 +552,25 @@ test('fattura automatica spenta o ordine precedente alla data di inizio: nessuna
   await recuperaOrdiniDigitali(b.env, b.h);
   assert.equal(b.fic.chiamate.length, 0);
 });
+
+test('fatture arretrate: data del pagamento, ordine di prova escluso, una sola fattura', async (t) => {
+  const b = banco(t);
+  Object.assign(b.env, { FIC_TOKEN: 'token-test', AULA_FIC_INVIO: '1', FATTURE_DIGITALI: '1', FATTURE_DIGITALI_DAL: '2999-01-01T00:00:00.000Z' });
+  await b.call('checkout', acquista({ tipo: 'materia', slug: 'analisi-1' }, 4900));
+  const [s] = b.sessioni.values();
+  Object.assign(s, { status: 'complete', payment_status: 'paid', payment_intent: 'pi_arretrato' });
+  await eventoDigitale(b.env, b.h, { type: 'checkout.session.completed', data: { object: s } });
+  const { id } = b.o.riga('SELECT id FROM ordini_stripe');
+  b.o.sql.exec('UPDATE ordini_stripe SET pagato=? WHERE id=?', '2026-11-09T18:57:00.000Z', id);
+  b.env.FATTURE_DIGITALI_DAL = '2026-10-31T23:00:00.000Z';
+  b.env.FATTURE_DIGITALI_ESCLUSI = 'altro-ordine, ' + id;
+  await recuperaOrdiniDigitali(b.env, b.h);
+  await eventoDigitale(b.env, b.h, { type: 'checkout.session.completed', data: { object: s } });
+  assert.equal(b.fic.chiamate.length, 0, 'ordine escluso: nessuna chiamata');
+  b.env.FATTURE_DIGITALI_ESCLUSI = 'altro-ordine';
+  await recuperaOrdiniDigitali(b.env, b.h);
+  await recuperaOrdiniDigitali(b.env, b.h);
+  const create = b.fic.chiamate.filter(([m, p]) => m === 'POST' && p === '/c/7/issued_documents');
+  assert.equal(create.length, 1);
+  assert.equal(create[0][2].data.date, '2026-11-09');
+});

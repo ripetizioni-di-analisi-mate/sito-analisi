@@ -145,7 +145,8 @@ export function archivioStripeDigitale(o, p, c) {
     }
     case '/dig-da-fatturare':
       return { righe: o.righe(`SELECT * FROM ordini_stripe WHERE stato='pagato' AND fattura IS NULL AND pagato>=?
-        AND COALESCE(fattura_tentativi,0)<5 ORDER BY pagato LIMIT 6`, c.dal).map(parse) };
+        AND id NOT IN (SELECT value FROM json_each(?))
+        AND COALESCE(fattura_tentativi,0)<5 ORDER BY pagato LIMIT 6`, c.dal, JSON.stringify(c.esclusi || [])).map(parse) };
     case '/dig-sessione': {
       o.sql.exec('UPDATE ordini_stripe SET sessione=COALESCE(sessione,?) WHERE id=?', c.sessione, c.id);
       return { ok: true };
@@ -543,8 +544,11 @@ async function avvisoAcquisto(env, r) {
 // L'invio allo SdI e la copia per email seguono AULA_FIC_INVIO (worker/fatture.mjs). Gli errori non fermano l'acquisto:
 // il controllo orario (recuperaOrdiniDigitali) riprova fino a 5 volte.
 const fattureDigitali = (env) => env.FATTURE_DIGITALI === '1' && Boolean(env.FATTURE_DIGITALI_DAL);
+// Ordini senza fattura per scelta di Carmine (acquisti di prova): id separati da virgole in FATTURE_DIGITALI_ESCLUSI.
+const ordiniEsclusi = (env) => String(env.FATTURE_DIGITALI_ESCLUSI || '').split(',').map((x) => x.trim()).filter(Boolean);
 export async function fatturaOrdine(env, h, r) {
   if (!fattureDigitali(env) || !r || r.stato !== 'pagato' || r.fattura || !r.pagato || r.pagato < env.FATTURE_DIGITALI_DAL) return { ok: false };
+  if (ordiniEsclusi(env).includes(r.id)) return { ok: false, escluso: true };
   if (!(await h.aDO(env, '/dig-fattura-prendi', { id: r.id })).ok) return { ok: false, gia: true };
   try {
     const f = JSON.parse(r.fatturazione || 'null');
@@ -646,7 +650,7 @@ export async function recuperaOrdiniDigitali(env, h) {
   // regali da consegnare per email nel giorno scelto da chi li ha pagati
   await inviaRegaliProgrammati(env, h.aDO).catch(() => console.error('regali: invio rinviato'));
   if (fattureDigitali(env)) {
-    const { righe: daFatturare } = await h.aDO(env, '/dig-da-fatturare', { dal: env.FATTURE_DIGITALI_DAL });
+    const { righe: daFatturare } = await h.aDO(env, '/dig-da-fatturare', { dal: env.FATTURE_DIGITALI_DAL, esclusi: ordiniEsclusi(env) });
     for (const r of daFatturare) await fatturaOrdine(env, h, r).catch(() => {});
   }
 }
