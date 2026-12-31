@@ -45,8 +45,12 @@ const dafare = defineCollection({
 // Eserciziario (26/12/2026, richiesta di Carmine: centinaia di esercizi per ogni parte del programma, come in un libro di testo).
 // Qui stanno gli esercizi guida svolti: src/content/eserciziario/<materia>/<argomento>/<paragrafo>/<n>.md.
 // Gli esercizi con il risultato sono dati: src/data/eserciziario/<materia>/<argomento>.json (vedi src/lib/eserciziario.ts).
-// In una build limitata ad Analisi 3 servono anche le guide comuni di Analisi 2.
-const escludiGuide = escludi.filter(s => s !== '!analisi-2/**' || IN_PREPARAZIONE.includes('analisi-3'));
+// Nelle build parziali includi le guide di origine dei capitoli condivisi.
+const escludiGuide = escludi.filter(s => {
+  if (s === '!analisi-2/**' && !IN_PREPARAZIONE.includes('analisi-3')) return false;
+  if (s === '!analisi-1/**' && !IN_PREPARAZIONE.includes('algebra-lineare')) return false;
+  return true;
+});
 const eserciziario = defineCollection({
   loader: glob({ pattern: ['*/*/*/*.md', ...escludiGuide], base: './src/content/eserciziario' }),
   schema: z.object({ titolo: z.string() }),
