@@ -9,8 +9,9 @@ import { PARTI_LIBERE_ESERCIZIARIO, PUNTI_ESERCIZIARIO } from '../data/esercizia
 
 export type CasellaChiave = { e: string; t: string; v: unknown; opzioni?: string[]; fisso?: boolean; var?: string | string[]; ordine?: boolean };
 export interface EsercizioE { n: number; l: Livello; t: string; r: string; chiave?: { campi: CasellaChiave[] } }
-export interface GruppoE { consegna: string; esercizi: EsercizioE[] }
-export interface GuidaE { domanda: string; passaggi: string[]; spiegazione: string }
+export type SchemaE = Record<string, string | number>;
+export interface GruppoE { consegna: string; esercizi: EsercizioE[]; schema?: SchemaE }
+export interface GuidaE { domanda: string; passaggi: string[]; spiegazione: string; schema?: SchemaE }
 export interface ParagrafoE { slug: string; titolo: string; teoria: string[]; scheda: number | null; gruppi: GruppoE[]; guide?: GuidaE[] }
 export interface Eserciziario { paragrafi: ParagrafoE[] }
 
