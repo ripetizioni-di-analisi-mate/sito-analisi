@@ -28,7 +28,7 @@ export function paginaAdmin(aPagamento, materie, lingua = 'it') {
   const info = materie.map((m) => ({ slug: m.slug, titolo: m.titolo, breve: m.breve, colore: m.colore, prezzo: m.prezzo, argomenti: Object.fromEntries(m.argomenti.map((a) => [a.slug, a.breve])) }));
   const viste = [['panoramica', 'Panoramica'], ['studenti', 'Studenti'], ['leghe', 'Leghe'], ['vendite', 'Vendite'], ['traffico', 'Traffico'], ['guida', 'Guida per l’esame'], ['email', 'Email e risposte'], ['post', 'Post in attesa'], ['strumenti', 'Strumenti']];
   // «Email e risposte» (27/12/2026): una voce sola con tre linguette, Messaggi, Registro degli invii e Risposte.
-  const nav = viste.map(([id, t]) => `<a href="#${id}" data-vista="${id}">${icona(id)}<span>${t}</span></a>`).join('');
+  const nav = viste.map(([id, t]) => `<a href="#${id}" data-vista="${id}">${icona(id)}<span>${t}</span>${id === 'email' ? '<b class="da-leggere" id="posta-nuove" hidden></b>' : ''}</a>`).join('');
   return `<!doctype html><html lang="${lingua === 'en' ? 'en' : 'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1c2625">
 <title>Dashboard · Ripetizioni di Analisi</title>
@@ -71,6 +71,8 @@ td,th,.tab{font-variant-numeric:tabular-nums}
 .lato a:hover{background:rgba(255,255,255,.06);color:#fff}
 .lato a.attiva{background:rgba(111,184,173,.16);color:var(--barra-att)}
 .lato a.attiva svg{color:#8fd0c5}
+/* mail degli studenti da leggere, accanto a «Email e risposte» (31/12/2026) */
+.lato .da-leggere{margin-left:auto;background:#c8402c;color:#fff;border-radius:99px;min-width:1.35rem;padding:0 .4rem;font-size:.78rem;font-weight:700;line-height:1.35rem;text-align:center}
 .lato .fondo-lato{margin-top:auto;display:grid;gap:.15rem;border-top:1px solid rgba(255,255,255,.08);padding-top:.6rem}
 .lato .fondo-lato button{all:unset;display:flex;align-items:center;gap:.7rem;padding:.55rem .7rem;border-radius:8px;cursor:pointer;color:var(--barra-ink);font-weight:500}
 .lato .fondo-lato button:hover{background:rgba(255,255,255,.06);color:#fff}
@@ -377,7 +379,8 @@ td.destra,th.destra{text-align:right}
   .lato .marchio,.lato .fondo-lato,.lato .interr-dash{display:none}
   .lato nav a.aula-tel{display:flex;color:#fff;background:rgba(111,184,173,.16)}
   .lato nav{grid-auto-flow:column;grid-auto-columns:minmax(4.25rem,1fr);width:100%;overflow-x:auto}
-  .lato a{flex-direction:column;gap:.15rem;font-size:.7rem;padding:.4rem .2rem;text-align:center}
+  .lato a{flex-direction:column;gap:.15rem;font-size:.7rem;padding:.4rem .2rem;text-align:center;position:relative}
+  .lato .da-leggere{position:absolute;top:.1rem;left:calc(50% + .3rem);margin:0;font-size:.68rem;min-width:1.1rem;line-height:1.1rem;padding:0 .3rem}
   main{padding-bottom:6rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   .testa h1{font-size:1.3rem}
   .kpi-riga{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
@@ -451,7 +454,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   };
 
   let D = null, periodo = 30, giorni = 30, vista = 'panoramica', aggiornato = null, inCorso = false;
-  let schedaEmail = 'messaggi', rifaiEmail = false;
+  let schedaEmail = 'messaggi', rifaiEmail = false, postaNuove = 0;
   const stato = { cerca: '', filtro: 'tutti', fonte: '', ordina: 'creato', verso: -1, aperto: null };
   const statoLeghe = { dati: null, settimana: '', gruppo: '', mostraBot: false, caricamento: false, errore: false };
   const filtriEmail = { giorni: '30', giorno: '', tipo: '', modo: '', pagina: 1 };
@@ -518,6 +521,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       D = await api('dati'); aggiornato = new Date(); prepara(); aggiornaGiorni();
       $('#login').hidden = true; $('#app').hidden = false;
       disegna(); if (stato.aperto) apriStudente(stato.aperto, true);
+      contaPosta();
     } catch (e) { if (!silenzioso && e.message !== '401') avviso('Impossibile aggiornare i dati'); }
     finally { inCorso = false; b.classList.remove('ruota'); segnaAggiornato(); }
     if (vista === 'leghe' && !$('#app').hidden) await caricaLeghe();
@@ -1549,15 +1553,28 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       [['messaggi', 'Messaggi'], ['registro', 'Registro degli invii'], ['risposte', 'Risposte']].map(([id, t]) => '<button type="button" data-scheda="' + id + '" aria-pressed="' + (schedaEmail === id) + '">' + t + '</button>').join('') +
       '</div><div id="email-corpo" data-scheda="' + schedaEmail + '"></div>';
     $$('[data-scheda]', $('.linguette')).forEach((b) => b.addEventListener('click', () => { schedaEmail = b.dataset.scheda; rifaiEmail = true; email(); }));
-    if (schedaEmail === 'risposte') {
-      $('#email-corpo').append(cornice('/admin/risposte', 'Risposte degli studenti'));
-      api('email-stato').then(contaRisposte).catch(() => {});
-    } else if (schedaEmail === 'registro') registroEmail();
+    segnaPosta(postaNuove);
+    if (schedaEmail === 'risposte') $('#email-corpo').append(cornice('/admin/risposte', 'Risposte degli studenti'));
+    else if (schedaEmail === 'registro') registroEmail();
     else messaggi();
   }
-  function contaRisposte(d) {
-    const b = $('.linguette [data-scheda="risposte"]');
-    if (b && d.risposte) b.textContent = 'Risposte' + (d.risposte.nuove ? ' · ' + nf.format(d.risposte.nuove) + ' da leggere' : '');
+  // Mail degli studenti da leggere (31/12/2026, Carmine: «deve avvisarmi con (2) quando ho mail da leggere, così capisco se
+  // cliccarci sopra»): numero nel menu, nella linguetta «Risposte» e nel titolo della scheda del browser. Con mail da leggere
+  // la voce del menu apre direttamente le risposte. Un controllo al minuto; la pagina delle risposte avvisa subito («posta»).
+  function segnaPosta(n) {
+    postaNuove = Number(n) || 0;
+    const quante = nf.format(postaNuove), segno = $('#posta-nuove'), b = $('.linguette [data-scheda="risposte"]');
+    segno.hidden = !postaNuove; segno.textContent = quante; segno.setAttribute('aria-label', quante + ' da leggere');
+    $('.lato nav [data-vista="email"]').setAttribute('href', postaNuove ? '#risposte' : '#email');
+    if (b) b.textContent = 'Risposte' + (postaNuove ? ' · ' + quante + ' da leggere' : '');
+    document.title = (postaNuove ? '(' + quante + ') ' : '') + 'Dashboard · Ripetizioni di Analisi';
+  }
+  async function contaPosta() {
+    try {
+      const r = await fetch('/admin/risposte?risposta=conta', { method: 'POST' });
+      const d = r.ok ? await r.json() : null;
+      if (d && Number.isInteger(d.nuove)) segnaPosta(d.nuove);
+    } catch { /* si riprova fra un minuto */ }
   }
 
   function messaggi() {
@@ -2151,6 +2168,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   setInterval(() => { if (document.visibilityState === 'visible' && !stato.aperto) carica(true); }, 180000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && D && !stato.aperto) carica(true); });
   setInterval(segnaAggiornato, 30000);
+  window.addEventListener('posta', (e) => segnaPosta(e.detail));
+  setInterval(() => { if (document.visibilityState === 'visible' && !$('#app').hidden) contaPosta(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && aggiornato && Date.now() - aggiornato > 60000) carica(true); });
   daHash();
   carica(true);

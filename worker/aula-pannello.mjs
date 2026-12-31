@@ -233,6 +233,7 @@ body.or-trascina [data-solo]{box-shadow:inset 0 0 0 1.5px #b9c9f3}
   .lato{position:sticky;top:0;z-index:20;height:auto;flex:none;flex-direction:row;align-items:center;overflow-x:auto;padding:8px 10px;border-right:0;border-bottom:1px solid #eef0f3;gap:4px}
   .interr{margin:0 6px 0 0;flex:none}.interr a{padding:0 10px}
   .gruppo-voci{display:none}.voce{width:auto;flex:none;height:34px;padding:0 10px;font-size:13px}
+  .interr{order:-2}.voce.posta{order:-1} /* il numero delle mail si vede senza scorrere la riga */
   .testa{padding:14px 14px 0}.testa h1{font-size:20px}
   .contenuto{padding:14px 14px 40px}
   .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.num4{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -294,7 +295,19 @@ function cliente() {
     if (!r.ok && !d.errore) d.errore = 'Errore ' + r.status;
     return d;
   }
+  let posta = 0; // studenti che aspettano una risposta per email
+  async function contaPosta() {
+    try {
+      const r = await fetch('/admin/risposte?risposta=conta', { method: 'POST' });
+      const d = r.ok ? await r.json() : null;
+      if (!d || !Number.isInteger(d.nuove)) return;
+      posta = d.nuove;
+      document.title = (posta ? '(' + posta + ') ' : '') + 'Aula · Ripetizioni di Analisi';
+      if (Q) lato();
+    } catch { /* si riprova al prossimo giro */ }
+  }
   async function carica() {
+    contaPosta();
     const r = await fetch('/admin/aula/api/quadro');
     if (r.status === 401 || r.redirected) { location.href = '/admin'; return; }
     Q = await r.json();
@@ -422,13 +435,13 @@ function cliente() {
 
   // ---------- navigazione ----------
   const VOCI = [
-    ['oggi', 'Oggi'], ['orario', 'Orario'], null, ['individuali', 'Individuali'], ['gruppi', 'Gruppi'], ['rubrica', 'Rubrica completa'],
+    ['oggi', 'Oggi'], ['orario', 'Orario'], ['mail', 'Mail'], null, ['individuali', 'Individuali'], ['gruppi', 'Gruppi'], ['rubrica', 'Rubrica completa'],
     'Soldi', ['pagamenti', 'Pagamenti'], ['bonifici', 'Bonifici da abbinare'], ['fatture', 'Fatture'],
     'Lezioni', ['registro', 'Registro e durate'], ['stanze', 'Stanze di Meet'], null, ['impostazioni', 'Impostazioni'],
   ];
   function leggiIndirizzo() {
     const [v, id] = decodeURIComponent(location.hash.slice(1)).split('/');
-    if (VOCI.some((x) => Array.isArray(x) && x[0] === v)) { S.vista = v; S.id = id || ''; }
+    if (v !== 'mail' && VOCI.some((x) => Array.isArray(x) && x[0] === v)) { S.vista = v; S.id = id || ''; }
   }
   function vai(v, id) {
     S.vista = v; S.id = id || ''; S.mostra = 40;
@@ -449,6 +462,8 @@ function cliente() {
       if (v === null) { h += '<div style="height:6px"></div>'; continue; }
       if (typeof v === 'string') { h += '<div class="gruppo-voci">' + v + '</div>'; continue; }
       const [k, t] = v, n = conti[k];
+      // Si leggono nella dashboard del sito; qui c'è il numero di quelle nuove (31/12/2026, Carmine: «deve avvisarmi con (2)»).
+      if (k === 'mail') { h += '<a class="voce posta" href="/admin/sito#risposte" title="Mail degli studenti">' + t + (posta ? '<span class="n ross" aria-label="' + posta + ' da leggere">' + posta + '</span>' : '') + '</a>'; continue; }
       const cls = k === 'oggi' && n ? 'ross' : (k === 'bonifici' || k === 'fatture') && n ? 'avv' : '';
       h += '<button class="voce' + (S.vista === k ? ' sel' : '') + '" data-act="vai" data-a="' + k + '">' + t
         + (n ? '<span class="n ' + cls + '">' + (k === 'oggi' ? n + ' in ritardo' : k === 'gruppi' ? n + ' attivi' : k === 'orario' ? n + (n === 1 ? ' prenotata' : ' prenotate') : n) + '</span>' : '') + '</button>';
