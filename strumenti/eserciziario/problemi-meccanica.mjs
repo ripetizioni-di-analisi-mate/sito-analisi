@@ -4,10 +4,12 @@ import { problemi as serieFisiche } from './problemi-fisica.mjs';
 function risposta(simbolo, formula, valore, unita, traccia, cifreMinime = 0) {
   if (!Number.isFinite(valore)) throw Error('Risultato non finito per '+simbolo);
   const x = Number(valore.toPrecision(13));
-  const e = Math.abs(x) < 0.01 && x !== 0 ? Math.floor(Math.log10(Math.abs(x))) : 0;
+  const tre = cifreMinime === 3;
+  const abs = Math.abs(tre ? Number(x.toPrecision(3)) : x);
+  const e = abs && (abs < 0.01 || (tre && abs>=1000)) ? Math.floor(Math.log10(abs)) : 0;
   const mantissa = x / (10**e);
   const decimali = cifreMinime && mantissa
-    ? Math.max(2, cifreMinime - 1 - Math.floor(Math.log10(Math.abs(mantissa))))
+    ? Math.max(tre ? 0 : 2, cifreMinime - 1 - Math.floor(Math.log10(abs)) + e)
     : 2;
   const scala = 10 ** decimali;
   const arrotondato = Math.sign(mantissa)*Math.round(Math.abs(mantissa)*scala+1e-10)/scala;
@@ -24,4 +26,8 @@ export function problemi(banca) {
 // Conservare quattro cifre significative anche se le prime cifre decimali sono zeri.
 export function problemiStrutture(banca) {
   return serieFisiche(banca, {risposta: (...args) => risposta(...args, 4)});
+}
+
+export function problemiIdraulica(banca) {
+  return serieFisiche(banca, {risposta: (...args) => risposta(...args, 3)});
 }

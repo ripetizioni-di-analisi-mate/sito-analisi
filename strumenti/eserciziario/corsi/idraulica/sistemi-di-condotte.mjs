@@ -1,0 +1,123 @@
+import {problemiIdraulica as problemi} from '../../problemi-meccanica.mjs';
+
+export default function(banca){
+ const {parte,schema}=banca,{serie:s,col:c}=problemi(banca),T=String.raw;
+ const a=(nome,x)=>[nome,c(x)],join=(p,t)=>p.split('|').map((x,i)=>x+' '+t.split('|')[i]).join('|');
+ const g=9.81,weight=T` $\gamma=9{,}81\,\mathrm{kN/m^3}$.`;
+ const model=(t,k='')=>join(T`Acqua in moto permanente in lunghe condotte. Trascurare altezze cinetiche e perdite locali. Ogni ramo ha resistenza costante con perdita $rQ^2$.|Steady water flow in long pipes. Neglect velocity heads and local losses. Each branch has constant resistance and head loss $rQ^2$.|Agua en régimen permanente en tuberías largas. Desprecia las alturas cinéticas y las pérdidas locales. Cada rama tiene resistencia constante y pérdida $rQ^2$.`,t).split('|').map(v=>v+k);
+ const U=':s^2/m^5',Ru='r_e'+U,Qu=':m^3/s',Q=a('Q'+Qu,'0.08 0.095 0.063 0.075 0.11 0.105 0.09');
+ const r=a('r'+U,'2100 1800 2400 1500 1650 1280 2000'),r1=a('r_1'+U,'900 1600 1250 1200 800 1440 1000'),r2=a('r_2'+U,'1600 2500 800 2700 1800 1000 2250');
+ const loss=a(T`\Delta H:m`,'15 18 12 20 24 16 21'),hm=a('h_M:m','110 135 118 140 126 130 120');
+ const axial={nodi:'M,0,0;N,3.6,0;V,7.2,0',condotte:'M-N,0.28,r₁;N-V,0.21,r₂',punti:'0,0,,pieno;3.6,0,,pieno;7.2,0,,pieno',frecce:'0.7,-0.65,2.4,-0.65,Q',riferimento:0};
+ const parallel={nodi:'M,0,0,-;A,1.3,1.1,-;B,5,1.1,-;C,1.3,-1.1,-;D,5,-1.1,-;V,6.3,0,-',etichette:'-0.28,-0.45,M;6.58,-0.45,V',condotte:'M-A-B-V,0.22,r₁;M-C-D-V,0.22,r₂',punti:'0,0,,pieno;6.3,0,,pieno',frecce:'-1.6,0,-0.25,0,Q;6.55,0,7.9,0,Q',riferimento:0};
+ const eq=(x,y)=>(1/Math.sqrt(x)+1/Math.sqrt(y))**-2;
+ parte('serie','Serie e prelievi al nodo|Pipes in series and nodal withdrawals|Serie y extracciones en un nudo',['condotte-in-serie','pendenza-della-piezometrica','equazioni-ai-nodi']);
+ const series=t=>model(join(T`L’acqua va da $M$ a $V$ senza prelievi in $N$. I carichi usano un unico piano di riferimento.|Water flows from $M$ to $V$ without withdrawal at $N$. Heads use a common datum.|El agua va de $M$ a $V$ sin extracción en $N$. Las cargas usan un mismo plano de referencia.`,t));
+ schema(axial);
+ s(1,series('Calcola la resistenza equivalente.|Find the equivalent resistance.|Calcula la resistencia equivalente.'),[r1,r2],Ru,(a,b)=>a+b,null,T`@1+@2`);
+ schema(axial);
+ s(2,series(T`Dalla perdita totale $\Delta H$ ricava la perdita nel secondo tratto.|Given total head loss $\Delta H$ find the loss in the second segment.|A partir de la pérdida total $\Delta H$ halla la pérdida en el segundo tramo.`),[loss,r1,r2],T`\Delta H_2:m`,(z,a,b)=>z*b/(a+b),
+ T`\Delta H=(r_1+r_2)Q^2,\quad \Delta H_2=r_2Q^2`,T`\frac{@1\cdot @3}{@2+@3}`,
+ T`La continuità impone la stessa portata. Dividi la perdita del secondo tratto per quella totale per eliminare il quadrato della portata. A resistenze uguali si perde metà carico per tratto.|Continuity gives the same flow in both segments. Divide the second loss by the total to eliminate the squared flow. Equal resistances give half the loss in each segment.|La continuidad impone el mismo caudal. Divide la pérdida del segundo tramo por la total para eliminar el cuadrado del caudal. Con resistencias iguales se pierde la mitad de la carga en cada tramo.`);
+ schema(axial);
+ s(2,series(T`Dai carichi estremi $h_M,h_V$ determina il carico nel nodo $N$.|From the end heads $h_M,h_V$ find the head at node $N$.|A partir de las cargas extremas $h_M,h_V$ calcula la carga en el nudo $N$.`),[hm,a('h_V:m','92 112 86 119 98 105 93'),r1,r2],'h_N:m',(m,v,a,b)=>(b*m+a*v)/(a+b),null,T`\frac{@4\cdot @1+@3\cdot @2}{@3+@4}`);
+ const e=a('E'+Qu,'0.018 0.025 0.023 0.015 0.03 0.035 0.02');
+ schema({...axial,frecce:'0.7,-0.65,2.4,-0.65,Q;3.6,-0.18,3.6,-1.25,E'});
+ s(3,model(T`Nel verso $M,N,V$ la portata in ingresso è $Q$ e in $N$ si preleva $E$. Trova la perdita complessiva.|Along $M,N,V$ the inlet flow is $Q$ and withdrawal at $N$ is $E$. Find the total head loss.|En el sentido $M,N,V$ entra un caudal $Q$ y en $N$ se extrae $E$. Halla la pérdida total.`),[Q,e,r1,r2],T`\Delta H:m`,(q,e,a,b)=>a*q*q+b*(q-e)**2,
+ T`Q_2=Q-E,\quad \Delta H=r_1Q^2+r_2Q_2^2`,T`\left[@3\cdot @1^2+@4(@1-@2)^2\right]`,
+ T`Scrivi prima il bilancio di portata in $N$. Il prelievo modifica solo la portata a valle. Somma le perdite lungo il percorso. Se si preleva tutto, la seconda perdita si annulla.|Balance flow at $N$ first. Withdrawal changes only downstream flow. Add the losses along the path. Complete withdrawal makes the second loss vanish.|Haz primero el balance de caudal en $N$. La extracción modifica solo el caudal aguas abajo. Suma las pérdidas del recorrido. Si se extrae todo el caudal, la segunda pérdida se anula.`);
+
+ parte('parallelo','Ripartizione e condotta equivalente|Flow division and equivalent pipe|Reparto y tubería equivalente',['condotte-in-parallelo','ripartizione-parallelo','condotta-equivalente','raddoppio']);
+ const pair=t=>model(join(T`Due rami in parallelo collegano $M$ a $V$ con flusso verso $V$.|Two parallel branches connect $M$ to $V$ with flow towards $V$.|Dos ramas en paralelo conectan $M$ con $V$ con flujo hacia $V$.`,t));
+ schema(parallel);
+ s(1,pair('Calcola il rapporto fra la portata del primo ramo e quella del secondo.|Find the ratio of first to second branch flow.|Halla la razón del caudal de la primera rama al de la segunda.'),[r2,r1],T`\frac{Q_1}{Q_2}`,(b,a)=>Math.sqrt(b/a),null,T`\sqrt{\frac{@1}{@2}}`);
+ schema(parallel);
+ s(2,pair(T`Dalla portata complessiva $Q$ risali a quella del secondo ramo.|From total discharge $Q$ recover the second branch flow.|A partir del caudal total $Q$ halla el de la segunda rama.`),[r1,r2,Q],'Q_2'+Qu,(a,b,q)=>q*Math.sqrt(a)/(Math.sqrt(a)+Math.sqrt(b)),
+ T`\begin{cases}Q_1+Q_2=Q\\ r_1Q_1^2=r_2Q_2^2\end{cases}`,
+ T`\frac{@3\sqrt{@1}}{\sqrt{@1}+\sqrt{@2}}`,
+ T`La prima equazione esprime la continuità e la seconda la stessa caduta fra i nodi. Prendi le radici positive e sostituisci nella somma. Il ramo più resistente deve portare meno della metà del totale.|The first equation expresses continuity and the second equal head loss between nodes. Take positive square roots and substitute into the sum. The higher resistance branch must carry less than half the total.|La primera ecuación expresa continuidad y la segunda igualdad de pérdidas entre los nudos. Toma las raíces positivas y sustituye en la suma. La rama más resistente debe transportar menos de la mitad del total.`);
+ schema({...parallel,nodi:parallel.nodi+';U,-3,0',condotte:parallel.condotte+';U-M,0.26,r',frecce:'-2.5,-0.65,-1,-0.65,Q;6.55,0,7.9,0,Q'});
+ s(2,pair(T`A monte si aggiunge il tratto comune di resistenza $r$. Calcola la resistenza equivalente da $U$ a $V$.|A common upstream pipe of resistance $r$ is added. Find the equivalent resistance from $U$ to $V$.|Aguas arriba se añade el tramo común de resistencia $r$. Calcula la resistencia equivalente de $U$ a $V$.`),[r,r1,r2],Ru,(r,a,b)=>r+eq(a,b),null,T`@1+\frac{@2\cdot @3}{(\sqrt{@2}+\sqrt{@3})^2}`);
+ schema({...parallel,condotte:'M-A-B-V,0.19,D₁;M-C-D-V,0.29,D₂'});
+ s(3,pair(T`I rami hanno pari lunghezza e stesso fattore di Darcy. Trova il diametro di un solo tubo della stessa lunghezza con lo stesso fattore e la stessa resistenza equivalente.|Both branches have equal lengths and Darcy factors. Find the diameter of one pipe with the same length and factor that gives the same equivalent resistance.|Las ramas tienen igual longitud y factor de Darcy. Halla el diámetro de un solo tubo con igual longitud y factor que dé la misma resistencia equivalente.`),[a('D_1:m','0.18 0.2 0.22 0.24 0.25 0.16 0.21'),a('D_2:m','0.25 0.32 0.3 0.28 0.35 0.22 0.27')],'D_e:m',(a,b)=>(a**2.5+b**2.5)**0.4,
+ T`r_i=\frac{8\lambda L}{g\pi^2D_i^5},\quad \frac1{\sqrt{r_e}}=\frac1{\sqrt{r_1}}+\frac1{\sqrt{r_2}}`,
+ T`\left(@1^{\frac52}+@2^{\frac52}\right)^{\frac25}`,
+ T`A parità di salto la portata di ogni tubo è proporzionale alla potenza cinque mezzi del diametro. Somma le due portate e isola il diametro equivalente. Per diametri uguali il fattore di aumento è $2^{\frac25}$, inferiore a due.|At the same head drop each flow is proportional to diameter to the five-halves power. Add the two discharges and isolate equivalent diameter. For equal diameters the increase factor is $2^{\frac25}$, less than two.|Con igual salto el caudal es proporcional al diámetro elevado a cinco medios. Suma los caudales y despeja el diámetro equivalente. Con diámetros iguales el factor de aumento es $2^{\frac25}$, menor que dos.`);
+
+
+ parte('distribuita','Erogazione uniforme lungo il tubo|Uniform withdrawal along a pipe|Extracción uniforme a lo largo del tubo',['portata-distribuita','perdita-con-erogazione','portata-equivalente','portata-media-pratica']);
+ const taps={nodi:'M,0,0,-;V,7,0,-',condotte:'M-V,0.22',frecce:'-1.6,0,-0.15,0,Q_m;7.2,0,8.6,0,Q_v;1,-0.15,1,-1.05;2,-0.15,2,-1.05;3,-0.15,3,-1.05;4,-0.15,4,-1.05;5,-0.15,5,-1.05;6,-0.15,6,-1.05',quote:'M,V,L,-0.85',etichette:'3.5,-0.68,p;0,-0.45,M;7,-0.45,V',riferimento:0};
+ const dist=t=>model(join(T`Il tubo uniforme eroga $p$ per unità di lunghezza. La portata scende da $Q_m$ a $Q_v$ senza inversione. La resistenza $r$ è quella del tubo intero senza prelievi.|The uniform pipe supplies $p$ per unit length. Flow falls from $Q_m$ to $Q_v$ without reversal. Resistance $r$ refers to the whole pipe without withdrawals.|La tubería uniforme entrega $p$ por unidad de longitud. El caudal baja de $Q_m$ a $Q_v$ sin inversión. La resistencia $r$ corresponde al tubo entero sin extracciones.`,t));
+ const qm=a('Q_m'+Qu,'0.105 0.083 0.095 0.075 0.11 0.098 0.085'),qv=a('Q_v'+Qu,'0.025 0.041 0.036 0.015 0.038 0.045 0.026'),L=a('L:m','850 1150 1450 950 1200 1350 1050');
+ schema(taps);
+ s(1,dist('Trova l’erogazione per unità di lunghezza.|Find withdrawal per unit length.|Halla la extracción por unidad de longitud.'),[qm,qv,L],'p:m^2/s',(m,v,l)=>(m-v)/l,null,T`\frac{@1-@2}{@3}`);
+ schema(taps);
+ s(2,dist('Ricava la portata costante che produce la stessa perdita complessiva.|Find the constant discharge producing the same total loss.|Obtén el caudal constante que produce la misma pérdida total.'),[qm,qv],'Q_e'+Qu,(m,v)=>Math.sqrt((m*m+m*v+v*v)/3),
+ T`Q_e^2=\frac1L\int_0^L(Q_m-px)^2\,dx,\quad pL=Q_m-Q_v`,
+ T`\sqrt{\frac{@1^2+@1\cdot @2+@2^2}{3}}`,
+ T`In ogni tratto elementare la perdita è proporzionale alla portata locale al quadrato. Integra e prendi la radice della media. Il risultato deve stare fra le due portate estreme e coincide con entrambe in assenza di prelievi.|The loss on each small segment is proportional to local flow squared. Integrate and take the square root of the mean. It lies between the end flows and equals both when there is no withdrawal.|En cada tramo elemental la pérdida es proporcional al cuadrado del caudal local. Integra y toma la raíz de la media. El resultado debe quedar entre los caudales extremos y coincide con ambos sin extracciones.`);
+ schema(taps);
+ s(2,dist('Di quanto la portata equivalente della formula pratica con coefficiente $0{,}55$ supera la media aritmetica?|By how much does the practical equivalent flow using coefficient $0{,}55$ exceed the arithmetic mean?|¿Cuánto supera el caudal equivalente de la fórmula práctica con coeficiente $0{,}55$ a la media aritmética?'),[qv,qm],T`\Delta Q`+Qu,(v,m)=>0.05*(m-v),null,T`0{,}05(@2-@1)`);
+ schema(taps);
+ s(3,dist(T`Dalla perdita totale $\Delta H$ e dalla portata finale risali alla portata iniziale.|Given total loss $\Delta H$ and final flow find the inlet flow.|Con la pérdida total $\Delta H$ y el caudal final halla el inicial.`),[loss,r,qv],'Q_m'+Qu,(h,r,v)=>(Math.sqrt(12*h/r-3*v*v)-v)/2,
+ T`Q_m^2+Q_vQ_m+Q_v^2-\frac{3\Delta H}{r}=0`,T`\frac{\sqrt{\frac{12\cdot @1}{@2}-3\cdot @3^2}-@3}{2}`,
+ T`Sostituisci la portata equivalente esatta nella legge della perdita. L’equazione di secondo grado ha una radice negativa da scartare. Verifica che la portata in ingresso superi quella finale, perché l’erogazione è positiva.|Insert the exact equivalent flow in the loss law. Reject the negative root of the quadratic. Check that the inlet flow exceeds the final flow since withdrawal is positive.|Sustituye el caudal equivalente exacto en la ley de pérdida. Descarta la raíz negativa de la ecuación cuadrática. Verifica que el caudal de entrada supere al final porque la extracción es positiva.`);
+
+ parte('serbatoi','Tre serbatoi e verso del ramo intermedio|Three reservoirs and middle branch direction|Tres depósitos y sentido de la rama intermedia',['nodo-di-diramazione','tre-serbatoi','verso-ramo-centrale']);
+ const triple={nodi:'A,1.3,4,-;B,1.3,2,-;C,7,0.6,-;N,4,1.35',condotte:'A-N,0.14,r_A;B-N,0.14,r_B;N-C,0.14,r_C',punti:'4,1.35,,pieno',acqua:'0,3.55 1.3,3.55 1.3,4.7 0,4.7;0,1.55 1.3,1.55 1.3,2.7 0,2.7;7,0.15 8.3,0.15 8.3,1.1 7,1.1',pelo:'0,1.3,4.7,A;0,1.3,2.7,B;7,8.3,1.1,C',riferimento:0};
+ const three=t=>model(join(T`Tre serbatoi aperti hanno quote $z_A>z_B>z_C$ sullo stesso piano di riferimento. Il nodo $N$ non eroga. Le portate sono positive verso il nodo.|Three open reservoirs have elevations $z_A>z_B>z_C$ above a common datum. There is no withdrawal at node $N$. Flow rates are positive towards the node.|Tres depósitos abiertos tienen cotas $z_A>z_B>z_C$ sobre un plano común. El nudo $N$ no tiene extracción. Los caudales son positivos hacia el nudo.`,t));
+ const za=a('z_A:m','134 142 122 150 136 146 140'),zb=a('z_B:m','116 124 105 130 118 128 120'),zc=a('z_C:m','94 97 82 109 98 103 95');
+ const ra=a('r_A'+U,'2100 1800 1200 2400 1500 2700 2200'),rb=a('r_B'+U,'3100 3600 4200 3500 3000 2800 4000'),rc=a('r_C'+U,'1300 2700 2500 1500 3300 2100 3400');
+ schema(triple);
+ s(1,three(T`Date le portate algebriche nei rami estremi, calcola $Q_B$ con segno.|Given signed flows in the outer branches find the signed value of $Q_B$.|Dados los caudales algebraicos de las ramas extremas, calcula $Q_B$ con signo.`),[a('Q_A'+Qu,'0.12 0.09 0.08 0.1 0.11 0.075 0.085'),a('Q_C'+Qu,'-0.09 -0.115 -0.065 -0.13 -0.095 -0.09 -0.11')],'Q_B'+Qu,(u,v)=>-u-v,null,T`-@1-@2`);
+ schema(triple);
+ s(2,three(T`Dal carico misurato $h_N$ ricava la portata con segno nel ramo intermedio.|From measured head $h_N$ find the signed flow in the middle branch.|De la carga medida $h_N$ obtén el caudal con signo en la rama intermedia.`),[zb,a('h_N:m','112 130 98 135 121 123 126'),rb],'Q_B'+Qu,(z,h,r)=>Math.sign(z-h)*Math.sqrt(Math.abs(z-h)/r),
+ T`z_B-h_N=r_BQ_B\lvert Q_B\rvert`,T`\operatorname{sgn}(@1-@2)\sqrt{\frac{\lvert @1-@2\rvert}{@3}}`,
+ T`Il segno della differenza di carico dà il verso. Estrai la radice dal rapporto fra salto assoluto e resistenza. Un risultato negativo indica che il nodo alimenta il serbatoio intermedio. A carichi uguali la portata è nulla.|The head difference sets the sign. Take the square root of the absolute head difference divided by resistance. A negative result means the node feeds the middle reservoir. Equal heads give zero flow.|La diferencia de carga fija el signo. Extrae la raíz del salto absoluto dividido por la resistencia. Un resultado negativo indica que el nudo alimenta el depósito intermedio. Con cargas iguales el caudal es nulo.`);
+ schema(triple);
+ s(2,three(T`Quale valore di $r_C$ annulla lo scambio col serbatoio intermedio?|What value of $r_C$ eliminates exchange with the middle reservoir?|¿Qué valor de $r_C$ anula el intercambio con el depósito intermedio?`),[za,zb,zc,ra],'r_C'+U,(a,b,c,r)=>r*(b-c)/(a-b),null,T`\frac{@4(@2-@3)}{@1-@2}`);
+ schema(triple);
+ s(3,three(T`Trova la quota $z_B$ alla quale si inverte il flusso nel ramo intermedio mantenendo invariati gli altri livelli.|Find the elevation $z_B$ at which flow reverses in the middle branch with the other levels unchanged.|Halla la cota $z_B$ a la que se invierte el flujo en la rama intermedia al mantener fijos los demás niveles.`),[ra,rc,za,zc],'z_{B,*}:m',(a,c,u,v)=>(a*v+c*u)/(a+c),
+ T`h_N=z_{B,*},\quad \frac{z_A-h_N}{r_A}=\frac{h_N-z_C}{r_C}`,
+ T`\frac{@1\cdot @4+@2\cdot @3}{@1+@2}`,
+ T`Alla soglia la portata intermedia si annulla. I rami estremi hanno quindi uguali portate in modulo. Uguaglia i quadrati e risolvi per il carico del nodo. Se le due resistenze sono uguali il livello è la media delle quote estreme.|At reversal the middle flow is zero, so the two outer flow magnitudes are equal. Equate their squares and solve for node head. Equal outer resistances place it at the mean of the two outer levels.|En el umbral el caudal intermedio es nulo. Las ramas extremas tienen caudales de igual módulo. Iguala los cuadrados y despeja la carga del nudo. Con resistencias iguales se obtiene la media de las cotas extremas.`);
+
+
+ parte('rami','Rete aperta e ramo con pompa|Branched network and pumped branch|Red abierta y rama con bomba',['rete-ramificata','dimensionamento-rami','pompa-in-un-ramo']);
+ const tree={nodi:'M,0,0;N,3,0;A,6,1.3;B,6,-1.3',condotte:'M-N,0.27,r;N-A,0.17,r_A;N-B,0.17,r_B',punti:'0,0,,pieno;3,0,,pieno;6,1.3,,pieno;6,-1.3,,pieno',frecce:'6.25,1.3,7.8,1.3,E_A;6.25,-1.3,7.8,-1.3,E_B',riferimento:0};
+ const branch=(t,k='')=>model(join(T`La sorgente $M$ alimenta solo le utenze finali $A,B$ attraverso il nodo $N$. Carichi e quote hanno un unico riferimento.|Source $M$ supplies only the end users $A,B$ via node $N$. Heads and elevations use one datum.|La fuente $M$ alimenta solo los consumos finales $A,B$ a través del nudo $N$. Cargas y cotas usan una referencia común.`,t),k);
+ const ea=a('E_A'+Qu,'0.024 0.032 0.045 0.028 0.037 0.04 0.03'),eb=a('E_B'+Qu,'0.016 0.026 0.018 0.024 0.023 0.02 0.025');
+ schema(tree);
+ s(1,branch('Calcola la portata del tratto comune.|Find the flow in the common pipe.|Calcula el caudal del tramo común.'),[ea,eb],'Q_{MN}'+Qu,(u,v)=>u+v,null,T`@1+@2`);
+ schema(tree);
+ s(2,branch(T`In assenza di pompe determina il carico piezometrico in $A$.|With no pumps find the piezometric head at $A$.|Sin bombas halla la carga piezométrica en $A$.`),[hm,ea,eb,r,ra],'h_A:m',(h,u,v,r,a)=>h-r*(u+v)**2-a*u*u,
+ T`h_N=h_M-r(E_A+E_B)^2,\quad h_A=h_N-r_AE_A^2`,
+ T`\left[@1-@4(@2+@3)^2-@5\cdot @2^2\right]`,
+ T`La condotta comune trasporta la somma delle richieste. Dopo la diramazione segui solo il percorso verso $A$. Il carico diminuisce lungo entrambi i tratti. Se cessa il prelievo in $B$ si ritrova una sola serie.|The common pipe carries both demands. After the junction follow only the path towards $A$. Head falls on both segments. With demand at $B$ removed the path reduces to pipes in series.|El conducto común transporta la suma de las demandas. Tras la bifurcación sigue solo el recorrido hacia $A$. La carga disminuye en ambos tramos. Sin demanda en $B$ queda una serie de dos tubos.`);
+ schema(tree);
+ s(2,branch(T`Noto $h_N$ senza pompe, quale resistenza massima può avere il ramo $NB$ per fornire all’utenza di quota $z_B$ una pressione relativa di almeno $p_{\min}$?|Given $h_N$ without pumps, what is the maximum resistance of branch $NB$ to supply the user at elevation $z_B$ with gauge pressure of at least $p_{\min}$?|Conocida $h_N$ sin bombas, ¿qué resistencia máxima puede tener la rama $NB$ para dar al usuario de cota $z_B$ una presión relativa de al menos $p_{\min}$?`,weight),[a('h_N:m','145 152 140 164 148 158 155'),zb,eb,a(T`p_{\min}:kPa`,'145 170 120 185 155 135 180')],T`r_{B,\max}`+U,(h,z,e,p)=>(h-z-p/g)/(e*e),null,T`\frac{@1-@2-\frac{@4}{@gamma}}{@3^2}`);
+ schema({...tree,pompa:'1.6,0,P',condotte:'M-N,0.27;N-A,0.17,r_A;N-B,0.17,r_B',etichette:'0.7,0.36,r'});
+ s(3,branch(T`La pompa sul tratto comune deve garantire simultaneamente i carichi minimi $h_A^*,h_B^*$ alle portate assegnate. Trova la prevalenza minima.|The common pipe pump must simultaneously provide minimum heads $h_A^*,h_B^*$ at the specified demands. Find the minimum pump head.|La bomba del tramo común debe garantizar simultáneamente las cargas mínimas $h_A^*,h_B^*$ con los consumos dados. Halla la altura mínima de bombeo.`),[a('h_M:m','90 96 85 105 93 98 99'),ea,eb,r,ra,rb,a('h_A^*:m','103 110 106 124 117 112 121'),a('h_B^*:m','110 105 101 123 119 120 118')],T`H_{p,\min}:m`,(h,u,v,r,a,b,m,n)=>Math.max(m+a*u*u,n+b*v*v)+r*(u+v)**2-h,
+ T`h_{N,*}=\max(h_A^*+r_AE_A^2,h_B^*+r_BE_B^2)`,
+ T`\big[\max(@7+@5\cdot @2^2,@8+@6\cdot @3^2)+@4(@2+@3)^2-@1\big]`,
+ T`Risali da ciascuna utenza al nodo aggiungendo la rispettiva perdita. Il maggiore dei due carichi soddisfa entrambe le richieste. Aggiungi la perdita comune e sottrai il carico iniziale. Alla prevalenza minima almeno una richiesta è soddisfatta in uguaglianza.|Work back from each user to the junction by adding its branch loss. The larger head meets both demands. Add the common loss and subtract inlet head. At minimum pump head at least one requirement holds with equality.|Desde cada usuario vuelve al nudo sumando la pérdida de su rama. La carga mayor satisface ambas demandas. Suma la pérdida común y resta la carga inicial. Con altura mínima al menos un requisito se cumple en igualdad.`);
+
+ parte('maglia','Bilancio di maglia e correzione di Hardy–Cross|Loop balance and Hardy–Cross correction|Balance de malla y corrección de Hardy–Cross',['equazioni-alle-maglie','hardy-cross','procedura-hardy-cross']);
+ const ring={nodi:'A,0,0;B,3,2.7;C,6,0',condotte:'A-B,0.17;B-C,0.17;C-A,0.17',punti:'0,0,,pieno;3,2.7,,pieno;6,0,,pieno',frecce:'0.35,0.9,1.85,2.25,u;4.15,2.25,5.65,0.9,v;2,-0.5,4,-0.5,w',riferimento:0};
+ const loop=t=>model(join(T`Percorri la maglia in senso orario $A,B,C,A$. I tre rami hanno pari resistenza $r$. Le portate di prova $u,v,w$ nei versi delle frecce rispettano la continuità ai nodi.|Traverse the loop clockwise $A,B,C,A$. All branches have equal resistance $r$. Trial flows $u,v,w$ in the arrow directions satisfy nodal continuity.|Recorre la malla en sentido horario $A,B,C,A$. Las tres ramas tienen igual resistencia $r$. Los caudales de prueba $u,v,w$ en los sentidos indicados cumplen la continuidad en los nudos.`,t));
+ const u=a('u'+Qu,'0.06 0.07 0.08 0.056 0.065 0.074 0.072'),v=a('v'+Qu,'0.034 0.052 0.046 0.024 0.04 0.036 0.045'),w=a('w'+Qu,'0.055 0.09 0.074 0.062 0.082 0.078 0.06');
+ const corr=(u,v,w)=>(w*w-u*u-v*v)/(2*(u+v+w));
+ schema(ring);
+ s(1,loop(T`Calcola la portata prelevata nel nodo $B$.|Find the withdrawal at node $B$.|Calcula el caudal extraído en el nudo $B$.`),[u,v],'E_B'+Qu,(u,v)=>u-v,null,T`@1-@2`);
+ schema(ring);
+ s(2,loop('Somma le perdite con segno nel verso di percorrenza.|Sum the signed losses along the loop.|Suma las pérdidas con signo en el sentido del recorrido.'),[r,u,v,w],'F_0:m',(r,u,v,w)=>r*(u*u+v*v-w*w),
+ T`F_0=\sum_i rQ_i\lvert Q_i\rvert,\quad (Q_1,Q_2,Q_3)=(u,v,-w)`,T`@1(@2^2+@3^2-@4^2)`,
+ T`Il ramo diretto da $A$ a $C$ è percorso a ritroso nella somma. Il suo contributo entra quindi con segno meno. Il residuo si annulla quando le due vie fra i nodi estremi perdono lo stesso carico.|The direct branch from $A$ to $C$ is traversed backwards in the sum. Its term therefore carries a minus sign. The residual vanishes when both paths between the end nodes lose the same head.|La rama directa de $A$ a $C$ se recorre al revés en la suma. Su término entra con signo negativo. El residuo se anula cuando las dos rutas entre los extremos pierden la misma carga.`);
+ schema(ring);
+ s(2,loop('Calcola la sola prima correzione algebrica oraria di Hardy–Cross.|Find only the first signed clockwise Hardy–Cross correction.|Calcula solo la primera corrección algebraica horaria de Hardy–Cross.'),[u,v,w],T`\Delta Q`+Qu,corr,null,T`\frac{@3^2-@1^2-@2^2}{2(@1+@2+@3)}`);
+ schema(ring);
+ s(3,loop(T`Dopo un solo passo di Hardy–Cross trova la portata corretta nel ramo diretto, positiva da $A$ a $C$.|After exactly one Hardy–Cross step find the corrected flow in the direct pipe, positive from $A$ to $C$.|Tras un único paso de Hardy–Cross halla el caudal corregido en la rama directa, positivo de $A$ a $C$.`),[w,u,v],'w_1'+Qu,(w,u,v)=>w-corr(u,v,w),
+ T`\Delta Q=-\frac{u^2+v^2-w^2}{2(u+v+w)},\quad w_1=w-\Delta Q`,
+ T`\left(@1+\frac{@2^2+@3^2-@1^2}{2(@2+@3+@1)}\right)`,
+ T`Linearizza la somma algebrica delle perdite. La resistenza comune si semplifica. Nel ramo diretto la freccia è opposta al verso orario, quindi sottrai la correzione. La somma delle due portate uscenti da $A$ resta invariata.|Linearise the signed head loss sum. The common resistance cancels. In the direct branch the arrow opposes the clockwise traversal, so subtract the correction. The sum of both flows leaving $A$ stays unchanged.|Linealiza la suma algebraica de pérdidas. La resistencia común se simplifica. En la rama directa la flecha se opone al recorrido horario, así que resta la corrección. La suma de los caudales que salen de $A$ permanece constante.`);
+}

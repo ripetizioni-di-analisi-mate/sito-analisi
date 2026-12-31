@@ -1,8 +1,11 @@
 // I dati della traccia e quelli sostituiti nella formula provengono dalla stessa riga.
 // Ogni serie ha sei tracce. L'eventuale settima riga è riservata alla guida svolta.
 const T=String.raw;
-// Costanti di Fisica 2 nelle formule delle guide, in unità SI.
+// Costanti nelle formule. Per l’acqua gamma è espresso in kN/m³, rho in kg/m³ e nu in m²/s.
 const costanti={
+  gamma:[T`\gamma`,T`9{,}81`],
+  rho:[T`\rho`,'1000'],
+  nu:[T`\nu`,T`10^{-6}`],
   k:['k',T`8{,}99\cdot10^{9}`],
   eps:[T`\varepsilon_0`,T`8{,}85\cdot10^{-12}`],
   mu:[T`\mu_0`,T`4\pi\cdot10^{-7}`],
