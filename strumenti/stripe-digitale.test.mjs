@@ -27,7 +27,7 @@ execFileSync(process.execPath, [
   '--logLevel',
   'silent',
 ]);
-const { creaTabelleStripeDigitale, archivioStripeDigitale, gestisciAcquisti, eventoDigitale, recuperaOrdiniDigitali, contaFattureMancanti, emettiFattureMancanti } =
+const { creaTabelleStripeDigitale, archivioStripeDigitale, gestisciAcquisti, eventoDigitale, recuperaOrdiniDigitali, contaFattureArretrate, emettiFattureArretrate } =
   await import(pathToFileURL(bundle));
 const fattura = {
   nome: 'Persona',
@@ -553,40 +553,31 @@ test('fattura automatica spenta o ordine precedente alla data di inizio: nessuna
   assert.equal(b.fic.chiamate.length, 0);
 });
 
-test('fatture arretrate: data del pagamento, ordine di prova escluso, una sola fattura', async (t) => {
+for (const modo of ['serie', 'oggi']) test('fatture arretrate, modo ' + modo + ': solo dal tasto, prova esclusa, una sola volta', async (t) => {
   const b = banco(t);
-  Object.assign(b.env, { FIC_TOKEN: 'token-test', AULA_FIC_INVIO: '1', FATTURE_DIGITALI: '1', FATTURE_DIGITALI_DAL: '2999-01-01T00:00:00.000Z' });
+  Object.assign(b.env, { FIC_TOKEN: 'token-test', AULA_FIC_INVIO: '1', FATTURE_DIGITALI: '1', FATTURE_DIGITALI_DAL: '2999-01-01T00:00:00.000Z', FATTURE_ARRETRATE_DAL: '2026-10-31T23:00:00.000Z' });
   await b.call('checkout', acquista({ tipo: 'materia', slug: 'analisi-1' }, 4900));
   const [s] = b.sessioni.values();
   Object.assign(s, { status: 'complete', payment_status: 'paid', payment_intent: 'pi_arretrato' });
   await eventoDigitale(b.env, b.h, { type: 'checkout.session.completed', data: { object: s } });
   const { id } = b.o.riga('SELECT id FROM ordini_stripe');
   b.o.sql.exec('UPDATE ordini_stripe SET pagato=? WHERE id=?', '2026-11-09T18:57:00.000Z', id);
-  b.env.FATTURE_DIGITALI_DAL = '2026-10-31T23:00:00.000Z';
-  b.env.FATTURE_DIGITALI_ESCLUSI = 'altro-ordine, ' + id;
   await recuperaOrdiniDigitali(b.env, b.h);
-  await eventoDigitale(b.env, b.h, { type: 'checkout.session.completed', data: { object: s } });
-  assert.equal(b.fic.chiamate.length, 0, 'ordine escluso: nessuna chiamata');
-  b.env.FATTURE_DIGITALI_ESCLUSI = 'altro-ordine';
-  await recuperaOrdiniDigitali(b.env, b.h);
-  await recuperaOrdiniDigitali(b.env, b.h);
+  assert.equal(b.fic.chiamate.length, 0, 'il controllo orario non tocca gli arretrati');
+  b.env.FATTURE_DIGITALI_ESCLUSI = 'altro, ' + id;
+  assert.equal(await contaFattureArretrate(b.env, b.h), 0);
+  assert.deepEqual(await emettiFattureArretrate(b.env, b.h, modo), { fatte: 0, errori: 0 });
+  b.env.FATTURE_DIGITALI_ESCLUSI = 'altro';
+  assert.equal(await contaFattureArretrate(b.env, b.h), 1);
+  assert.deepEqual(await emettiFattureArretrate(b.env, b.h, 'altro'), { fatte: 0, errori: 0 });
+  b.fic.guasto = 1;
+  assert.deepEqual(await emettiFattureArretrate(b.env, b.h, modo), { fatte: 0, errori: 1 });
+  assert.deepEqual(await emettiFattureArretrate(b.env, b.h, modo), { fatte: 1, errori: 0 });
+  assert.deepEqual(await emettiFattureArretrate(b.env, b.h, modo), { fatte: 0, errori: 0 });
   const create = b.fic.chiamate.filter(([m, p]) => m === 'POST' && p === '/c/7/issued_documents');
   assert.equal(create.length, 1);
-  assert.equal(create[0][2].data.date, '2026-11-09');
-});
-
-test('tasto «Emetti ora»: conta le mancanti, le emette una volta, un guasto non si ripete nello stesso clic', async (t) => {
-  const b = banco(t);
-  Object.assign(b.env, { FIC_TOKEN: 'token-test', AULA_FIC_INVIO: '1', FATTURE_DIGITALI: '1', FATTURE_DIGITALI_DAL: '2999-01-01T00:00:00.000Z' });
-  await b.call('checkout', acquista({ tipo: 'materia', slug: 'analisi-1' }, 4900));
-  const [s] = b.sessioni.values();
-  Object.assign(s, { status: 'complete', payment_status: 'paid', payment_intent: 'pi_ora' });
-  await eventoDigitale(b.env, b.h, { type: 'checkout.session.completed', data: { object: s } });
-  b.env.FATTURE_DIGITALI_DAL = '2000-01-01T00:00:00.000Z';
-  assert.equal(await contaFattureMancanti(b.env, b.h), 1);
-  b.fic.guasto = 1;
-  assert.deepEqual(await emettiFattureMancanti(b.env, b.h), { fatte: 0, errori: 1 });
-  assert.deepEqual(await emettiFattureMancanti(b.env, b.h), { fatte: 1, errori: 0 });
-  assert.equal(await contaFattureMancanti(b.env, b.h), 0);
-  assert.deepEqual(await emettiFattureMancanti(b.env, b.h), { fatte: 0, errori: 0 });
+  const d = create[0][2].data;
+  assert.equal(d.payments_list[0].paid_date, '2026-11-09');
+  if (modo === 'serie') { assert.equal(d.date, '2026-11-09'); assert.equal(d.numeration, '/S'); }
+  else { assert.notEqual(d.date, '2026-11-09'); assert.notEqual(d.numeration, '/S'); assert.match(d.items_list[0].name, /, pagato il 09\/11\/2026$/); }
 });

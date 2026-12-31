@@ -147,9 +147,12 @@ export function archivioStripeDigitale(o, p, c) {
       return { righe: o.righe(`SELECT * FROM ordini_stripe WHERE stato='pagato' AND fattura IS NULL AND pagato>=?
         AND id NOT IN (SELECT value FROM json_each(?))
         AND COALESCE(fattura_tentativi,0)<5 ORDER BY pagato LIMIT 6`, c.dal, JSON.stringify(c.esclusi || [])).map(parse) };
-    case '/dig-fatture-mancanti':
-      return { n: o.riga(`SELECT COUNT(*) AS n FROM ordini_stripe WHERE stato='pagato' AND fattura IS NULL AND pagato>=?
-        AND id NOT IN (SELECT value FROM json_each(?)) AND COALESCE(fattura_tentativi,0)<5`, c.dal, JSON.stringify(c.esclusi || [])).n };
+    case '/dig-fatture-arretrate': {
+      const righe = o.righe(`SELECT * FROM ordini_stripe WHERE stato='pagato' AND fattura IS NULL AND pagato>=? AND pagato<?
+        AND id NOT IN (SELECT value FROM json_each(?)) AND COALESCE(fattura_tentativi,0)<5 ORDER BY pagato`,
+      c.dal, c.al, JSON.stringify(c.esclusi || []));
+      return { n: righe.length, righe: righe.slice(0, c.max || 0).map(parse) };
+    }
     case '/dig-sessione': {
       o.sql.exec('UPDATE ordini_stripe SET sessione=COALESCE(sessione,?) WHERE id=?', c.sessione, c.id);
       return { ok: true };
@@ -549,19 +552,25 @@ async function avvisoAcquisto(env, r) {
 const fattureDigitali = (env) => env.FATTURE_DIGITALI === '1' && Boolean(env.FATTURE_DIGITALI_DAL);
 // Ordini senza fattura per scelta di Carmine (acquisti di prova): id separati da virgole in FATTURE_DIGITALI_ESCLUSI.
 const ordiniEsclusi = (env) => String(env.FATTURE_DIGITALI_ESCLUSI || '').split(',').map((x) => x.trim()).filter(Boolean);
-export async function fatturaOrdine(env, h, r) {
-  if (!fattureDigitali(env) || !r || r.stato !== 'pagato' || r.fattura || !r.pagato || r.pagato < env.FATTURE_DIGITALI_DAL) return { ok: false };
+// Ordini arretrati (31/12/2026): Fatture in Cloud rifiuta (409) una data precedente a quella dell'ultima fattura della stessa
+// numerazione. Due modi, scelti da Carmine nella pagina Vendite digitali: 'serie' = data del pagamento e numerazione a parte;
+// 'oggi' = numerazione di sempre, data di oggi e giorno del pagamento scritto nella voce.
+export const SERIE_ARRETRATE = '/S';
+const giornoItaliano = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(t);
+export async function fatturaOrdine(env, h, r, modo = '') {
+  if (!fattureDigitali(env) || !r || r.stato !== 'pagato' || r.fattura || !r.pagato || r.pagato < (modo ? env.FATTURE_ARRETRATE_DAL : env.FATTURE_DIGITALI_DAL)) return { ok: false };
   if (ordiniEsclusi(env).includes(r.id)) return { ok: false, escluso: true };
   if (!(await h.aDO(env, '/dig-fattura-prendi', { id: r.id })).ok) return { ok: false, gia: true };
   try {
     const f = JSON.parse(r.fatturazione || 'null');
     if (!f) throw new Error('Mancano i dati di fatturazione');
     const q = r.ordine;
-    const data = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(Date.parse(r.pagato));
-    const voce = `${q.tipo === 'video' || q.tipo === 'videocorso' ? 'Videocorso' : 'Materiale digitale di studio'}: ${q.titolo}${q.regalo ? ' (regalo)' : ''}`.slice(0, 250);
+    const pagatoIl = giornoItaliano(Date.parse(r.pagato)), data = modo === 'oggi' ? giornoItaliano(Date.now()) : pagatoIl;
+    const voce = `${q.tipo === 'video' || q.tipo === 'videocorso' ? 'Videocorso' : 'Materiale digitale di studio'}: ${q.titolo}${q.regalo ? ' (regalo)' : ''}`.slice(0, 210) + (modo === 'oggi' ? `, pagato il ${pagatoIl.split('-').reverse().join('/')}` : '');
     const destinatario = r.email;
     const { doc, stato } = await creaFatturaFic(env, h.aDO, {
-      persona: personaFic(f, { email: destinatario }), data, importo: r.in_centesimi / 100, voce, metodo: 'carta', email: destinatario,
+      persona: personaFic(f, { email: destinatario }), data, importo: r.in_centesimi / 100, voce, metodo: 'carta', email: destinatario, pagatoIl,
+      ...(modo === 'serie' ? { numerazione: SERIE_ARRETRATE } : {}),
     });
     await h.aDO(env, '/dig-fattura', { id: r.id, fattura: String(doc.id), stato });
     return { ok: true, stato };
@@ -573,23 +582,21 @@ export async function fatturaOrdine(env, h, r) {
   }
 }
 
-// Tasto «Emetti ora» della pagina Vendite digitali (31/12/2026, richiesta di Carmine): stesse fatture del controllo orario,
-// senza aspettarlo. Ogni ordine si prova una volta sola per clic.
-export async function contaFattureMancanti(env, h) {
-  if (!fattureDigitali(env)) return 0;
-  return (await h.aDO(env, '/dig-fatture-mancanti', { dal: env.FATTURE_DIGITALI_DAL, esclusi: ordiniEsclusi(env) }))?.n || 0;
+// Fatture arretrate, dal tasto della pagina Vendite digitali (31/12/2026, richiesta di Carmine: «falle ora»).
+// Il controllo orario non le tocca. Al primo errore ci si ferma; ogni ordine si prova una volta sola per clic.
+const arretrate = (env) => ({ dal: env.FATTURE_ARRETRATE_DAL, al: env.FATTURE_DIGITALI_DAL, esclusi: ordiniEsclusi(env) });
+const arretrateAccese = (env) => fattureDigitali(env) && Boolean(env.FATTURE_ARRETRATE_DAL);
+export async function contaFattureArretrate(env, h) {
+  if (!arretrateAccese(env)) return 0;
+  return (await h.aDO(env, '/dig-fatture-arretrate', arretrate(env)))?.n || 0;
 }
-export async function emettiFattureMancanti(env, h, max = 12) {
-  const esito = { fatte: 0, errori: 0 }, provati = new Set();
-  while (fattureDigitali(env) && provati.size < max) {
-    const { righe } = await h.aDO(env, '/dig-da-fatturare', { dal: env.FATTURE_DIGITALI_DAL, esclusi: ordiniEsclusi(env) });
-    const nuovi = righe.filter((r) => !provati.has(r.id)).slice(0, max - provati.size);
-    if (!nuovi.length) break;
-    for (const r of nuovi) {
-      provati.add(r.id);
-      const x = await fatturaOrdine(env, h, r).catch(() => ({ ok: false, errore: 'interrotta' }));
-      if (x.ok) esito.fatte++; else if (!x.gia) esito.errori++;
-    }
+export async function emettiFattureArretrate(env, h, modo, max = 12) {
+  const esito = { fatte: 0, errori: 0 };
+  if (!arretrateAccese(env) || !['serie', 'oggi'].includes(modo)) return esito;
+  const { righe } = await h.aDO(env, '/dig-fatture-arretrate', { ...arretrate(env), max });
+  for (const r of righe) {
+    const x = await fatturaOrdine(env, h, r, modo).catch(() => ({ ok: false, errore: 'interrotta' }));
+    if (x.ok) esito.fatte++; else if (!x.gia) { esito.errori++; break; }
   }
   return esito;
 }

@@ -27,8 +27,9 @@
     // Fattura automatica anche per gli acquisti di materie, pacchetti e videocorsi (worker/stripe-digitale.mjs),
     // solo per gli ordini pagati da FATTURE_DIGITALI_DAL in poi.
     "FATTURE_DIGITALI": "1",
-    // Dal 31/12/2026 (richiesta di Carmine) anche gli ordini arretrati di novembre e dicembre; prima: 2026-12-16T10:40.
-    "FATTURE_DIGITALI_DAL": "2026-10-31T23:00:00.000Z",
+    "FATTURE_DIGITALI_DAL": "2026-12-16T10:40:00.000Z",
+    // Ordini pagati prima di quella data: si fatturano solo con i tasti di /admin/vendite-stripe (31/12/2026).
+    "FATTURE_ARRETRATE_DAL": "2026-10-31T23:00:00.000Z",
     // Ordini da non fatturare (id separati da virgole): acquisto di prova di Carmine del 20/11/2026.
     "FATTURE_DIGITALI_ESCLUSI": "eeacf331-791a-4c2c-affe-c6b99004e274",
     // Fattura automatica anche per le lezioni prenotate da /prenota (worker/prenotazioni.mjs), subito al pagamento

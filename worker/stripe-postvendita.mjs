@@ -1,7 +1,7 @@
 import { componiEmail, inviaEmailResend } from './email.mjs';
 import { annullaRegaloDiOrdine } from './regali.mjs';
 import { stripe } from './prenotazioni.mjs';
-import { contaFattureMancanti, emettiFattureMancanti } from './stripe-digitale.mjs';
+import { contaFattureArretrate, emettiFattureArretrate } from './stripe-digitale.mjs';
 
 const ADMIN = '/admin/vendite-stripe';
 const SUPPORTO = 'carminetornincasa98@gmail.com';
@@ -176,7 +176,7 @@ export async function gestisciPostvendita(req,env,p,h) {
     if (!post || p===ADMIN) return json({errore:'Metodo non consentito'},405);
     const f=await req.formData().catch(()=>null);
     if (p===ADMIN+'/fatture') {
-      const e=await emettiFattureMancanti(env,h);
+      const e=await emettiFattureArretrate(env,h,String(f?.get('modo')||''));
       const mese=/^\d{4}-\d{2}$/.test(String(f?.get('mese')))?String(f.get('mese')):'';
       return Response.redirect(u.origin+ADMIN+'?'+new URLSearchParams({...(mese?{mese}:{}),fatte:String(e.fatte),errori:String(e.errori)}),303);
     }
@@ -217,10 +217,10 @@ async function paginaVendite(env,aDO,url) {
   const mese=/^\d{4}-(0[1-9]|1[0-2])$/.test(input)?input:new Date().toISOString().slice(0,7);
   const fine=new Date(mese+'-01T00:00:00Z');fine.setUTCMonth(fine.getUTCMonth()+1);
   const dati=await aDO(env,'/postvendita-admin',{da:mese+'-01',a:fine.toISOString().slice(0,10)});
-  const mancanti=await contaFattureMancanti(env,{aDO});
+  const mancanti=await contaFattureArretrate(env,{aDO});
   const num=k=>Math.max(0,Math.trunc(Number(url.searchParams.get(k)))||0);
   const esito=url.searchParams.has('fatte')?`<p role="status"><b>Fatture emesse ora: ${num('fatte')}.</b>${num('errori')?` Non riuscite: ${num('errori')} (il motivo è scritto nell’ordine).`:''}</p>`:'';
-  const tastoFatture=mancanti?`<form method="post" action="${ADMIN}/fatture"><input type="hidden" name="mese" value="${esc(mese)}"><p>Fatture ancora da emettere: <b>${mancanti}</b>. Partono da sole a ogni ora, 6 per volta.</p><button>Emetti ora (fino a 12)</button></form>`:'';
+  const tastoFatture=mancanti?`<form method="post" action="${ADMIN}/fatture"><input type="hidden" name="mese" value="${esc(mese)}"><p>Fatture arretrate da emettere: <b>${mancanti}</b>. Ogni tasto ne invia fino a 12 allo SdI e ai clienti.</p><button name="modo" value="serie">Data del pagamento, numerazione a parte</button><button name="modo" value="oggi">Data di oggi, numerazione di sempre</button></form>`:'';
   const vendite=dati.map(x=>{
     const f=parse(x.fatturazione),ordine=parse(x.ordine),t=ordine.titolo;
     const fattura=[f.nome+' '+f.cognome,f.indirizzo,[f.cap,f.comune,f.provincia,f.paese].filter(Boolean).join(' '),f.cf&&'CF '+f.cf].filter(Boolean);

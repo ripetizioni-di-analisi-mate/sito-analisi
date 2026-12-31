@@ -96,7 +96,7 @@ export function anagraficaFic(c, persona) {
 
 // Crea la fattura (e, con AULA_FIC_INVIO = "1", la invia allo SdI e ne manda la copia al cliente).
 // Restituisce { doc, cliente, stato }; gli errori passano a chi chiama.
-export async function creaFatturaFic(env, aDO, { persona, cliente, data, importo, voce, metodo, email }) {
+export async function creaFatturaFic(env, aDO, { persona, cliente, data, importo, voce, metodo, email, numerazione, pagatoIl = data }) {
   const az = await aziendaFic(env, aDO);
   const m = await modelloFic(env, aDO, az);
   const cf = persona.tax_code;
@@ -108,9 +108,9 @@ export async function creaFatturaFic(env, aDO, { persona, cliente, data, importo
   else if (!cliente || cf) cliente = (await fic(env, 'POST', `/c/${az}/entities/clients`, { data: persona })).data?.id;
   const intestatario = c && cf ? anagraficaFic(c, persona) : persona;
   const corpo = { data: {
-    type: 'invoice', entity: { id: cliente, ...intestatario }, date: data, ...(m.numeration ? { numeration: m.numeration } : {}),
+    type: 'invoice', entity: { id: cliente, ...intestatario }, date: data, ...((numerazione || m.numeration) ? { numeration: numerazione || m.numeration } : {}),
     use_gross_prices: true, items_list: [{ name: voce, gross_price: importo, qty: 1, vat: { id: m.vat } }],
-    payments_list: [{ amount: importo, due_date: data, paid_date: data, status: 'paid', payment_account: { id: m.conto } }],
+    payments_list: [{ amount: importo, due_date: pagatoIl, paid_date: pagatoIl, status: 'paid', payment_account: { id: m.conto } }],
     // MP08 = carta di pagamento, MP05 = bonifico
     e_invoice: true, ei_data: { vat_kind: m.vat_kind, payment_method: metodo === 'carta' ? 'MP08' : 'MP05' },
     ...(m.bollo && importo > 77.47 ? { stamp_duty: 2 } : {}),
