@@ -60,7 +60,9 @@ for (const path of percorsi) {
         assert.equal(p.guide.length,2);
         for (const g of p.guide) {
           assert.ok(g.passaggi.length >= 3, p.slug + ': mostrare i passaggi intermedi');
-          if (id.startsWith('statica/')) assert.ok(g.schema, p.slug + ': disegno della guida');
+          if (id.startsWith('statica/') || id.startsWith('meccanica-razionale/')) {
+            assert.ok(g.schema, p.slug + ': disegno della guida');
+          }
           if (g.schema) assert.ok(p.gruppi.some(gr => gr.schema === g.schema && gr.consegna === g.domanda));
           struttura.push([formule(g.domanda),g.passaggi.map(controlla),formule(g.spiegazione)]);
         }
@@ -71,6 +73,9 @@ for (const path of percorsi) {
             assert.equal(e.n,++n);
             livelli.add(e.l);
             const t = e.t.slice(2,-2);
+            if (id.startsWith('meccanica-razionale/')) {
+              assert.match(e.r, /^\\begin\{gathered\}.+?=.+?\\\\.+?(?:=|\\simeq ).+?\\end\{gathered\}$/);
+            }
             const chiave = g.consegna + ' ' + t.replace(/\s+/g,'');
             assert.ok(!viste.has(chiave), lingua + ' #' + n + ' doppione: ' + chiave);
             viste.add(chiave);
@@ -106,4 +111,19 @@ test('Virgole decimali e separatori delle coordinate nelle tre lingue', () => {
     assert.equal(g.esercizi[0].t, '$$(1,'+num+')$$');
     assert.equal(g.esercizi[0].r, '(1,'+num+')');
   }
+});
+
+test('Meccanica razionale · forma simbolica e arrotondamento dei risultati', async () => {
+  const {problemi: meccanica} = await import('./eserciziario/problemi-meccanica.mjs');
+  const tracce=[], guide=[];
+  const {serie,col} = meccanica({gruppo(){},es:(_,t,r)=>tracce.push(r),guida:(_,p)=>guide.push(p)});
+  const T=String.raw;
+  const campi=[['F:N',col('1 -2 0 6 3 0.003 5')],['m:kg',col('3 3 5 4 3 3 3')]];
+  serie(2,'',campi,'a:m/s^2',(f,m)=>f/m,'F=ma',T`\frac{@1}{@2}`,'moto');
+  assert.equal(tracce[0],T`\begin{gathered}a=\frac{F}{m}\\a\simeq 0{,}33\,\mathrm{m/s^2}\end{gathered}`);
+  assert.ok(tracce[1].includes(T`a\simeq -0{,}67`));
+  assert.ok(tracce[3].includes(T`a=1{,}50`));
+  assert.ok(tracce[5].includes(T`a=1\cdot10^{-3}`));
+  assert.equal(guide[0].at(-3),T`a=\frac{F}{m}`);
+  assert.equal(guide[0].at(-1),T`a\simeq 1{,}67\,\mathrm{m/s^2}`);
 });
