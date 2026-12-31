@@ -21,11 +21,12 @@ for (const [percorso, dati] of Object.entries(file)) {
   TUTTI[`${materia}/${nome.replace(/\.json$/, '')}`] = dati;
 }
 
-// Come per la teoria, le serie hanno una sola sorgente. URL e accesso restano quelli del corso acquistato.
+// Come per la teoria, i capitoli condivisi hanno una sola sorgente. URL e accesso restano quelli del corso acquistato.
 const comuni = new Map<string, string>();
 for (const a of ['successioni-e-serie-di-funzioni', 'serie-di-potenze', 'serie-di-fourier']) {
   comuni.set('analisi-3/' + a, 'analisi-2/' + a);
 }
+comuni.set('algebra-lineare/numeri-complessi', 'analisi-1/numeri-complessi');
 for (const [dest, origine] of comuni) TUTTI[dest] = TUTTI[origine];
 export const origineGuide = (id: string) => comuni.get(id) ?? id;
 
