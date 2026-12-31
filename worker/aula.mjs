@@ -226,10 +226,13 @@ export function calcolaIscrizione(isc, corso, lezioni, pagato, presenze, oggi, s
   // Lezioni da saldare (22/12/2026, Carmine: «oltre al saldo devono uscire anche quante lezioni corrispettive devono essere
   // saldate»): le lezioni contate non ancora saldate. `nonPagate` conta le ore (una lezione di 2 ore vale 2), questo le lezioni.
   const lezioniNonPagate = contate.filter((l) => perLezione[l.id].s === 'no').length;
+  // Ore pagate (31/12/2026, Carmine: «il numero di ore pagate è più importante del numero di lezioni, che a volte sono da 1 ora
+  // e altre da 2»): ore delle lezioni saldate più le ore pagate in anticipo.
+  const sommaOre = (l) => l.reduce((x, y) => x + peso(y), 0), ore = sommaOre(contate), orePagate = ore - nonPagate + credito;
   return {
     // lezioni che vede nel registro e lezioni del periodo spente per lui
-    vede: sue.length, nascoste: nelPeriodo.length - sue.length,
-    fatte, ore: contate.reduce((x, l) => x + peso(l), 0), pagato: tondo(totale), dovuto, nonPagate, lezioniNonPagate, credito, gialloDal, ritardo, colore, assenze, perLezione, legate: tondo(totLegate),
+    vede: sue.length, vedeOre: sommaOre(sue), nascoste: nelPeriodo.length - sue.length,
+    fatte, ore, orePagate, pagato: tondo(totale), dovuto, nonPagate, lezioniNonPagate, credito, gialloDal, ritardo, colore, assenze, perLezione, legate: tondo(totLegate),
     // lezioni precedenti: aperte (pagate) e in attesa del bonifico
     arretrate: { n: sbloccate.length, importo: tondo(importoSbloccate), pagate: sbloccate, richieste: sblocchi.length, daPagare: tondo(attesa), prezzo: AULA.arretrata },
     verso: corso.tipo === 'gruppo' ? Math.min(nonPagate, ogni) : null, ogni, prezzo,
@@ -243,8 +246,17 @@ export function archivioAula(o, pathname, c) {
   const oggi = c.oggi || giornoRoma();
   const corso = (id) => o.riga('SELECT * FROM aula_corsi WHERE id = ?', id);
   const studente = (id) => o.riga('SELECT * FROM aula_studenti WHERE id = ?', id);
-  // Numero di ogni lezione del corso: la posizione fra le lezioni non annullate, in ordine di data.
-  const numeri = (corsoId) => new Map(o.righe('SELECT id FROM aula_lezioni WHERE corso = ? AND annullata = 0 ORDER BY giorno', corsoId).map((l, k) => [l.id, k + 1]));
+  // Numero di ogni lezione del corso, fra quelle non annullate, in ordine di data. Una lezione prende tanti numeri quante sono le
+  // sue ore (31/12/2026, Carmine: «invece di lezione 16 e poi specificare che è a 2 ore bisogna dire lezione 16+17»): la
+  // successiva è la 18, quindi il numero dell'ultima lezione è anche il totale delle ore.
+  const numeri = (corsoId) => {
+    let n = 0;
+    return new Map(o.righe('SELECT id, ore FROM aula_lezioni WHERE corso = ? AND annullata = 0 ORDER BY giorno', corsoId).map((l) => {
+      const suoi = Array.from({ length: peso(l) }, () => ++n);
+      return [l.id, suoi.length === 1 ? suoi[0] : suoi.join('+')];
+    }));
+  };
+  const totOre = (lez) => lez.reduce((x, l) => x + peso(l), 0);
   const nascosteDi = (corsoId, stud) => new Set(o.righe('SELECT lezione FROM aula_nascoste WHERE corso = ? AND studente = ?', corsoId, stud).map((r) => r.lezione));
   // Link unico per i nuovi studenti individuali (23/12/2026): un solo codice per tutti, tenuto nelle impostazioni.
   // `crea` lo genera se manca (lo fa il pannello), `nuovo` lo sostituisce: il link vecchio smette di funzionare.
@@ -455,7 +467,7 @@ export function archivioAula(o, pathname, c) {
       const corsi = o.righe('SELECT id, tipo, nome, materia, orari, stato, prezzo, ogni, meet, creato FROM aula_corsi ORDER BY creato DESC').map((co) => ({
         id: co.id, tipo: co.tipo, nome: co.nome, materia: co.materia, stato: co.stato,
         iscritti: conta("SELECT COUNT(*) AS n FROM aula_iscrizioni WHERE corso = ? AND stato = 'attivo'", co.id),
-        lezioni: conta('SELECT COUNT(*) AS n FROM aula_lezioni WHERE corso = ? AND annullata = 0', co.id),
+        lezioni: totOre(o.righe('SELECT ore FROM aula_lezioni WHERE corso = ? AND annullata = 0', co.id)),
       }));
       // Corso scelto; altrimenti il gruppo attivo più recente (poi qualsiasi corso).
       const co = (c.corso && corso(c.corso)) || corso((corsi.find((x) => x.tipo === 'gruppo' && x.stato === 'attivo') || corsi[0] || {}).id || '-');
@@ -1052,19 +1064,22 @@ export function archivioAula(o, pathname, c) {
     }
     case '/aula-oscura': { // gruppi: le prime N lezioni oscurate per uno studente entrato a corso iniziato (22/12/2026, Carmine)
       // N = 0: vede tutte le lezioni (quelle non saldate risultano da pagare). Le lezioni oscurate restano «Lezioni prima della tua
-      // iscrizione»: lo studente le apre pagandole (AULA.arretrata l'una) oppure continua da dove è.
+      // iscrizione»: lo studente le apre pagandole (AULA.arretrata l'una) oppure continua da dove è. N segue i numeri delle lezioni
+      // (una lezione di 2 ore ne ha due e non si divide).
       const co = corso(c.corso), isc = co && o.riga('SELECT * FROM aula_iscrizioni WHERE corso = ? AND studente = ?', co.id, c.studente);
       if (!isc || co.tipo !== 'gruppo') return { ok: false, errore: 'Studente o gruppo non trovati.' };
-      const tutte = o.righe('SELECT id, giorno FROM aula_lezioni WHERE corso = ? AND annullata = 0 ORDER BY giorno', co.id);
-      const n = Math.round(Number(c.n) || 0);
-      if (!(n >= 0 && n <= tutte.length)) return { ok: false, errore: `Le lezioni del gruppo sono ${tutte.length}.` };
+      const tutte = o.righe('SELECT id, giorno, ore FROM aula_lezioni WHERE corso = ? AND annullata = 0 ORDER BY giorno', co.id);
+      const num = numeri(co.id), fino = Math.round(Number(c.n) || 0);
+      if (!(fino >= 0 && fino <= totOre(tutte))) return { ok: false, errore: `Le lezioni del gruppo sono ${totOre(tutte)}.` };
+      let n = 0, finoA = 0;
+      while (finoA < fino) finoA += peso(tutte[n++]);
+      if (finoA > fino) return { ok: false, errore: `La lezione ${num.get(tutte[n - 1].id)} è una sola: scrivi ${finoA - peso(tutte[n - 1])} oppure ${finoA}.` };
       let dal = isc.dal;
       if (n === 0) { if (tutte.length && tutte[0].giorno < dal) dal = tutte[0].giorno; }
       else if (n < tutte.length) dal = tutte[n].giorno;
       else { const dopo = giornoRoma(Date.parse(tutte[n - 1].giorno + 'T12:00:00Z') + 864e5); dal = dopo > oggi ? dopo : oggi; }
       if (isc.al && dal > isc.al) return { ok: false, errore: 'Lo studente ha lasciato il gruppo prima di quella lezione.' };
       // una lezione segnata saldata non si oscura: prima si toglie «Saldata»
-      const num = numeri(co.id);
       const saldate = tutte.filter((l) => l.giorno < dal && o.riga('SELECT 1 FROM aula_pagamenti WHERE lezione = ? AND studente = ?', l.id, isc.studente));
       if (saldate.length) return { ok: false, errore: `${saldate.length === 1 ? 'La lezione ' + num.get(saldate[0].id) + ' risulta saldata' : 'Le lezioni ' + saldate.map((l) => num.get(l.id)).join(', ') + ' risultano saldate'}: togli prima «Saldata» nella scheda dello studente.` };
       o.sql.exec('UPDATE aula_iscrizioni SET dal = ?, avviso = 0 WHERE corso = ? AND studente = ?', dal, co.id, isc.studente);
@@ -1072,7 +1087,7 @@ export function archivioAula(o, pathname, c) {
         if (l.giorno < dal) o.sql.exec('DELETE FROM aula_nascoste WHERE corso = ? AND studente = ? AND lezione = ?', co.id, isc.studente, l.id);
         else o.sql.exec('DELETE FROM aula_sblocchi WHERE corso = ? AND studente = ? AND lezione = ?', co.id, isc.studente, l.id);
       }
-      return { ok: true, oscurate: tutte.filter((l) => l.giorno < dal).length };
+      return { ok: true, oscurate: totOre(tutte.filter((l) => l.giorno < dal)) };
     }
     case '/aula-quadro': { // tutto il pannello di Carmine
       const corsi = o.righe('SELECT * FROM aula_corsi ORDER BY stato, creato DESC');
@@ -1094,14 +1109,14 @@ export function archivioAula(o, pathname, c) {
             dalN: num.get(o.riga('SELECT id FROM aula_lezioni WHERE corso = ? AND annullata = 0 AND giorno >= ? ORDER BY giorno', co.id, isc.dal)?.id) || null,
             saldateStorico: storicoPagato(co.id, isc.studente), account: conAccount(s.email), invito: s.invito || null,
             // iscrizione a corso iniziato: giorno dell'iscrizione, lezioni già svolte in quel momento, avviso da decidere, lezioni oscurate
-            iscritto: isc.creato ? giornoRoma(Date.parse(isc.creato)) : null, lezioniPrima: isc.lezioni_prima ?? null, avviso: Boolean(isc.avviso),
+            iscritto: isc.creato ? giornoRoma(Date.parse(isc.creato)) : null, lezioniPrima: isc.lezioni_prima == null ? null : totOre(lez.filter((l) => !l.annullata).slice(-isc.lezioni_prima || lez.length)), avviso: Boolean(isc.avviso),
             // aula creata dallo studente con il link unico (23/12/2026): finché avviso è acceso compare in Oggi «Nuovi studenti dal link»
             dalLink: Boolean(co.dal_link), dalSito: Boolean(co.dal_sito), materia: co.materia || '', senzaMeet: !co.meet,
-            oscurate: co.tipo === 'gruppo' ? lez.filter((l) => !l.annullata && l.giorno < isc.dal).length : 0, ...quadroIscrizione(isc, co) };
+            oscurate: co.tipo === 'gruppo' ? totOre(lez.filter((l) => !l.annullata && l.giorno < isc.dal)) : 0, ...quadroIscrizione(isc, co) };
           righe.push(r);
           return r;
         });
-        return { ...co, invito: co.invito, lezioniFatte: lez.filter((l) => !l.annullata).length, ultima: lez.find((l) => !l.annullata)?.giorno || null,
+        return { ...co, invito: co.invito, lezioniFatte: totOre(lez.filter((l) => !l.annullata)), ultima: lez.find((l) => !l.annullata)?.giorno || null,
           storico: lez.filter((l) => l.storico && !l.annullata).length,
           // le lezioni dello storico restano tutte visibili, anche oltre le ultime 60
           recenti: [...lez.slice(0, 60), ...lez.slice(60).filter((l) => l.storico)], oggi: oggiL ? { id: oggiL.id, annullata: oggiL.annullata, verifica: oggiL.verifica, durata: oggiL.durata, presenti: presOggi.length, docente: presOggi.includes('docente') } : null, iscritti };

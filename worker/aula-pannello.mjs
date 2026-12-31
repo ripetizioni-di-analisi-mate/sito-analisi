@@ -85,7 +85,7 @@ h2.sez{font-size:13px;font-weight:600;color:#475569;margin:6px 4px 0}
 .lez2 .t1{flex:1;min-width:0}.lez2 .t1>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lez2 small{display:block;font-size:11.5px;color:#64748b;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lez2 .riga1{display:flex;align-items:center;justify-content:space-between;gap:8px}.lez2 .riga1>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lez2 .riga2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}.lez2 .riga2 small{margin:0;min-width:0}
-.lez2 .n{width:20px;flex:none;font-weight:700;color:#1d4ed8}.lez2 .ico{width:30px;height:30px}
+.lez2 .n{min-width:20px;flex:none;white-space:nowrap;font-weight:700;color:#1d4ed8}.lez2 .ico{width:30px;height:30px}
 .dur-ok{color:#166534;font-weight:600;white-space:nowrap}.dur-no{color:#64748b;font-weight:600;white-space:nowrap}.dur-att{color:#92400e;font-weight:600;white-space:nowrap}
 .gruppi{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
 .elenco-g{flex:1 1 220px;max-width:280px;display:flex;flex-direction:column;gap:8px}
@@ -105,6 +105,7 @@ h2.sez{font-size:13px;font-weight:600;color:#475569;margin:6px 4px 0}
 .blocco.r .due-num>div,.blocco.g .due-num>div{background:rgba(255,255,255,.7)}
 .due-num small{font-size:11px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.04em}
 .due-num b{font-size:20px;line-height:1.25}.due-num em{font-style:normal;font-size:12px;color:#64748b}
+.due-num.tre{grid-template-columns:repeat(3,minmax(0,1fr))}.due-num.tre>div{padding:8px 10px}.due-num .n-v{color:#166534}
 .due-num .n-r{color:#b91c1c}.due-num .n-g{color:#92400e}.due-num .zero{color:#64748b}
 .linguette{display:flex;gap:22px;border-bottom:1px solid #eef0f3;font-size:14px;font-weight:600}
 .linguette button{all:unset;cursor:pointer;padding-bottom:10px;color:#64748b}.linguette button.sel{color:#1d4ed8;box-shadow:inset 0 -2px 0 #1d4ed8}
@@ -129,7 +130,7 @@ dialog h2{margin:0 0 6px;font-size:18px}dialog.largo{max-width:660px}
 .int::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .12s}
 .int[aria-checked="true"]{background:#1d4ed8}.int[aria-checked="true"]::after{left:17px}.int.sal[aria-checked="true"]{background:#16a34a}
 .int:disabled{opacity:.35;cursor:default}.int:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
-.pl-testa,.pl-riga.due{grid-template-columns:24px 62px 1fr 56px 112px}
+.pl-testa,.pl-riga.due{grid-template-columns:42px 62px 1fr 56px 112px}
 .pl-testa{display:grid;gap:8px;align-items:end;font-size:12px;font-weight:600;color:#475569;padding:0 4px 8px 0;border-bottom:1px solid #e2e8f0;margin-top:14px}
 .pl-testa .tutte{grid-column:1/4;font-size:13px;color:#0f172a}.pl-col{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .pl-sal{display:flex;align-items:center;gap:6px}.pl-riga.due .st-imp{width:50px;padding:0 6px}.pl-riga.due .st-imp[hidden]{display:block;visibility:hidden}.pl-riga.due .st-imp[hidden]+span{visibility:hidden}
@@ -141,9 +142,8 @@ dialog h2{margin:0 0 6px;font-size:18px}dialog.largo{max-width:660px}
 .st-conto{font-size:13px;color:#334155;background:#f6f7f9;border-radius:10px;padding:9px 12px;margin:10px 0 0;line-height:1.5}
 .lez2 .riga3{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12px;font-weight:600;color:#475569}.lez2 .riga3 .dopo{margin-left:10px}
 .lez2 .riga3 .imp-l{all:unset;cursor:pointer;color:#166534;text-decoration:underline dotted;text-underline-offset:2px}.lez2.spenta .riga1,.lez2.spenta .riga2{opacity:.5}
-.st-testa,.st-riga{display:grid;grid-template-columns:22px 142px 1fr 64px var(--pg,0px) 30px;gap:6px;align-items:center}
+.st-testa,.st-riga{display:grid;grid-template-columns:40px 138px 1fr 64px var(--pg,0px) 30px;gap:6px;align-items:center}
 .st-riga select{height:36px;font-size:13px;padding:0 6px}
-.ore-l{color:#1d4ed8;font-weight:700;white-space:nowrap}
 .st-testa{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#64748b;margin-top:12px}
 .st-riga{margin-top:6px}.st-riga input{height:36px;font-size:13px;padding:0 8px}.st-riga b{color:#1d4ed8;font-size:13px}
 .st-pag{display:flex;align-items:center;gap:6px}.st-pag input[type=checkbox]{width:16px;height:16px;margin:0;flex:none}.st-pag .st-imp{width:70px}
@@ -223,6 +223,8 @@ body.or-trascina [data-solo]{box-shadow:inset 0 0 0 1.5px #b9c9f3}
 .solo-tel{display:none}
 @media (max-width:700px){dialog.visore{width:100%;height:100%;border-radius:0}.vs-testa{flex-wrap:wrap;padding:8px 10px 8px 12px;gap:8px}.vs-tit{flex-basis:calc(100% - 44px);order:-2}.vs-testa .ico{order:-1}}
 @media (max-width:1500px){.solo-largo{display:none}}
+/* con la scheda dello studente aperta le tacche lasciano il posto alle ore: il saldo resta in vista senza scorrere */
+@media (max-width:1700px){.contenuto:has(.scheda:not([hidden])) .verso{display:none}}
 @media (max-width:1180px){
   .scheda{position:fixed;top:0;right:0;bottom:0;max-height:none;height:100vh;border-radius:0;z-index:40;box-shadow:-10px 0 30px rgba(15,23,42,.18);width:min(400px,100vw);max-width:none}
 }
@@ -307,31 +309,40 @@ function cliente() {
   // importo da chiedere adesso: solo a scadenza raggiunta (giallo o rosso) o per chi ha lasciato; prima è solo maturato
   const dovutoOra = (r) => (r.colore === 'rosso' || r.colore === 'giallo' || r.stato === 'uscito' || corsoDi(r.corso)?.stato === 'chiuso') ? r.daPagare : 0;
   const nomeCorso = (r) => r.tipo === 'individuale' ? 'Individuale · ' + (corsoDi(r.corso)?.materia || '') : r.corsoNome;
-  // Lezioni da saldare accanto al saldo (22/12/2026, Carmine: «oltre al saldo devono uscire anche quante lezioni corrispettive
-  // devono essere saldate»). `lez` = lezioni contate non ancora saldate; `ore` = le loro ore (il saldo si conta a ore: si
-  // scrivono solo se una lezione dura più di un'ora); `prec` = lezioni precedenti chieste dallo studente e non ancora pagate.
-  const precAttesa = (r) => (r.arretrate ? Math.max(0, (r.arretrate.richieste || 0) - (r.arretrate.n || 0)) : 0);
-  const contaLez = (r) => (r.soloPrec ? { lez: 0, ore: 0, prec: precAttesa(r) } : { lez: r.lezioniNonPagate ?? r.nonPagate ?? 0, ore: r.nonPagate || 0, prec: precAttesa(r) });
-  const sommaLez = (l) => l.reduce((s, r) => { const c = contaLez(r); return { lez: s.lez + c.lez, ore: s.ore + c.ore, prec: s.prec + c.prec }; }, { lez: 0, ore: 0, prec: 0 });
-  function testoLez(c) {
-    if (!c.lez && c.prec) return c.prec + (c.prec === 1 ? ' lezione precedente' : ' lezioni precedenti');
-    return c.lez + (c.lez === 1 ? ' lezione' : ' lezioni') + (c.ore !== c.lez ? ' (' + testoOre(c.ore) + ')' : '') + (c.prec ? ' + ' + c.prec + (c.prec === 1 ? ' precedente' : ' precedenti') : '');
+  // Ore pagate (31/12/2026, Carmine: «il numero di ore pagate è più importante del numero di lezioni»): ore delle lezioni saldate
+  // più quelle in anticipo, accanto alle ore fatte. Il numero di una lezione segue le sue ore («16+17»), quindi il conto delle
+  // lezioni e quello delle ore coincidono e il pannello scrive solo le ore.
+  const testoFatte = (n) => n + (n === 1 ? ' fatta' : ' fatte');
+  const orePag = (r) => r.orePagate || 0;
+  function cellaOre(l) {
+    const pagate = l.reduce((s, r) => s + orePag(r), 0), ore = l.reduce((s, r) => s + (r.ore || 0), 0);
+    return '<div class="saldo"><b' + (pagate ? '' : ' class="zero"') + '>' + pagate + (pagate === 1 ? ' pagata' : ' pagate') + '</b><small class="so">' + testoFatte(ore) + '</small></div>';
   }
-  // Saldo e, sotto, le lezioni a cui corrisponde: sempre tutti e due, anche a zero. Nelle tabelle le ore e le lezioni
+  const oreTel = (r) => '<span class="solo-tel"><small style="display:block;font-weight:600;color:#334155;white-space:nowrap">' + testoOre(orePag(r)) + (orePag(r) === 1 ? ' pagata' : ' pagate') + '</small></span>';
+  // Ore da saldare accanto al saldo (22/12/2026, Carmine: «oltre al saldo devono uscire anche quante lezioni corrispettive
+  // devono essere saldate»). `ore` = ore contate non ancora saldate; `prec` = lezioni precedenti chieste dallo studente e non ancora pagate.
+  const precAttesa = (r) => (r.arretrate ? Math.max(0, (r.arretrate.richieste || 0) - (r.arretrate.n || 0)) : 0);
+  const contaLez = (r) => (r.soloPrec ? { ore: 0, prec: precAttesa(r) } : { ore: r.nonPagate || 0, prec: precAttesa(r) });
+  const sommaLez = (l) => l.reduce((s, r) => { const c = contaLez(r); return { ore: s.ore + c.ore, prec: s.prec + c.prec }; }, { ore: 0, prec: 0 });
+  function testoLez(c) {
+    if (!c.ore && c.prec) return c.prec + (c.prec === 1 ? ' lezione precedente' : ' lezioni precedenti');
+    return testoOre(c.ore) + (c.prec ? ' + ' + c.prec + (c.prec === 1 ? ' precedente' : ' precedenti') : '');
+  }
+  // Saldo e, sotto, le ore a cui corrisponde: sempre tutti e due, anche a zero. Nelle tabelle le lezioni
   // precedenti vanno su una riga loro, così la colonna resta stretta. `maturato` = importo non ancora in scadenza (grigio).
   function cellaSaldo(importo, c, maturato) {
-    const sotto = '<small class="sl' + (c.lez + c.prec ? '' : ' zero') + '">' + (!c.lez && c.prec ? testoLez(c) : c.lez + (c.lez === 1 ? ' lezione' : ' lezioni')) + '</small>'
-      + (c.ore !== c.lez ? '<small class="so">' + testoOre(c.ore) + '</small>' : '') + (c.lez && c.prec ? '<small class="so">+ ' + c.prec + (c.prec === 1 ? ' precedente' : ' precedenti') + '</small>' : '');
+    const sotto = '<small class="sl' + (c.ore + c.prec ? '' : ' zero') + '">' + (!c.ore && c.prec ? testoLez(c) : testoOre(c.ore)) + '</small>'
+      + (c.ore && c.prec ? '<small class="so">+ ' + c.prec + (c.prec === 1 ? ' precedente' : ' precedenti') + '</small>' : '');
     if (importo > 0) return '<div class="saldo"><b>' + euro(importo) + '</b>' + sotto + '</div>';
     if (maturato > 0) return '<div class="saldo" title="Maturato, non ancora in scadenza"><span class="matur">' + euro(maturato) + '</span>' + sotto + '</div>';
     return '<div class="saldo"><span class="zero">0 €</span>' + sotto + '</div>';
   }
   const saldoRiga = (r) => cellaSaldo(dovutoOra(r), contaLez(r), r.daPagare);
-  // I due numeri in grande nella scheda dello studente, per ogni corso.
+  // I tre numeri in grande nella scheda dello studente, per ogni corso: ore pagate, ore da saldare, saldo.
   function dueNumeri(r) {
     const c = contaLez(r), tinta = r.colore === 'rosso' ? 'n-r' : r.colore === 'giallo' ? 'n-g' : '';
-    return '<div class="due-num"><div><small>Lezioni da saldare</small><b class="' + (c.lez ? tinta : 'zero') + '">' + c.lez + '</b>'
-      + (c.ore !== c.lez ? '<em>' + testoOre(c.ore) + '</em>' : '') + (c.prec ? '<em>+ ' + c.prec + (c.prec === 1 ? ' precedente' : ' precedenti') + '</em>' : '') + '</div>'
+    return '<div class="due-num tre"><div><small>Ore pagate</small><b class="' + (orePag(r) ? 'n-v' : 'zero') + '">' + orePag(r) + '</b><em>' + testoFatte(r.ore || 0) + '</em></div>'
+      + '<div><small>Da saldare</small><b class="' + (c.ore ? tinta : 'zero') + '">' + testoOre(c.ore) + '</b>' + (c.prec ? '<em>+ ' + c.prec + (c.prec === 1 ? ' precedente' : ' precedenti') + '</em>' : '') + '</div>'
       + '<div><small>Saldo</small><b class="' + (r.daPagare > 0 ? tinta : 'zero') + '">' + euro(r.daPagare || 0) + '</b>'
       + (r.daPagare > 0 && !(dovutoOra(r) > 0) ? '<em>maturati, non ancora in scadenza</em>' : '') + '</div></div>';
   }
@@ -341,14 +352,11 @@ function cliente() {
   const giornoL = (l) => (l.storico && l.data_finta ? 'senza data' : data(l.giorno));
   const giornoPrima = (g) => { const d = new Date(g + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
   // Ore della lezione (18/12/2026): una lezione di 2 ore vale 2 lezioni; da Meet (da 90 minuti 2 ore) o scelte a mano.
+  // Si leggono dal numero («16+17», 31/12/2026), non più da «2 ore» accanto alla durata.
   const oreDi = (l) => Math.max(1, Number(l && l.ore) || 1);
   const testoOre = (n) => n + (n === 1 ? ' ora' : ' ore');
   function durata(l) {
     if (!l) return '';
-    const d = durataSola(l);
-    return oreDi(l) > 1 && !l.annullata ? '<span class="ore-l" title="Vale ' + oreDi(l) + ' lezioni' + (l.ore_mano ? ' (scelto a mano)' : ' (dalla durata di Meet)') + '">' + testoOre(oreDi(l)) + '</span> · ' + d : d;
-  }
-  function durataSola(l) {
     if (l.storico) return '<span class="dur-no">prima dell’Aula</span>';
     if (l.verifica === 'attesa') return '<span class="dur-att">' + (l.durata ? l.durata + ' min · ' : '') + 'in verifica</span>';
     if (l.verifica === 'breve') return '<span class="dur-no">' + (l.durata || 0) + ' min · non contata</span>';
@@ -637,12 +645,12 @@ function cliente() {
     const lista = filtra(tutti);
     let h = kpi(tutti.filter((r) => !inattivo(r) || r.daPagare > 0)) + barraFiltri(tutti);
     if (!tutti.length) return h + '<div class="scatola vuoto">Nessuno studente individuale. In «+ Nuovo studente» trovi il link da mandare ai ragazzi: si registrano da soli e la scheda nasce da sola.</div>';
-    h += '<div class="scatola tabella"><table class="t"><thead><tr><th scope="col" style="width:27%">Studente</th><th scope="col" class="solo-pc">Lezioni</th><th scope="col" class="solo-pc">Ultima lezione</th><th scope="col">Pagamento</th><th scope="col">Saldo</th><th scope="col">Azioni</th></tr></thead><tbody>';
+    h += '<div class="scatola tabella"><table class="t"><thead><tr><th scope="col" style="width:27%">Studente</th><th scope="col" class="solo-pc">Ore</th><th scope="col" class="solo-pc">Ultima lezione</th><th scope="col">Pagamento</th><th scope="col">Saldo</th><th scope="col">Azioni</th></tr></thead><tbody>';
     h += lista.slice(0, S.mostra).map((r) => {
       const co = corsoDi(r.corso), ul = ultimaLezione(co, r);
       return '<tr class="cliccabile' + (S.studente === r.studente ? ' sel' : '') + '" data-act="studente" data-a="' + r.studente + '">'
-        + '<th scope="row" class="nome"><b class="' + (r.stato === 'uscito' ? 'barr' : '') + '">' + esc(r.nome + ' ' + r.cognome) + '</b><small>' + esc(co?.materia || co?.nome || '') + '</small></th>'
-        + '<td class="solo-pc">' + r.fatte + (r.ore && r.ore !== r.fatte ? '<br><small style="color:#64748b">' + testoOre(r.ore) + '</small>' : '') + '</td><td class="solo-pc">' + (ul ? giornoL(ul) + '<br>' + durata(ul) : '<span class="dur-no">nessuna</span>') + '</td>'
+        + '<th scope="row" class="nome"><b class="' + (r.stato === 'uscito' ? 'barr' : '') + '">' + esc(r.nome + ' ' + r.cognome) + '</b><small>' + esc(co?.materia || co?.nome || '') + '</small>' + oreTel(r) + '</th>'
+        + '<td class="solo-pc">' + cellaOre([r]) + '</td><td class="solo-pc">' + (ul ? giornoL(ul) + ' · n. ' + (ul.n || '—') + '<br>' + durata(ul) : '<span class="dur-no">nessuna</span>') + '</td>'
         + '<td>' + chipPagamento(r) + '</td><td>' + saldoRiga(r) + '</td>'
         + '<td><div class="azioni">' + (co?.meet ? '<a class="ico" data-stop href="/admin/aula/entra/' + r.corso + '" target="_blank" rel="noopener" aria-label="Entra in lezione" title="Entra in lezione">' + ICO.meet + '</a>' : '')
         + '<a class="ico" data-stop href="' + esc(linkWa(r, r.daPagare > 0 ? messaggio(r) : '')) + '" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">' + ICO.wa + '</a>'
@@ -674,7 +682,7 @@ function cliente() {
         + '<div style="display:flex;gap:8px;flex-wrap:wrap">' + (c.meet ? '<a class="tasto" href="/admin/aula/entra/' + c.id + '" target="_blank" rel="noopener">Apri l’aula</a>' : '<button class="tasto" data-act="modifica-corso" data-a="' + c.id + '">Aggiungi il link di Meet</button>')
         + '<button class="tasto chiaro" data-act="copia-invito" data-a="' + c.invito + '">Copia link d’iscrizione</button><button class="tasto chiaro" data-act="modifica-corso" data-a="' + c.id + '">Modifica</button></div></div>'
         + (c.stato === 'chiuso' ? '<div class="avviso g">Chiuso il ' + data(c.chiuso) + ' (10 giorni senza lezioni). Si riapre da solo alla prossima entrata.</div>' : '')
-        + '<div class="num4"><div><b>' + c.lezioniFatte + '</b><span>lezioni valide</span></div><div><b>' + attiviI.length + '</b><span>iscritti attivi</span></div><div><b>' + nonContate + '</b><span>' + (nonContate === 1 ? 'lezione non contata' : 'lezioni non contate') + '</span></div>'
+        + '<div class="num4"><div><b>' + c.lezioniFatte + '</b><span>ore di lezione</span></div><div><b>' + attiviI.length + '</b><span>iscritti attivi</span></div><div><b>' + nonContate + '</b><span>' + (nonContate === 1 ? 'lezione non contata' : 'lezioni non contate') + '</span></div>'
         + '<div style="' + (debito(c) > 0 ? 'background:#fdecec' : '') + '"><b style="color:' + (debito(c) > 0 ? '#b91c1c' : '#166534') + '">' + euro(debito(c)) + '</b><span>da incassare</span>'
         + '<span class="n4l"' + (debito(c) > 0 ? '' : ' style="color:#64748b;font-weight:400"') + '>' + testoLez(sommaLez(c.iscritti.filter((i) => dovutoOra(i) > 0))) + '</span></div></div>'
         + '<div class="linguette">' + [['iscritti', 'Iscritti'], ['lezioni', 'Lezioni'], ['pagamenti', 'Pagamenti'], ['usciti', 'Usciti · ' + usciti.length]].map(([k, t]) => '<button class="' + (S.tabGruppo === k ? 'sel' : '') + '" data-act="tab" data-a="' + k + '">' + t + '</button>').join('') + '</div>';
@@ -690,16 +698,16 @@ function cliente() {
   const testoOscurate = (n) => (n === 1 ? 'prima lezione oscurata' : 'prime ' + n + ' lezioni oscurate');
   function tabellaIscritti(c, lista) {
     if (!lista.length) return '<p class="vuoto">' + (S.tabGruppo === 'usciti' ? 'Nessuno ha lasciato il gruppo.' : 'Ancora nessuno iscritto: manda il link d’iscrizione.') + '</p>';
-    return '<div class="tabella"><table class="t stretta"><thead><tr><th scope="col" style="width:32%">Studente</th><th scope="col" class="solo-largo">Iscritto dal</th><th scope="col" class="solo-pc" style="white-space:normal">Verso il pagamento</th><th scope="col">Stato</th><th scope="col">Saldo</th></tr></thead><tbody>'
+    return '<div class="tabella"><table class="t stretta"><thead><tr><th scope="col" style="width:32%">Studente</th><th scope="col" class="solo-largo">Iscritto dal</th><th scope="col" class="solo-pc">Ore</th><th scope="col" class="solo-pc verso" style="white-space:normal">Verso il pagamento</th><th scope="col">Stato</th><th scope="col">Saldo</th></tr></thead><tbody>'
       + lista.map((r) => '<tr class="cliccabile' + (S.studente === r.studente ? ' sel' : '') + '" data-act="studente" data-a="' + r.studente + '"><th scope="row" class="nome"><b class="' + (r.stato === 'uscito' ? 'barr' : '') + '">' + esc(r.nome + ' ' + r.cognome) + '</b>'
         + (r.assenze >= Q.regole.assenzeAvviso && r.stato === 'attivo' ? '<small style="color:#b45309">assente da ' + r.assenze + ' lezioni</small>' : '')
-        + (r.oscurate ? '<small style="color:#64748b">' + testoOscurate(r.oscurate) + '</small>' : '') + '</th>'
-        + '<td class="solo-largo">' + data(r.dal) + '</td><td class="solo-pc"><div class="seg">' + Array.from({ length: c.ogni }, (_, k) => '<span style="background:' + (k < (r.verso || 0) ? (r.colore === 'verde' ? '#1d4ed8' : COL[r.colore] || '#94a3b8') : '#e5e7eb') + '"></span>').join('') + '</div></td>'
+        + (r.oscurate ? '<small style="color:#64748b">' + testoOscurate(r.oscurate) + '</small>' : '') + oreTel(r) + '</th>'
+        + '<td class="solo-largo">' + data(r.dal) + '</td><td class="solo-pc">' + cellaOre([r]) + '</td><td class="solo-pc verso"><div class="seg">' + Array.from({ length: c.ogni }, (_, k) => '<span style="background:' + (k < (r.verso || 0) ? (r.colore === 'verde' ? '#1d4ed8' : COL[r.colore] || '#94a3b8') : '#e5e7eb') + '"></span>').join('') + '</div></td>'
         + '<td>' + chipPagamento(r) + '</td><td>' + saldoRiga(r) + '</td></tr>').join('')
       + '</tbody></table></div>';
   }
   function rigaLezione(l) {
-    return '<div class="riga"' + (l.annullata ? '' : ' data-drop-lez="' + l.id + '" title="Trascina qui il PDF della lezione"') + '><b style="width:24px;flex:none;color:#1d4ed8">' + (l.n || '') + '</b><div class="t1"><span class="' + (l.annullata && l.verifica !== 'breve' ? 'barr' : '') + '">'
+    return '<div class="riga"' + (l.annullata ? '' : ' data-drop-lez="' + l.id + '" title="Trascina qui il PDF della lezione"') + '><b style="min-width:42px;flex:none;color:#1d4ed8;white-space:nowrap">' + (l.n || '') + '</b><div class="t1"><span class="' + (l.annullata && l.verifica !== 'breve' ? 'barr' : '') + '">'
       + (l.contenuto ? esc(l.contenuto) : '<span style="color:#64748b">' + (spenta(l) ? 'Lezione prima dell’Aula' : l.verifica === 'breve' ? 'Incontro breve' : l.annullata ? 'Annullata' : l.pdf ? 'Riassunto in arrivo' : l.storico ? 'Lezione prima dell’Aula' : 'In attesa del PDF') + '</span>') + '</span>'
       + '<small>' + (l.storico ? (l.data_finta ? 'prima dell’Aula · senza data' : data(l.giorno) + ' · prima dell’Aula') : data(l.giorno) + (l.manuale ? ' · aggiunta a mano' : '') + ' · ' + durata(l)) + '</small></div>'
       + segniMat(l)
@@ -778,9 +786,9 @@ function cliente() {
     const lista = Q.rubrica.map((s) => ({ ...s, righe: righeDi(s.id) })).filter((s) => !t || norm(s.nome + ' ' + s.cognome + ' ' + s.email + ' ' + s.telefono).includes(t))
       .sort((a, b) => (a.cognome + a.nome).localeCompare(b.cognome + b.nome));
     return '<input data-in="rubrica" value="' + esc(S.rubricaCerca || '') + '" placeholder="Filtra per nome, email o telefono" style="max-width:420px">'
-      + '<div class="scatola tabella"><table class="t"><thead><tr><th scope="col" style="width:28%">Studente</th><th scope="col">Corsi</th><th scope="col">Telefono</th><th scope="col">Saldo</th><th scope="col" class="solo-largo">Iscritto dal</th></tr></thead><tbody>'
+      + '<div class="scatola tabella"><table class="t"><thead><tr><th scope="col" style="width:28%">Studente</th><th scope="col">Corsi</th><th scope="col">Telefono</th><th scope="col">Ore</th><th scope="col">Saldo</th><th scope="col" class="solo-largo">Iscritto dal</th></tr></thead><tbody>'
       + lista.map((s) => { const deve = s.righe.reduce((x, r) => x + dovutoOra(r), 0); return '<tr class="cliccabile' + (S.studente === s.id ? ' sel' : '') + '" data-act="studente" data-a="' + s.id + '"><th scope="row" class="nome"><b>' + esc(s.cognome + ' ' + s.nome) + '</b><small>' + esc(s.email || '') + '</small></th>'
-        + '<td>' + (s.righe.map((r) => esc(r.corsoNome) + (r.stato === 'uscito' ? ' (uscito)' : '')).join(', ') || '<span style="color:#64748b">nessuno</span>') + '</td><td>' + esc(s.telefono || '') + '</td>'
+        + '<td>' + (s.righe.map((r) => esc(r.corsoNome) + (r.stato === 'uscito' ? ' (uscito)' : '')).join(', ') || '<span style="color:#64748b">nessuno</span>') + '</td><td>' + esc(s.telefono || '') + '</td><td>' + (s.righe.length ? cellaOre(s.righe) : '—') + '</td>'
         + '<td>' + (s.righe.length ? (deve > 0 ? cellaSaldo(deve, sommaLez(s.righe.filter((r) => dovutoOra(r) > 0)), 0) : cellaSaldo(0, sommaLez(s.righe.filter((r) => r.daPagare > 0)), s.righe.reduce((x, r) => x + r.daPagare, 0))) : '—')
         + '</td><td class="solo-largo">' + data((s.creato || '').slice(0, 10)) + '</td></tr>'; }).join('')
       + '</tbody></table>' + (lista.length ? '' : '<p class="vuoto">Nessuno studente.</p>') + '</div>';
@@ -869,11 +877,11 @@ function cliente() {
       const lez = (co?.recenti || []).filter((l) => l.giorno >= r.dal && (!r.al || l.giorno <= r.al));
       h += '<div class="blocco"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + esc(r.tipo === 'gruppo' ? r.corsoNome : 'Lezioni individuali') + '</b>' + chipPagamento(r) + '</div>'
         + dueNumeri(r)
-        + '<div style="font-size:13px;line-height:1.55">' + euro(r.prezzo) + ' a lezione · ' + r.fatte + (r.fatte === 1 ? ' lezione contata' : ' lezioni contate') + (r.ore && r.ore !== r.fatte ? ' (' + testoOre(r.ore) + ')' : '') + (r.tipo === 'gruppo' && co && co.lezioniFatte > r.vede ? ' · vede ' + r.vede + ' lezioni su ' + co.lezioniFatte + (r.oscurate ? ' (' + testoOscurate(r.oscurate) + ')' : '') : '') + ' · pagato ' + euro(r.pagato) + (r.credito ? ' · <b>' + r.credito + (r.credito === 1 ? ' ora pagata' : ' ore pagate') + ' in anticipo</b>' : '')
+        + '<div style="font-size:13px;line-height:1.55">' + euro(r.prezzo) + ' l’ora' + (r.tipo === 'gruppo' && co && co.lezioniFatte > r.vedeOre ? ' · vede ' + r.vedeOre + ' lezioni su ' + co.lezioniFatte + (r.oscurate ? ' (' + testoOscurate(r.oscurate) + ')' : '') : '') + ' · pagato ' + euro(r.pagato) + (r.credito ? ' · <b>' + r.credito + (r.credito === 1 ? ' ora pagata' : ' ore pagate') + ' in anticipo</b>' : '')
         + (r.arretrate && r.arretrate.richieste ? '<br>Lezioni precedenti: ' + r.arretrate.n + ' aperte' + (r.arretrate.daPagare ? ', ' + euro(r.arretrate.daPagare) + ' in attesa del bonifico' : '') : '')
         + '<br><span style="color:#64748b">Causale ' + esc(r.causale) + ' · ' + (r.tipo === 'gruppo' && r.dalN ? 'dalla lezione ' + r.dalN : 'dal ' + data(r.dal)) + (r.al ? ' al ' + data(r.al) : '') + '</span></div>'
-        + (r.tipo === 'individuale' ? '<div class="et" style="margin-top:2px">Lezioni · ' + lez.filter((l) => !l.annullata).length + '</div>' : '')
-        + (lez.length ? '<div>' + lez.map((l) => '<div class="lez2' + (r.perLezione && r.perLezione[l.id] && r.perLezione[l.id].s === 'nascosta' ? ' spenta' : '') + '">' + (r.tipo === 'individuale' ? '<span class="n">' + (l.n || '') + '</span>' : '')
+        + (r.tipo === 'individuale' ? '<div class="et" style="margin-top:2px">Lezioni · ' + lez.filter((l) => !l.annullata).reduce((x, l) => x + oreDi(l), 0) + '</div>' : '')
+        + (lez.length ? '<div>' + lez.map((l) => '<div class="lez2' + (r.perLezione && r.perLezione[l.id] && r.perLezione[l.id].s === 'nascosta' ? ' spenta' : '') + '">' + '<span class="n"' + (lez.some((x) => oreDi(x) > 1 && !x.annullata) ? ' style="min-width:42px"' : '') + '>' + (l.n || '') + '</span>'
           + '<div class="t1"><div class="riga1"><span' + (l.annullata && l.verifica !== 'breve' ? ' class="barr"' : '') + '>' + (l.contenuto ? esc(l.contenuto) : '<span style="color:#64748b">' + (spenta(l) ? 'Lezione prima dell’Aula' : l.verifica === 'breve' ? 'Incontro breve' : l.annullata ? 'Annullata' : l.pdf ? 'Riassunto in arrivo' : l.storico ? 'Lezione prima dell’Aula' : 'In attesa del PDF') + '</span>') + '</span>' + (r.tipo === 'gruppo' ? '' : chipPag(r, l)) + '</div>'
           + '<div class="riga2"><small>' + giornoL(l) + ' · ' + durata(l) + '</small>' + segniMat(l) + '</div>' + (r.tipo === 'gruppo' ? interruttoriLez(r, l) : '') + '</div>'
           + (r.tipo === 'individuale' ? '<button class="ico" data-act="lezione" data-a="' + l.id + '" aria-label="Modifica la lezione" title="Modifica">' + ICO.matita + '</button>' : '') + '</div>').join('') + '</div>'
@@ -970,6 +978,9 @@ function cliente() {
     const prezzo = () => (o.prezzo ? o.prezzo() : 0);
     let righe = [];
     const n = () => righe.length;
+    // numero della riga, come nel registro: una lezione di 2 ore ne prende due («3+4»)
+    const oreFino = (k) => righe.slice(0, k).reduce((x, v) => x + (v.o || 1), 0);
+    const numero = (k) => Array.from({ length: righe[k].o || 1 }, (_, i) => oreFino(k) + i + 1).join('+');
     const leggiDom = () => q('righe').querySelectorAll('[data-k]').forEach((r) => {
       const k = Number(r.dataset.k), v = righe[k];
       if (!v) return;
@@ -983,13 +994,13 @@ function cliente() {
       const pg = o.pagate ? '150px' : '0px';
       let h = '<div class="st-testa" style="--pg:' + pg + '"><span>N°</span><span>Data (facoltativa)</span><span>Argomenti (facoltativi)</span><span>Ore</span><span>' + (o.pagate ? 'Pagata' : '') + '</span><span></span></div><div class="st-elenco">';
       righe.forEach((v, k) => {
-        h += '<div class="st-riga" data-k="' + k + '" style="--pg:' + pg + '"><b>' + (k + 1) + '</b>'
-          + '<input type="date" max="' + Q.oggi + '" value="' + esc(v.d) + '" aria-label="Data della lezione ' + (k + 1) + '">'
-          + '<input type="text" value="' + esc(v.t) + '" placeholder="Argomenti" aria-label="Argomenti della lezione ' + (k + 1) + '">'
-          + '<select data-ore aria-label="Ore della lezione ' + (k + 1) + '" title="Una lezione di 2 ore vale 2 lezioni">' + [1, 2, 3, 4].map((x) => '<option value="' + x + '"' + (v.o === x ? ' selected' : '') + '>' + x + ' h</option>').join('') + '</select>'
-          + (o.pagate ? '<span class="st-pag"><input type="checkbox" data-pg' + (v.p ? ' checked' : '') + ' aria-label="Lezione ' + (k + 1) + ' pagata">'
-            + '<input class="st-imp" inputmode="decimal" value="' + esc(v.imp) + '"' + (v.p ? '' : ' disabled') + ' aria-label="Importo pagato per la lezione ' + (k + 1) + '"><span>€</span></span>' : '<span></span>')
-          + '<button type="button" class="st-x" data-x="' + k + '" aria-label="Togli la lezione ' + (k + 1) + '" title="Togli questa lezione">×</button></div>';
+        h += '<div class="st-riga" data-k="' + k + '" style="--pg:' + pg + '"><b>' + numero(k) + '</b>'
+          + '<input type="date" max="' + Q.oggi + '" value="' + esc(v.d) + '" aria-label="Data della lezione ' + numero(k) + '">'
+          + '<input type="text" value="' + esc(v.t) + '" placeholder="Argomenti" aria-label="Argomenti della lezione ' + numero(k) + '">'
+          + '<select data-ore aria-label="Ore della lezione ' + numero(k) + '" title="Una lezione di 2 ore vale 2 lezioni">' + [1, 2, 3, 4].map((x) => '<option value="' + x + '"' + (v.o === x ? ' selected' : '') + '>' + x + ' h</option>').join('') + '</select>'
+          + (o.pagate ? '<span class="st-pag"><input type="checkbox" data-pg' + (v.p ? ' checked' : '') + ' aria-label="Lezione ' + numero(k) + ' pagata">'
+            + '<input class="st-imp" inputmode="decimal" value="' + esc(v.imp) + '"' + (v.p ? '' : ' disabled') + ' aria-label="Importo pagato per la lezione ' + numero(k) + '"><span>€</span></span>' : '<span></span>')
+          + '<button type="button" class="st-x" data-x="' + k + '" aria-label="Togli la lezione ' + numero(k) + '" title="Togli questa lezione">×</button></div>';
       });
       q('righe').innerHTML = h + '</div>';
       nota();
@@ -1000,11 +1011,11 @@ function cliente() {
     const importo = (v) => Number(String(v.imp).replace(',', '.'));
     function nota() {
       if (!o.pagate) { q('nota').textContent = o.notaGruppo || ''; return; }
-      const pag = righe.filter((v) => v.p), da = n() - pag.length;
+      const pag = righe.filter((v) => v.p);
       const tot = pag.reduce((x, v) => x + (importo(v) || 0), 0);
       const oreDa = righe.filter((v) => !v.p).reduce((x, v) => x + (v.o || 1), 0), oreTot = righe.reduce((x, v) => x + (v.o || 1), 0);
-      q('nota').textContent = n() ? n() + (n() === 1 ? ' lezione' : ' lezioni') + (oreTot !== n() ? ' (' + oreTot + ' ore)' : '') + ' · pagate ' + pag.length + (pag.length ? ' (' + euro(tot) + ')' : '')
-        + (da ? ' · da pagare ' + da + (prezzo() ? ' (' + euro(oreDa * prezzo()) + ')' : '') : ' · in regola') : '';
+      q('nota').textContent = n() ? testoOre(oreTot) + ' · pagate ' + (oreTot - oreDa) + (pag.length ? ' (' + euro(tot) + ')' : '')
+        + (oreDa ? ' · da pagare ' + oreDa + (prezzo() ? ' (' + euro(oreDa * prezzo()) + ')' : '') : ' · in regola') : '';
     }
     q('n').addEventListener('input', () => {
       leggiDom();
@@ -1051,8 +1062,8 @@ function cliente() {
         for (let k = 0; k < righe.length; k++) {
           const v = righe[k];
           if (!v.d) continue; // senza data: la lezione va prima di quelle già registrate (18/12/2026, richiesta di Carmine)
-          if (v.d >= Q.oggi) return 'La data della lezione ' + (k + 1) + ' deve essere un giorno passato.';
-          if (viste.has(v.d)) return 'Le lezioni ' + ([...viste].indexOf(v.d) + 1) + ' e ' + (k + 1) + ' hanno la stessa data.';
+          if (v.d >= Q.oggi) return 'La data della lezione ' + numero(k) + ' deve essere un giorno passato.';
+          if (viste.has(v.d)) return 'Le lezioni ' + numero(righe.findIndex((x) => x.d === v.d)) + ' e ' + numero(k) + ' hanno la stessa data.';
           viste.add(v.d);
         }
         return '';
@@ -1115,7 +1126,7 @@ function cliente() {
       const su = q('el').scrollTop;
       q('el').innerHTML = tutte.map((l) => {
         const v = val[l.id], n = l.n || '';
-        return '<div class="pl-riga due' + (v.v ? '' : ' spenta') + '" data-l="' + l.id + '"><b>' + n + '</b><small>' + giornoL(l) + (oreDi(l) > 1 ? ' · <span class="ore-l">' + testoOre(oreDi(l)) + '</span>' : '') + '</small><span class="t">' + esc(l.contenuto || (l.storico ? 'Lezione prima dell’Aula' : '')) + (v.cop && !v.s ? ' <small>· col saldo</small>' : '') + '</span>'
+        return '<div class="pl-riga due' + (v.v ? '' : ' spenta') + '" data-l="' + l.id + '"><b>' + n + '</b><small>' + giornoL(l) + '</small><span class="t">' + esc(l.contenuto || (l.storico ? 'Lezione prima dell’Aula' : '')) + (v.cop && !v.s ? ' <small>· col saldo</small>' : '') + '</span>'
           + '<span><button type="button" class="int" role="switch" data-v aria-checked="' + v.v + '" aria-label="Lezione ' + n + ' visibile"></button></span>'
           + '<span class="pl-sal"><button type="button" class="int sal" role="switch" data-s aria-checked="' + v.s + '"' + (v.v ? '' : ' disabled') + ' aria-label="Lezione ' + n + ' saldata"></button>'
           + '<input class="st-imp" inputmode="decimal" value="' + esc(v.imp) + '"' + (v.s ? '' : ' hidden') + ' aria-label="Importo pagato per la lezione ' + n + '"><span>€</span></span></div>';
@@ -1128,10 +1139,10 @@ function cliente() {
       notaL();
     }
     function notaL() {
-      const vis = visti(), pag = vis.filter((l) => val[l.id].s), da = vis.filter((l) => !val[l.id].s);
-      q('nota').innerHTML = 'Vede <b>' + vis.length + (vis.length === 1 ? ' lezione' : ' lezioni') + '</b> su ' + tutte.length
-        + ' · saldate <b>' + pag.length + '</b>' + (pag.length ? ' (' + euro(pag.reduce((x, l) => x + (importo(val[l.id]) || 0), 0)) + ')' : '')
-        + ' · da saldare <b>' + da.length + '</b>' + (da.length ? ' (' + euro(da.reduce((x, l) => x + prezzo * oreDi(l), 0)) + ')' : '');
+      const vis = visti(), pag = vis.filter((l) => val[l.id].s), da = vis.filter((l) => !val[l.id].s), so = (l) => l.reduce((x, y) => x + oreDi(y), 0);
+      q('nota').innerHTML = 'Vede <b>' + testoOre(so(vis)) + '</b> su ' + so(tutte)
+        + ' · saldate <b>' + so(pag) + '</b>' + (pag.length ? ' (' + euro(pag.reduce((x, l) => x + (importo(val[l.id]) || 0), 0)) + ')' : '')
+        + ' · da saldare <b>' + so(da) + '</b>' + (da.length ? ' (' + euro(da.reduce((x, l) => x + prezzo * oreDi(l), 0)) + ')' : '');
     }
     return {
       html: '<div class="pl-testa"><span class="tutte">Tutte le lezioni</span>'
