@@ -75,7 +75,7 @@ export default b=>{
   const c=2+i%4,k=3+2*i
   return [t`\sqrt{2x+${k}}=${c}`,t`x=${fr(c*c-k,2)}`,t`2x+${k}\ge0`,t`2x+${k}=${c*c}`]
  },'Il secondo membro è positivo e la radice quadrata è non negativa. Il quadrato dà un’equazione equivalente nel dominio. Il radicando nella soluzione è il quadrato del secondo membro.|The right side is positive and the square root is nonnegative. Squaring gives an equivalent equation on the domain. At the solution, the radicand equals the square of the right side.|El segundo miembro es positivo y la raíz cuadrada es no negativa. Elevar al cuadrado da una ecuación equivalente en el dominio. En la solución, el radicando es el cuadrado del segundo miembro.|Die rechte Seite ist positiv und die Quadratwurzel nicht negativ. Quadrieren ist im Definitionsbereich eine Äquivalenzumformung. Setzt man die Lösung ein, entspricht der Radikand dem Quadrat der rechten Seite.')
- z(2,'Trova la soluzione dopo aver escluso gli eventuali valori estranei introdotti dal quadrato.|Find the solution after rejecting any extraneous values introduced by squaring.|Halla la solución tras descartar los valores extraños introducidos al elevar al cuadrado.|Bestimme die Lösung und schließe mögliche Scheinlösungen durch Quadrieren aus.',i=>{
+ z(2,'Trova la soluzione dopo aver escluso gli eventuali valori estranei introdotti dal quadrato.|Find the solution after rejecting any extraneous values introduced by squaring.|Halla la solución tras descartar los valores extraños introducidos al elevar al cuadrado.|Bestimme die Lösung. Prüfe in der Ausgangsgleichung, welche Werte beim Quadrieren als Scheinlösungen hinzugekommen sind.',i=>{
   const a=2+i
   return [t`\sqrt{x+${a*a-a}}=x`,t`x=${a}`]
  })
