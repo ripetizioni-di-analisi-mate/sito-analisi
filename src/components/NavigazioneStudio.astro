@@ -33,9 +33,12 @@ const nomi = { ...T(lingua).sezioni, eserciziario: nomeEserciziario(lingua), dom
 const dopo = visibile ? m?.argomenti[i + 1] : undefined;
 const indice = visibile && !usa ? await indiceCapitolo(lingua, materia!, argomento!) : undefined;
 const testoIndietro = lingua === 'de' ? 'Zurück' : es ? 'Volver' : en ? 'Back' : 'Torna indietro';
+const testoCerca = lingua === 'de' ? 'Kapitel durchsuchen' : es ? 'Buscar en el tema' : en ? 'Search this topic' : 'Cerca nel capitolo';
+const testoChiudi = lingua === 'de' ? 'Suche schließen' : es ? 'Cerrar la búsqueda' : en ? 'Close search' : 'Chiudi la ricerca';
 const freccia = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 10h-11M9 4.5L3.5 10 9 15.5"/></svg>';
 ---
 {visibile && <>
+  <div class="studio-inizio" aria-hidden="true"></div>
   <div class:list={["studio-percorso-desktop", { "studio-cinque": sezioni.length >= 5 }]}>
     <nav class="studio-sezioni" aria-label={lingua === 'de' ? 'Abschnitte dieses Themas' : es ? 'Secciones del tema' : en ? 'Sections of this topic' : 'Sezioni di questo argomento'}>
       {indietro && <a class="studio-indietro" href={indietro} title={testoIndietro} aria-label={testoIndietro} set:html={freccia} />}
@@ -66,12 +69,47 @@ const freccia = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke=
       </nav>
     </details>
   </div>
-  <CercaCapitolo lingua={lingua} sezione={sezione} modo="mobile" />
+  <div class="studio-cerca-tel">
+    <CercaCapitolo lingua={lingua} sezione={sezione} modo="mobile" />
+    <button type="button" class="studio-cerca-chiudi" aria-label={testoChiudi}>×</button>
+  </div>
+  <button type="button" class="studio-lente" aria-label={testoCerca} title={testoCerca} hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+  </button>
 </>}
+<script>
+  // La riga delle sezioni segue chi legge (richiesta di Carmine del 01/01/2027). Al computer resta tutta sotto la
+  // testata; al telefono, quando la casella in cima non si vede più, c'è una lente che la riapre sul posto.
+  const riga = document.querySelector<HTMLElement>('.studio-percorso-desktop');
+  const inizio = document.querySelector<HTMLElement>('.studio-inizio');
+  if (riga && inizio) new IntersectionObserver(([v]) => riga.classList.toggle('segue', !v.isIntersecting && v.boundingClientRect.top < 80), { rootMargin: '-53px 0px 0px 0px' }).observe(inizio);
+
+  const casella = document.querySelector<HTMLElement>('.studio-cerca-tel'), lente = document.querySelector<HTMLButtonElement>('.studio-lente');
+  const campo = casella?.querySelector<HTMLInputElement>('input');
+  if (casella && lente && campo) {
+    let lontana = false;
+    const aggiorna = () => { lente.hidden = !lontana || casella.classList.contains('aperta'); };
+    const chiudi = () => { if (!casella.classList.contains('aperta')) return; casella.classList.remove('aperta'); casella.style.minHeight = ''; campo.blur(); aggiorna(); };
+    new IntersectionObserver(([v]) => { lontana = !v.isIntersecting && v.boundingClientRect.top < 80; if (!lontana) chiudi(); aggiorna(); }, { rootMargin: '-52px 0px 0px 0px' }).observe(casella);
+    lente.addEventListener('click', () => {
+      // La casella lascia il suo posto in cima: lo spazio resta occupato, così il testo non si sposta.
+      casella.style.minHeight = casella.offsetHeight + 'px';
+      casella.classList.add('aperta'); aggiorna(); campo.focus({ preventScroll: true });
+    });
+    casella.querySelector('.studio-cerca-chiudi')?.addEventListener('click', chiudi);
+    casella.querySelector('.cc-ris')?.addEventListener('click', (e) => { if ((e.target as Element).closest('.cc-v')) chiudi(); });
+    campo.addEventListener('keydown', (e) => { if (e.key === 'Escape') chiudi(); });
+  }
+</script>
 <style>
   /* Riga delle sezioni a linguette (versione 1 scelta da Carmine il 19/11/2026): freccia indietro, sezioni,
      ricerca nel capitolo e Concentrazione solo con l'icona. Al telefono: freccia, «Percorso» e la ricerca sotto. */
   .studio-percorso-desktop { display: flex; align-items: center; gap: .75rem; margin: 0 0 1.75rem; border-bottom: 1px solid var(--riga); font-family: var(--ui); font-size: .86rem; }
+  /* La riga segue chi legge: resta sotto la testata, con un'ombra leggera solo quando la pagina le scorre sotto. */
+  .studio-inizio { height: 0; }
+  .studio-percorso-desktop { position: sticky; top: var(--altezza-testata); z-index: 15; background: var(--carta); padding-top: .3rem; transition: box-shadow .2s ease; }
+  .studio-percorso-desktop.segue { box-shadow: 0 10px 14px -12px rgb(35 48 46 / 30%); }
+  .studio-lente, .studio-cerca-chiudi { display: none; }
   .studio-percorso-desktop .studio-sezioni { display: flex; align-items: center; gap: .6rem; flex: 1; min-width: 0; }
   .studio-percorso-desktop ol { display: flex; flex-wrap: wrap; gap: 0 1.1rem; list-style: none; margin: 0; padding: 0; }
   .studio-percorso-desktop li { margin: 0; }
@@ -92,7 +130,16 @@ const freccia = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke=
   .studio-indietro :global(svg) { width: 15px; height: 15px; }
   .studio-percorso-desktop .studio-indietro { margin: 0 .25rem .3rem 0; }
   .studio-mobile { display: none; }
+  @media (min-width: 40.01rem) { :global(html:has(.studio-percorso-desktop)) { scroll-padding-top: 7.6rem; } }
   @media (max-width: 40rem) {
+    .studio-lente:not([hidden]) { display: grid; place-items: center; position: fixed; top: calc(var(--altezza-testata) + .6rem); right: .7rem; z-index: 15; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid var(--riga); border-radius: 50%; background: #fff; color: var(--accento); box-shadow: 0 2px 8px rgb(0 0 0 / 10%); cursor: pointer; transition: opacity .2s ease, transform .2s ease; }
+    .studio-lente svg { width: 1.15rem; height: 1.15rem; }
+    /* Mentre si legge scorrendo verso il basso esce dallo schermo, come Pi e WhatsApp; torna appena si risale. */
+    :global(html.bf-nascosti) .studio-lente { transform: translateX(calc(100% + 1rem)); opacity: 0; pointer-events: none; }
+    .studio-cerca-tel.aperta :global(.cerca-capitolo) { position: fixed; top: var(--altezza-testata); left: 0; right: 0; z-index: 15; margin: 0; padding: .55rem 3.3rem .55rem 1rem; background: var(--carta); box-shadow: 0 10px 14px -12px rgb(35 48 46 / 30%); }
+    .studio-cerca-tel.aperta :global(.cc-lente) { left: 1.7rem; }
+    .studio-cerca-tel.aperta :global(.cc-ris) { left: 1rem; right: 1rem; top: 100%; max-height: 55dvh; }
+    .studio-cerca-tel.aperta .studio-cerca-chiudi { display: grid; place-items: center; position: fixed; top: calc(var(--altezza-testata) + .5rem); right: .6rem; z-index: 16; width: 2.4rem; height: 2.4rem; padding: 0; border: 0; background: none; color: var(--inchiostro-2); font-size: 1.5rem; line-height: 1; cursor: pointer; }
     .studio-percorso-desktop { display: none; }
     .studio-mobile { display: flex; align-items: flex-start; gap: .55rem; margin: 0 0 .9rem; font-family: var(--ui); }
     .studio-mobile .studio-indietro { margin-top: .4rem; }
@@ -111,5 +158,5 @@ const freccia = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke=
     a[aria-current] .studio-numero { border-color: currentColor; }
     .studio-salta { display: inline-block; margin: .4rem .4rem 0; color: var(--inchiostro-2); font-size: .78rem; text-decoration: none; }
   }
-  @media print { .studio-percorso-desktop, .studio-mobile { display: none; } }
+  @media print { .studio-percorso-desktop, .studio-mobile, .studio-lente { display: none; } }
 </style>
