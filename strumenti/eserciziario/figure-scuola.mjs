@@ -11,11 +11,14 @@ export function geometria(b){
  }
  function serie(fig,l,t,nomi,casi,k,f,passi,nota){
    b.schema(fig)
-   const unita={a:T`^\circ`,l:T`\,\mathrm{cm}`,s:T`\,\mathrm{cm}^2`,n:''}
+   const unita={a:T`^\circ`,l:T`\,\mathrm{cm}`,s:T`\,\mathrm{cm}^2`,m:T`\,\mathrm{m}`,q:T`\,\mathrm{m}^2`,n:''}
    s(l,t,nomi,casi,'',(...x)=>{
      const valori=[f(...x)].flat(),nomi=k.split(' ')
      if(valori.length!==nomi.length)throw Error(k)
      return righe(valori.map((v,i)=>{
+       if(!Object.hasOwn(unita,nomi[i][0]))throw Error(k)
+       // Le espressioni esatte (radici e multipli di pi greco) non vanno arrotondate.
+       if(typeof v==='string'&&v.trim())return nomi[i].slice(1)+'='+v+unita[nomi[i][0]]
        if(!Number.isFinite(v)||Math.abs(v*1000-Math.round(v*1000))>1e-8||v<=0)throw Error(k+' '+x+' '+v)
        return nomi[i].slice(1)+'='+dec(Math.round(v*1000)/1000)+unita[nomi[i][0]]
      }))

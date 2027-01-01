@@ -194,3 +194,22 @@ test('Geometria del primo anno · didascalia e nome accessibile delle figure in 
     }
   }
 });
+
+test('Geometria del secondo anno · figure e risultati esatti con radicali e pi greco', async()=>{
+  for (const capitolo of ['circonferenza-e-poligoni','equivalenza-e-aree','pitagora-e-teoremi-di-euclide','similitudine-e-talete']) {
+    const banca = (await import('./eserciziario/corsi/matematica-superiori-2/'+capitolo+'.mjs')).default;
+    const parti = compilaBanca(banca).paragrafi;
+    for(const item of parti.flatMap(p=>[...p.gruppi,...p.guide])) {
+      assert.ok(item.schema?.titoloEn && item.schema?.titoloEs);
+      assert.equal(item.schema.etichetteGrandi,1);
+    }
+    const guida = slug=>parti.find(p=>p.slug===slug).guide.at(-1).passaggi.at(-1);
+    if(capitolo==='circonferenza-e-poligoni') {
+      assert.ok(guida('settori').includes('160\\pi\\,\\mathrm{cm}^2'));
+      assert.ok(guida('regolari').includes('96\\sqrt3\\,\\mathrm{cm}^2'));
+    }
+    if(capitolo==='pitagora-e-teoremi-di-euclide') {
+      assert.ok(guida('notevoli').includes('75\\sqrt{3}\\,\\mathrm{cm}^2'));
+    }
+  }
+});
