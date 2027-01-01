@@ -357,3 +357,29 @@ test('2.0 · confronto automatico solo con 14+14 giornate complete, senza doppio
   assert.deepEqual(d.centro.risultati.map(x=>[x.prima,x.dopo]),[['140','168']]);
   assert.equal(d.proposte[0].stato,'online');
 });
+
+test('2.0 · fonti molto lunghe o troncate preservano il lavoro di Enrico e non espongono indirizzi',async t=>{
+  const b=banco(t);
+  await b.aDO('/inn-giro',{file:'x',giro:{proposte:[idea('cerca',{titolo:'Barra di ricerca fissa'})]}});
+  await b.inn('decidi',{id:'cerca',esito:'si'});
+  const pagine=[
+    '<main>Programma di esame. '+ 'a'.repeat(240000)+' '+ 'Integrali ed equazioni. '.repeat(40)+' prova@esempio.org</main>',
+    '<html><head><script>'+'z'.repeat(380000),
+    '<nav>Menu</nav><main>'+ 'Esercizi e studio. '.repeat(40)+'<script>'+ 'abc'.repeat(150000),
+    '<main>'+ 'Esame di analisi. '.repeat(70)+'</main><p>prova@esempio.org</p>',
+    'A'.repeat(340000)
+  ];
+  let prima=true;
+  const prendi=async()=>{
+    prima=prima&&!!b.db.prepare('SELECT id FROM inn_incarichi WHERE materiale IS NOT NULL').get();
+    return new Response(pagine.shift(),{headers:{'content-type':'text/html'}});
+  };
+  const inizio=performance.now();
+  const r=await cicloInnovazione(b.env,b.grezzo,{prendi});
+  assert.ok(prima);assert.ok(r.ok);assert.match(r.messaggio,/3 su 5/);
+  const a=await b.inn('elenco');assert.equal(a.centro.ciclo.esito,'Parziale');
+  assert.equal(a.centro.incarichi.filter(x=>x.anteprima).length,1);
+  const estratti=b.db.prepare('SELECT estratto FROM inn_fonti').all().map(x=>x.estratto).join(' ');
+  assert.doesNotMatch(estratti,/@|[az]{50}/);
+  assert.ok(performance.now()-inizio<3000);
+});

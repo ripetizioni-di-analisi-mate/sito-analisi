@@ -581,15 +581,16 @@ export async function cicloInnovazione(env,aDO,{automatico=false,prendi=fetch}={
   try{
     const piano=await aDO(env,'/inn-v2-piano',{});
     const fonti=piano.fonti.filter(x=>x.quando<Date.now()-(automatico?24:1)*3600000+60000).slice(0,5);
-    const [meta,letture]=await Promise.all([leggiSpesa(env,prendi),Promise.allSettled(fonti.map(f=>controlloFonte(env,aDO,f.id,prendi)))]);
-    const n=letture.filter(r=>r.status==='fulfilled'&&/^(Prima lettura|Estratto)/.test(r.value?.messaggio||'')).length;
-    const r=await aDO(env,'/inn-v2-ricarica',{meta,inCiclo:true});
     let anteprime=0,proposte=0;
     for(const p of piano.proposte){
       if(!automatico&&!fissa(p))continue;
       const op=await assegna(env,aDO,{id:p.id,agente:'Enrico',richiesta:'Prepara una prima versione privata della modifica approvata.'},prendi);
       if(op.stato==='Completato')anteprime++;
     }
+    // Il lavoro approvato viene salvato anche se una fonte esterna è lenta.
+    const [meta,letture]=await Promise.all([leggiSpesa(env,prendi),Promise.allSettled(fonti.map(f=>controlloFonte(env,aDO,f.id,prendi)))]);
+    const n=letture.filter(r=>r.status==='fulfilled'&&/^(Prima lettura|Estratto)/.test(r.value?.messaggio||'')).length;
+    const r=await aDO(env,'/inn-v2-ricarica',{meta,inCiclo:true});
     let limite='';
     if(automatico&&[1,3,5].includes(new Date().getUTCDay())){
       if(piano.tema){

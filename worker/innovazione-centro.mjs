@@ -47,6 +47,46 @@ export function urlPubblico(value, interno=false){
   }catch{return ''}
 }
 
+// Una sola scansione. Anche se la pagina si interrompe in mezzo a uno script
+// o contiene una stringa base64, nessun tentativo riparte da ogni carattere.
+function frammentiPagina(body) {
+  const parti=[], esclusi=new Set(['head','script','style','svg','footer','nav','noscript','header','template']);
+  const html=body.replace(/[A-Z]/g,c=>c.toLowerCase());
+  let da=0,lunghezza=0,main=false,tag=0;
+  function aggiungi(f){
+    const t=f.replace(/&nbsp;|&#160;|&amp;/gi,' ');
+    for(const parola of t.split(/\s+/)){
+      if(!parola||parola.length>120)continue;
+      parti.push(parola.includes('@')?'[omesso]':parola);
+      lunghezza+=parola.length+1;
+      if(lunghezza>=80000)break;
+    }
+  }
+  while(da<body.length && lunghezza<80000 && ++tag<=20000){
+    const i=body.indexOf('<',da);
+    if(i===-1){aggiungi(body.slice(da));break}
+    if(i>da)aggiungi(body.slice(da,i));
+    if(html.startsWith('<!--',i)){
+      const end=html.indexOf('-->',i+4);
+      if(end===-1)break;
+      da=end+3;continue;
+    }
+    const fine=body.indexOf('>',i+1);
+    if(fine===-1)break;
+    const nome=html.slice(i+1,Math.min(fine,i+36)).match(/^\/?[a-z0-9:-]+/)?.[0];
+    da=fine+1;
+    if(nome==='main'){main=true;parti.length=0;lunghezza=0;continue}
+    if(nome==='/main'&&main)break;
+    if(!esclusi.has(nome)||body[fine-1]==='/')continue;
+    const chiusura=html.indexOf('</'+nome,da);
+    if(chiusura===-1)break;
+    const fineGruppo=html.indexOf('>',chiusura+2+nome.length);
+    if(fineGruppo===-1)break;
+    da=fineGruppo+1;
+  }
+  return parti.join(' ').slice(0,80000);
+}
+
 export async function leggiFonte(f,prendi=fetch){
   const url=urlPubblico(f.url);
   const ko=esito=>({id:f.id,esito,estratto:'',controllo:''});
@@ -59,12 +99,15 @@ export async function leggiFonte(f,prendi=fetch){
     if(!reader)return ko('Corpo assente');
     let body='',n=0;
     const decoder=new TextDecoder();
-    try{while(n<350000){const {done,value}=await reader.read();if(done)break;const frag=value.subarray(0,350000-n);n+=frag.length;body+=decoder.decode(frag,{stream:true})}}finally{await reader.cancel().catch(()=>{})}
-    const principale=body.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]||body;
-    const testo=principale.replace(/<(script|style|svg|footer|nav|noscript|header)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]*>|&nbsp;|&#160;/g,' ').replace(/&amp;/g,'&').replace(/\S+@\S+/g,'[omesso]').replace(/\s+/g,' ').trim();
+    try{while(n<350000){const {done,value}=await reader.read();if(done)break;const frag=value.subarray(0,350000-n);n+=frag.length;body+=decoder.decode(frag,{stream:true})}}finally{reader.cancel().catch(()=>{})}
+    const testo=frammentiPagina(body);
     if(testo.length<120||/just a moment|enable javascript and cookies|access denied/i.test(testo.slice(0,250)))return ko('Pagina senza contenuto leggibile');
     const focus={Concorrenti:/prezz|€|euro|eserciz|pacchett/i,Didattica:/programm|scritto|oral[ei]|integral|ser[iu]|esame/i,Legale:/recess|acquisto|digitale/i,Bandi:/scadenz|bando|incentiv|finanzi|requisit/i,Pubblicità:/campagn|pubblicit|attribuzion/i}[f.tipo];
-    const pezzi=testo.match(/.{1,190}(?:\s|$)/g)||[];
+    const pezzi=[];
+    for(let i=0;i<testo.length;){
+      const spazio=testo.indexOf(' ',i+155),fine=spazio<0?testo.length:spazio;
+      pezzi.push(testo.slice(i,fine));i=fine+1;
+    }
     const estratto=(pezzi.filter(x=>focus?.test(x)).slice(0,7).join(' ')||testo.slice(0,1000)).slice(0,1400);
     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(estratto));
     const controllo=Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join('');
