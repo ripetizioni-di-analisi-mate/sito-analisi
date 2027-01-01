@@ -84,6 +84,9 @@ export async function versoLaLinguaGiusta(req, env, url) {
   const prefisso = prefissoLingua(percorso);
   const corrente = prefisso.slice(1) || 'it';
   if (corrente === voluta) return null;
+  // Un indirizzo inglese condiviso mantiene la lingua anche in Italia.
+  // La preferenza salvata dallo studente continua ad avere la precedenza.
+  if (corrente === 'en' && !sceltaEsplicita) return null;
   const guida = percorso === percorsoGuida(corrente);
   const italiano = guida ? '/guida-esame' : percorso.slice(prefisso.length) || '/';
   if (ESCLUSI.test(italiano)) return null;
