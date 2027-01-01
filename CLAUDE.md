@@ -1274,3 +1274,8 @@ Frazioni sempre in colonna (anche negli esponenti); connettivi espliciti (quindi
 - Elenchi lunghi: prime 10 righe e tasto «Mostra tutte (N)» (`prime`, `tastoTutte`, `LIMITE`); i totali stanno nel `tfoot` e si vedono sempre. Le note lunghe sono chiuse in «Come si conta» (`piega`).
 - Doppioni tolti: grafico delle visite e invito dopo 5 minuti (erano in Panoramica e in Traffico), tabella ChatGPT (righe già in Provenienza), inserzioni Meta fra i link dei post, promemoria in Strumenti (sta in Messaggi → Email automatiche e nella scheda dello studente).
 - Semrush tolto: `/admin/semrush` porta a `/admin/sito`.
+
+## Correzioni del giro della squadra (01/01/2027)
+- Riquadro di fine anteprima (`scripts/vetrine.mjs`): contava un paragrafo di troppo e metteva in fondo all'elenco «Continua a studiare», che è il titolo della finestra di invito a iscriversi (`InvitoIscrizione.astro`, dopo `</main>`). Ora si leggono solo i titoli dentro `<main>`. Una finestra nuova con un `<h2 id>` va sempre messa fuori da `<main>`.
+- Prezzi, domanda sulle lingue: aggiunto il tedesco (IT, EN, ES).
+- Rami in attesa della scelta del titolare, da non unire prima: `barra-ricerca-segue` (riga delle sezioni e ricerca che seguono chi legge, lente al telefono) ed `eserciziario-in-vista` (Eserciziario nella pagina Sblocca, nel riquadro «Accesso completo», nella fine dell'anteprima e in Prezzi).
