@@ -189,10 +189,13 @@ main{padding:1.4rem clamp(16px,3vw,2.2rem) 3rem;min-width:0}
 .in-mappa path{fill:none;stroke-linecap:round}.in-mappa .traccia{stroke:var(--riga);stroke-width:1}.in-mappa .presa{stroke:transparent;stroke-width:16}.in-mappa .attivo{opacity:.75}.in-mappa .verso-te{stroke-width:2.4}
 .in-filo,.in-nodo[data-nodo]{cursor:pointer;outline:none}.in-filo:hover .attivo,.in-filo.sel .attivo,.in-filo:focus-visible .attivo{opacity:1;stroke-width:4.4!important}
 .in-nodo .area{fill:transparent}.in-nodo .anello{fill:var(--pannello);stroke:transparent;stroke-width:2}.in-nodo.sel .anello,.in-nodo:focus-visible .anello{stroke:var(--ink)}
-.in-nodo text{text-anchor:middle;font-family:var(--ui);pointer-events:none}.in-nodo .ini{fill:#fff;font-size:12.5px;font-weight:700}.in-nodo:last-child .ini{fill:var(--pannello)}.in-nodo .nome{fill:var(--ink);font-size:11.5px;font-weight:600;paint-order:stroke;stroke:var(--pannello);stroke-width:4px;stroke-linejoin:round}
-.in-lato>header{align-items:center}.in-lato>header .bottone{margin-left:auto}.in-lato .corpo{max-height:35rem;overflow:auto}.in-compito{margin:0 0 .6rem;color:var(--ink-2)}
+.in-nodo text{text-anchor:middle;font-family:var(--ui);pointer-events:none}.in-nodo .ini{fill:#fff;font-size:12.5px;font-weight:700}.in-nodo:last-child .ini{fill:var(--pannello)}.in-nodo .ruolo{fill:var(--ink-2);font-size:11px;paint-order:stroke;stroke:var(--pannello);stroke-width:4px;stroke-linejoin:round}.in-nodo .nome{fill:var(--ink);font-size:11.5px;font-weight:600;paint-order:stroke;stroke:var(--pannello);stroke-width:4px;stroke-linejoin:round}
+.in-lato>header{align-items:center}.in-lato>header .bottone{margin-left:auto}.in-lato .corpo{max-height:46rem;overflow:auto}.in-compito{margin:0 0 .6rem;color:var(--ink-2)}
 .in-scambi{list-style:none;margin:0;padding:0;display:grid;gap:1rem}.in-scambi li{display:flex;gap:.7rem}.in-scambi li>div{min-width:0}.in-scambi p{margin:0;overflow-wrap:anywhere}.in-rotta{color:var(--ink-2);font-size:.88rem}.in-rotta b{color:var(--ink)}.in-rotta time{margin-left:.3rem}
-.in-piu{margin-top:1rem}.in-rif{border:0;background:none;padding:.2rem 0;color:var(--acc);font-weight:600;font-size:.88rem;text-align:left;cursor:pointer}
+.in-piu{margin-top:1rem}.in-lato h3,.in-adesso h3{font-size:.95rem;margin:1.2rem 0 .4rem}.in-adesso{background:var(--acc-tenue);border-radius:10px;padding:.7rem .9rem;margin-top:.9rem}.in-adesso h3{margin:0 0 .2rem}.in-adesso p{margin:0}.in-fa{margin:0 0 .5rem;padding-left:1.1rem;display:grid;gap:.25rem}.in-lato .in-riga:first-of-type{border-top:0}
+.in-diario{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}.in-diario p,.in-giorno p{margin:0;overflow-wrap:anywhere}.in-diario time{color:var(--ink-2);font-size:.86rem}.in-ris{color:var(--ink-2)}.in-seg{margin-bottom:1rem}.in-giorno{margin-bottom:1rem}.in-giorno .in-compito{margin-bottom:1rem}.in-rif{border:0;background:none;padding:.2rem 0;color:var(--acc);font-weight:600;font-size:.88rem;text-align:left;cursor:pointer}
+.in-mem{padding:1.1rem 1.2rem .4rem}.in-mem form{padding-bottom:1rem}.in-mem .in-obiettivo{margin:0 0 1.1rem}.in-mem label{display:block;font-weight:600}.in-mem form .in-tasti{margin-top:.45rem;flex-wrap:nowrap}.in-mem input{flex:1;min-width:0;max-width:26rem;padding:.55rem .75rem;font:inherit;border:1px solid var(--riga);border-radius:8px;background:var(--pannello);color:var(--ink)}.in-mem .nota{margin:.5rem 0 0}
+.in-tema{border-top:1px solid var(--riga-2)}.in-tema>summary{display:flex;flex-wrap:wrap;gap:.1rem .8rem;align-items:baseline;justify-content:space-between;padding:.75rem 0;cursor:pointer;list-style:none}.in-tema>summary::-webkit-details-marker{display:none}.in-tema>summary:hover b{color:var(--acc)}.in-tema>summary small{color:var(--ink-2);font-size:.88rem}.in-tema>div{display:grid;gap:.9rem;padding:.2rem 0 1.1rem}.in-tema textarea{display:block;width:100%;margin-top:.35rem;padding:.55rem .75rem;font:inherit;font-weight:400;border:1px solid var(--riga);border-radius:8px;background:var(--pannello);color:var(--ink)}
 .in-altre{padding:.3rem 1.2rem}.in-riga{display:flex;gap:.7rem;align-items:center;width:100%;border:0;border-top:1px solid var(--riga-2);background:none;padding:.7rem 0;text-align:left;cursor:pointer}.in-riga:first-child{border-top:0}.in-riga small{display:block;color:var(--ink-2);font-size:.86rem}.in-riga:hover span:last-child{color:var(--acc)}
 .in-chat{list-style:none;margin:0 0 .8rem;padding:0;display:grid;gap:.6rem}.in-chat li{max-width:88%;justify-self:start;background:var(--pannello-2);border:1px solid var(--riga-2);border-radius:12px;padding:.55rem .8rem}.in-chat li.mia{justify-self:end;background:var(--acc-tenue);border-color:transparent}.in-chat p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.in-chat b{font-size:.84rem;color:var(--ink-2)}
 #in-form{display:grid;gap:.6rem}#in-form textarea{width:100%;font:inherit;color:inherit;background:var(--pannello);border:1px solid var(--riga);border-radius:10px;padding:.65rem .8rem;resize:vertical}.in-dietro{border-top:1px solid var(--riga-2)}.in-dietro h3{font-size:.95rem;margin:.4rem 0 .8rem}
@@ -1676,7 +1679,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   }
 
   // ---------- Innovazione (01/01/2027, worker/innovazione.mjs): decisioni, mappa degli agenti con i fili, conversazioni ----------
-  const INN = { d: null, aperta: null, filo: null, lavoro: false, tutti: false };
+  const INN = { d: null, aperta: null, filo: null, lavoro: false, tutti: false, idee: 'prese', arch: 'idee', tema: null, chiusi: false };
   async function innApi(azione, corpo) {
     const r = await fetch('/admin/innovazione?azione=' + azione, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo || {}) });
     if (r.status === 401) { mostraLogin(); throw new Error('Accedi alla dashboard.'); }
@@ -1688,14 +1691,14 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   function segnaInn(n) { const el = $('#innovazione-nuove'); el.hidden = !n; el.textContent = nf.format(n || 0); el.setAttribute('aria-label', nf.format(n || 0) + ' da decidere'); }
   async function contaInn() { try { segnaInn((await innApi('conta')).decidere); } catch { /* si riprova fra un minuto */ } }
   const INN_COL = { Marco: 'c1', Sofia: 'c6', Elena: 'c4', Giulia: 'c5', Luca: 'c2', Livia: 'c3', Paolo: 'c5', Dario: 'c2', Bruno: 'c6', Nina: 'c4', Ada: 'c1', Vito: 'c3' };
-  const innCol = (n) => 'var(--' + (INN_COL[n] || 'c1') + ')';
+  const innCol = (n) => 'var(--' + (INN_COL[n] || 'c' + (1 + [...n].reduce((h, c) => h + c.charCodeAt(0), 0) % 6)) + ')';
   const innAv = (n) => '<span class="in-av" style="background:' + innCol(n) + '" aria-hidden="true">' + esc(n[0]) + '</span>';
   const innRuolo = (n) => (INN.d.squadra.find((a) => a.nome === n) || {}).ruolo || '';
-  const innChi = (n) => '<div class="in-chi">' + innAv(n) + '<span><b>' + esc(n) + '</b> <span>' + esc(innRuolo(n)) + '</span></span></div>';
+  const innChi = (n) => '<div class="in-chi">' + innAv(n) + '<span><b>' + esc(n) + '</b> <span>(' + esc(innRuolo(n)) + ')</span></span></div>';
   const INN_STATI = { coda: 'In coda', decidere: 'Da decidere', approvata: 'Approvata, parte al prossimo giro', 'in-corso': 'In lavorazione', online: 'Online, in verifica', tenuta: 'Tenuta', tolta: 'Tolta: non serviva', no: 'Hai detto no', scartata: 'Scartata dalla squadra', fatta: 'Fatta senza chiederti' };
   function innovazione() {
     // La pagina si ridisegna da sola ogni tre minuti: un testo che si sta scrivendo resta com'è.
-    if ($('#in')) { if (!INN.lavoro && !($('#in textarea') || {}).value) caricaInn(); return; }
+    if ($('#in')) { if (!INN.lavoro && !$$('#in textarea,#in input[type=text]').some((x) => x.value !== x.defaultValue)) caricaInn(); return; }
     INN.aperta = INN.filo = null;
     $('#vista').innerHTML = '<div id="in"><p class="vuoto">Caricamento…</p></div>';
     $('#in').addEventListener('click', innClic);
@@ -1706,8 +1709,14 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     try { const d = await innApi('elenco'); if (!$('#in')) return; INN.d = d; segnaInn(d.decidere); disegnaInn(); }
     catch (e) { if ($('#in') && !INN.d) $('#in').innerHTML = '<p class="vuoto">' + esc(e.message) + '</p>'; }
   }
-  // Posti degli agenti nella mappa: chi propone a sinistra, chi controlla al centro, Ada e Carmine a destra.
-  const INN_POSTI = { Marco: [56, 40], Sofia: [56, 104], Elena: [56, 168], Giulia: [56, 232], Luca: [56, 296], Livia: [56, 360], Paolo: [56, 424], Bruno: [196, 104], Dario: [196, 232], Nina: [196, 360], Ada: [322, 168], Vito: [322, 400], Carmine: [322, 56] };
+  // Posti degli agenti nella mappa: chi propone a sinistra (anche gli agenti aggiunti), chi controlla al centro, Ada e Carmine a destra.
+  let INN_POSTI = {}, innAlta = 0;
+  function innPosti() {
+    const prop = INN.d.squadra.filter((a) => !a.controlla), passo = 76;
+    INN_POSTI = Object.fromEntries(prop.map((a, i) => [a.nome, [72, 34 + i * passo]]));
+    innAlta = 34 + (prop.length - 1) * passo + 52;
+    Object.assign(INN_POSTI, { Bruno: [204, 110], Dario: [204, 262], Nina: [204, 414], Ada: [322, 186], Vito: [322, 440], Carmine: [322, 62] });
+  }
   function innFili() {
     const f = {}, ultimo = Math.max(0, ...INN.d.scambi.map((s) => s.quando));
     for (const s of INN.d.scambi) { const k = [s.da, s.a].sort().join('|'); (f[k] ||= { k, n: 0, da: s.da, a: s.a, fresco: false }).n += 1; f[k].da = s.da; f[k].a = s.a; if (ultimo - s.quando < 36e5 * 48) f[k].fresco = true; }
@@ -1716,16 +1725,17 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   function innCurva(da, a) {
     const [x1, y1] = INN_POSTI[da], [x2, y2] = INN_POSTI[a];
     // nella stessa colonna il filo passa di lato, altrimenti attraverserebbe gli altri agenti
-    if (x1 === x2) { const v = x1 < 100 ? -1 : 1, g = Math.min(40, 22 + Math.abs(y2 - y1) / 12); return 'M' + x1 + ' ' + y1 + 'C' + (x1 + v * g * 1.3) + ' ' + y1 + ' ' + (x2 + v * g * 1.3) + ' ' + y2 + ' ' + x2 + ' ' + y2; }
+    if (x1 === x2) { const v = x1 < 100 ? -1 : 1, g = Math.min(48, 34 + Math.abs(y2 - y1) / 18); return 'M' + x1 + ' ' + y1 + 'C' + (x1 + v * g * 1.3) + ' ' + y1 + ' ' + (x2 + v * g * 1.3) + ' ' + y2 + ' ' + x2 + ' ' + y2; }
     const m = (x1 + x2) / 2; return 'M' + x1 + ' ' + y1 + 'C' + m + ' ' + y1 + ' ' + m + ' ' + y2 + ' ' + x2 + ' ' + y2;
   }
   function innMappa() {
+    innPosti();
     const attivi = innFili(), base = [], prop = INN.d.squadra.filter((a) => !a.controlla).map((a) => a.nome);
     prop.forEach((n) => base.push([n, 'Bruno'], [n, 'Dario'])); base.push(['Bruno', 'Ada'], ['Dario', 'Ada'], ['Nina', 'Ada'], ['Vito', 'Ada']);
     const decidere = INN.d.proposte.filter((p) => p.stato === 'decidere').length, scelto = (k) => (INN.filo === k ? ' sel' : '');
     const nodo = (n, ruolo) => { const [x, y] = INN_POSTI[n], io = n === 'Carmine';
-      return '<g class="in-nodo' + (INN.filo === n ? ' sel' : '') + '"' + (io ? '' : ' data-nodo="' + n + '" role="button" tabindex="0"') + ' aria-label="' + esc(n + ', ' + ruolo) + '"><circle class="area" cx="' + x + '" cy="' + (y + 6) + '" r="30"/><circle class="anello" cx="' + x + '" cy="' + y + '" r="18"/><circle cx="' + x + '" cy="' + y + '" r="15" style="fill:' + (io ? 'var(--ink)' : innCol(n)) + '"/><text x="' + x + '" y="' + (y + 4.5) + '" class="ini">' + (io ? 'Tu' : n[0]) + '</text><text x="' + x + '" y="' + (y + 29) + '" class="nome">' + (io ? 'Carmine' : n) + '</text></g>'; };
-    return '<svg class="in-mappa" viewBox="0 0 378 464" role="group" aria-label="Mappa degli scambi fra gli agenti">' +
+      return '<g class="in-nodo' + (INN.filo === n ? ' sel' : '') + '"' + (io ? '' : ' data-nodo="' + n + '" role="button" tabindex="0"') + ' aria-label="' + esc(n + ', ' + ruolo) + '"><circle class="area" cx="' + x + '" cy="' + (y + 6) + '" r="30"/><circle class="anello" cx="' + x + '" cy="' + y + '" r="18"/><circle cx="' + x + '" cy="' + y + '" r="15" style="fill:' + (io ? 'var(--ink)' : innCol(n)) + '"/><text x="' + x + '" y="' + (y + 4.5) + '" class="ini">' + (io ? 'Tu' : n[0]) + '</text><text x="' + x + '" y="' + (y + 29) + '" class="nome">' + (io ? 'Carmine' : n) + '</text>' + (io ? '' : '<text x="' + x + '" y="' + (y + 42) + '" class="ruolo">(' + esc(ruolo) + ')</text>') + '</g>'; };
+    return '<svg class="in-mappa" viewBox="0 0 380 ' + innAlta + '" role="group" aria-label="Mappa degli scambi fra gli agenti">' +
       base.map(([a, b]) => '<path class="traccia" d="' + innCurva(a, b) + '"/>').join('') +
       '<path class="' + (decidere ? 'attivo verso-te' : 'traccia') + '" style="stroke:var(--acc)" d="' + innCurva('Ada', 'Carmine') + '"/>' +
       attivi.map((f, i) => { const d = innCurva(f.da, f.a); return '<g class="in-filo' + scelto(f.k) + '" data-filo="' + f.k + '" role="button" tabindex="0" aria-label="Scambi fra ' + f.da + ' e ' + f.a + ': ' + f.n + '"><path class="presa" d="' + d + '"/><path class="attivo" style="stroke:' + innCol(f.da) + ';stroke-width:' + Math.min(3.6, 1.3 + f.n * 0.4) + '" d="' + d + '"/>' +
@@ -1738,25 +1748,72 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const s = d.scambi.filter((x) => !k || (due ? due.includes(x.da) && due.includes(x.a) : x.da === k || x.a === k)).slice(-40).reverse(), visti = INN.tutti || k ? s : s.slice(0, 6);
     let t = '<header><h2>' + (due ? esc(due.join(' e ')) : k ? esc(k) + ' <span class="nota">' + esc(innRuolo(k)) + '</span>' : 'Che cosa si sono detti') + '</h2>' + (k ? '<button type="button" class="bottone" data-tutti>Mostra tutti</button>' : '') + '</header><div class="corpo">';
     if (k && !due) {
-      const sue = d.proposte.filter((p) => p.agente === k);
-      t += '<p class="in-compito">' + esc((d.squadra.find((a) => a.nome === k) || {}).compito || '') + '</p>' + sue.map(innRiga).join('');
+      const a = d.squadra.find((x) => x.nome === k) || {}, sue = d.proposte.filter((p) => p.agente === k), diario = d.lavoro.filter((l) => l.agente === k), ora = diario.find((l) => l.adesso), attesa = innProssimo(a);
+      const mano = sue.filter((p) => ['approvata', 'in-corso', 'online'].includes(p.stato));
+      t += '<p class="in-compito">' + esc(a.compito) + '</p><ul class="in-fa">' + (a.fa || []).map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul><p class="nota">Lavora ' + esc(a.quando || 'ogni giro') + ' con ' + esc(d.modello || 'Opus 5.6') + '</p>' +
+        '<div class="in-adesso"><h3>Adesso</h3><p>' + (ora ? esc(ora.adesso) + ' <span class="nota">aggiornato ' + fa(ora.quando) + '</span>' : diario.length ? 'Ha finito. Riprende ' + attesa + '.' : 'Aspetta il suo primo giro, ' + attesa + '.') + '</p>' + (mano.length ? '<p>Sta seguendo: ' + mano.map((p) => esc(p.titolo)).join(', ') + '</p>' : '') + '</div>' +
+        '<h3>Le sue idee</h3>' + (sue.length ? sue.map(innRiga).join('') : '<p class="nota">Nessuna idea finora.</p>') +
+        '<h3>Che cosa ha fatto</h3>' + (diario.some((l) => l.fatto) ? '<ol class="in-diario">' + diario.filter((l) => l.fatto).slice(0, 30).map(innDiario).join('') + '</ol>' : '<p class="nota">Il suo lavoro compare qui dal primo giro.</p>') + '<h3>Con chi ha parlato</h3>';
     }
     return t + (s.length ? '<ol class="in-scambi">' + visti.map((x) => '<li>' + innAv(x.da) + '<div><p class="in-rotta"><b>' + esc(x.da) + '</b> a ' + esc(x.a) + ' <time>' + innGiorno(x.quando) + '</time></p><p>' + esc(x.testo) + '</p>' + (titoli[x.proposta] ? '<button type="button" class="in-rif" data-apri="' + esc(x.proposta) + '">' + esc(titoli[x.proposta]) + '</button>' : '') + '</div></li>').join('') + '</ol>' + (visti.length < s.length ? '<button type="button" class="bottone in-piu" data-piu>Mostra gli altri ' + (s.length - visti.length) + '</button>' : '')
       : '<p class="vuoto">' + (k ? 'Nessuno scambio finora.' : 'Gli scambi compaiono dal primo giro.') + '</p>') + '</div>';
+  }
+  const innDiario = (l) => '<li><time>' + innGiorno(l.quando) + '</time><p>' + esc(l.fatto) + '</p>' + (l.risultato ? '<p class="in-ris">Risultato: ' + esc(l.risultato) + '</p>' : '') + '</li>';
+  function innProssimo(a) { // prossimo giro in cui lavora: lunedì, mercoledì e venerdì, oppure il suo giorno
+    const miei = { 'il lunedì': [1], 'il mercoledì': [3], 'il venerdì': [5] }[a.quando] || [1, 3, 5];
+    for (let i = 0; i < 8; i++) { const g = new Date(Date.now() + i * 864e5); if (miei.includes(g.getDay()) && (i || g.getHours() < 6)) return g.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }); }
+    return 'al prossimo giro';
+  }
+  // Memoria comune: i temi scritti da Carmine, con gli appunti degli agenti, e quello che la squadra ha imparato
+  function innMemoria() {
+    const d = INN.d, aperti = d.temi.filter((t) => !t.chiuso), chiusi = d.temi.filter((t) => t.chiuso), sapere = d.memoria.filter((m) => !m.tema).slice(-40).reverse();
+    const nota = (m) => '<li>' + (m.chi === 'Carmine' ? '<span class="in-av" style="background:var(--ink);color:var(--pannello)" aria-hidden="true">Tu</span>' : innAv(m.chi)) + '<div><p class="in-rotta"><b>' + (m.chi === 'Carmine' ? 'Tu' : esc(m.chi) + '</b> (' + esc(innRuolo(m.chi)) + ')<b>') + '</b> <time>' + innGiorno(m.quando) + '</time></p><p>' + esc(m.testo) + '</p></div></li>';
+    const tema = (t) => { const note = d.memoria.filter((m) => m.tema === t.id), prop = d.proposte.filter((p) => p.tema === t.id), loro = note.filter((m) => m.chi !== 'Carmine').length;
+      const stato = t.chiuso ? 'Chiuso' : prop.some((p) => p.stato === 'decidere') ? 'C’è una proposta da decidere' : prop.length ? INN_STATI[prop[0].stato] : loro ? 'In studio' : 'Si comincia al prossimo giro, ' + innProssimo({});
+      return '<details class="in-tema" data-tema="' + t.id + '"' + (INN.tema === t.id ? ' open' : '') + '><summary><b>' + esc(t.parola) + '</b><small>' + esc(stato) + (loro ? ' · ' + nf.format(loro) + (loro === 1 ? ' appunto' : ' appunti') : '') + '</small></summary><div>' +
+        (prop.length ? '<div>' + prop.map(innRiga).join('') + '</div>' : '') + (note.length ? '<ol class="in-scambi">' + note.map(nota).join('') + '</ol>' : '') +
+        (t.chiuso ? '<div class="in-tasti"><button type="button" class="bottone" data-riapri-tema>Riapri il tema</button></div>'
+          : '<label>Aggiungi una precisazione<textarea rows="2" maxlength="900"></textarea></label><div class="in-tasti"><button type="button" class="bottone primario" data-nota-tema>Salva</button><button type="button" class="bottone" data-chiudi-tema>Chiudi il tema</button></div>') + '</div></details>'; };
+    const pr = d.profilo || {};
+    return '<section class="card in-mem">' + (pr.obiettivo ? '<div class="in-adesso in-obiettivo"><h3>Obiettivo di tutti</h3><p>' + esc(pr.obiettivo) + '</p></div>' : '') + '<form id="in-nuovo-tema"><label for="in-parola">Un tema da approfondire</label><div class="in-tasti"><input type="text" id="in-parola" maxlength="120" placeholder="Per esempio: colore del sito"><button type="submit" class="bottone primario">Aggiungi</button></div><p class="nota">La squadra ci lavora a ogni giro e ti porta una proposta quando è pronta.</p></form>' +
+      aperti.map(tema).join('') + (chiusi.length ? '<details class="in-tema"' + (INN.chiusi ? ' open' : '') + ' data-tema-chiusi><summary><b>Temi chiusi</b><small>' + nf.format(chiusi.length) + '</small></summary><div>' + chiusi.map(tema).join('') + '</div></details>' : '') +
+      '<details class="in-tema" data-tema="profilo"' + (INN.tema === 'profilo' ? ' open' : '') + '><summary><b>Che cosa sa di te la squadra</b><small>Puoi correggerlo</small></summary><div><label>Obiettivo<textarea rows="4" maxlength="1500" id="in-obiettivo">' + esc(pr.obiettivo || '') + '</textarea></label><label>Gusti, scelte e cose scartate<textarea rows="16" maxlength="16000" id="in-gusti">' + esc(pr.gusti || '') + '</textarea></label><div class="in-tasti"><button type="button" class="bottone primario" data-salva-profilo>Salva</button></div></div></details>' +
+      (sapere.length ? '<details class="in-tema" data-tema="sapere"' + (INN.tema === 'sapere' ? ' open' : '') + '><summary><b>Che cosa ha imparato la squadra</b><small>' + nf.format(sapere.length) + (sapere.length === 1 ? ' appunto' : ' appunti') + '</small></summary><div><ol class="in-scambi">' + sapere.map(nota).join('') + '</ol></div></details>' : '') + '</section>';
+  }
+  async function innTema(corpo, fatto, b, azione) {
+    b.disabled = true;
+    try { await innApi(azione || 'tema', corpo); avviso(fatto); INN.d = await innApi('elenco'); $('#in-memoria').innerHTML = innMemoria(); } catch (er) { avviso(er.message); b.disabled = false; }
+  }
+  // Archivio: idee prese in considerazione e non, e lavoro svolto giro per giro
+  const INN_NO = ['no', 'scartata', 'tolta'];
+  function innArchivio() {
+    const d = INN.d, no = d.proposte.filter((p) => INN_NO.includes(p.stato)), si = d.proposte.filter((p) => !INN_NO.includes(p.stato)), idee = INN.idee === 'prese' ? si : no, fatti = d.lavoro.filter((l) => l.fatto);
+    const tasto = (k, v, t) => '<button type="button" data-' + k + '="' + v + '" aria-pressed="' + (INN[k] === v) + '">' + t + '</button>';
+    let t = '<div class="linguette" role="group" aria-label="Archivio">' + tasto('arch', 'idee', 'Idee · ' + nf.format(d.proposte.length)) + tasto('arch', 'lavoro', 'Lavoro svolto · ' + nf.format(fatti.length)) + '</div>';
+    if (INN.arch === 'idee') {
+      t += '<div class="segmenti in-seg" role="group" aria-label="Quali idee">' + tasto('idee', 'prese', 'Prese in considerazione · ' + nf.format(si.length)) + tasto('idee', 'no', 'Non prese · ' + nf.format(no.length)) + '</div>' +
+        '<section class="card in-altre">' + (idee.length ? idee.map(innRiga).join('') : '<p class="vuoto">Nessuna idea qui.</p>') + '</section>';
+      return t;
+    }
+    const giorni = [...new Set(fatti.map((l) => innGiorno(l.quando)))];
+    return t + (giorni.length ? giorni.map((g) => { const s = d.giri.filter((x) => innGiorno(x.quando) === g).map((x) => x.sintesi).join(' ');
+      return '<section class="card in-giorno"><header><h2>' + esc(g) + '</h2></header><div class="corpo">' + (s ? '<p class="in-compito">' + esc(s) + '</p>' : '') + '<ol class="in-scambi">' + fatti.filter((l) => innGiorno(l.quando) === g).map((l) => '<li>' + innAv(l.agente) + '<div><p class="in-rotta"><b>' + esc(l.agente) + '</b> (' + esc(innRuolo(l.agente)) + ')</p><p>' + esc(l.fatto) + '</p>' + (l.risultato ? '<p class="in-ris">Risultato: ' + esc(l.risultato) + '</p>' : '') + '</div></li>').join('') + '</ol></div></section>'; }).join('')
+      : '<section class="card"><p class="vuoto">Il lavoro degli agenti si raccoglie qui dal primo giro.</p></section>');
   }
   const innRiga = (p) => '<button type="button" class="in-riga" data-apri="' + esc(p.id) + '">' + innAv(p.agente) + '<span>' + esc(p.titolo) + '<small>' + esc(INN_STATI[p.stato] || p.stato) + (p.scelta ? ': ' + esc(p.scelta) : '') + (p.motivo ? '. ' + esc(p.motivo) : '') + '</small></span></button>';
   function disegnaInn() {
     const d = INN.d, casa = $('#in');
     if (INN.aperta) { const p = d.proposte.find((x) => x.id === INN.aperta); if (p) { casa.innerHTML = innScheda(p); return; } INN.aperta = null; }
-    const dec = d.proposte.filter((p) => p.stato === 'decidere'), altre = d.proposte.filter((p) => p.stato !== 'decidere');
+    const dec = d.proposte.filter((p) => p.stato === 'decidere');
     casa.innerHTML = '<h2 class="in-tit">Da decidere</h2>' + (dec.length ? '<div class="in-dec">' + dec.map((p) => '<section class="card in-prop">' + innChi(p.agente) + '<h3>' + esc(p.titolo) + '</h3><p>' + esc(p.testo) + '</p><button type="button" class="bottone primario" data-apri="' + esc(p.id) + '">Apri e decidi</button></section>').join('') + '</div>' : '<p class="vuoto">Nessuna decisione in attesa.</p>') +
       '<h2 class="in-tit">L’ufficio</h2><div class="in-ufficio"><section class="card in-quadro">' + innMappa() + '</section><section class="card in-lato" id="in-lato">' + innLato() + '</section></div>' +
-      (altre.length ? '<h2 class="in-tit">Tutte le altre idee</h2><section class="card in-altre">' + altre.map(innRiga).join('') + '</section>' : '');
+      '<h2 class="in-tit">Memoria della squadra</h2><div id="in-memoria">' + innMemoria() + '</div><h2 class="in-tit">Archivio</h2><div id="in-arch">' + innArchivio() + '</div>';
   }
   function innScheda(p) {
     const msg = INN.d.messaggi.filter((m) => m.proposta === p.id), scambi = INN.d.scambi.filter((s) => s.proposta === p.id), voci = [['Prova', p.prova], ['Conti', p.conti], ['Obiezione', p.obiezione], ['Verifica', p.verifica]].filter((v) => v[1]);
     const decidi = p.stato === 'decidere';
     return '<button type="button" class="bottone in-torna" data-torna>← Ufficio</button><div class="in-scheda"><section class="card in-prop">' + innChi(p.agente) + '<h3>' + esc(p.titolo) + '</h3><p>' + esc(p.testo) + '</p>' +
+      (p.nuovo ? '<div class="in-adesso"><h3>' + esc(p.nuovo.nome) + ' (' + esc(p.nuovo.ruolo) + ')</h3><p>' + esc(p.nuovo.compito) + '</p><ul class="in-fa">' + p.nuovo.fa.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul></div>' : '') +
       (voci.length ? '<dl>' + voci.map((v) => '<dt>' + v[0] + '</dt><dd>' + esc(v[1]) + '</dd>').join('') + '</dl>' : '') +
       (decidi ? (p.scelte.length ? '<fieldset class="in-scelte"><legend class="solo-lettori">Alternative</legend>' + p.scelte.map((s) => '<label><input type="radio" name="in-scelta" value="' + esc(s.nome) + '"' + (s.consigliata ? ' checked' : '') + '><span>' + esc(s.nome) + (s.nota || s.consigliata ? '<small>' + esc([s.nota, s.consigliata ? 'consigliata da Ada' : ''].filter(Boolean).join(' · ')) + '</small>' : '') + '</span></label>').join('') + '</fieldset>' : '') +
         '<div class="in-tasti"><button type="button" class="bottone primario" data-esito="si">Sì, procedi</button><button type="button" class="bottone" data-esito="no">No</button></div>'
@@ -1769,8 +1826,18 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   async function innClic(e) {
     const t = (s) => e.target.closest(s); let b;
     if ((b = t('[data-apri]'))) { INN.aperta = b.dataset.apri; disegnaInn(); scrollTo(0, 0); return; }
+    if ((b = t('#in-nuovo-tema [type=submit]'))) { e.preventDefault(); const parola = $('#in-parola').value.trim(); if (!parola) { $('#in-parola').focus(); return; } innTema({ parola }, 'Tema aggiunto alla memoria', b); return; }
+    if ((b = t('.in-tema>summary'))) { const casa = b.parentNode; if (casa.hasAttribute('data-tema-chiusi')) INN.chiusi = !casa.open; else INN.tema = casa.open ? null : Number(casa.dataset.tema) || casa.dataset.tema; return; }
+    if ((b = t('[data-nota-tema],[data-chiudi-tema],[data-riapri-tema]'))) {
+      const casa = b.closest('[data-tema]'), id = Number(casa.dataset.tema), testo = ($('textarea', casa) || {}).value;
+      if (b.hasAttribute('data-nota-tema')) { if (testo.trim()) innTema({ id, testo }, 'Precisazione salvata', b); else $('textarea', casa).focus(); }
+      else innTema({ id, chiudi: b.hasAttribute('data-chiudi-tema') }, b.hasAttribute('data-chiudi-tema') ? 'Tema chiuso' : 'Tema riaperto', b);
+      return;
+    }
+    if ((b = t('[data-salva-profilo]'))) { innTema({ obiettivo: $('#in-obiettivo').value, gusti: $('#in-gusti').value }, 'Salvato: lo leggono tutti gli agenti', b, 'profilo'); return; }
     if (t('[data-torna]')) { INN.aperta = null; disegnaInn(); return; }
     if (t('[data-piu]')) { INN.tutti = true; $('#in-lato').innerHTML = innLato(); return; }
+    if ((b = t('[data-arch],[data-idee]'))) { if (b.dataset.arch) INN.arch = b.dataset.arch; else INN.idee = b.dataset.idee; $('#in-arch').innerHTML = innArchivio(); return; }
     if (t('[data-tutti]')) { INN.filo = null; disegnaInn(); return; }
     if ((b = t('[data-nodo]') || t('[data-filo]'))) {
       const k = b.dataset.nodo || b.dataset.filo; INN.filo = INN.filo === k ? null : k;
@@ -1778,10 +1845,10 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       $('#in-lato').innerHTML = innLato(); if (innerWidth <= 1100) $('#in-lato').scrollIntoView({ block: 'nearest' }); return;
     }
     if ((b = t('[data-esito]'))) {
-      const scelta = ($('#in input[name=in-scelta]:checked') || {}).value, bozza = ($('#in-testo') || {}).value;
+      const nuovo = (INN.d.proposte.find((p) => p.id === INN.aperta) || {}).nuovo, scelta = ($('#in input[name=in-scelta]:checked') || {}).value, bozza = ($('#in-testo') || {}).value;
       if (bozza && bozza.trim() && !(await conferma('Hai un messaggio non inviato', 'Se decidi adesso il testo che hai scritto va perso.', 'Decidi lo stesso'))) return;
       $$('#in [data-esito]').forEach((x) => { x.disabled = true; });
-      try { const r = await innApi('decidi', { id: INN.aperta, esito: b.dataset.esito, scelta }); segnaInn(r.decidere); if (b.dataset.esito !== 'riapri') INN.aperta = null; avviso(b.dataset.esito === 'si' ? 'Approvata: parte al prossimo giro' : b.dataset.esito === 'no' ? 'Va bene, non si fa' : 'Di nuovo da decidere'); await caricaInn(); }
+      try { const r = await innApi('decidi', { id: INN.aperta, esito: b.dataset.esito, scelta }); segnaInn(r.decidere); if (b.dataset.esito !== 'riapri') INN.aperta = null; avviso(b.dataset.esito === 'si' ? (nuovo ? nuovo.nome + ' è in squadra' : 'Approvata: parte al prossimo giro') : b.dataset.esito === 'no' ? 'Va bene, non si fa' : 'Di nuovo da decidere'); await caricaInn(); }
       catch (er) { avviso(er.message); $$('#in [data-esito]').forEach((x) => { x.disabled = false; }); }
       return;
     }

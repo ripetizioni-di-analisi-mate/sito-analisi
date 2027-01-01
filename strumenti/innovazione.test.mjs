@@ -58,12 +58,14 @@ const idea = (id, altro = {}) => ({ id, agente: 'Sofia', titolo: 'Idea ' + id, t
 test('un giro: senza prova non passa, al massimo tre decisioni, lo stesso file una volta sola', async (t) => {
   const b = banco(t);
   const giro = { sintesi: 's', proposte: [idea('a'), idea('b'), idea('senza', { prova: '' }), idea('c'), idea('d'), idea('x', { agente: 'Nessuno' }), idea('furba', { stato: 'approvata' })],
-    scambi: [{ da: 'Sofia', a: 'Bruno', testo: 'Ti convince?', proposta: 'a' }, { da: 'Sofia', a: 'Sofia', testo: 'no' }, { da: 'Carmine', a: 'Ada', testo: 'falso' }] };
-  assert.deepEqual(await b.aDO('/inn-giro', { file: 'f1', giro }), { nuove: 5, scartate: 1, rimandate: 1, aggiornate: 0, scambi: 1 });
+    scambi: [{ da: 'Sofia', a: 'Bruno', testo: 'Ti convince?', proposta: 'a' }, { da: 'Sofia', a: 'Sofia', testo: 'no' }, { da: 'Carmine', a: 'Ada', testo: 'falso' }],
+    lavoro: [{ agente: 'Sofia', fatto: 'Ho provato la ricerca', risultato: 'Scompare scorrendo', adesso: 'Prepara il prima e il dopo' }, { agente: 'Nessuno', fatto: 'x' }, { agente: 'Ada', fatto: 'Ho scelto' }, { agente: 'Dario' }] };
+  assert.deepEqual(await b.aDO('/inn-giro', { file: 'f1', giro }), { nuove: 5, scartate: 1, rimandate: 1, aggiornate: 0, scambi: 1, lavoro: 2, memoria: 0 });
   assert.equal((await b.aDO('/inn-giro', { file: 'f1', giro })).giaLetto, true);
   const d = await b.aDO('/inn-elenco');
   assert.deepEqual(Object.fromEntries(d.proposte.map((p) => [p.id, p.stato])), { a: 'decidere', b: 'decidere', c: 'decidere', d: 'coda', senza: 'scartata', furba: 'coda' });
   assert.match(d.proposte.find((p) => p.id === 'senza').motivo, /prova/);
+  assert.deepEqual(d.lavoro.map((l) => l.agente), ['Ada', 'Sofia']);
 });
 
 test('decide solo Carmine: gli agenti non approvano e un no non si ripropone', async (t) => {
@@ -106,10 +108,51 @@ test('confronto: domanda, consiglio, conclusione; una domanda senza risposta non
   assert.match(b.chieste[3].system[0].text, /Scrivi a Nina/, 'ogni volta un collega diverso');
 });
 
+test('agente nuovo: lo propone solo Vito ed entra in squadra solo con il sì', async (t) => {
+  const b = banco(t, ['Ecco.']), nuovoAgente = { nome: 'Irene', ruolo: 'Traduzioni', compito: 'Porta il sito in altre lingue.', fa: ['Controlla le pagine tradotte'] };
+  await b.aDO('/inn-giro', { file: 'f1', giro: { proposte: [idea('n1', { nuovoAgente }), idea('n2', { agente: 'Vito', nuovoAgente: { ...nuovoAgente, nome: 'Marco' } }), idea('n3', { agente: 'Vito', nuovoAgente }), idea('n4', { agente: 'Vito', nuovoAgente })],
+    lavoro: [{ agente: 'Irene', fatto: 'non c’è ancora' }] } });
+  let d = await b.inn('elenco');
+  assert.deepEqual(d.proposte.map((p) => p.id).sort(), ['n3', 'n4']); assert.equal(d.squadra.length, 12); assert.equal(d.lavoro.length, 0);
+  assert.equal((await b.inn('decidi', { id: 'n3', esito: 'si' })).stato, 200);
+  assert.equal((await b.inn('decidi', { id: 'n4', esito: 'si' })).stato, 409, 'nome già in squadra');
+  await b.aDO('/inn-giro', { file: 'f2', giro: { proposte: [idea('i1', { agente: 'Irene', stato: 'coda' })] } });
+  d = await b.inn('elenco');
+  assert.equal(d.squadra.at(-1).nome, 'Irene'); assert.equal(d.proposte.find((p) => p.id === 'n3').stato, 'tenuta'); assert.equal(d.proposte.find((p) => p.id === 'i1').agente, 'Irene');
+});
+
+test('memoria: parola chiave di Carmine, appunti degli agenti, proposta collegata', async (t) => {
+  const b = banco(t, ['Ci penso.']);
+  assert.equal((await b.inn('tema', { parola: 'colore del sito' })).ok, true);
+  assert.equal((await b.inn('tema', { parola: 'Colore del sito' })).stato, 400, 'niente doppioni');
+  assert.equal((await b.inn('tema', { parola: ' ' })).stato, 400);
+  assert.equal((await b.inn('tema', { id: 1, testo: 'Non verde' })).ok, true);
+  await b.aDO('/inn-giro', { file: 'f1', giro: { proposte: [idea('colore', { tema: 1 }), idea('altra', { tema: 99 })],
+    memoria: [{ tema: 1, chi: 'Sofia', testo: 'Il fondo è crema' }, { tema: 99, chi: 'Sofia', testo: 'tema falso' }, { chi: 'Bruno', testo: 'Il glossario è stato tolto' }, { chi: 'Carmine', testo: 'finto' }] } });
+  const d = await b.inn('elenco');
+  assert.deepEqual(d.memoria.map((m) => [m.tema, m.chi]), [[1, 'Carmine'], [1, 'Sofia'], [null, 'Bruno']]);
+  assert.deepEqual(d.proposte.map((p) => [p.id, p.tema]).sort(), [['altra', null], ['colore', 1]]);
+  await b.inn('scrivi', { id: 'colore', testo: 'Dimmi' });
+  assert.match(b.chieste[0].messages[0].content, /Carmine su «colore del sito»: Non verde[\s\S]*Bruno: Il glossario/);
+  await b.inn('tema', { id: 1, chiudi: true }); assert.ok((await b.inn('elenco')).temi[0].chiuso);
+  await b.inn('tema', { parola: 'colore del sito' }); assert.equal((await b.inn('elenco')).temi[0].chiuso, null, 'riscritto: si riapre');
+});
+
+test('obiettivo e gusti: li riempie il primo giro, poi li cambia solo Carmine e li legge ogni agente', async (t) => {
+  const b = banco(t, ['Ecco.']);
+  await b.aDO('/inn-giro', { file: 'f1', giro: { profilo: { obiettivo: 'Utilità', gusti: 'Ama il poco testo' }, proposte: [idea('a')] } });
+  await b.aDO('/inn-giro', { file: 'f2', giro: { profilo: { obiettivo: 'Altro', gusti: 'Altro' } } });
+  assert.deepEqual((await b.inn('elenco')).profilo, { obiettivo: 'Utilità', gusti: 'Ama il poco testo' });
+  await b.inn('profilo', { gusti: 'Poche parole' });
+  assert.deepEqual((await b.aDO('/inn-stato')).profilo, { obiettivo: 'Utilità', gusti: 'Poche parole' });
+  await b.inn('scrivi', { id: 'a', testo: 'Dimmi' });
+  assert.match(b.chieste[0].system[0].text, /Obiettivo di tutti: Utilità[\s\S]*Poche parole/);
+});
+
 test('tetto di spesa, accesso riservato, numeri senza dati personali', async (t) => {
   const b = banco(t, ['x']);
   await b.aDO('/inn-giro', { file: 'f1', giro: { proposte: [idea('a')] } });
-  for (const azione of ['elenco', 'conta', 'decidi', 'scrivi']) assert.equal((await b.inn(azione, { id: 'a', esito: 'si', testo: 'x' }, { admin: false })).stato, 401);
+  for (const azione of ['elenco', 'conta', 'decidi', 'scrivi', 'tema', 'profilo']) assert.equal((await b.inn(azione, { id: 'a', esito: 'si', testo: 'x' }, { admin: false })).stato, 401);
   assert.equal((await b.inn('elenco', {}, { da: 'https://altro.invalid' })).stato, 403);
   b.spesa.push({ modello: 'inn:claude-opus-5-6', tin: 600000, tout: 0 });
   assert.equal((await b.inn('scrivi', { id: 'a', testo: 'ciao' })).risposta, null); assert.equal(b.chieste.length, 0);
