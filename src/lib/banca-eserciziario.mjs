@@ -301,6 +301,12 @@ export const BANCHE_DE = new Set([
   'fisica-semestre-filtro/onde-meccaniche',
   'fisica-semestre-filtro/radiazioni-e-ottica',
   'fisica-semestre-filtro/termodinamica',
+  'test-bocconi/comprensione-del-testo',
+  'test-bocconi/funzioni-e-geometria',
+  'test-bocconi/numeri-e-algebra',
+  'test-bocconi/pensiero-critico',
+  'test-bocconi/probabilita-e-statistica',
+  'test-bocconi/ragionamento-numerico',
 ]);
 
 // Sorgenti comuni alle edizioni. La numerazione riparte a ogni capitolo.
