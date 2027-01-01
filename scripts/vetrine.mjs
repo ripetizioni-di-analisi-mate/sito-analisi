@@ -282,7 +282,8 @@ for (L of LINGUE) for (const materia of [...A_PAGAMENTO, ...MATERIE_CON_ACCOUNT]
 
     // --- teoria a metà ---
     let t = readFileSync(join(cartella, 'teoria.html'), 'utf8');
-    const posizioni = [...t.matchAll(/<h2 id="([^"]+)"/g)];
+    // solo i titoli dentro <main>: dopo ci sono le finestre del sito («Continua a studiare» dell'invito a iscriversi), che non sono teoria
+    const posizioni = [...t.slice(0, t.indexOf('</main>') + 1 || undefined).matchAll(/<h2 id="([^"]+)"/g)];
     if (posizioni.length >= 2) {
       // restano visibili solo i primi due paragrafi: un assaggio, non mezza dispensa
       const tenute = Math.min(2, posizioni.length - 1);

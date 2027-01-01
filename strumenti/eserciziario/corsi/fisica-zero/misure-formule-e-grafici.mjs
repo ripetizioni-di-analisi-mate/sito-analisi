@@ -1,3 +1,4 @@
+import {fisica} from '../../fisica-scuola.mjs'
 import {serieGuidate} from '../../serie-guidate.mjs'
 import {geometria} from '../../figure-scuola.mjs'
 const t=String.raw
@@ -68,6 +69,33 @@ export default b=>{
    '0,1 8,5','8.9,-0.5,V;-0.5,5.7,m;2,-0.5,V₁;6,-0.5,V₂;-0.5,2,m₁;-0.5,4,m₂;-0.5,1,m₀',
    {frecce:'0,0,9,0;0,0,0,6',tratteggi:'0,2 2,2 2,0;0,4 6,4 6,0',punti:'2,2;6,4'}))
  s(3,'Due punti della retta riportano la massa complessiva dello stesso recipiente con due volumi diversi del medesimo liquido omogeneo. Ricava la densità.|Two points on the line give the total mass of the same container with two different volumes of the same uniform liquid. Find the density.|Dos puntos de la recta dan la masa total del mismo recipiente con dos volúmenes distintos del mismo líquido homogéneo. Halla la densidad.',
-   'V_1:mL m_1:g V_2:mL m_2:g',i=>[20+10*i,50+12*i,50+10*i,50+12*i+3*(7+i)],t`\rho:g/mL`,(x,a,y,c)=>(c-a)/(y-x),t`\frac{@4-@2}{@3-@1}`,
+   'V_1:mL m_1:g V_2:mL m_2:g',i=>{const m=(i===8?60:50)+12*i;return [20+10*i,m,50+10*i,m+3*(7+i)]},t`\rho:g/mL`,(x,a,y,c)=>(c-a)/(y-x),t`\frac{@4-@2}{@3-@1}`,
    'La differenza fra le masse elimina la tara, uguale nelle due letture. Dividendo la variazione della massa per quella del volume si ottiene la pendenza della retta, cioè la densità.|Subtracting the masses cancels the tare, which is the same in both readings. Dividing the mass change by the volume change gives the slope of the line, equal to the density.|La diferencia entre las masas elimina la tara, igual en ambas lecturas. Al dividir la variación de masa entre la de volumen se obtiene la pendiente de la recta, es decir, la densidad.')
+ completa(b)
+}
+
+function completa(b){
+ const {parte,serie:s,s:serieLibera,F,misure,num,dati}=fisica(b),T=String.raw
+ parte('leggere-i-dati','Dai punti del grafico al confronto delle misure|From graph points to comparing measurements|De los puntos del gráfico a la comparación de medidas',['grafici','incertezza-relativa','arrotondamento','cifre-misura'])
+ const contesto=a=>t=>a.split('|').map((x,i)=>x+' '+t.split('|')[i]).join('|')
+ const fig=(titoli,extra)=>F(titoli,'','',extra)
+ const f=(v,k)=>v.toFixed(k).replace('.','{,}')
+ const stima=(q,u,v,e,k=0)=>T`${q}=(${f(v,k)}\pm${f(e,k)})\,\mathrm{${u}}`
+ const percento=(e,v)=>num(100*e/v)+T`\,\%`
+ const arrotonda=(x,k)=>Math.round((x+1e-10)*10**k)/10**k
+ const regola=contesto('Se la prima cifra eliminata è almeno 5, aumenta di uno la cifra precedente.|If the first discarded digit is at least 5, increase the preceding digit by one.|Si la primera cifra descartada es al menos 5, aumenta una unidad la cifra anterior.')
+ const punto=fig('P indica un volume V e una massa m|P shows a volume V and a mass m|P representa un volumen V y una masa m',{frecce:'0,0,8.5,0;0,0,0,6.3',linee:'2,-0.15 2,0.15;4,-0.15 4,0.15;6,-0.15 6,0.15;-0.15,2 0.15,2;-0.15,4 0.15,4',tratteggi:'0,4 6,4 6,0',punti:'6,4',etichette:'-0.45,-0.45,0;6.5,4.45,P;8,-0.55,V;-0.65,5.75,m'})
+ const segmento=fig('Due letture lungo il tratto rettilineo ipotizzato|Two readings on the assumed straight segment|Dos lecturas sobre el segmento recto supuesto',{frecce:'0,0,9,0;0,0,0,6.5',linee:'2,2 7,5',tratteggi:'0,2 2,2 2,0;0,5 7,5 7,0;4.5,0 4.5,3.5',punti:'2,2;7,5',etichette:'2,-0.6,t_1;7,-0.6,t_2;4.5,-0.6,t;-0.6,2,V_1;-0.6,5,V_2;9,-0.5,t;-0.55,6.2,V'})
+ s(1,'Nel grafico il volume aumenta di $a$ per ogni intervallo orizzontale e la massa di $b$ per ogni intervallo verticale. Entrambi gli assi partono da zero. Leggi volume e massa nel punto $P$.|On the graph, volume increases by $a$ per horizontal interval and mass by $b$ per vertical interval. Both axes start at zero. Read the volume and mass at point $P$.|En el gráfico el volumen aumenta $a$ por intervalo horizontal y la masa $b$ por intervalo vertical. Ambos ejes empiezan en cero. Lee el volumen y la masa en el punto $P$.',
+ 'a:mL b:g','5 6;10 15;12 18;20 24;2 4;15 30','V:mL m:g',(a,c)=>[3*a,2*c],null,null,punto)
+ s(2,'Una tabella riporta due volumi $V_1,V_2$ agli istanti $t_1,t_2$. Supponi che il grafico tra i due punti sia un segmento. Trova l’istante $t$ a metà intervallo e il volume a quell’istante.|A table gives volumes $V_1,V_2$ at times $t_1,t_2$. Assume the graph between these points is a straight segment. Find the midpoint time $t$ and the volume then.|Una tabla da dos volúmenes $V_1,V_2$ en los instantes $t_1,t_2$. Supón que el gráfico entre ambos puntos es un segmento recto. Halla el instante $t$ a mitad del intervalo y el volumen en ese instante.',
+ 't_1:s V_1:mL t_2:s V_2:mL','2 30 8 84;5 44 11 95;4 65 9 145;7 56 13 92;10 105 18 185;9 64 16 127;3 48 11 128','t:s V:mL',(a,c,d,e)=>[(a+d)/2,(c+e)/2],
+ [T`t=t_1+\dfrac{t_2-t_1}{2}=\left(3+\dfrac{11-3}{2}\right)\,\mathrm s=7\,\mathrm s`,T`V_2-V_1=(128-48)\,\mathrm{mL}=80\,\mathrm{mL}`,T`V=V_1+\dfrac{V_2-V_1}{2}=(48+40)\,\mathrm{mL}`],
+ 'La retta indica che in tempi uguali il volume cambia di quantità uguali. A metà tempo si è aggiunta metà degli 80 millilitri. Per la prova aggiungi altri 40 millilitri e ritrovi 128. Senza l’ipotesi della retta i due dati da soli non fisserebbero il valore intermedio.|The straight line means that equal times give equal volume changes. Halfway through, half of the 80 millilitres has been added. Check by adding another 40 millilitres to recover 128. Without the straight line assumption the two readings alone would not fix the intermediate value.|La recta indica que en tiempos iguales el volumen cambia en cantidades iguales. A mitad del tiempo se ha añadido la mitad de los 80 mililitros. Suma otros 40 mililitros para recuperar 128. Sin suponer una recta, los dos datos no determinarían por sí solos el valor intermedio.',segmento)
+ serieLibera(2,regola('Arrotonda l’incertezza assoluta a una sola cifra significativa.|Round the absolute uncertainty to one significant digit.|Redondea la incertidumbre absoluta a una sola cifra significativa.'),
+ '0.0341;0.078;0.612;0.0085;1.346;2.54',u=>[misure('u:g',u),T`u\approx${num(arrotonda(u,-Math.floor(Math.log10(u))))}\,\mathrm g`])
+ serieLibera(3,'Le incertezze sono stimate con lo stesso criterio. Calcola le due percentuali e indica quale misura ha incertezza relativa minore, oppure se sono uguali.|Both uncertainties use the same criterion. Find both percentages and indicate which measurement has the smaller relative uncertainty or whether they are equal.|Las incertidumbres siguen el mismo criterio. Calcula ambos porcentajes e indica qué medida tiene menor incertidumbre relativa o si son iguales.',
+ '150 3 80 2;60 3 200 4;250 5 350 7;120 3 160 6;45 9 75 6;150 6 180 9;80 4 200 6',(a,u,c,v)=>[dati(stima('A','g',a,u),stima('B','g',c,v)),dati('u_{r,A}='+percento(u,a),'u_{r,B}='+percento(v,c),T`u_{r,A}${u*c<a*v?'<':u*c>a*v?'>':'='}u_{r,B}`)],
+ [T`u_{r,A}=\dfrac{4\,\mathrm g}{80\,\mathrm g}=0{,}05`,T`u_{r,B}=\dfrac{6\,\mathrm g}{200\,\mathrm g}=0{,}03`,T`0{,}03<0{,}05`],
+ 'Confronta ciascuna incertezza con la propria massa. Per B sei grammi sono una parte più piccola del totale di quanto siano quattro grammi per A. La prova è che il tre per cento di duecento vale sei.|Compare each uncertainty to its own mass. For B, six grams is a smaller fraction of the total than four grams is for A. Check that three percent of two hundred is six.|Compara cada incertidumbre con su propia masa. Para B, seis gramos representan una fracción menor del total que cuatro gramos para A. Comprueba que el tres por ciento de doscientos es seis.')
 }

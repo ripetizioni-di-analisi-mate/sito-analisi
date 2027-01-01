@@ -90,7 +90,7 @@ jobs:
   pubblica:
     needs: [pezzi, controlli]
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60 # Con 30 il caricamento su Cloudflare veniva interrotto (01/01/2027).
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -29,7 +29,7 @@ function banco(t, risposte = []) {
     riga(q, ...p) { return this.righe(q, ...p)[0] ?? null; },
   };
   creaTabelleInnovazione(o.sql);
-  db.exec(`CREATE TABLE visitatori (giorno TEXT, h TEXT); CREATE TABLE pagine (giorno TEXT, sezione TEXT, n INTEGER); CREATE TABLE ingressi (giorno TEXT, fonte TEXT, n INTEGER);
+  db.exec(`CREATE TABLE visitatori (giorno TEXT, h TEXT); CREATE TABLE presenze (giorno TEXT, h TEXT, mobile INTEGER); CREATE TABLE pagine (giorno TEXT, sezione TEXT, n INTEGER); CREATE TABLE ingressi (giorno TEXT, fonte TEXT, n INTEGER);
     CREATE TABLE utenti (email TEXT, nome TEXT, creato TEXT); CREATE TABLE acquisti (email TEXT, materia TEXT, importo REAL, creato TEXT); CREATE TABLE eventi (giorno TEXT, evento TEXT, materia TEXT, n INTEGER)`);
   const spesa = [];
   const aDO = async (_, p, c = {}) => {
@@ -156,11 +156,12 @@ test('tetto di spesa, accesso riservato, numeri senza dati personali', async (t)
   assert.equal((await b.inn('elenco', {}, { da: 'https://altro.invalid' })).stato, 403);
   b.spesa.push({ modello: 'inn:claude-opus-5-6', tin: 600000, tout: 0 });
   assert.equal((await b.inn('scrivi', { id: 'a', testo: 'ciao' })).risposta, null); assert.equal(b.chieste.length, 0);
-  b.db.exec("INSERT INTO utenti VALUES ('studente-uno', 'Studente Uno', datetime('now')); INSERT INTO acquisti VALUES ('studente-uno', 'analisi-1', 49, datetime('now'))");
+  b.db.exec("INSERT INTO utenti VALUES ('studente-uno', 'Studente Uno', datetime('now')); INSERT INTO acquisti VALUES ('studente-uno', 'analisi-1', 49, datetime('now')); INSERT INTO presenze VALUES (date('now'), 'a', 1); INSERT INTO eventi VALUES (date('now'), 'fine-anteprima', 'analisi-1', 20), (date('now'), 'tasto', 'analisi-1', 2), (date('now'), 'pdf-post', 'x', 90)");
   const s = await b.aDO('/inn-stato');
   assert.equal(s.numeri.iscritti.ultimi30, 1);
   assert.deepEqual(s.numeri.acquisti.ultimi30, [{ materia: 'analisi-1', n: 1, euro: 49 }]);
-  assert.equal(s.numeri.visitatori.precedenti30, 0);
+  assert.equal(s.numeri.visitatori.precedenti30, 0); assert.equal(s.numeri.personeVerificate.ultimi30, 1);
+  assert.deepEqual(s.numeri.passiAcquisto.ultimi30, [{ materia: 'analisi-1', anteprimaAperta: 0, fineAnteprima: 20, tastoAcquisto: 2 }]);
   assert.doesNotMatch(JSON.stringify(s), /studente-uno|Studente Uno/);
 });
 

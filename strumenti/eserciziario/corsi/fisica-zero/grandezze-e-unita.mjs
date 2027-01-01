@@ -1,3 +1,4 @@
+import {fisica} from '../../fisica-scuola.mjs'
 import {serieGuidate} from '../../serie-guidate.mjs'
 import {geometria} from '../../figure-scuola.mjs'
 const t=String.raw
@@ -75,4 +76,25 @@ export default b=>{
  s(3,t`Una pila di $n$ fogli uguali ha spessore $H$. Senza vuoti né compressione, trova $a$ se ogni foglio è spesso $a\cdot10^{-5}\,\mathrm{m}$.|A stack of $n$ identical sheets has thickness $H$. With no gaps or compression, find $a$ if each sheet is $a\cdot10^{-5}\,\mathrm{m}$ thick.|Una pila de $n$ hojas iguales tiene espesor $H$. Sin huecos ni compresión, halla $a$ si cada hoja tiene un espesor de $a\cdot10^{-5}\,\mathrm{m}$.`,
    'n H:mm',i=>[50+10*i,(50+10*i)*(5+i/2)/100],'a',(n,h)=>100*h/n,t`\frac{@2\cdot10^{-3}}{@1\cdot10^{-5}}`,
    t`Un millimetro vale $10^{-3}$ metri. Dividendo lo spessore in metri per il numero di fogli si ottiene lo spessore di un foglio. Per ricavare il coefficiente si divide per $10^{-5}$.|One millimetre equals $10^{-3}$ metres. Divide the thickness in metres by the sheet count to obtain the thickness of one sheet. Divide by $10^{-5}$ to get the coefficient.|Un milímetro equivale a $10^{-3}$ metros. Al dividir el espesor en metros entre el número de hojas se obtiene el espesor de una hoja. Para hallar el coeficiente se divide entre $10^{-5}$.`)
+ completa(b)
+}
+
+function completa(b){
+ const {parte,serie:s,F}=fisica(b),T=String.raw
+ const fig=(titoli,extra)=>F(titoli,'','',extra)
+ parte('strumenti','Misure quotidiane e conversioni|Everyday measurements and conversions|Medidas cotidianas y conversiones',['conversioni-lunghezze','tempo','massa','densita','litro'])
+ const matita=fig('Le estremità della matita indicano le letture A e B|The ends of the pencil give readings A and B|Los extremos del lápiz indican las lecturas A y B',{linee:'0,0 8,0;1,1 6,1 7,1.35 6,1.7 1,1.7 1,1;6,1 6,1.7;1.4,1 1.4,1.7',tratteggi:'1,1 1,0;7,1.35 7,0',etichette:'1,-0.5,A;7,-0.5,B'})
+ s(1,'I due estremi di una matita si trovano alle letture $A$ e $B$ dello stesso righello. Quanto è lunga la matita in millimetri?|The ends of a pencil are at readings $A$ and $B$ on the same ruler. How long is the pencil in millimetres?|Los extremos de un lápiz están en las lecturas $A$ y $B$ de la misma regla. ¿Cuánto mide el lápiz en milímetros?',
+ 'A:cm B:cm','1.3 14.7;2.1 16.9;4.8 15;0.9 18.4;3 12.6;5.7 22.3;3.6 19.1','L:mm',(a,c)=>(c-a)*10,
+ [T`L=B-A=(19{,}1-3{,}6)\,\mathrm{cm}=15{,}5\,\mathrm{cm}`,T`1\,\mathrm{cm}=10\,\mathrm{mm}`,T`L=15{,}5\cdot10\,\mathrm{mm}`],
+ 'La matita non parte da zero. Sottrai la lettura iniziale per eliminare il tratto vuoto. Ogni centimetro contiene dieci millimetri. Per la prova, ai 36 millimetri iniziali somma la lunghezza trovata e ritrovi 191 millimetri.|The pencil does not start at zero. Subtract the initial reading to remove the empty length. Each centimetre contains ten millimetres. To check, add the pencil length to the initial 36 millimetres and recover 191 millimetres.|El lápiz no empieza en cero. Resta la lectura inicial para quitar el tramo vacío. Cada centímetro contiene diez milímetros. Para comprobarlo suma la longitud obtenida a los 36 milímetros iniciales y recupera 191 milímetros.',matita)
+ s(2,'Un corso dura $t$ ore decimali. Scrivi la durata in ore intere $H$ e minuti restanti $M$.|A course lasts $t$ decimal hours. Give the duration in whole hours $H$ and remaining minutes $M$.|Un curso dura $t$ horas decimales. Expresa la duración en horas enteras $H$ y minutos restantes $M$.',
+ 't:h','1.35;2.15;0.65;3.05;2.8;4.45','H:h M:min',t=>[Math.floor(t),60*(t-Math.floor(t))])
+ s(2,'Il volume di un blocco omogeneo è incognito. Conosci la massa $m$ e la densità $\\rho$. Trova il volume in litri.|A uniform block has unknown volume. You know its mass $m$ and density $\\rho$. Find its volume in litres.|Un bloque homogéneo tiene volumen desconocido. Conoces su masa $m$ y densidad $\\rho$. Halla el volumen en litros.',
+ 'm:kg \\rho:kg/m^3','1.14 760;2.08 640;4.35 2900;6.84 3800;3.96 1800;5.04 720','V:L',(m,r)=>1000*m/r)
+ const piatti=fig('Masse uguali sui due piatti della bilancia|Equal masses on the two balance pans|Masas iguales en los dos platos de la balanza',{linee:'1,3 9,3;1,3 0,1 2,1 1,3;9,3 8,1 10,1 9,3;5,3 4,0 6,0 5,3',etichette:'1,0.45,M;9,0.45,m₀ + nm'})
+ s(3,'Una bilancia a bracci uguali ha i piatti in equilibrio. Uno porta una massa $M$, l’altro una massa $m_0$ e $n$ rondelle identiche. Trova la massa di una rondella in grammi.|The pans of an equal-arm balance are level. One holds mass $M$, the other mass $m_0$ and $n$ identical washers. Find the mass of one washer in grams.|Los platos de una balanza de brazos iguales están en equilibrio. Uno lleva una masa $M$ y el otro una masa $m_0$ y $n$ arandelas idénticas. Halla la masa de una arandela en gramos.',
+ 'M:kg m_0:g n','0.234 210 8;0.408 378 5;0.165 120 9;0.126 112 4;0.302 267 7;0.224 188 12;0.156 132 6','m:g',(a,c,n)=>(1000*a-c)/n,
+ [T`M=0{,}156\,\mathrm{kg}=156\,\mathrm{g}`,T`nm=M-m_0=(156-132)\,\mathrm{g}=24\,\mathrm{g}`,T`m=\dfrac{24\,\mathrm{g}}6`],
+ 'I due piatti portano la stessa massa. Togli la massa nota per isolare quella di tutte le rondelle. Dividi per sei perché le rondelle sono uguali. Controlla che sei volte quattro grammi più 132 grammi facciano 156 grammi.|The pans hold the same mass. Subtract the known mass to isolate the mass of all the washers. Divide by six because the washers are identical. Check that six times four grams plus 132 grams gives 156 grams.|Los platos llevan la misma masa. Resta la masa conocida para aislar la de todas las arandelas. Divide entre seis porque son iguales. Comprueba que seis veces cuatro gramos más 132 gramos sumen 156 gramos.',piatti)
 }
