@@ -4,8 +4,8 @@
 import Base from '../layouts/Base.astro';
 import { SITO, INSTAGRAM, assoluto } from '../lib/seo';
 import { type Lingua } from '../i18n';
-interface Props { lingua: Lingua }
-const { lingua } = Astro.props;
+interface Props { lingua: Lingua; versione?: 'a' | 'b' }
+const { lingua, versione } = Astro.props;
 const WHATSAPP = 'https://wa.me/393885680393';
 const THREADS = 'https://www.threads.com/@ripetizioni_di_analisi_mate';
 const IN_EVIDENZA = 'https://www.instagram.com/stories/highlights/18377269690180577/';
@@ -251,6 +251,13 @@ const TESTI = {
 
 const RISULTATI = Array.from({ length: 14 }, (_, i) => `/chi-sono/risultati/${String(i + 1).padStart(2, '0')}.webp`);
 
+const tratto = (c: string) => `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${c}</svg>`;
+const OFFERTA = [
+  { href: '/prenota', nome: 'Lezione individuale', testo: 'Un’ora online, costruita sulla tua preparazione.', vai: 'Scegli giorno e ora', icona: tratto('<rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3M7 11.5h2M11 11.5h2M7 14.2h2"/>') },
+  { href: '/corsi-di-gruppo', nome: 'Corso di gruppo', testo: 'Due o tre incontri a settimana sulle vostre prove d’esame, registrati.', vai: 'Iscriviti', icona: tratto('<circle cx="7" cy="7" r="2.6"/><circle cx="13.6" cy="7.6" r="2.1"/><path d="M2.5 16.5c.6-2.6 2.3-4 4.5-4s3.9 1.4 4.5 4M12 12.6c.5-.2 1-.3 1.6-.3 1.9 0 3.3 1.2 3.9 3.6"/>') },
+  { href: '/videocorsi', nome: 'Videocorso', testo: 'Le lezioni registrate di un corso completo, con video e PDF.', vai: 'Guarda i programmi', icona: tratto('<rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="m8.5 7.5 4 2.5-4 2.5z"/>') },
+];
+const NUMERI = [['Oltre 1.000', 'studenti seguiti'], ['Più di 10.000', 'ore di lezione'], ['78', 'province nel 2025']];
 const persona = {
   '@type': 'Person',
   '@id': `${SITO}/#carmine`,
@@ -284,6 +291,40 @@ const persona = {
     </div>
   </section>
 
+  {versione === 'a' && (
+    <>
+      <ul class="bio-punti">{TESTI.punti.slice(0, 3).map((pezzi) => <li><span>{pezzi.map(([testo, forte]) => (forte ? <strong>{testo}</strong> : testo))}</span></li>)}</ul>
+      <h2 id="servizi">Studia con me</h2>
+      <div class="cs-offerta">{OFFERTA.map((o) => <a href={o.href}><span set:html={o.icona} /><strong>{o.nome}</strong><p>{o.testo}</p><em>{o.vai} →</em></a>)}</div>
+      <h2>{TESTI.missione}</h2>
+      {TESTI.paragrafi.map((p) => <p>{p}</p>)}
+      <div class="cs-ris-testa"><h2>{TESTI.risultati}</h2><a href="/recensioni">Tutte le recensioni →</a></div>
+      <div class="bio-risultati cs-ris">{RISULTATI.slice(0, 4).map((src) => <a href="/recensioni"><img src={src} width="640" height="640" loading="lazy" alt={TESTI.risultato} /></a>)}</div>
+      <h2>{TESTI.studenti}</h2>
+      <div class="bio-studenti">
+        <div>
+          <p class="bio-dove">{TESTI.dove}</p>
+          <p>{TESTI.province[0]}<strong>{TESTI.province[1]}</strong>{TESTI.province[2]}</p>
+          <ul class="bio-citta">{TESTI.citta.map(([n, s]) => <li><strong>{n}</strong> {s}</li>)}</ul>
+        </div>
+        <img class="bio-mappa" src="/chi-sono/mappa-studenti.webp" width="640" height="702" loading="lazy" alt={TESTI.mappa} />
+      </div>
+      <h2 class="bio-centrato">{TESTI.supportate}</h2>
+      <div class="bio-loghi chiari">{UNIVERSITA.map(([file, nome, w, h]) => <img src={`/chi-sono/universita/${file}.webp`} width={w} height={h} loading="lazy" alt={nome} title={nome} />)}</div>
+    </>
+  )}
+  {versione === 'b' && (
+    <>
+      <ul class="cs-numeri">{NUMERI.map(([n, s]) => <li><strong>{n}</strong><span>{s}</span></li>)}</ul>
+      <div class="cs-offerta">{OFFERTA.map((o) => <a href={o.href}><span set:html={o.icona} /><strong>{o.nome}</strong><p>{o.testo}</p><em>{o.vai} →</em></a>)}</div>
+      <p class="cs-missione">{TESTI.paragrafi[0]}</p>
+      <div class="cs-ris-testa"><h2>{TESTI.risultati}</h2><a href="/recensioni">Tutte le recensioni →</a></div>
+      <div class="bio-risultati cs-ris">{RISULTATI.slice(0, 3).map((src) => <a href="/recensioni"><img src={src} width="640" height="640" loading="lazy" alt={TESTI.risultato} /></a>)}</div>
+      <h2 class="bio-centrato">{TESTI.supportate}</h2>
+      <div class="bio-loghi chiari">{UNIVERSITA.map(([file, nome, w, h]) => <img src={`/chi-sono/universita/${file}.webp`} width={w} height={h} loading="lazy" alt={nome} title={nome} />)}</div>
+    </>
+  )}
+  {!versione && (<>
   <ul class="bio-punti">
     {TESTI.punti.map((pezzi) => <li><span>{pezzi.map(([testo, forte]) => (forte ? <strong>{testo}</strong> : testo))}</span></li>)}
   </ul>
@@ -335,9 +376,29 @@ const persona = {
   <div class="bio-loghi chiari">
     {UNIVERSITA.map(([file, nome, w, h]) => <img src={`/chi-sono/universita/${file}.webp`} width={w} height={h} loading="lazy" alt={nome} title={nome} />)}
   </div>
+  </>)}
 </Base>
 
 <style>
+  .cs-offerta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.6rem; font-family: var(--ui); }
+  .cs-offerta a { display: flex; flex-direction: column; gap: .3rem; padding: 1rem 1.05rem; border: 1px solid var(--riga); border-radius: 10px; background: white; color: var(--inchiostro); text-decoration: none; }
+  .cs-offerta a > span { width: 1.6rem; height: 1.6rem; color: var(--azione); }
+  .cs-offerta strong { font-size: 1.05rem; }
+  .cs-offerta p { margin: 0; flex: 1; font-size: .93rem; line-height: 1.4; color: var(--inchiostro-2); }
+  .cs-offerta em { margin-top: .35rem; font-style: normal; font-weight: 600; color: var(--azione); }
+  .cs-offerta a:hover { border-color: var(--azione); }
+  .cs-ris-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 1.8rem 0 .7rem; }
+  .cs-ris-testa h2 { margin: 0; }
+  .cs-ris-testa a { font-family: var(--ui); font-weight: 600; color: var(--azione); }
+  .bio-risultati.cs-ris { grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+  .bio-risultati.cs-ris:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
+  .cs-ris a { border-radius: 8px; }
+  .cs-numeri { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); margin: .4rem 0 1.4rem; padding: .9rem 0; border-block: 1px solid var(--riga); font-family: var(--ui); text-align: center; }
+  .cs-numeri li + li { border-left: 1px solid var(--riga); }
+  .cs-numeri strong { display: block; font: 700 1.6rem/1.2 var(--titoli); color: var(--azione); }
+  .cs-numeri span { color: var(--inchiostro-2); font-size: .93rem; }
+  .cs-missione { margin: 0 0 .5rem; }
+  @media (max-width: 40rem) { .bio-risultati.cs-ris:has(> :nth-child(3):last-child) { grid-template-columns: repeat(2, 1fr); } .bio-risultati.cs-ris > :nth-child(3):last-child { display: none; } .cs-offerta { grid-template-columns: 1fr; } .cs-offerta a { display: grid; grid-template-columns: 1.9rem 1fr; gap: .1rem .6rem; padding: .85rem .9rem; } .cs-offerta a > span { grid-row: 1 / 4; } .cs-offerta a > * { grid-column: 2; } .cs-offerta a > span { grid-column: 1; } .bio-risultati.cs-ris:not(:has(> :nth-child(3):last-child)) { grid-template-columns: repeat(2, 1fr); } .cs-numeri strong { font-size: 1.15rem; } .cs-numeri span { font-size: .8rem; } }
   .bio-bottone { display: inline-block; padding: 0.7rem 1.4rem; border-radius: 999px; background: var(--accento); color: #fff; text-decoration: none; font-family: var(--ui); font-weight: 600; }
   .bio-bottone:hover { filter: brightness(1.1); }
   .bio-testa { display: flex; align-items: center; gap: 1.5rem; margin: 0.5rem 0 1.25rem; }

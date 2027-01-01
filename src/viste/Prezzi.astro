@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { materieL, link, T, type Lingua } from '../i18n';
+import { materieL, gruppiL, link, T, type Lingua } from '../i18n';
 import SchedaVideocorso from '../components/SchedaVideocorso.astro';
 import { videocorsoDe } from '../data/videocorsi-de';
 import { videocorsoEn } from '../data/videocorsi-en';
@@ -9,11 +9,13 @@ import { VIDEOCORSI } from '../data/videocorsi';
 import { paginaLocalizzata } from '../lib/lingue-sito';
 // In spagnolo la pagina Sblocca esiste solo per le materie tradotte per intero: le altre portano alla pagina della materia.
 import { MATERIE_ES_COMPLETE } from '../data/materiali-es.mjs';
-interface Props { lingua: Lingua }
-const { lingua } = Astro.props;
+interface Props { lingua: Lingua; versione?: 'a' | 'b' }
+const { lingua, versione } = Astro.props;
 const t = T(lingua);
 const aPagamento = materieL(lingua).filter((m) => m.attiva && m.prezzo);
 const en = lingua === 'en', de = lingua === 'de', es = lingua === 'es', fr = lingua === 'fr';
+const aree = gruppiL(lingua).map((g) => ({ nome: g, id: 'area-' + g.toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-'), materie: aPagamento.filter((m) => m.gruppo === g) })).filter((a) => a.materie.length);
+const daPrezzo = (ms: typeof aPagamento) => { const p = ms.map((m) => m.prezzo!); return Math.min(...p) === Math.max(...p) ? `${p[0]} €` : `da ${Math.min(...p)} €`; };
 const WA = 'https://wa.me/393885680393';
 // Domande frequenti: solo regole già in vigore sul sito (anteprima, dispositivi, pagamento, corsi di gruppo).
 const domande: { d: string; r: string }[] = fr ? [
@@ -81,6 +83,23 @@ const schemaFaq = { '@type': 'FAQPage', mainEntity: domande.map((x) => ({ '@type
     <p><a class="bottone-primario" href="/es/pacchetti">Elige tu paquete →</a></p>
     <h2>Asignaturas individuales</h2>
   </section>}
+  {versione ? (
+    <>
+      <a class="pz-pacchetti" href="/pacchetti"><strong>Pacchetti</strong><span><b>2 materie</b> −15%</span><span><b>3 materie</b> −20%</span><span><b>4 o più</b> −25%</span><i aria-hidden="true">→</i><small>Anche pacchetti di videocorsi, con video, PDF e materiale incluso</small></a>
+      {versione === 'a' && <nav class="pz-aree" aria-label="Aree">{aree.map((a) => <a href={'#' + a.id}>{a.nome} <span>{a.materie.length}</span></a>)}</nav>}
+      {aree.map((a, i) => versione === 'a' ? (
+        <section id={a.id}>
+          <h2>{a.nome}</h2>
+          <ul class="pz-righe">{a.materie.map((m) => <li style={`--accento: ${m.colore}`}><a href={link(lingua, `/${m.slug}/sblocca`)}><i></i><span>{m.titolo}<small>{m.argomenti.length} capitoli</small></span><b>{m.prezzo} €</b></a></li>)}</ul>
+        </section>
+      ) : (
+        <details class="pz-area" id={a.id} open={i === 0}>
+          <summary><h2>{a.nome}</h2><span>{a.materie.length} materie · {daPrezzo(a.materie)}</span></summary>
+          <ul class="pz-righe pz-una">{a.materie.map((m) => <li style={`--accento: ${m.colore}`}><a href={link(lingua, `/${m.slug}/sblocca`)}><i></i><span>{m.titolo}<small>{m.argomenti.length} capitoli</small></span><b>{m.prezzo} €</b></a></li>)}</ul>
+        </details>
+      ))}
+    </>
+  ) : (<>
   {lingua === 'it' && <section id="pacchetti"><h2>Pacchetti e sconti</h2><p>2 materie −15% · 3 materie −20% · 4 o più −25%.</p><p><a class="bottone-primario" href="/pacchetti">Scegli il tuo pacchetto →</a></p><p class="nota-accesso">Trovi anche i pacchetti di videocorsi con video, PDF e materiale incluso.</p><h2>Singole materie</h2></section>}
 
   <ul class="griglia-materie">
@@ -94,6 +113,7 @@ const schemaFaq = { '@type': 'FAQPage', mainEntity: domande.map((x) => ({ '@type
       </li>
     ))}
   </ul>
+  </>)}
 
   {(lingua === 'it' || de || es || en) && (
     <>
@@ -122,6 +142,34 @@ const schemaFaq = { '@type': 'FAQPage', mainEntity: domande.map((x) => ({ '@type
 </Base>
 
 <style>
+  .pz-pacchetti { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.6rem; margin: 1.2rem 0 1rem; padding: .85rem 1.1rem; border: 1px solid var(--bronzo-bordo); border-radius: 10px; background: color-mix(in srgb, var(--bronzo-fondo) 55%, white); color: var(--bronzo-scuro); font-family: var(--ui); text-decoration: none; }
+  .pz-pacchetti strong { font-size: 1.05rem; }
+  .pz-pacchetti small { flex-basis: 100%; font-size: .86rem; }
+  .pz-pacchetti b { font-weight: 400; }
+  .pz-pacchetti span { font-weight: 700; }
+  .pz-pacchetti i { margin-left: auto; font-style: normal; }
+  .pz-aree { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .4rem; font-family: var(--ui); font-size: .9rem; }
+  .pz-aree a { padding: .32rem .75rem; border: 1px solid var(--riga); border-radius: 999px; background: white; color: var(--inchiostro); text-decoration: none; }
+  .pz-aree span { color: var(--inchiostro-2); }
+  section > h2 { margin: 1.5rem 0 .4rem; font-size: 1.3rem; }
+  .pz-righe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; font-family: var(--ui); }
+  .pz-righe.pz-una { grid-template-columns: 1fr; }
+  .pz-righe li { margin: 0; border-top: 1px solid var(--riga); }
+  .pz-righe a { display: flex; align-items: center; gap: .7rem; padding: .6rem .2rem; color: var(--inchiostro); text-decoration: none; }
+  .pz-righe i { flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: var(--accento); }
+  .pz-righe span { flex: 1; min-width: 0; font-weight: 600; line-height: 1.3; }
+  .pz-righe small { display: block; font-size: .82rem; font-weight: 400; color: var(--inchiostro-2); }
+  .pz-righe b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pz-righe a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  .pz-area { border-top: 1px solid var(--riga); }
+  .pz-area summary { display: flex; align-items: center; gap: .8rem; padding: .95rem 1.6rem .95rem .2rem; cursor: pointer; list-style: none; position: relative; font-family: var(--ui); }
+  .pz-area summary::-webkit-details-marker { display: none; }
+  .pz-area summary h2 { flex: 1; margin: 0; font-size: 1.2rem; }
+  .pz-area summary span { color: var(--inchiostro-2); font-size: .9rem; }
+  .pz-area summary::after { content: ''; position: absolute; right: .3rem; top: 50%; width: .5rem; height: .5rem; border-right: 1.6px solid var(--inchiostro-2); border-bottom: 1.6px solid var(--inchiostro-2); transform: translateY(-50%) rotate(-45deg); }
+  .pz-area[open] summary::after { transform: translateY(-70%) rotate(45deg); }
+  .pz-area .pz-righe { margin: 0 0 1rem; }
+  @media (max-width: 40rem) { .pz-righe { grid-template-columns: 1fr; } .pz-pacchetti { gap: .25rem 1rem; } .pz-pacchetti strong { width: 100%; } .pz-area summary { flex-wrap: wrap; gap: 0 .8rem; } .pz-area summary h2 { flex-basis: 100%; } }
   .domande-frequenti { margin: 0.8rem 0 1.5rem; border-top: 1px solid var(--riga); }
   .domande-frequenti details { border-bottom: 1px solid var(--riga); }
   .domande-frequenti summary { cursor: pointer; padding: 0.85rem 2rem 0.85rem 0; font-weight: 600; list-style: none; position: relative; }
