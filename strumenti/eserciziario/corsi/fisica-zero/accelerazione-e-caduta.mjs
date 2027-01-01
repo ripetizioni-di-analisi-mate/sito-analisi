@@ -1,3 +1,4 @@
+import {fisica} from '../../fisica-scuola.mjs'
 import {geometria} from '../../figure-scuola.mjs'
 import {serieGuidate} from '../../serie-guidate.mjs'
 const t=String.raw
@@ -65,4 +66,45 @@ export default b=>{
  s(3,'Una palla lanciata verticalmente verso l’alto ritorna alla quota di lancio dopo $T$. Trascurando l’aria, trova la distanza totale percorsa in volo.|A ball thrown vertically upwards returns to its launch height after $T$. Neglecting air resistance, find the total distance travelled in flight.|Una pelota lanzada verticalmente hacia arriba vuelve a la altura de lanzamiento después de $T$. Sin resistencia del aire, calcula la distancia total recorrida en vuelo.',
  'T:s g:m/s^2',i=>[(6+2*i)/5,10],'s:m',(d,g)=>g*d*d/4,t`\frac{@2\cdot @1^2}{4}`,
  t`La discesa dura metà del volo e parte da fermo. La distanza di caduta è $\dfrac{g}{2}\left(\dfrac{T}{2}\right)^2$. Si raddoppia questa distanza perché la palla ha percorso lo stesso tratto in salita.|The descent takes half the flight time and starts from rest. The fall distance is $\dfrac{g}{2}\left(\dfrac{T}{2}\right)^2$. Double it because the ball travelled the same distance upwards.|El descenso dura la mitad del vuelo y comienza desde el reposo. La distancia de caída es $\dfrac{g}{2}\left(\dfrac{T}{2}\right)^2$. Se duplica esta distancia porque la pelota recorrió el mismo tramo al subir.`)
+ graficiVelocita(b)
+}
+
+function graficiVelocita(b){
+ const {parte,F,num,s,misure,righe}=fisica(b),T=String.raw
+ const fig=(tit,{linee='',etichette='',...extra})=>b.schema(F(tit,linee,etichette,extra))
+ 
+ function serie(l,t,campi,casi,uscita,calcolo,formula,legge,nota){
+  const nomi=campi.split(' ').map(c=>c.split(':')[0])
+  const [q,u]=uscita.split(':')
+  const dati=casi.split(';').map(r=>r.split(' ').map(Number))
+  const valori=dati.at(-1)
+  const lett=q+'='+formula.replaceAll('9{,}81','g').replace(/@(\d)/g,(_,n)=>nomi[n-1])
+  const numeri=formula.replace(/@(\d)/g,(_,n)=>valori[n-1]<0?'('+num(valori[n-1])+')':num(valori[n-1]))
+  const sost=q+'='+T`\left(${numeri}\right)`+(u==='%'?T`\,\%`:u?T`\,\mathrm{${u}}`:'')
+  s(l,t,dati,(...z)=>{
+   const r=misure(uscita,calcolo(...z))
+   const esempio=z.every((x,j)=>x===valori[j])&&Boolean(nota)
+   return [misure(campi,...z),esempio?r:righe(lett,r)]
+  },nota?[...[legge].flat(),lett,sost]:null,nota)
+ }
+
+
+ parte('aree','Le aree nel grafico velocità-tempo|Areas on a velocity–time graph|Áreas en una gráfica velocidad-tiempo',['area-grafico','accelerazione-costante','segni'])
+ fig('Triangolo per un moto da fermo|Triangle for motion from rest|Triángulo para un movimiento desde el reposo',{frecce:'0,0,8,0;0,0,0,5',poligoni:'0,0 6,0 6,4',tratteggi:'0,4 6,4',etichette:'8,-0.5,t;-0.5,5,v;6,-0.5,T;-0.55,4,V'})
+ serie(1,T`Nel grafico velocità-tempo la velocità cresce in linea retta da zero a $V$ in un tempo $T$. Calcola lo spostamento dall’area del triangolo.|On a velocity–time graph velocity rises linearly from zero to $V$ in time $T$. Find displacement from the triangle’s area.|En una gráfica velocidad-tiempo la velocidad crece linealmente desde cero hasta $V$ en un tiempo $T$. Calcula el desplazamiento mediante el área del triángulo.`,
+ 'V:m/s T:s','4 7;5.5 6;9 4.5;12 9;18 7;21 14','D:m',(v,t)=>v*t/2,T`\dfrac{@1\cdot @2}{2}`)
+
+ fig('Accelerazione seguita da moto uniforme|Acceleration followed by uniform motion|Aceleración seguida de movimiento uniforme',{frecce:'0,0,9,0;0,0,0,5',poligoni:'0,0 4,3.8 8,3.8 8,0',tratteggi:'0,3.8 4,3.8;4,3.8 4,0',etichette:'9,-0.5,t;-0.5,5,v;4,-0.55,t₁;8,-0.55,t₂;-0.55,3.8,V'})
+ serie(2,T`La velocità del trenino cresce in linea retta da zero a $V$ fino a $t_1$ e resta uguale a $V$ fino a $t_2$. Quanto spazio percorre da zero a $t_2$?|A model train’s velocity rises linearly from zero to $V$ by time $t_1$, then stays at $V$ until $t_2$. How far does it travel from time zero to $t_2$?|La velocidad de un tren en miniatura crece linealmente desde cero hasta $V$ en el instante $t_1$ y se mantiene en $V$ hasta $t_2$. ¿Qué distancia recorre desde el instante cero hasta $t_2$?`,
+ 'V:m/s t_1:s t_2:s','0.6 3 9;0.8 2 7;0.9 5 9;1.4 4 11;1.5 3 8;1.7 6 13;1.2 4 10','s:m',(v,a,b)=>v*(b-a/2),T`\dfrac{@1\cdot @2}{2}+@1\cdot(@3-@2)`,
+ [T`s_1=\dfrac{1{,}2\cdot4}{2}\,\mathrm{m}=2{,}4\,\mathrm{m}`,T`s_2=1{,}2\cdot(10-4)\,\mathrm{m}=7{,}2\,\mathrm{m}`],
+ T`Il triangolo termina dopo quattro secondi. Il rettangolo ha base sei secondi, il tempo rimasto. Somma le aree. Se il trenino avesse avuto la velocità finale fin dalla partenza avrebbe percorso dodici metri, più di quelli ottenuti.|The triangle ends after four seconds. The rectangle has a base of six seconds, the remaining time. Add the areas. Travelling at the final speed from the start would have covered twelve metres, more than the answer.|El triángulo termina a los cuatro segundos. La base del rectángulo son los seis segundos que quedan. Suma las áreas. Si el tren hubiera llevado la velocidad final desde el principio habría recorrido doce metros, más que la distancia obtenida.`)
+ fig('Un tratto sotto l’asse del tempo|A segment below the time axis|Un tramo bajo el eje del tiempo',{frecce:'0,0,8,0;0,-4.5,0,1.3',poligoni:'0,0 6,-3.3 6,0',tratteggi:'0,-3.3 6,-3.3',etichette:'8,0.5,t;-0.5,1.3,v;6,0.5,T;-0.8,-3.3,−V'})
+ serie(2,T`Un carrello parte da $x_0$ con velocità nulla. Il grafico della velocità è un segmento che arriva a $-V$ al tempo $T$. Trova la posizione finale.|A cart starts at $x_0$ with zero velocity. Its velocity graph is a straight segment ending at $-V$ at time $T$. Find its final position.|Un carrito parte de $x_0$ con velocidad nula. Su gráfica de velocidad es un segmento que llega a $-V$ en el instante $T$. Halla la posición final.`,
+ 'x_0:m V:m/s T:s','4 3 8;5 2 5;12 1.5 6;7 2.4 5;8 4 7;18 5 6','x:m',(x,v,t)=>x-v*t/2,T`@1-\dfrac{@2\cdot @3}{2}`)
+ fig('Un cambio di verso all’istante A|Reversal at time A|Cambio de sentido en el instante A',{frecce:'0,0,9,0;0,-4,0,5',poligoni:'0,0 0,3.8 4,0;4,0 8,0 8,-2.8',tratteggi:'0,-2.8 8,-2.8',etichette:'9,0.55,t;-0.55,5,v;4.35,0.65,A;8,0.55,B;-0.65,3.8,U;-0.8,-2.8,−V'})
+ serie(3,T`Un robot parte all’istante zero con velocità $U$. La velocità scende linearmente a zero all’istante $A$ e poi linearmente a $-V$ all’istante $B$. Le due pendenze possono essere diverse. Qual è la distanza totale percorsa fino a $B$?|A robot starts at time zero with velocity $U$. Its velocity falls linearly to zero at time $A$, then linearly to $-V$ at time $B$. The slopes may differ. Find the total distance travelled up to $B$.|Un robot parte en el instante cero con velocidad $U$. La velocidad baja linealmente a cero en el instante $A$ y después linealmente a $-V$ en $B$. Las pendientes pueden ser distintas. ¿Qué distancia total recorre hasta $B$?`,
+ 'U:m/s V:m/s A:s B:s','2 1 4 10;3 2 6 12;4 1.5 3 7;1.8 2.4 5 9;3.5 2 4 11;2.5 3 6 14;3 2 4 7','s:m',(u,v,a,b)=>(u*a+v*(b-a))/2,T`\dfrac{@1\cdot @3+@2\cdot(@4-@3)}{2}`,
+ [T`s_1=\dfrac{3\cdot4}{2}\,\mathrm{m}=6\,\mathrm{m}`,T`s_2=\dfrac{2\cdot(7-4)}{2}\,\mathrm{m}=3\,\mathrm{m}`],
+ T`La parte sotto l’asse corrisponde al ritorno. Per la distanza somma entrambe le aree come numeri positivi. Lo spostamento è invece $6-3=3$ metri, minore dei nove metri di cammino.|The part below the axis represents the return. For distance, add the two areas as positive numbers. The displacement is $6-3=3$ metres, less than the nine metres travelled.|La parte bajo el eje corresponde al regreso. Para calcular la distancia suma las dos áreas como números positivos. El desplazamiento es $6-3=3$ metros, menor que los nueve metros recorridos.`)
 }

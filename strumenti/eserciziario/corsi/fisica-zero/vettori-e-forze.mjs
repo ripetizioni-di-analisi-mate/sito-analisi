@@ -1,3 +1,4 @@
+import {fisica} from '../../fisica-scuola.mjs'
 import {serieGuidate} from '../../serie-guidate.mjs'
 import {geometria} from '../../figure-scuola.mjs'
 const t=String.raw
@@ -67,4 +68,26 @@ export default b=>{
  s(3,t`Una molla segue la legge di Hooke. Con la forza $F_1$ la lunghezza è $\ell_1$, con $F_2$ è $\ell_2$. In entrambi i casi la molla è tesa e ferma. Ricava la costante elastica.|A spring obeys Hooke’s law. Under a force $F_1$ its length is $\ell_1$, and under $F_2$ it is $\ell_2$. It is stretched and at rest in both cases. Find the spring constant.|Un muelle obedece la ley de Hooke. Con la fuerza $F_1$ su longitud es $\ell_1$ y con $F_2$ es $\ell_2$. En ambos casos está estirado y en reposo. Halla la constante elástica.`,
    t`F_1:N \ell_1:cm F_2:N \ell_2:cm`,i=>[1+i/2,12+i,1+i/2+(2+i)*(1+i%3),12+i+2+i],'k:N/m',(a,x,c,y)=>100*(c-a)/(y-x),t`\frac{100\cdot(@3-@1)}{@4-@2}`,
    'Sottraendo le due leggi di Hooke si elimina la lunghezza a riposo. Si divide l’incremento di forza per quello di lunghezza espresso in metri. Il fattore cento converte la differenza al denominatore.|Subtracting the two Hooke’s law equations eliminates the natural length. Divide the increase in force by the increase in length in metres. The factor of one hundred accounts for converting the denominator.|Al restar las dos ecuaciones de la ley de Hooke se elimina la longitud natural. Se divide el incremento de fuerza entre el aumento de longitud expresado en metros. El factor cien se debe a la conversión del denominador.')
+ completa(b)
+}
+
+function completa(b){
+ const {parte,serie:s,F}=fisica(b),T=String.raw
+ const fig=(titoli,extra)=>F(titoli,'','',extra)
+ parte('applicazioni','Forze, percorsi e peso|Forces, paths and weight|Fuerzas, recorridos y peso',['somma-collineare','somma-punta-coda','somma-perpendicolare','massa-e-peso'])
+ const opposte=fig('A verso destra e B verso sinistra|A points right and B left|A hacia la derecha y B hacia la izquierda',{poligoni:'-0.8,-0.7 0.8,-0.7 0.8,0.7 -0.8,0.7',frecce:'0.8,0,4,0;-0.8,0,-4,0',etichette:'2.5,0.5,A;-2.5,0.5,B'})
+ const passi=fig('Due tratti perpendicolari e la diagonale|Two perpendicular legs and the diagonal|Dos tramos perpendiculares y la diagonal',{frecce:'0,0,6,0;6,0,6,4;0,0,6,4',linee:'5.5,0 5.5,0.5 6,0.5',etichette:'3,-0.5,a;6.5,2,b;2.5,2.5,R'})
+ const peso=fig('Il peso punta verticalmente verso il basso|Weight points vertically downwards|El peso apunta verticalmente hacia abajo',{poligoni:'0,2 2,2 2,3.5 0,3.5',frecce:'1,2.75,1,-1',etichette:'1.5,0.5,P;0.4,2.75,m'})
+ s(1,T`Due persone tirano un carrello verso destra con forze orizzontali di moduli $A$ e $B$. Trova il modulo della loro somma.|Two people pull a trolley to the right with horizontal forces of magnitudes $A$ and $B$. Find the magnitude of their sum.|Dos personas tiran de un carro hacia la derecha con fuerzas horizontales de módulos $A$ y $B$. Halla el módulo de la suma.`,
+ 'A:N B:N','19 23;35 21;42 16;8.5 9;13.5 24.5;31 22.5','R:N',(a,c)=>a+c)
+ s(2,T`Una corda tira a destra con modulo $A$. Vuoi una risultante orizzontale di componente $R_x$ con destra positiva. Trova il modulo della trazione $B$ verso sinistra. Non agiscono altre forze orizzontali.|A rope pulls right with magnitude $A$. The required horizontal component is $R_x$, taking right as positive. Find the magnitude of the leftward pull $B$. There are no other horizontal forces.|Una cuerda tira a la derecha con módulo $A$. Se desea una resultante horizontal de componente $R_x$ con la derecha positiva. Halla el módulo del tirón $B$ hacia la izquierda. No hay otras fuerzas horizontales.`,
+ 'A:N R_x:N','36 11;17 -12;20 0;42 19;26.5 -4;33 -12.5;31 -8','B:N',(a,c)=>a-c,
+ [T`R_x=A-B`,T`B=A-R_x`,T`B=[31-(-8)]\,\mathrm{N}=(31+8)\,\mathrm{N}`],
+ T`La forza a sinistra compare con il segno meno. Per avere otto newton verso sinistra deve superare la forza a destra di otto newton. La verifica è $31-39=-8$.|The leftward force enters with a minus sign. To leave eight newtons to the left it must exceed the rightward force by eight newtons. The check is $31-39=-8$.|La fuerza hacia la izquierda lleva signo negativo. Para que queden ocho newtons hacia la izquierda debe superar a la otra en ocho. La comprobación es $31-39=-8$.`,opposte)
+ s(2,T`Attraversi un prato rettangolare lungo la diagonale invece di seguire i lati $a$ e $b$. Quanti metri risparmi?|Cross a rectangular lawn along the diagonal instead of following sides $a$ and $b$. How many metres do you save?|Cruzas un prado rectangular por la diagonal en lugar de seguir los lados $a$ y $b$. ¿Cuántos metros ahorras?`,
+ 'a:m b:m','30 40;16 30;28 21;45 60;18 24;33 44','d:m',(a,c)=>a+c-Math.hypot(a,c),null,null,passi)
+ s(3,T`Un campione pesa $P_1$ dove la gravità vale $g_1$. Quanto peserebbe lo stesso campione dove vale $g_2$? La massa non cambia.|A sample weighs $P_1$ where gravity is $g_1$. How much would the same sample weigh where it is $g_2$? Mass stays constant.|Una muestra pesa $P_1$ donde la gravedad vale $g_1$. ¿Cuánto pesaría donde vale $g_2$? La masa permanece constante.`,
+ 'P_1:N g_1:N/kg g_2:N/kg','48 8 3;27 9 2.5;76 9.5 4;30 6 8.5;84 12 1.6;22 4 9.8;54 9 1.6','P_2:N',(p,g,h)=>p/g*h,
+ [T`m=\dfrac{P_1}{g_1}=\dfrac{54}{9}\,\mathrm{kg}=6\,\mathrm{kg}`,T`P_2=m\cdot g_2`,T`P_2=6\,\mathrm{kg}\cdot1{,}6\,\mathrm{N/kg}`],
+ T`Dal peso iniziale ricava la massa del campione. Usa gli stessi sei chilogrammi nel secondo luogo. La gravità è minore e il peso scende. Dividendo il nuovo peso per 1,6 ritrovi sei.|Find the mass from the original weight. Use those same six kilograms in the second place. Gravity is weaker and the weight decreases. Dividing the new weight by 1.6 gives six again.|Halla la masa a partir del peso inicial. Usa los mismos seis kilogramos en el segundo lugar. La gravedad es menor y el peso disminuye. Al dividir el peso nuevo por 1,6 recuperas seis.`,peso)
 }

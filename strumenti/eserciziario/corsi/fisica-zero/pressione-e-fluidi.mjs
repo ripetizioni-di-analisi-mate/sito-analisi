@@ -1,4 +1,5 @@
 import { serieGuidate } from '../../serie-guidate.mjs';
+import {fisica} from '../../fisica-scuola.mjs';
 
 const t = String.raw;
 
@@ -91,4 +92,46 @@ export default function (b) {
   s(3,t`Una zattera rigida e impermeabile di massa $m$ ha volume totale $V$. Quale massa aggiuntiva può sostenere al limite dell’immersione completa in acqua di densità $\rho$? Il carico resta asciutto. Trascura la spinta dell’aria.|A rigid watertight raft of mass $m$ has total volume $V$. What extra mass can it carry just as it becomes fully submerged in water of density $\rho$? The load stays dry. Ignore air buoyancy.|Una balsa rígida e impermeable de masa $m$ tiene volumen total $V$. ¿Qué masa adicional puede soportar justo al quedar completamente sumergida en agua de densidad $\rho$? La carga permanece seca. Desprecia el empuje del aire.`,
     t`m:kg V:m^3 \rho:kg/m^3`,i=>[45+5*i,0.18+i*0.02,1000],'M:kg',(m,v,r)=>v*r-m,t`@3\cdot @2-@1`,
     t`Al limite la zattera sposta un volume d’acqua pari a tutto il suo volume. La massa di quest’acqua equivale alla massa complessiva sostenuta, da cui si sottrae quella della zattera.|At the limit the raft displaces its entire volume of water. The mass of this water equals the total mass supported. Subtract the mass of the raft itself.|En el límite la balsa desplaza todo su volumen de agua. La masa de esa agua equivale a la masa total sostenida, de la que se resta la masa de la propia balsa.`);
+
+  manometriEColonne(b);
+}
+
+function manometriEColonne(b) {
+ const {parte,serie:g,F}=fisica(b),T=String.raw
+ const manometro=F('Pressione nel serbatoio e pressione esterna|Pressure in the tank and outside pressure|Presión en el depósito y presión exterior',
+ '0,0 6,0 6,3 3.4,3 3.4,3.8 4.1,3.8 4.1,5.4 1.9,5.4 1.9,3.8 2.6,3.8 2.6,3 0,3 0,0',
+ '3,1.5,p;7,1.5,p₀;3,4.6,pᵣ')
+ const pist=F('Pressioni sulle due facce di un pistone|Pressures on the two faces of a piston|Presiones en las dos caras de un pistón',
+ '0,0 7,0;0,3 7,3;3.25,0 3.25,3;3.75,0 3.75,3;0.6,1.5 3.2,1.5;2.75,1.7 3.2,1.5 2.75,1.3;6.4,1.5 3.8,1.5;4.25,1.7 3.8,1.5 4.25,1.3',
+ '1.8,2.07,p;5.25,2.07,p₀;3.5,-0.5,A')
+ parte('riferimento','Pressione assoluta e relativa|Absolute and gauge pressure|Presión absoluta y relativa',['pressione-assoluta-relativa','pressione-fluido'])
+ g(1,'Il manometro misura la pressione relativa $p_r$. Conosci la pressione esterna $p_0$. Trova la pressione assoluta nel serbatoio.|A gauge reads a pressure $p_r$ above the outside pressure $p_0$. Find the absolute pressure inside the tank.|Un manómetro indica la presión relativa $p_r$. Conoces la presión exterior $p_0$. Halla la presión absoluta en el depósito.',
+ 'p_r:kPa p_0:kPa','30 99;15 101;26 98;6 102;52 100;8.5 101;12 97','p:kPa',(r,z)=>r+z,
+ [T`p_r=p-p_0\quad\Rightarrow\quad p=p_0+p_r`,T`p=(97+12)\,\mathrm{kPa}`],
+ 'I due dati sono già nella stessa unità. Una lettura positiva indica che la pressione interna supera quella esterna.|Both values are in the same unit. A positive reading means the internal pressure is higher than the outside pressure.|Los dos datos tienen la misma unidad. Una lectura positiva indica que la presión interior supera la exterior.',manometro)
+ g(2,'La pressione interna assoluta è $p$ e quella esterna è $p_0$. Calcola la pressione relativa con il suo segno.|The internal absolute pressure is $p$ and the outside pressure is $p_0$. Find the signed gauge pressure.|La presión absoluta interior es $p$ y la exterior es $p_0$. Halla la presión relativa con su signo.',
+ 'p:kPa p_0:kPa','87 101;132 99;100 100;88 98;103.5 101;63 102','p_r:kPa',(p,o)=>p-o,null,null,manometro)
+ g(3,'Le pressioni uniformi sulle due facce di un pistone di area $A$ sono $p$ a sinistra e $p_0$ a destra. Trova la forza risultante delle pressioni, positiva verso destra.|The uniform pressures on a piston of area $A$ are $p$ on the left and $p_0$ on the right. Find the net pressure force, positive to the right.|Las presiones uniformes sobre un pistón de área $A$ son $p$ a la izquierda y $p_0$ a la derecha. Halla la fuerza resultante de presión, positiva a la derecha.',
+ 'p:kPa p_0:kPa A:cm^2','102 100 20;95 98 50;110 101 40;87 100 15;99 99 32;108 96 24;93 101 25','F_x:N',(p,z,a)=>(p-z)*a/10,
+ [T`F_x=(p-p_0)A`,T`p-p_0=-8\,\mathrm{kPa}=-8000\,\mathrm{Pa}`,T`A=25\cdot10^{-4}=0{,}0025\,\mathrm{m^2}`,T`F_x=(-8000)\cdot0{,}0025\,\mathrm{N}`],
+ 'Le due spinte sono opposte. Sottrai le pressioni e poi moltiplica per l’area. Il segno negativo indica che prevale la spinta verso sinistra.|The two forces oppose each other. Subtract the pressures and multiply by the area. A negative sign means the push to the left dominates.|Las dos fuerzas se oponen. Resta las presiones y multiplica por el área. El signo negativo indica que domina el empuje a la izquierda.',pist)
+
+ const u=F('Altezze sopra il piano di separazione|Heights above the interface level|Alturas sobre el nivel de separación',
+ '0,5 0,0 7,0 7,5;2,5 2,1.3 5,1.3 5,5;0,4.5 2,4.5;5,3.8 7,3.8;0,1.7 2,1.7;5,1.7 7,1.7;0,1.7 -0.75,1.7 -0.75,4.5 0,4.5;7,1.7 7.75,1.7 7.75,3.8 7,3.8',
+ '-1.36,3.1,h₁;8.36,2.75,h₂;1,3.1,ρ₁;6,2.75,ρ₂')
+ const col=t=>t.split('|').map((x,i)=>['Due liquidi immiscibili sono in equilibrio in un tubo a U aperto. Trascura la capillarità e misura le altezze dallo stesso piano di separazione. ','Two immiscible liquids are in equilibrium in an open U-tube. Ignore capillarity and measure both heights from the same interface level. ','Dos líquidos inmiscibles están en equilibrio en un tubo en U abierto. Desprecia la capilaridad y mide las alturas desde el mismo nivel de separación. '][i]+x)
+ parte('livelli','Vasi comunicanti|Communicating vessels|Vasos comunicantes',['vasi-comunicanti','stevino'])
+ const vasi=F('Superficie comune e riferimenti a due quote|Common water level and two reference marks|Nivel común del agua y dos marcas de referencia',
+ '0,5 0,0 7,0 7,5;2,5 2,1.3 5,1.3 5,5;0,4 2,4;5,4 7,4;0,0 -0.75,0 -0.75,4 0,4;7,2 7.75,2 7.75,4 7,4;7,2 7.75,2 7.75,0 7,0',
+ '-1.36,2,h₁;8.36,3,h₂;8.36,1,d',{tratteggi:'2,4 5,4'})
+ g(1,'Due vasi comunicanti aperti contengono acqua ferma. La superficie a sinistra è alta $h_1$ rispetto al fondo comune. A destra la scala parte da un segno a distanza $d$ sopra il fondo. Trova l’altezza $h_2$ dell’acqua sopra quel segno. Trascura la capillarità.|Two open communicating vessels hold water at rest. The left surface is at height $h_1$ above the common bottom. The scale on the right starts at a mark $d$ above the bottom. Find the water height $h_2$ above this mark. Ignore capillarity.|Dos vasos comunicantes abiertos contienen agua en reposo. A la izquierda la superficie está a una altura $h_1$ sobre el fondo común. A la derecha la escala empieza en una marca a distancia $d$ sobre el fondo. Halla la altura $h_2$ del agua sobre esta marca. Desprecia la capilaridad.',
+ 'h_1:cm d:cm','9 3;14 5;16.5 4;21 8.5;28 13;37.5 9.5','h_2:cm',(h,d)=>h-d,null,null,vasi)
+ g(2,col('Trova l’altezza $h_2$.|Find the height $h_2$.|Calcula la altura $h_2$.'),
+ T`\rho_1:kg/m^3 h_1:cm \rho_2:kg/m^3`,'800 25 1000;900 18 1000;750 32 1000;850 20 1000;960 30 1200;720 15 900;800 15 1000','h_2:cm',(d,h,e)=>d*h/e,
+ [T`p_0+\rho_1gh_1=p_0+\rho_2gh_2`,T`\rho_1 h_1=\rho_2h_2`,T`h_2=\frac{\rho_1 h_1}{\rho_2}=\frac{800\cdot15}{1000}\,\mathrm{cm}`],
+ 'La pressione esterna è uguale nei due rami. Semplifica la gravità e confronta le colonne. Il liquido più denso richiede una colonna più bassa.|Outside pressure is the same in both arms. Cancel gravity and compare the columns. The denser liquid needs a shorter column.|La presión exterior es igual en ambos brazos. Simplifica la gravedad y compara las columnas. El líquido más denso requiere una columna más baja.',u)
+ g(3,col('Trova la densità $\\rho_1$ partendo dalle altezze $h_1,h_2$ e dalla densità $\\rho_2$.|Find density $\\rho_1$ from heights $h_1,h_2$ and density $\\rho_2$.|Halla la densidad $\\rho_1$ a partir de las alturas $h_1,h_2$ y la densidad $\\rho_2$.'),
+ T`h_1:cm h_2:cm \rho_2:kg/m^3`,'24 18 1000;25 22 1000;32 24 1200;40 34 1000;30 27 1050;20 16 1100;25 23 1000',T`\rho_1:kg/m^3`,(a,b,d)=>d*b/a,
+ [T`\rho_1 h_1=\rho_2 h_2`,T`\rho_1=\rho_2\frac{h_2}{h_1}=1000\cdot\frac{23}{25}\,\mathrm{kg/m^3}`,T`\rho_1=40\cdot23\,\mathrm{kg/m^3}`],
+ 'Le altezze sono entrambe in centimetri, quindi il loro rapporto è un numero puro. La prima colonna è più alta e la sua densità deve risultare minore.|The heights are both in centimetres, so their ratio has no units. The first column is taller, so its density must be lower.|Las alturas están en centímetros y su razón no tiene unidades. La primera columna es más alta y su densidad debe ser menor.',u)
 }
