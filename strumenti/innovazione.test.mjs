@@ -383,3 +383,26 @@ test('2.0 · fonti molto lunghe o troncate preservano il lavoro di Enrico e non 
   assert.doesNotMatch(estratti,/@|[az]{50}/);
   assert.ok(performance.now()-inizio<3000);
 });
+
+test('consumi: token dei giri e crediti API separati, misure incomplete ignorate, euro con il cambio letto', async (t) => {
+  const b = banco(t), ieri = new Date(Date.now() - 86400000).toISOString().slice(0, 10), oggi = new Date().toISOString().slice(0, 10);
+  let k = (await b.inn('elenco')).consumi;
+  assert.equal(k.api, null); // senza contatore non si mostra zero
+  assert.equal(k.cambio, null);
+  b.db.exec(`CREATE TABLE sg_ia (giorno TEXT, modello TEXT, chiamate INTEGER, tin INTEGER, tout INTEGER);
+    INSERT INTO sg_ia VALUES ('${oggi}','inn:claude-opus-5-6',3,100000,10000),('${ieri}','inn:claude-opus-5-6',1,50000,0),('${oggi}','pi:claude-sonnet-5-5',9,900000,900000)`);
+  const giro = (consumo) => ({ sintesi: 'Fatto', consumo });
+  await b.aDO('/inn-giro', { file: 'a', giro: giro({ richieste: 40, entrata: 1000, scrittura: 200000, rilettura: 5000000, uscita: 30000 }) });
+  await b.aDO('/inn-giro', { file: 'b', giro: giro({ richieste: 40, entrata: 1000, scrittura: 'molti', rilettura: 1, uscita: 5 }) });
+  await b.aDO('/inn-giro', { file: 'c', giro: giro() });
+  await b.aDO('/inn-conf', { chiave: 'cambio', valore: JSON.stringify({ usd: 1.25, giorno: oggi, letto: Date.now() }) });
+  k = (await b.inn('elenco')).consumi;
+  assert.ok(Math.abs(k.api.oggi.usd - 0.6) < 1e-9);
+  assert.equal(k.api.oggi.n, 3);
+  assert.equal(k.api.settimana.token, 160000);
+  assert.equal(k.giri.oggi.n, 1);
+  assert.equal(k.giri.oggi.token, 5231000);
+  assert.ok(Math.abs(k.giri.oggi.usd - 3.204) < 1e-9);
+  assert.equal(k.senzaMisura, 2);
+  assert.deepEqual(k.cambio, { usd: 1.25, giorno: oggi });
+});
