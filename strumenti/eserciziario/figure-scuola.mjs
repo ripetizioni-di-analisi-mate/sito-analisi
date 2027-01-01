@@ -11,7 +11,7 @@ export function geometria(b){
  }
  function serie(fig,l,t,nomi,casi,k,f,passi,nota){
    b.schema(fig)
-   const unita={a:T`^\circ`,l:T`\,\mathrm{cm}`,s:T`\,\mathrm{cm}^2`,m:T`\,\mathrm{m}`,q:T`\,\mathrm{m}^2`,n:''}
+   const unita={a:T`^\circ`,l:T`\,\mathrm{cm}`,s:T`\,\mathrm{cm}^2`,m:T`\,\mathrm{m}`,q:T`\,\mathrm{m}^2`,v:T`\,\mathrm{cm}^3`,n:''}
    s(l,t,nomi,casi,'',(...x)=>{
      const valori=[f(...x)].flat(),nomi=k.split(' ')
      if(valori.length!==nomi.length)throw Error(k)

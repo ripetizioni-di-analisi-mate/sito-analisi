@@ -237,3 +237,24 @@ test('Coniche del terzo anno · assi, segni, punti comuni e didascalie',async()=
     }
   }
 });
+
+test('Quarto anno · figure, misure cubiche e valori principali',async()=>{
+  for(const capitolo of ['trigonometria','geometria-solida','funzioni-goniometriche','disequazioni-goniometriche']){
+    const banca=(await import('./eserciziario/corsi/matematica-superiori-4/'+capitolo+'.mjs')).default;
+    const parti=compilaBanca(banca).paragrafi;
+    const items=parti.flatMap(p=>[...p.gruppi,...p.guide]);
+    const schemi=items.map(g=>g.schema).filter(Boolean);
+    assert.ok(schemi.length>=3);
+    if(['trigonometria','geometria-solida'].includes(capitolo))assert.equal(schemi.length,items.length);
+    for(const s of schemi){
+      for(const [lingua,t] of [['it',s.titolo],['en',s.titoloEn],['es',s.titoloEs]]){
+        const html=struttura({...s,spagnolo:lingua==='es'},lingua==='en');
+        assert.ok(t && html.includes('aria-label="'+t+'"') && html.includes('<figcaption>'+t+'</figcaption>'));
+      }
+    }
+    const fine=id=>parti.find(p=>p.slug===id).guide.at(-1).passaggi.at(-1);
+    if(capitolo==='geometria-solida')assert.equal(fine('sfera'),'V=768\\pi\\,\\mathrm{cm}^3');
+    if(capitolo==='funzioni-goniometriche')assert.equal(fine('inverse'),'-\\frac{3\\pi}{8}');
+    if(capitolo==='trigonometria')assert.equal(fine('seni'),'n=2');
+  }
+});
