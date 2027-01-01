@@ -326,6 +326,14 @@ export const BANCHE_DE = new Set([
   'tolc-e/logica',
   'tolc-e/numeri-percentuali-potenze-e-radici',
   'tolc-e/polinomi-e-calcolo-letterale',
+  'tiec/calcolo-letterale-e-frazioni-algebriche',
+  'tiec/comprensione-del-testo',
+  'tiec/equazioni-disequazioni-e-sistemi',
+  'tiec/geometria-analitica-e-trigonometria',
+  'tiec/inglese',
+  'tiec/insiemi-numeri-e-percentuali',
+  'tiec/logica',
+  'tiec/potenze-esponenziali-e-logaritmi',
 ]);
 
 // Sorgenti comuni alle edizioni. La numerazione riparte a ogni capitolo.
