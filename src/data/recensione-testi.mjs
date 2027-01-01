@@ -1,0 +1,24 @@
+// Testi della richiesta di recensione (worker/recensioni.mjs, src/scripts/recensione/). Parla Carmine, in prima persona.
+export const TESTI_RECENSIONE = {
+  it: {
+    regione: 'Recensione', titolo: 'Come ti trovi sul sito?', sotto: 'Mi aiuta a capire che cosa migliorare.', chiudi: 'Chiudi',
+    stella: (n) => (n === 1 ? '1 stella' : n + ' stelle'), voti: ['', 'Per niente bene', 'Poco bene', 'Abbastanza bene', 'Bene', 'Molto bene'],
+    commento: 'Commento', facoltativo: '(facoltativo)', esempio: 'Che cosa ti aiuta, che cosa manca…', solo: 'Scrivi solo un commento',
+    invia: 'Invia', non: 'Non ora', grazie: 'Grazie.', arrivata: 'La tua recensione mi è arrivata e la leggerò.', torna: 'Torna a studiare',
+    errore: 'La recensione non è partita. Il testo è ancora qui: riprova fra poco.', limite: 'Per oggi hai già inviato tre recensioni.',
+  },
+  en: {
+    regione: 'Review', titolo: 'How are you finding the site?', sotto: 'It helps me understand what to improve.', chiudi: 'Close',
+    stella: (n) => (n === 1 ? '1 star' : n + ' stars'), voti: ['', 'Not at all good', 'Not very good', 'Fairly good', 'Good', 'Very good'],
+    commento: 'Comment', facoltativo: '(optional)', esempio: 'What helps you, what is missing…', solo: 'Write a comment only',
+    invia: 'Send', non: 'Not now', grazie: 'Thank you.', arrivata: 'I have received your review and I will read it.', torna: 'Back to studying',
+    errore: 'The review was not sent. Your text is still here: please try again shortly.', limite: 'You have already sent three reviews today.',
+  },
+  es: {
+    regione: 'Opinión', titolo: '¿Qué te parece el sitio?', sotto: 'Me ayuda a entender qué mejorar.', chiudi: 'Cerrar',
+    stella: (n) => (n === 1 ? '1 estrella' : n + ' estrellas'), voti: ['', 'Nada bien', 'Poco bien', 'Bastante bien', 'Bien', 'Muy bien'],
+    commento: 'Comentario', facoltativo: '(opcional)', esempio: 'Qué te ayuda, qué falta…', solo: 'Escribir solo un comentario',
+    invia: 'Enviar', non: 'Ahora no', grazie: 'Gracias.', arrivata: 'He recibido tu opinión y la leeré.', torna: 'Volver a estudiar',
+    errore: 'La opinión no se ha enviado. El texto sigue aquí: inténtalo de nuevo en un momento.', limite: 'Hoy ya has enviado tres opiniones.',
+  },
+};

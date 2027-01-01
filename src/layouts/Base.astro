@@ -28,6 +28,7 @@ import DemoMateria from '../components/DemoMateria.astro';
 import InvitoIscrizione from '../components/InvitoIscrizione.astro';
 import { GOOGLE_ADS_ID, GA4_ID, CONVERSIONI, VALORI, MISURAZIONE_ATTIVA, META_PIXEL_ID, CONSENSO_VERSIONE } from '../data/misurazione';
 import TutorialSito from '../components/TutorialSito.astro';
+import RichiestaRecensione from '../components/RichiestaRecensione.astro';
 import NavigazioneStudio from '../components/NavigazioneStudio.astro';
 import { MATERIE } from '../data/materie';
 import { url } from '../lib/url';
@@ -448,6 +449,7 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
   </div>
 
   {(lingua === 'it' || lingua === 'en' || lingua === 'es') && !usa && sezione !== 'stampa' && <TutorialSito lingua={lingua} />}
+  {(lingua === 'it' || lingua === 'en' || lingua === 'es') && !usa && sezione !== 'stampa' && <RichiestaRecensione />}
   {(!localizzato || es) && sezione !== 'stampa' && <BarraSconto lingua={lingua} />}
   {sezione !== 'stampa' && MISURAZIONE_ATTIVA && <ConsensoCookie lingua={lingua} />}
   {(lingua === 'it' || lingua === 'en' || lingua === 'es') && sezione !== 'stampa' && <DemoMateria />}

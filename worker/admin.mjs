@@ -14,6 +14,7 @@ const ICONE = {
   guida: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',
   tutorial: '<circle cx="12" cy="12" r="8.5"/><path d="m10 8.6 5.2 3.4-5.2 3.4z"/>',
   email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
+  recensioni: '<path d="m12 4 2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/>',
   strumenti: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7V20h3.3l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.4-.6-.6-2.4z"/>',
   aggiorna: '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/>',
   esci: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"/>',
@@ -27,9 +28,9 @@ const icona = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" st
 
 export function paginaAdmin(aPagamento, materie, lingua = 'it') {
   const info = materie.map((m) => ({ slug: m.slug, titolo: m.titolo, breve: m.breve, colore: m.colore, prezzo: m.prezzo, argomenti: Object.fromEntries(m.argomenti.map((a) => [a.slug, a.breve])) }));
-  const viste = [['panoramica', 'Panoramica'], ['studenti', 'Studenti'], ['leghe', 'Leghe'], ['vendite', 'Vendite'], ['traffico', 'Traffico'], ['guida', 'Guida per l’esame'], ['tutorial', 'Tutorial'], ['email', 'Email e risposte'], ['post', 'Post in attesa'], ['strumenti', 'Strumenti']];
+  const viste = [['panoramica', 'Panoramica'], ['studenti', 'Studenti'], ['leghe', 'Leghe'], ['vendite', 'Vendite'], ['traffico', 'Traffico'], ['guida', 'Guida per l’esame'], ['tutorial', 'Tutorial'], ['email', 'Email e risposte'], ['recensioni', 'Recensioni'], ['post', 'Post in attesa'], ['strumenti', 'Strumenti']];
   // «Email e risposte» (27/12/2026): una voce sola con tre linguette, Messaggi, Registro degli invii e Risposte.
-  const nav = viste.map(([id, t]) => `<a href="#${id}" data-vista="${id}">${icona(id)}<span>${t}</span>${id === 'email' ? '<b class="da-leggere" id="posta-nuove" hidden></b>' : ''}</a>`).join('');
+  const nav = viste.map(([id, t]) => `<a href="#${id}" data-vista="${id}">${icona(id)}<span>${t}</span>${id === 'email' ? '<b class="da-leggere" id="posta-nuove" hidden></b>' : id === 'recensioni' ? '<b class="da-leggere" id="recensioni-nuove" hidden></b>' : ''}</a>`).join('');
   return `<!doctype html><html lang="${lingua === 'en' ? 'en' : 'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1c2625">
 <title>Dashboard · Ripetizioni di Analisi</title>
@@ -170,6 +171,18 @@ main{padding:1.4rem clamp(16px,3vw,2.2rem) 3rem;min-width:0}
 .bollo.demo{background:color-mix(in srgb,#3a5e90 14%,transparent);color:#3a5e90}
 .attivita .testo{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .attivita time{color:var(--ink-3);font-size:.8rem;white-space:nowrap}
+
+/* recensioni private (01/01/2027) */
+.rc-testa{display:flex;flex-wrap:wrap;gap:1.2rem 2.5rem;padding:1.2rem 1.4rem;margin-bottom:1rem}.rc-testa>div:first-child{flex:1 1 13rem}.rc-testa p{margin:0;color:var(--ink-2)}.rc-testa .etichetta{font-weight:600;color:var(--ink-2)}
+.rc-testa .cifra{font-size:2.7rem;font-weight:600;line-height:1.15;color:var(--ink)}.rc-barre{flex:99 1 18rem;display:grid;gap:.1rem}
+.rc-barre button{display:grid;grid-template-columns:4rem minmax(0,1fr) 2.4rem;gap:.8rem;align-items:center;min-height:2rem;padding:.1rem .6rem;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer}.rc-barre button:hover,.rc-barre button[aria-pressed=true]{background:var(--acc-tenue)}
+.rc-barre button>i{height:.6rem;border-radius:99px;background:var(--riga-2);overflow:hidden}.rc-barre i i{display:block;height:100%;border-radius:99px;background:#c48f2c}.rc-barre b{text-align:right}
+.rc-elenco{overflow:hidden}.rc-elenco article{display:grid;grid-template-columns:13rem minmax(0,1fr) auto;gap:.5rem 1.4rem;padding:1rem 1.3rem;border-bottom:1px solid var(--riga-2)}.rc-elenco article:last-child{border-bottom:0}.rc-elenco .nuova{background:color-mix(in srgb,#d9a441 9%,var(--pannello))}
+.rc-chi h3{margin:0;font-size:1rem}.rc-chi span{display:block;color:var(--ink-2);font-size:.88rem;overflow-wrap:anywhere}.rc-cosa p{margin:.3rem 0 0;font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.rc-stelle{display:flex;gap:.1rem}.rc-stelle svg{width:1.2rem;height:1.2rem;fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-linejoin:round}.rc-stelle .piena{fill:#d9a441;stroke:#a87620}
+.rc-azioni{display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-start}.rc-risposta{margin-top:.7rem;padding:.6rem .8rem;border-radius:10px;background:var(--acc-tenue)}
+.rc-scrivi label{display:block;margin-top:.8rem;font-weight:600}.rc-scrivi textarea{display:block;width:100%;margin:.35rem 0;padding:.6rem .75rem;border:1px solid var(--riga);border-radius:9px;background:var(--pannello-2);color:inherit;font:inherit;font-size:16px;resize:vertical}.rc-scrivi .nota{margin:.2rem 0 .5rem}
+@media (max-width:900px){.rc-elenco article{grid-template-columns:minmax(0,1fr)}}
 
 /* tabelle */
 .strumenti-tab{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;padding:1rem 1.2rem .6rem}
@@ -446,7 +459,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const nf = new Intl.NumberFormat('it-IT');
   const eur = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
-  const VISTE = { panoramica: 'Panoramica', studenti: 'Studenti', leghe: 'Leghe', vendite: 'Vendite', traffico: 'Traffico', guida: 'Guida per l’esame', tutorial: 'Tutorial', email: 'Email e risposte', post: 'Post in attesa', strumenti: 'Strumenti' };
+  const VISTE = { panoramica: 'Panoramica', studenti: 'Studenti', leghe: 'Leghe', vendite: 'Vendite', traffico: 'Traffico', guida: 'Guida per l’esame', tutorial: 'Tutorial', email: 'Email e risposte', recensioni: 'Recensioni', post: 'Post in attesa', strumenti: 'Strumenti' };
   const COL = { acc: 'var(--acc)', avviso: 'var(--avviso)', su: 'var(--su)', ink3: 'var(--ink-3)' };
   const COLORI_FONTI = { Instagram: 'var(--c6)', Google: '#4285f4', 'Diretto o app': '#8b9593', WhatsApp: '#25a35a', Facebook: '#1877f2', TikTok: '#111', Bing: '#00809d',
     [FONTI_CHATGPT.organico]: '#10a37f', [FONTI_CHATGPT.ads]: '#3b5f8f', [FONTI_CHATGPT.incerto]: '#a8762b' };
@@ -524,7 +537,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       D = await api('dati'); aggiornato = new Date(); prepara(); aggiornaGiorni();
       $('#login').hidden = true; $('#app').hidden = false;
       disegna(); if (stato.aperto) apriStudente(stato.aperto, true);
-      contaPosta();
+      contaPosta(); contaRecensioni();
     } catch (e) { if (!silenzioso && e.message !== '401') avviso('Impossibile aggiornare i dati'); }
     finally { inCorso = false; b.classList.remove('ruota'); segnaAggiornato(); }
     if (vista === 'leghe' && !$('#app').hidden) await caricaLeghe();
@@ -741,8 +754,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const barra = $('.lato nav'), attiva = $('.lato nav a.attiva');
     for (const b of [barra, barra && barra.parentElement]) if (b && attiva && b.scrollWidth > b.clientWidth + 4) b.scrollLeft += attiva.getBoundingClientRect().left - b.getBoundingClientRect().left - (b.clientWidth - attiva.offsetWidth) / 2;
     $$('.segmenti button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.giorni) === periodo)));
-    $('.segmenti').hidden = vista === 'strumenti' || vista === 'leghe' || vista === 'email' || vista === 'post';
-    ({ panoramica, studenti, leghe, vendite, traffico, guida, tutorial, email, post, strumenti })[vista]();
+    $('.segmenti').hidden = vista === 'strumenti' || vista === 'leghe' || vista === 'email' || vista === 'recensioni' || vista === 'post';
+    ({ panoramica, studenti, leghe, vendite, traffico, guida, tutorial, email, recensioni, post, strumenti })[vista]();
     segnaAggiornato();
   }
 
@@ -1633,6 +1646,87 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     } catch { /* si riprova fra un minuto */ }
   }
 
+  // Recensioni private degli studenti (01/01/2027, worker/recensioni.mjs): voto medio, filtri, elenco, risposta via email.
+  const RC = { filtro: 'tutte', voto: 0, d: null, giro: 0 };
+  async function recensioniApi(azione, corpo) {
+    const r = await fetch('/admin/recensioni?azione=' + azione, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo || {}) });
+    if (r.status === 401) { mostraLogin(); throw new Error('Accedi alla dashboard.'); }
+    const d = await r.json().catch(() => null);
+    if (!d) throw new Error('Il sito non ha risposto. Riprova.');
+    return d;
+  }
+  function segnaRecensioni(n) {
+    const el = $('#recensioni-nuove');
+    el.hidden = !n; el.textContent = nf.format(n || 0); el.setAttribute('aria-label', nf.format(n || 0) + ' da leggere');
+  }
+  async function contaRecensioni() {
+    try { const d = await recensioniApi('conta'); if (Number.isInteger(d.nuove)) segnaRecensioni(d.nuove); } catch { /* si riprova fra un minuto */ }
+  }
+  function recensioni() {
+    // La pagina si ridisegna da sola ogni tre minuti: una risposta che si sta scrivendo resta com'è.
+    if ($('#rc')) { if (!$('#rc textarea')) caricaRecensioni(); return; }
+    $('#vista').innerHTML = '<div id="rc"><div id="rc-testa"></div><div class="linguette" id="rc-filtri" role="group" aria-label="Quali recensioni"></div><section class="card rc-elenco" id="rc-elenco"><p class="vuoto">Caricamento…</p></section></div>';
+    const casa = $('#rc');
+    casa.addEventListener('click', async (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.rcVoto) { const v = Number(b.dataset.rcVoto); RC.voto = RC.voto === v ? 0 : v; RC.filtro = 'tutte'; return caricaRecensioni(); }
+      if (b.dataset.rcFiltro) { RC.filtro = b.dataset.rcFiltro; RC.voto = 0; return caricaRecensioni(); }
+      if (b.id === 'rc-altre') { b.disabled = true; return caricaRecensioni(RC.d.righe.length); }
+      const art = b.closest('[data-rc]'), x = art && RC.d.righe.find((y) => y.id === Number(art.dataset.rc)); if (!x) return;
+      const fai = b.dataset.fai;
+      if (fai === 'scrivi') {
+        const posto = $('.rc-scrivi', art);
+        posto.innerHTML = '<label>La tua risposta a ' + esc(x.nome || x.email) + '<textarea rows="4" maxlength="6000"></textarea></label><p class="nota" role="alert"></p><div class="rc-azioni"><button type="button" class="bottone primario" data-fai="invia">Invia per email</button><button type="button" class="bottone" data-fai="annulla">Annulla</button></div>';
+        $('textarea', posto).focus();
+      } else if (fai === 'annulla') $('.rc-scrivi', art).innerHTML = '';
+      else if (fai === 'letta') {
+        b.disabled = true;
+        try { const d = await recensioniApi('letta', { id: x.id, letta: !x.letta }); x.letta = x.letta ? null : Date.now(); RC.d.nuove = d.nuove; disegnaRecensioni(); } catch (er) { b.disabled = false; avviso(er.message); }
+      } else if (fai === 'elimina') {
+        if (!(await conferma('Eliminare la recensione?', 'Recensione di ' + (x.nome || x.email) + '. Non si può annullare.', 'Elimina'))) return;
+        try { await recensioniApi('elimina', { id: x.id }); caricaRecensioni(); } catch (er) { avviso(er.message); }
+      } else if (fai === 'invia') {
+        const posto = $('.rc-scrivi', art), testo = $('textarea', posto).value.trim(), nota = $('[role=alert]', posto);
+        if (!testo) { nota.textContent = 'La risposta è vuota.'; return; }
+        if (!(await conferma('Inviare la risposta?', 'Parte un’email a ' + x.email + '.', 'Invia'))) return;
+        b.disabled = true; nota.textContent = 'Invio in corso…';
+        try {
+          const d = await recensioniApi('rispondi', { id: x.id, testo });
+          if (d.errore) throw new Error(d.errore);
+          Object.assign(x, { risposta: testo, risposta_il: Date.now(), letta: x.letta || Date.now() }); RC.d.nuove = d.nuove; disegnaRecensioni(); avviso('Risposta inviata');
+        } catch (er) { b.disabled = false; nota.textContent = er.message; }
+      }
+    });
+    caricaRecensioni();
+  }
+  async function caricaRecensioni(da = 0) {
+    const mio = ++RC.giro;
+    try {
+      const d = await recensioniApi('elenco', { filtro: RC.filtro, voto: RC.voto, da });
+      if (mio !== RC.giro || !$('#rc')) return;
+      if (d.errore) throw new Error(d.errore);
+      RC.d = da ? { ...d, righe: RC.d.righe.concat(d.righe.filter((x) => !RC.d.righe.some((y) => y.id === x.id))) } : d;
+      disegnaRecensioni();
+    } catch (e) { if (mio === RC.giro && $('#rc-elenco')) $('#rc-elenco').innerHTML = '<p class="vuoto">' + esc(e.message) + '</p>'; }
+  }
+  function disegnaRecensioni() {
+    const d = RC.d, n = (k) => d.per[k] || 0, conta = (k, uno, tanti) => nf.format(k) + ' ' + (k === 1 ? uno : tanti);
+    segnaRecensioni(d.nuove);
+    const stella = (piena) => '<svg viewBox="0 0 24 24" aria-hidden="true"' + (piena ? ' class="piena"' : '') + '><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3L2.8 9.5l6.4-.9z"/></svg>';
+    $('#rc-testa').innerHTML = '<section class="card rc-testa"><div><span class="etichetta">Voto medio</span><p><b class="cifra">' + (d.voti ? d.media.toFixed(1).replace('.', ',') : '—') + '</b> su 5</p>' +
+      '<p class="nota">' + conta(d.voti, 'voto', 'voti') + ', ' + conta(d.testi, 'commento', 'commenti') + '</p><p class="nota">Richiesta mostrata ' + conta(d.mostrate, 'volta', 'volte') + ', chiusa senza rispondere ' + conta(d.chiuse, 'volta', 'volte') + '</p></div>' +
+      '<div class="rc-barre">' + [5, 4, 3, 2, 1].map((k) => '<button type="button" data-rc-voto="' + k + '" aria-pressed="' + (RC.voto === k) + '"><span>' + (k === 1 ? '1 stella' : k + ' stelle') + '</span><i><i style="width:' + (d.voti ? n(k) / d.voti * 100 : 0) + '%"></i></i><b>' + nf.format(n(k)) + '</b></button>').join('') + '</div></section>';
+    $('#rc-filtri').innerHTML = [['tutte', 'Tutte'], ['nuove', 'Da leggere · ' + nf.format(d.nuove)], ['testo', 'Con commento'], ['basse', 'Da 1 a 3 stelle']].map(([id, t]) => '<button type="button" data-rc-filtro="' + id + '" aria-pressed="' + (RC.filtro === id) + '">' + t + '</button>').join('');
+    const quando = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' });
+    const materie = (x) => { const m = x.materie.map(breveMateria); return m.length ? m.slice(0, 2).join(', ') + (m.length > 2 ? ' e altre ' + (m.length - 2) : '') : 'Nessuna materia'; };
+    $('#rc-elenco').innerHTML = d.righe.length ? d.righe.map((x) => '<article data-rc="' + x.id + '"' + (x.letta ? '' : ' class="nuova"') + '><div class="rc-chi"><h3>' + esc(x.nome || x.email) + '</h3>' + (x.nome ? '<span>' + esc(x.email) + '</span>' : '') + '<span>' + esc(materie(x)) + '</span><span>' + quando.format(x.quando) + '</span></div>' +
+      '<div class="rc-cosa">' + (x.voto ? '<div class="rc-stelle" role="img" aria-label="' + (x.voto === 1 ? '1 stella' : x.voto + ' stelle') + ' su 5">' + [1, 2, 3, 4, 5].map((k) => stella(k <= x.voto)).join('') + '</div>' : '<span class="nota">Nessun voto</span>') + (x.testo ? '<p>' + esc(x.testo) + '</p>' : '') +
+      (x.risposta_il ? '<div class="rc-risposta"><span class="nota">La tua risposta · ' + quando.format(x.risposta_il) + '</span><p>' + esc(x.risposta) + '</p></div>' : '') + '<div class="rc-scrivi"></div></div>' +
+      '<div class="rc-azioni">' + (x.risposta_il ? '' : '<button type="button" class="bottone" data-fai="scrivi">Rispondi</button>') + '<button type="button" class="bottone' + (x.letta ? '' : ' primario') + '" data-fai="letta">' + (x.letta ? 'Da rileggere' : 'Letta') + '</button><button type="button" class="bottone" data-fai="elimina">Elimina</button></div></article>').join('') +
+      (d.altre ? '<p class="corpo"><button type="button" class="bottone" id="rc-altre">Mostra altre</button></p>' : '')
+      : '<p class="vuoto">' + (RC.filtro === 'tutte' && !RC.voto ? 'Ancora nessuna recensione.' : 'Nessuna recensione con questo filtro.') + '</p>';
+  }
+
   function messaggi() {
     const casa = $('#email-corpo');
     casa.innerHTML = '<div id="mz-tabella"><section class="card"><p class="vuoto">Caricamento…</p></section></div><div id="mz-pannello"></div>';
@@ -2249,7 +2343,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && D && !stato.aperto) carica(true); });
   setInterval(segnaAggiornato, 30000);
   window.addEventListener('posta', (e) => segnaPosta(e.detail));
-  setInterval(() => { if (document.visibilityState === 'visible' && !$('#app').hidden) contaPosta(); }, 60000);
+  setInterval(() => { if (document.visibilityState === 'visible' && !$('#app').hidden) { contaPosta(); contaRecensioni(); } }, 60000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && aggiornato && Date.now() - aggiornato > 60000) carica(true); });
   daHash();
   carica(true);
