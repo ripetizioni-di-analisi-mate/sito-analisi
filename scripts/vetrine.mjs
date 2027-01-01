@@ -107,7 +107,7 @@ const LINGUE = [
   { pref: '', sblocca: 'Sblocca ora',
     breve: BREVE_IT, nomi: DATI_IT.titoli, argomenti: DATI_IT.argomenti, fine: 'Fine dell’anteprima gratuita',
     titolo: (n) => (n === 1 ? 'La teoria di questo argomento continua con un altro paragrafo' : `La teoria di questo argomento continua con altri ${n} paragrafi`),
-    resto: (schede, esercizi) => `Nell’accesso completo si trovano anche ${schede === 1 ? 'l’altra scheda svolta' : `le altre ${schede} schede svolte`} di questo argomento e le soluzioni dei ${esercizi} esercizi da fare.`,
+    resto: (schede, esercizi, eserciziario) => `Nell’accesso completo si trovano anche ${schede === 1 ? 'l’altra scheda svolta' : `le altre ${schede} schede svolte`} di questo argomento${eserciziario ? `, l’Eserciziario con ${eserciziario} esercizi e i loro risultati` : ''} e le soluzioni dei ${esercizi} esercizi da fare.`,
     restoAnteprimaUnica: (schede) => `L’accesso completo include ${schede === 1 ? 'la scheda svolta' : `le ${schede} schede svolte`} di questo argomento.`,
     tasto: (nome, prezzo) => `Sblocca ${nome} · ${prezzo} €`,
     gratis: (url) => `Le prime ${SCHEDE_LIBERE} schede svolte di questo argomento sono gratuite e si trovano negli <a href="${url}">esercizi svolti</a>.`,
@@ -297,7 +297,9 @@ for (L of LINGUE) for (const materia of [...A_PAGAMENTO, ...MATERIE_CON_ACCOUNT]
       const schede = Math.max(0, nSchede - libere);
       const daFare = contaPagine(join(cartella, 'esercizi'));
       const nome = T.breve[materia] || materia;
-      const resto = anteprimaUnica ? (schede ? T.restoAnteprimaUnica(schede) : '') : T.resto(schede, daFare);
+      const pagEs = join(cartella, 'eserciziario.html');
+      const nEs = existsSync(pagEs) ? (readFileSync(pagEs, 'utf8').match(/<li class="ez-es"/g) || []).length : 0;
+      const resto = anteprimaUnica ? (schede ? T.restoAnteprimaUnica(schede) : '') : T.resto(schede, daFare, nEs);
       const schedeGratis = anteprimaUnica ? linkSchedaGratis
         : nSchede > 0 ? `<p class="velo-gratis">${T.gratis(`${T.pref}/${materia}/${argomento}/esercizi-svolti`)}</p>` : '';
       const invito = `<div class="velo-blocco fine-anteprima"><p class="velo-sopra">${T.fine}</p><p class="velo-titolo">${T.titolo(nascoste)}</p>`

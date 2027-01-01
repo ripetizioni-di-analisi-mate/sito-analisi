@@ -14,6 +14,7 @@ import { courseUrl } from '../data/stem-usa/catalog.mjs';
 import { usContentCounts } from '../lib/stem-usa-banks';
 import { url } from '../lib/url';
 import { STUDIO_GUIDATO } from '../data/studio-guidato.mjs';
+import { eserciziarioDi, esercizi as eserciziE, nomeEserciziario } from '../lib/eserciziario';
 interface Props { lingua: Lingua; materia: string; usa?: boolean }
 const { lingua, materia, usa = false } = Astro.props;
 const t = T(lingua);
@@ -71,6 +72,16 @@ if (tabella) {
     gratis: es ? 'Enunciado y comprobación de la respuesta' : de ? "Aufgabenstellung und Antwortprüfung" : en ? 'Text and answer check' : 'Testo e verifica della risposta',
     completo: es ? `Incluye las soluciones de los ${dafare} ejercicios` : de ? `Zusätzlich die Lösungen aller ${dafare} Aufgaben` : en ? `Also the solutions of all ${dafare}` : `Anche le soluzioni dei ${dafare} esercizi`,
   });
+  // Eserciziario: è la parte più grande della materia, quindi sta nella tabella con il numero vero di esercizi.
+  const nEserciziario = m.argomenti.reduce((n, a) => { const e = eserciziarioDi(materia, a.slug, lingua); return n + (e ? eserciziE(e).length : 0); }, 0);
+  if (nEserciziario > 0) {
+    const nE = nEserciziario.toLocaleString(en ? 'en' : es ? 'es' : de ? 'de' : 'it', { useGrouping: 'always' });
+    confronto.push({
+      voce: nomeEserciziario(lingua),
+      gratis: es ? 'La primera parte de cada tema' : de ? 'Der erste Teil jedes Kapitels' : en ? 'The first part of each chapter' : 'La prima parte di ogni capitolo',
+      completo: es ? `Los ${nE} ejercicios, con los resultados` : de ? `Alle ${nE} Aufgaben mit Ergebnissen` : en ? `All ${nE} exercises, with the results` : `Tutti i ${nE} esercizi, con i risultati`,
+    });
+  }
   if (conSimulazione) confronto.push({
     voce: es ? 'Simulacro de examen' : de ? "Probeklausur" : en ? 'Mock exam' : "Simulazione d'esame",
     gratis: es ? 'Enunciados' : de ? "Aufgabenstellungen" : en ? 'The exam papers' : 'Le tracce',

@@ -20,6 +20,7 @@ import { BOCCONI } from '../data/bocconi.mjs';
 import { materiaL, sezioniL, link, vociL, T, type Lingua } from '../i18n';
 import { materia as materiaIt } from '../data/materie';
 import { nomiAllenamento } from '../lib/allenamento.mjs';
+import { eserciziarioDi, esercizi as eserciziE } from '../lib/eserciziario';
 import { conAccount } from '../data/con-account.mjs';
 import { BOCCONI_SEO_EN, GUIDE_DISCIPLINE, GUIDE_DISCIPLINE_EN } from '../data/seo-discipline';
 interface Props { lingua: Lingua; materia: string }
@@ -82,11 +83,13 @@ const nuova = lingua === 'it' || lingua === 'en';
 const guidata = nuova && Boolean(STUDIO_GUIDATO[materia]);
 const linguaPm = en ? 'en' : 'it';
 const verificabiliMateria = dafare.filter((v) => v.id.startsWith(`${materia}/`) && risultatoDi(v)).length;
+const nEserciziario = m.argomenti.reduce((n, a) => { const e = eserciziarioDi(materia, a.slug, lingua); return n + (e ? eserciziE(e).length : 0); }, 0);
 // Voci del riquadro «Accesso completo»: solo ciò che la materia contiene davvero.
 const incluso = [
   en ? 'Theory of every topic' : 'Teoria di tutti i capitoli',
   svolti.some((v) => v.id.startsWith(`${materia}/`)) && (en ? 'Worked examples, one step at a time' : 'Esercizi svolti, un passaggio alla volta'),
   !quizPerEsercitarsi && dafare.some((v) => v.id.startsWith(`${materia}/`)) && (verificabiliMateria > 0 ? (en ? 'Exercises, with answer checking' : 'Esercizi da fare, con verifica della risposta') : (en ? 'Exercises' : 'Esercizi da fare')),
+  nEserciziario > 0 && (en ? `Workbook, ${nEserciziario.toLocaleString('en')} exercises with results` : `Eserciziario, ${nEserciziario.toLocaleString('it', { useGrouping: 'always' })} esercizi con i risultati`),
   domandeMateria > 0 && (en ? 'Timed questions' : 'Domande a tempo'),
   domandeMateria > 0 && !quizPerEsercitarsi && nomeCompito,
   guidata && (en ? 'Guided study' : 'Studio guidato'),
