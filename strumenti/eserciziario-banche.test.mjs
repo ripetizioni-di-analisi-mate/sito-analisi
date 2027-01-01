@@ -156,3 +156,25 @@ test('Idraulica · peso specifico, densità, viscosità e cifre significative', 
   assert.equal(esempi[1].at(-3),T`a=\rho\cdot \nu\cdot h`);
   assert.equal(esempi[1].at(-2),T`a=(1000)\cdot (10^{-6})\cdot 2\,\mathrm{kg/s}`);
 });
+
+test('Statistica · code normali, correzione di Bonferroni e traduzione della decisione', async () => {
+  const banca = (await import('./eserciziario/corsi/statistica/test-di-ipotesi.mjs')).default;
+  for (const [lingua,dec,esito] of [['it','{,}','Non rifiutare'],['en','.','Do not reject'],['es','{,}','No rechazar']]) {
+    const parti = compilaBanca(banca,lingua).paragrafi;
+    const coda = parti.find(p=>p.slug==='decisione').guide[1];
+    const bonferroni = parti.find(p=>p.slug==='varianza').guide[1];
+    assert.equal(coda.passaggi.at(-1), 'p\\simeq 0'+dec+'0349');
+    assert.ok(bonferroni.passaggi.at(-1).includes('p_B=0'+dec+'063'));
+    assert.ok(bonferroni.passaggi.at(-1).includes(esito));
+  }
+});
+
+test('Statistica · intervalli, esiti multipli e precisione dei risultati', async () => {
+  const {inferenza} = await import('./eserciziario/inferenza.mjs');
+  const {risposta,intervallo} = inferenza({});
+  assert.equal(risposta('[I]',intervallo(-2.5,0.5)), 'I=[-3;\\,-2]');
+  assert.equal(risposta('[I]',intervallo(0,1/3)), 'I\\simeq [-0{,}3333;\\,0{,}3333]');
+  assert.equal(risposta('r n',[-0.00125,12]), '\\begin{gathered}r\\simeq -0{,}0013\\\\n=12\\end{gathered}');
+  assert.throws(()=>risposta('[I]',[20,10]));
+  assert.throws(()=>risposta('s',NaN));
+});
