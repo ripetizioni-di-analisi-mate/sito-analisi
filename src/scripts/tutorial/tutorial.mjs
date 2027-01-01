@@ -22,11 +22,9 @@ const lieve = matchMedia('(prefers-reduced-motion: reduce)');
 const leggi = () => { try { return JSON.parse(sessionStorage.getItem(CHIAVE)); } catch { return null; } };
 const salva = (s) => { try { s ? sessionStorage.setItem(CHIAVE, JSON.stringify(s)) : sessionStorage.removeItem(CHIAVE); } catch { /* senza memoria la guida resta nella pagina */ } };
 
-// Conteggi anonimi per la dashboard (elenco in src/data/tutorial-conteggi.mjs). Gli account GM li scarta il server;
-// le prove con ?tutorial=… non si contano.
-let origine = 'sola'; // come si è aperta la finestra: 'sola', 'indice' oppure 'prova'
+// Conteggi anonimi per la dashboard (elenco in src/data/tutorial-conteggi.mjs). Gli account GM li scarta il server.
+let origine = 'sola'; // come si è aperta la finestra: 'sola' oppure 'indice'
 function conta(evento, s) {
-  if ((s?.origine || origine) === 'prova') return;
   const m = s ? (s.daHome ? 'home' : s.materia) : materiaDellaPagina()?.materia || 'home';
   try { navigator.sendBeacon?.('/api/evento', new Blob([JSON.stringify({ e: `tu-${evento}`, m })], { type: 'application/json' })); } catch { /* il conteggio non ferma la guida */ }
 }
@@ -250,7 +248,7 @@ function avvia(scelta) {
   const m = materiaDellaPagina();
   const daHome = !m && !scelta;
   const s = m ? { ...m } : scelta ? { ...scelta } : { materia: MATERIA_ESEMPIO, nome: nomeInHome(MATERIA_ESEMPIO), capitolo: CAPITOLO_ESEMPIO[MATERIA_ESEMPIO] };
-  s.daHome = daHome; s.scelta = Boolean(m || scelta); s.n = 0; s.saltate = []; s.origine = origine;
+  s.daHome = daHome; s.scelta = Boolean(m || scelta); s.n = 0; s.saltate = [];
   salva(s); conta(origine === 'indice' ? 'avviato-indice' : 'avviato', s); vai(s, 1);
 }
 const nomeInHome = (slug) => document.querySelector(`li[data-materia="${slug}"] h3`)?.textContent.trim() || L.esempio;

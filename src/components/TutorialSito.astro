@@ -43,7 +43,8 @@ const linguaGuida = lingua === 'en' || lingua === 'es' ? lingua : 'it';
   if (leggi(sessionStorage, 'tutorial-sito')) {
     void carica().then((g) => g.riprendi()).catch(() => rad.classList.remove('tutorial-attesa'));
   } else if (prova && /^[abc]$/.test(prova)) {
-    void apri(prova, 'prova');
+    // L'indirizzo ?tutorial=… è anche quello della voce dell'Indice, quando si parte da una pagina senza materie.
+    void apri(prova, 'indice');
   } else if (regole.chi !== 'nessuno' && !leggi(localStorage, 'tutorial-visto')
     && (percorso === home || document.querySelector('[data-programma-materia]'))) {
     // Prima la scelta sui cookie, poi il tutorial; mai sopra un'altra finestra.
