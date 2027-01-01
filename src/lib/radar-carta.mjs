@@ -23,8 +23,28 @@ export const testi = {
       costanza: (n, t, giorni) => `Hai studiato ${n} ${n === 1 ? 'giorno' : 'giorni'} su ${giorni}. L’obiettivo è arrivare a ${t}.`,
     },
   },
+  es: {
+    voci: { teoria: 'Teoría', svolti: 'Ejercicios resueltos', dafare: 'Práctica', velocita: 'Rapidez', precisione: 'Precisión', costanza: 'Constancia' },
+    righe: { svolti: ['Ejercicios', 'resueltos'] },
+    abilita: 'Habilidades', argomenti: 'Temas', tue: 'Tus asignaturas', menu: 'Cambiar de asignatura',
+    bloccata: 'Asignatura bloqueada', sblocca: 'Desbloquear', apri: 'Abrir', studia: 'Estudiar',
+    comincia: 'Para empezar', prossimo: 'Siguiente tema', allena: 'Para practicar',
+    completo: 'Has completado el curso', ripassa: 'Repasar', quiz: 'Preguntas cronometradas',
+    nessuno: 'Todavía no hay datos', chiudi: 'Cerrar detalles',
+    errore: 'No se ha podido cargar tu progreso.', riprova: 'Volver a intentarlo',
+    media: 'Promedio de tu progreso en los apartados disponibles de teoría, ejercicios resueltos, ejercicios para practicar y preguntas.',
+    sfuma: 'El área del gráfico disminuye los días que no estudias esta asignatura y vuelve a crecer cuando retomas el estudio.',
+    spiega: {
+      teoria: (n, t) => `Has abierto ${n} de ${t} capítulos de teoría.`,
+      svolti: (n, t) => `Has consultado ${n} de ${t} fichas de ejercicios resueltos.`,
+      dafare: (n, t) => `Has resuelto ${n} de ${t} ejercicios con comprobación de la respuesta.`,
+      velocita: (n, t, giorni, secondi) => t ? `De tus ${t} respuestas correctas, has dado ${n} en un máximo de ${secondi} segundos.` : 'Verás tu rapidez después de la primera respuesta correcta.',
+      precisione: (n, t) => t ? `Has acertado ${n} de ${t} preguntas.` : 'Verás tu precisión después de responder a la primera pregunta.',
+      costanza: (n, t, giorni) => `Has estudiado ${n} de los últimos ${giorni} días. Tu objetivo es llegar a ${t}.`,
+    },
+  },
   de: {
-    voci: { teoria: 'Theorie', svolti: 'Gelöste Aufgaben', dafare: 'Übungen', velocita: 'Tempo', precisione: 'Genauigkeit', costanza: 'Regelmäßigkeit' },
+    voci: { teoria: 'Theorie', svolti: 'Gelöste Aufgaben', dafare: 'Übungen', velocita: 'Tempo', precisione: 'Präzision', costanza: 'Konstanz' },
     righe: { svolti: ['Gelöste', 'Aufgaben'] },
     abilita: 'Kompetenzen', argomenti: 'Themen', tue: 'Deine Fächer', menu: 'Fach wechseln',
     bloccata: 'Fach noch gesperrt', sblocca: 'Freischalten', apri: 'Öffnen', studia: 'Lernen',
@@ -39,7 +59,7 @@ export const testi = {
       svolti: (n, t) => `Du hast ${n} von ${t} ${t === 1 ? 'Aufgabenblatt' : 'Aufgabenblättern'} mit Lösungen angesehen.`,
       dafare: (n, t) => `Du hast ${n} von ${t} ${t === 1 ? 'Aufgabe' : 'Aufgaben'} mit automatischer Antwortprüfung gelöst.`,
       velocita: (n, t, giorni, secondi) => t ? `Du hast ${n} von ${t} richtigen Antworten innerhalb von ${secondi} Sekunden gegeben.` : 'Das Tempo wird nach deiner ersten richtigen Antwort angezeigt.',
-      precisione: (n, t) => t ? `Du hast ${n} von ${t} ${t === 1 ? 'Frage' : 'Fragen'} richtig beantwortet.` : 'Die Genauigkeit wird nach deiner ersten Antwort angezeigt.',
+      precisione: (n, t) => t ? `Du hast ${n} von ${t} ${t === 1 ? 'Frage' : 'Fragen'} richtig beantwortet.` : 'Die Präzision wird nach deiner ersten Antwort angezeigt.',
       costanza: (n, t, giorni) => `Du hast an ${n} der letzten ${giorni} Tage gelernt. Dein Ziel sind ${t} Tage.`,
     },
   },
@@ -107,7 +127,7 @@ function destinazione(materia, fatti, capitoli, chiave, pref) {
 
 export function modelloCarta({ materia, fatti, lingua, scheda, scelta, bloccata, giorni, secondi }) {
   const t = testi[lingua];
-  const pref = lingua === 'de' ? '/de' : lingua === 'en' ? '/en' : '';
+  const pref = lingua === 'it' ? '' : '/' + lingua;
   const base = pref + '/' + materia.s;
   const arg = scheda === 'argomenti';
   const capitoli = calcolaArgomenti(materia, fatti);

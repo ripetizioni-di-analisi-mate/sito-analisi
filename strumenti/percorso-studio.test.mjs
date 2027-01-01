@@ -60,6 +60,25 @@ test('un obiettivo incompleto valido ha precedenza e il prefisso inglese compare
   assert.equal(d.testo, 'Continue with the timed questions');
 });
 
+for (const [lingua, materia, titolo] of [['es', 'Análisis 1', 'Límites'], ['de', 'Analysis I', 'Grenzwerte']]) {
+  test(`Home e account in ${lingua} riprendono quiz, teoria e obiettivi nella lingua scelta`, () => {
+    const c = creaCatalogoStudio([
+      { slug: 'analisi-1', titolo: materia, attiva: true, argomenti: [{ slug: 'limiti', titolo }] },
+    ], { 'analisi-1': ['limiti'] }, lingua);
+    const sessione = { materia: 'analisi-1', argomento: 'limiti', titolo: 'Limiti', risposte: 3 };
+    const base = `/${lingua}/analisi-1/limiti/`;
+    const ripresa = ultimaSessioneStudio([sessione], c, lingua);
+    assert.equal(ripresa.titolo, titolo);
+    assert.equal(ripresa.materia, materia);
+    assert.equal(ripresa.href, base + 'domande');
+    assert.equal(ultimaSessioneStudio([{ ...sessione, risposte: 0 }], c, lingua).href, base + 'teoria');
+    for (const pref of ['', '/en', '/es', '/de']) {
+      assert.equal(destinazioneObiettivo({ link: pref + '/analisi-1/limiti/domande' }, c, lingua), base + 'domande');
+    }
+    assert.equal(prossimaAttivita({}, c, lingua).href, `/${lingua}/domande-a-tempo`);
+  });
+}
+
 test('una sessione non più pubblicata viene saltata senza creare pagine inesistenti', () => {
   const sessioni = [
     { materia: 'statistica', argomento: 'media' },

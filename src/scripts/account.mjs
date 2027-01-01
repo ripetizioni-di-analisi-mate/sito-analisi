@@ -2,7 +2,7 @@ import { accountTesti } from '../lib/account-testi.mjs';
 import { NOMI_VIDEO_DE } from '../data/offerte-de.mjs';
 import { NOMI_VIDEO_EN } from '../data/offerte-en.mjs';
 import { NOMI_VIDEO_ES } from '../data/offerte-es.mjs';
-import { caricaPercorsoStudio, destinazioneObiettivo, destinazioneSessione, leggiCatalogoStudio } from '../lib/percorso-studio.mjs';
+import { caricaPercorsoStudio, ultimaSessioneStudio, leggiCatalogoStudio } from '../lib/percorso-studio.mjs';
 import { stemmaSVG, rangoDi, nomeRango, stileRango } from '../../worker/stemmi.mjs';
 import { avviaRisultatiSalvati } from './orientamento-comune.mjs';
 import { ANTEPRIME_GM } from '../data/anteprime-gm.mjs';
@@ -122,10 +122,6 @@ export function avviaAccount(root) {
     }
     if (location.hash === '#videocorsi') root.querySelector('#videocorsi')?.scrollIntoView({ block: 'start' });
   }
-  function destinazione(ses) {
-    const d = destinazioneSessione(ses, catalogo, lingua);
-    return d ? { ...d, href: ses.risposte > 0 && d.domande ? d.domande : d.href } : null;
-  }
   function mostraPercorso(d) {
     const st = d.stato, rango = rangoDi(st.livello);
     const percentuale = Math.max(0, Math.min(100, Number(st.perc) || 0));
@@ -147,7 +143,7 @@ export function avviaAccount(root) {
       const giorni = Math.max(0, Math.round((new Date(esame.data + 'T12:00:00').getTime() - new Date().setHours(12, 0, 0, 0)) / 86400000));
       q('giorni-esame').textContent = numero(giorni);
       const a = elemento('a', '', fr ? 'Jours avant l’examen' : es ? 'Días para el examen' : de ? 'Tage bis zur Prüfung' : en ? 'Days to the exam' : 'Giorni all’esame');
-      a.href = `${pref}/${esame.materia}`; a.title = esame.titolo || '';
+      a.href = `${pref}/${esame.materia}`; a.title = catalogo[esame.materia]?.titolo || esame.titolo || '';
       etichetta.append(a);
     } else {
       q('giorni-esame').textContent = '—';
@@ -156,12 +152,13 @@ export function avviaAccount(root) {
       a.href = prima ? (prima.href || `${pref}/${prima.slug}`) : (pref || '/');
       etichetta.append(a);
     }
-    const sessioni = d.sessioni || [];
-    const ultima = sessioni.find((ses) => destinazione(ses));
-    if (ultima) {
-      const dest = destinazione(ultima);
-      q('ultima-materia').textContent = catalogo[ultima.materia].titolo;
-      q('ultimo-argomento').textContent = de || es || fr ? dest.titolo : `${dest.titolo}${ultima.risposte > 0 && dest.domande ? (en ? ' · Timed questions' : ' · Domande a tempo') : (en ? ' · Theory' : ' · Teoria')}`;
+    const dest = ultimaSessioneStudio(d.sessioni, catalogo, lingua);
+    if (dest) {
+      q('ultima-materia').textContent = dest.materia;
+      const sezione = dest.href === dest.domande
+        ? (de ? 'Fragen auf Zeit' : es ? 'Preguntas cronometradas' : en ? 'Timed questions' : 'Domande a tempo')
+        : (de ? 'Theorie' : es ? 'Teoría' : en ? 'Theory' : 'Teoria');
+      q('ultimo-argomento').textContent = fr || dest.titolo === dest.materia ? dest.titolo : `${dest.titolo} · ${sezione}`;
       q('riprendi-link').href = dest.href;
       q('riprendi-account').hidden = false;
     }

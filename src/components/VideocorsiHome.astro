@@ -2,31 +2,41 @@
 // Videocorsi in vista nella home (11/12/2026, versione B «elenco a righe» scelta da Carmine fra tre; dal 14/12/2026 in fondo alla pagina, dopo le aree):
 // anteprima per i soli GM fino al 26/12/2026, poi aperto a tutti i visitatori su indicazione di Carmine;
 // un riquadro con i cinque videocorsi, uno per riga, con lezioni, ore, materie del sito incluse e prezzo.
-import { MATERIE } from '../data/materie';
+import { link, materieL, type Lingua } from '../i18n';
 import { VIDEOCORSI, oreTotali, prezzoSeparato } from '../data/videocorsi';
-const nome = (s: string) => MATERIE.find((m) => m.slug === s)?.breve ?? s;
-const breveTitolo = (v: (typeof VIDEOCORSI)[number]) => v.titolo.replace(/^Videocorso di /, '');
+import { videocorsoDe } from '../data/videocorsi-de';
+import { videocorsoEs } from '../data/videocorsi-es';
+import { videocorsoEn } from '../data/videocorsi-en';
+interface Props { lingua: Exclude<Lingua, 'fr'> }
+const { lingua } = Astro.props;
+const materie = materieL(lingua);
+const nome = (s: string) => materie.find((m) => m.slug === s)?.breve ?? s;
+const testo = (it: string, en: string, es: string, de: string) => ({ it, en, es, de })[lingua];
+const breveTitolo = (v: (typeof VIDEOCORSI)[number]) => lingua === 'it'
+  ? v.titolo.replace(/^Videocorso di /, '')
+  : lingua === 'de' && v.slug === 'matematica-generale' ? 'Wirtschafts\u00admathematik'
+    : ({ en: videocorsoEn, es: videocorsoEs, de: videocorsoDe })[lingua](v).breve;
 const play = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2" fill="currentColor"/><path d="M8.2 6.4v7.2l5.6-3.6z" fill="#fff"/></svg>';
 ---
   <section class="vh vh-b" aria-labelledby="vh-b-titolo">
     <div class="vh-b-testa">
-      <h2 id="vh-b-titolo"><span class="vh-b-icona" set:html={play} /><span>Videocorsi di Carmine<small>video e PDF di ogni lezione</small></span></h2>
-      <a href="/videocorsi">Come funzionano</a>
+      <h2 id="vh-b-titolo"><span class="vh-b-icona" set:html={play} /><span>{testo('Videocorsi di Carmine', 'Carmine’s video courses', 'Cursos en vídeo de Carmine', 'Carmines Videokurse')}<small>{testo('video e PDF di ogni lezione', 'Videos and PDFs in Italian', 'Vídeos y PDF en italiano', 'Videos und PDFs auf Italienisch')}</small></span></h2>
+      <a href={link(lingua, '/videocorsi')}>{testo('Come funzionano', 'How it works', 'Cómo funcionan', 'So geht’s')}</a>
     </div>
     <ul class="vh-b-righe">
       {VIDEOCORSI.slice().sort((a, b) => Number(!!a.pacchettoDi) - Number(!!b.pacchettoDi)).map((v) => (
         <li style={`--vc: ${v.colore}`} data-video={v.slug}>
-          <a href={`/videocorsi/${v.slug}`}>
-            <span class="vh-b-nome">{breveTitolo(v)}{v.pacchettoDi && <em>insieme</em>}</span>
-            <span class="vh-b-dati">{v.lezioni} lezioni · circa {oreTotali(v)} ore</span>
+          <a href={link(lingua, '/videocorsi/' + v.slug)}>
+            <span class="vh-b-nome">{breveTitolo(v)}{v.pacchettoDi && <em>{testo('insieme', 'bundle', 'paquete', 'Paket')}</em>}</span>
+            <span class="vh-b-dati">{v.lezioni} {testo('lezioni · circa', 'lessons · about', 'clases · unas', 'Lektionen · ca.')} {oreTotali(v)} {testo('ore', 'hours', 'horas', 'Stunden')}</span>
             <span class="vh-b-incl">{v.sblocca.map((s) => <span>{nome(s)}</span>)}</span>
-            <span class="vh-b-prezzo">{v.prezzo} €{v.pacchettoDi && <small>invece di {prezzoSeparato(v)} €</small>}</span>
+            <span class="vh-b-prezzo">{v.prezzo} €{v.pacchettoDi && <small>{testo('invece di', 'instead of', 'en lugar de', 'statt')} {prezzoSeparato(v)} €</small>}</span>
             <span class="vh-b-freccia" aria-hidden="true">›</span>
           </a>
         </li>
       ))}
     </ul>
-    <p class="vh-b-nota">Con ogni videocorso le materie indicate si sbloccano sul sito.</p>
+    <p class="vh-b-nota">{testo('Con ogni videocorso le materie indicate si sbloccano sul sito.', 'Each video course unlocks the subjects listed alongside it on this site.', 'Cada curso en vídeo desbloquea las asignaturas indicadas en la web.', 'Jeder Videokurs schaltet die angegebenen Fächer auf der Website frei.')}</p>
   </section>
 
 <style>
@@ -51,6 +61,8 @@ const play = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10
   .vh-b-nome em { font-style: normal; font-family: var(--ui); font-size: 0.72rem; font-weight: 700; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 99px; background: var(--bronzo-fondo); color: var(--bronzo); vertical-align: 0.12rem; }
   .vh-b-dati { font-size: 0.86rem; color: var(--inchiostro-2); }
   .vh-b-incl { display: flex; gap: 0.25rem; flex-wrap: wrap; justify-content: flex-end; }
+  .vh-b-incl, .vh-b-nome, .vh-b-dati, .vh-b h2 { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+  .vh-b-icona { flex-shrink: 0; }
   .vh-b-incl span { font-size: 0.74rem; font-weight: 600; padding: 0.06rem 0.45rem; border-radius: 99px; color: var(--vc); background: color-mix(in srgb, var(--vc) 10%, white); }
   .vh-b-prezzo { font-weight: 700; font-size: 1.05rem; text-align: right; min-width: 4.2rem; }
   .vh-b-prezzo small { display: block; font-size: 0.72rem; font-weight: 600; color: #2e7d4f; }

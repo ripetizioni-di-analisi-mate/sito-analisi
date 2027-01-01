@@ -16,7 +16,6 @@ import ProgrammaMateria from '../components/ProgrammaMateria.astro';
 import { STUDIO_GUIDATO } from '../data/studio-guidato.mjs';
 import NotaSuperiori from '../components/NotaSuperiori.astro';
 import { TOLC } from '../data/tolc.mjs';
-import NotaTolcI from '../components/NotaTolcI.astro';
 import { BOCCONI } from '../data/bocconi.mjs';
 import { materiaL, sezioniL, link, vociL, T, type Lingua } from '../i18n';
 import { materia as materiaIt } from '../data/materie';
@@ -112,7 +111,6 @@ const giaVideo = video ? [video.slug, ...VIDEOCORSI.filter((p) => p.pacchettoDi?
   {/* L'introduzione resta anche nella pagina nuova dei GM (richiesta di Carmine del 14/11 sera). */}
   <p class="sommario">{m.descrizione}</p>
   {materia === 'analisi-3' && (lingua === 'it' || lingua === 'en') && <NotaAnalisi3 lingua={lingua} />}
-  {confTolc && lingua === 'it' && <NotaTolcI materia={materia} capitoli={m.argomenti.length} domande={domandeMateria} schede={svolti.filter((v) => v.id.startsWith(`${materia}/`)).length} />}
   {gruppo === 'Superiori' && <div class:list={{ 'vista-classica': nuova }}><NotaSuperiori lingua={lingua} /></div>}
   {semestreFiltro && materia !== 'matematica-semestre-filtro' && <NotaSemestreFiltro lingua={lingua} materia={materia} />}
   {materia.endsWith('-semestre-filtro') && <BasiSemestreFiltro lingua={lingua} materia={materia} />}
@@ -283,18 +281,6 @@ const giaVideo = video ? [video.slug, ...VIDEOCORSI.filter((p) => p.pacchettoDi?
         el.querySelector('.progresso-barra i').style.width = `${Math.round(media * 100)}%`;
         el.hidden = false;
       }
-    }).catch(() => {});
-  })();
-</script>
-
-<script is:inline>
-  // Con l'account: quante domande ci sono da ripassare oggi in questa materia.
-  (() => {
-    const el = document.querySelector('.conta-ripasso');
-    if (!el || !document.documentElement.classList.contains('collegato')) return;
-    fetch('/api/ripasso').then((r) => (r.ok ? r.json() : null)).then((d) => {
-      const n = d && (d.oggi || []).find((x) => x.materia === el.dataset.materia)?.n;
-      if (n) el.textContent = ` (${n})`;
     }).catch(() => {});
   })();
 </script>

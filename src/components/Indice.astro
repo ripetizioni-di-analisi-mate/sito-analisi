@@ -1,4 +1,5 @@
 ---
+import { STUDIO_GUIDATO } from '../data/studio-guidato.mjs';
 import { TUTORIAL } from '../data/tutorial.mjs';
 import { percorsoGuida } from '../data/guida-esame.mjs';
 import { materieL, materiaL, sezioniL, gruppiL, link, T, type Lingua, blocchiGruppo } from '../i18n';
@@ -26,6 +27,19 @@ const { materia, argomento, sezione, lingua = 'it', usa = false } = Astro.props;
 const t = T(lingua);
 const qui = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const m = materia ? (usa ? materiaUsa(materia) : materiaL(lingua, materia)) : undefined;
+const etichetta = (it: string, en: string, es: string, de: string) =>
+  lingua === 'de' ? de : lingua === 'es' ? es : lingua === 'en' ? en : it;
+const quiz = etichetta('Domande a tempo', 'Timed questions', 'Preguntas cronometradas', 'Fragen auf Zeit');
+const guidato = etichetta('Studio guidato', 'Guided study', 'Estudio guiado', 'Geführtes Lernen');
+const strumenti = [
+  ['/domande-a-tempo', quiz],
+  ['/formulari', etichetta('Formulari', 'Formula sheets', 'Formularios', 'Formelsammlungen')],
+  ['/teoremi', etichetta('Teoremi', 'Theorems', 'Teoremas', 'Sätze')],
+  ['/definizioni', etichetta('Definizioni', 'Definitions', 'Definiciones', 'Definitionen')],
+  ['/livelli-e-punti', etichetta('Livelli e punti', 'Levels and points', 'Niveles y puntos', 'Stufen und Punkte')],
+  ['/duelli', etichetta('Sfide e duelli', 'Challenges and duels', 'Retos y duelos', 'Herausforderungen und Duelle')],
+  ['/lega', etichetta('Lega della settimana', 'Weekly league', 'Liga semanal', 'Wochenliga')],
+];
 const de = lingua === 'de';
 const es = lingua === 'es';
 const fr = lingua === 'fr';
@@ -106,27 +120,21 @@ const regoleVideo = VIDEOCORSI.map((v) => `html[data-materie~="${chiaveVideo(v.s
       <li><a class="voce-materia" href={de ? '/de/pacchetti' : es ? '/es/pacchetti' : '/pacchetti?lingua=it'} hreflang={de ? 'de' : es ? 'es' : 'it'}>{fr ? 'Offres groupées et réductions (en italien)' : es ? 'Paquetes y descuentos' : 'Pakete und Rabatte'}</a></li>
     </ol>
   </div>}
-  {de && <details class="indice-gruppo">
-    <summary class="indice-materia">Lernhilfen</summary>
+  {!usa && !fr && <details class="indice-gruppo" data-strumenti-studio>
+    <summary class="indice-materia">{etichetta('Strumenti di studio', 'Study tools', 'Herramientas de estudio', 'Lernhilfen')}</summary>
     <ol class="indice-materie">
-      <li><a class="voce-materia" href="/de/domande-a-tempo">Fragen auf Zeit</a></li>
-      <li><a class="voce-materia" href="/de/formulari">Formelsammlungen</a></li>
-      <li><a class="voce-materia" href="/de/livelli-e-punti">Stufen und Punkte</a></li>
-      <li><a class="voce-materia" href="/de/lega">Wochenliga</a></li>
-      <li><a class="voce-materia" href="/de/duelli">Duelle</a></li>
+      <li data-solo-sessione><a class="voce-materia" href={home + '#abilita'}>{etichetta('Le mie abilità', 'My skills', 'Mis habilidades', 'Meine Fähigkeiten')}</a></li>
+      {strumenti.map(([path, nome]) => <li><a class="voce-materia" href={link(lingua, path)}>{nome}</a></li>)}
+      {!m && <li><details class="indice-sottogruppo">
+        <summary>{guidato}</summary>
+        <ol class="indice-materie">
+          {MATERIE.filter(x => x.attiva && Object.hasOwn(STUDIO_GUIDATO, x.slug)).map(x =>
+            <li><a class="voce-materia" href={link(lingua, '/studio-guidato/' + x.slug)}>{x.titolo}</a></li>)}
+        </ol>
+      </details></li>}
     </ol>
   </details>}
-  {es && <details class="indice-gruppo">
-    <summary class="indice-materia">Herramientas de estudio</summary>
-    <ol class="indice-materie">
-      <li><a class="voce-materia" href="/es/domande-a-tempo">Preguntas cronometradas</a></li>
-      <li><a class="voce-materia" href="/es/formulari">Formularios</a></li>
-      <li><a class="voce-materia" href="/es/livelli-e-punti">Niveles y puntos</a></li>
-      <li><a class="voce-materia" href="/es/lega">Liga semanal</a></li>
-      <li><a class="voce-materia" href="/es/duelli">Duelos</a></li>
-    </ol>
-  </details>}
-  {m && localizzato ? (
+  {m && fr ? (
     <>
       <div class="indice-blocco-materia" data-indice-materia={m.slug}>
         <a class="indice-indietro" href={link(lingua, '/')} data-indice-catalogo data-torna={fr ? `Retour à ${m.titolo}` : es ? `Volver a ${m.titolo}` : `Zurück zu ${m.titolo}`}>{fr ? 'Toutes les matières' : es ? 'Todas las asignaturas' : 'Alle Fächer'}</a>
@@ -138,10 +146,12 @@ const regoleVideo = VIDEOCORSI.map((v) => `html[data-materie~="${chiaveVideo(v.s
     </>
   ) : m ? (
     <div class="indice-blocco-materia" data-indice-materia={m.slug}>
-      <a class="indice-indietro" href={home} data-indice-catalogo data-torna={lingua === 'en' ? `Back to ${m.titolo}` : `Torna a ${m.titolo}`}>{lingua === 'en' ? 'All subjects' : 'Tutte le materie'}</a>
+      <a class="indice-indietro" href={home} data-indice-catalogo data-torna={etichetta(`Torna a ${m.titolo}`, `Back to ${m.titolo}`, `Volver a ${m.titolo}`, `Zurück zu ${m.titolo}`)}>{etichetta('Tutte le materie', 'All subjects', 'Todas las asignaturas', 'Alle Fächer')}</a>
       <p class="indice-materia indice-materia-corrente">
         <a href={hrefMateria(m.slug)}>{m.titolo}</a>
       </p>
+      {!usa && Object.hasOwn(STUDIO_GUIDATO, m.slug) &&
+        <a class="voce-materia" data-studio-guidato href={link(lingua, '/studio-guidato/' + m.slug)}>{guidato}</a>}
       <ol class="indice-percorso-capitoli" data-usa-course-nav={usa || undefined}>
         {m.argomenti.map((a, i) => {
           const corrente = a.slug === argomento;
@@ -156,7 +166,7 @@ const regoleVideo = VIDEOCORSI.map((v) => `html[data-materie~="${chiaveVideo(v.s
                   <li><a href={hrefArgomento(m.slug, a.slug, 'eserciziario')} class:list={{ attiva: corrente && sezione === 'eserciziario' }} aria-current={corrente && sezione === 'eserciziario' ? 'page' : undefined}>{nomeEserciziario(lingua)}</a></li>
                 )}
                 {conDomande.has(a.slug) && (
-                  <li><a href={hrefArgomento(m.slug, a.slug, 'domande')} class:list={{ attiva: corrente && sezione === 'domande' }}>{lingua === 'en' ? 'Timed questions' : 'Domande a tempo'}</a></li>
+                  <li><a href={hrefArgomento(m.slug, a.slug, 'domande')} class:list={{ attiva: corrente && sezione === 'domande' }}>{quiz}</a></li>
                 )}
               </ol>
             </li>
@@ -178,10 +188,10 @@ const regoleVideo = VIDEOCORSI.map((v) => `html[data-materie~="${chiaveVideo(v.s
           <li class:list={['indice-prove', { corrente: ripassoCorrente }]}>
             <button type="button" class="argomento" aria-expanded={ripassoCorrente ? 'true' : 'false'} data-apri-argomento><span class="tappa-nome">{nomiProve.ripasso}</span></button>
             <ol class:list={{ aperta: ripassoCorrente }}>
-              <li><a href={hrefArgomento(m.slug, RIPASSO, 'domande')} class:list={{ attiva: argomento === RIPASSO }}>{lingua === 'en' ? 'Review questions' : 'Domande di ripasso'}</a></li>
+              <li><a href={hrefArgomento(m.slug, RIPASSO, 'domande')} class:list={{ attiva: argomento === RIPASSO }}>{etichetta('Domande di ripasso', 'Review questions', 'Preguntas de repaso', 'Wiederholungsfragen')}</a></li>
               {hrefBocconi && <li><a href={link(lingua, hrefBocconi + '#diagnostico')}>{nomiProve.diagnostico}</a></li>}
               {m.eserciziDaFare !== false && <li><a href={hrefBocconi ? link(lingua, hrefBocconi + '#simulazioni') : usa ? url(courseUrl(m.slug) + '/simulazione') : link(lingua, `/${m.slug}/simulazione`)} class:list={{ attiva: sezione === 'simulazione' && !hrefBocconi }}>{nomiProve.simulazione}</a></li>}
-              <li class="solo-collegati" data-usa-content={simulazioneUsa || undefined}><a href={hrefArgomento(m.slug, RIPASSO_OGGI, 'domande')} class:list={{ attiva: argomento === RIPASSO_OGGI }}>{lingua === 'en' ? 'Today’s review' : 'Ripasso di oggi'}</a></li>
+              <li class="solo-collegati" data-usa-content={simulazioneUsa || undefined}><a href={hrefArgomento(m.slug, RIPASSO_OGGI, 'domande')} class:list={{ attiva: argomento === RIPASSO_OGGI }}>{etichetta('Ripasso di oggi', 'Today’s review', 'Repaso de hoy', 'Heutige Wiederholung')}</a></li>
             </ol>
           </li>
         )}

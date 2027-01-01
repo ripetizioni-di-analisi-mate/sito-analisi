@@ -10,10 +10,13 @@
 // Lo Studio guidato funziona solo dove ci sono le domande classificate (STUDIO_GUIDATO); altrove «In preparazione».
 // Versione E (16/11/2026, scelta di Carmine fra sei varianti): riquadro dell'anteprima gratuita in cima (azione principale,
 // con «Sblocca tutto» e «Copre il tuo esame?»), Studio guidato sotto; nei capitoli la Teoria è la prima delle quattro voci.
-// Vale anche per le pagine inglesi (prop lingua); lo Studio guidato e la compatibilità restano in italiano.
+// Il programma condivide le azioni di studio e i relativi criteri di disponibilità nelle quattro lingue.
 import NotaBocconi from './NotaBocconi.astro';
+import NotaTolcI from './NotaTolcI.astro';
 import { nomeEserciziario, haEserciziario, eserciziarioDi, esercizi as eserciziE } from '../lib/eserciziario';
 import { BOCCONI } from '../data/bocconi.mjs';
+import { TOLC } from '../data/tolc.mjs';
+import { link } from '../i18n';
 
 interface Argomento { slug: string; titolo: string; riassunto?: string; pronto: boolean; svolti: number; dafare: number; verificabili: number; domande: number }
 interface Props {
@@ -35,7 +38,6 @@ interface Props {
 }
 const { materia, titolo, argomenti, prezzo, anteprima, sblocca, compatibilita, studioGuidato, incluso, ripasso, teoremi, inArrivo = [], lingua = 'it', linguaDomande = lingua } = Astro.props;
 const en = lingua === 'en';
-// Testi della pagina nelle due lingue (16/11/2026: la versione E vale anche in inglese).
 const de = lingua === 'de';
 const es = lingua === 'es';
 const L = de ? {
@@ -106,6 +108,9 @@ const nEserciziario = (slug: string) => haEserciziario(materia, slug, lingua) ? 
 const href = (slug: string, sezione: string) => `${sezione === 'domande' && linguaDomande === 'it' ? '' : pre}/${materia}/${slug}/${sezione}`;
 ---
 <div class:list={['pm', { 'pm-en': en, 'pm-es': es, 'pm-de': de }]} data-programma-materia={materia} data-lingua={lingua}>
+  {Object.hasOwn(TOLC, materia) && <NotaTolcI materia={materia as keyof typeof TOLC} lingua={lingua} capitoli={argomenti.length}
+    domande={argomenti.reduce((n, a) => n + a.domande, 0)}
+    schede={argomenti.reduce((n, a) => n + a.svolti, 0)} />}
   {/* Versione E (16/11/2026, scelta di Carmine): l'anteprima gratuita è l'azione principale e raccoglie anche
       «Sblocca tutto» e «Copre il tuo esame?». Chi ha la materia vede al suo posto «Accesso completo attivo». */}
   {prezzo && (
@@ -135,13 +140,14 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
     </div>
   )}
 
-  {materia === BOCCONI.slug && !es && !de ? <NotaBocconi lingua={lingua} /> : <section class="pm-sg">
+  {materia === BOCCONI.slug && <NotaBocconi lingua={lingua} />}
+  <section class="pm-sg">
     <span class="pm-sg-ic" set:html={I.mirino} />
     <h2>{L.sg}</h2>
     <button type="button" class="pm-info" aria-expanded="false" aria-controls="pm-sg-info" aria-label={L.sgInfo} title={L.sgInfoBreve} data-pm-info set:html={I.info}></button>
     <p>{L.sgFrase}</p>
     {studioGuidato
-      ? <a class="pm-btn" href={`${lingua === 'en' ? '/en' : de ? '/de' : es ? '/es' : ''}/studio-guidato/${materia}`}>{L.sgInizia}<span set:html={I.freccia} /></a>
+      ? <a class="pm-btn" href={link(lingua, `/studio-guidato/${materia}`)}>{L.sgInizia}<span set:html={I.freccia} /></a>
       : <span class="pm-btn pm-btn-off">{L.sgPrep}</span>}
     <ol class="pm-sg2" id="pm-sg-info" hidden>
       <li><span set:html={I.matita} /><span class="pm-lungo">{L.passi[0][0]}</span><span class="pm-corto">{L.passi[0][1]}</span></li>
@@ -150,7 +156,7 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
       <li class="pm-fr" aria-hidden="true" set:html={I.freccia} />
       <li><span set:html={I.percorso} /><span class="pm-lungo">{L.passi[2][0]}</span><span class="pm-corto">{L.passi[2][1]}</span></li>
     </ol>
-  </section>}
+  </section>
 
   <div class="pm-ph-riga">
     <h2 class="pm-ph" id="programma">{L.programma}</h2>
@@ -193,7 +199,7 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
         <div class="pm-voci">
           <a class="pm-v" href={ripasso.href}><span class="pm-vr"><span set:html={I.domande} /><span class="pm-vn">{L.ripassoV}</span><span class="pm-vc">{ripasso.domande}</span><span set:html={I.avanti} /></span></a>
           {ripasso.simulazione && <a class="pm-v" href={ripasso.simulazione.href}><span class="pm-vr"><span set:html={I.foglio} /><span class="pm-vn">{ripasso.simulazione.titolo}</span><span set:html={I.avanti} /></span></a>}
-          <a class="pm-v solo-collegati" href={ripasso.oggi} hidden><span class="pm-vr"><span set:html={I.svolti} /><span class="pm-vn">{L.oggi}</span><span set:html={I.avanti} /></span></a>
+          <a class="pm-v solo-collegati" href={ripasso.oggi}><span class="pm-vr"><span set:html={I.svolti} /><span class="pm-vn">{L.oggi}</span><span class="pm-vc" data-pm-ripasso></span><span set:html={I.avanti} /></span></a>
         </div>
       </li>
     )}
@@ -326,12 +332,13 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
   .pm-vr { display: flex; align-items: center; gap: .4rem; font-size: .84rem; line-height: 1.2; }
   .pm-vr > span:first-child { color: var(--azione); font-size: .95rem; }
   .pm-vr > span:last-child { color: var(--inchiostro-2); font-size: .8rem; }
-  .pm-vn { flex: 1; }
-  .pm-vc { color: var(--inchiostro-2); font-size: .82rem; font-variant-numeric: tabular-nums; }
+  .pm-vn { flex: 1; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+  .pm-vc { color: var(--inchiostro-2); font-size: .82rem; font-variant-numeric: tabular-nums; text-align: end; }
+  .pm-perc h3, .pm-cp p, .pm-dlg h2 { overflow-wrap: anywhere; hyphens: auto; }
   .pm-v:hover .pm-vn { color: var(--azione); text-decoration: underline; text-underline-offset: 3px; }
   .pm-barra { display: block; height: 3px; border-radius: 2px; background: var(--riga); overflow: hidden; }
   .pm-barra i { display: block; width: 0; height: 100%; border-radius: 2px; background: var(--azione); transition: width .4s ease-out; }
-  .pm-v.solo-collegati[hidden] { display: none; }
+  .pm-v.solo-collegati { display: none; }
   html.collegato .pm-v.solo-collegati { display: flex; }
   .pm-dopo { margin: 1rem 0 0; font-size: .9rem; display: flex; gap: .8rem; flex-wrap: wrap; color: var(--inchiostro-2); }
   .pm-dopo a { color: var(--azione); font-weight: 600; }
@@ -361,15 +368,17 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
     .pm-lungo { display: none; } .pm-corto { display: inline; }
     .pm-sg { gap: .3rem .55rem; padding: .4rem .45rem .4rem .8rem; }
     .pm-sg-ic { font-size: 1.15rem; }
-    .pm-sg h2 { flex: 1 1 auto; min-width: 0; font-size: 1.05rem; } .pm-sg p { display: none; }
+    .pm-sg h2 { flex: 1 1 auto; font-size: 1.05rem; white-space: normal; } .pm-sg p { display: none; }
     .pm-btn { height: 2.5rem; padding: 0 .9rem; font-size: .88rem; }
-    .pm-sg2 { flex-wrap: nowrap; gap: .45rem; padding: .45rem 0 .1rem; font-size: .8rem; }
+    .pm-sg2 { gap: .45rem; padding: .45rem 0 .1rem; font-size: .8rem; }
     .pm-sg2 li { gap: .3rem; }
     .pm-az { flex-direction: column; align-items: stretch; gap: 0; margin-top: .25rem; font-size: .82rem; }
     .pm-link { flex: none; flex-wrap: nowrap; gap: 0 1.1rem; }
     .pm-link a { min-height: 2.5rem; gap: .3rem; }
     .pm-az .pm-sblocca { align-self: flex-start; min-height: 2.5rem; }
-    .pm-esame .esame-materia { font-size: .82rem; min-height: 2.5rem; flex-wrap: nowrap; gap: .3rem; }
+    .pm-esame .esame-materia { font-size: .82rem; min-height: 2.5rem; gap: .3rem; }
+    .pm-esame .esame-materia:has(.esame-modulo:not([hidden])) { flex-wrap: wrap; padding-bottom: .5rem; }
+    .pm-esame .esame-modulo { min-width: 0; }
     .pm-esame .esame-materia:not(.con-data) .esame-titolo, .pm-esame .esame-testo { display: none !important; }
     .pm-esame .esame-apri { font-size: 0; margin: 0; text-decoration: none; color: var(--inchiostro); }
     .pm-esame .esame-apri::after { content: 'Data d’esame'; font-size: .82rem; }
@@ -385,16 +394,18 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
     .pm-ph { font-size: 1.35rem; }
     .pm-perc > li { position: relative; grid-template-columns: 1.8rem minmax(0, 1fr); gap: .45rem .6rem; padding: .85rem 0; }
     .pm-num { font-size: 1.05rem; padding-top: .1rem; }
-    .pm-perc h3 { font-size: 1.08rem; padding-right: 5.2rem; }
+    .pm-perc h3 { font-size: 1.08rem; }
+    .pm-perc li:has(.pm-stato:not([hidden])) h3 { padding-right: 5.2rem; }
+    .pm-de .pm-perc li:has(.pm-stato:not([hidden])) h3 { padding-right: 7rem; }
     .pm-cp p { font-size: .9rem; line-height: 1.4; }
     /* Voci con il nome intero: affiancate finché ci stanno, poi a capo. */
-    .pm-voci { grid-column: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.2rem, 1fr)); gap: .55rem .8rem; padding-top: .1rem; }
+    .pm-voci { grid-column: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9.2rem, 100%), 1fr)); gap: .55rem .8rem; padding-top: .1rem; }
     .pm-voci .pm-lungo { display: inline; } .pm-voci .pm-corto { display: none; }
     .pm-v { min-width: 0; }
     .pm-vr { font-size: .76rem; gap: .25rem; }
     .pm-vr > span:last-child:has(> svg) { display: none; }
-    .pm-vn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .pm-vc { font-size: .72rem; white-space: nowrap; }
+    .pm-vn { white-space: normal; }
+    .pm-vc { font-size: .72rem; max-width: 50%; }
     .pm-stato { position: absolute; top: 1rem; right: 0; font-size: .72rem; }
     .pm-perc > li > .pm-stato-prep { grid-column: auto; }
     .pm-fine .pm-voci { grid-template-columns: 1fr; gap: .5rem; }
@@ -406,9 +417,17 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
     .pm-ap-az { grid-column: 1 / -1; gap: .2rem 1rem; }
     .pm-ap-btn { width: 100%; justify-content: center; }
     .pm-ap-sec { font-size: .84rem; }
+    .pm-ap-compat, .pm-sblocca, .pm-ap-btn { white-space: normal; }
     .pm-de .pm-esame .esame-apri::after { content: 'Prüfungstermin'; }
     .pm-es .pm-esame .esame-apri::after { content: 'Fecha del examen'; }
     .pm-en .pm-esame .esame-apri::after { content: 'Exam date'; }
+  }
+  @media (max-width: 29rem) {
+    .pm-sg .pm-btn { flex-basis: 100%; justify-content: center; margin-inline: auto; }
+    .pm-sg .pm-btn-off { flex-basis: auto; margin: 0; }
+    .pm-sg2 { gap: .3rem; }
+    .pm-sg2 li:not(.pm-fr) { flex: 1; min-width: 0; display: grid; justify-items: center; text-align: center; overflow-wrap: anywhere; }
+    .pm-sg2 li > span { min-width: 0; }
   }
   @media (prefers-reduced-motion: reduce) { .pm-oro { animation: none; } .pm-barra i { transition: none; } }
 </style>
@@ -457,6 +476,13 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
     spostaEsame();
     // Con l'account: avanzamento di ogni argomento (stessi dati della vista classica, /api/progressi).
     if (!document.documentElement.classList.contains('collegato')) continue;
+    const oggi = box.querySelector<HTMLElement>('[data-pm-ripasso]');
+    if (oggi) {
+      fetch('/api/ripasso').then((r) => r.ok ? r.json() : null).then((d) => {
+        const n = d?.oggi?.find((x: { materia: string }) => x.materia === materia)?.n;
+        if (n) oggi.textContent = String(n);
+      }).catch(() => {});
+    }
     fetch(`/api/progressi?materia=${encodeURIComponent(materia)}`, { credentials: 'same-origin' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
