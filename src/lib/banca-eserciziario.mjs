@@ -316,6 +316,16 @@ export const BANCHE_DE = new Set([
   'tolc-i/inglese',
   'tolc-i/logica',
   'tolc-i/trigonometria-e-statistica',
+  'tolc-e/comprensione-verbale',
+  'tolc-e/equazioni-disequazioni-e-sistemi',
+  'tolc-e/esponenziali-e-logaritmi',
+  'tolc-e/funzioni-e-grafici',
+  'tolc-e/geometria-analitica',
+  'tolc-e/geometria-piana-e-solida',
+  'tolc-e/inglese',
+  'tolc-e/logica',
+  'tolc-e/numeri-percentuali-potenze-e-radici',
+  'tolc-e/polinomi-e-calcolo-letterale',
 ]);
 
 // Sorgenti comuni alle edizioni. La numerazione riparte a ogni capitolo.
