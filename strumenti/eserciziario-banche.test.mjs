@@ -282,3 +282,48 @@ test('Quinto anno · grafici localizzati, derivata inversa e ottimizzazione',asy
     }
   }
 });
+
+test('Fisica del primo anno · scale, versi e limiti di validità nelle tre lingue',async()=>{
+  for(const [capitolo,id,risultato] of [
+    ['proporzionalita-e-grafici','scale','x=37{,}5\\,\\mathrm{mm}'],
+    ['vettori','moduli','s_y=-35\\,\\mathrm{m}'],
+    ['forze','limiti','x=12\\,\\mathrm{cm}']
+  ]){
+    const banca=(await import('./eserciziario/corsi/fisica-superiori-1/'+capitolo+'.mjs')).default;
+    for(const lingua of ['it','en','es']){
+      const parti=compilaBanca(banca,lingua).paragrafi;
+      const figure=parti.flatMap(p=>p.gruppi).map(g=>g.schema).filter(Boolean);
+      assert.ok(new Set(figure.map(s=>s.titolo)).size>=5);
+      for(const s of figure){
+        const t={it:s.titolo,en:s.titoloEn,es:s.titoloEs}[lingua];
+        const html=struttura({...s,spagnolo:lingua==='es'},lingua==='en');
+        assert.ok(t && html.includes('aria-label="'+t+'"') && html.includes('<figcaption>'+t+'</figcaption>'));
+      }
+      const p=parti.find(p=>p.slug===id);
+      assert.equal(p.guide.at(-1).passaggi.at(-1),lingua==='en'?risultato.replace('{,}','.'):risultato);
+      if(capitolo==='forze'){
+        const risultati=p.gruppi.at(-1).esercizi.map(e=>e.r);
+        assert.equal(risultati.filter(r=>r.includes('<')).length,3);
+        assert.ok(risultati.includes('x=9\\,\\mathrm{cm}'));
+      }
+    }
+  }
+});
+
+test('Le due coppie disegnate sulla barra hanno momenti di segno opposto',async()=>{
+  const banca=(await import('./eserciziario/corsi/fisica-superiori-1/equilibrio-corpo-rigido.mjs')).default;
+  const p=compilaBanca(banca).paragrafi.find(p=>p.slug==='coppie');
+  for(const {schema:s} of p.gruppi.slice(1)){
+    const nodi=new Map(s.nodi.split(';').map(r=>r.split(',')).map(([n,x])=>[n,Number(x)]));
+    const giu=new Map(s.forze.split(';').map(r=>r.split(',')).map(([n,,dy,f])=>{
+      assert.ok(Number(dy)<0);
+      return [f,nodi.get(n)??Number(n.split(' ')[0])];
+    }));
+    const su=new Map(s.frecce.split(';').map(r=>r.split(',')).map(([x,y,,fine,f])=>{
+      assert.ok(Number(fine)>Number(y));
+      return [f,Number(x)];
+    }));
+    assert.ok(su.get('F')>giu.get('F'));
+    assert.ok(su.get('G')<giu.get('G'));
+  }
+});
