@@ -39,7 +39,7 @@ function righe(testi) {
     return f.length===1 ? f[0] : t`\begin{gathered}${f.join(t`\\`)}\end{gathered}`;
   });
 }
-const istruzioni = lingue('Rispondi alle domande. Per le affermazioni indica se il testo la conferma, la smentisce o lascia la questione aperta.|Answer the questions. For each statement, decide whether the text supports it, contradicts it or leaves it open.|Responde a las preguntas. Para cada afirmación, decide si el texto la confirma, la contradice o deja la cuestión abierta.|Beantworte die Fragen. Entscheide bei jeder Aussage, ob der Text sie bestätigt, ihr widerspricht oder die Frage offenlässt.');
+const istruzioni = lingue('Rispondi alle domande. Per ogni affermazione indica se il testo la conferma, la smentisce o lascia la questione aperta.|Answer the questions. For each statement, decide whether the text supports it, contradicts it or leaves it open.|Responde a las preguntas. Para cada afirmación, decide si el texto la confirma, la contradice o deja la cuestión abierta.|Beantworte die Fragen. Entscheide bei jeder Aussage, ob der Text sie bestätigt, ihr widerspricht oder die Frage offenlässt.');
 const verdetti = {
   '+':lingue('Confermata|Supported|Confirmada|Bestätigt'),
   '-':lingue('Smentita|Contradicted|Contradicha|Widerlegt'),
