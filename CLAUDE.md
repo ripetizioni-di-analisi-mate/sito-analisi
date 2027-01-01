@@ -1254,3 +1254,10 @@ Frazioni sempre in colonna (anche negli esponenti); connettivi espliciti (quindi
 - Dashboard → «Recensioni» (`recensioni()` in `worker/admin.mjs`): numero da leggere nella barra, voto medio, stelle e filtri, «Letta», «Elimina», «Rispondi» (una email per recensione, da `carmine@…`; se lo studente risponde arriva in «Email e risposte»).
 - Prova con l'accesso fatto: `?recensione=finestra` o `?recensione=cartoncino` (non conta nelle chiusure, ma l'invio salva davvero). Test: `npm run test:recensioni`.
 - Privacy IT, EN ed ES: paragrafo «Recensioni» (da far verificare a un professionista).
+
+## Dashboard compatta: sette voci ed elenchi a 10 righe (01/01/2027, richiesta di Carmine: «troppo dispersivo, metti tutto assieme»)
+- Menu della vista Sito: Panoramica, Studenti, Vendite, Traffico, Messaggi, Post in attesa, Strumenti (`AREE` in `worker/admin.mjs`: una riga per pagina, più la sua funzione in `disegna`). Scelta di Carmine fra A linguette in alto e B menu che si apre: la **B**. Le altre pagine si aprono nel menu sotto la loro voce (un secondo tocco la richiude); al telefono, dove il menu è la barra in basso, sono linguette in cima alla pagina. Gli indirizzi `/admin/sito#…` di prima valgono ancora.
+- Compiti, gruppi, lezioni, codici sconto e sconto di benvenuto si vedono in una cornice (`pagina`): via titolo e ritorno, link esterni a tutta finestra.
+- Elenchi lunghi: prime 10 righe e tasto «Mostra tutte (N)» (`prime`, `tastoTutte`, `LIMITE`); i totali stanno nel `tfoot` e si vedono sempre. Le note lunghe sono chiuse in «Come si conta» (`piega`).
+- Doppioni tolti: grafico delle visite e invito dopo 5 minuti (erano in Panoramica e in Traffico), tabella ChatGPT (righe già in Provenienza), inserzioni Meta fra i link dei post, promemoria in Strumenti (sta in Messaggi → Email automatiche e nella scheda dello studente).
+- Semrush tolto: `/admin/semrush` porta a `/admin/sito`.
