@@ -294,6 +294,13 @@ export const BANCHE_DE = new Set([
   'matematica-semestre-filtro/trigonometria',
   'matematica-semestre-filtro/unita-di-misura',
   'matematica-semestre-filtro/vettori-e-componenti',
+  'fisica-semestre-filtro/elettricita-e-magnetismo',
+  'fisica-semestre-filtro/fluidi',
+  'fisica-semestre-filtro/meccanica',
+  'fisica-semestre-filtro/metodi-della-fisica',
+  'fisica-semestre-filtro/onde-meccaniche',
+  'fisica-semestre-filtro/radiazioni-e-ottica',
+  'fisica-semestre-filtro/termodinamica',
 ]);
 
 // Sorgenti comuni alle edizioni. La numerazione riparte a ogni capitolo.
