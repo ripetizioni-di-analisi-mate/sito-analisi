@@ -69,6 +69,7 @@ import { creaTabelleDemo, archivioDemo, demoDi, datiDemo, materieProprie, attrib
 import { creaTabelleEntrateEsterne, archivioEntrateEsterne, datiEntrateEsterne, gestisciEntrateEsterne, riceviEmailOrdini } from './entrate-esterne.mjs';
 import { creaTabelleRisposte, archivioRisposte, gestisciRisposte, perLeRisposte, riceviRisposta } from './saluto-iscritti.mjs';
 import { creaTabelleRecensioni, archivioRecensioni, gestisciRecensioni } from './recensioni.mjs';
+import { creaTabelleInnovazione, archivioInnovazione, gestisciInnovazione, sincronizzaInnovazione, confronto } from './innovazione.mjs';
 import { gestisciProvaSemrush } from './prova-semrush.mjs';
 import { creaTabellePacchetti, archivioPacchetti, completaPacchetto } from './pacchetti.mjs';
 import { creaTabelleStripeDigitale, archivioStripeDigitale, gestisciAcquisti, eventoDigitale, recuperaOrdiniDigitali } from './stripe-digitale.mjs';
@@ -279,6 +280,8 @@ export class Archivio {
     creaTabelleRisposte(this.sql);
     // recensioni private degli studenti (worker/recensioni.mjs)
     creaTabelleRecensioni(this.sql);
+    // Innovazione: proposte, scambi fra gli agenti e decisioni di Carmine (worker/innovazione.mjs)
+    creaTabelleInnovazione(this.sql);
     // PDF dei post di Instagram presi con il solo account gratuito (worker/pdf-post.mjs)
     creaTabellePdfPost(this.sql);
     creaTabellePostvendita(this.sql);
@@ -351,6 +354,7 @@ export class Archivio {
     if (pathname.startsWith('/ee-')) { const r = archivioEntrateEsterne(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/saluto-')) { const r = archivioRisposte(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/rec-')) { const r = archivioRecensioni(this, pathname, c); if (r) return Response.json(r); }
+    if (pathname.startsWith('/inn-')) { const r = archivioInnovazione(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/bv-')) { const r = archivioBenvenuto(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/pac-')) return Response.json(archivioPacchetti(this, pathname, c));
     if (pathname.startsWith('/sfi-')) { const r = archivioSfide(this, pathname, c); if (r) return Response.json(r); }
@@ -1125,6 +1129,9 @@ export default {
       ctx.waitUntil(sincronizzaPostvendita(env, aDO).catch(() => console.error('postvendita: sincronizzazione rinviata')));
       ctx.waitUntil(eseguiInvii(env, false).catch(() => console.log('email automatiche: errore nel ciclo orario')));
       ctx.waitUntil(manutenzioneAula(env, aDO).catch((e) => console.log('aula: manutenzione', String(e?.message || e))));
+      // Innovazione: giri consegnati dagli agenti e stato aggiornato per loro (worker/innovazione.mjs).
+      ctx.waitUntil(sincronizzaInnovazione(env, aDO).then((r) => { if (r.giri || r.stato) console.log('innovazione', JSON.stringify(r)); })
+        .catch((e) => console.log('innovazione', String(e?.message || e))));
       return;
     }
     // A ogni cron (mattina e pomeriggio): pagine nuove o cambiate segnalate ai motori con IndexNow.
@@ -1138,6 +1145,9 @@ export default {
       return;
     }
     ctx.waitUntil(eseguiBanco(env, aDO, A_PAGAMENTO, PREZZI).catch((e) => console.log('banco Pi', String(e?.message || e))));
+    // Nei giorni senza giro (martedì, giovedì, sabato) due agenti si confrontano su un'idea in coda (worker/innovazione.mjs).
+    if ([2, 4, 6].includes(new Date().getUTCDay())) ctx.waitUntil(confronto(env, aDO).then((r) => console.log('innovazione confronto', JSON.stringify(r)))
+      .catch((e) => console.log('innovazione confronto', String(e?.message || e))));
 
   },
   async fetch(req, env, ctx) {
@@ -1210,6 +1220,9 @@ export default {
 
     // Recensioni private: richiesta allo studente e lettura in dashboard (worker/recensioni.mjs)
     if (p === '/api/recensione' || p === '/admin/recensioni') return gestisciRecensioni(req, env, p, { aDO, leggiCookie, leggiToken, utenteCollegato });
+
+    // Innovazione: decisioni e conversazioni con gli agenti (worker/innovazione.mjs), solo dalla dashboard
+    if (p === '/admin/innovazione') return gestisciInnovazione(req, env, ctx, { aDO, leggiCookie, leggiToken });
 
     // Prova del collegamento con Instagram per i PDF dei post (worker/pdf-post.mjs): solo dalla dashboard
     if (p === '/admin/instagram') {
