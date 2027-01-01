@@ -113,4 +113,13 @@ test('Le due anteprime isolate salvano solo misure valide, pertinenti e cambiate
   b.dialog.close();
   assert.equal(b.eventi.message,undefined);
 });
-
+test('Consumi: euro e token in cima e nella pagina, dollari senza cambio, dati assenti distinti da zero',()=>{
+  const b=ambiente(), z={n:0,token:0,usd:0}, v={n:2,token:5200000,usd:2.5};
+  const k={limiti:{giorno:2,mese:30},cambio:{usd:1.25,giorno:'2027-01-01'},senzaMisura:1,api:{oggi:v,settimana:v,mese:v,giorni:[{giorno:'2027-01-01',...v}]},giri:{oggi:v,settimana:v,mese:v,elenco:[{quando:ora,token:5200000,usd:2.5}]}};
+  b.ctx.k=k; b.run('dati.consumi=k');
+  const h=b.pagina('consumi');
+  assert.match(h,/Consumo di oggi/); assert.match(h,/2,00\s€/); assert.match(h,/5,2 mln token/); assert.match(h,/senza misura: 1/);
+  k.cambio=null; assert.match(b.pagina('consumi'),/2,50\s(?:USD|\$)/);
+  k.api=null; k.giri={oggi:z,settimana:z,mese:z,elenco:[]};
+  assert.match(b.pagina('consumi'),/crediti API non leggibili/); assert.match(b.pagina('consumi'),/Nessun giro ha ancora misurato/);
+});

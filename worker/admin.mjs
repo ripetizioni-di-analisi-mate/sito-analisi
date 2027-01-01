@@ -263,6 +263,8 @@ details.piega p{margin:.4rem 0 0}
 .in-blocco h2,.in-blocco h3,.in-fonte h3,.in-esito h3,.in-risultato h3,.in-visore h2{margin:0;font:600 1.18rem/1.3 var(--num)}
 .in-fonte h3,.in-esito h3,.in-risultato h3{font:650 1rem/1.35 var(--ui)}
 .in-descr{color:var(--ink-2);font-size:.93rem;margin:.25rem 0 1rem}
+.in-spesa{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;align-items:baseline;width:100%;margin:0 0 .9rem;padding:.65rem .95rem;border:1px solid var(--in-bordo);border-radius:10px;background:var(--pannello);color:var(--ink);font:inherit;font-size:.95rem;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}
+.in-valutazioni thead th:first-child{background:var(--pannello-2)}.in-spesa:hover{background:var(--acc-tenue)}.in-spesa .in-vai{margin-left:auto;color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:.18em}
 .in-azioni{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 .in-azioni>*{min-width:0}
 .in-azioni [data-anteprima]{margin-left:auto}
@@ -319,7 +321,7 @@ details.piega p{margin:.4rem 0 0}
 #in-incarichi:empty{display:none}
 
 @media (max-width:720px){
-  .in-pagine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:.15rem}
+  .in-pagine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:.15rem}
   .in-pagine button{font-size:.93rem}
   .in-pagine small{margin-left:.25rem}
   .in-indici{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
@@ -1893,7 +1895,38 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     return '<div class="in-guida"><div><p><b>' + iT('Ultimo giro ricevuto','Last round received') + '</b> · ' + esc(innData(c.ultimoGiro)) + '</p><p class="nota">' +
       iT('Analisi','Analysis') + ' · ' + innStato(ciclo.esito) + (ciclo.quando ? ' · ' + esc(innData(ciclo.quando)) : '') + ' &nbsp; / &nbsp; Drive · ' + innStato(stato.esito) + '</p></div>' +
       '<div class="in-azioni">' + innBtn('data-operazione="ciclo"',iT('Analizza ora','Analyse now'),true) + innBtn('data-operazione="sincronizza"',iT('Sincronizza Drive','Sync Drive')) + '</div></div>' +
-      '<div id="in-notifica" class="in-avviso" role="status" aria-live="polite"></div>';
+      innSpesaBreve(INN.d.consumi) + '<div id="in-notifica" class="in-avviso" role="status" aria-live="polite"></div>';
+  }
+  // Consumi: crediti API (contati dal sito) e giri (token del piano Claude, misurati da ogni giro). Euro solo con il cambio della BCE.
+  const innSoldi = (usd,k) => new Intl.NumberFormat(iT('it-IT','en-GB'),{style:'currency',currency:k.cambio?'EUR':'USD'}).format(k.cambio ? usd / k.cambio.usd : usd);
+  const innToken = n => n >= 1e6 ? (n / 1e6).toLocaleString(iT('it-IT','en-GB'),{maximumFractionDigits:1}) + iT(' mln',' M') : nf.format(n);
+  function innSpesaBreve(k) {
+    if (!k) return '';
+    const api = k.api ? innSoldi(k.api.oggi.usd,k) + iT(' di crediti API',' of API credits') : iT('crediti API non leggibili','API credits unavailable');
+    const giri = k.giri.oggi.n ? innToken(k.giri.oggi.token) + iT(' token nei giri',' tokens in rounds') : iT('giri non ancora misurati','rounds not measured yet');
+    return '<button type="button" class="in-spesa" data-sezione="consumi"><b>' + iT('Consumo di oggi','Used today') + '</b><span>' + esc(api) + '</span><span>' + esc(giri) + '</span><span class="in-vai">' + iT('Vedi i consumi','See usage') + '</span></button>';
+  }
+  function innConsumi(k) {
+    if (!k) return '<p class="in-descr">' + iT('Consumi non disponibili.','Usage unavailable.') + '</p>';
+    const voce = (titolo,valore,nota) => '<div><dt>' + titolo + '</dt><dd><b>' + esc(valore) + '</b><span class="nota">' + esc(nota) + '</span></dd></div>';
+    const P = [['oggi',iT('Oggi','Today')],['settimana',iT('Ultimi 7 giorni','Last 7 days')],['mese',iT('Questo mese','This month')]];
+    const tabella = (testa,righe) => '<div class="card in-valutazioni"><table><thead><tr>' + testa.map(x=>'<th scope="col">' + x + '</th>').join('') + '</tr></thead><tbody>' + righe.map(r=>'<tr>' + r.map(x=>'<td>' + esc(x) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+    const giorno = g => new Date(g + 'T12:00:00Z').toLocaleDateString(iT('it-IT','en-GB'),{day:'numeric',month:'short'});
+    const ext = (href,t) => '<a target="_blank" rel="noopener noreferrer" href="' + href + '">' + t + '</a>';
+    return '<h2 class="in-tit">' + iT('Crediti API','API credits') + '</h2><p class="in-descr">' + iT('Risposte sotto le proposte, confronti fra agenti e prototipi. Usano i crediti API del tuo piano. Tetto ','Replies, agent discussions and prototypes. They use the API credits in your plan. Cap ') +
+      esc(k.limiti.giorno + iT(' $ al giorno e ',' $ a day and ') + k.limiti.mese + iT(' $ al mese.',' $ a month.')) + '</p>' +
+      (k.api ? '<dl class="card in-indici">' + P.map(([id,t])=>voce(t,innSoldi(k.api[id].usd,k),innToken(k.api[id].token) + ' token · ' + nf.format(k.api[id].n) + iT(' chiamate',' calls'))).join('') + '</dl>' +
+        (k.api.giorni.length ? tabella([iT('Giorno','Day'),iT('Chiamate','Calls'),'Token',iT('Spesa','Spent')],k.api.giorni.slice(0,10).map(g=>[giorno(g.giorno),nf.format(g.n),innToken(g.token),innSoldi(g.usd,k)])) : '') :
+        '<p class="in-descr">' + iT('Il contatore non risponde.','The counter is not responding.') + '</p>') +
+      '<h2 class="in-tit">' + iT('Giri della squadra','Team rounds') + '</h2><p class="in-descr">' + iT('Consumano la percentuale del tuo piano Claude. L’importo è quanto costerebbero gli stessi token ai prezzi API: non è una spesa in più.','They use your Claude plan allowance. The amount is what the same tokens would cost at API prices, not an extra charge.') + '</p>' +
+      (k.giri.elenco.length ? '<dl class="card in-indici">' + P.map(([id,t])=>voce(t,innToken(k.giri[id].token) + ' token',innSoldi(k.giri[id].usd,k) + iT(' ai prezzi API · ',' at API prices · ') + nf.format(k.giri[id].n) + (k.giri[id].n === 1 ? iT(' giro',' round') : iT(' giri',' rounds')))).join('') + '</dl>' +
+        tabella([iT('Giro','Round'),'Token',iT('Valore','Value')],k.giri.elenco.slice(0,10).map(g=>[innData(g.quando),innToken(g.token),innSoldi(g.usd,k)])) :
+        '<section class="card in-blocco"><p>' + iT('Nessun giro ha ancora misurato i suoi token.','No round has measured its tokens yet.') + '</p></section>') +
+      (k.senzaMisura ? '<p class="in-descr">' + iT('Giri degli ultimi 7 giorni senza misura: ','Unmeasured rounds in the last 7 days: ') + nf.format(k.senzaMisura) + '.</p>' : '') +
+      '<details class="in-limiti" data-conserva="consumi"><summary>' + iT('Come si conta','How it is counted') + '</summary><ul><li>' + iT('I token comprendono quelli riletti dalla memoria del modello, che costano meno. Nei crediti API sono già ridotti in base al prezzo.','Tokens include those re-read from cache, which cost less. API figures are already weighted by price.') + '</li><li>' +
+      iT('Ogni giro si misura poco prima di consegnare: i suoi ultimi passaggi restano fuori.','Each round is measured just before delivery, so its final steps are left out.') + '</li><li>' + iT('La giornata cambia all’una di notte (alle due con l’ora legale), come per i tetti di spesa.','Days follow UTC, like the spending caps.') + '</li><li>' +
+      (k.cambio ? iT('Cambio della Banca centrale europea del ','European Central Bank rate of ') + esc(giorno(k.cambio.giorno)) + iT(': 1 € = ',': 1 € = ') + esc(k.cambio.usd.toLocaleString(iT('it-IT','en-GB'),{maximumFractionDigits:4})) + ' $.' : iT('Cambio non ancora letto: gli importi sono in dollari.','Exchange rate not read yet: amounts are in dollars.')) + '</li></ul></details>' +
+      '<p class="in-descr">' + iT('Percentuale del piano: ','Plan allowance: ') + ext('https://claude.ai/settings/usage',iT('utilizzo su Claude','Claude usage')) + '. ' + iT('Crediti API rimasti: ','API credits left: ') + ext('https://platform.claude.com/','Claude Console') + '.</p>';
   }
   function innAnalisi(c) {
     const segnali = c.segnali || [], limiti = c.limiti || [];
@@ -2142,6 +2175,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       ['fonti',iT('Fonti','Sources'),()=>innFonti(c)],
       ['squadra',iT('Squadra','Team'),()=>innSquadra(d)],
       ['memoria',iT('Memoria','Memory'),memoria],
+      ['consumi',iT('Consumi','Usage'),()=>innConsumi(d.consumi)],
       ['archivio',iT('Archivio','Archive'),archivio],
     ];
     const corrente = pagine.find(([id])=>id===INN.sezione) || pagine[0];

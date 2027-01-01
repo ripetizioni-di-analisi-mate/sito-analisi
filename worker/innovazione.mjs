@@ -1,9 +1,10 @@
 import { creaCentro, archivioCentro, centro, fotografia, contestoOperativo, priorita, prontezza, leggiFonte, fonteRuolo } from './innovazione-centro.mjs';
 import { laboratorio, istruzioniLab } from './innovazione-lab.mjs';
 import { confronta } from './innovazione-confronti.mjs';
+import { creaConsumi, salvaConsumo, consumi, aggiornaCambio } from './innovazione-consumi.mjs';
 // «Innovazione» (richiesta di Carmine del 01/01/2027): tredici agenti con un nome cercano migliorie per il sito, si consultano
 // fra loro e portano a Carmine al massimo tre decisioni per volta. Qui c'è l'archivio, la dashboard e lo scambio dei dati.
-//  - Il giro (lunedì, mercoledì, venerdì) lo fanno gli agenti fuori dal sito. Consegnano un file «giro-….json» nella cartella
+//  - Il giro (ogni due ore, tutti i giorni) lo fanno gli agenti fuori dal sito. Consegnano un file «giro-….json» nella cartella
 //    «Innovazione sito» del Drive di Carmine; il Worker lo legge una volta all'ora e vi scrive «stato.json» con decisioni,
 //    conversazioni e numeri complessivi del sito (mai nomi, email o testi degli studenti).
 //  - Nei giorni senza giro due agenti si confrontano su un'idea in coda (`confronto`): una chiamata a Claude per ogni battuta.
@@ -18,9 +19,9 @@ export const SQUADRA = [
   { nome: 'Sofia', ruolo: 'Design', quando: 'ogni giro', compito: 'Usa il sito come uno studente, da telefono e da computer, e toglie ciò che dà fastidio.', fa: ['Apre le pagine e prova a studiare, cercare e comprare', 'Segna i punti scomodi e le parti rimaste vecchie', 'Prepara il prima e il dopo di ogni modifica'] },
   { nome: 'Elena', ruolo: 'Didattica', quando: 'ogni giro', compito: 'Cerca che cosa manca per studiare meglio e passare l’esame.', fa: ['Confronta le materie con i programmi d’esame', 'Guarda quali pagine si usano e quali no', 'Propone strumenti di studio utili, come l’eserciziario'] },
   { nome: 'Giulia', ruolo: 'Pubblicità', quando: 'ogni giro', compito: 'Porta al sito più studenti giusti, spendendo meno.', fa: ['Guarda da dove arrivano visite e iscritti', 'Propone contenuti e inserzioni per Instagram e Google', 'Non pubblica e non spende: prepara e chiede a te'] },
-  { nome: 'Luca', ruolo: 'Concorrenti', quando: 'il lunedì', compito: 'Studia gli altri siti e le altre nazioni in cui conviene arrivare.', fa: ['Confronta prezzi, materiale e funzioni dei concorrenti', 'Studia una nazione alla volta: scuole, esami, concorrenza', 'Dice che cosa copiare come idea e che cosa evitare'] },
-  { nome: 'Livia', ruolo: 'Legale', quando: 'il mercoledì', compito: 'Controlla che il sito rispetti le regole e segnala i rischi.', fa: ['Rilegge privacy, termini, recesso, cookie ed email', 'Segue le novità di legge che riguardano la vendita online', 'Prepara le domande per l’avvocato, che decide'] },
-  { nome: 'Paolo', ruolo: 'Bandi', quando: 'il venerdì', compito: 'Cerca soldi pubblici e agevolazioni per la tua attività.', fa: ['Cerca bandi nazionali, regionali e della Camera di commercio', 'Controlla requisiti, scadenze e documenti', 'Prepara il riassunto per il commercialista, la domanda la fai tu'] },
+  { nome: 'Luca', ruolo: 'Concorrenti', quando: 'una volta al giorno', compito: 'Studia gli altri siti e le altre nazioni in cui conviene arrivare.', fa: ['Confronta prezzi, materiale e funzioni dei concorrenti', 'Studia una nazione alla volta: scuole, esami, concorrenza', 'Dice che cosa copiare come idea e che cosa evitare'] },
+  { nome: 'Livia', ruolo: 'Legale', quando: 'una volta al giorno', compito: 'Controlla che il sito rispetti le regole e segnala i rischi.', fa: ['Rilegge privacy, termini, recesso, cookie ed email', 'Segue le novità di legge che riguardano la vendita online', 'Prepara le domande per l’avvocato, che decide'] },
+  { nome: 'Paolo', ruolo: 'Bandi', quando: 'una volta al giorno', compito: 'Cerca soldi pubblici e agevolazioni per la tua attività.', fa: ['Cerca bandi nazionali, regionali e della Camera di commercio', 'Controlla requisiti, scadenze e documenti', 'Prepara il riassunto per il commercialista, la domanda la fai tu'] },
   { nome: 'Enrico', ruolo: 'Sviluppatore', quando: 'su richiesta e al controllo giornaliero', compito: 'Prepara anteprime private e codice da revisionare. Non può pubblicare il sito.', fa: ['Trasforma una proposta in un prototipo interattivo', 'Produce un file scaricabile e verifiche ripetibili', 'Consegna il prototipo a Nina per il confronto su telefono e computer'] },
   { nome: 'Dario', ruolo: 'Conti', quando: 'ogni giro', compito: 'Dice se un’idea conviene, prima di farla.', fa: ['Calcola costi, tempo e ricavi possibili', 'Segna quali numeri sono certi e quali sono ipotesi', 'Ferma le idee che costano più di quanto rendono'], controlla: true },
   { nome: 'Bruno', ruolo: 'Obiezioni', quando: 'ogni giro', compito: 'Cerca il motivo per dire no e ricorda gli errori già fatti.', fa: ['Prova a smontare ogni idea', 'Controlla che non sia già stata scartata, come il glossario', 'Scrive il motivo di ogni bocciatura nell’archivio'], controlla: true },
@@ -56,6 +57,7 @@ export function creaTabelleInnovazione(sql) {
     CREATE TABLE IF NOT EXISTS inn_conf (chiave TEXT PRIMARY KEY, valore TEXT);
   `);
   creaCentro(sql);
+  creaConsumi(sql);
 }
 
 const proposta = (r) => r && { ...r, scelte: JSON.parse(r.scelte || '[]'), nuovo: r.nuovo ? JSON.parse(r.nuovo) : null };
@@ -155,6 +157,7 @@ export function accogliGiro(o, file, g, ora = Date.now()) {
   // gli agenti possono riempire obiettivo e gusti solo se sono vuoti
   for (const k of Object.keys(PROFILO)) { const v = pulisci(g?.profilo?.[k], PROFILO[k]); if (v && !profilo(o)[k]) scriviProfilo(o, k, v); }
   o.sql.exec('INSERT INTO inn_giri (file, quando, sintesi, esito) VALUES (?, ?, ?, ?)', file, ora, pulisci(g?.sintesi, 600), JSON.stringify(esito));
+  salvaConsumo(o, file, g?.consumo, ora);
   cambiato(o);
   return esito;
 }
@@ -201,7 +204,7 @@ export function archivioInnovazione(o, p, c) {
   switch (p) {
     case '/inn-elenco': {
       const base = dati(o), f = fotografia(o,numeri);
-      return {...base, centro:{...centro(o,f.dati,base.squadra),priorita:priorita(o),datiAl:f.al}};
+      return {...base, consumi:consumi(o,{giorno:USD_GIORNO,mese:USD_MESE}), centro:{...centro(o,f.dati,base.squadra),priorita:priorita(o),datiAl:f.al}};
     }
     case '/inn-conta': return { decidere: daDecidere(o) };
     case '/inn-giro': return accogliGiro(o, pulisci(c.file, 120), c.giro, ora);
@@ -478,6 +481,7 @@ const vuoleAnteprima = testo => /\b(anteprima|prototipo|mockup|prima e dopo|famm
 const comeOggetto = s => {try{const v=JSON.parse((s||'').replace(/^\s*```(?:json)?\s*/i,'').replace(/\s*```\s*$/,''));return v&&typeof v==='object'&&!Array.isArray(v)?v:null}catch{return null}};
 const fissa = p => /barra.*ricerca|ricerca.*(?:capitolo|freccia|fissa)|fondo del sito|fondo pagina|footer|piè di pagina/i.test(p.titolo);
 export async function sincronizzaInnovazione(env,aDO){
+  await aggiornaCambio(env,aDO);
   const stato=await registra(env,aDO,'sync','In corso','Controllo della cartella su Drive.',true);
   if(stato.occupato)return {occupato:true};
   try{

@@ -150,7 +150,7 @@ function stato(o,k){
 export function centro(o,a,sq){
   return {versione:'2.0',ora:Date.now(),sync:stato(o,'sync'),ciclo:stato(o,'ciclo'),ultimoGiro:o.riga("SELECT MAX(quando) AS t FROM inn_giri WHERE file NOT LIKE 'interno-%'")?.t||null,
     indicatori:a.indicatori,limiti:a.limiti,segnali:a.segnali,incarichi:elencoIncarichi(o),valutazioni:val(o,sq),fonti:sceltaFonte(o),risultati:risultati(o),
-    budget:'Le chiamate IA di Innovazione si fermano alle soglie di 2 $ al giorno e 30 $ al mese. Sono escluse le attività esterne.',online:o.righe('SELECT * FROM inn_online ORDER BY quando DESC LIMIT 100')};
+    budget:'Le chiamate IA di Innovazione si fermano alle soglie di 2 $ al giorno e 30 $ al mese. I giri usano il piano Claude e si leggono in Consumi.',online:o.righe('SELECT * FROM inn_online ORDER BY quando DESC LIMIT 100')};
 }
 export function contestoOperativo(o,a,proposta){
   const fonti=listaFonti(o).filter(x=>x.estratto&&Date.now()-x.quando<=8*86400000).sort((a,b)=>b.quando-a.quando).slice(0,12);
