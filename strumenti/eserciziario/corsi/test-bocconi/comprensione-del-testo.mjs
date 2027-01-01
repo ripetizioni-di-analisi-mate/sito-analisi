@@ -176,7 +176,7 @@ export default function({parte,gruppo,es,guida}) {
     [
       'Chi desidera la proroga?~La direttrice|Who wants the extension?~The director|Di quién desea la prórroga.~La directora|Wer möchte die Verlängerung?~Die Direktorin',
       'Chi teme un ritardo?~Il curatore|Who fears a delay?~The curator|Di quién teme un retraso.~El conservador|Wer befürchtet Verzug?~Der Kurator',
-      'Su cosa concordano?~Verificare le restituzioni|What do they agree on?~Checking return dates|Señala en qué coinciden.~Verificar las devoluciones|Worin sind sie sich einig?~Rückgabetermine prüfen',
+      'Su cosa concordano?~Verificare le date di restituzione|What do they agree on?~Checking return dates|Señala en qué coinciden.~Verificar las fechas de devolución|Worin sind sie sich einig?~Rückgabetermine prüfen',
       'Qual è lo scopo del verbale?~Documentare il confronto|What is the purpose of the minutes?~Recording the discussion|Explica el propósito del acta.~Documentar el debate|Was bezweckt das Protokoll?~Die Diskussion festhalten',
       ['+1','Ci sono scuole in attesa.|Schools are waiting.|Hay escuelas en espera.|Schulen warten.'],
       ['-4','Il verbale approva la proroga.|The minutes approve the extension.|El acta aprueba la prórroga.|Das Protokoll genehmigt die Verlängerung.'],
