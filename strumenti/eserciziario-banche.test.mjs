@@ -38,7 +38,7 @@ const percorsi = globSync('strumenti/eserciziario/corsi/*/*.mjs');
 function controllaSchema(schema, lingua) {
   if (!schema) return;
   const tedesco = lingua === 'de';
-  const titolo = tedesco && schema.titolo ? schemiDe[schema.titolo] : schema.titolo;
+  const titolo = tedesco && schema.titolo ? schema.titoloDe ?? schemiDe[schema.titolo] : schema.titolo;
   if (tedesco && schema.titolo) assert.ok(titolo && titolo !== schema.titolo, schema.titolo);
   const figura = struttura({ ...schema, titolo, tedesco, spagnolo: lingua === 'es' }, lingua === 'en');
   assert.match(figura, /<svg [^>]+role="img" aria-label="[^"]+"/);
@@ -363,3 +363,24 @@ test('Fisica del secondo anno · tempi positivi e incidenza critica',async()=>{
     for(const segno of ['<','>'])assert.ok(risposte.some(s=>s.includes(segno+'n_2')&&!s.includes(caso)));
   }
 });
+
+test('Le quattro lingue della stessa serie preservano testo matematico e didascalia', async () => {
+  const { geometria } = await import('./eserciziario/figure-scuola.mjs')
+  function esempio(b) {
+    const { figura } = geometria(b)
+    for (const slug of ['a','b']) {
+      const t = 'Misura $2{,}5$.|Measure $2{,}5$.|Mide $2{,}5$.|Miss $2{,}5$.'
+      b.parte(slug,['Segmento','Segment','Segmento','Strecke'],['retta'])
+      b.schema(figura('Retta|Line|Recta|Gerade','0,0 1,1','0,0,A'))
+      b.gruppo(t)
+      b.es(1,'x=2{,}5','x=2{,}5')
+      for (let k=0;k<2;k++) b.guida(t,['x','2{,}5','x=2{,}5'],t)
+    }
+  }
+  const p = compilaBanca(esempio,'de').paragrafi[0]
+  assert.equal(p.titolo,'Strecke')
+  assert.equal(p.guide[0].domanda,'Miss $2{,}5$.')
+  assert.equal(p.guide[0].schema.titoloDe,'Gerade · Nicht maßstabsgetreu')
+  assert.equal(compilaBanca(esempio,'en').paragrafi[0].gruppi[0].consegna,'Measure $2.5$.')
+  assert.throws(()=>compilaBanca(b=>b.parte('a','Voce|Word|Voz|',['a']),'de'),/Traduzione incompleta/)
+})
