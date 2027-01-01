@@ -8,7 +8,7 @@ export default b=>{
   const u=(a+(d-a)*i/80)*Math.PI/180
   return [(cx+r*Math.cos(u)).toFixed(4),(cy+r*Math.sin(u)).toFixed(4)].join(',')
  }).join(' ')
- parte('triangoli','Angoli e lati dei triangoli|Angles and sides of triangles|Ángulos y lados de triángulos|Winkel und Seiten von Dreiecken',['angoli'])
+ parte('triangoli','Angoli e lati dei triangoli|Angles and sides of triangles|Ángulos y lados de triángulos|Winkel und Seiten von Dreiecken',['angoli','triangoli','pitagora'])
  z(1,t`Un triangolo ha due angoli interni $\alpha,\beta$. Trova l’angolo esterno adiacente al terzo.|Two interior angles of a triangle are $\alpha,\beta$. Find the exterior angle adjacent to the third.|Dos ángulos interiores de un triángulo son $\alpha,\beta$. Halla el exterior adyacente al tercero.|Zwei Innenwinkel eines Dreiecks sind $\alpha,\beta$. Bestimme den Außenwinkel am dritten Eckpunkt.`,i=>{
   const a=26+3*i,d=43+i
   return [t`\alpha=${a}^\circ,\quad\beta=${d}^\circ`,t`${a+d}^\circ`,t`\gamma=180^\circ-${a}^\circ-${d}^\circ=${180-a-d}^\circ`,t`\delta=180^\circ-${180-a-d}^\circ`]

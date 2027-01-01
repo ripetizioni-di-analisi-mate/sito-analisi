@@ -72,7 +72,7 @@ export default b=>{
   return [t`${a}x^2+${a*d-1}x-${d}`,t`(${a}x-1)(x+${d})`,t`${a}x^2+${a*d}x-x-${d}`,t`${a}x(x+${d})-(x+${d})`]
  },'Spezza il termine lineare in modo da ottenere lo stesso binomio nei due gruppi. Espandendo il risultato ricontrolla il segno del termine noto.|Split the linear term to get a common binomial in both groups. Expand the result to check the constant term’s sign.|Desdobla el término lineal para obtener un binomio común en los dos grupos. Desarrolla el resultado para comprobar el signo del término independiente.|Zerlege den linearen Term so, dass beide Gruppen dasselbe Binom enthalten. Kontrolliere durch Ausmultiplizieren das Vorzeichen der Konstante.')
 
- parte('divisione','Resto e divisione sintetica|Remainders and synthetic division|Resto y división sintética|Rest und Horner-Schema',['divisione-con-resto','regola-di-ruffini'])
+ parte('divisione','Resto e divisione sintetica|Remainders and synthetic division|Resto y división sintética|Rest und Horner-Schema',['divisione-con-resto','regola-di-ruffini','teorema-del-resto'])
  z(1,'Calcola il resto della divisione per il divisore indicato.|Find the remainder on division by the stated divisor.|Calcula el resto de la división por el divisor indicado.|Bestimme den Divisionsrest für den angegebenen Divisor.',i=>{
   const a=2+i,d=4+i%4
   return [t`P(x)=x^3-${d}x+5,\quad D(x)=x+${a}`,t`R=${d*a+5-a**3}`,t`D(-${a})=0`,t`R=P(-${a})=(-${a})^3+${d*a}+5`]
