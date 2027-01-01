@@ -1,9 +1,12 @@
+import { creaCrediti, statoCrediti, prenotaCredito, registraCredito } from './innovazione-crediti.mjs';
+import { configurato, revisioneOpenAI } from './innovazione-openai.mjs';
 import { creaCentro, archivioCentro, centro, fotografia, contestoOperativo, priorita, prontezza, leggiFonte, fonteRuolo } from './innovazione-centro.mjs';
 import { laboratorio, istruzioniLab } from './innovazione-lab.mjs';
 import { confronta } from './innovazione-confronti.mjs';
-// «Innovazione» (richiesta di Carmine del 01/01/2027): tredici agenti con un nome cercano migliorie per il sito, si consultano
+import { creaConsumi, salvaConsumo, consumi, aggiornaCambio } from './innovazione-consumi.mjs';
+// «Innovazione» (richiesta di Carmine del 01/01/2027): quattordici agenti con un nome cercano migliorie per il sito, si consultano
 // fra loro e portano a Carmine al massimo tre decisioni per volta. Qui c'è l'archivio, la dashboard e lo scambio dei dati.
-//  - Il giro (lunedì, mercoledì, venerdì) lo fanno gli agenti fuori dal sito. Consegnano un file «giro-….json» nella cartella
+//  - Il giro (ogni due ore, tutti i giorni) lo fanno gli agenti fuori dal sito. Consegnano un file «giro-….json» nella cartella
 //    «Innovazione sito» del Drive di Carmine; il Worker lo legge una volta all'ora e vi scrive «stato.json» con decisioni,
 //    conversazioni e numeri complessivi del sito (mai nomi, email o testi degli studenti).
 //  - Nei giorni senza giro due agenti si confrontano su un'idea in coda (`confronto`): una chiamata a Claude per ogni battuta.
@@ -18,14 +21,15 @@ export const SQUADRA = [
   { nome: 'Sofia', ruolo: 'Design', quando: 'ogni giro', compito: 'Usa il sito come uno studente, da telefono e da computer, e toglie ciò che dà fastidio.', fa: ['Apre le pagine e prova a studiare, cercare e comprare', 'Segna i punti scomodi e le parti rimaste vecchie', 'Prepara il prima e il dopo di ogni modifica'] },
   { nome: 'Elena', ruolo: 'Didattica', quando: 'ogni giro', compito: 'Cerca che cosa manca per studiare meglio e passare l’esame.', fa: ['Confronta le materie con i programmi d’esame', 'Guarda quali pagine si usano e quali no', 'Propone strumenti di studio utili, come l’eserciziario'] },
   { nome: 'Giulia', ruolo: 'Pubblicità', quando: 'ogni giro', compito: 'Porta al sito più studenti giusti, spendendo meno.', fa: ['Guarda da dove arrivano visite e iscritti', 'Propone contenuti e inserzioni per Instagram e Google', 'Non pubblica e non spende: prepara e chiede a te'] },
-  { nome: 'Luca', ruolo: 'Concorrenti', quando: 'il lunedì', compito: 'Studia gli altri siti e le altre nazioni in cui conviene arrivare.', fa: ['Confronta prezzi, materiale e funzioni dei concorrenti', 'Studia una nazione alla volta: scuole, esami, concorrenza', 'Dice che cosa copiare come idea e che cosa evitare'] },
-  { nome: 'Livia', ruolo: 'Legale', quando: 'il mercoledì', compito: 'Controlla che il sito rispetti le regole e segnala i rischi.', fa: ['Rilegge privacy, termini, recesso, cookie ed email', 'Segue le novità di legge che riguardano la vendita online', 'Prepara le domande per l’avvocato, che decide'] },
-  { nome: 'Paolo', ruolo: 'Bandi', quando: 'il venerdì', compito: 'Cerca soldi pubblici e agevolazioni per la tua attività.', fa: ['Cerca bandi nazionali, regionali e della Camera di commercio', 'Controlla requisiti, scadenze e documenti', 'Prepara il riassunto per il commercialista, la domanda la fai tu'] },
+  { nome: 'Luca', ruolo: 'Concorrenti', quando: 'una volta al giorno', compito: 'Studia gli altri siti e le altre nazioni in cui conviene arrivare.', fa: ['Confronta prezzi, materiale e funzioni dei concorrenti', 'Studia una nazione alla volta: scuole, esami, concorrenza', 'Dice che cosa copiare come idea e che cosa evitare'] },
+  { nome: 'Livia', ruolo: 'Legale', quando: 'una volta al giorno', compito: 'Controlla che il sito rispetti le regole e segnala i rischi.', fa: ['Rilegge privacy, termini, recesso, cookie ed email', 'Segue le novità di legge che riguardano la vendita online', 'Prepara le domande per l’avvocato, che decide'] },
+  { nome: 'Paolo', ruolo: 'Bandi', quando: 'una volta al giorno', compito: 'Cerca soldi pubblici e agevolazioni per la tua attività.', fa: ['Cerca bandi nazionali, regionali e della Camera di commercio', 'Controlla requisiti, scadenze e documenti', 'Prepara il riassunto per il commercialista, la domanda la fai tu'] },
   { nome: 'Enrico', ruolo: 'Sviluppatore', quando: 'su richiesta e al controllo giornaliero', compito: 'Prepara anteprime private e codice da revisionare. Non può pubblicare il sito.', fa: ['Trasforma una proposta in un prototipo interattivo', 'Produce un file scaricabile e verifiche ripetibili', 'Consegna il prototipo a Nina per il confronto su telefono e computer'] },
   { nome: 'Dario', ruolo: 'Conti', quando: 'ogni giro', compito: 'Dice se un’idea conviene, prima di farla.', fa: ['Calcola costi, tempo e ricavi possibili', 'Segna quali numeri sono certi e quali sono ipotesi', 'Ferma le idee che costano più di quanto rendono'], controlla: true },
   { nome: 'Bruno', ruolo: 'Obiezioni', quando: 'ogni giro', compito: 'Cerca il motivo per dire no e ricorda gli errori già fatti.', fa: ['Prova a smontare ogni idea', 'Controlla che non sia già stata scartata, come il glossario', 'Scrive il motivo di ogni bocciatura nell’archivio'], controlla: true },
   { nome: 'Nina', ruolo: 'Collaudo', quando: 'ogni giro', compito: 'Prova le modifiche prima e dopo che vanno online.', fa: ['Prova la modifica da telefono e da computer', 'Controlla che il resto del sito funzioni ancora', 'Alla data di verifica guarda se è servita: si tiene o si toglie'], controlla: true },
   { nome: 'Ada', ruolo: 'Responsabile', quando: 'ogni giro', compito: 'Ascolta tutti, decide le cose piccole e ti porta solo quelle importanti.', fa: ['Dà a ognuno il lavoro del giro', 'Sceglie al massimo tre decisioni da portarti', 'Passa alla squadra quello che le scrivi tu'], controlla: true },
+  { nome: 'OpenAI', ruolo: 'Revisore', quando: 'su richiesta', compito: 'Verifica una proposta con GPT-6.2 Sol tramite il progetto API collegato. Lavora con la scheda e le misure aggregate.', fa: ['Confronta le prove con i dati disponibili', 'Distingue le ipotesi dai risultati misurati', 'Propone una verifica e un criterio per decidere. Non pubblica modifiche'], controlla: true },
   { nome: 'Vito', ruolo: 'Controllo', quando: 'ogni giro', compito: 'Verifica il lavoro degli altri e valuta se serve un agente nuovo.', fa: ['Guarda chi porta idee utili e chi no, e corregge le istruzioni', 'Controlla che numeri e prove siano veri', 'Se manca un mestiere ti propone un agente nuovo: entra solo con il tuo sì'], controlla: true },
 ];
 const MAX_AGENTI = 20;
@@ -56,12 +60,15 @@ export function creaTabelleInnovazione(sql) {
     CREATE TABLE IF NOT EXISTS inn_conf (chiave TEXT PRIMARY KEY, valore TEXT);
   `);
   creaCentro(sql);
+  creaConsumi(sql);
+  creaCrediti(sql);
 }
 
 const proposta = (r) => r && { ...r, scelte: JSON.parse(r.scelte || '[]'), nuovo: r.nuovo ? JSON.parse(r.nuovo) : null };
 // La squadra di partenza più gli agenti approvati da Carmine.
 const squadra = (o) => [...SQUADRA, ...o.righe('SELECT * FROM inn_agenti ORDER BY dal').map((a) => ({ ...a, fa: JSON.parse(a.fa || '[]'), aggiunto: true }))];
-const nomi = (o) => new Set(squadra(o).map((a) => a.nome));
+// Drive e Claude non possono firmare una proposta, un messaggio o uno scambio come OpenAI.
+const nomi = (o) => new Set(squadra(o).map((a) => a.nome).filter(n=>n!=='OpenAI'));
 // Agente proposto da Vito: nome nuovo, ruolo, compito e da una a quattro cose che fa.
 function agenteNuovo(o, x) {
   const a = { nome: pulisci(x?.nome, 14), ruolo: pulisci(x?.ruolo, 16), compito: pulisci(x?.compito, 200), quando: pulisci(x?.quando, 40) || 'ogni giro', fa: (Array.isArray(x?.fa) ? x.fa : []).map((f) => pulisci(f, 140)).filter(Boolean).slice(0, 4) };
@@ -155,6 +162,7 @@ export function accogliGiro(o, file, g, ora = Date.now()) {
   // gli agenti possono riempire obiettivo e gusti solo se sono vuoti
   for (const k of Object.keys(PROFILO)) { const v = pulisci(g?.profilo?.[k], PROFILO[k]); if (v && !profilo(o)[k]) scriviProfilo(o, k, v); }
   o.sql.exec('INSERT INTO inn_giri (file, quando, sintesi, esito) VALUES (?, ?, ?, ?)', file, ora, pulisci(g?.sintesi, 600), JSON.stringify(esito));
+  salvaConsumo(o, file, g?.consumo, ora);
   cambiato(o);
   return esito;
 }
@@ -199,9 +207,12 @@ export function archivioInnovazione(o, p, c) {
   const ora = Date.now();
   if (p.startsWith('/inn-v2-')) return archivioCentro(o,p,c,{numeri,proposta,squadra,profilo,memoriaPer,chiave,accogliGiro,daDecidere});
   switch (p) {
+    case '/inn-ai-prenota': return prenotaCredito(o,{id:c.id});
+    case '/inn-ai-registra': return registraCredito(o,c);
     case '/inn-elenco': {
       const base = dati(o), f = fotografia(o,numeri);
-      return {...base, centro:{...centro(o,f.dati,base.squadra),priorita:priorita(o),datiAl:f.al}};
+      const k=consumi(o,{giorno:USD_GIORNO,mese:USD_MESE},ora);
+      return {...base, consumi:k, centro:{...centro(o,f.dati,base.squadra),openai:statoCrediti(o,ora,k.cambio),priorita:priorita(o),datiAl:f.al}};
     }
     case '/inn-conta': return { decidere: daDecidere(o) };
     case '/inn-giro': return accogliGiro(o, pulisci(c.file, 120), c.giro, ora);
@@ -432,7 +443,13 @@ export async function gestisciInnovazione(req, env, ctx, h) {
   if (azione === 'elenco') {
     // aprendo la pagina si leggono anche i file appena consegnati, al massimo una volta ogni due minuti
     if (Date.now() - (Number((await aDO(env, '/inn-conf', { chiave: 'letto' })).valore) || 0) > 120000) { await aDO(env, '/inn-conf', { chiave: 'letto', valore: Date.now() }); sincronizza(); }
-    return json({ modello: 'Opus 5.6', ...(await aDO(env, '/inn-elenco', {})) });
+    const d=await aDO(env, '/inn-elenco', {});
+    if(d.centro?.openai){
+      d.centro.openai.configurato=configurato(env);
+      d.centro.budget='Le soglie di Claude per Innovazione sono 2 $ al giorno e 30 $ al mese. Sono escluse le attività esterne. OpenAI ha un limite separato.';
+      if(!d.centro.openai.cambio)ctx.waitUntil(aggiornaCambio(env,aDO,h.cambioFn||fetch));
+    }
+    return json({ modello: 'Opus 5.6', ...d });
   }
   if (azione === 'conta') return json(await aDO(env, '/inn-conta', {}));
   if (azione === 'decidi') {
@@ -478,6 +495,7 @@ const vuoleAnteprima = testo => /\b(anteprima|prototipo|mockup|prima e dopo|famm
 const comeOggetto = s => {try{const v=JSON.parse((s||'').replace(/^\s*```(?:json)?\s*/i,'').replace(/\s*```\s*$/,''));return v&&typeof v==='object'&&!Array.isArray(v)?v:null}catch{return null}};
 const fissa = p => /barra.*ricerca|ricerca.*(?:capitolo|freccia|fissa)|fondo del sito|fondo pagina|footer|piè di pagina/i.test(p.titolo);
 export async function sincronizzaInnovazione(env,aDO){
+  await aggiornaCambio(env,aDO);
   const stato=await registra(env,aDO,'sync','In corso','Controllo della cartella su Drive.',true);
   if(stato.occupato)return {occupato:true};
   try{
@@ -516,6 +534,7 @@ async function assegna(env,aDO,c,prendi){
   if(!ruolo||!p)return {errore:'Agente o proposta assente.'};
   const agente=ruolo.nome, richiesta=pulisci(c.richiesta,750)||'Controlla la proposta in base al tuo compito.';
   if(['no','scartata'].includes(p.stato))return {errore:'La proposta è chiusa.'};
+  if(agente==='OpenAI'&&!configurato(env))return {errore:'OpenAI da collegare. Manca il segreto del progetto nel Worker.'};
   // Gli importi espliciti servono per questo calcolo. Non fanno parte della memoria comune.
   if(agente==='Dario'&&c.economia&&typeof c.economia==='object'){
     p.economia={valuta:'EUR'};
@@ -525,6 +544,11 @@ async function assegna(env,aDO,c,prendi){
   const job=await aDO(env,'/inn-v2-incarico',{proposta:id,agente,titolo,stato:'In corso',esito:'Elaborazione avviata',tipo:ruolo.ruolo});
   const fine=(esito,stato='Completato',extra={})=>aDO(env,'/inn-v2-incarico',{id:job.id,proposta:id,agente,titolo,stato,esito,tipo:ruolo.ruolo,...extra});
   try {
+    if(agente==='OpenAI'){
+      const r=await revisioneOpenAI(env,aDO,a,richiesta,prendi);
+      if(r.errore)return fine(r.errore,'Bloccato');
+      return fine(r.testo,'Completato',{tipo:'Revisione GPT-6.2 Sol'});
+    }
     const domanda='<scheda>'+scheda(p)+'\nScelta registrata: '+(p.scelta||'nessuna')+'</scheda>\n'+ricordi(a.memoria)+'<richiesta>'+richiesta+'</richiesta>';
     if(agente==='Enrico'){
       const spec=fissa(p)?null:comeOggetto(await claude(env,aDO,a,'Sei Enrico, sviluppatore. Rispondi solo in JSON. '+istruzioniLab,domanda,prendi,true).catch(()=>null))?.spec;

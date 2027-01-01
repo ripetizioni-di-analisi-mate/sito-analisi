@@ -8,7 +8,7 @@
     "test:pacchetti": "node --test strumenti/pacchetti.test.mjs",
     "test:saluto": "node --test strumenti/saluto-iscritti.test.mjs strumenti/risposte-ia.test.mjs strumenti/email-regole.test.mjs",
     "test:correttore": "node --test strumenti/valuta.test.mjs",
-    "test:innovazione": "node --test strumenti/innovazione-centro-ui.test.cjs strumenti/innovazione-confronti.test.mjs strumenti/innovazione-dati.test.mjs strumenti/innovazione-lab.test.mjs strumenti/innovazione-ui.test.cjs strumenti/innovazione.test.mjs strumenti/dashboard.test.mjs",
+    "test:innovazione": "node --test strumenti/innovazione-centro-ui.test.cjs strumenti/innovazione-confronti.test.mjs strumenti/innovazione-crediti.test.mjs strumenti/innovazione-dati.test.mjs strumenti/innovazione-lab.test.mjs strumenti/innovazione-ui.test.cjs strumenti/innovazione.test.mjs strumenti/dashboard.test.mjs",
     "test:recensioni": "node --test strumenti/recensioni.test.mjs",
     "test:abilita": "node --test strumenti/abilita.test.mjs",
     "test:eserciziario": "node --test strumenti/eserciziario.test.mjs",

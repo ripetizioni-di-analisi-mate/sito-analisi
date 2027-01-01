@@ -114,3 +114,98 @@ test('Le due anteprime isolate salvano solo misure valide, pertinenti e cambiate
   assert.equal(b.eventi.message,undefined);
 });
 
+
+function conAI(lang='it', extra={}) {
+  const b=ambiente(lang);
+  b.run("if(!dati.squadra.some(a=>a.nome==='OpenAI')) dati.squadra.push({nome:'OpenAI',ruolo:'Revisore',controlla:true});dati.modello='Opus 5.6';");
+  b.centro.openai={configurato:true,modello:'GPT-6.2 Sol',dal:'2027-01-01',al:'2027-01-31',chiamate:1,entrata:7600,cache:260,uscita:530,
+    usd:0.022,eur:0.02,cambio:1.1,dataCambio:'2026-12-31',percentualeEur:0.004,percentualeUsd:0.0044,limite:10,blocco:'',incerti:0,...extra};
+  return b;
+}
+test('OpenAI · stime distinte EUR e USD anche in scheda, cache e limiti del modulo, nessuna chiamata alla visualizzazione',()=>{
+  const b=conAI(),html=b.pagina('idee');
+  assert.match(html,/0,004%/);
+  assert.match(html,/0,0044%/);
+  assert.match(html,/0,02 € su 500 €/);
+  assert.match(html,/0,022 \$ su 500 \$/);
+  assert.match(html,/1 chiamata · limite operativo mensile 10 \$/);
+  assert.match(html,/260 da cache/);
+  assert.match(html,/Cambio BCE del/);
+  assert.match(html,/1 € = 1,1 \$/);
+  assert.match(html,/UTC/);
+  assert.match(b.idea(),/0,004%/);
+  assert.match(b.pagina('squadra'),/data-nodo="OpenAI"/);
+  assert.match(b.run("INN.filo='OpenAI';innLato()"),/GPT-6.2 Sol/);
+  assert.doesNotMatch(b.run('innLato()'),/Claude/);
+  assert.equal(b.richieste.length,0);
+});
+test('OpenAI · cambio mancante, percentuali minuscole e API non configurata con blocco mantenuto',async()=>{
+  const b=conAI('it',{configurato:false,cambio:null,usd:0.000002,percentualeUsd:0.0000004,incerti:1});
+  const html=b.idea();
+  assert.match(html,/n\.d\. su 500 €/);
+  assert.match(html,/&lt;0,00001%/);
+  assert.match(html,/0,000002 \$/);
+  assert.match(html,/Chiamate con consumo da verificare · 1/);
+  assert.match(html,/OPENAI_API_KEY/);
+  assert.doesNotMatch(html,/<input[^>]*OPENAI_API_KEY/);
+  assert.match(html,/data-bloccato disabled>Chiedi a OpenAI/);
+  assert.match(html,/option value="OpenAI" disabled/);
+  await b.run("innOperazione('incarico',{id:'a',agente:'OpenAI'})");
+  assert.equal(b.richieste.length,0);
+  b.centro.openai.usd=0;
+  assert.match(b.pagina('idee'),/0 € su 500 €/);
+  assert.equal((b.pagina('idee').match(/>0%<\/strong>/g)||[]).length,2);
+  const el={hasAttribute:k=>k==='data-bloccato'};
+  b.ctx.$$=()=>[el];
+  b.run("innOccupato(true);innOccupato(false)");
+  assert.equal(el.disabled,true);
+});
+test('OpenAI · un solo incarico per doppio clic, consumo riletto dopo la risposta e al rientro',async()=>{
+  const b=conAI('en');
+  assert.match(b.idea(),/Ask OpenAI/);
+  const s="innClic({target:{closest:q=>q==='[data-rapido]'?{dataset:{rapido:'OpenAI'}}:null},preventDefault(){}})";
+  const invio=b.run(s), doppio=b.run(s);
+  b.centro.openai.percentualeUsd=0.0058;
+  await Promise.all([invio,doppio]);
+  assert.deepEqual(b.richieste.map(([azione])=>azione),['incarico','elenco']);
+  assert.equal(b.richieste[0][1].agente,'OpenAI');
+  assert.equal(b.richieste[0][1].id,'a');
+  assert.match(b.app.innerHTML,/0\.0058%/);
+  assert.match(b.pagina('idee'),/0\.0058%/);
+});
+test('OpenAI · limite raggiunto o modello non affidabile nei dati',async()=>{
+  const b=conAI('it',{modello:'<i>Prova</i>',usd:10,blocco:''});
+  const html=b.idea();
+  assert.match(html,/Limite mensile OpenAI raggiunto/);
+  assert.doesNotMatch(html,/<i>Prova/);
+  await b.run("innOperazione('incarico',{id:'a',agente:'OpenAI'})");
+  assert.equal(b.richieste.length,0);
+});
+test('OpenAI · dopo una risposta interrotta rilegge soltanto il contatore, senza inviare di nuovo',async()=>{
+  const b=conAI();
+  b.idea();
+  const api=b.ctx.fetch;
+  b.ctx.fetch=async (url,init)=>{
+    const r=await api(url,init);
+    if(url.endsWith('incarico')) {
+      b.centro.openai.incerti=1;
+      throw new Error('Risposta interrotta');
+    }
+    return r;
+  };
+  await b.run("innOperazione('incarico',{id:'a',agente:'OpenAI'})");
+  assert.deepEqual(b.richieste.map(([azione])=>azione),['incarico','elenco']);
+  assert.match(b.app.innerHTML,/Chiamate con consumo da verificare · 1/);
+  assert.match(b.notifica.textContent,/Risposta interrotta/);
+});
+
+test('Consumi: euro e token in cima e nella pagina, dollari senza cambio, dati assenti distinti da zero',()=>{
+  const b=ambiente(), z={n:0,token:0,usd:0}, v={n:2,token:5200000,usd:2.5};
+  const k={limiti:{giorno:2,mese:30},cambio:{usd:1.25,giorno:'2027-01-01'},senzaMisura:1,api:{oggi:v,settimana:v,mese:v,giorni:[{giorno:'2027-01-01',...v}]},giri:{oggi:v,settimana:v,mese:v,elenco:[{quando:ora,token:5200000,usd:2.5}]}};
+  b.ctx.k=k; b.run('dati.consumi=k');
+  const h=b.pagina('consumi');
+  assert.match(h,/Consumo di oggi/); assert.match(h,/2,00\s€/); assert.match(h,/5,2 mln token/); assert.match(h,/senza misura: 1/);
+  k.cambio=null; assert.match(b.pagina('consumi'),/2,50\s(?:USD|\$)/);
+  k.api=null; k.giri={oggi:z,settimana:z,mese:z,elenco:[]};
+  assert.match(b.pagina('consumi'),/crediti API non leggibili/); assert.match(b.pagina('consumi'),/Nessun giro ha ancora misurato/);
+});
