@@ -307,6 +307,15 @@ export const BANCHE_DE = new Set([
   'test-bocconi/pensiero-critico',
   'test-bocconi/probabilita-e-statistica',
   'test-bocconi/ragionamento-numerico',
+  'tolc-i/aritmetica-e-algebra',
+  'tolc-i/chimica',
+  'tolc-i/comprensione-verbale',
+  'tolc-i/fisica',
+  'tolc-i/funzioni-e-grafici',
+  'tolc-i/geometria',
+  'tolc-i/inglese',
+  'tolc-i/logica',
+  'tolc-i/trigonometria-e-statistica',
 ]);
 
 // Sorgenti comuni alle edizioni. La numerazione riparte a ogni capitolo.
