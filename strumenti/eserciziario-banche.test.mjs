@@ -327,3 +327,22 @@ test('Le due coppie disegnate sulla barra hanno momenti di segno opposto',async(
     assert.ok(su.get('G')<giu.get('G'));
   }
 });
+
+test('Fisica del secondo anno · tempi positivi e incidenza critica',async()=>{
+  for(const [capitolo,id,risultato] of [
+    ['moto-uniforme','inseguimento','v=28\\,\\mathrm{m/s}'],
+    ['moto-accelerato','verticale','t_A=2\\,\\mathrm{s},\\quad t_B=5\\,\\mathrm{s}'],
+    ['moti-nel-piano','corrente','t=20\\,\\mathrm{s}']
+  ]){
+    const banca=(await import('./eserciziario/corsi/fisica-superiori-2/'+capitolo+'.mjs')).default;
+    const parti=compilaBanca(banca).paragrafi;
+    assert.equal(parti.find(p=>p.slug===id).guide.at(-1).passaggi.at(-1),risultato);
+  }
+  const ottica=(await import('./eserciziario/corsi/fisica-superiori-2/rifrazione-lenti.mjs')).default;
+  for(const [lang,caso] of [['it','incidenza critica'],['en','critical incidence'],['es','incidencia crítica']]){
+    const p=compilaBanca(ottica,lang).paragrafi.find(p=>p.slug==='soglia');
+    const risposte=p.gruppi.at(-1).esercizi.map(e=>e.r);
+    assert.ok(risposte.some(s=>s.includes('=n_2')&&s.includes(caso)));
+    for(const segno of ['<','>'])assert.ok(risposte.some(s=>s.includes(segno+'n_2')&&!s.includes(caso)));
+  }
+});
