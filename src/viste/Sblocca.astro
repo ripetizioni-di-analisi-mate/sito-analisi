@@ -33,6 +33,9 @@ const hrefDiagnostico = es ? `/${materia}/simulazione?lingua=it#diagnostico` : b
 
 // Tabella «Gratis / Accesso completo» (versione B scelta da Carmine il 16/11/2026), per le materie ordinarie.
 // I numeri si contano dai contenuti, così la tabella segue da sola ogni materia.
+// Eserciziario: è la parte più grande della materia, quindi compare con il numero vero di esercizi.
+const nEserciziario = usa ? 0 : m.argomenti.reduce((n, a) => { const e = eserciziarioDi(materia, a.slug, lingua); return n + (e ? eserciziE(e).length : 0); }, 0);
+const nE = nEserciziario.toLocaleString(en ? 'en' : es ? 'es' : de ? 'de' : 'it', { useGrouping: 'always' });
 const tabella = !usa && !scienza && !bocconi;
 const confronto: { voce: string; gratis: string; completo: string; uguale?: boolean }[] = [];
 if (tabella) {
@@ -72,10 +75,7 @@ if (tabella) {
     gratis: es ? 'Enunciado y comprobación de la respuesta' : de ? "Aufgabenstellung und Antwortprüfung" : en ? 'Text and answer check' : 'Testo e verifica della risposta',
     completo: es ? `Incluye las soluciones de los ${dafare} ejercicios` : de ? `Zusätzlich die Lösungen aller ${dafare} Aufgaben` : en ? `Also the solutions of all ${dafare}` : `Anche le soluzioni dei ${dafare} esercizi`,
   });
-  // Eserciziario: è la parte più grande della materia, quindi sta nella tabella con il numero vero di esercizi.
-  const nEserciziario = m.argomenti.reduce((n, a) => { const e = eserciziarioDi(materia, a.slug, lingua); return n + (e ? eserciziE(e).length : 0); }, 0);
   if (nEserciziario > 0) {
-    const nE = nEserciziario.toLocaleString(en ? 'en' : es ? 'es' : de ? 'de' : 'it', { useGrouping: 'always' });
     confronto.push({
       voce: nomeEserciziario(lingua),
       gratis: es ? 'La primera parte de cada tema' : de ? 'Der erste Teil jedes Kapitels' : en ? 'The first part of each chapter' : 'La prima parte di ogni capitolo',
@@ -150,6 +150,7 @@ const invito = es ? {
       {usCounts!.review > 0 && <li><strong>{usCounts!.review} review questions</strong> with explanations</li>}
     </> : <>
       <li set:html={t.includeSoluzioni(dafare)} />
+      {scienza && nEserciziario > 0 && <li><strong>{nE} {es ? 'ejercicios' : de ? 'Aufgaben' : en ? 'exercises' : 'esercizi'}</strong> {es ? 'del cuaderno, con los resultados' : de ? 'in der Aufgabensammlung, mit Ergebnissen' : en ? 'in the workbook, with the results' : 'dell’Eserciziario, con i risultati'}</li>}
       {scienza && <li><strong>{domande} {es ? 'preguntas cronometradas' : de ? "Fragen mit Zeitlimit" : en ? 'timed questions' : 'domande a tempo'}</strong> {es ? 'con explicaciones y un repaso de todos los temas' : de ? "mit Erklärungen und einer Wiederholung aller Themen" : en ? 'with explanations and a review covering all topics' : 'con spiegazione e ripasso su tutti gli argomenti'}</li>}
       {bocconi && <>
         <li><strong>{domande} {es ? 'preguntas cronometradas' : de ? "Fragen mit Zeitlimit" : en ? 'timed questions' : 'domande a tempo'}</strong> {es ? 'con explicaciones' : de ? "mit Erklärungen" : en ? 'with explanations' : 'con spiegazione'}</li>
