@@ -7,7 +7,7 @@ const env = { ASSETS: { fetch: () => Response.json({
   de: ['/', '/analisi-1', '/fisica-zero/lavoro-ed-energia/teoria'],
   es: ['/', '/analisi-1', '/fisica-zero/lavoro-ed-energia/teoria'],
   fr: ['/', '/analisi-1', '/fisica-zero/lavoro-ed-energia/teoria'],
-  en: ['/', '/analisi-1', '/analisi-1/limiti/teoria'],
+  en: ['/', '/analisi-1', '/analisi-1/limiti/teoria', '/matematica-da-zero', '/matematica-da-zero/numeri-naturali/eserciziario'],
 }) } };
 
 async function destinazione(path, { lingua = 'de-DE,de;q=0.9,en;q=0.8', cookie = '', agente = 'Mozilla/5.0', method = 'GET', paese = 'DE' } = {}) {
@@ -61,7 +61,7 @@ test('i link diretti e le scelte esplicite funzionano in tutte le lingue', async
   assert.equal(await destinazione('/de', { cookie: 'lingua=it' }), '/');
   assert.equal(await destinazione('/de', { cookie: 'lingua=en' }), '/en');
   assert.equal(await destinazione('/de/fisica-zero/lavoro-ed-energia/teoria', { cookie: 'lingua=en' }), null);
-  assert.equal(await destinazione('/en/analisi-1', { lingua: 'it-IT' }), '/analisi-1');
+  assert.equal(await destinazione('/en/analisi-1', { lingua: 'it-IT' }), null);
   assert.equal(await destinazione('/analisi-1', { lingua: 'nl-NL' }), '/en/analisi-1');
   assert.equal(await destinazione('/analisi-1/limiti/teoria?lingua=it'), null);
   assert.equal(await destinazione('/', { cookie: 'lingua=%e' }), '/de');
@@ -78,8 +78,21 @@ test('gli studenti in Italia o con l\'italiano fra le lingue restano in italiano
   assert.equal(await destinazione('/analisi-1', { lingua: 'en-US,en;q=0.9', paese: 'US' }), '/en/analisi-1');
   // La scelta esplicita (cookie) vince anche in Italia.
   assert.equal(await destinazione('/analisi-1', { lingua: 'it-IT', paese: 'IT', cookie: 'lingua=en' }), '/en/analisi-1');
-  // Chi è in Italia e apre un link inglese con il telefono in inglese torna all'italiano solo se la pagina esiste.
-  assert.equal(await destinazione('/en/analisi-1', { lingua: 'en-US', paese: 'IT' }), '/analisi-1');
+  assert.equal(await destinazione('/en/analisi-1', { lingua: 'en-US', paese: 'IT' }), null);
+});
+
+test('il link inglese al corso e al quaderno prevale sulla lingua dedotta, ma rispetta la scelta salvata', async () => {
+  for (const path of ['/matematica-da-zero', '/matematica-da-zero/numeri-naturali/eserciziario']) {
+    const link = '/en' + path + '?ref=studio';
+    for (const paese of ['IT','VA','SM','GB']) {
+      assert.equal(await destinazione(link, { lingua: 'it-IT', paese }), null);
+      assert.equal(await destinazione(link, { lingua: 'en-GB', paese }), null);
+    }
+    assert.equal(await destinazione(link, { cookie: 'lingua=it' }), path + '?ref=studio');
+    assert.equal(await destinazione(link, { cookie: 'lingua=en' }), null);
+    assert.equal(await destinazione(link + '&lingua=en', { cookie: 'lingua=it' }), null);
+    assert.equal(await destinazione(link, { agente: 'Googlebot' }), null);
+  }
 });
 
 test('i robot, gli asset e le API non vengono reindirizzati', async () => {
