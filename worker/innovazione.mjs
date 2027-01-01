@@ -145,11 +145,16 @@ function numeri(o) {
   const due = (f) => ({ ultimi30: prova(() => f(periodo(29, 0))), precedenti30: prova(() => f(periodo(59, 30))) });
   return {
     visitatori: due((p) => o.riga(`SELECT COUNT(*) AS n FROM visitatori WHERE giorno ${p}`).n),
+    // `visitatori` comprende anche i programmi che leggono il sito da soli; `personeVerificate` no (pagina in primo piano per 2 secondi, dal 19/11/2026)
+    personeVerificate: due((p) => o.riga(`SELECT COUNT(*) AS n FROM presenze WHERE giorno ${p}`).n),
     pagineViste: due((p) => o.riga(`SELECT COALESCE(SUM(n), 0) AS n FROM pagine WHERE giorno ${p}`).n),
     provenienza: due((p) => o.righe(`SELECT fonte, SUM(n) AS n FROM ingressi WHERE giorno ${p} GROUP BY fonte ORDER BY n DESC LIMIT 15`)),
     sezioniPiuViste: due((p) => o.righe(`SELECT sezione, SUM(n) AS n FROM pagine WHERE giorno ${p} GROUP BY sezione ORDER BY n DESC LIMIT 40`)),
     iscritti: due((p) => o.riga(`SELECT COUNT(*) AS n FROM utenti WHERE substr(creato, 1, 10) ${p}`).n),
     acquisti: due((p) => o.righe(`SELECT materia, COUNT(*) AS n, ROUND(SUM(importo), 2) AS euro FROM acquisti WHERE substr(creato, 1, 10) ${p} GROUP BY materia ORDER BY euro DESC LIMIT 40`)),
+    // i passi verso l'acquisto hanno un elenco loro: in quello generale i PDF dei post li lasciavano fuori dalle prime righe
+    passiAcquisto: due((p) => o.righe(`SELECT materia, SUM(CASE WHEN evento = 'ap-clic' THEN n ELSE 0 END) AS anteprimaAperta, SUM(CASE WHEN evento = 'fine-anteprima' THEN n ELSE 0 END) AS fineAnteprima, SUM(CASE WHEN evento = 'tasto' THEN n ELSE 0 END) AS tastoAcquisto FROM eventi WHERE giorno ${p} AND evento IN ('ap-clic', 'fine-anteprima', 'tasto') GROUP BY materia ORDER BY fineAnteprima DESC LIMIT 60`)),
+    pagineAcquisto: due((p) => o.righe(`SELECT sezione, SUM(n) AS n FROM pagine WHERE giorno ${p} AND sezione LIKE '%sblocca' GROUP BY sezione ORDER BY n DESC LIMIT 60`)),
     percorsoAcquisto: due((p) => o.righe(`SELECT evento, materia, SUM(n) AS n FROM eventi WHERE giorno ${p} GROUP BY evento, materia ORDER BY n DESC LIMIT 80`)),
     recensioni: prova(() => o.riga('SELECT COUNT(voto) AS voti, ROUND(AVG(voto), 2) AS media FROM recensioni')),
   };
