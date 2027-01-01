@@ -58,7 +58,7 @@
 //                le frecce premono dall'altra parte
 //   pompa        "4,0,P"  simbolo della pompa (cerchio con il triangolo) nel punto
 //   riferimento=0  toglie il piccolo sistema x, y orientato in basso a sinistra
-//   titolo       didascalia (formule fra dollari)
+//   titolo       didascalia (formule fra dollari), con alternative facoltative titoloEn e titoloEs
 import katex from 'katex';
 import { compila } from './grafico-svg.mjs';
 
@@ -560,7 +560,9 @@ export function struttura(a, inglese = false) {
       svg += `<text class="nome-nodo" x="${f(cx)}" y="${f(cy)}" text-anchor="${ox > 0.35 ? 'start' : ox < -0.35 ? 'end' : 'middle'}">${testoSvg(n)}</text>`;
     }
   }
-  svg += etichette.map((e) => `<text class="etichetta" x="${f(X(e.p[0]))}" y="${f(Y(e.p[1]))}" text-anchor="middle">${testoSvg(e.t)}</text>`).join('');
+  // Nelle figure geometriche le lettere dei vertici devono leggersi anche senza lo zoom.
+  const grande = String(a.etichetteGrandi) === '1' ? ' style="font-size:27px"' : '';
+  svg += etichette.map((e) => `<text class="etichetta"${grande} x="${f(X(e.p[0]))}" y="${f(Y(e.p[1]))}" text-anchor="middle">${testoSvg(e.t)}</text>`).join('');
 
   svg += valoriSvg;
 
@@ -573,9 +575,10 @@ export function struttura(a, inglese = false) {
 
   const marker = (nome, classe, dim) => `<marker id="${id}-${nome}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${dim}" markerHeight="${dim}" orient="auto-start-reverse"><path class="${classe}" d="M0 0 L10 5 L0 10 z"/></marker>`;
   const larghezza = Math.min(560, Math.round((360 * W) / H));
-  const descr = a.titolo || (a.spagnolo ? 'Esquema de la estructura' : inglese ? 'Engineering diagram' : 'Schema della struttura');
+  const titolo = (a.spagnolo ? a.titoloEs : inglese ? a.titoloEn : '') || a.titolo;
+  const descr = titolo || (a.spagnolo ? 'Esquema de la estructura' : inglese ? 'Engineering diagram' : 'Schema della struttura');
   return `<figure class="grafico struttura"><svg viewBox="0 0 ${W} ${H}" style="max-width: ${larghezza}px" role="img" aria-label="${esc(testoSemplice(descr))}">
 <defs><pattern id="${id}-campitura" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="campitura" x1="0" y1="0" x2="0" y2="7"/></pattern>${marker('forza', 'punta-forza', 6)}${marker('reazione', 'punta-reazione', 6)}${marker('carico', 'punta-carico', 5)}${marker('sottile', 'punta-sottile', 7)}</defs>
 ${svg}
-</svg>${a.titolo ? `<figcaption>${didascalia(a.titolo)}</figcaption>` : ''}</figure>`;
+</svg>${titolo ? `<figcaption>${didascalia(titolo)}</figcaption>` : ''}</figure>`;
 }
