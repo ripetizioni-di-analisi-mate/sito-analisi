@@ -252,6 +252,7 @@ const due = (n: number) => String(n).padStart(2, '0');
     // Lo schema rimane nella pagina e, ingrandito su telefono, scorre orizzontalmente.
     const scala = document.documentElement.lang === 'en' ? ['Enlarge diagram', 'Fit to width']
       : document.documentElement.lang === 'es' ? ['Ampliar esquema', 'Ajustar al ancho']
+      : document.documentElement.lang === 'de' ? ['Abbildung vergrößern', 'An die Breite anpassen']
       : ['Ingrandisci schema', 'Adatta alla larghezza'];
     for (const figura of ez.querySelectorAll<HTMLElement>('.ez-gruppo > figure.struttura, .ez-guida figure.struttura')) {
       const tasto = document.createElement('button');
