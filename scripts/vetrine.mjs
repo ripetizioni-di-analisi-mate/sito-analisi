@@ -102,6 +102,7 @@ const SEGNO_TRACCIA = '<span class="fine-traccia" hidden></span>';
 
 // Testi delle vetrine in ogni lingua del sito (l'italiano alla radice, le altre sotto /<lingua>).
 const NOMI_ES = Object.fromEntries(Object.entries(MATERIE_ES).map(([slug, [nome]]) => [slug, nome]));
+const NOMI_DE = Object.fromEntries(Object.entries(MATERIE_DE).map(([slug, [nome]]) => [slug, nome]));
 const LINGUE = [
   { pref: '', sblocca: 'Sblocca ora',
     breve: BREVE_IT, nomi: DATI_IT.titoli, argomenti: DATI_IT.argomenti, fine: 'Fine dell’anteprima gratuita',
@@ -157,6 +158,37 @@ const LINGUE = [
       schedaResto: (schede, argomenti, esercizi) => `You can read the first ${SCHEDE_LIBERE} sheets of worked examples for each topic without an account. A free account gives you all ${schede} sheets, the complete theory for ${argomenti} topics and solutions to all ${esercizi} practice exercises.`,
       gia: (href) => `<p class="velo-gratis">Already have an account? <a href="${href}">Log in</a></p>` },
   },
+  { pref: '/de', sblocca: 'Vollzugang',
+    breve: NOMI_DE, nomi: NOMI_DE,
+    argomenti: Object.fromEntries(Object.keys(MATERIE_DE).map((slug) => [slug, {
+      ...ARGOMENTI_DE, ...Object.fromEntries(Object.entries(ARGOMENTI_DE).filter(([id]) => id.startsWith(slug + '/')).map(([id, titel]) => [id.split('/')[1], titel])),
+    }])),
+    fine: 'Ende der kostenlosen Vorschau',
+    titolo: (n) => n === 1 ? 'Ein weiterer Theorieabschnitt folgt' : `${n} weitere Theorieabschnitte folgen`,
+    resto: () => 'Der Vollzugang umfasst die gesamte Theorie und die Lösungen zu den Übungsaufgaben dieses Themas.',
+    restoAnteprimaUnica: () => 'Mit dem Vollzugang erhältst du alle Lösungsbeispiele zu diesem Thema.',
+    tasto: (name, preis) => `${name} für ${preis} € freischalten`,
+    gratis: (url) => `Die ersten ${SCHEDE_LIBERE} Aufgabenblätter findest du kostenlos unter <a href="${url}">Aufgaben mit Lösungsweg</a>.`,
+    riservata: 'Lösung im Vollzugang enthalten.',
+    soluzione: 'Die Lösung zu dieser Aufgabe erhältst du mit dem Vollzugang.',
+    svolgimento: 'Der vollständige Lösungsweg ist im Vollzugang enthalten.',
+    dimostrazione: 'Der Beweis ist im Vollzugang enthalten.',
+    schedaSopra: 'Vollzugang',
+    schedaTitolo: (name) => `Die Aufgabenstellungen sind kostenlos. Die Lösungen erhältst du mit dem Vollzugang für ${name}.`,
+    schedaResto: () => 'Auch die Theorie zum Thema und die Lösungen der Übungsaufgaben sind enthalten.',
+    schedaRestoAnteprimaUnica: () => 'Der Vollzugang umfasst die Theorie und alle Aufgaben zu diesem Thema.',
+    schedaGratis: (thema) => `Kostenloses Aufgabenblatt zu „${thema}“ →`,
+    schedeGratis: (thema) => `Kostenlose Lösungsbeispiele zu „${thema}“ →`,
+    acc: { sblocca: 'Kostenloses Konto erstellen',
+      resto: () => 'Mit einem kostenlosen Konto kannst du auch die weiteren Abschnitte dieses Kapitels lesen.',
+      tasto: () => 'Kostenloses Konto erstellen',
+      riservata: 'Lösung mit kostenlosem Konto verfügbar.', soluzione: 'Mit einem kostenlosen Konto siehst du die vollständige Lösung zu dieser Aufgabe.',
+      svolgimento: 'Mit einem kostenlosen Konto siehst du den Lösungsweg Schritt für Schritt.',
+      dimostrazione: 'Den Beweis kannst du mit einem kostenlosen Konto lesen.',
+      schedaSopra: 'Kostenlos mit Konto',
+      schedaTitolo: (name) => `Du kannst die Aufgabenstellungen kostenlos lesen. Die Lösungen für ${name} erhältst du mit einem kostenlosen Konto.`,
+      schedaResto: () => 'Mit einem kostenlosen Konto erhältst du auch die vollständige Theorie und die Lösungen der Übungen.',
+      gia: (href) => `<p class="velo-gratis">Du hast schon ein Konto? <a href="${href}">Anmelden</a></p>` } },
   { pref: '/es', sblocca: 'Acceso completo',
     breve: NOMI_ES, nomi: NOMI_ES,
     argomenti: Object.fromEntries(Object.keys(MATERIE_ES).map((slug) => [slug, {
@@ -204,22 +236,9 @@ const LINGUE = [
       schedaResto: () => 'Avec le compte gratuit, vous avez aussi la théorie complète et les solutions des exercices.',
       gratis: (url) => `Les premières fiches sont gratuites dans les <a href="${url}">exercices corrigés</a>.`,
       gia: (href) => `<p class="velo-gratis">Vous avez déjà un compte ? <a href="${href}">Se connecter</a></p>` }],
-    ['/de', MATERIE_DE, ARGOMENTI_DE, {
-      fine: 'Ende der kostenlosen Vorschau',
-      titolo: (n) => n === 1 ? 'Ein weiterer Theorieabschnitt folgt' : `${n} weitere Theorieabschnitte folgen`,
-      sblocca: 'Kostenloses Konto erstellen',
-      resto: () => 'Mit einem kostenlosen Konto lesen Sie auch die übrigen Abschnitte dieses Kapitels.',
-      riservata: 'Lösung mit einem kostenlosen Konto sichtbar.', soluzione: 'Die vollständige Lösung dieser Aufgabe ist mit einem kostenlosen Konto sichtbar.',
-      svolgimento: 'Lösung Schritt für Schritt mit einem kostenlosen Konto.',
-      dimostrazione: 'Der Beweis ist mit einem kostenlosen Konto lesbar.',
-      schedaSopra: 'Kostenlos mit einem Konto',
-      schedaTitolo: (name) => `Die Aufgaben sind frei lesbar; die Lösungen von ${name} gibt es mit einem kostenlosen Konto.`,
-      schedaResto: () => 'Mit dem kostenlosen Konto erhalten Sie auch die vollständige Theorie und die Lösungen der Aufgaben.',
-      gratis: (url) => `Die ersten Blätter sind in den <a href="${url}">gelösten Aufgaben</a> kostenlos.`,
-      gia: (href) => `<p class="velo-gratis">Sie haben bereits ein Konto? <a href="${href}">Anmelden</a></p>` }],
   ].map(([pref, materie, argomenti, testi]) => {
     const nomi = Object.fromEntries(Object.entries(materie).map(([slug, [nome]]) => [slug, nome]));
-    // Solo per le materie gratuite con account: le materie a pagamento non hanno pagine in francese e tedesco.
+    // Solo per le materie gratuite con account: le materie a pagamento non hanno pagine in francese.
     return { pref, breve: nomi, nomi, argomenti: Object.fromEntries(Object.keys(materie).map((slug) => [slug, argomenti])),
       fine: testi.fine, titolo: testi.titolo, gratis: testi.gratis, soloAccount: true,
       resto: () => '', restoAnteprimaUnica: () => '', schedaGratis: () => '', schedeGratis: () => '',
@@ -376,6 +395,8 @@ for (L of LINGUE) for (const materia of [...A_PAGAMENTO, ...MATERIE_CON_ACCOUNT]
 // --- formulari (24/11/2026, «porta socchiusa»): agli ospiti le prime sezioni, poi l'invito all'account gratuito ---
 let formulari = 0;
 const TESTI_FORMULARIO = {
+  '/de': { fine: 'Ende der kostenlosen Vorschau', titolo: (n) => n === 1 ? 'Ein weiterer Abschnitt folgt' : `Die Formelsammlung hat noch ${n} weitere Abschnitte`,
+    testo: 'Mit einem kostenlosen Konto kannst du die gesamte Formelsammlung lesen und als PDF herunterladen.', tasto: 'Kostenloses Konto erstellen', gia: 'Du hast schon ein Konto?', accedi: 'Anmelden' },
   '/es': { fine: 'Fin de la vista previa gratuita', titolo: (n) => `El formulario continúa con ${n} secciones más`,
     testo: 'Con una cuenta gratuita puedes leer el formulario completo y descargar el PDF.', tasto: 'Crear una cuenta gratuita', gia: '¿Ya tienes una cuenta?', accedi: 'Iniciar sesión' },
   '': { fine: 'Fine dell’anteprima gratuita', titolo: (n) => `Il formulario continua con altre ${n} sezioni`,

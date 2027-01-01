@@ -31,7 +31,8 @@ export function importoPagamento(isc, n, conArretrate) {
 }
 
 // Apre la pagina di pagamento di Stripe. h = { aDO, origine }
-export async function apriPagamento(env, h, { studente, iscrizione, lezioni, conArretrate, email }) {
+export async function apriPagamento(env, h, { studente, iscrizione, lezioni, conArretrate, email, lingua }) {
+  const de = lingua === 'de';
   const { aDO, origine } = h;
   if (!env.STRIPE_SECRET_KEY) return { errore: 'Il pagamento online non è ancora attivo. Scrivi a Carmine su WhatsApp.', status: 503 };
   const f = leggiFatturazione(studente.fatturazione || {});
@@ -50,10 +51,10 @@ export async function apriPagamento(env, h, { studente, iscrizione, lezioni, con
   const voce = [n ? `${n} ${n === 1 ? 'lezione' : 'lezioni'} ${c.tipo === 'gruppo' ? 'del corso di gruppo' : 'individuali'}` : '',
     arretrate ? 'lezioni precedenti all’iscrizione' : ''].filter(Boolean).join(' e ');
   const nome = `${voce[0].toUpperCase()}${voce.slice(1)} · ${c.nome}`.slice(0, 250);
-  const pagina = `${origine}/corso-dal-vivo?c=${encodeURIComponent(c.id)}`;
+  const pagina = `${origine}${de ? '/de' : ''}/corso-dal-vivo?c=${encodeURIComponent(c.id)}`;
   const meta = { aula_pagamento: '1', corso: c.id, studente: studente.id, lezioni: String(n), arretrate: String(arretrate) };
   const s = await stripe(env, 'POST', '/checkout/sessions', {
-    mode: 'payment', locale: 'it', customer: cliente, client_reference_id: 'aula-' + studente.id,
+    mode: 'payment', locale: de ? 'de' : 'it', customer: cliente, client_reference_id: 'aula-' + studente.id,
     // Dal 16/12/2026 solo carta (scelta di Carmine). Il bonifico su Stripe si riaccende con AULA_BONIFICO_STRIPE = "1".
     ...(env.AULA_BONIFICO_STRIPE === '1' ? {
       payment_method_types: { 0: 'card', 1: 'customer_balance' },

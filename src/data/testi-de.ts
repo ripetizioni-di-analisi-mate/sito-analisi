@@ -7,7 +7,7 @@ export const TESTI_DE = {
   sbloccata: 'Freigeschaltet', materie: 'Fächer', altreMaterie: 'weitere Fächer', contatti: 'Kontakt und Hilfe',
   chiSono: 'Über mich', prezzi: 'Preise', privacy: 'Datenschutzerklärung', termini: 'Nutzungsbedingungen und Urheberrecht', rimborsi: 'Erstattungsbedingungen',
   copyright: '© 2026 Carmine Tornincasa · Italienische USt-IdNr. 04779350612. Alle Rechte vorbehalten. Vervielfältigung und Verbreitung bedürfen der schriftlichen Zustimmung. Das gilt auch für Auszüge.',
-  notaTermini: 'Mit dem Kauf stimmst du den <a href="/termini?lingua=it" hreflang="it">Nutzungsbedingungen (Italienisch)</a> zu. Der Zugang ist persönlich. Eine Weitergabe oder Verbreitung der Materialien ist untersagt.',
+  notaTermini: 'Mit dem Kauf stimmst du den <a href="/de/termini" hreflang="de">Nutzungsbedingungen</a> zu. Der Zugang ist persönlich. Eine Weitergabe oder Verbreitung der Materialien ist untersagt.',
   precedente: 'Zurück', successivo: 'Weiter', argomentoSuccessivo: 'Nächstes Thema', tornaSu: 'Nach oben',
   whatsapp: 'Schreib mir auf WhatsApp', lingua: 'Sprache', inPreparazione: 'in Vorbereitung', argomenti: 'Themen',
   nonTradotta: 'Diese Seite ist auf Italienisch verfügbar.',

@@ -17,7 +17,7 @@ with sync_playwright() as p:
     except Exception: b=p.chromium.launch(executable_path=chrome, args=['--no-sandbox'])
     pg=b.new_page()
     lingua = os.environ.get('LINGUA', 'it')
-    pagina, di = {'it': ('pagina', 'di'), 'en': ('page', 'of'), 'es': ('página', 'de')}[lingua]
+    pagina, di = {'it': ('pagina', 'di'), 'en': ('page', 'of'), 'es': ('página', 'de'), 'de': ('Seite', 'von')}[lingua]
     prefisso = '' if lingua == 'it' else lingua + '/'
     cartella = 'public/pdf/formulari/' + prefisso
     os.makedirs(cartella, exist_ok=True)
@@ -26,7 +26,7 @@ with sync_playwright() as p:
         if not risposta.ok or not pg.locator('.stampa .blocco-formula').count() or pg.locator('.katex-error').count():
             raise ValueError(f'Pagina di stampa non valida: {m} ({lingua})')
         pg.emulate_media(media='print')
-        if lingua == 'es':
+        if lingua in ('es', 'de'):
             # Link pubblici e formule leggibili entro la larghezza utile del foglio A4.
             pg.add_style_tag(content='@media print { .stampa { max-width: 182mm; } .stampa h2, .stampa h2 + p { break-after: avoid; } }')
             pg.evaluate("""async () => {

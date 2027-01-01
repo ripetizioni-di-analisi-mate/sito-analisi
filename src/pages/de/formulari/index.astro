@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { materiaL } from '../../../i18n';
+import { FORMULARI_DE } from '../../../data/formulari';
+
+const voci = (await getCollection('formulari_de'))
+  .filter((v) => FORMULARI_DE.includes(v.id))
+  .sort((a, b) => FORMULARI_DE.indexOf(a.id) - FORMULARI_DE.indexOf(b.id));
+---
+<Base titolo="Kostenlose Formelsammlungen als PDF" descrizione="Formeln und ihre Gültigkeitsbedingungen. Mit einem kostenlosen Konto kannst du alle Formelsammlungen vollständig lesen und als PDF herunterladen." lingua="de" percorso={[{ titolo: 'Formelsammlungen' }]}>
+  <p class="sopratitolo">Gratis</p>
+  <h1>Formelsammlungen</h1>
+  <p class="sommario">Hier findest du die Formeln und ihre Voraussetzungen in der Reihenfolge der Prüfungsthemen. Die ersten Abschnitte sind frei zugänglich. Mit einem kostenlosen Konto kannst du alle Formelsammlungen vollständig lesen und die PDFs herunterladen.</p>
+  <ul class="griglia-materie">
+    {voci.map((v) => {
+      const m = materiaL('de', v.id);
+      return (
+        <li style={`--accento: ${m.colore}`}>
+          <a href={`/de/formulari/${v.id}`}>
+            <h3>{v.data.titolo}</h3>
+            <p>{v.data.sommario}</p>
+            <span class="conteggio">Kostenlos · PDF mit Konto</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</Base>

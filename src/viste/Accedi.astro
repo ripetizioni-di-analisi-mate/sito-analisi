@@ -35,7 +35,7 @@ const pref = prefisso(lingua);
       ? <>Consulta come vengono trattati i dati del tuo account. <a href={link(lingua, '/privacy')}>Informativa sulla privacy</a></>
       : lingua === 'fr' ? <>La <a href="/privacy?lingua=it" hreflang="it">politique de confidentialité (en italien)</a> explique comment nous utilisons les données de ton compte.</>
       : lingua === 'es' ? <>Consulta cómo tratamos los datos de tu cuenta en la <a href="/es/privacy">política de privacidad</a>.</>
-      : lingua === 'de' ? <>Informationen zur Verarbeitung deiner Kontodaten findest du in der <a href="/privacy?lingua=it" hreflang="it">Datenschutzerklärung (Italienisch)</a>.</>
+      : lingua === 'de' ? <>Informationen zur Verarbeitung deiner Kontodaten findest du in der <a href="/de/privacy">Datenschutzerklärung</a>.</>
       : <>See how we handle your account data. <a href={link(lingua, '/privacy')}>Privacy policy</a></>}</p>
   </form>
   <p class="nota-accesso" id="nota-password"><a href="#recupera" id="apri-recupero">{t.passwordDimenticata}</a></p>

@@ -1,0 +1,11 @@
+---
+import RaccoltaSvolti from '../../../viste/RaccoltaSvolti.astro';
+import { MATERIE_DE_COMPLETE } from '../../../data/materiali-de.mjs';
+import { raccolteSvolti } from '../../../lib/raccolte-svolti';
+
+export async function getStaticPaths() {
+  const raccolte = await raccolteSvolti('de');
+  return MATERIE_DE_COMPLETE.filter((materia) => raccolte.has(materia)).map((materia) => ({ params: { materia } }));
+}
+---
+<RaccoltaSvolti lingua="de" materia={Astro.params.materia!} />

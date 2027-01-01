@@ -4,6 +4,17 @@ import { MATERIE_ES_COMPLETE } from '../data/materiali-es.mjs';
 // Nomi comuni a indice, pagine, ricerca e anteprime dei link.
 // Il gruppo italiano e quello tradotto identificano lo stesso percorso scolastico.
 export function nomiAllenamento(materia, lingua = 'it') {
+  if (lingua === 'de') {
+    if (materia?.slug === BOCCONI.slug) return { ripasso: 'Übungen zum Bocconi-Test', simulazione: 'Vollständige Probetests', diagnostico: 'Kostenloser Einstufungstest' };
+    if (['tolc-i', 'tolc-e', 'tolc-s', 'tiec'].includes(materia?.slug)) {
+      const nome = materia.slug.toUpperCase();
+      return { ripasso: `Übungen zum ${nome}`, simulazione: `Probetest für den ${nome}` };
+    }
+    if (materia?.slug?.endsWith('-semestre-filtro')) return { ripasso: 'Üben und wiederholen', simulazione: 'Übungen auf Zeit' };
+    if (/^(fisica|matematica)-superiori-/.test(materia?.slug) || materia?.gruppo === 'Superiori') return { ripasso: 'Übungen für Klassenarbeiten', simulazione: 'Probeklassenarbeit' };
+    if (materia?.slug?.endsWith('-concorsi')) return { ripasso: 'Prüfungsvorbereitung', simulazione: 'Probetest für Auswahlverfahren' };
+    return { ripasso: 'Prüfungsvorbereitung', simulazione: 'Probeprüfung' };
+  }
   const en = lingua === 'en';
   if (lingua === 'es' && MATERIE_ES_COMPLETE.includes(materia?.slug)) {
     if (materia.slug === BOCCONI.slug) return { ripasso: 'Práctica del Test Bocconi', simulazione: 'Simulacros completos', diagnostico: 'Diagnóstico gratuito' };

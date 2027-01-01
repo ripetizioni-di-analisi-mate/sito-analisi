@@ -17,6 +17,7 @@ export const LINGUE: { codice: Lingua; nome: string }[] = [
   { codice: 'it', nome: 'Italiano' },
   { codice: 'en', nome: 'English' },
   { codice: 'es', nome: 'Español' },
+  { codice: 'de', nome: 'Deutsch' },
 ];
 
 export const LOCALE = { it: 'it_IT', en: 'en_US', de: 'de_DE', es: 'es_ES', fr: 'fr_FR' };
@@ -68,15 +69,21 @@ for (const m of MATERIE_ES_COMPLETE) {
     `/${m}/${RIPASSO}/domande`, `/${m}/${RIPASSO_OGGI}/domande`,
   ]) pagine.es.add(path);
 }
-for (const { materia, argomento } of coppieEserciziario()) {
-  if (pagine.es.has('/' + materia) && MATERIE_ES_COMPLETE.includes(materia)) {
-    pagine.es.add(`/${materia}/${argomento}/eserciziario`);
+// Il catalogo tedesco condivide il piano dei percorsi con quello spagnolo.
+// Gli eserciziari vengono registrati separatamente in base alle traduzioni disponibili.
+for (const path of pagine.es) pagine.de.add(path);
+for (const lingua of ['es', 'de'] as const) {
+  for (const { materia, argomento } of coppieEserciziario(lingua)) {
+    if (pagine[lingua].has('/' + materia) && MATERIE_ES_COMPLETE.includes(materia)) {
+      pagine[lingua].add(`/${materia}/${argomento}/eserciziario`);
+    }
   }
 }
+
 export function paginaLocalizzata(lingua: LinguaCatalogo, path: string) {
   if (pagine[lingua].has(path)) return true;
-  const voce = lingua === 'es' && path.match(/^\/([a-z0-9-]+)\/([a-z0-9-]+)\/teoria\/[a-z0-9-]+$/);
-  return Boolean(voce && MATERIE_ES_COMPLETE.includes(voce[1]) && pagine.es.has(`/${voce[1]}/${voce[2]}/teoria`));
+  const voce = (lingua === 'es' || lingua === 'de') && path.match(/^\/([a-z0-9-]+)\/([a-z0-9-]+)\/teoria\/[a-z0-9-]+$/);
+  return Boolean(voce && MATERIE_ES_COMPLETE.includes(voce[1]) && pagine[lingua].has(`/${voce[1]}/${voce[2]}/teoria`));
 }
 export const lingueLocalizzate = (path: string) => LINGUE_CATALOGO.filter((lingua) => paginaLocalizzata(lingua, path));
 

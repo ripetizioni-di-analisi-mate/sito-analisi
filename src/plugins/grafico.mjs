@@ -1,4 +1,5 @@
 import katex from 'katex';
+import { etichettaDe, legendaDe } from './figure-de.mjs';
 import { inLatex } from './espressione.mjs';
 import { disegnaSvg, lista, esc } from './grafico-svg.mjs';
 // Genera a tempo di build un grafico SVG nel piano cartesiano.
@@ -50,10 +51,11 @@ export function grafico(a, opzioni = {}) {
         const l = typeof sorgenti[k] === 'string' ? inLatex(sorgenti[k], vx, a.inglese) : null;
         return l ? `${vy} = ${l}` : null;
       })() : null);
+      if (tex && a.tedesco && date) tex = legendaDe(tex);
       if (tex) voci.push(`<span class="voce-legenda"><svg class="campione" viewBox="0 0 26 8" aria-hidden="true"><line class="curva c${k % 3}" x1="2" y1="4" x2="24" y2="4"/></svg>${katex.renderToString(tex, { throwOnError: false })}</span>`);
     }
   }
   const legenda = voci.length ? `<div class="legenda">${voci.join('')}</div>` : '';
   const { classe = '', attributi = '', sotto = '' } = opzioni;
-  return `<figure class="grafico${classe ? ` ${classe}` : ''}"${attributi}>${disegnaSvg(a, id)}${legenda}${sotto}${a.titolo ? `<figcaption>${didascalia(a.titolo)}</figcaption>` : ''}</figure>`;
+  return `<figure class="grafico${classe ? ` ${classe}` : ''}"${attributi}>${disegnaSvg(a, id, a.tedesco ? etichettaDe : undefined)}${legenda}${sotto}${a.titolo ? `<figcaption>${didascalia(a.titolo)}</figcaption>` : ''}</figure>`;
 }

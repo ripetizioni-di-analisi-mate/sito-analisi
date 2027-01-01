@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { ALIAS_DE } from '../data/alias-teoremi';
 import { MATERIE_ES_COMPLETE } from '../data/materiali-es.mjs';
 import { RIPASSO, RIPASSO_OGGI } from '../data/livelli';
 import { link, materieL } from '../i18n';
@@ -8,42 +9,60 @@ import { paginaLocalizzata, type LinguaCatalogo } from './lingue-sito';
 export async function indiceRicercaCatalogo(lingua: LinguaCatalogo) {
   const voci = materieL(lingua).filter((m) => paginaLocalizzata(lingua, `/${m.slug}`)).flatMap((m) => [
     { t: m.titolo, s: m.descrizione, h: link(lingua, `/${m.slug}`), c: 'corsi', m: m.gruppo, p: '' },
-    ...m.argomenti.map((a) => ({ t: a.titolo, s: '', h: link(lingua, `/${m.slug}#${a.slug}`), c: 'argomenti', m: m.titolo, p: '' })),
+    ...m.argomenti.map((a) => ({ t: a.titolo, s: '', h: link(lingua, lingua === 'de' ? `/${m.slug}/${a.slug}/teoria` : `/${m.slug}#${a.slug}`), c: 'argomenti', m: m.titolo, p: '' })),
   ]);
-  if (lingua === 'es') {
-    const [teoria, svolti, esercizi] = await Promise.all([getCollection('teoria_es'), getCollection('svolti_es'), getCollection('dafare_es')]);
-    for (const corso of materieL('es').filter((m) => m.attiva && MATERIE_ES_COMPLETE.includes(m.slug))) {
+  if (lingua === 'es' || lingua === 'de') {
+    const de = lingua === 'de';
+    const [teoria, svolti, esercizi] = await Promise.all([
+      getCollection(de ? 'teoria_de' : 'teoria_es'), getCollection(de ? 'svolti_de' : 'svolti_es'), getCollection(de ? 'dafare_de' : 'dafare_es'),
+    ]);
+    const argomentiQuiz = de ? new Set((await getCollection('domande_de')).map((v) => v.id.split('/').slice(0, 2).join('/'))) : null;
+    const alias = new Map<string, string>();
+    if (de) {
+      for (const { id, body } of await getCollection('teoria')) {
+        for (const y of (body ?? '').matchAll(/:{3,4}(?:teorema|proposizione)\{#([\w-]+)[^}]*?titolo="([^"]+)"/g)) {
+          const nomi = ALIAS_DE[y[2].trim().toLowerCase()];
+          if (nomi) alias.set(id + '#' + y[1], nomi.join(' '));
+        }
+      }
+      for (const [t, path, p] of [
+        ['Sätze und Beweise', '/teoremi', 'Theorem Register'], ['Definitionen', '/definizioni', 'Glossar Begriffe'],
+        ['Studienplan für die Prüfung', '/guida-esame', 'Orientierung Lernplan'], ['Prüfungsinhalte vergleichen', '/compatibilita', 'Klausur Lehrplan Themen'],
+        ['Formelsammlungen', '/formulari', 'Formeln PDF'],
+      ]) voci.push({ t, s: '', m: 'Lernhilfen', h: link(lingua, path), p, c: 'corsi' });
+    }
+    for (const corso of materieL(lingua).filter((m) => m.attiva && (de || MATERIE_ES_COMPLETE.includes(m.slug)))) {
       const m = corso.titolo;
       const base = '/' + corso.slug;
       const aggiungi = (t: string, s: string, path: string, p = '', c = 'esercizi') => {
-        voci.push({ t, s, h: link('es', path), c, m, p });
+        voci.push({ t, s, h: link(lingua, path), c, m, p });
       };
       for (const a of corso.argomenti) {
         const id = corso.slug + '/' + a.slug;
         const url = '/' + id + '/teoria';
         const body = teoria.find((x) => x.id === id)?.body ?? '';
-        const tipi = { definizione: 'Definición', teorema: 'Teorema', proposizione: 'Proposición' };
+        const tipi = de ? { definizione: 'Definition', teorema: 'Satz', proposizione: 'Aussage' } : { definizione: 'Definición', teorema: 'Teorema', proposizione: 'Proposición' };
         for (const y of body.matchAll(/:{3,4}(definizione|teorema|proposizione)\{#([\w-]+)\s+titolo="([^"]+)"/g)) {
-          aggiungi(y[3], tipi[y[1] as keyof typeof tipi] + ' · ' + a.titolo, url + '#' + y[2], '', 'argomenti');
+          aggiungi(y[3], tipi[y[1] as keyof typeof tipi] + ' · ' + a.titolo, de ? url + '/' + y[2] : url + '#' + y[2], alias.get(id + '#' + y[2]) ?? '', 'argomenti');
         }
-        for (const y of body.matchAll(/^##\s+(.+)$/gm)) aggiungi(y[1].trim(), 'Teoría · ' + a.titolo, url, '', 'argomenti');
+        for (const y of body.matchAll(/^##\s+(.+)$/gm)) aggiungi(y[1].trim(), (de ? 'Theorie · ' : 'Teoría · ') + a.titolo, url, '', 'argomenti');
         for (const [lista, sezione, tipo, parole] of [
-          [svolti, 'esercizi-svolti', 'Ficha', 'ejercicios resueltos'], [esercizi, 'esercizi', 'Ejercicio', 'ejercicios para practicar solución'],
+          [svolti, 'esercizi-svolti', de ? 'Aufgabenblatt' : 'Ficha', de ? 'gelöste Aufgaben Rechenweg' : 'ejercicios resueltos'], [esercizi, 'esercizi', de ? 'Aufgabe' : 'Ejercicio', de ? 'Übungsaufgaben Lösung' : 'ejercicios para practicar solución'],
         ] as const) {
           for (const v of lista.filter((x) => x.id.startsWith(id + '/'))) {
             const n = v.id.split('/')[2];
             aggiungi(`${tipo} ${n} · ${v.data.titolo}`, a.titolo, `/${id}/${sezione}/${n}`, [...(v.data.parole ?? []), parole].join(' '));
           }
         }
-        aggiungi('Preguntas cronometradas · ' + a.titolo, m, '/' + id + '/domande', 'preguntas de opción múltiple');
+        if (!argomentiQuiz || argomentiQuiz.has(id)) aggiungi((de ? 'Quiz auf Zeit · ' : 'Preguntas cronometradas · ') + a.titolo, m, '/' + id + '/domande', de ? 'Multiple-Choice-Fragen' : 'preguntas de opción múltiple');
       }
-      if (paginaLocalizzata('es', '/studio-guidato' + base)) aggiungi('Estudio guiado · ' + m, m, '/studio-guidato' + base);
-      if (paginaLocalizzata('es', '/formulari' + base)) aggiungi('Formulario de ' + m, m, '/formulari' + base, 'fórmulas pdf', 'argomenti');
-      aggiungi('Teoremas y definiciones · ' + m, m, base + '/teoremi', '', 'argomenti');
-      const nomi = nomiAllenamento(corso, 'es');
-      aggiungi(nomi.simulazione + ' · ' + m, m, base + '/simulazione', 'simulacro de examen');
-      aggiungi(nomi.ripasso + ' · ' + m, m, base + '/' + RIPASSO + '/domande', 'práctica de examen');
-      aggiungi('Repaso de hoy · ' + m, m, base + '/' + RIPASSO_OGGI + '/domande');
+      if (paginaLocalizzata(lingua, '/studio-guidato' + base)) aggiungi((de ? 'Geführtes Lernen · ' : 'Estudio guiado · ') + m, m, '/studio-guidato' + base);
+      if (paginaLocalizzata(lingua, '/formulari' + base)) aggiungi((de ? 'Formelsammlung für ' : 'Formulario de ') + m, m, '/formulari' + base, de ? 'Formeln PDF' : 'fórmulas pdf', 'argomenti');
+      aggiungi((de ? 'Sätze und Definitionen · ' : 'Teoremas y definiciones · ') + m, m, base + '/teoremi', '', 'argomenti');
+      const nomi = nomiAllenamento(corso, lingua);
+      aggiungi(nomi.simulazione + ' · ' + m, m, base + '/simulazione', de ? 'Prüfungssimulation' : 'simulacro de examen');
+      aggiungi(nomi.ripasso + ' · ' + m, m, base + '/' + RIPASSO + '/domande', de ? 'Prüfungstraining' : 'práctica de examen');
+      aggiungi((de ? 'Heutige Wiederholung · ' : 'Repaso de hoy · ') + m, m, base + '/' + RIPASSO_OGGI + '/domande');
     }
   }
   return Response.json(voci);

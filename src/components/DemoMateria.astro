@@ -9,7 +9,7 @@
   const radice = document.documentElement;
   const inProva = (radice.dataset.demoM || '').split(' ').filter(Boolean);
   if (inProva.length) {
-    const testo = radice.lang === 'en' ? 'Free trial' : radice.lang === 'es' ? 'En prueba' : 'In prova';
+    const testo = radice.lang === 'en' ? 'Free trial' : radice.lang === 'de' ? 'Testzugang' : radice.lang === 'es' ? 'En prueba' : 'In prova';
     for (const m of inProva) {
       document.querySelectorAll(`[data-materia="${CSS.escape(m)}"] .stato-sbloccata`).forEach((el) => {
         const ultimo = el.lastChild;

@@ -1,10 +1,23 @@
 ---
 import { TOLC } from '../data/tolc.mjs';
-const { domande, schede, materia = 'tolc-i', capitoli = 9 } = Astro.props;
+import { sezioneTest } from '../data/test-lingue.mjs';
+const { lingua = 'it', domande, schede, materia = 'tolc-i', capitoli = 9 } = Astro.props;
 const conf = TOLC[materia];
 const tiec = Boolean(conf.tempoUnico);
 ---
-<aside class="nota-tolc" aria-label={`Come funziona il ${conf.nome}`}>
+<aside class="nota-tolc" aria-label={lingua === 'de' ? `So läuft der ${conf.nome} ab` : `Come funziona il ${conf.nome}`}>
+  {lingua === 'de' ? <>
+    <div class="tolc-intro"><span class="sopratitolo">{sezioneTest(conf.area, lingua)}</span><h2>Vorbereitung auf den {conf.nome}</h2><p>Bearbeite ein Kapitel, übe mit den Fragen und mache anschließend einen vollständigen Probetest mit Zeitlimit.</p></div>
+    <p class="tolc-raccolta"><strong>{capitoli} Kapitel · {domande} Fragen · {schede} Aufgabenblätter mit Lösungen</strong></p>
+    <dl class:list={{ quattro: tiec }}>{conf.sezioni.map((s) => <div><dt>{sezioneTest(s.titolo, lingua)}</dt><dd><strong>{s.numero}</strong> Fragen <span>· {tiec ? `mindestens ${s.soglia} richtig` : `${s.minuti} min`}</span></dd></div>)}</dl>
+    <p class="tolc-punti"><strong>{conf.quesiti} Fragen in {conf.minuti} Minuten</strong> · {tiec
+      ? `Vier Antwortmöglichkeiten pro Frage. Zum Bestehen brauchst du in Logik, Textverständnis und Englisch jeweils mindestens ${conf.sezioni.find((s) => s.slug === 'logica')?.soglia} richtige Antworten und in Mathematik mindestens ${conf.sezioni.find((s) => s.slug === 'matematica')?.soglia}. Bei weniger als ${conf.sezioni.find((s) => s.vpi)?.vpi} richtigen Antworten in Mathematik verlangt die Cattolica eine zusätzliche Studienleistung (OFA).`
+      : 'Für eine richtige Antwort gibt es 1 Punkt, für eine falsche −0,25 Punkte und für eine ausgelassene Frage 0 Punkte. Englisch wird gesondert bewertet und umfasst 30 Fragen in 15 Minuten ohne Punktabzug.'}</p>
+    <div class="tolc-azioni"><a class="bottone-secondario" href={`/de/${materia}/simulazione`}>Probetest für den {conf.nome} →</a><a href={conf.fonte} target="_blank" rel="noopener noreferrer">{tiec ? 'Testaufbau und Mindestpunktzahlen der Cattolica' : 'Testaufbau und Themenkatalog des CISIA'} ↗</a></div>
+    <p class="tolc-fonte">{tiec
+      ? 'Diese Übungsfragen mit Erklärungen wurden unabhängig von der Università Cattolica nach ihrem veröffentlichten Themenkatalog erstellt. Für die Zulassung zählen auch Schulnoten und Zertifikate. Prüfe die Ausschreibung deines Studiengangs.'
+      : 'Diese Übungsfragen mit Erklärungen wurden unabhängig vom CISIA erstellt. Den erforderlichen Test und die Mindestpunktzahlen findest du in den Zulassungsbedingungen deiner Hochschule.'}</p>
+  </> : <>
   <div class="tolc-intro"><span class="sopratitolo">Il tuo ingresso a {conf.area}</span><h2>Un percorso verso il tuo test.</h2><p>{tiec ? 'Studia un capitolo, prova i quiz, poi fai la prova completa come il giorno del test.' : 'Studia un argomento, prova i quiz, poi mettiti alla prova con i tempi del test.'}</p></div>
   <p class="tolc-raccolta">{tiec ? 'Il percorso:' : 'La prima raccolta:'} <strong>{capitoli} capitoli · {domande} quiz · {schede} schede svolte</strong></p>
   {tiec ? <>
@@ -17,6 +30,7 @@ const tiec = Boolean(conf.tempoUnico);
   <p class="tolc-punti"><strong>{conf.quesiti} quesiti in {conf.minuti} minuti</strong> · +1 corretta, −0,25 errata, 0 omessa. Inglese separato: 30 quesiti in 15 minuti, senza penalità.</p>
   <div class="tolc-azioni"><a class="bottone-secondario" href={`/${materia}/simulazione`}>Simulazione {conf.nome} →</a><a href={conf.fonte} target="_blank" rel="noopener noreferrer">Struttura e programma CISIA ↗</a></div>
   <p class="tolc-fonte">Prima raccolta di allenamento con quesiti originali e spiegazioni. Preparazione indipendente: le prove proposte non sono test ufficiali CISIA. Controlla il bando del tuo ateneo per il test richiesto e le soglie di ammissione.</p>
+  </>}
   </>}
 </aside>
 <style>

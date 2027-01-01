@@ -15,8 +15,8 @@ const { lingua, materia, argomento } = Astro.props;
 ---
 <div class="pe-avvio" id="percorso-esame" hidden data-materia={materia} data-argomento={argomento}
   data-catalogo={url(`/anteprime/percorso-esame/${catalogoGuida(lingua, materia)}.json`)}>
-  <span data-pe-testo>{lingua === 'en' ? 'Your personal study plan with estimated hours and steps for each topic' : lingua === 'es' ? 'Tu plan de estudio personal con horas y etapas para cada tema' : 'Una guida personale per questa materia: ore di studio e tappe sui tuoi argomenti'}</span>
-  <button type="button" data-pe-apri>{lingua === 'en' ? 'Create study plan' : lingua === 'es' ? 'Crear el plan' : 'Prepara la guida'}</button>
+  <span data-pe-testo>{lingua === 'de' ? 'Dein persönlicher Lernplan mit Zeitaufwand und Etappen für jedes Thema' : lingua === 'en' ? 'Your personal study plan with estimated hours and steps for each topic' : lingua === 'es' ? 'Tu plan de estudio personal con horas y etapas para cada tema' : 'Una guida personale per questa materia: ore di studio e tappe sui tuoi argomenti'}</span>
+  <button type="button" data-pe-apri>{lingua === 'de' ? 'Lernplan erstellen' : lingua === 'en' ? 'Create study plan' : lingua === 'es' ? 'Crear el plan' : 'Prepara la guida'}</button>
 </div>
 <span data-orientamento-gm hidden></span>
 <script>

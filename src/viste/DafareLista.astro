@@ -16,10 +16,10 @@ interface Props { lingua: Lingua; materia: string; argomento: string }
 const { lingua, materia, argomento } = Astro.props;
 const t = T(lingua);
 const arg = argomentoL(lingua, materia, argomento);
-const esercizi = perArgomento(await getCollection(lingua === 'es' ? 'dafare_es' : 'dafare'), materia, argomento);
+const esercizi = perArgomento(await getCollection(lingua === 'de' ? 'dafare_de' : lingua === 'es' ? 'dafare_es' : 'dafare'), materia, argomento);
 const voci = await Promise.all(esercizi.map((e) => voceL(lingua, 'dafare', e.id)));
 // Come nella pagina singola, le chiavi e i risultati automatici si ricavano sempre dall'originale.
-const originali = lingua === 'es' ? perArgomento(await getCollection('dafare'), materia, argomento) : esercizi;
+const originali = (lingua === 'de' || lingua === 'es') ? perArgomento(await getCollection('dafare'), materia, argomento) : esercizi;
 const risultati = Object.fromEntries(originali.map((e) => [e.id, risultatoDi(e)]));
 const nonTradotta = voci.some((v) => !v.tradotta);
 const haAltra = voci.length > 0 && (await Promise.all(voci.map(({ voce }) =>
@@ -39,7 +39,7 @@ const base = `/${materia}/${argomento}`;
 // un tocco apre l'esercizio sul posto, con la risposta e gli aiuti in ordine (indizio di Pi, esercizio svolto simile, soluzione).
 // «Esercizio svolto simile»: la scheda svolta dello stesso capitolo che ha più teoria e parole chiave in comune con l'esercizio
 // (due riquadri di teoria, oppure un riquadro e una parola chiave); sotto questa soglia l'aiuto non compare.
-const schede = await Promise.all(perArgomento(await getCollection(lingua === 'es' ? 'svolti_es' : 'svolti'), materia, argomento).map((e) => voceL(lingua, 'svolti', e.id)));
+const schede = await Promise.all(perArgomento(await getCollection(lingua === 'de' ? 'svolti_de' : lingua === 'es' ? 'svolti_es' : 'svolti'), materia, argomento).map((e) => voceL(lingua, 'svolti', e.id)));
 const comuni = (a: string[] = [], b: string[] = []) => a.filter((x) => b.includes(x)).length;
 const simili = Object.fromEntries(voci.map(({ voce: e }) => {
   let scelta: (typeof schede)[number]['voce'] | null = null, punti = 0;
@@ -52,6 +52,9 @@ const simili = Object.fromEntries(voci.map(({ voce: e }) => {
 const L = lingua === 'en' ? {
   di: 'of', risolti: 'solved', aiuti: 'Help', indizio: 'Hint from Pi', simile: 'Similar worked example', soluzione: 'Solution', segnala: 'Report an error',
   stessoTipo: 'A problem of the same type, worked step by step:', scheda: 'Sheet', risolto: 'Solved', vista: 'Solution seen',
+} : lingua === 'de' ? {
+  di: 'von', risolti: 'gelöst', aiuti: 'Hilfen', indizio: 'Hinweis von Pi', simile: 'Ähnliche Aufgabe mit Lösung', soluzione: 'Lösung', segnala: 'Fehler melden',
+  stessoTipo: 'Eine ähnliche Aufgabe mit schrittweiser Lösung', scheda: 'Aufgabenblatt', risolto: 'Gelöst', vista: 'Lösung angesehen',
 } : lingua === 'es' ? {
   di: 'de', risolti: 'resueltos', aiuti: 'Ayudas', indizio: 'Pista de Pi', simile: 'Ejercicio resuelto similar', soluzione: 'Solución', segnala: 'Informar de un error',
   stessoTipo: 'Un ejercicio del mismo tipo, resuelto paso a paso:', scheda: 'Ficha', risolto: 'Resuelto', vista: 'Solución vista',

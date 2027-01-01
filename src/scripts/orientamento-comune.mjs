@@ -190,6 +190,23 @@ const TESTI_SALVATI = {
     accediAvviso: 'Accedi con l’account GM per aprire l’orientamento.', accedi: 'Accedi',
     servizio: 'Il servizio non è disponibile. Riprova tra poco.',
   },
+  de: {
+    caricamento: 'Ergebnisse werden geladen …',
+    privati: 'Deine Ergebnisse sind nur in deinem Konto sichtbar.',
+    vuoto: 'Hier erscheinen die Ergebnisse, die du nach einem Test speicherst.',
+    titolo: 'Lernberatung', scade: 'Gültig bis', aggiornato: 'Test aktualisiert',
+    elimina: 'Löschen', conferma: 'Löschen bestätigen', annulla: 'Abbrechen', riprova: 'Erneut versuchen',
+    rimossa: 'Das Ergebnis wurde aus dem Konto und aus diesem Browser gelöscht.',
+    revocato: 'Das Ergebnis wurde aus dem Konto gelöscht. Der GM-Zugang ist nicht mehr verfügbar. Die lokale Kopie wurde beibehalten.',
+    cambiatoDopo: 'Das Ergebnis wurde aus dem Konto gelöscht. Danach wurde das Konto gewechselt und die Kopie im Browser blieb erhalten. Aktualisiere die Liste.',
+    localeNonDisponibile: 'Das Ergebnis wurde aus dem Konto gelöscht. Wir konnten die Löschung der Kopie im Browser nicht überprüfen. Du kannst sie auf der Testseite oder in den Browsereinstellungen verwalten.',
+    localeAggiornata: 'Das Ergebnis wurde aus dem Konto gelöscht. Die lokale Kopie wurde währenddessen geändert und daher beibehalten.',
+    localeDiversa: 'Das Ergebnis wurde aus dem Konto gelöscht. Der Entwurf eines anderen Tests in diesem Browser bleibt verfügbar.',
+    eliminato: 'Das Ergebnis wurde aus deinem Konto gelöscht.', nessunRisultato: 'In deinem Konto sind keine Ergebnisse gespeichert.',
+    accountCambiato: 'Das Konto wurde in einem anderen Tab gewechselt. Aktualisiere die Liste, bevor du fortfährst.',
+    accediAvviso: 'Melde dich mit deinem GM-Konto an, um die Lernberatung zu öffnen.', accedi: 'Anmelden',
+    servizio: 'Der Dienst ist derzeit nicht verfügbar. Versuch es in Kürze erneut.',
+  },
   en: {
     caricamento: 'Loading your results…',
     privati: 'Your results are visible only in your account.',
@@ -211,10 +228,26 @@ const TESTI_SALVATI = {
 
 // Si traduce soltanto la presentazione del box: codici, status e verifiche
 // delle funzioni condivise restano gli stessi anche sulle pagine italiane.
-function erroreRisultatiSalvati(error, en) {
-  const s = TESTI_SALVATI[en ? 'en' : 'it'];
+function erroreRisultatiSalvati(error, lingua) {
+  const s = TESTI_SALVATI[lingua];
   if (error.codice === 'account-cambiato') return s.accountCambiato;
-  if (!en) return error.message || s.servizio;
+  if (lingua === 'it') return error.message || s.servizio;
+  if (lingua === 'de') {
+    if (error.status === 401 || error.codice === 'accesso') return s.accediAvviso;
+    if (error.status === 403 || error.codice === 'riservato-gm') return 'Diese Vorschau ist GM-Konten vorbehalten.';
+    if (error.status === 405) return 'Diese Anfrage ist nicht zulässig. Lade die Seite neu und versuch es erneut.';
+    if (error.message === 'La connessione non è disponibile. Riprova tra poco.') return 'Keine Verbindung. Versuch es in Kürze erneut.';
+    if (error.message === 'Aggiorna l’elenco prima di eliminare un risultato.') return 'Aktualisiere die Liste, bevor du ein Ergebnis löschst.';
+    const avvisi = {
+      'account-non-valido': 'Lade die Seite neu, um dein Konto zu überprüfen.',
+      origine: 'Öffne den Test erneut auf dieser Website.',
+      formato: 'Ungültiges Format. Lade die Seite neu und versuch es erneut.',
+      richiesta: 'Wähle das zu löschende Ergebnis aus.',
+      dimensione: 'Die übertragenen Daten sind zu groß. Lade die Seite neu und versuch es erneut.',
+      indisponibile: 'Deine Ergebnisse sind derzeit nicht verfügbar. Versuch es in Kürze erneut.',
+    };
+    return Object.hasOwn(avvisi, error.codice) ? avvisi[error.codice] : s.servizio;
+  }
   const perCodice = {
     accesso: s.accediAvviso,
     'riservato-gm': 'This study guidance preview is restricted to GM accounts.',
@@ -240,10 +273,11 @@ export function avviaRisultatiSalvati(contesto = document, lingua = document.doc
   for (const box of contesto.querySelectorAll('[data-orientamento-salvati]')) {
     if (box.dataset.oriAvviato) continue;
     box.dataset.oriAvviato = '1';
-    const en = (box.dataset.oriLingua || lingua) === 'en';
-    const s = TESTI_SALVATI[en ? 'en' : 'it'];
-    const locale = en ? 'en-GB' : 'it-IT';
-    box.lang = en ? 'en' : 'it';
+    const codice = box.dataset.oriLingua || lingua;
+    const linguaBox = Object.hasOwn(TESTI_SALVATI, codice) ? codice : 'it';
+    const s = TESTI_SALVATI[linguaBox];
+    const locale = { it: 'it-IT', en: 'en-GB', de: 'de-DE' }[linguaBox];
+    box.lang = linguaBox;
     let titoliMaterie = {};
     try {
       const titoli = JSON.parse(box.dataset.oriTitoliMaterie || '{}');
@@ -275,7 +309,7 @@ export function avviaRisultatiSalvati(contesto = document, lingua = document.doc
           a.hreflang = 'it';
           const titoloTradotto = Object.hasOwn(titoliMaterie, r.materia) && typeof titoliMaterie[r.materia] === 'string'
             ? titoliMaterie[r.materia].trim() : '';
-          const titolo = titoloTradotto || (!en && r.esito?.titolo) || s.titolo;
+          const titolo = titoloTradotto || (linguaBox === 'it' && r.esito?.titolo) || s.titolo;
           a.append(elemento('strong', titolo));
           const dataSalvataggio = new Date(r.aggiornato);
           const dataScadenza = r.scade ? new Date(r.scade) : null;
@@ -305,7 +339,7 @@ export function avviaRisultatiSalvati(contesto = document, lingua = document.doc
             } catch (error) {
               if (corrente !== caricamento) return;
               lista.replaceChildren();
-              stato.textContent = erroreRisultatiSalvati(error, en);
+              stato.textContent = erroreRisultatiSalvati(error, linguaBox);
               elimina.disabled = false; riprova.hidden = false;
             }
           }, 'ori-testo-bottone');
@@ -318,9 +352,9 @@ export function avviaRisultatiSalvati(contesto = document, lingua = document.doc
         if (corrente !== caricamento) return;
         lista.replaceChildren();
         if (error.status === 401) {
-          const prefisso = en ? '/en' : '';
+          const prefisso = linguaBox === 'it' ? '' : '/' + linguaBox;
           stato.replaceChildren(document.createTextNode(s.accediAvviso + ' '), collegamento(s.accedi, `${prefisso}/accedi?dopo=${encodeURIComponent(prefisso + '/orientamento')}`));
-        } else { stato.textContent = erroreRisultatiSalvati(error, en); riprova.hidden = false; }
+        } else { stato.textContent = erroreRisultatiSalvati(error, linguaBox); riprova.hidden = false; }
       }
     }
     riprova.addEventListener('click', carica);

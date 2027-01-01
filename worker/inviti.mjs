@@ -103,7 +103,17 @@ export async function scontoInvito(env, aDO, io, materia) {
 
 // ---------- email a chi ha invitato ----------
 async function avvisaPremio(env, a, origine, lingua) {
-  const messaggio = componiEmail(lingua === 'es' ? {
+  const messaggio = componiEmail(lingua === 'de' ? {
+    lingua: 'de',
+    subject: `Dein Einladungsrabatt · ${SCONTO_INVITO} %`,
+    titolo: 'Dein Rabatt ist verfügbar', categoria: 'Freunde einladen', bronzo: true,
+    anteprima: 'Du erhältst einen Rabatt auf dein nächstes Fach.',
+    righe: ['Hallo,', 'eine Person, die du eingeladen hast, hat gerade ein Fach freigeschaltet. Dein Rabatt ist jetzt in deinem Konto verfügbar.'],
+    scheda: { valore: `−${SCONTO_INVITO} %`, nota: 'Auf dein nächstes Fach' },
+    dopo: ['Melde dich mit diesem Konto an. Der Rabatt wird beim Bezahlen automatisch abgezogen.'],
+    pulsante: ['Fach auswählen', `${origine}/de/prezzi`],
+    motivo: 'Du erhältst diese E-Mail, weil du durch eine Einladung einen Rabatt bekommen hast.',
+  } : lingua === 'es' ? {
     lingua: 'es',
     subject: `Tu recompensa por invitar a un amigo · ${SCONTO_INVITO} % de descuento`,
     titolo: 'Ya tienes tu recompensa', categoria: 'Invita a un amigo', bronzo: true,
@@ -146,23 +156,24 @@ export async function gestisciInviti(req, env, ctx, p, h) {
   const { aDO, json } = h;
   const url = new URL(req.url);
   const es = url.searchParams.get('lingua') === 'es';
+  const de = url.searchParams.get('lingua') === 'de';
 
   // /invito/<CODICE>: il cookie dell'invito e poi la pagina che spiega lo sconto
   const m = p.match(/^\/invito\/([A-Za-z0-9]{4,12})\/?$/);
   if (m && req.method === 'GET') {
     const codice = m[1].toUpperCase();
-    const head = new Headers({ location: es ? '/es/invito' : '/invito', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
+    const head = new Headers({ location: de ? '/de/invito' : es ? '/es/invito' : '/invito', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
     if (FORMATO_INVITO.test(codice)) head.append('set-cookie', `invito=${codice}; Path=/; Max-Age=${GIORNI_COOKIE_INVITO * 86400}; Secure; SameSite=Lax`);
     return new Response(null, { status: 302, headers: head });
   }
 
   if (p === '/api/invito' && req.method === 'GET') {
     const io = await h.utenteCollegato(env, req).catch(() => null);
-    if (!io) return json({ errore: es ? 'Inicia sesión.' : 'non collegato' }, 401);
+    if (!io) return json({ errore: de ? 'Melde dich an.' : es ? 'Inicia sesión.' : 'non collegato' }, 401);
     if (!invitiAttivi(env)) return json({ attivo: false });
     const { codice } = await aDO(env, '/inv-codice', { email: io.email });
     const stato = await aDO(env, '/inv-stato', { email: io.email });
-    return json({ attivo: true, percentuale: SCONTO_INVITO, ...stato, codice, link: codice ? `${url.origin}/invito/${codice}${es ? '?lingua=es' : ''}` : null });
+    return json({ attivo: true, percentuale: SCONTO_INVITO, ...stato, codice, link: codice ? `${url.origin}/invito/${codice}${de ? '?lingua=de' : es ? '?lingua=es' : ''}` : null });
   }
 
   if (p === '/api/sconto' && req.method === 'GET') {

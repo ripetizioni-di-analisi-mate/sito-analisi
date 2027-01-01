@@ -21,7 +21,7 @@ const s = lingua === 'fr' ? {
 } : lingua === 'de' ? {
   titolo: 'Cookies für die Reichweitenmessung',
   testo: meta ? 'Wenn du zustimmst, messen Cookies von Google und Meta, über welche Seiten und Anzeigen Lernende zu uns finden. Wir verkaufen keine Daten.' : 'Wenn du zustimmst, messen Google-Cookies, über welche Seiten und Anzeigen Lernende zu uns finden. Wir verkaufen keine Daten.',
-  accetta: 'Akzeptieren', rifiuta: 'Nur notwendige', privacy: 'Datenschutzerklärung (Italienisch)',
+  accetta: 'Akzeptieren', rifiuta: 'Nur notwendige', privacy: 'Datenschutzerklärung',
 } : en ? {
   titolo: 'Cookies for measurement',
   testo: meta ? 'With your consent, Google and Meta cookies measure which pages and which ads bring students to the site. No data is sold.' : 'With your consent, Google cookies measure which pages and which ads bring students to the site. No data is sold.',
@@ -34,7 +34,7 @@ const s = lingua === 'fr' ? {
 ---
 <aside class="consenso" role="dialog" aria-labelledby="consenso-titolo" hidden>
   <p class="consenso-titolo" id="consenso-titolo">{s.titolo}</p>
-  <p class="consenso-testo">{s.testo} <a href={['de', 'fr'].includes(lingua) ? '/privacy?lingua=it' : link(lingua, '/privacy')}>{s.privacy}</a></p>
+  <p class="consenso-testo">{s.testo} <a href={lingua === 'fr' ? '/privacy?lingua=it' : link(lingua, '/privacy')}>{s.privacy}</a></p>
   <div class="consenso-tasti">
     <button type="button" class="consenso-si" data-consenso="si">{s.accetta}</button>
     <button type="button" class="consenso-no" data-consenso="no">{s.rifiuta}</button>

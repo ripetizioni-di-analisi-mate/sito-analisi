@@ -25,8 +25,8 @@ const voci = usa ? [
 ] : lingua === 'de' ? [
   { href: '/de/matematica-da-zero', titolo: 'Mathematik von Grund auf' },
   { href: '/de/fisica-zero', titolo: 'Physik von Grund auf' },
-  { href: '/formulari?lingua=it', titolo: 'Formelsammlungen (Italienisch)' },
-  { href: '/en/domande-a-tempo?lingua=en', titolo: 'Quiz mit Zeitlimit (Englisch)' },
+  { href: '/de/formulari', titolo: 'Formelsammlungen' },
+  { href: '/de/domande-a-tempo', titolo: 'Fragen auf Zeit' },
 ] : lingua === 'en' ? [
   ...(raccoltaAnalisi ? [{ href: '/en' + percorsoRaccolta('analisi-1'), titolo: 'Calculus 1 worked examples' }] : []),
   { href: '/en/domande-a-tempo', titolo: 'Timed questions' },

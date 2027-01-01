@@ -6,34 +6,32 @@ import Base from '../layouts/Base.astro';
 import { materieL, link } from '../i18n';
 import { catalogoDomande } from '../lib/domande';
 import { DUELLO } from '../data/sfide';
-interface Props { lingua?: 'it' | 'en' | 'es' }
+interface Props { lingua?: 'it' | 'en' | 'es' | 'de' }
 const { lingua = 'it' } = Astro.props;
-const t = (it: string, en: string, es: string) => lingua === 'en' ? en : lingua === 'es' ? es : it;
+const t = (it: string, en: string, es: string, de: string) => lingua === 'de' ? de : lingua === 'en' ? en : lingua === 'es' ? es : it;
 const catalogo = await catalogoDomande(lingua);
 const materie = materieL(lingua).filter((m) => m.attiva && catalogo[m.slug]?.length)
   .map((m) => ({ slug: m.slug, titolo: m.titolo, argomenti: m.argomenti.filter((a) => catalogo[m.slug].includes(a.slug)).map((a) => ({ slug: a.slug, titolo: a.titolo })) }));
-const titolo = t('Duelli', 'Duels', 'Duelos');
+const titolo = t('Duelli', 'Duels', 'Duelos', 'Duelle');
 const accedi = link(lingua, '/accedi'), duelli = link(lingua, '/duelli');
 const descrizione = t(
   `Sfida un altro studente sulle domande a tempo: ${DUELLO.domande} domande uguali per entrambi, vince chi risponde correttamente a più domande.`,
   `Challenge another student to answer the same ${DUELLO.domande} timed questions. The student with the most correct answers wins.`,
-  `Reta a otro estudiante a responder las mismas ${DUELLO.domande} preguntas cronometradas. Gana quien consiga más aciertos.`,
-);
+  `Reta a otro estudiante a responder las mismas ${DUELLO.domande} preguntas cronometradas. Gana quien consiga más aciertos.`, `Fordere eine andere Person heraus. Ihr beantwortet dieselben ${DUELLO.domande} Fragen auf Zeit. Wer mehr richtige Antworten gibt, gewinnt.`);
 ---
 <Base titolo={titolo} descrizione={descrizione}
   percorso={[{ titolo }]} lingua={lingua} seo={{ noindex: true }}>
   <div class="duelli" data-materie={JSON.stringify(materie)} data-domande={DUELLO.domande} data-secondi={DUELLO.secondi} data-minuti-invito={DUELLO.minutiInvito}>
-    <p class="sopratitolo">{t("Sfide tra studenti", "Student challenges", "Retos entre estudiantes")}</p>
+    <p class="sopratitolo">{t("Sfide tra studenti", "Student challenges", "Retos entre estudiantes", 'Herausforderungen')}</p>
     <h1>{titolo}</h1>
     <p class="sommario">{t(
         `Due studenti rispondono alle stesse ${DUELLO.domande} domande a tempo di una materia, con due minuti per ciascuna. Vince chi risponde correttamente a più domande; a parità di risposte corrette vince chi ha impiegato meno tempo.`,
         `Two students answer the same ${DUELLO.domande} questions on one subject, with two minutes per question. The student with the most correct answers wins. In a tie, the faster student wins.`,
-        `Dos estudiantes responden a las mismas ${DUELLO.domande} preguntas de una asignatura. Disponen de dos minutos por pregunta. Gana quien consiga más aciertos y, en caso de empate, quien tarde menos.`,
-      )}</p>
+        `Dos estudiantes responden a las mismas ${DUELLO.domande} preguntas de una asignatura. Disponen de dos minutos por pregunta. Gana quien consiga más aciertos y, en caso de empate, quien tarde menos.`, `Ihr beantwortet dieselben ${DUELLO.domande} Fragen zu einem Fach. Für jede Frage habt ihr zwei Minuten Zeit. Wer mehr richtige Antworten gibt, gewinnt. Bei Gleichstand entscheidet die kürzere Gesamtzeit.`)}</p>
 
     <div class="du-ospite" hidden>
-      <p>{t("I duelli si collegano all'account, perché il risultato e gli EXP restano salvati.", "Your account saves your duel results and XP.", "En tu cuenta se guardan los resultados de tus duelos y los XP.")}</p>
-      <p><a class="bottone-primario du-crea-account" href={`${accedi}?nuovo=1&dopo=${duelli}`}>{t("Crea un account gratuito", "Create a free account", "Crear una cuenta gratuita")}</a> <a class="bottone-secondario du-accedi" href={`${accedi}?dopo=${duelli}`}>{t("Accedi", "Log in", "Iniciar sesión")}</a></p>
+      <p>{t("I duelli si collegano all'account, perché il risultato e gli EXP restano salvati.", "Your account saves your duel results and XP.", "En tu cuenta se guardan los resultados de tus duelos y los XP.", 'Deine Duellergebnisse und Erfahrungspunkte werden in deinem Konto gespeichert.')}</p>
+      <p><a class="bottone-primario du-crea-account" href={`${accedi}?nuovo=1&dopo=${duelli}`}>{t("Crea un account gratuito", "Create a free account", "Crear una cuenta gratuita", 'Kostenloses Konto erstellen')}</a> <a class="bottone-secondario du-accedi" href={`${accedi}?dopo=${duelli}`}>{t("Accedi", "Log in", "Iniciar sesión", 'Anmelden')}</a></p>
     </div>
 
     <!-- ===== sala d'attesa ===== -->
@@ -42,46 +40,44 @@ const descrizione = t(
 
       <section class="du-scelta">
         <div class="du-campi">
-          <label>{t("Materia", "Subject", "Asignatura")}
+          <label>{t("Materia", "Subject", "Asignatura", 'Fach')}
             <select name="materia">{materie.map((m) => <option value={m.slug}>{m.titolo}</option>)}</select>
           </label>
-          <label>{t("Argomento", "Topic", "Tema")}
-            <select name="argomento"><option value="">{t("Tutti gli argomenti", "All topics", "Todos los temas")}</option></select>
+          <label>{t("Argomento", "Topic", "Tema", 'Thema')}
+            <select name="argomento"><option value="">{t("Tutti gli argomenti", "All topics", "Todos los temas", 'Alle Themen')}</option></select>
           </label>
         </div>
         <div class="du-azioni">
-          <button type="button" class="bottone-primario du-cerca">{t("Cerca un avversario", "Find an opponent", "Buscar rival")}</button>
-          <button type="button" class="bottone-secondario du-link">{t("Sfida un amico con un link", "Challenge a friend with a link", "Retar a un amigo con un enlace")}</button>
+          <button type="button" class="bottone-primario du-cerca">{t("Cerca un avversario", "Find an opponent", "Buscar rival", 'Gegner suchen')}</button>
+          <button type="button" class="bottone-secondario du-link">{t("Sfida un amico con un link", "Challenge a friend with a link", "Retar a un amigo con un enlace", 'Per Link herausfordern')}</button>
         </div>
-        <p class="du-ricerca" hidden><span class="du-punto"></span> <span class="du-ricerca-testo">{t("Ricerca di un avversario sulla stessa materia…", "Looking for an opponent in the same subject…", "Buscando rival para la misma asignatura…")}</span> <button type="button" class="du-annulla">{t("Annulla", "Cancel", "Cancelar")}</button></p>
+        <p class="du-ricerca" hidden><span class="du-punto"></span> <span class="du-ricerca-testo">{t("Ricerca di un avversario sulla stessa materia…", "Looking for an opponent in the same subject…", "Buscando rival para la misma asignatura…", 'Suche nach einem Gegner im selben Fach…')}</span> <button type="button" class="du-annulla">{t("Annulla", "Cancel", "Cancelar", 'Abbrechen')}</button></p>
         <div class="du-link-pronto" hidden>
           <p>{t(
         `Manda questo link a chi vuoi sfidare. Puoi giocare subito la tua parte; il risultato compare quando anche l'altro studente ha risposto. Il link resta valido ${DUELLO.oreLink} ore.`,
         `Send this link to your opponent. You can play now and see the result once the other student has finished. The link is valid for ${DUELLO.oreLink} hours.`,
-        `Envía este enlace a la persona a la que quieres retar. Puedes jugar ahora y ver el resultado cuando termine la otra persona. El enlace es válido durante ${DUELLO.oreLink} horas.`,
-      )}</p>
-          <p class="du-link-riga"><input type="text" readonly /> <button type="button" class="bottone-secondario du-copia">{t("Copia", "Copy", "Copiar")}</button> <a class="bottone-secondario du-whatsapp" target="_blank" rel="noopener">WhatsApp</a></p>
-          <p><a class="bottone-primario du-gioca-link">{t("Gioca la tua parte", "Play your turn", "Jugar mi parte")}</a></p>
+        `Envía este enlace a la persona a la que quieres retar. Puedes jugar ahora y ver el resultado cuando termine la otra persona. El enlace es válido durante ${DUELLO.oreLink} horas.`, `Schicke diesen Link an die Person, die du herausfordern möchtest. Du kannst sofort spielen und siehst das Ergebnis, sobald ihr beide fertig seid. Der Link ist ${DUELLO.oreLink} Stunden gültig.`)}</p>
+          <p class="du-link-riga"><input type="text" readonly /> <button type="button" class="bottone-secondario du-copia">{t("Copia", "Copy", "Copiar", 'Kopieren')}</button> <a class="bottone-secondario du-whatsapp" target="_blank" rel="noopener">WhatsApp</a></p>
+          <p><a class="bottone-primario du-gioca-link">{t("Gioca la tua parte", "Play your turn", "Jugar mi parte", 'Jetzt spielen')}</a></p>
         </div>
         <p class="du-errore" hidden></p>
       </section>
 
       <section class="du-online">
-        <h2>{t("Studenti online", "Students online", "Estudiantes en línea")}</h2>
-        <p class="du-online-vuoto">{t("In questo momento non ci sono altri studenti online. L'elenco si aggiorna da solo.", "No other students are online right now. This list updates automatically.", "Ahora mismo no hay otros estudiantes en línea. La lista se actualiza automáticamente.")}</p>
+        <h2>{t("Studenti online", "Students online", "Estudiantes en línea", 'Wer ist online?')}</h2>
+        <p class="du-online-vuoto">{t("In questo momento non ci sono altri studenti online. L'elenco si aggiorna da solo.", "No other students are online right now. This list updates automatically.", "Ahora mismo no hay otros estudiantes en línea. La lista se actualiza automáticamente.", 'Zurzeit ist sonst niemand online. Die Liste aktualisiert sich automatisch.')}</p>
         <ul></ul>
       </section>
 
       <section class="du-miei" hidden>
-        <h2>{t("I tuoi duelli", "Your duels", "Tus duelos")}</h2>
+        <h2>{t("I tuoi duelli", "Your duels", "Tus duelos", 'Deine Duelle')}</h2>
         <ul></ul>
       </section>
 
       <p class="du-nota">{t(
         `Ogni risposta corretta vale gli EXP delle domande a tempo. Chi vince riceve ${DUELLO.vittoria} EXP in più, in caso di parità ${DUELLO.pareggio} EXP a testa, per i primi ${DUELLO.premiAlGiorno} duelli di ogni giorno. Il nome mostrato agli altri si sceglie nella pagina`,
         `Each correct answer earns the usual XP for a timed question. In your first ${DUELLO.premiAlGiorno} duels each day, the winner earns ${DUELLO.vittoria} extra XP. In a draw, each player earns ${DUELLO.pareggio} extra XP. Choose your display name on the`,
-        `Cada acierto te da los mismos XP que una pregunta cronometrada. En tus primeros ${DUELLO.premiAlGiorno} duelos de cada día, quien gana recibe ${DUELLO.vittoria} XP adicionales. En caso de empate, cada participante recibe ${DUELLO.pareggio} XP adicionales. Puedes elegir el nombre que verán los demás en la`,
-      )} <a href={link(lingua, '/lega')}>{t("Lega della settimana", "Weekly league page", "Liga semanal")}</a>.</p>
+        `Cada acierto te da los mismos XP que una pregunta cronometrada. En tus primeros ${DUELLO.premiAlGiorno} duelos de cada día, quien gana recibe ${DUELLO.vittoria} XP adicionales. En caso de empate, cada participante recibe ${DUELLO.pareggio} XP adicionales. Puedes elegir el nombre que verán los demás en la`, `Jede richtige Antwort bringt dir so viele XP wie bei einer Frage auf Zeit. Bei deinen ersten ${DUELLO.premiAlGiorno} Duellen am Tag erhältst du für einen Sieg ${DUELLO.vittoria} zusätzliche XP. Bei einem Unentschieden bekommt ihr beide je ${DUELLO.pareggio} zusätzliche XP. Deinen Anzeigenamen wählst du auf der Seite`)} <a href={link(lingua, '/lega')}>{t("Lega della settimana", "Weekly league page", "Liga semanal", 'Wochenliga')}</a>.</p>
     </div>
 
     <!-- ===== partita ===== -->
@@ -102,19 +98,19 @@ const descrizione = t(
           <span class="secondi">2:00</span>
         </div>
         <div class="testo-domanda testo-studio"></div>
-        <div class="scelte" role="radiogroup" aria-label={t('Risposte', 'Answers', 'Respuestas')}></div>
+        <div class="scelte" role="radiogroup" aria-label={t('Risposte', 'Answers', 'Respuestas', 'Antworten')}></div>
         <p class="esito" hidden></p>
         <div class="azioni-domanda">
-          <button type="button" class="bottone-primario conferma" disabled>{t("Conferma la risposta", "Confirm answer", "Confirmar respuesta")}</button>
-          <button type="button" class="bottone-primario prossima" hidden>{t("Domanda successiva", "Next question", "Siguiente pregunta")}</button>
+          <button type="button" class="bottone-primario conferma" disabled>{t("Conferma la risposta", "Confirm answer", "Confirmar respuesta", 'Antwort bestätigen')}</button>
+          <button type="button" class="bottone-primario prossima" hidden>{t("Domanda successiva", "Next question", "Siguiente pregunta", 'Nächste Frage')}</button>
         </div>
       </section>
 
       <section class="du-risultato" hidden>
         <p class="du-verdetto"></p>
         <p class="du-dettaglio"></p>
-        <p><a class="bottone-primario" href={duelli}>{t("Nuovo duello", "New duel", "Nuevo duelo")}</a></p>
-        <h2>{t("Le tue risposte", "Your answers", "Tus respuestas")}</h2>
+        <p><a class="bottone-primario" href={duelli}>{t("Nuovo duello", "New duel", "Nuevo duelo", 'Neues Duell')}</a></p>
+        <h2>{t("Le tue risposte", "Your answers", "Tus respuestas", 'Deine Antworten')}</h2>
         <ol class="du-riepilogo"></ol>
       </section>
     </div>
@@ -173,8 +169,8 @@ const descrizione = t(
   import { stemmaSVG, rangoDi, gradoDi } from '../../worker/stemmi.mjs';
   type Materia = { slug: string; titolo: string; argomenti: { slug: string; titolo: string }[] };
   const lingua = document.documentElement.lang;
-  const testoUI = (it: string, en: string, es: string) => lingua === 'en' ? en : lingua === 'es' ? es : it;
-  const prefisso = testoUI('', '/en', '/es');
+  const testoUI = (it: string, en: string, es: string, de: string) => lingua === 'de' ? de : lingua === 'en' ? en : lingua === 'es' ? es : it;
+  const prefisso = testoUI('', '/en', '/es', '/de');
   const pagina = prefisso + '/duelli';
   const radice = document.querySelector<HTMLElement>('.duelli')!;
   const $ = <T extends HTMLElement>(s: string) => radice.querySelector<T>(s)!;
@@ -209,7 +205,7 @@ const descrizione = t(
   try { const s = localStorage.getItem('duelli-materia'); if (s && materie.some((m) => m.slug === s)) selM.value = s; } catch { /* niente memoria */ }
   const riempiArgomenti = () => {
     const m = materie.find((x) => x.slug === selM.value);
-    selA.innerHTML = `<option value="">${testoUI('Tutti gli argomenti', 'All topics', 'Todos los temas')}</option>` + (m?.argomenti || []).map((a) => `<option value="${a.slug}">${esc(a.titolo)}</option>`).join('');
+    selA.innerHTML = `<option value="">${testoUI('Tutti gli argomenti', 'All topics', 'Todos los temas', 'Alle Themen')}</option>` + (m?.argomenti || []).map((a) => `<option value="${a.slug}">${esc(a.titolo)}</option>`).join('');
   };
   riempiArgomenti();
   selM.addEventListener('change', () => { riempiArgomenti(); fermaRicerca(); try { localStorage.setItem('duelli-materia', selM.value); } catch { /* niente */ } });
@@ -224,7 +220,7 @@ const descrizione = t(
   async function creaDuello(modo: 'link' | 'invito', pid?: string) {
     errore('');
     const r = await post('/api/duelli/crea', { materia: selM.value, argomento: selA.value || null, modo, pid }).catch(() => null);
-    if (!r?.ok) { errore(r?.d?.errore || testoUI('Il duello non è stato creato. Riprova.', 'Could not create the duel. Please try again.', 'No se ha podido crear el duelo. Vuelve a intentarlo.')); return null; }
+    if (!r?.ok) { errore(r?.d?.errore || testoUI('Il duello non è stato creato. Riprova.', 'Could not create the duel. Please try again.', 'No se ha podido crear el duelo. Vuelve a intentarlo.', 'Das Duell konnte nicht erstellt werden. Versuche es erneut.')); return null; }
     return r.d.codice as string;
   }
   $('.du-link').addEventListener('click', async () => {
@@ -233,34 +229,34 @@ const descrizione = t(
     const url = `${location.origin}${pagina}?d=${c}`;
     const box = $('.du-link-pronto');
     box.querySelector('input')!.value = url;
-    $<HTMLAnchorElement>('.du-whatsapp').href = `https://wa.me/?text=${encodeURIComponent(`${testoUI('Ti sfido a un duello su', 'I challenge you to a duel on', 'Te reto a un duelo de')} ${selM.selectedOptions[0].text}: ${url}`)}`;
+    $<HTMLAnchorElement>('.du-whatsapp').href = `https://wa.me/?text=${encodeURIComponent(`${testoUI('Ti sfido a un duello su', 'I challenge you to a duel on', 'Te reto a un duelo de', 'Ich fordere dich zu einem Duell heraus über')} ${selM.selectedOptions[0].text}: ${url}`)}`;
     $<HTMLAnchorElement>('.du-gioca-link').href = `${pagina}?d=${c}`;
     box.hidden = false;
   });
   $('.du-copia').addEventListener('click', async () => {
     const i = $('.du-link-pronto').querySelector('input')!;
-    try { await navigator.clipboard.writeText(i.value); $('.du-copia').textContent = testoUI('Copiato', 'Copied', 'Copiado'); } catch { i.select(); }
+    try { await navigator.clipboard.writeText(i.value); $('.du-copia').textContent = testoUI('Copiato', 'Copied', 'Copiado', 'Kopiert'); } catch { i.select(); }
   });
 
   function disegnaSala(d: any) {
     if (d.abbinato) { location.href = `${pagina}?d=${d.abbinato}`; return; }
-    if (cerca) $('.du-ricerca-testo').textContent = d.inCoda ? testoUI('Avversario trovato, preparazione del duello…', 'Opponent found. Preparing your duel…', 'Rival encontrado. Preparando el duelo…') : testoUI('Ricerca di un avversario sulla stessa materia…', 'Looking for an opponent in the same subject…', 'Buscando rival para la misma asignatura…');
+    if (cerca) $('.du-ricerca-testo').textContent = d.inCoda ? testoUI('Avversario trovato, preparazione del duello…', 'Opponent found. Preparing your duel…', 'Rival encontrado. Preparando el duelo…', 'Gegner gefunden. Dein Duell wird vorbereitet…') : testoUI('Ricerca di un avversario sulla stessa materia…', 'Looking for an opponent in the same subject…', 'Buscando rival para la misma asignatura…', 'Suche nach einem Gegner im selben Fach…');
     const inv = $('.du-inviti');
-    inv.innerHTML = (d.inviti || []).map((x: any) => `<div class="du-invito"><span><strong>${esc(x.da)}</strong> ${testoUI('ti sfida a un duello su', 'challenges you to a duel on', 'te reta a un duelo de')} ${esc(x.argomento || x.materia)}.</span>`
-      + `<a class="bottone-primario" href="${pagina}?d=${x.codice}&accetta=1">${testoUI('Accetta', 'Accept', 'Aceptar')}</a> <button type="button" class="bottone-secondario" data-rifiuta="${x.codice}">${testoUI('Rifiuta', 'Decline', 'Rechazar')}</button></div>`).join('');
+    inv.innerHTML = (d.inviti || []).map((x: any) => `<div class="du-invito"><span><strong>${esc(x.da)}</strong> ${testoUI('ti sfida a un duello su', 'challenges you to a duel on', 'te reta a un duelo de', 'fordert dich zu einem Duell heraus über')} ${esc(x.argomento || x.materia)}.</span>`
+      + `<a class="bottone-primario" href="${pagina}?d=${x.codice}&accetta=1">${testoUI('Accetta', 'Accept', 'Aceptar', 'Annehmen')}</a> <button type="button" class="bottone-secondario" data-rifiuta="${x.codice}">${testoUI('Rifiuta', 'Decline', 'Rechazar', 'Ablehnen')}</button></div>`).join('');
     inv.hidden = !(d.inviti || []).length;
     const ul = $('.du-online ul');
-    ul.innerHTML = (d.online || []).map((s: any, i: number) => `<li><span class="mini">${mini(s.livello, `o${i}`)}</span><span class="chi">${esc(s.nome)} · ${testoUI('Liv.', 'Lv.', 'Nivel')} ${s.livello}`
-      + `<small class="${s.dove === 'duelli' ? 'pronto' : ''}">${s.dove === 'duelli' ? testoUI('Nella pagina dei duelli', 'On the duels page', 'En la página de duelos') : `${testoUI('Sta studiando', 'Studying', 'Estudiando')}${s.materia ? ` ${esc(s.materia)}` : ''}`}</small></span>`
-      + `<button type="button" class="bottone-secondario" data-sfida="${s.pid}">${testoUI('Sfida', 'Challenge', 'Retar')}</button></li>`).join('');
+    ul.innerHTML = (d.online || []).map((s: any, i: number) => `<li><span class="mini">${mini(s.livello, `o${i}`)}</span><span class="chi">${esc(s.nome)} · ${testoUI('Liv.', 'Lv.', 'Nivel', 'Stufe')} ${s.livello}`
+      + `<small class="${s.dove === 'duelli' ? 'pronto' : ''}">${s.dove === 'duelli' ? testoUI('Nella pagina dei duelli', 'On the duels page', 'En la página de duelos', 'Auf der Duellseite') : `${testoUI('Sta studiando', 'Studying', 'Estudiando', 'Lernt')}${s.materia ? ` ${esc(s.materia)}` : ''}`}</small></span>`
+      + `<button type="button" class="bottone-secondario" data-sfida="${s.pid}">${testoUI('Sfida', 'Challenge', 'Retar', 'Herausfordern')}</button></li>`).join('');
     $('.du-online-vuoto').hidden = Boolean((d.online || []).length);
     const miei = $('.du-miei');
     miei.querySelector('ul')!.innerHTML = (d.miei || []).map((x: any) => {
-      const contro = x.avversario ? `${testoUI('contro', 'vs.', 'contra')} ${esc(x.avversario)}` : testoUI('link non ancora aperto', 'link not yet opened', 'enlace aún sin abrir');
-      const destra = x.esito ? `<span class="esito-duello ${x.esito}">${x.esito === 'vinto' ? testoUI('Vinto', 'Won', 'Victoria') : x.esito === 'perso' ? testoUI('Perso', 'Lost', 'Derrota') : testoUI('Pari', 'Draw', 'Empate')} ${x.mie}–${x.sue}</span>`
-        : x.daGiocare ? `<a class="bottone-secondario esito-duello" href="${pagina}?d=${x.codice}">${testoUI('Gioca', 'Play', 'Jugar')}</a>`
-        : `<span class="esito-duello pari">${x.stato === 'scaduto' ? testoUI('Scaduto', 'Expired', 'Caducado') : x.stato === 'invito' ? testoUI('Invito inviato', 'Invitation sent', 'Invitación enviada') : testoUI('In attesa', 'Waiting', 'En espera')}</span>`;
-      return `<li><span><a href="${pagina}?d=${x.codice}">${esc(x.materia)}</a> <small>${contro} · ${new Date(x.creato).toLocaleDateString(testoUI('it-IT', 'en-US', 'es-ES'), { day: 'numeric', month: 'short' })}</small></span>${destra}</li>`;
+      const contro = x.avversario ? `${testoUI('contro', 'vs.', 'contra', 'gegen')} ${esc(x.avversario)}` : testoUI('link non ancora aperto', 'link not yet opened', 'enlace aún sin abrir', 'Link noch ungeöffnet');
+      const destra = x.esito ? `<span class="esito-duello ${x.esito}">${x.esito === 'vinto' ? testoUI('Vinto', 'Won', 'Victoria', 'Gewonnen') : x.esito === 'perso' ? testoUI('Perso', 'Lost', 'Derrota', 'Verloren') : testoUI('Pari', 'Draw', 'Empate', 'Unentschieden')} ${x.mie}–${x.sue}</span>`
+        : x.daGiocare ? `<a class="bottone-secondario esito-duello" href="${pagina}?d=${x.codice}">${testoUI('Gioca', 'Play', 'Jugar', 'Spielen')}</a>`
+        : `<span class="esito-duello pari">${x.stato === 'scaduto' ? testoUI('Scaduto', 'Expired', 'Caducado', 'Abgelaufen') : x.stato === 'invito' ? testoUI('Invito inviato', 'Invitation sent', 'Invitación enviada', 'Einladung gesendet') : testoUI('In attesa', 'Waiting', 'En espera', 'Warten')}</span>`;
+      return `<li><span><a href="${pagina}?d=${x.codice}">${esc(x.materia)}</a> <small>${contro} · ${new Date(x.creato).toLocaleDateString(testoUI('it-IT', 'en-US', 'es-ES', 'de-DE'), { day: 'numeric', month: 'short' })}</small></span>${destra}</li>`;
     }).join('');
     miei.hidden = !(d.miei || []).length;
   }
@@ -282,7 +278,7 @@ const descrizione = t(
     if (document.visibilityState === 'visible') {
       const r = await post('/api/duelli/lobby', { materia: selM.value, argomento: selA.value || null, cerca }).catch(() => null);
       if (r?.status === 401) { $('.du-sala').hidden = true; ospite(); return; }
-      if (r?.status === 403 && cerca) { fermaRicerca(); errore(r.d.errore || testoUI('Per giocare serve l’accesso completo.', 'Full access is required to play.', 'Necesitas acceso completo para jugar.')); }
+      if (r?.status === 403 && cerca) { fermaRicerca(); errore(r.d.errore || testoUI('Per giocare serve l’accesso completo.', 'Full access is required to play.', 'Necesitas acceso completo para jugar.', 'Zum Spielen brauchst du den vollständigen Kurszugang.')); }
       if (r?.ok) { $('.du-sala').hidden = false; disegnaSala(r.d); }
     }
     timerSala = window.setTimeout(aggiornaSala, 4000);
@@ -303,10 +299,10 @@ const descrizione = t(
       (el.querySelector('.du-barra > span') as HTMLElement).style.width = `${(100 * date) / k}%`;
       el.querySelector('.du-conto')!.textContent = giuste === null ? `${date}/${k}` : `${giuste} ✓`;
     };
-    riga('.du-io', `${s.io.nome} (${testoUI('tu', 'you', 'tú')})`, s.io.date, s.stato === 'finito' ? s.io.giuste : null);
+    riga('.du-io', `${s.io.nome} (${testoUI('tu', 'you', 'tú', 'du')})`, s.io.date, s.stato === 'finito' ? s.io.giuste : null);
     if (s.avversario) riga('.du-lui', s.avversario.nome, s.avversario.date, s.stato === 'finito' ? s.avversario.giuste : null);
-    else riga('.du-lui', testoUI('In attesa', 'Waiting', 'En espera'), 0, null);
-    $('.du-titolo-partita').textContent = `${s.titoloMateria}${s.argomento ? ` · ${s.argomento}` : ''} · ${k} ${testoUI('domande', 'questions', 'preguntas')}`;
+    else riga('.du-lui', testoUI('In attesa', 'Waiting', 'En espera', 'Warten'), 0, null);
+    $('.du-titolo-partita').textContent = `${s.titoloMateria}${s.argomento ? ` · ${s.argomento}` : ''} · ${k} ${testoUI('domande', 'questions', 'preguntas', 'Fragen')}`;
   };
   const messaggio = (html: string) => { const m = $('.du-messaggio'); m.innerHTML = html; m.hidden = !html; };
 
@@ -314,25 +310,25 @@ const descrizione = t(
     clearTimeout(timerP);
     const r = await post('/api/duelli/partita', { codice, ...opz }).catch(() => null);
     if (r?.status === 401) { ospite(); return; }
-    if (!r?.ok) { $('.du-partita').hidden = false; messaggio(esc(r?.d?.errore || testoUI('Il duello non si è caricato. Ricarica la pagina.', 'Could not load the duel. Reload the page.', 'No se ha podido cargar el duelo. Recarga la página.'))); return; }
+    if (!r?.ok) { $('.du-partita').hidden = false; messaggio(esc(r?.d?.errore || testoUI('Il duello non si è caricato. Ricarica la pagina.', 'Could not load the duel. Reload the page.', 'No se ha podido cargar el duelo. Recarga la página.', 'Das Duell konnte nicht geladen werden. Lade die Seite neu.'))); return; }
     stato = r.d;
     $('.du-partita').hidden = false;
     if (!stato.partecipa) {
-      messaggio(stato.stato === 'scaduto' ? testoUI('Questo duello è scaduto.', 'This duel has expired.', 'Este duelo ha caducado.') : `${testoUI('Questo duello è già tra altri due studenti.', 'Two other students are already playing this duel.', 'Ya hay dos estudiantes jugando este duelo.')} <a href="${pagina}">${testoUI('Lancia un tuo duello', 'Start a duel', 'Inicia un duelo')}</a>.`);
+      messaggio(stato.stato === 'scaduto' ? testoUI('Questo duello è scaduto.', 'This duel has expired.', 'Este duelo ha caducado.', 'Dieses Duell ist abgelaufen.') : `${testoUI('Questo duello è già tra altri due studenti.', 'Two other students are already playing this duel.', 'Ya hay dos estudiantes jugando este duelo.', 'An diesem Duell nehmen bereits zwei andere Personen teil.')} <a href="${pagina}">${testoUI('Lancia un tuo duello', 'Start a duel', 'Inicia un duelo', 'Duell starten')}</a>.`);
       $('.du-tabellone').hidden = true; return;
     }
     tabellone(stato);
     if (stato.stato === 'invito') {
-      if (stato.sonoSfidante) messaggio(`${testoUI('Invito inviato a', 'Invitation sent to', 'Invitación enviada a')} <strong>${esc(stato.avversario?.nome || '')}</strong>. ${testoUI('Il duello comincia quando accetta. L’invito vale', 'The duel starts once they accept. The invitation expires in', 'El duelo empieza cuando acepte. La invitación caduca en')} ${radice.dataset.minutiInvito} ${testoUI('minuti', 'minutes', 'minutos')}.`);
-      else messaggio(`<strong>${esc(stato.sfidante)}</strong> ${testoUI('ti sfida a un duello su', 'challenges you to a duel on', 'te reta a un duelo de')} ${esc(stato.argomento || stato.titoloMateria)}.<p class="du-azioni"><button type="button" class="bottone-primario" data-accetta>${testoUI('Accetta', 'Accept', 'Aceptar')}</button> <button type="button" class="bottone-secondario" data-no>${testoUI('Rifiuta', 'Decline', 'Rechazar')}</button></p>`);
+      if (stato.sonoSfidante) messaggio(`${testoUI('Invito inviato a', 'Invitation sent to', 'Invitación enviada a', 'Einladung gesendet an')} <strong>${esc(stato.avversario?.nome || '')}</strong>. ${testoUI('Il duello comincia quando accetta. L’invito vale', 'The duel starts once they accept. The invitation expires in', 'El duelo empieza cuando acepte. La invitación caduca en', 'Das Duell beginnt, sobald die Einladung angenommen wurde. Sie verfällt nach')} ${radice.dataset.minutiInvito} ${testoUI('minuti', 'minutes', 'minutos', 'Minuten')}.`);
+      else messaggio(`<strong>${esc(stato.sfidante)}</strong> ${testoUI('ti sfida a un duello su', 'challenges you to a duel on', 'te reta a un duelo de', 'fordert dich zu einem Duell heraus über')} ${esc(stato.argomento || stato.titoloMateria)}.<p class="du-azioni"><button type="button" class="bottone-primario" data-accetta>${testoUI('Accetta', 'Accept', 'Aceptar', 'Annehmen')}</button> <button type="button" class="bottone-secondario" data-no>${testoUI('Rifiuta', 'Decline', 'Rechazar', 'Ablehnen')}</button></p>`);
       timerP = window.setTimeout(() => aggiornaPartita(), 3000);
       return;
     }
     if (stato.stato === 'rifiutato' || stato.stato === 'scaduto') {
       const motivo = stato.stato === 'rifiutato'
-        ? testoUI('Lo studente ha rifiutato il duello.', 'The other student declined the duel.', 'El otro estudiante ha rechazado el duelo.')
-        : testoUI('Il duello è scaduto.', 'The duel has expired.', 'El duelo ha caducado.');
-      messaggio(`${motivo} <a href="${pagina}">${testoUI('Torna ai duelli', 'Back to duels', 'Volver a los duelos')}</a>.`);
+        ? testoUI('Lo studente ha rifiutato il duello.', 'The other student declined the duel.', 'El otro estudiante ha rechazado el duelo.', 'Die Einladung wurde abgelehnt.')
+        : testoUI('Il duello è scaduto.', 'The duel has expired.', 'El duelo ha caducado.', 'Das Duell ist abgelaufen.');
+      messaggio(`${motivo} <a href="${pagina}">${testoUI('Torna ai duelli', 'Back to duels', 'Volver a los duelos', 'Zurück zur Duellübersicht')}</a>.`);
       dom.hidden = true; return;
     }
     if (stato.turno) {
@@ -345,18 +341,18 @@ const descrizione = t(
     if (stato.stato === 'finito') { risultato(stato); return; }
     // ho finito io: si aspetta l'altro
     const lui = stato.avversario;
-    const fine = testoUI('Hai risposto a tutte le domande', 'You answered all the questions', 'Has respondido a todas las preguntas');
-    const punti = `${fine}. ${testoUI('Risposte corrette', 'Correct answers', 'Aciertos')}: ${stato.io.giuste}/${stato.totale}.`;
+    const fine = testoUI('Hai risposto a tutte le domande', 'You answered all the questions', 'Has respondido a todas las preguntas', 'Du hast alle Fragen beantwortet');
+    const punti = `${fine}. ${testoUI('Risposte corrette', 'Correct answers', 'Aciertos', 'Richtige Antworten')}: ${stato.io.giuste}/${stato.totale}.`;
     messaggio(stato.stato === 'aperto'
-      ? `${punti} ${testoUI('Il risultato compare quando lo studente che hai sfidato apre il link e gioca la sua parte.', 'You will see the result when your opponent opens the link and plays.', 'Verás el resultado cuando tu rival abra el enlace y juegue.')}<p class="du-link-riga"><input type="text" readonly value="${location.origin}${pagina}?d=${stato.codice}" /></p>`
-      : `${punti} ${esc(lui?.nome || '')} ${testoUI('ha risposto a', 'has answered', 'ha respondido a')} ${lui?.date ?? 0}/${stato.totale} ${testoUI('domande', 'questions', 'preguntas')}.`);
+      ? `${punti} ${testoUI('Il risultato compare quando lo studente che hai sfidato apre il link e gioca la sua parte.', 'You will see the result when your opponent opens the link and plays.', 'Verás el resultado cuando tu rival abra el enlace y juegue.', 'Das Ergebnis erscheint, sobald dein Gegenüber den Link geöffnet und gespielt hat.')}<p class="du-link-riga"><input type="text" readonly value="${location.origin}${pagina}?d=${stato.codice}" /></p>`
+      : `${punti} ${esc(lui?.nome || '')} ${testoUI('ha risposto a', 'has answered', 'ha respondido a', 'hat bereits beantwortet ·')} ${lui?.date ?? 0}/${stato.totale} ${testoUI('domande', 'questions', 'preguntas', 'Fragen')}.`);
     timerP = window.setTimeout(() => aggiornaPartita(), stato.modo === 'online' || stato.modo === 'invito' ? 3000 : 15000);
   }
 
   function mostraDomanda(t: any) {
     turnoN = t.n; scelta = null; inviando = false;
     dom.hidden = false;
-    dom.querySelector('.numero-domanda')!.textContent = `${testoUI('Domanda', 'Question', 'Pregunta')} ${t.n + 1} ${testoUI('di', 'of', 'de')} ${stato.totale} · ${t.argomento}`;
+    dom.querySelector('.numero-domanda')!.textContent = `${testoUI('Domanda', 'Question', 'Pregunta', 'Frage')} ${t.n + 1} ${testoUI('di', 'of', 'de', 'von')} ${stato.totale} · ${t.argomento}`;
     testo.innerHTML = t.testo;
     ordine = t.scelte.map((_: string, i: number) => i).sort(() => Math.random() - 0.5);
     scelte.innerHTML = '';
@@ -399,14 +395,14 @@ const descrizione = t(
     });
     if (r?.ok) {
       const lettera = LETTERE[ordine.indexOf(r.d.corretta)];
-      esito.textContent = r.d.giusta ? `${testoUI('Risposta corretta', 'Correct answer', 'Respuesta correcta')}${r.d.punti ? ` · +${r.d.punti} ${testoUI('EXP', 'XP', 'XP')}` : ''}`
-        : `${scaduto ? testoUI('Tempo scaduto. ', 'Time is up. ', 'Se acabó el tiempo. ') : ''}${testoUI('La risposta corretta è la', 'The correct answer is', 'La respuesta correcta es la')} ${lettera}.`;
+      esito.textContent = r.d.giusta ? `${testoUI('Risposta corretta', 'Correct answer', 'Respuesta correcta', 'Richtige Antwort')}${r.d.punti ? ` · +${r.d.punti} ${testoUI('EXP', 'XP', 'XP', 'XP')}` : ''}`
+        : `${scaduto ? testoUI('Tempo scaduto. ', 'Time is up. ', 'Se acabó el tiempo. ', 'Die Zeit ist abgelaufen. ') : ''}${testoUI('La risposta corretta è la', 'The correct answer is', 'La respuesta correcta es la', 'Richtig ist')} ${lettera}.`;
       esito.className = `esito ${r.d.giusta ? 'esito-giusto' : 'esito-sbagliato'}`;
       if (r.d.stato) dispatchEvent(new CustomEvent('livello', { detail: r.d.stato }));
       if (r.d.nuovi?.length) dispatchEvent(new CustomEvent('premi', { detail: r.d.nuovi }));
-    } else esito.textContent = testoUI('La risposta non è arrivata. Ricarica la pagina.', 'Your answer was not received. Reload the page.', 'No se ha recibido tu respuesta. Recarga la página.');
+    } else esito.textContent = testoUI('La risposta non è arrivata. Ricarica la pagina.', 'Your answer was not received. Reload the page.', 'No se ha recibido tu respuesta. Recarga la página.', 'Deine Antwort ist nicht angekommen. Lade die Seite neu.');
     esito.hidden = false;
-    prossima.textContent = turnoN + 1 >= stato.totale ? testoUI('Vedi il risultato', 'See result', 'Ver resultado') : testoUI('Domanda successiva', 'Next question', 'Siguiente pregunta');
+    prossima.textContent = turnoN + 1 >= stato.totale ? testoUI('Vedi il risultato', 'See result', 'Ver resultado', 'Ergebnis ansehen') : testoUI('Domanda successiva', 'Next question', 'Siguiente pregunta', 'Nächste Frage');
     prossima.hidden = false;
     stato.io.date = turnoN + 1; tabellone(stato);
   }
@@ -422,12 +418,12 @@ const descrizione = t(
     messaggio('');
     const box = $('.du-risultato');
     const io = s.io.giuste, lui = s.avversario?.giuste ?? 0;
-    box.querySelector('.du-verdetto')!.textContent = s.esito === 'vinto' ? `${testoUI('Hai vinto', 'You won', 'Has ganado')} ${io}–${lui}` : s.esito === 'perso' ? testoUI(`Ha vinto ${s.avversario?.nome || ''} ${lui} a ${io}`, `${s.avversario?.nome || ''} won ${lui}–${io}`, `Ha ganado ${s.avversario?.nome || ''} por ${lui} a ${io}`) : `${testoUI('Pareggio', 'Draw', 'Empate')} ${io}–${lui}`;
+    box.querySelector('.du-verdetto')!.textContent = s.esito === 'vinto' ? `${testoUI('Hai vinto', 'You won', 'Has ganado', 'Du gewinnst')} ${io}–${lui}` : s.esito === 'perso' ? testoUI(`Ha vinto ${s.avversario?.nome || ''} ${lui} a ${io}`, `${s.avversario?.nome || ''} won ${lui}–${io}`, `Ha ganado ${s.avversario?.nome || ''} por ${lui} a ${io}`, `${s.avversario?.nome || ''} gewinnt ${lui}–${io}`) : `${testoUI('Pareggio', 'Draw', 'Empate', 'Unentschieden')} ${io}–${lui}`;
     const sec = (ms: number) => `${Math.floor(ms / 60000)} min ${Math.round((ms % 60000) / 1000)} s`;
-    box.querySelector('.du-dettaglio')!.textContent = `${testoUI('Risposte corrette su', 'Correct answers out of', 'Aciertos de')} ${s.totale}: ${testoUI('tu', 'you', 'tú')} ${s.io.giuste}, ${s.avversario?.nome || ''} ${s.avversario?.giuste ?? 0}. ${testoUI('Tempo totale', 'Total time', 'Tiempo total')}: ${testoUI('tu', 'you', 'tú')} ${sec(s.io.ms)}, ${s.avversario?.nome || ''} ${sec(s.avversario?.ms || 0)}.`;
-    box.querySelector('.du-riepilogo')!.innerHTML = (s.riepilogo || []).map((x: any) => `<li><details><summary><span class="${x.giusta ? 'giusta' : 'sbagliata'}">${x.giusta ? testoUI('Corretta', 'Correct', 'Correcta') : x.scelta < 0 ? testoUI('Senza risposta', 'Unanswered', 'Sin respuesta') : testoUI('Sbagliata', 'Incorrect', 'Incorrecta')}</span> · ${esc(x.argomento || '')}</summary>`
+    box.querySelector('.du-dettaglio')!.textContent = `${testoUI('Risposte corrette su', 'Correct answers out of', 'Aciertos de', 'Richtige Antworten von')} ${s.totale}: ${testoUI('tu', 'you', 'tú', 'du')} ${s.io.giuste}, ${s.avversario?.nome || ''} ${s.avversario?.giuste ?? 0}. ${testoUI('Tempo totale', 'Total time', 'Tiempo total', 'Gesamtzeit')}: ${testoUI('tu', 'you', 'tú', 'du')} ${sec(s.io.ms)}, ${s.avversario?.nome || ''} ${sec(s.avversario?.ms || 0)}.`;
+    box.querySelector('.du-riepilogo')!.innerHTML = (s.riepilogo || []).map((x: any) => `<li><details><summary><span class="${x.giusta ? 'giusta' : 'sbagliata'}">${x.giusta ? testoUI('Corretta', 'Correct', 'Correcta', 'Richtig') : x.scelta < 0 ? testoUI('Senza risposta', 'Unanswered', 'Sin respuesta', 'Unbeantwortet') : testoUI('Sbagliata', 'Incorrect', 'Incorrecta', 'Falsch')}</span> · ${esc(x.argomento || '')}</summary>`
       + `<div class="testo-studio">${x.testo}<ol type="A">${x.scelte.map((c: string, i: number) => `<li${i === x.corretta ? ' class="giusta"' : ''}>${c}</li>`).join('')}</ol>`
-      + `<div class="spiegazione"><h3>${testoUI('Spiegazione', 'Explanation', 'Explicación')}</h3>${x.spiegazione}</div></div></details></li>`).join('');
+      + `<div class="spiegazione"><h3>${testoUI('Spiegazione', 'Explanation', 'Explicación', 'Erklärung')}</h3>${x.spiegazione}</div></div></details></li>`).join('');
     box.hidden = false;
   }
 

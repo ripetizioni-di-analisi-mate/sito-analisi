@@ -1,3 +1,5 @@
+import { ARGOMENTI_DE, MATERIE_DE } from '../src/data/materie-de.ts';
+import { MATERIALI_DE, MATERIE_DE_COMPLETE } from '../src/data/materiali-de.mjs';
 import { componiEmail, tettoEmail } from './email.mjs';
 // Composizione dei promemoria e invii manuali dalla dashboard.
 import { MATERIE } from '../src/data/materie.ts';
@@ -30,6 +32,15 @@ const TESTI = {
     piede: 'You receive this email because you have an account on ripetizionidianalisi.com.', disattiva: 'Stop these reminders',
     prove: 'Exam practice',
   },
+  de: {
+    saluto: (n) => (n ? `Hallo ${n},` : 'Hallo,'),
+    riprendi: 'Weiterlernen', scegli: 'Thema auswählen',
+    livello: (l) => `Stufe ${l}`,
+    exp: (x, m, p) => (p === null ? `${x} XP · höchste Stufe` : `${x} XP · noch ${m} XP bis Stufe ${p}`),
+    firma: 'Dein Tutor Carmine',
+    piede: 'Du erhältst diese E-Mail, weil du ein Konto auf ripetizionidianalisi.com hast.', disattiva: 'Erinnerungen abbestellen',
+    prove: 'Prüfungstraining',
+  },
   es: {
     saluto: (n) => (n ? `Hola, ${n}:` : 'Hola:'),
     riprendi: 'Continúa donde lo dejaste', scegli: 'Elige un tema',
@@ -45,6 +56,12 @@ const TESTI = {
 function nomiArgomento(materia, argomento, l) {
   const m = MATERIE.find((x) => x.slug === materia);
   if (!m) return null;
+  if (l === 'de') {
+    const titoloM = MATERIE_DE[materia]?.[0], chiave = `${materia}/${argomento}`;
+    const titoloA = argomento === RIPASSO && MATERIE_DE_COMPLETE.includes(materia)
+      ? TESTI.de.prove : MATERIALI_DE[chiave] && (ARGOMENTI_DE[chiave] || ARGOMENTI_DE[argomento]);
+    return titoloM && titoloA ? { titoloM, breveM: titoloM, titoloA } : null;
+  }
   if (l === 'es') {
     const titoloM = MATERIE_ES[materia]?.[0], chiave = `${materia}/${argomento}`;
     const titoloA = argomento === RIPASSO && MATERIE_ES_COMPLETE.includes(materia)
@@ -63,7 +80,7 @@ function nomiArgomento(materia, argomento, l) {
 // Compone l'email per uno studente (r: riga di /promemoria-candidati). testi: quelli modificati dalla dashboard
 // (worker/email-regole.mjs); ultimo e scelta: vedi scegliPromemoria.
 export function componiPromemoria(r, catalogo, linkNo, { testi = {}, ultimo, scelta } = {}) {
-  const l = r.lingua === 'es' ? 'es' : r.lingua === 'en' ? 'en' : 'it';
+  const l = r.lingua === 'de' ? 'de' : r.lingua === 'es' ? 'es' : r.lingua === 'en' ? 'en' : 'it';
   const T = TESTI[l];
   const pref = l === 'it' ? '' : '/' + l;
   const nome = (r.nome || nomeDallEmail(r.email) || '').trim();
@@ -71,7 +88,7 @@ export function componiPromemoria(r, catalogo, linkNo, { testi = {}, ultimo, sce
   // senza nome l'oggetto perde la virgola: «Dieci minuti di Analisi 1?»
   const pulisci = (o) => maiuscola(nome ? o : o.replace(/^,\s*/, '').replace(/,\s*(?=\?|$)/, '').trim());
   const nomi = r.materia && r.argomento ? nomiArgomento(r.materia, r.argomento, l) : null;
-  const conDomande = Boolean(nomi && (r.argomento === RIPASSO || (l === 'es'
+  const conDomande = Boolean(nomi && (r.argomento === RIPASSO || (l === 'de' ? MATERIALI_DE[`${r.materia}/${r.argomento}`]?.domande : l === 'es'
     ? MATERIALI_ES[`${r.materia}/${r.argomento}`]?.domande : catalogo?.[r.materia]?.includes(r.argomento))));
   // r.giorni: giorni di assenza; senza quel dato (invii dalla dashboard) si ricavano dall'ultima attività.
   const ultima = Number(r.riferimento || r.ultima) || 0;
@@ -90,10 +107,10 @@ export function componiPromemoria(r, catalogo, linkNo, { testi = {}, ultimo, sce
   const link = nomi ? `${SITO}${pref}/${r.materia}/${r.argomento}${conDomande ? '/domande' : '/teoria'}` : `${SITO}${pref}/`;
   const tasto = nomi ? T.riprendi : T.scegli;
   const st = livelloDa(r.exp || 0, l);
-  const num = (x) => x.toLocaleString(l === 'es' ? 'es-ES' : l === 'en' ? 'en-US' : 'it-IT');
+  const num = (x) => x.toLocaleString(l === 'de' ? 'de-DE' : l === 'es' ? 'es-ES' : l === 'en' ? 'en-US' : 'it-IT');
   const m = componiEmail({
     lingua: l, subject: oggetto, titolo: oggetto, anteprima: mio ? righe[1] || righe[0] : scelto.testo,
-    categoria: l === 'es' ? 'Tu progreso en el estudio' : l === 'en' ? 'Your study progress' : 'Il tuo percorso di studio',
+    categoria: l === 'de' ? 'Dein Lernfortschritt' : l === 'es' ? 'Tu progreso en el estudio' : l === 'en' ? 'Your study progress' : 'Il tuo percorso di studio',
     righe,
     dopo: [ferma].filter(Boolean), pulsantePrima: Boolean(ferma),
     scheda: {
@@ -206,10 +223,15 @@ export async function provaPromemoria(env, aDO, firmaToken, catalogo, email) {
 }
 
 export const PAGINA_DISATTIVATO = (ok, fatto, lingua) => {
-  const es = lingua === 'es';
-  return `<!doctype html><html lang="${es ? 'es' : 'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${es ? 'Recordatorios de estudio' : 'Promemoria'}</title>
+  const de = lingua === 'de', es = lingua === 'es';
+  return `<!doctype html><html lang="${de ? 'de' : es ? 'es' : 'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${es ? 'Recordatorios de estudio' : 'Promemoria'}</title>
 <style>body{margin:0;background:#faf8f2;color:#22302f;font-family:Georgia,serif;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box}div{max-width:30rem;text-align:center;line-height:1.6}a{color:#2f6f68}button{font:600 15px Arial,sans-serif;background:#2f6f68;color:#fff;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}</style></head>
-<body><div>${es ? (!ok
+<body><div>${de ? (!ok
+  ? '<p>Dieser Link ist ungültig.</p>'
+  : fatto
+    ? '<p>Du erhältst keine Lernerinnerungen mehr.</p>'
+    : '<p>Möchtest du die Lernerinnerungen abbestellen?</p><form method="post"><button type="submit">Erinnerungen abbestellen</button></form>')
+: es ? (!ok
   ? '<p>Este enlace no es válido.</p>'
   : fatto
     ? '<p>Ya no recibirás recordatorios de estudio.</p>'
@@ -219,5 +241,5 @@ export const PAGINA_DISATTIVATO = (ok, fatto, lingua) => {
   : fatto
     ? '<p>Non riceverai più i promemoria per studiare.</p><p lang="en">You will no longer receive study reminders.</p>'
     : '<p>Vuoi smettere di ricevere i promemoria per studiare?</p><p lang="en">Do you want to stop receiving study reminders?</p><form method="post"><button type="submit">Non ricevere più i promemoria · Stop reminders</button></form>'
-}<p><a href="${es ? '/es/' : '/'}">ripetizionidianalisi.com</a></p></div></body></html>`;
+}<p><a href="${de ? '/de/' : es ? '/es/' : '/'}">ripetizionidianalisi.com</a></p></div></body></html>`;
 };

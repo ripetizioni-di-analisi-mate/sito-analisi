@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { materieL, link, T, type Lingua } from '../i18n';
 import SchedaVideocorso from '../components/SchedaVideocorso.astro';
+import { videocorsoDe } from '../data/videocorsi-de';
 import { videocorsoEn } from '../data/videocorsi-en';
 import { videocorsoEs } from '../data/videocorsi-es';
 import { VIDEOCORSI } from '../data/videocorsi';
@@ -33,8 +34,8 @@ const domande: { d: string; r: string }[] = fr ? [
   { d: 'Was kann ich vor dem Kauf kostenlos ansehen?', r: 'Je nach Fach kannst du den Einstieg in die Theorie, Aufgaben mit Lösungsweg oder Aufgabenstellungen kostenlos ansehen. Die Grundlagenkurse in Mathematik und Physik sind vollständig kostenlos.' },
   { d: 'Wie lange habe ich Zugang?', r: 'Nach dem Kauf bleibt das Fach dauerhaft in deinem Konto freigeschaltet. Es gibt kein Abo und keine automatische Verlängerung.' },
   { d: 'Auf wie vielen Geräten kann ich lernen?', r: 'Auf bis zu drei Geräten gleichzeitig. In den Kontoeinstellungen kannst du ein Gerät abmelden und dadurch einen Platz freigeben.' },
-  { d: 'Wie kann ich bezahlen?', r: 'Auf der italienischen Bestellseite gibst du deine Rechnungsdaten ein. Bei Stripe siehst du die verfügbaren Zahlungsarten. Du erhältst eine Bestellbestätigung per E-Mail.' },
-  { d: 'In welcher Sprache sind die Lernmaterialien?', r: 'Beim jeweiligen Thema findest du die verfügbaren Sprachen. Die meisten Lernmaterialien liegen auf Italienisch oder Englisch vor.' },
+  { d: 'Wie kann ich bezahlen?', r: 'Auf der Bestellseite gibst du deine Rechnungsdaten ein. Bei Stripe siehst du die verfügbaren Zahlungsarten. Du erhältst eine Bestellbestätigung per E-Mail.' },
+  { d: 'In welcher Sprache sind die Lernmaterialien?', r: 'Theorie, Aufgaben und Fragen mit Zeitlimit gibt es auf Deutsch, Italienisch, Englisch und Spanisch. Die Sprache der vollständigen Probeklausuren hängt vom Kurs ab. Videos und die dazugehörigen PDFs sind auf Italienisch.' },
   { d: 'An wen wende ich mich bei Fragen zum Kauf?', r: 'Schreib Carmine über <a href="/de/contatti">Kontakt und Hilfe</a>.' },
 ] : en ? [
   { d: 'What can I see for free before buying?', r: 'Each subject page lists the theory, worked examples and timed questions available in its free preview. In <a href="/en/scienza-delle-costruzioni">Structural mechanics</a> you can try one timed question and open three worked exercise sheets per topic without an account. <a href="/en/matematica-da-zero">Maths from zero</a> and <a href="/en/fisica-zero">Physics zero</a> are entirely free.' },
@@ -62,6 +63,12 @@ const schemaFaq = { '@type': 'FAQPage', mainEntity: domande.map((x) => ({ '@type
   <h1>{t.prezzi}</h1>
   <p class="sommario">{t.prezziSommario}</p>
 
+  {de && <section id="pacchetti">
+    <h2>Pakete und Rabatte</h2>
+    <p>2 Fächer −15 % · 3 Fächer −20 % · ab 4 Fächern −25 %.</p>
+    <p><a class="bottone-primario" href="/de/pacchetti">Paket auswählen →</a></p>
+    <h2>Einzelne Fächer</h2>
+  </section>}
   {en && <section id="pacchetti">
     <h2>Bundles and discounts</h2>
     <p>2 subjects −15% · 3 subjects −20% · 4 or more subjects −25%.</p>
@@ -79,7 +86,7 @@ const schemaFaq = { '@type': 'FAQPage', mainEntity: domande.map((x) => ({ '@type
   <ul class="griglia-materie">
     {aPagamento.map((m) => (
       <li style={`--accento: ${m.colore}`}>
-        <a href={de || fr || (es && !MATERIE_ES_COMPLETE.includes(m.slug)) ? (paginaLocalizzata(lingua, `/${m.slug}`) ? link(lingua, `/${m.slug}`) : `/${m.slug}`) : link(lingua, `/${m.slug}/sblocca`)}>
+        <a href={fr || (es && !MATERIE_ES_COMPLETE.includes(m.slug)) ? (paginaLocalizzata(lingua, `/${m.slug}`) ? link(lingua, `/${m.slug}`) : `/${m.slug}`) : link(lingua, `/${m.slug}/sblocca`)}>
           <h3>{m.titolo} · {m.prezzo} €</h3>
           <p>{m.descrizione}</p>
           <span class="conteggio">{m.argomenti.length} {t.argomenti} · {t.acquistoUnico}</span>
@@ -88,12 +95,12 @@ const schemaFaq = { '@type': 'FAQPage', mainEntity: domande.map((x) => ({ '@type
     ))}
   </ul>
 
-  {(lingua === 'it' || es || en) && (
+  {(lingua === 'it' || de || es || en) && (
     <>
-      <h2>{en ? 'Individual video courses' : es ? 'Cursos en vídeo individuales' : 'Videocorsi singoli'}</h2>
-      <p>{en ? 'Videos and PDFs in Italian, with access to the site’s study materials in English.' : es ? 'Vídeos y PDF en italiano, con acceso al material de estudio de la web en español.' : 'Video, PDF e materie del sito incluse.'}</p>
+      <h2>{de ? 'Einzelne Videokurse' : en ? 'Individual video courses' : es ? 'Cursos en vídeo individuales' : 'Videocorsi singoli'}</h2>
+      <p>{de ? 'Videos und PDFs auf Italienisch mit Zugang zu den Lernmaterialien der Website auf Deutsch.' : en ? 'Videos and PDFs in Italian, with access to the site’s study materials in English.' : es ? 'Vídeos y PDF en italiano, con acceso al material de estudio de la web en español.' : 'Video, PDF e materie del sito incluse.'}</p>
       <ul class="elenco-video-prezzi">
-        {VIDEOCORSI.filter((v) => !v.pacchettoDi).map((v) => <li><SchedaVideocorso en={en} v={en ? videocorsoEn(v) : es ? videocorsoEs(v) : v} es={es} compatta /></li>)}
+        {VIDEOCORSI.filter((v) => !v.pacchettoDi).map((v) => <li><SchedaVideocorso de={de} en={en} v={de ? videocorsoDe(v) : en ? videocorsoEn(v) : es ? videocorsoEs(v) : v} es={es} compatta /></li>)}
       </ul>
     </>
   )}

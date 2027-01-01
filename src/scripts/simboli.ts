@@ -5,7 +5,7 @@ import { disegnaSvg } from '../plugins/grafico-svg.mjs';
 import { figuraSimboli, lettureSimboli } from '../plugins/simboli-tipi.mjs';
 
 function attiva(fig: HTMLElement) {
-  let stato: { k: number; s: string; en: boolean; es?: boolean };
+  let stato: { k: number; s: string; en: boolean; es?: boolean; de?: boolean };
   try { stato = JSON.parse(fig.dataset.simboli || ''); } catch { return; }
   const pulsanti = fig.querySelector<HTMLElement>('.simboli-pulsanti');
   const formula = fig.querySelector<HTMLElement>('.simboli-formula');
@@ -14,9 +14,9 @@ function attiva(fig: HTMLElement) {
   const pezzo = (nome: string) => fig.querySelector<HTMLElement>(`.simboli-banca [data-pezzo="${nome}"]`)?.innerHTML || '';
   const ridisegna = () => {
     const svg = fig.querySelector('svg');
-    if (svg) svg.outerHTML = disegnaSvg({ ...figuraSimboli(stato.k, stato.s), spagnolo: stato.es }, id);
+    if (svg) svg.outerHTML = disegnaSvg({ ...figuraSimboli(stato.k, stato.s), spagnolo: stato.es, tedesco: stato.de }, id);
     formula.innerHTML = `<span>${pezzo(`s${stato.k}`)}</span><span>${pezzo(`r${stato.s}`)}</span><span>${pezzo(`d${stato.k}`)}</span>`;
-    const letture = lettureSimboli(stato.k, stato.s, stato.en, stato.es) as Record<string, string>;
+    const letture = lettureSimboli(stato.k, stato.s, stato.en, stato.es, stato.de) as Record<string, string>;
     fig.querySelectorAll<HTMLElement>('[data-lettura]').forEach((el) => { el.textContent = letture[el.dataset.lettura || ''] || ''; });
     fig.querySelectorAll<HTMLElement>('[data-curva]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.curva) === stato.k)));
     fig.querySelectorAll<HTMLElement>('[data-simbolo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.simbolo === stato.s)));

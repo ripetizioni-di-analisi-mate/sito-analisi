@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import CompatibilitaEsame from '../../components/CompatibilitaEsame.astro';
+const titolo = 'Prüfungsinhalte vergleichen';
+---
+<Base lingua="de" titolo={titolo} percorso={[{ titolo }]}
+  descrizione="Vergleiche deine Klausur oder deinen Lehrplan mit unseren Kursen. Finde zu jedem Thema passende Lernmaterialien und Aufgaben auf Deutsch.">
+  <div class="pagina-compat">
+    <p class="sopratitolo">Hochschulprüfungen</p>
+    <h1>{titolo}</h1>
+    <p class="sommario">Lade eine Klausur oder den Lehrplan deines Kurses auf Deutsch, Englisch, Italienisch oder Spanisch hoch. Du siehst, welche Themen unsere Kurse abdecken und wo du sie auf Deutsch üben kannst. Die Aufgaben bleiben in der Sprache des Dokuments.</p>
+    <CompatibilitaEsame de />
+  </div>
+</Base>
+
+<style is:global>
+  .pagina-compat { max-width: 44rem; }
+</style>

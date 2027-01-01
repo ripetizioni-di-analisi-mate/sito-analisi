@@ -6,7 +6,7 @@ import { FASI, GIORNO_ULTIMA, TESTI_PROMEMORIA } from './promemoria-testi.mjs';
 import { FESTE, lingueFesta, TESTI_AUGURI } from './auguri.mjs';
 
 const GIORNO = 86400000, ORA = GIORNO / 24;
-export const LINGUE_EMAIL = ['it', 'en', 'es'];
+export const LINGUE_EMAIL = ['it', 'en', 'es', 'de'];
 // Richieste della dashboard (worker/email-ora.mjs), raggiunte da /admin/risposte?messaggi=<azione>.
 export const AZIONI_MESSAGGI = ['quadro', 'regole', 'interruttore', 'testo', 'anteprima', 'prova', 'cerca', 'prepara', 'invia', 'ferma', 'storico'];
 
@@ -228,7 +228,7 @@ export function paragrafi(testo, dati) {
 }
 
 // ---------- testi originali ----------
-export const SALUTI = { it: 'Ciao {nome},', en: 'Hi {nome},', es: 'Hola, {nome}:' };
+export const SALUTI = { it: 'Ciao {nome},', en: 'Hi {nome},', es: 'Hola, {nome}:', de: 'Hallo {nome},' };
 export const FIRMA_SALUTO = 'Carmine';
 
 export const TESTO_SALUTO = {
@@ -243,6 +243,11 @@ export const TESTO_SALUTO = {
 };
 
 export const TESTI_LEGA = {
+  de: {
+    oggetto: '{lega}-Liga · Du bist jetzt auf Platz {adesso}',
+    testo: ['Hallo {nome},', 'jemand hat dich überholt. Du bist in der Rangliste von Platz {prima} auf Platz {adesso} gerückt.',
+      'Mit Fragen auf Zeit, Übungen und aktivem Lernen kannst du weitere XP sammeln.'].join('\n\n'),
+  },
   it: {
     oggetto: 'Lega {lega} · Ora sei in {adesso} posizione tra gli studenti',
     testo: [SALUTI.it, 'Un altro studente ti ha superato. Sei passato dalla {prima} alla {adesso} posizione tra gli studenti.',
@@ -261,6 +266,11 @@ export const TESTI_LEGA = {
 };
 // «Manda ora» per la lega: chi lo riceve non è stato per forza superato, quindi il testo dice solo la posizione.
 export const TESTI_LEGA_ORA = {
+  de: {
+    oggetto: '{lega}-Liga · Dein Platz in der Wochenwertung',
+    testo: ['Hallo {nome},', 'diese Woche belegst du in der {lega}-Liga Platz {adesso}.',
+      'Die Wertung endet am Sonntagabend. Mit Fragen auf Zeit, Übungen und aktivem Lernen kannst du weitere XP sammeln.'].join('\n\n'),
+  },
   it: {
     oggetto: 'Lega {lega} · Sei in {adesso} posizione tra gli studenti',
     testo: [SALUTI.it, 'Nella lega {lega} di questa settimana sei in {adesso} posizione tra gli studenti.',
@@ -280,6 +290,16 @@ export const TESTI_LEGA_ORA = {
 
 // Ordine scelto da Carmine: chi sono, cosa faccio, cosa amo, quanto tengo ai miei studenti, poi l'offerta.
 export const TESTI_OFFERTA = {
+  de: {
+    oggetto: '{nome}, 24 Stunden lang {sconto} Rabatt auf deinen Einkauf',
+    testo: [SALUTI.de,
+      'ich bin Carmine Tornincasa, Bauingenieur mit einem Masterabschluss in Mathematik. Schon in der Schule habe ich angefangen, Mathematik zu unterrichten. Seitdem habe ich Tausenden von Lernenden mehr als zehntausend Unterrichtsstunden gegeben.',
+      'Ich gebe Nachhilfe in MINT-Fächern, einzeln, in Gruppen und in Videokursen. Aus diesem Unterricht ist Ripetizionidianalisi.com entstanden. Dort findest du Theorie mit Beweisen, Aufgaben, die ich wie an der Tafel Schritt für Schritt löse, Übungen zum Selbstlösen und Fragen auf Zeit.',
+      'An meiner Arbeit gefällt mir besonders der Augenblick, in dem jemand ein scheinbar unmögliches Thema endlich versteht. Das sehe ich den Studierenden im Unterricht an und lese es in den Nachrichten, die sie mir nach der Prüfung schicken.',
+      'Mir ist wichtig, dass du auch allein gut lernen kannst, ob spätabends oder am Tag vor der Prüfung. In den Hauptfächern zeigt dir das geführte Lernen nach einigen Fragen, bei welchem Abschnitt du wieder einsteigen kannst. Pi, der Assistent der Website, hilft dir bei Fragen zum Lernstoff.',
+      'Du hast vor wenigen Tagen ein Konto erstellt. Für den Einstieg bekommst du in den nächsten 24 Stunden {sconto} Rabatt auf einen Einkauf. Du kannst ein oder mehrere Fächer aus dem gesamten Angebot auswählen.',
+    ].join('\n\n'),
+  },
   it: {
     oggetto: '{nome}, il {sconto} sul tuo acquisto, solo per 24 ore',
     testo: [SALUTI.it,
@@ -311,7 +331,7 @@ export const TESTI_OFFERTA = {
     ].join('\n\n'),
   },
 };
-export const scontoScritto = (percentuale, lingua) => percentuale + (lingua === 'es' ? ' %' : '%');
+export const scontoScritto = (percentuale, lingua) => percentuale + (lingua === 'es' || lingua === 'de' ? ' %' : '%');
 
 const esteso = (s) => s.replace(/\{n\}/g, '{nome}').replace(/\{a\}/g, '{argomento}').replace(/\{m\}/g, '{materia}');
 

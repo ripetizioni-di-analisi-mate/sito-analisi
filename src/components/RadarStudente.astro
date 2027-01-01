@@ -9,9 +9,13 @@ import { risultatoDi } from '../lib/risposte';
 interface Props { lingua: Lingua }
 const { lingua } = Astro.props;
 const en = lingua === 'en';
-const pref = en ? '/en' : '';
-const [teoria, svolti, dafare, domandeIt, domandeEn] = await Promise.all([
-  getCollection('teoria'), getCollection('svolti'), getCollection('dafare'), getCollection('domande'), en ? getCollection('domande_en') : Promise.resolve([]),
+const de = lingua === 'de';
+const pref = de ? '/de' : en ? '/en' : '';
+const [teoria, svolti, dafare, domandeIt, domandeEn, domandeDe] = await Promise.all([
+  getCollection(de ? 'teoria_de' : 'teoria'), getCollection(de ? 'svolti_de' : 'svolti'),
+  // La verifica automatica usa le stesse chiavi e gli stessi numeri di esercizio in tutte le lingue.
+  getCollection('dafare'), de ? Promise.resolve([]) : getCollection('domande'),
+  en ? getCollection('domande_en') : Promise.resolve([]), de ? getCollection('domande_de') : Promise.resolve([]),
 ]);
 const conta = (lista: { id: string }[]) => {
   const n = new Map<string, number>();
@@ -22,11 +26,11 @@ const teorie = new Set(teoria.map((v) => v.id));
 const nSvolti = conta(svolti);
 const primeSchede = new Set(svolti.filter((v) => v.id.endsWith('/1')).map((v) => v.id.slice(0, -2)));
 const nVerificabili = conta(dafare.filter((v) => risultatoDi(v)));
-const nDomande = { it: conta(domandeIt), en: conta(domandeEn) };
+const nDomande = { it: conta(domandeIt), en: conta(domandeEn), de: conta(domandeDe) };
 const totali = materieL(lingua).filter((m) => m.attiva).map((m) => {
   // Come nella pagina della materia: le materie a soli quiz non hanno esercizi da fare e hanno le domande in italiano.
   const quiz = m.eserciziDaFare === false;
-  const linguaDomande = quiz || !en ? 'it' : 'en';
+  const linguaDomande = de ? 'de' : quiz || !en ? 'it' : 'en';
   return {
     s: m.slug, t: m.titolo, breve: m.breve, c: m.colore, g: m.gruppo, p: m.prezzo ? 1 : 0, pd: linguaDomande === 'it' ? '' : pref,
     a: m.argomenti.map((a) => {
@@ -37,21 +41,21 @@ const totali = materieL(lingua).filter((m) => m.attiva).map((m) => {
 });
 const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
 ---
-<aside class="radar-studente" data-radar-studente data-vista="carta" data-lingua={en ? 'en' : 'it'} data-secondi={PUNTI.secondiVeloce} aria-label={en ? 'Skills and topics' : 'Abilità e argomenti'} hidden>
+<aside class="radar-studente" data-radar-studente data-vista="carta" data-lingua={de ? 'de' : en ? 'en' : 'it'} data-secondi={PUNTI.secondiVeloce} aria-label={de ? 'Kompetenzen und Themen' : en ? 'Skills and topics' : 'Abilità e argomenti'} hidden>
   <div class="rs-testa">
-    <div class="rs-schede" role="tablist" aria-label={en ? 'Progress by' : 'Progressi per'}>
-      <button type="button" role="tab" data-rs-scheda="abilita" id="rs-abilita" aria-controls="rs-pannello" aria-selected="true">{en ? 'Skills' : 'Abilità'}</button>
-      <button type="button" role="tab" data-rs-scheda="argomenti" id="rs-argomenti" aria-controls="rs-pannello" aria-selected="false">{en ? 'Topics' : 'Argomenti'}</button>
+    <div class="rs-schede" role="tablist" aria-label={de ? 'Lernfortschritt nach' : en ? 'Progress by' : 'Progressi per'}>
+      <button type="button" role="tab" data-rs-scheda="abilita" id="rs-abilita" aria-controls="rs-pannello" aria-selected="true">{de ? 'Kompetenzen' : en ? 'Skills' : 'Abilità'}</button>
+      <button type="button" role="tab" data-rs-scheda="argomenti" id="rs-argomenti" aria-controls="rs-pannello" aria-selected="false">{de ? 'Themen' : en ? 'Topics' : 'Argomenti'}</button>
     </div>
     <div class="rs-scelta">
       <button type="button" class="rs-materia" data-rs-materia aria-haspopup="listbox" aria-controls="rs-menu" aria-expanded="false"></button>
-      <ul class="rs-menu" id="rs-menu" data-rs-menu role="listbox" aria-label={en ? 'Courses' : 'Materie'} hidden></ul>
+      <ul class="rs-menu" id="rs-menu" data-rs-menu role="listbox" aria-label={de ? 'Fächer' : en ? 'Courses' : 'Materie'} hidden></ul>
     </div>
   </div>
   <div class="rs-contenuto" id="rs-pannello" role="tabpanel" aria-labelledby="rs-abilita" tabindex="0"></div>
   <script type="application/json" data-rs-totali set:html={dati}></script>
   {/* 26/12/2026: riquadro delle lezioni sotto il grafico (per ora solo account GM, vedi LezioniHome.astro). */}
-  {!en && <LezioniHome posto="studente" />}
+  {!en && !de && <LezioniHome posto="studente" />}
 </aside>
 <style is:global>
   html.collegato .spazio-studente { position:relative }
@@ -159,7 +163,7 @@ const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
 
   async function avvia(box: HTMLElement) {
     const q = <E extends HTMLElement>(s: string) => box.querySelector<E>(s)!;
-    const lingua = box.dataset.lingua === 'en' ? 'en' : 'it';
+    const lingua = box.dataset.lingua === 'de' ? 'de' : box.dataset.lingua === 'en' ? 'en' : 'it';
     const t = testi[lingua];
     const pannello = q('#rs-pannello');
     const testa = q('.rs-testa');

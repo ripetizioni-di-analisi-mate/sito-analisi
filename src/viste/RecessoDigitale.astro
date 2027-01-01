@@ -1,31 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
 const { lingua = 'it' } = Astro.props;
+const de = lingua === 'de';
 const en = lingua === 'en';
 const es = lingua === 'es';
-const titolo = es ? "Desistir del contrato aquí" : en ? 'Withdraw from your contract here' : 'Recedi dal contratto qui';
-const pref = es ? "/es" : en ? '/en' : '';
+const titolo = es ? "Desistir del contrato aquí" : de ? "Hier Vertrag widerrufen" : en ? 'Withdraw from your contract here' : 'Recedi dal contratto qui';
+const pref = es ? "/es" : de ? '/de' : en ? '/en' : '';
 ---
-<Base lingua={lingua} titolo={titolo} descrizione={es ? "Presenta una declaración de desistimiento para una compra digital pagada mediante Stripe." : en ? 'Submit a withdrawal declaration for a digital order placed through Stripe.' : 'Invia la dichiarazione di recesso per un acquisto digitale pagato tramite Stripe.'} percorso={[{ titolo: es ? "Reembolsos y desistimiento" : en ? 'Refunds and withdrawal' : 'Rimborsi e recesso', href: pref+'/rimborsi' }, { titolo }]}>
-  <p class="sopratitolo">{es ? "Compras digitales" : en ? 'Digital purchases' : 'Acquisti digitali'}</p>
+<Base lingua={lingua} titolo={titolo} descrizione={es ? "Presenta una declaración de desistimiento para una compra digital pagada mediante Stripe." : de ? "Reiche deine Widerrufserklärung zu einer digitalen Bestellung über Stripe ein." : en ? 'Submit a withdrawal declaration for a digital order placed through Stripe.' : 'Invia la dichiarazione di recesso per un acquisto digitale pagato tramite Stripe.'} percorso={[{ titolo: es ? "Reembolsos y desistimiento" : de ? "Rückerstattung und Widerruf" : en ? 'Refunds and withdrawal' : 'Rimborsi e recesso', href: pref+'/rimborsi' }, { titolo }]}>
+  <p class="sopratitolo">{es ? "Compras digitales" : de ? "Digitale Käufe" : en ? 'Digital purchases' : 'Acquisti digitali'}</p>
   <h1>{titolo}</h1>
-  <p class="sommario">{es ? "Para materiales, paquetes y videocursos comprados mediante Stripe, selecciona el pedido y confirma tu declaración. Enviaremos la confirmación al correo electrónico que indiques." : en ? 'For study materials, bundles and recorded courses bought through Stripe, select the order and confirm your declaration. We will send an acknowledgement to the email address you provide.' : 'Per materiali, pacchetti e videocorsi acquistati tramite Stripe, seleziona l’ordine e conferma la dichiarazione. Riceverai la conferma all’indirizzo email che indichi.'}</p>
-  <p role="status" aria-live="polite" id="esito-recesso">{es ? "Cargando tus pedidos…" : en ? 'Loading your orders…' : 'Caricamento degli ordini…'}</p>
-  <p id="accesso-recesso" hidden><a href={pref+'/accedi?dopo='+encodeURIComponent(pref+'/recesso')}>{es ? "Inicia sesión con la cuenta que utilizaste para comprar" : en ? 'Sign in to the account used for the purchase' : 'Accedi con l’account usato per l’acquisto'}</a></p>
+  <p class="sommario">{es ? "Para materiales, paquetes y videocursos comprados mediante Stripe, selecciona el pedido y confirma tu declaración. Enviaremos la confirmación al correo electrónico que indiques." : de ? "Wähle für Lernmaterialien, Pakete und aufgezeichnete Kurse, die du über Stripe gekauft hast, deine Bestellung aus und bestätige deine Erklärung. Wir senden dir eine Eingangsbestätigung an die angegebene E-Mail-Adresse." : en ? 'For study materials, bundles and recorded courses bought through Stripe, select the order and confirm your declaration. We will send an acknowledgement to the email address you provide.' : 'Per materiali, pacchetti e videocorsi acquistati tramite Stripe, seleziona l’ordine e conferma la dichiarazione. Riceverai la conferma all’indirizzo email che indichi.'}</p>
+  <p role="status" aria-live="polite" id="esito-recesso">{es ? "Cargando tus pedidos…" : de ? "Bestellungen werden geladen…" : en ? 'Loading your orders…' : 'Caricamento degli ordini…'}</p>
+  <p id="accesso-recesso" hidden><a href={pref+'/accedi?dopo='+encodeURIComponent(pref+'/recesso')}>{es ? "Inicia sesión con la cuenta que utilizaste para comprar" : de ? "Mit dem beim Kauf verwendeten Konto anmelden" : en ? 'Sign in to the account used for the purchase' : 'Accedi con l’account usato per l’acquisto'}</a></p>
   <form id="modulo-recesso" class="modulo" hidden>
-    <label>{es ? "Pedido" : en ? 'Order' : 'Ordine'}<select name="ordine" required></select></label>
-    <label>{es ? "Nombre y apellidos" : en ? 'Your full name' : 'Il tuo nome e cognome'}<input name="nome" required maxlength="180" autocomplete="name" /></label>
-    <label>{es ? "Correo electrónico para recibir la confirmación" : en ? 'Email address for the acknowledgement' : 'Email a cui ricevere la conferma'}<input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
-    <button type="submit">{es ? "Revisar la declaración" : en ? 'Review declaration' : 'Rileggi la dichiarazione'}</button>
+    <label>{es ? "Pedido" : de ? "Bestellung" : en ? 'Order' : 'Ordine'}<select name="ordine" required></select></label>
+    <label>{es ? "Nombre y apellidos" : de ? "Vollständiger Name" : en ? 'Your full name' : 'Il tuo nome e cognome'}<input name="nome" required maxlength="180" autocomplete="name" /></label>
+    <label>{es ? "Correo electrónico para recibir la confirmación" : de ? "E-Mail-Adresse für die Eingangsbestätigung" : en ? 'Email address for the acknowledgement' : 'Email a cui ricevere la conferma'}<input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
+    <button type="submit">{es ? "Revisar la declaración" : de ? "Erklärung prüfen" : en ? 'Review declaration' : 'Rileggi la dichiarazione'}</button>
   </form>
   <section id="riepilogo-recesso" hidden aria-labelledby="titolo-riepilogo">
-    <h2 id="titolo-riepilogo">{es ? "Tu declaración de desistimiento" : en ? 'Your withdrawal declaration' : 'La tua dichiarazione di recesso'}</h2>
+    <h2 id="titolo-riepilogo">{es ? "Tu declaración de desistimiento" : de ? "Deine Widerrufserklärung" : en ? 'Your withdrawal declaration' : 'La tua dichiarazione di recesso'}</h2>
     <p id="testo-dichiarazione"></p><p id="recapito-recesso"></p>
-    <div class="azioni"><button type="button" id="correggi-recesso">{es ? "Editar" : en ? 'Edit' : 'Modifica'}</button>
-      <button type="button" class="primario" id="conferma-recesso">{es ? "Confirmar el desistimiento" : en ? 'Confirm withdrawal' : 'Conferma il recesso'}</button></div>
+    <div class="azioni"><button type="button" id="correggi-recesso">{es ? "Editar" : de ? "Bearbeiten" : en ? 'Edit' : 'Modifica'}</button>
+      <button type="button" class="primario" id="conferma-recesso">{es ? "Confirmar el desistimiento" : de ? "Widerruf bestätigen" : en ? 'Confirm withdrawal' : 'Conferma il recesso'}</button></div>
   </section>
-  <p>{es ? "Si necesitas ayuda o prefieres comunicar el desistimiento por correo electrónico, escribe a" : en ? 'If you need help, or prefer to send your declaration by email, contact' : 'Se hai bisogno di assistenza o preferisci comunicare il recesso per email, scrivi a'} <a href="mailto:carminetornincasa98@gmail.com">carminetornincasa98@gmail.com</a>.
-    <a href={pref+'/rimborsi'}>{es ? "Política de reembolso, incluidas las compras anteriores a través de Paddle" : en ? 'Refunds, including purchases made through Paddle' : 'Politica di rimborso, anche per gli acquisti precedenti su Paddle'}</a>.</p>
+  <p>{es ? "Si necesitas ayuda o prefieres comunicar el desistimiento por correo electrónico, escribe a" : de ? "Für Hilfe oder einen Widerruf per E-Mail wende dich an" : en ? 'If you need help, or prefer to send your declaration by email, contact' : 'Se hai bisogno di assistenza o preferisci comunicare il recesso per email, scrivi a'} <a href="mailto:carminetornincasa98@gmail.com">carminetornincasa98@gmail.com</a>.
+    <a href={pref+'/rimborsi'}>{es ? "Política de reembolso, incluidas las compras anteriores a través de Paddle" : de ? "Rückerstattungen, auch für Käufe über Paddle" : en ? 'Refunds, including purchases made through Paddle' : 'Politica di rimborso, anche per gli acquisti precedenti su Paddle'}</a>.</p>
 </Base>
 <style>
   [hidden] { display:none !important } .modulo { max-width:35rem } select { padding:.6rem; font:inherit; max-width:100%; border:1px solid var(--riga); border-radius:.5rem }
@@ -33,7 +34,7 @@ const pref = es ? "/es" : en ? '/en' : '';
   .azioni { display:flex; gap:.5rem; flex-wrap:wrap } button { font:inherit; padding:.5rem .8rem; cursor:pointer; border-radius:.5rem; border:1px solid var(--accento) }
   .primario { background:var(--accento);color:white }
 </style>
-<script is:inline define:vars={{en}}>
+<script is:inline define:vars={{en, es, de}}>
   (() => {
     const $ = id => document.getElementById(id);
     const modulo=$('modulo-recesso'), riepilogo=$('riepilogo-recesso'), esito=$('esito-recesso'), bottone=$('conferma-recesso');
@@ -44,25 +45,25 @@ const pref = es ? "/es" : en ? '/en' : '';
       if(!r.ok)throw new Error();
       const dati=await r.json(); ordini=dati.ordini;
       for(const o of ordini){
-        const data=new Intl.DateTimeFormat(es ? "es-ES" : en?'en-GB':'it-IT',{dateStyle:'medium',timeZone:'Europe/Rome'}).format(new Date(o.pagato));
-        const somma=new Intl.NumberFormat(es ? "es-ES" : en?'en-GB':'it-IT',{style:'currency',currency:'EUR'}).format(o.importo/100);
+        const data=new Intl.DateTimeFormat(es ? "es-ES" : de ? 'de-DE' : en?'en-GB':'it-IT',{dateStyle:'medium',timeZone:'Europe/Rome'}).format(new Date(o.pagato));
+        const somma=new Intl.NumberFormat(es ? "es-ES" : de ? 'de-DE' : en?'en-GB':'it-IT',{style:'currency',currency:'EUR'}).format(o.importo/100);
         selezione.add(new Option(o.titolo+' · '+somma+' · '+data+' · '+o.id,o.id));
       }
       nome.value=dati.nome||'';email.value=dati.email;
       modulo.hidden=!ordini.length;
-      esito.textContent=ordini.length?'':(es ? "Esta cuenta no tiene pedidos digitales pagados mediante Stripe." : en?'There are no digital Stripe orders in this account.':'Questo account non ha ordini digitali pagati con Stripe.');
-    }).catch(()=>{esito.textContent=es ? "No se han podido cargar tus pedidos. Vuelve a cargar la página o escribe al correo que aparece más abajo." : en?'Your orders could not be loaded. Reload this page or email us below.':'Impossibile caricare gli ordini. Ricarica la pagina o usa l’email qui sotto.'});
+      esito.textContent=ordini.length?'':(es ? "Esta cuenta no tiene pedidos digitales pagados mediante Stripe." : de ? "In diesem Konto gibt es keine digitalen Bestellungen über Stripe." : en?'There are no digital Stripe orders in this account.':'Questo account non ha ordini digitali pagati con Stripe.');
+    }).catch(()=>{esito.textContent=es ? "No se han podido cargar tus pedidos. Vuelve a cargar la página o escribe al correo que aparece más abajo." : de ? "Deine Bestellungen konnten nicht geladen werden. Lade die Seite neu oder schreib uns an die unten angegebene Adresse." : en?'Your orders could not be loaded. Reload this page or email us below.':'Impossibile caricare gli ordini. Ricarica la pagina o usa l’email qui sotto.'});
     modulo.addEventListener('submit', e => {
       e.preventDefault();
       const o=ordini.find(o=>o.id===selezione.value);
       if(!o || !nome.value.trim())return;
       if(o.inviato){
-        esito.textContent=(es ? "Declaración ya recibida el " : en?'Declaration already received on ':'Dichiarazione già ricevuta il ')+new Date(o.inviato).toLocaleString(es ? "es-ES" : en?'en-GB':'it-IT');
+        esito.textContent=(es ? "Declaración ya recibida el " : de ? "Erklärung bereits eingegangen am " : en?'Declaration already received on ':'Dichiarazione già ricevuta il ')+new Date(o.inviato).toLocaleString(es ? "es-ES" : de ? 'de-DE' : en?'en-GB':'it-IT');
         return;
       }
-      dichiarazione={id:o.id,nome:nome.value.trim(),recapito:email.value.trim(),lingua:es ? "es" : en?'en':'it',conferma:true};
-      $('testo-dichiarazione').textContent=(es ? "Yo, " : en?'I, ':'Io, ')+dichiarazione.nome+(es ? ", comunico mi desistimiento del contrato de " : en?', give notice that I withdraw from my contract for ':', comunico il recesso dal contratto per ')+o.titolo+' ('+o.id+').';
-      $('recapito-recesso').textContent=(es ? "Correo de confirmación: " : en?'Acknowledgement email: ':'Email di conferma: ')+dichiarazione.recapito;
+      dichiarazione={id:o.id,nome:nome.value.trim(),recapito:email.value.trim(),lingua:es ? "es" : de ? 'de' : en?'en':'it',conferma:true};
+      $('testo-dichiarazione').textContent=(es ? "Yo, " : de ? "Ich, " : en?'I, ':'Io, ')+dichiarazione.nome+(es ? ", comunico mi desistimiento del contrato de " : de ? ", widerrufe hiermit meinen Vertrag über " : en?', give notice that I withdraw from my contract for ':', comunico il recesso dal contratto per ')+o.titolo+' ('+o.id+').';
+      $('recapito-recesso').textContent=(es ? "Correo de confirmación: " : de ? "E-Mail-Adresse für die Eingangsbestätigung: " : en?'Acknowledgement email: ':'Email di conferma: ')+dichiarazione.recapito;
       esito.textContent='';modulo.hidden=true;riepilogo.hidden=false;bottone.focus();
     });
     $('correggi-recesso').addEventListener('click',()=>{dichiarazione=null;riepilogo.hidden=true;modulo.hidden=false;selezione.focus()});
@@ -73,9 +74,9 @@ const pref = es ? "/es" : en ? '/en' : '';
         const r=await fetch('/api/stripe/postvendita/recesso',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(dichiarazione)});
         if(!r.ok)throw new Error();
         const d=await r.json();riepilogo.hidden=true;dichiarazione=null;
-        esito.textContent=(es ? "Declaración de desistimiento recibida el " : en?'Withdrawal declaration received on ':'Dichiarazione di recesso ricevuta il ')+new Date(d.inviato).toLocaleString(es ? "es-ES" : en?'en-GB':'it-IT')+
-          (es ? ". Correo de confirmación: " : en?'. Acknowledgement address: ':'. Recapito per la conferma: ')+d.recapito+'.';
-      }catch{esito.textContent=es ? "No se ha podido confirmar el envío. Vuelve a intentarlo o escribe al correo que aparece más abajo." : en?'We could not confirm submission. Try again or use the email below.':'Non è stato possibile confermare l’invio. Riprova o usa l’email qui sotto.'}
+        esito.textContent=(es ? "Declaración de desistimiento recibida el " : de ? "Widerrufserklärung eingegangen am " : en?'Withdrawal declaration received on ':'Dichiarazione di recesso ricevuta il ')+new Date(d.inviato).toLocaleString(es ? "es-ES" : de ? 'de-DE' : en?'en-GB':'it-IT')+
+          (es ? ". Correo de confirmación: " : de ? ". Eingangsbestätigung an: " : en?'. Acknowledgement address: ':'. Recapito per la conferma: ')+d.recapito+'.';
+      }catch{esito.textContent=es ? "No se ha podido confirmar el envío. Vuelve a intentarlo o escribe al correo que aparece más abajo." : de ? "Wir konnten den Eingang nicht bestätigen. Versuche es erneut oder nutze die unten angegebene E-Mail-Adresse." : en?'We could not confirm submission. Try again or use the email below.':'Non è stato possibile confermare l’invio. Riprova o usa l’email qui sotto.'}
       finally{bottone.disabled=false;$('correggi-recesso').disabled=false}
     });
   })();

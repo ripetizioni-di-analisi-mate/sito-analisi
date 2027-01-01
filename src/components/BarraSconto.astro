@@ -10,6 +10,7 @@ import ConsensoOfferte from './ConsensoOfferte.astro';
 import { SCONTO_BENVENUTO, GIORNI_RIPROPOSTA, RITARDO_SECONDI, PAGINE_SENZA_BARRA } from '../data/benvenuto';
 interface Props { lingua: Lingua }
 const { lingua } = Astro.props;
+const de = lingua === 'de';
 const en = lingua === 'en';
 const p = SCONTO_BENVENUTO;
 const s = lingua === 'es' ? {
@@ -20,7 +21,7 @@ const s = lingua === 'es' ? {
   nomeNo: 'Escribe tu nombre.', emailNo: 'Escribe un correo válido.', passwordNo: 'La contraseña debe tener al menos 8 caracteres.',
   esiste: 'Ya existe una cuenta con este correo.', rete: 'Error de conexión. Vuelve a intentarlo.',
   fatto: 'Cuenta creada.', fattoSotto: `El ${p} % de descuento se aplica automáticamente si tu primera compra es una sola asignatura.`, scegli: 'Elegir asignatura',
-} : en ? {
+} : de ? { titolo: 'Starte mit einem Rabatt ins Studium.', benvenuto: 'Dein Willkommensgeschenk', offerta: 'auf dein erstes Fach', sotto: 'Erstelle dein kostenloses Konto. Dein Rabatt wird beim ersten Kauf automatisch abgezogen.', apri: 'Rabatt sichern', nome: 'Name', email: 'E-Mail-Adresse', password: 'Passwort (mindestens 8 Zeichen)', crea: 'Kostenloses Konto erstellen', chiudi: 'Schließen', nota: 'So verwenden wir deine Kontodaten.', privacy: 'Datenschutzerklärung', gia: 'Hast du schon ein Konto?', accedi: 'Anmelden', nomeNo: 'Gib deinen Namen ein.', emailNo: 'Gib eine gültige E-Mail-Adresse ein.', passwordNo: 'Das Passwort muss mindestens 8 Zeichen lang sein.', esiste: 'Für diese E-Mail-Adresse gibt es bereits ein Konto.', rete: 'Verbindungsfehler. Bitte versuche es erneut.', fatto: 'Konto erstellt.', fattoSotto: `Beim ersten Kauf eines Fachs erhältst du automatisch ${p} % Rabatt.`, scegli: 'Fach auswählen' } : en ? {
   titolo: 'Give your studies a head start.', benvenuto: 'A welcome gift for you', offerta: 'on your first subject',
   sotto: 'Create your free account. Your discount is applied automatically to your first purchase.', apri: 'Unlock my discount',
   nome: 'Name', email: 'Email', password: 'Password (at least 8 characters)', crea: 'Create free account', chiudi: 'Close',

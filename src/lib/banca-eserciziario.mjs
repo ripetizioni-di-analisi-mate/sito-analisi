@@ -1,7 +1,22 @@
-// Sorgenti comuni alle tre edizioni. La numerazione riparte a ogni capitolo.
+import tedesco from '../data/eserciziario-banche-de.json' with { type: 'json' };
+
+// Banche aggiuntive per le quali esiste anche la traduzione tedesca.
+// Gli eserciziari su file JSON e i capitoli condivisi usano le traduzioni della sorgente.
+export const BANCHE_DE = new Set([
+  'analisi-3/banach-e-operatori',
+  'analisi-3/equazioni-derivate-parziali',
+  'analisi-3/funzioni-complesse',
+  'analisi-3/integrali-complessi-e-residui',
+  'analisi-3/misura-e-integrale-di-lebesgue',
+  'analisi-3/spazi-lp-e-hilbert',
+  'analisi-3/trasformata-di-fourier',
+  'analisi-3/trasformata-di-laplace',
+]);
+
+// Sorgenti comuni alle edizioni. La numerazione riparte a ogni capitolo.
 // Le formule sono condivise, il testo in lingua si specifica con [it, en, es] o "it|en|es".
 export function compilaBanca(scrivi, lingua = 'it') {
-  const indice = ['it', 'en', 'es'].indexOf(lingua);
+  const indice = ['it', 'en', 'es', 'de'].indexOf(lingua);
   if (indice < 0) throw new Error('Lingua sconosciuta: ' + lingua);
   const paragrafi = [];
   let p, g, disegno, n = 0;
@@ -12,6 +27,12 @@ export function compilaBanca(scrivi, lingua = 'it') {
     const v = Array.isArray(valore) ? valore : valore.split(/\|(?=(?:[^$]*\$[^$]*\$)*[^$]*$)/);
     if (v.length !== 3 || v.some(s => typeof s !== 'string' || !s.trim())) {
       throw new Error('Traduzione incompleta: ' + valore);
+    }
+    if (lingua === 'de') {
+      const originale = v[0].trim();
+      const tradotto = tedesco[originale];
+      if (typeof tradotto !== 'string' || !tradotto.trim()) throw new Error('Eserciziario: traduzione tedesca mancante per ' + originale);
+      return tradotto;
     }
     return decimali(v[indice].trim());
   }

@@ -1,5 +1,6 @@
 import { nomiAllenamento } from './allenamento.mjs';
 import { LINGUE_CATALOGO } from '../data/codici-lingua.mjs';
+import { MATERIE_DE_COMPLETE, MATERIALI_DE } from '../data/materiali-de.mjs';
 import { MATERIE_ES_COMPLETE, MATERIALI_ES } from '../data/materiali-es.mjs';
 
 // Le quattro sezioni dello stesso argomento rimangono raggiungibili anche
@@ -8,12 +9,13 @@ export function tappeStudio(materia, argomento, conDomande, lingua = 'it', conEs
   if (!materia || !argomento || argomento === 'prove-d-esame' || argomento === 'ripasso-di-oggi') return [];
   const en = lingua === 'en';
   const es = lingua === 'es';
-  const base = `${es ? '/es' : en ? '/en' : ''}/${materia}/${argomento}`;
+  const de = lingua === 'de';
+  const base = `${de ? '/de' : es ? '/es' : en ? '/en' : ''}/${materia}/${argomento}`;
   return [
-    { slug: 'teoria', titolo: es ? 'Teoría' : en ? 'Theory' : 'Teoria' },
-    { slug: 'esercizi-svolti', titolo: es ? 'Ejercicios resueltos' : en ? 'Worked examples' : 'Esercizi svolti' },
-    ...(conEserciziDaFare ? [{ slug: 'esercizi', titolo: es ? 'Ejercicios para practicar' : en ? 'Practice exercises' : 'Esercizi da fare' }] : []),
-    ...(conDomande ? [{ slug: 'domande', titolo: es ? 'Preguntas cronometradas' : en ? 'Timed questions' : 'Domande a tempo' }] : []),
+    { slug: 'teoria', titolo: de ? 'Theorie' : es ? 'Teoría' : en ? 'Theory' : 'Teoria' },
+    { slug: 'esercizi-svolti', titolo: de ? 'Aufgaben mit Lösungen' : es ? 'Ejercicios resueltos' : en ? 'Worked examples' : 'Esercizi svolti' },
+    ...(conEserciziDaFare ? [{ slug: 'esercizi', titolo: de ? 'Übungsaufgaben' : es ? 'Ejercicios para practicar' : en ? 'Practice exercises' : 'Esercizi da fare' }] : []),
+    ...(conDomande ? [{ slug: 'domande', titolo: de ? 'Fragen auf Zeit' : es ? 'Preguntas cronometradas' : en ? 'Timed questions' : 'Domande a tempo' }] : []),
   ].map((t) => ({ ...t, href: `${base}/${t.slug}` }));
 }
 
@@ -44,15 +46,16 @@ export function destinazioneSessione(sessione, catalogo, lingua = 'it') {
   const ripasso = a === 'prove-d-esame' || a === 'ripasso-di-oggi';
   if (ripasso) {
     const es = lingua === 'es' && MATERIE_ES_COMPLETE.includes(sessione.materia);
-    if ((localizzato && !es) || !m.domande.length) return null;
-    const href = `${es ? '/es' : ''}${base}/${a}/domande`;
+    const de = lingua === 'de' && MATERIE_DE_COMPLETE.includes(sessione.materia);
+    if ((localizzato && !es && !de) || !m.domande.length) return null;
+    const href = `${de ? '/de' : es ? '/es' : ''}${base}/${a}/domande`;
     const titolo = a === 'ripasso-di-oggi'
-      ? (es ? 'Repaso de hoy' : lingua === 'en' ? 'Today’s review' : 'Ripasso di oggi') : m.ripasso;
+      ? (de ? 'Heutige Wiederholung' : es ? 'Repaso de hoy' : lingua === 'en' ? 'Today’s review' : 'Ripasso di oggi') : m.ripasso;
     return { href, domande: href, titolo, materia: m.titolo };
   }
   if (!m.argomenti.includes(a)) return null;
-  if (lingua === 'es' && localizzato && Object.hasOwn(MATERIALI_ES, sessione.materia + '/' + a)) {
-    const href = `/es${base}/${a}`;
+  if (localizzato && (lingua === 'es' || lingua === 'de') && Object.hasOwn(lingua === 'de' ? MATERIALI_DE : MATERIALI_ES, sessione.materia + '/' + a)) {
+    const href = `/${lingua}${base}/${a}`;
     return { href: href + '/teoria', domande: m.domande.includes(a) ? href + '/domande' : null, titolo: m.titoli?.[a] || m.titolo, materia: m.titolo };
   }
   if (localizzato) return { href: `/${lingua}/${sessione.materia}#${a}`, domande: null, titolo: m.titoli?.[a] || m.titolo, materia: m.titolo };
@@ -66,7 +69,7 @@ export function destinazioneSessione(sessione, catalogo, lingua = 'it') {
 
 export function destinazioneObiettivo(obiettivo, catalogo, lingua = 'it') {
   if (!obiettivo || obiettivo.completato || typeof obiettivo.link !== 'string') return null;
-  const parti = obiettivo.link.match(/^\/(?:en\/)?([a-z0-9-]+)\/([a-z0-9-]+)\/domande$/);
+  const parti = obiettivo.link.match(/^\/(?:(?:en|de)\/)?([a-z0-9-]+)\/([a-z0-9-]+)\/domande$/);
   if (!parti) return null;
   return destinazioneSessione({ materia: parti[1], argomento: parti[2] }, catalogo, lingua)?.domande || null;
 }
@@ -82,7 +85,8 @@ export function ultimaSessioneStudio(sessioni, catalogo, lingua = 'it') {
 export function prossimaAttivita(dati, catalogo, lingua = 'it') {
   const en = lingua === 'en';
   const es = lingua === 'es';
-  const domande = es ? 'Continuar con las preguntas cronometradas' : en ? 'Continue with the timed questions' : 'Continua con le domande a tempo';
+  const de = lingua === 'de';
+  const domande = de ? 'Mit Fragen auf Zeit fortfahren' : es ? 'Continuar con las preguntas cronometradas' : en ? 'Continue with the timed questions' : 'Continua con le domande a tempo';
   for (const o of dati?.obiettivi || []) {
     const href = destinazioneObiettivo(o, catalogo, lingua);
     if (href) return { href, testo: domande };
@@ -90,11 +94,11 @@ export function prossimaAttivita(dati, catalogo, lingua = 'it') {
   const ultima = ultimaSessioneStudio(dati?.sessioni, catalogo, lingua);
   if (ultima) return {
     href: ultima.domande || ultima.href,
-    testo: ultima.domande ? domande : (es ? 'Continuar estudiando' : en ? 'Continue studying' : 'Riprendi lo studio'),
+    testo: ultima.domande ? domande : (de ? 'Weiterlernen' : es ? 'Continuar estudiando' : en ? 'Continue studying' : 'Riprendi lo studio'),
   };
   return {
-    href: `${es ? '/es' : en ? '/en' : ''}/domande-a-tempo`,
-    testo: es ? 'Elige un tema para empezar' : en ? 'Choose a topic and start' : 'Scegli un argomento e inizia',
+    href: `${de ? '/de' : es ? '/es' : en ? '/en' : ''}/domande-a-tempo`,
+    testo: de ? 'Thema wählen und beginnen' : es ? 'Elige un tema para empezar' : en ? 'Choose a topic and start' : 'Scegli un argomento e inizia',
   };
 }
 

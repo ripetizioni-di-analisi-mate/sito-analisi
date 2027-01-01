@@ -18,9 +18,10 @@ export function preparaCalcoloCF(fattura: HTMLElement) {
   const luogo = sezione.querySelector<HTMLInputElement>('[data-cf-luogo]')!;
   const elenco = sezione.querySelector('datalist')!;
   const stato = sezione.querySelector<HTMLElement>('[data-cf-stato]')!;
+  const de = fattura.dataset.lingua === 'de';
   const en = fattura.dataset.lingua === 'en';
   const es = fattura.dataset.lingua === 'es';
-  const erroreArchivio = es ? 'La búsqueda de lugares de nacimiento no está disponible. Vuelve a intentarlo o introduce tu código fiscal italiano.' : en ? 'Birthplace search is unavailable. Try again or enter your official tax code.' : 'Ricerca dei luoghi non disponibile. Riprova oppure inserisci il codice della tessera sanitaria.';
+  const erroreArchivio = es ? 'La búsqueda de lugares de nacimiento no está disponible. Vuelve a intentarlo o introduce tu código fiscal italiano.' : de ? 'Die Suche nach Geburtsorten ist nicht verfügbar. Versuche es erneut oder gib deine amtliche italienische Steuernummer ein.' : en ? 'Birthplace search is unavailable. Try again or enter your official tax code.' : 'Ricerca dei luoghi non disponibile. Riprova oppure inserisci il codice della tessera sanitaria.';
   let apertura = 0;
 
   function aggiornaRequisiti() {
@@ -29,12 +30,12 @@ export function preparaCalcoloCF(fattura: HTMLElement) {
     spuntaNome.dataset.completo = String(nomeOk);
     spuntaCognome.dataset.completo = String(cognomeOk);
     apri.disabled = !nomeOk || !cognomeOk;
-    let testo = es ? 'Completa primero' : en ? 'Fill in first' : 'Completa prima';
-    if (!apri.disabled) testo = es ? 'Datos completos' : en ? 'Ready' : 'Dati pronti';
+    let testo = es ? 'Completa primero' : de ? 'Zuerst ausfüllen' : en ? 'Fill in first' : 'Completa prima';
+    if (!apri.disabled) testo = es ? 'Datos completos' : de ? 'Angaben vollständig' : en ? 'Ready' : 'Dati pronti';
     else if ((!nomeOk && nome.value.trim()) || (!cognomeOk && cognome.value.trim()))
-      testo = es ? 'Revisa cómo has escrito los datos o introduce el código fiscal a mano.' : en ? 'Check the spelling or enter your tax code by hand.' : 'Controlla la grafia o inserisci il codice a mano.';
-    else if (nomeOk) testo = es ? 'Faltan los apellidos' : en ? 'Last name needed' : 'Manca il cognome';
-    else if (cognomeOk) testo = es ? 'Falta el nombre' : en ? 'First name needed' : 'Manca il nome';
+      testo = es ? 'Revisa cómo has escrito los datos o introduce el código fiscal a mano.' : de ? 'Prüfe die Schreibweise oder gib die Steuernummer von Hand ein.' : en ? 'Check the spelling or enter your tax code by hand.' : 'Controlla la grafia o inserisci il codice a mano.';
+    else if (nomeOk) testo = es ? 'Faltan los apellidos' : de ? 'Nachname fehlt' : en ? 'Last name needed' : 'Manca il cognome';
+    else if (cognomeOk) testo = es ? 'Falta el nombre' : de ? 'Vorname fehlt' : en ? 'First name needed' : 'Manca il nome';
     if (guida.textContent !== testo) guida.textContent = testo;
     if (apri.disabled && finestra.open) chiudi(nomeOk ? cognome : nome);
   }
@@ -106,7 +107,7 @@ export function preparaCalcoloCF(fattura: HTMLElement) {
     aggiornaRequisiti();
     if (!finestra.open || sezione.hidden) return;
     if (![data, sesso, luogo].every(campo => campo.value.trim())) {
-      stato.textContent = es ? 'Introduce la fecha de nacimiento, el sexo y el lugar de nacimiento.' : en ? 'Enter your date of birth, sex and birthplace.' : 'Completa data di nascita, sesso e luogo di nascita.';
+      stato.textContent = es ? 'Introduce la fecha de nacimiento, el sexo y el lugar de nacimiento.' : de ? 'Gib Geburtsdatum, Geschlecht und Geburtsort ein.' : en ? 'Enter your date of birth, sex and birthplace.' : 'Completa data di nascita, sesso e luogo di nascita.';
       return;
     }
     const sessione = apertura;
@@ -117,12 +118,12 @@ export function preparaCalcoloCF(fattura: HTMLElement) {
       const cerca = chiave(luogo.value);
       const codici = new Set(trovati.filter(x => x.ricerca === cerca || x.nomi.includes(cerca)).map(x => x.codice));
       if (codici.size !== 1) {
-        stato.textContent = es ? 'Selecciona el lugar de nacimiento tal como se denominaba en esa fecha o introduce el código fiscal oficial.' : en ? 'Select the birthplace valid on the date of birth, or enter your official tax code.' : 'Seleziona il luogo valido alla data di nascita oppure inserisci il codice della tessera sanitaria.';
+        stato.textContent = es ? 'Selecciona el lugar de nacimiento tal como se denominaba en esa fecha o introduce el código fiscal oficial.' : de ? 'Wähle die am Geburtsdatum gültige Ortsbezeichnung oder gib die amtliche Steuernummer ein.' : en ? 'Select the birthplace valid on the date of birth, or enter your official tax code.' : 'Seleziona il luogo valido alla data di nascita oppure inserisci il codice della tessera sanitaria.';
         return;
       }
       const codice = calcolaCodiceFiscale({ nome: nome.value, cognome: cognome.value, dataNascita: data.value, sesso: sesso.value, catastale: [...codici][0] });
       if (!codice) {
-        stato.textContent = es ? 'Revisa el nombre, los apellidos y la fecha de nacimiento o introduce el código fiscal oficial.' : en ? 'Check the names and date of birth, or enter your official tax code.' : 'Controlla nome, cognome e data di nascita oppure inserisci il codice ufficiale.';
+        stato.textContent = es ? 'Revisa el nombre, los apellidos y la fecha de nacimiento o introduce el código fiscal oficial.' : de ? 'Prüfe Vorname, Nachname und Geburtsdatum oder gib die amtliche Steuernummer ein.' : en ? 'Check the names and date of birth, or enter your official tax code.' : 'Controlla nome, cognome e data di nascita oppure inserisci il codice ufficiale.';
         return;
       }
       cf.value = codice;

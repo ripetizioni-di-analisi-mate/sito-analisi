@@ -28,6 +28,7 @@ import { simboli } from './simboli.mjs';
 import { figura } from './figura.mjs';
 import { struttura } from './struttura.mjs';
 import { incorporaFigure } from './incorpora.mjs';
+import { etichettaDe } from './figure-de.mjs';
 
 const ETICHETTE = {
   definizione: 'Definizione',
@@ -94,9 +95,9 @@ const norma = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\
 
 export default function remarkBlocchi() {
   return (tree, file) => {
-    incorporaFigure(tree); // disegni SVG di /figure/ dentro la pagina (incorpora.mjs)
     const percorso = String(file?.path || file?.history?.[0] || '');
     const E = /content-fr[\\/]/.test(percorso) ? FR : /content-es[\\/]/.test(percorso) ? ES : /content-de[\\/]/.test(percorso) ? DE : /content-(en|us)[\\/]/.test(percorso) ? EN : IT;
+    incorporaFigure(tree, E === DE ? etichettaDe : undefined);
     const traduciAssi = E === EN && /[\\/](analisi-3|statistica|matematica-finanziaria)[\\/]/.test(percorso);
     const schemaInglese = E === EN && /[\\/](statica|scienza-delle-costruzioni|idraulica)[\\/]/.test(percorso);
     // Numerazione: dentro ogni sezione (##), se ci sono almeno due definizioni/teoremi/proposizioni,
@@ -126,7 +127,7 @@ export default function remarkBlocchi() {
       }
       if (node.type === 'leafDirective' && (node.name === 'grafico' || node.name === 'venn' || node.name === 'cursore' || node.name === 'simboli' || node.name === 'figura' || node.name === 'struttura' || node.name === 'schema')) {
         node.type = 'html';
-        const attr = { ...(node.attributes || {}), inglese: E === EN, spagnolo: E === ES };
+        const attr = { ...(node.attributes || {}), inglese: E === EN, spagnolo: E === ES, tedesco: E === DE };
         if (node.name === 'grafico' && traduciAssi && attr.nomi) {
           attr.nomi = String(attr.nomi).split(',').map((nome) => ASSI_ANALISI_STATISTICA_FINANZIARIA_EN.get(nome.trim()) ?? nome).join(',');
         }

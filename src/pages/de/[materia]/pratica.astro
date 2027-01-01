@@ -1,0 +1,9 @@
+---
+import Simulazione from '../../../viste/Simulazione.astro';
+import { MATERIE } from '../../../data/materie';
+export function getStaticPaths() {
+  const speciali = ['tolc-i', 'tolc-s', 'tolc-e', 'tiec', 'matematica-concorsi', 'logica-concorsi', 'test-bocconi'];
+  return MATERIE.filter((m) => m.attiva && speciali.includes(m.slug)).map(({ slug }) => ({ params: { materia: slug } }));
+}
+---
+<Simulazione pratica lingua="de" materia={Astro.params.materia!} />

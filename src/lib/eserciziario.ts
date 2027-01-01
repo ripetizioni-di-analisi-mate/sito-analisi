@@ -3,7 +3,7 @@
 // Dati: src/data/eserciziario/<materia>/<argomento>.json, scritti e verificati con strumenti/eserciziario/.
 // Esercizi guida: collezione «eserciziario», src/content/eserciziario/<materia>/<argomento>/<paragrafo>/<n>.md.
 import type { Livello } from './livelli-esercizi';
-import { compilaBanca } from './banca-eserciziario.mjs';
+import { BANCHE_DE, compilaBanca } from './banca-eserciziario.mjs';
 import { compilaChiave } from '../../worker/valuta.mjs';
 import { PARTI_LIBERE_ESERCIZIARIO, PUNTI_ESERCIZIARIO } from '../data/eserciziario-regole.mjs';
 
@@ -31,7 +31,7 @@ comuni.set('algebra-lineare/numeri-complessi', 'analisi-1/numeri-complessi');
 for (const [dest, origine] of comuni) TUTTI[dest] = TUTTI[origine];
 export const origineGuide = (id: string) => comuni.get(id) ?? id;
 
-// Le banche con esempi e consegne nelle tre lingue vengono elaborate solo nella build statica.
+// Le banche con esempi e consegne nelle lingue disponibili vengono elaborate solo nella build statica.
 const banche = new Map<string, Parameters<typeof compilaBanca>[0]>();
 if (import.meta.env.SSR) {
   const moduli = import.meta.glob('../../strumenti/eserciziario/corsi/*/*.mjs', { eager: true, import: 'default' });
@@ -44,15 +44,20 @@ if (import.meta.env.SSR) {
 }
 
 // Le intestazioni e le linguette usano lo stesso nome in ogni vista.
-export const nomeEserciziario = (lingua: string) => lingua === 'en' ? 'Workbook' : lingua === 'es' ? 'Cuaderno de ejercicios' : 'Eserciziario';
+export const nomeEserciziario = (lingua: string) => lingua === 'en' ? 'Workbook' : lingua === 'de' ? 'Aufgabensammlung' : lingua === 'es' ? 'Cuaderno de ejercicios' : 'Eserciziario';
+
+function disponibile(id: string, lingua: string) {
+  return id in TUTTI && (lingua !== 'de' || !banche.has(id) || BANCHE_DE.has(id));
+}
 
 export function eserciziarioDi(materia: string, argomento: string, lingua = 'it'): Eserciziario | undefined {
   const id = materia + '/' + argomento;
+  if (!disponibile(id, lingua)) return undefined;
   const banca = banche.get(id);
   return banca && lingua !== 'it' ? compilaBanca(banca, lingua) : TUTTI[id];
 }
-export const haEserciziario = (materia: string, argomento: string) => `${materia}/${argomento}` in TUTTI;
-export const coppieEserciziario = () => Object.keys(TUTTI).map((k) => { const [materia, argomento] = k.split('/'); return { materia, argomento }; });
+export const haEserciziario = (materia: string, argomento: string, lingua = 'it') => disponibile(materia + '/' + argomento, lingua);
+export const coppieEserciziario = (lingua = 'it') => Object.keys(TUTTI).filter((id) => disponibile(id, lingua)).map((k) => { const [materia, argomento] = k.split('/'); return { materia, argomento }; });
 export const esercizi = (e: Eserciziario) => e.paragrafi.flatMap((p) => p.gruppi.flatMap((g) => g.esercizi));
 
 /** La parte k (da 0) si usa per intero anche senza la materia. */

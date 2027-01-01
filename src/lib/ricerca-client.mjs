@@ -2,7 +2,7 @@ import { LINGUE_TRADOTTE } from '../data/codici-lingua.mjs';
 
 // Funzioni della ricerca eseguibili anche senza il DOM, per verificare i casi
 // di corrispondenza, i refusi e i titoli provenienti dall'indice.
-export const normalizza = (testo) => String(testo).toLowerCase().normalize('NFD')
+export const normalizza = (testo) => String(testo).toLowerCase().replace(/ß/g, 'ss').normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 export const radice = (parola) => parola.length >= 5 ? parola.replace(/[aeiou]$/, '') : parola;

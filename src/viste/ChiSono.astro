@@ -319,7 +319,7 @@ const persona = {
         <strong>{nome}</strong>
         <div>
           {testi.map((t) => <p>{t}</p>)}
-          {i === 2 && <p><a href={lingua === 'en' ? '/en/videocorsi' : lingua === 'es' ? '/es/videocorsi' : ['de', 'fr'].includes(lingua) ? '/videocorsi?lingua=it' : '/videocorsi'}>{TESTI.videocorsi}</a></p>}
+          {i === 2 && <p><a href={lingua === 'en' ? '/en/videocorsi' : lingua === 'es' ? '/es/videocorsi' : lingua === 'de' ? '/de/videocorsi' : lingua === 'fr' ? '/videocorsi?lingua=it' : '/videocorsi'}>{TESTI.videocorsi}</a></p>}
           {i === 1 && (
             <>
               <p class="bio-durata">{TESTI.durata}</p>

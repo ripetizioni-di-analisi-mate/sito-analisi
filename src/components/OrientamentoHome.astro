@@ -4,12 +4,36 @@ import { materieL } from '../i18n';
 import '../styles/orientamento.css';
 import '../styles/orientamento-home.css';
 
-interface Props { lingua: 'it' | 'en' }
+interface Props { lingua: 'it' | 'en' | 'de' }
 const { lingua } = Astro.props;
 const en = lingua === 'en';
 const materie = materieL(lingua).filter((m) => m.attiva);
 const titoliMaterie = Object.fromEntries(materie.map((m) => [m.slug, m.titolo]));
-const t = en ? {
+const de = lingua === 'de';
+const t = de ? {
+  pagina: 'Lernberatung', etichetta: 'Lernberatung', anteprima: 'GM-Vorschau',
+  titolo: 'Wo fange ich an?',
+  descrizione: 'Überprüfe deine Vorkenntnisse und finde heraus, was du zuerst lernen solltest. Zu jedem Vorschlag gibt es passende Erklärungen und Aufgaben.',
+  materie: 'Fächer', domande: 'Einstiegsfragen', inizia: 'Fach wählen',
+  linguaTest: 'Der Grundlagentest und die Auswertung sind derzeit nur auf Italienisch verfügbar.',
+  come: 'So funktioniert es',
+  passi: [
+    { titolo: 'Ausgangspunkt wählen', testo: 'Wähle ein Fach und gib an, was du erreichen möchtest.' },
+    { titolo: 'Grundlagen überprüfen', testo: 'Beantworte die Fragen. Bis zu sechs Zusatzfragen helfen bei Bedarf, deine Kenntnisse genauer einzuschätzen.' },
+    { titolo: 'Mit dem Lernen beginnen', testo: 'Du erhältst bis zu drei konkrete Lernvorschläge mit Theorie, Beispielen und Aufgaben.' },
+  ],
+  risultati: 'Deine gespeicherten Ergebnisse', account: 'Zum Konto',
+  caricamento: 'Ergebnisse werden geladen …', riprova: 'Erneut versuchen',
+  risultatiLingua: 'Gespeicherte Auswertungen öffnen sich auf Italienisch.',
+  privacyTitolo: 'Du entscheidest, was gespeichert wird.',
+  privacy: 'Auf Wunsch kannst du deine Antworten auf diesem Gerät behalten oder ein Ergebnis in deinem Konto speichern.',
+  conservazione: 'Speicherung und Löschung',
+  metodo: 'So entstehen deine Lernvorschläge',
+  metodoTitolo: 'Von der Antwort zum Lernvorschlag',
+  metodoDomande: 'Zu Beginn beantwortest du je drei Fragen zu sechs Kompetenzen, die dir vor dem Start angezeigt werden. Fallen deine Antworten innerhalb eines Bereichs unterschiedlich aus, folgt eine Zusatzfrage. Anhand der Lösungen kannst du jede Korrektur nachvollziehen.',
+  metodoPiano: 'Deine Antworten zeigen, welche Themen für dich neu sind, was du wiederholen solltest und welche Aufgaben du gelöst hast. Der Plan setzt bei den fehlenden Grundlagen an, berücksichtigt die fachlichen Voraussetzungen und verknüpft Theorie, Beispiele und Aufgaben. Ein positives Ergebnis bezieht sich nur auf die beantworteten Fragen.',
+  termini: 'Nutzungsbedingungen', informativa: 'Datenschutz für deine Antworten',
+} : en ? {
   pagina: 'Guidance', etichetta: 'Study guidance', anteprima: 'GM preview',
   titolo: 'Where should I start?',
   descrizione: 'Check your foundations and find out what to study first, with links to explanations and exercises.',
@@ -56,7 +80,7 @@ const t = en ? {
   metodoPiano: 'Le risposte distinguono argomenti nuovi, passaggi da riprendere e quesiti risolti. Il piano dà precedenza alle basi da riprendere o studiare, segue l’ordine dei prerequisiti della disciplina e collega teoria, esempi ed esercizi. Un risultato positivo riguarda soltanto i quesiti svolti.',
   termini: 'Condizioni del servizio', informativa: 'Informativa sulle risposte',
 };
-const legale = (path: string) => `${en ? '/en' : ''}${path}#orientamento`;
+const legale = (path: string) => `${de ? '/de' : en ? '/en' : ''}${path}#orientamento`;
 ---
 <Base lingua={lingua} titolo={t.pagina} percorso={[{ titolo: t.pagina }]}
   descrizione={t.descrizione} seo={{ titolo: `${t.etichetta}: ${t.titolo.toLowerCase()}`, noindex: true }}>
@@ -72,6 +96,7 @@ const legale = (path: string) => `${en ? '/en' : ''}${path}#orientamento`;
       <div class="ori-home-inizio">
         <h1 id="ori-home-titolo">{t.titolo}</h1>
         <p class="ori-home-intro">{t.descrizione}</p>
+        {de && <p><a href="/de/guida-esame">Persönlichen Lernplan auf Deutsch erstellen</a></p>}
         <ul class="ori-home-dati" role="list">
           <li><strong>{materie.length}</strong> {t.materie}</li>
           <li><strong>18</strong> {t.domande}</li>
@@ -79,7 +104,7 @@ const legale = (path: string) => `${en ? '/en' : ''}${path}#orientamento`;
         <a class="ori-home-inizia" href="/orientamento/studio" hreflang="it">
           {t.inizia}<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
         </a>
-        {en && <p class="ori-home-lingua">{t.linguaTest}</p>}
+        {(en || de) && <p class="ori-home-lingua">{t.linguaTest}</p>}
       </div>
       <div class="ori-home-percorso">
         <h2>{t.come}</h2>
@@ -97,12 +122,12 @@ const legale = (path: string) => `${en ? '/en' : ''}${path}#orientamento`;
       data-orientamento-salvati data-ori-lingua={lingua} data-ori-titoli-materie={JSON.stringify(titoliMaterie)}>
       <div class="ori-testata-sezione">
         <h2 id="ori-salvati-titolo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>{t.risultati}</h2>
-        <a href="/account#orientamento" hreflang="it">{t.account} <span aria-hidden="true">→</span></a>
+        <a href={de ? '/de/account#orientamento' : '/account#orientamento'} hreflang={de ? 'de' : 'it'}>{t.account} <span aria-hidden="true">→</span></a>
       </div>
       <p class="ori-nota" data-ori-salvati-stato role="status">{t.caricamento}</p>
       <ul class="ori-lista-salvati" data-ori-salvati-lista></ul>
       <button type="button" class="ori-testo-bottone" data-ori-salvati-riprova hidden>{t.riprova}</button>
-      {en && <p class="ori-home-lingua">{t.risultatiLingua}</p>}
+      {(en || de) && <p class="ori-home-lingua">{t.risultatiLingua}</p>}
     </section>
     <p class="ori-home-privacy">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 2 6 2.5V9c0 4-3 6.5-6 8-3-1.5-6-4-6-8V4.5z"/><path d="m7 9.5 2 2 4-4"/></svg>

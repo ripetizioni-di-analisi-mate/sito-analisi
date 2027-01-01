@@ -24,7 +24,7 @@ export function processoreMarkdown(): Promise<MarkdownRenderer> {
 }
 
 // I plugin guardano il percorso del file per scegliere la lingua delle etichette e dei numeri nelle figure.
-const CARTELLA: Record<string, string> = { it: 'content', en: 'content-en', es: 'content-es', us: 'content-us' };
+const CARTELLA: Record<string, string> = { it: 'content', en: 'content-en', es: 'content-es', de: 'content-de', us: 'content-us' };
 export function percorsoFinto(lingua: string, collezione: string, id: string): string {
   return `file:///src/${CARTELLA[lingua] ?? 'content'}/${collezione}/${id}.md`;
 }
