@@ -1267,3 +1267,10 @@ Frazioni sempre in colonna (anche negli esponenti); connettivi espliciti (quindi
 - **Agenti nuovi**: li propone solo Vito, con `nuovoAgente: { nome, ruolo, compito, fa, quando }` nella proposta; con il sì di Carmine entrano in squadra (`inn_agenti`, al massimo 20 agenti in tutto).
 - I giri sono un'attività programmata di Claude («Squadra innovazione», lunedì, mercoledì e venerdì mattina). Il Worker legge i file `giro-*.json` e `diario-*.json` ogni ora e quando si apre la sezione.
 - Prove: `npm run test:innovazione` (modulo da solo).
+
+## Dashboard compatta: otto voci ed elenchi a 10 righe (01/01/2027, richiesta di Carmine: «troppo dispersivo, metti tutto assieme»)
+- Menu della vista Sito: Panoramica, Innovazione, Studenti, Vendite, Traffico, Messaggi, Post in attesa, Strumenti (`AREE` in `worker/admin.mjs`: una riga per pagina, più la sua funzione in `disegna`). Scelta di Carmine fra A linguette in alto e B menu che si apre: la **B**. Le altre pagine si aprono nel menu sotto la loro voce (un secondo tocco la richiude); al telefono, dove il menu è la barra in basso, sono linguette in cima alla pagina. Gli indirizzi `/admin/sito#…` di prima valgono ancora.
+- Compiti, gruppi, lezioni, codici sconto e sconto di benvenuto si vedono in una cornice (`pagina`): via titolo e ritorno, link esterni a tutta finestra.
+- Elenchi lunghi: prime 10 righe e tasto «Mostra tutte (N)» (`prime`, `tastoTutte`, `LIMITE`); i totali stanno nel `tfoot` e si vedono sempre. Le note lunghe sono chiuse in «Come si conta» (`piega`).
+- Doppioni tolti: grafico delle visite e invito dopo 5 minuti (erano in Panoramica e in Traffico), tabella ChatGPT (righe già in Provenienza), inserzioni Meta fra i link dei post, promemoria in Strumenti (sta in Messaggi → Email automatiche e nella scheda dello studente).
+- Semrush tolto: `/admin/semrush` porta a `/admin/sito`.

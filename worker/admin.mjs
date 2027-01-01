@@ -8,30 +8,38 @@ import { strumentiRegole } from './email-regole.mjs';
 const ICONE = {
   panoramica: '<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 7h6V4h-6z"/>',
   studenti: '<path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.5"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.5 4.6a3.5 3.5 0 0 1 0 6.8"/>',
-  leghe: '<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 1h8"/>',
   vendite: '<path d="M17.5 6.5A7 7 0 1 0 17.5 17.5"/><path d="M4 10.5h9M4 13.5h9"/>',
   traffico: '<path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/>',
-  guida: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',
-  tutorial: '<circle cx="12" cy="12" r="8.5"/><path d="m10 8.6 5.2 3.4-5.2 3.4z"/>',
-  email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
-  recensioni: '<path d="m12 4 2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/>',
+  messaggi: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
   innovazione: '<path d="M9 18h6M10 21h4M8.5 15.2a6 6 0 1 1 7 0c-.6.5-.9 1-.9 1.8H9.4c0-.8-.3-1.3-.9-1.8z"/>',
   strumenti: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7V20h3.3l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.4-.6-.6-2.4z"/>',
   aggiorna: '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/>',
   esci: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"/>',
   lezioni: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 14h2M13 14h2M9 17h2"/>',
-  esami: '<path d="M8 3h6l4 4v14H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v4h4"/><path d="m9.5 14 2 2 4-4"/>',
-  newsletter: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
   sito: '<path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>',
   post: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v4.5l3 1.8"/>',
 };
 const icona = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONE[n]}</svg>`;
 
+// Voci del menu: [id, nome, [[pagina, nome della linguetta], …]]. Ogni pagina ha il suo indirizzo /admin/sito#pagina,
+// la prima è quella che si apre dal menu. Per aggiungere una pagina: una riga qui e la sua funzione in `disegna`.
+const AREE = [
+  ['panoramica', 'Panoramica', [['panoramica', 'Panoramica']]],
+  ['innovazione', 'Innovazione', [['innovazione', 'Innovazione']]],
+  ['studenti', 'Studenti', [['studenti', 'Elenco'], ['leghe', 'Leghe'], ['compiti', 'Compiti caricati'], ['gruppi', 'Iscritti ai gruppi'], ['lezioni', 'Lezioni prenotate']]],
+  ['vendite', 'Vendite', [['vendite', 'Incassi'], ['codici', 'Codici sconto'], ['benvenuto', 'Sconto di benvenuto']]],
+  ['traffico', 'Traffico', [['traffico', 'Visite'], ['acquisto', 'Acquisti e inserzioni'], ['studio', 'Studio guidato'], ['guida', 'Guida per l’esame'], ['tutorial', 'Tutorial'], ['pdf', 'PDF scaricati']]],
+  ['messaggi', 'Messaggi', [['risposte', 'Mail degli studenti'], ['recensioni', 'Recensioni'], ['segnalazioni', 'Errori segnalati'], ['email', 'Email automatiche'], ['registro', 'Email inviate']]],
+  ['post', 'Post in attesa', [['post', 'Post in attesa']]],
+  ['strumenti', 'Strumenti', [['strumenti', 'Strumenti']]],
+];
+
 export function paginaAdmin(aPagamento, materie, lingua = 'it') {
   const info = materie.map((m) => ({ slug: m.slug, titolo: m.titolo, breve: m.breve, colore: m.colore, prezzo: m.prezzo, argomenti: Object.fromEntries(m.argomenti.map((a) => [a.slug, a.breve])) }));
-  const viste = [['panoramica', 'Panoramica'], ['innovazione', 'Innovazione'], ['studenti', 'Studenti'], ['leghe', 'Leghe'], ['vendite', 'Vendite'], ['traffico', 'Traffico'], ['guida', 'Guida per l’esame'], ['tutorial', 'Tutorial'], ['email', 'Email e risposte'], ['recensioni', 'Recensioni'], ['post', 'Post in attesa'], ['strumenti', 'Strumenti']];
-  // «Email e risposte» (27/12/2026): una voce sola con tre linguette, Messaggi, Registro degli invii e Risposte.
-  const nav = viste.map(([id, t]) => `<a href="#${id}" data-vista="${id}">${icona(id)}<span>${t}</span>${id === 'email' ? '<b class="da-leggere" id="posta-nuove" hidden></b>' : id === 'recensioni' ? '<b class="da-leggere" id="recensioni-nuove" hidden></b>' : id === 'innovazione' ? '<b class="da-leggere" id="innovazione-nuove" hidden></b>' : ''}</a>`).join('');
+  // Poche voci (01/01/2027, Carmine: «troppo dispersivo, metti tutto assieme»). Scelta B: le altre pagine si aprono nel
+  // menu sotto la loro voce; al telefono, dove il menu è la barra in basso, sono linguette in cima alla pagina (#schede).
+  const segno = (id) => (id === 'risposte' || id === 'recensioni' ? `<b class="da-leggere" data-segno="${id}" hidden></b>` : '');
+  const nav = AREE.map(([id, t, pagine]) => `<a href="#${pagine[0][0]}" data-area="${id}"${pagine.length > 1 ? ` aria-expanded="false" aria-controls="sotto-${id}"` : ''}>${icona(id)}<span>${t}</span>${id === 'messaggi' ? '<b class="da-leggere" id="messaggi-nuovi" hidden></b>' : id === 'innovazione' ? '<b class="da-leggere" id="innovazione-nuove" hidden></b>' : ''}${pagine.length > 1 ? '<svg class="apri" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>' : ''}</a>${pagine.length > 1 ? `<div class="sotto" id="sotto-${id}" hidden>${pagine.map(([p, n]) => `<a href="#${p}" data-pagina="${p}"><span>${n}</span>${segno(p)}</a>`).join('')}</div>` : ''}`).join('');
   return `<!doctype html><html lang="${lingua === 'en' ? 'en' : 'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1c2625">
 <title>Dashboard · Ripetizioni di Analisi</title>
@@ -62,7 +70,13 @@ td,th,.tab{font-variant-numeric:tabular-nums}
 .marchio{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:700;padding:.2rem .6rem 1.2rem;font-size:1rem;line-height:1.2}
 .marchio i{width:2rem;height:2rem;border-radius:9px;background:linear-gradient(135deg,#3d8a81,#2f6f68);display:grid;place-items:center;font:600 1.05rem var(--num);font-style:italic;color:#fff;flex:none}
 .marchio small{display:block;font-weight:400;color:var(--barra-ink);font-size:.78rem}
-.lato nav{display:grid;gap:.15rem}
+.lato nav{display:grid;gap:.15rem;align-content:start;overflow-y:auto;min-height:0;scrollbar-width:thin}
+.lato nav .apri{width:.95rem;height:.95rem;margin-left:auto;opacity:.6;transition:transform .15s}
+.lato nav .da-leggere:not([hidden])+.apri{margin-left:0}
+.lato nav a[aria-expanded=true] .apri{transform:rotate(90deg)}
+.lato .sotto{display:grid;gap:.05rem;margin:.1rem 0 .4rem 1.25rem;padding-left:.55rem;border-left:1px solid rgba(255,255,255,.14)}
+.lato .sotto a{padding:.36rem .7rem;font-size:.92rem}
+.lato .sotto a.qui{color:#fff;font-weight:700;background:rgba(255,255,255,.06)}
 /* Interruttore Sito | Aula (16/12/2026, richiesta di Carmine: l'Aula al pari della dashboard, subito visibile) */
 .interr-dash{display:flex;background:rgba(255,255,255,.07);border-radius:10px;padding:3px;margin:0 .2rem 1rem}
 .lato .interr-dash a{flex:1;justify-content:center;padding:.45rem .5rem;border-radius:8px;font-weight:600;gap:.4rem}
@@ -91,6 +105,20 @@ main{padding:1.4rem clamp(16px,3vw,2.2rem) 3rem;min-width:0}
 .linguette{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 1rem}
 .linguette button{border:1px solid var(--riga);background:var(--pannello);color:var(--ink-2);border-radius:999px;padding:.4rem 1rem;font-weight:600;font-size:.92rem;cursor:pointer}
 .linguette button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.schede{display:none;gap:1.5rem;overflow-x:auto;border-bottom:1px solid var(--riga);margin:-.4rem 0 1.2rem}
+.schede a{flex:none;padding:.5rem 0 .6rem;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--ink-2);font-weight:600;text-decoration:none;white-space:nowrap}
+.schede a:hover{color:var(--ink)}
+.schede a.sel{color:var(--ink);border-bottom-color:var(--acc)}
+.schede b{margin-left:.4rem;background:#c8402c;color:#fff;border-radius:99px;min-width:1.25rem;padding:0 .35rem;font-size:.75rem;line-height:1.25rem;display:inline-block;text-align:center}
+.piede-tab{padding:.7rem 1.2rem .9rem;border-top:1px solid var(--riga-2)}
+.corpo>.piede-tab{padding:.8rem 0 0;border-top:0}
+.piede-tab .bottone svg{width:.9rem;height:.9rem}
+.piede-tab [aria-expanded=true] svg{transform:rotate(180deg)}
+tfoot td{font-weight:700;border-top:1px solid var(--riga);border-bottom:0;background:var(--pannello-2)}
+details.piega{color:var(--ink-3);font-size:.88rem}
+details.piega>summary{cursor:pointer;font-weight:600;color:var(--ink-2);padding:.3rem 0}
+details.piega p{margin:.4rem 0 0}
+.card>details.piega{padding:.5rem 1.2rem .8rem}
 .cornice{display:block;width:100%;min-height:60vh;border:0;border-radius:14px;background:transparent}
 .segmenti button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
 .bottone{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--riga);background:var(--pannello);border-radius:9px;padding:.42rem .8rem;cursor:pointer;font-weight:600;font-size:.88rem;color:var(--ink);text-decoration:none;white-space:nowrap}
@@ -119,6 +147,8 @@ main{padding:1.4rem clamp(16px,3vw,2.2rem) 3rem;min-width:0}
 .kpi .delta.su{color:var(--su)}.kpi .delta.giu{color:var(--giu)}.kpi .delta.pari{color:var(--ink-3)}
 .kpi .delta span{font-weight:400;color:var(--ink-3)}
 .kpi svg.spark{width:100%;height:34px;margin-top:.35rem;display:block}
+.kpi-riga.sei{grid-template-columns:repeat(6,minmax(0,1fr))}.kpi-riga.sei .kpi b{font-size:clamp(1.25rem,1.75vw,1.85rem)}
+@media (max-width:1250px){.kpi-riga.sei{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .due{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1rem;margin-bottom:1rem}
 .due.pari{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:1100px){.due,.due.pari{grid-template-columns:minmax(0,1fr)}}
@@ -227,9 +257,6 @@ main{padding:1.4rem clamp(16px,3vw,2.2rem) 3rem;min-width:0}
 .filtro small{font-weight:400;opacity:.75;margin-left:.2rem}
 select.scelta{border:1px solid var(--riga);border-radius:9px;padding:.38rem .6rem;background:var(--pannello)}
 .tabella{overflow-x:auto}
-.fermo-cifre{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:1rem;margin:0}
-.fermo-cifre dt{font-size:.8rem;color:var(--ink-2);line-height:1.3}
-.fermo-cifre dd{margin:.3rem 0 0;font-size:1.65rem;font-weight:650;font-variant-numeric:tabular-nums}
 /* Email e risposte: tabella dei messaggi, pannello e registro (27/12/2026) */
 .mz-card{overflow:hidden}
 table.mz{min-width:58rem}
@@ -309,8 +336,6 @@ table.mz tr.aperta>*{background:var(--acc-tenue)}
 .mz-cifre b{display:block;font:600 1.5rem/1.2 var(--num)}.mz-cifre span{font-size:.86rem;color:var(--ink-2)}
 .mz-registro .mz-piede{padding:0 1.2rem 1rem}
 @media (max-width:860px){.mz-pannello{padding:1rem .9rem 1.1rem}.mz-campo select,.mz-campo input,.mz-campo textarea,.mz-fascia input,.mz-fascia select,.mz-manda input{font-size:16px}.mz-fascia input{width:3.9rem;padding:.5rem .45rem}.mz-fascia[role=group]{position:relative;padding-bottom:.55rem;border-bottom:1px solid var(--riga-2)}.mz-fascia .mz-x{position:absolute;top:0;right:0}.mz-settimana{gap:.25rem}.mz-settimana button{flex:1 1 0;min-width:0;padding:0}}
-.tabella-email-giorni{max-height:16rem;overflow:auto}
-.tabella-email-giorni th{position:sticky;top:0}
 .promo-campi{display:grid;gap:.75rem;border:0;padding:0;margin:0;min-width:0}
 .promo-scelte{align-items:end;gap:.75rem}
 .promo-scelte .campo{flex:1 1 12rem;min-width:0}
@@ -426,12 +451,14 @@ td.destra,th.destra{text-align:right}
   .lato{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:.35rem max(8px,env(safe-area-inset-left,0px)) calc(.35rem + env(safe-area-inset-bottom,0px));z-index:15;gap:0}
   .lato .marchio,.lato .fondo-lato,.lato .interr-dash{display:none}
   .lato nav a.aula-tel{display:flex;color:#fff;background:rgba(111,184,173,.16)}
-  .lato nav{grid-auto-flow:column;grid-auto-columns:minmax(4.25rem,1fr);width:100%;overflow-x:auto}
+  .lato nav .sotto,.lato nav .apri{display:none}
+  .schede{display:flex}
+  .lato nav{align-content:stretch;grid-auto-flow:column;grid-auto-columns:minmax(4.25rem,1fr);width:100%;overflow-x:auto}
   .lato a{flex-direction:column;gap:.15rem;font-size:.7rem;padding:.4rem .2rem;text-align:center;position:relative}
   .lato .da-leggere{position:absolute;top:.1rem;left:calc(50% + .3rem);margin:0;font-size:.68rem;min-width:1.1rem;line-height:1.1rem;padding:0 .3rem}
   main{padding-bottom:6rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   .testa h1{font-size:1.3rem}
-  .kpi-riga{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .kpi-riga,.kpi-riga.sei{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
   .kpi{padding:.8rem .85rem .6rem}
   .kpi b{font-size:1.35rem}
   .kpi .delta span{display:none}
@@ -451,7 +478,7 @@ td.destra,th.destra{text-align:right}
   <aside class="lato">
     <div class="marchio"><i>∫</i><span>Ripetizioni di Analisi<small>Dashboard</small></span></div>
     <div class="interr-dash" role="group" aria-label="Aula o Sito"><a href="/admin/aula">${icona('lezioni')}Aula</a><a class="sel" href="/admin/sito" aria-current="page">Sito</a></div>
-    <nav><a class="aula-tel" href="/admin/aula">${icona('lezioni')}<span>Aula</span></a>${nav}<a href="/admin/lezioni">${icona('lezioni')}<span>Lezioni</span></a><a href="/admin/gruppi">${icona('studenti')}<span>Gruppi</span></a><a href="/admin/esami">${icona('esami')}<span>Compiti</span></a><a href="/admin/benvenuto">${icona('newsletter')}<span>Benvenuto</span></a><a href="/admin/codici">${icona('newsletter')}<span>Codici sconto</span></a><a href="/admin/semrush">${icona('traffico')}<span>Prova Semrush</span></a></nav>
+    <nav><a class="aula-tel" href="/admin/aula">${icona('lezioni')}<span>Aula</span></a>${nav}</nav>
     <div class="fondo-lato">
       <button type="button" onclick="window.open('/','_blank')">${icona('sito')}<span>Apri il sito</span></button>
       <button type="button" id="esci">${icona('esci')}<span>Esci</span></button>
@@ -468,6 +495,7 @@ td.destra,th.destra{text-align:right}
         <button type="button" class="bottone" id="aggiorna" title="Aggiorna i dati">${icona('aggiorna')}<span class="solo-largo">Aggiorna</span></button>
       </div>
     </div>
+    <div class="schede" id="schede" role="group" aria-label="Pagine della sezione" hidden></div>
     <div id="vista"></div>
   </main>
 </div>
@@ -475,14 +503,14 @@ td.destra,th.destra{text-align:right}
 <aside class="cassetto" id="cassetto" aria-hidden="true" role="dialog" aria-label="Scheda dello studente"></aside>
 <div class="toast" id="toast" role="status"></div>
 <script>var __name = function (f) { return f; };
-(${cliente.toString()})(${JSON.stringify(info)}, ${JSON.stringify(aPagamento)}, ${JSON.stringify(TIPI_EMAIL)}, ${JSON.stringify(FONTI_CHATGPT)}, ${JSON.stringify(TESTI_PROVENIENZA)}, ${JSON.stringify(PERIODI_DASHBOARD)}, ${strumentiRegole.toString()});</script>
+(${cliente.toString()})(${JSON.stringify(info)}, ${JSON.stringify(aPagamento)}, ${JSON.stringify(TIPI_EMAIL)}, ${JSON.stringify(FONTI_CHATGPT)}, ${JSON.stringify(TESTI_PROVENIENZA)}, ${JSON.stringify(PERIODI_DASHBOARD)}, ${JSON.stringify(AREE)}, ${strumentiRegole.toString()});</script>
 </body></html>`;
 }
 
 // ---------------------------------------------------------------------------
 // Codice eseguito nel browser. Non usa variabili esterne: riceve i dati come argomenti.
 // Il bundler di Wrangler può inserire chiamate a __name nel sorgente: la pagina ne definisce una versione vuota.
-function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIENZA, PERIODI, strumentiRegole) {
+function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIENZA, PERIODI, AREE, strumentiRegole) {
   const M = Object.fromEntries(MATERIE.map((m) => [m.slug, m]));
   // «Tutti i PDF dei post di Instagram» (08/12/2026): non è una materia, ma compare in Vendite e negli accessi dello studente
   M['post-instagram'] ||= { slug: 'post-instagram', titolo: 'Tutti i PDF dei post di Instagram', breve: 'PDF dei post', colore: '#3b5f8f', argomenti: {} };
@@ -491,7 +519,9 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const nf = new Intl.NumberFormat('it-IT');
   const eur = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
-  const VISTE = { panoramica: 'Panoramica', innovazione: 'Innovazione', studenti: 'Studenti', leghe: 'Leghe', vendite: 'Vendite', traffico: 'Traffico', guida: 'Guida per l’esame', tutorial: 'Tutorial', email: 'Email e risposte', recensioni: 'Recensioni', post: 'Post in attesa', strumenti: 'Strumenti' };
+  const VISTE = Object.fromEntries(AREE.flatMap(([, , pagine]) => pagine));
+  const areaDi = (v) => AREE.find(([, , pagine]) => pagine.some(([id]) => id === v));
+  const CON_PERIODO = ['panoramica', 'vendite', 'traffico', 'acquisto', 'studio', 'guida', 'tutorial', 'pdf'];
   const COL = { acc: 'var(--acc)', avviso: 'var(--avviso)', su: 'var(--su)', ink3: 'var(--ink-3)' };
   const COLORI_FONTI = { Instagram: 'var(--c6)', Google: '#4285f4', 'Diretto o app': '#8b9593', WhatsApp: '#25a35a', Facebook: '#1877f2', TikTok: '#111', Bing: '#00809d',
     [FONTI_CHATGPT.organico]: '#10a37f', [FONTI_CHATGPT.ads]: '#3b5f8f', [FONTI_CHATGPT.incerto]: '#a8762b' };
@@ -502,7 +532,14 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   };
 
   let D = null, periodo = 30, giorni = 30, vista = 'panoramica', aggiornato = null, inCorso = false;
-  let schedaEmail = 'messaggi', rifaiEmail = false, postaNuove = 0;
+  let menuChiuso = false; // la voce aperta si può richiudere toccandola di nuovo
+  let rifai = false, postaNuove = 0, recensioniNuove = 0;
+  // Elenchi lunghi (01/01/2027, Carmine: «al massimo con 10 dati e poi, se voglio, le apro tutte con un apposito clic»):
+  // si disegnano le prime 10 righe; il tasto apre o richiude l'elenco, che resta com'è ai ricaricamenti dei dati.
+  const LIMITE = 10, aperti = new Set();
+  const prime = (chiave, righe) => (aperti.has(chiave) ? righe : righe.slice(0, LIMITE));
+  const tastoTutte = (chiave, n, tutte = 'Mostra tutte') => (n > LIMITE ? '<div class="piede-tab"><button type="button" class="bottone" data-tutte="' + chiave + '" aria-expanded="' + aperti.has(chiave) + '"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>' + (aperti.has(chiave) ? 'Mostra solo le prime ' + LIMITE : tutte + ' (' + nf.format(n) + ')') + '</button></div>' : '');
+  const piega = (titolo, ...testi) => '<details class="piega"><summary>' + titolo + '</summary>' + testi.map((t) => '<p>' + t + '</p>').join('') + '</details>';
   const stato = { cerca: '', filtro: 'tutti', fonte: '', ordina: 'creato', verso: -1, aperto: null };
   const statoLeghe = { dati: null, settimana: '', gruppo: '', mostraBot: false, caricamento: false, errore: false };
   const filtriEmail = { giorni: '30', giorno: '', tipo: '', modo: '', pagina: 1 };
@@ -780,18 +817,39 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   // ---------- viste ----------
   function disegna() {
     grafici = [];
-    $('#titolo-vista').textContent = VISTE[vista];
-    $$('.lato a').forEach((a) => a.classList.toggle('attiva', a.dataset.vista === vista));
+    const [area, nomeArea, pagine] = areaDi(vista);
+    $('#titolo-vista').innerHTML = esc(nomeArea) + (pagine.length > 1 ? '<span class="solo-largo"> · ' + esc(VISTE[vista]) + '</span>' : '');
+    $$('.lato nav a').forEach((a) => a.classList.toggle('attiva', a.dataset.area === area));
+    segnaMenu(area);
+    const schede = $('#schede'), resto = schede.scrollLeft;
+    schede.hidden = pagine.length < 2;
+    schede.innerHTML = pagine.length < 2 ? '' : pagine.map(([id, t]) => '<a href="#' + id + '"' + (id === vista ? ' class="sel" aria-current="page"' : '') + '>' + t + (id === 'risposte' || id === 'recensioni' ? '<b data-segno="' + id + '" hidden></b>' : '') + '</a>').join('');
+    schede.scrollLeft = resto;
+    const scelta = $('.sel', schede);
+    if (scelta && schede.scrollWidth > schede.clientWidth) { const a = scelta.getBoundingClientRect(), b = schede.getBoundingClientRect(); if (a.left < b.left || a.right > b.right) schede.scrollLeft += a.left - b.left - 16; }
+    segnaNuovi();
     // al telefono la barra in basso scorre: la voce aperta resta in vista
     const barra = $('.lato nav'), attiva = $('.lato nav a.attiva');
     for (const b of [barra, barra && barra.parentElement]) if (b && attiva && b.scrollWidth > b.clientWidth + 4) b.scrollLeft += attiva.getBoundingClientRect().left - b.getBoundingClientRect().left - (b.clientWidth - attiva.offsetWidth) / 2;
-    $$('.segmenti button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.giorni) === periodo)));
-    $('.segmenti').hidden = vista === 'strumenti' || vista === 'leghe' || vista === 'email' || vista === 'recensioni' || vista === 'post' || vista === 'innovazione';
-    ({ panoramica, innovazione, studenti, leghe, vendite, traffico, guida, tutorial, email, recensioni, post, strumenti })[vista]();
+    $$('.testa .segmenti button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.giorni) === periodo)));
+    $('.segmenti').hidden = !CON_PERIODO.includes(vista);
+    ({ panoramica, innovazione, studenti, leghe, vendite, traffico, acquisto, studio, guida, tutorial, pdf, risposte, recensioni, segnalazioni, email, registro, post, strumenti,
+      compiti: () => pagina('/admin/esami', 'Compiti caricati', true), gruppi: () => pagina('/admin/gruppi', 'Iscritti ai gruppi'), lezioni: () => pagina('/admin/lezioni', 'Lezioni prenotate'),
+      codici: () => pagina('/admin/codici', 'Codici sconto'), benvenuto: () => pagina('/admin/benvenuto', 'Sconto di benvenuto') })[vista]();
+    rifai = false;
     segnaAggiornato();
   }
 
-  function riepilogoFermi(storico = false) {
+  function segnaMenu(area = areaDi(vista)[0]) {
+    $$('.lato nav [data-area][aria-expanded]').forEach((a) => {
+      const aperta = a.dataset.area === area && !menuChiuso;
+      a.setAttribute('aria-expanded', String(aperta));
+      $('#sotto-' + a.dataset.area).hidden = !aperta;
+    });
+    $$('.lato .sotto a').forEach((a) => { const qui = a.dataset.pagina === vista; a.classList.toggle('qui', qui); if (qui) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+
+  function riepilogoFermi() {
     const dal = D.invitiIscrizione?.dal;
     if (!dal) return '';
     const en = document.documentElement.lang === 'en';
@@ -806,20 +864,13 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const nota = en ? 'No sign-in includes visitors who leave. Continued as guests counts only subsequent interaction with study content. A completed sign-up or sign-in is attributed to the invitation day for up to 24 hours.'
       : 'Senza accesso comprende anche chi lascia il sito. Tra questi, contiamo come proseguiti da ospiti solo quelli che hanno interagito di nuovo con una pagina di studio. Un’iscrizione o un accesso completato entro 24 ore viene attribuito al giorno dell’invito.';
     const inizio = (en ? 'Tracking started on ' : 'Rilevazione dal ') + dataAvvio + ' UTC.';
-    const oggi = oggiISO();
     const intestazione = '<section class="card" style="margin-bottom:1rem"><header><h2>' + titolo + '</h2><span class="nota">' +
-      (storico ? (en ? 'Daily · UTC' : 'Per giorno · UTC') : (en ? 'Today · ' : 'Oggi · ') + breveData(oggi) + ' UTC') + '</span></header>';
-    if (!storico) {
-      const valori = cifre(oggi);
-      return intestazione + '<div class="corpo"><dl class="fermo-cifre">' +
-        etichette.map((e, i) => '<div><dt>' + e + '</dt><dd>' + valori[i] + '</dd></div>').join('') +
-        '</dl><p class="nota">' + nota + (oggi === dal.slice(0, 10) ? ' ' + inizio : '') + '</p><a href="#traffico">' + (en ? 'View daily counts' : 'Vedi lo storico giornaliero') + '</a></div></section>';
-    }
+      (en ? 'Daily · UTC' : 'Per giorno · UTC') + '</span></header>';
     const date = elencoGiorni(giorni).filter((g) => g >= dal.slice(0, 10)).reverse();
-    return intestazione + '<div class="tabella tabella-email-giorni"><table aria-label="' + titolo + '"><thead><tr><th scope="col">' + (en ? 'Day' : 'Giorno') +
+    return intestazione + '<div class="tabella"><table aria-label="' + titolo + '"><thead><tr><th scope="col">' + (en ? 'Day' : 'Giorno') +
       '</th>' + etichette.map((e) => '<th class="destra" scope="col">' + e + '</th>').join('') + '</tr></thead><tbody>' +
-      date.map((g) => '<tr><th scope="row">' + breveData(g) + '</th>' + cifre(g).map((n) => '<td class="destra">' + n + '</td>').join('') + '</tr>').join('') +
-      '</tbody></table></div><div class="corpo"><p class="nota">' + nota + '</p><p class="nota">' + inizio + '</p></div></section>';
+      prime('fermi', date).map((g) => '<tr><th scope="row">' + breveData(g) + '</th>' + cifre(g).map((n) => '<td class="destra">' + n + '</td>').join('') + '</tr>').join('') +
+      '</tbody></table></div>' + tastoTutte('fermi', date.length, 'Mostra tutti i giorni') + piega(en ? 'How it is counted' : 'Come si conta', nota, inizio) + '</section>';
   }
 
   function panoramica() {
@@ -830,11 +881,11 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const pa = serie('paganti', giorni), pap = serie('paganti', giorni, giorni);
     const inc = serie('incasso', giorni), incp = serie('incasso', giorni, giorni);
     const dl = serie('pdf-post|pdf-formulario', giorni), dlp = serie('pdf-post|pdf-formulario', giorni, giorni);
-    const andamento = andamentoTraffico();
+    const andamento = andamentoTraffico(true);
     const [storicoVisitatori, storicoPagine] = andamento.serieG;
     const notaTraffico = andamento.conclusi.length ? 'Giorni conclusi dal ' + breveData(andamento.conclusi[0]) : 'Giorni conclusi';
     $('#vista').innerHTML =
-      '<div class="kpi-riga">' +
+      '<div class="kpi-riga sei">' +
       kpi('Visitatori unici', nf.format(somma(v)), somma(v), somma(vp), storicoVisitatori.valori.filter((n) => n != null), storicoVisitatori.colore) +
       kpi('Pagine viste', nf.format(somma(pv)), somma(pv), somma(pvp), storicoPagine.valori.filter((n) => n != null), storicoPagine.colore) +
       kpi('Nuovi iscritti', nf.format(somma(is)), somma(is), somma(isp), is, 'var(--c3)') +
@@ -842,22 +893,18 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       kpi('Incasso lordo', eur.format(somma(inc)), somma(inc), somma(incp), inc, 'var(--c5)') +
       kpi('PDF scaricati', nf.format(somma(dl)), somma(dl), somma(dlp), dl, 'var(--c2)') +
       '</div>' +
-      riepilogoFermi() +
-      '<div class="due"><section class="card"><header><h2>Visitatori unici</h2><span class="nota">' + notaTraffico + '</span></header>' +
+      '<div class="due"><section class="card"><header><h2>Visite</h2><span class="nota">' + notaTraffico + '</span></header>' +
       legenda(andamento.serieG) + '<div class="corpo">' + andamento.parziale + '<div class="grafico" id="g-andamento"></div></div></section>' +
       '<section class="card"><header><h2>Dalla visita al pagamento</h2><span class="nota">' + testoPeriodo() + '</span></header><div class="corpo">' + imbuto(somma(v), somma(is), somma(pa)) + '</div></section></div>' +
       '<div class="due"><section class="card"><header><h2>Iscrizioni e nuovi clienti</h2><span class="nota">al giorno</span></header>' +
       legenda([{ nome: 'Nuovi iscritti', colore: 'var(--c3)' }, { nome: 'Nuovi clienti', colore: 'var(--c4)' }]) + '<div class="corpo"><div class="grafico" id="g-iscritti"></div></div></section>' +
-      '<section class="card"><header><h2>Da dove arrivano</h2><span class="nota">ingressi dall\u2019esterno</span></header><div class="corpo">' + barreFonti(6) + '</div></section></div>' +
-      studioGuidato() +
-      downloadPdf() +
-      '<section class="card"><header><h2>Ultime attività</h2><a class="nota" href="#studenti">tutti gli studenti →</a></header><div class="corpo">' + attivita(10) + '</div></section>';
+      '<section class="card"><header><h2>Ultime attività</h2><a class="nota" href="#studenti">tutti gli studenti →</a></header><div class="corpo">' + attivita(6) + '</div></section></div>';
     graficoTraffico($('#g-andamento'), andamento, { id: 'and', titolo: 'Visitatori unici e pagine viste nei giorni conclusi', altezza: 210 });
     grafico($('#g-iscritti'), g, [{ nome: 'Nuovi iscritti', valori: is, colore: 'var(--c3)', barre: true }, { nome: 'Nuovi clienti', valori: pa, colore: 'var(--c4)', barre: true }], { id: 'isc', titolo: 'Iscrizioni', altezza: 190 });
   }
   // Download dei PDF (conteggi anonimi dal 07/12/2026, richiesta di Carmine; eventi «pdf-post» e «pdf-formulario» della
   // tabella eventi): un download per ogni file scaricato per intero con un account; gli account GM non vengono contati.
-  function downloadPdf() {
+  function pdf() {
     const da = elencoGiorni(giorni)[0], oggi = oggiISO();
     const r = {};
     const voce = (ev, s) => (r[ev + '/' + s] ??= { ev, s, oggi: 0, periodo: 0, sempre: 0 });
@@ -870,17 +917,16 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const nome = (x) => (x.ev === 'pdf-formulario' ? 'Formulario · ' + (M[x.s] ? breveMateria(x.s) : daSlug(x.s)) : daSlug(x.s));
     const cella = (n) => '<td class="destra num">' + nf.format(n) + '</td>';
     const riga = (etichetta, x) => '<tr><td>' + etichetta + '</td>' + cella(x.oggi) + cella(x.periodo) + cella(x.sempre) + '</tr>';
-    return '<section class="card" style="margin-bottom:1rem"><header><h2>Download dei PDF</h2><span class="nota">post di Instagram e formulari · conteggi dal 7 dicembre</span></header>' +
+    $('#vista').innerHTML = '<section class="card"><header><h2>Download dei PDF</h2><span class="nota">post di Instagram e formulari · conteggi dal 7 dicembre</span></header>' +
       (righe.length ? '<div class="tabella"><table><thead><tr><th>PDF</th>' +
         '<th class="destra">Oggi</th><th class="destra">' + (sempre() ? 'Periodo' : giorni + ' giorni') + '</th><th class="destra" title="Dal 7 dicembre 2026, giorno in cui è partito il conteggio">Da sempre</th></tr></thead><tbody>' +
-        (righe.length > 1 ? riga('<b>Totale</b>', tot) : '') +
-        righe.map((x) => riga(esc(nome(x)), x)).join('') +
-        '</tbody></table></div>' : '<div class="vuoto">Nessun download ancora. Il conteggio parte dal 7 dicembre.</div>') +
-      '<div class="corpo"><p class="nota">Si conta ogni PDF scaricato per intero da un account. Gli account GM non vengono contati.</p></div></section>';
+        prime('pdf', righe).map((x) => riga(esc(nome(x)), x)).join('') +
+        '</tbody>' + (righe.length > 1 ? '<tfoot>' + riga('Totale', tot) + '</tfoot>' : '') + '</table></div>' + tastoTutte('pdf', righe.length, 'Mostra tutti i PDF') : '<div class="vuoto">Nessun download ancora. Il conteggio parte dal 7 dicembre.</div>') +
+      piega('Come si conta', 'Si conta ogni PDF scaricato per intero da un account. Gli account GM non vengono contati.') + '</section>';
   }
   // Studio guidato (conteggi anonimi dal 15/11/2026): clic sui link del test (una volta al giorno per browser e materia),
   // test iniziati e finiti, divisi fra iscritti e ospiti; per gli ospiti, quanti si iscrivono (o accedono) per vedere il risultato.
-  function studioGuidato() {
+  function studio() {
     const conta = (ev) => somma(serie(ev, giorni)), prima = (ev) => somma(serie(ev, giorni, giorni)), spark = (ev) => serie(ev, giorni);
     const k = (titolo, ev, colore, sotto) => {
       const html = kpi(titolo, nf.format(conta(ev)), conta(ev), prima(ev), spark(ev), colore);
@@ -906,7 +952,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const tot = righe.reduce((t, x) => { for (const c in t) t[c] += x[c]; return t; }, { clic: 0, inizia: 0, fine: 0, iniziaO: 0, fineO: 0, rivendica: 0 });
     const cella = (n, t) => '<td class="destra num"' + (t ? ' title="' + t + '"' : '') + '>' + nf.format(Math.max(0, n)) + '</td>';
     const riga = (nome, x) => '<tr><td>' + nome + '</td>' + cella(x.clic) + cella(x.inizia + x.iniziaO) + cella(x.inizia + x.iniziaO - x.fine - x.fineO) + cella(x.fine) + cella(x.fineO) + cella(x.rivendica) + cella(x.fineO - x.rivendica) + '</tr>';
-    return '<div class="kpi-riga">' +
+    $('#vista').innerHTML = '<div class="kpi-riga">' +
       k('Clic su Anteprima gratuita', 'ap-clic', 'var(--c2)') +
       k('Clic su Studio guidato', 'sg-clic', 'var(--acc)') +
       k('Test iniziati', 'sg-inizia|sg-inizia-ospite', 'var(--c3)', nf.format(iniO) + ' da ospiti') +
@@ -923,9 +969,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
         '<th class="destra" title="Ospiti arrivati al risultato bloccato">Finiti ospiti</th>' +
         '<th class="destra" title="Ospiti che hanno creato l’account o fatto l’accesso per vedere il risultato">Si sono iscritti</th>' +
         '<th class="destra" title="Ospiti arrivati al risultato che non hanno creato l’account">Non iscritti</th></tr></thead><tbody>' +
-        righe.map((x) => riga('<i class="punto" style="background:' + ((M[x.m] || {}).colore || 'var(--ink-3)') + '"></i> ' + esc(nomeMateria(x.m)), x)).join('') +
-        (righe.length > 1 ? riga('<b>Totale</b>', tot) : '') +
-        '</tbody></table></div>' : '<div class="vuoto">Nessun dato nel periodo. Il conteggio parte dal 15 novembre.</div>') + '</section>';
+        prime('studio', righe).map((x) => riga('<i class="punto" style="background:' + ((M[x.m] || {}).colore || 'var(--ink-3)') + '"></i> ' + esc(nomeMateria(x.m)), x)).join('') +
+        '</tbody>' + (righe.length > 1 ? '<tfoot>' + riga('Totale', tot) + '</tfoot>' : '') + '</table></div>' + tastoTutte('studio', righe.length, 'Mostra tutte le materie') : '<div class="vuoto">Nessun dato nel periodo. Il conteggio parte dal 15 novembre.</div>') + '</section>';
   }
   // Guida per l'esame (conteggi anonimi dal 30/11/2026, eventi «pe-…» della tabella eventi): guide aperte, schermate
   // raggiunte, risultati dell'analisi, «Sì, lo voglio», passaggi al pagamento, inviti mostrati, accettati e rifiutati.
@@ -974,10 +1019,9 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
         '<th class="destra" title="Studenti arrivati alla schermata con il risultato dell’analisi">Risultati</th>' +
         '<th class="destra" title="Hanno premuto «Sì, lo voglio» e visto il prezzo">Sì, lo voglio</th>' +
         '<th class="destra" title="Hanno premuto il tasto che porta alla pagina di acquisto">Al pagamento</th></tr></thead><tbody>' +
-        righe.map((x) => riga('<i class="punto" style="background:' + ((M[x.m] || {}).colore || 'var(--ink-3)') + '"></i> ' + esc(nomeMateria(x.m)), x)).join('') +
-        (righe.length > 1 ? riga('<b>Totale</b>', tot) : '') +
-        '</tbody></table></div>' : '<div class="vuoto">Nessun dato nel periodo. Il conteggio parte dal 30 novembre.</div>') +
-      '<div class="corpo"><p class="nota">Conteggi anonimi: ogni voce si conta una volta per pagina aperta, gli account GM non vengono contati. «Passati al pagamento» indica chi ha premuto il tasto che porta alla pagina di acquisto; gli acquisti conclusi si leggono in Vendite.</p></div></section>';
+        prime('guida', righe).map((x) => riga('<i class="punto" style="background:' + ((M[x.m] || {}).colore || 'var(--ink-3)') + '"></i> ' + esc(nomeMateria(x.m)), x)).join('') +
+        '</tbody>' + (righe.length > 1 ? '<tfoot>' + riga('Totale', tot) + '</tfoot>' : '') + '</table></div>' + tastoTutte('guida', righe.length, 'Mostra tutte le materie') : '<div class="vuoto">Nessun dato nel periodo. Il conteggio parte dal 30 novembre.</div>') +
+      piega('Come si conta', 'Conteggi anonimi: ogni voce si conta una volta per pagina aperta, gli account GM non vengono contati. «Passati al pagamento» indica chi ha premuto il tasto che porta alla pagina di acquisto; gli acquisti conclusi si leggono in Vendite.') + '</section>';
     grafico($('#g-guida'), g, serieG, { id: 'gui', titolo: 'Guide aperte e risultati dell’analisi', altezza: 210 });
   }
   // Tutorial del sito (conteggi anonimi dal 01/01/2027, eventi «tu-…», elenco in src/data/tutorial-conteggi.mjs):
@@ -1025,10 +1069,9 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
         '<th class="destra" title="Nella schermata finale hanno premuto «Inizia dal primo capitolo»">Primo capitolo</th>' +
         '<th class="destra" title="Nella schermata finale hanno premuto «Il sito copre il tuo esame?»">Copre l’esame</th>' +
         '<th class="destra" title="Nella schermata finale hanno premuto «Scegli un’altra materia»">Altra materia</th></tr></thead><tbody>' +
-        righe.map((x) => riga(x.m === 'home' ? 'Home' : '<i class="punto" style="background:' + ((M[x.m] || {}).colore || 'var(--ink-3)') + '"></i> ' + esc(nomeMateria(x.m)), x)).join('') +
-        (righe.length > 1 ? riga('<b>Totale</b>', tot) : '') +
-        '</tbody></table></div>' : '<div class="vuoto">Nessun dato nel periodo. Il conteggio parte dal 1° gennaio 2027.</div>') +
-      '<div class="corpo"><p class="nota">Conteggi anonimi, anche dalle pagine in inglese e in spagnolo; gli account GM non vengono contati. Chi lascia la pagina senza premere la X non risulta fra i chiusi: si vede dalla tappa in cui il numero scende. Una tappa che la materia non ha viene saltata.</p></div></section>';
+        prime('tutorial', righe).map((x) => riga(x.m === 'home' ? 'Home' : '<i class="punto" style="background:' + ((M[x.m] || {}).colore || 'var(--ink-3)') + '"></i> ' + esc(nomeMateria(x.m)), x)).join('') +
+        '</tbody>' + (righe.length > 1 ? '<tfoot>' + riga('Totale', tot) + '</tfoot>' : '') + '</table></div>' + tastoTutte('tutorial', righe.length, 'Mostra tutte le pagine') : '<div class="vuoto">Nessun dato nel periodo. Il conteggio parte dal 1° gennaio 2027.</div>') +
+      piega('Come si conta', 'Conteggi anonimi, anche dalle pagine in inglese e in spagnolo; gli account GM non vengono contati. Chi lascia la pagina senza premere la X non risulta fra i chiusi: si vede dalla tappa in cui il numero scende. Una tappa che la materia non ha viene saltata.') + '</section>';
     grafico($('#g-tutorial'), g, serieT, { id: 'tut', titolo: 'Tutorial avviati e arrivati alla fine', altezza: 210 });
   }
   function imbuto(vis, isc, pag) {
@@ -1040,10 +1083,6 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const inizio = elencoGiorni(giorni)[0]; const F = {};
     D.ingressi.forEach((r) => { if (r.giorno >= inizio) F[r.fonte] = (F[r.fonte] || 0) + r.n; });
     return Object.entries(F).sort((a, b) => b[1] - a[1]);
-  }
-  function barreFonti(lim) {
-    const f = fontiPeriodo(); const righe = f.slice(0, lim).map(([k, n]) => ({ nome: nomeFonte(k), valore: n, colore: COLORI_FONTI[k] || '#7a8a87' }));
-    return barre(righe, { totale: somma(f.map((x) => x[1])), vuoto: 'Nessun ingresso registrato in questo periodo' });
   }
   function attivita(lim) {
     const ev = [];
@@ -1068,7 +1107,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       '<div class="strumenti-tab" style="padding-top:0"><div class="filtri">' + filtri.map(([k, t]) => '<button type="button" class="filtro" data-filtro="' + k + '" aria-pressed="' + (stato.filtro === k) + '">' + t + '<small>' + conta(k) + '</small></button>').join('') + '</div></div>' +
       '<div class="tabella"><table><thead><tr>' +
       [['nome', 'Studente'], ['livello', 'Livello'], ['fonte', 'Arrivato da', 'solo-largo'], ['creato', 'Iscritto', 'solo-largo'], ['ultimo', 'Ultima attività', 'solo-largo'], ['', 'Materie'], ['spesa', 'Speso', 'destra solo-largo']].map(([k, t, c]) => '<th' + (k ? ' data-ordina="' + k + '"' : '') + (c ? ' class="' + c + '"' : '') + '>' + t + (k === stato.ordina ? '<span class="freccia">' + (stato.verso > 0 ? '↑' : '↓') + '</span>' : '') + '</th>').join('') +
-      '</tr></thead><tbody id="corpo-studenti"></tbody></table></div></section>';
+      '</tr></thead><tbody id="corpo-studenti"></tbody></table></div><div id="piede-studenti"></div></section>';
     righeStudenti();
     $('#cerca').addEventListener('input', (e) => { stato.cerca = e.target.value; righeStudenti(); });
     $('#sel-fonte').addEventListener('change', (e) => { stato.fonte = e.target.value; righeStudenti(); });
@@ -1099,8 +1138,9 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   }
   function righeStudenti() {
     const r = filtrati(), corpo = $('#corpo-studenti');
+    $('#piede-studenti').innerHTML = tastoTutte('studenti', r.length, 'Mostra tutti gli studenti');
     if (!r.length) { corpo.innerHTML = '<tr><td colspan="7"><div class="vuoto"><b>Nessuno studente trovato</b>Cambia la ricerca o il filtro.</div></td></tr>'; return; }
-    corpo.innerHTML = r.map((s) => '<tr class="cliccabile" data-email="' + esc(s.email) + '" tabindex="0">' +
+    corpo.innerHTML = prime('studenti', r).map((s) => '<tr class="cliccabile" data-email="' + esc(s.email) + '" tabindex="0">' +
       '<td><div class="persona"><span class="avatar" style="background:' + coloreDa(s.email) + '">' + esc(iniziali(s)) + '</span><span class="chi"><b>' + esc(s.nome || s.email.split('@')[0]) + '</b><span class="mail">' + esc(s.email) + '</span></span></div></td>' +
       '<td>' + cellaLivello(s) + '</td>' +
       '<td class="solo-largo">' + (s.fonte ? '<span class="chip' + (s.fonte === 'Instagram' ? ' fonte-instagram' : '') + '">' + esc(nomeFonte(s.fonte)) + '</span>' : '<span class="nota">—</span>') + '</td>' +
@@ -1303,8 +1343,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
           esc(d.leghe[g.lega]) + ' · Gruppo ' + nf.format(g.numero) + '</option>').join('') + '</select></label>' +
         '<label><input type="checkbox" id="mostra-bot-lega" aria-controls="classifica-gruppo"' + (mostraBot ? ' checked' : '') + '> Mostra i bot</label></div>' +
         '<div class="tabella"><table class="leghe-classifica" id="classifica-gruppo" aria-label="Classifica del gruppo"><thead><tr><th scope="col">Pos.</th><th scope="col">Partecipante</th><th scope="col" class="destra">EXP</th><th scope="col">Zona</th></tr></thead><tbody>' +
-        gruppo.membri.map((m, i) => '<tr><td class="cifra">' + nf.format(i + 1) + '</td><td>' + esc(m.nome) + (mostraBot && m.bot ? ' <span class="chip">Bot</span>' : '') + '</td><td class="destra cifra">' + nf.format(m.exp) + '</td><td>' + (zone[m.zona] || '—') + '</td></tr>').join('') +
-        '</tbody></table></div></section><section class="card"><header><h2>Studenti per lega</h2></header><div class="corpo">' + barre(riepilogo, { quota: false }) + '</div></section></div>' :
+        prime('lega', gruppo.membri).map((m, i) => '<tr><td class="cifra">' + nf.format(i + 1) + '</td><td>' + esc(m.nome) + (mostraBot && m.bot ? ' <span class="chip">Bot</span>' : '') + '</td><td class="destra cifra">' + nf.format(m.exp) + '</td><td>' + (zone[m.zona] || '—') + '</td></tr>').join('') +
+        '</tbody></table></div>' + tastoTutte('lega', gruppo.membri.length, 'Mostra tutta la classifica') + '</section><section class="card"><header><h2>Studenti per lega</h2></header><div class="corpo">' + barre(riepilogo, { quota: false }) + '</div></section></div>' :
         '<section class="card"><div class="vuoto"><b>Nessun partecipante questa settimana</b>Gli studenti entrano in un gruppo quando guadagnano i primi EXP della settimana.</div></section>');
     $('#settimana-lega').addEventListener('change', (e) => caricaLeghe(e.target.value));
     $('#gruppo-lega')?.addEventListener('change', (e) => {
@@ -1325,6 +1365,9 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const inizio = g[0]; const nel = tutte.filter((a) => a.creato.slice(0, 10) >= inizio);
     const perM = {}; nel.forEach((a) => { const x = perM[a.materia] ||= { n: 0, e: 0 }; x.n++; x.e += Number(a.importo) || 0; });
     const delSito = nel.filter((a) => !a.esterno); // lo scontrino medio riguarda solo le vendite di questo sito
+    const perMateria = A_PAGAMENTO.map((m) => ({ nome: breveMateria(m), valore: Math.round(((perM[m] || {}).e || 0) * 100) / 100, colore: M[m].colore, extra: '' }))
+        .concat([{ nome: 'Lezioni individuali', valore: Math.round(somma(nel.filter((a) => String(a.materia).startsWith(LEZ)).map((a) => Number(a.importo) || 0)) * 100) / 100, colore: 'var(--c4)', extra: '' },
+          { nome: SITO_CORSI, valore: Math.round(somma(nel.filter((a) => a.esterno).map((a) => Number(a.importo) || 0)) * 100) / 100, colore: COLORE_CORSI, extra: '' }]).filter((r) => r.valore > 0).sort((a, b) => b.valore - a.valore);
     const medio = delSito.length ? somma(delSito.map((a) => Number(a.importo) || 0)) / delSito.length : 0;
     $('#vista').innerHTML = '<div class="kpi-riga">' +
       kpi('Incasso lordo', eur.format(somma(inc)), somma(inc), somma(incp), inc, 'var(--c5)') +
@@ -1333,14 +1376,12 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       '<div class="card kpi"><span class="etichetta">Incasso da sempre</span><b>' + eur.format(somma(D.totali.map((t) => t.incasso || 0)) + somma(est.map((a) => Number(a.importo) || 0))) + '</b><span class="delta pari">' + nf.format(somma(D.totali.map((t) => t.vendite)) + est.length) + ' vendite in tutto</span></div></div>' +
       '<div class="due"><section class="card"><header><h2>Incasso giornaliero</h2><span class="nota">importi lordi prima dei rimborsi e delle commissioni</span></header><div class="corpo"><div class="grafico" id="g-incasso"></div></div></section>' +
       '<section class="card"><header><h2>Per materia</h2><span class="nota">' + testoPeriodo() + '</span></header><div class="corpo">' +
-      barre(A_PAGAMENTO.map((m) => ({ nome: breveMateria(m), valore: Math.round(((perM[m] || {}).e || 0) * 100) / 100, colore: M[m].colore, extra: '' }))
-        .concat([{ nome: 'Lezioni individuali', valore: Math.round(somma(nel.filter((a) => String(a.materia).startsWith(LEZ)).map((a) => Number(a.importo) || 0)) * 100) / 100, colore: 'var(--c4)', extra: '' },
-          { nome: SITO_CORSI, valore: Math.round(somma(nel.filter((a) => a.esterno).map((a) => Number(a.importo) || 0)) * 100) / 100, colore: COLORE_CORSI, extra: '' }]).filter((r) => r.valore > 0).sort((a, b) => b.valore - a.valore), { formato: (x) => eur.format(x), vuoto: 'Nessuna vendita nel periodo' }) +
-      '<p class="nota" style="margin:1rem 0 .3rem">Prezzi attuali</p><div class="scelte">' + A_PAGAMENTO.map((m) => '<span class="chip"><i class="punto" style="background:' + M[m].colore + '"></i>' + esc(breveMateria(m)) + ' · ' + (M[m].prezzo ? eur.format(M[m].prezzo) : '—') + '</span>').join('') + '</div></div></section></div>' +
+      barre(prime('materie', perMateria), { totale: somma(perMateria.map((r) => r.valore)) || 1, formato: (x) => eur.format(x), vuoto: 'Nessuna vendita nel periodo' }) + tastoTutte('materie', perMateria.length, 'Mostra tutte le materie') +
+      '<details class="piega" style="margin-top:.8rem"><summary>Prezzi attuali</summary><div class="scelte" style="margin-top:.5rem">' + A_PAGAMENTO.map((m) => '<span class="chip"><i class="punto" style="background:' + M[m].colore + '"></i>' + esc(breveMateria(m)) + ' · ' + (M[m].prezzo ? eur.format(M[m].prezzo) : '—') + '</span>').join('') + '</div></details></div></section></div>' +
       '<section class="card"><header><h2>Pagamenti</h2><a class="bottone" href="/admin/vendite-stripe">Fatture e rimborsi Stripe</a><a class="bottone" href="/admin/entrate">Entrate del sito dei corsi (.it)</a><span class="nota">' + nf.format(tutte.length) + ' in tutto</span></header><div class="tabella"><table><thead><tr><th>Data</th><th>Studente</th><th>Materia</th><th class="destra">Importo</th><th class="solo-largo">Transazione</th></tr></thead><tbody>' +
-      (tutte.length ? tutte.map((a) => (a.esterno ? '<tr><td>' + dataOra(a.creato) + '</td><td><span class="chip">' + SITO_CORSI + '</span></td><td>' : '<tr class="cliccabile" data-email="' + esc(a.email) + '"><td>' + dataOra(a.creato) + '</td><td>' + esc(a.email) + '</td><td>') + '<i class="punto" style="background:' + coloreVendita(a.materia) + ';margin-right:.4rem"></i>' + esc(breveMateria(a.materia)) + '</td><td class="destra cifra"><b>' + eur.format(a.importo) + '</b></td><td class="nota solo-largo">' + (a.esterno ? 'Ordine ' + esc(a.ordine) + (a.metodo ? ' · ' + esc(a.metodo) : '') : (String(a.transazione).startsWith('pi_') ? 'Stripe · ' : String(a.transazione).startsWith('txn_') ? 'Paddle · ' : '') + esc(a.transazione)) + '</td></tr>').join('') :
-        '<tr><td colspan="5"><div class="vuoto"><b>Nessun pagamento ancora</b>Le vendite compaiono dopo la conferma del pagamento.</div></td></tr>') + '</tbody></table></div></section>';
-    grafico($('#g-incasso'), g, [{ nome: 'Incasso', valori: inc, colore: 'var(--c5)', formato: (x) => eur.format(x) }], { id: 'inc', euro: true, titolo: 'Incasso giornaliero' });
+      (tutte.length ? prime('pagamenti', tutte).map((a) => (a.esterno ? '<tr><td>' + dataOra(a.creato) + '</td><td><span class="chip">' + SITO_CORSI + '</span></td><td>' : '<tr class="cliccabile" data-email="' + esc(a.email) + '"><td>' + dataOra(a.creato) + '</td><td>' + esc(a.email) + '</td><td>') + '<i class="punto" style="background:' + coloreVendita(a.materia) + ';margin-right:.4rem"></i>' + esc(breveMateria(a.materia)) + '</td><td class="destra cifra"><b>' + eur.format(a.importo) + '</b></td><td class="nota solo-largo">' + (a.esterno ? 'Ordine ' + esc(a.ordine) + (a.metodo ? ' · ' + esc(a.metodo) : '') : (String(a.transazione).startsWith('pi_') ? 'Stripe · ' : String(a.transazione).startsWith('txn_') ? 'Paddle · ' : '') + esc(a.transazione)) + '</td></tr>').join('') :
+        '<tr><td colspan="5"><div class="vuoto"><b>Nessun pagamento ancora</b>Le vendite compaiono dopo la conferma del pagamento.</div></td></tr>') + '</tbody></table></div>' + tastoTutte('pagamenti', tutte.length, 'Mostra tutti i pagamenti') + '</section>';
+    grafico($('#g-incasso'), g, [{ nome: 'Incasso', valori: inc, colore: 'var(--c5)', formato: (x) => eur.format(x) }], { id: 'inc', euro: true, titolo: 'Incasso giornaliero', altezza: perMateria.length > 5 ? 420 : undefined });
   }
 
   function tabellaProvenienze(voci, riepilogo, totale = null) {
@@ -1362,35 +1403,24 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
 
   function traffico() {
     const g = elencoGiorni(giorni), v = serie('visitatori', giorni), pv = serie('visite', giorni);
-    const andamento = andamentoTraffico(true);
-    const [storicoVisitatori, storicoPagine] = andamento.serieG;
     const inizio = g[0]; const vis = D.visitatori.filter((r) => r.giorno >= inizio); const tot = somma(vis.map((r) => r.n)), mob = somma(vis.map((r) => r.mobile || 0));
     const ingressi = Object.fromEntries(fontiPeriodo());
     const isc = Object.fromEntries(((D.provenienze || {})[periodo] || []).map((r) => [r.fonte, r]));
     const f = [...new Set([...Object.keys(ingressi), ...Object.keys(isc)])]
       .map((fonte) => [fonte, ingressi[fonte] || 0]).sort((a, b) => b[1] - a[1]);
     const totF = somma(f.map((x) => x[1]));
-    const chatgpt = Object.values(FONTI_CHATGPT).map((fonte) => [fonte, ingressi[fonte] || 0]);
-    const sez = (D.sezioni && D.sezioni[periodo]) || [];
+    const sez = ((D.sezioni && D.sezioni[periodo]) || []).slice().sort((a, b) => b.n - a.n);
     $('#vista').innerHTML =
-      '<div class="kpi-riga">' +
-      kpi('Visitatori unici', nf.format(somma(v)), somma(v), somma(serie('visitatori', giorni, giorni)), storicoVisitatori.valori.filter((n) => n != null), storicoVisitatori.colore) +
-      kpi('Pagine viste', nf.format(somma(pv)), somma(pv), somma(serie('visite', giorni, giorni)), storicoPagine.valori.filter((n) => n != null), storicoPagine.colore) +
-      '<div class="card kpi"><span class="etichetta">Pagine per visitatore</span><b>' + (somma(v) ? (somma(pv) / somma(v)).toFixed(1).replace('.', ',') : '—') + '</b><span class="delta pari">media del periodo</span></div>' +
-      '<div class="card kpi"><span class="etichetta">Da telefono</span><b>' + (tot ? Math.round((mob / tot) * 100) + '%' : '—') + '</b><span class="delta pari">' + (tot ? nf.format(tot - mob) + ' da computer' : 'nessun dato') + '</span></div></div>' +
-      riepilogoFermi(true) +
-      '<section class="card" style="margin-bottom:1rem"><header><h2>Visite</h2><span class="nota">Giorni conclusi · robot e anteprime esclusi</span></header>' + legenda(andamento.serieG) +
-      '<div class="corpo">' + andamento.parziale + '<div class="grafico" id="g-visite"></div></div></section>' +
-      '<section class="card" style="margin-bottom:1rem"><header><h2>' + esc(testiFonti.titolo) + '</h2><span class="nota">' + (sempre() ? 'da sempre' : giorni + ' ' + esc(testiFonti.giorni)) + '</span></header>' +
-      tabellaProvenienze(chatgpt, isc) + '<div class="corpo"><p class="nota">' + esc(testiFonti.periodo) + '</p><p class="nota">' +
-      esc(testiFonti.criterio) + '</p><p class="nota">' + esc(testiFonti.storico) + '</p></div></section>' +
-      '<div class="due pari"><section class="card"><header><h2>Provenienza</h2><span class="nota">' + testoPeriodo() + '</span></header>' +
-      tabellaProvenienze(f, isc, totF) +
-      '<div class="corpo"><p class="nota">' + esc(testiFonti.conteggio) + '</p><p class="nota">' + esc(testiFonti.diretto) + '</p></div></section>' +
+      '<div class="traffico-parziale" style="margin-bottom:1rem"><span><b>' + (somma(v) ? (somma(pv) / somma(v)).toFixed(1).replace('.', ',') : '—') + '</b> pagine per visitatore</span>' +
+      '<span><b>' + (tot ? Math.round((mob / tot) * 100) + '%' : '—') + '</b> da telefono</span><span><b>' + nf.format(tot - mob) + '</b> visitatori da computer</span></div>' +
+      '<div class="due"><section class="card"><header><h2>Provenienza</h2><span class="nota">' + testoPeriodo() + '</span></header>' +
+      tabellaProvenienze(prime('fonti', f), isc, totF) + tastoTutte('fonti', f.length, 'Mostra tutte le provenienze') +
+      piega('Come si conta', esc(testiFonti.conteggio), esc(testiFonti.diretto)) +
+      piega(esc(testiFonti.titolo), esc(testiFonti.periodo), esc(testiFonti.criterio), esc(testiFonti.storico)) + '</section>' +
       '<section class="card"><header><h2>Pagine più viste</h2><span class="nota">' + testoPeriodo() + '</span></header><div class="corpo">' +
-      barre(sez.map((r) => { const m = r.sezione.split('/')[0]; return { nome: nomeSezione(r.sezione), valore: r.n, colore: (M[m] || {}).colore || '#7a8a87' }; }), { quota: false, vuoto: 'Nessuna visita nel periodo' }) + '</div></section></div>' +
-      percorsoAcquisto();
-    graficoTraffico($('#g-visite'), andamento, { id: 'vis', titolo: 'Visite nei giorni conclusi' });
+      barre(prime('sezioni', sez).map((r) => { const m = r.sezione.split('/')[0]; return { nome: nomeSezione(r.sezione), valore: r.n, colore: (M[m] || {}).colore || '#7a8a87' }; }), { quota: false, vuoto: 'Nessuna visita nel periodo' }) +
+      tastoTutte('sezioni', sez.length, 'Mostra tutte le pagine') + '</div></section></div>' +
+      riepilogoFermi();
   }
 
   // Le inserzioni di Meta arrivano con l'ID numerico della campagna in utm_campaign: qui il nome del post sponsorizzato.
@@ -1409,7 +1439,6 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     return '';
   };
   const titoloCampagna = (c) => CAMPAGNE_META[c] || nomeDaMeta(c);
-  const nomeCampagna = (c) => (titoloCampagna(c) ? 'Inserzione Meta · ' + titoloCampagna(c) + ' · ID ' + c : /^\d{15,}$/.test(c) ? 'Inserzione Meta senza nome · ID ' + c : c);
 
   // Speso (da Meta) e ricavo (acquisti di chi si è iscritto arrivando da quell'inserzione) per campagna.
   function tabellaInserzioni() {
@@ -1424,27 +1453,30 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const conSpesa = sp.collegato && !sp.errore;
     const speso = (v) => (conSpesa ? eur.format(v.speso || 0) : '—');
     const tot = righe.reduce((t, v) => ({ speso: t.speso + (v.speso || 0), ricavo: t.ricavo + v.ricavo, paganti: t.paganti + v.paganti, iscritti: t.iscritti + v.iscritti, visite: t.visite + v.visite }), { speso: 0, ricavo: 0, paganti: 0, iscritti: 0, visite: 0 });
-    const riga = (nome, v, forte) => '<tr' + (forte ? ' style="font-weight:700"' : '') + '><td>' + nome + '</td><td class="destra">' + nf.format(v.visite) + '</td><td class="destra">' + nf.format(v.iscritti) + '</td><td class="destra">' + nf.format(v.paganti) + '</td><td class="destra">' + speso(v) + '</td><td class="destra">' + eur.format(v.ricavo) + '</td></tr>';
+    const riga = (nome, v) => '<tr><td>' + nome + '</td><td class="destra">' + nf.format(v.visite) + '</td><td class="destra">' + nf.format(v.iscritti) + '</td><td class="destra">' + nf.format(v.paganti) + '</td><td class="destra">' + speso(v) + '</td><td class="destra">' + eur.format(v.ricavo) + '</td></tr>';
     const avviso = !sp.collegato ? 'Speso: manca la chiave di Meta (segreto META_ADS_TOKEN su Cloudflare). '
       : sp.errore ? 'Speso: Meta non ha risposto, si riprova fra due minuti. ' : '';
     return '<section class="card"><header><h2>Inserzioni Meta: speso e ricavo</h2><span class="nota">' + testoPeriodo() + '</span></header><div class="tabella"><table><thead><tr><th>Inserzione</th><th class="destra" title="Ingressi sul sito dal link dell’inserzione">Visite</th><th class="destra" title="Account creati da chi è arrivato dall’inserzione">Iscritti</th><th class="destra" title="Iscritti dall’inserzione che hanno comprato">Paganti</th><th class="destra" title="Importo speso su Meta nel periodo">Speso</th><th class="destra" title="Acquisti di chi si è iscritto arrivando dall’inserzione">Ricavo</th></tr></thead><tbody>' +
-      (righe.length ? righe.map((v) => riga(esc(titoloCampagna(v.campagna) || 'ID ' + v.campagna), v)).join('') + (righe.length > 1 ? riga('Totale', tot, true) : '')
+      (righe.length ? prime('inserzioni', righe).map((v) => riga(esc(titoloCampagna(v.campagna) || 'ID ' + v.campagna), v)).join('')
         : '<tr><td colspan="6"><div class="vuoto">Nessuna inserzione nel periodo</div></td></tr>') +
-      '</tbody></table></div><p class="nota" style="padding:0 1.2rem 1rem;margin:.6rem 0 0">' + avviso + 'Il ricavo conta gli acquisti di chi ha creato l’account dopo essere arrivato dall’inserzione, a partire dal 17 novembre 2026. Chi aveva già un account non è contato.</p></section>';
+      '</tbody>' + (righe.length > 1 ? '<tfoot>' + riga('Totale', tot) + '</tfoot>' : '') + '</table></div>' + tastoTutte('inserzioni', righe.length, 'Mostra tutte le inserzioni') +
+      (avviso ? '<p class="nota" style="padding:0 1.2rem;margin:.6rem 0 0">' + avviso + '</p>' : '') +
+      piega('Come si conta', 'Il ricavo conta gli acquisti di chi ha creato l’account dopo essere arrivato dall’inserzione, a partire dal 17 novembre 2026. Chi aveva già un account non è contato.') + '</section>';
   }
 
   // Percorso d'acquisto per materia (conteggi anonimi dal 02/11/2026) e campagne dei link (utm_campaign).
-  function percorsoAcquisto() {
+  function acquisto() {
     const righe = ((D.percorsoAcquisto && D.percorsoAcquisto[periodo]) || []).slice().sort((a, b) => (b.pagine + b.sblocca) - (a.pagine + a.sblocca));
-    const camp = (D.campagne && D.campagne[periodo]) || [];
+    // le inserzioni di Meta (ID numerico) hanno già le loro visite nella tabella «Inserzioni Meta»
+    const camp = ((D.campagne && D.campagne[periodo]) || []).filter((r) => !/^\d{15,}$/.test(r.campagna)).sort((a, b) => b.n - a.n);
     const quota = (x, base) => (base ? ' <span class="nota">' + Math.round((x / base) * 100) + '%</span>' : '');
-    return '<section class="card" style="margin-top:1rem"><header><h2>Percorso d’acquisto</h2><span class="nota">' + testoPeriodo() + ' · dal 2 novembre</span></header><div class="tabella"><table><thead><tr><th>Materia</th><th class="destra" title="Pagine della materia viste (teoria, schede, esercizi)">Pagine</th><th class="destra" title="Persone che hanno cliccato su «Inizia con l’anteprima» (una volta al giorno per browser e materia)">Clic anteprima</th><th class="destra" title="Volte in cui il riquadro di fine anteprima è arrivato sullo schermo">Fine anteprima</th><th class="destra" title="Pagina Sblocca della materia vista">Sblocca</th><th class="destra" title="Tasti «Crea l’account e paga», «Sblocca ora», «Acquista il videocorso» premuti">Tasto</th><th class="destra">Pagati</th></tr></thead><tbody>' +
-      (righe.length ? righe.map((r) => '<tr><td><span style="display:flex;align-items:center;gap:.45rem"><i class="punto" style="background:' + ((M[r.materia] || {}).colore || '#7a8a87') + '"></i>' + esc(breveMateria(r.materia)) + '</span></td><td class="destra">' + nf.format(r.pagine) + '</td><td class="destra">' + nf.format(r.anteprima || 0) + '</td><td class="destra">' + nf.format(r.fine) + '</td><td class="destra">' + nf.format(r.sblocca) + '</td><td class="destra">' + nf.format(r.tasto) + quota(r.tasto, r.sblocca) + '</td><td class="destra"><b>' + nf.format(r.pagati) + '</b>' + quota(r.pagati, r.tasto) + '</td></tr>').join('') :
+    $('#vista').innerHTML = tabellaInserzioni() + '<section class="card" style="margin-top:1rem"><header><h2>Percorso d’acquisto</h2><span class="nota">' + testoPeriodo() + ' · dal 2 novembre</span></header><div class="tabella"><table><thead><tr><th>Materia</th><th class="destra" title="Pagine della materia viste (teoria, schede, esercizi)">Pagine</th><th class="destra" title="Persone che hanno cliccato su «Inizia con l’anteprima» (una volta al giorno per browser e materia)">Clic anteprima</th><th class="destra" title="Volte in cui il riquadro di fine anteprima è arrivato sullo schermo">Fine anteprima</th><th class="destra" title="Pagina Sblocca della materia vista">Sblocca</th><th class="destra" title="Tasti «Crea l’account e paga», «Sblocca ora», «Acquista il videocorso» premuti">Tasto</th><th class="destra">Pagati</th></tr></thead><tbody>' +
+      (righe.length ? prime('percorso', righe).map((r) => '<tr><td><span style="display:flex;align-items:center;gap:.45rem"><i class="punto" style="background:' + ((M[r.materia] || {}).colore || '#7a8a87') + '"></i>' + esc(breveMateria(r.materia)) + '</span></td><td class="destra">' + nf.format(r.pagine) + '</td><td class="destra">' + nf.format(r.anteprima || 0) + '</td><td class="destra">' + nf.format(r.fine) + '</td><td class="destra">' + nf.format(r.sblocca) + '</td><td class="destra">' + nf.format(r.tasto) + quota(r.tasto, r.sblocca) + '</td><td class="destra"><b>' + nf.format(r.pagati) + '</b>' + quota(r.pagati, r.tasto) + '</td></tr>').join('') :
         '<tr><td colspan="7"><div class="vuoto">Ancora nessun dato: i conteggi partono dal 2 novembre</div></td></tr>') +
-      '</tbody></table></div><p class="nota" style="padding:0 1.2rem 1rem;margin:.6rem 0 0">Si contano solo i numeri, senza sapere chi. La percentuale accanto a «Tasto» è sul numero di pagine Sblocca viste; quella accanto a «Pagati» sul numero di tasti premuti. Per i videocorsi «Pagine» è la pagina del videocorso.</p></section>' +
-      '<div class="due pari" style="margin-top:1rem"><section class="card"><header><h2>Campagne dei link</h2><span class="nota">' + testoPeriodo() + '</span></header><div class="corpo">' +
-      barre(camp.map((r) => ({ nome: nomeCampagna(r.campagna), valore: r.n, colore: 'var(--c6)' })), { quota: false, vuoto: 'Nessun ingresso con utm_campaign nel periodo' }) +
-      '<p class="nota" style="margin:.8rem 0 0">Per sapere quale post porta visite, nel link del carosello aggiungi in fondo <b>?utm_source=ig&amp;utm_campaign=nome-del-post</b> (solo lettere minuscole, numeri e trattini). Le righe «Inserzione Meta» sono le sponsorizzate: il numero è l’ID della campagna in Gestione inserzioni.</p></div></section>' + tabellaInserzioni() + '</div>';
+      '</tbody></table></div>' + tastoTutte('percorso', righe.length, 'Mostra tutte le materie') + piega('Come si conta', 'Si contano solo i numeri, senza sapere chi. La percentuale accanto a «Tasto» è sul numero di pagine Sblocca viste; quella accanto a «Pagati» sul numero di tasti premuti. Per i videocorsi «Pagine» è la pagina del videocorso.') + '</section>' +
+      '<section class="card" style="margin-top:1rem"><header><h2>Link dei post</h2><span class="nota">' + testoPeriodo() + '</span></header><div class="corpo">' +
+      barre(prime('link', camp).map((r) => ({ nome: r.campagna, valore: r.n, colore: 'var(--c6)' })), { quota: false, vuoto: 'Nessun ingresso da link con il nome del post nel periodo' }) + tastoTutte('link', camp.length, 'Mostra tutti i link') +
+      piega('Come si usa', 'Per sapere quale post porta visite, nel link del carosello aggiungi in fondo <b>?utm_source=ig&amp;utm_campaign=nome-del-post</b> (solo lettere minuscole, numeri e trattini).') + '</div></section>';
   }
 
   function pannelloPromozioni() {
@@ -1619,20 +1651,52 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
 
   // Pagine del Worker mostrate dentro la dashboard (/admin/risposte, /admin/instagram): da dentro nascondono titolo e
   // ritorno; l'altezza della cornice segue il contenuto.
-  function cornice(indirizzo, titolo) {
+  function cornice(indirizzo, titolo, { sistema, fissa } = {}) {
     const f = document.createElement('iframe');
     f.className = 'cornice'; f.title = titolo; f.src = indirizzo;
     f.addEventListener('load', () => {
       try {
         const doc = f.contentDocument, misura = () => { f.style.height = Math.ceil(doc.body.getBoundingClientRect().height) + 'px'; };
         // sessione scaduta: la pagina porta all'accesso, che va aperto a tutta finestra
-        if (!/^\/admin\/(risposte|instagram)$/.test(f.contentWindow.location.pathname)) { location.reload(); return; }
+        if (f.contentWindow.location.pathname !== indirizzo) { location.reload(); return; }
+        if (sistema) sistema(doc);
+        if (fissa) { f.style.height = 'max(60vh, calc(100vh - 11rem))'; return; }
         misura(); new f.contentWindow.ResizeObserver(misura).observe(doc.body);
       } catch { f.style.height = '80vh'; }
     });
     return f;
   }
-  const post = () => $('#vista').replaceChildren(cornice('/admin/instagram', 'Post in attesa'));
+  const incornicia = (indirizzo, titolo, opz) => { if (rifai || $('#vista').firstElementChild?.dataset?.di !== indirizzo) { const f = cornice(indirizzo, titolo, opz); f.dataset.di = indirizzo; $('#vista').replaceChildren(f); } };
+  const post = () => incornicia('/admin/instagram', 'Post in attesa');
+  const risposte = () => incornicia('/admin/risposte', 'Mail degli studenti');
+  // Pagine nate come indipendenti (compiti, gruppi, lezioni, codici, benvenuto), ora linguette: via titolo e «← Dashboard»,
+  // elenchi lunghi alle prime 10 righe, link che portano altrove aperti a tutta finestra (Google non si apre in una cornice).
+  const pagina = (indirizzo, titolo, fissa = false) => incornicia(indirizzo, titolo, { fissa, sistema: (doc) => {
+    const ritorno = doc.querySelector('a[href="/admin/sito"]');
+    if (ritorno) (ritorno.closest('p') || ritorno).hidden = true;
+    const h1 = doc.querySelector('h1'); if (h1) h1.hidden = true;
+    doc.querySelectorAll('a[href]:not([target])').forEach((a) => { if (new URL(a.href).pathname !== indirizzo) a.target = '_top'; });
+    const stile = doc.createElement('style');
+    stile.textContent = '[hidden],.oltre-dieci{display:none!important}body{padding-top:16px!important}.mostra-tutte{margin:12px 0 20px;font:600 15px/1.4 system-ui,sans-serif;background:#fff;color:#2f6f68;border:1px solid #2f6f68;border-radius:999px;padding:8px 18px;cursor:pointer}';
+    doc.head.append(stile);
+    const elenchi = [...doc.querySelectorAll('tbody')].map((c) => [c, [...c.rows], c.closest('.tab') || c.closest('table')])
+      .concat([...doc.querySelectorAll('.elenco')].filter((e) => e.querySelector(':scope > details')).map((e) => [e, [...e.children], e]));
+    elenchi.forEach(([, righe, sotto], i) => {
+      if (righe.length <= LIMITE) return;
+      const chiave = indirizzo + '#' + i, b = doc.createElement('button');
+      b.type = 'button'; b.className = 'mostra-tutte';
+      const mostra = () => {
+        const tutte = aperti.has(chiave);
+        righe.forEach((r, n) => r.classList.toggle('oltre-dieci', !tutte && n >= LIMITE));
+        b.textContent = tutte ? 'Mostra solo le prime ' + LIMITE : 'Mostra tutte (' + nf.format(righe.length) + ')';
+        b.setAttribute('aria-expanded', String(tutte));
+      };
+      b.addEventListener('click', () => { if (!aperti.delete(chiave)) aperti.add(chiave); mostra(); });
+      // un filtro della pagina cerca fra tutte le righe, non solo fra le prime dieci
+      doc.querySelectorAll('[data-filtro]').forEach((x) => x.addEventListener('click', () => { aperti.add(chiave); mostra(); }));
+      sotto.after(b); mostra();
+    });
+  } });
 
   // Email e risposte (27/12/2026, versione C «Tabella» scelta da Carmine): una riga per messaggio con la frequenza da
   // cambiare sul posto; sotto si apre il pannello con Messaggio, Frequenza e Manda ora. Dati da worker/email-ora.mjs.
@@ -1645,29 +1709,29 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     if (!d) throw new Error('Il sito non ha risposto. Riprova.');
     return d;
   }
-  function email() {
-    // I dati della dashboard si ricaricano ogni tre minuti: la linguetta aperta (e quello che si sta scrivendo) resta com'è.
+  // I dati della dashboard si ricaricano ogni tre minuti: la pagina aperta (e quello che si sta scrivendo) resta com'è.
+  function paginaEmail(id, riempi) {
     const corpo = $('#email-corpo');
-    if (corpo && corpo.dataset.scheda === schedaEmail && !rifaiEmail) return;
-    rifaiEmail = false;
-    $('#vista').innerHTML = '<div class="linguette" role="group" aria-label="Email e risposte">' +
-      [['messaggi', 'Messaggi'], ['registro', 'Registro degli invii'], ['risposte', 'Risposte']].map(([id, t]) => '<button type="button" data-scheda="' + id + '" aria-pressed="' + (schedaEmail === id) + '">' + t + '</button>').join('') +
-      '</div><div id="email-corpo" data-scheda="' + schedaEmail + '"></div>';
-    $$('[data-scheda]', $('.linguette')).forEach((b) => b.addEventListener('click', () => { schedaEmail = b.dataset.scheda; rifaiEmail = true; email(); }));
-    segnaPosta(postaNuove);
-    if (schedaEmail === 'risposte') $('#email-corpo').append(cornice('/admin/risposte', 'Risposte degli studenti'));
-    else if (schedaEmail === 'registro') registroEmail();
-    else messaggi();
+    if (corpo && corpo.dataset.scheda === id && !rifai) return;
+    $('#vista').innerHTML = '<div id="email-corpo" data-scheda="' + id + '"></div>';
+    riempi();
   }
+  const email = () => paginaEmail('email', messaggi);
+  const registro = () => paginaEmail('registro', registroEmail);
   // Mail degli studenti da leggere (31/12/2026, Carmine: «deve avvisarmi con (2) quando ho mail da leggere, così capisco se
   // cliccarci sopra»): numero nel menu, nella linguetta «Risposte» e nel titolo della scheda del browser. Con mail da leggere
   // la voce del menu apre direttamente le risposte. Un controllo al minuto; la pagina delle risposte avvisa subito («posta»).
+  // Numero accanto a «Messaggi» = mail più recensioni da leggere; la voce apre la linguetta dove c'è qualcosa di nuovo.
+  function segnaNuovi() {
+    const scrivi = (el, n) => { if (el) { el.hidden = !n; el.textContent = nf.format(n); el.setAttribute('aria-label', nf.format(n) + ' da leggere'); } };
+    scrivi($('#messaggi-nuovi'), postaNuove + recensioniNuove);
+    $$('[data-segno="risposte"]').forEach((el) => scrivi(el, postaNuove)); $$('[data-segno="recensioni"]').forEach((el) => scrivi(el, recensioniNuove));
+    $('.lato nav [data-area="messaggi"]').setAttribute('href', !postaNuove && recensioniNuove ? '#recensioni' : '#risposte');
+  }
   function segnaPosta(n) {
     postaNuove = Number(n) || 0;
-    const quante = nf.format(postaNuove), segno = $('#posta-nuove'), b = $('.linguette [data-scheda="risposte"]');
-    segno.hidden = !postaNuove; segno.textContent = quante; segno.setAttribute('aria-label', quante + ' da leggere');
-    $('.lato nav [data-vista="email"]').setAttribute('href', postaNuove ? '#risposte' : '#email');
-    if (b) b.textContent = 'Risposte' + (postaNuove ? ' · ' + quante + ' da leggere' : '');
+    segnaNuovi();
+    const quante = nf.format(postaNuove);
     document.title = (postaNuove ? '(' + quante + ') ' : '') + 'Dashboard · Ripetizioni di Analisi';
   }
   async function contaPosta() {
@@ -1875,8 +1939,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     return d;
   }
   function segnaRecensioni(n) {
-    const el = $('#recensioni-nuove');
-    el.hidden = !n; el.textContent = nf.format(n || 0); el.setAttribute('aria-label', nf.format(n || 0) + ' da leggere');
+    recensioniNuove = Number(n) || 0; segnaNuovi();
   }
   async function contaRecensioni() {
     try { const d = await recensioniApi('conta'); if (Number.isInteger(d.nuove)) segnaRecensioni(d.nuove); } catch { /* si riprova fra un minuto */ }
@@ -2435,9 +2498,31 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     caricaRegistro();
   }
 
+  function segnalazioni() {
+    if (!$('#s-elenco')) $('#vista').innerHTML = '<section class="card"><header><h2>Segnalazioni di errori</h2><span class="nota" id="s-conta"></span></header><div class="corpo" id="s-elenco"><p class="nota" style="margin:0">Caricamento…</p></div></section>';
+    // Segnalazioni dal tasto «Segnala un errore» delle pagine di studio: prima quelle da leggere.
+    const elenca = async () => {
+      const d = await api('segnalazioni').catch(() => null); if (!d || !$('#s-elenco')) return;
+      const da = d.righe.filter((x) => !x.letta).length;
+      $('#s-conta').textContent = d.righe.length ? da + ' da leggere · ' + d.righe.length + ' in tutto' : '';
+      $('#s-elenco').innerHTML = d.righe.length ? '<div class="elenco-m">' + prime('segnalazioni', d.righe).map((x) =>
+        '<div class="riga-m segnalazione' + (x.letta ? ' letta' : '') + '" style="display:block;opacity:' + (x.letta ? '.55' : '1') + '">' +
+        '<div style="display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap"><a href="' + esc(x.pagina) + '" target="_blank" rel="noopener"><b>' + esc(x.titolo || x.pagina) + '</b></a>' +
+        (x.punto ? '<span class="nota">' + esc(x.punto) + '</span>' : '') + '<span class="nota" style="margin-left:auto">' + dataOra(new Date(x.quando).toISOString()) + '</span></div>' +
+        '<p style="margin:.35rem 0;white-space:pre-wrap">' + esc(x.testo) + '</p>' +
+        '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><span class="nota">' + (x.email ? esc(x.email) : 'senza email') + '</span>' +
+        '<button type="button" class="bottone" style="margin-left:auto" data-letta="' + x.id + '" data-v="' + (x.letta ? 0 : 1) + '">' + (x.letta ? 'Rimetti da leggere' : 'Fatto') + '</button></div></div>').join('') + '</div>' + tastoTutte('segnalazioni', d.righe.length)
+        : '<p class="nota" style="margin:0">Nessuna segnalazione. Il tasto «Segnala un errore» è in fondo a teoria, schede ed esercizi.</p>';
+      $$('#s-elenco [data-letta]').forEach((b) => b.addEventListener('click', async () => {
+        b.disabled = true; await api('segnalazione-letta', { id: Number(b.dataset.letta), letta: b.dataset.v === '1' }); elenca();
+      }));
+    };
+    elenca();
+  }
+
   function strumenti() {
-    $('#vista').innerHTML = '<section class="card" style="margin-bottom:1rem"><header><h2>Segnalazioni di errori</h2><span class="nota" id="s-conta"></span></header><div class="corpo" id="s-elenco"><p class="nota" style="margin:0">Caricamento…</p></div></section>' +
-      '<div class="due pari">' +
+    if ($('#f-attiva') && !rifai) return; // un modulo che si sta compilando resta com'è
+    $('#vista').innerHTML = '<div class="due pari">' +
       '<section class="card"><header><h2>Attiva materie a mano</h2></header><div class="corpo"><form class="modulo" id="f-attiva">' +
       '<p class="nota" style="margin:0">Per chi ha pagato in altro modo. Se lo studente non ha ancora un account, trova le materie appena si registra con questa email.</p>' +
       '<div class="campo"><label for="a-email">Email dello studente</label><input id="a-email" type="email" required placeholder="nome@esempio.it" list="email-note"></div>' +
@@ -2448,64 +2533,17 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       '<p class="nota" style="margin:0">Per chi ha dimenticato la password. La vecchia smette di funzionare e i suoi dispositivi vengono scollegati.</p>' +
       '<div class="campo"><label for="r-email">Email dell’account</label><input id="r-email" type="email" required placeholder="nome@esempio.it" list="email-note"></div>' +
       '<div class="azioni"><button class="bottone" type="submit">Genera password provvisoria</button></div><div id="esito-reset"></div></form></div></section>' +
-      '<section class="card"><header><h2>Promemoria per studiare</h2></header><div class="corpo">' +
-      '<p class="nota" style="margin:0 0 .8rem">Partono da soli, dalle 8 alle 21, a chi non entra da almeno un giorno e da non più di 56: nel primo mese uno al giorno con una pausa ogni 2-3 giorni, poi un giorno sì e uno no. <span id="p-stato"></span></p>' +
-      '<form class="modulo" id="f-promemoria"><div class="campo"><label for="p-email">Invia a uno studente</label><input id="p-email" type="email" required placeholder="nome@esempio.it" list="email-note"></div>' +
-      '<div class="azioni"><button class="bottone" type="submit">Invia il promemoria</button></div><div id="esito-promemoria"></div></form>' +
-      '<div class="azioni" style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--riga)"><button type="button" class="bottone primario" id="p-tutti">Invia a tutti</button></div>' +
-      '<p class="nota" style="margin:.4rem 0 0">A ogni iscritto che non ha disattivato i promemoria, a prescindere dai giorni. Oltre il limite giornaliero gli altri partono dal giorno dopo alle 17:30.</p><div id="esito-tutti"></div></div></section>' +
       '<section class="card"><header><h2>Collegamenti rapidi</h2></header><div class="corpo"><div class="azioni">' +
       '<a class="bottone" href="/admin/vendite-stripe">Stripe · vendite digitali</a><a class="bottone" href="https://vendors.paddle.com/transactions-v2" target="_blank" rel="noopener">Paddle · storico transazioni</a>' +
       '<a class="bottone" href="https://vendors.paddle.com/payouts" target="_blank" rel="noopener">Paddle · pagamenti a te</a>' +
       '<a class="bottone" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a>' +
-      '<a class="bottone" href="/" target="_blank" rel="noopener">Il sito</a></div></div></section></div>';
-    // Segnalazioni dal tasto «Segnala un errore» delle pagine di studio: prima quelle da leggere.
-    const segnalazioni = async () => {
-      const d = await api('segnalazioni').catch(() => null); if (!d || !$('#s-elenco')) return;
-      const da = d.righe.filter((x) => !x.letta).length;
-      $('#s-conta').textContent = d.righe.length ? da + ' da leggere · ' + d.righe.length + ' in tutto' : '';
-      $('#s-elenco').innerHTML = d.righe.length ? '<div class="elenco-m">' + d.righe.slice(0, 60).map((x) =>
-        '<div class="riga-m segnalazione' + (x.letta ? ' letta' : '') + '" style="display:block;opacity:' + (x.letta ? '.55' : '1') + '">' +
-        '<div style="display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap"><a href="' + esc(x.pagina) + '" target="_blank" rel="noopener"><b>' + esc(x.titolo || x.pagina) + '</b></a>' +
-        (x.punto ? '<span class="nota">' + esc(x.punto) + '</span>' : '') + '<span class="nota" style="margin-left:auto">' + dataOra(new Date(x.quando).toISOString()) + '</span></div>' +
-        '<p style="margin:.35rem 0;white-space:pre-wrap">' + esc(x.testo) + '</p>' +
-        '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><span class="nota">' + (x.email ? esc(x.email) : 'senza email') + '</span>' +
-        '<button type="button" class="bottone" style="margin-left:auto" data-letta="' + x.id + '" data-v="' + (x.letta ? 0 : 1) + '">' + (x.letta ? 'Rimetti da leggere' : 'Fatto') + '</button></div></div>').join('') + '</div>'
-        : '<p class="nota" style="margin:0">Nessuna segnalazione. Il tasto «Segnala un errore» è in fondo a teoria, schede ed esercizi.</p>';
-      $$('#s-elenco [data-letta]').forEach((b) => b.addEventListener('click', async () => {
-        b.disabled = true; await api('segnalazione-letta', { id: Number(b.dataset.letta), letta: b.dataset.v === '1' }); segnalazioni();
-      }));
-    };
-    segnalazioni();
+      '</div></div></section></div>';
     $('#f-attiva').addEventListener('submit', async (e) => {
       e.preventDefault(); const email = $('#a-email').value.trim(); const materie = $$('#f-attiva .scelta-m input:checked').map((i) => i.value);
       if (!materie.length) { avviso('Scegli almeno una materia'); return; }
       const r = await api('abilita', { email, materie });
       $('#esito-attiva').innerHTML = '<div class="risultato">' + (r.errore ? esc(r.errore) : 'Fatto: ' + materie.map(breveMateria).join(', ') + ' per <b>' + esc(email) + '</b>. ' + (r.account ? 'Le vede già nel suo account.' : 'Le troverà appena si registra con questa email.')) + '</div>';
       if (!r.errore) { e.target.reset(); carica(true); }
-    });
-    const statoP = async () => {
-      const st = await api('promemoria-stato').catch(() => null); if (!st || !$('#p-stato')) return;
-      $('#p-stato').textContent = st.chiave
-        ? st.attivi + ' iscritti li ricevono · ' + st.inviatiOggi + ' inviati oggi' + (st.inCoda ? ' · ' + st.inCoda + ' in coda' : '') + ' · ancora ' + st.posto + ' possibili oggi.'
-        : 'Invio non attivo: manca la chiave di Resend.';
-      return st;
-    };
-    statoP();
-    $('#f-promemoria').addEventListener('submit', async (e) => {
-      e.preventDefault(); const email = $('#p-email').value.trim();
-      const r = await api('promemoria-prova', { email });
-      $('#esito-promemoria').innerHTML = '<div class="risultato">' + (r.errore ? esc(r.errore) : 'Inviato a <b>' + esc(email) + '</b> con oggetto «' + esc(r.oggetto) + '»' + (r.account ? '.' : ' (nessun account con questa email: dati di esempio).')) + '</div>';
-    });
-    $('#p-tutti').addEventListener('click', async () => {
-      const st = await statoP(); if (!st) return;
-      const oggiN = Math.min(st.posto, st.attivi);
-      if (!(await conferma('Inviare il promemoria a tutti?', st.attivi + ' iscritti lo riceveranno (chi lo ha già ricevuto oggi viene saltato). Oggi ne partono al massimo ' + oggiN + ', gli altri dal giorno dopo alle 17:30.', 'Invia a tutti'))) return;
-      $('#p-tutti').disabled = true;
-      const r = await api('promemoria-tutti', {});
-      $('#p-tutti').disabled = false;
-      $('#esito-tutti').innerHTML = '<div class="risultato" style="margin-top:.7rem">' + (r.errore ? esc(r.errore) : 'Inviati oggi: <b>' + r.inviati + '</b>' + (r.inCoda ? ' · in coda per i prossimi giorni: <b>' + r.inCoda + '</b>' : '') + (r.giaOggi ? ' · già ricevuto oggi: ' + r.giaOggi : '') + '.') + '</div>';
-      statoP();
     });
     $('#f-reset').addEventListener('submit', async (e) => {
       e.preventDefault(); const email = $('#r-email').value.trim();
@@ -2531,17 +2569,30 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   function daHash() {
     const h = location.hash.slice(1);
     const prima = vista;
-    if (h === 'risposte') { schedaEmail = 'risposte'; rifaiEmail = true; }
-    vista = h === 'risposte' ? 'email' : VISTE[h] ? h : 'panoramica';
+    vista = VISTE[h] ? h : 'panoramica';
     if (!D) return;
     disegna();
     if ($('#app').hidden) return;
     if (vista === 'leghe') caricaLeghe();
     else if (prima === 'leghe' && Date.now() - aggiornato >= 180000) carica(true);
   }
-  window.addEventListener('hashchange', daHash);
+  window.addEventListener('hashchange', () => { menuChiuso = false; daHash(); });
+  $('.lato nav').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-area][aria-expanded]');
+    if (!a || a.dataset.area !== areaDi(vista)[0] || $('.lato').getBoundingClientRect().top > 0) return; // al telefono la voce porta alla prima pagina
+    e.preventDefault(); menuChiuso = !menuChiuso; segnaMenu();
+  });
   $$('.segmenti button').forEach((b) => b.addEventListener('click', () => { periodo = Number(b.dataset.giorni); if (D) aggiornaGiorni(); try { localStorage.setItem('dash-giorni', periodo); } catch {} disegna(); }));
-  $('#aggiorna').addEventListener('click', () => { rifaiEmail = vista === 'email'; carica(); });
+  $('#aggiorna').addEventListener('click', () => { rifai = true; carica(); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tutte]'); if (!b) return;
+    const chiave = b.dataset.tutte, chiuso = aperti.delete(chiave), y = window.scrollY;
+    if (!chiuso) aperti.add(chiave);
+    disegna();
+    window.scrollTo(0, y);
+    const torna = () => { const n = $('[data-tutte="' + chiave + '"]'); if (n) { n.focus({ preventScroll: true }); if (chiuso) n.scrollIntoView({ block: 'center' }); } };
+    if (vista === 'segnalazioni') setTimeout(torna, 400); else torna();
+  });
   $('#velo').addEventListener('click', chiudiStudente);
   document.addEventListener('click', (e) => { const r = e.target.closest('tr.cliccabile[data-email], .attivita li[data-email]'); if (r) apriStudente(r.dataset.email); });
   document.addEventListener('keydown', (e) => {
