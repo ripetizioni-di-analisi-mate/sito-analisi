@@ -66,7 +66,7 @@ What time [does the lab open/opens the lab/does the lab opens] on Fridays?
 The technician is in a meeting, [isn't she/doesn't she/hasn't she]?
 `,
  'L’ausiliare porta la marca della terza persona. Il verbo che segue resta alla forma base.|The auxiliary carries the third person ending. The following verb stays in its base form.|El auxiliar lleva la marca de tercera persona. El verbo siguiente conserva la forma base.|Das Hilfsverb markiert die dritte Person. Das folgende Verb bleibt in der Grundform.',
- 'La breve domanda finale riprende il verbo essere della frase affermativa e lo mette alla forma negativa.|The question tag repeats the verb be from the positive statement and makes it negative.|La pregunta final repite el verbo ser de la oración afirmativa en forma negativa.|Das Frageanhängsel übernimmt die Form von be aus dem bejahten Satz und verneint sie.')
+ 'La breve domanda finale riprende il verbo essere della frase affermativa e lo mette alla forma negativa.|The question tag repeats the verb be from the positive statement and makes it negative.|La pregunta final retoma la forma «is» del verbo inglés «be» y la convierte en la negativa «isn’t».|Das Frageanhängsel übernimmt die Form von be aus dem bejahten Satz und verneint sie.')
 
  unita('tempo','Eventi conclusi, durata e anteriorità|Finished events, duration and prior actions|Hechos concluidos, duración y anterioridad|Abschluss, Dauer und Vorzeitigkeit','passato perfect linea-tempo',`
 Yesterday I [took/take/taken] the tram.

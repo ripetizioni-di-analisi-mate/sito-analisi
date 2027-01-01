@@ -125,7 +125,7 @@ export default function(b) {
 
   parte('tempo','Durata, ordine e portata|Duration, sequence and scope|Duración, orden y alcance|Dauer, Reihenfolge und Geltung',['ambito','cronologia']);
   brano(
-    'I commissari leggono tutti i progetti entro giovedì. / Solo dopo la lettura completa si apre il confronto. / Il confronto dura due giorni consecutivi. / Alcuni autori vengono poi convocati per chiarimenti. / Il verbale finale esce dopo gli incontri. | The panel reads all proposals by Thursday. / Discussion starts only after all have been read. / It lasts two consecutive days. / Some authors are then invited to clarify points. / The final report follows the meetings. | El comité lee todas las propuestas a más tardar el jueves. / El debate solo comienza tras la lectura completa. / Dura dos días seguidos. / Después se cita a algunos autores para aclaraciones. / El acta final se publica tras los encuentros. | Die Jury liest bis einschließlich Donnerstag alle Entwürfe. / Erst danach beginnt die Diskussion. / Sie findet an zwei direkt folgenden Tagen statt. / Dann werden einige Autoren zu Rückfragen eingeladen. / Das Schlussprotokoll erscheint nach den Gesprächen.',
+    'I commissari leggono tutti i progetti entro giovedì. / Solo dopo la lettura completa si apre il confronto. / Il confronto dura due giorni consecutivi. / Alcuni autori vengono poi convocati per chiarimenti. / Il verbale finale esce dopo gli incontri. | The panel reads all proposals by Thursday. / Discussion starts only after all have been read. / It lasts two consecutive days. / Some authors are then invited to clarify points. / The final report follows the meetings. | El comité lee todas las propuestas a más tardar el jueves. / El debate solo comienza tras la lectura completa. / Dura dos días seguidos. / Después se cita a algunos autores para aclaraciones. / El acta final se publica tras los encuentros. | Die Jury muss alle Entwürfe spätestens am Donnerstag gelesen haben. / Erst nach Abschluss der Lektüre beginnt die Diskussion. / Sie dauert zwei aufeinanderfolgende Tage. / Dann werden einige Autoren zu Rückfragen eingeladen. / Das Schlussprotokoll erscheint nach den Gesprächen.',
     [
       [1,'Termine ultimo di lettura|Reading deadline|Plazo de lectura|Lesefrist'],
       [3,'Durata della discussione|Discussion length|Duración del debate|Dauer der Diskussion'],
@@ -189,7 +189,7 @@ export default function(b) {
     [
       [1,'Gruppi confrontati|Groups compared|Grupos comparados|Verglichene Gruppen'],
       [2,'Risultato per unità di area|Yield per unit area|Resultado por superficie|Ertrag je Fläche'],
-      [4,'Origine della scelta di installare vasche|Who chooses to install tanks|Responsabilidad de la instalación|Entscheidung über die Tanks'],
+      [4,'Origine della scelta di installare vasche|Who chooses to install tanks|Quién decide si se instalan los depósitos|Entscheidung über die Tanks'],
       [3,'Spiegazione alternativa legata al lavoro|Alternative explanation involving labour|Explicación alternativa ligada al trabajo|Alternative Erklärung durch Arbeitsaufwand'],
       ['=5','Gli autori raccomandano prudenza.|The authors recommend caution.|Los autores aconsejan prudencia.|Die Autoren raten zu Vorsicht.'],
       ['-4','I ricercatori distribuiscono le vasche a sorte.|Researchers assign tanks at random.|Los investigadores sortean los depósitos.|Die Forschenden teilen die Tanks per Los zu.'],
