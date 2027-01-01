@@ -7,6 +7,7 @@ import { DOMANDE_SESSIONE, PUNTI } from '../../data/livelli';
 
 const CHIAVE = 'tutorial-sito';
 const VISTO = 'tutorial-visto';
+const CONTATO = 'tutorial-contato';
 const rad = document.documentElement;
 const codice = document.getElementById('tutorial-regole')?.dataset.lingua;
 const lingua = codice === 'en' || codice === 'es' ? codice : 'it';
@@ -20,6 +21,21 @@ const lieve = matchMedia('(prefers-reduced-motion: reduce)');
 
 const leggi = () => { try { return JSON.parse(sessionStorage.getItem(CHIAVE)); } catch { return null; } };
 const salva = (s) => { try { s ? sessionStorage.setItem(CHIAVE, JSON.stringify(s)) : sessionStorage.removeItem(CHIAVE); } catch { /* senza memoria la guida resta nella pagina */ } };
+
+// Conteggi anonimi per la dashboard (elenco in src/data/tutorial-conteggi.mjs). Gli account GM li scarta il server;
+// le prove con ?tutorial=… non si contano.
+let origine = 'sola'; // come si è aperta la finestra: 'sola', 'indice' oppure 'prova'
+function conta(evento, s) {
+  if ((s?.origine || origine) === 'prova') return;
+  const m = s ? (s.daHome ? 'home' : s.materia) : materiaDellaPagina()?.materia || 'home';
+  try { navigator.sendBeacon?.('/api/evento', new Blob([JSON.stringify({ e: `tu-${evento}`, m })], { type: 'application/json' })); } catch { /* il conteggio non ferma la guida */ }
+}
+// Una volta per giro: tornando indietro o ricaricando la pagina la stessa tappa non si conta di nuovo.
+function contaUnaVolta(evento, s) {
+  if ((s.contate ||= []).includes(evento)) return;
+  s.contate.push(evento); salva(s);
+  conta(evento, s);
+}
 
 const ICONE = {
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -164,8 +180,14 @@ function mostraScheda(classe, html) {
 
 // ---------- Apertura ----------
 const FOTO = '<img class="tu-foto" src="/chi-sono/carmine-320.webp" width="72" height="72" alt="" />';
-export function apri(versione = 'a') {
+export function apri(versione = 'a', come = 'sola') {
   const m = materiaDellaPagina();
+  origine = come;
+  if (come === 'sola') {
+    let contato = false;
+    try { contato = Boolean(localStorage.getItem(CONTATO)); localStorage.setItem(CONTATO, '1'); } catch { /* senza memoria si conta ogni volta */ }
+    if (!contato) conta('mostrato');
+  }
   creaScena(); togliLuce();
   if (versione === 'b' && !m) return scegliArea();
   if (versione === 'c') {
@@ -228,8 +250,8 @@ function avvia(scelta) {
   const m = materiaDellaPagina();
   const daHome = !m && !scelta;
   const s = m ? { ...m } : scelta ? { ...scelta } : { materia: MATERIA_ESEMPIO, nome: nomeInHome(MATERIA_ESEMPIO), capitolo: CAPITOLO_ESEMPIO[MATERIA_ESEMPIO] };
-  s.daHome = daHome; s.scelta = Boolean(m || scelta); s.n = 0; s.saltate = [];
-  salva(s); vai(s, 1);
+  s.daHome = daHome; s.scelta = Boolean(m || scelta); s.n = 0; s.saltate = []; s.origine = origine;
+  salva(s); conta(origine === 'indice' ? 'avviato-indice' : 'avviato', s); vai(s, 1);
 }
 const nomeInHome = (slug) => document.querySelector(`li[data-materia="${slug}"] h3`)?.textContent.trim() || L.esempio;
 
@@ -260,6 +282,7 @@ function vai(s, verso = 1) {
     return vai(s, verso);
   }
   attuale = { t, s, libera: t.libera };
+  contaUnaVolta(`t-${t.id}`, s);
   mostraScheda('tappa', `${TASTO_X}
     <p class="tu-conto"><span class="tu-segni" aria-hidden="true">${tappe.map((_, i) => `<i class="${i <= s.n ? 'fatto' : ''}"></i>`).join('')}</span>${s.n + 1} ${L.di} ${tappe.length}</p>
     <h2 id="tu-titolo" tabindex="-1">${testo(t.titolo)}</h2>${t.figura || ''}
@@ -368,6 +391,7 @@ function finale(s) {
   if (qui() !== `/${s.materia}`) return cambiaPagina(`/${s.materia}`);
   creaScena(); togliLuce();
   ripristinaPassi(s);
+  contaUnaVolta('finale', s);
   try { localStorage.setItem(VISTO, String(Date.now())); } catch { /* niente */ }
   scrollTo({ top: 0, behavior: 'instant' });
   const p = document.querySelector('.pm-ap');
@@ -380,15 +404,18 @@ function finale(s) {
   mostraScheda('apertura tu-finale', `${TASTO_X}
     <h2 id="tu-titolo" tabindex="-1">${L.comincia} ${testo(materiaDellaPagina()?.nome || s.nome)}</h2>
     <p>${daAprire ? testo(p.querySelector('p').textContent.trim()) : collegato() ? L.accesso : L.gratis}</p>
-    <a class="tu-si" href="${testo(inizio)}" data-tu="fine">${L.primo}${icona('avanti')}</a>
-    <div class="tu-altri">${copre ? `<a href="${testo(copre)}" data-tu="fine">${icona('foglio')}${L.copre}</a>` : ''}
-      <a href="${home}#materie-home" data-tu="fine">${icona('griglia')}${L.altra}</a></div>`);
+    <a class="tu-si" href="${testo(inizio)}" data-tu="fine" data-conta="primo">${L.primo}${icona('avanti')}</a>
+    <div class="tu-altri">${copre ? `<a href="${testo(copre)}" data-tu="fine" data-conta="copre">${icona('foglio')}${L.copre}</a>` : ''}
+      <a href="${home}#materie-home" data-tu="fine" data-conta="altra">${icona('griglia')}${L.altra}</a></div>`);
 }
 
 // ---------- Comandi ----------
 function chiudi(avvisa = true) {
   const s = leggi();
   const inApertura = !s;
+  // `avvisa` è falso solo per i tasti della schermata finale, contati a parte.
+  if (avvisa && s) conta(`x-${attuale?.t.id || 'finale'}`, s);
+  else if (avvisa && origine === 'sola') conta('non-ora');
   ripristinaPassi(s);
   if (s?.passiAccesi) { const c = document.querySelector('[data-passi]'); if (c?.checked) { c.checked = false; c.dispatchEvent(new Event('change')); } }
   salva(null);
@@ -411,7 +438,7 @@ function alClic(e) {
     case 'materia': return avvia({ materia: b.dataset.materia, nome: b.dataset.nome, capitolo: CAPITOLO_ESEMPIO[b.dataset.materia] });
     case 'avanti': return vai({ ...s, n: s.n + 1 }, 1);
     case 'indietro': return vai({ ...s, n: Math.max(0, s.n - 1) }, -1);
-    case 'fine': return chiudi(false);
+    case 'fine': conta(b.dataset.conta, s); return chiudi(false);
   }
 }
 function alTasto(e) {

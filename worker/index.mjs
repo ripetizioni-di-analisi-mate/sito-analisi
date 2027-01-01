@@ -30,6 +30,7 @@ import { anteprimaFinanziaria } from '../src/data/finanziaria.mjs';
 import { anteprimaStatistica } from '../src/data/statistica.mjs';
 import PREZZI from '../src/data/prezzi.json';
 import { schedeLibere } from '../src/data/schede-libere.mjs';
+import { eventoTutorial } from '../src/data/tutorial-conteggi.mjs';
 import { conAccount, SEZIONI_FORMULARIO_LIBERE } from '../src/data/con-account.mjs';
 import { paginaAdmin } from './admin.mjs';
 import { creaColonneSospensione, sospendiAccount, messaggioSospeso, pulisciMotivo } from './sospensione.mjs';
@@ -675,6 +676,7 @@ export class Archivio {
           ricaviCampagne: perPeriodo((g) => riepilogoCampagne(this, g)),
           studioGuidato: this.righe(`SELECT giorno, evento, materia, n FROM eventi WHERE (evento LIKE 'sg-%' OR evento = 'ap-clic') ORDER BY giorno`),
           guidaEsame: this.righe(`SELECT giorno, evento, materia, n FROM eventi WHERE evento LIKE 'pe-%' ORDER BY giorno`),
+          tutorial: this.righe(`SELECT giorno, evento, materia, n FROM eventi WHERE evento LIKE 'tu-%' ORDER BY giorno`),
           // download dei PDF (post di Instagram e formulari), contati dal 07/12/2026: per giorno e, a parte, il totale da sempre
           download: this.righe(`SELECT giorno, evento, materia, n FROM eventi WHERE evento IN ('pdf-post', 'pdf-formulario') ORDER BY giorno`),
           downloadTotali: this.righe(`SELECT evento, materia, SUM(n) AS n FROM eventi WHERE evento IN ('pdf-post', 'pdf-formulario') GROUP BY evento, materia`),
@@ -1441,6 +1443,13 @@ export default {
       // Guida per l'esame: «pe-…» (guida aperta, schermate raggiunte, risultato, «Sì, lo voglio», pagamento, invito).
       const guidaEsame = typeof e === 'string' && Object.hasOwn(PREZZI, m)
         && /^pe-(aperto|da-orientamento|guida|accesso|acquisto|invito|invito-si|invito-no|f-(corso|data|prova|programma|scuola|basi|studio|capitoli|tempo))$/.test(e);
+      // Tutorial del sito: «tu-…», con la materia da cui è partito oppure «home». Gli account GM non si contano.
+      if (ua && !ROBOT.test(ua) && eventoTutorial(e) && typeof m === 'string' && (m === 'home' || MATERIE.some((x) => x.attiva && x.slug === m))) {
+        ctx.waitUntil((async () => {
+          if (leggiCookie(req, 'sessione') && (await utenteCollegato(env, req))?.gm) return;
+          await aDO(env, '/evento', { giorno: new Date().toISOString().slice(0, 10), evento: e, materia: m });
+        })().catch(() => {}));
+      }
       if (ua && !ROBOT.test(ua) && (e === 'fine-anteprima' || e === 'tasto' || e === 'sg-clic' || e === 'ap-clic' || guidaEsame) && materiaValida) {
         ctx.waitUntil(aDO(env, '/evento', { giorno: new Date().toISOString().slice(0, 10), evento: e, materia: m }).catch(() => {}));
       }

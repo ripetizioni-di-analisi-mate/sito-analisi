@@ -37,13 +37,13 @@ const linguaGuida = lingua === 'en' || lingua === 'es' ? lingua : 'it';
     const [guida] = await Promise.all([import('../scripts/tutorial/tutorial.mjs'), foglio]);
     return guida;
   };
-  const apri = async (versione = regole.apertura) => (await carica()).apri(versione);
+  const apri = async (versione = regole.apertura, come = 'sola') => (await carica()).apri(versione, come);
 
   const prova = new URLSearchParams(location.search).get('tutorial');
   if (leggi(sessionStorage, 'tutorial-sito')) {
     void carica().then((g) => g.riprendi()).catch(() => rad.classList.remove('tutorial-attesa'));
   } else if (prova && /^[abc]$/.test(prova)) {
-    void apri(prova);
+    void apri(prova, 'prova');
   } else if (regole.chi !== 'nessuno' && !leggi(localStorage, 'tutorial-visto')
     && (percorso === home || document.querySelector('[data-programma-materia]'))) {
     // Prima la scelta sui cookie, poi il tutorial; mai sopra un'altra finestra.
@@ -72,7 +72,7 @@ const linguaGuida = lingua === 'en' || lingua === 'es' ? lingua : 'it';
     e.preventDefault();
     // Al telefono la voce sta nel cassetto dell'Indice, che coprirebbe il tutorial.
     a.closest('dialog')?.close();
-    void apri();
+    void apri(undefined, 'indice');
   });
   document.addEventListener('tutorial-chiuso', () => {
     if (!document.querySelector('.indice-tutorial:not([hidden])')) return;

@@ -12,6 +12,7 @@ const ICONE = {
   vendite: '<path d="M17.5 6.5A7 7 0 1 0 17.5 17.5"/><path d="M4 10.5h9M4 13.5h9"/>',
   traffico: '<path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/>',
   guida: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',
+  tutorial: '<circle cx="12" cy="12" r="8.5"/><path d="m10 8.6 5.2 3.4-5.2 3.4z"/>',
   email: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
   strumenti: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7V20h3.3l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.4-.6-.6-2.4z"/>',
   aggiorna: '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/>',
@@ -26,7 +27,7 @@ const icona = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" st
 
 export function paginaAdmin(aPagamento, materie, lingua = 'it') {
   const info = materie.map((m) => ({ slug: m.slug, titolo: m.titolo, breve: m.breve, colore: m.colore, prezzo: m.prezzo, argomenti: Object.fromEntries(m.argomenti.map((a) => [a.slug, a.breve])) }));
-  const viste = [['panoramica', 'Panoramica'], ['studenti', 'Studenti'], ['leghe', 'Leghe'], ['vendite', 'Vendite'], ['traffico', 'Traffico'], ['guida', 'Guida per l’esame'], ['email', 'Email e risposte'], ['post', 'Post in attesa'], ['strumenti', 'Strumenti']];
+  const viste = [['panoramica', 'Panoramica'], ['studenti', 'Studenti'], ['leghe', 'Leghe'], ['vendite', 'Vendite'], ['traffico', 'Traffico'], ['guida', 'Guida per l’esame'], ['tutorial', 'Tutorial'], ['email', 'Email e risposte'], ['post', 'Post in attesa'], ['strumenti', 'Strumenti']];
   // «Email e risposte» (27/12/2026): una voce sola con tre linguette, Messaggi, Registro degli invii e Risposte.
   const nav = viste.map(([id, t]) => `<a href="#${id}" data-vista="${id}">${icona(id)}<span>${t}</span>${id === 'email' ? '<b class="da-leggere" id="posta-nuove" hidden></b>' : ''}</a>`).join('');
   return `<!doctype html><html lang="${lingua === 'en' ? 'en' : 'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -443,7 +444,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const nf = new Intl.NumberFormat('it-IT');
   const eur = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
-  const VISTE = { panoramica: 'Panoramica', studenti: 'Studenti', leghe: 'Leghe', vendite: 'Vendite', traffico: 'Traffico', guida: 'Guida per l’esame', email: 'Email e risposte', post: 'Post in attesa', strumenti: 'Strumenti' };
+  const VISTE = { panoramica: 'Panoramica', studenti: 'Studenti', leghe: 'Leghe', vendite: 'Vendite', traffico: 'Traffico', guida: 'Guida per l’esame', tutorial: 'Tutorial', email: 'Email e risposte', post: 'Post in attesa', strumenti: 'Strumenti' };
   const COL = { acc: 'var(--acc)', avviso: 'var(--avviso)', su: 'var(--su)', ink3: 'var(--ink-3)' };
   const COLORI_FONTI = { Instagram: 'var(--c6)', Google: '#4285f4', 'Diretto o app': '#8b9593', WhatsApp: '#25a35a', Facebook: '#1877f2', TikTok: '#111', Bing: '#00809d',
     [FONTI_CHATGPT.organico]: '#10a37f', [FONTI_CHATGPT.ads]: '#3b5f8f', [FONTI_CHATGPT.incerto]: '#a8762b' };
@@ -589,6 +590,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     // Download dei PDF: nome = uno o più eventi separati da «|» (es. 'pdf-post|pdf-formulario')
     if (nome.startsWith('pdf-')) { const ev = nome.split('|'); const c = {}; (D.download || []).forEach((r) => { if (ev.includes(r.evento)) c[r.giorno] = (c[r.giorno] || 0) + r.n; }); return g.map((d) => c[d] || 0); }
     if (nome.startsWith('pe-')) { const c = {}; (D.guidaEsame || []).forEach((r) => { if (r.evento === nome) c[r.giorno] = (c[r.giorno] || 0) + r.n; }); return g.map((d) => c[d] || 0); }
+    // Tutorial del sito: uno o più eventi «tu-…» separati da «|»
+    if (nome.startsWith('tu-')) { const ev = nome.split('|'); const c = {}; (D.tutorial || []).forEach((r) => { if (ev.includes(r.evento)) c[r.giorno] = (c[r.giorno] || 0) + r.n; }); return g.map((d) => c[d] || 0); }
     if (nome.startsWith('sg-') || nome === 'ap-clic') { const ev = nome.split('|'); const c = {}; (D.studioGuidato || []).forEach((r) => { if (ev.includes(r.evento)) c[r.giorno] = (c[r.giorno] || 0) + r.n; }); return g.map((d) => c[d] || 0); }
     const conta = (lista, campo) => { const c = {}; lista.forEach((x) => { if (x) { const k = x.slice(0, 10); c[k] = (c[k] || 0) + 1; } }); return g.map((d) => c[d] || 0); };
     switch (nome) {
@@ -737,7 +740,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     for (const b of [barra, barra && barra.parentElement]) if (b && attiva && b.scrollWidth > b.clientWidth + 4) b.scrollLeft += attiva.getBoundingClientRect().left - b.getBoundingClientRect().left - (b.clientWidth - attiva.offsetWidth) / 2;
     $$('.segmenti button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.giorni) === periodo)));
     $('.segmenti').hidden = vista === 'strumenti' || vista === 'leghe' || vista === 'email' || vista === 'post';
-    ({ panoramica, studenti, leghe, vendite, traffico, guida, email, post, strumenti })[vista]();
+    ({ panoramica, studenti, leghe, vendite, traffico, guida, tutorial, email, post, strumenti })[vista]();
     segnaAggiornato();
   }
 
@@ -929,6 +932,57 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
         '</tbody></table></div>' : '<div class="vuoto">Nessun dato nel periodo. Il conteggio parte dal 30 novembre.</div>') +
       '<div class="corpo"><p class="nota">Conteggi anonimi: ogni voce si conta una volta per pagina aperta, gli account GM non vengono contati. «Passati al pagamento» indica chi ha premuto il tasto che porta alla pagina di acquisto; gli acquisti conclusi si leggono in Vendite.</p></div></section>';
     grafico($('#g-guida'), g, serieG, { id: 'gui', titolo: 'Guide aperte e risultati dell’analisi', altezza: 210 });
+  }
+  // Tutorial del sito (conteggi anonimi dal 01/01/2027, eventi «tu-…», elenco in src/data/tutorial-conteggi.mjs):
+  // quante finestre si sono aperte, quanti avviano, a quale tappa lo chiudono, quanti arrivano alla fine.
+  function tutorial() {
+    const g = elencoGiorni(giorni);
+    const conta = (ev) => somma(serie(ev, giorni)), prima = (ev) => somma(serie(ev, giorni, giorni));
+    const k = (titolo, ev, colore, sotto) => kpi(titolo, nf.format(conta(ev)), conta(ev), prima(ev), serie(ev, giorni), colore).replace('</b>', '</b><span class="delta pari">' + sotto + '</span>');
+    const perc = (a, b) => (b ? Math.round((a / b) * 100) + '%' : '—');
+    const AVVIATI = 'tu-avviato|tu-avviato-indice';
+    const TAPPE = [['materie', 'Le materie (dalla home)'], ['capitolo', 'Il capitolo'], ['svolti', 'Esercizi svolti'], ['domande', 'Domande a tempo'], ['guidato', 'Studio guidato'], ['esame', 'Prove d’esame'], ['spazio', 'Spazio personale']];
+    const CHIUSI = TAPPE.map((t) => 'tu-x-' + t[0]).join('|');
+    const mostrati = conta('tu-mostrato'), avviati = conta(AVVIATI), fine = conta('tu-finale'), chiusi = conta(CHIUSI);
+    // La tappa «Le materie» c'è solo per chi parte dalla home: la sua percentuale si calcola su quelli.
+    const daHome = (D.tutorial || []).reduce((t, x) => t + (x.materia === 'home' && x.giorno >= g[0] && AVVIATI.split('|').includes(x.evento) ? x.n : 0), 0);
+    const passi = TAPPE.map((t) => [t[1], conta('tu-t-' + t[0]), conta('tu-x-' + t[0]), t[0] === 'materie' ? daHome : avviati]).concat([['Schermata finale', fine, 0, avviati]]);
+    const scala = '<div class="imbuto lungo">' + passi.map((x) => '<div class="passo"><span>' + x[0] + (x[2] ? '<small style="display:block;color:var(--ink-3)">' + nf.format(x[2]) + (x[2] === 1 ? ' chiuso qui' : ' chiusi qui') + '</small>' : '') + '</span><b>' + nf.format(x[1]) + '</b><span class="perc">' + (x[3] ? perc(x[1], x[3]) : '') + '</span><div class="fascia"><div style="width:' + Math.max(0.8, Math.min(100, (x[1] / Math.max(1, x[3])) * 100)) + '%"></div></div></div>').join('') + '</div>';
+    const r = {};
+    const COLONNE = { 'tu-mostrato': 'mostrati', 'tu-avviato': 'avviati', 'tu-avviato-indice': 'avviati', 'tu-finale': 'fine', 'tu-primo': 'primo', 'tu-copre': 'copre', 'tu-altra': 'altra' };
+    (D.tutorial || []).forEach((x) => {
+      const c = COLONNE[x.evento];
+      if (x.giorno < g[0] || !c) return;
+      (r[x.materia] ??= { m: x.materia, mostrati: 0, avviati: 0, fine: 0, primo: 0, copre: 0, altra: 0 })[c] += x.n;
+    });
+    const righe = Object.values(r).sort((a, b) => b.mostrati - a.mostrati || b.avviati - a.avviati);
+    const tot = righe.reduce((t, x) => { for (const c in t) t[c] += x[c]; return t; }, { mostrati: 0, avviati: 0, fine: 0, primo: 0, copre: 0, altra: 0 });
+    const cella = (n) => '<td class="destra num">' + nf.format(n) + '</td>';
+    const riga = (nome, x) => '<tr><td>' + nome + '</td>' + cella(x.mostrati) + cella(x.avviati) + cella(x.fine) + cella(x.primo) + cella(x.copre) + cella(x.altra) + '</tr>';
+    const serieT = [{ nome: 'Avviati', valori: serie(AVVIATI, giorni), colore: 'var(--c3)', barre: true }, { nome: 'Arrivati alla fine', valori: serie('tu-finale', giorni), colore: 'var(--c4)', barre: true }];
+    $('#vista').innerHTML =
+      '<div class="kpi-riga">' +
+      k('Finestre mostrate', 'tu-mostrato', 'var(--c2)', 'aperte da sole, una volta per browser') +
+      k('Tutorial avviati', AVVIATI, 'var(--c3)', perc(conta('tu-avviato'), mostrati) + ' delle finestre · ' + nf.format(conta('tu-avviato-indice')) + ' dall’indice') +
+      k('Arrivati alla fine', 'tu-finale', 'var(--c4)', perc(fine, avviati) + ' degli avviati') +
+      k('Chiusi a metà', CHIUSI, 'var(--c5)', perc(chiusi, avviati) + ' degli avviati, con la X') +
+      k('Non avviati', 'tu-non-ora', 'var(--acc)', perc(conta('tu-non-ora'), mostrati) + ' delle finestre, X o «Non ora»') +
+      '</div>' +
+      '<div class="due"><section class="card"><header><h2>Dove arrivano</h2><span class="nota">tappe viste · % degli avviati</span></header><div class="corpo">' + scala + '</div></section>' +
+      '<section class="card"><header><h2>Avviati e arrivati alla fine</h2><span class="nota">al giorno</span></header>' + legenda(serieT) + '<div class="corpo"><div class="grafico" id="g-tutorial"></div></div></section></div>' +
+      '<section class="card" style="margin-bottom:1rem"><header><h2>Da dove parte</h2><span class="nota">' + testoPeriodo() + ' · conteggi dal 1° gennaio 2027</span></header>' +
+      (righe.length ? '<div class="tabella"><table><thead><tr><th>Pagina</th>' +
+        '<th class="destra" title="Finestre che si sono aperte da sole">Finestre</th>' +
+        '<th class="destra" title="Hanno premuto «Avvia il tutorial»">Avviati</th>' +
+        '<th class="destra" title="Arrivati alla schermata finale">Alla fine</th>' +
+        '<th class="destra" title="Nella schermata finale hanno premuto «Inizia dal primo capitolo»">Primo capitolo</th>' +
+        '<th class="destra" title="Nella schermata finale hanno premuto «Il sito copre il tuo esame?»">Copre l’esame</th>' +
+        '<th class="destra" title="Nella schermata finale hanno premuto «Scegli un’altra materia»">Altra materia</th></tr></thead><tbody>' +
+        righe.map((x) => riga(x.m === 'home' ? 'Home' : '<i class="punto" style="background:' + ((M[x.m] || {}).colore || 'var(--ink-3)') + '"></i> ' + esc(nomeMateria(x.m)), x)).join('') +
+        (righe.length > 1 ? riga('<b>Totale</b>', tot) : '') +
+        '</tbody></table></div>' : '<div class="vuoto">Nessun dato nel periodo. Il conteggio parte dal 1° gennaio 2027.</div>') +
+      '<div class="corpo"><p class="nota">Conteggi anonimi, anche dalle pagine in inglese e in spagnolo; gli account GM non vengono contati. Chi lascia la pagina senza premere la X non risulta fra i chiusi: si vede dalla tappa in cui il numero scende. Una tappa che la materia non ha viene saltata.</p></div></section>';
+    grafico($('#g-tutorial'), g, serieT, { id: 'tut', titolo: 'Tutorial avviati e arrivati alla fine', altezza: 210 });
   }
   function imbuto(vis, isc, pag) {
     const max = Math.max(1, vis, isc, pag);
