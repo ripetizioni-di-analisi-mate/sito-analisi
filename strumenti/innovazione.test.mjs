@@ -45,10 +45,10 @@ function banco(t, risposte = []) {
     return r === undefined ? new Response('{}', { status: 500 }) : Response.json({ content: [{ type: 'text', text: r }], usage: { input_tokens: 1000, output_tokens: 100 } });
   };
   const env = { ANTHROPIC_API_KEY: 'finta' };
-  const inn = async (azione, corpo = {}, { da = origine, admin = true } = {}) => {
+  const inn = async (azione, corpo = {}, { da = origine, admin = true, prendi=fetchFn, cambioFn=fetch } = {}) => {
     const attese = [];
     const r = await gestisciInnovazione(new Request(origine + '/admin/innovazione?azione=' + azione, { method: 'POST', headers: { 'content-type': 'application/json', origin: da }, body: JSON.stringify(corpo) }), env,
-      { waitUntil: (x) => attese.push(x) }, { aDO, fetchFn, leggiCookie: () => (admin ? 'x' : null), leggiToken: async () => ({ admin: true }) });
+      { waitUntil: (x) => attese.push(x) }, { aDO, fetchFn:prendi, cambioFn, leggiCookie: () => (admin ? 'x' : null), leggiToken: async () => ({ admin: true }) });
     await Promise.all(attese);
     return { stato: r.status, ...(await r.json()) };
   };
@@ -116,7 +116,7 @@ test('agente nuovo: lo propone solo Vito ed entra in squadra solo con il sì', a
   await b.aDO('/inn-giro', { file: 'f1', giro: { proposte: [idea('n1', { nuovoAgente }), idea('n2', { agente: 'Vito', nuovoAgente: { ...nuovoAgente, nome: 'Marco' } }), idea('n3', { agente: 'Vito', nuovoAgente }), idea('n4', { agente: 'Vito', nuovoAgente })],
     lavoro: [{ agente: 'Irene', fatto: 'non c’è ancora' }] } });
   let d = await b.inn('elenco');
-  assert.deepEqual(d.proposte.map((p) => p.id).sort(), ['n3', 'n4']); assert.equal(d.squadra.length, 13); assert.ok(d.squadra.some(x=>x.nome==='Enrico')); assert.equal(d.lavoro.length, 0);
+  assert.deepEqual(d.proposte.map((p) => p.id).sort(), ['n3', 'n4']); assert.equal(d.squadra.length, 14); assert.ok(d.squadra.some(x=>x.nome==='Enrico')); assert.equal(d.lavoro.length, 0);
   assert.equal((await b.inn('decidi', { id: 'n3', esito: 'si' })).stato, 200);
   assert.equal((await b.inn('decidi', { id: 'n4', esito: 'si' })).stato, 409, 'nome già in squadra');
   await b.aDO('/inn-giro', { file: 'f2', giro: { proposte: [idea('i1', { agente: 'Irene', stato: 'coda' })] } });
@@ -271,7 +271,7 @@ test('2.0 · il pannello mantiene le idee precedenti e apre tutte le azioni solt
   await b.aDO('/inn-giro',{file:'inizio',giro:{proposte:[idea('vecchia')]}});
   const d=await b.inn('elenco');
   assert.equal(d.centro.versione,'2.0');
-  assert.equal(d.centro.valutazioni.length,13);
+  assert.equal(d.centro.valutazioni.length,14);
   assert.equal(d.proposte.length,1);
   assert.equal(d.centro.priorita[0].id,'vecchia');
   for(const a of ['sincronizza','ciclo','fonte','ricerca','rimuovi-fonte','studia','incarico','artefatto','completa','risultato','proponi','stato','layout']){
@@ -383,6 +383,87 @@ test('2.0 · fonti molto lunghe o troncate preservano il lavoro di Enrico e non 
   assert.doesNotMatch(estratti,/@|[az]{50}/);
   assert.ok(performance.now()-inizio<3000);
 });
+
+const richiestaIA={id:'a',agente:'OpenAI',richiesta:'Verifica i dati.'};
+const configurazioneIA=async t=>{
+  const b=banco(t);
+  await b.aDO('/inn-giro',{file:'origine-ia',giro:{proposte:[idea('a',{titolo:'Studio guidato',prova:'Metti a confronto due periodi'})]}});
+  b.env.OPENAI_API_KEY='chiave-di-prova';
+  return b;
+};
+const esitoAI=(extra={})=>Response.json({
+  model:'gpt-6.2-sol',status:'completed',service_tier:'default',
+  usage:{input_tokens:4000,output_tokens:200,input_tokens_details:{cached_tokens:1000,cache_write_tokens:1000,cache_write_tokens_details:{ttl_30m_tokens:700,ttl_12h_tokens:300}}},
+  output:[{type:'reasoning',summary:[]},{type:'message',role:'assistant',content:[{type:'output_text',text:'Misurare le conclusioni separando ospiti e iscritti.'}]}],...extra
+});
+test('OpenAI · senza chiave si vede il contatore ma nessun tentativo o ripiego su Claude',async t=>{
+  const b=await configurazioneIA(t); delete b.env.OPENAI_API_KEY;
+  const x=await b.inn('elenco');
+  assert.equal(x.centro.openai.configurato,false);
+  assert.equal(x.centro.openai.percentualeEur,0);
+  assert.equal(x.squadra.filter(a=>a.nome==='OpenAI').length,1);
+  assert.match((await b.inn('incarico',richiestaIA)).errore,/collegare/);
+  assert.equal(b.chieste.length,0);
+  assert.equal((await b.aDO('/inn-elenco')).centro.incarichi.length,0);
+});
+test('OpenAI · unico invio esplicito, solo scheda e misure, ricalcolo in USD e in euro e nessuna decisione',async t=>{
+  const b=await configurazioneIA(t),oggi=new Date().toISOString().slice(0,10);
+  const cambioFn=async url=>{
+    assert.equal(url,'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml');
+    return new Response("<Cube><Cube time='"+oggi+"'><Cube currency='USD' rate='1.25'/></Cube></Cube>");
+  };
+  await b.inn('elenco',{},{cambioFn});
+  await b.aDO('/inn-profilo',{gusti:'Memoria riservata'});
+  await b.aDO('/inn-scrivi',{id:'a',chi:'Carmine',testo:'Conversazione riservata'});
+  const richieste=[];
+  const prendi=async(url,opt)=>{richieste.push({url,opt});return esitoAI()};
+  const x=await b.inn('incarico',{...richiestaIA,richiesta:'Valuta test@esempio.org sk-segreto +39 3331234567.'},{prendi});
+  assert.equal(x.stato,'Completato');assert.match(x.messaggio,/ospiti/);
+  assert.equal(richieste.length,1);
+  const {url,opt}=richieste[0],corpo=JSON.parse(opt.body);
+  assert.equal(url,'https://api.openai.com/v1/responses');assert.equal(opt.redirect,'error');
+  assert.equal(opt.headers.authorization,'Bearer chiave-di-prova');
+  assert.equal(corpo.store,false);assert.equal(corpo.model,'gpt-6.2-sol');assert.equal(corpo.max_output_tokens,1600);
+  assert.equal(corpo.tools,undefined);assert.match(corpo.input,/Studio guidato/);
+  assert.doesNotMatch(opt.body,/riservata|segreto|esempio.org|3331234567|chiave-di-prova/);
+  const d=await b.inn('elenco'), c=d.centro.openai;
+  assert.equal(d.proposte[0].stato,'decidere');assert.equal(c.configurato,true);
+  assert.equal(c.chiamate,1);assert.equal(c.entrata,4000);assert.equal(c.uscita,200);
+  assert.equal(c.usd,0.00935);assert.ok(Math.abs(c.eur-0.00748)<1e-10);
+  assert.ok(Math.abs(c.percentualeEur-0.001496)<1e-10);assert.ok(Math.abs(c.percentualeUsd-0.00187)<1e-10);
+  assert.equal(d.messaggi.at(-1).chi,'OpenAI');assert.equal(b.spesa.length,0);
+  assert.doesNotMatch(JSON.stringify(d),/chiave-di-prova/);
+  assert.equal((await b.aDO('/inn-stato')).centro,undefined);
+});
+test('OpenAI · solo un utente autenticato può chiedere un parere, il browser non scrive token o cambio',async t=>{
+  const b=await configurazioneIA(t);
+  for(const a of ['ai-prenota','ai-registra','ai-cambio'])assert.equal((await b.inn(a,{id:'x',stato:'completato'})).stato,404);
+  assert.equal((await b.inn('incarico',richiestaIA,{admin:false})).stato,401);
+  assert.equal((await b.inn('incarico',richiestaIA,{da:'https://esempio.org'})).stato,403);
+  assert.equal((await b.aDO('/inn-elenco')).centro.openai.chiamate,0);
+  assert.equal(b.chieste.length,0);
+});
+test('OpenAI · il consumo incompleto è registrato, quello di una risposta persa resta incerto, un rifiuto non viene addebitato',async t=>{
+  const b=await configurazioneIA(t);
+  const chiama=prendi=>b.inn('incarico',richiestaIA,{prendi});
+  const no=await chiama(async()=>new Response('dettagli privati',{status:429}));
+  assert.equal(no.stato,'Bloccato');assert.doesNotMatch(no.messaggio,/dettagli privati/);
+  assert.equal((await b.aDO('/inn-elenco')).centro.openai.incerti,0);
+  assert.equal((await chiama(async()=>esitoAI({status:'incomplete'}))).stato,'Bloccato');
+  assert.equal((await chiama(async()=>{throw Error('interrotto')})).stato,'Bloccato');
+  assert.equal((await chiama(async()=>esitoAI({usage:null}))).stato,'Bloccato');
+  const c=(await b.inn('elenco')).centro.openai;
+  assert.equal(c.chiamate,1);assert.equal(c.incerti,2);assert.equal(c.eur,null);
+  assert.equal(b.chieste.length,0);
+});
+test('OpenAI · la firma di un parere è riservata al revisore, un giro esterno non può produrlo o addebitarlo',async t=>{
+  const b=await configurazioneIA(t);
+  await b.aDO('/inn-giro',{file:'esempio',giro:{proposte:[idea('x',{agente:'OpenAI'})],lavoro:[{agente:'OpenAI',fatto:'lavorato'}],scambi:[{da:'OpenAI',a:'Luca',testo:'Messaggio'}]}});
+  const d=await b.inn('elenco');
+  assert.equal(d.proposte.length,1);assert.equal(d.lavoro.length,0);assert.equal(d.scambi.length,0);
+  assert.equal(d.centro.openai.chiamate,0);
+});
+
 
 test('consumi: token dei giri e crediti API separati, misure incomplete ignorate, euro con il cambio letto', async (t) => {
   const b = banco(t), ieri = new Date(Date.now() - 86400000).toISOString().slice(0, 10), oggi = new Date().toISOString().slice(0, 10);

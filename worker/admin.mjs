@@ -253,6 +253,22 @@ details.piega p{margin:.4rem 0 0}
 .in-guida{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin:0 0 .85rem;flex-wrap:wrap}
 .in-guida p,.in-blocco p,.in-fonte p,.in-esito p,.in-risultato p,.in-visore p{margin:0}
 .in-guida p{line-height:1.4}
+.in-crediti{margin:.65rem 0 1rem;padding:.85rem 1rem;font-variant-numeric:tabular-nums}
+.in-crediti p{margin:.25rem 0}
+.in-crediti .in-totali{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem 1.65rem;align-items:center}
+.in-crediti .in-riparto{display:flex;align-items:baseline;justify-content:space-between;gap:.15rem .75rem;flex-wrap:wrap}
+.in-crediti .in-riparto strong{font:650 1.36rem/1.23 var(--num);color:var(--acc)}
+.in-crediti .in-linea{height:.46rem;margin-top:.4rem;border-radius:.25rem;overflow:hidden;background:var(--riga-2)}
+.in-crediti .in-linea span{display:block;height:100%;background:var(--acc)}
+.in-crediti .in-linea[data-alto] span{background:var(--giu)}
+.in-crediti details{border-top:1px solid var(--riga-2);margin-top:.65rem}
+.in-crediti details summary{cursor:pointer;color:var(--acc);padding:.6rem 0 0;font-weight:600;font-size:.92rem}
+.in-crediti details[open] summary{padding-bottom:.35rem}
+.in-crediti .in-info{font-size:.92rem;line-height:1.45}
+.in-crediti code{font-size:.93em}
+#in button[data-bloccato]{cursor:not-allowed;opacity:.65}
+#in .in-blocco .in-modello{margin-top:.6rem}
+@media (max-width:520px){.in-crediti{padding:.75rem}.in-crediti .in-riparto strong{font-size:1.15rem}}
 .in-pagine{display:flex;flex-wrap:wrap;column-gap:1.25rem;border-bottom:1px solid var(--in-bordo);margin:0 0 1.15rem}
 .in-pagine button{border:0;border-bottom:3px solid transparent;color:var(--ink-2);font-weight:600;background:none;padding:.55rem .1rem;cursor:pointer;min-height:2.8rem;font-size:1rem}
 .in-pagine button:is([aria-pressed=true],:hover){color:var(--acc);border-color:var(--acc)}
@@ -1863,7 +1879,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   }
   function segnaInn(n) { const el = $('#innovazione-nuove'); el.hidden = !n; el.textContent = nf.format(n || 0); el.setAttribute('aria-label', nf.format(n || 0) + iT(' da decidere',' decisions pending')); }
   async function contaInn() { try { segnaInn((await innApi('conta')).decidere); } catch { /* si riprova fra un minuto */ } }
-  const INN_COL = { Marco: 'c1', Sofia: 'c6', Elena: 'c4', Giulia: 'c5', Luca: 'c2', Livia: 'c3', Paolo: 'c5', Dario: 'c2', Bruno: 'c6', Nina: 'c4', Ada: 'c1', Vito: 'c3' };
+  const INN_COL = { OpenAI: 'c1', Marco: 'c1', Sofia: 'c6', Elena: 'c4', Giulia: 'c5', Luca: 'c2', Livia: 'c3', Paolo: 'c5', Dario: 'c2', Bruno: 'c6', Nina: 'c4', Ada: 'c1', Vito: 'c3' };
   const innCol = (n) => 'var(--' + (INN_COL[n] || 'c' + (1 + [...n].reduce((h, c) => h + c.charCodeAt(0), 0) % 6)) + ')';
   const innAv = (n) => '<span class="in-av" style="background:' + innCol(n) + '" aria-hidden="true">' + esc(n[0]) + '</span>';
   const innRuolo = (n) => (INN.d.squadra.find((a) => a.nome === n) || {}).ruolo || '';
@@ -1890,9 +1906,54 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   };
   const innStato = s => '<b' + (['Errore','Parziale','Da collegare','Bloccato'].includes(s) ? ' class="in-errore"' : '') + '>' + esc(innEtichetta(s || 'In attesa')) + '</b>';
   const innVerifiche = righe => !righe?.length ? '' : '<ul class="in-check">' + righe.map(v=>'<li>' + (v.ok ? '<b>' + iT('Superato','Passed') : '<b class="in-errore">' + iT('Da rivedere','Review')) + '</b> · ' + esc(v.nome) + '</li>').join('') + '</ul>';
+  function innBloccoAI(a) {
+    if (!a?.configurato) return iT('OpenAI da collegare. Apri i dettagli dei consumi per la configurazione.', 'OpenAI needs a connection. Open usage details for setup.');
+    if (a.blocco) return a.blocco;
+    if (Number.isFinite(a.limite) && a.usd>=a.limite) return iT('Limite mensile OpenAI raggiunto.', 'OpenAI monthly limit reached.');
+    return '';
+  }
+  function innCrediti(a) {
+    if (!a) return '';
+    const nD=iT('n.d.','n/a'), lingua=iT('it-IT','en-GB');
+    const valido=n=>Number.isFinite(n) && n>=0;
+    const numero=(n,cifre=5)=>{
+      if (!valido(n)) return nD;
+      const formato=v=>v.toLocaleString(lingua,{maximumFractionDigits:cifre});
+      return n>0 && n<10**(-cifre) ? '&lt;'+formato(10**(-cifre)) : formato(n);
+    };
+    const data=s=>{
+      const d=new Date(String(s)+'T12:00:00Z');
+      return Number.isFinite(d.getTime()) ? d.toLocaleDateString(lingua,{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}) : nD;
+    };
+    const misura=(nome,valore,unita,pct)=>{
+      const quota=valido(pct)?numero(pct)+'%':nD;
+      const totale=(valido(valore)?numero(valore,6)+' '+unita:nD)+iT(' su 500 ',' of 500 ')+unita;
+      const barra=valido(pct)?'<div class="in-linea" role="meter" aria-label="'+nome+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.min(100,pct)+'" aria-valuetext="'+quota+'"'+(pct>=100?' data-alto':'')+'><span style="width:'+Math.min(100,pct)+'%"></span></div>':'';
+      return '<div><div class="in-riparto"><b>'+nome+'</b><strong>'+quota+'</strong></div><div class="nota">'+totale+'</div>'+barra+'</div>';
+    };
+    const cambio=valido(a.cambio)&&a.cambio>0;
+    const stato=innBloccoAI(a), euro=a.usd===0?0:cambio?a.eur:null;
+    return '<section class="card in-crediti" aria-label="'+iT('Consumi di OpenAI','OpenAI usage')+'">' +
+      '<div class="in-riparto"><b>OpenAI · '+iT('Consumo di Innovazione','Innovation usage')+'</b><span class="nota">'+
+      (a.configurato?esc(a.modello):iT('Da collegare','Not connected'))+' · '+data(a.dal)+' – '+data(a.al)+'</span></div>' +
+      '<p class="nota">'+iT('Stima del mese civile UTC per questo modulo. Il saldo ufficiale può essere diverso.','Estimate for this module in the UTC calendar month. Official credit balances may differ.')+'</p>' +
+      '<div class="in-totali">'+misura(iT('Budget in euro','Euro budget'),euro,'€',a.usd===0?0:valido(euro)?a.percentualeEur:null)+
+      misura(iT('Riferimento in dollari','US dollar reference'),a.usd,'$',a.usd===0?0:a.percentualeUsd)+'</div>'+
+      (a.incerti>0?'<p class="in-errore">'+iT('Chiamate con consumo da verificare · ','Calls with unconfirmed usage · ')+numero(a.incerti,0)+'</p>':'')+
+      (a.configurato&&stato?'<p class="in-errore">'+esc(stato)+'</p>':'')+
+      '<details data-conserva="crediti"><summary>'+iT('Dettagli dei consumi','Usage details')+' · '+numero(a.chiamate,0)+(a.chiamate===1?iT(' chiamata',' call'):iT(' chiamate',' calls'))+
+      iT(' · limite operativo mensile ',' · monthly spending limit ')+numero(a.limite)+' $</summary><div class="in-info">'+
+      '<p>'+iT('Token in ingresso','Input tokens')+' <b>'+numero(a.entrata,0)+'</b>'+iT(' di cui ',' including ')+numero(a.cache,0)+iT(' da cache. Token in uscita ',' cached. Output tokens ')+'<b>'+numero(a.uscita,0)+'</b>.</p>'+
+      '<p>'+(cambio?iT('Cambio BCE del ','ECB exchange rate on ')+data(a.dataCambio)+' · 1 € = '+numero(a.cambio,6)+' $':iT('Cambio BCE non disponibile.','ECB exchange rate unavailable.'))+'</p>'+
+      '<p>'+iT('Sono inclusi solo gli incarichi OpenAI di Innovazione. Claude, ChatGPT e gli altri progetti restano esclusi. Le soglie da 500 sono riferimenti di confronto.','Only OpenAI tasks in Innovation are counted. Claude, ChatGPT and other projects are excluded. Both 500 figures are references.')+' '+
+      '<a href="https://platform.openai.com/settings/organization/billing/overview" target="_blank" rel="noopener noreferrer">'+iT('Verifica i crediti ufficiali','Check official credits')+'</a></p>'+
+      (a.configurato?'':'<p>'+iT('Per attivare ','To activate ')+esc(a.modello)+iT(', aggiungi il segreto ',', add the secret ')+'<code>OPENAI_API_KEY</code> '+
+      iT('nelle impostazioni del Worker sito-analisi, alla voce Variabili e segreti di Cloudflare. Non inserire mai la chiave qui o in chat.','in the Cloudflare dashboard under the sito-analisi Worker settings, Variables and Secrets. Never enter the key here or in chat.')+'</p>')+
+      '</div></details></section>';
+  }
   function innComandi(c) {
     const stato = c.sync || {}, ciclo = c.ciclo || {};
-    return '<div class="in-guida"><div><p><b>' + iT('Ultimo giro ricevuto','Last round received') + '</b> · ' + esc(innData(c.ultimoGiro)) + '</p><p class="nota">' +
+    return innCrediti(c.openai) + '<div class="in-guida"><div><p><b>' + iT('Ultimo giro ricevuto','Last round received') + '</b> · ' + esc(innData(c.ultimoGiro)) + '</p><p class="nota">' +
       iT('Analisi','Analysis') + ' · ' + innStato(ciclo.esito) + (ciclo.quando ? ' · ' + esc(innData(ciclo.quando)) : '') + ' &nbsp; / &nbsp; Drive · ' + innStato(stato.esito) + '</p></div>' +
       '<div class="in-azioni">' + innBtn('data-operazione="ciclo"',iT('Analizza ora','Analyse now'),true) + innBtn('data-operazione="sincronizza"',iT('Sincronizza Drive','Sync Drive')) + '</div></div>' +
       innSpesaBreve(INN.d.consumi) + '<div id="in-notifica" class="in-avviso" role="status" aria-live="polite"></div>';
@@ -1904,7 +1965,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     if (!k) return '';
     const api = k.api ? innSoldi(k.api.oggi.usd,k) + iT(' di crediti API',' of API credits') : iT('crediti API non leggibili','API credits unavailable');
     const giri = k.giri.oggi.n ? innToken(k.giri.oggi.token) + iT(' token nei giri',' tokens in rounds') : iT('giri non ancora misurati','rounds not measured yet');
-    return '<button type="button" class="in-spesa" data-sezione="consumi"><b>' + iT('Consumo di oggi','Used today') + '</b><span>' + esc(api) + '</span><span>' + esc(giri) + '</span><span class="in-vai">' + iT('Vedi i consumi','See usage') + '</span></button>';
+    return '<button type="button" class="in-spesa" data-sezione="consumi"><b>' + iT('Consumo di oggi · Claude','Used today · Claude') + '</b><span>' + esc(api) + '</span><span>' + esc(giri) + '</span><span class="in-vai">' + iT('Vedi i consumi','See usage') + '</span></button>';
   }
   function innConsumi(k) {
     if (!k) return '<p class="in-descr">' + iT('Consumi non disponibili.','Usage unavailable.') + '</p>';
@@ -1913,12 +1974,12 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const tabella = (testa,righe) => '<div class="card in-valutazioni"><table><thead><tr>' + testa.map(x=>'<th scope="col">' + x + '</th>').join('') + '</tr></thead><tbody>' + righe.map(r=>'<tr>' + r.map(x=>'<td>' + esc(x) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
     const giorno = g => new Date(g + 'T12:00:00Z').toLocaleDateString(iT('it-IT','en-GB'),{day:'numeric',month:'short'});
     const ext = (href,t) => '<a target="_blank" rel="noopener noreferrer" href="' + href + '">' + t + '</a>';
-    return '<h2 class="in-tit">' + iT('Crediti API','API credits') + '</h2><p class="in-descr">' + iT('Risposte sotto le proposte, confronti fra agenti e prototipi. Usano i crediti API del tuo piano. Tetto ','Replies, agent discussions and prototypes. They use the API credits in your plan. Cap ') +
+    return '<h2 class="in-tit">' + iT('Crediti API di Claude','Claude API credits') + '</h2><p class="in-descr">' + iT('Risposte sotto le proposte, confronti fra agenti e prototipi. Usano i crediti API del tuo piano. Tetto ','Replies, agent discussions and prototypes. They use the API credits in your plan. Cap ') +
       esc(k.limiti.giorno + iT(' $ al giorno e ',' $ a day and ') + k.limiti.mese + iT(' $ al mese.',' $ a month.')) + '</p>' +
       (k.api ? '<dl class="card in-indici">' + P.map(([id,t])=>voce(t,innSoldi(k.api[id].usd,k),innToken(k.api[id].token) + ' token · ' + nf.format(k.api[id].n) + iT(' chiamate',' calls'))).join('') + '</dl>' +
         (k.api.giorni.length ? tabella([iT('Giorno','Day'),iT('Chiamate','Calls'),'Token',iT('Spesa','Spent')],k.api.giorni.slice(0,10).map(g=>[giorno(g.giorno),nf.format(g.n),innToken(g.token),innSoldi(g.usd,k)])) : '') :
         '<p class="in-descr">' + iT('Il contatore non risponde.','The counter is not responding.') + '</p>') +
-      '<h2 class="in-tit">' + iT('Giri della squadra','Team rounds') + '</h2><p class="in-descr">' + iT('Consumano la percentuale del tuo piano Claude. L’importo è quanto costerebbero gli stessi token ai prezzi API: non è una spesa in più.','They use your Claude plan allowance. The amount is what the same tokens would cost at API prices, not an extra charge.') + '</p>' +
+      '<h2 class="in-tit">' + iT('Giri della squadra Claude','Claude team rounds') + '</h2><p class="in-descr">' + iT('Consumano la percentuale del tuo piano Claude. L’importo è quanto costerebbero gli stessi token ai prezzi API: non è una spesa in più.','They use your Claude plan allowance. The amount is what the same tokens would cost at API prices, not an extra charge.') + '</p>' +
       (k.giri.elenco.length ? '<dl class="card in-indici">' + P.map(([id,t])=>voce(t,innToken(k.giri[id].token) + ' token',innSoldi(k.giri[id].usd,k) + iT(' ai prezzi API · ',' at API prices · ') + nf.format(k.giri[id].n) + (k.giri[id].n === 1 ? iT(' giro',' round') : iT(' giri',' rounds')))).join('') + '</dl>' +
         tabella([iT('Giro','Round'),'Token',iT('Valore','Value')],k.giri.elenco.slice(0,10).map(g=>[innData(g.quando),innToken(g.token),innSoldi(g.usd,k)])) :
         '<section class="card in-blocco"><p>' + iT('Nessun giro ha ancora misurato i suoi token.','No round has measured its tokens yet.') + '</p></section>') +
@@ -1978,13 +2039,15 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   }
   function innAssegna(p) {
     const nomi = [...INN.d.squadra].sort((a,b)=>a.nome.localeCompare(b.nome,'it'));
-    const rapida = (nome,titolo,primario=false) => innBtn('data-rapido="' + nome + '"',titolo,primario);
+    const ai=INN.d.centro.openai, blocco=innBloccoAI(ai);
+    const rapida = (nome,titolo,primario=false) => innBtn('data-rapido="' + nome + '"' + (nome==='OpenAI'?' aria-describedby="in-ai-nota"'+(blocco?' data-bloccato disabled':''):''),titolo,primario);
     return '<section class="card in-blocco"><h2>' + iT('Prova prima di decidere','Try it before deciding') + '</h2><p class="in-descr">' +
       iT('Enrico prepara il prototipo e Nina esegue i controlli disponibili. Queste prove non pubblicano nulla.','Enrico builds a prototype and Nina runs available checks. These tests do not publish anything.') + '</p>' +
-      '<div class="in-azioni">' + rapida('Enrico',iT('Crea anteprima','Create preview'),true) + rapida('Nina',iT('Collauda','Run checks')) + '</div>' +
+      '<div class="in-azioni">' + rapida('Enrico',iT('Crea anteprima','Create preview'),true) + rapida('Nina',iT('Collauda','Run checks')) + (ai?rapida('OpenAI',iT('Chiedi a OpenAI','Ask OpenAI')):'') + '</div>' +
+      (ai?'<p class="nota in-modello" id="in-ai-nota">'+(blocco?esc(blocco):esc(ai.modello)+iT(' · Secondo parere su richiesta con consumo di crediti API.',' · On-demand second opinion using API credits.'))+'</p>':'') +
       '<details class="in-apri" data-conserva="assegna"><summary>' + iT('Assegna un incarico','Assign a task') + '</summary>' +
       '<form class="in-form2" data-modulo="incarico"><label>' + iT('Agente','Agent') + '<select name="agente" required>' +
-      nomi.map(a=>'<option value="' + esc(a.nome) + '"' + (a.nome===p.agente?' selected':'') + '>' + esc(a.nome) + ' · ' + esc(a.ruolo) + '</option>').join('') +
+      nomi.map(a=>'<option value="' + esc(a.nome) + '"' + (a.nome==='OpenAI'&&blocco?' disabled':a.nome===p.agente?' selected':'') + '>' + esc(a.nome) + ' · ' + esc(a.ruolo) + '</option>').join('') +
       '</select></label><label>' + iT('Cosa deve fare','What should they do?') + '<textarea name="richiesta" maxlength="750" required rows="3" placeholder="' + iT('Indica la prova o il risultato che ti serve','Describe the test or result you need') + '"></textarea></label>' +
       '<fieldset data-economia' + (p.agente==='Dario' ? '' : ' hidden disabled') + '><legend>' + iT('Punto di pareggio in euro · facoltativo','Break-even in euros · optional') + '</legend><div class="in-due">' +
       [['prezzoNetto','Prezzo netto unitario','Net unit price'],['costoVariabileUnitario','Costo variabile unitario','Variable unit cost'],['costiFissi','Costi fissi','Fixed costs'],['unitaAggiuntive','Unità aggiuntive','Extra units']].map(([k,it,en])=>'<label>' + iT(it,en) + '<input name="' + k + '" type="number" step="' + (k==='unitaAggiuntive'?'1':'0.01') + '" min="0"></label>').join('') + '</div></fieldset>' +
@@ -2054,6 +2117,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const prop = INN.d.squadra.filter((a) => !a.controlla), passo = 76;
     INN_POSTI = Object.fromEntries(prop.map((a, i) => [a.nome, [72, 34 + i * passo]]));
     innAlta = 34 + (prop.length - 1) * passo + 52;
+    if (INN.d.squadra.some(a=>a.controlla && a.nome==='OpenAI')) { INN_POSTI.OpenAI=[204,550]; innAlta=Math.max(innAlta,602); }
     Object.assign(INN_POSTI, { Bruno: [204, 110], Dario: [204, 262], Nina: [204, 414], Ada: [322, 186], Vito: [322, 440], Carmine: [322, 62] });
   }
   function innFili() {
@@ -2071,6 +2135,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     innPosti();
     const attivi = innFili(), base = [], prop = INN.d.squadra.filter((a) => !a.controlla).map((a) => a.nome);
     prop.forEach((n) => base.push([n, 'Bruno'], [n, 'Dario'])); base.push(['Bruno', 'Ada'], ['Dario', 'Ada'], ['Nina', 'Ada'], ['Vito', 'Ada']);
+    if (INN_POSTI.OpenAI && !prop.includes('OpenAI')) base.push(['OpenAI','Ada']);
     const decidere = INN.d.proposte.filter((p) => p.stato === 'decidere').length, scelto = (k) => (INN.filo === k ? ' sel' : '');
     const nodo = (n, ruolo) => { const [x, y] = INN_POSTI[n], io = n === 'Carmine';
       return '<g class="in-nodo' + (INN.filo === n ? ' sel' : '') + '"' + (io ? '' : ' data-nodo="' + n + '" role="button" tabindex="0"') + ' aria-label="' + esc(n + ', ' + ruolo) + '"><circle class="area" cx="' + x + '" cy="' + (y + 6) + '" r="30"/><circle class="anello" cx="' + x + '" cy="' + y + '" r="18"/><circle cx="' + x + '" cy="' + y + '" r="15" style="fill:' + (io ? 'var(--ink)' : innCol(n)) + '"/><text x="' + x + '" y="' + (y + 4.5) + '" class="ini">' + (io ? iT('Tu','You') : n[0]) + '</text><text x="' + x + '" y="' + (y + 29) + '" class="nome">' + (io ? 'Carmine' : n) + '</text>' + (io ? '' : '<text x="' + x + '" y="' + (y + 42) + '" class="ruolo">(' + esc(ruolo) + ')</text>') + '</g>'; };
@@ -2089,7 +2154,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     if (k && !due) {
       const a = d.squadra.find((x) => x.nome === k) || {}, sue = d.proposte.filter((p) => p.agente === k), diario = d.lavoro.filter((l) => l.agente === k), ora = diario[0]?.adesso ? diario[0] : null;
       const mano = sue.filter((p) => ['approvata', 'in-corso', 'online'].includes(p.stato));
-      t += '<p class="in-compito">' + esc(a.compito) + '</p><ul class="in-fa">' + (a.fa || []).map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul><p class="nota">' + iT('Frequenza prevista · ','Planned frequency · ') + esc(a.quando || iT('ogni giro','each round')) + (d.modello ? ' · ' + esc(d.modello) : '') + '</p>' +
+      t += '<p class="in-compito">' + esc(a.compito) + '</p><ul class="in-fa">' + (a.fa || []).map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul><p class="nota">' + iT('Frequenza prevista · ','Planned frequency · ') + esc(a.quando || iT('ogni giro','each round')) + (k==='OpenAI'?' · '+esc(d.centro?.openai?.modello||'OpenAI'):d.modello?' · Claude '+esc(d.modello):'') + '</p>' +
         '<div class="in-adesso"><h3>' + iT('Ultima attività registrata','Last recorded activity') + '</h3><p>' + (ora ? esc(ora.adesso) + ' <span class="nota"> · ' + innData(ora.quando) + '</span>' : diario.length ? iT('Ultimo resoconto · ','Last entry · ') + innData(diario[0].quando) : iT('Nessuna attività registrata.','No recorded activity.')) + '</p>' + (mano.length ? '<p>' + iT('Idee aperte · ','Open ideas · ') + mano.map((p) => esc(p.titolo)).join(', ') + '</p>' : '') + '</div>' +
         '<h3>' + iT('Le sue idee','Ideas') + '</h3>' + (sue.length ? sue.map(innRiga).join('') : '<p class="nota">' + iT('Nessuna idea finora.','No ideas yet.') + '</p>') +
         '<h3>' + iT('Che cosa ha fatto','Work log') + '</h3>' + (diario.some((l) => l.fatto) ? '<ol class="in-diario">' + diario.filter((l) => l.fatto).slice(0, 30).map(innDiario).join('') + '</ol>' : '<p class="nota">' + iT('Il suo lavoro compare qui dal primo giro.','No work recorded yet.') + '</p>') + '<h3>' + iT('Con chi ha parlato','Conversations') + '</h3>';
@@ -2193,7 +2258,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   function innOccupato(stato) {
     INN.lavoro=stato;
     $('#in')?.setAttribute?.('aria-busy',String(stato));
-    $$('#in button,#in input,#in textarea,#in select').forEach(el=>{el.disabled=stato;});
+    $$('#in button,#in input,#in textarea,#in select').forEach(el=>{el.disabled=stato || el.hasAttribute('data-bloccato');});
   }
   // Le bozze restano in memoria solo finché la sezione è aperta. Mai nel browser persistente.
   function innSalvaBozze() {
@@ -2233,6 +2298,11 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   }
   async function innOperazione(azione,corpo,form) {
     if (INN.lavoro) return;
+    const openai=azione==='incarico' && corpo.agente==='OpenAI';
+    if(openai) {
+      const motivo=innBloccoAI(INN.d?.centro?.openai);
+      if (motivo) { innNotifica(motivo,true);return; }
+    }
     if (corpo.url && !innOnline(corpo.url)) { innNotifica(iT('Inserisci un link pubblico HTTPS.','Enter a public HTTPS link.'),true); return; }
     if (azione==='rimuovi-fonte' && !await conferma(iT('Rimuovere la fonte?','Remove this source?'),iT('La fonte verrà rimossa dall’elenco.','The source will be removed from this list.'),iT('Rimuovi','Remove'))) return;
     if (azione==='stato' && ['tenuta','tolta'].includes(corpo.stato) && !await conferma(iT('Chiudere la verifica?','Close the review?'),iT('Salvi solo l’esito. Il sito resta invariato.','Only the result will be recorded. The site stays unchanged.'),innEtichetta(INN_STATI[corpo.stato]))) return;
@@ -2250,8 +2320,11 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
         innNotifica(messaggio);
         if (azione==='incarico') $('#in-incarichi .in-esito')?.scrollIntoView?.({block:'nearest'});
       } else innNotifica(messaggio + iT(' La nuova lettura è fallita. Aggiorna i dati.',' The refresh failed. Reload the data.'),true);
-    } catch (e) { innNotifica(e.message,true); }
-    finally { innOccupato(false); }
+    } catch (e) {
+      // Una risposta incompleta può aver comunque consumato token. Non reinviare.
+      if(openai) await caricaInn();
+      innNotifica(e.message,true);
+    } finally { innOccupato(false); }
   }
   function innInvia(e) {
     const form=e.target.closest('form[data-modulo]');
@@ -2364,7 +2437,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       innInvio(iT('Salva le prove','Save evidence')) + '</form></details>' + (manca ? '<p class="nota">' + iT('Completa prova, conti e criterio di verifica prima di decidere.','Add evidence, costs and a test criterion before deciding.') + '</p>' : innBtn('data-stato="decidere"',iT('Porta tra le decisioni','Move to decisions'))) : '';
     const alternative = decidi && p.scelte.length ? '<fieldset class="in-scelte" data-idea="' + esc(p.id) + '"><legend>' + iT('Quale opzione preferisci?','Which option do you prefer?') + '</legend>' + p.scelte.map(s=>'<label><input type="radio" name="in-scelta" value="' + esc(s.nome) + '"' +
       (sceltaPrecedente===s.nome ? ' checked' : '') + '><span>' + esc(s.nome) + (s.nota || s.consigliata ? '<small>' + esc([s.nota,s.consigliata ? iT('consigliata da Ada','recommended by Ada') : ''].filter(Boolean).join(' · ')) + '</small>' : '') + '</span></label>').join('') + '</fieldset>' : '';
-    return innBtn('data-torna',iT('Indietro','Back')) +
+    return innBtn('data-torna',iT('Indietro','Back')) + innCrediti(c?.openai) +
       '<div id="in-notifica" class="in-avviso" role="status" aria-live="polite"></div><div class="in-scheda"><div class="in-progetto"><section class="card in-prop">' + innChi(p.agente) +
       '<h3 tabindex="-1" id="in-id-titolo">' + esc(p.titolo) + '</h3><p>' + innTesto(p.testo || '') + '</p>' +
       (p.nuovo ? '<div class="in-adesso"><h3>' + esc(p.nuovo.nome) + ' (' + esc(p.nuovo.ruolo) + ')</h3><p>' + esc(p.nuovo.compito) + '</p><ul class="in-fa">' + p.nuovo.fa.map(f=>'<li>' + esc(f) + '</li>').join('') + '</ul></div>' : '') +
@@ -2401,6 +2474,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       const agente=b.dataset.rapido;
       const idea=INN.d.proposte.find(p=>p.id===INN.aperta);
       if (!idea) return;
+      if(agente==='OpenAI') return innOperazione('incarico',{id:idea.id,agente,richiesta:'Verifica le prove e i numeri. Segnala il limite più importante e proponi una prova concreta prima della decisione.'});
       const richiesta = (agente==='Enrico' ? 'Crea un prototipo interattivo per telefono e computer. Mostra il prima e il dopo per ' : 'Collauda il prototipo e documenta le verifiche di ') + idea.titolo;
       return innOperazione('incarico',{id:INN.aperta,agente,richiesta});
     }
