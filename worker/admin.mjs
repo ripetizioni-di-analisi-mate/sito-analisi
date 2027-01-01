@@ -1822,7 +1822,9 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       '<form id="in-form"><label class="solo-lettori" for="in-testo">Il tuo messaggio</label><textarea id="in-testo" rows="3" maxlength="3000" placeholder="Scrivi che cosa ne pensi, che cosa cambieresti…"></textarea><div class="in-tasti"><button type="submit" class="bottone primario">Invia</button><span class="nota" role="status" id="in-nota"></span></div></form></div>' +
       (scambi.length ? '<div class="corpo in-dietro"><h3>Che cosa si è detta la squadra</h3><ol class="in-scambi">' + scambi.map((x) => '<li>' + innAv(x.da) + '<div><p class="in-rotta"><b>' + esc(x.da) + '</b> a ' + esc(x.a) + '</p><p>' + esc(x.testo) + '</p></div></li>').join('') + '</ol></div>' : '') + '</section></div>';
   }
-  const innBolla = (m) => '<li class="' + (m.chi === 'Carmine' ? 'mia' : '') + '">' + (m.chi === 'Carmine' ? '' : '<b>' + esc(m.chi) + '</b>') + '<p>' + esc(m.testo) + '</p></li>';
+  // nei messaggi gli indirizzi si possono toccare (per esempio le schermate prima e dopo)
+  const innTesto = (t) => esc(t).replace(/https:\/\/[^\s<]+[^\s<.,;:)»]/g, (u) => '<a href="' + u + '" target="_blank" rel="noopener">' + (/claude\.ai/.test(u) ? 'Apri l’anteprima' : u) + '</a>');
+  const innBolla = (m) => '<li class="' + (m.chi === 'Carmine' ? 'mia' : '') + '">' + (m.chi === 'Carmine' ? '' : '<b>' + esc(m.chi) + '</b>') + '<p>' + innTesto(m.testo) + '</p></li>';
   async function innClic(e) {
     const t = (s) => e.target.closest(s); let b;
     if ((b = t('[data-apri]'))) { INN.aperta = b.dataset.apri; disegnaInn(); scrollTo(0, 0); return; }
