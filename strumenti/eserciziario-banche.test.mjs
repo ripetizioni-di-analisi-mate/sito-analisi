@@ -213,3 +213,27 @@ test('Geometria del secondo anno · figure e risultati esatti con radicali e pi 
     }
   }
 });
+
+test('Coniche del terzo anno · assi, segni, punti comuni e didascalie',async()=>{
+  for(const capitolo of ['ellisse','iperbole','trasformazioni-e-coniche']){
+    const banca=(await import('./eserciziario/corsi/matematica-superiori-3/'+capitolo+'.mjs')).default;
+    const parti=compilaBanca(banca).paragrafi;
+    const schemi=parti.flatMap(p=>p.gruppi.map(g=>g.schema)).filter(Boolean);
+    assert.ok(schemi.length>=3);
+    for(const s of schemi){
+      for(const [lingua,t] of [['it',s.titolo],['en',s.titoloEn],['es',s.titoloEs]]){
+        const html=struttura({...s,spagnolo:lingua==='es'},lingua==='en');
+        assert.ok(t && html.includes('aria-label="'+t+'"') && html.includes('<figcaption>'+t+'</figcaption>'));
+      }
+    }
+    const guida=(id,i)=>parti.find(p=>p.slug===id).guide[i].passaggi.at(-1);
+    if(capitolo==='ellisse')assert.equal(guida('traslate',1),'(-5;-14),\\quad (-5;10)');
+    if(capitolo==='iperbole')assert.equal(guida('omografica',0),'(x+3)(y-2)=-7');
+    if(capitolo==='trasformazioni-e-coniche'){
+      const es=parti.find(p=>p.slug==='intersezioni').gruppi[2].esercizi;
+      assert.ok(es.some(e=>e.r.includes('(0;')));
+      assert.ok(es.some(e=>e.r.includes('\\pm')));
+      assert.equal(guida('intersezioni',1),'(-3;8),\\quad (3;8)');
+    }
+  }
+});
