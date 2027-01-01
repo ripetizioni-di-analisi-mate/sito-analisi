@@ -1280,3 +1280,8 @@ Frazioni sempre in colonna (anche negli esponenti); connettivi espliciti (quindi
 - Riquadro di fine anteprima (`scripts/vetrine.mjs`): contava un paragrafo di troppo e metteva in fondo all'elenco «Continua a studiare», che è il titolo della finestra di invito a iscriversi (`InvitoIscrizione.astro`, dopo `</main>`). Ora si leggono solo i titoli dentro `<main>`. Una finestra nuova con un `<h2 id>` va sempre messa fuori da `<main>`.
 - Prezzi, domanda sulle lingue: aggiunto il tedesco (IT, EN, ES).
 - Rami in attesa della scelta del titolare, da non unire prima: `barra-ricerca-segue` (riga delle sezioni e ricerca che seguono chi legge, lente al telefono) ed `eserciziario-in-vista` (Eserciziario nella pagina Sblocca, nel riquadro «Accesso completo», nella fine dell'anteprima e in Prezzi).
+
+## Numero dei file e tempi di pubblicazione (02/01/2027)
+- Cloudflare accetta al massimo 100.000 file per versione nel piano a pagamento (pagina ufficiale Limits, letta il 02/01/2027; 25 MiB per file). Il 01/01 alle 23 il sito ne aveva 91.629: margine circa 8.400. Il numero si legge nel registro del job «pubblica», riga «Read N files from the assets directory».
+- Una lingua in più per tutte le materie (il tedesco, 01/01) ha aggiunto circa 28.000 pagine: con il margine di oggi un'altra lingua completa non ci sta, se prima non si raggruppano altri file come le vetrine (48.900 pagine in 5.462 file).
+- Dallo stesso giorno una pubblicazione dura circa 34 minuti (prima 18-20): pezzi 11-17, passi finali 10, caricamento 6. Una pubblicazione nuova su `main` annulla quella in corso.
