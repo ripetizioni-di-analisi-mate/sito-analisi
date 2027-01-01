@@ -334,6 +334,18 @@ export const BANCHE_DE = new Set([
   'tiec/insiemi-numeri-e-percentuali',
   'tiec/logica',
   'tiec/potenze-esponenziali-e-logaritmi',
+  'tolc-s/aritmetica-e-algebra',
+  'tolc-s/biologia',
+  'tolc-s/chimica',
+  'tolc-s/comprensione-verbale',
+  'tolc-s/fisica',
+  'tolc-s/funzioni-e-grafici',
+  'tolc-s/geometria',
+  'tolc-s/inglese',
+  'tolc-s/logica',
+  'tolc-s/probabilita-e-dati',
+  'tolc-s/scienze-della-terra',
+  'tolc-s/trigonometria-e-statistica',
 ]);
 
 // Sorgenti comuni alle edizioni. La numerazione riparte a ogni capitolo.

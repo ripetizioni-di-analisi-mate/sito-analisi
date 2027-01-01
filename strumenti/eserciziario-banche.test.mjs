@@ -13,9 +13,22 @@ import { struttura } from '../src/plugins/struttura.mjs';
 const pulisci = s => s.replace(/(\d)\{,\}(?=\d)/g, '$1.').replace(/\\text\{[^{}]*\}/g, '\\text{}').replace(/\s/g, '');
 function controlla(tex) {
   katex.renderToString(tex, { strict: false, throwOnError: true, displayMode: true });
-  assert.doesNotMatch(tex, /[\x00-\x08\x0b-\x1f]|NaN|undefined|@[a-z0-9]/i);
+  assert.doesNotMatch(tex, /[\x00-\x08\x0b-\x1f]|undefined|@[a-z0-9]/i);
+  // Il valore JavaScript NaN resta un errore anche nel testo. Le lettere
+  // minuscole interne a parole come "dominante" sono invece prosa normale.
+  assert.doesNotMatch(tex, /NaN/);
+  assert.doesNotMatch(tex.replace(/\\text\{[^{}]*\}/g, ''), /nan/i);
+  assert.doesNotMatch(tex, /\bnan\b/i);
   return pulisci(tex);
 }
+test('Controllo dei valori non numerici e dei termini in lingua naturale', () => {
+  for (const parola of ['dominante', 'finance', 'Kostenanteile']) {
+    assert.doesNotThrow(() => controlla(String.raw`\text{${parola}}`));
+  }
+  for (const valore of ['NaN', 'x=nan', '2NaN', 'NAN', String.raw`\text{NaN}`, String.raw`\text{valore nan}`]) {
+    assert.throws(() => controlla(valore), assert.AssertionError);
+  }
+});
 test('Sostituzioni in unità SI e angoli in gradi negli esempi di fisica', () => {
   const T=String.raw;
   const guide=[];
