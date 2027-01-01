@@ -97,21 +97,26 @@
       {
         "t": [
           {
-            "id": "proposizioni",
+            "id": "proposiciones",
             "titolo": "Proposiciones"
           },
           {
-            "id": "connettivi-logici",
+            "id": "conectivos-lógicos",
             "titolo": "Conectores lógicos"
           }
         ],
-        "s": [],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Tablas de verdad y equivalencias lógicas"
+          }
+        ],
         "b": []
       },
       {
         "t": [
           {
-            "id": "connettivi-logici",
+            "id": "conectivos-lógicos",
             "titolo": "Conectores lógicos"
           }
         ],
@@ -121,12 +126,14 @@
             "titolo": "Negaciones de proposiciones con cuantificadores"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logica#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "implicazione",
+            "id": "implicación",
             "titolo": "Implicación"
           }
         ],
@@ -136,12 +143,14 @@
             "titolo": "Contrarrecíprocas y recíprocas de implicaciones"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logica#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "condizione-necessaria-e-sufficiente",
+            "id": "condición-necesaria-y-suficiente",
             "titolo": "Condición necesaria y suficiente"
           }
         ],
@@ -151,12 +160,14 @@
             "titolo": "Condiciones necesarias y suficientes"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logica#2"
+        ]
       },
       {
         "t": [
           {
-            "id": "quantificatori",
+            "id": "cuantificadores",
             "titolo": "Cuantificadores"
           }
         ],
@@ -166,12 +177,14 @@
             "titolo": "Negaciones de proposiciones con cuantificadores"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logica#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "tecniche-di-dimostrazione",
+            "id": "técnicas-de-demostración",
             "titolo": "Técnicas de demostración"
           }
         ],
@@ -181,14 +194,16 @@
             "titolo": "Demostraciones por reducción al absurdo"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logica#2"
+        ]
       }
     ],
     "precorso/potenze-e-radici": [
       {
         "t": [
           {
-            "id": "proprietà-delle-potenze",
+            "id": "propiedades-de-las-potencias",
             "titolo": "Propiedades de las potencias"
           }
         ],
@@ -203,22 +218,28 @@
       {
         "t": [
           {
-            "id": "potenze-a-esponente-razionale-e-reale",
+            "id": "potencias-de-exponente-racional-y-real",
             "titolo": "Potencias de exponente racional y real"
           }
         ],
         "s": [
           {
+            "n": 5,
+            "titolo": "Expresiones con potencias de exponente racional"
+          },
+          {
             "n": 1,
-            "titolo": "Simplificaciones mediante las propiedades de las potencias"
+            "titolo": "Simplificaciones con las propiedades de las potencias"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "radici-n-esime",
+            "id": "raíces-n-ésimas",
             "titolo": "Raíces n-ésimas"
           }
         ],
@@ -228,12 +249,14 @@
             "titolo": "Simplificaciones y condiciones de existencia con raíces"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "razionalizzazione",
+            "id": "racionalización",
             "titolo": "Racionalización"
           }
         ],
@@ -243,12 +266,14 @@
             "titolo": "Racionalizaciones"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#2"
+        ]
       },
       {
         "t": [
           {
-            "id": "confronto-tra-potenze-e-tra-radici",
+            "id": "comparación-de-potencias-y-de-raíces",
             "titolo": "Comparación de potencias y de raíces"
           }
         ],
@@ -258,16 +283,22 @@
             "titolo": "Comparación y ordenación de potencias y raíces"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "radici-n-esime",
+            "id": "raíces-n-ésimas",
             "titolo": "Raíces n-ésimas"
           }
         ],
         "s": [
+          {
+            "n": 6,
+            "titolo": "Radicales con letras y valor absoluto"
+          },
           {
             "n": 2,
             "titolo": "Simplificaciones y condiciones de existencia con raíces"
@@ -280,7 +311,7 @@
       {
         "t": [
           {
-            "id": "prodotti-notevoli",
+            "id": "productos-notables",
             "titolo": "Productos notables"
           }
         ],
@@ -290,22 +321,26 @@
             "titolo": "Productos notables y extracción de factores comunes"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "polinomi-e-grado",
+            "id": "polinomios-y-grado",
             "titolo": "Polinomios y grado"
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "divisione-tra-polinomi",
+            "id": "división-de-polinomios",
             "titolo": "División de polinomios"
           }
         ],
@@ -315,16 +350,18 @@
             "titolo": "Divisiones de polinomios mediante el algoritmo de la división"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "teorema-del-resto-e-teorema-di-ruffini",
+            "id": "teorema-del-resto-y-teorema-del-factor",
             "titolo": "Teorema del resto y teorema de Ruffini"
           },
           {
-            "id": "la-regola-di-ruffini",
+            "id": "regla-de-ruffini",
             "titolo": "La regla de Ruffini"
           }
         ],
@@ -334,12 +371,14 @@
             "titolo": "Regla de Ruffini y teorema del resto"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#2"
+        ]
       },
       {
         "t": [
           {
-            "id": "strategia-di-fattorizzazione",
+            "id": "estrategia-de-factorización",
             "titolo": "Estrategia de factorización"
           }
         ],
@@ -349,12 +388,14 @@
             "titolo": "Productos notables y extracción de factores comunes"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "strategia-di-fattorizzazione",
+            "id": "estrategia-de-factorización",
             "titolo": "Estrategia de factorización"
           }
         ],
@@ -364,12 +405,14 @@
             "titolo": "Factorizaciones por agrupación de términos y mediante el trinomio especial"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "radici-razionali",
+            "id": "raíces-racionales",
             "titolo": "Raíces racionales"
           }
         ],
@@ -379,14 +422,16 @@
             "titolo": "Factorizaciones completas de polinomios de tercer y cuarto grado"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#3"
+        ]
       }
     ],
     "precorso/equazioni-polinomiali": [
       {
         "t": [
           {
-            "id": "equazioni-di-primo-grado",
+            "id": "ecuaciones-de-primer-grado",
             "titolo": "Ecuaciones de primer grado"
           }
         ],
@@ -396,7 +441,7 @@
       {
         "t": [
           {
-            "id": "equazioni-di-secondo-grado",
+            "id": "ecuaciones-de-segundo-grado",
             "titolo": "Ecuaciones de segundo grado"
           }
         ],
@@ -406,12 +451,15 @@
             "titolo": "Ecuaciones de segundo grado"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#0",
+          "precorso/potenze-e-radici#2"
+        ]
       },
       {
         "t": [
           {
-            "id": "equazioni-di-grado-superiore",
+            "id": "ecuaciones-de-grado-superior",
             "titolo": "Ecuaciones de grado superior"
           }
         ],
@@ -421,16 +469,19 @@
             "titolo": "Ecuaciones de grado superior"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#5",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "disequazioni-di-primo-grado",
+            "id": "inecuaciones-de-primer-grado",
             "titolo": "Inecuaciones de primer grado"
           },
           {
-            "id": "sistemi-di-disequazioni",
+            "id": "sistemas-de-inecuaciones",
             "titolo": "Sistemas de inecuaciones"
           }
         ],
@@ -440,12 +491,14 @@
             "titolo": "Sistemas de inecuaciones"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "disequazioni-di-secondo-grado",
+            "id": "inecuaciones-de-segundo-grado",
             "titolo": "Inecuaciones de segundo grado"
           }
         ],
@@ -455,12 +508,14 @@
             "titolo": "Inecuaciones de segundo grado"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "disequazioni-di-grado-superiore",
+            "id": "inecuaciones-de-grado-superior",
             "titolo": "Inecuaciones de grado superior"
           }
         ],
@@ -470,16 +525,19 @@
             "titolo": "Inecuaciones de grado superior mediante la tabla de signos"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#5",
+          "precorso/equazioni-polinomiali#4"
+        ]
       },
       {
         "t": [
           {
-            "id": "equazioni-fratte",
+            "id": "ecuaciones-racionales",
             "titolo": "Ecuaciones racionales"
           },
           {
-            "id": "disequazioni-fratte",
+            "id": "inecuaciones-racionales",
             "titolo": "Inecuaciones racionales"
           }
         ],
@@ -493,28 +551,33 @@
             "titolo": "Inecuaciones racionales"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#5",
+          "precorso/polinomi#5"
+        ]
       }
     ],
     "precorso/valore-assoluto": [
       {
         "t": [
           {
-            "id": "definizione-e-significato-geometrico",
+            "id": "definición-y-significado-geométrico",
             "titolo": "Definición e interpretación geométrica"
           },
           {
-            "id": "proprietà",
+            "id": "propiedades",
             "titolo": "Propiedades"
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#5"
+        ]
       },
       {
         "t": [
           {
-            "id": "lequazione-a--k",
+            "id": "la-ecuación-a--k",
             "titolo": "La ecuación |A| = k"
           }
         ],
@@ -524,12 +587,15 @@
             "titolo": "Ecuaciones de la forma |A| = k y |A| = |B|"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#0",
+          "precorso/equazioni-polinomiali#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "lequazione-a--b-1",
+            "id": "la-ecuación-a--b-1",
             "titolo": "La ecuación |A| = B"
           }
         ],
@@ -539,12 +605,15 @@
             "titolo": "Ecuaciones de la forma |A| = B"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#1",
+          "precorso/equazioni-polinomiali#3"
+        ]
       },
       {
         "t": [
           {
-            "id": "lequazione-a--b",
+            "id": "la-ecuación-a--b",
             "titolo": "La ecuación |A| = |B|"
           }
         ],
@@ -554,16 +623,19 @@
             "titolo": "Ecuaciones de la forma |A| = k y |A| = |B|"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#1",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "le-disequazioni-a--k-e-a--k",
+            "id": "las-inecuaciones-a--k-y-a--k",
             "titolo": "Las inecuaciones |A| < k y |A| ≤ k"
           },
           {
-            "id": "le-disequazioni-a--k-e-a--k-1",
+            "id": "las-inecuaciones-a--k-y-a--k-1",
             "titolo": "Las inecuaciones |A| > k y |A| ≥ k"
           }
         ],
@@ -577,12 +649,15 @@
             "titolo": "Inecuaciones de la forma |A| > k y con una expresión en el segundo miembro"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#0",
+          "precorso/equazioni-polinomiali#3"
+        ]
       },
       {
         "t": [
           {
-            "id": "disequazioni-con-espressione-al-secondo-membro",
+            "id": "inecuaciones-con-una-expresión-en-el-segundo-miembro",
             "titolo": "Inecuaciones con una expresión en el segundo miembro"
           }
         ],
@@ -592,12 +667,15 @@
             "titolo": "Inecuaciones de la forma |A| > k y con una expresión en el segundo miembro"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#4",
+          "precorso/equazioni-polinomiali#3"
+        ]
       },
       {
         "t": [
           {
-            "id": "due-valori-assoluti-lo-studio-per-zone",
+            "id": "dos-valores-absolutos-estudio-por-intervalos",
             "titolo": "Estudio por intervalos de dos valores absolutos"
           }
         ],
@@ -607,34 +685,42 @@
             "titolo": "Ecuaciones e inecuaciones con dos valores absolutos"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#0",
+          "precorso/equazioni-polinomiali#3"
+        ]
       }
     ],
     "precorso/irrazionali": [
       {
         "t": [
           {
-            "id": "condizioni-di-esistenza",
+            "id": "condiciones-de-existencia",
             "titolo": "Condiciones de existencia"
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#4",
+          "precorso/equazioni-polinomiali#6"
+        ]
       },
       {
         "t": [
           {
-            "id": "condizioni-di-esistenza",
+            "id": "condiciones-de-existencia",
             "titolo": "Condiciones de existencia"
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "lequazione-a--b",
+            "id": "la-ecuación-a--b",
             "titolo": "La ecuación √A = B"
           }
         ],
@@ -644,12 +730,15 @@
             "titolo": "Ecuaciones de la forma √A = B"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/irrazionali#0",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "lequazione-con-due-radici",
+            "id": "la-ecuación-con-dos-raíces",
             "titolo": "La ecuación con dos raíces"
           }
         ],
@@ -659,12 +748,15 @@
             "titolo": "Ecuaciones con dos raíces"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/irrazionali#2",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "la-disequazione-a--b",
+            "id": "la-inecuación-a--b",
             "titolo": "La inecuación √A < B"
           }
         ],
@@ -674,12 +766,15 @@
             "titolo": "Inecuaciones de la forma √A < B"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/irrazionali#0",
+          "precorso/equazioni-polinomiali#4"
+        ]
       },
       {
         "t": [
           {
-            "id": "la-disequazione-a--b-1",
+            "id": "la-inecuación-a--b-1",
             "titolo": "La inecuación √A > B"
           }
         ],
@@ -689,22 +784,27 @@
             "titolo": "Inecuaciones de la forma √A > B"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/irrazionali#0",
+          "precorso/equazioni-polinomiali#4"
+        ]
       },
       {
         "t": [
           {
-            "id": "condizioni-di-esistenza",
+            "id": "condiciones-de-existencia",
             "titolo": "Condiciones de existencia"
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/irrazionali#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "radici-di-indice-dispari",
+            "id": "raíces-de-índice-impar",
             "titolo": "Raíces de índice impar"
           }
         ],
@@ -714,34 +814,41 @@
             "titolo": "Ecuaciones e inecuaciones con raíces cúbicas y de distintos índices"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#2"
+        ]
       }
     ],
     "precorso/esponenziali": [
       {
         "t": [
           {
-            "id": "le-regole-delle-potenze",
+            "id": "las-propiedades-de-las-potencias",
             "titolo": "Las reglas de las potencias"
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#0",
+          "precorso/potenze-e-radici#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "la-funzione-esponenziale",
+            "id": "la-función-exponencial",
             "titolo": "La función exponencial"
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#4"
+        ]
       },
       {
         "t": [
           {
-            "id": "equazioni-con-la-stessa-base",
+            "id": "ecuaciones-con-la-misma-base",
             "titolo": "Ecuaciones con la misma base"
           }
         ],
@@ -751,12 +858,15 @@
             "titolo": "Ecuaciones exponenciales con la misma base"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/esponenziali#0",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "equazioni-risolte-con-il-logaritmo",
+            "id": "ecuaciones-que-se-resuelven-con-el-logaritmo",
             "titolo": "Ecuaciones resueltas mediante el logaritmo"
           }
         ],
@@ -766,12 +876,15 @@
             "titolo": "Ecuaciones exponenciales resueltas mediante el logaritmo"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#1",
+          "precorso/esponenziali#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "equazioni-con-sostituzione",
+            "id": "ecuaciones-con-sustitución",
             "titolo": "Ecuaciones por sustitución"
           }
         ],
@@ -781,12 +894,15 @@
             "titolo": "Ecuaciones exponenciales por sustitución"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/esponenziali#2",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "disequazioni-esponenziali",
+            "id": "inecuaciones-exponenciales",
             "titolo": "Inecuaciones exponenciales"
           }
         ],
@@ -796,12 +912,15 @@
             "titolo": "Inecuaciones exponenciales con base mayor que 1 y con base menor que 1"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/esponenziali#1",
+          "precorso/equazioni-polinomiali#3"
+        ]
       },
       {
         "t": [
           {
-            "id": "disequazioni-con-sostituzione",
+            "id": "inecuaciones-con-sustitución",
             "titolo": "Inecuaciones por sustitución"
           }
         ],
@@ -811,48 +930,64 @@
             "titolo": "Inecuaciones exponenciales por sustitución"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/esponenziali#5",
+          "precorso/equazioni-polinomiali#4"
+        ]
       }
     ],
     "precorso/logaritmiche": [
       {
         "t": [
           {
-            "id": "il-logaritmo",
+            "id": "el-logaritmo",
             "titolo": "El logaritmo"
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "le-proprietà-dei-logaritmi",
+            "id": "las-propiedades-de-los-logaritmos",
             "titolo": "Las propiedades de los logaritmos"
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#0",
+          "precorso/potenze-e-radici#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "la-funzione-logaritmica",
+            "id": "la-función-logarítmica",
             "titolo": "La función logarítmica"
           },
           {
-            "id": "condizioni-di-esistenza",
+            "id": "condiciones-de-existencia",
             "titolo": "Condiciones de existencia"
           }
         ],
-        "s": [],
-        "b": []
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Dominios de funciones con logaritmos"
+          }
+        ],
+        "b": [
+          "precorso/logaritmiche#0",
+          "precorso/equazioni-polinomiali#4"
+        ]
       },
       {
         "t": [
           {
-            "id": "equazioni-logaritmiche",
+            "id": "ecuaciones-logarítmicas",
             "titolo": "Ecuaciones logarítmicas"
           }
         ],
@@ -862,12 +997,15 @@
             "titolo": "Ecuaciones con el logaritmo igual a un número"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#0",
+          "precorso/equazioni-polinomiali#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "equazioni-logaritmiche",
+            "id": "ecuaciones-logarítmicas",
             "titolo": "Ecuaciones logarítmicas"
           }
         ],
@@ -881,12 +1019,15 @@
             "titolo": "Ecuaciones con un logaritmo en cada miembro"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#1",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "equazioni-con-sostituzione",
+            "id": "ecuaciones-por-sustitución",
             "titolo": "Ecuaciones por sustitución"
           }
         ],
@@ -896,12 +1037,15 @@
             "titolo": "Ecuaciones mediante las propiedades de los logaritmos y por sustitución"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#3",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "disequazioni-logaritmiche",
+            "id": "inecuaciones-logarítmicas",
             "titolo": "Inecuaciones logarítmicas"
           }
         ],
@@ -915,14 +1059,17 @@
             "titolo": "Inecuaciones logarítmicas con base entre 0 y 1"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#2",
+          "precorso/equazioni-polinomiali#3"
+        ]
       }
     ],
     "precorso/goniometriche": [
       {
         "t": [
           {
-            "id": "la-circonferenza-goniometrica",
+            "id": "la-circunferencia-goniométrica",
             "titolo": "La circunferencia trigonométrica"
           }
         ],
@@ -932,27 +1079,32 @@
       {
         "t": [
           {
-            "id": "le-identità",
+            "id": "las-identidades",
             "titolo": "Las identidades"
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/goniometriche#0",
+          "precorso/polinomi#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "i-grafici-di-seno-e-coseno",
+            "id": "las-gráficas-del-seno-y-del-coseno",
             "titolo": "Las gráficas del seno y del coseno"
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/goniometriche#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "equazioni-elementari",
+            "id": "ecuaciones-elementales",
             "titolo": "Ecuaciones elementales"
           }
         ],
@@ -962,12 +1114,14 @@
             "titolo": "Ecuaciones trigonométricas elementales"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/goniometriche#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "equazioni-riconducibili-a-elementari",
+            "id": "ecuaciones-reducibles-a-elementales",
             "titolo": "Ecuaciones reducibles a ecuaciones elementales"
           }
         ],
@@ -977,12 +1131,15 @@
             "titolo": "Ecuaciones reducibles a ecuaciones elementales"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/goniometriche#1",
+          "precorso/polinomi#5"
+        ]
       },
       {
         "t": [
           {
-            "id": "equazioni-di-secondo-grado-in-seno-o-coseno",
+            "id": "ecuaciones-de-segundo-grado-en-seno-o-coseno",
             "titolo": "Ecuaciones de segundo grado en el seno o el coseno"
           }
         ],
@@ -992,12 +1149,15 @@
             "titolo": "Ecuaciones de segundo grado en el seno o el coseno"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/goniometriche#3",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "equazioni-omogenee-e-lineari",
+            "id": "ecuaciones-homogéneas-y-lineales",
             "titolo": "Ecuaciones homogéneas y lineales"
           }
         ],
@@ -1007,12 +1167,15 @@
             "titolo": "Ecuaciones homogéneas y lineales"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/goniometriche#3",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "disequazioni-elementari",
+            "id": "inecuaciones-elementales",
             "titolo": "Inecuaciones elementales"
           }
         ],
@@ -1022,24 +1185,34 @@
             "titolo": "Inecuaciones trigonométricas elementales"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/goniometriche#3",
+          "precorso/equazioni-polinomiali#4"
+        ]
       }
     ],
     "precorso/geometria-analitica": [
       {
         "t": [
           {
-            "id": "il-piano-cartesiano",
+            "id": "el-plano-cartesiano",
             "titolo": "El plano cartesiano"
           }
         ],
-        "s": [],
-        "b": []
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Rectas, circunferencias y parábolas que cumplen condiciones dadas"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#2"
+        ]
       },
       {
         "t": [
           {
-            "id": "la-retta",
+            "id": "la-recta",
             "titolo": "La recta"
           }
         ],
@@ -1049,12 +1222,14 @@
             "titolo": "Rectas que pasan por dos puntos, rectas paralelas y perpendiculares"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "la-retta",
+            "id": "la-recta",
             "titolo": "La recta"
           }
         ],
@@ -1064,22 +1239,32 @@
             "titolo": "Rectas que pasan por dos puntos, rectas paralelas y perpendiculares"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/geometria-analitica#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "la-retta",
+            "id": "la-recta",
             "titolo": "La recta"
           }
         ],
-        "s": [],
-        "b": []
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Rectas secantes y tangentes a una circunferencia"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1",
+          "precorso/valore-assoluto#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "la-parabola",
+            "id": "la-parábola",
             "titolo": "La parábola"
           }
         ],
@@ -1089,12 +1274,14 @@
             "titolo": "Parábolas con vértice, intersecciones y gráfica"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
           {
-            "id": "la-circonferenza",
+            "id": "la-circunferencia",
             "titolo": "La circunferencia"
           }
         ],
@@ -1104,12 +1291,15 @@
             "titolo": "Circunferencias y procedimiento para completar cuadrados"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#0",
+          "precorso/geometria-analitica#0"
+        ]
       },
       {
         "t": [
           {
-            "id": "lellisse",
+            "id": "la-elipse",
             "titolo": "La elipse"
           }
         ],
@@ -1119,12 +1309,14 @@
             "titolo": "Elipses e hipérbolas en forma canónica"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/geometria-analitica#5"
+        ]
       },
       {
         "t": [
           {
-            "id": "liperbole",
+            "id": "la-hipérbola",
             "titolo": "La hipérbola"
           }
         ],
@@ -1134,7 +1326,9 @@
             "titolo": "Elipses e hipérbolas en forma canónica"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/geometria-analitica#6"
+        ]
       }
     ]
   },

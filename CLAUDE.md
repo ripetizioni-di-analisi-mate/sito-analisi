@@ -1285,3 +1285,10 @@ Frazioni sempre in colonna (anche negli esponenti); connettivi espliciti (quindi
 - Cloudflare accetta al massimo 100.000 file per versione nel piano a pagamento (pagina ufficiale Limits, letta il 02/01/2027; 25 MiB per file). Il 01/01 alle 23 il sito ne aveva 91.629: margine circa 8.400. Il numero si legge nel registro del job «pubblica», riga «Read N files from the assets directory».
 - Una lingua in più per tutte le materie (il tedesco, 01/01) ha aggiunto circa 28.000 pagine: con il margine di oggi un'altra lingua completa non ci sta, se prima non si raggruppano altri file come le vetrine (48.900 pagine in 5.462 file).
 - Dallo stesso giorno una pubblicazione dura circa 34 minuti (prima 18-20): pezzi 11-17, passi finali 10, caricamento 6. Una pubblicazione nuova su `main` annulla quella in corso.
+
+## Studio guidato del Precorso (01/01/2027, richiesta di Carmine)
+- Il Precorso è nello Studio guidato: le 900 domande e le 71 abilità erano già classificate, perché sono le basi delle altre materie. Aggiunte le `dipendenze` in `STUDIO_GUIDATO` (nell'ordine del programma: Logaritmiche prima di Esponenziali) e le basi in `RIMANDI['precorso/…']`, sempre in un capitolo precedente del Precorso o nello stesso capitolo, mai in uno successivo (lo controlla `strumenti/studio-guidato.test.mjs`).
+- Sei abilità hanno una scheda svolta più adatta fra le 5-8 (tavole di verità, esponente razionale, radicali con lettere, domini con logaritmi, condizioni assegnate, rette e circonferenze). Le stesse schede e basi vanno riportate nei cataloghi `src/content-en|de/studio-guidato/catalogo.json` e `src/content-es/studio-guidato/precorso.json`.
+- Corretto lo spagnolo: i 78 rimandi del Precorso usavano le ancore italiane e 57 non esistevano nella pagina spagnola.
+- Prova dell'API in quattro lingue, con ancore e schede cercate nelle pagine: build `SOLO_MATERIE="analisi-1,precorso,test-bocconi,fisica-zero"`, poi `node --test strumenti/studio-guidato-api.test.mjs`.
+- In Analisi 2 il capitolo Equazioni differenziali resta fuori dal test di proposito: è quello condiviso con Analisi 1.
