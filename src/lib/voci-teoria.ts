@@ -114,11 +114,11 @@ export function vociDaHtml(html: string, titoli: Record<string, string> = {}): V
 const cache = new Map<Lingua, Promise<Map<string, VoceTeoria[]>>>();
 export function tutteLeVoci(lingua: Lingua): Promise<Map<string, VoceTeoria[]>> {
   if (!cache.has(lingua)) cache.set(lingua, (async () => {
-    const teoria = await getCollection(lingua === 'es' ? 'teoria_es' : lingua === 'en' ? 'teoria_en' : 'teoria');
+    const teoria = await getCollection(lingua === 'de' ? 'teoria_de' : lingua === 'es' ? 'teoria_es' : lingua === 'en' ? 'teoria_en' : 'teoria');
     const m = new Map<string, VoceTeoria[]>();
     for (const v of teoria) {
       if (lingua === 'es' && !MATERIE_ES_COMPLETE.includes(v.id.split('/')[0])) continue;
-      const html = (await resaVoce(lingua === 'en' || lingua === 'es' ? lingua : 'it', 'teoria', v as any)).html;
+      const html = (await resaVoce(lingua === 'de' || lingua === 'en' || lingua === 'es' ? lingua : 'it', 'teoria', v as any)).html;
       const titoli: Record<string, string> = {};
       for (const r of ((v as any).body ?? '').matchAll(/^:{3,4}(?:definizione|teorema|proposizione)\{#([\w-]+)[^}]*?titolo="([^"]+)"/gm)) titoli[r[1]] = r[2].replace(/\$/g, '');
       if (html) m.set(v.id, vociDaHtml(html, titoli));

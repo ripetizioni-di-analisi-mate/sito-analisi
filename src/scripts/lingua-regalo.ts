@@ -4,7 +4,7 @@ export function mantieniCodiceRegalo() {
   if (!codice) return;
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-lingua]')) {
     const url = new URL(link.href);
-    if (url.origin !== location.origin || !/^\/(?:(?:en|es)\/)?regalo(?:\/biglietto)?(?:\.html|\/)?$/.test(url.pathname)) continue;
+    if (url.origin !== location.origin || !/^\/(?:(?:en|es|de)\/)?regalo(?:\/biglietto)?(?:\.html|\/)?$/.test(url.pathname)) continue;
     url.searchParams.set('c', codice);
     link.href = url.href;
   }

@@ -7,9 +7,9 @@
 //   predefiniti   parametri (ogni attributo della direttiva con lo stesso nome li sostituisce);
 //                 min, max, passo, valore descrivono il cursore
 //   figura(p, v)  attributi per disegnaSvg (gli stessi di ::grafico) con il cursore al valore v
-//   valori(p, v, en, es)  testi dei numeri, { nome: '1,50', … }, e in «testo» la lettura per i lettori di schermo
-//   testi(p, en, es)  { nome: tex del nome del cursore, righe: […] }: LaTeX tra $…$ e segnaposto {nome}
-//   legenda(p, en)  voci della legenda (fisse: la legenda non cambia con il cursore)
+//   valori(p, v, en, es, de)  testi dei numeri, { nome: '1,50', … }, e in «testo» la lettura per i lettori di schermo
+//   testi(p, en, es, de)  { nome: tex del nome del cursore, righe: […] }: LaTeX tra $…$ e segnaposto {nome}
+//   legenda(p, en, de)  voci della legenda (fisse: la legenda non cambia con il cursore)
 
 import { compila } from './grafico-svg.mjs';
 
@@ -76,24 +76,24 @@ export const TIPI = {
       }
       return a;
     },
-    valori(p, h, en, es) {
+    valori(p, h, en, es, de) {
       const f = compila(p.f);
       const zero = Math.abs(h) < 1e-9;
-      const r = zero ? (es ? 'no definido para h = 0' : en ? 'not defined for h = 0' : 'non definito per h = 0') : numero((f(p.x0 + h) - f(p.x0)) / h, 2, en);
+      const r = zero ? (de ? 'für h = 0 nicht definiert' : es ? 'no definido para h = 0' : en ? 'not defined for h = 0' : 'non definito per h = 0') : numero((f(p.x0 + h) - f(p.x0)) / h, 2, en);
       const v = { h: numero(h, 2, en), r };
-      return { ...v, testo: `h = ${v.h}, ${es ? 'cociente incremental' : en ? 'difference quotient' : 'rapporto incrementale'} ${r}` };
+      return { ...v, testo: `h = ${v.h}, ${de ? 'Differenzenquotient' : es ? 'cociente incremental' : en ? 'difference quotient' : 'rapporto incrementale'} ${r}` };
     },
     testi: (p, en) => {
       const x0 = nr(p.x0).replace('.', en ? '.' : '{,}');
       return { nome: 'h =', righe: [`$\\dfrac{f(${x0} + h) - f(${x0})}{h} =$ {r}`, `$f'(${x0}) = ${nr(p.derivata).replace('.', en ? '.' : '{,}')}$`] };
     },
     // tangente tratteggiata (seconda curva), secante in rosso (terza)
-    legenda: (p, en) => {
+    legenda: (p, en, de) => {
       const y0 = compila(p.f)(p.x0), q = y0 - p.derivata * p.x0;
       const dec = (x) => nr(x).replace('.', en ? '.' : '{,}');
       const k = p.derivata === 1 ? '' : dec(p.derivata);
       const tg = `y = ${k}x${q ? ` ${q < 0 ? '-' : '+'} ${dec(Math.abs(q))}` : ''}`;
-      return `y = ${p.nomef};\\text{${en ? 'tangent' : 'tangente'} } ${tg};\\text{${en ? 'secant' : 'secante'}}`;
+      return `y = ${p.nomef};\\text{${de ? 'Tangente' : en ? 'tangent' : 'tangente'} } ${tg};\\text{${de ? 'Sekante' : en ? 'secant' : 'secante'}}`;
     },
   },
 
@@ -201,11 +201,13 @@ Object.assign(TIPI, {
         linee: `${nr(v)},${nr(y1)} ${nr(v)},${nr(y2)}`, punti: `${nr(v)},${nr(y1)},pieno;${nr(v)},${nr(y2)},pieno`,
         segmenti: `${nr(v)},0,${nr(v)},${nr(y1)}` };
     },
-    valori(p, v, en, es) {
+    valori(p, v, en, es, de) {
       const r = { x: numero(v, 2, en), y1: numero(compila(p.sotto)(v), 2, en), y2: numero(compila(p.sopra)(v), 2, en) };
-      return { ...r, testo: `x = ${r.x}, ${es ? 'desde' : en ? 'from' : 'da'} y = ${r.y1} ${es ? 'hasta' : en ? 'to' : 'a'} y = ${r.y2}` };
+      return { ...r, testo: `x = ${r.x}, ${de ? 'von' : es ? 'desde' : en ? 'from' : 'da'} y = ${r.y1} ${de ? 'bis' : es ? 'hasta' : en ? 'to' : 'a'} y = ${r.y2}` };
     },
-    testi: (p, en, es) => ({ nome: 'x =', righe: es
+    testi: (p, en, es, de) => ({ nome: 'x =', righe: de
+      ? [`Eintritt bei $y = ${p.texSotto} =$ {y1}`, `Austritt bei $y = ${p.texSopra} =$ {y2}`]
+      : es
       ? [`entrada en $y = ${p.texSotto} =$ {y1}`, `salida en $y = ${p.texSopra} =$ {y2}`]
       : en
       ? [`enters at $y = ${p.texSotto} =$ {y1}`, `leaves at $y = ${p.texSopra} =$ {y2}`]
@@ -221,13 +223,15 @@ Object.assign(TIPI, {
         linee: `${nr(x1)},${nr(v)} ${nr(x2)},${nr(v)}`, punti: `${nr(x1)},${nr(v)},pieno;${nr(x2)},${nr(v)},pieno`,
         segmenti: `0,${nr(v)},${nr(Math.min(x1, x2) < 0 ? 0 : x1)},${nr(v)}${Number.isFinite(p.cambio) ? `;${nr(p.xmin)},${nr(p.cambio)},${nr(p.xmax)},${nr(p.cambio)}` : ''}` };
     },
-    valori(p, v, en, es) {
+    valori(p, v, en, es, de) {
       const i = TIPI['sezione-orizzontale'].ingresso(p, v);
       const curva = i.due ? p.nomeSinistra2 : p.nomeSinistra;
-      const r = { y: numero(v, 2, en), x1: numero(i.x, 2, en), x2: numero(compila(p.destra, 'y')(v), 2, en), curva: es ? ({ parabola: 'parábola', retta: 'recta' }[curva] ?? curva) : en ? (i.due ? p.nomeSinistra2En : p.nomeSinistraEn) : curva };
-      return { ...r, testo: `y = ${r.y}, ${es ? 'desde' : en ? 'from' : 'da'} x = ${r.x1} ${es ? 'hasta' : en ? 'to' : 'a'} x = ${r.x2}` };
+      const r = { y: numero(v, 2, en), x1: numero(i.x, 2, en), x2: numero(compila(p.destra, 'y')(v), 2, en), curva: de ? ({ parabola: 'Parabel', retta: 'Geraden' }[curva] ?? curva) : es ? ({ parabola: 'parábola', retta: 'recta' }[curva] ?? curva) : en ? (i.due ? p.nomeSinistra2En : p.nomeSinistraEn) : curva };
+      return { ...r, testo: `y = ${r.y}, ${de ? 'von' : es ? 'desde' : en ? 'from' : 'da'} x = ${r.x1} ${de ? 'bis' : es ? 'hasta' : en ? 'to' : 'a'} x = ${r.x2}` };
     },
-    testi: (p, en, es) => ({ nome: 'y =', righe: es
+    testi: (p, en, es, de) => ({ nome: 'y =', righe: de
+      ? ['Eintritt an der {curva} bei $x =$ {x1}', `Austritt bei $x = ${p.texDestra} =$ {x2}`]
+      : es
       ? ['entrada por la {curva}, $x =$ {x1}', `salida en $x = ${p.texDestra} =$ {x2}`]
       : en
       ? ['enters at the {curva}, $x =$ {x1}', `leaves at $x = ${p.texDestra} =$ {x2}`]

@@ -1,6 +1,6 @@
 // Avvisi di sorpasso: coda SQLite persistente, invio con alarm anche a sito chiuso.
 // Ogni tentativo riusa lo stesso payload e la stessa chiave di idempotenza Resend.
-import { LEGHE, LEGHE_EN, LEGHE_ES } from '../src/data/sfide.ts';
+import { LEGHE, LEGHE_EN, LEGHE_DE, LEGHE_ES } from '../src/data/sfide.ts';
 import { giornoRoma, settimanaDi } from './livelli.mjs';
 import { fotografiaLega, inizioGiorno } from './sfide.mjs';
 import { componiEmail } from './email.mjs';
@@ -60,7 +60,12 @@ export function accodaSorpassi(ar, email, prima, dopo) {
   });
 }
 
+// Testi dei soli avvisi della lega. Le altre tipologie di email hanno un proprio elenco di lingue.
 const ETICHETTE = {
+  de: { titolo: 'Deine Platzierung hat sich geändert', categoria: 'Wochenliga', lega: (l) => `${l}-Liga`, posto: (n) => String(n),
+    passaggio: (da, a) => `Platz ${da} → ${a}`, ora: (a) => `Platz ${a}`, nota: 'Wochenwertung',
+    anteprima: 'Jemand hat dich in der Wochenwertung überholt.', pulsante: ['Rangliste ansehen', `${SITO}/de/lega`],
+    motivo: 'Du erhältst diese E-Mail, weil du an der Wochenliga teilnimmst.', disattiva: 'Benachrichtigungen zur Liga deaktivieren' },
   it: { titolo: 'La tua posizione è cambiata', categoria: 'Lega della settimana', lega: (l) => `Lega ${l}`, posto: (n) => `${n}ª`,
     passaggio: (da, a) => `${da}ª → ${a}ª posizione`, ora: (a) => `${a}ª posizione`, nota: 'Classifica settimanale',
     anteprima: 'Un altro studente ti ha superato nella classifica settimanale.', pulsante: ['Vai alla classifica', `${SITO}/lega`],
@@ -78,8 +83,8 @@ const ETICHETTE = {
 // r: { nome, lingua, lega, da, a }; senza «da» è il messaggio di «Manda ora», che dice solo la posizione di adesso.
 // testi: quelli modificati dalla dashboard (worker/email-regole.mjs).
 export function componiAvvisoLega(r, linkNo, testi = {}) {
-  const l = r.lingua === 'es' ? 'es' : r.lingua === 'en' ? 'en' : 'it', E = ETICHETTE[l], sorpasso = r.da !== undefined;
-  const nomeLega = { it: LEGHE, en: LEGHE_EN, es: LEGHE_ES }[l][r.lega];
+  const l = r.lingua === 'de' ? 'de' : r.lingua === 'es' ? 'es' : r.lingua === 'en' ? 'en' : 'it', E = ETICHETTE[l], sorpasso = r.da !== undefined;
+  const nomeLega = { it: LEGHE, en: LEGHE_EN, de: LEGHE_DE, es: LEGHE_ES }[l][r.lega];
   const chiave = `${sorpasso ? 'lega' : 'lega-ora'}/${l}`, mio = testi[chiave];
   const { oggetto, testo } = mio || testoOriginale(chiave);
   const dati = { nome: r.nome?.trim(), lega: nomeLega, prima: sorpasso ? E.posto(r.da) : '', adesso: E.posto(r.a) };
@@ -172,9 +177,14 @@ export async function inviaAvvisoLega(ar, env, firmaToken) {
 }
 
 export function paginaAvvisiDisattivati(ok, fatto, lingua) {
-  const es = lingua === 'es', en = lingua === 'en', titolo = en ? 'League notifications' : es ? 'Avisos de la liga' : 'Avvisi della lega';
-  return `<!doctype html><html lang="${en ? 'en' : es ? 'es' : 'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${titolo}</title></head><body style="max-width:32rem;margin:12vh auto;padding:20px;font:18px/1.6 Georgia,serif;color:#22302f;background:#faf8f2">
-<h1>${titolo}</h1>${en ? (!ok
+  const de = lingua === 'de', es = lingua === 'es', en = lingua === 'en', titolo = de ? 'Benachrichtigungen zur Liga' : en ? 'League notifications' : es ? 'Avisos de la liga' : 'Avvisi della lega';
+  return `<!doctype html><html lang="${de ? 'de' : en ? 'en' : es ? 'es' : 'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${titolo}</title></head><body style="max-width:32rem;margin:12vh auto;padding:20px;font:18px/1.6 Georgia,serif;color:#22302f;background:#faf8f2">
+<h1>${titolo}</h1>${de ? (!ok
+  ? '<p>Dieser Link ist ungültig.</p>'
+  : fatto
+    ? '<p>Du erhältst keine E-Mails mehr, wenn du in der Rangliste zurückfällst. Auf der Ligaseite kannst du die Benachrichtigungen wieder aktivieren.</p>'
+    : '<p>Möchtest du die E-Mails deaktivieren, die du bei einem Rückfall in der Rangliste erhältst?</p><form method="post"><button type="submit">Benachrichtigungen deaktivieren</button></form>')
+: en ? (!ok
   ? '<p>This link is invalid.</p>'
   : fatto
     ? '<p>You will no longer receive emails when you drop in the standings. You can turn them back on from the league page.</p>'
@@ -184,5 +194,5 @@ export function paginaAvvisiDisattivati(ok, fatto, lingua) {
   : fatto
     ? '<p>Ya no recibirás correos cuando bajes en la clasificación. Puedes reactivarlos en la página de la liga.</p>'
     : '<p>¿Quieres dejar de recibir correos cuando bajes en la clasificación?</p><form method="post"><button type="submit">Desactivar los avisos</button></form>')
-: !ok ? '<p>Il link non è valido.</p>' : fatto ? '<p>Gli avvisi email sui sorpassi sono disattivati. Puoi riattivarli dalla pagina della lega.</p>' : '<p>Vuoi disattivare le email che ti avvisano quando scendi in classifica?</p><form method="post"><button type="submit">Disattiva gli avvisi</button></form>'}<p><a href="${en ? '/en/lega' : es ? '/es/lega' : '/lega'}">${en ? 'View the league' : es ? 'Ver la liga' : 'Apri la lega'}</a></p></body></html>`;
+: !ok ? '<p>Il link non è valido.</p>' : fatto ? '<p>Gli avvisi email sui sorpassi sono disattivati. Puoi riattivarli dalla pagina della lega.</p>' : '<p>Vuoi disattivare le email che ti avvisano quando scendi in classifica?</p><form method="post"><button type="submit">Disattiva gli avvisi</button></form>'}<p><a href="${de ? '/de/lega' : en ? '/en/lega' : es ? '/es/lega' : '/lega'}">${de ? 'Liga ansehen' : en ? 'View the league' : es ? 'Ver la liga' : 'Apri la lega'}</a></p></body></html>`;
 }

@@ -122,7 +122,14 @@ export async function generaSitemap(directory = 'dist') {
   }
   // Il Worker legge questo elenco per le notifiche IndexNow già configurate.
   if (sorted.length > 50000) throw new Error('La sitemap unica supera 50.000 URL: aggiornare anche il lettore IndexNow');
-  await writeFile(join(directory, 'sitemap.xml'), xmlMappa(sorted));
+  // Ogni asset deve rimanere entro 25 MiB. Le mappe di ciascuna materia e le pagine
+  // conservano tutti gli hreflang, mentre a IndexNow bastano indirizzi e date.
+  let unica = xmlMappa(sorted);
+  if (Buffer.byteLength(unica) > 24 * 1024 * 1024) {
+    unica = xmlMappa(sorted.map(({ location, lastmod }) => ({ location, lastmod, alternates: [] })));
+    if (Buffer.byteLength(unica) > 25 * 1024 * 1024) throw new Error('Sitemap unica oltre il limite di pubblicazione');
+  }
+  await writeFile(join(directory, 'sitemap.xml'), unica);
   const index = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="${XML}">\n${maps.map((name) => `<sitemap><loc>${ORIGINE}/${name}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`;
   await writeFile(join(directory, 'sitemap-index.xml'), index);
   const scoperta = await verificaScoperta(directory, sorted);
@@ -133,5 +140,8 @@ export async function generaSitemap(directory = 'dist') {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  await generaSitemap(process.argv[2] || 'dist');
+  const directory = process.argv[2] || 'dist';
+  await generaSitemap(directory);
+  const { raccogliVetrine } = await import('./raccogli-vetrine.mjs');
+  raccogliVetrine(directory);
 }

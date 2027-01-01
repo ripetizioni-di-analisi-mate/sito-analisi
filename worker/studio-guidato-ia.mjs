@@ -91,7 +91,10 @@ const senzaRagionamento = (t) => t.replace(/<think>[\s\S]*?<\/think>/g, '').trim
 // Risposta in streaming (testo semplice). salva(testo) e conta(modello, tin, tout) vengono chiamate alla fine.
 // fetchFn si può sostituire nelle prove.
 export function raccontaInStreaming(env, esito, { salva, conta, fetchFn = fetch } = {}) {
-  const istruzioni = esito.lingua === 'es'
+  const istruzioni = esito.lingua === 'de'
+    ? ISTRUZIONI_RACCONTO.replace('Italiano matematico', 'Tedesco matematico') +
+      '\nSchreibe den Kommentar ausschließlich auf Deutsch. Verwende präzise mathematische Fachbegriffe, „Geführtes Lernen“ und „Probeprüfung“. Sprich die Person mit du an.'
+    : esito.lingua === 'es'
     ? ISTRUZIONI_RACCONTO.replace('Italiano matematico', 'Spagnolo matematico') +
       '\nEscribe el comentario exclusivamente en español, con la terminología matemática de un manual universitario. Usa «Estudio guiado» y «simulacro de examen».'
     : esito.lingua === 'en' ? ISTRUZIONI_RACCONTO.replace('Italiano matematico', 'Inglese matematico') + '\nWrite only in English. Use university-level mathematical terminology, “Guided study” and “mock exam”.'
@@ -159,7 +162,10 @@ Usa soltanto slug e indici presenti nell'elenco.`;
 
 // Restituisce { argomento, priorita, frase } oppure { argomento: null, frase } se la frase non si capisce; null se nessun modello risponde.
 export async function capisciBlocco(env, testo, catalogo, { conta, fetchFn = fetch, lingua = 'it' } = {}) {
-  const istruzioni = lingua === 'es'
+  const istruzioni = lingua === 'de'
+    ? ISTRUZIONI_BLOCCO.replace('in italiano matematico corretto', 'in tedesco matematico corretto') +
+      '\nSchreibe das Feld „frase“ ausschließlich auf Deutsch und verwende die Anrede du. Behalte die JSON-Schlüssel und die Kennungen der Kapitel bei.'
+    : lingua === 'es'
     ? ISTRUZIONI_BLOCCO.replace('in italiano matematico corretto', 'in spagnolo matematico corretto') +
       '\nRedacta el campo «frase» exclusivamente en español. Conserva las claves del JSON y los identificadores de los temas.'
     : lingua === 'en' ? ISTRUZIONI_BLOCCO.replace('in italiano matematico corretto', 'in inglese matematico corretto') + '\nWrite the frase field only in English. Keep the JSON keys and topic identifiers unchanged.'

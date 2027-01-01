@@ -3,21 +3,22 @@ import { MATERIE } from '../data/materie';
 import { link, type Lingua } from '../i18n';
 interface Props { lingua?: Lingua; materia: string }
 const { lingua = 'it', materia } = Astro.props;
+const de = lingua === 'de';
 const en = lingua === 'en';
 const es = lingua === 'es';
 const basi = materia === 'matematica-semestre-filtro';
-const nomi = { 'fisica-semestre-filtro': es ? 'Física' : en ? 'Physics' : 'Fisica' };
+const nomi = { 'fisica-semestre-filtro': de ? 'Physik' : es ? 'Física' : en ? 'Physics' : 'Fisica' };
 const corsi = MATERIE.filter(m => m.attiva && Object.hasOwn(nomi, m.slug));
 ---
-<aside class="basi-semestre" aria-label={es ? 'Matemáticas preparatorias' : en ? 'Preparatory mathematics' : 'Matematica preparatoria'}>
-  <strong>{basi ? (es ? 'Módulo preparatorio' : en ? 'Preparatory module' : 'Modulo preparatorio') : (es ? 'Matemáticas para empezar' : en ? 'Before starting: mathematics' : 'Prima di iniziare: la matematica')}</strong>
+<aside class="basi-semestre" aria-label={de ? 'Mathematische Grundlagen' : es ? 'Matemáticas preparatorias' : en ? 'Preparatory mathematics' : 'Matematica preparatoria'}>
+  <strong>{basi ? (de ? 'Vorbereitungsmodul' : es ? 'Módulo preparatorio' : en ? 'Preparatory module' : 'Modulo preparatorio') : (de ? 'Mathematik zum Einstieg' : es ? 'Matemáticas para empezar' : en ? 'Before starting: mathematics' : 'Prima di iniziare: la matematica')}</strong>
   {basi ? (
     <>
-      <p>{es ? 'Este módulo te prepara para el curso de Física del semestre de selección. Aprenderás a trabajar con proporciones, unidades de medida, fórmulas, gráficas, logaritmos, trigonometría y vectores.' : en ? 'This module develops the mathematical prerequisites for the filter-semester Physics course: proportions, units, formulas, graphs, logarithms, trigonometry and vectors.' : 'Questo modulo prepara gli strumenti matematici usati nel corso di Fisica del semestre filtro: proporzioni, unità di misura, formule, grafici, logaritmi, trigonometria e vettori.'}</p>
-      <p class="rimandi"><a href="https://www.mur.gov.it/it/news/venerdi-19062026/semestre-aperto-aa-2026-2027" target="_blank" rel="noopener">{es ? 'Programas del MUR para el curso 2026/2027' : en ? 'MUR programmes 2026/2027' : 'Programmi MUR 2026/2027'}</a>{corsi.map(m => <a href={link(lingua, `/${m.slug}`)}>{es ? `Continuar con ${nomi[m.slug]} →` : en ? `Continue with ${nomi[m.slug]} →` : `Prosegui con ${nomi[m.slug]} →`}</a>)}</p>
+      <p>{de ? 'In diesem Modul erarbeitest du die mathematischen Grundlagen für den Physikkurs im Auswahlsemester. Du übst den Umgang mit Proportionen, Maßeinheiten, Formeln, Graphen, Logarithmen, Trigonometrie und Vektoren.' : es ? 'Este módulo te prepara para el curso de Física del semestre de selección. Aprenderás a trabajar con proporciones, unidades de medida, fórmulas, gráficas, logaritmos, trigonometría y vectores.' : en ? 'This module develops the mathematical prerequisites for the filter-semester Physics course: proportions, units, formulas, graphs, logarithms, trigonometry and vectors.' : 'Questo modulo prepara gli strumenti matematici usati nel corso di Fisica del semestre filtro: proporzioni, unità di misura, formule, grafici, logaritmi, trigonometria e vettori.'}</p>
+      <p class="rimandi"><a href="https://www.mur.gov.it/it/news/venerdi-19062026/semestre-aperto-aa-2026-2027" target="_blank" rel="noopener">{de ? 'Lehrpläne des MUR für 2026/2027' : es ? 'Programas del MUR para el curso 2026/2027' : en ? 'MUR programmes 2026/2027' : 'Programmi MUR 2026/2027'}</a>{corsi.map(m => <a href={link(lingua, `/${m.slug}`)}>{de ? `Weiter mit ${nomi[m.slug]} →` : es ? `Continuar con ${nomi[m.slug]} →` : en ? `Continue with ${nomi[m.slug]} →` : `Prosegui con ${nomi[m.slug]} →`}</a>)}</p>
     </>
   ) : (
-    <p><a href={link(lingua, '/matematica-semestre-filtro')}>{es ? 'Fundamentos de matemáticas para el semestre de selección' : en ? 'Mathematics foundations for the filter semester' : 'Basi di matematica per il semestre filtro'}</a>{es ? '. Repasa fórmulas, conversiones, gráficas, logaritmos, trigonometría y vectores con teoría, ejercicios resueltos y preguntas cronometradas.' : en ? ': formulas, conversions, graphs, logarithms, trigonometry and vectors. Theory, worked examples and timed questions.' : ': formule, conversioni, grafici, logaritmi, trigonometria e vettori. Teoria, esercizi svolti e domande a tempo.'}</p>
+    <p><a href={link(lingua, '/matematica-semestre-filtro')}>{de ? 'Mathematische Grundlagen für das Auswahlsemester' : es ? 'Fundamentos de matemáticas para el semestre de selección' : en ? 'Mathematics foundations for the filter semester' : 'Basi di matematica per il semestre filtro'}</a>{de ? '. Wiederhole Formeln, Umrechnungen, Graphen, Logarithmen, Trigonometrie und Vektoren mit Theorie, gelösten Aufgaben und Fragen auf Zeit.' : es ? '. Repasa fórmulas, conversiones, gráficas, logaritmos, trigonometría y vectores con teoría, ejercicios resueltos y preguntas cronometradas.' : en ? ': formulas, conversions, graphs, logarithms, trigonometry and vectors. Theory, worked examples and timed questions.' : ': formule, conversioni, grafici, logaritmi, trigonometria e vettori. Teoria, esercizi svolti e domande a tempo.'}</p>
   )}
 </aside>
 

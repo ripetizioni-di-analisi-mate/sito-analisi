@@ -7,6 +7,7 @@
 // Variabili facoltative (wrangler.jsonc → vars): ASSISTENTE_MODELLO, ASSISTENTE_MODELLO_FOTO,
 // ASSISTENTE_MAX_STUDENTE, ASSISTENTE_MAX_OSPITE, ASSISTENTE_MAX_GIORNO, ASSISTENTE_TOKEN_STUDENTE/OSPITE/GIORNO.
 import { MATERIE } from '../src/data/materie.ts';
+import { MATERIE_DE, ARGOMENTI_DE } from '../src/data/materie-de.ts';
 import { MATERIE_ES, ARGOMENTI_ES } from '../src/data/materie-es.ts';
 import { VIDEOCORSI, valoreMateriale } from '../src/data/videocorsi.ts';
 import { LEZIONI, MATERIE_LEZIONI } from '../src/data/lezioni.ts';
@@ -91,23 +92,31 @@ function testoRisposta(r) {
 const DOMANDA_SUL_SITO = /\bvideo|\blezion|\bdrive\b|\bprezz|\bcost(a|ano|ava|erà)(?![a-z])|\bacquist|\bcompr(a|o|i|are|ato|ata|ati|ando|erò|ano)(?![a-z])|\bpag(a|o|are|ato|ata|ati|amento|amenti|ano|hi)\b|paddle|stripe|\baccount|\baccesso\b|\bacced|\bregistr|\bmateri[ae]\b|sblocc|rimbors|\beuro\b|€|\bdispositiv|whatsapp|\bcontatt(are|arti|arlo|arla|i)\b|\bsito\b|abbonament|\bgratis|\bgratuit|anteprima|\bpassword|\bformulari?\b|compatibil|\biscri|\bprenot|\bcorsi\b|\bcorso di (gruppo|laurea)|\bprice|\bdoes .*\bcost\b|\bbuy|\bpay|\brefund|\bsubjects?\b|\blogin\b|\blog in (to|with)\b|\bfree\b(?! (fall|of|body|end|space|electrons?|charges?|variables?|parameters?))/i;
 
 // Informazioni sul sito per le domande su materie, prezzi, pagamenti e accesso (costruite dai dati del sito).
+const DOMANDA_SUL_SITO_DE = /\b(?:preis\w*|kosten\w*|bezahlen|zahlung\w*|kauf(?:e|en)?|fächer|fach|konto|passwort|liga|punkte|level|anmeld\w*|einlogg\w*|registrier\w*|freischalt\w*|erstattung\w*|abo|abonnement|paket\w*|nachhilfe|unterricht|videokurs\w*|formelsammlung\w*|webseite|website|kontakt\w*|probezugang|prüfungsstoff|lernplan|kompatibilität)\b/iu;
 const DOMANDA_SUL_SITO_ES = /\b(?:precios?|cuestan?|asignaturas?|cuenta|contraseña|liga|puntos|desbloque\w*|sesión|niveles?|reembolso\w*|suscripción|comprar|pagar|paquetes?|clases?|videocursos?|formularios?|sitio|contacto)\b/i;
 const PAGINE_ES = new Set(['chi-sono', 'contatti', 'prezzi', 'accedi', 'account', 'formulari', 'pacchetti', 'videocorsi', 'invito', 'offerta', 'lega', 'livelli-e-punti', 'acquisto', 'prenota', 'corsi-di-gruppo', 'compatibilita', '<materia>']);
+const PAGINE_DE = new Set([...PAGINE_ES, 'concorsi', 'duelli', 'guida-esame', 'definizioni', 'teoremi', 'termini', 'rimborsi', 'regalo']);
+function linkDe(testo) {
+  return testo.replace(/https:\/\/ripetizionidianalisi\.com\/([a-z0-9-]+|<materia>)/g,
+    (url, pagina) => PAGINE_DE.has(pagina) || Object.hasOwn(MATERIE_DE, pagina) ? 'https://ripetizionidianalisi.com/de/' + pagina : url);
+}
 function linkEs(testo) {
   return testo.replace(/https:\/\/ripetizionidianalisi\.com\/([a-z0-9-]+|<materia>)/g,
     (url, pagina) => PAGINE_ES.has(pagina) || Object.hasOwn(MATERIE_ES, pagina) ? 'https://ripetizionidianalisi.com/es/' + pagina : url);
 }
-function nomeMateria(m, es) {
+function nomeMateria(m, es, de) {
+  if (de) return MATERIE_DE[m.slug]?.[0] ?? m.titolo;
   return es ? MATERIE_ES[m.slug]?.[0] ?? m.titolo : m.titolo;
 }
-function nomeArgomento(m, a, es, nome) {
+function nomeArgomento(m, a, es, nome, de) {
+  if (de) return ARGOMENTI_DE[m.slug + '/' + a.slug] ?? ARGOMENTI_DE[a.slug] ?? nome;
   return es ? ARGOMENTI_ES[m.slug + '/' + a.slug] ?? ARGOMENTI_ES[a.slug] ?? nome : nome;
 }
 
-function infoSito(aPagamento, prezzi, env = {}, es = false) {
+function infoSito(aPagamento, prezzi, env = {}, es = false, de = false) {
   const attive = MATERIE.filter((m) => m.attiva);
   const prossime = MATERIE.filter((m) => !m.attiva);
-  const riga = (m) => `- ${nomeMateria(m, es)} (${m.gruppo}${m.sottogruppo ? `, ${m.sottogruppo}` : ''}): ${prezzi[m.slug] ? `${prezzi[m.slug]} euro${env.STRIPE_SECRET_KEY ? '' : ' (il pagamento online non è ancora attivo: per acquistarla scrivere a Carmine)'}` : 'gratuita'}; argomenti: ${m.argomenti.map((a) => nomeArgomento(m, a, es, a.breve)).join(', ')}. Pagina: https://ripetizionidianalisi.com/${m.slug}`;
+  const riga = (m) => `- ${nomeMateria(m, es, de)} (${m.gruppo}${m.sottogruppo ? `, ${m.sottogruppo}` : ''}): ${prezzi[m.slug] ? `${prezzi[m.slug]} euro${env.STRIPE_SECRET_KEY ? '' : ' (il pagamento online non è ancora attivo: per acquistarla scrivere a Carmine)'}` : 'gratuita'}; argomenti: ${m.argomenti.map((a) => nomeArgomento(m, a, es, a.breve, de)).join(', ')}. Pagina: https://ripetizionidianalisi.com/${m.slug}`;
   return `Informazioni sul sito ripetizionidianalisi.com (usale per le domande su materie, prezzi, pagamenti e accesso; non inventare nulla che non sia scritto qui):
 - Il sito è del prof. Carmine Tornincasa, insegnante privato di Analisi matematica, ingegnere civile, con oltre mille studenti seguiti e più di diecimila ore di lezione (pagina "Chi sono": https://ripetizionidianalisi.com/chi-sono).
 - Le materie contengono teoria e schede di esercizi svolti. Le attività disponibili per ogni materia sono indicate nella sua pagina. In Scienza delle costruzioni l'accesso completo comprende 810 domande a tempo con spiegazione, teoria e schede svolte.
@@ -186,10 +195,10 @@ export async function rispondiAssistente(req, env, io, aDO, aPagamento, prezzi =
   const riservato = Boolean(materia && aPagamento.includes(materia.slug) && !io?.materie?.includes(materia.slug)
     && (b.tipo === 'esercizi' || (b.tipo === 'esercizi-svolti' && Number(String(b.pagina || '').match(/esercizi-svolti\/(\d+)/)?.[1] || 0) > 3)));
   const ultima = messaggi[messaggi.length - 1].content;
-  const sulSito = !TIPI[b.tipo] || DOMANDA_SUL_SITO.test(ultima) || (es && DOMANDA_SUL_SITO_ES.test(ultima));
+  const sulSito = !TIPI[b.tipo] || DOMANDA_SUL_SITO.test(ultima) || (es && DOMANDA_SUL_SITO_ES.test(ultima)) || (de && DOMANDA_SUL_SITO_DE.test(ultima));
   const contesto = [
-    materia ? `Materia: ${nomeMateria(materia, es)}` : '',
-    argomento ? `Argomento: ${nomeArgomento(materia, argomento, es, argomento.titolo)}` : '',
+    materia ? `Materia: ${nomeMateria(materia, es, de)}` : '',
+    argomento ? `Argomento: ${nomeArgomento(materia, argomento, es, argomento.titolo, de)}` : '',
     `Pagina: ${TIPI[b.tipo] || 'pagina generale del sito'}${b.titoloPagina ? ` · ${taglia(b.titoloPagina, 200)}` : ''}`,
     io ? `Lo studente ha un account${io.materie.length ? `; materie sbloccate: ${io.materie.map((s) => MATERIE.find((m) => m.slug === s)?.titolo || s).join(', ')}` : ', ma non ha ancora sbloccato materie'}.` : 'Lo studente non ha fatto l’accesso.',
     foto ? 'Lo studente ha allegato una foto (di solito un esercizio): leggila con attenzione, trascrivi in LaTeX la parte che serve e poi rispondi.' : '',
@@ -200,9 +209,11 @@ export async function rispondiAssistente(req, env, io, aDO, aPagamento, prezzi =
       ? `\nParagrafo in cui si trova${b.paragrafo.titolo ? ` (${taglia(b.paragrafo.titolo, 200)})` : ''}:\n"""\n${taglia(b.paragrafo.testo, 4000)}\n"""` : '',
   ].filter(Boolean).join('\n');
   const sito = sulSito
-    ? infoSito(aPagamento, prezzi, env, es)
+    ? infoSito(aPagamento, prezzi, env, es, de)
     : 'Per domande su materie, prezzi, acquisto o accesso: pagina https://ripetizionidianalisi.com/prezzi, oppure Carmine su WhatsApp dal pulsante verde.';
-  const fisso = es
+  const fisso = de
+    ? linkDe(ISTRUZIONI).replace('Rispondi nella lingua in cui scrive lo studente.', 'Antworte auf Deutsch, sofern der Schüler oder die Schülerin nicht ausdrücklich eine andere Sprache wünscht. Verwende die angegebenen deutschsprachigen Links der Website. Gibt es einen Link nur auf Italienisch, behalte die URL bei und weise darauf hin, dass die Seite auf Italienisch ist. Einzel- und Gruppenunterricht finden auf Italienisch statt. Informationen zu Leveln und Punkten stehen auf https://ripetizionidianalisi.com/de/livelli-e-punti.') + '\n\n' + linkDe(sito)
+    : es
     ? linkEs(ISTRUZIONI).replace('Rispondi nella lingua in cui scrive lo studente.', 'Responde en español, salvo que el estudiante pida expresamente otro idioma. Usa los enlaces en español que aparecen en la información del sitio. Si se indica un enlace sin versión española, conserva la URL y avisa de que la página está en italiano. Las clases particulares y en grupo se imparten en italiano. La comprobación de compatibilidad está pensada para documentos académicos en italiano. La guía de niveles y puntos está en https://ripetizionidianalisi.com/es/livelli-e-punti.') + '\n\n' + linkEs(sito)
     : `${ISTRUZIONI}${fr ? '\n- La lingua dell’interfaccia è il francese. Rispondi in francese salvo richiesta esplicita di un’altra lingua.' : ''}\n\n${sito}`;
   const variabile = `Contesto della pagina che lo studente sta leggendo.\n${contesto}`;

@@ -174,7 +174,7 @@ export const testoSemplice = (t) => String(t).replace(/\$([^$]+)\$/g, '$1')
   .replace(/\\d?frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g, '($1)/($2)').replace(/\\sqrt/g, '√').replace(/[\\{}]/g, '');
 
 // Restituisce l'elemento <svg> del grafico; id distingue i marcatori (frecce) delle figure della stessa pagina.
-export function disegnaSvg(a, id) {
+export function disegnaSvg(a, id, traduci = (t) => t) {
   const xmin = Number(a.xmin ?? -5), xmax = Number(a.xmax ?? 5);
   // f: stringa "x^2;2*x+1" oppure, dalle figure con cursore, un elenco di stringhe e funzioni già pronte
   const funzioni = (Array.isArray(a.f) ? a.f : lista(a.f)).map((s) => (typeof s === 'function' ? s : compila(s)));
@@ -240,7 +240,7 @@ export function disegnaSvg(a, id) {
   const ty = tacche(ymin, ymax).map((v) =>
     `<line x1="${ox - 4}" y1="${sy(v).toFixed(1)}" x2="${ox + 4}" y2="${sy(v).toFixed(1)}"/>` +
     `<text x="${ox - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end">${v}</text>`).join('');
-  const [nx = '', ny = ''] = a.nomi ? String(a.nomi).split(',').map((v) => v.trim()) : ['x', 'y'];
+  const [nx = '', ny = ''] = a.nomi ? String(a.nomi).split(',').map((v) => a.tedesco && v.trim() === 'quota' ? 'Anteil' : traduci(v.trim())) : ['x', 'y'];
   // Un nome con unità di misura richiede più spazio di quello dopo la freccia.
   const nomeXEsteso = nx.length > 2;
 
@@ -278,18 +278,18 @@ export function disegnaSvg(a, id) {
   const vett = lista(a.vettori).map((s, i) => {
     const p = s.split(',').map((x) => x.trim());
     const [x0, y0, x1, y1] = p.slice(0, 4).map(Number);
-    const et = p[4] ? `<text class="etichetta-vettore" x="${(sx((x0 + x1) / 2) + 8).toFixed(1)}" y="${(sy((y0 + y1) / 2) - 8).toFixed(1)}">${esc(p[4])}</text>` : '';
+    const et = p[4] ? `<text class="etichetta-vettore" x="${(sx((x0 + x1) / 2) + 8).toFixed(1)}" y="${(sy((y0 + y1) / 2) - 8).toFixed(1)}">${esc(traduci(p[4]))}</text>` : '';
     const k = String(a.unicolore) === '1' ? 0 : i % 3;
     return `<line class="vettore v${k}" x1="${sx(x0).toFixed(1)}" y1="${sy(y0).toFixed(1)}" x2="${sx(x1).toFixed(1)}" y2="${sy(y1).toFixed(1)}" marker-end="url(#${id}-punta${k})"/>${et}`;
   }).join('');
   const pt = lista(a.punti).map((s) => {
     const [x, y, tipo, et] = s.split(',').map((t) => t.trim());
     const c = `<circle class="punto ${tipo === 'vuoto' ? 'vuoto' : ''}" cx="${sx(+x).toFixed(1)}" cy="${sy(+y).toFixed(1)}" r="4.5"/>`;
-    return c + (et ? `<text class="etichetta" x="${(sx(+x) + 8).toFixed(1)}" y="${(sy(+y) - 8).toFixed(1)}">${esc(et)}</text>` : '');
+    return c + (et ? `<text class="etichetta" x="${(sx(+x) + 8).toFixed(1)}" y="${(sy(+y) - 8).toFixed(1)}">${esc(traduci(et))}</text>` : '');
   }).join('');
   const etich = lista(a.etichette).map((s) => {
     const [x, y, ...t] = s.split(',');
-    return `<text class="etichetta" x="${sx(+x).toFixed(1)}" y="${sy(+y).toFixed(1)}">${esc(t.join(',').trim())}</text>`;
+    return `<text class="etichetta" x="${sx(+x).toFixed(1)}" y="${sy(+y).toFixed(1)}">${esc(traduci(t.join(',').trim()))}</text>`;
   }).join('');
 
   // Spezzate e poligoni: "x,y x,y …", più elementi separati da ";"
@@ -304,16 +304,16 @@ export function disegnaSvg(a, id) {
     const x1 = X + L * Math.cos(t), y1 = Y + L * Math.sin(t), x2 = X - L * Math.sin(t), y2 = Y + L * Math.cos(t);
     return `<g class="riferimento"><line x1="${sx(X).toFixed(1)}" y1="${sy(Y).toFixed(1)}" x2="${sx(x1).toFixed(1)}" y2="${sy(y1).toFixed(1)}" marker-end="url(#${id}-freccia)"/>` +
       `<line x1="${sx(X).toFixed(1)}" y1="${sy(Y).toFixed(1)}" x2="${sx(x2).toFixed(1)}" y2="${sy(y2).toFixed(1)}" marker-end="url(#${id}-freccia)"/>` +
-      `<text class="nome-asse" x="${(sx(x1) + 6).toFixed(1)}" y="${(sy(y1) + 16).toFixed(1)}">${esc(n1)}</text>` +
-      `<text class="nome-asse" x="${(sx(x2) - 6).toFixed(1)}" y="${(sy(y2) - 8).toFixed(1)}" text-anchor="end">${esc(n2)}</text></g>`;
+      `<text class="nome-asse" x="${(sx(x1) + 6).toFixed(1)}" y="${(sy(y1) + 16).toFixed(1)}">${esc(traduci(n1))}</text>` +
+      `<text class="nome-asse" x="${(sx(x2) - 6).toFixed(1)}" y="${(sy(y2) - 8).toFixed(1)}" text-anchor="end">${esc(traduci(n2))}</text></g>`;
   })() : '';
   const punta = (k) => `<marker id="${id}-punta${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta v${k}" d="M0 0 L10 5 L0 10 z"/></marker>`;
   // Larghezza massima: i grafici alti si stringono, così non riempiono lo schermo
   const larghezza = Math.min(520, Math.round((340 * W) / H));
 
   const descr = a.titolo || (typeof a.f === 'string' && a.f
-    ? (a.spagnolo ? `Gráfica de y = ${a.f}` : `Grafico di y = ${a.f}`)
-    : (a.spagnolo ? 'Figura en el plano cartesiano' : 'Figura nel piano cartesiano'));
+    ? (a.tedesco ? `Graph von y = ${a.f}` : a.spagnolo ? `Gráfica de y = ${a.f}` : `Grafico di y = ${a.f}`)
+    : (a.tedesco ? 'Darstellung im kartesischen Koordinatensystem' : a.spagnolo ? 'Figura en el plano cartesiano' : 'Figura nel piano cartesiano'));
 
   return `<svg viewBox="0 0 ${W} ${H}" style="max-width: ${larghezza}px" role="img" aria-label="${esc(testoSemplice(descr))}">
 <defs><marker id="${id}-freccia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>${punta(0)}${punta(1)}${punta(2)}</defs>

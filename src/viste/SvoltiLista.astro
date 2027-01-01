@@ -16,7 +16,7 @@ interface Props { lingua: Lingua; materia: string; argomento: string }
 const { lingua, materia, argomento } = Astro.props;
 const t = T(lingua);
 const arg = argomentoL(lingua, materia, argomento);
-const voci = await Promise.all(perArgomento(await getCollection(lingua === 'es' ? 'svolti_es' : 'svolti'), materia, argomento).map((e) => voceL(lingua, 'svolti', e.id)));
+const voci = await Promise.all(perArgomento(await getCollection(lingua === 'de' ? 'svolti_de' : lingua === 'es' ? 'svolti_es' : 'svolti'), materia, argomento).map((e) => voceL(lingua, 'svolti', e.id)));
 const nonTradotta = voci.some((v) => !v.tradotta);
 const haAltra = voci.length > 0 && (await Promise.all(voci.map(({ voce }) =>
   voceL(lingua === 'it' ? 'en' : 'it', 'svolti', voce.id)))).every((v) => v.tradotta);

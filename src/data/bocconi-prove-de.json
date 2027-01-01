@@ -1,0 +1,2577 @@
+{
+  "diagnostico": [
+    {
+      "id": "diagnostico-probabilita-e-statistica-1",
+      "prompt": "Aus sechs verschiedenen Postkarten werden zwei Postkarten ausgewählt. Die Reihenfolge der beiden Karten zu wechseln, gibt die gleiche Auswahl. Wie viele Auswahlmöglichkeiten sind möglich?",
+      "options": [
+        "$12$",
+        "$20$",
+        "$15$",
+        "$30$"
+      ],
+      "explanation": "Es gibt $6\\cdot5$ bestellte Auswahlen. Jedes Paar tritt in zwei Ordnungen auf, so dass die erforderliche Anzahl $\\dfrac{6\\cdot5}{2}=15$ ist."
+    },
+    {
+      "id": "diagnostico-ragionamento-numerico-1",
+      "prompt": "Ein Register meldet Mengen in Tausenden von Gegenständen. Es zeigt $0.85$ für einen Zweig. Wie viele Sachen sind das?",
+      "options": [
+        "$850$",
+        "$8500$",
+        "$805$",
+        "$85$"
+      ],
+      "explanation": "Eine Einheit im Register stellt $1{,}000$ Positionen dar. Die Multiplikation von $0.85\\cdot 1{,}000$ ergibt $850$."
+    },
+    {
+      "id": "diagnostico-probabilita-e-statistica-2",
+      "prompt": "Von dreißig Kandidaten, zwölf abgeschlossen Modul $A$ und acht abgeschlossen sowohl $A$ und $B$. Ein Kandidat wird einheitlich von denen ausgewählt, die $A$ abgeschlossen haben. Wie hoch ist die Wahrscheinlichkeit, dass sie auch $B$ abgeschlossen haben?",
+      "options": [
+        "$\\dfrac{2}{3}$",
+        "$\\dfrac{4}{15}$",
+        "$\\dfrac{2}{5}$",
+        "$\\dfrac{3}{4}$"
+      ],
+      "explanation": "Die Bedingung gibt eine Gruppe von zwölf Kandidaten an. Davon haben acht beide Module abgeschlossen. Das Verhältnis ist $\\dfrac8{12}=\\dfrac23$."
+    },
+    {
+      "id": "diagnostico-comprensione-del-testo-1",
+      "prompt": "> Eine Keramikwerkstatt nimmt Stücke zum Brennen in ihren Räumlichkeiten an. Das Formular wird online ausgefüllt. Nur Kunden, die das Formular bereits ausgefüllt haben, können Stücke zwischen zehn und eins ablegen.\n\nWelche Anforderung muss bereits zum Zeitpunkt des Abbruchs erfüllt sein?",
+      "options": [
+        "Abschluss des Online-Formulars.",
+        "Lieferung der Stücke durch die Werkstatt.",
+        "Fertigstellung des Feuers.",
+        "Ein Besuch in den Räumlichkeiten vor zehn Uhr."
+      ],
+      "explanation": "Der letzte Satz verlangt, dass das Formular ausgefüllt wurde. Der Zeitraum zwischen zehn und eins ist das Drop-off-Fenster."
+    },
+    {
+      "id": "diagnostico-numeri-e-algebra-2",
+      "prompt": "Faktor $t(s+3)+3(s+3)$.",
+      "options": [
+        "$(s+3)(t+3)$",
+        "$(s+3)(t+6)$",
+        "$(s+t)(s+3)$",
+        "$(t+3)(s+6)$"
+      ],
+      "explanation": "Der Faktor $s+3$ erscheint in beiden Begriffen. Das Factoring es aus Blätter $t$ und $3$, geben $(s+3)(t+3)$."
+    },
+    {
+      "id": "diagnostico-probabilita-e-statistica-3",
+      "prompt": "Fünf Wartezeiten in Minuten sind $8,4,11,3,4$. Was ist der Median in Minuten?",
+      "options": [
+        "$3$",
+        "$6$",
+        "$8$",
+        "$4$"
+      ],
+      "explanation": "In aufsteigender Reihenfolge sind die Wartezeiten $3,4,4,8,11$. Da es fünf Messungen gibt, ist der dritte der Median, der $4$ ist."
+    },
+    {
+      "id": "diagnostico-ragionamento-numerico-2",
+      "prompt": "Der Anteil der Reparaturen unter Garantie fällt von $40\\%$ auf $30\\%$. Was ist die relative Abnahme des Anteils?",
+      "options": [
+        "$30\\%$",
+        "$10\\%$",
+        "$25\\%$",
+        "$75\\%$"
+      ],
+      "explanation": "Der Unterschied beträgt $10$ Prozentpunkte auf einer Basis von $40$. Der relative Rückgang ist $\\dfrac{10}{40}=25\\%$."
+    },
+    {
+      "id": "diagnostico-numeri-e-algebra-1",
+      "prompt": "Angenommen $x<0$ und $y>0$. Was ist das Zeichen von $\\dfrac{x-y}{xy}$?",
+      "options": [
+        "negativ",
+        "Positiv",
+        "Es hängt von den Werten ab",
+        "Null"
+      ],
+      "explanation": "Positiv $y$ von minus $x$ zu subtrahieren, ergibt einen negativen Zähler. Das Produkt $xy$ ist auch negativ, weil die Faktoren entgegengesetzte Zeichen haben. Der Quotient ist positiv."
+    },
+    {
+      "id": "diagnostico-funzioni-e-geometria-2",
+      "prompt": "Zwei ähnliche Rechtecke haben Bereiche im Verhältnis $\\dfrac{25}{49}$. Wenn der Umfang des größeren Rechtecks $28\\,\\mathrm{m}$ beträgt, was ist der Umfang des kleineren?",
+      "options": [
+        "$25\\,\\mathrm{m}$",
+        "$20\\,\\mathrm{m}$",
+        "$\\dfrac{100}{7}\\,\\mathrm{m}$",
+        "$14\\,\\mathrm{m}$"
+      ],
+      "explanation": "Das Verhältnis der Längen ist die Quadratwurzel des Flächenverhältnisses, das $\\dfrac57$ ist. Perimeter sind Längen, der kleinere Umfang ist $28\\cdot\\dfrac57=20\\,\\mathrm{m}$."
+    },
+    {
+      "id": "diagnostico-ragionamento-numerico-3",
+      "prompt": "Eine Strecke besteht aus $3$ Stunden bei einer Durchschnittsgeschwindigkeit von $40\\,\\mathrm{km/h}$ und $2$ Stunden bei $60\\,\\mathrm{km/h}$. Was ist die durchschnittliche Geschwindigkeit über die gesamte Strecke?",
+      "options": [
+        "$50\\,\\mathrm{km/h}$",
+        "$48\\,\\mathrm{km/h}$",
+        "$44\\,\\mathrm{km/h}$",
+        "$52\\,\\mathrm{km/h}$"
+      ],
+      "explanation": "Die Gesamtdistanz ist $3\\cdot 40+2\\cdot 60=240\\,\\mathrm{km}$. Die Aufteilung durch die Summe von $5$ Stunden ergibt $48\\,\\mathrm{km/h}$."
+    },
+    {
+      "id": "diagnostico-numeri-e-algebra-3",
+      "prompt": "Welches Intervall erfüllt $|x+3|\\le2$ und $x>-4$?",
+      "options": [
+        "$[-4,-1]$",
+        "$[-5,-1]$",
+        "$(-4,-1]$",
+        "$(-4,-1)$"
+      ],
+      "explanation": "Die absolute Wertbedingung ergibt $-2\\le x+3\\le2$, oder $-5\\le x\\le-1$. Mit $x>-4$ zu kreuzen, ergibt $(-4,-1]$."
+    },
+    {
+      "id": "diagnostico-pensiero-critico-2",
+      "prompt": "Vier Lieferungen $A,B,C,D$ besetzen jeweils einen Tag von Montag bis Donnerstag. $B$ ist am Mittwoch, $C$ ist vor $B$, und $D$ ist nach $B$. Welche Lieferung ist am Donnerstag?",
+      "options": [
+        "$D$",
+        "$A$",
+        "$C$",
+        "$B$"
+      ],
+      "explanation": "Donnerstag ist der einzige Tag nach Mittwoch. Die Beschränkung auf $D$ setzt daher ihren Tag fest, auch wenn die Größenordnung von $A$ und $C$ noch offen ist."
+    },
+    {
+      "id": "diagnostico-funzioni-e-geometria-3",
+      "prompt": "Welcher scharfe Winkel hat Tangente $\\sqrt3$?",
+      "options": [
+        "$75^\\circ$",
+        "$30^\\circ$",
+        "$60^\\circ$",
+        "$45^\\circ$"
+      ],
+      "explanation": "Bei $60^\\circ$ ist Sinus $\\dfrac{\\sqrt3}{2}$ und Kosin $\\dfrac12$, also Tangente $\\sqrt3$. Tangent wächst zwischen $0^\\circ$ und $90^\\circ$, so dass der akute Winkel einzigartig ist."
+    },
+    {
+      "id": "diagnostico-comprensione-del-testo-2",
+      "prompt": "> Ein kleiner Markt hat den größten Teil seines Geschäfts am Wochenende. Eine Studie Mittwoch Eröffnung zog vor allem Kunden aus nahe gelegenen Geschäften, die nach kleineren Packungen fragte. Der Markt wird Mitte der Woche mit einer Auswahl für diese Anfragen zu öffnen.\n\nWelche Idee fasst die Passage zusammen?",
+      "options": [
+        "Der Markt wird Wochenendöffnungen durch Mittwochsöffnungen ersetzen.",
+        "Der Markt reduzierte den Umsatz durch das Entfernen kleinerer Packungen.",
+        "Die Studie identifizierte Kunden mit besonderen Bedürfnissen und der Markt wird seinen Mittwochsbestand entsprechend anpassen.",
+        "Die Studie zeigt, dass Wochenendkunden kleinere Packungen kaufen."
+      ],
+      "explanation": "Die Passage verbindet die Öffnung der Probe mit den Anfragen der Kunden. Die endgültige Entscheidung hält Mittwoch Eröffnung und passt den Bestand an diese Anträge."
+    },
+    {
+      "id": "diagnostico-comprensione-del-testo-3",
+      "prompt": "> Die Fensterverglasung des Rathauses wurde im Probewinter ersetzt. Der Heizverbrauch ging im Vergleich zum Vorwinter zurück. Der Rekord zeigt auch höhere Außentemperaturen und keine anderen Messungen.\n\nWelche Schlussfolgerung wird allein durch die Platte gestützt?",
+      "options": [
+        "Der ganze Herbst ist auf Außentemperaturen zurückzuführen.",
+        "Der Verbrauch sank im Winter, als sich sowohl die Verglasung als auch die Außentemperatur änderten.",
+        "Der ganze Herbst ist auf die neue Verglasung zurückzuführen.",
+        "Die Temperaturen waren in den beiden Wintern identisch."
+      ],
+      "explanation": "Der Datensatz dokumentiert zwei Veränderungen, die zusammen und niedriger Verbrauch stattgefunden haben. Ein weiterer Vergleich wäre erforderlich, um die Wirkung der beiden Veränderungen zu isolieren."
+    },
+    {
+      "id": "diagnostico-pensiero-critico-3",
+      "prompt": "Alle Anwendungen auf der Standardroute müssen mindestens zwei Referenzen enthalten. Anwendung H folgt dem Standardweg. In der Bekanntmachung sind die bei H eingereichten Belege nicht aufgeführt.\n\nErklärung. Der Antrag H wurde mit mindestens zwei Verweisen eingereicht.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "Die Bekanntmachung stellt eine Anforderung dar und stellt nicht fest, ob H sie erfüllt hat. Ein vollständiger Antrag mit zwei Verweisen und ein Antrag mit einem Verweis stimmen mit dem Sachverhalt überein."
+    },
+    {
+      "id": "diagnostico-pensiero-critico-1",
+      "prompt": "Jedes Dokument der Reihe R ist datiert. Welche zusätzliche Tatsache allein genügt, um zu dem Schluss zu kommen, dass mindestens ein datiertes Dokument existiert?",
+      "options": [
+        "Serie R hat einen Titel.",
+        "Alle datierten Dokumente gehören der Reihe R.",
+        "Ein Dokument aus einer anderen Reihe ist undatiert.",
+        "Reihe R enthält mindestens ein Dokument."
+      ],
+      "explanation": "Ein Dokument in R liefert ein Element, auf das die Regel Anwendung findet, so dass dieses Dokument datiert wird. Titel, andere Gruppen und feste Einschlüsse allein stellen nicht fest, dass ein datiertes Dokument existiert."
+    },
+    {
+      "id": "diagnostico-funzioni-e-geometria-1",
+      "prompt": "An welchem Eingang gibt $f(x)=\\sqrt{6-2x}$ $4$ zurück?",
+      "options": [
+        "$-5$",
+        "$-1$",
+        "$5$",
+        "$1$"
+      ],
+      "explanation": "Da die erforderliche Leistung positiv ist, quadrieren Sie beide Seiten um $6-2x=16$ zu erhalten. Daher $x=-5$, die in der Tat macht den Radicand $16$."
+    }
+  ],
+  "1": [
+    {
+      "id": "1-funzioni-e-geometria-4",
+      "prompt": "Was ist die Lösung zu $\\log_2 x+\\log_4 x=6$?",
+      "options": [
+        "$64$",
+        "$12$",
+        "$16$",
+        "$32$",
+        "$8$"
+      ],
+      "explanation": "Für $x>0$, $\\log_4 x=\\dfrac{\\log_2 x}{\\log_2 4}=\\dfrac12\\log_2 x$. Die Gleichung wird $\\dfrac32\\log_2 x=6$, also $\\log_2 x=4$ und $x=16$."
+    },
+    {
+      "id": "1-pensiero-critico-9",
+      "prompt": "An diesem Tag haben zwei Bediener alle elf Messungen durchgeführt. Das Register besagt, dass jede Messung mindestens viermal durchgeführt wurde und dass jede Messung einem einzelnen Bediener zugeordnet wird. Es werden keine Einzelsummen gemeldet.\n\nErklärung. Der erste Bediener hat genau sieben Messungen durchgeführt.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "Die Zuweisungen $(7,4)$ und $(6,5)$ erfüllen die Gesamt- und beide Mindestbeträge. Die Aussage gilt in der ersten Zuteilung und ist falsch in der zweiten. Die individuelle Zählung kann daher nicht ermittelt werden."
+    },
+    {
+      "id": "1-ragionamento-numerico-4",
+      "prompt": "Zwei Service-Schalter gehören zum gleichen Büro. Das jährliche Ziel besteht darin, die Anzahl der abgeschlossenen Anträge um mindestens 15 % zu erhöhen.\n\n| Schalter | Vorjahr | Laufendes Jahr |\n| --- | ---: | ---: |\n| A | 80 | 96 |\n| B | 150 | 168 |\n\nWie viele weitere Anträge müssen im laufenden Jahr abgeschlossen werden, um das Ziel zu erreichen?",
+      "options": [
+        "$2$",
+        "$1$",
+        "$15$",
+        "$5$",
+        "$0$"
+      ],
+      "explanation": "Die vorherige Summe war $230$ und die aktuelle Summe ist $264$. Die Schwelle beträgt $230\\cdot 1.15=264.5$, was $265$ zur kleinsten Qualifikationszahl macht. Eine weitere Anwendung ist erforderlich."
+    },
+    {
+      "id": "1-pensiero-critico-7",
+      "prompt": "Ein Studio zeigt seine gesamte Produktion für die Woche. Es gibt acht Stücke. Drei sind Keramik und fünf sind Glas, und keine enthält beide Materialien. Es kann neue Stücke für seine nächste Ausstellung hinzufügen.\n\nErklärung. Die Produktion der Woche auf dem Display umfasst zwei Stücke, die weder Keramik noch Glas sind.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "Die drei Keramikstücke und fünf Glasstücke sind acht unterschiedliche Objekte. Das erschöpft die ausgestellte Produktion, so dass keine Teile außerhalb dieser Kategorien bleiben."
+    },
+    {
+      "id": "1-pensiero-critico-3",
+      "prompt": "Eine Erhebung zählt späte Ankünfte für zwei getrennte Gruppen. Am Montag hat Gruppe A 40 Ankunften und Gruppe B hat 60. Am Dienstag hat A 60 und B 40. An beiden Tagen sind $20\\%$ der Ankunft von A und $10\\%$ der Ankunft von B zu spät.\n\nI. Es gibt mehr späte Ankunft insgesamt am Dienstag als am Montag.\n\nII. URTEILE B's Anzahl der späten Ankunft steigt von Montag bis Dienstag.\n\nIII. URBAN An beiden Tagen ist der Anteil der Spätankömmlinge in A höher.\n\nWelche Vorschläge sind wahr?",
+      "options": [
+        "Alle drei.",
+        "Nur I und III.",
+        "Nur I und II.",
+        "Nur II.",
+        "Nur III."
+      ],
+      "explanation": "Montags späte Ankunft insgesamt $8+6=14$, während Dienstags insgesamt $12+4=16$, so dass ich wahr ist. B geht von 6 bis 4, also ist II falsch. A's Anteil ist zweimal B's an beiden Tagen, was III wahr macht."
+    },
+    {
+      "id": "1-ragionamento-numerico-6",
+      "prompt": "Im Vergleich zum Basisjahr beträgt der durchschnittliche Preisindex eines Magazins $112$ und der Index für verkaufte Exemplare $75$. Die laufenden jährlichen Einnahmen betragen $630{,}000\\,\\mathrm{EUR}$. Was waren die Einnahmen im Basisjahr, wenn man bedenkt, dass die Einnahmen durchschnittliche Preis mal Kopien verkauft werden?",
+      "options": [
+        "$529\\,200\\,\\mathrm{EUR}$",
+        "$840\\,000\\,\\mathrm{EUR}$",
+        "$705\\,600\\,\\mathrm{EUR}$",
+        "$750\\,000\\,\\mathrm{EUR}$",
+        "$562\\,500\\,\\mathrm{EUR}$"
+      ],
+      "explanation": "Der Umsatzmultiplikator ist das Produkt der durchschnittlichen Preis- und Verkaufsmultiplikatoren, jeweils im Verhältnis zu seiner eigenen Basis. Es ist $1.12\\cdot 0.75=0.84$. Die Umsatzerlöse für das Basisjahr belaufen sich daher auf $\\dfrac{630{,}000}{0.84}=750{,}000\\,\\mathrm{EUR}$."
+    },
+    {
+      "id": "1-comprensione-del-testo-10",
+      "prompt": "> Ein Containerlieferant verkauft das gleiche Modell in zwei Größen. Im Juni lieferte es mehr von der kleinen Größe als von der großen Größe. Der Bericht gibt den gleichen Preis pro Stück von 8 Euro für beide Größen. Es entstehen keine Produktions- oder Lieferkosten.\n\nAngenommen, jeder gelieferte Container wurde in dem Bericht zum Stückpreis in Rechnung gestellt, was folgt dann?",
+      "options": [
+        "Die Lieferkosten für die kleine Größe sind notwendigerweise höher.",
+        "Der für die kleine Größe in Rechnung gestellte Betrag ist größer als für die große.",
+        "Die Gesamtumsatzerlöse sind für beide Größen gleich.",
+        "Die große Größe hat die gleiche Spanne pro Einheit wie die kleine.",
+        "Die kleine Größe hat einen niedrigeren Preis als die große Größe."
+      ],
+      "explanation": "Der in Rechnung gestellte Wert ist der Stückpreis, multipliziert mit der Anzahl der Einheiten. Zum gleichen Preis ergibt die Größe mit mehr verkauften Einheiten den höheren Wert."
+    },
+    {
+      "id": "1-funzioni-e-geometria-5",
+      "prompt": "Ein Annulus hat eine Fläche von $20\\pi\\,\\mathrm{cm}^2$. Der innere Radius beträgt $\\dfrac23$ des äußeren Radius. Was ist der Umfang des äußeren Kreises?",
+      "options": [
+        "$8\\pi\\,\\mathrm{cm}$",
+        "$12\\pi\\,\\mathrm{cm}$",
+        "$18\\pi\\,\\mathrm{cm}$",
+        "$4\\pi\\sqrt5\\,\\mathrm{cm}$",
+        "$6\\pi\\,\\mathrm{cm}$"
+      ],
+      "explanation": "$R$ sei der äußere Radius. Das Gebiet ist $\\pi R^2-\\pi\\left(\\dfrac23R\\right)^2=\\dfrac59\\pi R^2$. So $R^2=36$ und $R=6\\,\\mathrm{cm}$. Der Umfang ist $2\\pi R=12\\pi\\,\\mathrm{cm}$."
+    },
+    {
+      "id": "1-comprensione-del-testo-11",
+      "prompt": "> Eine Zeitung sammelt Korrekturen auf einer Seite, die nach der Veröffentlichung eines Artikels zugänglich bleibt. Im Druck kann eine Korrektur nur in einer späteren Ausgabe erscheinen, während sie online direkt mit dem Text verbunden ist, den sie ändert. Online-Leser können daher den Artikel und die Korrektur gemeinsam einsehen. Jemand, der nur das Original ausgedruckte Exemplar einreicht, muss auch die spätere Ausgabe erhalten.\n\nWas ist der Hauptzweck der Passage?",
+      "options": [
+        "Zum Vergleich, wie Leser Korrekturen in der gedruckten Ausgabe und auf der Website finden.",
+        "Um zu beschreiben, wie die nächste Ausgabe einer Zeitung gedruckt wird.",
+        "Um zu erklären, warum Korrekturen nur Artikel Schlagzeilen ändern.",
+        "Um das Entfernen der Online-Korrekturen Seite zu empfehlen.",
+        "Um zu beweisen, dass Online-Artikel mehr Korrekturen benötigen als Artikel drucken."
+      ],
+      "explanation": "Die Passage folgt der Korrektur in beiden Formaten und erklärt, was Leser in jedem zu konsultieren. Der Vergleich betrifft den Zugang zur Korrektur."
+    },
+    {
+      "id": "1-comprensione-del-testo-1",
+      "prompt": "> Um Räume zu identifizieren, die für die Aufbewahrung von Plakaten geeignet sind, setzt das Archiv Sensoren in die leeren Räume. Die Tabellen zeigten sehr ähnliche monatliche Durchschnittswerte für die Luftfeuchtigkeit. Die Überprüfung der stündlichen Messwerte ergab jedoch große Schaukeln im Raum über der Küche, konzentrierte sich um die Zeiten, als die Dunstabzugsventilatoren eingeschaltet.\n>\n> Der Auswahl-Datensatz enthält sowohl die Durchschnittswerte als auch die stündlichen Daten in der Datei. Sie nennt die Schwankungen als den Grund, diesen Raum auszuschließen.\n\nWelche Rolle spielen die stündlichen Lesungen in der Passage?",
+      "options": [
+        "Sie identifizieren die Quelle der monatlichen Durchschnittswerte, die sich bereits in den einzelnen Räumen unterschieden.",
+        "Sie zeigen, dass die Abzugsventilatoren die durchschnittliche Luftfeuchtigkeit im gesamten Gebäude reduzieren.",
+        "Sie lassen einen Unterschied erkennen, der für die Entscheidung relevant ist, dass die monatlichen Durchschnittswerte nicht auftraten.",
+        "Sie stellen fest, wie lange die Plakate im Archiv bleiben werden.",
+        "Sie erklären, wie die Plakate restauriert wurden."
+      ],
+      "explanation": "Der monatliche Durchschnitt beschreibt das durchschnittliche Niveau. Die stündlichen Lesungen offenbaren Schaukeln in einem bestimmten Raum. Die Platte gibt ausdrücklich diese Schaukeln als Grund für das Ausschließen aus."
+    },
+    {
+      "id": "1-comprensione-del-testo-7",
+      "prompt": "> Zwei Filialen führten ein Verfahren für den elektronischen Versand von Rechnungen ein. In der ersten Filiale wurden 60 der 150 Rechnungen des Monats nach dem neuen Verfahren versandt. Bei der zweiten, die Zahl war 72 von 180. Der Bericht trennt die Anzahl der Dokumente vom Anteil der einzelnen Branchen an der Gesamtzahl.\n\nWelcher Vergleich entspricht den Zahlen?",
+      "options": [
+        "Die zweite Zweigniederlassung sandte 72 % ihrer Rechnungen nach dem neuen Verfahren.",
+        "Die zweite Zweigniederlassung hat nach dem neuen Verfahren mehr Rechnungen versandt, aber der Anteil ist in beiden Zweigniederlassungen gleich.",
+        "Die beiden Zweigniederlassungen haben die gleiche Anzahl von Rechnungen nach dem neuen Verfahren übermittelt.",
+        "Die zweite Zweigniederlassung schickte einen kleineren Teil ihrer Rechnungen nach dem neuen Verfahren.",
+        "Die erste Zweigniederlassung hat nach dem neuen Verfahren mehr Rechnungen versandt, und der Anteil ist in beiden Zweigniederlassungen gleich."
+      ],
+      "explanation": "Die Verhältnisse $\\dfrac{60}{150}$ und $\\dfrac{72}{180}$ reduzieren sich auf $\\dfrac{2}{5}$, während 72 größer als 60 sind."
+    },
+    {
+      "id": "1-ragionamento-numerico-1",
+      "prompt": "Ein Panel vergleicht vier Chargen. Kosmetische Defekte gehören zu den abgelehnten Geräten. Die Akzeptanz erfordert höchstens fünf kosmetische Defekte und mindestens achtzig Prozent der Geräte.\n\n| Charge | Geprüft | Abgelehnt | Optische Mängel |\n| --- | ---: | ---: | ---: |\n| A | 35 | 8 | 4 |\n| B | 40 | 8 | 6 |\n| C | 45 | 9 | 5 |\n| D | 50 | 11 | 5 |\n\nWelche Charge erfüllt beide Kriterien?",
+      "options": [
+        "B",
+        "Keine Charge",
+        "D",
+        "A",
+        "C"
+      ],
+      "explanation": "Die Passschwelle erlaubt eine Ablehnung von höchstens einem Fünftel. Die entsprechenden Maxima sind $7$, $8$, $9$ und $10$. B und C erfüllen diese Schwelle, aber B hat $6$ kosmetische Defekte. Nur C erfüllt beide Bedingungen."
+    },
+    {
+      "id": "1-comprensione-del-testo-6",
+      "prompt": "> Die Regeln eines Theaterfestivals erlauben es einem Unternehmen, um zwei Preise zu konkurrieren, wenn mindestens zwei Mitglieder in verschiedenen Produktionen auftreten. Nora und Dario gehören im Programm zum gleichen Unternehmen. Nora spielt in der ersten Produktion und Dario arbeitet nur als Techniker in der zweiten. Jedes andere Mitglied des Unternehmens führt in der ersten Produktion durch.\n\nWarum erfüllt das beschriebene Unternehmen den Zustand in der Passage nicht?",
+      "options": [
+        "Die Regeln schreiben vor, dass die Mitglieder verschiedenen Unternehmen angehören.",
+        "Nora und Dario treten in der zweiten Produktion auf.",
+        "Technische Arbeiten werden nur angenommen, wenn sie bei der ersten Produktion durchgeführt werden.",
+        "Die Mitglieder, die alle auftreten, erscheinen in derselben Produktion.",
+        "Ein Unternehmen kann nur eine Produktion aufnehmen."
+      ],
+      "explanation": "Die Bedingung betrifft die Mitglieder, die durchführen. Dario arbeitet ausschließlich als Techniker in der zweiten Produktion, und alle Mitglieder, die in der ersten."
+    },
+    {
+      "id": "1-ragionamento-numerico-5",
+      "prompt": "Ein Team erfasst $25$ Messungen mit einem Mittelwert von $12$ und ein anderes Rekord $15$ mit einem Mittelwert von $20$. Fünf Messungen des zweiten Teams mit einem Mittelwert von $22$ sind aufgrund eines Fehlers ausgeschlossen. Was ist das kombinierte Mittel der gültigen Messungen?",
+      "options": [
+        "$14$",
+        "$16$",
+        "$12$",
+        "$18$",
+        "$15$"
+      ],
+      "explanation": "Die ursprüngliche Summe ist $25\\cdot 12+15\\cdot 20=600$. Subtrahieren $5\\cdot 22=110$ Blätter $490$ für $35$ Messungen. Ihr Mittelwert ist $14$."
+    },
+    {
+      "id": "1-numeri-e-algebra-1",
+      "prompt": "Bewertung $\\dfrac{-3+(-2)^3}{4-\\left(\\dfrac12\\right)^{-1}}$.",
+      "options": [
+        "$-\\dfrac{11}2$",
+        "$-11$",
+        "$-\\dfrac{11}6$",
+        "$\\dfrac52$",
+        "$-\\dfrac52$"
+      ],
+      "explanation": "Der Würfel von $-2$ ist $-8$ und der Exponent $-1$ gibt die gegenseitige $2$. Das Ergebnis ist $\\dfrac{-3-8}{4-2}=-\\dfrac{11}2$."
+    },
+    {
+      "id": "1-probabilita-e-statistica-8",
+      "prompt": "Zwei Datensätze sind $2,2,8,8$ und $2,5,5,8$. Wie ist das Verhältnis der beschreibenden Varianz des ersten Satzes zu dem der zweiten?",
+      "options": [
+        "$\\dfrac{1}{2}$",
+        "$1$",
+        "$2$",
+        "$\\dfrac{3}{2}$",
+        "$4$"
+      ],
+      "explanation": "Beides bedeutet gleich $5$. Im ersten Satz sind alle vier Quadratabweichungen $9$. Im zweiten tragen nur die beiden Extreme eine quadratische Abweichung von $9$ bei. Beide Nenner sind $4$, also ist das Verhältnis $2$."
+    },
+    {
+      "id": "1-numeri-e-algebra-6",
+      "prompt": "Die Gleichung $2x^2+bx-12=0$ hat die Wurzel $x=2$. Was ist die andere Wurzel?",
+      "options": [
+        "$-2$",
+        "$-6$",
+        "$-3$",
+        "$6$",
+        "$3$"
+      ],
+      "explanation": "$2$ zu ersetzen gibt $8+2b-12=0$, also $b=2$. Das Quadrat wird $2(x-2)(x+3)$, also ist die andere Wurzel $-3$."
+    },
+    {
+      "id": "1-probabilita-e-statistica-5",
+      "prompt": "Fünf Schüler sind in der Klasse $A$ und drei in der Klasse $B$. Zwei Namen werden gleichmäßig ohne Ersatz gezeichnet und sind bekannt dafür, dass sie aus verschiedenen Klassen stammen. Wie hoch ist die Wahrscheinlichkeit, dass der Vorname aus der Klasse $A$ stammt?",
+      "options": [
+        "$\\dfrac{5}{8}$",
+        "$\\dfrac{3}{8}$",
+        "$\\dfrac{5}{7}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{15}{28}$"
+      ],
+      "explanation": "Jedes bestellte Paar der Form $A,B$ hat ein entsprechendes Paar der Form $B,A$, erhalten durch Umkehren. Da die geordneten Paare ebenso wahrscheinlich sind, beginnt genau die Hälfte der Paare aus verschiedenen Klassen mit $A$."
+    },
+    {
+      "id": "1-funzioni-e-geometria-3",
+      "prompt": "Für welches $x$ ist die Summe $|x-1|+|x-5|$ gleich $4$?",
+      "options": [
+        "$(1,5)$",
+        "$\\{1,5\\}$",
+        "$[1,5]$",
+        "$(-\\infty,1]\\cup[5,+\\infty)$",
+        "$\\{3\\}$"
+      ],
+      "explanation": "Die Summe ist der Abstand zu $1$ plus der Abstand zu $5$. Liegt $x$ zwischen den Punkten, einschließlich eines Endpunkts, beträgt die Summe $5-1=4$. Ein Punkt außerhalb fügt den doppelten Abstand zum näheren Endpunkt hinzu, so dass die Summe über $4$ liegt."
+    },
+    {
+      "id": "1-comprensione-del-testo-2",
+      "prompt": "> Ein Lieferunternehmen vergleicht die tatsächlichen Ankunftszeiten mit den von ihm versprochenen Zeiten. Das wöchentliche Bulletin enthält Pakete, die ihre Empfänger und an den Sammelstellen verbliebene Pakete erreichen. Die vom Absender vor der Abfahrt zurückgezogenen Sendungen erscheinen in einer separaten Tabelle. Beantragt der Empfänger eine Änderung der Adresse nach der Abreise, bleibt das Paket in der Wochenzahl, sofern es bis Sonntag, dem letzten Tag in der Wochenzahl enthalten ist.\n\nWie wird ein Paket behandelt, wenn es bis Sonntag kommt, nachdem der Empfänger eine Änderung der Adresse verlangt, sobald es im Transit ist?",
+      "options": [
+        "Sie wird in die Tabelle der von den Absendern zurückgezogenen Sendungen aufgenommen.",
+        "Sie ist ausgeschlossen, weil die Änderung nach der Abreise beantragt wurde.",
+        "Er erscheint nur, wenn er an einer Sammelstelle übrig bleibt.",
+        "Es wird nur im Bulletin für die folgende Woche aufgezeichnet.",
+        "Es erscheint immer noch in der wöchentlichen Zählung."
+      ],
+      "explanation": "Der letzte Satz befasst sich mit Änderungen, die der Empfänger bei der Durchfuhr eines Pakets verlangt. Die Passage hält das Paket in der Zählung, wenn es bis Ende der Woche ankommt."
+    },
+    {
+      "id": "1-probabilita-e-statistica-4",
+      "prompt": "Zwei unabhängige Spinner zeigen jeweils eine einheitlich gewählte Zahl aus $1,2,3$. Wie hoch ist die Wahrscheinlichkeit, dass das Maximum der beiden Zahlen genau $2$ ist?",
+      "options": [
+        "$\\dfrac{2}{9}$",
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{4}{9}$",
+        "$\\dfrac{5}{9}$",
+        "$\\dfrac{2}{3}$"
+      ],
+      "explanation": "Beide Werte sind höchstens $2$ in vier geordneten Paaren. Ausschließlich $(1,1)$, das einzige Paar mit maximal $1$. Drei der neun gleich wahrscheinlichen Paare sind günstig, was $\\dfrac39=\\dfrac13$."
+    },
+    {
+      "id": "1-numeri-e-algebra-8",
+      "prompt": "Wenn $5x+3y=19$ und $2x-y=1$, was ist $x+2y$?",
+      "options": [
+        "$9$",
+        "$7$",
+        "$8$",
+        "$10$",
+        "$5$"
+      ],
+      "explanation": "Neuordnung ergibt $y=2x-1$. Die Substitution in der ersten Gleichung ergibt $11x-3=19$, also $x=2$ und $y=3$. Daher $x+2y=8$."
+    },
+    {
+      "id": "1-numeri-e-algebra-7",
+      "prompt": "Löse $-2x^2+8x-6<0$.",
+      "options": [
+        "$(-\\infty,1]\\cup[3,+\\infty)$",
+        "$(-\\infty,1)\\cup(3,+\\infty)$",
+        "$[1,3]$",
+        "$(-\\infty,3)$",
+        "$(1,3)$"
+      ],
+      "explanation": "Das Quadrat ist $-2(x-1)(x-3)$. Es ist negativ, wenn das Produkt der beiden Faktoren positiv ist, also, wenn $x<1$ oder $x>3$. Die Ungleichheit ist streng, also sind beide Nullen ausgeschlossen."
+    },
+    {
+      "id": "1-ragionamento-numerico-2",
+      "prompt": "Eine Energiegemeinschaft produziert $1.25\\,\\mathrm{MWh}$ an einem Tag. Es verwendet $650\\,\\mathrm{kWh}$ lokal. Die Speicherung verliert $8\\%$ der Energie, die nach der lokalen Nutzung übrig bleibt, und die gesamte gespeicherte Energie wird exportiert. Wie viele Kilowattstunden werden exportiert?",
+      "options": [
+        "$500\\,\\mathrm{kWh}$",
+        "$600\\,\\mathrm{kWh}$",
+        "$552\\,\\mathrm{kWh}$",
+        "$648\\,\\mathrm{kWh}$",
+        "$598\\,\\mathrm{kWh}$"
+      ],
+      "explanation": "Produktion nach $1{,}250\\,\\mathrm{kWh}$ umrechnen. Lokale Nutzung Blätter $600\\,\\mathrm{kWh}$. Die Lagerhaltung behält $92\\%$, so dass die Exporte gleich $600\\cdot 0.92=552\\,\\mathrm{kWh}$."
+    },
+    {
+      "id": "1-probabilita-e-statistica-1",
+      "prompt": "Ein Roboter startet bei $(0,0)$ und muss $(3,2)$ erreichen, indem er eine Einheit nach rechts oder nach oben tritt. Wie viele Wege vermeiden $(1,1)$?",
+      "options": [
+        "$5$",
+        "$6$",
+        "$4$",
+        "$8$",
+        "$10$"
+      ],
+      "explanation": "Jeder Pfad enthält drei rechte Schritte und zwei nach oben Stufen, so dass die Summe $\\binom52=10$ ist. Es gibt zwei Möglichkeiten, $(1,1)$ zu erreichen. Von dort bleiben zwei rechte Schritte und ein Schritt nach oben, in drei möglichen Ordnungen. Ausgenommen $2\\cdot3=6$ Wege Blätter $4$."
+    },
+    {
+      "id": "1-pensiero-critico-6",
+      "prompt": "Ein Konsortium berichtet, dass jedes Fahrzeug, das am Dienstag auf der Hügelroute eingesetzt wurde, bereits seine Bremsprüfung bestanden hatte. Das Fahrzeug M wurde am Dienstag auf dieser Route benutzt. Der Bericht behandelt die Lichtinspektionen in einem gesonderten Abschnitt.\n\nErklärung. M hatte seine Bremsinspektion bestanden, bevor sie am Dienstag verwendet wurde.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "M gehört zur Gruppe, die am Dienstag auf der Hügelroute benutzt wird. Die Regel gilt für jedes Fahrzeug dieser Gruppe und besagt, dass das Fahrzeug seine Bremsprüfung vor seiner Verwendung bestanden hat."
+    },
+    {
+      "id": "1-pensiero-critico-1",
+      "prompt": "Ein Archiv verteilt einen Auszug nur, wenn er übersetzt oder kommentiert wurde. Jeder kommentierte Extrakt hat einen Rezensenten. Extract X wurde verteilt und hat keinen Rezensenten. Auszug Y wurde übersetzt.\n\nI. X wurde übersetzt.\n\nII. URTEILE X wurde kommentiert.\n\nIII. URBAN Y wurde verteilt.\n\nWelche Sätze sind notwendigerweise wahr?",
+      "options": [
+        "Nur I und III.",
+        "Nur II und III.",
+        "Alle drei.",
+        "Ich nur.",
+        "Nur II."
+      ],
+      "explanation": "Ohne einen Rezensenten ist X unbemerkt. Da es verteilt wurde und die zweite Alternative ausgeschlossen ist, muss es übersetzt worden sein. Y's Übersetzung erfüllt eine Voraussetzung für die Verteilung, aber die Passage lässt offen, ob Y verteilt wurde. Nur ich bin notwendigerweise wahr."
+    },
+    {
+      "id": "1-comprensione-del-testo-4",
+      "prompt": "> Freiwillige in einem Naturschutzgebiet aufnehmen Vogelgesang auf zwei Pfaden. Auf der ersten verwenden sie den gleichen Rekorder. Auf der zweiten, sie schalteten Geräte auf halbem Wege durch die Umfrage, und das neue Mikrofon nimmt Töne von weiter entfernt. Beide Gruppen erkannten nach April mehr Aufrufe, aber der Bericht verwendet den ersten Trail, um Zahlen im Laufe der Zeit zu vergleichen und präsentiert die zweite als separate Serie.\n\nWelche Aussage fängt die Hauptidee am besten ein?",
+      "options": [
+        "Die konsistente Aufzeichnungsmethode macht den ersten Trail besser geeignet, um Anrufe im Laufe der Zeit zu vergleichen.",
+        "Aufgenommene Anrufe erhöhten sich auf beiden Trails um genau den gleichen Betrag.",
+        "Der erste Trail wurde gewählt, weil seine Rufe leichter zu unterscheiden waren.",
+        "Der Bericht empfiehlt, die Rekorder auf beiden Strecken zu ersetzen.",
+        "Das neue Mikrofon beweist, dass die Anzahl der Vögel auf dem zweiten Weg stieg."
+      ],
+      "explanation": "Die Passage verbindet den Vergleich mit der Zeit mit der Verwendung des gleichen Recorders. Die anderen Daten wurden durch eine Änderung der Mikrofonempfindlichkeit beeinflusst und werden separat dargestellt."
+    },
+    {
+      "id": "1-comprensione-del-testo-8",
+      "prompt": "> Sechs Monate lang bot ein Sportzentrum individuelle Klassen und Kleingruppenkurse an. Die Teilnehmer der Gruppe könnten die Zeitnischen ändern, wenn ein Platz verfügbar wäre. Einzelne Sitzungen mussten direkt mit dem Instruktor neu arrangiert werden. Das Zentrum verkürzte dann die Frist für die Anforderung von Änderungen an Gruppensitzungen und ließ dabei das Verfahren für einzelne Sitzungen bestehen.\n\nWelche Option bewahrt sowohl den Wandel als auch seinen Umfang?",
+      "options": [
+        "Einzelne Sitzungen können ohne Kontakt mit dem Instruktor neu arrangiert werden.",
+        "Die Anforderung für einen verfügbaren Platz wurde für Gruppen aufgehoben.",
+        "Das Zentrum hat beide Klassentypen verkürzt.",
+        "Einzelne Sitzungen werden nun mit Hilfe der Gruppenprozedur neu arrangiert.",
+        "Die Frist für Anträge wurde für Gruppen verkürzt, während das individuelle Verfahren beibehalten wird."
+      ],
+      "explanation": "Der letzte Satz betrifft die Frist für die von Gruppen beantragten Klassenänderungen. Der zweite Teil bestätigt, dass das Verfahren für einzelne Sitzungen weiterhin Anwendung findet."
+    },
+    {
+      "id": "1-comprensione-del-testo-3",
+      "prompt": "> Der Verleger hatte Geld für mögliche Nachdrucke beiseite gelegt. Nach einem Geräteausfall musste sie jedoch für einen weiteren Drucklauf der Studienführer bezahlen. Drei Schulen hatten bereits im September Kopien zur Lieferung bestellt. Die Konten geben an, dass die Reserve für diese Lieferungen verwendet wurde.\n\nWorauf bezieht sich die Reserve?",
+      "options": [
+        "Der Lieferplan ist im September verfügbar.",
+        "Ein Vorrat an Führern, die nach dem Nachdruck im Lager zurückgelassen wurden.",
+        "Das Geld, das der Verleger für mögliche Nachdrucke bereitgestellt hat.",
+        "Eine zusätzliche Bestellung für Schulen, die später Kopien kaufen werden.",
+        "Ein Anliegen der Schulen war die Qualität der Führer."
+      ],
+      "explanation": "Die beschriebene Aktion zahlt für einen weiteren Drucklauf. Das Geld, das am Anfang beiseite gelegt wird, ist die Ressource, die verwendet wird, um diese Kosten zu decken."
+    },
+    {
+      "id": "1-comprensione-del-testo-9",
+      "prompt": "> Um zu entscheiden, ob eine einzelne Wanderkarte veröffentlicht werden soll, sammelten die Redakteure die Kommentare von Guides zu frühen Entwürfen. Das gebundene Format war beliebt für lange Strecken, wo eine einzige Karte bedeutet, eine Änderung des Blattes zu vermeiden. Führer, die kürzere Spaziergänge führen, wies auf das Gewicht und die Masse des Volumens.\n>\n> Die Editoren veröffentlichen die Karte sowohl als gebundenes Volumen als auch auf separaten Blättern und verwenden für beide die gleiche Skala.\n\nWas macht der zweite Absatz?",
+      "options": [
+        "Er beschreibt eine Entscheidung, die den unterschiedlichen Bedürfnissen der ersten entspricht.",
+        "Es erklärt, wie die Routen gewählt wurden, um Feedback zu sammeln.",
+        "Es stellt das Format vor, das von Führern auf allen Routen bevorzugt wird.",
+        "Sie misst den Skalenunterschied zwischen den beiden Ausgaben.",
+        "Es zeigt, warum die Routen mit separaten Blättern verkürzt werden."
+      ],
+      "explanation": "Das Feedback unterscheidet zwischen Nutzung auf langen und kurzen Strecken. Im zweiten Absatz wird die Entscheidung getroffen, beide Formate im gleichen Maßstab zu halten."
+    },
+    {
+      "id": "1-probabilita-e-statistica-3",
+      "prompt": "Es werden drei Eckpunkte eines regulären Achtecks ausgewählt. Wie viele Dreifache enthalten zwei gegenüberliegende Eckpunkte, also Endpunkte eines Durchmessers des umschriebenen Kreises?",
+      "options": [
+        "$12$",
+        "$16$",
+        "$28$",
+        "$56$",
+        "$24$"
+      ],
+      "explanation": "Es gibt vier Paare gegenüberliegender Eckpunkte, die jeweils sechs Wahlmöglichkeiten für den dritten Eckpunkt lassen. Ein Dreifach enthält höchstens ein gegenüberliegendes Paar, da zwei Paare vier Eckpunkte benötigen würden. Das gibt $4\\cdot6=24$ Triples."
+    },
+    {
+      "id": "1-probabilita-e-statistica-6",
+      "prompt": "Bag $A$ wird mit Wahrscheinlichkeit $\\dfrac23$ und Bag $B$ mit Wahrscheinlichkeit $\\dfrac13$ ausgewählt. In $A$, die Hälfte der Murmeln sind rot und die Hälfte weiß. In $B$ sind drei Viertel rot und der Rest weiß. Zwei Murmeln werden unabhängig mit Ersatz aus der ausgewählten Tasche gezogen. Sie haben die gleiche Farbe. Wie hoch ist die Wahrscheinlichkeit, dass Bag $B$ ausgewählt wurde?",
+      "options": [
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{5}{8}$",
+        "$\\dfrac{5}{24}$",
+        "$\\dfrac{8}{13}$",
+        "$\\dfrac{5}{13}$"
+      ],
+      "explanation": "In $A$ ist die Wahrscheinlichkeit der passenden Farben $\\left(\\dfrac12\\right)^2+\\left(\\dfrac12\\right)^2=\\dfrac12$. Im Jahr $B$ ist es $\\left(\\dfrac34\\right)^2+\\left(\\dfrac14\\right)^2=\\dfrac58$. Die Gewichtung durch die Bag Wahrscheinlichkeiten gibt Beiträge von $\\dfrac8{24}$ und $\\dfrac5{24}$. Von den passenden Farbkästen beträgt der Anteil für $B$ $\\dfrac5{8+5}=\\dfrac5{13}$."
+    },
+    {
+      "id": "1-funzioni-e-geometria-7",
+      "prompt": "Was ist die Tangente zum Kreis $(x-1)^2+(y+3)^2=25$ bei $(4,1)$?",
+      "options": [
+        "$3x+4y=12$",
+        "$3x+4y=16$",
+        "$4x-3y=13$",
+        "$y=1$",
+        "$4x+3y=19$"
+      ],
+      "explanation": "Der Radius vom Zentrum $(1,-3)$ bis $(4,1)$ hat Steigung $\\dfrac43$. Die Tangente ist senkrecht zum Radius, so dass ihre Steigung $-\\dfrac34$ ist. Seine Gleichung $y-1=-\\dfrac34(x-4)$ entspricht $3x+4y=16$."
+    },
+    {
+      "id": "1-pensiero-critico-8",
+      "prompt": "Ein Fonds ermöglicht den Empfängern von Einzelzuschüssen die Teilnahme an einem Seminar ohne Gebühr. Empfänger von Gruppenzuschüssen folgen den Bedingungen, die mit der Organisation, die sie vertritt, vereinbart wurden. Jo hat ein Gruppenstipendium und hat sich für das Seminar angemeldet.\n\nErklärung. Jo besucht ohne eine Gebühr zu zahlen.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "Die Bedingungen für die Gruppenzuteilung können auf die Gebühr verzichten oder eine Zahlung verlangen. Die Passage bestätigt Jos Registrierung und gibt keine finanzielle Bedingung an."
+    },
+    {
+      "id": "1-numeri-e-algebra-2",
+      "prompt": "Eine gepflasterte Fläche von $60\\,\\mathrm{m}^2$ ist auf einem Plan im Maßstab $1:500$ dargestellt. Was ist seine Fläche in Quadratzentimetern auf dem Plan?",
+      "options": [
+        "$0.24\\,\\mathrm{cm}^2$",
+        "$1\\,200\\,\\mathrm{cm}^2$",
+        "$24\\,\\mathrm{cm}^2$",
+        "$2.4\\,\\mathrm{cm}^2$",
+        "$120\\,\\mathrm{cm}^2$"
+      ],
+      "explanation": "Die tatsächliche Fläche ist $60\\cdot10\\,000=600\\,000\\,\\mathrm{cm}^2$. Quadrat die lineare Skala für Bereiche, so teilen durch $500^2=250\\,000$. Dies ergibt $2.4\\,\\mathrm{cm}^2$."
+    },
+    {
+      "id": "1-numeri-e-algebra-3",
+      "prompt": "In einem endlichen universellen Satz $U$, angenommen $\\lvert A\\setminus B\\rvert=17$, $\\lvert A\\cap B\\rvert=5$, $\\lvert B\\rvert=12$ und $\\lvert U\\setminus(A\\cup B)\\rvert=4$. $\\lvert U\\setminus A\\rvert$ finden.",
+      "options": [
+        "$9$",
+        "$16$",
+        "$7$",
+        "$28$",
+        "$11$"
+      ],
+      "explanation": "Außerhalb $A$ sind nur die Elemente von $B$ und die außerhalb beider Sets. Es gibt $12-5=7$ der ersten Art und $4$ der zweiten, für insgesamt $11$."
+    },
+    {
+      "id": "1-numeri-e-algebra-5",
+      "prompt": "Bewertung $\\dfrac{\\sqrt{98}+\\sqrt{18}}{\\sqrt8}$.",
+      "options": [
+        "$5$",
+        "$7$",
+        "$10$",
+        "$2$",
+        "$\\dfrac52$"
+      ],
+      "explanation": "Die Wurzeln im Zähler sind $7\\sqrt2$ und $3\\sqrt2$, während der Nenner $2\\sqrt2$ ist. Der Quotient ist $\\dfrac{(7+3)\\sqrt2}{2\\sqrt2}=5$."
+    },
+    {
+      "id": "1-funzioni-e-geometria-6",
+      "prompt": "Die Linien $y=3x-6$ und $y=kx+2$ treffen an einem Punkt mit $x$-Koordinate $4$ aufeinander. Was ist $k$?",
+      "options": [
+        "$1$",
+        "$-1$",
+        "$3$",
+        "$\\dfrac32$",
+        "$2$"
+      ],
+      "explanation": "Die erste Zeile gibt $y=6$ bei $x=4$. Um den gleichen Punkt durchzugehen, muss der zweite $4k+2=6$ erfüllen. Lösen ergibt $k=1$."
+    },
+    {
+      "id": "1-ragionamento-numerico-3",
+      "prompt": "Die Tabelle zeigt die Wassermenge in zwei Tanks. Das Volumen jedes Tanks ändert sich in konstanter Geschwindigkeit zwischen den beiden Messwerten.\n\n| Stunden seit Beginn | Tank A (L) | Tank B (L) |\n| --- | ---: | ---: |\n| 2 | 36 | 60 |\n| 6 | 68 | 44 |\n\nWie viele Stunden nach dem Start sind die beiden Bände gleich?",
+      "options": [
+        "4 Stunden",
+        "2 Stunden",
+        "6 Stunden",
+        "5 Stunden",
+        "3 Stunden"
+      ],
+      "explanation": "Nach $2$ Stunden führt B um $60-36=24\\,\\mathrm{L}$. Nach $6$ Stunden führt A um $68-44=24\\,\\mathrm{L}$. Da sich der Unterschied linear ändert, ist er nach $4$ Stunden auf halbem Weg gleich Null."
+    },
+    {
+      "id": "1-funzioni-e-geometria-8",
+      "prompt": "Für welches $\\theta\\in[0,\\pi]$ ist $\\sin\\theta\\geq\\dfrac12$?",
+      "options": [
+        "$\\left[\\dfrac{\\pi}{6},\\dfrac{5\\pi}{6}\\right]$",
+        "$\\left(\\dfrac{\\pi}{6},\\dfrac{5\\pi}{6}\\right)$",
+        "$\\left[\\dfrac{\\pi}{3},\\dfrac{2\\pi}{3}\\right]$",
+        "$\\left[0,\\dfrac{\\pi}{6}\\right]$",
+        "$\\left[\\dfrac{\\pi}{6},\\dfrac{\\pi}{2}\\right]$"
+      ],
+      "explanation": "Im ersten Quadranten steigt der Sinus von $0$ auf $1$ und erreicht $\\dfrac12$ bei $\\dfrac{\\pi}{6}$. Durch Symmetrie um $\\dfrac{\\pi}{2}$ kehrt es auf diesen Wert bei $\\dfrac{5\\pi}{6}$ zurück. Zwischen diesen Winkeln ist Sinus mindestens $\\dfrac12$."
+    },
+    {
+      "id": "1-probabilita-e-statistica-7",
+      "prompt": "In einem Tortendiagramm von $200$ Stimmen entsprechen $A,B,C$ $72^\\circ,108^\\circ,180^\\circ$ Stimmen. Zusätzliche Abstimmungen gehen nur zu $B$. Wie viele müssen für $B$ hinzugefügt werden, um die Hälfte aller Stimmen zu erhalten?",
+      "options": [
+        "$40$",
+        "$80$",
+        "$60$",
+        "$100$",
+        "$140$"
+      ],
+      "explanation": "$B$ hat zunächst $200\\cdot\\dfrac{108}{360}=60$ Stimmen. Die anderen Fraktionen halten ihre $140$ Stimmen. Um die Hälfte der Gesamtsumme zu bilden, müssen $B$ $140$ erreichen, also werden $80$ Stimmen hinzugefügt."
+    },
+    {
+      "id": "1-probabilita-e-statistica-2",
+      "prompt": "Drei-Buchstaben-Codes verwenden verschiedene Buchstaben von zwei Vokalen und vier Konsonanten. Der letzte Buchstabe muss ein Konsonant sein, und jeder Code muss mindestens einen Vokal enthalten. Wie viele Codes können gebildet werden?",
+      "options": [
+        "$56$",
+        "$48$",
+        "$64$",
+        "$72$",
+        "$80$"
+      ],
+      "explanation": "Sobald einer der vier letzten Konsonanten fixiert ist, bleiben fünf Buchstaben für die ersten beiden Positionen übrig. Es gibt $5\\cdot4$ geordnete Wahlmöglichkeiten, von denen $3\\cdot2$ keinen Vokal verwenden. Die Summe ist daher $4(20-6)=56$."
+    },
+    {
+      "id": "1-pensiero-critico-5",
+      "prompt": "Jede der drei Karten Nord, Süd und Zentrum wird von Rina, Timo oder beidem signiert. Rina hat Nord nicht unterzeichnet. Timo hat das Centre nicht unterzeichnet.\n\nI. North wird von Timo unterzeichnet.\n\nII. URTEILE Das Zentrum wird von Rina unterzeichnet.\n\nIII. URBAN Eine der beiden hat alle drei Karten signiert.\n\nWelche Sätze sind notwendigerweise wahr?",
+      "options": [
+        "Nur I und II.",
+        "Nur III.",
+        "Nur I und III.",
+        "Nur II und III.",
+        "Alle drei."
+      ],
+      "explanation": "Timo ist der einzige mögliche Signer für North. Rina ist die einzige mögliche Unterzeichnerin für Centre. Jede Person hat mindestens eine Karte, die sie nicht unterzeichnet hat, so dass III falsch ist, unabhängig davon, wer Süd unterzeichnet hat."
+    },
+    {
+      "id": "1-funzioni-e-geometria-1",
+      "prompt": "Was ist die Domäne von $f(x)=\\sqrt{4-|x|}+\\log_2(x-1)$?",
+      "options": [
+        "$(1,4)$",
+        "$(-4,4]$",
+        "$[1,4]$",
+        "$(1,4]$",
+        "$[-4,+\\infty)$"
+      ],
+      "explanation": "Die Quadratwurzel ist für $|x|\\leq 4$ definiert, während der Logarithmus $x>1$ benötigt. Die Intersektion $[-4,4]$ mit $(1,+\\infty)$ ergibt $(1,4]$."
+    },
+    {
+      "id": "1-comprensione-del-testo-5",
+      "prompt": "> Das Wiederverwendungszentrum verlängerte seine Samstagsstunden, so dass es mehr Spender erhalten konnte. Der Bericht des ersten Monats berichtet, dass samstags mehr Artikel abgeworfen wurden. Es wird jedoch präzisiert, dass die Heimsammlungen für den gleichen Monat ausgesetzt wurden, was einige Spender veranlasste, Gegenstände in das Zentrum selbst zu bringen. Das Zentrum wird seine Bewertung wiederholen, sobald die Heimsammlungen wieder aufgenommen werden.\n\nWas tut der Satz, der \"wie auch immer\" enthält?",
+      "options": [
+        "Sie gibt die genaue Anzahl der eingegangenen Gegenstände an, bevor die Öffnungszeiten verlängert wurden.",
+        "Es bestätigt, dass alle Spender immer den Heimsammeldienst nutzen.",
+        "Sie weist einen bestimmten Teil der neuen Öffnungszeiten für Heimsammlungen zu.",
+        "Sie führt einen Umstand ein, der begrenzt, wie weit der Anstieg den neuen Öffnungszeiten zugeschrieben werden kann.",
+        "Sie zeigt, dass die abschließende Bewertung bereits abgeschlossen ist."
+      ],
+      "explanation": "Der Satz fügt eine Änderung hinzu, die zur gleichen Zeit geschah und beschreibt seine Auswirkungen auf einige Spender. Die Zunahme der Abgänge allein kann daher die Wirkung von längeren Stunden nicht von der Wirkung der Aussetzung von Heimsammlungen trennen."
+    },
+    {
+      "id": "1-funzioni-e-geometria-2",
+      "prompt": "$f(x)=x^2$ und $g(x)=x+2$. Bei welchem $x$ macht $(f\\circ g)(x)=(g\\circ f)(x)$?",
+      "options": [
+        "$-2$",
+        "$\\dfrac12$",
+        "$0$",
+        "$2$",
+        "$-\\dfrac12$"
+      ],
+      "explanation": "Die beiden Kompositionen sind $(x+2)^2$ und $x^2+2$. Sie ausgleichen und $x^2$ subtrahieren ergibt $4x+4=2$, also $x=-\\dfrac12$."
+    },
+    {
+      "id": "1-pensiero-critico-2",
+      "prompt": "Fünf Lesungen $A,B,C,D,E$ besetzen fünf verschiedene Positionen. $C$ ist in der Mitte. $E$ ist vor $A$, und genau eine Lesung liegt zwischen ihnen. $B$ kommt nach $A$. Welche Ordnung erfüllt jede Einschränkung?",
+      "options": [
+        "$E,D,C,A,B$",
+        "$D,A,C,E,B$",
+        "$B,E,C,A,D$",
+        "$E,A,C,D,B$",
+        "$D,E,C,A,B$"
+      ],
+      "explanation": "Um genau eine Messung zwischen $E$ und $A$ zu lassen, müssen ihre Positionen 1 und 3, 2 und 4 oder 3 und 5 sein. Position 3 gehört zu $C$, also bleiben nur noch 2 und 4. $B$ müssen $A$ folgen, also ist es der fünfte, und $D$ nimmt den ersten Platz ein."
+    },
+    {
+      "id": "1-numeri-e-algebra-4",
+      "prompt": "$(x+4)^2-(x-4)^2$ vereinfachen.",
+      "options": [
+        "$16x+32$",
+        "$16x$",
+        "$0$",
+        "$16x^2$",
+        "$8x$"
+      ],
+      "explanation": "Die quadratischen und konstanten Terme stornieren in der Subtraktion. Die linearen Begriffe geben $8x-(-8x)=16x$."
+    },
+    {
+      "id": "1-pensiero-critico-4",
+      "prompt": "Für Bestellungen, die bis zum 20. Mai getätigt werden, erhalten Teilnehmer der Gruppe A die gedruckte Aushändigung, mit Ausnahme derjenigen, die die Option nur digital auswählen. Jeder, der diese Option wählt, erhält die Datei allein. Luce und Vale sind in Gruppe A und bestellen am 18. Mai. Nur Vale wählt die Option digital. Welche Schlussfolgerung folgt?",
+      "options": [
+        "Weder erhält der Ausdruck.",
+        "Luce erhält den Ausdruck und Vales Format kann nicht ermittelt werden.",
+        "Luce erhält den Ausdruck und Vale erhält die Akte allein.",
+        "Beide erhalten den Ausdruck.",
+        "Luce erhält nur die Datei und Vale erhält den Ausdruck."
+      ],
+      "explanation": "Luces Befehl fällt in die Gruppe und die Termine und erfüllt nicht die Ausnahme, so dass sie den Ausdruck erhält. Vales Wahl fällt unter die Ausnahme, und die zweite Regel legt die Lieferung der Datei allein fest."
+    }
+  ],
+  "2": [
+    {
+      "id": "2-pensiero-critico-5",
+      "prompt": "Sechs Instrumente $M,N,P,Q,R,S$ sind auf die Schränke $X$ und $Y$ aufgeteilt, drei pro Schrank. $Q$ ist in $Y$ mit $R$. $M$ und $P$ sind im gleichen Schrank. $N$ ist in einem anderen Schrank von $M$. Welches Paar teilt sich definitiv einen Schrank?",
+      "options": [
+        "$N$ und $P$",
+        "$P$ und $S$",
+        "$M$ und $N$",
+        "$R$ und $S$",
+        "$M$ und $Q$"
+      ],
+      "explanation": "$Y$ hat nur noch einen Slot nach $Q$ und $R$, also geht das Paar $M,P$ in $X$. $N$ geht also in $Y$, füllt es. $S$ belegt den dritten Platz in $X$ und teilt das Kabinett mit $P$."
+    },
+    {
+      "id": "2-comprensione-del-testo-6",
+      "prompt": "> Einträge in einem Wettbewerb sind in drei Gruppen unterteilt. Von den 40 Teilnehmern in der Junior-Kategorie verlangten 25% einen Gerätetransport. Von den 60 in der Erwachsenenkategorie haben 50 % dies beantragt. Weitere zwanzig Teilnehmer befinden sich in der Kategorie Demonstration, für die der Dienst nicht verfügbar ist.\n\nWie viele Teilnehmer beantragten den Transport von Ausrüstungen?",
+      "options": [
+        "35.",
+        "75.",
+        "30.",
+        "40.",
+        "50."
+      ],
+      "explanation": "Ein Viertel der 40 Junioren hat 10 Anfragen. Die Hälfte der 60 Erwachsenen gibt 30. Fügen Sie die zwei Zähler hinzu, da die Demonstrationsgruppe keine Anfragen einbringt."
+    },
+    {
+      "id": "2-numeri-e-algebra-2",
+      "prompt": "Ein Preis nach einem $20\\,\\%$ Rabatt ist $10\\,\\mathrm{EUR}$ niedriger als der Preis nach einem $10\\,\\%$ Rabatt auf den gleichen ursprünglichen Preis. Was ist der ursprüngliche Preis?",
+      "options": [
+        "$50\\,\\mathrm{EUR}$",
+        "$80\\,\\mathrm{EUR}$",
+        "$90\\,\\mathrm{EUR}$",
+        "$125\\,\\mathrm{EUR}$",
+        "$100\\,\\mathrm{EUR}$"
+      ],
+      "explanation": "Für den ursprünglichen Preis $B$ ist der Unterschied $(0.9-0.8)B=0.1B$. Da es $10\\,\\mathrm{EUR}$ ist, bekommen wir $B=100\\,\\mathrm{EUR}$."
+    },
+    {
+      "id": "2-comprensione-del-testo-5",
+      "prompt": "> Eine Bahnstrecke auf einer Modelleisenbahn erstreckt sich bis zum Depot. Die Regeln erlauben es längeren Zügen, es nur zu benutzen, wenn die angrenzende Strecke klar ist, weil ihre letzte Kutsche kurz auf dem geteilten Abschnitt bleibt. Kurzzüge erreichen das Depot, auch wenn die angrenzende Strecke besetzt ist.\n\nWie steht die Position des letzten Wagens mit der Regel für lange Züge?",
+      "options": [
+        "Es ist eine Folge der Genehmigung von kurzen Zügen durch.",
+        "Es erklärt, warum nur lange Züge das Depot nutzen.",
+        "Es zeigt, dass die angrenzende Strecke erst nach kurzer Zugfahrt besetzt ist.",
+        "Es stellt fest, wie lange es dauert, das Depot zu bauen.",
+        "Es erklärt, warum die angrenzende Strecke klar sein muss."
+      ],
+      "explanation": "Die letzte Kutsche eines langen Zuges bleibt eine Zeit lang auf dem geteilten Abschnitt. Das Wort *weil* diese Tatsache mit der Notwendigkeit verknüpft, den angrenzenden Track klar zu halten."
+    },
+    {
+      "id": "2-comprensione-del-testo-10",
+      "prompt": "> Nach einer Verlängerung der Strecke stiegen die Gesamtkosten der Strecke in einem Monat, und auch die Zahl der registrierten Fahrten nahm zu. In dem Bericht heißt es, dass die durchschnittlichen Kosten pro Fahrt berechnet werden, indem die monatlichen Kosten durch die Anzahl der Fahrten dividiert werden. Die Tabelle zeichnet die Richtung der beiden Änderungen auf und verschiebt die Veröffentlichung der vollständigen Zahlen.\n\nWas lässt sich über die durchschnittlichen Kosten pro Fahrt schließen?",
+      "options": [
+        "Die durchschnittlichen Kosten gingen notwendigerweise zurück, weil die Fahrten zunahmen.",
+        "Die durchschnittlichen Kosten können allein aus der Anzahl der Fahrten ermittelt werden.",
+        "Die durchschnittlichen Kosten stiegen notwendigerweise, weil die Gesamtkosten stiegen.",
+        "Die Richtung des Wandels hängt davon ab, wie viel die Gesamtkosten und Fahrten wuchsen.",
+        "Die beiden Zuwächse lassen die durchschnittlichen Kosten zwangsläufig unverändert."
+      ],
+      "explanation": "Das Verhältnis von zwei steigenden Mengen kann je nach ihrem relativen Wachstum zunehmen, abnehmen oder gleich bleiben. Die Tabelle gibt die Richtung der Änderung an und hält die Beträge zurück."
+    },
+    {
+      "id": "2-pensiero-critico-3",
+      "prompt": "Ein Service verzeichnet 200 Lieferungen im Frühjahr und 250 im Sommer. Im Frühjahr kommen 30 spät an. Die Zahl der verspäteten Lieferungen steigt im Sommer um fünf.\n\nI. Die absolute Zahl der verspäteten Lieferungen nimmt zu.\n\nII. URTEILE Der Anteil der verspäteten Lieferungen nimmt ab.\n\nIII. URBAN Die Zahl der pünktlichen Lieferungen nimmt im Sommer ab.\n\nWelche Vorschläge sind wahr?",
+      "options": [
+        "Nur I und II.",
+        "Ich nur.",
+        "Nur II und III.",
+        "Nur I und III.",
+        "Alle drei."
+      ],
+      "explanation": "Späte Lieferungen gehen von 30 auf 35, so dass sie in der Zahl zu erhöhen. Ihre Raten sind $\\dfrac{30}{200}=15\\%$ und $\\dfrac{35}{250}=14\\%$, so dass die Rate sinkt. Die pünktlichen Lieferungen steigen von 170 auf 215, was III falsch macht."
+    },
+    {
+      "id": "2-funzioni-e-geometria-1",
+      "prompt": "Was ist die Domäne von $f(x)=\\sqrt{\\dfrac{x-2}{x+1}}$?",
+      "options": [
+        "$(-1,2]$",
+        "$(-\\infty,-1)\\cup[2,+\\infty)$",
+        "$(-\\infty,-1]\\cup(2,+\\infty)$",
+        "$[-1,2]$",
+        "$[2,+\\infty)$"
+      ],
+      "explanation": "Für $x<-1$ sind sowohl Zähler als auch Nenner negativ, so dass der Quotient positiv ist. Für $-1<x<2$ haben sie entgegengesetzte Zeichen. Für $x\\geq 2$ ist der Quotient nicht negativ, mit $x=2$ erlaubt. Bei $x=-1$ ist der Nenner Null."
+    },
+    {
+      "id": "2-funzioni-e-geometria-6",
+      "prompt": "Für welche Pisten $m$ enthält die Linie durch $(-2,3)$ mindestens einen Punkt mit $x>0$ und $y>0$?",
+      "options": [
+        "$m>0$",
+        "$m\\geq-\\dfrac32$",
+        "$m\\in\\mathbb R$",
+        "$m>-\\dfrac32$",
+        "$m<-\\dfrac32$"
+      ],
+      "explanation": "Die Gleichung ist $y=3+m(x+2)$. Wenn $m>-\\dfrac32$, die $y$-Koordinate bei $x=0$ positiv ist, bleibt sie für ausreichend kleine $x>0$ positiv. Wenn $m\\leq-\\dfrac32$, dann $y\\leq3-\\dfrac32(x+2)<0$ pro $x>0$."
+    },
+    {
+      "id": "2-probabilita-e-statistica-8",
+      "prompt": "Die Werte $2,4,6,9$ haben absolute Frequenzen $1,3,k,2$, wobei $k$ eine nichtnegative Ganzzahl ist. Was ist der kleinste $k$, für den der Median $6$ beträgt?",
+      "options": [
+        "$1$",
+        "$2$",
+        "$4$",
+        "$3$",
+        "$5$"
+      ],
+      "explanation": "Die ersten vier Beobachtungen liegen unter $6$. Für $k=0$ und $k=1$ gehören die mittleren Positionen zu den ersten vier. Für $k=2$ sind die mittleren Werte $4$ und $6$, deren Mittelwert $5$ ist. Für $k=3$ ist die mittlere Position die fünfte, die Wert $6$ hat."
+    },
+    {
+      "id": "2-probabilita-e-statistica-7",
+      "prompt": "In einer Probe beträgt die relative Frequenz der Gelenke $A$ und $B$ $18\\%$. Von denen, die $B$ zufrieden stellen, erfüllen $45\\%$ $A$. Von denen, die $A$ zufrieden stellen, erfüllen $30\\%$ $B$. Was ist die relative Häufigkeit von Beobachtungen, die mindestens eine Bedingung erfüllen?",
+      "options": [
+        "$18\\%$",
+        "$55\\%$",
+        "$64\\%$",
+        "$100\\%$",
+        "$82\\%$"
+      ],
+      "explanation": "Die Grenzfrequenz von $B$ beträgt $\\dfrac{0.18}{0.45}=0.40$. Für $A$ ist es $\\dfrac{0.18}{0.30}=0.60$. Subtrahieren Sie die gemeinsame Frequenz einmal, um die Gewerkschaft zu bekommen, $0.40+0.60-0.18=0.82$."
+    },
+    {
+      "id": "2-funzioni-e-geometria-5",
+      "prompt": "Ein rechter Trapez hat Basen der Längen $9\\,\\mathrm{cm}$ und $5\\,\\mathrm{cm}$ und Höhe $3\\,\\mathrm{cm}$. Was ist sein Umkreis?",
+      "options": [
+        "$20\\,\\mathrm{cm}$",
+        "$24\\,\\mathrm{cm}$",
+        "$17\\,\\mathrm{cm}$",
+        "$21\\,\\mathrm{cm}$",
+        "$22\\,\\mathrm{cm}$"
+      ],
+      "explanation": "Ein Bein senkrecht zu den Basen ist $3\\,\\mathrm{cm}$. Das schräge Bein ist die Hypotenuse eines rechten Dreiecks mit Beinen $3$ und $9-5=4$ in Zentimetern, so dass es $5\\,\\mathrm{cm}$ ist. Die Seitenlängen betragen $9+5+3+5=22\\,\\mathrm{cm}$."
+    },
+    {
+      "id": "2-numeri-e-algebra-6",
+      "prompt": "In $q=\\dfrac{u+v}{u-v}$, mit $u\\ne v$ und $q\\ne1$, welche Expression isoliert $u$?",
+      "options": [
+        "$\\dfrac{v(q+1)}{q-1}$",
+        "$\\dfrac{v(q-1)}{q-2}$",
+        "$-v(q+1)$",
+        "$\\dfrac{v(q-1)}{q+1}$",
+        "$v(q-1)$"
+      ],
+      "explanation": "Das Multiplizieren ergibt $qu-qv=u+v$, also $(q-1)u=(q+1)v$. Der Koeffizient von $u$ ist nicht Null durch Annahme, so dividieren Sie durch $q-1$."
+    },
+    {
+      "id": "2-numeri-e-algebra-1",
+      "prompt": "Wenn $a\\le-1$ und $b\\ge3$, was ist der größtmögliche Wert von $a-2b$?",
+      "options": [
+        "$7$",
+        "$-7$",
+        "$-1$",
+        "$5$",
+        "$-5$"
+      ],
+      "explanation": "Die zweite Bedingung impliziert $-2b\\le-6$. Daher $a-2b\\le-1-6=-7$. Die Gleichstellung wird mit $a=-1$ und $b=3$ erreicht."
+    },
+    {
+      "id": "2-comprensione-del-testo-4",
+      "prompt": "> Drei Genossenschaften eröffneten eine gemeinsame Verkaufsstelle für ihre Waren. Für diejenigen, die zuvor von gelegentlichen Lieferungen abhängig waren, sorgte das Outlet für einen regelmäßigeren Kontakt mit den Kunden. Die Genossenschaft, die bereits einen Laden hatte, nutzte stattdessen den gemeinsamen Raum, um nur neue Produkte anzuzeigen. Der Bericht schlägt zwei Kriterien für das erste Jahr vor, nämlich einen stetigen Verkauf für einige Genossenschaften und Aufträge für neu eingeführte Waren für das andere Jahr.\n\nWelche Aussage fasst den Grund für die Verwendung von zwei Kriterien zusammen?",
+      "options": [
+        "Die Genossenschaften nutzen das neue Outlet für unterschiedliche Zwecke, die unterschiedliche Maßnahmen erfordern.",
+        "Aufträge für neue Produkte stellen das gesamte Geschäft der Genossenschaften dar.",
+        "Die Kooperative mit einem Laden nutzt das Outlet, um die Lieferkosten zu überwachen.",
+        "Alle Genossenschaften nutzen den neuen Raum nur, um neue Produkte zu starten.",
+        "Der Bericht sieht vor, jede Genossenschaft nach Lagergröße zu klassifizieren."
+      ],
+      "explanation": "Die Passage identifiziert zwei Nutzungen des Raumes und verbindet sie mit den Bewertungskriterien. Steady Vertrieb und Aufträge für neue Produkte entsprechen unterschiedlichen Zielen."
+    },
+    {
+      "id": "2-probabilita-e-statistica-1",
+      "prompt": "Eine Bibliothek katalogisiert Lehrbücher in drei Bereichen $A,B,C$, mit $30,25,20$ Büchern. Paare $AB,AC,BC$ teilen $10,8,7$, beziehungsweise, einschließlich der drei Bücher, die in allen Bereichen gemeinsam sind. Wie viele Lehrbücher sind katalogisiert?",
+      "options": [
+        "$50$",
+        "$56$",
+        "$62$",
+        "$53$",
+        "$75$"
+      ],
+      "explanation": "Die Fläche zählt Summe zu $75$. Subtrahieren Sie die paarweise Überlappungen, die Summe auf $10+8+7=25$. Die drei Bücher, die in allen Bereichen gemeinsam sind, werden dann dreimal gezählt und dreimal subtrahiert, also addieren Sie sie einmal. Die Gesamtzahl ist $75-25+3=53$."
+    },
+    {
+      "id": "2-probabilita-e-statistica-2",
+      "prompt": "Eine Folge von sieben Zeichen enthält genau drei $R$s, zwei $S$s und zwei $T$s. Wie viele solcher Sequenzen lesen von links nach rechts und von rechts nach links?",
+      "options": [
+        "$3$",
+        "$9$",
+        "$6$",
+        "$12$",
+        "$18$"
+      ],
+      "explanation": "Jedes symmetrische Positionspaar enthält zwei identische Zeichen. Nur $R$ hat eine ungerade Vielfalt, so dass $R$ das Zentrum besetzt. Die ersten drei Positionen enthalten jeweils eine von $3!=6$ Aufträgen. Die letzten drei Positionen werden durch Symmetrie bestimmt."
+    },
+    {
+      "id": "2-numeri-e-algebra-4",
+      "prompt": "Für welches $a$ hat $(ax^2+2)(x-1)-ax^3+x^2$ genau $1$ Grad?",
+      "options": [
+        "$2$",
+        "$1$",
+        "$-1$",
+        "$-2$",
+        "$0$"
+      ],
+      "explanation": "Expanding storniert die kubischen Bedingungen und verlässt $(1-a)x^2+2x-2$. Der quadratische Koeffizient muss gleich Null und der lineare Koeffizient immer $2$ sein. Daher $a=1$."
+    },
+    {
+      "id": "2-numeri-e-algebra-7",
+      "prompt": "Für welche Werte von $x$ hält $|x-1|<|x-5|$?",
+      "options": [
+        "$(3,+\\infty)$",
+        "$(-\\infty,3]$",
+        "$(-\\infty,3)$",
+        "$(1,5)$",
+        "$(1,3)$"
+      ],
+      "explanation": "Beide Seiten sind nicht negativ, also können wir ihre Quadrate vergleichen. Das ergibt $-2x+1<-10x+25$ oder $8x<24$. So $x<3$."
+    },
+    {
+      "id": "2-ragionamento-numerico-3",
+      "prompt": "Eine Ausstellung zeichnet den Tickettyp auf und ob Plätze im Voraus gebucht wurden. Jeder Verkauf wird in genau einer Innenzelle gezählt.\n\n| Eintrittskarte | Gebucht | Nicht gebucht | Gesamt |\n| --- | ---: | ---: | ---: |\n| Voller Preis | 49 | 21 | 70 |\n| Ermäßigter Preis | ? | 24 | ? |\n\nBei 150 Eintritten insgesamt, welcher Bruchteil wurde im Voraus gebucht?",
+      "options": [
+        "$\\dfrac{7}{10}$",
+        "$\\dfrac{8}{15}$",
+        "$\\dfrac{49}{150}$",
+        "$\\dfrac{3}{10}$",
+        "$\\dfrac{11}{15}$"
+      ],
+      "explanation": "Es gibt $21+24=45$ Eintritte ohne Buchungen. Die übrigen $150-45=105$ Einschreibungen wurden gebucht. Ihr Anteil an allen Zulassungen beträgt $\\dfrac{105}{150}=\\dfrac{7}{10}$."
+    },
+    {
+      "id": "2-funzioni-e-geometria-8",
+      "prompt": "Lassen Sie $\\theta=\\arctan\\left(-\\dfrac34\\right)$. Was ist $\\cos\\theta$?",
+      "options": [
+        "$\\dfrac35$",
+        "$\\dfrac43$",
+        "$\\dfrac45$",
+        "$-\\dfrac45$",
+        "$-\\dfrac35$"
+      ],
+      "explanation": "Der Winkel, der durch inverse Tangente zurückgegeben wird, liegt zwischen $-\\dfrac{\\pi}{2}$ und $0$, so dass sein Kosinus positiv ist. Das Verhältnis $\\dfrac34$ der beiden Beinlängen ergibt eine Hypotenuse von $5$ Teilen. Der Kosinus ist daher $\\dfrac45$."
+    },
+    {
+      "id": "2-comprensione-del-testo-2",
+      "prompt": "> Personen, die sich für die neue Drehmaschine angemeldet haben. Bewerber, die bereits über ein Zertifikat verfügen, nehmen an der Erklärung teil und können direkt zur zweiten praktischen Operation übergehen. Die anderen führen zunächst eine Anpassung mit der Anleitung des Technikers durch. In beiden Fällen endet die Prüfung mit der Messung des bearbeiteten Stückes.\n\nWelche Tätigkeit können Bewerber überspringen, wenn sie bereits das Zertifikat besitzen?",
+      "options": [
+        "Arbeiten Sie an dem Aluminiumstück.",
+        "Messung des bearbeiteten Teils.",
+        "Die erste Anpassung mit der Anleitung des Technikers.",
+        "Die Erklärung der Operationen.",
+        "Die zweite praktische Operation."
+      ],
+      "explanation": "Bewerber mit dem Zertifikat nehmen noch an der Erklärung teil und können mit der zweiten Operation beginnen. Die für alle anderen angegebene Einstellung ist die erste Operation und kann übersprungen werden."
+    },
+    {
+      "id": "2-probabilita-e-statistica-3",
+      "prompt": "Zwei verschiedene Ganzzahlen von $1$ bis $10$ werden ohne Reihenfolge ausgewählt. Wie viele Paare haben eine durch $3$ teilbare Summe?",
+      "options": [
+        "$15$",
+        "$12$",
+        "$18$",
+        "$20$",
+        "$30$"
+      ],
+      "explanation": "Die möglichen Reste modulo $3$ sind $0,1,2$, die in drei, vier und drei Zahlen vorkommen. Die Summe ist teilbar durch $3$ mit zwei Null Resten oder jeweils einem von $1$ und $2$. Die Gesamtzahl ist $\\binom32+4\\cdot3=3+12=15$."
+    },
+    {
+      "id": "2-probabilita-e-statistica-5",
+      "prompt": "Für zwei Veranstaltungen $A,B$, $P(B)=\\dfrac12$, $P(A)=\\dfrac9{20}$ und $P(A\\mid B^c)=\\dfrac25$. $P(B\\mid A)$ finden.",
+      "options": [
+        "$\\dfrac{4}{9}$",
+        "$\\dfrac{5}{9}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{1}{4}$",
+        "$\\dfrac{2}{5}$"
+      ],
+      "explanation": "Der Teil von $A$ außerhalb von $B$ hat Wahrscheinlichkeit $\\dfrac12\\cdot\\dfrac25=\\dfrac15$. Innerhalb von $B$ verlässt dies $\\dfrac9{20}-\\dfrac15=\\dfrac14$. Teilung durch $P(A)=\\dfrac9{20}$ gibt $\\dfrac59$."
+    },
+    {
+      "id": "2-probabilita-e-statistica-4",
+      "prompt": "Zwei verschiedene Karten werden gleichmäßig von vier Karten mit der Nummer $1$ bis $4$ gezeichnet. Wie hoch ist die Wahrscheinlichkeit, dass genau eine Karte gleich ist oder dass die Summe mindestens $6$ beträgt, einschließlich der Ergebnisse, die beide Bedingungen erfüllen?",
+      "options": [
+        "$\\dfrac{2}{3}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{1}{3}$",
+        "$1$",
+        "$\\dfrac{5}{6}$"
+      ],
+      "explanation": "Es gibt sechs ungeordnete Paare. Vier enthalten eine gerade und eine ungerade Karte. Die beiden mit einer Summe von mindestens $6$ sind $\\{2,4\\}$ und $\\{3,4\\}$. Nur $\\{3,4\\}$ ist schon unter den Vieren. Die Vereinigung enthält $4+2-1=5$ Paare und hat Wahrscheinlichkeit $\\dfrac56$."
+    },
+    {
+      "id": "2-comprensione-del-testo-1",
+      "prompt": "> Ein Aufsatz untersucht Zeichen, die nach den Geschäftswechseln auf Gebäuden verbleiben. Es beschreibt zunächst gemalte Schriftzüge, die bei der Restaurierung einer Fassade aufgedeckt wurden. Anschließend werden zwei Fotos derselben Straße gezeigt, die im Abstand von dreißig Jahren aufgenommen wurden. Fast alle Shop-Namen ändern sich zwischen den Fotografien, während der gemalte Schriftzug sichtbar bleibt. Die Schlussfolgerung betrifft, wie lange verschiedene Elemente einer Ladenfront dauern.\n\nWelche Funktion haben die beiden Fotografien?",
+      "options": [
+        "Sie dokumentieren, dass der Schriftzug nach dem zweiten Foto gemalt wurde.",
+        "Sie werden verwendet, um die neuen Unternehmen zu zählen, die im gesamten Bezirk eröffnet wurden.",
+        "Sie stellen fest, als alle Geschäfte das Eigentum wechselten.",
+        "Sie zeigen den Restaurationsprozess im Detail.",
+        "Sie erlauben es, die veränderten Elemente mit denen zu vergleichen, die in beiden Bildern vom gleichen Ort aus sichtbar sind."
+      ],
+      "explanation": "Der Essay vergleicht zwei Bilder des gleichen Ortes in verschiedenen Jahren. Die veränderten Namen und der Schriftzug noch sichtbar illustrieren den Unterschied in der dauerhaften Macht beschrieben in der Schlussfolgerung."
+    },
+    {
+      "id": "2-comprensione-del-testo-11",
+      "prompt": "> Kataloger verglichen zwei Karten eines Feuchtgebietes. Die erste zieht eine scharfe Grenze zwischen kultiviertem Land und Sümpfen, weil es verwendet wurde, um steuerpflichtiges Land zu erfassen. Die zweite verzeichnet auch Gebiete, die nur in der Regenzeit überschwemmt wurden, weil sie zur Planung von Entwässerungsarbeiten verwendet wurden. Der Vergleich zeigt, warum zwei Zeichnungen des gleichen Ortes und des gleichen Jahres unterschiedliche Grenzen ergeben.\n\nWelcher Titel steht am besten für die Passage?",
+      "options": [
+        "Unterschiedliche Grenzen in zwei Karten, die für unterschiedliche Zwecke gezeichnet werden.",
+        "Erhöhte Niederschläge zwischen der ersten und zweiten Karte.",
+        "Die Ursprünge der Steuer auf alle überfluteten Land.",
+        "Gründe für das Verschwinden von Ackerland.",
+        "Grenzen durch eine neue Umfrage korrigieren."
+      ],
+      "explanation": "Die Passage bezieht die Grenzen mit den Zwecken der Karten zusammen. Die Erfassung steuerpflichtiger Grundstücks- und Planungsentwässerungsarbeiten erfordert unterschiedliche Informationen über denselben Ort."
+    },
+    {
+      "id": "2-numeri-e-algebra-3",
+      "prompt": "$A=\\{-1,0,1\\}$ und $B=\\{-1,0,1,2\\}$. Wie viele Paare $(a,b)\\in A\\times B$ erfüllen $a<b$?",
+      "options": [
+        "$12$",
+        "$3$",
+        "$4$",
+        "$6$",
+        "$9$"
+      ],
+      "explanation": "Für $a=-1$ gibt es drei Möglichkeiten für $b$. Für $a=0$ gibt es zwei, und für $a=1$ gibt es eine. Das gibt $3+2+1=6$ Paare."
+    },
+    {
+      "id": "2-pensiero-critico-4",
+      "prompt": "Ein Büro meldet Bewerber per Post für jeden Fall im Quartal außer Fällen mit einer zertifizierten E-Mail-Adresse. Für diese Fälle sendet es nur eine elektronische Nachricht. Ein Fall im Quartal hat eine zertifizierte E-Mail-Adresse. Für einen anderen Fall ist die Adresse nicht angegeben und das Büro hat nur eine elektronische Nachricht nach derselben Regel gesendet. Welche Schlussfolgerung folgt?",
+      "options": [
+        "Der erste Fall erhält auch eine Postanschrift.",
+        "Ob die zweite eine zertifizierte Adresse hat, kann nicht ermittelt werden.",
+        "Die zweite hat definitiv keine zertifizierte Adresse.",
+        "Der erste Fall erhält allein eine elektronische Nachricht, der zweite eine beglaubigte Adresse.",
+        "Beide erhalten eine Postanweisung."
+      ],
+      "explanation": "Der erste Fall erfüllt die genannte Ausnahme, so dass seine Mitteilung nur elektronisch ist. Ohne eine beglaubigte Adresse würde die zweite eine Postanschrift nach der Regel erfordern. Da die Mitteilung nur elektronisch ist, muss sie eine zertifizierte Adresse haben."
+    },
+    {
+      "id": "2-comprensione-del-testo-8",
+      "prompt": "> Die Ausstellung eröffnete im März Schulbuchungen für Gruppen von mindestens zehn Schülern. Ab April akzeptierte sie auch kleinere Gruppen, während sie einen Wochentag für Besuche mit einem Erzieher einhielt. Samstags gibt es keine Besuche von Pädagogen, unabhängig von der Gruppengröße.\n\nWelche Aussage bewahrt sowohl den Wechsel vom April als auch die Verfügbarkeit des Erziehers?",
+      "options": [
+        "Der Pädagoge ist auch samstags verfügbar, wenn die Gruppe zehn oder mehr Schüler hat.",
+        "Ab April werden auch kleinere Gruppen akzeptiert, und pädagogisch geführte Besuche bleiben an Wochentagen verfügbar.",
+        "Ab April können Gruppen von mindestens zehn Personen nur samstags buchen.",
+        "Ab April werden Schulgruppen nur bei Besuchen ohne Erzieher akzeptiert.",
+        "Kleinere Gruppen wurden im März akzeptiert, wenn sie mit einem Erzieher teilnahmen."
+      ],
+      "explanation": "Der zweite Satz fügt kleinere Gruppen hinzu und hält den Wochentag-Slot. Der letzte Satz schließt Bildungsbesuche samstags unabhängig von der Gruppengröße aus."
+    },
+    {
+      "id": "2-numeri-e-algebra-8",
+      "prompt": "$x$ und $y$ sind echte Zahlen mit $x+y=-3$ und $x^2+y^2=13$. Was ist $xy$?",
+      "options": [
+        "$-2$",
+        "$-4$",
+        "$-11$",
+        "$2$",
+        "$4$"
+      ],
+      "explanation": "Das Quadratieren der Summe ergibt $9=13+2xy$. $13$ subtrahieren und durch $2$ teilen ergibt $xy=-2$."
+    },
+    {
+      "id": "2-pensiero-critico-6",
+      "prompt": "Ein Lautsprecher kann den reservierten Eingang erst benutzen, nachdem sein Pass validiert wurde. Remos Pass wartet auf die Validierung. Das Zentrum hat auch einen öffentlichen Eingang, der durch eine separate Regel geregelt ist.\n\nErklärung. Derzeit kann Remo den reservierten Eingang nutzen.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "Die Validierung ist für den reservierten Eingang erforderlich und ist noch nicht erfolgt. Die Passage schließt es aus, diesen Eingang zu benutzen, obwohl eine andere Regel für die Öffentlichkeit gelten kann."
+    },
+    {
+      "id": "2-comprensione-del-testo-9",
+      "prompt": "> Nach zwei Beschwerden über den gleichen Gegenstand, begann das Lager Waren durch Stichproben zu überprüfen. Aus jeder Charge werden nach dem Zufallsprinzip fünf Elemente ausgewählt. Die Ergebnisse aus diesen Artikeln helfen dem Vorgesetzten zu entscheiden, ob die gesamte Partie zu überprüfen.\n\nWas beinhaltet die Inspektion durch Probenahme?",
+      "options": [
+        "Inspizieren eines ausgewählten Teils der Elemente in jeder Charge.",
+        "Inspizieren jedes Element in jeder Charge direkt.",
+        "Eine Partie auswählen und immer alles inspizieren.",
+        "Überprüfe nur die beiden Dinge beschwert.",
+        "Für alle Chargen den gleichen Referenzpunkt verwenden."
+      ],
+      "explanation": "In der Passage heißt es, dass aus jeder Charge fünf Elemente ausgewählt werden. Die Prüfung der gesamten Charge ist eine spätere Entscheidung, so dass die Probe besteht aus dem untersuchten Teil."
+    },
+    {
+      "id": "2-ragionamento-numerico-1",
+      "prompt": "Zwei Busse machen jeweils eine Reise. Die Anzahl der Passagiere bleibt während jeder Fahrt konstant.\n\n| Fahrt | Strecke (km) | Fahrgäste | Emissionen (kg) |\n| --- | ---: | ---: | ---: |\n| A | 20 | 30 | 48 |\n| B | 25 | 40 | 60 |\n\nWie viele Gramm pro Passagierkilometer überschreiten die Emissionen von A die Emissionen von B?",
+      "options": [
+        "20",
+        "60",
+        "40",
+        "12",
+        "80"
+      ],
+      "explanation": "Ein emittiert $48{,}000$ Gramm über $20\\cdot 30=600$ Personenkilometer oder $80$ Gramm pro Einheit. B emittiert $60{,}000$ Gramm über $25\\cdot 40=1{,}000$, oder $60$ Gramm pro Einheit. Der Unterschied beträgt $20$ Gramm pro Passagierkilometer."
+    },
+    {
+      "id": "2-ragionamento-numerico-6",
+      "prompt": "Linie A macht $64$ Teile, von denen $48$ passieren. Linie B macht $80$ Teile, von denen $48$ passieren. A's $16$ fehlgeschlagene Teile werden erneut getestet und $8$ passieren. Keine weiteren Ergebnisänderungen. Wie hoch ist die neue Gesamtpassrate unter den produzierten Teilen?",
+      "options": [
+        "$\\dfrac{3}{4}$",
+        "$\\dfrac{7}{9}$",
+        "$\\dfrac{2}{3}$",
+        "$\\dfrac{13}{20}$",
+        "$\\dfrac{13}{18}$"
+      ],
+      "explanation": "Die Zahl der vorbeifahrenden Teile steigt auf $48+48+8=104$. Die Produktion bleibt bei $64+80=144$, weil die Wiederholungstests bereits vorhandene Teile abdecken. Der Satz ist $\\dfrac{104}{144}=\\dfrac{13}{18}$."
+    },
+    {
+      "id": "2-funzioni-e-geometria-7",
+      "prompt": "Eine Parabel mit Achse $x=2$ durchläuft $(0,3)$ und $(3,0)$. Was ist seine $y$-Koordinate bei $x=5$?",
+      "options": [
+        "$9$",
+        "$8$",
+        "$4$",
+        "$10$",
+        "$12$"
+      ],
+      "explanation": "Die Vertexform ist $y=a(x-2)^2+k$. Die genannten Punkte implizieren $4a+k=3$ und $a+k=0$, also $a=1$ und $k=-1$. Bei $x=5$ ergibt dies $(5-2)^2-1=8$."
+    },
+    {
+      "id": "2-pensiero-critico-2",
+      "prompt": "Jeder Spender im Obergeschoss ist mit einem Buchstaben gekennzeichnet. Für Lieferungen ist kein Briefspender reserviert. Mindestens ein Spender ist für Lieferungen reserviert. Welche Situation stimmt mit den Tatsachen überein?",
+      "options": [
+        "Alle Dispenser, die für Lieferungen reserviert sind, sind mit Buchstaben versehen.",
+        "Für Lieferungen sind keine Spender reserviert.",
+        "Auf der unteren Etage gibt es einen Briefspender und einen anderen Spender, der für Lieferungen reserviert ist.",
+        "Es gibt einen ungebuchten Spender im Obergeschoss.",
+        "Es gibt einen Spender, der für Lieferungen im Obergeschoss reserviert ist."
+      ],
+      "explanation": "Ein nicht reservierter Briefspender und ein für Lieferungen reservierter Briefspender können im unteren Stockwerk nebeneinander existieren. Die Fakten ausschließen ungebuchte Spender oben und alle Spender, die sowohl reserviert und beschriftet ist. Sie stellen auch die Existenz eines reservierten Spenders fest."
+    },
+    {
+      "id": "2-comprensione-del-testo-3",
+      "prompt": "> Eine Redaktion hat jedem Artikel einen Abschnittscode und einen Liefertermin zugewiesen. Für übersetzte Dokumente wurde dann die Quellsprache neben dem Code hinzugefügt. Der Editor sortiert die Dokumente bis zu diesem Datum, während die beiden anderen Felder sichtbar bleiben.\n\nAuf welche Informationen bezieht sich das Datum?",
+      "options": [
+        "Datum der Veröffentlichung des Abschnitts.",
+        "Das Datum, an dem die Übersetzung begann.",
+        "Der Liefertermin, der jedem Artikel zugewiesen wird.",
+        "Das Datum, an dem der Editor die Dokumente sortiert.",
+        "Das Datum, an dem die Codes erstellt wurden."
+      ],
+      "explanation": "Das einzige Datum, das vor dem Satz über die Sortierung eingeführt wird, ist das Lieferdatum. Code und Sprache sind die beiden Felder, die sichtbar bleiben."
+    },
+    {
+      "id": "2-funzioni-e-geometria-2",
+      "prompt": "$f(t)=t^2+1$ für $t\\geq 0$ und $g(x)=x^2+2x+2$ für jeden echten $x$. Was ist $(f^{-1}\\circ g)(x)$?",
+      "options": [
+        "$\\sqrt{x^2+2x+2}$",
+        "$|x|+1$",
+        "$|x+1|$",
+        "$(x+1)^2$",
+        "$x+1$"
+      ],
+      "explanation": "Die Beschränkung $t\\geq 0$ gibt $f^{-1}(y)=\\sqrt{y-1}$ für $y\\geq 1$ an. Seit $g(x)-1=(x+1)^2$ ist die Quadratwurzel für jeden realen Eingang definiert und entspricht $|x+1|$."
+    },
+    {
+      "id": "2-probabilita-e-statistica-6",
+      "prompt": "Ein Experiment verwendet Methode $A$ mit Wahrscheinlichkeit $p$ und Methode $B$ ansonsten. Die Erfolgswahrscheinlichkeit ist $\\dfrac15$ mit $A$ und $\\dfrac35$ mit $B$. Was ist der kleinste vorgeschlagene Wert von $p$, für den $A$ mehr als $B$ Erfolg haben?",
+      "options": [
+        "$\\dfrac{4}{5}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{3}{5}$",
+        "$\\dfrac{3}{4}$",
+        "$\\dfrac{9}{10}$"
+      ],
+      "explanation": "Unter den Erfolgen vergleichen Sie die Beiträge $\\dfrac p5$ und $\\dfrac{3(1-p)}5$. Die erste übertrifft die zweite, wenn $p>3(1-p)$, oder $p>\\dfrac34$. Von den vorgeschlagenen Werten über diesem Schwellenwert ist $\\dfrac45$ der kleinste."
+    },
+    {
+      "id": "2-funzioni-e-geometria-3",
+      "prompt": "Wie viele echte Lösungen haben $\\bigl||x|-3\\bigr|=2$?",
+      "options": [
+        "$4$",
+        "$1$",
+        "$2$",
+        "$0$",
+        "$3$"
+      ],
+      "explanation": "Die Einstellung $u=|x|$ ergibt $|u-3|=2$, also $u=1$ oder $u=5$. Beide sind positiv, und jedes hat zwei Vorbilder, die vier verschiedene Werte."
+    },
+    {
+      "id": "2-pensiero-critico-7",
+      "prompt": "Ein Programm wird an einem von zwei Standorten angenommen. Nach einem Monat verzeichnet der Ort, der ihn benutzt, 18 mehr Teilnehmer als im Vormonat. Der Bericht gibt nur diese Zählung und stellt fest, dass die Öffnungszeiten auch in diesem Monat geändert.\n\nErklärung. Bei unveränderter Öffnungszeiten hätte die Annahme des Programms die Teilnahme noch erhöht.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "Die beobachtete Zählung entspricht einer Erhöhung aufgrund des Programms oder einer Erhöhung aufgrund der vollen Stunden. Da der Standort beide Faktoren verändert hat, kann das Ergebnis mit unveränderten Stunden nicht ermittelt werden."
+    },
+    {
+      "id": "2-ragionamento-numerico-2",
+      "prompt": "Eine Tabelle listet die Entfernungs- und Dauerwerte für zwei Radtouren in Zecken ihrer jeweiligen Waage auf. Jedes Häkchen über Null stellt 6 km auf der Distanzskala und 12 Minuten auf der Dauerskala dar.\n\n| Fahrt | Streckeneinheiten | Zeiteinheiten |\n| --- | ---: | ---: |\n| 1 | 2 | 3 |\n| 2 | 3 | 3 |\n\nWas ist die Durchschnittsgeschwindigkeit über die beiden Fahrten kombiniert?",
+      "options": [
+        "$20\\,\\mathrm{km/h}$",
+        "$12.5\\,\\mathrm{km/h}$",
+        "$25\\,\\mathrm{km/h}$",
+        "$30\\,\\mathrm{km/h}$",
+        "$36\\,\\mathrm{km/h}$"
+      ],
+      "explanation": "Die Entfernungen betragen $2\\cdot 6=12\\,\\mathrm{km}$ und $3\\cdot 6=18\\,\\mathrm{km}$. Beide Fahrten dauern $3\\cdot 12=36$ Minuten, was insgesamt $72$ Minuten ergibt. Die Durchschnittsgeschwindigkeit ist $\\dfrac{30}{72}\\cdot 60=25\\,\\mathrm{km/h}$."
+    },
+    {
+      "id": "2-ragionamento-numerico-5",
+      "prompt": "Ein Labor verwendet zwischen $19$ und $21$ Reagenzieneinheiten pro Tag, bei $7\\,\\mathrm{EUR}$ pro Einheit, für fünf Tage. Es zahlt auch eine feste wöchentliche Kosten von $85\\,\\mathrm{EUR}$. Was ist das kleinste wöchentliche Budget, das alle möglichen Gesamtkosten abdeckt?",
+      "options": [
+        "$735\\,\\mathrm{EUR}$",
+        "$785\\,\\mathrm{EUR}$",
+        "$750\\,\\mathrm{EUR}$",
+        "$820\\,\\mathrm{EUR}$",
+        "$905\\,\\mathrm{EUR}$"
+      ],
+      "explanation": "Höchstens $5\\cdot 21=105$ Einheiten können über fünf Tage verwendet werden. Die maximalen Kosten sind $105\\cdot 7+85=820\\,\\mathrm{EUR}$, erreicht, wenn $21$ Einheiten täglich verwendet werden."
+    },
+    {
+      "id": "2-pensiero-critico-8",
+      "prompt": "Eine Sammlung erfüllt ihre Schwelle, sobald mindestens 150 Exemplare geliefert wurden. Beim ersten Pickup werden 92 Exemplare geliefert, beim zweiten eine weitere 59, die sich alle vom ersten Satz unterscheiden. Die Verteilung an die Leser erfolgt nach dem dritten Pickup.\n\nErklärung. Nach der zweiten Abholung hat die Sammlung bereits ihre Schwelle erreicht.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "Die beiden Lieferungen sind unterschiedlich, so dass die Summe $92+59=151$ ist. Dieser Wert übersteigt 150, was eine Schwelle für die Lieferung darstellt und von einer späteren Verteilung unberührt bleibt."
+    },
+    {
+      "id": "2-pensiero-critico-1",
+      "prompt": "Die Anmeldung für einen Workshop erfordert ein unterschriebenes Formular. Wenn das Formular unterzeichnet ist und die Zahlung abgeschlossen ist, wird die Registrierung bestätigt. Lina hat ein unterschriebenes Formular und ihre Registrierung ist nicht bestätigt. Omar hat ein unterschriebenes Formular und seine Zahlung wird als vollständig registriert.\n\nI. Lina's Zahlung wird nicht als vollständig erfasst.\n\nII. URTEILE Omars Registrierung ist bestätigt.\n\nIII. URBAN Jede bestätigte Registrierung folgt notwendigerweise einer abgeschlossenen Zahlung.\n\nWelche Sätze sind notwendigerweise wahr?",
+      "options": [
+        "Nur I und III.",
+        "Nur II und III.",
+        "Nur II.",
+        "Alle drei.",
+        "Nur I und II."
+      ],
+      "explanation": "Lina hat das Formular unterschrieben. Eine als vollständig registrierte Zahlung würde ihr eine Bestätigung geben, die abwesend ist, so dass ich wahr bin. Omar erfüllt beide Bedingungen und wird daher bestätigt. Die Passage macht die Unterschrift notwendig und ermöglicht andere Fälle von Bestätigung mit einem unterzeichneten Formular und keine Zahlung, wie eine Gebührenbefreiung."
+    },
+    {
+      "id": "2-numeri-e-algebra-5",
+      "prompt": "Bewertung $\\dfrac{(2^{-3})^2\\cdot 4^4}{8}$.",
+      "options": [
+        "$2$",
+        "$8$",
+        "$\\dfrac12$",
+        "$\\dfrac14$",
+        "$16$"
+      ],
+      "explanation": "Ausdrucken Sie jeden Term als eine Macht von $2$. Der Zähler wird $2^{-6}\\cdot 2^8$ und der Nenner ist $2^3$. Der Gesamtexponent ist $-6+8-3=-1$, also ist das Ergebnis $\\dfrac12$."
+    },
+    {
+      "id": "2-pensiero-critico-9",
+      "prompt": "Von allen Artikeln, die im Bericht stehen, haben zwölf einen grafischen Anhang. Kein Artikel mit einem grafischen Anhang ist anonym. Artikel V wird überprüft und ist anonym. In der veröffentlichten Liste steht nicht, ob V einen Anhang anderer Art hat.\n\nErklärung. V ist einer der zwölf Artikel mit einem grafischen Anhang.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "Die Mitgliedschaft der Zwölf würde einen grafischen Anhang implizieren und damit V nicht anonym. Die Anonymität von V schließt diese Klassifizierung unabhängig von anderen Anhängen aus."
+    },
+    {
+      "id": "2-ragionamento-numerico-4",
+      "prompt": "Im ersten Monat führt eine Organisation $240$ Dienstbesuche durch, wobei $25\\%$ zu Hause stattfinden. Im zweiten Monat steigt die Gesamtzahl der Besuche um $25\\%$ und der Anteil zu Hause sinkt auf $22\\%$. Was ist die relative Veränderung in der Zahl der Besuche zu Hause vom ersten Monat zum zweiten?",
+      "options": [
+        "$-3\\%$",
+        "$+10\\%$",
+        "$+25\\%$",
+        "$+6\\%$",
+        "$-12\\%$"
+      ],
+      "explanation": "Im ersten Monat gibt es $240\\cdot 0.25=60$ Besuche zu Hause. Der zweite Monat insgesamt ist $300$, so hat es $300\\cdot 0.22=66$ zu Hause Besuche. Die relative Zunahme ist $\\dfrac{66-60}{60}=10\\%$."
+    },
+    {
+      "id": "2-comprensione-del-testo-7",
+      "prompt": "> Eine Produktionsfirma outsources Editing nur in Studios, die eine Lizenz für die Software, die sie verwendet und haben einen Screening-Raum für die Überprüfung. Studio Auroras Bewerbung listet die Lizenz auf. Der Raum für die Verfügbarkeit eines Vorführraums ist leer. Das Unternehmen hat gerade begonnen, Anwendungen zu überprüfen.\n\nWelche Schlussfolgerung über Studio Aurora wird unterstützt?",
+      "options": [
+        "Die Prüfung der Anträge hat bereits zu einem Vertrag geführt.",
+        "Der Antrag bestätigt eine Anforderung und lässt die andere offen.",
+        "Der Vorführraum ist optional, wenn das Studio eine Lizenz besitzt.",
+        "Die leere Antwort beweist, dass das Studio keinen Vorführraum hat.",
+        "Die Lizenz allein bestätigt beide Anforderungen."
+      ],
+      "explanation": "Beide Bedingungen sind zusammen erforderlich. Der Antrag richtet sich nur an die Lizenz, so dass die Verfügbarkeit des Raumes noch bestätigt werden muss."
+    },
+    {
+      "id": "2-funzioni-e-geometria-4",
+      "prompt": "Für welches $x$ hält $\\log_2(3-x)\\geq\\log_2(x+1)$?",
+      "options": [
+        "$(-1,1]$",
+        "$(-1,3)$",
+        "$(-1,1)$",
+        "$[1,3)$",
+        "$(-\\infty,1]$"
+      ],
+      "explanation": "Die Positivität der Argumente erfordert $-1<x<3$. Der Logarithmus der Basis-$2$ nimmt zu, der Vergleich entspricht $3-x\\geq x+1$. Dies ergibt $x\\leq1$, die mit der Domäne durchschnitten werden muss."
+    }
+  ],
+  "3": [
+    {
+      "id": "3-pensiero-critico-3",
+      "prompt": "Zwei Service-Schalter klassifizieren jede Anfrage entweder direkt oder weitergeleitet, mit genau einer Kategorie pro Anfrage.\n\n| Schalter | Direkt | Weitergeleitet |\n| --- | --- | --- |\n| Nord | 24 | 16 |\n| Süd | 15 | 25 |\n\nI. Die beiden Schreibtische erfassen die gleiche Gesamtzahl von Anfragen.\n\nII. URTEILE Insgesamt gibt es mehr direkte als übermittelte Anfragen.\n\nIII. URBAN Süd hat den höheren Anteil der übermittelten Anträge.\n\nWelche Vorschläge sind wahr?",
+      "options": [
+        "Ich nur.",
+        "Nur I und II.",
+        "Nur II und III.",
+        "Alle drei.",
+        "Nur I und III."
+      ],
+      "explanation": "Die Summen sind $24+16=40$ und $15+25=40$, also stimmt es. Es gibt $24+15=39$ direkte und $16+25=41$ weitergeleitete Anfragen, so dass II falsch ist. Mit dem gleichen Nenner, 25 weitergeleitete Anfragen geben einen größeren Anteil als 16, so III ist wahr."
+    },
+    {
+      "id": "3-funzioni-e-geometria-7",
+      "prompt": "Für welche Werte von $m$ ist die Linie $y=mx$ secant zum Parabola $y=x^2+2$, die sie in zwei verschiedenen Punkten trifft?",
+      "options": [
+        "$|m|\\geq2\\sqrt2$",
+        "$m\\neq0$",
+        "$|m|<2\\sqrt2$",
+        "$m>2\\sqrt2$",
+        "$|m|>2\\sqrt2$"
+      ],
+      "explanation": "Die Schnittgleichung ist $x^2-mx+2=0$. Seine wahren Wurzeln unterscheiden sich, wenn der Diskriminant $m^2-8$ positiv ist, also $|m|>\\sqrt8=2\\sqrt2$."
+    },
+    {
+      "id": "3-probabilita-e-statistica-1",
+      "prompt": "Wie viele geordnete Paare $(x,y)$ von Ganzzahl von $1$ bis $5$ erfüllen sowohl $x+y\\le6$ als auch $x\\ne y$?",
+      "options": [
+        "$8$",
+        "$12$",
+        "$10$",
+        "$14$",
+        "$15$"
+      ],
+      "explanation": "Die Fixierung $x=1,2,3,4,5$ ergibt $5,4,3,2,1$ mögliche Werte von $y$ mit einer Summe von höchstens $6$. Von diesen $15$ Paaren sind die drei diagonalen Paare $(1,1),(2,2),(3,3)$. Hier bleiben $15-3=12$ Paare."
+    },
+    {
+      "id": "3-comprensione-del-testo-1",
+      "prompt": "> Ein Team, das sich mit den Briefen eines Komponisten beschäftigt, fand zahlreiche Notizen auf dem Rücken von Briefumschlägen. Der Aufsatz öffnet sich mit einem Umschlag, der eine Adresse und drei Geldsummen gibt. Es stellt dann fest, dass die gleichen Summen erscheinen in der Familie Cashbook. Der Vergleich erstreckt sich auf andere Umschläge zu ermitteln, wenn der Komponist auch verwendet, um Ausgaben zu erfassen.\n\nWelche Rolle spielt das erste Beispiel?",
+      "options": [
+        "Das beweist, dass der Komponist das Kassenbuch aufbewahrt hat.",
+        "Sie bezeichnet den Zeitraum, in dem alle Briefe versandt wurden.",
+        "Es erklärt, wie die Familie die Adresse ausgewählt hat.",
+        "Sie ersetzt die Prüfung der anderen Umschläge durch eine allgemeine Schlussfolgerung.",
+        "Es führt einen Fall ein, der den Vergleich der Umschläge mit dem Cashbook vorschlägt."
+      ],
+      "explanation": "Die drei Summen im Beispiel erscheinen wieder in der Kasse. Diese Korrespondenz führt zum Vergleich mit den anderen Umschlägen."
+    },
+    {
+      "id": "3-pensiero-critico-8",
+      "prompt": "Ein Ausstellungsraum enthält die Kategorien F und G. Nach seinen Regeln kann kein Objekt zu beiden gehören. Der Katalog besagt, dass Objekt R zu F gehört und dass einige andere Datensätze aktualisiert werden.\n\nErklärung. R gehört zu G.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "Die Tatsache über R platziert es in F. Die Regel verbietet die Mitgliedschaft in G gleichzeitig, so dass die Aussage falsch ist. Die aktualisierten Datensätze haben keinen Einfluss auf die Klassifizierung von R."
+    },
+    {
+      "id": "3-funzioni-e-geometria-3",
+      "prompt": "Für welche Werte von $k$ erfüllt die Linie $y=k$ $y=3-2x^4$ an genau zwei Punkten?",
+      "options": [
+        "$k<3$",
+        "$k=3$",
+        "$k<0$",
+        "$k>3$",
+        "$k\\leq 3$"
+      ],
+      "explanation": "An einer Kreuzung, $x^4=\\dfrac{3-k}{2}$. Die vierte Leistung nimmt jeden positiven Wert bei zwei entgegengesetzten Eingängen und dauert $0$ nur bei $x=0$. Sein Bereich besteht aus nichtnegativen Werten. Daher ist $3-k>0$ erforderlich."
+    },
+    {
+      "id": "3-ragionamento-numerico-4",
+      "prompt": "Das Budget eines Projekts sinkt von $500{,}000\\,\\mathrm{EUR}$ auf $400{,}000\\,\\mathrm{EUR}$. Zunächst werden $40\\%$ der Mittel für Personal und der Rest für andere Ausgaben bereitgestellt. Die Personalzuweisung bleibt gleich. Um welchen Prozentsatz sinkt die Zuweisung für andere Ausgaben?",
+      "options": [
+        "$33\\dfrac{1}{3}\\%$",
+        "$50\\%$",
+        "$20\\%$",
+        "$25\\%$",
+        "$40\\%$"
+      ],
+      "explanation": "Personalkosten $200{,}000\\,\\mathrm{EUR}$ in beiden Budgets. Die sonstigen Aufwendungen sinken von $300{,}000$ auf $200{,}000\\,\\mathrm{EUR}$. Der Rückgang von $100{,}000$ auf einer Basis von $300{,}000$ ist ein Drittel."
+    },
+    {
+      "id": "3-pensiero-critico-5",
+      "prompt": "Ab April beträgt die Frist für eine Routineinspektion, die vollständig auf dem Gelände der Agentur durchgeführt wird, fünf Tage. Jede Inspektion, die den Zugang zu einer externen Website erfordert, hat eine Frist von zehn Tagen, ob Routine oder nicht. K öffnet im April, ist Routine und erfordert externen Zugriff. H öffnet im April, ist Routine und findet ganz auf dem Gelände der Agentur statt. Welche Schlussfolgerung folgt?",
+      "options": [
+        "K's Frist kann nicht festgelegt werden, und H's ist fünf Tage.",
+        "Die Frist beträgt zehn Tage für K und fünf für H.",
+        "Die Frist beträgt fünf Tage für beide.",
+        "Die Frist beträgt zehn Tage für beide.",
+        "Die Frist beträgt fünf Tage für K und zehn für H."
+      ],
+      "explanation": "Beide fallen innerhalb der tatsächlichen Frist. Die Anforderung des externen Zugangs lässt die Frist von zehn Tagen für K gelten. H ist Routine und erfordert keinen externen Zugang, so dass die Fünf-Tage-Frist gilt."
+    },
+    {
+      "id": "3-numeri-e-algebra-3",
+      "prompt": "Unter den ganzen Zahlen von $1$ bis $21$ inklusive, wie viele sind Multiples von genau einem von $4$ und $6$?",
+      "options": [
+        "$6$",
+        "$9$",
+        "$7$",
+        "$8$",
+        "$5$"
+      ],
+      "explanation": "Es gibt fünf Multiples von $4$ und drei von $6$. Ihr einziges häufiges Vielfaches hier ist $12$, ihr am wenigsten häufiges Vielfaches. $12$ von jeder Gruppe entfernen, um $5+3-2=6$ zu erhalten."
+    },
+    {
+      "id": "3-funzioni-e-geometria-1",
+      "prompt": "$f(x)=2x+3$ für $-1\\leq x<1$ und $f(x)=8-x$ für $1\\leq x\\leq4$. Was ist der Bereich von $f$?",
+      "options": [
+        "$[1,4]\\cup(5,7]$",
+        "$[1,7]$",
+        "$(1,7]$",
+        "$[1,5)$",
+        "$[4,7]$"
+      ],
+      "explanation": "Der erste Zweig hat eine Reichweite von $[1,5)$ und der zweite einen Bereich von $[4,7]$. Die beiden Intervalle überschneiden sich zwischen $4$ und $5$, so dass ihre Verbindung $[1,7]$ beträgt."
+    },
+    {
+      "id": "3-comprensione-del-testo-6",
+      "prompt": "> Die Schule ermöglicht es, ein Projekt nur dann in die Ausstellung einzutragen, wenn mindestens zwei Schüler ihren Bericht unterschreiben und die Materialien durch Schließungszeit ins Labor gelangen. Der Bericht der Gruppe G wird von drei Studierenden unterzeichnet. Das Labor schließt um 16 Uhr und das Material der Gruppe traf um 16.20 Uhr ein. Der Bericht wurde vor 16 Uhr eingereicht.\n\nWas kann der Veranstalter mit der Anwendung der Regel schlussfolgern?",
+      "options": [
+        "Die Gruppe erfüllt beide Bedingungen, weil der Bericht vor 16 Uhr eingegangen ist.",
+        "Die Schule nutzt die Zeit, die der Bericht als Frist gesendet wurde.",
+        "Die Gruppe erfüllt die Unterschriftsanforderung, aber ihre Materialien kamen nach Ablauf der Frist.",
+        "Die Gruppe muss die Anzahl der Unterschriften auf zwei reduzieren, damit das Projekt eingegeben werden kann.",
+        "Die Materiallieferzeit gilt nur für Projekte, die von zwei Personen unterzeichnet wurden."
+      ],
+      "explanation": "Drei Unterschriften erfüllen das Minimum von zwei. Die Frist gilt für die Materialien, die zwanzig Minuten nach dem Schließen angekommen."
+    },
+    {
+      "id": "3-numeri-e-algebra-4",
+      "prompt": "Für das $k$ $x^2-8x+k$ nicht negativ für jedes echte $x$ ist?",
+      "options": [
+        "$k\\ge16$",
+        "$k\\ge0$",
+        "$k>16$",
+        "$k\\ge8$",
+        "$k\\le16$"
+      ],
+      "explanation": "Das Quadrat zu schließen gibt $(x-4)^2+k-16$. Das Quadrat hat mindestens Null bei $x=4$, so dass das Polynom immer nicht negativ ist, genau wenn $k-16\\ge0$."
+    },
+    {
+      "id": "3-ragionamento-numerico-5",
+      "prompt": "Der monatliche Exportwertindex steigt von $96$ im März auf $112$ im April und verwendet die gleiche Basis von $100$. Die tatsächliche Zunahme ist $80{,}000\\,\\mathrm{EUR}$. Was war der tatsächliche März-Wert?",
+      "options": [
+        "$960\\,000\\,\\mathrm{EUR}$",
+        "$480\\,000\\,\\mathrm{EUR}$",
+        "$420\\,000\\,\\mathrm{EUR}$",
+        "$500\\,000\\,\\mathrm{EUR}$",
+        "$560\\,000\\,\\mathrm{EUR}$"
+      ],
+      "explanation": "Die Differenz von $16$ Indexpunkten beträgt $16\\%$ des Basiswertes. Die Basis ist $\\dfrac{80{,}000}{0.16}=500{,}000\\,\\mathrm{EUR}$. Ein Index von $96$ bedeutet, dass der Wert von März $96\\%$ dieser Basis oder $480{,}000\\,\\mathrm{EUR}$ war."
+    },
+    {
+      "id": "3-ragionamento-numerico-6",
+      "prompt": "Ein Unternehmen vergleicht zwei Schichtgruppen. Die erste Gruppe arbeitet acht Drei-Stunden-Schichten und verarbeitet durchschnittlich $30$ Anwendungen pro Stunde. Die zweite arbeitet vier zweistündige Schichten und verarbeitet durchschnittlich $42$ Anwendungen pro Stunde. Wie hoch ist die kombinierte Rate pro Stunde der Schichtzeit, die die Stunden über alle Schichten addiert?",
+      "options": [
+        "$38$",
+        "$34$",
+        "$35$",
+        "$33$",
+        "$36$"
+      ],
+      "explanation": "Die Gruppen arbeiten $24$ bzw. $8$ Stunden, so dass insgesamt $24\\cdot30+8\\cdot42=1{,}056$ Anwendungen. Die Aufteilung durch $32$ Stunden ergibt eine Rate von $33$ pro Stunde."
+    },
+    {
+      "id": "3-probabilita-e-statistica-4",
+      "prompt": "Es werden zwei unabhängige Versuche durchgeführt. Die erste gelingt mit Wahrscheinlichkeit $\\dfrac14$ und die zweite mit Wahrscheinlichkeit $\\dfrac12$. Wie hoch ist die Wahrscheinlichkeit eines Erfolgs?",
+      "options": [
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{1}{8}$",
+        "$\\dfrac{3}{8}$",
+        "$\\dfrac{5}{8}$",
+        "$\\dfrac{3}{4}$"
+      ],
+      "explanation": "Die Fälle sind Erfolg dann Ausfall, mit Wahrscheinlichkeit $\\dfrac14\\cdot\\dfrac12=\\dfrac18$, und Misserfolg dann Erfolg, mit Wahrscheinlichkeit $\\dfrac34\\cdot\\dfrac12=\\dfrac38$. Sie sind disjoint und ihre Wahrscheinlichkeiten summieren sich auf $\\dfrac12$."
+    },
+    {
+      "id": "3-comprensione-del-testo-5",
+      "prompt": "> Das gleiche Wasservolumen wurde den Versuchsflächen zugeführt. Der Bericht stellt fest, dass mehr Gras in einem Grundstück wuchs. Er fügt jedoch hinzu, dass der Boden in diesem Grundstück wegen einer Mauer länger im Schatten blieb. Die Gruppe wird einen weiteren Vergleich mit den der Sonne ausgesetzten Parzellen für die gleiche Länge der Zeit durchführen.\n\nWie beziehen sich die Informationen über Schatten auf den am Ende angekündigten Vergleich?",
+      "options": [
+        "Es zeigt, dass die Wand nach dem Versuch gebaut wurde und das Licht nicht beeinflusst hat.",
+        "Sie stellt fest, dass im nächsten Vergleich mehr Wasser für jedes Grundstück zur Verfügung gestellt werden muss.",
+        "Es stellt fest, dass alle Grundstücke die gleiche Menge an Licht erhielten.",
+        "Es erlaubt die Berechnung der Wassermenge, die vom Grundstück aufgenommen wird.",
+        "Es identifiziert eine Bedingung, die im nächsten Vergleich konstant gehalten werden soll."
+      ],
+      "explanation": "Shade unterscheidet die Plots im ersten Vergleich. Der letzte Satz schlägt einen Vergleich mit gleichen Expositionszeiten vor und adressiert somit diese Differenz."
+    },
+    {
+      "id": "3-ragionamento-numerico-3",
+      "prompt": "Das Register zeigt kumulative abgeschlossene Anträge, von der ersten Lesung bis zum Ende jeder Woche.\n\n| Wochenende | Büro A | Büro B |\n| --- | ---: | ---: |\n| 0 | 20 | 12 |\n| 1 | 30 | 22 |\n| 2 | 50 | 52 |\n| 3 | 67 | 68 |\n| 4 | 76 | 78 |\n\nIn welcher Woche schließt A mehr Anwendungen als B ab, während B am Ende der Woche noch die größere kumulative Gesamtsumme aufweist?",
+      "options": [
+        "Woche 4",
+        "Woche 1",
+        "Woche 2",
+        "In keiner Woche",
+        "Woche 3"
+      ],
+      "explanation": "A's Schritten sind $10,20,17,9$, und B's sind $10,30,16,10$. Nur in der dritten Woche liegt A über B. Am Ende ist B's kumulative Summe $68$ bis A's $67$, so dass die zweite Bedingung hält auch."
+    },
+    {
+      "id": "3-numeri-e-algebra-6",
+      "prompt": "Löse $\\dfrac2{x-1}=\\dfrac1{x+2}$.",
+      "options": [
+        "$\\{-2\\}$",
+        "$\\varnothing$",
+        "$\\{5\\}$",
+        "$\\{-5\\}$",
+        "$\\{1\\}$"
+      ],
+      "explanation": "Auf der Domäne $x\\notin\\{-2,1\\}$ multiplizieren Sie beide Seiten mit $(x-1)(x+2)$. Dies gibt $2(x+2)=x-1$, also $x=-5$, die in der Domäne liegt."
+    },
+    {
+      "id": "3-pensiero-critico-2",
+      "prompt": "Fünf Demonstrationen $L,M,N,P,Q$ finden jeweils statt. $M$ ist Dritter. $Q$ ist erster oder letzter. $L$ geht $Q$ voraus. $P$ ist nicht unmittelbar vor $Q$, und $N$ geht $M$ voraus. Welches Paar gibt genau die möglichen Namen der ersten Demonstration?",
+      "options": [
+        "$N$ und $P$",
+        "$L$ und $P$",
+        "$L$ und $N$",
+        "$N$ und $Q$",
+        "$M$ und $P$"
+      ],
+      "explanation": "Da $L$ vor $Q$ kommt, steht $Q$ an letzter Stelle. $P$ ist nicht an vierter Stelle und $N$ kommt vor $M$, das an dritter Stelle steht. Sie nehmen daher die ersten beiden Slots. Sowohl $N,P,M,L,Q$ als auch $P,N,M,L,Q$ erfüllen die Auflagen, so dass entweder zuerst kommen kann."
+    },
+    {
+      "id": "3-numeri-e-algebra-5",
+      "prompt": "Für das $x$ $\\sqrt{(x+1)(x-3)}$ definiert ist, während das Produkt $\\sqrt{x+1}\\sqrt{x-3}$ keinen realen Wert hat?",
+      "options": [
+        "$(-1,3)$",
+        "$[3,+\\infty)$",
+        "$(-\\infty,-1]$",
+        "$[-1,3]$",
+        "$(-\\infty,-1)$"
+      ],
+      "explanation": "Die einzelne Wurzel wird definiert, wenn das Produkt nicht negativ ist, also für $x\\le-1$ oder $x\\ge3$. Das Produkt der beiden Wurzeln erfordert, dass beide Radicands nicht negativ sind, daher $x\\ge3$. Hier bleibt $x\\le-1$."
+    },
+    {
+      "id": "3-funzioni-e-geometria-2",
+      "prompt": "$f(x)=x-4$ und $g(x)=x^3$ auf $\\mathbb R$. Was ist das Gegenteil von $g\\circ f$?",
+      "options": [
+        "$\\sqrt[3]{y}+4$",
+        "$\\sqrt[3]{y}-4$",
+        "$\\sqrt[3]{y+4}$",
+        "$(y+4)^3$",
+        "$\\sqrt[3]{y-4}$"
+      ],
+      "explanation": "Die Zusammensetzung erzeugt $y=(x-4)^3$. Die Würfelwurzel zu nehmen gibt $\\sqrt[3]{y}=x-4$, also $x=\\sqrt[3]{y}+4$. Die inversen Operationen werden in der umgekehrten Reihenfolge der Zusammensetzung durchgeführt."
+    },
+    {
+      "id": "3-pensiero-critico-6",
+      "prompt": "Ein Verein organisiert einen Tag der Besuche in zwei Sitzungen. Genau sechzehn Leute melden sich an, jede wählt nur eine Sitzung. Die Vormittags- und Nachmittagssitzungen können jeweils höchstens zehn Personen unterbringen. In dem Bericht werden keine individuellen Entscheidungen aufgeführt.\n\nErklärung. Mehr Leute melden sich für den Morgen an als für den Nachmittag.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "Neun Sign-ups am Morgen und sieben am Nachmittag treffen beide Grenzen und machen die Aussage wahr. Sieben morgens und neun nachmittags treffen die gleichen Bedingungen und machen es falsch."
+    },
+    {
+      "id": "3-comprensione-del-testo-4",
+      "prompt": "> Ein Universitätslabor kann eine Art Mikroskop reparieren, indem ein ganzes Modul an einem Tag ersetzt wird. Die Reparatur nur der defekten Komponente dauert zwei Tage, produziert aber weniger Abfall. Der Manager wählt Modulwechsel für Instrumente, die für bereits geplante Prüfungen benötigt werden. Für die anderen bestellt der Manager die Reparatur der einzelnen Komponente.\n\nWelche Zusammenfassung erfasst das Kriterium für die Auswahl zwischen den Reparaturen?",
+      "options": [
+        "Das Labor wiegt, wie schnell das Gerät benötigt wird und wählt entsprechend zwischen Geschwindigkeit und weniger Abfall.",
+        "Bei Instrumenten, die für Untersuchungen benötigt werden, bevorzugt das Labor eine zweitägige Bauteilreparatur.",
+        "Die Entscheidung hängt von der Art der Untersuchung mit jedem Mikroskop ab.",
+        "Das längere Verfahren wurde für alle Instrumente eingestellt.",
+        "Das Labor ersetzt immer das gesamte Modul, um weniger Abfall zu produzieren."
+      ],
+      "explanation": "Die schnelle Reparatur ist für Instrumente, die an bereits festgelegten Terminen benötigt werden, reserviert. Die anderen können dem Verfahren folgen, das länger dauert und weniger Abfall produziert."
+    },
+    {
+      "id": "3-comprensione-del-testo-9",
+      "prompt": "> Das Programm für eine Konferenz fügt eine Pause zwischen Präsentationen in zwei Räumen hinzu. Die Sprecher im ersten Raum müssen einen Korridor verlassen, der von Menschen benutzt wird, die den zweiten betreten. Der neue Zeitplan setzt den Beginn der zweiten Sitzung um zehn Minuten zurück. Die Organisatoren haben die Dauer der Gespräche unverändert gehalten.\n\nWelche Beziehung zwischen Bruch und Verzögerung wird durch die Passage gestützt?",
+      "options": [
+        "Die Pause erlaubt es, die Passage zu löschen und spiegelt sich in der neuen Startzeit der zweiten Sitzung wider.",
+        "Die Pause macht den zweiten Raum überflüssig.",
+        "Die Verzögerung soll jeden Vortrag um zehn Minuten verlängern.",
+        "Die Passage muss bis zum Ende der zweiten Sitzung besetzt bleiben.",
+        "Der Korridor wurde geschlossen, weil die Redner im zweiten Raum ihre Gespräche änderten."
+      ],
+      "explanation": "Der Satz über den Korridor erklärt die Notwendigkeit einer Pause. Die nächste gibt den späteren Start unter dem neuen Zeitplan, und die letzte hält die Dauer der Gespräche unverändert."
+    },
+    {
+      "id": "3-numeri-e-algebra-1",
+      "prompt": "Wie viele Ganzzahl gehören zu $(-4.6,-1.2]$?",
+      "options": [
+        "$5$",
+        "$4$",
+        "$3$",
+        "$2$",
+        "$1$"
+      ],
+      "explanation": "Die Ganzzahl ist streng größer als $-4.6$ und höchstens $-1.2$ sind $-4$, $-3$ und $-2$, also gibt es drei."
+    },
+    {
+      "id": "3-funzioni-e-geometria-6",
+      "prompt": "Punkt $P$ teilt das Segment von $A=(-2,4)$ auf $B=(7,-2)$, so dass $\\dfrac{AP}{PB}=\\dfrac12$. Was sind die Koordinaten von $P$?",
+      "options": [
+        "$(-1,3)$",
+        "$(1,2)$",
+        "$(3,-2)$",
+        "$(4,0)$",
+        "$\\left(\\dfrac52,1\\right)$"
+      ],
+      "explanation": "Der Abstand $AP$ ist ein Drittel von $AB$, so dass jeder Teil der Verschiebung von $A$ bis $P$ ein Drittel der entsprechenden Komponente von $A$ bis $B$ ist. Ein Drittel von $(9,-6)$ zu $(-2,4)$ ergibt $(1,2)$."
+    },
+    {
+      "id": "3-pensiero-critico-4",
+      "prompt": "Ein Workstation kann reserviert werden, wenn und nur, wenn es kostenlos ist und der Leser Reservierungsrechte hat. Jeder Leser mit Reservierungsberechtigungen hat die Orientierung abgeschlossen. Reader L hat die Orientierung abgeschlossen. Workstation S ist kostenlos. Was folgt daraus, ob L S reservieren kann?",
+      "options": [
+        "L kann es nicht reservieren, weil das Vervollständigen der Orientierung Privilegien ausschließt.",
+        "Ob S frei ist, kann nicht bestimmt werden.",
+        "Ich kann es auch reservieren, wenn Privilegien verweigert werden.",
+        "L kann es reservieren, wenn es Privilegien gegeben hat, und die Privilegien können nicht bestimmt werden.",
+        "Ich kann es definitiv reservieren, weil die Orientierung abgeschlossen ist."
+      ],
+      "explanation": "Die Workstation ist frei, also sind Privilegien die einzige Bedingung für L. Orientierung ist notwendig, um sie zu empfangen. Die Passage erlaubt sowohl, dass L Privilegien nach der Orientierung erhält und dass Privilegien eine andere Bedingung erfordern, die L nicht erfüllt hat."
+    },
+    {
+      "id": "3-numeri-e-algebra-2",
+      "prompt": "Ein Posten kostet $45\\,\\mathrm{EUR}$. Es erhält einen festen Gutschein von $6\\,\\mathrm{EUR}$ und einen Rabatt von $20\\,\\%$ auf den Preis zum Zeitpunkt der Anwendung des Rabatts. Wie viel höher ist der Endpreis, wenn der Gutschein zuerst verwendet wird?",
+      "options": [
+        "$0\\,\\mathrm{EUR}$",
+        "$6\\,\\mathrm{EUR}$",
+        "$4.8\\,\\mathrm{EUR}$",
+        "$7.2\\,\\mathrm{EUR}$",
+        "$1.2\\,\\mathrm{EUR}$"
+      ],
+      "explanation": "Mit dem Gutschein zuerst gibt $(45-6)\\cdot0.8=31.2\\,\\mathrm{EUR}$. Letzte Verwendung gibt $45\\cdot0.8-6=30\\,\\mathrm{EUR}$. Der Unterschied ist $1.2\\,\\mathrm{EUR}$."
+    },
+    {
+      "id": "3-probabilita-e-statistica-2",
+      "prompt": "Sechs verschiedene Objekte sind sechs unterschiedliche Positionen zugeordnet. Objekt $A$ kann keine Position $1$ einnehmen, und Objekt $B$ kann keine Position $2$ einnehmen. Wie viele Aufgaben sind erlaubt?",
+      "options": [
+        "$480$",
+        "$520$",
+        "$600$",
+        "$504$",
+        "$624$"
+      ],
+      "explanation": "Von $6!=720$ Aufträgen setzte $5!=120$ $A$ auf Position $1$ und weitere $120$ $B$ auf Position $2$. Die $4!=24$ Zuweisungen, die beide Beschränkungen brechen, würden zweimal abgezogen. Die zulässige Gesamtsumme ist $720-120-120+24=504$."
+    },
+    {
+      "id": "3-probabilita-e-statistica-6",
+      "prompt": "Ein Netzwerk sendet $30\\%$ seiner Nachrichten über Kanal $A$ und der Rest über $B$. Lieferung folgt für $90\\%$ auf $A$ und $60\\%$ auf $B$. Eine Nachricht wird einheitlich von den gelieferten ausgewählt. Wie hoch ist die Wahrscheinlichkeit, dass es über $A$ gesendet wurde?",
+      "options": [
+        "$\\dfrac{3}{10}$",
+        "$\\dfrac{9}{10}$",
+        "$\\dfrac{27}{100}$",
+        "$\\dfrac{9}{23}$",
+        "$\\dfrac{23}{30}$"
+      ],
+      "explanation": "Je hundert Nachrichten, die erwarteten Lieferungen sind $30\\cdot\\dfrac9{10}=27$ von $A$ und $70\\cdot\\dfrac6{10}=42$ von $B$. Die beiden Filialen geben $69$ erwartete Lieferungen pro hundert Nachrichten. Davon entfallen $A$ auf Kanal $\\dfrac{27}{69}=\\dfrac9{23}$."
+    },
+    {
+      "id": "3-funzioni-e-geometria-4",
+      "prompt": "Was ist der Lösungssatz von $2^x+2^{-x}=\\dfrac52$?",
+      "options": [
+        "$\\{-2,2\\}$",
+        "$\\left\\{-\\dfrac12,\\dfrac12\\right\\}$",
+        "$\\{-1,1\\}$",
+        "$\\{1\\}$",
+        "$\\{0,1\\}$"
+      ],
+      "explanation": "Die Einstellung $u=2^x>0$ ergibt $u+\\dfrac1u=\\dfrac52$. Multiplikation um $2u$ und Factoring ergibt $(2u-1)(u-2)=0$. Die Wurzeln $\\dfrac12$ und $2$ entsprechen $x=-1$ bzw. $x=1$."
+    },
+    {
+      "id": "3-ragionamento-numerico-2",
+      "prompt": "Drei Aktivitäten stehen der gleichen Gruppe offen. Ein Teilnehmer kann mehr als einen Teilnehmer besuchen. Jede Zwei-Aktivität-Reihe umfasst Personen, die alle drei teilnehmen.\n\n| Besuchte Aktivitäten | Teilnehmende |\n| --- | ---: |\n| A und B | 24 |\n| A und C | 16 |\n| B und C | 15 |\n| A, B und C | 8 |\n\nWie viele Menschen nehmen genau an zwei Aktivitäten teil?",
+      "options": [
+        "$31$",
+        "$55$",
+        "$47$",
+        "$23$",
+        "$39$"
+      ],
+      "explanation": "Für jedes Paar, subtrahieren Sie die $8$ Teilnehmer, die alle drei Aktivitäten teilnehmen. Die restlichen Gruppen sind voneinander getrennt, so dass ihre Zählungen $16+8+7=31$ Personen hinzufügen."
+    },
+    {
+      "id": "3-ragionamento-numerico-1",
+      "prompt": "Ein Tank enthält $1.8\\,\\mathrm{m^3}$ Wasser. Reinigung nutzt $450\\,\\mathrm{L}$ und Kühlung nutzt $180\\,\\mathrm{L}$. Das verbleibende Wasser geht in $0.75\\,\\mathrm{L}$ Flaschen eingepackt in Kartons von $24$. Wie viele volle Kartons können verpackt werden?",
+      "options": [
+        "$90$",
+        "$75$",
+        "$65$",
+        "$48$",
+        "$100$"
+      ],
+      "explanation": "Ein Kubikmeter ist $1{,}000\\,\\mathrm{L}$, so dass $1{,}800-450-180=1{,}170\\,\\mathrm{L}$. Ein voller Karton hält $24\\cdot 0.75=18\\,\\mathrm{L}$. Das Verhältnis $\\dfrac{1{,}170}{18}$ ist $65$."
+    },
+    {
+      "id": "3-probabilita-e-statistica-3",
+      "prompt": "Drei Personen werden aus vier Paaren ausgewählt. Es darf kein ganzes Paar ausgewählt werden. Wie viele Dreifache können gebildet werden?",
+      "options": [
+        "$24$",
+        "$40$",
+        "$32$",
+        "$48$",
+        "$56$"
+      ],
+      "explanation": "Die drei Menschen müssen aus drei unterschiedlichen Paaren kommen, die auf $\\binom43=4$ Arten gewählt werden können. Jeder Partner kann aus jedem Paar ausgewählt werden, so gibt es $4\\cdot2^3=32$ Triples."
+    },
+    {
+      "id": "3-probabilita-e-statistica-8",
+      "prompt": "Im Datensatz $4,6,6,8,25$ wird der Wert $25$ durch $15$ ersetzt. Was ist das neue Mittel minus der neue Median?",
+      "options": [
+        "$\\dfrac{2}{5}$",
+        "$\\dfrac{9}{5}$",
+        "$2$",
+        "$\\dfrac{13}{5}$",
+        "$\\dfrac{19}{5}$"
+      ],
+      "explanation": "Die Reihenfolge der Beobachtungen ist unverändert, der Median ist $6$. Die neuen Beobachtungen belaufen sich auf $39$, was einen Mittelwert von $\\dfrac{39}{5}$ ergibt. Der Unterschied ist $\\dfrac{39}{5}-6=\\dfrac95$."
+    },
+    {
+      "id": "3-comprensione-del-testo-11",
+      "prompt": "> Das Archiv erstellt für jeden empfangenen Band einen Datensatz. Vierzig Akten zeigen eine Spende und dreißig einen Kauf. Der Name des Spenders fehlt für fünf der gespendeten Bände. Aufzeichnungen ohne Namen geben immer noch an, wie das Element die Sammlung eingegeben hat.\n\nWie viele Unterlagen in der Gruppe von vierzig Spenden müssen einen Spender auflisten?",
+      "options": [
+        "Fünfundsechzig.",
+        "Fünfunddreißig.",
+        "Fünf.",
+        "Dreißig.",
+        "Vierzig."
+      ],
+      "explanation": "Die fünf unbenannten Fälle sind in den vierzig Spendenakten enthalten. Sie zu subtrahieren lässt 35 Aufzeichnungen, die einen Spender auflisten. Die Kaufdaten liegen außerhalb dieser Gruppe."
+    },
+    {
+      "id": "3-funzioni-e-geometria-8",
+      "prompt": "Was ist die kleinste positive Periode von $y=2\\cos(3x)-1$, mit $x$ in Radianten?",
+      "options": [
+        "$2\\pi$",
+        "$\\dfrac{\\pi}{3}$",
+        "$\\dfrac{2\\pi}{3}$",
+        "$\\dfrac{\\pi}{2}$",
+        "$6\\pi$"
+      ],
+      "explanation": "Damit sich der Graph wiederholen kann, muss sich das Argument $3x$ um eine volle Umdrehung von $2\\pi$ Radianten ändern. Die kleinste positive Veränderung in $x$, die dies erzeugt, ist $\\dfrac{2\\pi}{3}$. Der Faktor $2$ und die vertikale Verschiebung lassen den Zeitraum unverändert."
+    },
+    {
+      "id": "3-probabilita-e-statistica-5",
+      "prompt": "Eine Ganzzahl wird einheitlich von $1$ bis $12$ gewählt. Es ist bekannt, dass es durch $2$ oder $3$ teilbar ist, einschließlich des Falles, in dem es durch beide teilbar ist. Wie hoch ist die Wahrscheinlichkeit, dass sie durch $6$ teilbar ist?",
+      "options": [
+        "$\\dfrac{1}{6}$",
+        "$\\dfrac{1}{5}$",
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{1}{4}$"
+      ],
+      "explanation": "Es gibt sechs Multiples von $2$ und vier Multiples von $3$. Die beiden Multiples von $6$ treten in beiden Gruppen auf, so dass $6+4-2=8$ Ergebnisse die Bedingung erfüllen. Zwei sind günstig. Das Verhältnis ist $\\dfrac28=\\dfrac14$."
+    },
+    {
+      "id": "3-comprensione-del-testo-10",
+      "prompt": "> Die Einkaufsabteilung erhält Angebote zu Material, Transport und Installation. Einige Lieferanten listen die drei Positionen getrennt auf, andere geben eine Gesamtzahl an. Bevor die Abteilung die geschätzten Materialausgaben vergleicht, bittet sie die letztgenannten Lieferanten auch um eine Aufschlüsselung. Die Zitate enthalten immer noch eine Gesamtsumme für den vollen Job.\n\nWas versucht die Abteilung zu erreichen, indem sie einen Zusammenbruch fordert?",
+      "options": [
+        "Jeder Lieferant soll die Materialien ohne Transport liefern.",
+        "Um den Gesamtpreis aus den Angeboten zu entfernen.",
+        "Um alle Lieferanten auszuschließen, die Installation anbieten.",
+        "Materialkosten vergleichbar zu machen, indem sie von den Kosten der anderen Dienstleistungen getrennt werden.",
+        "Kostenvergleich durch Vergleich der Installationsgeschwindigkeit zu ersetzen."
+      ],
+      "explanation": "Die Anfrage kommt vor einem Vergleich, der sich auf ein einzelnes Element konzentriert. Die Aufteilung trennt sie von Transport und Installation und behält dabei die gesamte Gesamtsumme."
+    },
+    {
+      "id": "3-numeri-e-algebra-7",
+      "prompt": "Löse $\\dfrac{(x-4)(x+1)^2}{(x+1)^2}\\le0$.",
+      "options": [
+        "$(-\\infty,4]$",
+        "$(-\\infty,-1)\\cup(-1,4]$",
+        "$(-\\infty,-1]\\cup(-1,4)$",
+        "$(-\\infty,-1)\\cup(-1,4)$",
+        "$(-1,4]$"
+      ],
+      "explanation": "Der Nenner benötigt $x\\ne-1$. Auf der Domäne vereinfacht sich der Quotient auf $x-4$, so dass die Bedingung $x\\le4$ mit $-1$ ausgeschlossen ist."
+    },
+    {
+      "id": "3-comprensione-del-testo-7",
+      "prompt": "> Im ersten Quartal nutzten 20% der Bewohner, die den Service buchen, die App. Im nächsten Quartal lag der Anteil bei 30%. Das Bulletin berechnet die relative Veränderung des Anteils anhand des ersten Quartals als Basis. Die Gesamtzahl der Buchungen wurde nicht veröffentlicht.\n\nWelche relative Veränderung des Anteils sollte das Bulletin berichten?",
+      "options": [
+        "Eine Steigerung um 50 Prozentpunkte.",
+        "Eine Erhöhung um 50%.",
+        "Eine Steigerung um 20%.",
+        "Eine Erhöhung um 30%.",
+        "Eine Erhöhung um 10%."
+      ],
+      "explanation": "Der Anteil steigt um 10 Prozentpunkte von seinem ursprünglichen Wert von 20%. Das Verhältnis $\\dfrac{30-20}{20}=\\dfrac{1}{2}$ ergibt eine relative Zunahme von $50\\%$."
+    },
+    {
+      "id": "3-pensiero-critico-7",
+      "prompt": "Für Anträge, die vor 16 Uhr erfasst werden, wird noch am selben Tag eine Eingangsbestätigung ausgestellt. Antrag R wurde um 15.50 Uhr erfasst. Bei nach 16 Uhr erfassten Anträgen kann die Eingangsbestätigung am folgenden Tag eintreffen.\n\nErklärung. R erhält eine Quittung an dem Tag, an dem sie protokolliert wird.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "15.50 Uhr liegt vor 16 Uhr. Für R gilt somit die erste Regel. Für diese Gruppe ist ein Empfang am selben Tag garantiert."
+    },
+    {
+      "id": "3-comprensione-del-testo-2",
+      "prompt": "> Das Unternehmen verlegte den Beginn seiner Lieferzeit an den Punkt, wenn die Ware das Lager verlässt. Es zeichnet immer noch Auftragsvorbereitungszeit auf, aber unter einer separaten Überschrift. Für Produkte, die Montage erfordern, beginnt die Vorbereitung, wenn alle Komponenten verfügbar sind. Für fertige Produkte beginnt es, wenn die Bestellung bestätigt wird.\n\nWann beginnt die aufgezeichnete Vorbereitung für Produkte, die eine Montage erfordern?",
+      "options": [
+        "Wenn das Produkt das Lager verlässt.",
+        "Wenn die erste benötigte Komponente ankommt.",
+        "Wenn alle Komponenten verfügbar sind.",
+        "Wenn der Bericht über die Lieferzeiten abgeschlossen ist.",
+        "Wenn die Bestellung bestätigt wird, unabhängig von der Verfügbarkeit der Komponenten."
+      ],
+      "explanation": "Der dritte Satz betrifft Teile, die eine Montage erfordern, und verlangt, dass alle Komponenten zur Verfügung stehen. Das Verlassen des Lagers beginnt einen anderen Timer."
+    },
+    {
+      "id": "3-probabilita-e-statistica-7",
+      "prompt": "Im April verzeichnete eine Gruppe $180$ Buchungen, $30\\%$ zu einem ermäßigten Preis. Im Mai verzeichnete sie $240$ Buchungen, $25\\%$ zu einem ermäßigten Preis. Durch wie viele übersteigt die absolute Häufigkeit der ermäßigten Buchungen im Mai den April?",
+      "options": [
+        "$6$",
+        "$5$",
+        "$12$",
+        "$30$",
+        "$60$"
+      ],
+      "explanation": "Die Zahlen sind $180\\cdot0.30=54$ und $240\\cdot0.25=60$. Die relative Frequenz sinkt, während die Gesamtfrequenz steigt. Der Unterschied in den Zählungen ist $60-54=6$."
+    },
+    {
+      "id": "3-comprensione-del-testo-8",
+      "prompt": "> Die erste Gutscheinrunde des Konsortiums beschränkte sich auf Unternehmen im historischen Zentrum. In der zweiten Runde wurden auch Geschäfte in Außenbezirken akzeptiert, wenn sie den erforderlichen Kurs absolviert hatten. Anträge aus der ersten Runde bleiben ohne erneute Einreichung gültig. Das Konsortium wird die bereits erhaltenen zusammen mit den neuen bewerten.\n\nWelche Aussage bewahrt sowohl die neue Bedingung als auch den Status früherer Anmeldungen?",
+      "options": [
+        "Die zweite Runde ist den Unternehmen im historischen Zentrum vorbehalten, die einen Antrag erneut einreichen.",
+        "Alle Geschäfte in Außenbezirken wurden ohne Bedingungen akzeptiert.",
+        "Das Konsortium hat alle Anträge von Außenbezirken auf die erste Runde verschoben.",
+        "Unternehmen in Außenbezirken können teilnehmen, wenn sie den Kurs abgeschlossen haben, und Erstrunden-Bewerbungen bleiben gültig.",
+        "Bisher akzeptierte Unternehmen müssen ihre Anträge neben den neuen erneut einreichen."
+      ],
+      "explanation": "Die zweite Runde ändert die zu beantragende Gruppe mit einer Kursanforderung für äußere Bezirke. Der dritte Satz behält die Gültigkeit früherer Anträge."
+    },
+    {
+      "id": "3-pensiero-critico-9",
+      "prompt": "Vier Proben werden einzeln untersucht. Die Probe C wird vor A untersucht und die Probe B nach A. Die Position von D ist nicht angegeben.\n\nErklärung. B wird nach C untersucht.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "Die Ordnung stellt C unter den dreien, gefolgt von A und dann B. D's Position kann die Lücken zwischen diesen drei Untersuchungen zu ändern, während die Reihenfolge von C und B unverändert."
+    },
+    {
+      "id": "3-pensiero-critico-1",
+      "prompt": "Jedes Foto der Urban Serie hat Koordinaten. Kein Schwarz-Weiß-Foto hat Koordinaten. Mindestens ein Schwarz-Weiß-Foto zeigt ein Panorama.\n\nI. Mindestens ein Foto eines Panoramas befindet sich außerhalb der Urban Serie.\n\nII. URTEILE Kein Foto von einem Panorama ist in der Urban Serie.\n\nIII. URBAN Mindestens ein Foto eines Panoramas fehlt an Koordinaten.\n\nWelche Sätze sind notwendigerweise wahr?",
+      "options": [
+        "Nur III.",
+        "Alle drei.",
+        "Nur I und III.",
+        "Nur I und II.",
+        "Nur II und III."
+      ],
+      "explanation": "Das schwarz-weiße Foto eines Panoramas fehlt an Koordinaten und liegt daher außerhalb von Urban. Damit sind I und III festgelegt. Es könnte auch ein Farbfoto eines Panoramas mit Koordinaten in der Urban-Serie geben, so dass II nicht bestimmt werden kann."
+    },
+    {
+      "id": "3-funzioni-e-geometria-5",
+      "prompt": "Ein rechteckiges Gartenbett misst $8\\,\\mathrm{m}$ x $5\\,\\mathrm{m}$. Ein Pfad von konstanter Breite umgibt ihn, und zusammen bilden das Bett und der Pfad ein größeres Rechteck. Der Weg allein hat Fläche $30\\,\\mathrm{m}^2$. Wie weit ist es?",
+      "options": [
+        "$\\dfrac32\\,\\mathrm{m}$",
+        "$2\\,\\mathrm{m}$",
+        "$\\dfrac{15}{13}\\,\\mathrm{m}$",
+        "$1\\,\\mathrm{m}$",
+        "$\\dfrac12\\,\\mathrm{m}$"
+      ],
+      "explanation": "Wenn die Breite $w$ Meter ist, sind die äußeren Seitenlängen $8+2w$ und $5+2w$. So $(8+2w)(5+2w)=40+30=70$, was $4w^2+26w-30=(w-1)(4w+30)=0$. Die einzige positive Wurzel ist $1$."
+    },
+    {
+      "id": "3-numeri-e-algebra-8",
+      "prompt": "Was ist im System $y=2x-1$, $x^2+y^2=1$ die $y$-Koordinate der Lösung mit $x>0$?",
+      "options": [
+        "$-1$",
+        "$\\dfrac35$",
+        "$-\\dfrac35$",
+        "$\\dfrac15$",
+        "$\\dfrac45$"
+      ],
+      "explanation": "$2x-1$ für $y$ ergibt $5x^2-4x=0$, also $x=0$ oder $x=\\dfrac45$. Für die positive $x$-Koordinate, $y=\\dfrac85-1=\\dfrac35$."
+    },
+    {
+      "id": "3-comprensione-del-testo-3",
+      "prompt": "> Der Verein bat die Gemeinden um einen Raum und eine Kontaktstelle. Einige Gemeinden nannten einen Raum, während andere mehrere Räume vorschlugen. Die Kontaktperson wird dabei helfen, diese Vorschläge vor der Erstellung des Zeitplans zu bewerten.\n\nWorauf beziehen sich diese Vorschläge?",
+      "options": [
+        "Die Vorschläge der Gemeinden über Räume, die genutzt werden könnten.",
+        "Die Namen aller Kontaktpersonen.",
+        "Die Teilnehmer können sich anmelden.",
+        "Die vom Verein bereits erstellten Zeitpläne.",
+        "Die von den Gemeinden angegebenen Gebühren."
+      ],
+      "explanation": "Der vorige Satz stellt die Räume und andere Räume vorgeschlagen. Der Kontakt hilft, sie zu bewerten und unterscheidet sich daher von dem, was bewertet wird."
+    }
+  ],
+  "4": [
+    {
+      "id": "4-comprensione-del-testo-7",
+      "prompt": "> In einem Rückblick auf ein Ausbildungsprogramm zählte das Büro Abendkursstudierende und wie viele ein Stipendium hatten. Im ersten Semester lag die Zahl bei 25 von 100. Im zweiten war es 36 von 120. Das Büro trennt die Änderung des Anteils von der Änderung der Zahl der Studierenden mit Stipendien.\n\nWie hat sich der Anteil im zweiten Semester verändert?",
+      "options": [
+        "Er ging um 5 Prozentpunkte zurück.",
+        "Er stieg um 5 Prozentpunkte.",
+        "Er stieg um 11 Prozentpunkte.",
+        "Es blieb dasselbe.",
+        "Er stieg um 20 Prozentpunkte."
+      ],
+      "explanation": "Die Aktien sind $\\dfrac{25}{100}=25\\%$ und $\\dfrac{36}{120}=30\\%$. Sie unterscheiden sich um 5 Prozentpunkte. Die Zunahme von 11 bezieht sich auf die Zahl der Studenten mit Stipendien."
+    },
+    {
+      "id": "4-comprensione-del-testo-6",
+      "prompt": "> Produkte, die vor Dienstag im Lager eingehen, gehen durch die Standard-Inspektion. Produkte, die ab Dienstag anreisen, können dieselbe Inspektion nur mit einer besonderen Genehmigung der Aufsicht durchführen. Die Liste zeigt, dass Charge F am Mittwoch angekommen ist und bereits die Standard-Inspektion durchlaufen hat.\n\nUnter der Annahme, dass das Verfahren angewandt wurde, was folgt für Charge F?",
+      "options": [
+        "Es erhielt eine besondere Genehmigung von der Aufsicht.",
+        "Es kam vor jeder Partie am Montag.",
+        "Es war die erste Partie, die am Mittwoch ankam.",
+        "Es wartet immer noch auf die Standard-Inspektion.",
+        "Es übersprungen die Standard-Inspektion."
+      ],
+      "explanation": "Mittwoch liegt innerhalb der Frist, für die die Zulassung erforderlich ist. Da die Partie bereits die Standardinspektion durchgeführt hat und das Verfahren als eingehalten angenommen wird, wurde die Zulassung erteilt."
+    },
+    {
+      "id": "4-probabilita-e-statistica-3",
+      "prompt": "Ein Vier-Personen-Panel umfasst zwei Personen aus fünf in der Gruppe $A$ und zwei aus vier in der Gruppe $B$. Ein bestimmtes Mitglied von $A$ und ein bestimmtes Mitglied von $B$ dürfen nicht zusammen gewählt werden. Wie viele Panels sind erlaubt?",
+      "options": [
+        "$36$",
+        "$44$",
+        "$54$",
+        "$48$",
+        "$60$"
+      ],
+      "explanation": "Ohne diese Einschränkung gibt es $\\binom52\\binom42=60$ Wahlmöglichkeiten. Einschließlich der beiden inkompatiblen Mitglieder lassen vier Entscheidungen in $A$ und drei in $B$. Ohne diese $12$ Paneele Blätter $60-12=48$."
+    },
+    {
+      "id": "4-funzioni-e-geometria-2",
+      "prompt": "In welchem Intervall ist die Funktion $f(x)=\\sqrt{(x-3)^2}$ eins-zu-eins?",
+      "options": [
+        "$[1,4]$",
+        "$[2,5]$",
+        "$[3,7]$",
+        "$[0,4]$",
+        "$[-1,6]$"
+      ],
+      "explanation": "Wir haben $f(x)=|x-3|$. Auf $[3,7]$, $f(x)=x-3$, so dass die Funktion streng erhöht. Jede andere Option enthält Punkte auf gegenüberliegenden Seiten von $3$, die gleich weit von $3$ sind und daher die gleiche Leistung haben."
+    },
+    {
+      "id": "4-comprensione-del-testo-1",
+      "prompt": "> Eine Rezension stellt fest, dass der Leser in den ersten Geschichten einer Sammlung sofort den Namen des Erzählers erfährt. Es zitiert dann eine Geschichte, die zunächst von der Schwester des Protagonisten erzählt zu werden scheint, bis die letzte Seite einen Nachbarn als Erzähler identifiziert. Die Überprüfung gibt diesem Beispiel mehr Raum, weil sie die Gruppe von Geschichten vorstellt, in denen die Identität des Redners Teil der Handlung wird.\n\nWarum gibt die Rezension mehr Raum für die Geschichte mit dem Nachbarn?",
+      "options": [
+        "Weil die Überprüfung versucht, das Leben des Nachbarn zu rekonstruieren.",
+        "Weil es die Veröffentlichungsreihenfolge der ersten Geschichten korrigiert.",
+        "Weil es zeigt, dass die Identität des Erzählers immer vor der letzten Seite bekannt ist.",
+        "Weil es den Wechsel zu Geschichten veranschaulicht, die die Identität des Erzählers unsicher lassen.",
+        "Denn es ist die einzige Geschichte in der Sammlung mit einem Protagonisten."
+      ],
+      "explanation": "In der Geschichte wird die Identität erst am Ende klar. Das Beispiel führt so die Gruppe von Geschichten ein, in denen herauszufinden, wer spricht, Teil der Handlung ist."
+    },
+    {
+      "id": "4-probabilita-e-statistica-7",
+      "prompt": "Die Tabelle klassifiziert geprüfte Früchte.\n\n| Status | Apfel | Birne | Orange |\n|---|---:|---:|---:|\n| Angenommen | 12 | 18 | 24 |\n| Abgelehnt | 8 | 2 | 6 |\n\nWas ist die relative Häufigkeit der Ablehnungen bei Äpfeln und Orangen?",
+      "options": [
+        "$\\dfrac{1}{5}$",
+        "$\\dfrac{8}{35}$",
+        "$\\dfrac{2}{5}$",
+        "$\\dfrac{7}{25}$",
+        "$\\dfrac{18}{25}$"
+      ],
+      "explanation": "Die beiden ausgewählten Spalten enthalten $8+6=14$ Ablehnungen und $12+8+24+6=50$ Elemente. Birnen sind vom Nenner ausgeschlossen, so dass die erforderliche Frequenz $\\dfrac{14}{50}=\\dfrac7{25}$ ist."
+    },
+    {
+      "id": "4-ragionamento-numerico-2",
+      "prompt": "Ein Restaurant erhält $1{,}000\\,\\mathrm{EUR}$ von Buchungen für zwei Zimmer. Der kleine Raum bringt $30\\%$ und der große Raum bringt den Rest. Wenn die Einnahmen für den kleinen Raum um $10\\%$ sinken, um welchen Prozentsatz müssen die Einnahmen für den großen Raum steigen, damit die Gesamteinnahmen um genau $4\\%$ steigen?",
+      "options": [
+        "$10\\%$",
+        "$4\\%$",
+        "$14\\%$",
+        "$23\\dfrac{1}{3}\\%$",
+        "$7\\%$"
+      ],
+      "explanation": "Die Einnahmen für kleine Räume sinken von $300$ auf $270\\,\\mathrm{EUR}$, ein Rückgang um $30\\,\\mathrm{EUR}$. Eine $40\\,\\mathrm{EUR}$ Erhöhung insgesamt erfordert den großen Raum, um $40+30=70\\,\\mathrm{EUR}$ hinzuzufügen. Das ist $10\\%$ von seiner Basis von $700\\,\\mathrm{EUR}$."
+    },
+    {
+      "id": "4-numeri-e-algebra-4",
+      "prompt": "Für wie viele Ganzzahl $x$ von $-1$ bis $3$ inklusive ist $x^3-4x^2+3x<0$?",
+      "options": [
+        "$3$",
+        "$1$",
+        "$4$",
+        "$5$",
+        "$2$"
+      ],
+      "explanation": "Die polynomen Faktoren als $x(x-1)(x-3)$. Bei $x=-1$ sind alle drei Faktoren negativ, bei $x=2$ ist nur der letzte negativ. Die anderen Zahlen, $0$, $1$ und $3$, geben Null."
+    },
+    {
+      "id": "4-probabilita-e-statistica-6",
+      "prompt": "Ein Zehntel der Proben enthält eine Verunreinigung. Zwei Tests sind unabhängig, sobald der Zustand der Probe festgelegt ist. Jedes ergibt ein positives Ergebnis mit Wahrscheinlichkeit $\\dfrac34$, wenn die Verunreinigung vorhanden ist und $\\dfrac14$, wenn sie fehlt. Was ist angesichts zweier positiver Ergebnisse die Wahrscheinlichkeit, dass die Verunreinigung vorhanden ist?",
+      "options": [
+        "$\\dfrac{1}{4}$",
+        "$\\dfrac{9}{16}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{3}{4}$",
+        "$\\dfrac{9}{10}$"
+      ],
+      "explanation": "Zwei Positive mit einer Verunreinigung tragen $\\dfrac1{10}\\left(\\dfrac34\\right)^2=\\dfrac9{160}$ bei. Zwei Positive ohne Verunreinigung tragen $\\dfrac9{10}\\left(\\dfrac14\\right)^2=\\dfrac9{160}$ bei. Da die Gewichte gleich sind, enthält die Hälfte der doppelten Positive die Verunreinigung."
+    },
+    {
+      "id": "4-comprensione-del-testo-10",
+      "prompt": "> Das Büro erhielt dreißig Besuchsanfragen, von denen achtzehn die beantragte Frist angeben. Eine Anfrage kann nur dann für einen bestimmten Zeitraum in Betracht gezogen werden, wenn sie sowohl einen Zeitraum als auch eine Kontaktperson bezeichnet. Die Zusammenfassung gibt die beiden zählt, sagt aber nicht, wie viele Anfragen Namen einer Kontaktperson.\n\nWie hoch ist die maximale Anzahl der Anfragen, die beide Anforderungen erfüllen könnten, wenn nur die gemeldeten Informationen vorliegen?",
+      "options": [
+        "Dreißig.",
+        "Zwölf.",
+        "Null.",
+        "Fünf.",
+        "Achtzehn."
+      ],
+      "explanation": "Beide Informationen sind erforderlich. Nur achtzehn Anfragen geben den Zeitraum, so dass nicht mehr als achtzehn kann die andere Bedingung als auch erfüllen. Alle achtzehn konnten eine Kontaktperson benennen."
+    },
+    {
+      "id": "4-comprensione-del-testo-9",
+      "prompt": "> Um den Wechsel vom Handdruck zum Maschinendruck zu beschreiben, reproduziert das Kapitel zwei Seiten, die mit unterschiedlichen Techniken hergestellt werden. Es zeigt sie in der gleichen Skala, so dass Leser vergleichen können, wie die Linien ausgerichtet sind. Der nächste Teil beschäftigt sich mit der Produktionszeit und führt ein Protokoll ein, das die Stunden, die für jede Technik benötigt werden, aufzeichnet. Die beiden Seiten bleiben in der Nähe des Logs auf dem Display.\n\nWelche Unterscheidung macht das Kapitel zwischen den Seiten und dem Protokoll?",
+      "options": [
+        "Beide Quellen werden nur verwendet, um die Größe des Typs zu messen.",
+        "Das Protokoll stellt fest, welche Seite für mehr Tage angezeigt wurde.",
+        "Die Seiten document line alignment und die Protokolldokumente Produktionszeit.",
+        "Die Seiten zeigen die Arbeitsstunden, die für jede Kopie benötigt werden.",
+        "Die Seiten dokumentieren die Produktionszeit und das Protokoll misst die Ausrichtung."
+      ],
+      "explanation": "Die Anzeige der Seiten in der gleichen Skala ermöglicht einen visuellen Vergleich der Ausrichtung. Das Protokoll fügt Produktionszeiten hinzu, die die aufgezeichneten Stunden verwenden."
+    },
+    {
+      "id": "4-ragionamento-numerico-3",
+      "prompt": "Die Tabelle zeigt die monatliche Nachfrage nach vier Dienstleistungen. Die horizontale Achse identifiziert den Dienst.\n\n::grafico{xmin=0 xmax=5 ymin=0 ymax=46 poligoni=\"0.7,0 1.3,0 1.3,18 0.7,18;1.7,0 2.3,0 2.3,26 1.7,26;2.7,0 3.3,0 3.3,20 2.7,20;3.7,0 4.3,0 4.3,36 3.7,36\" etichette=\"1,20,18;2,28,26;3,22,20;4,38,36\" titolo=\"Monatliche Nachfrage je Dienstleistung mit 18, 26, 20 und 36 Einheiten.\"}\n\n| Dienstleistung | Monatliche Kapazität |\n| --- | ---: |\n| 1 | 20 |\n| 2 | 40 |\n| 3 | 24 |\n| 4 | 45 |\n\nWelche Dienstleistung sollte zunächst ausgebaut werden, wenn die Priorität auf der Nachfrage als Kapazitätsanteil beruht?",
+      "options": [
+        "Dienst 2",
+        "Die Dienste 3 und 4 sind gebunden.",
+        "Dienst 3",
+        "Dienst 4",
+        "Dienst 1"
+      ],
+      "explanation": "Die Aktien sind $\\dfrac{18}{20}=90\\%$, $\\dfrac{26}{40}=65\\%$, $\\dfrac{20}{24}=\\dfrac{5}{6}$ und $\\dfrac{36}{45}=80\\%$. Die größte ist Service 1's $90\\%$."
+    },
+    {
+      "id": "4-comprensione-del-testo-11",
+      "prompt": "> Ein kleiner Lebensmittelladen vergleicht die Ergebnisse des Verschiebens von Obstkörben zum Eingang. In der ersten Woche nahmen die Einkäufe von losen Früchten zu, während die Verkäufe von vorverpackten Früchten fielen. Die gesamten Einnahmen aus Obst blieben konstant. Der Manager wird die beiden Verkaufsarten weiterhin separat verfolgen, um zu sehen, ob der Umzug eine dauerhafte Änderung der Präferenzen bewirkt.\n\nWelche Aussage greift am besten den Punkt des Berichts auf?",
+      "options": [
+        "Stabile Gesamteinnahmen können eine Veränderung des Umsatzmixes begleiten.",
+        "Am Eingang wurden Körbe verwendet, um Preise in allen Abteilungen zu vergleichen.",
+        "Das Verschieben der Körbe erhöhte die Gesamteinnahmen für jede Art von Obst.",
+        "Vorverpackte Früchte werden entfernt, weil sie mehr Einnahmen.",
+        "Der Manager ist zu dem Schluss gekommen, dass sich die Präferenzen für immer geändert haben."
+      ],
+      "explanation": "Die Summe bleibt stabil, während sich die beiden Arten von Verkauf in entgegengesetzte Richtungen bewegen. Sie getrennt zu verfolgen, zeigt, ob die Änderung anhält."
+    },
+    {
+      "id": "4-numeri-e-algebra-7",
+      "prompt": "Löse $|4-x|\\ge x+2$.",
+      "options": [
+        "$[1,+\\infty)$",
+        "$(-\\infty,1]$",
+        "$(-\\infty,1)$",
+        "$(-\\infty,-2]$",
+        "$[-2,1]$"
+      ],
+      "explanation": "Für $x\\le-2$ hält sich der Zustand, weil die rechte Seite nicht positiv ist. Für $x>-2$ sind beide Seiten nicht negativ, also vergleichen Sie ihre Quadrate. Der Unterschied $(4-x)^2-(x+2)^2=12-12x$ ist nicht negativ, wenn $x\\le1$. Die Kombination der Fälle ergibt das Ergebnis."
+    },
+    {
+      "id": "4-pensiero-critico-3",
+      "prompt": "In einem Monat schließt Service A 48 von 60 Fällen ab. Service B schließt 70 von 100. In dem Bericht werden die Fälle nicht nach Art aufgeschlüsselt.\n\nI. B schließt mehr Fälle als A.\n\nII. URTEILE Ein schließt einen größeren Teil der Fälle.\n\nIII. URBAN Die Übertragung eines Falles von B auf A würde garantieren, dass es geschlossen wird.\n\nWelche Sätze sind notwendigerweise wahr?",
+      "options": [
+        "Nur I und II.",
+        "Ich nur.",
+        "Nur II und III.",
+        "Nur I und III.",
+        "Alle drei."
+      ],
+      "explanation": "B schließt 70 Fälle und A schließt 48, also ist es wahr. Die Preise sind $\\dfrac{48}{60}=80\\%$ für A und $70\\%$ für B, also ist II wahr. Die Sätze betreffen unterschiedliche Fälle und können nach der Übertragung kein Ergebnis garantieren. III folgt nicht aus den Daten."
+    },
+    {
+      "id": "4-funzioni-e-geometria-3",
+      "prompt": "Was sind die $x$-Koordinaten der Punkte, in denen $y=|x|$ auf $y=x^2-2$ trifft?",
+      "options": [
+        "$\\left\\{-\\sqrt2,\\sqrt2\\right\\}$",
+        "$\\{-1,1\\}$",
+        "$\\{-2,-1,1,2\\}$",
+        "$\\{-2,2\\}$",
+        "$\\{2\\}$"
+      ],
+      "explanation": "Die Einstellung $u=|x|\\geq 0$ ergibt $u^2-u-2=(u-2)(u+1)=0$. Die Wurzel $u=-1$ ist ausgeschlossen, $u=2$ entspricht $x=-2$ und $x=2$."
+    },
+    {
+      "id": "4-funzioni-e-geometria-8",
+      "prompt": "In einem rechten Dreieck mit Hypotenuse $12$ hat das Bein gegenüber dem akuten Winkel $\\theta$ Länge $8$. Was ist $\\cos(2\\theta)$?",
+      "options": [
+        "$\\dfrac49$",
+        "$\\dfrac19$",
+        "$-\\dfrac19$",
+        "$\\dfrac23$",
+        "$\\dfrac59$"
+      ],
+      "explanation": "Der Sinus ist $\\dfrac{8}{12}=\\dfrac23$. Die Identität $\\cos(2\\theta)=1-2\\sin^2\\theta$ gibt $1-2\\cdot\\dfrac49=\\dfrac19$."
+    },
+    {
+      "id": "4-pensiero-critico-4",
+      "prompt": "Eine Bibliothek trennt Standardanwendungen von Gastanwendungen. Standardanmeldungen, die innerhalb der ersten zehn Tage des Monats eingereicht werden, berechtigen den Anmelder zu einem Schließfach für dreißig Tage. Ein Gast erhält einen Schließfach für fünf Tage, wenn er sich innerhalb der gleichen Frist bewirbt und den Einladungscode bereitstellt. Außerhalb dieser Frist gilt ein gesondertes Verfahren mit nicht näher bezeichneten Begriffen. Ivo ist ein Gast, der sich am 10. Tag mit einem Code bewirbt. Lia ist ein Gast, der sich am 11. Tag mit einem Code bewirbt. Was lässt sich daraus schließen?",
+      "options": [
+        "Lia bekommt fünf Tage lang einen Spind und Ivos Amtszeit kann nicht bestimmt werden.",
+        "Beide sind für dreißig Tage mit einem Spind ausgestattet.",
+        "Ivo bekommt das Schließfach für fünf Tage und Lias Amtszeit kann nicht bestimmt werden.",
+        "Beide bekommen fünf Tage lang einen Spind.",
+        "Ivo bekommt für dreißig Tage ein Schließfach, Lia für fünf."
+      ],
+      "explanation": "Tag 10 liegt innerhalb der Frist, und Ivos Antrag fällt unter die Regel für Gäste mit einem Code. Es gilt die Fünf-Tage-Frist. Tag 11 ist außerhalb der Periode, und Lias getrennte Prozedur ist nicht spezifiziert, so dass ihre Amtszeit nicht festgelegt werden kann."
+    },
+    {
+      "id": "4-numeri-e-algebra-5",
+      "prompt": "Bewerte $\\sqrt[3]{-54}\\cdot\\sqrt[3]{4}$ mit echten Wurzeln.",
+      "options": [
+        "$-6$",
+        "$-18$",
+        "$-12$",
+        "$6$",
+        "$-3$"
+      ],
+      "explanation": "Das Produkt ist die echte Würfelwurzel von $(-54)\\cdot4=-216$, weil sein Würfel das Produkt der beiden Radicands ist. Seit $(-6)^3=-216$ ist der Wert $-6$."
+    },
+    {
+      "id": "4-probabilita-e-statistica-4",
+      "prompt": "Zwei Kunden wählen jeweils einen der vier aufeinanderfolgenden Slots $1,2,3,4$, unabhängig und mit gleichen Wahrscheinlichkeiten für alle Optionen. Wie hoch ist die Wahrscheinlichkeit, dass ihre Slots mindestens zwei Positionen auseinander liegen?",
+      "options": [
+        "$\\dfrac{3}{16}$",
+        "$\\dfrac{1}{4}$",
+        "$\\dfrac{3}{8}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{5}{8}$"
+      ],
+      "explanation": "Unter den $16$ gleich wahrscheinlich geordneten Paaren haben vier gleiche Slots und sechs sind angrenzend, da jedes der drei benachbarten Paare zwei Ordnungen hat. Es gibt daher $16-4-6=6$ günstige Ergebnisse. Die Wahrscheinlichkeit ist $\\dfrac6{16}=\\dfrac38$."
+    },
+    {
+      "id": "4-probabilita-e-statistica-1",
+      "prompt": "Aus einem Raster mit drei Zeilen und vier Spalten werden zwei Zellen reihenlos ausgewählt. Die Zellen müssen in verschiedenen Reihen und Spalten sein. Wie viele Paare können ausgewählt werden?",
+      "options": [
+        "$24$",
+        "$30$",
+        "$48$",
+        "$72$",
+        "$36$"
+      ],
+      "explanation": "Die erste Zelle hat $12$ Möglichkeiten. Zwei Zeilen und drei Spalten bleiben kompatibel, so dass die zweite Zelle $2\\cdot3=6$ Möglichkeiten hat. Dies gibt $72$ geordnete Ergebnisse. Jedes ungeordnete Paar wird zweimal gezählt, so dass $36$."
+    },
+    {
+      "id": "4-pensiero-critico-2",
+      "prompt": "Trials $R,S,T,U$ belegen vier Slots, einen pro Test. $R$ kommt vor $T$. $U$ kommt sofort nach $S$. $T$ kommt nicht zuletzt. Welche Bestellung ist möglich?",
+      "options": [
+        "$S,R,U,T$",
+        "$R,T,S,U$",
+        "$S,U,R,T$",
+        "$R,S,T,U$",
+        "$T,R,S,U$"
+      ],
+      "explanation": "Die aufeinanderfolgenden Positionen für $S,U$ sind 1 und 2, 2 und 3, oder 3 und 4. In den ersten beiden Fällen zwingt die Ordnung $R$ vor $T$ $T$ auf den vierten Platz, was verboten ist. So $S,U$ nehmen dritten und vierten, während $R,T$ nehmen die ersten beiden Slots."
+    },
+    {
+      "id": "4-numeri-e-algebra-2",
+      "prompt": "Der Stückpreis eines Produktes sinkt um $10\\,\\%$ und sein Gesamtumsatz steigt um $8\\,\\%$. Die Einnahmen entsprechen der Stückpreis mal Quantität. Um welchen Prozentsatz steigt die verkaufte Menge?",
+      "options": [
+        "$18\\,\\%$",
+        "$2\\,\\%$",
+        "$20\\,\\%$",
+        "$8\\,\\%$",
+        "$10\\,\\%$"
+      ],
+      "explanation": "Die Einnahmen werden mit $1.08$ und der Stückpreis mit $0.9$ multipliziert. Der Mengenfaktor ist $\\dfrac{1.08}{0.9}=1.2$, also ist der Anstieg $20\\,\\%$."
+    },
+    {
+      "id": "4-funzioni-e-geometria-6",
+      "prompt": "Was sind die $y$-Koordinaten der Punkte auf der vertikalen Achse, die einen Abstand von $5$ von $A=(-3,2)$ haben?",
+      "options": [
+        "$\\{-3,7\\}$",
+        "$\\{-2,6\\}$",
+        "$\\{2,6\\}$",
+        "$\\{-4,4\\}$",
+        "$\\{-2,4\\}$"
+      ],
+      "explanation": "Ein Punkt auf der vertikalen Achse hat Koordinaten $(0,y)$. Die Einstellung des Quadratabstands gleich $25$ ergibt $9+(y-2)^2=25$. So sind $y-2=\\pm4$, also die $y$-Koordinaten $-2$ und $6$."
+    },
+    {
+      "id": "4-ragionamento-numerico-5",
+      "prompt": "Im Basisjahr war das Liefervolumen von B $20\\%$ höher als von A. In diesem Jahr ist der Index $135$ für A und $120$ für B, jeweils auf seiner eigenen Basis. Mit welchem Prozentsatz des aktuellen Volumens von A übersteigt das aktuelle Volumen von B es?",
+      "options": [
+        "$5\\%$",
+        "$12\\dfrac{1}{2}\\%$",
+        "$20\\%$",
+        "$6\\dfrac{2}{3}\\%$",
+        "$9\\%$"
+      ],
+      "explanation": "Das Anfangsvolumen von A auf $100$ einstellen, so dass das Anfangsvolumen von B $120$ beträgt. Ihre aktuellen Werte sind $135$ und $120\\cdot1.2=144$. Der relative Unterschied ist $\\dfrac{144-135}{135}=\\dfrac{1}{15}=6\\dfrac{2}{3}\\%$."
+    },
+    {
+      "id": "4-funzioni-e-geometria-7",
+      "prompt": "Wie lang ist der Akkord, der $y=x$ auf dem Kreis $(x-2)^2+(y-2)^2=18$ ausgeschnitten wird?",
+      "options": [
+        "$12\\sqrt2$",
+        "$6$",
+        "$3\\sqrt2$",
+        "$9$",
+        "$6\\sqrt2$"
+      ],
+      "explanation": "Das Zentrum $(2,2)$ liegt auf der Linie $y=x$. Der Akkord geht also durch die Mitte und hat einen Durchmesser. Der Radius ist $\\sqrt{18}=3\\sqrt2$, also ist der Akkord $6\\sqrt2$ lang."
+    },
+    {
+      "id": "4-funzioni-e-geometria-1",
+      "prompt": "Was ist der Bereich von $f(x)=\\dfrac{1}{x^2+4}$ auf der Domain $\\mathbb R$?",
+      "options": [
+        "$\\left(0,\\dfrac14\\right]$",
+        "$\\left(0,\\dfrac14\\right)$",
+        "$(0,+\\infty)$",
+        "$\\left[\\dfrac14,+\\infty\\right)$",
+        "$\\left[0,\\dfrac14\\right]$"
+      ],
+      "explanation": "Der Nenner nimmt jeden Wert von $4$ nach oben. Sein Gegenwert ist positiv und erreicht $\\dfrac14$, wenn $x=0$. Er nähert sich $0$, wenn der Nenner wächst, so dass $0$ ausgeschlossen ist."
+    },
+    {
+      "id": "4-ragionamento-numerico-6",
+      "prompt": "Die aufgezeichneten Dauern von $40$ Lieferungen haben einen Mittelwert von $29$ Minuten. Eine Lieferung, die $50$ Minuten dauerte, wurde als $26$ aufgezeichnet und eine, die $15$ dauerte, wurde als $39$ aufgezeichnet. Was ist der Mittelwert, nachdem die beiden Datensätze korrigiert wurden?",
+      "options": [
+        "30,2 Minuten",
+        "29 Minuten",
+        "31 Minuten",
+        "29.6 Minuten",
+        "28 Minuten"
+      ],
+      "explanation": "Die erste Korrektur fügt $50-26=24$ Minuten zur Summe hinzu. Die zweite entfernt $39-15=24$. Sowohl die Gesamtdauer als auch die Lieferzahl bleiben gleich, so dass der Mittelwert bei $29$ Minuten bleibt."
+    },
+    {
+      "id": "4-numeri-e-algebra-1",
+      "prompt": "Was ist der Mittelpunkt zwischen $-\\dfrac76$ und $\\dfrac53$ auf der Zahlenlinie?",
+      "options": [
+        "$\\dfrac{17}{12}$",
+        "$\\dfrac14$",
+        "$\\dfrac12$",
+        "$-\\dfrac14$",
+        "$\\dfrac16$"
+      ],
+      "explanation": "Die Summe der Endpunkte ist $-\\dfrac76+\\dfrac{10}6=\\dfrac12$. Die Hälfte dieser Summe ist $\\dfrac14$."
+    },
+    {
+      "id": "4-pensiero-critico-8",
+      "prompt": "Ein lokales Netzwerk kann Hinweise auf das Mainboard, das Sideboard oder beides posten. Jeder Sicherheitshinweis wird auf dem Hauptplateau veröffentlicht. Beachten Sie, dass F dort erscheint. Die Passage identifiziert nicht ihr Thema.\n\nErklärung. F ist ein Sicherheitshinweis.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "Sicherheitshinweise bilden eine Teilmenge der Bekanntmachungen auf der Hauptplatine. F könnte ein Sicherheitshinweis oder eine andere Bekanntmachung sein, die auf dem gleichen Brett veröffentlicht wird. Beide Situationen entsprechen den Regeln."
+    },
+    {
+      "id": "4-pensiero-critico-1",
+      "prompt": "In einem Labor kann eine Remote-Sitzung nur mit einer aktivierten Verbindung beginnen. Eine Sitzung wird nur aufgezeichnet, wenn sie eine schriftliche Zustimmung hat. Session K begann aus der Ferne und es fehlt an schriftlicher Zustimmung. Session H hat eine aktivierte Verbindung.\n\nI. K hatte am Anfang eine aktivierte Verbindung.\n\nII. URTEILE K wird aufgezeichnet.\n\nIII. URBAN H ist abgelegen.\n\nWas ist die Reihenfolge der drei Urteile?",
+      "options": [
+        "Kann nicht bestimmt werden, Falsch, Wahr.",
+        "Stimmt, falsch, falsch.",
+        "Falsch, Wahr, Wahr.",
+        "Stimmt, falsch, kann nicht bestimmt werden.",
+        "Stimmt, stimmt, kann nicht bestimmt werden."
+      ],
+      "explanation": "K begann aus der Ferne, so dass es die erforderliche Verbindung am Anfang hatte. Mangelnde Zustimmung schließt die Aufzeichnung aus. Für H passt die Verbindung sowohl zu einer Remote-Session als auch zu einer In-Person-Session mit aktivierter Verbindung. III kann daher nicht bestimmt werden."
+    },
+    {
+      "id": "4-probabilita-e-statistica-2",
+      "prompt": "Wie viele vierstellige Zahlen mit unterschiedlichen Ziffern, die von $0,1,2,3,4,5$ gewählt werden, sind Vielfache von $5$?",
+      "options": [
+        "$96$",
+        "$108$",
+        "$60$",
+        "$120$",
+        "$144$"
+      ],
+      "explanation": "Ein Vielfaches von $5$ endet in $0$ oder $5$. Wenn er in $0$ endet, haben die ersten drei Ziffern $5\\cdot4\\cdot3=60$ mögliche Ordnungen. Wenn es in $5$ endet, hat die erste Ziffer vier Möglichkeiten, weil $0$ ausgeschlossen ist. Die mittleren Ziffern haben immer noch vier und drei Möglichkeiten. Die Gesamtzahl ist $60+48=108$."
+    },
+    {
+      "id": "4-funzioni-e-geometria-5",
+      "prompt": "Ein Dreieck hat Fläche $36\\,\\mathrm{cm}^2$. Die Mittelpunkte seiner drei Seiten werden verbunden und das daraus resultierende innere Dreieck entfernt. Welches Gebiet bleibt noch?",
+      "options": [
+        "$30\\,\\mathrm{cm}^2$",
+        "$18\\,\\mathrm{cm}^2$",
+        "$27\\,\\mathrm{cm}^2$",
+        "$24\\,\\mathrm{cm}^2$",
+        "$9\\,\\mathrm{cm}^2$"
+      ],
+      "explanation": "Jedes Segment, das zwei Mittelpunkte verbindet, ist parallel zur dritten Seite und halb so lang. So ist das innere Dreieck dem Original mit Seitenlängenverhältnis $\\dfrac12$ ähnlich. Die Fläche beträgt $\\left(\\dfrac12\\right)^2\\cdot36=9\\,\\mathrm{cm}^2$, die Fläche ist $27\\,\\mathrm{cm}^2$."
+    },
+    {
+      "id": "4-numeri-e-algebra-8",
+      "prompt": "Welches Paar $(x,y)$ mit $x<0$ und $y>0$ löst $x^2+y^2=10$, $x^2-y^2=8$?",
+      "options": [
+        "$(-1,3)$",
+        "$(-4,2)$",
+        "$(-3,-1)$",
+        "$(-3,1)$",
+        "$(3,1)$"
+      ],
+      "explanation": "Hinzufügen der Gleichungen ergibt $2x^2=18$, und Subtrahieren gibt $2y^2=2$. Die Zeichenbedingungen wählen $x=-3$ und $y=1$."
+    },
+    {
+      "id": "4-numeri-e-algebra-6",
+      "prompt": "Die beiden Wurzeln von $x^2+cx+12=0$ sind positiv und unterscheiden sich um $1$. $c$ finden.",
+      "options": [
+        "$-7$",
+        "$-5$",
+        "$7$",
+        "$-12$",
+        "$-13$"
+      ],
+      "explanation": "Wenn die kleinere Wurzel $r>0$ ist, ist ihr Produkt $r(r+1)=12$. Die Gleichung $(r-3)(r+4)=0$ hat die einzige positive Lösung $r=3$. Die Wurzeln sind $3$ und $4$, so dass die Erweiterung $(x-3)(x-4)$ gibt den linearen Koeffizienten $-7$."
+    },
+    {
+      "id": "4-pensiero-critico-5",
+      "prompt": "Ein Laborregister enthält Aufzeichnungen aus zwei Abteilungen. Jede Akte aus Abteilung C hat mindestens eine Unterschrift. Jeder Rekord mit einem grünen Stempel stammt aus Abteilung D. Es gibt mindestens eine Platte mit einem grünen Stempel. Welche zusätzliche Tatsache reicht aus, um zu schließen, dass D mindestens einen unterzeichneten Rekord hat?",
+      "options": [
+        "Jede Aufzeichnung aus Abteilung D erscheint im Register.",
+        "Mindestens eine Platte von C ist signiert.",
+        "Jeder unsignierte Datensatz von D hat einen grünen Stempel.",
+        "Alle unterschriebenen Unterlagen sind aus Abteilung C.",
+        "Jeder grün-gestempelte Datensatz ist signiert."
+      ],
+      "explanation": "Es existiert ein grün gestempelter Datensatz. Die Räumlichkeiten stellen es in Abteilung D, und die zusätzliche Regel gibt ihm eine Unterschrift. Der gleiche Datensatz hat beide Eigenschaften. Die anderen Fakten erlauben es immer noch, dass jeder Datensatz aus D unsigniert wird."
+    },
+    {
+      "id": "4-comprensione-del-testo-2",
+      "prompt": "> Um eine Bodenfläche zu testen, wählte eine Ingenieursabteilung einen trockenen Tag als Referenz. Das Protokoll enthält Tests mit zwei Trolleys, einem leeren und einem geladenen. Reibung wird bei beiden Durchläufen aufgezeichnet. Der Stoppabstand wird jedoch nur mit dem beladenen Wagen gemessen, und diese Messung wird zweimal wiederholt.\n\nWelche Messung gilt ausschließlich für den beladenen Wagen?",
+      "options": [
+        "Das Intervall zwischen dem Leerlauf und dem geladenen Lauf.",
+        "Die maximale Belastung des Wagens.",
+        "Regenfall am Referenztag.",
+        "Distanz halten.",
+        "Reibung."
+      ],
+      "explanation": "Der letzte Satz hält Abstand für den geladenen Trolley. Im vorigen Satz steht, dass Reibung auf beiden Läufen gemessen wird."
+    },
+    {
+      "id": "4-ragionamento-numerico-4",
+      "prompt": "Jeder Teilnehmer an einer Konferenz nimmt in einem Modus teil und gibt entweder eine Präsentation oder nicht. Die Tabelle deckt alle Teilnehmer ab.\n\n| Art | Gesamt | Vortragende | Vortragende Studierende |\n| --- | ---: | ---: | ---: |\n| Vor Ort | 180 | 72 | 30 |\n| Online | 120 | 36 | 24 |\n\nWelcher Anteil der Moderatoren sind *nicht* Studenten?",
+      "options": [
+        "$\\dfrac{7}{12}$",
+        "$\\dfrac{9}{50}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{9}{25}$"
+      ],
+      "explanation": "$72+36=108$ Moderatoren, von denen $30+24=54$ Studenten sind. Die anderen $108-54=54$ Moderatoren sind keine Studenten, genau die Hälfte aller Moderatoren."
+    },
+    {
+      "id": "4-ragionamento-numerico-1",
+      "prompt": "Eine Pumpe fügt Wasser bei $0.36\\,\\mathrm{m^3/h}$ für $30$ Minuten hinzu. Eine zweite Pumpe läuft bei $3\\,\\mathrm{L/min}$ für die letzten $20$ Minuten des gleichen Zeitraums. Insgesamt werden $24\\,\\mathrm{L}$ während des Zeitraums zurückgezogen. Um wie viele Liter erhöht sich die Wassermenge?",
+      "options": [
+        "$216\\,\\mathrm{L}$",
+        "$156\\,\\mathrm{L}$",
+        "$240\\,\\mathrm{L}$",
+        "$264\\,\\mathrm{L}$",
+        "$204\\,\\mathrm{L}$"
+      ],
+      "explanation": "Die erste Pumpe fügt $360\\cdot \\dfrac{30}{60}=180\\,\\mathrm{L}$ hinzu. Der zweite fügt hinzu $3\\cdot20=60\\,\\mathrm{L}$. Das Nettowachstum ist $180+60-24=216\\,\\mathrm{L}$."
+    },
+    {
+      "id": "4-pensiero-critico-6",
+      "prompt": "Ein Zähler weist jede Beratung genau einer von zwei Kategorien zu. Sie enthält 18 Konsultationen in der ersten und 12 in der zweiten Kategorie. Der Bericht behandelt Homepage-Besuche getrennt von Konsultationen.\n\nErklärung. Die erste Kategorie macht weniger als die Hälfte der registrierten Konsultationen aus.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "Die Kategorien sind disjoint und decken alle Konsultationen ab, so dass die Gesamtzahl $18+12=30$ beträgt. Die Hälfte ist 15, was unter 18 liegt. Die erste Kategorie macht somit mehr als die Hälfte aus."
+    },
+    {
+      "id": "4-numeri-e-algebra-3",
+      "prompt": "Das Universal-Set $U$ hat $20$ Elemente. Wenn $\\lvert A^c\\rvert=4$, $\\lvert B^c\\rvert=5$ und $\\lvert A^c\\cup B^c\\rvert=7$, was ist $\\lvert A\\cup B\\rvert$?",
+      "options": [
+        "$16$",
+        "$13$",
+        "$18$",
+        "$7$",
+        "$2$"
+      ],
+      "explanation": "Die Ergänzungen haben $4+5-7=2$ gemeinsame Elemente. Diese Elemente liegen sowohl außerhalb $A$ als auch $B$, so dass die Vereinigung $20-2=18$ Elemente enthält."
+    },
+    {
+      "id": "4-pensiero-critico-9",
+      "prompt": "Drei Gruppen $J,K,L$ jeweils nutzen eines der Zimmer 1, 2 und 3, eine Gruppe pro Zimmer. $J$ nutzt keinen Raum 2. $K$ nutzt einen Raum mit einer höheren Zahl als $L$.\n\n$K$ benutzt Raum 3.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "Wenn $J$ Raum 1, $L$ Raum 2 und $K$ Raum 3 benutzt. Wenn $J$ Raum 3 benutzt, nutzt $L$ Raum 1 und $K$ Raum 2. Beide Zuweisungen entsprechen den Zwängen und geben gegenüberliegende Antworten."
+    },
+    {
+      "id": "4-comprensione-del-testo-4",
+      "prompt": "> Bei der Planung von Personalwechseln in einem historischen Gebäude zählte der Rat die Besucher in drei Zeitfenstern. Der geschäftigste Slot war am Abend. Schulfeste am Morgen benötigen jedoch mehr Eskorte pro Gruppe und nutzen verschiedene Eingänge. Der endgültige Plan berücksichtigt sowohl die Besucherzahlen als auch die Art und Weise, wie Gruppen vor der Zuweisung von Mitarbeitern eintreten.\n\nWas ist die Hauptidee des Plans?",
+      "options": [
+        "Der Morgenschlitz wird entfernt, weil es weniger beschäftigt ist.",
+        "Die Personalzuweisungen hängen sowohl von der Besucherzahl als auch von den Bedürfnissen verschiedener Besuche ab.",
+        "Schulfeste sind nur am Abend erlaubt.",
+        "Die Zahlen für den geschäftigsten Slot zu halten, reicht aus, um Personal zuzuweisen.",
+        "Die Anzahl der Mitarbeiter entspricht immer der Anzahl der anwesenden Gruppen."
+      ],
+      "explanation": "Die abendlichen Zahlen zeigen, warum die Besucherzahlen von Bedeutung sind. Vormittagsbesuche zeigen, warum der Plan auch für Eingänge und Eskorte verantwortlich ist."
+    },
+    {
+      "id": "4-pensiero-critico-7",
+      "prompt": "Die Nutzung eines mobilen Arbeitsplatzes erfordert mindestens eine Tages- und Abendgenehmigung. Nach den Regeln müssen die abendlichen Genehmigungen in einem gesonderten Register eingetragen werden. Das Register listet Ada als Inhaber einer abendlichen Genehmigung auf.\n\nErklärung. Ada erfüllt die Anforderung, eine Genehmigung zu besitzen.",
+      "options": [
+        "Wahr",
+        "Falsch",
+        "Kann nicht ermittelt werden"
+      ],
+      "explanation": "Jede der beiden Genehmigungen erfüllt die genannte Anforderung. Ada ist als Inhaberin der abendlichen Genehmigung aufgeführt, so dass sie die Anforderung erfüllt, unabhängig davon, ob sie auch eine Tagesgenehmigung besitzt."
+    },
+    {
+      "id": "4-funzioni-e-geometria-4",
+      "prompt": "Für welche Werte von $x$ hält $\\log_2(2^x+1)>x+1$?",
+      "options": [
+        "$x<0$",
+        "$x<1$",
+        "$x>0$",
+        "$x\\leq 0$",
+        "$\\mathbb R$"
+      ],
+      "explanation": "Das Argument $2^x+1$ ist immer positiv. Das Schreiben $x+1=\\log_2(2^{x+1})$ und die Verwendung des zunehmenden Logarithmus ergibt $2^x+1>2\\cdot2^x$, oder $2^x<1$. Das Exponential nimmt zu und $2^0=1$, also $x<0$."
+    },
+    {
+      "id": "4-comprensione-del-testo-5",
+      "prompt": "> Das Handbuch des Recorders erlaubt zwei Sprachen für Dateibeschriftungen. Wenn eine Datei an eine externe Gruppe gesendet wird, fügt das System automatisch einen numerischen Code hinzu. Der Code wurde eingeführt, weil Empfänger Software verwenden können, die Etiketten in verschiedenen Sprachen anzeigt. Der Code bleibt in allen Versionen der gleichen Datei gleich.\n\nWelche Beziehung zwischen Etiketten und Codes wird durch die Passage gestützt?",
+      "options": [
+        "Der Code enthält eine Referenz, die gleich bleibt, wenn die auf dem Etikett angezeigte Sprache variieren kann.",
+        "Der Code entfernt die Option der Wahl der Label-Sprache.",
+        "Die Sprache des Etiketts wird von demjenigen bestimmt, der den Code zuletzt geändert hat.",
+        "Der Code ändert sich jedes Mal, wenn sich die Sprache ändert.",
+        "Etiketten in zwei Sprachen werden nur hinzugefügt, wenn sich der Code in verschiedenen Versionen unterscheidet."
+      ],
+      "explanation": "Der dritte Satz besagt, dass die Art und Weise, wie Etiketten angezeigt werden, von der Software abhängen kann. Der letzte stellt fest, dass der Code gleich bleibt und eine gemeinsame Referenz liefert."
+    },
+    {
+      "id": "4-comprensione-del-testo-8",
+      "prompt": "> Der Gemeinderat bewilligte Mittel für die Sanierung von drei Innenhöfen. Die Tabelle unterscheidet bereits an einen Auftragnehmer vergebene Arbeiten von Arbeiten, für die nur das Design genehmigt wurde. Einer der drei Höfe ist in der zweiten Kategorie. Die Zahlung für diesen Hof folgt der Bestellung eines Auftragnehmers und der Fertigstellung der Arbeit.\n\nIn welcher Erklärung wird die Unterscheidung zwischen Genehmigung und Zahlung für den Hof in der zweiten Kategorie beibehalten?",
+      "options": [
+        "Der Gemeinderat schloss diesen Hof aus, weil die Ausgaben dafür nicht genehmigt worden waren.",
+        "Die Mittelzuweisung ist der Betrag, der dem Auftragnehmer für diesen Hof bereits gezahlt wurde.",
+        "Das Design ist genehmigt, während die Zahlung wird die Ernennung eines Auftragnehmers und Abschluss der Arbeit folgen.",
+        "Ein Auftragnehmer wurde bereits bestellt, und die Bezahlung erfolgt vor der Arbeit.",
+        "Die Bezahlung wurde bereits geleistet, während das Design auf Genehmigung wartet."
+      ],
+      "explanation": "Der Hof ist in der Gruppe mit nur dem Design genehmigt. Der endgültige Satz setzt die Zahlung nach der Bestellung des Auftragnehmers und Abschluss der Arbeit."
+    },
+    {
+      "id": "4-probabilita-e-statistica-5",
+      "prompt": "Für zwei unabhängige Veranstaltungen, $P(A)=\\dfrac12$ und $P(A\\cup B)=\\dfrac45$. $P(B)$ finden.",
+      "options": [
+        "$\\dfrac{3}{5}$",
+        "$\\dfrac{1}{5}$",
+        "$\\dfrac{3}{10}$",
+        "$\\dfrac{2}{5}$",
+        "$\\dfrac{4}{5}$"
+      ],
+      "explanation": "Schreiben $p=P(B)$, Unabhängigkeit gibt $P(A\\cap B)=\\dfrac p2$. Die Gewerkschaft hat Wahrscheinlichkeit $\\dfrac12+p-\\dfrac p2=\\dfrac12+\\dfrac p2$. Diese Einstellung entspricht $\\dfrac45$ ergibt $p=\\dfrac35$."
+    },
+    {
+      "id": "4-comprensione-del-testo-3",
+      "prompt": "> Ein Fotobuch hat nach jeder Serie eine kurze Notiz. Eine Anmerkung besagt, dass der niedrige Kamerawinkel die Bodenfliesen im Vordergrund hält. Das Motiv des Fotos, eine aufrecht stehende Person, nimmt einen kleinen Teil des Zentrums ein. Die Note verwendet      .foreground , in Bezug auf die Objekte im Bild erscheinen.\n\nAuf was bezieht sich in diesem Zusammenhang das Vorhersehen?",
+      "options": [
+        "Der zentrale Bereich von der stehenden Person besetzt.",
+        "Das Stockwerk des Gebäudes, in dem die Person steht.",
+        "Das erste Foto, das für die Serie aufgenommen wurde.",
+        "Die Note, die allen Serien vorangeht.",
+        "Der Teil der Szene, der der Kamera am nächsten erscheint."
+      ],
+      "explanation": "Die Note verbindet den Begriff mit den durch den niedrigen Kamerawinkel betonten Fliesen. Hier zeigt es den Teil der Szene, der näher hinschaut."
+    },
+    {
+      "id": "4-probabilita-e-statistica-8",
+      "prompt": "Eine Reihe von drei Beobachtungen bedeutet $5$ und beschreibende Varianz $4$. Ein zweiter Satz von fünf Beobachtungen hat die gleiche mittlere und beschreibende Varianz $12$. Was ist die beschreibende Varianz aller acht Beobachtungen zusammen?",
+      "options": [
+        "$6$",
+        "$8$",
+        "$10$",
+        "$16$",
+        "$9$"
+      ],
+      "explanation": "Der kombinierte Mittelwert ist immer noch $5$, so dass jede Abweichung die gleiche ist wie in seiner ursprünglichen Gruppe. Die Summe der Quadratabweichungen ist $3\\cdot4+5\\cdot12=72$. Die kombinierte Varianz ist $\\dfrac{72}{8}=9$."
+    }
+  ]
+}

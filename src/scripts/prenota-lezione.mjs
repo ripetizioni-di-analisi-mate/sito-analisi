@@ -6,11 +6,30 @@
 // compare la proposta con «Conferma» e «Rifiuta» (/api/aula/orario/proposta). Se lo studente rifiuta, la lezione torna nell'ora di prima.
 const esc = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const es = typeof document !== 'undefined' && document.documentElement?.lang === 'es';
+const de = typeof document !== 'undefined' && document.documentElement?.lang === 'de';
 const en = typeof document !== 'undefined' && document.documentElement?.lang === 'en';
-const testo = (it, spagnolo, inglese) => en ? inglese : es ? spagnolo : it;
-const BREVI = en ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : es ? ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'] : ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
-const GIORNI = en ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : es ? ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'] : ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
-const MESI = en ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : es ? ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'] : ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const testo = (it, spagnolo, inglese, tedesco) => de ? tedesco : en ? inglese : es ? spagnolo : it;
+const BREVI = de ? ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'] : en ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : es ? ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'] : ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
+const GIORNI = de ? ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'] : en ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : es ? ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'] : ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+const MESI = de ? ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'] : en ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : es ? ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'] : ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const festivitaDe = {
+  Capodanno: 'Neujahr', Epifania: 'Heilige Drei Könige', Liberazione: 'Tag der Befreiung', 'Festa del lavoro': 'Tag der Arbeit',
+  'Festa della Repubblica': 'Tag der Italienischen Republik', Ferragosto: 'Mariä Himmelfahrt', 'San Francesco': 'Franz von Assisi',
+  Ognissanti: 'Allerheiligen', Immacolata: 'Mariä Empfängnis', Natale: 'Weihnachten', 'Santo Stefano': 'Zweiter Weihnachtstag',
+  Pasqua: 'Ostern', 'Lunedì dell’Angelo': 'Ostermontag',
+};
+const erroriDe = {
+  accesso: 'Melde dich erneut an.',
+  'Scegli un’ora.': 'Wähle eine Uhrzeit aus.',
+  'Quest’ora non è più libera. Scegline un’altra.': 'Der Termin ist nicht mehr frei. Wähle einen anderen Termin aus.',
+  'Fino al primo pagamento puoi avere una sola lezione prenotata alla volta.': 'Bis zur ersten Zahlung kannst du jeweils nur einen Termin buchen.',
+  'Quest’ora è già passata.': 'Der Termin ist bereits vorbei.',
+  'Hai già molte lezioni prenotate: prima di prenotarne altre scrivi a Carmine.': 'Du hast schon mehrere Termine gebucht. Schreib Carmine, bevor du weitere buchst.',
+  'La prenotazione delle lezioni non è attiva per il tuo account.': 'Dein Konto ist für Unterrichtsbuchungen nicht freigeschaltet.',
+  'La proposta non c’è più.': 'Der vorgeschlagene Termin ist nicht mehr verfügbar.',
+  'La lezione è già cominciata: non si può più disdire.': 'Der Unterricht hat bereits begonnen und kann nicht mehr storniert werden.',
+  'Prenotazione non trovata.': 'Buchung nicht gefunden.',
+};
 const festivitaEn = {
   Capodanno: 'New Year’s Day', Epifania: 'Epiphany', Liberazione: 'Liberation Day', 'Festa del lavoro': 'Labour Day',
   'Festa della Repubblica': 'Italian Republic Day', Ferragosto: 'Assumption Day', 'San Francesco': 'St Francis',
@@ -48,18 +67,21 @@ const erroriEs = {
   'Prenotazione non trovata.': 'No se encontró la reserva.',
 };
 const giornoSett = (g) => new Date(g + 'T12:00:00Z').getUTCDay();
-const giornoLungo = (g) => `${GIORNI[giornoSett(g)]} ${+g.slice(8)}${es ? ' de ' : ' '}${MESI[+g.slice(5, 7) - 1]}`;
+const giornoLungo = (g) => `${GIORNI[giornoSett(g)]} ${+g.slice(8)}${de ? '. ' : es ? ' de ' : ' '}${MESI[+g.slice(5, 7) - 1]}`;
 const due = (n) => String(n).padStart(2, '0');
 const fascia = (k) => `${k.slice(11)}:00-${due(+k.slice(11) + 1)}:00`;
 const giornoPiu = (g, n) => new Date(Date.parse(g + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 const lunediDi = (g) => giornoPiu(g, -((giornoSett(g) + 6) % 7));
 const mese = (g) => MESI[+g.slice(5, 7) - 1];
 // «22 – 27 dicembre», «28 dicembre – 2 gennaio»
-const titoloSett = (a, b) => (a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)} – ${+b.slice(8)} ${mese(b)}` : `${+a.slice(8)} ${mese(a)} – ${+b.slice(8)} ${mese(b)}`);
+const titoloSett = (a, b) => de
+  ? new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', timeZone: 'UTC' }).formatRange(new Date(a + 'T12:00:00Z'), new Date(b + 'T12:00:00Z'))
+  : (a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)} – ${+b.slice(8)} ${mese(b)}` : `${+a.slice(8)} ${mese(a)} – ${+b.slice(8)} ${mese(b)}`);
 
 async function chiama(percorso, corpo) {
   const r = await fetch(percorso, corpo ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) } : { headers: { accept: 'application/json' } });
   const d = await r.json().catch(() => ({}));
+  if (de && (!r.ok || d.errore)) d.errore = erroriDe[d.errore] || 'Anfrage fehlgeschlagen. Bitte versuche es später erneut.';
   if (en && (!r.ok || d.errore)) d.errore = erroriEn[d.errore] || 'Unable to complete the request. Please try again shortly.';
   if (es && (!r.ok || d.errore)) d.errore = erroriEs[d.errore] || 'No se pudo completar la solicitud. Inténtalo de nuevo en unos minutos.';
   else if (!r.ok && !d.errore) d.errore = 'Il sito non risponde. Riprova tra poco.';
@@ -90,9 +112,9 @@ export async function riquadroPrenota(el) {
     S.sett = Math.max(0, Math.min(quante - 1, S.sett));
     return { oggi, quante, liberi, prenotate, diPrima, piene, lun: giornoPiu(primo, 7 * S.sett) };
   }
-  const barraSett = (a, b, quante) => `<div class="pl-sett"><button type="button" data-pl-sett="-1" aria-label="${testo('Settimana precedente', 'Semana anterior', "Previous week")}"${S.sett <= 0 ? ' disabled' : ''}>‹</button>
+  const barraSett = (a, b, quante) => `<div class="pl-sett"><button type="button" data-pl-sett="-1" aria-label="${testo('Settimana precedente', 'Semana anterior', "Previous week", "Vorherige Woche")}"${S.sett <= 0 ? ' disabled' : ''}>‹</button>
         <b>${esc(titoloSett(a, b))}</b>
-        <button type="button" data-pl-sett="1" aria-label="${testo('Settimana successiva', 'Semana siguiente', "Next week")}"${S.sett >= quante - 1 ? ' disabled' : ''}>›</button></div>`;
+        <button type="button" data-pl-sett="1" aria-label="${testo('Settimana successiva', 'Semana siguiente', "Next week", "Nächste Woche")}"${S.sett >= quante - 1 ? ' disabled' : ''}>›</button></div>`;
   // Al computer: tabella della settimana, giorni in colonna e ore in riga, come l'orario che vede Carmine nell'Aula.
   // Un'ora libera è un tasto; le ore prese da altri, tolte o passate restano caselle vuote.
   function tabella(mie, { oggi, quante, liberi, prenotate, diPrima, piene, lun }) {
@@ -101,17 +123,17 @@ export async function riquadroPrenota(el) {
     const ore = [...new Set([...(d.ore || []), ...piene.map((k) => +k.slice(11))])].sort((x, y) => x - y);
     const casella = (g, h) => {
       const k = `${g}T${due(h)}`, quando = `${giornoLungo(g)}, ${fascia(k)}`;
-      if (prenotate.has(k)) return prenotate.get(k).prima ? `<td><span class="pl-t-prop" title="${esc(quando)}, ${testo('proposta da Carmine', 'propuesta de Carmine', "proposed by Carmine")}">${testo('Proposta', 'Propuesta', "Proposed")}</span></td>`
-        : `<td><span class="pl-t-mia" title="${esc(quando)}">${testo('Prenotata', 'Reservada', "Booked")}</span></td>`;
-      if (diPrima.has(k)) return `<td><span class="pl-t-mia" title="${esc(quando)}">${testo('Prenotata', 'Reservada', "Booked")}</span></td>`;
-      if (liberi.has(k)) return `<td><button type="button" data-pl-ora="${k}" aria-pressed="${k === S.scelta}" aria-label="${esc(quando)}, ${testo('libera', 'libre', "available")}">${k === S.scelta ? testo('Scelta', 'Elegida', "Selected") : testo('Libera', 'Libre', "Available")}</button></td>`;
+      if (prenotate.has(k)) return prenotate.get(k).prima ? `<td><span class="pl-t-prop" title="${esc(quando)}, ${testo('proposta da Carmine', 'propuesta de Carmine', "proposed by Carmine", "von Carmine vorgeschlagen")}">${testo('Proposta', 'Propuesta', "Proposed", "Vorgeschlagen")}</span></td>`
+        : `<td><span class="pl-t-mia" title="${esc(quando)}">${testo('Prenotata', 'Reservada', "Booked", "Gebucht")}</span></td>`;
+      if (diPrima.has(k)) return `<td><span class="pl-t-mia" title="${esc(quando)}">${testo('Prenotata', 'Reservada', "Booked", "Gebucht")}</span></td>`;
+      if (liberi.has(k)) return `<td><button type="button" data-pl-ora="${k}" aria-pressed="${k === S.scelta}" aria-label="${esc(quando)}, ${testo('libera', 'libre', "available", "verfügbar")}">${k === S.scelta ? testo('Scelta', 'Elegida', "Selected", "Ausgewählt") : testo('Libera', 'Libre', "Available", "Verfügbar")}</button></td>`;
       return '<td><span class="pl-t-no"></span></td>';
     };
     return `${barraSett(giorni[0] || lun, giorni.at(-1) || giornoPiu(lun, 6), quante)}
-      <table class="pl-tab"><caption>${testo('Ore della settimana', 'Horario de la semana del', "Schedule for the week of")} ${esc(titoloSett(giorni[0] || lun, giorni.at(-1) || giornoPiu(lun, 6)))}</caption>
-        <thead><tr><td></td>${giorni.map((g) => `<th scope="col"${d.feste?.[g] ? ' class="festa"' : g === oggi ? ' class="oggi"' : ''}>${BREVI[giornoSett(g)]}<b>${+g.slice(8)}</b>${d.feste?.[g] ? `<small>${esc(en ? festivitaEn[d.feste[g]] || d.feste[g] : es ? festivitaEs[d.feste[g]] || d.feste[g] : d.feste[g])}</small>` : ''}</th>`).join('')}</tr></thead>
+      <table class="pl-tab"><caption>${testo('Ore della settimana', 'Horario de la semana del', "Schedule for the week of", "Stundenplan für die Woche ab")} ${esc(titoloSett(giorni[0] || lun, giorni.at(-1) || giornoPiu(lun, 6)))}</caption>
+        <thead><tr><td></td>${giorni.map((g) => `<th scope="col"${d.feste?.[g] ? ' class="festa"' : g === oggi ? ' class="oggi"' : ''}>${BREVI[giornoSett(g)]}<b>${+g.slice(8)}</b>${d.feste?.[g] ? `<small>${esc(de ? festivitaDe[d.feste[g]] || d.feste[g] : en ? festivitaEn[d.feste[g]] || d.feste[g] : es ? festivitaEs[d.feste[g]] || d.feste[g] : d.feste[g])}</small>` : ''}</th>`).join('')}</tr></thead>
         <tbody>${ore.map((h, i) => `<tr${i && h - ore[i - 1] > 1 ? ' class="stacco"' : ''}><th scope="row">${h}:00</th>${giorni.map((g) => casella(g, h)).join('')}</tr>`).join('')}</tbody></table>
-      <p class="pl-legenda"><span class="l-lib">${testo('Libera', 'Libre', "Available")}</span><span class="l-mia">${testo('Prenotata da te', 'Reservada por ti', "Booked by you")}</span>${mie.some((m) => m.prima) ? `<span class="l-prop">${testo('Proposta da Carmine', 'Propuesta de Carmine', "Proposed by Carmine")}</span>` : ''}<span class="l-no">${testo('Non disponibile', 'No disponible', "Unavailable")}</span></p>`;
+      <p class="pl-legenda"><span class="l-lib">${testo('Libera', 'Libre', "Available", "Verfügbar")}</span><span class="l-mia">${testo('Prenotata da te', 'Reservada por ti', "Booked by you", "Von dir gebucht")}</span>${mie.some((m) => m.prima) ? `<span class="l-prop">${testo('Proposta da Carmine', 'Propuesta de Carmine', "Proposed by Carmine", "Von Carmine vorgeschlagen")}</span>` : ''}<span class="l-no">${testo('Non disponibile', 'No disponible', "Unavailable", "Nicht verfügbar")}</span></p>`;
   }
 
   function disegna() {
@@ -121,30 +143,30 @@ export async function riquadroPrenota(el) {
     const ore = d.liberi.filter((k) => k.startsWith(S.giorno));
     el.hidden = false;
     el.innerHTML = `<section class="cdv-riquadro pl">
-      <div class="cdv-testa"><span class="cdv-su">${testo('Prenota una lezione', 'Reserva una clase', "Book a lesson")}</span>${d.prova ? `<span class="cdv-stato giallo">${testo('In prova · account GM', 'En pruebas · cuenta GM', "Testing · GM account")}</span>` : ''}</div>
+      <div class="cdv-testa"><span class="cdv-su">${testo('Prenota una lezione', 'Reserva una clase', "Book a lesson", "Unterricht buchen")}</span>${d.prova ? `<span class="cdv-stato giallo">${testo('In prova · account GM', 'En pruebas · cuenta GM', "Testing · GM account", "Test · GM-Konto")}</span>` : ''}</div>
       ${S.avviso ? `<p class="pl-ok" role="status">${esc(S.avviso)}</p>` : ''}
-      ${mie.filter((m) => m.prima).map((m) => `<div class="pl-prop" role="group" aria-label="${testo('Proposta di spostamento', 'Propuesta de cambio de horario', "Proposed schedule change")}">
-        <p class="pl-prop-t">${testo('Carmine propone di spostare la lezione', 'Carmine propone cambiar el horario de la clase', "Carmine suggests rescheduling your lesson")}${m.materia ? testo(' di ', ' de ', " of ") + esc(m.materia) : ''}</p>
-        <div class="pl-prop-ore"><p><small>${testo('Ora di prima', 'Horario anterior', "Previous time")}</small><b>${esc(giornoLungo(m.prima.slice(0, 10)))}</b><span>${fascia(m.prima)}</span></p>
+      ${mie.filter((m) => m.prima).map((m) => `<div class="pl-prop" role="group" aria-label="${testo('Proposta di spostamento', 'Propuesta de cambio de horario', "Proposed schedule change", "Vorschlag für eine Terminänderung")}">
+        <p class="pl-prop-t">${testo('Carmine propone di spostare la lezione', 'Carmine propone cambiar el horario de la clase', "Carmine suggests rescheduling your lesson", "Carmine möchte deinen Unterricht verschieben")}${m.materia ? testo(' di ', ' de ', " of ", " vom ") + esc(m.materia) : ''}</p>
+        <div class="pl-prop-ore"><p><small>${testo('Ora di prima', 'Horario anterior', "Previous time", "Bisheriger Termin")}</small><b>${esc(giornoLungo(m.prima.slice(0, 10)))}</b><span>${fascia(m.prima)}</span></p>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <p class="nuova"><small>${testo('Nuova ora', 'Nuevo horario', "New time")}</small><b>${esc(giornoLungo(m.k.slice(0, 10)))}</b><span>${fascia(m.k)}</span></p></div>
-        <p class="pl-prop-n">${m.annulla ? testo('L’ora di prima è già passata. Se rifiuti, la lezione viene annullata.', 'La hora original ya ha pasado. Si rechazas el cambio, se cancelará la clase.', "The original slot has passed. Declining the change will cancel the lesson.") : testo('Se rifiuti, la lezione resta nell’ora di prima.', 'Si rechazas el cambio, se mantiene el horario anterior.', "If you decline, the original time will be kept.")}</p>
-        <div class="pl-prop-tasti"><button type="button" class="ok" data-pl-prop="${esc(m.id)}" data-si="1"${S.attesa ? ' disabled' : ''}>${testo('Conferma', 'Confirmar', "Confirm")}</button>
-          <button type="button" data-pl-prop="${esc(m.id)}" data-si="0"${S.rifiuto === m.id ? ' class="si"' : ''}${S.attesa ? ' disabled' : ''}>${S.rifiuto === m.id ? testo('Confermi il rifiuto?', '¿Confirmas que lo rechazas?', "Are you sure you want to decline?") : testo('Rifiuta', 'Rechazar', "Decline")}</button></div>
+          <p class="nuova"><small>${testo('Nuova ora', 'Nuevo horario', "New time", "Neuer Termin")}</small><b>${esc(giornoLungo(m.k.slice(0, 10)))}</b><span>${fascia(m.k)}</span></p></div>
+        <p class="pl-prop-n">${m.annulla ? testo('L’ora di prima è già passata. Se rifiuti, la lezione viene annullata.', 'La hora original ya ha pasado. Si rechazas el cambio, se cancelará la clase.', "The original slot has passed. Declining the change will cancel the lesson.", "Der ursprüngliche Termin liegt in der Vergangenheit. Wenn du ablehnst, entfällt die Unterrichtsstunde.") : testo('Se rifiuti, la lezione resta nell’ora di prima.', 'Si rechazas el cambio, se mantiene el horario anterior.', "If you decline, the original time will be kept.", "Wenn du ablehnst, bleibt der ursprüngliche Termin bestehen.")}</p>
+        <div class="pl-prop-tasti"><button type="button" class="ok" data-pl-prop="${esc(m.id)}" data-si="1"${S.attesa ? ' disabled' : ''}>${testo('Conferma', 'Confirmar', "Confirm", "Bestätigen")}</button>
+          <button type="button" data-pl-prop="${esc(m.id)}" data-si="0"${S.rifiuto === m.id ? ' class="si"' : ''}${S.attesa ? ' disabled' : ''}>${S.rifiuto === m.id ? testo('Confermi il rifiuto?', '¿Confirmas que lo rechazas?', "Are you sure you want to decline?", "Wirklich ablehnen?") : testo('Rifiuta', 'Rechazar', "Decline", "Ablehnen")}</button></div>
       </div>`).join('')}
-      ${mie.length ? `<h3 class="cdv-sez">${testo('Lezioni prenotate', 'Clases reservadas', "Booked lessons")} <span>${mie.length}</span></h3><ul class="pl-mie">${mie.map((m) => `<li><span><b>${esc(giornoLungo(m.k.slice(0, 10)))}</b>, ${fascia(m.k)}${m.materia ? ' · ' + esc(m.materia) : ''}${m.prima ? ` · <i class="pl-attesa">${testo('da confermare', 'por confirmar', "pending confirmation")}</i>` : ''}</span>
-        ${m.disdici ? `<button type="button" data-pl-disdici="${esc(m.id)}"${S.disdetta === m.id ? ' class="si"' : ''}>${S.disdetta === m.id ? testo('Confermi la disdetta?', '¿Cancelar la clase?', "Cancel the lesson?") : testo('Disdici', 'Cancelar', "Cancel")}</button>` : `<small>${testo('in corso', 'en curso', "in progress")}</small>`}</li>`).join('')}</ul>` : ''}
-      ${d.limite ? `<p class="cdv-nota">${testo('Fino al primo pagamento puoi avere una sola lezione prenotata alla volta. Per cambiare ora disdici quella che hai e prenotane un’altra. Un’ora prenotata e non disdetta conta come lezione svolta.', 'Hasta el primer pago solo puedes tener una clase reservada a la vez. Para cambiar la hora, cancela la que tienes y reserva otra. Si no cancelas la reserva, la clase cuenta como impartida.', "Until your first payment you may have only one booking at a time. To change it, cancel the existing booking and choose a new slot. If you don’t cancel, the lesson will count as taught.")}</p>` : `
-      <h3 class="cdv-sez">${testo('Scegli giorno e ora', 'Elige el día y la hora', "Choose a date and time")}</h3>
-      <p class="pl-avviso" role="note"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5 2.6 20h18.8L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>${testo('La prenotazione è senza pagamento. Se hai un imprevisto puoi disdire da qui fino all’inizio della lezione.', 'No tienes que pagar al reservar. Si te surge un imprevisto, puedes cancelar la reserva aquí antes de que empiece la clase.', "You don’t need to pay when booking. If something comes up, you can cancel here before the lesson starts.")} <b>${testo('Un’ora prenotata e non disdetta conta come lezione svolta.', 'Si no cancelas la reserva, la clase cuenta como impartida.', "If you don’t cancel, the lesson will count as taught.")}</b></span></p>
+      ${mie.length ? `<h3 class="cdv-sez">${testo('Lezioni prenotate', 'Clases reservadas', "Booked lessons", "Gebuchte Stunden")} <span>${mie.length}</span></h3><ul class="pl-mie">${mie.map((m) => `<li><span><b>${esc(giornoLungo(m.k.slice(0, 10)))}</b>, ${fascia(m.k)}${m.materia ? ' · ' + esc(m.materia) : ''}${m.prima ? ` · <i class="pl-attesa">${testo('da confermare', 'por confirmar', "pending confirmation", "Bestätigung ausstehend")}</i>` : ''}</span>
+        ${m.disdici ? `<button type="button" data-pl-disdici="${esc(m.id)}"${S.disdetta === m.id ? ' class="si"' : ''}>${S.disdetta === m.id ? testo('Confermi la disdetta?', '¿Cancelar la clase?', "Cancel the lesson?", "Unterrichtsstunde stornieren?") : testo('Disdici', 'Cancelar', "Cancel", "Stornieren")}</button>` : `<small>${testo('in corso', 'en curso', "in progress", "läuft gerade")}</small>`}</li>`).join('')}</ul>` : ''}
+      ${d.limite ? `<p class="cdv-nota">${testo('Fino al primo pagamento puoi avere una sola lezione prenotata alla volta. Per cambiare ora disdici quella che hai e prenotane un’altra. Un’ora prenotata e non disdetta conta come lezione svolta.', 'Hasta el primer pago solo puedes tener una clase reservada a la vez. Para cambiar la hora, cancela la que tienes y reserva otra. Si no cancelas la reserva, la clase cuenta como impartida.', "Until your first payment you may have only one booking at a time. To change it, cancel the existing booking and choose a new slot. If you don’t cancel, the lesson will count as taught.", "Bis zur ersten Zahlung kannst du jeweils nur einen Termin buchen. Um ihn zu ändern, storniere den bisherigen Termin und wähle einen neuen aus. Nicht stornierte Termine gelten als gehaltene Unterrichtsstunden.")}</p>` : `
+      <h3 class="cdv-sez">${testo('Scegli giorno e ora', 'Elige el día y la hora', "Choose a date and time", "Termin auswählen")}</h3>
+      <p class="pl-avviso" role="note"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5 2.6 20h18.8L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></svg><span>${testo('La prenotazione è senza pagamento. Se hai un imprevisto puoi disdire da qui fino all’inizio della lezione.', 'No tienes que pagar al reservar. Si te surge un imprevisto, puedes cancelar la reserva aquí antes de que empiece la clase.', "You don’t need to pay when booking. If something comes up, you can cancel here before the lesson starts.", "Bei der Buchung musst du nichts bezahlen. Wenn etwas dazwischenkommt, kannst du hier bis zum Unterrichtsbeginn stornieren.")} <b>${testo('Un’ora prenotata e non disdetta conta come lezione svolta.', 'Si no cancelas la reserva, la clase cuenta como impartida.', "If you don’t cancel, the lesson will count as taught.", "Nicht stornierte Termine gelten als gehaltene Unterrichtsstunden.")}</b></span></p>
       ${d.liberi.length ? `<div class="pl-pc">${tabella(mie, st)}</div>
-      <div class="pl-tel">${barraSett(st.lun, giornoPiu(st.lun, 5), st.quante)}${giorni.length ? `<div class="pl-giorni" role="group" aria-label="${testo('Giorno', 'Día', "Day")}">${giorni.map((g) => `<button type="button" data-pl-giorno="${g}" aria-pressed="${g === S.giorno}"><small>${BREVI[giornoSett(g)]}</small><b>${+g.slice(8)}</b><small>${MESI[+g.slice(5, 7) - 1].slice(0, 3)}</small></button>`).join('')}</div>
-      <p class="pl-giorno-t">${testo('Ore libere di', 'Horas disponibles para el', "Available times for")} ${esc(giornoLungo(S.giorno))}</p>
-      <div class="pl-ore" role="group" aria-label="${testo('Ora', 'Hora', "Time")}">${ore.map((k) => `<button type="button" data-pl-ora="${k}" aria-pressed="${k === S.scelta}">${k.slice(11)}:00</button>`).join('')}</div>` : `<p class="cdv-nota">${testo('In questa settimana non ci sono ore libere.', 'No hay horas disponibles esta semana.', "No available times this week.")}</p>`}</div>`
-    : `<p class="cdv-nota">${testo('In queste settimane non ci sono ore libere.', 'No hay horas disponibles estas semanas.', "No available times in these weeks.")}</p>`}`}
-      ${S.scelta ? `<div class="cdv-conferma"><p>${testo('Lezione di', 'Clase del', "Lesson on")} <b>${esc(giornoLungo(S.scelta.slice(0, 10)))}, ${fascia(S.scelta)}</b>.</p>
-        ${d.corsi.length > 1 ? `<p><label>${testo('Corso', 'Curso', "Course")} <select data-pl-corso>${d.corsi.map((c) => `<option value="${esc(c.id)}"${c.id === S.corso ? ' selected' : ''}>${esc(c.materia || c.nome)}</option>`).join('')}</select></label></p>` : ''}
-        <div><button type="button" class="ok" data-pl-conferma${S.attesa ? ' disabled' : ''}>${testo('Prenota', 'Reservar', "Book")}</button><button type="button" data-pl-annulla>${testo('Annulla', 'Cancelar', "Cancel")}</button></div></div>` : ''}
+      <div class="pl-tel">${barraSett(st.lun, giornoPiu(st.lun, 5), st.quante)}${giorni.length ? `<div class="pl-giorni" role="group" aria-label="${testo('Giorno', 'Día', "Day", "Tag")}">${giorni.map((g) => `<button type="button" data-pl-giorno="${g}" aria-pressed="${g === S.giorno}"><small>${BREVI[giornoSett(g)]}</small><b>${+g.slice(8)}</b><small>${MESI[+g.slice(5, 7) - 1].slice(0, 3)}</small></button>`).join('')}</div>
+      <p class="pl-giorno-t">${testo('Ore libere di', 'Horas disponibles para el', "Available times for", "Freie Termine für")} ${esc(giornoLungo(S.giorno))}</p>
+      <div class="pl-ore" role="group" aria-label="${testo('Ora', 'Hora', "Time", "Uhrzeit")}">${ore.map((k) => `<button type="button" data-pl-ora="${k}" aria-pressed="${k === S.scelta}">${k.slice(11)}:00</button>`).join('')}</div>` : `<p class="cdv-nota">${testo('In questa settimana non ci sono ore libere.', 'No hay horas disponibles esta semana.', "No available times this week.", "Diese Woche gibt es keine freien Termine.")}</p>`}</div>`
+    : `<p class="cdv-nota">${testo('In queste settimane non ci sono ore libere.', 'No hay horas disponibles estas semanas.', "No available times in these weeks.", "In diesen Wochen gibt es keine freien Termine.")}</p>`}`}
+      ${S.scelta ? `<div class="cdv-conferma"><p>${testo('Lezione di', 'Clase del', "Lesson on", "Unterricht am")} <b>${esc(giornoLungo(S.scelta.slice(0, 10)))}, ${fascia(S.scelta)}</b>.</p>
+        ${d.corsi.length > 1 ? `<p><label>${testo('Corso', 'Curso', "Course", "Kurs")} <select data-pl-corso>${d.corsi.map((c) => `<option value="${esc(c.id)}"${c.id === S.corso ? ' selected' : ''}>${esc(c.materia || c.nome)}</option>`).join('')}</select></label></p>` : ''}
+        <div><button type="button" class="ok" data-pl-conferma${S.attesa ? ' disabled' : ''}>${testo('Prenota', 'Reservar', "Book", "Buchen")}</button><button type="button" data-pl-annulla>${testo('Annulla', 'Cancelar', "Cancel", "Abbrechen")}</button></div></div>` : ''}
       ${S.errore ? `<p class="pl-err" role="alert">${esc(S.errore)}</p>` : ''}
     </section>`;
   }
@@ -166,7 +188,7 @@ export async function riquadroPrenota(el) {
       const r = await chiama('/api/aula/orario/prenota', { k: S.scelta, corso: S.corso });
       S.attesa = false;
       if (r.errore) S.errore = r.errore;
-      else { S.avviso = `${testo('Lezione prenotata per', 'Clase reservada para el', "Lesson booked for")} ${giornoLungo(S.scelta.slice(0, 10))}, ${fascia(S.scelta)}.`; S.errore = ''; }
+      else { S.avviso = `${testo('Lezione prenotata per', 'Clase reservada para el', "Lesson booked for", "Unterricht gebucht für")} ${giornoLungo(S.scelta.slice(0, 10))}, ${fascia(S.scelta)}.`; S.errore = ''; }
       S.scelta = '';
       await ricarica();
       return disegna();
@@ -180,8 +202,8 @@ export async function riquadroPrenota(el) {
       const r = await chiama('/api/aula/orario/proposta', { id, accetta });
       S.attesa = false; S.rifiuto = '';
       S.errore = r.errore || '';
-      S.avviso = r.errore ? '' : r.esito === 'accettata' ? `${testo('Spostamento confermato: la lezione è', 'Cambio confirmado. La clase será el', "Change confirmed. The lesson will take place on")} ${quando(r.k)}.`
-        : r.esito === 'annullata' ? testo('Proposta rifiutata: la lezione è annullata.', 'Has rechazado el cambio. La clase se ha cancelado.', "You declined the change. The lesson has been cancelled.") : `${testo('Proposta rifiutata: la lezione resta', 'Has rechazado el cambio. La clase se mantiene el', "You declined the change. The original booking remains on")} ${quando(r.k)}.`;
+      S.avviso = r.errore ? '' : r.esito === 'accettata' ? `${testo('Spostamento confermato: la lezione è', 'Cambio confirmado. La clase será el', "Change confirmed. The lesson will take place on", "Änderung bestätigt. Der Unterricht findet statt am")} ${quando(r.k)}.`
+        : r.esito === 'annullata' ? testo('Proposta rifiutata: la lezione è annullata.', 'Has rechazado el cambio. La clase se ha cancelado.', "You declined the change. The lesson has been cancelled.", "Du hast die Änderung abgelehnt. Die Stunde wurde storniert.") : `${testo('Proposta rifiutata: la lezione resta', 'Has rechazado el cambio. La clase se mantiene el', "You declined the change. The original booking remains on", "Du hast die Änderung abgelehnt. Es bleibt beim Termin am")} ${quando(r.k)}.`;
       await ricarica();
       return disegna();
     }
@@ -192,7 +214,7 @@ export async function riquadroPrenota(el) {
       const r = await chiama('/api/aula/orario/disdici', { id });
       S.attesa = false; S.disdetta = '';
       S.errore = r.errore || '';
-      S.avviso = r.errore ? '' : testo('Lezione disdetta: l’ora è di nuovo libera.', 'Clase cancelada. La hora vuelve a estar disponible.', "Lesson cancelled. This time is available again.");
+      S.avviso = r.errore ? '' : testo('Lezione disdetta: l’ora è di nuovo libera.', 'Clase cancelada. La hora vuelve a estar disponible.', "Lesson cancelled. This time is available again.", "Unterricht storniert. Der Termin ist wieder frei.");
       await ricarica();
       return disegna();
     }

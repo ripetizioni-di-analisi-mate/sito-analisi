@@ -86,7 +86,7 @@ function plateaAuguri(ar, righe, { festa, chiave }, fermati = false) {
   const avuti = new Set(ar.righe(`SELECT e.email FROM email_ora e JOIN email_ora_lotti l ON l.id = e.lotto
     WHERE l.tipo = 'auguri' AND l.scelta = ? AND e.stato IN ('attesa', 'invio', 'inviata', 'incerta'${fermati ? ", 'annullata'" : ''})`, chiave).map((r) => r.email));
   const lingue = lingueFesta(festa);
-  return righe.filter((r) => !avuti.has(r.email) && lingue.includes(['en', 'es'].includes(r.lingua) ? r.lingua : 'it'));
+  return righe.filter((r) => !avuti.has(r.email) && lingue.includes(['en', 'es', 'de'].includes(r.lingua) ? r.lingua : 'it'));
 }
 
 const ricevutaDaPoco = (ar, ora) => new Set(ar.righe("SELECT DISTINCT email FROM email_inviate WHERE inviato > ? AND tipo != 'prova'", ora - GIORNO).map((r) => r.email));

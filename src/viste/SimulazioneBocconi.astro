@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import { AREE_BOCCONI, BOCCONI, PROVE_BOCCONI } from '../data/bocconi.mjs';
 import { link, materiaL } from '../i18n';
 import { nomiAllenamento } from '../lib/allenamento.mjs';
-interface Props { lingua: 'it' | 'en' | 'es' }
+interface Props { lingua: 'it' | 'en' | 'es' | 'de' }
 const { lingua } = Astro.props;
+const de = lingua === 'de';
 const es = lingua === 'es';
 const en = lingua === 'en';
 const base = '/' + BOCCONI.slug;
@@ -12,100 +13,100 @@ const m = materiaL(lingua, BOCCONI.slug);
 const capitoli = Object.fromEntries(m.argomenti.map(({ slug, titolo }) => [slug, titolo]));
 const { ripasso: titolo, diagnostico, simulazione } = nomiAllenamento(m, lingua);
 const hrefSimulazioni = link(lingua, base + '/simulazione#simulazioni');
-const descrizione = es
+const descrizione = de ? 'Kostenloser Einstufungstest und vier Probetests für den Bocconi-Test mit Zeitlimit, ausführlichen Lösungen und Links zu den Lektionen.' : es
   ? 'Diagnóstico gratuito y cuatro simulacros cronometrados del Test Bocconi con soluciones explicadas y enlaces a las lecciones.'
   : en
   ? 'Free diagnostic and four timed Bocconi Test mocks, with worked solutions and links to the course.'
   : 'Diagnostico gratuito e quattro simulazioni a tempo del Test Bocconi, con correzione ragionata e rimandi alle lezioni.';
 ---
-<Base titolo={titolo} descrizione={descrizione} percorso={[{ titolo }]} materia={BOCCONI.slug} sezione="simulazione" lingua={lingua} seo={{ titolo: es ? 'Práctica del Test Bocconi · Diagnóstico gratuito y simulacros cronometrados' : en ? 'Bocconi Test practice · Free diagnostic and timed mock tests' : 'Simulazione Test Bocconi e diagnostico gratuito' }}>
+<Base titolo={titolo} descrizione={descrizione} percorso={[{ titolo }]} materia={BOCCONI.slug} sezione="simulazione" lingua={lingua} seo={{ titolo: de ? 'Bocconi-Test · Kostenloser Einstufungstest und Probetests auf Zeit' : es ? 'Práctica del Test Bocconi · Diagnóstico gratuito y simulacros cronometrados' : en ? 'Bocconi Test practice · Free diagnostic and timed mock tests' : 'Simulazione Test Bocconi e diagnostico gratuito' }}>
   <div class="bocconi" data-bocconi data-lingua={lingua} data-capitoli={JSON.stringify(capitoli)}>
     <h1>{titolo}</h1>
     <section id="boc-inizio" class="boc-inizio">
       <div class="boc-pannello" id="diagnostico">
         <h2>{diagnostico}</h2>
-        <p>{es ? `Responde a ${BOCCONI.diagnostico} preguntas sin límite de tiempo para saber qué lecciones repasar.` : en ? `Answer ${BOCCONI.diagnostico} questions at your own pace to see which lessons to revisit.` : `Rispondi a ${BOCCONI.diagnostico} quesiti senza limiti di tempo per capire quali lezioni riprendere.`}</p>
+        <p>{de ? `Beantworte ${BOCCONI.diagnostico} Fragen ohne Zeitlimit. So erfährst du, welche Lektionen du wiederholen solltest.` : es ? `Responde a ${BOCCONI.diagnostico} preguntas sin límite de tiempo para saber qué lecciones repasar.` : en ? `Answer ${BOCCONI.diagnostico} questions at your own pace to see which lessons to revisit.` : `Rispondi a ${BOCCONI.diagnostico} quesiti senza limiti di tempo per capire quali lezioni riprendere.`}</p>
         <div class="boc-azioni">
-          <button id="boc-diagnostico" type="button" class="bottone-primario">{es ? 'Empezar el diagnóstico' : en ? 'Start the diagnostic' : 'Inizia il diagnostico'}</button>
+          <button id="boc-diagnostico" type="button" class="bottone-primario">{de ? 'Einstufungstest starten' : es ? 'Empezar el diagnóstico' : en ? 'Start the diagnostic' : 'Inizia il diagnostico'}</button>
           <button id="boc-riprendi-diagnostico" type="button" class="bottone-secondario" hidden></button>
         </div>
       </div>
       <div class="boc-pannello" id="simulazioni">
         <h2>{simulazione}</h2>
-        <p>{es
+        <p>{de ? `${BOCCONI.simulazioni} Probetests mit jeweils ${BOCCONI.quesiti} Fragen in ${BOCCONI.minuti} Minuten. Sobald du weitergehst, kannst du nicht mehr auf die vorherige Seite zurückkehren.` : es
           ? `${BOCCONI.simulazioni} simulacros de ${BOCCONI.quesiti} preguntas y ${BOCCONI.minuti} minutos cada uno. Al avanzar, ya no podrás volver a la página anterior.`
           : en
           ? `${BOCCONI.simulazioni} mock tests, with ${BOCCONI.quesiti} questions and ${BOCCONI.minuti} minutes each. Once you move forward, the previous page is closed.`
           : `${BOCCONI.simulazioni} simulazioni da ${BOCCONI.quesiti} quesiti in ${BOCCONI.minuti} minuti ciascuna. Quando avanzi, la pagina precedente si chiude.`}</p>
         <form id="boc-form">
-          <label for="boc-numero">{es ? 'Elige un simulacro' : en ? 'Choose a mock test' : 'Scegli una simulazione'}</label>
-          <select id="boc-numero" name="prova">{PROVE_BOCCONI.slice(1).map((n) => <option value={n}>{es ? 'Simulacro' : en ? 'Mock test' : 'Simulazione'} {n}</option>)}</select>
+          <label for="boc-numero">{de ? 'Probetest auswählen' : es ? 'Elige un simulacro' : en ? 'Choose a mock test' : 'Scegli una simulazione'}</label>
+          <select id="boc-numero" name="prova">{PROVE_BOCCONI.slice(1).map((n) => <option value={n}>{de ? 'Probetest' : es ? 'Simulacro' : en ? 'Mock test' : 'Simulazione'} {n}</option>)}</select>
           <div class="boc-azioni">
-            <button type="submit" class="bottone-primario">{es ? 'Empezar el simulacro' : en ? 'Start the mock test' : 'Inizia la simulazione'}</button>
+            <button type="submit" class="bottone-primario">{de ? 'Probetest starten' : es ? 'Empezar el simulacro' : en ? 'Start the mock test' : 'Inizia la simulazione'}</button>
             <button id="boc-riprendi-simulazioni" type="button" class="bottone-secondario" hidden></button>
           </div>
         </form>
         <div class="boc-acquisto">
-          <p>{es ? 'El acceso completo al curso incluye los simulacros.' : en ? 'The mock tests are included with full course access.' : 'Le simulazioni sono incluse nell’accesso completo al corso.'}</p>
+          <p>{de ? 'Die Probetests sind im vollständigen Kurszugang enthalten.' : es ? 'El acceso completo al curso incluye los simulacros.' : en ? 'The mock tests are included with full course access.' : 'Le simulazioni sono incluse nell’accesso completo al corso.'}</p>
           <div class="boc-azioni">
-            <a class="bottone-primario" href={link(lingua, base + '/sblocca')}>{es ? 'Desbloquear el curso' : en ? 'Unlock the course' : 'Sblocca il corso'}</a>
-            <a class="solo-ospiti" href={link(lingua, '/accedi') + '?dopo=' + encodeURIComponent(hrefSimulazioni)}>{es ? '¿Ya tienes acceso? Inicia sesión' : en ? 'Already have access? Log in' : 'Hai già accesso? Accedi'}</a>
+            <a class="bottone-primario" href={link(lingua, base + '/sblocca')}>{de ? 'Kurs freischalten' : es ? 'Desbloquear el curso' : en ? 'Unlock the course' : 'Sblocca il corso'}</a>
+            <a class="solo-ospiti" href={link(lingua, '/accedi') + '?dopo=' + encodeURIComponent(hrefSimulazioni)}>{de ? 'Du hast schon Zugriff? Anmelden' : es ? '¿Ya tienes acceso? Inicia sesión' : en ? 'Already have access? Log in' : 'Hai già accesso? Accedi'}</a>
           </div>
         </div>
       </div>
       <details class="boc-pannello boc-regole">
-        <summary>{es ? 'Formato y puntuación del simulacro' : en ? 'Test format and scoring' : 'Formato e punteggio della simulazione'}</summary>
+        <summary>{de ? 'Testaufbau und Bewertung' : es ? 'Formato y puntuación del simulacro' : en ? 'Test format and scoring' : 'Formato e punteggio della simulazione'}</summary>
         <ul>{Object.values(AREE_BOCCONI).map((area) => <li><strong>{area[lingua]}</strong> · {area.quesiti}</li>)}</ul>
-        <p>{es ? 'Cada respuesta correcta suma 1 punto. Las preguntas sin contestar valen 0 puntos. Cada error resta 0,20 puntos, salvo en las preguntas de pensamiento crítico con tres opciones, donde resta 0,33.' : en ? 'Correct answers earn 1 point. Omissions earn 0. Wrong answers deduct 0.20 points, or 0.33 on the critical thinking questions with three options.' : 'Una risposta corretta vale 1 punto. Una risposta omessa vale 0. Una risposta errata sottrae 0,20 punti, oppure 0,33 nei quesiti di pensiero critico con tre opzioni.'}</p>
-        <p>{es ? 'Puedes reanudar la prueba en esta pestaña. El tiempo del simulacro sigue corriendo aunque salgas de la página.' : en ? 'You can resume a test from this browser tab. The mock test timer keeps running while you are away.' : 'Puoi riprendere la prova da questa scheda del browser. Il timer della simulazione continua a scorrere anche se lasci la pagina.'}</p>
-        <p>{es ? 'Preparación independiente para la versión estándar del Test Bocconi en línea.' : en ? 'Independent preparation for the standard Bocconi Online Test.' : 'Preparazione indipendente al Test online Bocconi standard.'} <a href={BOCCONI.fonti[lingua]}>{es ? 'Formato y temario oficiales (en inglés)' : en ? 'Official format and syllabus' : 'Formato e programma ufficiali'}</a></p>
+        <p>{de ? 'Für jede richtige Antwort gibt es 1 Punkt, für ausgelassene Fragen 0 Punkte. Für eine falsche Antwort werden 0,20 Punkte abgezogen. Bei Fragen zum kritischen Denken mit drei Antwortmöglichkeiten beträgt der Abzug 0,33 Punkte.' : es ? 'Cada respuesta correcta suma 1 punto. Las preguntas sin contestar valen 0 puntos. Cada error resta 0,20 puntos, salvo en las preguntas de pensamiento crítico con tres opciones, donde resta 0,33.' : en ? 'Correct answers earn 1 point. Omissions earn 0. Wrong answers deduct 0.20 points, or 0.33 on the critical thinking questions with three options.' : 'Una risposta corretta vale 1 punto. Una risposta omessa vale 0. Una risposta errata sottrae 0,20 punti, oppure 0,33 nei quesiti di pensiero critico con tre opzioni.'}</p>
+        <p>{de ? 'Du kannst den Test in diesem Browsertab fortsetzen. Die Zeit läuft auch weiter, wenn du die Seite verlässt.' : es ? 'Puedes reanudar la prueba en esta pestaña. El tiempo del simulacro sigue corriendo aunque salgas de la página.' : en ? 'You can resume a test from this browser tab. The mock test timer keeps running while you are away.' : 'Puoi riprendere la prova da questa scheda del browser. Il timer della simulazione continua a scorrere anche se lasci la pagina.'}</p>
+        <p>{de ? 'Unabhängige Vorbereitung auf die Standardversion des Bocconi-Onlinetests.' : es ? 'Preparación independiente para la versión estándar del Test Bocconi en línea.' : en ? 'Independent preparation for the standard Bocconi Online Test.' : 'Preparazione indipendente al Test online Bocconi standard.'} <a href={BOCCONI.fonti[lingua]}>{de ? 'Offizieller Testaufbau und Themenkatalog (auf Englisch)' : es ? 'Formato y temario oficiales (en inglés)' : en ? 'Official format and syllabus' : 'Formato e programma ufficiali'}</a></p>
       </details>
     </section>
     <p class="boc-avviso" id="boc-avviso" role="status" hidden></p>
-    <p id="boc-accesso" hidden><a href={link(lingua, base + '/sblocca')}>{es ? 'Ver las opciones de acceso al curso' : en ? 'View course access options' : 'Vai all’accesso al corso'}</a></p>
+    <p id="boc-accesso" hidden><a href={link(lingua, base + '/sblocca')}>{de ? 'Zugangsoptionen zum Kurs ansehen' : es ? 'Ver las opciones de acceso al curso' : en ? 'View course access options' : 'Vai all’accesso al corso'}</a></p>
     <section id="boc-prova" aria-labelledby="boc-pagina" hidden>
       <div class="boc-barra">
         <div><h2 id="boc-pagina" tabindex="-1"></h2><p id="boc-conto"></p></div>
-        <div id="boc-tempo" hidden><span>{es ? 'Tiempo restante' : en ? 'Time remaining' : 'Tempo rimanente'}</span><strong id="boc-orologio" role="timer"></strong></div>
+        <div id="boc-tempo" hidden><span>{de ? 'Verbleibende Zeit' : es ? 'Tiempo restante' : en ? 'Time remaining' : 'Tempo rimanente'}</span><strong id="boc-orologio" role="timer"></strong></div>
       </div>
       <div id="boc-domande" class="boc-domande"></div>
       <div class="boc-azioni">
-        <button type="button" class="bottone-secondario" id="boc-indietro" hidden>{es ? 'Página anterior' : en ? 'Previous page' : 'Pagina precedente'}</button>
-        <button type="button" class="bottone-primario" id="boc-avanti">{es ? 'Página siguiente' : en ? 'Next page' : 'Pagina successiva'}</button>
-        <button type="button" class="bottone-secondario" id="boc-consegna">{es ? 'Entregar la prueba' : en ? 'Submit test' : 'Consegna la prova'}</button>
+        <button type="button" class="bottone-secondario" id="boc-indietro" hidden>{de ? 'Vorherige Seite' : es ? 'Página anterior' : en ? 'Previous page' : 'Pagina precedente'}</button>
+        <button type="button" class="bottone-primario" id="boc-avanti">{de ? 'Nächste Seite' : es ? 'Página siguiente' : en ? 'Next page' : 'Pagina successiva'}</button>
+        <button type="button" class="bottone-secondario" id="boc-consegna">{de ? 'Test abgeben' : es ? 'Entregar la prueba' : en ? 'Submit test' : 'Consegna la prova'}</button>
       </div>
     </section>
     <dialog id="boc-conferma" aria-labelledby="boc-dialog-titolo" aria-describedby="boc-dialog-testo">
-      <h2 id="boc-dialog-titolo">{es ? '¿Quieres entregar la prueba?' : en ? 'Submit your test?' : 'Vuoi consegnare la prova?'}</h2>
+      <h2 id="boc-dialog-titolo">{de ? 'Möchtest du den Test abgeben?' : es ? '¿Quieres entregar la prueba?' : en ? 'Submit your test?' : 'Vuoi consegnare la prova?'}</h2>
       <p id="boc-dialog-testo"></p>
       <form method="dialog" class="boc-azioni">
-        <button type="submit" value="annulla" autofocus class="bottone-secondario">{es ? 'Continuar la prueba' : en ? 'Keep working' : 'Continua la prova'}</button>
-        <button type="submit" value="consegna" class="bottone-primario">{es ? 'Entregar y ver el resultado' : en ? 'Submit and see results' : 'Consegna e vedi il risultato'}</button>
+        <button type="submit" value="annulla" autofocus class="bottone-secondario">{de ? 'Test fortsetzen' : es ? 'Continuar la prueba' : en ? 'Keep working' : 'Continua la prova'}</button>
+        <button type="submit" value="consegna" class="bottone-primario">{de ? 'Abgeben und Ergebnis ansehen' : es ? 'Entregar y ver el resultado' : en ? 'Submit and see results' : 'Consegna e vedi il risultato'}</button>
       </form>
     </dialog>
-    <button type="button" id="boc-riprova" class="bottone-primario" hidden>{es ? 'Volver a intentar la corrección' : en ? 'Retry marking' : 'Riprova la correzione'}</button>
+    <button type="button" id="boc-riprova" class="bottone-primario" hidden>{de ? 'Auswertung erneut starten' : es ? 'Volver a intentar la corrección' : en ? 'Retry marking' : 'Riprova la correzione'}</button>
     <section id="boc-risultato" aria-labelledby="boc-risultato-titolo" hidden>
-      <h2 id="boc-risultato-titolo" tabindex="-1">{es ? 'Tu resultado' : en ? 'Your result' : 'Il tuo risultato'}</h2>
+      <h2 id="boc-risultato-titolo" tabindex="-1">{de ? 'Dein Ergebnis' : es ? 'Tu resultado' : en ? 'Your result' : 'Il tuo risultato'}</h2>
       <p id="boc-punti"></p>
       <div class="boc-tabella">
         <table>
-          <thead><tr><th scope="col">{es ? 'Área' : 'Area'}</th><th scope="col">{es ? 'Aciertos' : en ? 'Correct' : 'Corrette'}</th><th scope="col">{es ? 'Errores' : en ? 'Wrong' : 'Errate'}</th><th scope="col">{es ? 'Sin contestar' : en ? 'Skipped' : 'Omesse'}</th><th scope="col">{es ? 'Puntos' : en ? 'Score' : 'Punti'}</th></tr></thead>
+          <thead><tr><th scope="col">{de ? 'Bereich' : es ? 'Área' : 'Area'}</th><th scope="col">{de ? 'Richtig' : es ? 'Aciertos' : en ? 'Correct' : 'Corrette'}</th><th scope="col">{de ? 'Falsch' : es ? 'Errores' : en ? 'Wrong' : 'Errate'}</th><th scope="col">{de ? 'Ausgelassen' : es ? 'Sin contestar' : en ? 'Skipped' : 'Omesse'}</th><th scope="col">{de ? 'Punkte' : es ? 'Puntos' : en ? 'Score' : 'Punti'}</th></tr></thead>
           <tbody id="boc-aree"></tbody>
         </table>
       </div>
       <section id="boc-focus" hidden>
-        <h3>{es ? 'Temas para repasar' : en ? 'Topics to revisit' : 'Argomenti da riprendere'}</h3>
+        <h3>{de ? 'Themen zum Wiederholen' : es ? 'Temas para repasar' : en ? 'Topics to revisit' : 'Argomenti da riprendere'}</h3>
         <ul id="boc-focus-lista"></ul>
       </section>
-      <h3>{es ? 'Soluciones explicadas' : en ? 'Worked solutions' : 'Correzione ragionata'}</h3>
+      <h3>{de ? 'Erklärungen zu den Lösungen' : es ? 'Soluciones explicadas' : en ? 'Worked solutions' : 'Correzione ragionata'}</h3>
       <div id="boc-correzione"></div>
     </section>
     <div class="boc-azioni boc-fondo">
-      <button type="button" id="boc-menu" class="bottone-secondario" hidden>{es ? 'Volver a las pruebas' : en ? 'Back to the tests' : 'Torna alle prove'}</button>
-      {(en || es) && <a href={link(lingua, base + '/pratica')}>{es ? 'Práctica personalizada con ejercicios' : 'Custom exercise practice'}</a>}
-      <a href={link(lingua, base + '#programma')}>{es ? 'Ver el temario del curso' : en ? 'Go to the course syllabus' : 'Vai al programma del corso'}</a>
+      <button type="button" id="boc-menu" class="bottone-secondario" hidden>{de ? 'Zurück zu den Tests' : es ? 'Volver a las pruebas' : en ? 'Back to the tests' : 'Torna alle prove'}</button>
+      {(en || es || de) && <a href={link(lingua, base + '/pratica')}>{de ? 'Individuell zusammengestellte Übungen' : es ? 'Práctica personalizada con ejercicios' : 'Custom exercise practice'}</a>}
+      <a href={link(lingua, base + '#programma')}>{de ? 'Zum Kursprogramm' : es ? 'Ver el temario del curso' : en ? 'Go to the course syllabus' : 'Vai al programma del corso'}</a>
     </div>
-    <noscript><p>{es ? 'Activa JavaScript para realizar la prueba.' : en ? 'Activate JavaScript to take a test.' : 'Attiva JavaScript per svolgere una prova.'}</p></noscript>
+    <noscript><p>{de ? 'Aktiviere JavaScript, um den Test zu bearbeiten.' : es ? 'Activa JavaScript para realizar la prueba.' : en ? 'Activate JavaScript to take a test.' : 'Attiva JavaScript per svolgere una prova.'}</p></noscript>
   </div>
 </Base>
 

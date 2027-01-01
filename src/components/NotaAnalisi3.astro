@@ -1,9 +1,18 @@
 ---
-interface Props { lingua: 'it' | 'en' | 'es' }
+interface Props { lingua: 'it' | 'en' | 'es' | 'de' }
 const { lingua } = Astro.props;
 ---
 <details class="programma-analisi">
-  {lingua === 'es' ? <>
+  {lingua === 'de' ? <>
+    <summary>Welche Kapitel brauche ich für Analysis III oder Funktionentheorie?</summary>
+    <p>Der Prüfungsstoff hängt von der Hochschule und dem Studiengang ab. Vergleiche die Themen deiner Prüfung mit diesen drei Bereichen.</p>
+    <ul>
+      <li><strong>Funktionentheorie</strong> behandelt zunächst <a href="/de/analisi-3/funzioni-complesse/teoria">holomorphe Funktionen und den komplexen Logarithmus</a>, danach <a href="/de/analisi-3/integrali-complessi-e-residui/teoria">Kurvenintegrale, die Cauchysche Integralformel, Laurentreihen und Residuen</a>.</li>
+      <li><strong>Fourier-Analysis und mathematische Methoden</strong> umfasst Funktionenfolgen und Funktionenreihen, Potenzreihen, Fourierreihen, Fourier- und Laplace-Transformation sowie partielle Differentialgleichungen.</li>
+      <li><strong>Reelle Analysis und Funktionalanalysis</strong> umfasst das Lebesgue-Maß und das Lebesgue-Integral, Lᵖ-Räume, Hilbert- und Banachräume sowie lineare Operatoren.</li>
+    </ul>
+    <p>Die drei Kapitel über Funktionenfolgen und Funktionenreihen, Potenzreihen und Fourierreihen gehören sowohl zu Analysis II als auch zu Analysis III. Sie sind im Zugang zu Analysis III enthalten. Die übrigen Themen der mehrdimensionalen Analysis findest du im <a href="/de/analisi-2">Kursprogramm von Analysis II</a>.</p>
+  </> : lingua === 'es' ? <>
     <summary>¿Qué capítulos estudiar para Análisis matemático III o Análisis complejo?</summary>
     <p>El temario cambia según la universidad y la titulación. Compara el programa de tu examen con los siguientes bloques.</p>
     <ul>

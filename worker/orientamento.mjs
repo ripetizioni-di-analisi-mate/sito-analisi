@@ -46,9 +46,9 @@ export function normalizzaPercorsoOrientamento(percorso) {
 // Il chiamante normalizza prima il percorso, incluse le varianti .html e index.
 export function tipoRisorsaOrientamento(percorso) {
   // La pagina italiana /orientamento apre la Guida per l'esame ed è pubblica dal 30/11/2026 (richiesta di Carmine).
-  // I test (/orientamento/studio, /orientamento/universita) e la pagina inglese restano riservati ai GM.
+  // I test (/orientamento/studio, /orientamento/universita) e le pagine introduttive in inglese e tedesco restano riservati ai GM.
   if (percorso === '/orientamento') return null;
-  if (/^\/(?:en\/)?orientamento(?:\/|$)/.test(percorso)) return 'pagina';
+  if (/^\/(?:(?:en|de)\/)?orientamento(?:\/|$)/.test(percorso)) return 'pagina';
   // Galleria (30/12/2026, richiesta di Carmine): in prova per i soli account GM, con lo stesso controllo.
   // Per aprirla a tutti basta togliere questa riga (e i segni elencati in CLAUDE.md, «Galleria»).
   if (/^\/galleria(?:\/|$)/.test(percorso)) return 'pagina';
@@ -83,7 +83,8 @@ export async function proteggiOrientamento(req, env, h, tipo) {
   const risposta = (testo, stato, extra = {}) => rispostaPrivataOrientamento(new Response(req.method === 'HEAD' ? null : testo, {
     status: stato, headers: { 'content-type': 'text/plain; charset=utf-8', ...extra },
   }));
-  if (!['GET', 'HEAD'].includes(req.method)) return risposta('Metodo non consentito.', 405, { allow: 'GET, HEAD' });
+  const de = normalizzaPercorsoOrientamento(new URL(req.url).pathname).startsWith('/de/orientamento');
+  if (!['GET', 'HEAD'].includes(req.method)) return risposta(de ? 'Methode nicht erlaubt.' : 'Metodo non consentito.', 405, { allow: 'GET, HEAD' });
   let accesso;
   try {
     const t = await h.tokenSessione(env, req).catch(() => null);
@@ -95,11 +96,11 @@ export async function proteggiOrientamento(req, env, h, tipo) {
   if (accesso?.stato === 401 && tipo === 'pagina') {
     const url = new URL(req.url);
     return rispostaPrivataOrientamento(new Response(null, { status: 302, headers: {
-      location: `/accedi?dopo=${encodeURIComponent(url.pathname + url.search)}`,
+      location: `${de ? '/de' : ''}/accedi?dopo=${encodeURIComponent(url.pathname + url.search)}`,
     } }));
   }
-  if (accesso?.stato === 401 || accesso?.stato === 403) return risposta(accesso.errore, accesso.stato);
-  return risposta('L’orientamento non è disponibile in questo momento. Riprova tra poco.', 503);
+  if (accesso?.stato === 401 || accesso?.stato === 403) return risposta(de ? 'Dieser Bereich ist GM-Konten vorbehalten.' : accesso.errore, accesso.stato);
+  return risposta(de ? 'Die Lernberatung ist derzeit nicht verfügbar. Versuch es in Kürze erneut.' : 'L’orientamento non è disponibile in questo momento. Riprova tra poco.', 503);
 }
 
 export function creaTabelleOrientamento(sql) {

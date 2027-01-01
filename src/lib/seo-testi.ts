@@ -2,6 +2,7 @@
 // I titoli seguono le ricerche reali degli studenti ("limiti esercizi svolti", "teorema di Rolle dimostrazione").
 import type { Lingua } from '../i18n';
 import { MATERIE } from '../data/materie';
+import { MATERIE_DE } from '../data/materie-de';
 import { MATERIE_EN } from '../data/materie-en';
 
 // Tipo di materia: decide le parole dei titoli (un concorso ha «quiz», non «teoremi»; alle superiori ci sono
@@ -238,4 +239,25 @@ const ES: typeof IT = {
     return taglia(testa + (testo.length >= 60 ? testo : tipo === 'definizione' ? 'Definición y ejercicios en los que se usa.' : 'Enunciado y ejercicios en los que se aplica.'));
   },
 };
-export const SEO = (l: Lingua) => l === 'es' ? ES : l === 'en' ? EN : IT;
+const DE: typeof IT = {
+  home: 'Mathematik und Physik · Theorie und Übungsaufgaben | Ripetizioni di Analisi',
+  homeDescr: 'Mathematik und Physik für Schule und Studium. Lerne mit Theorie, Beweisen, Lösungsbeispielen und Übungsaufgaben und bereite dich auf Prüfungen vor.',
+  materia: (m) => scegli(`${m} · Theorie und Aufgaben mit Lösungen`, m),
+  materiaDescr: (m, d, n) => taglia(`${m} · ${n} Themen mit Theorie, Lösungswegen und Übungsaufgaben. ${d}`),
+  teoria: (a, m) => `${a} · Theorie | ${m}`,
+  svoltiLista: (a, m) => `${a} · Lösungsbeispiele | ${m}`,
+  svoltiListaDescr: (a, m, n) => `${m} · ${a}. Übe mit ${n} Aufgabenblättern mit ausführlichen Lösungen.`,
+  scheda: (s, m) => `${s} · Lösungsbeispiele | ${m}`,
+  schedaDescr: (s, a, m) => `${m} · ${a}. ${s} Schritt für Schritt erklärt.`,
+  dafareLista: (a, m) => `${a} · Übungsaufgaben | ${m}`,
+  dafareListaDescr: (a, m, n) => `${m} · ${a}. Löse ${n} Aufgaben selbst und überprüfe deine Antworten.`,
+  dafare: (s, m) => `${s} · Übungsaufgabe | ${m}`,
+  dafareDescr: (s, a, m, text) => text || `${m} · ${a}. Übungsaufgabe „${s}“.`,
+  livello: 'Hochschule',
+  livelloDi: (m) => MATERIE.find(x => x.attiva && MATERIE_DE[x.slug]?.[0] === m)?.gruppo === 'Superiori' ? 'Sekundarstufe' : 'Studium und Prüfungsvorbereitung',
+  teoremi: (m, b) => scegli(`${m} · Sätze und Definitionen | Ripetizioni di Analisi`, `${b} · Sätze und Definitionen`),
+  teoremiDescr: (m, nd, nt, primi) => conNomi(`${m} · ${nt} Sätze und ${nd} Definitionen mit Beweisen und Aufgaben`, primi),
+  voce: (v, tipo, dim, b, a) => scegli(`${v} · ${tipo === 'definizione' ? 'Definition' : dim ? 'Aussage und Beweis' : 'Aussage'} | ${a} · ${b}`, `${v} | ${a}`, v),
+  voceDescr: (v, tipo, dim, a, m, testo, alias = []) => taglia(`${v}${alias.length ? ` (${alias[0]})` : ''} · ${m}, ${a}. ${testo || (tipo === 'definizione' ? 'Definition mit Anwendungen.' : dim ? 'Aussage und Beweis mit Aufgaben.' : 'Aussage mit Aufgaben.')}`),
+};
+export const SEO = (l: Lingua) => l === 'de' ? DE : l === 'es' ? ES : l === 'en' ? EN : IT;

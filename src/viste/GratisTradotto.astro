@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { link, materiaL } from '../i18n';
-interface Props { lingua: 'en' | 'es' }
+interface Props { lingua: 'en' | 'es' | 'de' }
 const { lingua } = Astro.props;
 const es = lingua === 'es';
 const trovaMateria = (slug: string) => materiaL(lingua, slug);
@@ -26,24 +26,24 @@ const ICONE = {
 };
 type Voce = { href: string; titolo: string; nota: string; icona: string; tinta: string };
 const subito: Voce[] = [
-  { href: '/domande-a-tempo', titolo: es ? 'Preguntas cronometradas' : 'Timed questions', nota: es ? 'Preguntas con explicación' : 'Quizzes with explanations', icona: ICONE.quiz, tinta: '#214f50' },
-  { href: '/compatibilita', titolo: es ? '¿Cubre tu examen?' : 'Does this course cover your exam?', nota: es ? 'Sube el examen' : 'Upload an exam paper', icona: ICONE.esame, tinta: '#3f7a4f' },
-  { href: '/concorsi', titolo: es ? 'Guía de oposiciones' : 'Civil service exam guide', nota: es ? 'Qué estudiar' : 'What to study', icona: ICONE.concorsi, tinta: '#a4493d' },
-  { href: '/materie', titolo: es ? 'Muestras' : 'Previews', nota: es ? 'Teoría y primeras fichas resueltas' : 'Theory and first worksheets', icona: ICONE.anteprime, tinta: '#b07a1e' },
+  { href: '/domande-a-tempo', titolo: lingua === 'de' ? 'Fragen auf Zeit' : es ? 'Preguntas cronometradas' : 'Timed questions', nota: lingua === 'de' ? 'Fragen mit Erklärungen' : es ? 'Preguntas con explicación' : 'Quizzes with explanations', icona: ICONE.quiz, tinta: '#214f50' },
+  { href: '/compatibilita', titolo: lingua === 'de' ? 'Passt der Kurs zu deiner Prüfung?' : es ? '¿Cubre tu examen?' : 'Does this course cover your exam?', nota: lingua === 'de' ? 'Prüfung hochladen' : es ? 'Sube el examen' : 'Upload an exam paper', icona: ICONE.esame, tinta: '#3f7a4f' },
+  { href: '/concorsi', titolo: lingua === 'de' ? 'Leitfaden für Auswahlverfahren' : es ? 'Guía de oposiciones' : 'Civil service exam guide', nota: lingua === 'de' ? 'Was du lernen solltest' : es ? 'Qué estudiar' : 'What to study', icona: ICONE.concorsi, tinta: '#a4493d' },
+  { href: '/materie', titolo: lingua === 'de' ? 'Vorschau' : es ? 'Muestras' : 'Previews', nota: lingua === 'de' ? 'Theorie und erste Aufgabenblätter mit Lösungen' : es ? 'Teoría y primeras fichas resueltas' : 'Theory and first worksheets', icona: ICONE.anteprime, tinta: '#b07a1e' },
 ];
 const conAccount: Voce[] = [
-  { href: PAGINA_POST, titolo: es ? 'PDF de Instagram' : 'Instagram PDFs', nota: es ? 'Para quienes siguen la cuenta y comentan la publicación' : 'For followers who comment on the post', icona: ICONE.pdf, tinta: '#3b5f8f' },
-  { href: '/formulari', titolo: es ? 'Formularios' : 'Formula sheets', nota: es ? 'Fórmulas y PDF para imprimir' : 'Formulas and printable PDFs', icona: ICONE.formulari, tinta: '#214f50' },
-  ...(mz?.attiva ? [{ href: '/matematica-da-zero', titolo: mz.titolo, nota: `${mz.argomenti.length} ${es ? 'temas desde cero' : 'topics from the basics'}`, icona: ICONE.matematica, tinta: '#956b41' }] : []),
-  ...(fz?.attiva ? [{ href: '/fisica-zero', titolo: fz.titolo, nota: `${fz.argomenti.length} ${es ? 'temas desde cero' : 'topics from the basics'}`, icona: ICONE.fisica, tinta: '#6d5a8a' }] : []),
+  { href: PAGINA_POST, titolo: lingua === 'de' ? 'PDFs von Instagram' : es ? 'PDF de Instagram' : 'Instagram PDFs', nota: lingua === 'de' ? 'Für alle, die dem Konto folgen und den Beitrag kommentieren' : es ? 'Para quienes siguen la cuenta y comentan la publicación' : 'For followers who comment on the post', icona: ICONE.pdf, tinta: '#3b5f8f' },
+  { href: '/formulari', titolo: lingua === 'de' ? 'Formelsammlungen' : es ? 'Formularios' : 'Formula sheets', nota: lingua === 'de' ? 'Formeln und PDFs zum Ausdrucken' : es ? 'Fórmulas y PDF para imprimir' : 'Formulas and printable PDFs', icona: ICONE.formulari, tinta: '#214f50' },
+  ...(mz?.attiva ? [{ href: '/matematica-da-zero', titolo: mz.titolo, nota: `${mz.argomenti.length} ${lingua === 'de' ? 'Themen von Grund auf' : es ? 'temas desde cero' : 'topics from the basics'}`, icona: ICONE.matematica, tinta: '#956b41' }] : []),
+  ...(fz?.attiva ? [{ href: '/fisica-zero', titolo: fz.titolo, nota: `${fz.argomenti.length} ${lingua === 'de' ? 'Themen von Grund auf' : es ? 'temas desde cero' : 'topics from the basics'}`, icona: ICONE.fisica, tinta: '#6d5a8a' }] : []),
 ];
 const blocchi = [
-  { titolo: es ? 'Acceso inmediato' : 'Available now', nota: es ? 'sin cuenta' : 'without an account', voci: subito },
-  { titolo: es ? 'Con una cuenta gratuita' : 'With a free account', nota: '', voci: conAccount },
+  { titolo: lingua === 'de' ? 'Sofortiger Zugang' : es ? 'Acceso inmediato' : 'Available now', nota: lingua === 'de' ? 'ohne Konto' : es ? 'sin cuenta' : 'without an account', voci: subito },
+  { titolo: lingua === 'de' ? 'Mit einem kostenlosen Konto' : es ? 'Con una cuenta gratuita' : 'With a free account', nota: '', voci: conAccount },
 ];
 ---
-<Base lingua={lingua} titolo={es ? 'Material gratuito' : 'Free study materials'} descrizione={es ? `${totaleSchede} fichas de ejercicios resueltos, preguntas cronometradas, muestras y formularios gratuitos.` : `${totaleSchede} free worksheets with worked examples, timed questions, previews and formula sheets.`}>
-  <h1>{es ? 'Material gratuito' : 'Free study materials'}</h1>
+<Base lingua={lingua} titolo={lingua === 'de' ? 'Kostenloses Lernmaterial' : es ? 'Material gratuito' : 'Free study materials'} descrizione={lingua === 'de' ? `${totaleSchede} kostenlose Aufgabenblätter mit Lösungen, Fragen auf Zeit, Leseproben und Formelsammlungen.` : es ? `${totaleSchede} fichas de ejercicios resueltos, preguntas cronometradas, muestras y formularios gratuitos.` : `${totaleSchede} free worksheets with worked examples, timed questions, previews and formula sheets.`}>
+  <h1>{lingua === 'de' ? 'Kostenloses Lernmaterial' : es ? 'Material gratuito' : 'Free study materials'}</h1>
 
   <div class="g gv-b" data-g>
     {blocchi.map((b) => (
@@ -62,8 +62,8 @@ const blocchi = [
         </ul>
       </section>
     ))}
-    <p class="g-in-piu">{es ? 'Con tu cuenta también puedes ver niveles y puntos, la liga semanal, el estudio guiado y tu progreso.' : 'With an account you can also track levels, points and exam progress, take part in the weekly league and use Guided study.'}</p>
-    <p class="solo-ospiti"><a class="tasto-gratis" href={link(lingua, '/accedi?nuovo=1')}>{es ? 'Crear una cuenta gratuita' : 'Create a free account'}</a></p>
+    <p class="g-in-piu">{lingua === 'de' ? 'Mit einem Konto kannst du außerdem deine Stufe, Punkte und Lernfortschritte einsehen, an der Wochenliga teilnehmen und das geführte Lernen nutzen.' : es ? 'Con tu cuenta también puedes ver niveles y puntos, la liga semanal, el estudio guiado y tu progreso.' : 'With an account you can also track levels, points and exam progress, take part in the weekly league and use Guided study.'}</p>
+    <p class="solo-ospiti"><a class="tasto-gratis" href={link(lingua, '/accedi?nuovo=1')}>{lingua === 'de' ? 'Kostenloses Konto erstellen' : es ? 'Crear una cuenta gratuita' : 'Create a free account'}</a></p>
   </div>
 </Base>
 

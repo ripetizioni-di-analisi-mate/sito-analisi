@@ -1,3 +1,4 @@
+import { DATI_DE, motivoDe, sintesiDe } from './studio-guidato-de.mjs';
 import { DATI_EN, motivoEn, sintesiEn } from './studio-guidato-en.mjs';
 // Studio guidato: test sulle lacune (anteprima riservata ai GM). Versione 2 del 14/11/2026 sera,
 // richiesta di Carmine: lo studente che non sa da dove iniziare deve saperlo dopo poche domande,
@@ -43,7 +44,7 @@ export function banca(materia) {
 // Chiave di un'abilità: «materia/argomento#indice».
 const chiave = (m, a, i) => `${m}/${a}#${i}`;
 const parti = (k) => { const [ma, i] = k.split('#'); const [m, a] = ma.split('/'); return { m, a, i: Number(i), ma }; };
-export const abilitaDi = (m, a, lingua = 'it') => (lingua === 'en' ? DATI_EN : lingua === 'es' ? DATI_ES : CLASSI).abilita?.[`${m}/${a}`] || [];
+export const abilitaDi = (m, a, lingua = 'it') => (lingua === 'de' ? DATI_DE : lingua === 'en' ? DATI_EN : lingua === 'es' ? DATI_ES : CLASSI).abilita?.[`${m}/${a}`] || [];
 export const nomeAbilita = (k, lingua = 'it') => { const p = parti(k); return abilitaDi(p.m, p.a, lingua)[p.i] ?? null; };
 // Abilità, paragrafo di teoria e scheda svolta collegati a una domanda a tempo: la pagina delle domande li mostra
 // dopo una risposta sbagliata («Da ripassare») e nel risultato della serie. null se la domanda non è classificata.
@@ -54,7 +55,7 @@ export function rimandiDomanda(materia, id, lingua = 'it') {
   const i = classe[1];
   const abilita = abilitaDi(materia, argomento, lingua)[i];
   if (!abilita) return null;
-  const r = (lingua === 'en' ? DATI_EN.rimandi : lingua === 'es' ? DATI_ES.rimandi : TITOLI_RIMANDI)[`${materia}/${argomento}`]?.[i] || {};
+  const r = (lingua === 'de' ? DATI_DE.rimandi : lingua === 'en' ? DATI_EN.rimandi : lingua === 'es' ? DATI_ES.rimandi : TITOLI_RIMANDI)[`${materia}/${argomento}`]?.[i] || {};
   return { k: `${argomento}#${i}`, argomento, abilita, t: (r.t || []).slice(0, 1), s: (r.s || []).slice(0, 1) };
 }
 const basiDi = (k) => { const p = parti(k); return (RIMANDI[p.ma]?.[p.i] || '||').split('|')[2].split(',').filter(Boolean); };
@@ -146,7 +147,7 @@ function erroreDi(m, id, scelta) {
 }
 const datiErrore = (chiaveErrore, lingua) => {
   const [ma, k] = chiaveErrore.split(':');
-  return (lingua === 'en' ? DATI_EN : lingua === 'es' ? DATI_ES : ERRORI).errori?.[ma]?.find((x) => x.id === k) || null;
+  return (lingua === 'de' ? DATI_DE : lingua === 'en' ? DATI_EN : lingua === 'es' ? DATI_ES : ERRORI).errori?.[ma]?.find((x) => x.id === k) || null;
 };
 
 // Registra la risposta alla domanda corrente (ok = true/false; «Non lo so» vale false).
@@ -213,10 +214,10 @@ function erroriDi(unita, lingua) {
 function rimandi(k, lingua) {
   const p = parti(k);
   const es = lingua === 'es';
-  const base = `${lingua === 'en' ? '/en' : es && guidatoEs(p.m) ? '/es' : ''}/${p.m}/${p.a}`;
+  const base = `${lingua === 'de' ? '/de' : lingua === 'en' ? '/en' : es && guidatoEs(p.m) ? '/es' : ''}/${p.m}/${p.a}`;
   // I prerequisiti rimandano al corso d'origine fino alla sua pubblicazione in spagnolo.
   const nota = es && !guidatoEs(p.m) ? ' (en italiano)' : '';
-  const r = (lingua === 'en' ? DATI_EN.rimandi : es ? DATI_ES.rimandi : TITOLI_RIMANDI)[p.ma]?.[p.i] || { t: [], s: [] };
+  const r = (lingua === 'de' ? DATI_DE.rimandi : lingua === 'en' ? DATI_EN.rimandi : es ? DATI_ES.rimandi : TITOLI_RIMANDI)[p.ma]?.[p.i] || { t: [], s: [] };
   return {
     teoria: r.t.map((x) => ({ href: `${base}/teoria#${x.id}`, titolo: x.titolo + nota })),
     schede: r.s.map((x) => ({ href: `${base}/esercizi-svolti/${x.n}`, titolo: x.titolo + nota })),
@@ -259,7 +260,8 @@ export function esito(stato, titoli) {
   const ricorrente = tutti.find((x) => x.volte >= 2) || null;
   const gravi = lacune.filter((l) => l.stato === 'lacuna');
   let sintesi;
-  if (lingua === 'en') sintesi = sintesiEn(stato, cap, lacune, ricorrente);
+  if (lingua === 'de') sintesi = sintesiDe(stato, cap, lacune, ricorrente);
+  else if (lingua === 'en') sintesi = sintesiEn(stato, cap, lacune, ricorrente);
   else if (lingua === 'es') sintesi = sintesiEs(stato, cap, lacune, ricorrente);
   else {
     if (!stato.n) sintesi = 'Il test non contiene risposte.';
@@ -281,7 +283,7 @@ export function esito(stato, titoli) {
     if (ricorrente && !ricorrente.nome.includes('$')) sintesi += ` L’errore che ricorre nelle risposte è «${ricorrente.nome[0].toLowerCase()}${ricorrente.nome.slice(1)}».`;
   }
   return {
-    ...(lingua === 'es' || lingua === 'en' ? { lingua } : {}),
+    ...(lingua === 'de' || lingua === 'es' || lingua === 'en' ? { lingua } : {}),
     v: VERSIONE_SG, materia: stato.m, modo: stato.modo, capitolo: stato.a, titoloCapitolo: cap, quando: Date.now(), domande: stato.n,
     sintesi, abilita, lacune, cerca: stato.cerca, errori: tutti, ricorrente,
     viste: stato.usate,
@@ -325,6 +327,7 @@ export function archivioStudioGuidato(ar, pathname, c) {
 
 // Perché il test propone questa domanda (riga sopra la domanda, P «più dinamico» del 15/11/2026).
 function motivo(stato, q, titoli) {
+  if (stato.lingua === 'de') return motivoDe(stato, q, titoli, (k) => nomeAbilita(k, 'de'));
   if (stato.lingua === 'en') return motivoEn(stato, q, titoli, (k) => nomeAbilita(k, 'en'));
   if (stato.lingua === 'es') return motivoEs(stato, q, titoli, (k) => nomeAbilita(k, 'es'));
   const nome = (k) => `«${nomeAbilita(k)}»`;

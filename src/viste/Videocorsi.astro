@@ -5,40 +5,42 @@ import SchedaVideocorso from '../components/SchedaVideocorso.astro';
 import { VIDEOCORSI as originali, MINUTI_LEZIONE } from '../data/videocorsi';
 import { SITO } from '../lib/seo';
 
+import { videocorsoDe } from '../data/videocorsi-de';
 import { videocorsoEn } from '../data/videocorsi-en';
 import { videocorsoEs } from '../data/videocorsi-es';
-interface Props { lingua: 'it' | 'en' | 'es' }
+interface Props { lingua: 'it' | 'en' | 'es' | 'de' }
 const { lingua } = Astro.props;
 const es = lingua === 'es';
+const de = lingua === 'de';
 const en = lingua === 'en';
-const pref = en ? "/en" : es ? '/es' : '';
-const VIDEOCORSI = en ? originali.map(videocorsoEn) : es ? originali.map(videocorsoEs) : originali;
-const titolo = en ? "Video courses" : es ? 'Cursos en vídeo' : 'Videocorsi';
+const pref = de ? "/de" : en ? "/en" : es ? '/es' : '';
+const VIDEOCORSI = de ? originali.map(videocorsoDe) : en ? originali.map(videocorsoEn) : es ? originali.map(videocorsoEs) : originali;
+const titolo = de ? "Videokurse" : en ? "Video courses" : es ? 'Cursos en vídeo' : 'Videocorsi';
 const schema = [{
   '@type': 'ItemList',
-  name: en ? "Video courses by Carmine Tornincasa" : es ? 'Cursos en vídeo de Carmine Tornincasa' : 'Videocorsi di Carmine Tornincasa',
+  name: de ? "Videokurse von Carmine Tornincasa" : en ? "Video courses by Carmine Tornincasa" : es ? 'Cursos en vídeo de Carmine Tornincasa' : 'Videocorsi di Carmine Tornincasa',
   itemListElement: VIDEOCORSI.map((v, i) => ({
     '@type': 'ListItem', position: i + 1, url: `${SITO}${pref}/videocorsi/${v.slug}`, name: v.titolo,
   })),
 }];
 ---
-<Base lingua={lingua} titolo={titolo} percorso={[{ titolo }]} descrizione={en ? "Mathematical Analysis 1 and 2, General Mathematics and Algebra. Italian videos and PDFs, plus access to theory and exercises in English." : es ? "Cursos de Análisis 1 y 2, Matemáticas generales y Álgebra. Vídeos y PDF en italiano, con acceso a la teoría y los ejercicios de la web en español." : "Videocorsi completi di Analisi 1, Analisi 2, Matematica generale e Algebra, con video e PDF di ogni lezione. L'acquisto sblocca in automatico le materie collegate del sito."} seo={{ schema }}>
+<Base lingua={lingua} titolo={titolo} percorso={[{ titolo }]} descrizione={de ? "Analysis I und II, Mathematik für Wirtschaftswissenschaften und Algebra. Videos und PDFs auf Italienisch sowie Zugang zu Theorie und Aufgaben auf Deutsch." : en ? "Mathematical Analysis 1 and 2, General Mathematics and Algebra. Italian videos and PDFs, plus access to theory and exercises in English." : es ? "Cursos de Análisis 1 y 2, Matemáticas generales y Álgebra. Vídeos y PDF en italiano, con acceso a la teoría y los ejercicios de la web en español." : "Videocorsi completi di Analisi 1, Analisi 2, Matematica generale e Algebra, con video e PDF di ogni lezione. L'acquisto sblocca in automatico le materie collegate del sito."} seo={{ schema }}>
   <p class="sopratitolo">{titolo}</p>
-  <h1>{en ? "Carmine’s video courses" : es ? "Los cursos en vídeo de Carmine" : "I videocorsi di Carmine"}</h1>
-  <p class="sommario">{en ? <>Study at your own pace with recorded lessons in Italian, organised by topic. Each lesson lasts about {MINUTI_LEZIONE} minutes and comes with a PDF in Italian.</> : es ? <>Clases grabadas en italiano, organizadas por temas para que estudies a tu ritmo. Cada clase dura unos {MINUTI_LEZIONE} minutos e incluye un PDF en italiano.</> : <>Le lezioni complete dei corsi, registrate e divise per argomento, da seguire con i tuoi tempi. Ogni lezione dura circa {MINUTI_LEZIONE} minuti e ha il suo PDF.</>}</p>
+  <h1>{de ? "Carmines Videokurse" : en ? "Carmine’s video courses" : es ? "Los cursos en vídeo de Carmine" : "I videocorsi di Carmine"}</h1>
+  <p class="sommario">{de ? <>Lerne in deinem eigenen Tempo mit thematisch geordneten Unterrichtsaufzeichnungen auf Italienisch. Jede Lektion dauert etwa {MINUTI_LEZIONE} Minuten und enthält ein PDF auf Italienisch.</> : en ? <>Study at your own pace with recorded lessons in Italian, organised by topic. Each lesson lasts about {MINUTI_LEZIONE} minutes and comes with a PDF in Italian.</> : es ? <>Clases grabadas en italiano, organizadas por temas para que estudies a tu ritmo. Cada clase dura unos {MINUTI_LEZIONE} minutos e incluye un PDF en italiano.</> : <>Le lezioni complete dei corsi, registrate e divise per argomento, da seguire con i tuoi tempi. Ogni lezione dura circa {MINUTI_LEZIONE} minuti e ha il suo PDF.</>}</p>
 
   <div class="vantaggio-video">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
-    <p>{en ? <><strong>Each course unlocks the corresponding subjects on this site.</strong> You get access to theory, worked examples and practice exercises in English at no extra cost.</> : es ? <><strong>Con cada curso se desbloquean las asignaturas correspondientes de la web.</strong> Tendrás acceso a la teoría, los ejercicios resueltos y los ejercicios de práctica en español, sin coste adicional.</> : <><strong>Con ogni videocorso le materie collegate del sito si sbloccano in automatico</strong> nel tuo account: teoria completa, esercizi svolti passo per passo ed esercizi con la soluzione, senza costi aggiuntivi. Su ogni corso è indicato quanto risparmi di materiale didattico.</>}</p>
+    <p>{de ? <><strong>Jeder Kurs schaltet die zugehörigen Fächer auf dieser Website frei.</strong> Du erhältst ohne Aufpreis Zugriff auf Theorie, gelöste Aufgaben und Übungsaufgaben auf Deutsch.</> : en ? <><strong>Each course unlocks the corresponding subjects on this site.</strong> You get access to theory, worked examples and practice exercises in English at no extra cost.</> : es ? <><strong>Con cada curso se desbloquean las asignaturas correspondientes de la web.</strong> Tendrás acceso a la teoría, los ejercicios resueltos y los ejercicios de práctica en español, sin coste adicional.</> : <><strong>Con ogni videocorso le materie collegate del sito si sbloccano in automatico</strong> nel tuo account: teoria completa, esercizi svolti passo per passo ed esercizi con la soluzione, senza costi aggiuntivi. Su ogni corso è indicato quanto risparmi di materiale didattico.</>}</p>
   </div>
 
   <ul class="elenco-video">
-    {VIDEOCORSI.map((v) => <li><SchedaVideocorso en={en} es={es} v={v} /></li>)}
+    {VIDEOCORSI.map((v) => <li><SchedaVideocorso en={en} de={de} es={es} v={v} /></li>)}
   </ul>
 
-  <h2>{en ? "How it works" : es ? "Cómo funciona" : "Come funziona"}</h2>
+  <h2>{de ? "So funktioniert es" : en ? "How it works" : es ? "Cómo funciona" : "Come funziona"}</h2>
   <ol class="passi-video">
-    {en ? <><li><strong>Choose a course</strong> and create a free account or sign in.</li>
+    {de ? <><li><strong>Wähle einen Kurs aus</strong> und erstelle ein kostenloses Konto oder melde dich an.</li><li><strong>Zahle einmalig</strong> mit einer der bei Stripe angebotenen Zahlungsarten. Du erhältst eine Bestätigung per E-Mail.</li><li><strong>Öffne dein Konto.</strong> Dort findest du den Link zum Kursordner und deine freigeschalteten Fächer.</li><li><strong>Öffne den Ordner und fordere den Zugriff</strong> mit der E-Mail-Adresse deines Kontos an. Carmine bestätigt die Anfrage so bald wie möglich.</li></> : en ? <><li><strong>Choose a course</strong> and create a free account or sign in.</li>
     <li><strong>Pay once</strong> using one of the methods offered by Stripe. You’ll receive a confirmation email.</li>
     <li><strong>Open your account</strong> to find the link to the course folder and your unlocked subjects.</li>
     <li><strong>Open the folder and request access</strong> using the email address on your account. Carmine will approve your request as soon as possible.</li></> : es ? <><li><strong>Elige un curso</strong> y crea una cuenta gratuita o inicia sesión.</li>
@@ -51,17 +53,17 @@ const schema = [{
   </>}</ol>
 
   <div class="prova-video">
-    <p>{en ? <><strong>Course requirements vary between universities.</strong> Before you buy, ask Carmine whether this course covers your exam syllabus.</> : es ? <><strong>El temario cambia según la universidad.</strong> Antes de comprar, puedes preguntar a Carmine si el curso cubre el contenido de tu examen.</> : <><strong>Il programma cambia da un'università all'altra.</strong> Prima di comprare puoi scrivere a Carmine per verificare che il corso copra quello del tuo esame.</>}</p>
-    <a class="bottone-secondario" href={en ? 'https://wa.me/393885680393?text=' + encodeURIComponent('Hi Carmine, I’d like to learn more about the video courses.') : es ? 'https://wa.me/393885680393?text=' + encodeURIComponent('Hola, Carmine. Me gustaría recibir información sobre los cursos en vídeo.') : 'https://wa.me/393885680393?text=Ciao%20Carmine%2C%20vorrei%20informazioni%20sui%20videocorsi'} target="_blank" rel="noopener">{en ? "Message Carmine on WhatsApp" : es ? "Escribe a Carmine por WhatsApp" : "Scrivi a Carmine su WhatsApp"}</a>
+    <p>{de ? <><strong>Die Anforderungen unterscheiden sich je nach Universität.</strong> Frag Carmine vor dem Kauf, ob der Videokurs deinen Prüfungsstoff abdeckt.</> : en ? <><strong>Course requirements vary between universities.</strong> Before you buy, ask Carmine whether this course covers your exam syllabus.</> : es ? <><strong>El temario cambia según la universidad.</strong> Antes de comprar, puedes preguntar a Carmine si el curso cubre el contenido de tu examen.</> : <><strong>Il programma cambia da un'università all'altra.</strong> Prima di comprare puoi scrivere a Carmine per verificare che il corso copra quello del tuo esame.</>}</p>
+    <a class="bottone-secondario" href={de ? 'https://wa.me/393885680393?text=' + encodeURIComponent('Hallo Carmine, ich möchte mehr über die Videokurse erfahren.') : en ? 'https://wa.me/393885680393?text=' + encodeURIComponent('Hi Carmine, I’d like to learn more about the video courses.') : es ? 'https://wa.me/393885680393?text=' + encodeURIComponent('Hola, Carmine. Me gustaría recibir información sobre los cursos en vídeo.') : 'https://wa.me/393885680393?text=Ciao%20Carmine%2C%20vorrei%20informazioni%20sui%20videocorsi'} target="_blank" rel="noopener">{de ? "Carmine auf WhatsApp schreiben" : en ? "Message Carmine on WhatsApp" : es ? "Escribe a Carmine por WhatsApp" : "Scrivi a Carmine su WhatsApp"}</a>
   </div>
 
-  <h2>{en ? "Live group courses in Italian" : es ? "Clases en grupo en directo (en italiano)" : "Corsi di gruppo dal vivo"}</h2>
+  <h2>{de ? "Live-Gruppenkurse auf Italienisch" : en ? "Live group courses in Italian" : es ? "Clases en grupo en directo (en italiano)" : "Corsi di gruppo dal vivo"}</h2>
   <ul class="griglia-materie">
     <li style="--accento: #8a6d3b">
-      <a href={en ? "/en/corsi-di-gruppo" : es ? '/es/corsi-di-gruppo' : '/corsi-di-gruppo'}>
-        <h3>{en ? "Live group courses in Italian" : es ? "Clases en grupo en directo (en italiano)" : "Corsi di gruppo dal vivo"}</h3>
-        <p>{en ? "Online classes with recordings of each session. You can send past papers while the group is forming." : es ? "Clases en línea con grabación de cada sesión. Mientras se forma el grupo, puedes enviar modelos de examen." : "Lezioni online in gruppo, con le registrazioni di ogni incontro. Ci si iscrive e si aspetta che il gruppo si formi; nel frattempo si inviano le tracce d’esame."}</p>
-        <span class="conteggio">{en ? "Registration open" : es ? "Inscripción abierta" : "Iscrizioni aperte"}</span>
+      <a href={de ? "/de/corsi-di-gruppo" : en ? "/en/corsi-di-gruppo" : es ? '/es/corsi-di-gruppo' : '/corsi-di-gruppo'}>
+        <h3>{de ? "Live-Gruppenkurse auf Italienisch" : en ? "Live group courses in Italian" : es ? "Clases en grupo en directo (en italiano)" : "Corsi di gruppo dal vivo"}</h3>
+        <p>{de ? "Online-Unterricht mit Aufzeichnung jeder Stunde. Während sich die Gruppe bildet, kannst du frühere Klausuren einsenden." : en ? "Online classes with recordings of each session. You can send past papers while the group is forming." : es ? "Clases en línea con grabación de cada sesión. Mientras se forma el grupo, puedes enviar modelos de examen." : "Lezioni online in gruppo, con le registrazioni di ogni incontro. Ci si iscrive e si aspetta che il gruppo si formi; nel frattempo si inviano le tracce d’esame."}</p>
+        <span class="conteggio">{de ? "Anmeldung geöffnet" : en ? "Registration open" : es ? "Inscripción abierta" : "Iscrizioni aperte"}</span>
       </a>
     </li>
   </ul>

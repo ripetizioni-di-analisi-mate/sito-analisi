@@ -15,19 +15,19 @@ import { CATEGORIE_POST, POST_PDF, POST_IN_ATTESA, PAGINA_POST, PROFILO_INSTAGRA
 import { url } from '../lib/url';
 import { TESTI_POST } from '../data/post-instagram-lingue';
 
-interface Props { lingua: 'it' | 'en' | 'es' }
+interface Props { lingua: 'it' | 'en' | 'es' | 'de' }
 const { lingua } = Astro.props;
 const pref = lingua === 'it' ? '' : '/' + lingua;
-const t = (it: string, en: string, es: string) => lingua === 'en' ? en : lingua === 'es' ? es : it;
-const nomi: Record<(typeof CATEGORIE_POST)[number], [string, string]> = {
-  'Liceo': ['Secondary school', 'Secundaria'],
-  'Analisi 1': ['Calculus 1', 'Cálculo I'],
-  'Analisi 2': ['Calculus 2', 'Cálculo II'],
-  'Algebra e geometria': ['Algebra and geometry', 'Álgebra y geometría'],
-  'Fisica': ['Physics', 'Física'],
-  'Statistica': ['Statistics', 'Estadística'],
-  'Concorsi e test': ['Entrance exams', 'Oposiciones y pruebas'],
-  'Metodo di studio': ['Study skills', 'Técnicas de estudio'],
+const t = (it: string, en: string, es: string, de: string) => lingua === 'de' ? de : lingua === 'en' ? en : lingua === 'es' ? es : it;
+const nomi: Record<(typeof CATEGORIE_POST)[number], [string, string, string]> = {
+  'Liceo': ['Secondary school', 'Secundaria', 'Oberstufe'],
+  'Analisi 1': ['Calculus 1', 'Cálculo I', 'Analysis I'],
+  'Analisi 2': ['Calculus 2', 'Cálculo II', 'Analysis II'],
+  'Algebra e geometria': ['Algebra and geometry', 'Álgebra y geometría', 'Algebra und Geometrie'],
+  'Fisica': ['Physics', 'Física', 'Physik'],
+  'Statistica': ['Statistics', 'Estadística', 'Statistik'],
+  'Concorsi e test': ['Entrance exams', 'Oposiciones y pruebas', 'Auswahl- und Aufnahmetests'],
+  'Metodo di studio': ['Study skills', 'Técnicas de estudio', 'Lernmethoden'],
 };
 const categoria = (c: keyof typeof nomi) => t(c, ...nomi[c]);
 const scheda = <T extends {slug: string; titolo: string; descrizione: string}>(p: T) => {
@@ -35,7 +35,7 @@ const scheda = <T extends {slug: string; titolo: string; descrizione: string}>(p
   return traduzione ? { ...p, titolo: traduzione[0], descrizione: traduzione[1] } : p;
 };
 const data = (iso: string) => lingua === 'it' ? dataPost(iso)
-  : new Intl.DateTimeFormat(lingua === 'en' ? 'en-GB' : 'es-ES', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
+  : new Intl.DateTimeFormat(lingua === 'de' ? 'de-DE' : lingua === 'en' ? 'en-GB' : 'es-ES', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
 
 
 const post = POST_PDF.map(scheda).sort((a, b) => b.data.localeCompare(a.data));
@@ -45,40 +45,40 @@ const pagineTotali = post.reduce((n, p) => n + p.pagine, 0);
 const dopo = (slug: string) => encodeURIComponent(`${pref}${PAGINA_POST}#${slug}`);
 ---
 <Base
-  titolo={t('PDF dei post di Instagram: formulari, teoria e compiti svolti', 'Instagram PDFs, formula sheets and solved exams', 'PDF de Instagram, formularios y exámenes resueltos')}
-  descrizione={t(`I ${post.length} caroselli pubblicati su Instagram da Ripetizioni di Analisi in PDF: formulari, teoria, esercizi e compiti d'esame svolti, tutti da scaricare gratis con un account.`, `Browse ${post.length} Instagram posts with formula sheets, theory, exercises and exam solutions. The original PDFs are in Italian unless marked otherwise.`, `Consulta ${post.length} publicaciones de Instagram con formularios, teoría, ejercicios y exámenes resueltos. Los PDF están en italiano salvo indicación contraria.`)}
+  titolo={t('PDF dei post di Instagram: formulari, teoria e compiti svolti', 'Instagram PDFs, formula sheets and solved exams', 'PDF de Instagram, formularios y exámenes resueltos', "Instagram-PDFs, Formelsammlungen und gelöste Klausuren")}
+  descrizione={t(`I ${post.length} caroselli pubblicati su Instagram da Ripetizioni di Analisi in PDF: formulari, teoria, esercizi e compiti d'esame svolti, tutti da scaricare gratis con un account.`, `Browse ${post.length} Instagram posts with formula sheets, theory, exercises and exam solutions. The original PDFs are in Italian unless marked otherwise.`, `Consulta ${post.length} publicaciones de Instagram con formularios, teoría, ejercicios y exámenes resueltos. Los PDF están en italiano salvo indicación contraria.`, `Entdecke ${post.length} Instagram-Beiträge mit Formelsammlungen, Theorie, Aufgaben und Klausurlösungen. Die Original-PDFs sind auf Italienisch, sofern nicht anders angegeben.`)}
   lingua={lingua}
-  percorso={[{ titolo: t('Gratis', 'Free resources', 'Gratis'), href: pref + '/gratis' }, { titolo: t('PDF dei post', 'Instagram PDFs', 'PDF de Instagram') }]}
+  percorso={[{ titolo: t('Gratis', 'Free resources', 'Gratis', "Kostenlose Lernmaterialien"), href: pref + '/gratis' }, { titolo: t('PDF dei post', 'Instagram PDFs', 'PDF de Instagram', "Instagram-PDFs") }]}
 >
-  <p class="sopratitolo">{t("Gratis con un account", "Free with an account", "Gratis con una cuenta")}</p>
-  <h1>{t("PDF dei post di Instagram", "Instagram posts in PDF", "Publicaciones de Instagram en PDF")}</h1>
-  <p class="sommario">{t("I caroselli pubblicati su ", "Original images and PDFs are in Italian unless marked otherwise. Browse our posts on ", "Las imágenes y los PDF originales están en italiano salvo indicación contraria. Consulta nuestras publicaciones en ")}<a href="https://www.instagram.com/ripetizioni_di_analisi_mate/" rel="noopener">Instagram</a>{t(", ciascuno in un PDF da salvare o stampare: ", " and save or print each one as a PDF. ", " y guarda o imprime cada una en PDF. ")}<span data-pp-n>{post.length}</span> {t("post", "posts", "publicaciones")}, <span data-pp-pagine>{pagineTotali}</span> {t("pagine", "pages", "páginas")}. <span class="pp-solo-libero" data-pp-libero>{t("Con l’account gratuito si scaricano tutti.", "Download them all with a free account.", "Descárgalos todos con una cuenta gratuita.")}</span><span class="pp-solo-ig">{t("Per scaricare un PDF: segui la pagina Instagram e commenta sotto il suo post. Se hai fatto un acquisto sul sito, li puoi avere tutti subito.", "Follow the Instagram page and comment on the relevant post to download its PDF. If you have made a purchase on the site, you can download them all immediately.", "Sigue la página de Instagram y comenta la publicación para descargar su PDF. Si has comprado en el sitio, puedes descargarlos todos de inmediato.")}</span></p>
+  <p class="sopratitolo">{t("Gratis con un account", "Free with an account", "Gratis con una cuenta", "Kostenlos mit Konto")}</p>
+  <h1>{t("PDF dei post di Instagram", "Instagram posts in PDF", "Publicaciones de Instagram en PDF", "Instagram-Beiträge als PDF")}</h1>
+  <p class="sommario">{t("I caroselli pubblicati su ", "Original images and PDFs are in Italian unless marked otherwise. Browse our posts on ", "Las imágenes y los PDF originales están en italiano salvo indicación contraria. Consulta nuestras publicaciones en ", "Die Originalbilder und PDFs sind auf Italienisch, sofern nicht anders angegeben. Durchstöbere unsere Beiträge auf ")}<a href="https://www.instagram.com/ripetizioni_di_analisi_mate/" rel="noopener">Instagram</a>{t(", ciascuno in un PDF da salvare o stampare: ", " and save or print each one as a PDF. ", " y guarda o imprime cada una en PDF. ", " und speichere oder drucke sie als PDF. ")}<span data-pp-n>{post.length}</span> {t("post", "posts", "publicaciones", "Beiträge")}, <span data-pp-pagine>{pagineTotali}</span> {t("pagine", "pages", "páginas", "Seiten")}. <span class="pp-solo-libero" data-pp-libero>{t("Con l’account gratuito si scaricano tutti.", "Download them all with a free account.", "Descárgalos todos con una cuenta gratuita.", "Lade alle Beiträge mit einem kostenlosen Konto herunter.")}</span><span class="pp-solo-ig">{t("Per scaricare un PDF: segui la pagina Instagram e commenta sotto il suo post. Se hai fatto un acquisto sul sito, li puoi avere tutti subito.", "Follow the Instagram page and comment on the relevant post to download its PDF. If you have made a purchase on the site, you can download them all immediately.", "Sigue la página de Instagram y comenta la publicación para descargar su PDF. Si has comprado en el sitio, puedes descargarlos todos de inmediato.", "Folge der Instagram-Seite und kommentiere den jeweiligen Beitrag, um die PDF-Datei herunterzuladen. Hast du bereits etwas auf der Website gekauft, kannst du sofort alle PDFs herunterladen.")}</span></p>
 
   <section class="pp-ig" data-pp-collega hidden>
-    <h2>{t("Collega il tuo Instagram", "Connect your Instagram profile", "Vincula tu perfil de Instagram")}</h2>
-    <p class="pp-ig-nota">{t("Si fa una volta sola. Poi il sito riconosce da solo se segui la pagina e se hai commentato il post.", "You only need to connect once. We can then check whether you follow the page and have commented on the post.", "Solo tienes que hacerlo una vez. Así podremos comprobar si sigues la página y has comentado la publicación.")}</p>
+    <h2>{t("Collega il tuo Instagram", "Connect your Instagram profile", "Vincula tu perfil de Instagram", "Instagram-Profil verknüpfen")}</h2>
+    <p class="pp-ig-nota">{t("Si fa una volta sola. Poi il sito riconosce da solo se segui la pagina e se hai commentato il post.", "You only need to connect once. We can then check whether you follow the page and have commented on the post.", "Solo tienes que hacerlo una vez. Así podremos comprobar si sigues la página y has comentado la publicación.", "Du musst dein Profil nur einmal verknüpfen. So können wir prüfen, ob du der Seite folgst und den Beitrag kommentiert hast.")}</p>
     <ol class="pp-passi">
-      <li><span>{t("Segui ", "Follow ", "Sigue a ")}<a href={`https://www.instagram.com/${PROFILO_INSTAGRAM}/`} target="_blank" rel="noopener">@{PROFILO_INSTAGRAM}</a>.</span></li>
+      <li><span>{t("Segui ", "Follow ", "Sigue a ", "Folge ")}<a href={`https://www.instagram.com/${PROFILO_INSTAGRAM}/`} target="_blank" rel="noopener">@{PROFILO_INSTAGRAM}</a>.</span></li>
       <li>
-        <span>{t("Manda questo codice in DM alla pagina:", "Send this code to the page by direct message.", "Envía este código a la página por mensaje directo.")}</span>
-        <span class="pp-codice-riga"><strong class="pp-codice" data-pp-codice>RDA-·····</strong><button type="button" class="pp-tasto-2" data-pp-copia>{t("Copia", "Copy", "Copiar")}</button><a class="pp-tasto-2" href={`https://ig.me/m/${PROFILO_INSTAGRAM}`} target="_blank" rel="noopener">{t("Apri la chat", "Open chat", "Abrir el chat")}</a></span>
+        <span>{t("Manda questo codice in DM alla pagina:", "Send this code to the page by direct message.", "Envía este código a la página por mensaje directo.", "Sende diesen Code als Direktnachricht an die Seite.")}</span>
+        <span class="pp-codice-riga"><strong class="pp-codice" data-pp-codice>RDA-·····</strong><button type="button" class="pp-tasto-2" data-pp-copia>{t("Copia", "Copy", "Copiar", "Kopieren")}</button><a class="pp-tasto-2" href={`https://ig.me/m/${PROFILO_INSTAGRAM}`} target="_blank" rel="noopener">{t("Apri la chat", "Open chat", "Abrir el chat", "Chat öffnen")}</a></span>
       </li>
-      <li><button type="button" class="pp-tasto" data-pp-fatto>{t("Ho inviato il codice", "I’ve sent the code", "Ya he enviado el código")}</button></li>
+      <li><button type="button" class="pp-tasto" data-pp-fatto>{t("Ho inviato il codice", "I’ve sent the code", "Ya he enviado el código", "Ich habe den Code gesendet")}</button></li>
     </ol>
     <p class="pp-esito" data-pp-esito role="status" hidden></p>
   </section>
-  <p class="pp-ig-ok" data-pp-collegato hidden><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg><span>{t("Instagram collegato: ", "Connected profile · ", "Perfil vinculado · ")}<b data-pp-utente></b></span><button type="button" data-pp-scollega>{t("Cambia profilo", "Change profile", "Cambiar perfil")}</button></p>
+  <p class="pp-ig-ok" data-pp-collegato hidden><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg><span>{t("Instagram collegato: ", "Connected profile · ", "Perfil vinculado · ", "Verknüpftes Profil · ")}<b data-pp-utente></b></span><button type="button" data-pp-scollega>{t("Cambia profilo", "Change profile", "Cambiar perfil", "Profil ändern")}</button></p>
 
   <div class="pp-accesso solo-ospiti">
-    <p><span class="pp-solo-libero">{t("Con un account gratuito si scaricano tutti i PDF dei post.", "Download all the PDFs with a free account.", "Descarga todos los PDF con una cuenta gratuita.")}</span><span class="pp-solo-ig">{t("Per scaricare i PDF serve un account gratuito, da collegare al tuo profilo Instagram.", "To download PDFs, create a free account and connect your Instagram profile.", "Para descargar los PDF, crea una cuenta gratuita y vincula tu perfil de Instagram.")}</span></p>
-    <a class="pp-crea" href={`${pref}/accedi?nuovo=1&dopo=${encodeURIComponent(pref + PAGINA_POST)}`}>{t("Crea un account gratuito", "Create a free account", "Crear una cuenta gratuita")}</a>
-    <a class="pp-accedi" href={`${pref}/accedi?dopo=${encodeURIComponent(pref + PAGINA_POST)}`}>{t("Accedi", "Sign in", "Iniciar sesión")}</a>
+    <p><span class="pp-solo-libero">{t("Con un account gratuito si scaricano tutti i PDF dei post.", "Download all the PDFs with a free account.", "Descarga todos los PDF con una cuenta gratuita.", "Mit einem kostenlosen Konto kannst du alle PDFs herunterladen.")}</span><span class="pp-solo-ig">{t("Per scaricare i PDF serve un account gratuito, da collegare al tuo profilo Instagram.", "To download PDFs, create a free account and connect your Instagram profile.", "Para descargar los PDF, crea una cuenta gratuita y vincula tu perfil de Instagram.", "Erstelle ein kostenloses Konto und verknüpfe dein Instagram-Profil, um PDFs herunterzuladen.")}</span></p>
+    <a class="pp-crea" href={`${pref}/accedi?nuovo=1&dopo=${encodeURIComponent(pref + PAGINA_POST)}`}>{t("Crea un account gratuito", "Create a free account", "Crear una cuenta gratuita", "Kostenloses Konto erstellen")}</a>
+    <a class="pp-accedi" href={`${pref}/accedi?dopo=${encodeURIComponent(pref + PAGINA_POST)}`}>{t("Accedi", "Sign in", "Iniciar sesión", "Anmelden")}</a>
   </div>
 
   <div class="pp-strumenti">
-    <input class="pp-cerca" type="search" placeholder={t("Cerca un post", "Search posts", "Buscar publicaciones")} aria-label={t("Cerca un post", "Search posts", "Buscar publicaciones")} data-pp-cerca />
-    <div class="pp-pillole" role="group" aria-label={t("Filtra per materia", "Filter by subject", "Filtrar por asignatura")}>
-      <button type="button" class="pp-pillola" aria-pressed="true" data-pp-cat="">{t("Tutti ", "All ", "Todas ")}<span>{post.length}</span></button>
+    <input class="pp-cerca" type="search" placeholder={t("Cerca un post", "Search posts", "Buscar publicaciones", "Beiträge durchsuchen")} aria-label={t("Cerca un post", "Search posts", "Buscar publicaciones", "Beiträge durchsuchen")} data-pp-cerca />
+    <div class="pp-pillole" role="group" aria-label={t("Filtra per materia", "Filter by subject", "Filtrar por asignatura", "Nach Fach filtern")}>
+      <button type="button" class="pp-pillola" aria-pressed="true" data-pp-cat="">{t("Tutti ", "All ", "Todas ", "Alle ")}<span>{post.length}</span></button>
       {categorie.map((c) => <button type="button" class="pp-pillola" aria-pressed="false" data-pp-cat={c.nome}>{categoria(c.nome)} <span>{c.n}</span></button>)}
     </div>
   </div>
@@ -91,10 +91,10 @@ const dopo = (slug: string) => encodeURIComponent(`${pref}${PAGINA_POST}#${slug}
           <p class="pp-cat">{categoria(p.categoria)}</p>
           <h2>{p.titolo}</h2>
           <p class="pp-descr">{p.descrizione}</p>
-          <p class="pp-dati">{p.pagine} {t("pagine","pages","páginas")} · {data(p.data)}</p>
-          <a class="pp-scarica solo-collegati" href={pdfPost(p.slug)}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg><span>{t("Scarica il PDF", "Download PDF", "Descargar el PDF")}</span></a>
+          <p class="pp-dati">{p.pagine} {t("pagine","pages","páginas", "Seiten")} · {data(p.data)}</p>
+          <a class="pp-scarica solo-collegati" href={pdfPost(p.slug)}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg><span>{t("Scarica il PDF", "Download PDF", "Descargar el PDF", "PDF herunterladen")}</span></a>
           <div class="pp-manca" data-pp-manca hidden></div>
-          <a class="pp-scarica solo-ospiti" href={`${pref}/accedi?nuovo=1&dopo=${dopo(p.slug)}`}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg>{t("Scarica il PDF", "Download PDF", "Descargar el PDF")}</a>
+          <a class="pp-scarica solo-ospiti" href={`${pref}/accedi?nuovo=1&dopo=${dopo(p.slug)}`}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg>{t("Scarica il PDF", "Download PDF", "Descargar el PDF", "PDF herunterladen")}</a>
         </div>
       </li>
     ))}
@@ -105,16 +105,16 @@ const dopo = (slug: string) => encodeURIComponent(`${pref}${PAGINA_POST}#${slug}
           <p class="pp-cat">{categoria(p.categoria)}</p>
           <h2>{p.titolo}</h2>
           <p class="pp-descr">{p.descrizione}</p>
-          <p class="pp-dati">{p.pagine} {t("pagine","pages","páginas")} · {data(p.data)}</p>
-          <a class="pp-scarica solo-collegati" href={pdfPost(p.slug)}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg><span>{t("Scarica il PDF", "Download PDF", "Descargar el PDF")}</span></a>
+          <p class="pp-dati">{p.pagine} {t("pagine","pages","páginas", "Seiten")} · {data(p.data)}</p>
+          <a class="pp-scarica solo-collegati" href={pdfPost(p.slug)}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg><span>{t("Scarica il PDF", "Download PDF", "Descargar el PDF", "PDF herunterladen")}</span></a>
           <div class="pp-manca" data-pp-manca hidden></div>
-          <a class="pp-scarica solo-ospiti" href={`${pref}/accedi?nuovo=1&dopo=${dopo(p.slug)}`}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg>{t("Scarica il PDF", "Download PDF", "Descargar el PDF")}</a>
+          <a class="pp-scarica solo-ospiti" href={`${pref}/accedi?nuovo=1&dopo=${dopo(p.slug)}`}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg>{t("Scarica il PDF", "Download PDF", "Descargar el PDF", "PDF herunterladen")}</a>
         </div>
       </li>
     ))}
   </ul>
-  <p class="pp-vuoto" data-pp-vuoto hidden>{t("Nessun post con queste parole.", "No posts match your search.", "No hay publicaciones que coincidan con tu búsqueda.")}</p>
-  <p class="pp-nota">{t("Sul sito ogni argomento è trattato con la teoria e gli esercizi svolti: ", "Explore theory and worked examples on the site · ", "Consulta la teoría y los ejercicios resueltos del sitio · ")}<a href={url(pref + '/materie')}>{t("tutte le materie", "all subjects", "todas las asignaturas")}</a> · <a href={url(pref + '/formulari')}>{t("formulari da leggere online", "online formula sheets", "formularios en línea")}</a>.</p>
+  <p class="pp-vuoto" data-pp-vuoto hidden>{t("Nessun post con queste parole.", "No posts match your search.", "No hay publicaciones que coincidan con tu búsqueda.", "Keine Beiträge zu deiner Suche gefunden.")}</p>
+  <p class="pp-nota">{t("Sul sito ogni argomento è trattato con la teoria e gli esercizi svolti: ", "Explore theory and worked examples on the site · ", "Consulta la teoría y los ejercicios resueltos del sitio · ", "Entdecke Theorie und gelöste Aufgaben auf der Website · ")}<a href={url(pref + '/materie')}>{t("tutte le materie", "all subjects", "todas las asignaturas", "Alle Fächer")}</a> · <a href={url(pref + '/formulari')}>{t("formulari da leggere online", "online formula sheets", "formularios en línea", "Formelsammlungen online")}</a>.</p>
 </Base>
 
 <script>
@@ -157,8 +157,8 @@ const dopo = (slug: string) => encodeURIComponent(`${pref}${PAGINA_POST}#${slug}
   // Collegamento con Instagram (worker/pdf-post.mjs): attivo solo se il sito risponde modo = 'instagram'.
   (() => {
     const radice = document.documentElement;
-    const pref = radice.lang === 'en' ? '/en' : radice.lang === 'es' ? '/es' : '';
-    const t = (it, en, es) => radice.lang === 'en' ? en : radice.lang === 'es' ? es : it;
+    const pref = radice.lang === 'de' ? '/de' : radice.lang === 'en' ? '/en' : radice.lang === 'es' ? '/es' : '';
+    const t = (it, en, es, de) => radice.lang === 'de' ? de : radice.lang === 'en' ? en : radice.lang === 'es' ? es : it;
     const collega = document.querySelector('[data-pp-collega]');
     const collegato = document.querySelector('[data-pp-collegato]');
     if (!collega || !collegato) return;
@@ -192,7 +192,7 @@ const dopo = (slug: string) => encodeURIComponent(`${pref}${PAGINA_POST}#${slug}
       radice.classList.toggle('pp-instagram', Boolean(stato && stato.modo === 'instagram' && !stato.tutti));
       // chi ha una materia nell'account scarica tutto senza follow né commento (13/12/2026)
       const libero = document.querySelector('[data-pp-libero]');
-      if (libero && stato && stato.acquisto) libero.textContent = t("Hai fatto un acquisto sul sito: li puoi avere tutti subito.", "You have already made a purchase on the site, so all PDFs are available now.", "Como ya has comprado en el sitio, puedes descargar todos los PDF ahora mismo.");
+      if (libero && stato && stato.acquisto) libero.textContent = t("Hai fatto un acquisto sul sito: li puoi avere tutti subito.", "You have already made a purchase on the site, so all PDFs are available now.", "Como ya has comprado en el sitio, puedes descargar todos los PDF ahora mismo.", "Du hast bereits etwas auf der Website gekauft und kannst daher sofort alle PDFs herunterladen.");
       collega.hidden = !(serve && !stato.instagram);
       collegato.hidden = !(serve && stato.instagram);
       if (serve && stato.instagram) collegato.querySelector('[data-pp-utente]').textContent = '@' + stato.instagram;
@@ -201,9 +201,9 @@ const dopo = (slug: string) => encodeURIComponent(`${pref}${PAGINA_POST}#${slug}
     const leggi = async () => { try { stato = await chiedi('/api/post-pdf'); } catch { stato = null; } mostra(); };
 
     const TESTI = {
-      segui: [t("Segui la pagina Instagram", "Follow the Instagram page", "Sigue la página de Instagram"), t("Apri il profilo", "Open profile", "Abrir el perfil")],
-      commento: [t("Commenta sotto il post", "Comment on the post", "Comenta la publicación"), t("Apri il post", "Open post", "Abrir la publicación")],
-      sito: [t("Iscriviti al sito", "Sign up on the site", "Regístrate en el sitio")],
+      segui: [t("Segui la pagina Instagram", "Follow the Instagram page", "Sigue la página de Instagram", "Folge der Instagram-Seite"), t("Apri il profilo", "Open profile", "Abrir el perfil", "Profil öffnen")],
+      commento: [t("Commenta sotto il post", "Comment on the post", "Comenta la publicación", "Kommentiere den Beitrag"), t("Apri il post", "Open post", "Abrir la publicación", "Beitrag öffnen")],
+      sito: [t("Iscriviti al sito", "Sign up on the site", "Regístrate en el sitio", "Registriere dich auf der Website")],
     };
     const pannello = (voce, manca, errore) => {
       const p = voce.querySelector('[data-pp-manca]');
@@ -212,10 +212,10 @@ const dopo = (slug: string) => encodeURIComponent(`${pref}${PAGINA_POST}#${slug}
       const titolo = document.createElement('p');
       titolo.className = 'pp-manca-titolo';
       if (errore) {
-        titolo.textContent = errore === 'troppi' ? t("Troppi controlli per oggi. Riprova domani.", "You’ve reached the daily check limit. Try again tomorrow.", "Has alcanzado el límite diario de comprobaciones. Vuelve a intentarlo mañana.") : t("Instagram non risponde in questo momento. Riprova fra poco.", "Instagram is not responding. Please try again shortly.", "Instagram no responde. Vuelve a intentarlo en unos instantes.");
+        titolo.textContent = errore === 'troppi' ? t("Troppi controlli per oggi. Riprova domani.", "You’ve reached the daily check limit. Try again tomorrow.", "Has alcanzado el límite diario de comprobaciones. Vuelve a intentarlo mañana.", "Du hast das Tageslimit für Überprüfungen erreicht. Bitte versuche es morgen erneut.") : t("Instagram non risponde in questo momento. Riprova fra poco.", "Instagram is not responding. Please try again shortly.", "Instagram no responde. Vuelve a intentarlo en unos instantes.", "Instagram antwortet gerade nicht. Bitte versuche es später erneut.");
         p.append(titolo);
       } else {
-        titolo.textContent = t("Per scaricare questo PDF:", "Steps to download this PDF", "Pasos para descargar este PDF");
+        titolo.textContent = t("Per scaricare questo PDF:", "Steps to download this PDF", "Pasos para descargar este PDF", "So lädst du dieses PDF herunter");
         const elenco = document.createElement('ul');
         // «Iscriviti al sito» è sempre fatto: il riquadro compare solo a chi ha già l'account.
         for (const chiave of ['segui', 'commento', 'sito']) {
@@ -236,14 +236,14 @@ const dopo = (slug: string) => encodeURIComponent(`${pref}${PAGINA_POST}#${slug}
         p.append(titolo, elenco);
       }
       const riprova = document.createElement('button');
-      riprova.type = 'button'; riprova.className = 'pp-tasto'; riprova.textContent = errore ? t("Riprova", "Try again", "Volver a intentarlo") : t("Fatto, scarica il PDF", "Done, download the PDF", "Listo, descargar el PDF");
+      riprova.type = 'button'; riprova.className = 'pp-tasto'; riprova.textContent = errore ? t("Riprova", "Try again", "Volver a intentarlo", "Erneut versuchen") : t("Fatto, scarica il PDF", "Done, download the PDF", "Listo, descargar el PDF", "Erledigt, PDF herunterladen");
       riprova.addEventListener('click', () => scarica(voce, riprova));
       p.append(riprova);
       p.hidden = false;
     };
     const versoCollegamento = (voce) => {
       inAttesa = voce.id;
-      dici(t("Collega prima il tuo profilo Instagram: dopo, il PDF parte da solo.", "Connect your Instagram profile first. The download will start automatically.", "Primero vincula tu perfil de Instagram. La descarga comenzará automáticamente."), '');
+      dici(t("Collega prima il tuo profilo Instagram: dopo, il PDF parte da solo.", "Connect your Instagram profile first. The download will start automatically.", "Primero vincula tu perfil de Instagram. La descarga comenzará automáticamente.", "Verknüpfe zuerst dein Instagram-Profil. Der Download startet automatisch."), '');
       collega.scrollIntoView({ block: 'center', behavior: 'smooth' });
     };
     async function scarica(voce, tasto) {
@@ -265,11 +265,11 @@ const dopo = (slug: string) => encodeURIComponent(`${pref}${PAGINA_POST}#${slug}
     });
 
     collega.querySelector('[data-pp-copia]').addEventListener('click', async (e) => {
-      try { await navigator.clipboard.writeText(stato.codice || ''); e.currentTarget.textContent = t("Copiato", "Copied", "Copiado"); } catch {}
+      try { await navigator.clipboard.writeText(stato.codice || ''); e.currentTarget.textContent = t("Copiato", "Copied", "Copiado", "Kopiert"); } catch {}
     });
     fatto.addEventListener('click', async () => {
       fatto.disabled = true;
-      dici(t("Cerco il tuo messaggio…", "Looking for your message…", "Buscando tu mensaje…"), '');
+      dici(t("Cerco il tuo messaggio…", "Looking for your message…", "Buscando tu mensaje…", "Deine Nachricht wird gesucht…"), '');
       try {
         const r = await chiedi('/api/post-pdf/collega', {});
         if (r.ok) {
@@ -279,12 +279,12 @@ const dopo = (slug: string) => encodeURIComponent(`${pref}${PAGINA_POST}#${slug}
           if (voce) scarica(voce, null);
         } else {
           dici({
-            'non-trovato': t("Il messaggio con il codice non è ancora arrivato. Controlla di averlo inviato alla pagina e riprova fra qualche secondo.", "The message with your code hasn’t arrived yet. Check you sent it to the page and try again in a few seconds.", "El mensaje con el código aún no ha llegado. Comprueba que lo hayas enviado a la página y vuelve a intentarlo en unos segundos."),
-            altro: t("Questo profilo Instagram è già collegato a un altro account del sito.", "This Instagram profile is already linked to another account on the site.", "Este perfil de Instagram ya está vinculado a otra cuenta del sitio."),
-            troppi: t("Troppi tentativi per oggi. Riprova domani.", "Too many attempts today. Please try again tomorrow.", "Demasiados intentos hoy. Vuelve a intentarlo mañana."),
-          }[r.errore] || t("Instagram non risponde in questo momento. Riprova fra poco.", "Instagram is not responding. Please try again shortly.", "Instagram no responde. Vuelve a intentarlo en unos instantes."), 'errore');
+            'non-trovato': t("Il messaggio con il codice non è ancora arrivato. Controlla di averlo inviato alla pagina e riprova fra qualche secondo.", "The message with your code hasn’t arrived yet. Check you sent it to the page and try again in a few seconds.", "El mensaje con el código aún no ha llegado. Comprueba que lo hayas enviado a la página y vuelve a intentarlo en unos segundos.", "Die Nachricht mit deinem Code ist noch nicht angekommen. Prüfe, ob du sie an die richtige Seite gesendet hast, und versuche es in ein paar Sekunden erneut."),
+            altro: t("Questo profilo Instagram è già collegato a un altro account del sito.", "This Instagram profile is already linked to another account on the site.", "Este perfil de Instagram ya está vinculado a otra cuenta del sitio.", "Dieses Instagram-Profil ist bereits mit einem anderen Konto auf der Website verknüpft."),
+            troppi: t("Troppi tentativi per oggi. Riprova domani.", "Too many attempts today. Please try again tomorrow.", "Demasiados intentos hoy. Vuelve a intentarlo mañana.", "Zu viele Versuche heute. Bitte versuche es morgen erneut."),
+          }[r.errore] || t("Instagram non risponde in questo momento. Riprova fra poco.", "Instagram is not responding. Please try again shortly.", "Instagram no responde. Vuelve a intentarlo en unos instantes.", "Instagram antwortet gerade nicht. Bitte versuche es später erneut."), 'errore');
         }
-      } catch { dici(t("Il sito non risponde in questo momento. Riprova fra poco.", "The site is not responding. Please try again shortly.", "El sitio no responde. Vuelve a intentarlo en unos instantes."), 'errore'); }
+      } catch { dici(t("Il sito non risponde in questo momento. Riprova fra poco.", "The site is not responding. Please try again shortly.", "El sitio no responde. Vuelve a intentarlo en unos instantes.", "Die Website antwortet gerade nicht. Bitte versuche es später erneut."), 'errore'); }
       finally { fatto.disabled = false; }
     });
     collegato.querySelector('[data-pp-scollega]').addEventListener('click', async () => {

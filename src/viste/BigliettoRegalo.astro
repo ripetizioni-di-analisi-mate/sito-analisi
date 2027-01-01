@@ -2,33 +2,33 @@
 // Riscatto dei codici esistenti. La pagina per acquistare nuovi regali resta disattivata.
 import Base from '../layouts/Base.astro';
 import { prefisso } from '../i18n';
-interface Props { lingua: 'it' | 'en' | 'es' }
+interface Props { lingua: 'it' | 'en' | 'es' | 'de' }
 const { lingua } = Astro.props;
 const pref = prefisso(lingua);
-const t = (it: string, en: string, es: string) => ({ it, en, es })[lingua];
-const titolo = t("Biglietto del regalo", "Gift card", "Tarjeta de regalo");
-const descrizione = t("Il biglietto del regalo, con il codice e il link per chi lo riceve.", "A printable gift card with the code and link for the recipient.", "Tarjeta de regalo para imprimir con el código y el enlace para el destinatario.");
+const t = (it: string, en: string, es: string, de: string) => ({ it, en, es, de })[lingua];
+const titolo = t("Biglietto del regalo", "Gift card", "Tarjeta de regalo", "Geschenkkarte");
+const descrizione = t("Il biglietto del regalo, con il codice e il link per chi lo riceve.", "A printable gift card with the code and link for the recipient.", "Tarjeta de regalo para imprimir con el código y el enlace para el destinatario.", "Eine Geschenkkarte zum Ausdrucken mit Code und Link zum Einlösen.");
 const testi = {
-  codice: t("Codice non valido.", "Invalid gift code.", "Código de regalo no válido."),
-  rete: t("Connessione non disponibile. Riprova.", "Connection unavailable. Please try again.", "No hay conexión. Inténtalo de nuevo."),
-  annullato: t("Questo regalo è stato annullato.", "This gift has been cancelled.", "Se ha cancelado este regalo."),
-  manca: t("Manca il codice del regalo: apri il biglietto dal tasto dell’email di conferma.", "Gift code missing. Open the card using the button in your confirmation email.", "Falta el código del regalo. Abre la tarjeta con el botón del correo de confirmación."),
-  per: t("Un regalo per ", "A gift for ", "Un regalo para "),
-  perTe: t("Un regalo per te", "A gift for you", "Un regalo para ti"),
-  da: t("da ", "from ", "de "),
-  riscattato: t("Questo regalo è già stato aperto.", "This gift has already been redeemed.", "Este regalo ya se ha canjeado."),
-  inviato: t(" L’email è partita.", " The email has been sent.", " Ya se ha enviado el correo."),
-  copiato: t("Link copiato", "Link copied", "Enlace copiado"),
-  copia: t("Copia il link del regalo", "Copy the gift link", "Copia el enlace del regalo"),
-  messaggio: t("ti ho fatto un regalo: ", "I’ve sent you a gift of ", "te he regalado "),
-  apri: t(" su ripetizionidianalisi.com. Si apre da qui: ", " on ripetizionidianalisi.com. Open it here: ", " en ripetizionidianalisi.com. Abre el regalo aquí: "),
+  codice: t("Codice non valido.", "Invalid gift code.", "Código de regalo no válido.", "Ungültiger Geschenkcode."),
+  rete: t("Connessione non disponibile. Riprova.", "Connection unavailable. Please try again.", "No hay conexión. Inténtalo de nuevo.", "Keine Verbindung. Bitte versuche es erneut."),
+  annullato: t("Questo regalo è stato annullato.", "This gift has been cancelled.", "Se ha cancelado este regalo.", "Dieses Geschenk wurde storniert."),
+  manca: t("Manca il codice del regalo: apri il biglietto dal tasto dell’email di conferma.", "Gift code missing. Open the card using the button in your confirmation email.", "Falta el código del regalo. Abre la tarjeta con el botón del correo de confirmación.", "Der Geschenkcode fehlt. Öffne die Karte über die Schaltfläche in deiner Bestätigungs-E-Mail."),
+  per: t("Un regalo per ", "A gift for ", "Un regalo para ", "Ein Geschenk für "),
+  perTe: t("Un regalo per te", "A gift for you", "Un regalo para ti", "Ein Geschenk für dich"),
+  da: t("da ", "from ", "de ", "von "),
+  riscattato: t("Questo regalo è già stato aperto.", "This gift has already been redeemed.", "Este regalo ya se ha canjeado.", "Dieses Geschenk wurde bereits eingelöst."),
+  inviato: t(" L’email è partita.", " The email has been sent.", " Ya se ha enviado el correo.", " Die E-Mail wurde versendet."),
+  copiato: t("Link copiato", "Link copied", "Enlace copiado", "Link kopiert"),
+  copia: t("Copia il link del regalo", "Copy the gift link", "Copia el enlace del regalo", "Geschenklink kopieren"),
+  messaggio: t("ti ho fatto un regalo: ", "I’ve sent you a gift of ", "te he regalado ", "Ich schenke dir "),
+  apri: t(" su ripetizionidianalisi.com. Si apre da qui: ", " on ripetizionidianalisi.com. Open it here: ", " en ripetizionidianalisi.com. Abre el regalo aquí: ", " auf ripetizionidianalisi.com. Hier kannst du dein Geschenk öffnen: "),
 };
 ---
 <Base {lingua} {titolo} {descrizione} percorso={[{ titolo }]} seo={{ noindex: true }}>
   <div class="bg" id="biglietto-regalo">
-    <p class="sopratitolo bg-schermo">{t("Regali", "Gifts", "Regalos")}</p>
-    <h1 class="bg-schermo">{t("Il biglietto del regalo", "Your gift card", "Tu tarjeta de regalo")}</h1>
-    <p id="bg-stato" class="bg-schermo" role="status" aria-live="polite">{t("Caricamento del biglietto…", "Loading your gift card…", "Cargando la tarjeta de regalo…")}</p>
+    <p class="sopratitolo bg-schermo">{t("Regali", "Gifts", "Regalos", "Geschenke")}</p>
+    <h1 class="bg-schermo">{t("Il biglietto del regalo", "Your gift card", "Tu tarjeta de regalo", "Deine Geschenkkarte")}</h1>
+    <p id="bg-stato" class="bg-schermo" role="status" aria-live="polite">{t("Caricamento del biglietto…", "Loading your gift card…", "Cargando la tarjeta de regalo…", "Deine Geschenkkarte wird geladen…")}</p>
 
     <article class="bg-carta" id="bg-carta" hidden>
       <p class="bg-sito">ripetizionidianalisi.com</p>
@@ -39,20 +39,20 @@ const testi = {
       <blockquote id="bg-messaggio" hidden></blockquote>
       <p class="bg-da" id="bg-da"></p>
       <div class="bg-codice">
-        <span>{t("Codice del regalo", "Gift code", "Código de regalo")}</span>
+        <span>{t("Codice del regalo", "Gift code", "Código de regalo", "Geschenkcode")}</span>
         <b id="bg-codice"></b>
-        <small>{t("Si apre su ", "Redeem at ", "Canjéalo en ")}<u>ripetizionidianalisi.com{pref}/regalo</u></small>
+        <small>{t("Si apre su ", "Redeem at ", "Canjéalo en ", "Einlösen unter ")}<u>ripetizionidianalisi.com{pref}/regalo</u></small>
       </div>
     </article>
 
     <div class="bg-schermo" id="bg-comandi" hidden>
       <p class="bg-consegna" id="bg-consegna" hidden></p>
       <div class="bg-tasti">
-        <button class="bottone-primario" type="button" id="bg-stampa">{t("Stampa il biglietto", "Print gift card", "Imprimir la tarjeta")}</button>
-        <button class="bottone-secondario" type="button" id="bg-copia">{t("Copia il link", "Copy link", "Copiar enlace")}</button>
-        <a class="bottone-secondario" id="bg-whatsapp" target="_blank" rel="noopener">{t("Invia su WhatsApp", "Send via WhatsApp", "Enviar por WhatsApp")}</a>
+        <button class="bottone-primario" type="button" id="bg-stampa">{t("Stampa il biglietto", "Print gift card", "Imprimir la tarjeta", "Geschenkkarte drucken")}</button>
+        <button class="bottone-secondario" type="button" id="bg-copia">{t("Copia il link", "Copy link", "Copiar enlace", "Link kopieren")}</button>
+        <a class="bottone-secondario" id="bg-whatsapp" target="_blank" rel="noopener">{t("Invia su WhatsApp", "Send via WhatsApp", "Enviar por WhatsApp", "Über WhatsApp senden")}</a>
       </div>
-      <p class="bg-nota">{t("Chi riceve il regalo apre il link, entra con il suo account oppure ne crea uno gratuito, e conferma. Il regalo si apre una volta sola.", "The recipient follows the link, signs in or creates a free account and confirms. Each gift can be redeemed only once.", "El destinatario abre el enlace, inicia sesión o crea una cuenta gratuita y confirma. Cada regalo solo se puede canjear una vez.")}</p>
+      <p class="bg-nota">{t("Chi riceve il regalo apre il link, entra con il suo account oppure ne crea uno gratuito, e conferma. Il regalo si apre una volta sola.", "The recipient follows the link, signs in or creates a free account and confirms. Each gift can be redeemed only once.", "El destinatario abre el enlace, inicia sesión o crea una cuenta gratuita y confirma. Cada regalo solo se puede canjear una vez.", "Wer das Geschenk erhält, folgt dem Link, meldet sich an oder erstellt ein kostenloses Konto und bestätigt das Einlösen. Jedes Geschenk kann nur einmal eingelöst werden.")}</p>
     </div>
   </div>
 

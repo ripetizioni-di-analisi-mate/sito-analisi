@@ -18,11 +18,12 @@ import { livelliSezione, nomiLivelli, type Livello } from '../lib/livelli-eserci
 interface Props { lingua: Lingua; materia: string; argomento: string; totale: number; usa?: boolean }
 const { lingua, materia, argomento, totale, usa = false } = Astro.props;
 const en = lingua === 'en';
+const de = lingua === 'de';
 const es = lingua === 'es';
 const bocconi = materia === BOCCONI.slug;
 const m = usa ? materiaUsa(materia)! : materiaL(lingua, materia);
 const quizStatistica = materia === 'statistica'
-  ? Object.values((await conteggiDomande(es ? 'es' : en ? 'en' : 'it')).statistica ?? {}).reduce((somma, numero) => somma + numero, 0).toLocaleString(es ? 'es-ES' : en ? 'en-US' : 'it-IT', { useGrouping: 'always' })
+  ? Object.values((await conteggiDomande(de ? 'de' : es ? 'es' : en ? 'en' : 'it')).statistica ?? {}).reduce((somma, numero) => somma + numero, 0).toLocaleString(es ? 'es-ES' : en ? 'en-US' : 'it-IT', { useGrouping: 'always' })
   : '';
 const semestreFiltro = materia.endsWith('-semestre-filtro');
 const nomiProve = nomiAllenamento(m, lingua);
@@ -35,16 +36,16 @@ const senzaInglese = !usa && !en && (ripasso ? !argomentiInglesi.length : !argom
 const anteprimaScienza = materia === 'scienza-delle-costruzioni' && m.prezzo;
 const anteprimaUsa = usa && usStudyPreviewPage(materia, argomento + '/domande');
 const notaAnteprima = personale
-  ? (es ? 'El repaso personalizado está incluido en el acceso completo.' : en ? 'Spaced review is included in full access.' : 'Il ripasso personale è incluso nell’accesso completo.')
+  ? (de ? 'Die persönliche Wiederholung gehört zum Vollzugang.' : es ? 'El repaso personalizado está incluido en el acceso completo.' : en ? 'Spaced review is included in full access.' : 'Il ripasso personale è incluso nell’accesso completo.')
   : ripasso
-    ? (es ? `Puedes probar ${m.argomenti.length} preguntas de muestra, una por tema.` : en ? `Try ${m.argomenti.length} sample questions, one per topic.` : `Puoi provare ${m.argomenti.length} domande gratuite, una per argomento.`)
-    : (es ? 'Puedes responder gratis a la primera pregunta de la serie.' : en ? 'The first question is available in the free preview.' : 'Puoi rispondere gratis alla prima domanda della serie.');
-const arg = personale ? { slug: RIPASSO_OGGI, titolo: es ? 'Repaso de hoy' : en ? 'Today’s review' : 'Il tuo ripasso di oggi', breve: es ? 'Repaso de hoy' : en ? 'Today’s review' : 'Ripasso di oggi' }
+    ? (de ? `Teste ${m.argomenti.length} Beispielfragen, eine zu jedem Thema.` : es ? `Puedes probar ${m.argomenti.length} preguntas de muestra, una por tema.` : en ? `Try ${m.argomenti.length} sample questions, one per topic.` : `Puoi provare ${m.argomenti.length} domande gratuite, una per argomento.`)
+    : (de ? 'Die erste Frage der Reihe kannst du kostenlos beantworten.' : es ? 'Puedes responder gratis a la primera pregunta de la serie.' : en ? 'The first question is available in the free preview.' : 'Puoi rispondere gratis alla prima domanda della serie.');
+const arg = personale ? { slug: RIPASSO_OGGI, titolo: de ? 'Heute wiederholen' : es ? 'Repaso de hoy' : en ? 'Today’s review' : 'Il tuo ripasso di oggi', breve: de ? 'Heute wiederholen' : es ? 'Repaso de hoy' : en ? 'Today’s review' : 'Ripasso di oggi' }
   : ripasso ? { slug: RIPASSO, titolo: nomiProve.ripasso, breve: nomiProve.ripasso }
   : usa ? m.argomenti.find(a => a.slug === argomento)! : argomentoL(lingua, materia, argomento);
 if (semestreFiltro && ripasso && !personale) {
-  arg.titolo = es ? 'Repaso de todas las unidades' : en ? 'Review of all units' : 'Ripasso su tutte le unità';
-  arg.breve = es ? 'Repaso' : en ? 'Review' : 'Ripasso';
+  arg.titolo = de ? 'Alle Einheiten wiederholen' : es ? 'Repaso de todas las unidades' : en ? 'Review of all units' : 'Ripasso su tutte le unità';
+  arg.breve = de ? 'Wiederholung' : es ? 'Repaso' : en ? 'Review' : 'Ripasso';
 }
 const base = `/${materia}/${argomento}`;
 const pref = prefisso(lingua);
@@ -62,10 +63,21 @@ if (livelliDomande) for (const l of Object.values(livelliDomande)) conteggiLiv[l
 const nomiLiv = nomiLivelli(materia, lingua);
 // Nome breve di ogni argomento, per indicare nel ripasso da quale argomento viene la domanda.
 const brevi = Object.fromEntries(m.argomenti.map((a) => [a.slug, a.breve]));
-const comeScelte = en
+const comeScelte = de
+  ? `${n} zufällig ausgewählte Fragen ${ripasso ? `aus allen Themen von ${m.titolo}` : 'zu diesem Thema'}`
+  : en
   ? (totale > n ? `${n} multiple-choice questions chosen at random among the ${totale} ${ripasso ? `of all the topics of ${m.titolo}` : 'of this topic'}` : `${totale} multiple-choice questions ${ripasso ? `on all the topics of ${m.titolo}` : 'on this topic'}, in random order`)
   : (totale > n ? `${n} domande a risposta multipla scelte a caso tra le ${totale} ${ripasso ? `di tutti gli argomenti di ${m.titolo}` : 'di questo argomento'}` : `${totale} domande a risposta multipla ${ripasso ? `su tutti gli argomenti di ${m.titolo}` : 'su questo argomento'}, in ordine casuale`);
-const T = es ? {
+const T = de ? {
+  titolo: personale ? 'Wiederholen in Intervallen' : ripasso ? 'Wiederholungsfragen' : 'Fragen auf Zeit',
+  descr: ripasso ? `Wiederholungsfragen zu allen Themen von ${m.titolo}. Du hast zwei Minuten pro Frage und bekommst nach jeder Antwort eine Erklärung.` : `Multiple-Choice-Fragen zum Thema ${arg.titolo} (${m.titolo}). Du hast zwei Minuten pro Frage. Nach jeder Antwort erscheint eine Erklärung.`,
+  termina: 'Runde beenden', sommario: personale ? `Fragen aus dem Kurs „${m.titolo}“, die du falsch beantwortet hast, erscheinen nach einem Tag wieder. Antwortest du am vorgesehenen Tag richtig, verlängert sich der Abstand erst auf drei und dann auf sieben Tage. Nach drei richtigen Antworten entfällt die Frage.` : `In jeder Runde beantwortest du ${comeScelte}. Du hast zwei Minuten pro Frage. Nach jeder Antwort siehst du die Erklärung.`,
+  ospite: anteprimaScienza ? 'Mit einem kostenlosen Konto werden Punkte und Fortschritte gespeichert.' : 'Du kannst ohne Konto üben. Mit einem kostenlosen Konto speicherst du deine Punkte, deine Stufe und deine Ziele.', accedi: 'Konto erstellen oder anmelden',
+  caricamento: 'Frage wird geladen …', risposte: 'Antworten', conferma: 'Antwort bestätigen', prossima: 'Nächste Frage', svolti: 'Lösungsbeispiele zu diesem Thema', nuovaSerie: 'Neue Fragerunde',
+  navigazione: 'Fragen', precedente: '← Zurück', successiva: 'Weiter →',
+  inizia: 'Starten', avvio: 'Die Zeit läuft, sobald du auf „Starten“ klickst.',
+  anteprima: 'Kostenlose Vorschau', bloccata: 'Für diese Frage benötigst du den Vollzugang zum Kurs.', sblocca: 'Kurs freischalten',
+} : es ? {
   titolo: personale ? 'Repaso espaciado' : ripasso ? 'Preguntas de repaso' : 'Preguntas cronometradas', descr: ripasso ? `Preguntas de repaso de todos los temas de ${m.titolo}, con dos minutos por pregunta y la explicación de cada respuesta.` : `Preguntas de opción múltiple sobre ${arg.titolo}. Tienes dos minutos por pregunta.`,
   termina: 'Terminar la sesión', sommario: personale ? `Las preguntas de ${m.titolo} que hayas fallado volverán a aparecer al día siguiente. Si aciertas en la fecha prevista, la pregunta se aplazará primero tres días y luego siete. Tras tres aciertos, dejará de aparecer en el repaso.` : `La sesión incluye ${n} preguntas de opción múltiple elegidas al azar entre las ${totale} de ${ripasso ? 'todos los temas de ' + m.titolo : 'este tema'}. Tienes dos minutos para responder a cada una y verás la explicación después.`,
   ospite: 'Puedes responder sin cuenta. Si creas una cuenta gratuita, se guardarán tus puntos y tus avances.', accedi: 'Crear una cuenta o iniciar sesión',
@@ -95,7 +107,17 @@ const pubblica = !usa && !personale && totale > 0;
 const titoloQuiz = ripasso ? T.titolo + ' · ' + m.titolo : arg.titolo + ' · ' + T.titolo;
 const canonicoQuiz = pubblica && !ripasso ? originale(materia, argomento, 'domande') : undefined;
 // Testi usati dallo script nel browser.
-const JS = es ? {
+const JS = de ? {
+  caricamento: T.caricamento, errore: 'Die Fragen konnten nicht geladen werden. Lade die Seite neu.', bonus: 'Noch § Sekunden für den Zeitbonus',
+  giusta: 'Richtige Antwort', scaduto: 'Die Zeit ist abgelaufen. Richtig ist §', corretta: 'Richtig ist §',
+  veloce: ' (mit Zeitbonus)', ripetuta: '. Halbe Punktzahl, weil du diese Frage in dieser Woche schon richtig beantwortet hast',
+  tardi: ', aber nach Ablauf der Zeit. Du erhältst keine Punkte.', nonArrivata: 'Die Antwort konnte nicht übermittelt werden. Lade die Seite neu.',
+  spiegazione: 'Erklärung', conclusa: 'Lerneinheit abgeschlossen', minuto: '1 Minute aktive Lernzeit', minuti: '§ Minuten aktive Lernzeit', sessioneConclusa: 'Runde abgeschlossen',
+  unaCorretta: '1 richtige Antwort', piuCorrette: '§ richtige Antworten', su: 'von', righeCorrette: 'Richtige Antworten', righeStudio: 'Aktive Lernzeit', totale: 'Gesamt',
+  numero: 'Frage § von', scaduto2: 'Die Zeit ist abgelaufen. Du kannst noch ohne Punkte antworten oder zur nächsten Frage wechseln.',
+  numeroBloccato: 'Frage § erfordert Vollzugang',
+  livello: 'Stufe', massimo: 'Höchste Stufe', alLivello: 'bis Stufe', obiettivi: 'Wochenziele', completato: 'Abgeschlossen', tornaEsercizi: 'Zurück zu den Übungen', tornaMateria: 'Zurück zu den Themen', percorso: 'Dein Fortschritt',
+} : es ? {
   caricamento: T.caricamento, errore: 'No se han podido cargar las preguntas. Recarga la página.', bonus: 'Quedan § segundos para conseguir puntos extra por rapidez',
   giusta: 'Respuesta correcta', scaduto: 'Se ha agotado el tiempo. La respuesta correcta es §', corretta: 'La respuesta correcta es §',
   veloce: ' (con puntos extra por rapidez)', ripetuta: '. Mitad de puntos porque ya acertaste esta pregunta esta semana',
@@ -130,7 +152,10 @@ const JS = es ? {
 // durante solo la domanda, dopo un errore «Da ripassare», a fine serie il risultato per argomento.
 const tempoDomanda = `${Math.floor(PUNTI.secondiDomanda / 60)}:${String(PUNTI.secondiDomanda % 60).padStart(2, '0')}`;
 const expMassimi = PUNTI.corretta + PUNTI.veloce;
-const P = es ? {
+const P = de ? {
+  domande: 'Fragen', perDomanda: 'pro Frage', exp: 'XP maximal pro Antwort',
+  precedente: 'Vorherige Frage', successiva: 'Nächste Frage', vedi: 'Ergebnis anzeigen', segnala: 'Fehler melden',
+} : es ? {
   domande: 'preguntas', perDomanda: 'por pregunta', exp: 'XP como máximo por respuesta',
   precedente: 'Pregunta anterior', successiva: 'Pregunta siguiente', vedi: 'Ver el resultado', segnala: 'Informar de un error',
 } : en ? {
@@ -140,7 +165,12 @@ const P = es ? {
   domande: 'domande', perDomanda: 'per ogni domanda', exp: 'EXP al massimo per risposta',
   precedente: 'Domanda precedente', successiva: 'Domanda successiva', vedi: 'Vedi il risultato', segnala: 'Segnala un errore',
 };
-const JS2 = es ? {
+const JS2 = de ? {
+  daRipassare: 'Zum Wiederholen', teoria: 'Theorie', teoriaCap: 'Theorie zum Kapitel', scheda: 'Aufgabenblatt § mit Lösungen', svoltiCap: 'Lösungsbeispiele',
+  corrette: 'richtige Antworten', unaCorrettaR: 'richtige Antwort', senzaRisposta: '§ unbeantwortet', andatiBene: 'Gut gelöst',
+  errore1: '1 Fehler', erroriN: '§ Fehler', nessunErrore: 'Keine Fehler in dieser Runde.', rifai1: 'Falsch beantwortete Frage wiederholen', rifaiN: 'Die § falsch beantworteten Fragen wiederholen',
+  nuova: 'Neue Runde', ospiteRis: 'Mit einem kostenlosen Konto werden deine Punkte und Fortschritte gespeichert.', accedi: T.accedi, domandaN: 'Frage §',
+} : es ? {
   daRipassare: 'Para repasar', teoria: 'Teoría', teoriaCap: 'Teoría del tema', scheda: 'Ficha resuelta §', svoltiCap: 'Ejercicios resueltos',
   corrette: 'respuestas correctas', unaCorrettaR: 'respuesta correcta', senzaRisposta: '§ sin responder', andatiBene: 'Bien resueltas',
   errore1: '1 error', erroriN: '§ errores', nessunErrore: 'Sin errores en esta serie.', rifai1: 'Repetir la pregunta fallada', rifaiN: 'Repetir las § preguntas falladas',
@@ -165,8 +195,8 @@ const SIMBOLI = {
 };
 // Riquadro iniziale: riga del capitolo sopra il titolo (versione A scelta il 26/11/2026).
 const posCapitolo = m.argomenti.findIndex((a) => a.slug === argomento);
-const occhiello = ripasso ? (en ? 'Timed questions' : es ? 'Preguntas cronometradas' : 'Domande a tempo')
-  : `${en ? 'Chapter' : es ? 'Capítulo' : 'Capitolo'} ${String(posCapitolo + 1).padStart(2, '0')} · ${m.titolo}`;
+const occhiello = ripasso ? (en ? 'Timed questions' : de ? 'Fragen auf Zeit' : es ? 'Preguntas cronometradas' : 'Domande a tempo')
+  : `${en ? 'Chapter' : de ? 'Kapitel' : es ? 'Capítulo' : 'Capitolo'} ${String(posCapitolo + 1).padStart(2, '0')} · ${m.titolo}`;
 const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11M10.5 4.5L16 10l-5.500 5.500"/></svg>';
 ---
 <Base
@@ -203,11 +233,11 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
     {(anteprimaScienza || anteprimaUsa) && <p class="nota nota-anteprima-scienza" data-usa-preview={anteprimaUsa || undefined}>
       {notaAnteprima} <a href={hrefSblocca}>{T.sblocca} · {m.prezzo} €</a>
     </p>}
-    {['tolc-i', 'tolc-s', 'tolc-e'].includes(materia) && <p class="nota">{es ? <>Puedes probar diez preguntas de muestra en total. El <a href={hrefSblocca}>acceso completo al {materia.toUpperCase()}</a> incluye todas las preguntas y el simulacro con tiempo limitado por sección.</> : en ? 'Ten sample questions are available before unlocking ' + materia.toUpperCase() + '. Full access includes all questions and the section-timed simulation.' : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi. <a href={`/${materia}/sblocca`}>L’accesso {materia.toUpperCase()}</a> comprende tutti i quiz e la simulazione con tempi per sezione.</>}</p>}
-    {materia === 'tiec' && <p class="nota">{es ? <>Puedes probar diez preguntas de muestra en total. El <a href={hrefSblocca}>acceso completo al TIEC</a> incluye todas las preguntas y el simulacro de 48 preguntas en 60 minutos.</> : en ? 'Ten sample questions are available before unlocking the TIEC course. Full access includes all questions and the full 48-question simulation.' : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi. <a href={`/${materia}/sblocca`}>L’accesso TIEC</a> comprende tutti i quiz e la simulazione completa da 48 quesiti in 60 minuti.</>}</p>}
-    {materia === 'statistica' && <p class="nota">{es ? <>Puedes probar diez preguntas de muestra en todo el curso. El <a href={hrefSblocca}>acceso completo a Estadística y probabilidad</a> incluye las {quizStatistica} preguntas con sus explicaciones.</> : en ? <>Ten sample questions are available across the course. <a href={`/en/${materia}/sblocca`}>Full access to Statistics and Probability</a> includes all {quizStatistica} questions with explanations.</> : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi nel corso. <a href={`/${materia}/sblocca`}>L’accesso completo a Statistica e probabilità</a> comprende tutti i {quizStatistica} quiz con spiegazione.</>}</p>}
+    {['tolc-i', 'tolc-s', 'tolc-e'].includes(materia) && <p class="nota">{de ? <>Du kannst insgesamt zehn Beispielfragen testen. Der <a href={hrefSblocca}>Vollzugang für den {materia.toUpperCase()}</a> enthält alle Fragen und die Probeprüfung mit Zeitlimit je Abschnitt.</> : es ? <>Puedes probar diez preguntas de muestra en total. El <a href={hrefSblocca}>acceso completo al {materia.toUpperCase()}</a> incluye todas las preguntas y el simulacro con tiempo limitado por sección.</> : en ? 'Ten sample questions are available before unlocking ' + materia.toUpperCase() + '. Full access includes all questions and the section-timed simulation.' : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi. <a href={`/${materia}/sblocca`}>L’accesso {materia.toUpperCase()}</a> comprende tutti i quiz e la simulazione con tempi per sezione.</>}</p>}
+    {materia === 'tiec' && <p class="nota">{de ? <>Du kannst insgesamt zehn Beispielfragen testen. Der <a href={hrefSblocca}>TIEC-Vollzugang</a> umfasst alle Fragen und die Probeprüfung mit 48 Fragen in 60 Minuten.</> : es ? <>Puedes probar diez preguntas de muestra en total. El <a href={hrefSblocca}>acceso completo al TIEC</a> incluye todas las preguntas y el simulacro de 48 preguntas en 60 minutos.</> : en ? 'Ten sample questions are available before unlocking the TIEC course. Full access includes all questions and the full 48-question simulation.' : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi. <a href={`/${materia}/sblocca`}>L’accesso TIEC</a> comprende tutti i quiz e la simulazione completa da 48 quesiti in 60 minuti.</>}</p>}
+    {materia === 'statistica' && <p class="nota">{de ? <>Du kannst im gesamten Kurs zehn Beispielfragen testen. Der <a href={hrefSblocca}>Vollzugang für Statistik und Wahrscheinlichkeit</a> enthält alle {quizStatistica} Fragen mit Erklärungen.</> : es ? <>Puedes probar diez preguntas de muestra en todo el curso. El <a href={hrefSblocca}>acceso completo a Estadística y probabilidad</a> incluye las {quizStatistica} preguntas con sus explicaciones.</> : en ? <>Ten sample questions are available across the course. <a href={`/en/${materia}/sblocca`}>Full access to Statistics and Probability</a> includes all {quizStatistica} questions with explanations.</> : <>Prima dello sblocco sono disponibili dieci quesiti dimostrativi complessivi nel corso. <a href={`/${materia}/sblocca`}>L’accesso completo a Statistica e probabilità</a> comprende tutti i {quizStatistica} quiz con spiegazione.</>}</p>}
     {semestreFiltro && materia !== 'matematica-semestre-filtro' && <NotaSemestreFiltro lingua={lingua} materia={materia} />}
-    {materia === 'matematica-semestre-filtro' && <p class="nota">{es ? 'Estas preguntas de práctica te ayudan a repasar las matemáticas que necesitas para el semestre de selección. No forman parte de un examen oficial.' : en ? 'Mathematics practice for the filter semester. These questions train the prerequisites; they are not an official filter-semester exam.' : 'Allenamento di matematica per il semestre filtro. Queste domande servono a consolidare i prerequisiti; non costituiscono una prova ufficiale del semestre filtro.'}</p>}
+    {materia === 'matematica-semestre-filtro' && <p class="nota">{de ? 'Mit diesen Übungsfragen wiederholst du die mathematischen Grundlagen für das Auswahlsemester. Sie sind kein offizieller Prüfungsteil.' : es ? 'Estas preguntas de práctica te ayudan a repasar las matemáticas que necesitas para el semestre de selección. No forman parte de un examen oficial.' : en ? 'Mathematics practice for the filter semester. These questions train the prerequisites; they are not an official filter-semester exam.' : 'Allenamento di matematica per il semestre filtro. Queste domande servono a consolidare i prerequisiti; non costituiscono una prova ufficiale del semestre filtro.'}</p>}
       </div>
       </div>
     </section>
@@ -234,7 +264,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
       </div>
       <div class="velo-blocco velo-scheda blocco-domande" hidden>
         {bocconi ? <>
-          <h2>{es ? 'El curso completo del Test Bocconi incluye las preguntas cronometradas' : en ? 'Timed questions are included in the full Bocconi course' : 'I quiz a tempo sono inclusi nel corso completo Bocconi'}</h2>
+          <h2>{de ? 'Fragen auf Zeit gehören zum vollständigen Vorbereitungskurs für den Bocconi-Aufnahmetest' : es ? 'El curso completo del Test Bocconi incluye las preguntas cronometradas' : en ? 'Timed questions are included in the full Bocconi course' : 'I quiz a tempo sono inclusi nel corso completo Bocconi'}</h2>
           <p><a class="bottone-sblocca" href={hrefSblocca}>{T.sblocca}</a></p>
           <a href={link(lingua, `/${materia}/simulazione#diagnostico`)}>{nomiProve.diagnostico}</a>
         </> : <>
@@ -443,7 +473,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
   const LETTERE = ['A', 'B', 'C', 'D', 'E'];
   const post = (url: string, dati: unknown) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(dati) });
   const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-  const num = (x: number) => x.toLocaleString(lingua === 'es' ? 'es-ES' : lingua === 'en' ? 'en-US' : 'it-IT');
+  const num = (x: number) => x.toLocaleString(lingua === 'de' ? 'de-DE' : lingua === 'es' ? 'es-ES' : lingua === 'en' ? 'en-US' : 'it-IT');
   const adatta = () => dispatchEvent(new Event('resize')); // le formule in display si adattano alla larghezza
   const IC = {
     libro: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.5C8.5 4.3 6.3 4 3.5 4v11c2.8 0 5 .3 6.500 1.500 1.500-1.200 3.700-1.500 6.500-1.500V4c-2.800 0-5 .3-6.500 1.500zM10 5.500v11"/></svg>',
@@ -541,7 +571,7 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
 
   function mostraEsito(e: Esito) {
     let frase = e.giusta ? L.giusta : f(e.scaduto ? 'scaduto' : 'corretta', LETTERE[e.corretta - 1]);
-    if (e.punti > 0) frase += ` · +${e.punti} ${lingua === 'en' || lingua === 'es' ? 'XP' : 'EXP'}` + (e.veloce ? L.veloce : '') + (e.motivo === 'ripetuta' ? L.ripetuta : '');
+    if (e.punti > 0) frase += ` · +${e.punti} ${lingua === 'en' || lingua === 'de' || lingua === 'es' ? 'XP' : 'EXP'}` + (e.veloce ? L.veloce : '') + (e.motivo === 'ripetuta' ? L.ripetuta : '');
     else if (e.giusta && e.motivo === 'tempo-scaduto') frase += L.tardi;
     esito.textContent = `${frase}.`;
     esito.className = `esito ${e.giusta ? 'esito-giusto' : 'esito-sbagliato'}`;
@@ -759,10 +789,10 @@ const freccia = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
       <p class="sopratitolo">${L.conclusa} · ${s?.titolo || titolo}</p>
       <h2>${s ? (s.minuti === 1 ? L.minuto : f('minuti', s.minuti)) : L.sessioneConclusa}</h2>
       ${s ? `<p>${s.corrette === 1 ? L.unaCorretta : f('piuCorrette', s.corrette)} ${L.su} ${s.risposte}</p>` : ''}
-      ${righe.length ? `<dl class="conti-exp">${righe.map(([k, v]) => `<div><dt>${k}</dt><dd>+${v}</dd></div>`).join('')}<div class="totale"><dt>${L.totale}</dt><dd>+${s.punti} ${lingua === 'en' || lingua === 'es' ? 'XP' : 'EXP'}</dd></div></dl>` : ''}
+      ${righe.length ? `<dl class="conti-exp">${righe.map(([k, v]) => `<div><dt>${k}</dt><dd>+${v}</dd></div>`).join('')}<div class="totale"><dt>${L.totale}</dt><dd>+${s.punti} ${lingua === 'en' || lingua === 'de' || lingua === 'es' ? 'XP' : 'EXP'}</dd></div></dl>` : ''}
       ${st ? `<p class="riep-livello"><strong>${L.livello} ${st.livello} · ${st.fascia}</strong></p>
         <div class="barra-exp grande"><span style="width:${st.perc}%"></span></div>
-        <p class="riep-numeri"><span>${num(st.exp)} ${lingua === 'en' || lingua === 'es' ? 'XP' : 'EXP'}</span><span>${st.prossimo === null ? L.massimo : `${num(st.mancano)} ${L.alLivello} ${st.livello + 1}`}</span></p>` : ''}
+        <p class="riep-numeri"><span>${num(st.exp)} ${lingua === 'en' || lingua === 'de' || lingua === 'es' ? 'XP' : 'EXP'}</span><span>${st.prossimo === null ? L.massimo : `${num(st.mancano)} ${L.alLivello} ${st.livello + 1}`}</span></p>` : ''}
       ${obiettivi ? `<h3>${L.obiettivi}</h3><ul class="obiettivi">${obiettivi}</ul>` : ''}
       <p class="azioni-riepilogo"><a class="bottone-primario" href="${radice.dataset.ritorno}">${tornaAllaMateria ? L.tornaMateria : L.tornaEsercizi}</a> <a class="bottone-secondario" href="${pref}/account#percorso">${L.percorso}</a></p>`;
     riepilogo.hidden = false;

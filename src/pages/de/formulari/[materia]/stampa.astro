@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import { materiaL } from '../../../../i18n';
+import { FORMULARI_DE } from '../../../../data/formulari';
+
+export async function getStaticPaths() {
+  const voci = await getCollection('formulari_de');
+  return voci.filter((v) => FORMULARI_DE.includes(v.id)).map((v) => ({ params: { materia: v.id }, props: { voce: v } }));
+}
+const { voce } = Astro.props;
+const m = materiaL('de', voce.id);
+const { Content } = await render(voce);
+---
+<Base titolo={`${voce.data.titolo} · Drucken`} sezione="stampa" lingua="de" seo={{ soloQuestaLingua: true }}>
+  <div class="stampa testo-studio testo-formulario formulario" style={`--accento: ${m.colore}`}>
+    <p class="sopratitolo">Kostenlose Formelsammlung · ripetizionidianalisi.com</p>
+    <h1>{voce.data.titolo}</h1>
+    <p class="sommario">{voce.data.sommario}</p>
+    <p class="nota-pdf">© 2026 Carmine Tornincasa. Nur für den persönlichen Gebrauch zum Lernen. Vervielfältigung und Weitergabe, auch auszugsweise, bedürfen der schriftlichen Genehmigung. Theorie und gelöste Beispiele auf <a href={`https://ripetizionidianalisi.com/de/${voce.id}`}>ripetizionidianalisi.com/de/{voce.id}</a>.</p>
+    <Content />
+  </div>
+</Base>

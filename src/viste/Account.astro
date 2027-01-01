@@ -69,6 +69,7 @@ const configurazione = JSON.stringify({ lingua, pref, materie, js }).replace(/</
             <div><strong id="exp-accumulata"></strong><span>{fr ? 'Expérience' : es ? 'Experiencia' : de ? 'Erfahrung' : en ? 'Experience' : 'Esperienza'}</span></div>
             <div><strong id="giorni-esame"></strong><span id="esame-etichetta"></span></div>
           </div>
+          {de && <p class="account-nota"><a href="/de/lega">Liga der Woche</a> · <a href="/de/duelli">Duelle</a> · <a href="/de/livelli-e-punti">Stufen und Punkte</a></p>}
           {en && <p class="account-nota"><a href="/en/lega">Weekly league</a> · <a href="/en/duelli">Duels</a> · <a href="/en/livelli-e-punti">Levels and points</a></p>}
           {es && <p class="account-nota"><a href="/es/lega">Liga semanal</a> · <a href="/es/duelli">Duelos</a> · <a href="/es/livelli-e-punti">Niveles y puntos</a></p>}
         </div>
@@ -82,7 +83,7 @@ const configurazione = JSON.stringify({ lingua, pref, materie, js }).replace(/</
             <button class="bottone-secondario" type="submit">{t.salva}</button>
             <p class="esito-modulo" id="esito-nome" role="status"></p>
           </form></details>
-          <div class="ac-riga"><span>{es ? 'Correo electrónico' : 'Email'}</span><span class="ac-valore" id="email-account"></span></div>
+          <div class="ac-riga"><span>{de ? 'E-Mail-Adresse' : es ? 'Correo electrónico' : 'Email'}</span><span class="ac-valore" id="email-account"></span></div>
           <details class="account-dettagli"><summary>{s.password}</summary><form class="modulo" id="cambio" novalidate>
             <label>{t.passwordAttuale}<span class="campo-password"><input type="password" name="attuale" autocomplete="current-password" required /><button type="button" class="mostra-password" data-mostra-password aria-label={t.mostraPassword} aria-pressed="false"><svg class="occhio-aperto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="occhio-chiuso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.7 17.7 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></span></label>
             <label>{t.nuovaPassword}<span class="campo-password"><input type="password" name="nuova" autocomplete="new-password" minlength="8" required /><button type="button" class="mostra-password" data-mostra-password aria-label={t.mostraPassword} aria-pressed="false"><svg class="occhio-aperto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="occhio-chiuso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.7 17.7 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></span></label>
@@ -90,7 +91,7 @@ const configurazione = JSON.stringify({ lingua, pref, materie, js }).replace(/</
             <button class="bottone-secondario" type="submit">{t.aggiornaPassword}</button>
           </form></details>
           <form class="ac-riga ac-preferenze" id="form-preferenze-email">
-            <label class="account-email-spunta"><span>{fr ? 'Rappels de révision par e-mail (en anglais)' : es ? 'Recordatorios de estudio por correo electrónico' : de ? 'Lernerinnerungen per E-Mail (Englisch)' : en ? 'Reminders to pick up where I left off' : 'Promemoria per riprendere da dove ero'}</span><input name="studio" type="checkbox" role="switch" disabled /></label>
+            <label class="account-email-spunta"><span>{fr ? 'Rappels de révision par e-mail (en anglais)' : es ? 'Recordatorios de estudio por correo electrónico' : de ? 'Lernerinnerungen per E-Mail' : en ? 'Reminders to pick up where I left off' : 'Promemoria per riprendere da dove ero'}</span><input name="studio" type="checkbox" role="switch" disabled /></label>
             <button type="submit" hidden disabled>{t.salva}</button>
             <p class="esito-modulo" id="esito-email" role="status"></p>
           </form>

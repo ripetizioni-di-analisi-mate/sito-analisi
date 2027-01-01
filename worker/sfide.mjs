@@ -6,9 +6,10 @@
 // Nomi mostrati agli altri studenti: il nome scelto per le classifiche, altrimenti il nome dell'account (solo la
 // prima parola); chi sceglie di non comparire risulta «Studente». Le email non escono mai dall'archivio.
 import { hasUsStudyPages } from '../src/data/stem-usa/catalog.mjs';
-import { LEGHE, LEGHE_EN, LEGHE_ES, LEGA_GRUPPO, quoteLega, DUELLO, PERCENTILE_MINIMO } from '../src/data/sfide.ts';
+import { LEGHE, LEGHE_EN, LEGHE_DE, LEGHE_ES, LEGA_GRUPPO, quoteLega, DUELLO, PERCENTILE_MINIMO } from '../src/data/sfide.ts';
 import { livelloDa, PUNTI } from '../src/data/livelli.ts';
 import { MATERIE } from '../src/data/materie.ts';
+import { MATERIE_DE, ARGOMENTI_DE } from '../src/data/materie-de.ts';
 import { MATERIE_ES, ARGOMENTI_ES } from '../src/data/materie-es.ts';
 import { MATERIE_EN } from '../src/data/materie-en.ts';
 import { nomeDallEmail } from './nomi.mjs';
@@ -18,9 +19,9 @@ import { classificaConBot, minutoLega } from './bot-lega.mjs';
 
 const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const casuale = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => ALFABETO[b % ALFABETO.length]).join('');
-const titoloMateria = (m, l = 'it') => (l === 'es' && MATERIE_ES[m]?.[0]) || (l === 'en' && MATERIE_EN[m]?.titolo) || MATERIE.find((x) => x.slug === m)?.titolo || m;
-const brevMateria = (m, l = 'it') => (l === 'es' && MATERIE_ES[m]?.[0]) || (l === 'en' && MATERIE_EN[m]?.breve) || MATERIE.find((x) => x.slug === m)?.breve || titoloMateria(m, l);
-const titoloArgomento = (m, a, l = 'it') => (l === 'es' && (ARGOMENTI_ES[m + '/' + a] || ARGOMENTI_ES[a])) || (l === 'en' && MATERIE_EN[m]?.argomenti?.[a]?.titolo) || MATERIE.find((x) => x.slug === m)?.argomenti.find((x) => x.slug === a)?.titolo || a;
+const titoloMateria = (m, l = 'it') => (l === 'de' && MATERIE_DE[m]?.[0]) || (l === 'es' && MATERIE_ES[m]?.[0]) || (l === 'en' && MATERIE_EN[m]?.titolo) || MATERIE.find((x) => x.slug === m)?.titolo || m;
+const brevMateria = (m, l = 'it') => (l === 'de' && MATERIE_DE[m]?.[0]) || (l === 'es' && MATERIE_ES[m]?.[0]) || (l === 'en' && MATERIE_EN[m]?.breve) || MATERIE.find((x) => x.slug === m)?.breve || titoloMateria(m, l);
+const titoloArgomento = (m, a, l = 'it') => (l === 'de' && (ARGOMENTI_DE[m + '/' + a] || ARGOMENTI_DE[a])) || (l === 'es' && (ARGOMENTI_ES[m + '/' + a] || ARGOMENTI_ES[a])) || (l === 'en' && MATERIE_EN[m]?.argomenti?.[a]?.titolo) || MATERIE.find((x) => x.slug === m)?.argomenti.find((x) => x.slug === a)?.titolo || a;
 
 // Inizio (in millisecondi) di un giorno 'AAAA-MM-GG' nel fuso di Roma: ora solare +01:00, ora legale +02:00.
 export function inizioGiorno(g) {
@@ -34,7 +35,7 @@ const spostaGiorno = (g, n) => new Date(Date.parse(`${g}T12:00:00Z`) + n * 86400
 
 // Nome che vedono gli altri studenti.
 export function nomePubblico(u, lingua = 'it') {
-  const anonimo = lingua === 'en' ? 'Student' : lingua === 'es' ? 'Estudiante' : 'Studente';
+  const anonimo = lingua === 'de' ? 'Anonym' : lingua === 'en' ? 'Student' : lingua === 'es' ? 'Estudiante' : 'Studente';
   if (!u || u.pubblico === 0) return anonimo;
   const s = String(u.soprannome || '').trim();
   if (s) return s;
@@ -140,7 +141,7 @@ export function entraInLega(ar, email) {
 }
 
 // La classifica di gioco include i concorrenti simulati. Esiti e sorpassi usano le sole righe di archivio.
-const nomiLeghe = (lingua) => lingua === 'es' ? LEGHE_ES : lingua === 'en' ? LEGHE_EN : LEGHE;
+const nomiLeghe = (lingua) => lingua === 'de' ? LEGHE_DE : lingua === 'es' ? LEGHE_ES : lingua === 'en' ? LEGHE_EN : LEGHE;
 function gruppoDiGioco(ar, email, settimana, io, oggi, ora, lingua) {
   const cl = classifiche(ar, settimana, io.lega, io.gruppo);
   const quote = quoteLega(cl.length, io.lega);
@@ -159,7 +160,7 @@ function statoLega(ar, c) {
   const sett = settimanaDi(oggi)[0];
   const fine = inizioGiorno(spostaGiorno(sett, 7));
   const u = ar.riga('SELECT email, nome, soprannome, COALESCE(pubblico, 1) AS pubblico, COALESCE(lega, 0) AS lega, COALESCE(avvisi_lega, promemoria, 1) AS avvisi_lega, gm_manuale FROM utenti WHERE email = ?', email);
-  if (!u) return { errore: c.lingua === 'en' ? 'User unavailable.' : c.lingua === 'es' ? 'Usuario no disponible.' : 'utente' };
+  if (!u) return { errore: c.lingua === 'de' ? 'Konto nicht verfügbar.' : c.lingua === 'en' ? 'User unavailable.' : c.lingua === 'es' ? 'Usuario no disponible.' : 'utente' };
   const io = ar.riga('SELECT * FROM leghe WHERE email = ? AND settimana = ?', email, sett);
   const esitoRiga = ar.riga('SELECT * FROM leghe_esiti WHERE email = ? AND settimana = ?', email, spostaGiorno(sett, -7));
   const esito = esitoRiga ? { posizione: esitoRiga.posizione, membri: esitoRiga.membri, da: esitoRiga.da, a: esitoRiga.a, nomeDa: nomi[esitoRiga.da], nomeA: nomi[esitoRiga.a] } : null;
@@ -182,10 +183,10 @@ function statoLega(ar, c) {
 // La lettura usa gli stessi nomi pubblici e gli stessi avversari della pagina studente.
 function osservaLega(ar, c) {
   const u = ar.riga('SELECT gm_manuale FROM utenti WHERE email = ? AND hash IS NOT NULL', c.email);
-  if (!u?.gm_manuale) return { errore: c.lingua === 'en' ? 'GM access is not enabled.' : c.lingua === 'es' ? 'El permiso de GM no está activo.' : 'Il permesso GM non è attivo.', status: 403 };
+  if (!u?.gm_manuale) return { errore: c.lingua === 'de' ? 'Der GM-Zugang ist nicht aktiviert.' : c.lingua === 'en' ? 'GM access is not enabled.' : c.lingua === 'es' ? 'El permiso de GM no está activo.' : 'Il permesso GM non è attivo.', status: 403 };
   if (!Number.isSafeInteger(c.lega) || c.lega < 0 || c.lega >= LEGHE.length ||
       (c.gruppo !== undefined && (!Number.isSafeInteger(c.gruppo) || c.gruppo < 1))) {
-    return { errore: c.lingua === 'en' ? 'Invalid league or group.' : c.lingua === 'es' ? 'Liga o grupo no válido.' : 'Lega o gruppo non valido.', status: 400 };
+    return { errore: c.lingua === 'de' ? 'Ungültige Liga oder Gruppe.' : c.lingua === 'en' ? 'Invalid league or group.' : c.lingua === 'es' ? 'Liga o grupo no válido.' : 'Lega o gruppo non valido.', status: 400 };
   }
   const nomi = nomiLeghe(c.lingua);
   const ora = Date.now(), oggi = giornoRoma(ora), settimana = settimanaDi(oggi)[0];
@@ -193,7 +194,7 @@ function osservaLega(ar, c) {
     FROM leghe l JOIN utenti u ON u.email = l.email
     WHERE l.settimana = ? AND l.lega = ? GROUP BY l.gruppo ORDER BY l.gruppo`, settimana, c.lega);
   const scelto = c.gruppo === undefined ? gruppi[0] : gruppi.find((g) => g.numero === c.gruppo);
-  if (c.gruppo !== undefined && !scelto) return { errore: c.lingua === 'en' ? 'Group unavailable.' : c.lingua === 'es' ? 'Grupo no disponible.' : 'Gruppo non disponibile.', status: 404 };
+  if (c.gruppo !== undefined && !scelto) return { errore: c.lingua === 'de' ? 'Gruppe nicht verfügbar.' : c.lingua === 'en' ? 'Group unavailable.' : c.lingua === 'es' ? 'Grupo no disponible.' : 'Gruppo non disponibile.', status: 404 };
   const base = {
     gm: true, osservazione: true, leghe: nomi, lega: c.lega, nomeLega: nomi[c.lega], settimana,
     fine: inizioGiorno(spostaGiorno(settimana, 7)), gruppi, gruppoNumero: scelto?.numero ?? null, esito: null,
@@ -272,13 +273,13 @@ function punteggio(ar, codice, email, k) {
 function creaDuello(ar, c) {
   const ora = Date.now();
   const oggi = inizioGiorno(giornoRoma());
-  if (ar.riga('SELECT COUNT(*) AS c FROM duelli WHERE a = ? AND creato >= ?', c.email, oggi).c >= 30) return { errore: c.lingua === 'en' ? 'You have reached today’s duel limit. Try again tomorrow.' : c.lingua === 'es' ? 'Has alcanzado el límite de duelos de hoy. Vuelve a intentarlo mañana.' : 'Oggi hai già lanciato molti duelli: riprova domani.' };
+  if (ar.riga('SELECT COUNT(*) AS c FROM duelli WHERE a = ? AND creato >= ?', c.email, oggi).c >= 30) return { errore: c.lingua === 'de' ? 'Du hast die maximale Anzahl an Duellen für heute erreicht. Versuche es morgen erneut.' : c.lingua === 'en' ? 'You have reached today’s duel limit. Try again tomorrow.' : c.lingua === 'es' ? 'Has alcanzado el límite de duelos de hoy. Vuelve a intentarlo mañana.' : 'Oggi hai già lanciato molti duelli: riprova domani.' };
   let b = null, stato = 'aperto', scade = ora + DUELLO.oreLink * 3600000;
   if (c.modo === 'invito') {
     const t = ar.riga('SELECT email FROM utenti WHERE pid = ?', String(c.pid || ''));
-    if (!t || t.email === c.email) return { errore: c.lingua === 'en' ? 'Student not found.' : c.lingua === 'es' ? 'No se ha encontrado al estudiante.' : 'Studente non trovato.' };
-    if (!onlineOra(ar).some((x) => x.email === t.email)) return { errore: c.lingua === 'en' ? 'This student is no longer online.' : c.lingua === 'es' ? 'Este estudiante ya no está en línea.' : 'Questo studente non è più online.' };
-    if (ar.riga("SELECT 1 AS x FROM duelli WHERE a = ? AND b = ? AND stato = 'invito' AND scade > ?", c.email, t.email, ora)) return { errore: c.lingua === 'en' ? 'You have already invited this student. Wait for a reply.' : c.lingua === 'es' ? 'Ya has invitado a este estudiante. Espera su respuesta.' : 'Hai già invitato questo studente: aspetta la risposta.' };
+    if (!t || t.email === c.email) return { errore: c.lingua === 'de' ? 'Person nicht gefunden.' : c.lingua === 'en' ? 'Student not found.' : c.lingua === 'es' ? 'No se ha encontrado al estudiante.' : 'Studente non trovato.' };
+    if (!onlineOra(ar).some((x) => x.email === t.email)) return { errore: c.lingua === 'de' ? 'Diese Person ist nicht mehr online.' : c.lingua === 'en' ? 'This student is no longer online.' : c.lingua === 'es' ? 'Este estudiante ya no está en línea.' : 'Questo studente non è più online.' };
+    if (ar.riga("SELECT 1 AS x FROM duelli WHERE a = ? AND b = ? AND stato = 'invito' AND scade > ?", c.email, t.email, ora)) return { errore: c.lingua === 'de' ? 'Du hast diese Person bereits eingeladen. Warte auf die Antwort.' : c.lingua === 'en' ? 'You have already invited this student. Wait for a reply.' : c.lingua === 'es' ? 'Ya has invitado a este estudiante. Espera su respuesta.' : 'Hai già invitato questo studente: aspetta la risposta.' };
     b = t.email; stato = 'invito'; scade = ora + DUELLO.minutiInvito * 60000;
   }
   const codice = casuale(6);
@@ -356,8 +357,8 @@ function mieiDuelli(ar, email, l) {
 
 function duelloRiservato(materia, lingua) {
   return {
-    errore: lingua === 'es' ? 'Necesitas acceso completo a esta asignatura para jugar este duelo.' : lingua === 'en' ? 'Full course access is required for this duel.' : 'Per giocare a questa materia serve l’accesso completo.',
-    sblocca: `${lingua === 'es' ? '/es' : lingua === 'en' ? '/en' : ''}/${materia}/sblocca`,
+    errore: lingua === 'de' ? 'Für dieses Duell brauchst du den vollständigen Zugang zu diesem Fach.' : lingua === 'es' ? 'Necesitas acceso completo a esta asignatura para jugar este duelo.' : lingua === 'en' ? 'Full course access is required for this duel.' : 'Per giocare a questa materia serve l’accesso completo.',
+    sblocca: `${lingua === 'de' ? '/de' : lingua === 'es' ? '/es' : lingua === 'en' ? '/en' : ''}/${materia}/sblocca`,
   };
 }
 
@@ -366,7 +367,7 @@ function partita(ar, c) {
   const { email } = c;
   const l = c.lingua ?? 'it';
   let d = ar.riga('SELECT * FROM duelli WHERE codice = ?', String(c.codice || '').toUpperCase());
-  if (!d) return { errore: c.lingua === 'en' ? 'Duel not found. Check the link.' : c.lingua === 'es' ? 'No se ha encontrado el duelo. Comprueba el enlace.' : 'Duello non trovato: controlla il link.' };
+  if (!d) return { errore: c.lingua === 'de' ? 'Duell nicht gefunden. Prüfe den Link.' : c.lingua === 'en' ? 'Duel not found. Check the link.' : c.lingua === 'es' ? 'No se ha encontrado el duelo. Comprueba el enlace.' : 'Duello non trovato: controlla il link.' };
   if (c.materieQuizBloccate?.includes(d.materia)) {
     if (d.stato === 'invito' && d.b === email && c.accetta === false) {
       ar.sql.exec("UPDATE duelli SET stato = 'rifiutato' WHERE codice = ?", d.codice);
@@ -423,13 +424,13 @@ function partita(ar, c) {
 function rispondiDuello(ar, c) {
   const { email } = c;
   let d = ar.riga('SELECT * FROM duelli WHERE codice = ?', String(c.codice || '').toUpperCase());
-  if (!d || (d.a !== email && d.b !== email)) return { errore: c.lingua === 'en' ? 'Duel not found.' : c.lingua === 'es' ? 'No se ha encontrado el duelo.' : 'Duello non trovato.' };
+  if (!d || (d.a !== email && d.b !== email)) return { errore: c.lingua === 'de' ? 'Duell nicht gefunden.' : c.lingua === 'en' ? 'Duel not found.' : c.lingua === 'es' ? 'No se ha encontrado el duelo.' : 'Duello non trovato.' };
   if (c.materieQuizBloccate?.includes(d.materia)) return duelloRiservato(d.materia, c.lingua);
   d = aggiornaDuello(ar, d);
-  if (!(d.stato === 'gioco' || (d.stato === 'aperto' && d.a === email))) return { errore: c.lingua === 'en' ? 'This duel is over.' : c.lingua === 'es' ? 'El duelo ha terminado.' : 'Il duello è chiuso.', stato: d.stato };
+  if (!(d.stato === 'gioco' || (d.stato === 'aperto' && d.a === email))) return { errore: c.lingua === 'de' ? 'Dieses Duell ist beendet.' : c.lingua === 'en' ? 'This duel is over.' : c.lingua === 'es' ? 'El duelo ha terminado.' : 'Il duello è chiuso.', stato: d.stato };
   const domande = domandeDuello(d);
   const t = ar.riga('SELECT * FROM duelli_turni WHERE codice = ? AND email = ? AND n = ?', d.codice, email, c.n);
-  if (!t || t.scelta !== null) return { errore: c.lingua === 'en' ? 'This question is closed.' : c.lingua === 'es' ? 'Esta pregunta ya está cerrada.' : 'Domanda già chiusa.' };
+  if (!t || t.scelta !== null) return { errore: c.lingua === 'de' ? 'Diese Frage ist bereits abgeschlossen.' : c.lingua === 'en' ? 'This question is closed.' : c.lingua === 'es' ? 'Esta pregunta ya está cerrada.' : 'Domanda già chiusa.' };
   const ms = Date.now() - t.servita;
   const q = domande[c.n];
   const inTempo = ms <= (DUELLO.secondi + 3) * 1000;
@@ -522,10 +523,10 @@ export async function gestisciSfide(req, env, ctx, p, h) {
   const parametri = new URL(req.url).searchParams;
   const lingua = corpo.lingua || parametri.get('l') || parametri.get('lingua');
   const es = lingua === 'es';
-  const l = es ? 'es' : linguaDi(lingua);
+  const l = lingua === 'de' ? 'de' : es ? 'es' : linguaDi(lingua);
   const headersGM = { 'cache-control': 'private, no-store' };
   if (p === '/api/lega/gm' && req.method !== 'GET') {
-    return json({ errore: l === 'en' ? 'Method not allowed.' : es ? 'Método no permitido.' : 'Metodo non consentito.' }, 405, { ...headersGM, allow: 'GET' });
+    return json({ errore: l === 'de' ? 'Methode nicht zulässig.' : l === 'en' ? 'Method not allowed.' : es ? 'Método no permitido.' : 'Metodo non consentito.' }, 405, { ...headersGM, allow: 'GET' });
   }
 
   // ----- percentile delle simulazioni (anche senza account) -----
@@ -534,23 +535,23 @@ export async function gestisciSfide(req, env, ctx, p, h) {
     const chi = await sha(`c|${await impronta(req, io)}`); // solo un'impronta: nessun dato personale nell'archivio
     const { materia, inizio, voto, n } = corpo;
     const materiaConSimulazione = MATERIE.some((m) => m.slug === materia) || hasUsStudyPages(materia);
-    if (!materiaConSimulazione || !Number.isFinite(voto) || voto < 0 || voto > 30 || !Number.isFinite(inizio) || !(n >= 3 && n <= 6)) return json({ errore: l === 'en' ? 'Invalid practice exam data.' : es ? 'Datos del simulacro no válidos.' : 'dati' }, 400);
+    if (!materiaConSimulazione || !Number.isFinite(voto) || voto < 0 || voto > 30 || !Number.isFinite(inizio) || !(n >= 3 && n <= 6)) return json({ errore: l === 'de' ? 'Ungültige Daten zur Probeprüfung.' : l === 'en' ? 'Invalid practice exam data.' : es ? 'Datos del simulacro no válidos.' : 'dati' }, 400);
     const id = await sha(`t|${chi}|${materia}|${inizio}`);
     return json(await aDO(env, '/sfi-percentile', { tipo: 'trentesimi', chiave: materia, id, valore: Math.round(voto * 2) / 2, chi, aggiorna: true }), 200, { 'cache-control': 'no-store' });
   }
 
   // ----- da qui serve l'account -----
   const io = await utenteCollegato(env, req).catch(() => null);
-  if (!io) return json({ errore: es ? 'Inicia sesión para participar.' : l === 'en' ? 'Log in to take part.' : 'Accedi per partecipare.', ospite: true }, 401, p === '/api/lega/gm' ? headersGM : {});
+  if (!io) return json({ errore: l === 'de' ? 'Melde dich an, um teilzunehmen.' : es ? 'Inicia sesión para participar.' : l === 'en' ? 'Log in to take part.' : 'Accedi per partecipare.', ospite: true }, 401, p === '/api/lega/gm' ? headersGM : {});
   const materieQuizBloccate = (h.materieQuizRiservate ?? []).filter((materia) => !io.materie?.includes(materia));
 
   if (p === '/api/lega/gm') {
-    if (!io.gm) return json({ errore: l === 'en' ? 'GM access is not enabled.' : es ? 'El permiso de GM no está activo.' : 'Il permesso GM non è attivo.' }, 403, headersGM);
+    if (!io.gm) return json({ errore: l === 'de' ? 'Der GM-Zugang ist nicht aktiviert.' : l === 'en' ? 'GM access is not enabled.' : es ? 'El permiso de GM no está activo.' : 'Il permesso GM non è attivo.' }, 403, headersGM);
     const params = new URL(req.url).searchParams;
     const lega = params.get('lega'), gruppo = params.get('gruppo');
     if (params.getAll('lega').length !== 1 || !/^[0-9]$/.test(lega || '') || Number(lega) >= LEGHE.length ||
         (params.has('gruppo') && (params.getAll('gruppo').length !== 1 || !/^[1-9][0-9]*$/.test(gruppo || '') || !Number.isSafeInteger(Number(gruppo))))) {
-      return json({ errore: l === 'en' ? 'Invalid league or group.' : es ? 'Liga o grupo no válido.' : 'Lega o gruppo non valido.' }, 400, headersGM);
+      return json({ errore: l === 'de' ? 'Ungültige Liga oder Gruppe.' : l === 'en' ? 'Invalid league or group.' : es ? 'Liga o grupo no válido.' : 'Lega o gruppo non valido.' }, 400, headersGM);
     }
     const dati = await aDO(env, '/sfi-lega-gm', { email: io.email, lingua: l, lega: Number(lega), ...(gruppo === null ? {} : { gruppo: Number(gruppo) }) });
     return json(dati, dati.status || 200, headersGM);
@@ -569,11 +570,11 @@ export async function gestisciSfide(req, env, ctx, p, h) {
   }
   if (p === '/api/duelli/esci' && POST) return json(await aDO(env, '/sfi-esci', { email: io.email }));
   if (p === '/api/duelli/crea' && POST) {
-    if (!materiaValida(cat, corpo.materia)) return json({ errore: l === 'en' ? 'Choose a subject.' : l === 'es' ? 'Elige una asignatura.' : 'Scegli una materia.' }, 400);
+    if (!materiaValida(cat, corpo.materia)) return json({ errore: l === 'de' ? 'Wähle ein Fach.' : l === 'en' ? 'Choose a subject.' : l === 'es' ? 'Elige una asignatura.' : 'Scegli una materia.' }, 400);
     if (materieQuizBloccate.includes(corpo.materia)) return json(duelloRiservato(corpo.materia, l), 403);
     const argomento = cat[corpo.materia].includes(corpo.argomento) ? corpo.argomento : null;
     const domande = await scegliDomande(h, env, corpo.materia, argomento);
-    if (!domande) return json({ errore: l === 'en' ? 'There are no questions for this selection.' : l === 'es' ? 'No hay preguntas para esta selección.' : 'Nessuna domanda per questa scelta.' }, 404);
+    if (!domande) return json({ errore: l === 'de' ? 'Für diese Auswahl gibt es keine Fragen.' : l === 'en' ? 'There are no questions for this selection.' : l === 'es' ? 'No hay preguntas para esta selección.' : 'Nessuna domanda per questa scelta.' }, 404);
     const r = await aDO(env, '/sfi-crea', { email: io.email, lingua: l, materia: corpo.materia, argomento, domande, modo: corpo.modo === 'invito' ? 'invito' : 'link', pid: corpo.pid });
     return json(r, r.errore ? 400 : 200);
   }
@@ -585,7 +586,7 @@ export async function gestisciSfide(req, env, ctx, p, h) {
     const dati = await domandeDi(env, r.materia, l);
     const trova = (id) => dati?.argomenti?.[String(id).split('/')[0]]?.find((x) => x.id === id);
     if ((r.turno && !trova(r.turno.id)) || r.riepilogo?.some((x) => !trova(x.id))) {
-      return json({ errore: es ? 'Esta pregunta no está disponible. Vuelve a intentarlo.' : l === 'en' ? 'This question is unavailable. Please try again.' : 'Domanda non disponibile. Riprova.' }, 503, { 'cache-control': 'no-store' });
+      return json({ errore: l === 'de' ? 'Diese Frage ist nicht verfügbar. Versuche es erneut.' : es ? 'Esta pregunta no está disponible. Vuelve a intentarlo.' : l === 'en' ? 'This question is unavailable. Please try again.' : 'Domanda non disponibile. Riprova.' }, 503, { 'cache-control': 'no-store' });
     }
     if (r.turno) {
       const q = trova(r.turno.id);
@@ -597,7 +598,7 @@ export async function gestisciSfide(req, env, ctx, p, h) {
   }
   if (p === '/api/duelli/rispondi' && POST) {
     const n = Number(corpo.n);
-    if (!Number.isInteger(n) || n < 0 || n >= DUELLO.domande) return json({ errore: l === 'en' ? 'Invalid answer data.' : l === 'es' ? 'Datos de respuesta no válidos.' : 'dati' }, 400);
+    if (!Number.isInteger(n) || n < 0 || n >= DUELLO.domande) return json({ errore: l === 'de' ? 'Ungültige Antwortdaten.' : l === 'en' ? 'Invalid answer data.' : l === 'es' ? 'Datos de respuesta no válidos.' : 'dati' }, 400);
     const scelta = Number.isInteger(corpo.scelta) ? corpo.scelta : null;
     const r = await aDO(env, '/sfi-rispondi', { email: io.email, codice: corpo.codice, n, scelta, lingua: l, catalogo: cat, materieQuizBloccate });
     if (r.sblocca) return json(r, 403, { 'cache-control': 'no-store' });

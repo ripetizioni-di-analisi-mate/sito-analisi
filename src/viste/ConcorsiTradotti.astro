@@ -1,14 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import { link, materieL } from '../i18n';
-interface Props { lingua: 'en' | 'es' }
+interface Props { lingua: 'en' | 'es' | 'de' }
 const { lingua } = Astro.props;
 const es = lingua === 'es';
 const href = (path: string) => link(lingua, path);
 const materie = materieL(lingua).filter((m) => ['matematica-concorsi', 'logica-concorsi'].includes(m.slug));
-const titolo = es ? 'Qué estudiar para una oposición en Italia' : 'What to study for Italian civil service exams';
-const descrizione = es ? 'Muchos procesos selectivos incluyen preguntas de opción múltiple de matemáticas y lógica. Aquí puedes consultar los temas más frecuentes y dónde estudiarlos.' : 'Many recruitment exams include multiple-choice questions on mathematics and logic. Find the topics that come up most often and where to study them.';
-const quesiti = es ? [
+const titolo = lingua === 'de' ? 'Lernstoff für Auswahlverfahren in Italien' : es ? 'Qué estudiar para una oposición en Italia' : 'What to study for Italian civil service exams';
+const descrizione = lingua === 'de' ? 'Viele Auswahlverfahren enthalten Multiple-Choice-Fragen zu Mathematik und Logik. Hier erfährst du, welche Themen häufig vorkommen und wo du sie üben kannst.' : es ? 'Muchos procesos selectivos incluyen preguntas de opción múltiple de matemáticas y lógica. Aquí puedes consultar los temas más frecuentes y dónde estudiarlos.' : 'Many recruitment exams include multiple-choice questions on mathematics and logic. Find the topics that come up most often and where to study them.';
+const quesiti = lingua === 'de' ? [
+  ['Zahlenverständnis', 'Schnelles Rechnen, Prozentrechnung, Verhältnisgleichungen und Sachaufgaben mit realen Daten, oft unter Zeitdruck.'],
+  ['Deduktives Denken', 'Entscheide, ob eine Aussage aus den Voraussetzungen folgt, ihnen widerspricht oder sich daraus nicht ableiten lässt.'],
+  ['Sprachlogik', 'Verneinungen, gleichwertige Aussagen, notwendige und hinreichende Bedingungen, Wortanalogien, Satzergänzungen und Textverständnis.'],
+  ['Zahlen- und Buchstabenfolgen', 'Erkenne das Bildungsgesetz und ergänze die Folge.'],
+  ['Datenauswertung', 'Berechne Mittelwerte, Prozentsätze und Veränderungen anhand von Tabellen und Diagrammen.'],
+  ['Abstraktes Denken', 'Figurenfolgen und -matrizen, Drehungen, Spiegelungen und Würfelnetze.'],
+] : es ? [
   ['Razonamiento numérico', 'cálculos rápidos, porcentajes, proporciones y problemas con datos reales, a menudo con tiempo limitado.'],
   ['Lógica deductiva', 'decidir si una conclusión es verdadera, falsa o imposible de deducir a partir de las premisas.'],
   ['Lógica verbal', 'negaciones, enunciados equivalentes, condiciones necesarias y suficientes, analogías, frases incompletas y comprensión de textos.'],
@@ -23,7 +30,12 @@ const quesiti = es ? [
   ['Data interpretation', 'derive averages, percentages and changes from tables and graphs.'],
   ['Abstract reasoning', 'complete sequences and matrices of figures, recognise rotations and reflections, and work with cube nets.'],
 ];
-const tipi = es ? [
+const tipi = lingua === 'de' ? [
+  ['Öffentliche Verwaltung', 'Kommunen, Regionen, Ministerien, Behörden und Gesundheitsdienste', 'Vorauswahltests verbinden häufig Rechtsfragen mit Logik und Mathematik. Viele enthalten auch Aufgaben zu beruflichen Situationen. Wiederhole Prozentrechnung, Verhältnisgleichungen, Größen, Mengen, Verneinungen, notwendige und hinreichende Bedingungen sowie logische Schlüsse.'],
+  ['Streitkräfte und Polizei', 'Heer, Marine, Luftwaffe, Carabinieri, Staatspolizei und Guardia di Finanza', 'Neben Allgemeinwissen sind oft Mathematik sowie logisches, numerisches und sprachliches Denken gefragt. Übe Folgen, Brüche, Prozentrechnung, lineare Gleichungen und Geometrie. In Eignungstests können auch Figurenmatrizen und Würfelnetze vorkommen.'],
+  ['Hochschulzulassung', 'TOLC und Aufnahmeprüfungen für zulassungsbeschränkte Studiengänge', 'Wiederhole Algebra, Gleichungen, Prozentrechnung, Geometrie, Kombinatorik, Wahrscheinlichkeit und Syllogismen. Übe das Lesen kurzer Texte. Bereite für TOLC-I und TOLC-S auch Exponentialfunktionen, Logarithmen, Trigonometrie und analytische Geometrie vor.'],
+  ['Banken und Großunternehmen', 'Rechen- und Logiktests', 'Übe, Tabellen und Diagramme schnell auszuwerten und Prozentsätze, Änderungen sowie Mittelwerte zu berechnen. Wiederhole Zahlenfolgen und das Ziehen logischer Schlüsse aus vorgegebenen Annahmen.'],
+] : es ? [
   ['Administraciones y entidades locales', 'Ayuntamientos, regiones, ministerios, agencias y servicios sanitarios', 'Las pruebas de preselección suelen combinar derecho y preguntas de lógica y matemáticas. Muchas incorporan también situaciones prácticas. Repasa porcentajes, proporciones, magnitudes, conjuntos, negaciones, condiciones necesarias y suficientes y deducciones.'],
   ['Fuerzas armadas y policía', 'Ejército, Armada, Fuerza Aérea, Carabinieri, Policía del Estado y Guardia di Finanza', 'Además de cultura general, suelen incluir matemáticas y razonamiento lógico, numérico y verbal. Practica series, fracciones, porcentajes, ecuaciones lineales y geometría. Las pruebas de aptitud también pueden incluir matrices de figuras y desarrollos del cubo.'],
   ['Acceso a la universidad', 'TOLC y pruebas de acceso a grados con plazas limitadas', 'Repasa álgebra, ecuaciones, porcentajes, geometría, combinatoria, probabilidad, silogismos y textos breves. Para el TOLC-I y el TOLC-S prepara también exponenciales, logaritmos, trigonometría y geometría analítica.'],
@@ -35,28 +47,28 @@ const tipi = es ? [
   ['Banks and large employers', 'Numerical and logical reasoning tests', 'Practise reading tables and charts quickly and calculating percentages, changes and averages. Review number sequences and how to draw conclusions from premises.'],
 ];
 ---
-<Base lingua={lingua} titolo={titolo} descrizione={descrizione} percorso={[{ titolo: es ? 'Oposiciones' : 'Public exams' }]}>
+<Base lingua={lingua} titolo={titolo} descrizione={descrizione} percorso={[{ titolo: lingua === 'de' ? 'Auswahlverfahren' : es ? 'Oposiciones' : 'Public exams' }]}>
   <div class="guida-concorsi">
-    <p class="sopratitolo">{es ? 'Oposiciones · Guía gratuita' : 'Public exams · Free guide'}</p>
+    <p class="sopratitolo">{lingua === 'de' ? 'Auswahlverfahren · Kostenloser Leitfaden' : es ? 'Oposiciones · Guía gratuita' : 'Public exams · Free guide'}</p>
     <h1>{titolo}</h1>
     <p class="sommario">{descrizione}</p>
-    <p class="avviso-guida">{es ? 'Esta guía es orientativa. Consulta la convocatoria oficial de tu oposición para confirmar las asignaturas, el número de preguntas y el tiempo disponible.' : 'This is a general guide. Check the official notice for your exam to confirm the subjects, number of questions and time limit.'}</p>
-    <h2>{es ? 'Tipos de preguntas' : 'Question types'}</h2>
+    <p class="avviso-guida">{lingua === 'de' ? 'Dieser Leitfaden dient zur Orientierung. Prüfe in der offiziellen Ausschreibung, welche Fächer geprüft werden, wie viele Fragen es gibt und wie viel Zeit zur Verfügung steht.' : es ? 'Esta guía es orientativa. Consulta la convocatoria oficial de tu oposición para confirmar las asignaturas, el número de preguntas y el tiempo disponible.' : 'This is a general guide. Check the official notice for your exam to confirm the subjects, number of questions and time limit.'}</p>
+    <h2>{lingua === 'de' ? 'Fragentypen' : es ? 'Tipos de preguntas' : 'Question types'}</h2>
     <ul class="elenco-quesiti">{quesiti.map(([n, t]) => <li><strong>{n}</strong> · {t}</li>)}</ul>
-    <h2>{es ? 'Temas por tipo de prueba' : 'Topics by exam type'}</h2>
+    <h2>{lingua === 'de' ? 'Themen nach Prüfungsart' : es ? 'Temas por tipo de prueba' : 'Topics by exam type'}</h2>
     {tipi.map(([nome, esempi, testo]) => <section class="tipo-concorso"><h3>{nome}</h3><p class="esempi">{esempi}</p><p>{testo}</p></section>)}
-    <h2>{es ? 'Dónde estudiar' : 'Where to study'}</h2>
-    <p>{es ? 'Cada capítulo empieza con los conceptos básicos y explica métodos rápidos para las pruebas cronometradas.' : 'Each chapter starts with the basics and explains time-saving methods for timed tests.'}</p>
+    <h2>{lingua === 'de' ? 'Wo du lernen kannst' : es ? 'Dónde estudiar' : 'Where to study'}</h2>
+    <p>{lingua === 'de' ? 'Jedes Kapitel beginnt mit den Grundlagen und erklärt schnelle Lösungswege für Aufgaben mit Zeitlimit.' : es ? 'Cada capítulo empieza con los conceptos básicos y explica métodos rápidos para las pruebas cronometradas.' : 'Each chapter starts with the basics and explains time-saving methods for timed tests.'}</p>
     <div class="materie-concorsi">
       {materie.map((m) => <div class="scheda-concorsi" style={`--accento: ${m.colore}`}>
         <h3>{m.titolo}</h3><ol>{m.argomenti.map((a) => <li>{a.titolo}</li>)}</ol>
-        <p class="stato-concorsi">{m.attiva ? <a href={href('/'+m.slug)}>{es ? 'Abrir asignatura' : 'Open course'}</a> : es ? 'En preparación' : 'Coming soon'}</p>
+        <p class="stato-concorsi">{m.attiva ? <a href={href('/'+m.slug)}>{lingua === 'de' ? 'Fach öffnen' : es ? 'Abrir asignatura' : 'Open course'}</a> : lingua === 'de' ? 'In Vorbereitung' : es ? 'En preparación' : 'Coming soon'}</p>
       </div>)}
     </div>
-    <h2>{es ? 'Simulacro de examen' : 'Mock test'}</h2>
-    <p>{es ? 'Combina matemáticas y lógica en una prueba cronometrada con corrección automática. Elige la duración, el número de preguntas y la puntuación según tu convocatoria.' : 'Combine mathematics and logic in a timed test with automatic grading. Set the duration, number of questions and scores to match your exam notice.'}</p>
-    <p><a href={href('/concorsi/simulazione')}>{es ? 'Abrir el simulacro' : 'Open mock test'}</a></p>
-    <p>{es ? 'Repasa fracciones, porcentajes, potencias y ecuaciones en el curso gratuito' : 'Review fractions, percentages, powers and equations in the free course'} <a href={href('/matematica-da-zero')}>{es ? 'Matemáticas desde cero' : 'Mathematics from scratch'}</a>. <a href={href('/prenota')}>{es ? 'Reservar una clase individual' : 'Book a one-to-one lesson'}</a></p>
+    <h2>{lingua === 'de' ? 'Probeprüfung' : es ? 'Simulacro de examen' : 'Mock test'}</h2>
+    <p>{lingua === 'de' ? 'Kombiniere Mathematik und Logik in einer Prüfung mit Zeitlimit und automatischer Auswertung. Stelle Dauer, Fragenzahl und Bewertung passend zur Ausschreibung ein.' : es ? 'Combina matemáticas y lógica en una prueba cronometrada con corrección automática. Elige la duración, el número de preguntas y la puntuación según tu convocatoria.' : 'Combine mathematics and logic in a timed test with automatic grading. Set the duration, number of questions and scores to match your exam notice.'}</p>
+    <p><a href={href('/concorsi/simulazione')}>{lingua === 'de' ? 'Probeprüfung öffnen' : es ? 'Abrir el simulacro' : 'Open mock test'}</a></p>
+    <p>{lingua === 'de' ? 'Wiederhole Brüche, Prozentrechnung, Potenzen und Gleichungen im kostenlosen Kurs' : es ? 'Repasa fracciones, porcentajes, potencias y ecuaciones en el curso gratuito' : 'Review fractions, percentages, powers and equations in the free course'} <a href={href('/matematica-da-zero')}>{lingua === 'de' ? 'Mathematik von Grund auf' : es ? 'Matemáticas desde cero' : 'Mathematics from scratch'}</a>. <a href={href('/prenota')}>{lingua === 'de' ? 'Einzelunterricht buchen' : es ? 'Reservar una clase individual' : 'Book a one-to-one lesson'}</a></p>
   </div>
 </Base>
 <style>

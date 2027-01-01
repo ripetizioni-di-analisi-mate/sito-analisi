@@ -5,7 +5,11 @@
 import { type Lingua } from '../i18n';
 interface Props { lingua: Lingua }
 const en = Astro.props.lingua === 'en';
-const s = Astro.props.lingua === 'es' ? {
+const s = Astro.props.lingua === 'de' ? {
+  apri: 'Fehler auf dieser Seite melden', titolo: 'Fehler melden', chiudi: 'Schließen',
+  dove: 'Fundstelle', etichetta: 'Welchen Fehler hast du gefunden?', segnaposto: 'Zum Beispiel müsste in der zweiten Zeile von Aufgabe 2 statt 2x der Ausdruck 3x stehen.',
+  email: 'Deine E-Mail-Adresse (optional, für eine Antwort)', invia: 'Absenden', grazie: 'Danke! Carmine hat deine Meldung erhalten.', breve: 'Beschreibe den Fehler bitte in ein paar Worten.', rete: 'Netzwerkfehler. Bitte versuche es erneut.',
+} : Astro.props.lingua === 'es' ? {
   apri: 'Avisar de un error en esta página', titolo: 'Avisar de un error', chiudi: 'Cerrar',
   dove: 'Dónde', etichetta: '¿Qué error has encontrado?', segnaposto: 'Por ejemplo, en el ejercicio 2 debería aparecer 3x en la segunda línea.',
   email: 'Correo electrónico (opcional, para recibir una respuesta)', invia: 'Enviar', grazie: 'Gracias, tu aviso ha llegado a Carmine.', breve: 'Escribe unas palabras sobre el error.', rete: 'Error de red. Inténtalo de nuevo.',

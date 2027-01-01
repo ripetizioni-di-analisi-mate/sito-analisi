@@ -7,6 +7,7 @@
 // Alla chiusura i primi salgono di una lega e gli ultimi scendono (quote in quoteLega).
 export const LEGHE = ['Pitagora', 'Euclide', 'Archimede', 'Fibonacci', 'Cartesio', 'Newton', 'Leibniz', 'Eulero', 'Gauss', 'Riemann'];
 export const LEGHE_EN = ['Pythagoras', 'Euclid', 'Archimedes', 'Fibonacci', 'Descartes', 'Newton', 'Leibniz', 'Euler', 'Gauss', 'Riemann'];
+export const LEGHE_DE = ['Pythagoras', 'Euklid', 'Archimedes', 'Fibonacci', 'Descartes', 'Newton', 'Leibniz', 'Euler', 'Gauß', 'Riemann'];
 export const LEGHE_ES = ['Pitágoras', 'Euclides', 'Arquímedes', 'Fibonacci', 'Descartes', 'Newton', 'Leibniz', 'Euler', 'Gauss', 'Riemann'];
 export const LEGA_GRUPPO = 30;
 // Quanti salgono e quanti scendono in un gruppo di n studenti: salgono i primi n/5 (almeno 1, al massimo 5);

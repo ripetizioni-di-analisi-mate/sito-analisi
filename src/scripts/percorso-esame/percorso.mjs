@@ -60,8 +60,8 @@ const BASI = { solide: tr("Solide"), lacune: tr("Con lacune"), deboli: tr("Da ri
 const LIVELLO_PROVA = { alto: tr("alto"), medio: tr("medio"), base: tr("di base") };
 // Ricerca di una voce del programma: senza accenti né apostrofi, parole generiche escluse, finale di parola
 // libera così «integrali» trova «integrale».
-const norma = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-const GENERICHE = new Set((lingua === 'en' ? 'the of and for with from theorem theorems formula formulas rule rules criterion criteria definition definitions method methods' : lingua === 'es' ? 'de del los las una con por para en que teorema teoremas formula formulas regla reglas criterio criterios definicion definiciones metodo metodos' : 'di del dello della dei degli delle il lo la le gli un una uno ed con per in da su tra fra al allo alla ai alle nel nella che teorema teoremi formula formule regola regole criterio criteri definizione definizioni metodo metodi').split(' '));
+const norma = (s) => String(s).toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const GENERICHE = new Set((lingua === 'de' ? 'ein eine einer der die das des dem den von zu mit und oder fur im in am an auf bei aus zum zur durch satz satze formel formeln kriterium kriterien regel regeln definition definitionen methode methoden' : lingua === 'en' ? 'the of and for with from theorem theorems formula formulas rule rules criterion criteria definition definitions method methods' : lingua === 'es' ? 'de del los las una con por para en que teorema teoremas formula formulas regla reglas criterio criterios definicion definiciones metodo metodos' : 'di del dello della dei degli delle il lo la le gli un una uno ed con per in da su tra fra al allo alla ai alle nel nella che teorema teoremi formula formule regola regole criterio criteri definizione definizioni metodo metodi').split(' '));
 const radice = (t) => (t.length >= 5 ? t.replace(lingua === 'it' ? /[aeio]$/ : /s$/, '') : t);
 
 const html = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -77,7 +77,7 @@ const durataBreve = (m) => ({ 30: '30 min', 60: tr("1 ora"), 90: tr("1 ora e mez
 const durata = (m) => ({ 30: tr("30 minuti"), 60: tr("un’ora"), 90: tr("un’ora e mezza") })[m] || `${m / 60} ${tr("ore")}`;
 const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const elenco = (v) => (v.length <= 1 ? v.join('') : `${v.slice(0, -1).join(', ')} ${/^e/i.test(v.at(-1)) ? tr("ed") : tr("e")} ${v.at(-1)}`);
-const minuscola = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+const minuscola = (s) => lingua === 'de' ? s : s.charAt(0).toLowerCase() + s.slice(1);
 
 const IC = {
   lucchetto:
@@ -363,7 +363,7 @@ export async function attivaPercorso(avvio, opzioni = {}) {
       <div class="pe-argomenti">${elencoArgomenti()}</div>
       <p class="pe-conta" aria-live="polite">${contaProgramma()}</p>
       <label class="pe-cerca"><span>${conCrediti ? tr("Non trovi una voce del tuo programma? Cercala") : tr("Non trovi un argomento? Cercalo")}</span>
-        <input type="search" name="cerca" maxlength="60" autocomplete="off" value="${html(ricerca)}" placeholder="${tr("Per esempio:")} ${html((catalogo.capitoli.flatMap((c) => c.voci || [])[0]?.t || catalogo.capitoli[0].titolo).toLowerCase())}"></label>
+        <input type="search" name="cerca" maxlength="60" autocomplete="off" value="${html(ricerca)}" placeholder="${tr("Per esempio:")} ${html(minuscola(catalogo.capitoli.flatMap((c) => c.voci || [])[0]?.t || catalogo.capitoli[0].titolo))}"></label>
       <div class="pe-trova" aria-live="polite">${esitoRicerca()}</div>
       <div class="pe-aggiunti">${listaAggiunti()}</div>`;
   }
@@ -512,7 +512,7 @@ export async function attivaPercorso(avvio, opzioni = {}) {
         ${fine ? `<p><b>${html(dataBreve(fine))}</b><span>${x.basta || !x.esame ? tr("fine del percorso") : tr("fine del percorso a questo ritmo")}</span></p>` : ''}
       </div>`;
     const ritmo = !x.giorniDisponibili
-      ? `${tr("Fra oggi e")} ${P.il} ${tr("non cade nessuno dei giorni della settimana che hai scelto.")}`
+      ? `${tr("Fra oggi e")} ${lingua === 'de' ? P.al : P.il} ${tr("non cade nessuno dei giorni della settimana che hai scelto.")}`
       : `${simbolo(G.calendario)}${x.esame ? `${plurale(x.giorniDisponibili, tr("giorno"), tr("giorni"))} × ${durataBreve(p.minuti)}` : `${plurale(p.giorni.length, tr("giorno"), tr("giorni"))} ${tr("a settimana ×")} ${durataBreve(p.minuti)}`}${
           x.basta && x.giorniDiMargine ? ` · ${plurale(x.giorniDiMargine, tr("giorno"), tr("giorni"))} ${tr("di margine")}` : ''
         }`;
@@ -536,7 +536,7 @@ export async function attivaPercorso(avvio, opzioni = {}) {
     ].join('');
 
     // Dove devi arrivare: data, prova, livello, obiettivo, programma.
-    const nomeProva = P.il.replace(/^(l’|il |la |lo |the |el )/, '').replace(/^./, (c) => c.toUpperCase());
+    const nomeProva = P.il.replace(/^(l’|il |la |lo |the |el |die |den )/, '').replace(/^./, (c) => c.toUpperCase());
     const meta = [
       pezzo('calendario', x.esame ? `${nomeProva} ${tr("il")} ${html(dataMese(x.esame))}` : tr("Senza una data")),
       conCrediti ? pezzo('prova', html(x.prova)) : '',

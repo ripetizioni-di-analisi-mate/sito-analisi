@@ -187,6 +187,296 @@ export const TESTI_PROMEMORIA = {
       ],
     ],
   },
+  de: {
+    "aperture": [
+      "Zuletzt hast du in {m} das Thema „{a}“ bearbeitet.",
+      "Dein letztes Thema in {m} war „{a}“.",
+      "Du kannst bei „{a}“ in {m} genau dort weitermachen, wo du aufgehört hast.",
+      "In {m} hast du zuletzt „{a}“ geöffnet."
+    ],
+    "apertureDelicate": [
+      "Wenn du wieder einsteigen möchtest, führt dich der Link unten zu „{a}“ in {m}.",
+      "Deine letzte Stelle in {m} bei „{a}“ ist gespeichert.",
+      "Du kannst „{a}“, dein letztes Thema in {m}, weiterhin öffnen."
+    ],
+    "ferma": "Über den Link am Ende dieser E-Mail kannst du die Erinnerungen sofort abbestellen.",
+    "ultima": [
+      "Meine letzte Erinnerung, {n}",
+      "Dies ist die letzte Lernerinnerung. Dein Konto bleibt aktiv. Du kannst jederzeit dort weitermachen, wo du aufgehört hast."
+    ],
+    "fasi": [
+      [
+        [
+          "{n}, hast du heute zehn Minuten?",
+          "Mit zehn Minuten am Tag bleiben die Rechenwege in Erinnerung. Eine Runde Fragen auf Zeit passt zwischen zwei Vorlesungen oder ans Ende deines Lerntags."
+        ],
+        [
+          "Noch einmal „{a}“, {n}?",
+          "Nach ein paar Tagen hast du die einzelnen Schritte noch gut im Kopf. Jetzt fällt es dir leichter, wieder einzusteigen.",
+          "Lernen wir weiter, {n}?"
+        ],
+        [
+          "Fünfzehn Fragen für heute, {n}",
+          "Eine Runde umfasst fünfzehn Fragen. Nach jeder Antwort erscheint eine Erklärung. So kannst du auch bei einem Fehler den Lösungsweg noch einmal nachvollziehen."
+        ],
+        [
+          "Heute ein bisschen {m}",
+          "Bei der Prüfungsvorbereitung hilft Regelmäßigkeit. Auch eine kurze Lerneinheit macht es morgen leichter, weiterzumachen.",
+          "Heute ein bisschen lernen"
+        ],
+        [
+          "{n}, eine gelöste Aufgabe für heute",
+          "Bei den Lösungsbeispielen wird jeder Schritt erklärt. Die ersten Beispiele jedes Kapitels sind kostenlos. Schon eine vollständig durchgearbeitete Aufgabe lohnt sich."
+        ],
+        [
+          "{n}, auf zur nächsten Stufe",
+          "Jede richtige Antwort bringt dir XP und damit die nächste Stufe ein Stück näher. Mit einer Runde Fragen knüpfst du heute an deinen letzten Stand an."
+        ],
+        [
+          "Ein Schritt zur Prüfung in {m}",
+          "Wer sich gut auf eine Prüfung vorbereitet, wiederholt die Themen mehrmals, manchmal nur für wenige Minuten. Vielleicht hast du heute Zeit dafür.",
+          "Ein Schritt zur nächsten Prüfung"
+        ],
+        [
+          "{n}, hier kannst du weitermachen",
+          "Der Einstieg fällt leichter, wenn du schon weißt, was du aufschlagen willst. Über die Schaltfläche unten gelangst du direkt zum Lernstoff."
+        ],
+        [
+          "Neue Fragen zu „{a}“",
+          "Die Fragen wechseln von Runde zu Runde. Auch zu einem vertrauten Thema kannst du neue Aufgaben bekommen.",
+          "{n}, es gibt neue Fragen"
+        ],
+        [
+          "{n}, wie läuft es mit {m}?",
+          "Eine Fragerunde zeigt dir, welche Rechenwege du noch beherrschst und was du in der Theorie nachlesen kannst.",
+          "{n}, wie läuft es mit dem Lernen?"
+        ],
+        [
+          "Eine Definition am Tag, {n}",
+          "Eine Definition und das zugehörige Beispiel zu lesen dauert nur ein paar Minuten. Oft liest du dann auch gleich den nächsten Satz."
+        ],
+        [
+          "„{a}“ wiederholen",
+          "Wenn du ein Thema nach ein paar Tagen wiederholst, bleibt es länger im Gedächtnis. Heute wäre ein guter Zeitpunkt dafür.",
+          "Zeit für eine kurze Wiederholung, {n}?"
+        ],
+        [
+          "{n}, was schaffst du in einer halben Stunde?",
+          "In einer halben Stunde kannst du einen Theorieabschnitt lesen, eine Musterlösung nachvollziehen und die Aufgabe selbst noch einmal lösen."
+        ],
+        [
+          "{m}, Thema für Thema",
+          "Jedes Kapitel baut auf den vorherigen auf. Was du heute wiederholst, hilft dir, den Stoff von morgen zu verstehen.",
+          "Thema für Thema"
+        ]
+      ],
+      [
+        [
+          "{n}, fang mit etwas Kleinem an",
+          "Nach einer Pause ist ein kleiner Anfang oft am leichtesten. Schon ein einziges Lösungsbeispiel hilft dir, wieder hineinzufinden."
+        ],
+        [
+          "Der Wiedereinstieg ist oft leichter als gedacht",
+          "Schon die ersten Fragen bringen dir die Lösungswege wieder in Erinnerung. Danach kannst du mit mehr Sicherheit weitermachen."
+        ],
+        [
+          "Dein Fortschritt bleibt erhalten",
+          "Deine Stufe und deine Punkte sind in deinem Konto gespeichert. Du kannst direkt dort anknüpfen, wo du aufgehört hast."
+        ],
+        [
+          "{n}, manche Wochen sind voll",
+          "Zwischen Vorlesungen und anderen Prüfungen fällt schon mal ein Lerntag aus. Zehn Minuten heute helfen dir, wieder in deinen Rhythmus zu finden."
+        ],
+        [
+          "Ein leichter Anfang, {n}",
+          "Wähle ein Thema, das du schon kennst. Das gibt dir Sicherheit für die nächsten Aufgaben."
+        ],
+        [
+          "{n}, ist noch etwas unklar?",
+          "Falls du bei einem Schritt nicht weitergekommen bist, kannst du genau dort noch einmal nachlesen und Pi um einen Hinweis bitten."
+        ],
+        [
+          "Heute ist ein guter Tag für {m}",
+          "Hinter jeder bestandenen Prüfung stecken viele ganz gewöhnliche Lerntage. Heute könnte einer davon sein.",
+          "Heute ist ein guter Tag für einen neuen Anfang"
+        ]
+      ],
+      [
+        [
+          "{n}, wie läuft dein Studium?",
+          "Seit deinem letzten Besuch sind ein paar Wochen vergangen. Vielleicht lernst du gerade für etwas anderes. Hier kannst du jederzeit wieder einsteigen."
+        ],
+        [
+          "Nimm dir Zeit für ein Beispiel",
+          "Ein Lösungsbeispiel ist in wenigen Minuten gelesen. Schau dir in Ruhe an, wie aus der Aufgabenstellung die Lösung entsteht."
+        ],
+        [
+          "Jeder lernt in seinem Tempo, {n}",
+          "Pausen gehören zum Lernen. Wenn du heute eine Viertelstunde hast, reicht das schon für eine kurze Wiederholung."
+        ],
+        [
+          "Ein Abschnitt, wenn du magst",
+          "Die Theorie ist in einzelne Abschnitte mit eigenen Überschriften gegliedert. Wähle einen aus und lies nur diesen."
+        ],
+        [
+          "Noch einmal lesen",
+          "Ein Thema kann beim ersten Lesen schwierig wirken. Mit etwas Abstand werden die Zusammenhänge oft klarer."
+        ],
+        [
+          "{n}, manchmal hilft ein Schritt zurück",
+          "Wenn ein Kapitel unklar bleibt, fehlt manchmal ein Schritt aus einem früheren Thema. Ein kurzer Blick zurück kann helfen."
+        ],
+        [
+          "Eine einzige Frage, {n}",
+          "Du kannst eine Fragerunde öffnen, eine Frage beantworten und die Erklärung lesen. Für heute genügt das vielleicht schon."
+        ],
+        [
+          "Dein Lernstand ist gespeichert",
+          "In deinem Konto findest du die erreichte Stufe und deine bisherigen Punkte wieder."
+        ],
+        [
+          "Wenn du einen Augenblick Zeit hast",
+          "Eine einzige gelöste Aufgabe, die du dir diese Woche in Ruhe ansiehst, kann dir den Wiedereinstieg erleichtern."
+        ],
+        [
+          "Ein einfacher Weg zurück",
+          "Lies zunächst nur die Definitionen eines Kapitels. So bekommst du einen Überblick, bevor du mit den Aufgaben beginnst."
+        ],
+        [
+          "{n}, steht dein Prüfungstermin schon fest?",
+          "Auf der Seite des Fachs kannst du deinen Prüfungstermin eintragen. So siehst du, wie viel Zeit dir noch bleibt."
+        ],
+        [
+          "Welches Thema interessiert dich am meisten?",
+          "Beim Wiedereinstieg hilft es, mit einem Thema zu beginnen, auf das du neugierig bist."
+        ],
+        [
+          "Ein Kapitel nach dem anderen, {n}",
+          "Was liegen geblieben ist, kannst du in kleinen Abschnitten nachholen. Wähle für heute nur einen davon aus."
+        ],
+        [
+          "Ein Gruß und eine Aufgabe",
+          "Ich möchte dir kurz Hallo sagen und dir einen Ausgangspunkt für deine nächste Lerneinheit schicken."
+        ]
+      ],
+      [
+        [
+          "{n}, ich hoffe, es geht dir gut",
+          "Dein letzter Besuch ist etwa einen Monat her. Wenn du wieder einsteigen möchtest, findest du unten den passenden Link."
+        ],
+        [
+          "Wann immer du weitermachen möchtest",
+          "Dein Konto ist so, wie du es verlassen hast. Mit einem Klick gelangst du wieder zu deinem Lernstoff."
+        ],
+        [
+          "Ganz unverbindlich, {n}",
+          "Wenn du dich kurz umsehen möchtest, lies einfach eine Seite Theorie. Du entscheidest, ob du danach noch üben möchtest."
+        ],
+        [
+          "Kleine Schritte",
+          "Nach einem Monat fühlt sich der Stoff manchmal fremd an. Fang mit einem kurzen Beispiel an, das dir bekannt vorkommt."
+        ],
+        [
+          "Bist du an einer Stelle hängen geblieben?",
+          "Manchmal hält uns ein einzelner Schritt auf. Schau dir die Erklärung dazu noch einmal an oder frag Pi."
+        ],
+        [
+          "Lernen, wenn es dir passt",
+          "Die Themen sind auch in einer Woche oder einem Monat noch da. Such dir den Zeitpunkt aus, der für dich passt."
+        ],
+        [
+          "{n}, die ersten Seiten brauchen oft am längsten",
+          "Nach einer längeren Pause kostet der Anfang etwas Mühe. Wenn die ersten Begriffe wieder vertraut sind, geht es oft schneller."
+        ],
+        [
+          "Falls du gerade für eine andere Prüfung lernst",
+          "Es ist ganz normal, ein Fach zurückzustellen, um sich auf ein anderes zu konzentrieren. Deinen Lernstand findest du später wieder."
+        ],
+        [
+          "Zwei Minuten, wenn du magst",
+          "Du kannst die Seite öffnen, die erste Definition lesen und sie wieder schließen. Damit hast du heute schon etwas wiederholt."
+        ],
+        [
+          "Auch Pausen sind nützlich, {n}",
+          "Wer mehrere Jahre studiert, macht viele Pausen und fängt immer wieder an. Mach weiter, sobald es für dich passt."
+        ],
+        [
+          "Etwas Einfaches, {n}",
+          "Wähle eines der kostenlosen Lösungsbeispiele und gehe die einzelnen Schritte in Ruhe durch."
+        ],
+        [
+          "In deinem Tempo",
+          "Jeder Lernweg hat sein eigenes Tempo. Wann du wieder einsteigst, bestimmst du selbst."
+        ],
+        [
+          "{n}, alles ist noch da",
+          "Die erreichte Stufe ist in deinem Konto gespeichert. Du kannst jederzeit dort weitermachen, wo du aufgehört hast."
+        ],
+        [
+          "Eine kurze Lektüre",
+          "Wenn du heute etwas Zeit hast, genügt schon ein kurzer Abschnitt, um dich wieder mit dem Thema vertraut zu machen."
+        ]
+      ],
+      [
+        [
+          "Ein kurzer Gruß, {n}",
+          "Ich möchte dir kurz Hallo sagen. Dein Konto ist weiterhin aktiv, falls du den Stoff noch einmal brauchst."
+        ],
+        [
+          "Wenn du den Kurs wieder brauchst",
+          "Vielleicht brauchst du dieses Fach im Moment nicht. Für die nächste Wiederholung findest du hier alles wieder."
+        ],
+        [
+          "{n}, wie geht es dir?",
+          "Ich hoffe, bei dir läuft alles gut. Der Link unten führt dich zurück zum Lernstoff, wenn du ihn brauchst."
+        ],
+        [
+          "Die Website bleibt für dich da",
+          "Du kannst jederzeit zurückkommen und die Theorie, Beispiele und Fragen erneut öffnen."
+        ],
+        [
+          "Eine Seite, wenn du magst",
+          "Schon eine Seite, in Ruhe gelesen, kann dir helfen, dich wieder an ein Thema zu erinnern."
+        ],
+        [
+          "Viel Erfolg, {n}",
+          "Falls du die Prüfung schon geschrieben hast, hoffe ich, dass sie gut gelaufen ist. Falls sie noch vor dir liegt, drücke ich dir die Daumen."
+        ],
+        [
+          "Wenn du wieder Zeit hast",
+          "In vollen Wochen muss das Lernen manchmal warten. Wenn du wieder Zeit hast, kannst du hier anknüpfen."
+        ],
+        [
+          "Wenn du eine Erklärung brauchst",
+          "Gibt es ein Thema, das du noch nicht verstanden hast? Lies die Erklärung noch einmal und sieh dir ein Beispiel dazu an."
+        ],
+        [
+          "{n}, dein Fortschritt bleibt gespeichert",
+          "Deine bisherige Arbeit ist in deinem Konto gespeichert. Wenn du zurückkommst, kannst du darauf aufbauen."
+        ],
+        [
+          "Für einen ruhigen Nachmittag",
+          "Wenn du einmal einen freien Nachmittag hast, kannst du ein Kapitel auswählen und dir die Beispiele in Ruhe ansehen."
+        ],
+        [
+          "Ein Fach nach dem anderen",
+          "Manchmal bleibt ein Fach liegen, während du dich um andere kümmerst. Wenn du damit fertig bist, kannst du es wieder öffnen."
+        ],
+        [
+          "Danke für deine Anmeldung",
+          "Ich freue mich, dass du die Website ausprobiert hast. Wenn du wieder hier lernen möchtest, bist du jederzeit willkommen."
+        ],
+        [
+          "Wenn der Zeitpunkt passt, {n}",
+          "Ob in einer Woche oder in einigen Monaten, sobald du etwas wiederholen möchtest, ist alles für dich bereit."
+        ],
+        [
+          "Jeder Tag eignet sich zum Anfangen",
+          "Du kannst an jedem Tag und mit jeder Aufgabe wieder anfangen. Nach der ersten fällt die zweite oft schon leichter."
+        ]
+      ]
+    ]
+  },
   es: {
     aperture: [
       'La última vez estudiaste «{a}» en {m}.',

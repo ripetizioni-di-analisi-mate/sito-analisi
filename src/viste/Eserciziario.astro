@@ -15,7 +15,7 @@ import FiltroLivelli from '../components/FiltroLivelli.astro';
 import TeoriaEsercizio from '../components/TeoriaEsercizio.astro';
 import { nomiLivelli, tacche, type Livello } from '../lib/livelli-esercizi';
 
-interface Props { materia: string; argomento: string; lingua?: 'it' | 'en' | 'es' }
+interface Props { materia: string; argomento: string; lingua?: 'it' | 'en' | 'es' | 'de' }
 const { materia, argomento, lingua = 'it' } = Astro.props;
 const nome = nomeEserciziario(lingua);
 const dati = eserciziarioDi(materia, argomento, lingua)!;
@@ -24,6 +24,7 @@ const testo = testiEserciziario(dati.paragrafi[0].guide ? 'it' : lingua);
 const L = {
   it: { esercizi: 'esercizi', guide: 'Esercizi guida', guida: 'Esercizio guida', passi: 'svolto passo per passo', risultato: 'Risultato' },
   en: { esercizi: 'exercises', guide: 'Worked examples', guida: 'Example', passi: 'step-by-step solution', risultato: 'Answer' },
+  de: { esercizi: 'Aufgaben', guide: 'Lösungsbeispiele', guida: 'Beispiel', passi: 'Schritt für Schritt gelöst', risultato: 'Ergebnis' },
   es: { esercizi: 'ejercicios', guide: 'Ejercicios guiados', guida: 'Ejercicio guiado', passi: 'resuelto paso a paso', risultato: 'Resultado' },
 }[lingua];
 const arg = argomentoL(lingua, materia, argomento);
@@ -40,7 +41,7 @@ const disegna = (schema?: SchemaE) => schema
   ? struttura({ ...schema, spagnolo: lingua === 'es' }, lingua === 'en') : '';
 
 // Esercizi guida: due per paragrafo, resi con gli stessi blocchi delle schede svolte.
-const raccolta = { it: 'eserciziario', en: 'eserciziario_en', es: 'eserciziario_es' } as const;
+const raccolta = { it: 'eserciziario', en: 'eserciziario_en', es: 'eserciziario_es', de: 'eserciziario_de' } as const;
 const sorgente = origineGuide(materia + '/' + argomento);
 const guide = dati.paragrafi[0].guide ? [] : (await getCollection(raccolta[lingua])).filter((v) => v.id.startsWith(sorgente + '/'));
 const guidePer: Record<string, { n: number; Content?: any; html?: string }[]> = {};
@@ -64,6 +65,7 @@ const corso = materiaL(lingua, materia).titolo;
 const descrizione = {
   it: `${tutti.length} esercizi con il risultato e ${nGuide} esercizi guida svolti su ${arg.titolo}, ${corso}: divisi per parte del programma e per livello.`,
   en: `${arg.titolo} · ${corso}. Explore ${tutti.length} exercises with answers and ${nGuide} worked examples, organised by topic and difficulty.`,
+  de: `${arg.titolo} · ${corso}. Übe mit ${tutti.length} Aufgaben mit Ergebnissen und ${nGuide} ausführlichen Lösungsbeispielen.`,
   es: `${arg.titolo} · ${corso}. Practica con ${tutti.length} ejercicios con resultado y ${nGuide} ejercicios guiados, organizados por tema y nivel.`,
 }[lingua];
 const conteggi = { 1: 0, 2: 0, 3: 0 } as Record<Livello, number>;

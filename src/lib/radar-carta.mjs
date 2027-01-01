@@ -23,6 +23,26 @@ export const testi = {
       costanza: (n, t, giorni) => `Hai studiato ${n} ${n === 1 ? 'giorno' : 'giorni'} su ${giorni}. L’obiettivo è arrivare a ${t}.`,
     },
   },
+  de: {
+    voci: { teoria: 'Theorie', svolti: 'Gelöste Aufgaben', dafare: 'Übungen', velocita: 'Tempo', precisione: 'Genauigkeit', costanza: 'Regelmäßigkeit' },
+    righe: { svolti: ['Gelöste', 'Aufgaben'] },
+    abilita: 'Kompetenzen', argomenti: 'Themen', tue: 'Deine Fächer', menu: 'Fach wechseln',
+    bloccata: 'Fach noch gesperrt', sblocca: 'Freischalten', apri: 'Öffnen', studia: 'Lernen',
+    comincia: 'Zum Einstieg', prossimo: 'Nächstes Thema', allena: 'Zum Üben',
+    completo: 'Du hast den Kurs abgeschlossen', ripassa: 'Wiederholen', quiz: 'Fragen auf Zeit',
+    nessuno: 'Noch keine Daten', chiudi: 'Details schließen',
+    errore: 'Dein Lernfortschritt konnte nicht geladen werden.', riprova: 'Erneut versuchen',
+    media: 'Durchschnittlicher Fortschritt in den verfügbaren Bereichen Theorie, gelöste Aufgaben, Übungen und Fragen auf Zeit.',
+    sfuma: 'An Tagen, an denen du dieses Fach nicht lernst, wird die Fläche im Diagramm kleiner. Sobald du weiterlernst, wächst sie wieder.',
+    spiega: {
+      teoria: (n, t) => `Du hast ${n} von ${t} ${t === 1 ? 'Theoriekapitel' : 'Theoriekapiteln'} geöffnet.`,
+      svolti: (n, t) => `Du hast ${n} von ${t} ${t === 1 ? 'Aufgabenblatt' : 'Aufgabenblättern'} mit Lösungen angesehen.`,
+      dafare: (n, t) => `Du hast ${n} von ${t} ${t === 1 ? 'Aufgabe' : 'Aufgaben'} mit automatischer Antwortprüfung gelöst.`,
+      velocita: (n, t, giorni, secondi) => t ? `Du hast ${n} von ${t} richtigen Antworten innerhalb von ${secondi} Sekunden gegeben.` : 'Das Tempo wird nach deiner ersten richtigen Antwort angezeigt.',
+      precisione: (n, t) => t ? `Du hast ${n} von ${t} ${t === 1 ? 'Frage' : 'Fragen'} richtig beantwortet.` : 'Die Genauigkeit wird nach deiner ersten Antwort angezeigt.',
+      costanza: (n, t, giorni) => `Du hast an ${n} der letzten ${giorni} Tage gelernt. Dein Ziel sind ${t} Tage.`,
+    },
+  },
   en: {
     voci: { teoria: 'Theory', svolti: 'Worked examples', dafare: 'Exercises', velocita: 'Speed', precisione: 'Accuracy', costanza: 'Consistency' },
     righe: { svolti: ['Worked', 'examples'] },
@@ -87,7 +107,7 @@ function destinazione(materia, fatti, capitoli, chiave, pref) {
 
 export function modelloCarta({ materia, fatti, lingua, scheda, scelta, bloccata, giorni, secondi }) {
   const t = testi[lingua];
-  const pref = lingua === 'en' ? '/en' : '';
+  const pref = lingua === 'de' ? '/de' : lingua === 'en' ? '/en' : '';
   const base = pref + '/' + materia.s;
   const arg = scheda === 'argomenti';
   const capitoli = calcolaArgomenti(materia, fatti);

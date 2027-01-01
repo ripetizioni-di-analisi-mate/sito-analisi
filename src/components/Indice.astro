@@ -70,13 +70,13 @@ const regoleVideo = VIDEOCORSI.map((v) => `html[data-materie~="${chiaveVideo(v.s
       </ol>
     </div>
   )}
-  {!usa && (lingua === 'it' || lingua === 'en' || es) && (
+  {!usa && (lingua === 'it' || lingua === 'en' || es || de) && (
     <div class="lezioni-indice">
-      <p class="indice-materia"><span>{lingua === 'en' ? 'Study planner' : es ? 'Orientación' : 'Orientamento'}</span></p>
+      <p class="indice-materia"><span>{lingua === 'en' ? 'Study planner' : de ? 'Lernplanung' : es ? 'Orientación' : 'Orientamento'}</span></p>
       <ol class="indice-materie"><li style="--colore-materia: var(--accento)">
         <a class="voce-materia" href={url(percorsoGuida(lingua))} aria-current={qui === percorsoGuida(lingua) ? 'page' : undefined}>
           <span class="lezioni-icona" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8"/><path d="m13.7 6.3-2.1 5.3-5.3 2.1 2.1-5.3Z"/></svg></span>
-          <span class="materia-testo"><span class="materia-nome">{lingua === 'en' ? 'Your study plan' : es ? 'Tu plan de estudio' : 'La tua guida personale'}</span><small class="lezioni-sotto">{lingua === 'en' ? 'Study hours and steps before your exam' : es ? 'Horas de estudio y etapas hasta el examen' : 'Ore di studio e tappe fino alla prova'}</small></span>
+          <span class="materia-testo"><span class="materia-nome">{lingua === 'en' ? 'Your study plan' : de ? 'Dein Lernplan' : es ? 'Tu plan de estudio' : 'La tua guida personale'}</span><small class="lezioni-sotto">{lingua === 'en' ? 'Study hours and steps before your exam' : de ? 'Lernzeiten und Etappen bis zur Prüfung' : es ? 'Horas de estudio y etapas hasta el examen' : 'Ore di studio e tappe fino alla prova'}</small></span>
         </a>
       </li></ol>
     </div>
@@ -99,13 +99,23 @@ const regoleVideo = VIDEOCORSI.map((v) => `html[data-materie~="${chiaveVideo(v.s
   {localizzato && <div class="lezioni-indice">
     <p class="indice-materia"><span>{fr ? 'Cours et préparation aux examens' : es ? 'Clases y preparación de exámenes' : 'Unterricht und Prüfungsvorbereitung'}</span></p>
     <ol class="indice-materie">
-      <li><a class="voce-materia" href={es ? '/es/prenota' : '/prenota?lingua=it'} hreflang={es ? 'es' : 'it'}>{fr ? 'Cours particuliers (en italien)' : es ? 'Clases individuales (en italiano)' : 'Einzelunterricht (Italienisch)'}</a></li>
-      <li><a class="voce-materia" href={es ? '/es/corsi-di-gruppo' : '/corsi-di-gruppo?lingua=it'} hreflang={es ? 'es' : 'it'}>{fr ? 'Cours en groupe (en italien)' : es ? 'Clases en grupo (en italiano)' : 'Gruppenkurse (Italienisch)'}</a></li>
-      <li><a class="voce-materia" href={es ? '/es/compatibilita' : '/compatibilita?lingua=it'} hreflang={es ? 'es' : 'it'}>{fr ? 'Vérifier les chapitres couverts pour ton examen (en italien)' : es ? 'Comparar un examen o programa' : 'Prüfungsstoff abgleichen (Italienisch)'}</a></li>
-      <li><a class="voce-materia" href={es ? '/es/videocorsi' : '/videocorsi?lingua=it'} hreflang={es ? 'es' : 'it'}>{fr ? 'Cours en vidéo (en italien)' : es ? 'Cursos en vídeo (audio en italiano)' : 'Videokurse (Italienisch)'}</a></li>
-      <li><a class="voce-materia" href={es ? '/es/pacchetti' : '/pacchetti?lingua=it'} hreflang={es ? 'es' : 'it'}>{fr ? 'Offres groupées et réductions (en italien)' : es ? 'Paquetes y descuentos' : 'Pakete und Rabatte (Italienisch)'}</a></li>
+      <li><a class="voce-materia" href={de ? '/de/prenota' : es ? '/es/prenota' : '/prenota?lingua=it'} hreflang={de ? 'de' : es ? 'es' : 'it'}>{fr ? 'Cours particuliers (en italien)' : es ? 'Clases individuales (en italiano)' : 'Einzelunterricht (Italienisch)'}</a></li>
+      <li><a class="voce-materia" href={de ? '/de/corsi-di-gruppo' : es ? '/es/corsi-di-gruppo' : '/corsi-di-gruppo?lingua=it'} hreflang={de ? 'de' : es ? 'es' : 'it'}>{fr ? 'Cours en groupe (en italien)' : es ? 'Clases en grupo (en italiano)' : 'Gruppenkurse (Italienisch)'}</a></li>
+      <li><a class="voce-materia" href={de ? '/de/compatibilita' : es ? '/es/compatibilita' : '/compatibilita?lingua=it'} hreflang={de ? 'de' : es ? 'es' : 'it'}>{fr ? 'Vérifier les chapitres couverts pour ton examen (en italien)' : es ? 'Comparar un examen o programa' : 'Prüfungsstoff abgleichen'}</a></li>
+      <li><a class="voce-materia" href={de ? '/de/videocorsi' : es ? '/es/videocorsi' : '/videocorsi?lingua=it'} hreflang={de ? 'de' : es ? 'es' : 'it'}>{fr ? 'Cours en vidéo (en italien)' : es ? 'Cursos en vídeo (audio en italiano)' : 'Videokurse (Italienisch)'}</a></li>
+      <li><a class="voce-materia" href={de ? '/de/pacchetti' : es ? '/es/pacchetti' : '/pacchetti?lingua=it'} hreflang={de ? 'de' : es ? 'es' : 'it'}>{fr ? 'Offres groupées et réductions (en italien)' : es ? 'Paquetes y descuentos' : 'Pakete und Rabatte'}</a></li>
     </ol>
   </div>}
+  {de && <details class="indice-gruppo">
+    <summary class="indice-materia">Lernhilfen</summary>
+    <ol class="indice-materie">
+      <li><a class="voce-materia" href="/de/domande-a-tempo">Fragen auf Zeit</a></li>
+      <li><a class="voce-materia" href="/de/formulari">Formelsammlungen</a></li>
+      <li><a class="voce-materia" href="/de/livelli-e-punti">Stufen und Punkte</a></li>
+      <li><a class="voce-materia" href="/de/lega">Wochenliga</a></li>
+      <li><a class="voce-materia" href="/de/duelli">Duelle</a></li>
+    </ol>
+  </details>}
   {es && <details class="indice-gruppo">
     <summary class="indice-materia">Herramientas de estudio</summary>
     <ol class="indice-materie">
@@ -142,7 +152,7 @@ const regoleVideo = VIDEOCORSI.map((v) => `html[data-materie~="${chiaveVideo(v.s
                 {SEZIONI.map((s) => (
                   <li><a href={hrefArgomento(m.slug, a.slug, s.slug)} class:list={{ attiva: corrente && s.slug === sezione }} aria-current={corrente && s.slug === sezione ? 'page' : undefined}>{s.titolo}</a></li>
                 ))}
-                {!usa && haEserciziario(m.slug, a.slug) && (
+                {!usa && haEserciziario(m.slug, a.slug, lingua) && (
                   <li><a href={hrefArgomento(m.slug, a.slug, 'eserciziario')} class:list={{ attiva: corrente && sezione === 'eserciziario' }} aria-current={corrente && sezione === 'eserciziario' ? 'page' : undefined}>{nomeEserciziario(lingua)}</a></li>
                 )}
                 {conDomande.has(a.slug) && (
@@ -186,11 +196,11 @@ const regoleVideo = VIDEOCORSI.map((v) => `html[data-materie~="${chiaveVideo(v.s
           {usa && g === highSchoolName && <p><a href={url(highSchoolPath)}>High school catalog</a></p>}
           {(() => {
             // La guida gratuita dei concorsi apre lo stesso elenco delle materie del gruppo.
-            const guida = !usa && ['Concorsi', 'Public exams', GRUPPI_ES.Concorsi].includes(g) ? (
+            const guida = !usa && ['Concorsi', 'Public exams', GRUPPI_ES.Concorsi, GRUPPI_DE.Concorsi].includes(g) ? (
               <li style="--colore-materia: #6d5a8a">
                 <a class="voce-materia" href={link(lingua, '/concorsi')} aria-current={qui === '/concorsi' ? 'page' : undefined}>
-                  <span class="materia-testo"><span class="materia-nome">{es ? 'Qué estudiar' : lingua === 'en' ? 'What to study' : 'Che cosa studiare'}</span></span>
-                  <small class="materia-prossima">{es ? 'guía gratuita' : lingua === 'en' ? 'free guide' : 'guida gratuita'}</small>
+                  <span class="materia-testo"><span class="materia-nome">{de ? 'Lernstoff' : es ? 'Qué estudiar' : lingua === 'en' ? 'What to study' : 'Che cosa studiare'}</span></span>
+                  <small class="materia-prossima">{de ? 'kostenloser Leitfaden' : es ? 'guía gratuita' : lingua === 'en' ? 'free guide' : 'guida gratuita'}</small>
                 </a>
               </li>
             ) : null;
@@ -248,8 +258,8 @@ const regoleVideo = VIDEOCORSI.map((v) => `html[data-materie~="${chiaveVideo(v.s
     </>
   )}
   {/* Tutorial del sito (31/12/2026): finché è in prova la voce la vedono solo i GM (ANTEPRIME_ACCESE), poi tutti. */}
-  {(lingua === 'it' || lingua === 'en' || lingua === 'es') && !usa && TUTORIAL.chi === 'gm' && <p class="indice-contatti indice-tutorial" data-orientamento-gm="tutorial" hidden><a href={`${home}?tutorial=${TUTORIAL.apertura}`} data-tutorial-apri>{lingua === 'en' ? 'How the site works' : es ? 'Cómo funciona el sitio' : 'Come funziona il sito'}</a></p>}
-  {(lingua === 'it' || lingua === 'en' || lingua === 'es') && !usa && TUTORIAL.chi === 'tutti' && <p class="indice-contatti indice-tutorial"><a href={`${home}?tutorial=${TUTORIAL.apertura}`} data-tutorial-apri>{lingua === 'en' ? 'How the site works' : es ? 'Cómo funciona el sitio' : 'Come funziona il sito'}</a></p>}
+  {(lingua === 'it' || lingua === 'en' || lingua === 'es' || de) && !usa && TUTORIAL.chi === 'gm' && <p class="indice-contatti indice-tutorial" data-orientamento-gm="tutorial" hidden><a href={`${home}?tutorial=${TUTORIAL.apertura}`} data-tutorial-apri>{lingua === 'en' ? 'How the site works' : de ? 'So funktioniert die Website' : es ? 'Cómo funciona el sitio' : 'Come funziona il sito'}</a></p>}
+  {(lingua === 'it' || lingua === 'en' || lingua === 'es' || de) && !usa && TUTORIAL.chi === 'tutti' && <p class="indice-contatti indice-tutorial"><a href={`${home}?tutorial=${TUTORIAL.apertura}`} data-tutorial-apri>{lingua === 'en' ? 'How the site works' : de ? 'So funktioniert die Website' : es ? 'Cómo funciona el sitio' : 'Come funziona il sito'}</a></p>}
   <p class="indice-contatti"><a href={link(lingua, '/contatti')}>{t.contatti}</a></p>
 </nav>
 <script>

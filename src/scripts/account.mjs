@@ -1,4 +1,5 @@
 import { accountTesti } from '../lib/account-testi.mjs';
+import { NOMI_VIDEO_DE } from '../data/offerte-de.mjs';
 import { NOMI_VIDEO_EN } from '../data/offerte-en.mjs';
 import { NOMI_VIDEO_ES } from '../data/offerte-es.mjs';
 import { caricaPercorsoStudio, destinazioneObiettivo, destinazioneSessione, leggiCatalogoStudio } from '../lib/percorso-studio.mjs';
@@ -35,7 +36,7 @@ export function avviaAccount(root) {
     return el;
   };
   async function api(path, body, signal) {
-    const r = await fetch(es || en ? `${path}?l=${lingua}` : path, {
+    const r = await fetch(de || es || en ? `${path}?l=${lingua}` : path, {
       credentials: 'same-origin', cache: 'no-store', signal,
       ...(body === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
     });
@@ -96,8 +97,8 @@ export function avviaAccount(root) {
     const lista = q('contenuti-account');
     const acquistate = new Set(io.materie || []);
     for (const m of materie.filter((m) => acquistate.has(m.slug))) lista.append(rigaContenuto(m.titolo, m.href || `${pref}/${m.slug}`));
-    // «Tutti i PDF dei post di Instagram» comprati da soli (08/12/2026): la pagina è solo in italiano
-    if (acquistate.has('post-instagram')) lista.append(rigaContenuto(en ? 'All Instagram post PDFs (mostly in Italian)' : es ? 'Todos los PDF de las publicaciones de Instagram (en italiano)' : 'Tutti i PDF dei post di Instagram', (en || es ? pref : '') + '/post-instagram'));
+    // «Tutti i PDF dei post di Instagram» comprati da soli (08/12/2026): i PDF originali sono prevalentemente in italiano
+    if (acquistate.has('post-instagram')) lista.append(rigaContenuto(de ? 'Alle Instagram-Beiträge als PDF (überwiegend auf Italienisch)' : en ? 'All Instagram post PDFs (mostly in Italian)' : es ? 'Todos los PDF de las publicaciones de Instagram (en italiano)' : 'Tutti i PDF dei post di Instagram', (de || en || es ? pref : '') + '/post-instagram'));
     const haVideo = [...acquistate].some((m) => m.startsWith('video-'));
     q('materie-vuote').hidden = lista.children.length > 0 || haVideo;
     lista.hidden = lista.children.length === 0;
@@ -107,7 +108,7 @@ export function avviaAccount(root) {
         for (const v of d.videocorsi || []) {
           let drive = null;
           try { const u = new URL(v.drive); if (u.protocol === 'https:') drive = u.href; } catch { /* link non ancora disponibile */ }
-          const titolo = en && NOMI_VIDEO_EN[v.slug] ? `${NOMI_VIDEO_EN[v.slug]} video course (in Italian)` : es && NOMI_VIDEO_ES[v.slug] ? `Videocurso de ${NOMI_VIDEO_ES[v.slug]} (en italiano)` : v.titolo;
+          const titolo = de && NOMI_VIDEO_DE[v.slug] ? `Videokurs ${NOMI_VIDEO_DE[v.slug]} (auf Italienisch)` : en && NOMI_VIDEO_EN[v.slug] ? `${NOMI_VIDEO_EN[v.slug]} video course (in Italian)` : es && NOMI_VIDEO_ES[v.slug] ? `Videocurso de ${NOMI_VIDEO_ES[v.slug]} (en italiano)` : v.titolo;
           const li = rigaContenuto(titolo, drive, true);
           if (!root.querySelector('#videocorsi')) li.id = 'videocorsi';
           li.querySelector('.contenuto-account-nome').append(elemento('small', 'contenuto-account-nota', fr ? `${v.lezioni} séances avec vidéos et PDF (en italien)` : es ? `${v.lezioni} clases con vídeo y PDF` : de ? `${v.lezioni} Unterrichtsstunden mit Video und PDF (Italienisch)` : en ? `${v.lezioni} lessons with video and PDF` : `${v.lezioni} lezioni con video e PDF`));
@@ -168,7 +169,7 @@ export function avviaAccount(root) {
   }
   async function caricaPercorso() {
     q('progressi-riprova').hidden = true;
-    const d = await caricaPercorsoStudio(de ? 'en' : lingua).catch(() => null);
+    const d = await caricaPercorsoStudio(lingua).catch(() => null);
     if (!d?.stato) { q('progressi-caricamento').textContent = s.erroreProgressi; q('progressi-riprova').hidden = false; return; }
     mostraPercorso(d); q('progressi-caricamento').hidden = true;
   }

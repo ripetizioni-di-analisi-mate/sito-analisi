@@ -242,7 +242,7 @@ async function esegui(env, modello, input) {
 }
 
 const ISTRUZIONI_LETTURA = (titolo) => `Questa immagine può essere una pagina di un compito d'esame universitario oppure del programma di un corso (syllabus, elenco degli argomenti). La materia selezionata, ${titolo}, può essere sbagliata: trascrivi ciò che compare nella pagina.
-Il documento può essere in italiano, inglese o spagnolo. Mantieni sempre la lingua originale, senza tradurre il testo.
+Il documento può essere in italiano, inglese, tedesco o spagnolo. Mantieni sempre la lingua originale, senza tradurre il testo.
 Trascrivi il testo degli esercizi e delle domande oppure tutti gli argomenti e sottoargomenti del programma, nell'ordine in cui compaiono, con le formule in LaTeX tra $…$.
 Mantieni il numero di ogni esercizio, le lettere dei punti (a, b, c…) e il punteggio, se è indicato. Trascrivi anche le definizioni e le formule comuni ai sottopunti.
 Per un programma conserva titoli, elenchi, numerazione, teoremi e indicazioni sulle dimostrazioni richieste. Un programma è valido anche senza esercizi o formule. Non trasformare gli argomenti in esercizi e non aggiungere contenuti.
@@ -292,7 +292,7 @@ Catalogo (A = argomento, S = scheda di esercizi svolti con parole chiave, metodi
 ${catalogoTesto}
 
 Regole
-- Confronta per significato anche se il documento è in inglese o spagnolo e il catalogo è in italiano. Scrivi la richiesta in breve nella lingua del documento. Mantieni invariati i codici e le etichette del formato di risposta.
+- Confronta per significato anche se il documento è in inglese, tedesco o spagnolo e il catalogo è in italiano. Scrivi la richiesta in breve nella lingua del documento. Mantieni invariati i codici e le etichette del formato di risposta.
 - Prima delle richieste scrivi TIPO_DOCUMENTO|PROGRAMMA se il documento è un programma o un elenco di contenuti da studiare, altrimenti TIPO_DOCUMENTO|ESAME se contiene domande o esercizi da svolgere. L'assenza di esercizi non rende invalido un programma.
 - Per un programma, ogni argomento o sottoargomento distinto è una richiesta. Dividi le voci che elencano più contenuti, conserva i nomi e l'ordine, e numerale progressivamente 1, 2, 3… senza duplicare i titoli generali. Non inventare esercizi, domande, punteggi o dimostrazioni richieste. Ignora nomi, recapiti, CFU, ore, bibliografia, modalità d'esame e altre informazioni amministrative.
 - Per ogni voce di programma usa T e il codice T del contenuto teorico corrispondente. Usa E e un codice S o T quando la voce richiede un procedimento di calcolo. Un contenuto spiegato è coperto anche senza un esercizio identico. Il solo titolo generico del capitolo non basta se manca il contenuto specifico; conserva anche le voci fuori catalogo con codici -. Una dimostrazione serve solo se il programma la richiede esplicitamente. Per i programmi il campo punti è sempre -: numeri di capitolo, CFU e ore non sono punteggi.
@@ -334,7 +334,7 @@ export function leggiRiga(riga) {
   if (campi.length < inizioTesto + 1) return null;
   const [es, parte, tipo, arg, cod, punti] = (sei ? [campi[0], '-', ...campi.slice(1, 5)] : campi.slice(0, 6)).map((x) => x.trim().replace(/^[*_`]+|[*_`]+$/g, ''));
   const testo = campi.slice(inizioTesto).join('|').trim();
-  const etichetta = es.replace(/^(es(ercizio)?\.?\s*)/i, '').replace(/[).:]+$/, '');
+  const etichetta = es.replace(/^((?:es(?:ercizio)?|aufgabe|frage)\.?\s*)/i, '').replace(/[).:]+$/, '');
   // «1a», «1.a» e anche «2.1» (sottopunto 1 dell'esercizio 2, come lo scrivono alcuni modelli).
   const uniti = /^(\d+)[.:-]?([a-z])$/i.exec(etichetta) || /^(\d+)\.(\d{1,2})$/.exec(etichetta);
   const esercizio = uniti ? uniti[1] : etichetta;
@@ -510,7 +510,7 @@ async function* richiesteModello(env, modello, input, tipoIniziale, scadenza, sp
 async function avviaConfronto(env, titolo, catalogoTesto, conTeoria, esame, codici, registro = []) {
   // Il numero delle righe si conta nel codice. Si controlla inoltre che nessun
   // esercizio esplicitamente numerato nel documento sia saltato dal modello.
-  const titoliEsercizi = [...esame.matchAll(/(?:^|[\n.])\s*(?:#{1,6}\s*)?(?:esercizio|problema|quesito|domanda|question|exercise|problem|ejercicio|pregunta)\s+(?:n\.?\s*)?(\d+)\b/gi)];
+  const titoliEsercizi = [...esame.matchAll(/(?:^|[\n.])\s*(?:#{1,6}\s*)?(?:esercizio|problema|quesito|domanda|question|exercise|problem|ejercicio|pregunta|aufgabe|frage|ubungsaufgabe|übungsaufgabe)\s+(?:n\.?\s*)?(\d+)\b/gi)];
   const attesi = titoliEsercizi.map((m, i) => {
     const testo = esame.slice(m.index + m[0].length, titoliEsercizi[i + 1]?.index);
     const parti = [...testo.matchAll(/^[ \t]*(?:[-*]\s*)?\(?([a-h])[.)][ \t]+(?=\p{L})|[ \t]\(?([a-h])\)[ \t]+(?=\p{Lu})/gmu)].map((p) => p[1] || p[2]);

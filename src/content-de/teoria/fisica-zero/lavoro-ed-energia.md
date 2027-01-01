@@ -8,9 +8,9 @@ sommario: Mechanische Arbeit, Bewegungs- und Lageenergie, Energieerhaltung, Leis
 :::definizione{#lavoro titolo="Arbeit einer konstanten Kraft"}
 Eine Kraft kann bei einer Verschiebung Energie auf einen Körper übertragen. Die **Arbeit** $W$ gibt an, wie viel Energie die Kraft überträgt. Wir betrachten einen Körper, der sich geradlinig bewegt, und eine konstante Kraft, die parallel zur Bewegungsrichtung wirkt. Zeigt die Kraft in Bewegungsrichtung, so gilt
 $$
-W=Fs.
+W=Fs,
 $$
-Dabei ist $F$ der Betrag der Kraft und $s$ die zurückgelegte Strecke. Wirkt die Kraft entgegen der Bewegungsrichtung, so gilt $W=-Fs$.
+wobei $F$ den Betrag der Kraft und $s$ die zurückgelegte Strecke bezeichnet. Wirkt die Kraft entgegen der Bewegungsrichtung, so gilt $W=-Fs$.
 
 Die Einheit der Arbeit ist das **Joule** mit dem Einheitenzeichen $\mathrm{J}$. Ein Joule ist die Arbeit einer Kraft von einem Newton, die entlang einer Verschiebung von einem Meter wirkt. Daher gilt
 $$
@@ -44,7 +44,7 @@ Ein Körper in Bewegung besitzt **kinetische Energie**. Für einen Körper der M
 $$
 K=\frac{1}{2}mv^2.
 $$
-Dabei ist $v^2$ das Produkt $v\cdot v$. Setzt man die Masse in Kilogramm und die Geschwindigkeit in Metern pro Sekunde ein, erhält man die Energie in Joule. Wenn sich der Körper im gewählten Bezugssystem bewegt, ist $K$ positiv. Ruht er darin, ist $K=0$.
+Dabei ist $v^2$ das Produkt $v\cdot v$. Setzt man die Masse in Kilogramm und die Geschwindigkeit in Metern pro Sekunde ein, erhält man die Energie in Joule. Wenn sich der Körper im gewählten Bezugssystem bewegt, ist $K$ positiv. Ruht er darin, ist die kinetische Energie null.
 
 Ein Körper mit $2\,\mathrm{kg}$ hat bei $3\,\mathrm{m/s}$ die kinetische Energie
 $$
@@ -91,9 +91,9 @@ Das negative Vorzeichen zeigt, dass die kinetische Energie abgenommen hat. Für 
 :::definizione{#energia-potenziale titolo="Gravitative potenzielle Energie"}
 Nahe der Erdoberfläche kann man die Fallbeschleunigung $g$ als konstant annehmen. Die potenzielle Energie eines Körpers hängt dann von seiner Höhe relativ zur Erde ab. Wählt man ein Niveau, auf dem die Energie null sein soll, so gilt für die **gravitative potenzielle Energie**
 $$
-U=mgh.
+U=mgh,
 $$
-Dabei ist $h$ die nach oben gemessene Höhe über diesem Niveau. Sofern nichts anderes angegeben ist, verwenden wir $g=9{,}81\,\mathrm{m/s^2}$. Die potenzielle Energie gehört zur Wechselwirkung zwischen Körper und Erde.
+wobei $h$ die nach oben gemessene Höhe über diesem Niveau ist. Sofern nichts anderes angegeben ist, verwenden wir $g=9{,}81\,\mathrm{m/s^2}$. Die potenzielle Energie gehört zur Wechselwirkung zwischen Körper und Erde.
 
 Wählen wir den Boden als Nullniveau, so hat ein Körper von $2\,\mathrm{kg}$ in einer Höhe von $3\,\mathrm{m}$ die potenzielle Energie
 $$
@@ -186,13 +186,13 @@ Besitzt ein Körper zunächst $40\,\mathrm{J}$ mechanische Energie und verrichte
 ## Leistung und Wirkungsgrad
 
 :::definizione{#potenza titolo="Mittlere Leistung"}
-Die **mittlere Leistung** gibt an, wie viel Energie im Mittel pro Zeiteinheit übertragen wird. Verrichtet ein Motor im Zeitintervall $\Delta t$ die Arbeit $W$, so beträgt seine mittlere mechanische Leistung
+Die **mittlere Leistung** gibt an, wie viel Energie im Mittel pro Zeiteinheit übertragen wird. Verrichtet ein Motor die Arbeit $W$ im Zeitintervall $\Delta t$, so beträgt seine mittlere mechanische Leistung
 $$
 P_m=\frac{W}{\Delta t}.
 $$
 Die Einheit ist das **Watt** mit dem Einheitenzeichen $\mathrm{W}$. Es gilt $1\,\mathrm{W}=1\,\mathrm{J/s}$. Das kursive $W$ bezeichnet die physikalische Größe Arbeit. Das aufrechte $\mathrm{W}$ hinter einem Zahlenwert steht für Watt.
 
-Eine Hebevorrichtung, die in $3\,\mathrm{s}$ eine Arbeit von $600\,\mathrm{J}$ verrichtet, hat die mittlere Leistung $P_m=200\,\mathrm{W}$. Braucht sie für dieselbe Arbeit $6\,\mathrm{s}$, beträgt die mittlere Leistung $100\,\mathrm{W}$. In beiden Fällen wird gleich viel Energie übertragen. Die Dauer ist verschieden.
+Eine Hebevorrichtung, die eine Arbeit von $600\,\mathrm{J}$ in $3\,\mathrm{s}$ verrichtet, hat die mittlere Leistung $P_m=200\,\mathrm{W}$. Braucht sie für dieselbe Arbeit $6\,\mathrm{s}$, beträgt die mittlere Leistung $100\,\mathrm{W}$. In beiden Fällen wird gleich viel Energie übertragen. Die Dauer ist verschieden.
 :::
 
 :::definizione{#rendimento titolo="Wirkungsgrad"}

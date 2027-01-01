@@ -6,9 +6,10 @@ import { materieL, link } from '../i18n';
 import PREZZI from '../data/prezzi.json';
 import { SCONTO_INVITO, GIORNI_COOKIE_INVITO } from '../data/inviti';
 
-interface Props { lingua: 'it' | 'en' | 'es' }
+interface Props { lingua: 'it' | 'en' | 'es' | 'de' }
 const { lingua } = Astro.props;
 const es = lingua === 'es';
+const de = lingua === 'de';
 const en = lingua === 'en';
 const catalogo = materieL(lingua);
 const materie = Object.entries(PREZZI as Record<string, number>)
@@ -18,22 +19,22 @@ const materie = Object.entries(PREZZI as Record<string, number>)
 const euro = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(2).replace('.', ','));
 ---
 <Base
-  titolo={en ? `Invite a friend and you both get ${SCONTO_INVITO}% off` : es ? `Invita a un amigo y consigue un ${SCONTO_INVITO} % de descuento para los dos` : `Invita un amico: ${SCONTO_INVITO}% di sconto a entrambi`}
-  descrizione={en ? `Friends who sign up through your link get ${SCONTO_INVITO}% off their first subject. You get ${SCONTO_INVITO}% off your next one.` : es ? `Quien se registre con tu enlace tendrá un ${SCONTO_INVITO} % de descuento en su primera asignatura y tú recibirás un ${SCONTO_INVITO} % en la próxima.` : `Con il link personale del tuo account, chi si iscrive ha il ${SCONTO_INVITO}% di sconto sul primo acquisto di una materia e tu ricevi il ${SCONTO_INVITO}% sul prossimo.`}
+  titolo={de ? `Lade jemanden ein und ihr bekommt beide ${SCONTO_INVITO} % Rabatt` : en ? `Invite a friend and you both get ${SCONTO_INVITO}% off` : es ? `Invita a un amigo y consigue un ${SCONTO_INVITO} % de descuento para los dos` : `Invita un amico: ${SCONTO_INVITO}% di sconto a entrambi`}
+  descrizione={de ? `Wer sich über deinen Link registriert, erhält ${SCONTO_INVITO} % Rabatt auf das erste Fach. Du erhältst ${SCONTO_INVITO} % Rabatt auf dein nächstes Fach.` : en ? `Friends who sign up through your link get ${SCONTO_INVITO}% off their first subject. You get ${SCONTO_INVITO}% off your next one.` : es ? `Quien se registre con tu enlace tendrá un ${SCONTO_INVITO} % de descuento en su primera asignatura y tú recibirás un ${SCONTO_INVITO} % en la próxima.` : `Con il link personale del tuo account, chi si iscrive ha il ${SCONTO_INVITO}% di sconto sul primo acquisto di una materia e tu ricevi il ${SCONTO_INVITO}% sul prossimo.`}
   seo={{ noindex: true, soloQuestaLingua: false }}
   lingua={lingua}
 >
-  <p class="sopratitolo">{en ? "Invite a friend" : es ? 'Invita a un amigo' : 'Invita un amico'}</p>
-  <h1>{en ? `${SCONTO_INVITO}% off for you and your friend` : es ? `Un ${SCONTO_INVITO} % de descuento para ti y para quien invites` : `${SCONTO_INVITO}% di sconto a chi inviti e a te`}</h1>
+  <p class="sopratitolo">{de ? "Freunde einladen" : en ? "Invite a friend" : es ? 'Invita a un amigo' : 'Invita un amico'}</p>
+  <h1>{de ? `${SCONTO_INVITO} % Rabatt für euch beide` : en ? `${SCONTO_INVITO}% off for you and your friend` : es ? `Un ${SCONTO_INVITO} % de descuento para ti y para quien invites` : `${SCONTO_INVITO}% di sconto a chi inviti e a te`}</h1>
 
   <div class="invito-arrivo" id="invito-arrivo" hidden>
-    <p class="invito-arrivo-titolo">{en ? "A friend has invited you" : es ? 'Has recibido la invitación de un amigo' : "Sei arrivato con l'invito di un amico"}</p>
-    <p>{en ? `Get ${SCONTO_INVITO}% off your first subject. Create your account and the discount will apply automatically at checkout.` : es ? `Tienes un ${SCONTO_INVITO} % de descuento en la primera asignatura que compres. Crea tu cuenta y el descuento se aplicará automáticamente al pagar.` : `Sul primo acquisto di una materia del sito hai il ${SCONTO_INVITO}% di sconto. Lo sconto si applica da solo al pagamento, dopo la creazione dell'account.`}</p>
+    <p class="invito-arrivo-titolo">{de ? "Du wurdest eingeladen" : en ? "A friend has invited you" : es ? 'Has recibido la invitación de un amigo' : "Sei arrivato con l'invito di un amico"}</p>
+    <p>{de ? `Erhalte ${SCONTO_INVITO} % Rabatt auf dein erstes Fach. Erstelle ein Konto und der Rabatt wird beim Bezahlen automatisch abgezogen.` : en ? `Get ${SCONTO_INVITO}% off your first subject. Create your account and the discount will apply automatically at checkout.` : es ? `Tienes un ${SCONTO_INVITO} % de descuento en la primera asignatura que compres. Crea tu cuenta y el descuento se aplicará automáticamente al pagar.` : `Sul primo acquisto di una materia del sito hai il ${SCONTO_INVITO}% di sconto. Lo sconto si applica da solo al pagamento, dopo la creazione dell'account.`}</p>
   </div>
 
-  <h2>{en ? "How it works" : es ? 'Cómo funciona' : 'Come funziona'}</h2>
+  <h2>{de ? "So funktioniert es" : en ? "How it works" : es ? 'Cómo funciona' : 'Come funziona'}</h2>
   <ol class="invito-passi">
-    {en ? <>
+    {de ? <><li>Deinen persönlichen Einladungslink findest du in <a href={link(lingua, '/account')}>deinem Konto</a>.</li><li>Wer den Link öffnet und innerhalb von {GIORNI_COOKIE_INVITO} Tagen ein Konto erstellt, erhält <strong>{SCONTO_INVITO} % Rabatt</strong> auf das erste Fach.</li><li>Sobald diese Person ein Fach freischaltet, erhältst du {SCONTO_INVITO} % Rabatt auf dein nächstes Fach. Wir informieren dich per E-Mail. Für jede eingeladene Person, die ein Fach kauft, bekommst du einen Rabatt, der beim Bezahlen automatisch abgezogen wird.</li></> : en ? <>
       <li>You’ll find a personal invitation link in <a href={link(lingua, '/account')}>your account</a>.</li>
       <li>Friends who open the link and create an account within {GIORNI_COOKIE_INVITO} days get <strong>{SCONTO_INVITO}% off</strong> their first subject.</li>
       <li>When a friend unlocks a subject, you get {SCONTO_INVITO}% off your next subject. We’ll let you know by email. You get one discount per friend who buys a subject, applied automatically at checkout.</li>
@@ -48,17 +49,17 @@ const euro = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(2).repl
     </>}
   </ol>
 
-  <h2>{en ? "Subjects and discounted prices" : es ? 'Asignaturas y precios con descuento' : 'Le materie e il prezzo con lo sconto'}</h2>
+  <h2>{de ? "Fächer und ermäßigte Preise" : en ? "Subjects and discounted prices" : es ? 'Asignaturas y precios con descuento' : 'Le materie e il prezzo con lo sconto'}</h2>
   <ul class="invito-materie">
     {materie.map((x) => (
-      <li><a href={link(lingua, '/' + x.slug)}>{x.titolo}</a><span>{x.prezzo} € · {en ? "with your invitation" : es ? 'con la invitación' : "con l'invito"} {euro(x.scontato)} €</span></li>
+      <li><a href={link(lingua, '/' + x.slug)}>{x.titolo}</a><span>{x.prezzo} € · {de ? "mit deiner Einladung" : en ? "with your invitation" : es ? 'con la invitación' : "con l'invito"} {euro(x.scontato)} €</span></li>
     ))}
   </ul>
-  <p class="invito-cta"><a class="bottone-primario" href={link(lingua, '/')}>{en ? "Choose a subject" : es ? 'Elige una asignatura' : 'Scegli la materia'}</a></p>
+  <p class="invito-cta"><a class="bottone-primario" href={link(lingua, '/')}>{de ? "Fach auswählen" : en ? "Choose a subject" : es ? 'Elige una asignatura' : 'Scegli la materia'}</a></p>
 
-  <h2>{en ? "Terms" : es ? 'Condiciones' : 'Condizioni'}</h2>
+  <h2>{de ? "Bedingungen" : en ? "Terms" : es ? 'Condiciones' : 'Condizioni'}</h2>
   <ul class="invito-condizioni">
-    {en ? <>
+    {de ? <><li>Der Rabatt gilt für die Fächer auf der Website (Theorie und Aufgaben). Videokurse, Gruppenkurse und Einzelunterricht sind ausgeschlossen.</li><li>Der Rabatt gilt pro eingeladener Person einmal für das erste Fach, das sie mit einem nach dem Öffnen des Links neu erstellten Konto kauft.</li><li>Pro Kauf gilt nur ein Rabatt. Einladungsrabatte sind nicht kombinierbar.</li><li>Wer sich selbst über eine zweite E-Mail-Adresse einlädt, erhält keinen Rabatt.</li><li>Eine Barauszahlung ist ausgeschlossen. Bei Fragen erreichst du Carmine über <a href={link(lingua, '/contatti')}>Kontakt und Hilfe</a>.</li></> : en ? <>
       <li>The discount applies to subjects on the site (theory and exercises). Video courses, group courses and private lessons are excluded.</li>
       <li>Each friend may use the discount once, on their first subject purchase with a new account created after opening the link.</li>
       <li>Only one discount applies per purchase. Invitation discounts cannot be combined.</li>

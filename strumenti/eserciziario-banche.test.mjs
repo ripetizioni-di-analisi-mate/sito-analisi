@@ -5,7 +5,7 @@ import { readFileSync, globSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import katex from 'katex';
-import { compilaBanca } from '../src/lib/banca-eserciziario.mjs';
+import { BANCHE_DE, compilaBanca } from '../src/lib/banca-eserciziario.mjs';
 import { problemi } from './eserciziario/problemi-fisica.mjs';
 import { struttura } from '../src/plugins/struttura.mjs';
 
@@ -41,12 +41,18 @@ function controllaSchema(schema, lingua) {
   assert.doesNotMatch(figura, /NaN|undefined|Infinity|katex-error/);
 }
 assert.ok(percorsi.length);
+test('Banche tedesche di Analisi 3 presenti e verificabili', () => {
+  const id = percorsi.map(p => p.split('/').slice(-2).join('/').replace(/\.mjs$/, ''));
+  assert.equal(id.filter(k => k.startsWith('analisi-3/') && BANCHE_DE.has(k)).length, 8);
+  for (const k of BANCHE_DE) assert.ok(id.includes(k), k);
+});
 for (const path of percorsi) {
   const id = path.split('/').slice(-2).join('/').replace(/\.mjs$/, '');
-  test(id + ' · tracce, livelli, guide, rimandi e formule IT/EN/ES', async () => {
+  const lingue = BANCHE_DE.has(id) ? ['it', 'en', 'es', 'de'] : ['it', 'en', 'es'];
+  test(id + ' · tracce, livelli, guide, rimandi e formule ' + lingue.join('/').toUpperCase(), async () => {
     const banca = (await import(pathToFileURL(resolve(path)))).default;
     let riferimento;
-    for (const lingua of ['it', 'en', 'es']) {
+    for (const lingua of lingue) {
       const origine = lingua === 'it' ? 'src/content' : 'src/content-' + lingua;
       const teoria = readFileSync(origine + '/teoria/' + id + '.md', 'utf8');
       const dati = compilaBanca(banca, lingua);

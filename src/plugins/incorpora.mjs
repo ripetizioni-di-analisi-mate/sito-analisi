@@ -117,31 +117,39 @@ function prepara(file) {
   return esito;
 }
 
-function figura(url, alt) {
+function figura(url, alt, traduci) {
   if (!/^\/figure\/[\w\-/]+\.svg$/.test(url)) return null;
   const p = prepara(path.join(RADICE, url));
   if (!p) return null;
   const pre = `fi${++contatore}-`;
-  const dentro = p.dentro
+  // Non modificare la copia in memoria, condivisa da tutte le lingue.
+  const didascalia = traduci ? traduci(p.didascalia) : p.didascalia;
+  const contenuto = traduci ? p.dentro.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, (blocco) =>
+    blocco.replace(/>([^<>]+)</g, (originale, t) => {
+      const testo = decodifica(t.trim());
+      const tradotto = traduci(testo);
+      return tradotto === testo ? originale : '>' + t.replace(t.trim(), () => esc(tradotto)) + '<';
+    })) : p.dentro;
+  const dentro = contenuto
     .replace(/\sid="([^"]+)"/g, ` id="${pre}$1"`)
     .replace(/url\(#([^)]+)\)/g, `url(#${pre}$1)`)
     .replace(/\s(xlink:href|href)="#([^"]+)"/g, ` $1="#${pre}$2"`);
   const r = (n) => Math.round(n * 100) / 100;
   const stile = Number.isFinite(p.larghezza) ? ` style="max-width:${r(p.larghezza)}px"` : '';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${r(p.x0)} ${r(p.y)} ${r(p.W)} ${r(p.H)}" role="img" aria-label="${esc(alt || p.didascalia)}"${stile}>${dentro}</svg>`;
-  const sotto = p.didascalia ? `<figcaption>${esc(p.didascalia)}</figcaption>` : '';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${r(p.x0)} ${r(p.y)} ${r(p.W)} ${r(p.H)}" role="img" aria-label="${esc((traduci && alt ? traduci(alt) : alt) || didascalia)}"${stile}>${dentro}</svg>`;
+  const sotto = didascalia ? `<figcaption>${esc(didascalia)}</figcaption>` : '';
   return `<figure class="grafico figura-incorporata">${svg}${sotto}</figure>`;
 }
 
 // Sostituisce i paragrafi che contengono solo un'immagine SVG di /figure/ con la figura incorporata.
 export { prepara as preparaFigura };
 
-export function incorporaFigure(tree) {
+export function incorporaFigure(tree, traduci) {
   visit(tree, 'paragraph', (node, index, parent) => {
     if (!parent || index == null) return;
     const figli = (node.children || []).filter((c) => !(c.type === 'text' && !c.value.trim()));
     if (figli.length !== 1 || figli[0].type !== 'image') return;
-    const html = figura(figli[0].url || '', figli[0].alt || '');
+    const html = figura(figli[0].url || '', figli[0].alt || '', traduci);
     if (!html) return;
     parent.children[index] = { type: 'html', value: html };
   });

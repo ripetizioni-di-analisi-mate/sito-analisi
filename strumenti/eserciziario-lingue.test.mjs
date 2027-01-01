@@ -7,7 +7,7 @@ import { testiEserciziario } from '../src/lib/testi-eserciziario.mjs';
 const senzaTesto = (s) => s.replace(/\\text\{[^{}]*\}/g, '\\text{}');
 const formule = (s) => s.match(/\$\$[\s\S]+?\$\$|\$[^$]+\$/g) ?? [];
 
-for (const lingua of ['en', 'es']) {
+for (const lingua of ['en', 'es', 'de']) {
   test('Eserciziario ' + lingua + ': consegne, testi e risultati conservano tutte le formule', () => {
     const t = testiEserciziario(lingua);
     const controlla = (it, traduzione) => {

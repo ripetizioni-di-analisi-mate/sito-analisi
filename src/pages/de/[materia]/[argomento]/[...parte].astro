@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import { RIPASSO, RIPASSO_OGGI } from '../../../../data/livelli';
+import { MATERIE_DE_COMPLETE, PERCORSI_STUDIO_DE } from '../../../../data/materiali-de.mjs';
+import { paginaLocalizzata } from '../../../../lib/lingue-sito';
+import Teoria from '../../../../viste/Teoria.astro';
+import SvoltiLista from '../../../../viste/SvoltiLista.astro';
+import Svolto from '../../../../viste/Svolto.astro';
+import DafareLista from '../../../../viste/DafareLista.astro';
+import Dafare from '../../../../viste/Dafare.astro';
+import Domande from '../../../../viste/Domande.astro';
+
+export async function getStaticPaths() {
+  const domande = await getCollection('domande_de');
+  const prove = MATERIE_DE_COMPLETE.flatMap((m) => [RIPASSO, RIPASSO_OGGI].map((a) => `/${m}/${a}/domande`));
+  const percorsiAttivi = [...PERCORSI_STUDIO_DE, ...prove].filter((path) => paginaLocalizzata('de', path));
+  return percorsiAttivi.map((path) => {
+    const [, materia, argomento, ...parti] = path.split('/');
+    const prefisso = [RIPASSO, RIPASSO_OGGI].includes(argomento) ? `${materia}/` : `${materia}/${argomento}/`;
+    return {
+      params: { materia, argomento, parte: parti.join('/') },
+      props: { totale: parti[0] === 'domande' ? domande.filter((x) => x.id.startsWith(prefisso)).length : 0 },
+    };
+  });
+}
+const { materia, argomento, parte } = Astro.params;
+const { totale } = Astro.props;
+const [sezione, n] = parte!.split('/');
+const p = { lingua: 'de' as const, materia: materia!, argomento: argomento! };
+---
+{sezione === 'teoria' && <Teoria {...p} />}
+{sezione === 'esercizi-svolti' && (n ? <Svolto {...p} n={n} /> : <SvoltiLista {...p} />)}
+{sezione === 'esercizi' && (n ? <Dafare {...p} n={n} /> : <DafareLista {...p} />)}
+{sezione === 'domande' && <Domande {...p} totale={totale} />}

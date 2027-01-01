@@ -1665,7 +1665,7 @@ export async function gestisciAula(req, env, ctx, p, h) {
     const isc = (d.iscrizioni || []).find((i) => i.corso.id === String(c.corso || ''));
     if (!isc || (isc.stato !== 'attivo' && !(isc.quadro.daPagare > 0))) return json({ errore: 'Corso non trovato.' }, 404, privato);
     try {
-      const r = await apriPagamento(env, { aDO, origine }, { studente: d.studente, iscrizione: isc, lezioni: c.lezioni, conArretrate: c.arretrate === true, email: io.email });
+      const r = await apriPagamento(env, { aDO, origine }, { studente: d.studente, iscrizione: isc, lezioni: c.lezioni, conArretrate: c.arretrate === true, email: io.email, lingua: c.lingua });
       return json(r.url ? { url: r.url } : { errore: r.errore, codice: r.codice }, r.url ? 200 : r.status || 400, privato);
     } catch (e) {
       console.log('aula stripe apri', String(e?.message || e));

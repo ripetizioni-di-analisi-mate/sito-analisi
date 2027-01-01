@@ -5,10 +5,10 @@
 import { componiEmail, SITO_EMAIL } from './email.mjs';
 
 export const TIPO_AUGURI = 'auguri';
-const SALUTI = { it: 'Ciao {nome},', en: 'Hi {nome},', es: 'Hola, {nome}:' };
+const SALUTI = { it: 'Ciao {nome},', en: 'Hi {nome},', es: 'Hola, {nome}:', de: 'Hallo {nome},' };
 const testo = (lingua, oggetto, ...righe) => ({ oggetto, testo: [SALUTI[lingua], ...righe].join('\n\n') });
 
-// Le feste italiane esistono solo in italiano; Capodanno, Pasqua e Natale anche in inglese e spagnolo.
+// Le feste italiane esistono solo in italiano; Capodanno, Pasqua e Natale anche in inglese, spagnolo e tedesco.
 export const TESTI_AUGURI = {
   it: {
     capodanno: testo('it', 'Buon {anno}, {nome}!',
@@ -47,6 +47,18 @@ export const TESTI_AUGURI = {
     natale: testo('en', 'Merry Christmas, {nome}!',
       'I wish you and your family a merry Christmas.',
       'Thank you for your trust this year. I hope you get some rest and spend time with the people you love.'),
+  },
+  de: {
+    capodanno: testo('de', 'Frohes neues Jahr {anno}, {nome}!',
+      'ich möchte dir heute einfach ein frohes neues Jahr wünschen.',
+      'Ich wünsche dir ein schönes Jahr {anno}. Falls in den nächsten Monaten eine Prüfung oder Klassenarbeit ansteht, hoffe ich, dass du sie in Ruhe und gut vorbereitet angehen kannst.',
+      'Danke für dein Vertrauen in den letzten Monaten. Genieß den Feiertag. Die Aufgaben können bis morgen warten.'),
+    pasqua: testo('de', 'Frohe Ostern, {nome}!',
+      'ich wünsche dir und deiner Familie frohe Ostern.',
+      'Ich hoffe, dass du dich in diesen Tagen etwas erholen und Zeit mit deinen Lieben verbringen kannst.'),
+    natale: testo('de', 'Frohe Weihnachten, {nome}!',
+      'ich wünsche dir und deiner Familie frohe Weihnachten.',
+      'Danke für dein Vertrauen in diesem Jahr. Ich hoffe, du kannst dich etwas erholen und Zeit mit deinen Lieben verbringen.'),
   },
   es: {
     capodanno: testo('es', '¡Feliz {anno}, {nome}!',
@@ -102,6 +114,7 @@ export function daChiave(chiave) {
 
 // ---------- email ----------
 const MOTIVO = {
+  de: ['Du erhältst diese E-Mail, weil du ein Konto auf ripetizionidianalisi.com erstellt hast.', 'Keine weiteren E-Mails dieser Art erhalten'],
   it: ['Ricevi questa email perché hai creato un account su ripetizionidianalisi.com.', 'Non ricevere altre email come questa'],
   en: ['You are receiving this email because you created an account on ripetizionidianalisi.com.', 'Stop receiving emails like this'],
   es: ['Recibes este correo porque creaste una cuenta en ripetizionidianalisi.com.', 'No recibir más correos como este'],

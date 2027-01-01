@@ -1,4 +1,5 @@
 import katex from 'katex';
+import { etichettaDe } from './figure-de.mjs';
 // Diagrammi di Venn generati a tempo di build (SVG).
 //
 // ::venn{tipo="due" zone="ab" titolo="A ∩ B"}
@@ -54,6 +55,7 @@ export function venn(attr) {
   const id = `v${++contatore}`;
   const S = SCHEMI[attr.tipo] || SCHEMI.due;
   const lettere = Object.keys(S.cerchi);
+  const traduci = attr.tedesco ? etichettaDe : (t) => t;
   const nomi = String(attr.etichetteNomi || attr.nomi || 'A,B,C').split(',').map((x) => x.trim());
   const zone = String(attr.zone || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
   const conU = attr.universo === '1' || attr.universo === 1 || attr.universo === true || zone.includes('u') || /(^|;)\s*u:/.test(attr.elementi || '');
@@ -76,17 +78,17 @@ export function venn(attr) {
   const colori = zone.map((_, i) => `<rect class="zona" x="0" y="0" width="${S.W}" height="${S.H}" mask="url(#${id}-m${i})"/>`).join('');
 
   const contorni = lettere.map((k) => cerchio(k, ' class="contorno"')).join('');
-  const etichette = lettere.map((k, i) => `<text class="nome-insieme" x="${S.nomi[k][0]}" y="${S.nomi[k][1]}" text-anchor="middle">${esc(nomi[i] ?? k.toUpperCase())}</text>`).join('');
+  const etichette = lettere.map((k, i) => `<text class="nome-insieme" x="${S.nomi[k][0]}" y="${S.nomi[k][1]}" text-anchor="middle">${esc(traduci(nomi[i] ?? k.toUpperCase()))}</text>`).join('');
   const universo = conU
-    ? `<rect class="universo" x="${ux}" y="${uy}" width="${uw}" height="${uh}" rx="10"/><text class="nome-insieme" x="${ux + 16}" y="${uy + 30}">${esc(attr.ambiente || 'U')}</text>`
+    ? `<rect class="universo" x="${ux}" y="${uy}" width="${uw}" height="${uh}" rx="10"/><text class="nome-insieme" x="${ux + 16}" y="${uy + 30}">${esc(traduci(attr.ambiente || 'U'))}</text>`
     : '';
   const elementi = String(attr.elementi || '').split(';').map((x) => x.trim()).filter(Boolean).map((s) => {
     const [z, el] = s.split(':');
     const c = S.centri[z.trim().toLowerCase()];
-    return c ? `<text class="elementi" x="${c[0]}" y="${c[1] + 6}" text-anchor="middle">${esc(el.trim().replace(/,/g, ', '))}</text>` : '';
+    return c ? `<text class="elementi" x="${c[0]}" y="${c[1] + 6}" text-anchor="middle">${esc(traduci(el.trim()).replace(/,/g, ', '))}</text>` : '';
   }).join('');
 
-  const descr = attr.titolo || (attr.inglese ? 'Venn diagram' : attr.spagnolo ? 'Diagrama de Venn' : 'Diagramma di Venn');
+  const descr = attr.titolo || (attr.tedesco ? 'Venn-Diagramm' : attr.inglese ? 'Venn diagram' : attr.spagnolo ? 'Diagrama de Venn' : 'Diagramma di Venn');
   return `<figure class="grafico venn"><svg viewBox="0 0 ${S.W} ${S.H}" style="max-width: 480px" role="img" aria-label="${esc(testoSemplice(descr))}">
 <defs>${clip}${maschere}</defs>
 ${universo}${colori}${contorni}${etichette}${elementi}

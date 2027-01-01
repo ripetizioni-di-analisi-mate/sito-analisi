@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { materiaL } from '../../../i18n';
+import { FORMULARI_DE, pdfFormulario } from '../../../data/formulari';
+import { SITO, assoluto } from '../../../lib/seo';
+
+export async function getStaticPaths() {
+  const voci = await getCollection('formulari_de');
+  return voci.filter((v) => FORMULARI_DE.includes(v.id)).map((v) => ({ params: { materia: v.id }, props: { voce: v } }));
+}
+const { voce } = Astro.props;
+const slug = voce.id;
+const m = materiaL('de', slug);
+const { Content, headings } = await render(voce);
+const sezioni = headings.filter((h) => h.depth === 2);
+const pdf = pdfFormulario(slug, 'de');
+const indirizzo = `/de/formulari/${slug}`;
+const tradotti = new Set((await getCollection('formulari_de')).map((v) => v.id));
+const altri = FORMULARI_DE.filter((x) => x !== slug && tradotti.has(x)).map((x) => ({ slug: x, titolo: materiaL('de', x).titolo }));
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: voce.data.titolo,
+  description: voce.data.descrizione,
+  inLanguage: 'de',
+  // gratis con un account: agli ospiti le prime sezioni (src/data/con-account.mjs)
+  isAccessibleForFree: false,
+  hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.contenuto-riservato' },
+  learningResourceType: 'Formelsammlung',
+  educationalLevel: 'Hochschule',
+  about: m.titolo,
+  url: assoluto(indirizzo),
+  author: { '@type': 'Person', name: 'Carmine Tornincasa', url: assoluto('/de/chi-sono') },
+  publisher: { '@type': 'Organization', name: 'Ripetizioni di Analisi', url: SITO },
+  encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: assoluto(pdf) },
+}];
+---
+<Base titolo={voce.data.titolo} descrizione={voce.data.descrizione} lingua="de" percorso={[{ titolo: 'Formelsammlungen', href: '/de/formulari' }, { titolo: m.titolo }]} seo={{ titolo: `${voce.data.titolo} (kostenloses PDF)`, schema }}>
+  <div class="formulario" style={`--accento: ${m.colore}`}>
+    <p class="sopratitolo">Kostenlose Formelsammlung</p>
+    <h1>{voce.data.titolo}</h1>
+    <p class="sommario">{voce.data.sommario}</p>
+
+    <div class="scarica-formulario" id="scarica">
+      <p class="scarica-testo solo-ospiti">Die ersten Abschnitte sind frei zugänglich. Mit einem kostenlosen Konto kannst du die gesamte Formelsammlung lesen und das druckfertige PDF herunterladen.</p>
+      <p class="scarica-testo solo-collegati">Mit deinem Konto kannst du die gesamte Formelsammlung lesen und das druckfertige PDF herunterladen.</p>
+      <a class="bottone-primario scarica-pdf solo-collegati" href={pdf} download>PDF herunterladen</a>
+      <a class="bottone-primario scarica-pdf solo-ospiti" href={`/de/accedi?nuovo=1&dopo=${encodeURIComponent(indirizzo + '#scarica')}`}>Kostenloses Konto erstellen und PDF herunterladen</a>
+      <p class="nota-accesso solo-ospiti">Du hast schon ein Konto? <a href={`/de/accedi?dopo=${encodeURIComponent(indirizzo + '#scarica')}`}>Anmelden</a></p>
+    </div>
+
+    <nav class="indice-formulario" aria-label="Abschnitte der Formelsammlung">
+      <ol>{sezioni.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+    </nav>
+
+    <div class="testo-studio testo-formulario">
+      <Content />
+    </div>
+
+    <aside class="formulario-fine">
+      <p>Die vollständige Theorie mit Beweisen und Schritt für Schritt gelösten Beispielen findest du im Kurs <a href={`/de/${slug}`}>{m.titolo}</a>.</p>
+      {altri.length > 0 && <p>Weitere Formelsammlungen · {altri.map((a, i) => <>{i > 0 && ' · '}<a href={`/de/formulari/${a.slug}`}>{a.titolo}</a></>)}.</p>}
+    </aside>
+  </div>
+</Base>
