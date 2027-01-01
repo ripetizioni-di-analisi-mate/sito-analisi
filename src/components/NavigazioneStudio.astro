@@ -87,10 +87,11 @@ const freccia = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke=
   const casella = document.querySelector<HTMLElement>('.studio-cerca-tel'), lente = document.querySelector<HTMLButtonElement>('.studio-lente');
   const campo = casella?.querySelector<HTMLInputElement>('input');
   if (casella && lente && campo) {
+    // Dove la ricerca è nascosta (domande a tempo, esercizi da fare) la casella è alta zero e la lente non compare.
     let lontana = false;
     const aggiorna = () => { lente.hidden = !lontana || casella.classList.contains('aperta'); };
     const chiudi = () => { if (!casella.classList.contains('aperta')) return; casella.classList.remove('aperta'); casella.style.minHeight = ''; campo.blur(); aggiorna(); };
-    new IntersectionObserver(([v]) => { lontana = !v.isIntersecting && v.boundingClientRect.top < 80; if (!lontana) chiudi(); aggiorna(); }, { rootMargin: '-52px 0px 0px 0px' }).observe(casella);
+    new IntersectionObserver(([v]) => { lontana = !v.isIntersecting && v.boundingClientRect.height > 0 && v.boundingClientRect.top < 80; if (!lontana) chiudi(); aggiorna(); }, { rootMargin: '-52px 0px 0px 0px' }).observe(casella);
     lente.addEventListener('click', () => {
       // La casella lascia il suo posto in cima: lo spazio resta occupato, così il testo non si sposta.
       casella.style.minHeight = casella.offsetHeight + 'px';
