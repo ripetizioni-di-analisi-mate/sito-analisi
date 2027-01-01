@@ -69,7 +69,7 @@ import { creaTabelleDemo, archivioDemo, demoDi, datiDemo, materieProprie, attrib
 import { creaTabelleEntrateEsterne, archivioEntrateEsterne, datiEntrateEsterne, gestisciEntrateEsterne, riceviEmailOrdini } from './entrate-esterne.mjs';
 import { creaTabelleRisposte, archivioRisposte, gestisciRisposte, perLeRisposte, riceviRisposta } from './saluto-iscritti.mjs';
 import { creaTabelleRecensioni, archivioRecensioni, gestisciRecensioni } from './recensioni.mjs';
-import { creaTabelleInnovazione, archivioInnovazione, gestisciInnovazione, sincronizzaInnovazione, confronto } from './innovazione.mjs';
+import { creaTabelleInnovazione, archivioInnovazione, gestisciInnovazione, sincronizzaInnovazione, confronto, cicloInnovazione } from './innovazione.mjs';
 import { gestisciProvaSemrush } from './prova-semrush.mjs';
 import { creaTabellePacchetti, archivioPacchetti, completaPacchetto } from './pacchetti.mjs';
 import { creaTabelleStripeDigitale, archivioStripeDigitale, gestisciAcquisti, eventoDigitale, recuperaOrdiniDigitali } from './stripe-digitale.mjs';
@@ -1145,6 +1145,8 @@ export default {
       return;
     }
     ctx.waitUntil(eseguiBanco(env, aDO, A_PAGAMENTO, PREZZI).catch((e) => console.log('banco Pi', String(e?.message || e))));
+    // Analisi giornaliera indipendente dalla consegna esterna. Non pubblica modifiche.
+    ctx.waitUntil(cicloInnovazione(env, aDO, { automatico: true }).catch(() => console.log('innovazione ciclo non completato')));
     // Nei giorni senza giro (martedì, giovedì, sabato) due agenti si confrontano su un'idea in coda (worker/innovazione.mjs).
     if ([2, 4, 6].includes(new Date().getUTCDay())) ctx.waitUntil(confronto(env, aDO).then((r) => console.log('innovazione confronto', JSON.stringify(r)))
       .catch((e) => console.log('innovazione confronto', String(e?.message || e))));
