@@ -8,7 +8,8 @@ import { contaPromozioniOggi } from './promozioni-email.mjs';
 import { registraAvvioEmail, registraInviiEmail, storicoEmail } from './storico-email.mjs';
 import { TIPO_SALUTO, candidatiSaluto, componiSaluto, contaRisposte, mittenteSaluto } from './saluto-iscritti.mjs';
 import { CON_SESSIONE, creaTabellaTesti, giorniSpentiPrima, giorniStudio, inOrario, leggiRegole, leggiTesti, oreAttesa, oreDi, pausaMassima, ULTIMA_ATTIVITA } from './email-regole.mjs';
-import { creaTabelleOra } from './email-ora.mjs';
+import { creaTabelleOra, mandaAuguri } from './email-ora.mjs';
+import { festaDiOggi, TIPO_AUGURI } from './auguri.mjs';
 
 const GIORNO = 86400000;
 const ORA = GIORNO / 24;
@@ -85,7 +86,8 @@ function disattivaOfferte(ar, email, ora, daLink = false) {
 export function flussoAttivo(ar, tipo) {
   const valore = ar.riga('SELECT valore FROM email_config WHERE chiave = ?', tipo)?.valore;
   // Il saluto ai nuovi iscritti nasce in pausa: lo accende Carmine dalla dashboard (worker/saluto-iscritti.mjs).
-  return tipo === TIPO_SALUTO ? valore === '1' : valore !== '0';
+  // Anche gli auguri per le feste (worker/auguri.mjs).
+  return tipo === TIPO_SALUTO || tipo === TIPO_AUGURI ? valore === '1' : valore !== '0';
 }
 
 function disponibile(env, tipo) {
@@ -365,6 +367,10 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
     accoda(ar, ora, prove);
   }
   accodaSaluti(ar, ora);
+  // Auguri (worker/auguri.mjs): nel giorno di una festa accesa partono prima delle altre email, a blocchi.
+  const auguri = await mandaAuguri(ar, firmaToken).catch(() => { console.error('auguri: invio rinviato al giro successivo'); return 0; });
+  // Chi riceve gli auguri non riceve lo stesso giorno anche l'invito a studiare: i promemoria riprendono il giorno dopo.
+  const festa = flussoAttivo(ar, TIPO_AUGURI) && festaDiOggi(ora, leggiRegole(ar, TIPO_AUGURI).feste);
 
   // Frequenze e testi scelti dalla dashboard.
   const studio = leggiRegole(ar, 'studio'), saluto = leggiRegole(ar, TIPO_SALUTO), testi = leggiTesti(ar);
@@ -395,7 +401,7 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
       altre: Math.max(0, Math.min(maxStudio(ar.env) - altre, resto)),
     };
   };
-  const oraStudio = Number(inOrario(studio, ora));
+  const oraStudio = Number(!festa && inOrario(studio, ora));
   if (oraStudio) accodaStudio(ar, ora, quota().altre, giorniOggi);
   let inviati = 0;
   // Per giro orario: i saluti dell'ora e almeno 6 promemoria, di più quando il tetto del giorno è alto, così partono tutti entro sera.
@@ -485,7 +491,7 @@ export async function eseguiEmailAutomatiche(ar, { giornaliero, catalogo = {}, p
     }
   }
   if (!inviati) await verificaConsegne(ar, ora);
-  return { inviati };
+  return { inviati: inviati + auguri, ...(auguri ? { auguri } : {}) };
 }
 
 export async function inviaConfermaOfferte(env, email, token, lingua, firmaToken) {

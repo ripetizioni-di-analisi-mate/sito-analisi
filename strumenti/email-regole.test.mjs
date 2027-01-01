@@ -10,9 +10,9 @@ import { execFileSync } from 'node:child_process';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const tmp = mkdtempSync(join(tmpdir(), 'email-regole-'));
 const entry = join(tmp, 'entry.mjs'), bundle = join(tmp, 'bundle.mjs');
-writeFileSync(entry, ['email-regole', 'promemoria', 'saluto-iscritti', 'avvisi-lega', 'offerta-nuovi-iscritti'].map((m) => `export * from ${JSON.stringify(join(root, 'worker', m + '.mjs'))};`).join('\n'));
+writeFileSync(entry, ['email-regole', 'promemoria', 'saluto-iscritti', 'avvisi-lega', 'offerta-nuovi-iscritti', 'auguri'].map((m) => `export * from ${JSON.stringify(join(root, 'worker', m + '.mjs'))};`).join('\n'));
 execFileSync(process.execPath, [join(root, 'node_modules/rolldown/bin/cli.mjs'), entry, '--file', bundle, '--format', 'esm', '--platform', 'node', '--logLevel', 'silent'], { cwd: root });
-const { chiaviTesti, testoOriginale, controllaTesto, giorniStudio, prossimoOrario, inOrario, giorniSpentiPrima, pausaMassima, leggiRegole, salvaRegole, MESSAGGI, strumentiRegole, riempi, componiPromemoria, componiSaluto, componiAvvisoLega, componiOfferta24h } = await import(pathToFileURL(bundle));
+const { chiaviTesti, testoOriginale, controllaTesto, giorniStudio, prossimoOrario, inOrario, giorniSpentiPrima, pausaMassima, leggiRegole, salvaRegole, MESSAGGI, strumentiRegole, riempi, componiPromemoria, componiSaluto, componiAvvisoLega, componiOfferta24h, componiAuguri, paragrafi, pasqua, festaDiOggi, FESTE } = await import(pathToFileURL(bundle));
 after(() => rmSync(tmp, { recursive: true, force: true }));
 
 test('ogni testo originale è valido e, salvato uguale, dà la stessa email', () => {
@@ -26,6 +26,7 @@ test('ogni testo originale è valido e, salvato uguale, dà la stessa email', ()
       const u = { nome, lingua, email: 'xk7@esempio.test' };
       const con = (t) => {
         if (tipo === 'saluto') return componiSaluto(u, 'L', t.saluto).text;
+        if (tipo === 'auguri') return componiAuguri(u, { festa: fase, anno: 2027 }, 'L', t, { paragrafi, riempi }).text;
         if (tipo === 'lega') return componiAvvisoLega({ ...u, lega: 2, da: 1, a: 4 }, 'L', t).text;
         if (tipo === 'lega-ora') return componiAvvisoLega({ ...u, lega: 2, a: 4 }, 'L', t).text;
         if (tipo === 'offerta') return componiOfferta24h(u, { percentuale: 20, scade: 1798400000000, link: 'K', disattiva: 'L', testi: t }).text;
@@ -113,4 +114,11 @@ test('senza nome cadono anche le virgole', () => {
   assert.equal(riempi('Ciao {nome},', {}), 'Ciao,');
   assert.equal(riempi('{nome}, il {sconto} oggi', { sconto: '30%' }), 'Il 30% oggi');
   assert.equal(riempi('{nome}, ¿diez minutos hoy?', {}), '¿Diez minutos hoy?');
+});
+
+test('calendario delle feste, Pasqua compresa', () => {
+  assert.deepEqual([2024, 2025, 2026, 2027, 2028, 2030].map(pasqua), [[3, 31], [4, 20], [4, 5], [3, 28], [4, 16], [4, 21]]);
+  assert.equal(festaDiOggi(Date.parse('2026-12-31T23:30:00Z')).chiave, '2027/capodanno'); // in Italia è già il 1º gennaio
+  assert.equal(festaDiOggi(Date.parse('2027-08-15T22:30:00Z')), null);
+  assert.deepEqual(strumentiRegole().feste.map(([id]) => id), FESTE);
 });

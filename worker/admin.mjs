@@ -241,6 +241,8 @@ table.mz tr.aperta>*{background:var(--acc-tenue)}
 .mz-tacche [style]{position:absolute;transform:translateX(-50%)}
 .mz-settimana{display:flex;flex-wrap:wrap;gap:.4rem}
 .mz-settimana button{min-width:3.2rem;min-height:2.5rem;border:1px solid var(--riga);border-radius:9px;background:var(--pannello);color:var(--ink-2);cursor:pointer}
+.mz-settimana.feste{display:flex!important;flex-wrap:wrap}
+.mz-settimana.feste button{flex:0 0 auto;width:auto;padding:.35rem .8rem;font-size:.95rem;white-space:nowrap}
 .mz-settimana button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
 .mz-riquadro{margin:0;background:var(--acc-tenue);border-radius:10px;padding:.8rem 1rem}
 .mz-riquadro.errore{background:color-mix(in srgb,var(--avviso) 18%,var(--pannello));font-weight:600}
@@ -1590,7 +1592,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   // Email e risposte (27/12/2026, versione C «Tabella» scelta da Carmine): una riga per messaggio con la frequenza da
   // cambiare sul posto; sotto si apre il pannello con Messaggio, Frequenza e Manda ora. Dati da worker/email-ora.mjs.
   const MZ = { d: null, tipo: null, tab: 'messaggio', lingua: 'it', fase: '0', n: '0', legaOra: false, bozze: {}, regole: {},
-    quante: {}, gruppo: {}, salta: true, scelta: 'assenza', scelti: new Map(), q: '', passo: 0, lotto: null, invia: false, esito: '' };
+    quante: {}, gruppo: {}, salta: true, scelta: 'assenza', festa: null, scelti: new Map(), q: '', passo: 0, lotto: null, invia: false, esito: '' };
   async function messaggiApi(azione, corpo) {
     const r = await fetch('/admin/risposte?messaggi=' + azione, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo || {}) });
     if (r.status === 401) { mostraLogin(); throw new Error('Accedi alla dashboard.'); }
@@ -1645,14 +1647,18 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     const valori = (tipo) => MZ.regole[tipo] || MZ.d.messaggi[tipo].valori;
     const bozza = () => (MZ.regole[MZ.tipo] ||= copia(MZ.d.messaggi[MZ.tipo].valori));
     const maiuscola = (x) => x[0].toUpperCase() + x.slice(1);
-    const quante = (tipo) => MZ.quante[tipo] ?? '50';
+    // Auguri: la festa scelta (di partenza la più vicina a oggi) e a quanti si possono ancora mandare.
+    const festaScelta = () => MZ.festa || MZ.d.messaggi.auguri.vicina;
+    const voceFesta = ([id, nome, quando]) => [id, nome + ' · ' + quando];
+    const quante = (tipo) => MZ.quante[tipo] ?? (tipo === 'auguri' ? String(MZ.d.messaggi.auguri.possibili[festaScelta()]) : '50');
 
     // ---- testi
     const chiave = () => (MZ.tipo === 'saluto' ? 'saluto' : MZ.tipo === 'lega' ? (MZ.legaOra ? 'lega-ora/' : 'lega/') + MZ.lingua
+      : MZ.tipo === 'auguri' ? 'auguri/' + (MZ.d.originali['auguri/' + MZ.lingua + '/' + festaScelta()] ? MZ.lingua : 'it') + '/' + festaScelta()
       : MZ.tipo === 'offerta' ? 'offerta/' + MZ.lingua : 'studio/' + MZ.lingua + '/' + (MZ.fase === 'ultima' ? 'ultima' : MZ.fase + '/' + MZ.n));
     const salvato = (k) => MZ.d.testi[k] || MZ.d.originali[k];
     const testo = (k = chiave()) => MZ.bozze[k] || salvato(k);
-    const esempi = () => ({ nome: 'Andrea', argomento: 'Limiti', materia: 'Analisi 1' });
+    const esempi = () => ({ nome: 'Andrea', argomento: 'Limiti', materia: 'Analisi 1', anno: String(new Date().getFullYear()) });
     const riempito = (x) => x.replace(/\{(\w+)\}/g, (m, k) => esempi()[k] ?? m);
     const vociFase = () => Object.keys(MZ.d.originali).filter((k) => k.startsWith('studio/' + MZ.lingua + '/' + MZ.fase + '/'));
     const segnaposto = () => {
@@ -1663,7 +1669,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       return (s.length > 1 ? elenco + ' si riempiono da soli per ogni studente.' : elenco + ' diventa il nome dello studente.') +
         (MZ.tipo === 'studio' ? ' A chi non ha ancora aperto un argomento non arriva la frase con {argomento}.' : '') +
         (MZ.tipo === 'offerta' ? ' La foto e il conto alla rovescia restano.' : '') +
-        (MZ.tipo === 'saluto' || MZ.tipo === 'offerta' ? ' La firma «Carmine» si aggiunge da sola.' : '');
+        (MZ.tipo === 'saluto' || MZ.tipo === 'offerta' || MZ.tipo === 'auguri' ? ' La firma «Carmine» si aggiunge da sola.' : '');
     };
 
     // ---- tabella
@@ -1709,6 +1715,10 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
           (MZ.fase === 'ultima' ? '' : '<label class="mz-campo">Quale messaggio<select data-mz-scelta="n">' + opzioni(vociFase().map((x, i, tutti) => [String(i), (i + 1) + ' di ' + tutti.length + ' · ' + riempito(testo(x).oggetto) + (MZ.d.testi[x] ? ' · modificato' : '')]), MZ.n) + '</select></label>');
       } else if (t === 'lega') {
         scelte = '<div class="mz-due"><label class="mz-campo">Quale messaggio<select data-mz-scelta="lega">' + opzioni([['no', 'Quando viene superato'], ['si', 'Quando premo «Manda ora»']], MZ.legaOra ? 'si' : 'no') + '</select></label>' + lingua + '</div>';
+      } else if (t === 'auguri') {
+        const nomi = { it: 'Italiano', en: 'Inglese', es: 'Spagnolo' }, mia = k.split('/')[1];
+        scelte = '<div class="mz-due"><label class="mz-campo">Festa<select data-mz-scelta="festa">' + opzioni(R.feste.map(voceFesta), festaScelta()) + '</select></label>' +
+          '<label class="mz-campo mz-lingua">Lingua<select data-mz-scelta="lingua">' + opzioni(Object.entries(nomi).filter(([l]) => MZ.d.originali['auguri/' + l + '/' + festaScelta()]), mia) + '</select></label></div>';
       } else if (m.lingue) scelte = '<div class="mz-due">' + lingua + '</div>';
       $('#mz-corpo').innerHTML = '<div class="mz-colonne"><div class="mz-modulo">' + scelte +
         '<label class="mz-campo">Oggetto<input id="mz-oggetto" type="text" maxlength="200" value="' + esc(v.oggetto) + '"></label>' +
@@ -1740,6 +1750,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     function esitoFrequenza() {
       const t = MZ.tipo, v = valori(t);
       if (t === 'offerta') return 'Parte solo quando premi «Manda ora», una volta per studente. Lo sconto del ' + v.sconto + '% vale 24 ore dal momento dell’invio.';
+      if (t === 'auguri') return 'Nel giorno di ogni festa accesa gli auguri partono alle ' + v.ora + ' per tutti gli iscritti, una volta sola per persona. Quel giorno i promemoria di studio restano fermi e riprendono il giorno dopo. Le feste solo italiane non arrivano a chi usa il sito in un’altra lingua.';
       const spenti = v.giorni.length < 7, quando = 'Può partire ' + R.orario(v) + '.';
       if (t === 'studio') {
         const g = R.giorniDelleFasce(v.fasce);
@@ -1782,6 +1793,10 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       } else if (t === 'lega') {
         righe.push('<h3>Quante email</h3>' + pezzo('Al massimo ' + numero('n', v.n, 1, 10, 'Quante email') + ' email ogni ' + numero('m', v.m, 1, 30, 'Ogni quanti giorni') + ' giorni') +
           pezzo('Solo se scende di almeno ' + numero('posizioni', v.posizioni, 1, 29, 'Quante posizioni') + ' posizioni'));
+      } else if (t === 'auguri') {
+        righe.push('<h3>Feste con gli auguri</h3><div class="mz-settimana feste">' + R.feste.map(([id, nome, quando]) =>
+          '<button type="button" data-mz="festa" data-i="' + id + '" aria-pressed="' + v.feste.includes(id) + '" title="' + esc(quando) + '">' + esc(nome) + '</button>').join('') + '</div>' +
+          pezzo('Partono alle ' + numero('ora', v.ora, 7, 20, 'Ora di partenza')));
       } else righe.push('<h3>Sconto</h3>' + pezzo(numero('sconto', v.sconto, 5, 50, 'Sconto in percentuale') + ' %, da 5 a 50'));
       if (v.giorni) {
         const ore = (da, a) => Array.from({ length: a - da + 1 }, (_, i) => [da + i, String(da + i)]);
@@ -1810,19 +1825,24 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     // ---- manda ora
     const gruppo = () => {
       const g = MZ.d.messaggi[MZ.tipo].gruppi;
-      return g.find((x) => x.id === MZ.gruppo[MZ.tipo]) || g[MZ.tipo === 'saluto' ? 1 : 0];
+      const mio = g.find((x) => x.id === MZ.gruppo[MZ.tipo]) || g[MZ.tipo === 'saluto' ? 1 : 0];
+      if (MZ.tipo !== 'auguri' || mio.id === 'elenco') return mio;
+      const n = MZ.d.messaggi.auguri.possibili[festaScelta()];
+      return { ...mio, tutti: n, liberi: n };
     };
     const inElenco = () => gruppo().id === 'elenco';
     const possibili = () => { const g = gruppo(); return MZ.salta ? g.liberi : g.tutti; };
     const daMandare = () => (inElenco() ? MZ.scelti.size : Math.max(0, Math.min(Math.trunc(Number(quante(MZ.tipo))) || 0, possibili())));
     function nomeMessaggio() {
       if (MZ.tipo === 'studio' && MZ.scelta === 'assenza') return null;
+      if (MZ.tipo === 'auguri') return riempito(salvato('auguri/it/' + festaScelta()).oggetto);
       const k = MZ.tipo === 'studio' ? 'studio/it/' + MZ.scelta : MZ.tipo === 'lega' ? 'lega-ora/it' : MZ.tipo === 'offerta' ? 'offerta/it' : 'saluto';
       return salvato(k).oggetto.replace('{sconto}', MZ.d.messaggi.offerta.valori.sconto + '%').replace(/\{nome\}/g, 'Andrea').replace('{lega}', 'Pitagora').replace('{adesso}', '3ª').replace('{argomento}', 'Limiti').replace('{materia}', 'Analisi 1');
     }
     function schedaOra() {
       const g = gruppo(), m = MZ.d.messaggi[MZ.tipo];
-      const studio = MZ.tipo !== 'studio' ? '' : '<label class="mz-campo">Quale messaggio<select data-mz-scelta="scelta">' +
+      const studio = MZ.tipo === 'auguri' ? '<label class="mz-campo">Quale festa<select data-mz-scelta="festa">' + opzioni(R.feste.map(voceFesta), festaScelta()) + '</select></label>'
+        : MZ.tipo !== 'studio' ? '' : '<label class="mz-campo">Quale messaggio<select data-mz-scelta="scelta">' +
         opzioni([['assenza', 'Per ognuno quello adatto ai suoi giorni di assenza'], ...MZ.d.fasi.flatMap((f, i) => Object.keys(MZ.d.originali).filter((x) => x.startsWith('studio/it/' + i + '/')).map((x, j) => [i + '/' + j, 'Dal ' + f.dal + 'º giorno · ' + riempito(salvato(x).oggetto)]))], MZ.scelta) + '</select></label>';
       $('#mz-corpo').innerHTML = '<div class="mz-stretto">' + studio +
         '<label class="mz-campo">A chi<select data-mz-scelta="gruppo">' + opzioni(m.gruppi.map((x) => [x.id, x.nome]), g.id) + '</select></label>' +
@@ -1830,9 +1850,9 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
           : '<div class="mz-quante"><label class="mz-campo">Quante persone<input type="number" min="1" step="1" inputmode="numeric" id="mz-quante" value="' + esc(quante(MZ.tipo)) + '"></label><div class="filtri">' +
             [10, 50, 100].map((n) => '<button type="button" class="filtro" data-mz-n="' + n + '">' + n + '</button>').join('') + '<button type="button" class="filtro" data-mz-n="tutti">Tutti</button></div></div>' +
             '<p class="nota" id="mz-possibili"></p>') +
-        '<label class="mz-spunta"><input type="checkbox" id="mz-salta"' + (MZ.salta ? ' checked' : '') + '>Salta chi ha già ricevuto un’email nelle ultime 24 ore</label>' +
+        (MZ.tipo === 'auguri' ? '' : '<label class="mz-spunta"><input type="checkbox" id="mz-salta"' + (MZ.salta ? ' checked' : '') + '>Salta chi ha già ricevuto un’email nelle ultime 24 ore</label>') +
         '<div class="mz-riquadro mz-invio" id="mz-invio"></div>' +
-        '<p class="nota">Restano sempre fuori gli account sospesi e chi ha disattivato queste email.' + (MZ.tipo === 'offerta' ? ' L’offerta arriva solo a chi ha dato il consenso.' : MZ.tipo === 'saluto' ? ' Il saluto arriva una volta sola: chi lo ha già ricevuto non compare né nei gruppi né nell’elenco.' : MZ.tipo === 'lega' ? ' Il messaggio dice la posizione di adesso; il testo si cambia in «Messaggio», alla voce «Quando premo Manda ora».' : '') + '</p></div>';
+        '<p class="nota">Restano sempre fuori gli account sospesi e chi ha disattivato queste email.' + (MZ.tipo === 'offerta' ? ' L’offerta arriva solo a chi ha dato il consenso.' : MZ.tipo === 'saluto' ? ' Il saluto arriva una volta sola: chi lo ha già ricevuto non compare né nei gruppi né nell’elenco.' : MZ.tipo === 'auguri' ? ' Gli stessi auguri arrivano una volta sola per persona, anche se l’invio automatico è acceso.' : MZ.tipo === 'lega' ? ' Il messaggio dice la posizione di adesso; il testo si cambia in «Messaggio», alla voce «Quando premo Manda ora».' : '') + '</p></div>';
       if (inElenco()) { disegnaScelti(); cercaStudenti(0); }
       aggiornaOra();
     }
@@ -1857,9 +1877,9 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       const cosa = MZ.passo === 1 ? 'Confermi l’invio a ' + persone(n) + '? Un’email partita non si può richiamare.'
         : !n ? (inElenco() ? 'Scegli gli studenti dall’elenco.' : g.tutti && !possibili() ? 'Chi c’è in questo gruppo ha già ricevuto un’email nelle ultime 24 ore.' : 'Scrivi a quante persone mandarlo.')
         : nome ? 'Il messaggio «' + nome + '» parte subito per ' + persone(n) + '.' : 'Parte subito per ' + persone(n) + ', ' + (n === 1 ? 'con un testo adatto ai suoi giorni di assenza.' : 'ognuna con un testo adatto ai suoi giorni di assenza.');
-      const troppe = n > l.restano;
+      const troppe = MZ.tipo !== 'auguri' && n > l.restano;
       const nota = troppe ? 'Oggi si possono mandare ancora ' + nf.format(l.restano) + ' email, su ' + nf.format(l.tetto) + ' al giorno.'
-        : l.consiglio !== null && n > l.consiglio ? 'Fino al 30 dicembre gli invii crescono un po’ alla volta, per non finire nello spam: ' + (l.consiglio ? 'oggi conviene restare entro ' + persone(l.consiglio) + '.' : 'per oggi ne sono già partite ' + nf.format(l.inviate) + ', conviene aspettare domani.') : '';
+        : MZ.tipo !== 'auguri' && l.consiglio !== null && n > l.consiglio ? 'Fino al 30 dicembre gli invii crescono un po’ alla volta, per non finire nello spam: ' + (l.consiglio ? 'oggi conviene restare entro ' + persone(l.consiglio) + '.' : 'per oggi ne sono già partite ' + nf.format(l.inviate) + ', conviene aspettare domani.') : '';
       casella.innerHTML = '<span>' + esc(cosa) + (nota ? '<small>' + esc(nota) + '</small>' : '') + (MZ.esito ? '<small role="alert">' + esc(MZ.esito) + '</small>' : '') + '</span>' +
         (MZ.passo === 1 ? '<button type="button" class="bottone" data-mz="annulla">Annulla</button>' : '') +
         '<button type="button" class="bottone primario" data-mz="manda"' + (!n || troppe || MZ.invia || !MZ.d.disponibile ? ' disabled' : '') + '>' + (MZ.passo === 1 ? 'Sì, manda adesso' : n ? 'Manda ora a ' + persone(n) : 'Manda ora') + '</button>';
@@ -1878,7 +1898,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
           const lista = $('#mz-lista');
           if (mia !== giroCerca || !lista) return;
           lista.innerHTML = r.errore ? '<p class="nota">' + esc(r.errore) + '</p>' : r.righe.length ? r.righe.map((x) => {
-            const fuori = x.no || (MZ.salta && x.daPoco ? 'Email nelle ultime 24 ore' : '');
+            const fuori = x.no || (MZ.salta && MZ.tipo !== 'auguri' && x.daPoco ? 'Email nelle ultime 24 ore' : '');
             return '<label' + (fuori ? ' class="fuori"' : '') + '><input type="checkbox" value="' + esc(x.email) + '" data-nome="' + esc(x.nome) + '"' + (MZ.scelti.has(x.email) ? ' checked' : '') + (fuori ? ' disabled' : '') + '><span><b>' + esc(x.nome || x.email) + '</b>' +
               '<small>' + esc([x.nome ? x.email : '', x.pagato ? 'ha già pagato ' + eur.format(x.pagato) : '', fuori].filter(Boolean).join(' · ')) + '</small></span></label>';
           }).join('') + (r.totale > r.righe.length ? '<p class="nota">Altri ' + nf.format(r.totale - r.righe.length) + ': scrivi il nome o l’email per trovarli.</p>' : '')
@@ -1913,7 +1933,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       if (!d.messaggi) throw new Error(d.errore || 'Dati non disponibili.');
       MZ.d = d;
       if (!vivo()) return;
-      contaRisposte(d);
+      if (d.risposte) segnaPosta(d.risposte.nuove);
       disegnaTabella();
     }
     function apri(tipo, scheda) {
@@ -1940,6 +1960,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
         if (s === 'scelta') { MZ.scelta = el.value; MZ.passo = 0; aggiornaOra(); return; }
         if (s === 'lega') MZ.legaOra = el.value === 'si'; else MZ[s] = el.value;
         if (s === 'fase') MZ.n = '0';
+        if (s === 'festa') { delete MZ.quante.auguri; MZ.passo = 0; disegnaTabella(); if (MZ.tab === 'ora') { schedaOra(); return; } }
         schedaMessaggio();
       } else if (el.id === 'mz-salta') { MZ.salta = el.checked; MZ.passo = 0; if (inElenco()) cercaStudenti(0); aggiornaOra(); }
       else if (el.closest('#mz-lista')) {
@@ -1984,10 +2005,11 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
       b.disabled = true;
       try {
         if (azione === 'manda') {
-          const r = await messaggiApi('prepara', { tipo: MZ.tipo, gruppo: gruppo().id, quante: daMandare(), emails: [...MZ.scelti.keys()], salta: MZ.salta, scelta: MZ.scelta });
+          const r = await messaggiApi('prepara', { tipo: MZ.tipo, gruppo: gruppo().id, quante: daMandare(), emails: [...MZ.scelti.keys()], salta: MZ.salta, scelta: MZ.tipo === 'auguri' ? festaScelta() : MZ.scelta });
           MZ.passo = 0;
           if (r.errore) { MZ.esito = r.errore; aggiornaOra(); return; }
           MZ.lotto = r.lotto;
+          delete MZ.quante.auguri;
           await mandaBlocchi();
         } else if (azione === 'continua') {
           const l = MZ.lotto && !MZ.lotto.chiuso ? MZ.lotto : MZ.d.lotto;
@@ -2016,6 +2038,10 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
           const v = bozza(), g = Number(b.dataset.i);
           v.giorni = v.giorni.includes(g) ? v.giorni.filter((x) => x !== g) : [...v.giorni, g].sort();
           b.setAttribute('aria-pressed', v.giorni.includes(g)); aggiornaFrequenza();
+        } else if (azione === 'festa') {
+          const v = bozza(), f = b.dataset.i;
+          v.feste = v.feste.includes(f) ? v.feste.filter((x) => x !== f) : [...v.feste, f];
+          b.setAttribute('aria-pressed', v.feste.includes(f)); aggiornaFrequenza();
         } else if (azione === 'partenza') {
           MZ.regole[MZ.tipo] = copia(MZ.d.messaggi[MZ.tipo].partenza); schedaFrequenza('[data-mz="salva-regole"]');
         } else if (azione === 'salva-regole') {
@@ -2050,7 +2076,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   }
 
   function registroEmail() {
-    const tipi = { studio: 'Riprendi lo studio', saluto: 'Saluto ai nuovi iscritti', lega: 'Sorpasso in lega', 'offerta-24h': 'Offerta 24 ore' };
+    const tipi = { studio: 'Riprendi lo studio', saluto: 'Saluto ai nuovi iscritti', lega: 'Sorpasso in lega', 'offerta-24h': 'Offerta 24 ore', auguri: 'Auguri per le feste' };
     const giornoBreve = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', timeZone: 'Europe/Rome' });
     const ora = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' });
     const voci = (lista, v) => lista.map(([id, t]) => '<option value="' + esc(id) + '"' + (id === v ? ' selected' : '') + '>' + esc(t) + '</option>').join('');

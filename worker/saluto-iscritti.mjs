@@ -15,7 +15,7 @@ import { attesaScritta, AZIONI_MESSAGGI, FIRMA_SALUTO, leggiRegole, leggiTesti, 
 
 export const TIPO_SALUTO = 'saluto';
 export const INDIRIZZO_RISPOSTE = 'carmine@ripetizionidianalisi.com';
-const RISPONDI_A = 'Carmine Tornincasa <' + INDIRIZZO_RISPOSTE + '>';
+export const RISPONDI_A = 'Carmine Tornincasa <' + INDIRIZZO_RISPOSTE + '>';
 const GIORNO = 86400000;
 const ORA = GIORNO / 24;
 // L'email parte dopo l'attesa scelta in dashboard (un'ora in partenza) ed entro FINESTRA; oltre, l'iscritto non la riceve più.

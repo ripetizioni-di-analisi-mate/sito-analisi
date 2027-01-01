@@ -350,7 +350,7 @@ test('messaggi: solo l’amministratore, dalla dashboard', async (t) => {
   assert.equal(await b.messaggi('quadro', {}, { origine: 'https://altro.test' }), 403);
   assert.equal(await b.messaggi('inventata'), 404);
   const q = await b.messaggi('quadro');
-  assert.deepEqual(Object.keys(q.messaggi), ['studio', 'saluto', 'lega', 'offerta']);
+  assert.deepEqual(Object.keys(q.messaggi), ['studio', 'saluto', 'lega', 'offerta', 'auguri']);
   assert.deepEqual(q.messaggi.studio.valori, { fasce: [{ dal: 1, al: 30, n: 5, m: 7 }, { dal: 31, al: 56, n: 1, m: 2 }], giorni: [1, 2, 3, 4, 5, 6, 7], dalle: 8, alle: 21 });
   assert.deepEqual(q.messaggi.studio.partenza, q.messaggi.studio.valori);
   assert.equal(q.messaggi.offerta.attivo, null);
@@ -550,4 +550,104 @@ test('nei giorni della settimana spenti il promemoria e il saluto aspettano il p
   let quando = 0;
   for (let h = 0; h < 8 * 24 && !quando; h++) { b.avanza(ORA); await b.giro(); if (b.invii.at(-1).to[0] === 'nuovo@esempio.test') quando = b.ora; }
   assert.equal(new Date(quando).toISOString().slice(0, 10), '2027-01-18');
+});
+
+// ---------- auguri per le feste (worker/auguri.mjs, 01/01/2027) ----------
+const alle = (b, iso) => b.avanza(Date.parse(iso) - b.ora);
+test('auguri: in pausa finché non si accendono, poi a tutti gli iscritti il giorno della festa, una volta sola', async (t) => {
+  const b = banco(t);
+  b.env.EMAIL_PAUSA_MS = '0';
+  for (let i = 0; i < 230; i++) b.utente(`s${i}@esempio.test`, { nome: 'Andrea ' + i, lingua: i === 1 ? 'en' : i === 2 ? 'es' : 'it', creato: b.ora - 5 * GIORNO });
+  b.db.exec("UPDATE utenti SET promemoria = 0 WHERE email = 's3@esempio.test'; UPDATE utenti SET sospeso = 1 WHERE email = 's4@esempio.test'");
+  const mandati = () => b.blocchi.flatMap((x) => x.email);
+  alle(b, '2026-12-25T07:58:00Z');
+  await b.giro();
+  assert.equal(b.blocchi.length, 0);
+  assert.ok((await b.messaggi('interruttore', { tipo: 'auguri', attivo: true })).attivo);
+  alle(b, '2026-12-31T07:58:00Z'); await b.giro();
+  alle(b, '2027-01-01T06:58:00Z'); await b.giro(); // le 7:58 italiane
+  assert.equal(b.blocchi.length, 0);
+  const studioPrima = b.invii.length;
+  alle(b, '2027-01-01T07:58:00Z'); await b.giro(); // le 8:58
+  assert.equal(b.blocchi.length, 3);
+  assert.equal(mandati().length, 228);
+  assert.equal(new Set(mandati().map((m) => m.to[0])).size, 228);
+  assert.ok(!mandati().some((m) => ['s3@esempio.test', 's4@esempio.test'].includes(m.to[0])));
+  const di = (e) => mandati().find((m) => m.to[0] === e);
+  assert.equal(di('s0@esempio.test').subject, 'Buon 2027, Andrea!');
+  assert.equal(di('s1@esempio.test').subject, 'Happy 2027, Andrea!');
+  assert.equal(di('s2@esempio.test').subject, '¡Feliz 2027, Andrea!');
+  assert.match(di('s0@esempio.test').from, /^Carmine Tornincasa </);
+  assert.ok(di('s0@esempio.test').reply_to.includes(INDIRIZZO_RISPOSTE));
+  assert.ok(di('s0@esempio.test').headers['List-Unsubscribe'].includes('/promemoria/disattiva?t='));
+  // Nessun doppione nei giri dopo; chi si iscrive nel pomeriggio non li riceve; quel giorno niente promemoria.
+  b.utente('nuovo@esempio.test');
+  for (const h of ['08', '12', '19']) { alle(b, `2027-01-01T${h}:58:00Z`); await b.giro(); }
+  assert.equal(b.blocchi.length, 3);
+  assert.equal(b.invii.length, studioPrima);
+  alle(b, '2027-01-02T08:58:00Z'); await b.giro();
+  assert.equal(b.blocchi.length, 3);
+  assert.ok(b.invii.length > studioPrima);
+  const s = await b.messaggi('storico', { giorni: 7, tipo: 'auguri', modo: 'sola' });
+  assert.ok(s.invii.length > 0 && s.invii.every((r) => r.tipo === 'auguri'));
+  assert.equal((await b.messaggi('storico', { giorni: 7, tipo: 'auguri', modo: 'ora' })).invii.length, 0);
+  // Pasqua 2027 è il 28 marzo, con l'ora legale; il 25 aprile solo agli italiani.
+  alle(b, '2027-03-28T06:58:00Z'); await b.giro();
+  assert.equal(mandati().at(-1).subject.replace(/ \d+/, ''), 'Buona Pasqua, Andrea!');
+  const n = mandati().length;
+  alle(b, '2027-04-25T06:58:00Z'); await b.giro();
+  assert.equal(mandati().length - n, 227); // 231 iscritti, meno due esclusi e due non italiani
+});
+
+test('auguri: «Manda ora» e invio automatico non si sommano, le feste spente non partono', async (t) => {
+  const b = banco(t);
+  b.env.EMAIL_PAUSA_MS = '0';
+  for (let i = 0; i < 12; i++) b.utente(`s${i}@esempio.test`, { creato: b.ora - i * ORA });
+  alle(b, '2027-01-01T12:00:00Z');
+  const q = await b.messaggi('quadro');
+  assert.equal(q.messaggi.auguri.vicina, 'capodanno');
+  assert.equal(q.messaggi.auguri.possibili.capodanno, 12);
+  assert.equal(q.messaggi.auguri.attivo, false);
+  assert.ok((await b.messaggi('prepara', { tipo: 'auguri', gruppo: 'tutti', quante: 5 })).errore);
+  const r = await b.messaggi('prepara', { tipo: 'auguri', gruppo: 'tutti', quante: 5, scelta: 'capodanno' });
+  assert.equal(r.lotto.totale, 5);
+  assert.ok((await b.messaggi('invia', { id: r.lotto.id })).lotto.chiuso);
+  assert.equal((await b.messaggi('quadro')).messaggi.auguri.possibili.capodanno, 7);
+  await b.messaggi('interruttore', { tipo: 'auguri', attivo: true });
+  alle(b, '2027-01-01T12:58:00Z'); await b.giro();
+  const a = b.blocchi.flatMap((x) => x.email.map((m) => m.to[0]));
+  assert.equal(a.length, 12);
+  assert.equal(new Set(a).size, 12);
+  assert.ok((await b.messaggi('prepara', { tipo: 'auguri', gruppo: 'tutti', quante: 5, scelta: 'capodanno' })).errore);
+  assert.ok((await b.messaggi('regole', { tipo: 'auguri', regole: { feste: [] } })).errore);
+  assert.deepEqual((await b.messaggi('regole', { tipo: 'auguri', regole: { feste: ['natale', 'capodanno'], ora: 10 } })).regole, { feste: ['capodanno', 'natale'], ora: 10 });
+  alle(b, '2027-01-06T12:58:00Z'); await b.giro();
+  assert.equal(b.blocchi.length, 2);
+});
+
+test('auguri: un blocco non confermato riparte al giro dopo senza doppioni, un invio fermato resta fermo', async (t) => {
+  const b = banco(t);
+  b.env.EMAIL_PAUSA_MS = '0';
+  for (let i = 0; i < 150; i++) b.utente(`s${i}@esempio.test`, { creato: b.ora - i * 60000 });
+  await b.messaggi('interruttore', { tipo: 'auguri', attivo: true });
+  alle(b, '2026-12-25T07:58:00Z');
+  b.blocco(() => new Response('', { status: 500 }));
+  await b.giro();
+  assert.equal(b.blocchi.length, 1);
+  b.blocco(null);
+  alle(b, '2026-12-25T08:58:00Z'); await b.giro();
+  assert.equal(b.blocchi.length, 3);
+  assert.equal(b.blocchi[0].key, b.blocchi[1].key);
+  assert.equal(new Set(b.blocchi.slice(1).flatMap((x) => x.email.map((m) => m.to[0]))).size, 150);
+  alle(b, '2027-01-01T07:58:00Z');
+  b.blocco(() => new Response('', { status: 500 }));
+  await b.giro();
+  const { lotto } = await b.messaggi('quadro');
+  assert.equal(lotto.tipo, 'auguri');
+  b.avanza(60000);
+  assert.ok((await b.messaggi('ferma', { id: lotto.id })).lotto.chiuso);
+  b.blocco(null);
+  const n = b.blocchi.length;
+  alle(b, '2027-01-01T08:58:00Z'); await b.giro();
+  assert.equal(b.blocchi.length, n);
 });

@@ -3,6 +3,7 @@
 // Qui stanno l'elenco dei quattro messaggi, le regole di frequenza, i testi originali e quelli
 // salvati da Carmine. Un testo non modificato resta quello scritto nel codice. L'invio immediato sta in email-ora.mjs.
 import { FASI, GIORNO_ULTIMA, TESTI_PROMEMORIA } from './promemoria-testi.mjs';
+import { FESTE, lingueFesta, TESTI_AUGURI } from './auguri.mjs';
 
 const GIORNO = 86400000, ORA = GIORNO / 24;
 export const LINGUE_EMAIL = ['it', 'en', 'es'];
@@ -18,11 +19,15 @@ export const CON_SESSIONE = `LEFT JOIN sessioni s ON s.id = (SELECT id FROM sess
 // ---------- frequenza ----------
 // Regole libere (27/12/2026, versione «2 · Fasce» scelta da Carmine): numeri, giorni della settimana e ore li scrive lui.
 // studio: { fasce: [{ dal, al, n, m }] } = dal giorno «dal» al giorno «al» di assenza, n email ogni m giorni;
-// saluto: { attesa, unita, oraria }; lega: { n, m, posizioni }; offerta: { sconto }.
+// saluto: { attesa, unita, oraria }; lega: { n, m, posizioni }; offerta: { sconto }; auguri: { feste, ora }.
 // Le prime tre hanno anche { giorni: [1..7, 1 = lunedì], dalle, alle }: quando può partire l'email, in ora italiana.
 // Funzione senza variabili esterne: la usano il Worker e, inserita come sorgente nella pagina, la dashboard.
 export function strumentiRegole() {
   const intero = (x, da, a) => Number.isInteger(x) && x >= da && x <= a;
+  // Feste con gli auguri (testi e calendario in worker/auguri.mjs).
+  const feste = [['capodanno', 'Capodanno', '1 gennaio'], ['epifania', 'Epifania', '6 gennaio'], ['pasqua', 'Pasqua', 'la data cambia ogni anno'],
+    ['liberazione', 'Liberazione', '25 aprile'], ['lavoro', 'Festa del lavoro', '1 maggio'], ['repubblica', 'Festa della Repubblica', '2 giugno'],
+    ['ferragosto', 'Ferragosto', '15 agosto'], ['natale', 'Natale', '25 dicembre']];
   // Email distribuite nella fascia: con 5 ogni 7 cadono nei giorni 1, 2, 4, 5, 6, 8, 9, …; con 1 ogni 3 nei giorni 3, 6, 9, …
   function giorniDelleFasce(fasce) {
     const giorni = [];
@@ -36,6 +41,11 @@ export function strumentiRegole() {
   function problema(tipo, r) {
     if (!r || typeof r !== 'object') return 'Regola non valida.';
     if (tipo === 'offerta') return intero(r.sconto, 5, 50) ? '' : 'Lo sconto va da 5 a 50, senza decimali.';
+    if (tipo === 'auguri') {
+      if (!Array.isArray(r.feste) || !r.feste.length) return 'Serve almeno una festa accesa. Per fermare queste email c’è l’interruttore in alto.';
+      if (r.feste.some((f, i) => !feste.some(([id]) => id === f) || r.feste.indexOf(f) !== i)) return 'Regola non valida.';
+      return intero(r.ora, 7, 20) ? '' : 'L’ora va dalle 7 alle 20.';
+    }
     if (tipo === 'studio') {
       if (!Array.isArray(r.fasce) || r.fasce.length > 20) return 'Regola non valida.';
       if (!r.fasce.length) return 'Serve almeno una fascia. Per fermare queste email c’è l’interruttore in alto.';
@@ -73,11 +83,12 @@ export function strumentiRegole() {
   function riassunto(tipo, r) {
     if (tipo === 'offerta') return 'A mano, sconto del ' + r.sconto + '%';
     if (tipo === 'saluto') return 'Una volta sola, ' + attesa(r);
+    if (tipo === 'auguri') return uno(r.feste.length, 'festa', 'feste') + ' all’anno, alle ' + r.ora;
     if (tipo === 'lega') return 'Al massimo ' + r.n + ' ' + ogni(r.m) + (r.posizioni > 1 ? ', se scende di almeno ' + r.posizioni + ' posizioni' : '');
     const giorni = giorniDelleFasce(r.fasce);
     return giorni.length ? uno(giorni.length, 'email', 'email') + ' in ' + giorni.at(-1) + ' giorni di assenza' : 'Nessuna email';
   }
-  return { giorniDelleFasce, problema, attesa, ogni, orario, riassunto };
+  return { giorniDelleFasce, problema, attesa, ogni, orario, riassunto, feste };
 }
 const R = strumentiRegole();
 export const attesaScritta = R.attesa, orarioScritto = R.orario;
@@ -104,6 +115,12 @@ export const MESSAGGI = {
     nome: 'Offerta 24 ore', chi: 'A chi si è iscritto da poco, non ha materie e ha accettato le offerte via email.',
     segnaposto: ['nome', 'sconto'], lingue: true, interruttore: false,
     partenza: { sconto: 30 },
+  },
+  // Auguri (01/01/2027): in pausa finché Carmine non li accende.
+  auguri: {
+    nome: 'Auguri per le feste', chi: 'A tutti gli iscritti al sito, il giorno della festa.',
+    segnaposto: ['nome', 'anno'], lingue: true, interruttore: true,
+    partenza: { feste: [...FESTE], ora: 9 },
   },
 };
 
@@ -150,6 +167,7 @@ export function salvaRegole(ar, tipo, nuove) {
   if (errore) return { errore };
   if (regole.fasce) regole.fasce = regole.fasce.map(({ dal, al, n, m }) => ({ dal, al, n, m }));
   if (regole.giorni) regole.giorni = [...regole.giorni].sort();
+  if (regole.feste) regole.feste = FESTE.filter((f) => regole.feste.includes(f));
   ar.sql.exec('INSERT INTO email_config (chiave, valore) VALUES (?, ?) ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore', chiaveRegole(tipo), JSON.stringify({ v: 2, ...regole }));
   return { ok: true, regole: leggiRegole(ar, tipo) };
 }
@@ -298,11 +316,12 @@ export const scontoScritto = (percentuale, lingua) => percentuale + (lingua === 
 const esteso = (s) => s.replace(/\{n\}/g, '{nome}').replace(/\{a\}/g, '{argomento}').replace(/\{m\}/g, '{materia}');
 
 // Testo originale di un messaggio. Chiavi: saluto · lega/<lingua> · lega-ora/<lingua> · offerta/<lingua> ·
-// studio/<lingua>/<fase 0-4>/<numero> · studio/<lingua>/ultima (l'ultima email prima di fermarsi).
+// studio/<lingua>/<fase 0-4>/<numero> · studio/<lingua>/ultima (l'ultima email prima di fermarsi) · auguri/<lingua>/<festa>.
 export function testoOriginale(chiave) {
   const [tipo, lingua, fase, n] = String(chiave).split('/');
   if (chiave === 'saluto') return TESTO_SALUTO;
   if (!LINGUE_EMAIL.includes(lingua)) return null;
+  if (tipo === 'auguri') return n === undefined && Object.hasOwn(TESTI_AUGURI[lingua], fase || '') ? TESTI_AUGURI[lingua][fase] : null;
   if (fase === undefined) return { lega: TESTI_LEGA, 'lega-ora': TESTI_LEGA_ORA, offerta: TESTI_OFFERTA }[tipo]?.[lingua] || null;
   if (tipo !== 'studio') return null;
   const T = TESTI_PROMEMORIA[lingua];
@@ -323,6 +342,7 @@ export function chiaviTesti() {
   return ['saluto', ...LINGUE_EMAIL.flatMap((l) => [
     `lega/${l}`, `lega-ora/${l}`, `offerta/${l}`,
     ...TESTI_PROMEMORIA[l].fasi.flatMap((voci, f) => voci.map((_, i) => `studio/${l}/${f}/${i}`)), `studio/${l}/ultima`,
+    ...FESTE.filter((f) => lingueFesta(f).includes(l)).map((f) => `auguri/${l}/${f}`),
   ])];
 }
 export const tipoDellaChiave = (chiave) => String(chiave).split('/')[0].replace('lega-ora', 'lega');

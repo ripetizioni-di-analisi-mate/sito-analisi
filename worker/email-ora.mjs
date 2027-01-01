@@ -1,5 +1,5 @@
 // Dashboard → Email e risposte → «Messaggi» e «Registro degli invii» (27/12/2026, richiesta di Carmine).
-// Quadro dei quattro messaggi, salvataggio di regole e testi (worker/email-regole.mjs), anteprima, prova a Carmine e
+// Quadro dei messaggi, salvataggio di regole e testi (worker/email-regole.mjs), anteprima, prova a Carmine e
 // «Manda ora»: lo stesso messaggio parte subito a un numero scelto di persone, a blocchi di 100 (Resend, invio batch).
 // Un invio è un «lotto»: la dashboard chiede un blocco alla volta e, se la pagina si chiude a metà, si riprende o si
 // ferma da lì. Un blocco senza risposta certa si ritenta con lo stesso testo e la stessa chiave: niente doppioni.
@@ -10,12 +10,13 @@ import { componiPromemoria } from './promemoria.mjs';
 import { componiAvvisoLega } from './avvisi-lega.mjs';
 import { fotografiaLega } from './sfide.mjs';
 import { settimanaDi } from './livelli.mjs';
-import { componiSaluto, DESTINATARI_ORA, mittenteSaluto, salutiGiaAvuti, TIPO_SALUTO } from './saluto-iscritti.mjs';
+import { componiSaluto, DESTINATARI_ORA, mittenteSaluto, RISPONDI_A, salutiGiaAvuti, TIPO_SALUTO } from './saluto-iscritti.mjs';
 import { candidatiOfferta24h, componiOfferta24h, consensi, DURATA, linkOfferta, MATERIA_TUTTE, percentualeValida } from './offerta-nuovi-iscritti.mjs';
 import { registraInviiEmail, storicoEmail } from './storico-email.mjs';
 import { flussoAttivo, SALITA } from './email-automatiche.mjs';
+import { componiAuguri, daChiave, dataRoma, FESTE, festaDiOggi, festaVicina, lingueFesta, occasione, TIPO_AUGURI } from './auguri.mjs';
 import {
-  chiaviTesti, CON_SESSIONE, controllaTesto, FASI_STUDIO, leggiRegole, leggiTesti, MESSAGGI, regoleDiPartenza,
+  chiaviTesti, CON_SESSIONE, controllaTesto, FASI_STUDIO, leggiRegole, leggiTesti, MESSAGGI, paragrafi, regoleDiPartenza, riempi,
   salvaRegole, salvaTesto, testoOriginale, togliTesto, ULTIMA_ATTIVITA,
 } from './email-regole.mjs';
 
@@ -25,7 +26,7 @@ const PRESO = 45000;             // un blocco in lavorazione non si prende due v
 const CHIAVE_VALIDA = 23 * GIORNO / 24; // Resend riconosce la stessa chiave per 24 ore
 const ASSENZE = [2, 7, 30];
 // Nomi nel registro degli invii (TIPI_EMAIL in worker/storico-email.mjs).
-const TIPO_REGISTRO = { studio: 'studio', saluto: 'saluto', lega: 'lega', offerta: 'offerta-24h' };
+const TIPO_REGISTRO = { studio: 'studio', saluto: 'saluto', lega: 'lega', offerta: 'offerta-24h', auguri: TIPO_AUGURI };
 const giornoDi = (t) => new Date(t).toISOString().slice(0, 10);
 const errore = (testo, altro = {}) => ({ errore: testo, ...altro });
 
@@ -49,6 +50,7 @@ const GRUPPI = {
   saluto: [10, 30, 90].map((g) => ['i' + g, `Iscritti negli ultimi ${g} giorni che non lo hanno ancora ricevuto`]),
   lega: [['settimana', 'Studenti nella lega di questa settimana']],
   offerta: [['recenti', 'Iscritti negli ultimi 10 giorni senza materie, con il consenso']],
+  auguri: [['tutti', 'Tutti gli iscritti al sito']],
 };
 const ELENCO = 'elenco';
 
@@ -70,14 +72,29 @@ function platea(ar, tipo, gruppo, ora) {
       WHERE l.settimana = ? AND u.hash IS NOT NULL AND u.sospeso IS NULL AND COALESCE(u.avvisi_lega, u.promemoria, 1) = 1
       ORDER BY l.entrato DESC, u.email`, settimanaDi()[0]);
   }
+  // Auguri: ogni iscritto, anche chi ha comprato. Si disattivano insieme ai promemoria.
+  if (tipo === 'auguri') {
+    return ar.righe(`SELECT u.email, u.nome, u.lingua FROM utenti u WHERE u.hash IS NOT NULL AND u.sospeso IS NULL
+      AND COALESCE(u.promemoria, 1) = 1 ORDER BY u.creato DESC, u.email`);
+  }
   return candidatiOfferta24h(ar, ora);
+}
+
+// Auguri di una festa: una volta sola per persona, contando l'invio automatico e «Manda ora». Le feste solo italiane
+// non vanno a chi usa il sito in un'altra lingua. fermati: anche chi è rimasto fuori da un invio fermato da Carmine.
+function plateaAuguri(ar, righe, { festa, chiave }, fermati = false) {
+  const avuti = new Set(ar.righe(`SELECT e.email FROM email_ora e JOIN email_ora_lotti l ON l.id = e.lotto
+    WHERE l.tipo = 'auguri' AND l.scelta = ? AND e.stato IN ('attesa', 'invio', 'inviata', 'incerta'${fermati ? ", 'annullata'" : ''})`, chiave).map((r) => r.email));
+  const lingue = lingueFesta(festa);
+  return righe.filter((r) => !avuti.has(r.email) && lingue.includes(['en', 'es'].includes(r.lingua) ? r.lingua : 'it'));
 }
 
 const ricevutaDaPoco = (ar, ora) => new Set(ar.righe("SELECT DISTINCT email FROM email_inviate WHERE inviato > ? AND tipo != 'prova'", ora - GIORNO).map((r) => r.email));
 
+// Gli auguri hanno un posto loro: non entrano nel tetto del giorno e non lo consumano.
 function limiti(ar, ora) {
   const oggi = giornoDi(ora);
-  const inviate = ar.riga("SELECT COUNT(*) AS n FROM email_inviate WHERE inviato >= ? AND tipo != 'prova'", Date.parse(oggi))?.n || 0;
+  const inviate = ar.riga("SELECT COUNT(*) AS n FROM email_inviate WHERE inviato >= ? AND tipo NOT IN ('prova', 'auguri')", Date.parse(oggi))?.n || 0;
   const tetto = tettoEmail(ar.env);
   return { inviate, tetto, restano: Math.max(0, tetto - inviate), consiglio: SALITA[oggi] ? Math.max(0, SALITA[oggi] - inviate) : null };
 }
@@ -111,30 +128,45 @@ function prepara(ar, c, ora) {
   if (!ar.env.RESEND_API_KEY) return errore('Invio non disponibile: manca la chiave di Resend.');
   if (lottoAperto(ar)) return errore('C’è un invio rimasto a metà: prima va continuato o fermato.');
   if (c.tipo === 'studio' && sceltaStudio(c.scelta) === undefined) return errore('Messaggio non trovato.');
+  if (c.tipo === 'auguri' && !FESTE.includes(c.scelta)) return errore('Scegli la festa.');
   let righe = platea(ar, c.tipo, c.gruppo, ora);
   if (!righe) return errore('Gruppo non valido.');
+  const festa = c.tipo === 'auguri' ? occasione(c.scelta, ora) : null;
+  if (festa) righe = plateaAuguri(ar, righe, festa);
   if (c.gruppo === ELENCO) {
     const scelti = new Set((Array.isArray(c.emails) ? c.emails : []).map(String));
     righe = righe.filter((r) => scelti.has(r.email));
   }
-  if (c.salta !== false) {
+  if (c.salta !== false && !festa) {
     const recenti = ricevutaDaPoco(ar, ora);
     righe = righe.filter((r) => !recenti.has(r.email));
   }
   const quante = c.gruppo === ELENCO ? righe.length : Math.trunc(Number(c.quante));
   if (!(quante >= 1) && c.gruppo !== ELENCO) return errore('Scrivi a quante persone mandare il messaggio.');
+  if (!righe.length && festa) return errore('Questi auguri sono già arrivati a tutti quelli che si possono raggiungere.');
   if (!righe.length) return errore(c.salta !== false ? 'Nessuno a cui mandarlo: chi c’è ha già ricevuto un’email nelle ultime 24 ore.' : 'In questo gruppo non c’è nessuno a cui mandarlo.');
   righe = righe.slice(0, quante);
   const { restano, tetto } = limiti(ar, ora);
-  if (righe.length > restano) return errore(`Oggi si possono mandare ancora ${restano} email, su ${tetto} al giorno.`);
+  if (!festa && righe.length > restano) return errore(`Oggi si possono mandare ancora ${restano} email, su ${tetto} al giorno.`);
   const percentuale = c.tipo === 'offerta' ? percentualeValida(leggiRegole(ar, 'offerta').sconto) : null;
-  const l = { id: crypto.randomUUID(), tipo: c.tipo, creato: ora, chiuso: null };
-  ar.sql.exec('DELETE FROM email_ora WHERE lotto IN (SELECT id FROM email_ora_lotti WHERE chiuso < ?)', ora - 91 * GIORNO);
-  ar.sql.exec('DELETE FROM email_ora_lotti WHERE chiuso < ?', ora - 91 * GIORNO);
-  ar.sql.exec('INSERT INTO email_ora_lotti (id, tipo, creato, scelta, percentuale) VALUES (?, ?, ?, ?, ?)', l.id, l.tipo, ora, c.tipo === 'studio' ? c.scelta || 'assenza' : null, percentuale);
-  ar.sql.exec(`INSERT INTO email_ora (lotto, n, email) SELECT ?, key, value FROM json_each(?)`, l.id, JSON.stringify(righe.map((r) => r.email)));
+  const l = nuovoLotto(ar, c.tipo, righe, ora, { scelta: festa ? festa.chiave : c.tipo === 'studio' ? c.scelta || 'assenza' : null, percentuale });
   return { ok: true, lotto: statoLotto(ar, l) };
 }
+
+function nuovoLotto(ar, tipo, righe, ora, { id = crypto.randomUUID(), scelta = null, percentuale = null } = {}) {
+  const l = { id, tipo, creato: ora, chiuso: null };
+  ar.sql.exec('DELETE FROM email_ora WHERE lotto IN (SELECT id FROM email_ora_lotti WHERE chiuso < ?)', ora - 91 * GIORNO);
+  ar.sql.exec('DELETE FROM email_ora_lotti WHERE chiuso < ?', ora - 91 * GIORNO);
+  ar.sql.exec('INSERT INTO email_ora_lotti (id, tipo, creato, scelta, percentuale) VALUES (?, ?, ?, ?, ?)', l.id, tipo, ora, scelta, percentuale);
+  ar.sql.exec(`INSERT INTO email_ora (lotto, n, email) SELECT ?, key, value FROM json_each(?)`, l.id, JSON.stringify(righe.map((r) => r.email)));
+  return l;
+}
+
+// Auguri: il mittente è Carmine e le risposte arrivano in «Risposte», come per il saluto.
+const auguri = (u, festa, linkNo, testi) => {
+  const mail = componiAuguri(u, festa, linkNo, testi, { paragrafi, riempi });
+  return mail && { ...mail, reply_to: RISPONDI_A };
+};
 
 // Compone il messaggio per ogni riga del blocco: [{ n, email, mail }]; chi non può più riceverlo manca dal risultato.
 async function componiBlocco(ar, l, righe, firmaToken, ora) {
@@ -142,7 +174,7 @@ async function componiBlocco(ar, l, righe, firmaToken, ora) {
   const testi = leggiTesti(ar), posizioni = new Map();
   let catalogo = {};
   try { catalogo = JSON.parse(ar.riga("SELECT valore FROM email_config WHERE chiave = 'catalogo-domande'")?.valore || '{}'); } catch { /* si usa la teoria */ }
-  const scade = ora + DURATA;
+  const scade = ora + DURATA, festa = l.tipo === 'auguri' ? daChiave(l.scelta) : null;
   const [scopo, percorso] = l.tipo === 'lega' ? ['avvisi-lega', '/lega/avvisi/disattiva']
     : l.tipo === 'offerta' ? ['offerte-email', '/email/disattiva'] : ['promemoria', '/promemoria/disattiva'];
   const pronte = [];
@@ -158,7 +190,10 @@ async function componiBlocco(ar, l, righe, firmaToken, ora) {
       }, catalogo, linkNo, { testi, ultimo: null, scelta: sceltaStudio(l.scelta) });
       mail = { subject: m.oggetto, html: m.html, text: m.testo };
     } else if (l.tipo === 'saluto') mail = componiSaluto(u, linkNo, testi.saluto);
-    else if (l.tipo === 'lega') {
+    else if (festa) {
+      mail = auguri(u, festa, linkNo, testi);
+      if (!mail) continue;
+    } else if (l.tipo === 'lega') {
       if (!posizioni.has(u.email)) {
         const cl = fotografiaLega(ar, u.email);
         cl?.membri.forEach((m, i) => posizioni.set(m.email, { lega: cl.lega, a: i + 1 }));
@@ -170,7 +205,7 @@ async function componiBlocco(ar, l, righe, firmaToken, ora) {
       codice = crypto.randomUUID();
       mail = componiOfferta24h(u, { percentuale: l.percentuale, scade, link: linkOfferta(codice, u.lingua), disattiva: linkNo, testi });
     }
-    const from = l.tipo === 'saluto' ? mittenteSaluto(mittenteEmail(ar.env)) : mittenteEmail(ar.env);
+    const from = l.tipo === 'saluto' || festa ? mittenteSaluto(mittenteEmail(ar.env)) : mittenteEmail(ar.env);
     pronte.push({ n: r.n, email: u.email, codice, scade, mail: { from, to: [u.email], ...mail, headers: intestazioniDisiscrizione(linkNo) } });
   }
   return pronte;
@@ -257,7 +292,7 @@ async function inviaBlocco(ar, id, firmaToken) {
       if (no) libera(ar, l, r);
       else {
         partita(ar, l, r, inviato);
-        registro.push({ id: `ora/${l.id}/${r.n}`, tipo: TIPO_REGISTRO[l.tipo], email: r.email, oggetto: JSON.parse(r.payload).subject, inviato });
+        registro.push({ id: `${daSolo(l) ? 'auguri' : 'ora'}/${l.id}/${r.n}`, tipo: TIPO_REGISTRO[l.tipo], email: r.email, oggetto: JSON.parse(r.payload).subject, inviato });
       }
       ar.sql.exec('UPDATE email_ora SET stato = ?, payload = NULL WHERE lotto = ? AND n = ?', no ? 'errore' : 'inviata', l.id, r.n);
     });
@@ -277,6 +312,39 @@ function ferma(ar, id, ora) {
   return { ok: true, lotto: statoLotto(ar, l) };
 }
 
+// ---------- auguri automatici ----------
+// A ogni giro orario (worker/email-automatiche.mjs). Nel giorno di una festa accesa, dall'ora scelta in dashboard e fino
+// alle 21, prepara un solo invio per tutti gli iscritti e lo manda a blocchi; se un blocco non riesce si riprende al giro
+// successivo. Un invio fermato da Carmine resta fermo.
+const DA_SOLO = 'auto-', FATTI = 'auguri-fatti';
+const daSolo = (l) => l.id.startsWith(DA_SOLO);
+export async function mandaAuguri(ar, firmaToken) {
+  const ora = Date.now(), regole = leggiRegole(ar, TIPO_AUGURI);
+  const festa = flussoAttivo(ar, TIPO_AUGURI) ? festaDiOggi(ora, regole.feste) : null;
+  const aperti = ar.righe(`SELECT * FROM email_ora_lotti WHERE tipo = 'auguri' AND chiuso IS NULL AND id LIKE '${DA_SOLO}%'`);
+  // Auguri rimasti a metà e non più di oggi: non si mandano in ritardo.
+  for (const l of aperti) if (l.scelta !== festa?.chiave && ora - l.creato > GIORNO / 2) ferma(ar, l.id, ora);
+  // Il giro parte a due minuti dall'ora: alle 8:58 si manda quello delle 9.
+  const adesso = dataRoma(ora + 5 * 60000).ora;
+  if (!festa || !ar.env.RESEND_API_KEY || adesso < regole.ora || adesso >= 21) return 0;
+  let l = aperti.find((x) => x.scelta === festa.chiave);
+  if (!l) {
+    if (ar.riga('SELECT valore FROM email_config WHERE chiave = ?', FATTI)?.valore === festa.chiave) return 0;
+    const righe = plateaAuguri(ar, platea(ar, TIPO_AUGURI, 'tutti', ora), festa, true);
+    ar.sql.exec('INSERT INTO email_config (chiave, valore) VALUES (?, ?) ON CONFLICT(chiave) DO UPDATE SET valore = excluded.valore', FATTI, festa.chiave);
+    if (!righe.length) return 0;
+    l = nuovoLotto(ar, TIPO_AUGURI, righe, ora, { id: DA_SOLO + crypto.randomUUID(), scelta: festa.chiave });
+  }
+  const prima = statoLotto(ar, l).inviate;
+  for (let giro = 0; giro < 60; giro++) {
+    if (!flussoAttivo(ar, TIPO_AUGURI)) break;
+    const r = await inviaBlocco(ar, l.id, firmaToken);
+    if (r.errore || r.occupato || r.lotto?.chiuso) break;
+    await new Promise((ok) => setTimeout(ok, Number(ar.env.EMAIL_PAUSA_MS ?? 250)));
+  }
+  return statoLotto(ar, l).inviate - prima;
+}
+
 // ---------- quadro, ricerca, anteprima ----------
 function quadro(ar, ora) {
   const daPoco = ricevutaDaPoco(ar, ora);
@@ -284,7 +352,7 @@ function quadro(ar, ora) {
     const righe = platea(ar, tipo, gruppo, ora);
     return { tutti: righe.length, liberi: righe.filter((r) => !daPoco.has(r.email)).length };
   };
-  const aperto = lottoAperto(ar);
+  const aperto = lottoAperto(ar), iscritti = platea(ar, TIPO_AUGURI, 'tutti', ora);
   return {
     messaggi: Object.fromEntries(Object.entries(MESSAGGI).map(([tipo, m]) => [tipo, {
       ...m, attivo: m.interruttore ? flussoAttivo(ar, tipo) : null, valori: leggiRegole(ar, tipo), partenza: regoleDiPartenza(ar, tipo),
@@ -292,6 +360,8 @@ function quadro(ar, ora) {
         id, nome, ...conta(tipo, id),
         ...(tipo === TIPO_SALUTO ? { gia: salutiGiaAvuti(ar, new Date(ora - Number(id.slice(1)) * GIORNO).toISOString()) } : {}),
       })), { id: ELENCO, nome: 'Scelgo io dall’elenco degli studenti' }],
+      // Per ogni festa, a quanti si può ancora mandare; vicina = quella proposta.
+      ...(tipo === TIPO_AUGURI ? { vicina: festaVicina(ora), possibili: Object.fromEntries(FESTE.map((f) => [f, plateaAuguri(ar, iscritti, occasione(f, ora)).length])) } : {}),
     }])),
     originali: Object.fromEntries(chiaviTesti().map((k) => [k, testoOriginale(k)])),
     testi: leggiTesti(ar), fasi: FASI_STUDIO,
@@ -319,6 +389,7 @@ function esempio(chiave, testi, percentuale) {
   const [tipo, lingua = 'it', fase, n] = chiave.split('/');
   const linkNo = `${SITO_EMAIL}/account#impostazioni`, u = { nome: 'Andrea', lingua };
   if (tipo === 'saluto') return componiSaluto(u, linkNo, testi.saluto);
+  if (tipo === 'auguri') return auguri(u, occasione(fase, Date.now()), linkNo, testi);
   if (tipo === 'lega') return componiAvvisoLega({ ...u, lega: 0, da: 2, a: 3 }, linkNo, testi);
   if (tipo === 'lega-ora') return componiAvvisoLega({ ...u, lega: 0, a: 3 }, linkNo, testi);
   if (tipo === 'offerta') return componiOfferta24h(u, { percentuale, scade: Date.now() + DURATA, link: SITO_EMAIL + '/prezzi', disattiva: linkNo, testi });
