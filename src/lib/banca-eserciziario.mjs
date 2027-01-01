@@ -286,10 +286,26 @@ export const BANCHE_DE = new Set([
   'statistica/test-di-ipotesi',
   'statistica/variabili-continue',
   'statistica/variabili-discrete',
+  'matematica-semestre-filtro/calcolo-e-proporzioni',
+  'matematica-semestre-filtro/equazioni-e-formule',
+  'matematica-semestre-filtro/esponenziali-e-logaritmi',
+  'matematica-semestre-filtro/funzioni-e-grafici',
+  'matematica-semestre-filtro/potenze-e-notazione-scientifica',
+  'matematica-semestre-filtro/trigonometria',
+  'matematica-semestre-filtro/unita-di-misura',
+  'matematica-semestre-filtro/vettori-e-componenti',
+  'fisica-semestre-filtro/elettricita-e-magnetismo',
+  'fisica-semestre-filtro/fluidi',
+  'fisica-semestre-filtro/meccanica',
+  'fisica-semestre-filtro/metodi-della-fisica',
+  'fisica-semestre-filtro/onde-meccaniche',
+  'fisica-semestre-filtro/radiazioni-e-ottica',
+  'fisica-semestre-filtro/termodinamica',
 ]);
 
 // Sorgenti comuni alle edizioni. La numerazione riparte a ogni capitolo.
-// Le formule sono condivise, il testo in lingua si specifica con [it, en, es] o "it|en|es".
+// Le formule sono condivise, i nuovi testi usano [it, en, es, de] oppure "it|en|es|de".
+// Per le banche a tre lingue il tedesco è nel dizionario storico.
 export function compilaBanca(scrivi, lingua = 'it') {
   const indice = ['it', 'en', 'es', 'de'].indexOf(lingua);
   if (indice < 0) throw new Error('Lingua sconosciuta: ' + lingua);
@@ -300,10 +316,10 @@ export function compilaBanca(scrivi, lingua = 'it') {
   const decimali = s => lingua === 'en' ? s.replace(/(\d)\{,\}(?=\d)/g, '$1.') : s;
   function localizza(valore) {
     const v = Array.isArray(valore) ? valore : valore.split(/\|(?=(?:[^$]*\$[^$]*\$)*[^$]*$)/);
-    if (v.length !== 3 || v.some(s => typeof s !== 'string' || !s.trim())) {
+    if (![3,4].includes(v.length) || v.some(s => typeof s !== 'string' || !s.trim())) {
       throw new Error('Traduzione incompleta: ' + valore);
     }
-    if (lingua === 'de') {
+    if (lingua === 'de' && v.length === 3) {
       const originale = v[0].trim();
       const tradotto = tedesco[originale];
       if (typeof tradotto !== 'string' || !tradotto.trim()) throw new Error('Eserciziario: traduzione tedesca mancante per ' + originale);

@@ -234,6 +234,107 @@ details.piega p{margin:.4rem 0 0}
 @media (max-width:860px){#in-form textarea{font-size:16px}.in-prop{padding:1rem}}
 @media (prefers-reduced-motion:reduce){.in-mappa .corre{display:none}}
 
+/* Innovazione. La scheda è leggibile anche prima della prima sincronizzazione. */
+.testa #stato-agg[data-inn]{color:var(--ink-2)}
+.testa #stato-agg[data-inn]::before{background:var(--ink-3);box-shadow:none}
+.testa #stato-agg[data-inn=errore],#in .in-errore{color:var(--giu)}
+.testa #stato-agg[data-inn=errore]::before{background:var(--giu)}
+#in{overflow-wrap:anywhere;--in-bordo:color-mix(in srgb,var(--ink-2) 32%,var(--pannello))}
+#in input,#in textarea,#in select,.in-scelte,.in-scelte label>span,.in-prop>*,.in-tasti>*,.in-riga>span:last-child{min-width:0}
+#in .nota,.in-visore .nota{color:var(--ink-2);font-size:.9rem}
+#in .bottone,.in-visore .bottone{min-height:2.55rem;font-size:.95rem;white-space:normal;line-height:1.26;justify-content:center}
+#in .bottone:not(.primario),.in-visore .bottone:not(.primario){border-color:var(--in-bordo,var(--riga))}
+#in .bottone:not(.primario):hover,.in-visore .bottone:not(.primario):hover{background:var(--acc-tenue)}
+#in .in-prop h3{line-height:1.27;font-size:1.34rem}
+#in .in-tit{font-size:1.15rem;letter-spacing:-.01em}
+#in .in-tit:first-child{margin-top:0}
+#in .in-dec .in-prop{max-width:none;grid-template-rows:auto auto 1fr auto}
+#in .in-dec .in-prop h3{text-wrap:pretty}
+.in-guida{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin:0 0 .85rem;flex-wrap:wrap}
+.in-guida p,.in-blocco p,.in-fonte p,.in-esito p,.in-risultato p,.in-visore p{margin:0}
+.in-guida p{line-height:1.4}
+.in-pagine{display:flex;flex-wrap:wrap;column-gap:1.25rem;border-bottom:1px solid var(--in-bordo);margin:0 0 1.15rem}
+.in-pagine button{border:0;border-bottom:3px solid transparent;color:var(--ink-2);font-weight:600;background:none;padding:.55rem .1rem;cursor:pointer;min-height:2.8rem;font-size:1rem}
+.in-pagine button:is([aria-pressed=true],:hover){color:var(--acc);border-color:var(--acc)}
+.in-pagine small{font-weight:600;font-size:.87rem;font-variant-numeric:tabular-nums;margin-left:.4rem}
+.in-avviso{padding:.75rem .95rem;border-left:3px solid var(--acc);background:var(--acc-tenue);margin:0 0 .9rem}
+.in-avviso:empty{display:none}.in-avviso.in-errore{background:var(--pannello);border-color:var(--giu)}
+.in-blocco{padding:1rem 1.15rem;margin-bottom:1rem}
+.in-blocco h2,.in-blocco h3,.in-fonte h3,.in-esito h3,.in-risultato h3,.in-visore h2{margin:0;font:600 1.18rem/1.3 var(--num)}
+.in-fonte h3,.in-esito h3,.in-risultato h3{font:650 1rem/1.35 var(--ui)}
+.in-descr{color:var(--ink-2);font-size:.93rem;margin:.25rem 0 1rem}
+.in-azioni{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.in-azioni>*{min-width:0}
+.in-azioni [data-anteprima]{margin-left:auto}
+.in-blocco>.in-azioni{margin-top:.7rem}
+.in-blocco>.in-tit+.in-descr,.in-blocco>.in-descr{margin-bottom:.8rem}
+.in-colonne{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.9rem}
+.in-colonne p{margin:.25rem 0 0}
+.in-indici{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:1rem;padding:1rem 1.15rem;margin:0 0 .8rem}
+.in-indici dt{color:var(--ink-2);font-weight:600}.in-indici dd{margin:0}
+.in-indici b{display:block;font:600 1.8rem/1.28 var(--num);font-variant-numeric:tabular-nums}
+.in-limiti{padding:.2rem 0 .3rem;margin-bottom:1rem}
+.in-limiti summary,.in-apri summary{cursor:pointer;font-size:.97rem;font-weight:600;color:var(--acc);padding:.5rem 0}
+.in-limiti ul,.in-check{margin:.35rem 0 .25rem;padding:0 0 0 1rem;color:var(--ink-2)}
+.in-segnale+.in-segnale,.in-fonte+.in-fonte,.in-esito+.in-esito,.in-risultato+.in-risultato{border-top:1px solid var(--riga);padding-top:1rem;margin-top:1rem}
+.in-segnale h3{margin:.4rem 0}.in-segnale>.in-azioni{margin-top:.75rem}
+.in-segnale dl{margin:.45rem 0 0}.in-segnale dl div{margin-bottom:.5rem}.in-segnale dt{font-weight:600}.in-segnale dd{margin:0}
+.in-fonte a,.in-esito a,.in-prop a{text-underline-offset:.18em}
+.in-fonte p,.in-risultato p,.in-esito p{margin:.3rem 0;white-space:pre-line}
+.in-esito .in-azioni{margin-top:.55rem}
+.in-form2{display:grid;gap:.75rem;margin-top:.7rem}
+.in-form2 label{display:grid;min-width:0;font-weight:600;gap:.25rem;align-content:start}
+.in-form2 :is(input,textarea,select){display:block;background:var(--pannello);color:var(--ink);border:1px solid var(--in-bordo);border-radius:8px;padding:.56rem .7rem;width:100%;font:400 1rem/1.45 var(--ui)}
+.in-form2 textarea{resize:vertical}.in-form2 .in-due{display:grid;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.in-form2 .bottone{justify-self:start}
+.in-valutazioni{overflow:auto}
+.in-valutazioni table{margin:0;width:100%;font-variant-numeric:tabular-nums}
+.in-valutazioni :is(td,th){text-align:right;padding:.55rem .8rem}
+.in-valutazioni :is(th,td):first-child{text-align:left;position:sticky;left:0;background:var(--pannello)}
+.in-valutazioni button{background:none;color:var(--acc);font-weight:600;padding:.3rem 0;cursor:pointer;border:none}
+.in-valutazioni button:hover{text-decoration:underline}
+.in-check{display:flex;gap:.4rem 1rem;flex-wrap:wrap;list-style:none;padding:0;font-size:.92rem}
+.in-check b{color:var(--su)}
+.in-progetto{display:grid;align-content:start;gap:1rem;min-width:0}
+.in-progetto .in-blocco{margin-bottom:0}
+#in .in-scelte{margin:.15rem 0}
+#in .in-scelte label{min-height:2.85rem}
+#in .in-scelte legend{margin-bottom:.5rem;padding:0;font-weight:700}
+.in-visore{background:var(--pannello);color:var(--ink);border:1px solid var(--riga);border-radius:14px;padding:0;width:min(96vw,1240px);max-width:96vw;height:min(95vh,910px);height:min(95dvh,910px);max-height:96dvh}
+.in-visore[open]{display:flex;flex-direction:column}
+.in-visore::backdrop{background:rgba(9,17,17,.64)}
+.in-visore>header{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;padding:.8rem 1rem;border-bottom:1px solid var(--riga)}
+.in-visore>header h2{flex:1 1 11rem;min-width:0;overflow-wrap:anywhere}
+.in-visore .segmenti button{min-height:2.3rem}
+.in-visore>footer{padding:.5rem 1rem .75rem;max-height:22%;overflow:auto}
+.in-postazione{position:relative;isolation:isolate;flex:1;min-height:0;overflow:auto;background:var(--fondo);padding:.7rem}
+.in-postazione iframe{display:block;height:100%;margin:0 auto;border-radius:8px;background:white;transform-origin:top left}
+.in-postazione iframe{box-sizing:content-box;border:0;outline:1px solid var(--riga);min-height:560px}
+.in-postazione iframe[data-schermo=telefono]{width:390px}
+.in-postazione iframe[data-schermo=computer]{width:1280px}
+.in-tela{margin:auto;overflow:hidden;border-radius:8px;outline:1px solid var(--riga)}
+.in-postazione[data-schermo=telefono] .in-tela[data-schermo=computer],.in-postazione[data-schermo=computer] .in-tela[data-schermo=telefono]{position:absolute;left:0;top:0;opacity:0;pointer-events:none;z-index:-1}
+.in-visore .in-errore{color:var(--giu)}
+#in [data-torna]{margin:0 0 .9rem}
+#in-incarichi:empty{display:none}
+
+@media (max-width:720px){
+  .in-pagine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:.15rem}
+  .in-pagine button{font-size:.93rem}
+  .in-pagine small{margin-left:.25rem}
+  .in-indici{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+  .in-indici b{font-size:1.5rem}.in-blocco,.in-indici{padding:.95rem}
+  #in .in-prop dl{grid-template-columns:1fr;gap:.2rem}#in .in-prop dt:not(:first-child){margin-top:.6rem}
+  .in-visore>header{padding:.7rem}.in-visore>header h2{flex:1 1 calc(100% - 6rem)}.in-visore [data-chiudi]{order:1}
+  .in-visore .segmenti{order:2}.in-visore [data-scarica]{order:3}
+  .in-visore .segmenti button,.in-visore .bottone{min-height:2.35rem;font-size:.88rem;padding:.38rem .55rem}
+  .in-postazione{padding:.25rem}.in-visore>footer{padding:.5rem .75rem}
+  #in :is(input[type=text],textarea,select){font-size:1rem}
+}
+@media(max-width:425px){.in-form2 .in-due{grid-template-columns:minmax(0,1fr)}.in-pagine small{display:none}.in-azioni [data-anteprima]{margin-left:0}}
+
+#in fieldset[data-economia]{min-width:0;margin:0;padding:.65rem;border:1px solid var(--in-bordo);border-radius:8px}#in [data-economia] legend{font-weight:600;padding:0 .25rem}
+
 /* recensioni private (01/01/2027) */
 .rc-testa{display:flex;flex-wrap:wrap;gap:1.2rem 2.5rem;padding:1.2rem 1.4rem;margin-bottom:1rem}.rc-testa>div:first-child{flex:1 1 13rem}.rc-testa p{margin:0;color:var(--ink-2)}.rc-testa .etichetta{font-weight:600;color:var(--ink-2)}
 .rc-testa .cifra{font-size:2.7rem;font-weight:600;line-height:1.15;color:var(--ink)}.rc-barre{flex:99 1 18rem;display:grid;gap:.1rem}
@@ -630,6 +731,12 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     }
   }
   function segnaAggiornato() {
+    if ($('#stato-agg').dataset) { if(vista==='innovazione') $('#stato-agg').dataset.inn=INN.errore?'errore':'lettura'; else delete $('#stato-agg').dataset.inn; }
+    if (vista === 'innovazione') {
+      const ultimo = INN.lettura ? INN.lettura.toLocaleTimeString(iT('it-IT','en-GB'), {hour:'2-digit', minute:'2-digit'}) : '';
+      $('#stato-agg').textContent = INN.errore ? iT('Lettura fallita','Update failed') + (ultimo ? iT(' · ultimi dati delle ',' · last read at ') + ultimo : '') : ultimo ? iT('Dati letti alle ','Read at ') + ultimo : iT('Caricamento…','Loading…');
+      return;
+    }
     const legheAttive = vista === 'leghe';
     const dataLeghe = statoLeghe.dati ? new Date(statoLeghe.dati.aggiornato) : null;
     const data = legheAttive ? dataLeghe : aggiornato;
@@ -1743,35 +1850,170 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
   }
 
   // ---------- Innovazione (01/01/2027, worker/innovazione.mjs): decisioni, mappa degli agenti con i fili, conversazioni ----------
-  const INN = { d: null, aperta: null, filo: null, lavoro: false, tutti: false, idee: 'prese', arch: 'idee', tema: null, chiusi: false };
+  const INN = { sezione: 'idee', letture: 0, bozze: new Map(), d: null, lettura: null, errore: false, aperta: null, filo: null, lavoro: false, tutti: false, idee: 'prese', arch: 'idee', tema: null, chiusi: false };
   async function innApi(azione, corpo) {
     const r = await fetch('/admin/innovazione?azione=' + azione, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo || {}) });
-    if (r.status === 401) { mostraLogin(); throw new Error('Accedi alla dashboard.'); }
+    if (r.status === 401) { mostraLogin(); throw new Error(iT('Accedi alla dashboard.','Sign in to the dashboard.')); }
     const d = await r.json().catch(() => null);
-    if (!d) throw new Error('Il sito non ha risposto. Riprova.');
-    if (d.errore) throw new Error(d.errore);
+    if (!d) throw new Error(iT('Il sito non ha risposto. Riprova.','The site did not respond. Please retry.'));
+    if (d.errore || r.ok===false || d.ok===false) throw new Error(d.errore || d.messaggio || iT('Richiesta non riuscita.','Request failed.'));
     return d;
   }
-  function segnaInn(n) { const el = $('#innovazione-nuove'); el.hidden = !n; el.textContent = nf.format(n || 0); el.setAttribute('aria-label', nf.format(n || 0) + ' da decidere'); }
+  function segnaInn(n) { const el = $('#innovazione-nuove'); el.hidden = !n; el.textContent = nf.format(n || 0); el.setAttribute('aria-label', nf.format(n || 0) + iT(' da decidere',' decisions pending')); }
   async function contaInn() { try { segnaInn((await innApi('conta')).decidere); } catch { /* si riprova fra un minuto */ } }
   const INN_COL = { Marco: 'c1', Sofia: 'c6', Elena: 'c4', Giulia: 'c5', Luca: 'c2', Livia: 'c3', Paolo: 'c5', Dario: 'c2', Bruno: 'c6', Nina: 'c4', Ada: 'c1', Vito: 'c3' };
   const innCol = (n) => 'var(--' + (INN_COL[n] || 'c' + (1 + [...n].reduce((h, c) => h + c.charCodeAt(0), 0) % 6)) + ')';
   const innAv = (n) => '<span class="in-av" style="background:' + innCol(n) + '" aria-hidden="true">' + esc(n[0]) + '</span>';
   const innRuolo = (n) => (INN.d.squadra.find((a) => a.nome === n) || {}).ruolo || '';
   const innChi = (n) => '<div class="in-chi">' + innAv(n) + '<span><b>' + esc(n) + '</b> <span>(' + esc(innRuolo(n)) + ')</span></span></div>';
-  const INN_STATI = { coda: 'In coda', decidere: 'Da decidere', approvata: 'Approvata, parte al prossimo giro', 'in-corso': 'In lavorazione', online: 'Online, in verifica', tenuta: 'Tenuta', tolta: 'Tolta: non serviva', no: 'Hai detto no', scartata: 'Scartata dalla squadra', fatta: 'Fatta senza chiederti' };
+  const INN_STATI = typeof document !== 'undefined' && document.documentElement?.lang==='en' ? {coda:'Queued',decidere:'Awaiting a decision',approvata:'Approved, awaiting assignment','in-corso':'In progress',online:'Online, checking results',tenuta:'Kept',tolta:'Removed',no:'Rejected',scartata:'Dismissed by team',fatta:'Completed by team'} : { coda: 'In coda', decidere: 'Da decidere', approvata: 'Approvata, in attesa di presa in carico', 'in-corso': 'In lavorazione', online: 'Online, in verifica', tenuta: 'Tenuta', tolta: 'Tolta: non serviva', no: 'Hai detto no', scartata: 'Scartata dalla squadra', fatta: 'Fatta senza chiederti' };
+  // Solo testi dell'interfaccia. Le note e le prove conservano la lingua di chi le ha scritte.
+  const innEn = typeof document !== 'undefined' && document.documentElement?.lang === 'en';
+  const iT = (it, en) => innEn ? en : it;
+  const innData = n => !n || !Number.isFinite(new Date(n).getTime()) ? iT('Nessun dato', 'No data') : new Date(n).toLocaleString(iT('it-IT','en-GB'), { timeZone:'Europe/Rome', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+  const innEtichetta = s => innEn ? ({ Completato:'Complete', Parziale:'Partial', Errore:'Error', 'Da collegare':'Not connected', 'In corso':'In progress', 'In attesa':'Pending', 'Da verificare':'Review needed', Bloccato:'Blocked' }[s] || s) : s;
+  const innBtn = (attr,label,primary=false) => '<button type="button" class="bottone' + (primary ? ' primario' : '') + '" ' + attr + '>' + esc(label) + '</button>';
+  const innInvio = label => '<button type="submit" class="bottone primario">' + esc(label) + '</button>';
+  const innCampo = (name,label,n,opts='') => '<label>' + esc(label) + '<input required name="' + name + '" maxlength="' + n + '" ' + opts + '></label>';
+  const innOnline = val => {
+    try {
+      if (!/^https:\/\//i.test(val)) return null;
+      const u = new URL(val);
+      return u.protocol === 'https:' && !u.username && !u.password ? u : null;
+    } catch { return null; }
+  };
+  const innLink = val => {
+    const u = innOnline(val);
+    return u ? '<a target="_blank" rel="noopener noreferrer" href="' + esc(u.href) + '">' + esc(u.host) + '</a>' : '';
+  };
+  const innStato = s => '<b' + (['Errore','Parziale','Da collegare','Bloccato'].includes(s) ? ' class="in-errore"' : '') + '>' + esc(innEtichetta(s || 'In attesa')) + '</b>';
+  const innVerifiche = righe => !righe?.length ? '' : '<ul class="in-check">' + righe.map(v=>'<li>' + (v.ok ? '<b>' + iT('Superato','Passed') : '<b class="in-errore">' + iT('Da rivedere','Review')) + '</b> · ' + esc(v.nome) + '</li>').join('') + '</ul>';
+  function innComandi(c) {
+    const stato = c.sync || {}, ciclo = c.ciclo || {};
+    return '<div class="in-guida"><div><p><b>' + iT('Ultimo giro ricevuto','Last round received') + '</b> · ' + esc(innData(c.ultimoGiro)) + '</p><p class="nota">' +
+      iT('Analisi','Analysis') + ' · ' + innStato(ciclo.esito) + (ciclo.quando ? ' · ' + esc(innData(ciclo.quando)) : '') + ' &nbsp; / &nbsp; Drive · ' + innStato(stato.esito) + '</p></div>' +
+      '<div class="in-azioni">' + innBtn('data-operazione="ciclo"',iT('Analizza ora','Analyse now'),true) + innBtn('data-operazione="sincronizza"',iT('Sincronizza Drive','Sync Drive')) + '</div></div>' +
+      '<div id="in-notifica" class="in-avviso" role="status" aria-live="polite"></div>';
+  }
+  function innAnalisi(c) {
+    const segnali = c.segnali || [], limiti = c.limiti || [];
+    const dettaglio = (nome,info) => '<div><b>' + nome + '</b> · ' + innStato(info?.esito) + '<p class="nota">' + esc(innData(info?.quando)) + '</p><p>' + esc(info?.dettaglio) + '</p></div>';
+    return '<section class="card in-blocco"><div class="in-colonne">' + dettaglio(iT('Analisi interna','Site analysis'),c.ciclo) + dettaglio('Google Drive',c.sync) + '</div></section>' +
+      '<h2 class="in-tit">' + iT('Indicatori del sito','Site metrics') + '</h2>' + (c.datiAl ? '<p class="in-descr">' + iT('Dati al ','Data as of ') + esc(innData(c.datiAl)) + '</p>' : '') +
+      (c.indicatori?.length ? '<dl class="card in-indici">' + c.indicatori.map(v=>'<div><dt>' + esc(v.titolo) + '</dt><dd><b>' + esc(String(v.valore ?? '—')) + '</b><span class="nota">' + esc(v.nota) + '</span></dd></div>').join('') + '</dl>' : '<p class="in-descr">' + iT('Nessun indicatore disponibile.','No metrics available.') + '</p>') +
+      (limiti.length ? '<details class="in-limiti" data-conserva="limiti" open><summary>' + iT('Come leggere i numeri','How to read these numbers') + '</summary><ul>' + limiti.map(v=>'<li>' + esc(v) + '</li>').join('') + '</ul></details>' : '') +
+      '<h2 class="in-tit">' + iT('Spunti dai dati','Ideas from the data') + '</h2><section class="card in-blocco">' +
+      (segnali.length ? segnali.map(s=>'<article class="in-segnale">' + innChi(s.agente) + '<h3>' + esc(s.titolo) + '</h3><p>' + esc(s.testo) + '</p>' + innProve(s) + '<div class="in-azioni">' +
+        innBtn('data-operazione="studia" data-id="' + esc(s.id) + '"',iT('Metti in coda','Add to queue')) + '</div></article>').join('') :
+        '<p>' + iT('Nessun nuovo spunto. Avvia un’analisi per controllare i dati disponibili.','No new ideas. Run an analysis to check the available data.') + '</p>') + '</section>' +
+      '<p class="in-descr">' + iT('L’analisi manuale aggiorna i dati e controlla le fonti senza consumare credito IA.','Manual analysis refreshes data and checks sources without using AI credits.') + ' ' + esc(c.budget) + '</p>';
+  }
+  const innProve = p => {
+    const righe = [[iT('Prova','Evidence'),p.prova],[iT('Conti','Costs and benefits'),p.conti],[iT('Obiezione','Objection'),p.obiezione],[iT('Verifica','How to test'),p.verifica]].filter(([,v])=>v);
+    return righe.length ? '<dl>' + righe.map(([k,v])=>'<dt>' + k + '</dt><dd>' + innTesto(v) + '</dd>').join('') + '</dl>' : '';
+  };
+  function innFonti(c) {
+    const tipi = [['Concorrenti','Competitors'],['Didattica','Teaching'],['Bandi','Grants'],['Legale','Legal'],['Pubblicità','Advertising']];
+    const tipiEn = Object.fromEntries(tipi);
+    return '<section class="card in-blocco"><h2>' + iT('Aggiungi una fonte pubblica','Add a public source') + '</h2><p class="in-descr">' +
+      iT('Usa un indirizzo HTTPS pubblico, senza credenziali o dati privati. Avvia la lettura dopo averlo salvato.','Use a public HTTPS link without credentials or private data. Check it after saving.') + '</p>' +
+      '<form class="in-form2" data-modulo="fonte"><div class="in-due"><label>' + iT('Ambito','Category') + '<select required name="tipo">' + tipi.map(([it,en])=>'<option value="' + it + '">' + iT(it,en) + '</option>').join('') +
+      '</select></label>' + innCampo('titolo',iT('Titolo della fonte','Source title'),100,'type="text"') + '</div>' + innCampo('url',iT('Pagina pubblica','Public page'),900,'type="url" placeholder="https://…"') + innInvio(iT('Salva fonte','Save source')) + '</form></section>' +
+      '<h2 class="in-tit">' + iT('Fonti salvate','Saved sources') + '</h2><section class="card in-blocco">' +
+      (c.fonti?.length ? c.fonti.map(f=>'<article class="in-fonte"><p class="nota">' + esc(iT(f.tipo,tipiEn[f.tipo] || f.tipo)) + ' · ' + esc(innData(f.quando)) + '</p><h3>' + esc(f.titolo) + '</h3>' + innLink(f.url) + '<p>' + esc(f.esito) + '</p>' +
+        '<div class="in-azioni">' + innBtn('data-operazione="ricerca" data-id="' + esc(f.id) + '"',iT('Verifica fonte','Check source')) + innBtn('data-operazione="rimuovi-fonte" data-id="' + esc(f.id) + '"',iT('Rimuovi','Remove')) + '</div></article>').join('') :
+        '<p>' + iT('Nessuna fonte registrata.','No saved sources.') + '</p>') + '</section>';
+  }
+  function innValutazioni(c) {
+    if (!c.valutazioni?.length) return '';
+    const nomi = [iT('Agente','Agent'),iT('Proposte','Ideas'),iT('Approvate','Approved'),iT('Verificate','Checked'),iT('Incarichi','Tasks')];
+    return '<h2 class="in-tit" id="in-attivita">' + iT('Attività per agente','Activity by agent') + '</h2><p class="in-descr">' + iT('Scegli un nome per leggere il diario. I conteggi misurano il lavoro registrato.','Select a name to read the log. Counts refer to recorded work.') + '</p>' +
+      '<div class="card in-valutazioni" tabindex="0" role="region" aria-labelledby="in-attivita"><table><thead><tr>' + nomi.map(n=>'<th scope="col">' + n + '</th>').join('') + '</tr></thead><tbody>' +
+      c.valutazioni.map(v=>'<tr><th scope="row"><button type="button" data-nodo="' + esc(v.nome) + '">' + esc(v.nome) + '</button></th>' +
+        [v.idee,v.approvate,v.verificate,v.incarichi].map(n=>'<td>' + nf.format(n || 0) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  }
+  function innIncarichi(c, idea) {
+    const lista = (c.incarichi || []).filter(t=>!idea || t.proposta === idea);
+    if (!lista.length) return '';
+    const righe = lista.map(t=>'<article class="in-esito"><p class="nota">' + esc(t.agente) + ' · ' + innStato(t.stato) + ' · ' + esc(innData(t.quando)) + '</p><h3>' + esc(t.titolo) + '</h3><p>' + innTesto(t.esito || '') + '</p>' +
+      innVerifiche(t.verifiche) + '<div class="in-azioni">' +
+      (!idea && INN.d.proposte.some(p=>p.id === t.proposta) ? innBtn('data-apri="' + esc(t.proposta) + '"',iT('Apri idea','Open idea')) : '') +
+      (t.anteprima ? innBtn('data-anteprima="' + esc(t.id) + '"',iT('Apri anteprima','Open preview'),true) : '') + '</div></article>');
+    const n = idea ? 3 : 4;
+    return '<section class="card in-blocco"><h2 class="in-tit">' + iT('Incarichi e verifiche','Tasks and checks') + '</h2>' + righe.slice(0,n).join('') +
+      (righe.length>n ? '<details class="in-apri" data-conserva="incarichi"><summary>' + iT('Altri incarichi','More tasks') + ' · ' + (righe.length-n) + '</summary>' + righe.slice(n).join('') + '</details>' : '') + '</section>';
+  }
+  function innAssegna(p) {
+    const nomi = [...INN.d.squadra].sort((a,b)=>a.nome.localeCompare(b.nome,'it'));
+    const rapida = (nome,titolo,primario=false) => innBtn('data-rapido="' + nome + '"',titolo,primario);
+    return '<section class="card in-blocco"><h2>' + iT('Prova prima di decidere','Try it before deciding') + '</h2><p class="in-descr">' +
+      iT('Enrico prepara il prototipo e Nina esegue i controlli disponibili. Queste prove non pubblicano nulla.','Enrico builds a prototype and Nina runs available checks. These tests do not publish anything.') + '</p>' +
+      '<div class="in-azioni">' + rapida('Enrico',iT('Crea anteprima','Create preview'),true) + rapida('Nina',iT('Collauda','Run checks')) + '</div>' +
+      '<details class="in-apri" data-conserva="assegna"><summary>' + iT('Assegna un incarico','Assign a task') + '</summary>' +
+      '<form class="in-form2" data-modulo="incarico"><label>' + iT('Agente','Agent') + '<select name="agente" required>' +
+      nomi.map(a=>'<option value="' + esc(a.nome) + '"' + (a.nome===p.agente?' selected':'') + '>' + esc(a.nome) + ' · ' + esc(a.ruolo) + '</option>').join('') +
+      '</select></label><label>' + iT('Cosa deve fare','What should they do?') + '<textarea name="richiesta" maxlength="750" required rows="3" placeholder="' + iT('Indica la prova o il risultato che ti serve','Describe the test or result you need') + '"></textarea></label>' +
+      '<fieldset data-economia' + (p.agente==='Dario' ? '' : ' hidden disabled') + '><legend>' + iT('Punto di pareggio in euro · facoltativo','Break-even in euros · optional') + '</legend><div class="in-due">' +
+      [['prezzoNetto','Prezzo netto unitario','Net unit price'],['costoVariabileUnitario','Costo variabile unitario','Variable unit cost'],['costiFissi','Costi fissi','Fixed costs'],['unitaAggiuntive','Unità aggiuntive','Extra units']].map(([k,it,en])=>'<label>' + iT(it,en) + '<input name="' + k + '" type="number" step="' + (k==='unitaAggiuntive'?'1':'0.01') + '" min="0"></label>').join('') + '</div></fieldset>' +
+      innInvio(iT('Assegna incarico','Assign task')) + '</form></details></section>';
+  }
+  function innMisura(p,c) {
+    const misure = (c.risultati || []).filter(m=>m.proposta===p.id);
+    const puo = ['approvata','in-corso','online'].includes(p.stato);
+    if (!puo && !misure.length) return '';
+    const pubblicata = p.stato==='online';
+    const sito=c.online?.find(x=>x.proposta===p.id);
+    const registrata=misure.some(m=>m.quando>=(p.mosso || sito?.quando || 0));
+    return '<section class="card in-blocco"><h2 class="in-tit">' + iT('Risultati','Results') + '</h2>' +
+      (sito ? '<p class="in-descr">' + iT('Registrata il ','Recorded on ') + esc(innData(sito.quando)) + ' · ' + innLink(sito.url) + '</p>' : '') +
+      (pubblicata && !registrata ? '<p class="in-descr">' + iT('Per concludere, registra una misura successiva alla pubblicazione. Se sono disponibili 14 giorni completi prima e dopo, il pannello confronta anche le visualizzazioni della sezione.','Record a post-publication measurement. Section views are compared automatically when 14 complete days are available on both sides.') + '</p>' : '') +
+      misure.map(m=>'<article class="in-risultato"><p class="nota">' + esc(innData(m.quando)) + '</p><h3>' + esc(m.indicatore) + '</h3><p>' + iT('Prima','Before') + ' <b>' + esc(String(m.prima)) + '</b> · ' + iT('Dopo','After') + ' <b>' + esc(String(m.dopo)) + '</b></p><p>' + esc(m.nota) + '</p></article>').join('') +
+      (puo ? (pubblicata ? '' : '<details class="in-apri" data-conserva="online"><summary>' + iT('Registra modifica già online','Record an already published change') + '</summary><p class="nota">' + iT('Questo passaggio registra solo il link pubblico. Non pubblica la modifica.','This step only records the public link. It does not publish the change.') + '</p>' +
+      '<form class="in-form2" data-modulo="stato"><input type="hidden" name="stato" value="online">' + innCampo('url',iT('Indirizzo pubblico','Public URL'),900,'type="url" placeholder="https://…"') + innInvio(iT('Registra link','Record link')) + '</form></details>') +
+      '<details class="in-apri" data-conserva="misura"><summary>' + iT('Registra una misura','Record a measurement') + '</summary><form class="in-form2" data-modulo="risultato">' +
+      innCampo('indicatore',iT('Indicatore e unità di misura','Metric and unit'),100,'type="text"') +
+      '<div class="in-due">' + innCampo('prima',iT('Prima','Before'),80,'type="text"') + innCampo('dopo',iT('Dopo','After'),80,'type="text"') + '</div>' +
+      '<label>' + iT('Periodo e fonte dei dati','Time period and data source') + '<textarea name="nota" required rows="2" maxlength="450"></textarea></label>' + innInvio(iT('Salva misura','Save measurement')) + '</form></details>' +
+      (pubblicata && registrata ? '<p class="in-descr">' + iT('Registra l’esito della verifica. Il sito resta invariato.','Record the outcome. The website stays unchanged.') + '</p><div class="in-azioni">' +
+      innBtn('data-stato="tenuta"',iT('Tenuta','Kept')) + innBtn('data-stato="tolta"',iT('Tolta','Removed')) + '</div>' : '') : '') + '</section>';
+  }
+  function innEconomia(){
+    const gruppo=$('#in [data-economia]');
+    if (gruppo) gruppo.disabled=gruppo.hidden=$('#in select[name=agente]')?.value!=='Dario';
+  }
   function innovazione() {
-    // La pagina si ridisegna da sola ogni tre minuti: un testo che si sta scrivendo resta com'è.
-    if ($('#in')) { if (!INN.lavoro && !$$('#in textarea,#in input[type=text]').some((x) => x.value !== x.defaultValue)) caricaInn(); return; }
+    if ($('#in')) {
+      if (!INN.lavoro && !$('#in-visore') && !$$('#in textarea,#in input,#in select').some(x=>x.type!=='radio' && x.value!==x.defaultValue && x.tagName!=='SELECT')) caricaInn();
+      return;
+    }
     INN.aperta = INN.filo = null;
-    $('#vista').innerHTML = '<div id="in"><p class="vuoto">Caricamento…</p></div>';
+    INN.bozze.clear();
+    $('#vista').innerHTML = '<div id="in"><p class="vuoto">' + iT('Caricamento…','Loading…') + '</p></div>';
     $('#in').addEventListener('click', innClic);
-    $('#in').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-nodo],[data-filo]')) { e.preventDefault(); innClic(e); } });
+    $('#in').addEventListener('submit', innInvia);
+    $('#in').addEventListener('change', innEconomia);
+    $('#in').addEventListener('keydown', e => {
+      if ((e.key==='Enter'||e.key===' ') && e.target.matches('g[data-nodo],g[data-filo]')) { e.preventDefault(); innClic(e); }
+    });
     caricaInn();
   }
   async function caricaInn() {
-    try { const d = await innApi('elenco'); if (!$('#in')) return; INN.d = d; segnaInn(d.decidere); disegnaInn(); }
-    catch (e) { if ($('#in') && !INN.d) $('#in').innerHTML = '<p class="vuoto">' + esc(e.message) + '</p>'; }
+    const turno=++INN.letture, casa=$('#in');
+    try {
+      const d = await innApi('elenco');
+      if (!casa || casa!==$('#in') || turno!==INN.letture || $('#in-visore')) return false;
+      INN.d = d;
+      segnaInn(d.decidere);
+      disegnaInn();
+      INN.lettura = new Date();
+      INN.errore = false;
+      return true;
+    } catch (e) {
+      if (turno!==INN.letture || casa!==$('#in')) return false;
+      INN.errore = true;
+      if (casa && !casa.dataset?.pagina) casa.innerHTML = '<p class="vuoto" role="alert">' + esc(e.message) + '</p>';
+      return false;
+    } finally { if ($('#in')) segnaAggiornato(); }
   }
   // Posti degli agenti nella mappa: chi propone a sinistra (anche gli agenti aggiunti), chi controlla al centro, Ada e Carmine a destra.
   let INN_POSTI = {}, innAlta = 0;
@@ -1782,8 +2024,8 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     Object.assign(INN_POSTI, { Bruno: [204, 110], Dario: [204, 262], Nina: [204, 414], Ada: [322, 186], Vito: [322, 440], Carmine: [322, 62] });
   }
   function innFili() {
-    const f = {}, ultimo = Math.max(0, ...INN.d.scambi.map((s) => s.quando));
-    for (const s of INN.d.scambi) { const k = [s.da, s.a].sort().join('|'); (f[k] ||= { k, n: 0, da: s.da, a: s.a, fresco: false }).n += 1; f[k].da = s.da; f[k].a = s.a; if (ultimo - s.quando < 36e5 * 48) f[k].fresco = true; }
+    const f = {}, ultimo = Date.now();
+    for (const s of INN.d.scambi) { const k = [s.da, s.a].sort().join('|'); (f[k] ||= { k, n: 0, da: s.da, a: s.a, fresco: false }).n += 1; f[k].da = s.da; f[k].a = s.a; if (s.quando <= ultimo && ultimo - s.quando < 36e5 * 48) f[k].fresco = true; }
     return Object.values(f);
   }
   function innCurva(da, a) {
@@ -1798,7 +2040,7 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
     prop.forEach((n) => base.push([n, 'Bruno'], [n, 'Dario'])); base.push(['Bruno', 'Ada'], ['Dario', 'Ada'], ['Nina', 'Ada'], ['Vito', 'Ada']);
     const decidere = INN.d.proposte.filter((p) => p.stato === 'decidere').length, scelto = (k) => (INN.filo === k ? ' sel' : '');
     const nodo = (n, ruolo) => { const [x, y] = INN_POSTI[n], io = n === 'Carmine';
-      return '<g class="in-nodo' + (INN.filo === n ? ' sel' : '') + '"' + (io ? '' : ' data-nodo="' + n + '" role="button" tabindex="0"') + ' aria-label="' + esc(n + ', ' + ruolo) + '"><circle class="area" cx="' + x + '" cy="' + (y + 6) + '" r="30"/><circle class="anello" cx="' + x + '" cy="' + y + '" r="18"/><circle cx="' + x + '" cy="' + y + '" r="15" style="fill:' + (io ? 'var(--ink)' : innCol(n)) + '"/><text x="' + x + '" y="' + (y + 4.5) + '" class="ini">' + (io ? 'Tu' : n[0]) + '</text><text x="' + x + '" y="' + (y + 29) + '" class="nome">' + (io ? 'Carmine' : n) + '</text>' + (io ? '' : '<text x="' + x + '" y="' + (y + 42) + '" class="ruolo">(' + esc(ruolo) + ')</text>') + '</g>'; };
+      return '<g class="in-nodo' + (INN.filo === n ? ' sel' : '') + '"' + (io ? '' : ' data-nodo="' + n + '" role="button" tabindex="0"') + ' aria-label="' + esc(n + ', ' + ruolo) + '"><circle class="area" cx="' + x + '" cy="' + (y + 6) + '" r="30"/><circle class="anello" cx="' + x + '" cy="' + y + '" r="18"/><circle cx="' + x + '" cy="' + y + '" r="15" style="fill:' + (io ? 'var(--ink)' : innCol(n)) + '"/><text x="' + x + '" y="' + (y + 4.5) + '" class="ini">' + (io ? iT('Tu','You') : n[0]) + '</text><text x="' + x + '" y="' + (y + 29) + '" class="nome">' + (io ? 'Carmine' : n) + '</text>' + (io ? '' : '<text x="' + x + '" y="' + (y + 42) + '" class="ruolo">(' + esc(ruolo) + ')</text>') + '</g>'; };
     return '<svg class="in-mappa" viewBox="0 0 380 ' + innAlta + '" role="group" aria-label="Mappa degli scambi fra gli agenti">' +
       base.map(([a, b]) => '<path class="traccia" d="' + innCurva(a, b) + '"/>').join('') +
       '<path class="' + (decidere ? 'attivo verso-te' : 'traccia') + '" style="stroke:var(--acc)" d="' + innCurva('Ada', 'Carmine') + '"/>' +
@@ -1806,126 +2048,372 @@ function cliente(MATERIE, A_PAGAMENTO, TIPI_EMAIL, FONTI_CHATGPT, TESTI_PROVENIE
         (f.fresco ? '<circle class="corre" r="3.4" style="fill:' + innCol(f.da) + '"><animateMotion dur="' + (3.2 + (i % 4) * 0.7) + 's" begin="-' + (i * 0.83).toFixed(2) + 's" repeatCount="indefinite" path="' + d + '"/></circle>' : '') + '</g>'; }).join('') +
       INN.d.squadra.map((a) => nodo(a.nome, a.ruolo)).join('') + nodo('Carmine', 'le tue decisioni') + '</svg>';
   }
-  const innGiorno = (t) => new Date(t).toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Rome' });
+  const innGiorno = (t) => new Date(t).toLocaleDateString(iT('it-IT','en-GB'), { year:'numeric', weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Rome' });
   function innLato() { // accanto alla mappa: tutti gli scambi, quelli di un filo oppure il lavoro di un agente
     const k = INN.filo, d = INN.d, due = k && k.includes('|') ? k.split('|') : null, titoli = Object.fromEntries(d.proposte.map((p) => [p.id, p.titolo]));
     const s = d.scambi.filter((x) => !k || (due ? due.includes(x.da) && due.includes(x.a) : x.da === k || x.a === k)).slice(-40).reverse(), visti = INN.tutti || k ? s : s.slice(0, 6);
-    let t = '<header><h2>' + (due ? esc(due.join(' e ')) : k ? esc(k) + ' <span class="nota">' + esc(innRuolo(k)) + '</span>' : 'Che cosa si sono detti') + '</h2>' + (k ? '<button type="button" class="bottone" data-tutti>Mostra tutti</button>' : '') + '</header><div class="corpo">';
+    let t = '<header><h2>' + (due ? esc(due.join(iT(' e ',' and '))) : k ? esc(k) + ' <span class="nota">' + esc(innRuolo(k)) + '</span>' : iT('Che cosa si sono detti','Team discussion')) + '</h2>' + (k ? '<button type="button" class="bottone" data-tutti>' + iT('Mostra tutti','Show all') + '</button>' : '') + '</header><div class="corpo">';
     if (k && !due) {
-      const a = d.squadra.find((x) => x.nome === k) || {}, sue = d.proposte.filter((p) => p.agente === k), diario = d.lavoro.filter((l) => l.agente === k), ora = diario.find((l) => l.adesso), attesa = innProssimo(a);
+      const a = d.squadra.find((x) => x.nome === k) || {}, sue = d.proposte.filter((p) => p.agente === k), diario = d.lavoro.filter((l) => l.agente === k), ora = diario[0]?.adesso ? diario[0] : null;
       const mano = sue.filter((p) => ['approvata', 'in-corso', 'online'].includes(p.stato));
-      t += '<p class="in-compito">' + esc(a.compito) + '</p><ul class="in-fa">' + (a.fa || []).map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul><p class="nota">Lavora ' + esc(a.quando || 'ogni giro') + ' con ' + esc(d.modello || 'Opus 5.6') + '</p>' +
-        '<div class="in-adesso"><h3>Adesso</h3><p>' + (ora ? esc(ora.adesso) + ' <span class="nota">aggiornato ' + fa(ora.quando) + '</span>' : diario.length ? 'Ha finito. Riprende ' + attesa + '.' : 'Aspetta il suo primo giro, ' + attesa + '.') + '</p>' + (mano.length ? '<p>Sta seguendo: ' + mano.map((p) => esc(p.titolo)).join(', ') + '</p>' : '') + '</div>' +
-        '<h3>Le sue idee</h3>' + (sue.length ? sue.map(innRiga).join('') : '<p class="nota">Nessuna idea finora.</p>') +
-        '<h3>Che cosa ha fatto</h3>' + (diario.some((l) => l.fatto) ? '<ol class="in-diario">' + diario.filter((l) => l.fatto).slice(0, 30).map(innDiario).join('') + '</ol>' : '<p class="nota">Il suo lavoro compare qui dal primo giro.</p>') + '<h3>Con chi ha parlato</h3>';
+      t += '<p class="in-compito">' + esc(a.compito) + '</p><ul class="in-fa">' + (a.fa || []).map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul><p class="nota">' + iT('Frequenza prevista · ','Planned frequency · ') + esc(a.quando || iT('ogni giro','each round')) + (d.modello ? ' · ' + esc(d.modello) : '') + '</p>' +
+        '<div class="in-adesso"><h3>' + iT('Ultima attività registrata','Last recorded activity') + '</h3><p>' + (ora ? esc(ora.adesso) + ' <span class="nota"> · ' + innData(ora.quando) + '</span>' : diario.length ? iT('Ultimo resoconto · ','Last entry · ') + innData(diario[0].quando) : iT('Nessuna attività registrata.','No recorded activity.')) + '</p>' + (mano.length ? '<p>' + iT('Idee aperte · ','Open ideas · ') + mano.map((p) => esc(p.titolo)).join(', ') + '</p>' : '') + '</div>' +
+        '<h3>' + iT('Le sue idee','Ideas') + '</h3>' + (sue.length ? sue.map(innRiga).join('') : '<p class="nota">' + iT('Nessuna idea finora.','No ideas yet.') + '</p>') +
+        '<h3>' + iT('Che cosa ha fatto','Work log') + '</h3>' + (diario.some((l) => l.fatto) ? '<ol class="in-diario">' + diario.filter((l) => l.fatto).slice(0, 30).map(innDiario).join('') + '</ol>' : '<p class="nota">' + iT('Il suo lavoro compare qui dal primo giro.','No work recorded yet.') + '</p>') + '<h3>' + iT('Con chi ha parlato','Conversations') + '</h3>';
     }
-    return t + (s.length ? '<ol class="in-scambi">' + visti.map((x) => '<li>' + innAv(x.da) + '<div><p class="in-rotta"><b>' + esc(x.da) + '</b> a ' + esc(x.a) + ' <time>' + innGiorno(x.quando) + '</time></p><p>' + esc(x.testo) + '</p>' + (titoli[x.proposta] ? '<button type="button" class="in-rif" data-apri="' + esc(x.proposta) + '">' + esc(titoli[x.proposta]) + '</button>' : '') + '</div></li>').join('') + '</ol>' + (visti.length < s.length ? '<button type="button" class="bottone in-piu" data-piu>Mostra gli altri ' + (s.length - visti.length) + '</button>' : '')
-      : '<p class="vuoto">' + (k ? 'Nessuno scambio finora.' : 'Gli scambi compaiono dal primo giro.') + '</p>') + '</div>';
+    return t + (s.length ? '<ol class="in-scambi">' + visti.map((x) => '<li>' + innAv(x.da) + '<div><p class="in-rotta"><b>' + esc(x.da) + '</b> a ' + esc(x.a) + ' <time>' + innGiorno(x.quando) + '</time></p><p>' + esc(x.testo) + '</p>' + (titoli[x.proposta] ? '<button type="button" class="in-rif" data-apri="' + esc(x.proposta) + '">' + esc(titoli[x.proposta]) + '</button>' : '') + '</div></li>').join('') + '</ol>' + (visti.length < s.length ? '<button type="button" class="bottone in-piu" data-piu>' + iT('Mostra gli altri ','Show more · ') + (s.length - visti.length) + '</button>' : '')
+      : '<p class="vuoto">' + (k ? iT('Nessuno scambio finora.','No exchanges yet.') : iT('Gli scambi compaiono dal primo giro.','No exchanges recorded yet.')) + '</p>') + '</div>';
   }
-  const innDiario = (l) => '<li><time>' + innGiorno(l.quando) + '</time><p>' + esc(l.fatto) + '</p>' + (l.risultato ? '<p class="in-ris">Risultato: ' + esc(l.risultato) + '</p>' : '') + '</li>';
-  function innProssimo(a) { // prossimo giro in cui lavora: lunedì, mercoledì e venerdì, oppure il suo giorno
-    const miei = { 'il lunedì': [1], 'il mercoledì': [3], 'il venerdì': [5] }[a.quando] || [1, 3, 5];
-    for (let i = 0; i < 8; i++) { const g = new Date(Date.now() + i * 864e5); if (miei.includes(g.getDay()) && (i || g.getHours() < 6)) return g.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }); }
-    return 'al prossimo giro';
-  }
+  const innDiario = (l) => '<li><time>' + innGiorno(l.quando) + '</time><p>' + esc(l.fatto) + '</p>' + (l.risultato ? '<p class="in-ris">' + iT('Risultato · ','Outcome · ') + esc(l.risultato) + '</p>' : '') + '</li>';
   // Memoria comune: i temi scritti da Carmine, con gli appunti degli agenti, e quello che la squadra ha imparato
   function innMemoria() {
     const d = INN.d, aperti = d.temi.filter((t) => !t.chiuso), chiusi = d.temi.filter((t) => t.chiuso), sapere = d.memoria.filter((m) => !m.tema).slice(-40).reverse();
-    const nota = (m) => '<li>' + (m.chi === 'Carmine' ? '<span class="in-av" style="background:var(--ink);color:var(--pannello)" aria-hidden="true">Tu</span>' : innAv(m.chi)) + '<div><p class="in-rotta"><b>' + (m.chi === 'Carmine' ? 'Tu' : esc(m.chi) + '</b> (' + esc(innRuolo(m.chi)) + ')<b>') + '</b> <time>' + innGiorno(m.quando) + '</time></p><p>' + esc(m.testo) + '</p></div></li>';
+    const nota = (m) => '<li>' + (m.chi === 'Carmine' ? '<span class="in-av" style="background:var(--ink);color:var(--pannello)" aria-hidden="true">' + iT('Tu','You') + '</span>' : innAv(m.chi)) + '<div><p class="in-rotta"><b>' + (m.chi === 'Carmine' ? iT('Tu','You') : esc(m.chi) + '</b> (' + esc(innRuolo(m.chi)) + ')<b>') + '</b> <time>' + innGiorno(m.quando) + '</time></p><p>' + esc(m.testo) + '</p></div></li>';
     const tema = (t) => { const note = d.memoria.filter((m) => m.tema === t.id), prop = d.proposte.filter((p) => p.tema === t.id), loro = note.filter((m) => m.chi !== 'Carmine').length;
-      const stato = t.chiuso ? 'Chiuso' : prop.some((p) => p.stato === 'decidere') ? 'C’è una proposta da decidere' : prop.length ? INN_STATI[prop[0].stato] : loro ? 'In studio' : 'Si comincia al prossimo giro, ' + innProssimo({});
-      return '<details class="in-tema" data-tema="' + t.id + '"' + (INN.tema === t.id ? ' open' : '') + '><summary><b>' + esc(t.parola) + '</b><small>' + esc(stato) + (loro ? ' · ' + nf.format(loro) + (loro === 1 ? ' appunto' : ' appunti') : '') + '</small></summary><div>' +
+      const stato = t.chiuso ? iT('Chiuso','Closed') : prop.some((p) => p.stato === 'decidere') ? iT('C’è una proposta da decidere','A decision is pending') : prop.length ? INN_STATI[prop[0].stato] : loro ? iT('In studio','Under review') : iT('In attesa di una proposta','Awaiting proposal');
+      return '<details class="in-tema" data-tema="' + t.id + '"' + (INN.tema === t.id ? ' open' : '') + '><summary><b>' + esc(t.parola) + '</b><small>' + esc(stato) + (loro ? ' · ' + nf.format(loro) + (loro === 1 ? iT(' appunto',' note') : iT(' appunti',' notes')) : '') + '</small></summary><div>' +
         (prop.length ? '<div>' + prop.map(innRiga).join('') + '</div>' : '') + (note.length ? '<ol class="in-scambi">' + note.map(nota).join('') + '</ol>' : '') +
-        (t.chiuso ? '<div class="in-tasti"><button type="button" class="bottone" data-riapri-tema>Riapri il tema</button></div>'
-          : '<label>Aggiungi una precisazione<textarea rows="2" maxlength="900"></textarea></label><div class="in-tasti"><button type="button" class="bottone primario" data-nota-tema>Salva</button><button type="button" class="bottone" data-chiudi-tema>Chiudi il tema</button></div>') + '</div></details>'; };
+        (t.chiuso ? '<div class="in-tasti"><button type="button" class="bottone" data-riapri-tema>' + iT('Riapri il tema','Reopen topic') + '</button></div>'
+          : '<label>' + iT('Aggiungi una precisazione','Add a note') + '<textarea rows="2" maxlength="900"></textarea></label><div class="in-tasti"><button type="button" class="bottone primario" data-nota-tema>' + iT('Salva','Save') + '</button><button type="button" class="bottone" data-chiudi-tema>' + iT('Chiudi il tema','Close topic') + '</button>' + (d.centro ? innBtn('data-operazione="proponi" data-id="' + esc(t.id) + '"',iT('Prepara proposta','Draft proposal')) : '') + '</div>') + '</div></details>'; };
     const pr = d.profilo || {};
-    return '<section class="card in-mem">' + (pr.obiettivo ? '<div class="in-adesso in-obiettivo"><h3>Obiettivo di tutti</h3><p>' + esc(pr.obiettivo) + '</p></div>' : '') + '<form id="in-nuovo-tema"><label for="in-parola">Un tema da approfondire</label><div class="in-tasti"><input type="text" id="in-parola" maxlength="120" placeholder="Per esempio: colore del sito"><button type="submit" class="bottone primario">Aggiungi</button></div><p class="nota">La squadra ci lavora a ogni giro e ti porta una proposta quando è pronta.</p></form>' +
-      aperti.map(tema).join('') + (chiusi.length ? '<details class="in-tema"' + (INN.chiusi ? ' open' : '') + ' data-tema-chiusi><summary><b>Temi chiusi</b><small>' + nf.format(chiusi.length) + '</small></summary><div>' + chiusi.map(tema).join('') + '</div></details>' : '') +
-      '<details class="in-tema" data-tema="profilo"' + (INN.tema === 'profilo' ? ' open' : '') + '><summary><b>Che cosa sa di te la squadra</b><small>Puoi correggerlo</small></summary><div><label>Obiettivo<textarea rows="4" maxlength="1500" id="in-obiettivo">' + esc(pr.obiettivo || '') + '</textarea></label><label>Gusti, scelte e cose scartate<textarea rows="16" maxlength="16000" id="in-gusti">' + esc(pr.gusti || '') + '</textarea></label><div class="in-tasti"><button type="button" class="bottone primario" data-salva-profilo>Salva</button></div></div></details>' +
-      (sapere.length ? '<details class="in-tema" data-tema="sapere"' + (INN.tema === 'sapere' ? ' open' : '') + '><summary><b>Che cosa ha imparato la squadra</b><small>' + nf.format(sapere.length) + (sapere.length === 1 ? ' appunto' : ' appunti') + '</small></summary><div><ol class="in-scambi">' + sapere.map(nota).join('') + '</ol></div></details>' : '') + '</section>';
+    return '<section class="card in-mem">' + (pr.obiettivo ? '<div class="in-adesso in-obiettivo"><h3>' + iT('Obiettivo di tutti','Team goal') + '</h3><p>' + esc(pr.obiettivo) + '</p></div>' : '') + '<form id="in-nuovo-tema"><label for="in-parola">' + iT('Un tema da approfondire','A topic to investigate') + '</label><div class="in-tasti"><input type="text" id="in-parola" maxlength="120" placeholder="' + iT('Per esempio, la ricerca da telefono','For example, searching on mobile') + '"><button type="submit" class="bottone primario">' + iT('Aggiungi','Add') + '</button></div><p class="nota">' + iT('Salva un tema e aprilo per chiedere una proposta.','Save a topic and open it to request a proposal.') + '</p></form>' +
+      aperti.map(tema).join('') + (chiusi.length ? '<details class="in-tema"' + (INN.chiusi ? ' open' : '') + ' data-tema-chiusi><summary><b>' + iT('Temi chiusi','Closed topics') + '</b><small>' + nf.format(chiusi.length) + '</small></summary><div>' + chiusi.map(tema).join('') + '</div></details>' : '') +
+      '<details class="in-tema" data-tema="profilo"' + (INN.tema === 'profilo' ? ' open' : '') + '><summary><b>' + iT('Che cosa sa di te la squadra','Your team profile') + '</b><small>' + iT('Puoi correggerlo','Editable') + '</small></summary><div><label>' + iT('Obiettivo','Goal') + '<textarea rows="4" maxlength="1500" id="in-obiettivo">' + esc(pr.obiettivo || '') + '</textarea></label><label>' + iT('Gusti, scelte e cose scartate','Preferences, decisions and rejected ideas') + '<textarea rows="16" maxlength="16000" id="in-gusti">' + esc(pr.gusti || '') + '</textarea></label><div class="in-tasti"><button type="button" class="bottone primario" data-salva-profilo>' + iT('Salva','Save') + '</button></div></div></details>' +
+      (sapere.length ? '<details class="in-tema" data-tema="sapere"' + (INN.tema === 'sapere' ? ' open' : '') + '><summary><b>' + iT('Che cosa ha imparato la squadra','What the team learned') + '</b><small>' + nf.format(sapere.length) + (sapere.length === 1 ? iT(' appunto',' note') : iT(' appunti',' notes')) + '</small></summary><div><ol class="in-scambi">' + sapere.map(nota).join('') + '</ol></div></details>' : '') + '</section>';
   }
   async function innTema(corpo, fatto, b, azione) {
-    b.disabled = true;
-    try { await innApi(azione || 'tema', corpo); avviso(fatto); INN.d = await innApi('elenco'); $('#in-memoria').innerHTML = innMemoria(); } catch (er) { avviso(er.message); b.disabled = false; }
+    innOccupato(true);
+    try {
+      await innApi(azione || 'tema', corpo);
+      if (corpo.parola) $('#in-parola').value='';
+      if (corpo.testo) $('textarea',b.closest('[data-tema]')).value='';
+      if (azione==='profilo') for (const k of ['#in-gusti','#in-obiettivo']) $(k).defaultValue=$(k).value;
+      const letto=await caricaInn();
+      innNotifica(letto?fatto:fatto + iT(' · Ricarica la pagina',' · Reload the page'),!letto);
+    } catch (er) { innNotifica(er.message,true); } finally { innOccupato(false); }
   }
   // Archivio: idee prese in considerazione e non, e lavoro svolto giro per giro
   const INN_NO = ['no', 'scartata', 'tolta'];
   function innArchivio() {
     const d = INN.d, no = d.proposte.filter((p) => INN_NO.includes(p.stato)), si = d.proposte.filter((p) => !INN_NO.includes(p.stato)), idee = INN.idee === 'prese' ? si : no, fatti = d.lavoro.filter((l) => l.fatto);
     const tasto = (k, v, t) => '<button type="button" data-' + k + '="' + v + '" aria-pressed="' + (INN[k] === v) + '">' + t + '</button>';
-    let t = '<div class="linguette" role="group" aria-label="Archivio">' + tasto('arch', 'idee', 'Idee · ' + nf.format(d.proposte.length)) + tasto('arch', 'lavoro', 'Lavoro svolto · ' + nf.format(fatti.length)) + '</div>';
+    let t = '<div class="linguette" role="group" aria-label="Archivio">' + tasto('arch', 'idee', iT('Idee · ','Ideas · ') + nf.format(d.proposte.length)) + tasto('arch', 'lavoro', iT('Lavoro svolto · ','Work log · ') + nf.format(fatti.length)) + '</div>';
     if (INN.arch === 'idee') {
-      t += '<div class="segmenti in-seg" role="group" aria-label="Quali idee">' + tasto('idee', 'prese', 'Prese in considerazione · ' + nf.format(si.length)) + tasto('idee', 'no', 'Non prese · ' + nf.format(no.length)) + '</div>' +
-        '<section class="card in-altre">' + (idee.length ? idee.map(innRiga).join('') : '<p class="vuoto">Nessuna idea qui.</p>') + '</section>';
+      t += '<div class="segmenti in-seg" role="group" aria-label="Quali idee">' + tasto('idee', 'prese', iT('Prese in considerazione · ','Considered · ') + nf.format(si.length)) + tasto('idee', 'no', iT('Non prese · ','Dismissed · ') + nf.format(no.length)) + '</div>' +
+        '<section class="card in-altre">' + (idee.length ? idee.map(innRiga).join('') : '<p class="vuoto">' + iT('Nessuna idea qui.','No ideas here.') + '</p>') + '</section>';
       return t;
     }
-    const giorni = [...new Set(fatti.map((l) => innGiorno(l.quando)))];
+    const giorni = [...new Set([...fatti, ...d.giri].sort((a,b) => b.quando - a.quando).map((l) => innGiorno(l.quando)))];
     return t + (giorni.length ? giorni.map((g) => { const s = d.giri.filter((x) => innGiorno(x.quando) === g).map((x) => x.sintesi).join(' ');
-      return '<section class="card in-giorno"><header><h2>' + esc(g) + '</h2></header><div class="corpo">' + (s ? '<p class="in-compito">' + esc(s) + '</p>' : '') + '<ol class="in-scambi">' + fatti.filter((l) => innGiorno(l.quando) === g).map((l) => '<li>' + innAv(l.agente) + '<div><p class="in-rotta"><b>' + esc(l.agente) + '</b> (' + esc(innRuolo(l.agente)) + ')</p><p>' + esc(l.fatto) + '</p>' + (l.risultato ? '<p class="in-ris">Risultato: ' + esc(l.risultato) + '</p>' : '') + '</div></li>').join('') + '</ol></div></section>'; }).join('')
-      : '<section class="card"><p class="vuoto">Il lavoro degli agenti si raccoglie qui dal primo giro.</p></section>');
+      return '<section class="card in-giorno"><header><h2>' + esc(g) + '</h2></header><div class="corpo">' + (s ? '<p class="in-compito">' + esc(s) + '</p>' : '') + '<ol class="in-scambi">' + fatti.filter((l) => innGiorno(l.quando) === g).map((l) => '<li>' + innAv(l.agente) + '<div><p class="in-rotta"><b>' + esc(l.agente) + '</b> (' + esc(innRuolo(l.agente)) + ')</p><p>' + esc(l.fatto) + '</p>' + (l.risultato ? '<p class="in-ris">' + iT('Risultato · ','Outcome · ') + esc(l.risultato) + '</p>' : '') + '</div></li>').join('') + '</ol></div></section>'; }).join('')
+      : '<section class="card"><p class="vuoto">' + iT('Il lavoro degli agenti si raccoglie qui dal primo giro.','No work recorded yet.') + '</p></section>');
   }
   const innRiga = (p) => '<button type="button" class="in-riga" data-apri="' + esc(p.id) + '">' + innAv(p.agente) + '<span>' + esc(p.titolo) + '<small>' + esc(INN_STATI[p.stato] || p.stato) + (p.scelta ? ': ' + esc(p.scelta) : '') + (p.motivo ? '. ' + esc(p.motivo) : '') + '</small></span></button>';
+  function innHome(d) {
+    const c=d.centro, dec=d.proposte.filter(p=>p.stato==='decidere');
+    const elenco=(stat,label) => {
+      const idee=d.proposte.filter(p=>stat.includes(p.stato));
+      if (!idee.length) return '';
+      return '<h2 class="in-tit">' + label + ' · ' + idee.length + '</h2><section class="card in-altre">' + idee.slice(0,10).map(innRiga).join('') +
+        (idee.length>10 ? '<details class="in-apri" data-conserva="' + stat[0] + '"><summary>' + iT('Mostra altre idee','Show more ideas') + ' · ' + (idee.length-10) + '</summary>' + idee.slice(10).map(innRiga).join('') + '</details>' : '') + '</section>';
+    };
+    const consigli=(c?.priorita || []).slice(0,3);
+    const priorita=consigli.length?'<section class="card in-blocco"><h2 class="in-tit">' + iT('Le priorità di Ada','Ada’s priorities') + '</h2>' + consigli.map(v=>'<button type="button" class="in-riga" data-apri="' + esc(v.id) + '">' + innAv(v.agente) + '<span>' + esc(v.titolo) + '<small>' + esc(v.motivo) + '</small></span></button>').join('') + '</section>':'';
+    return '<h2 class="in-tit">' + iT('Da decidere','Awaiting your decision') + '</h2>' +
+      (dec.length ? '<div class="in-dec">' + dec.map(p=>'<section class="card in-prop">' + innChi(p.agente) + '<h3>' + esc(p.titolo) + '</h3><p>' + esc(p.testo) + '</p>' + innBtn('data-apri="' + esc(p.id) + '"',iT('Apri e decidi','Review idea'),true) + '</section>').join('') + '</div>' :
+        '<section class="card in-blocco"><p>' + iT('Nessuna decisione in attesa.','No pending decisions.') + '</p>' +
+        (c?.segnali?.length ? '<div class="in-azioni">' + innBtn('data-salta="analisi"',iT('Esamina gli spunti','Review suggestions') + ' · ' + c.segnali.length) + '</div>' : '') + '</section>') +
+      '<div style="margin-top:1rem">' + priorita + '</div>' + elenco(['approvata','in-corso','online'],iT('Da seguire','In progress')) + elenco(['coda'],iT('In coda','Queued')) +
+      (c ? '<div style="margin-top:1rem">' + innIncarichi(c) + '</div>' : '');
+  }
+  function innSquadra(d) {
+    return '<h2 class="in-tit">' + iT('L’ufficio','Team map') + '</h2><p class="in-descr">' +
+      iT('Seleziona un agente o un collegamento. I punti in movimento indicano scambi registrati nelle ultime 48 ore.', 'Select an agent or a link. Moving dots mark exchanges recorded in the last 48 hours.') + '</p>' +
+      '<div class="in-ufficio"><section class="card in-quadro">' + innMappa() + '</section><section class="card in-lato" id="in-lato" tabindex="-1">' + innLato() + '</section></div>' + (d.centro ? innValutazioni(d.centro) : '');
+  }
+  function innPannello(d) {
+    const c=d.centro;
+    const memoria=()=>'<h2 class="in-tit">' + iT('Memoria della squadra','Team memory') + '</h2><div id="in-memoria">' + innMemoria() + '</div>';
+    const archivio=()=>'<h2 class="in-tit">' + iT('Archivio','Archive') + '</h2><div id="in-arch">' + innArchivio() + '</div>';
+    if (!c) return innHome(d) + innSquadra(d) + memoria() + archivio();
+    const pagine=[
+      ['idee',iT('Idee','Ideas'),()=>innHome(d),d.decidere],
+      ['analisi',iT('Analisi','Analysis'),()=>innAnalisi(c),c.segnali?.length],
+      ['fonti',iT('Fonti','Sources'),()=>innFonti(c)],
+      ['squadra',iT('Squadra','Team'),()=>innSquadra(d)],
+      ['memoria',iT('Memoria','Memory'),memoria],
+      ['archivio',iT('Archivio','Archive'),archivio],
+    ];
+    const corrente = pagine.find(([id])=>id===INN.sezione) || pagine[0];
+    return innComandi(c) + '<div class="in-pagine" role="group" aria-label="' + iT('Sezioni Innovazione','Innovation sections') + '">' +
+      pagine.map(([id,nome,,n])=>'<button type="button" aria-pressed="' + (corrente[0]===id) + '" data-sezione="' + id + '">' + nome + (n ? '<small>' + nf.format(n) + '</small>' : '') + '</button>').join('') +
+      '</div><div id="in-pannello">' + corrente[2]() + '</div>';
+  }
+  function innNotifica(testo,errore=false) {
+    const n=$('#in-notifica');
+    if (!n) { if (testo) avviso(testo); return; }
+    n.textContent=testo;
+    n.classList.toggle('in-errore',errore);
+    if (testo && n.getBoundingClientRect?.().bottom < 0) avviso(testo);
+  }
+  function innOccupato(stato) {
+    INN.lavoro=stato;
+    $('#in')?.setAttribute?.('aria-busy',String(stato));
+    $$('#in button,#in input,#in textarea,#in select').forEach(el=>{el.disabled=stato;});
+  }
+  // Le bozze restano in memoria solo finché la sezione è aperta. Mai nel browser persistente.
+  function innSalvaBozze() {
+    const app = $('#in');
+    if (!app || app.dataset?.pagina===undefined) return;
+    const key=app.dataset.pagina;
+    const valori={};
+    for (const x of $$('#in textarea,#in input:not([type=hidden]),#in select')) {
+      if (x.type==='radio' && !x.checked) continue;
+      const valore=x.type==='radio' ? x.value : x.tagName==='SELECT' ? (x.selectedOptions[0]?.defaultSelected ? undefined : x.value) : x.value!==x.defaultValue ? x.value : undefined;
+      if (valore===undefined) continue;
+      const id=x.id || (x.closest('[data-tema]')?.dataset.tema || x.closest('[data-modulo]')?.dataset.modulo || '') + '/' + x.name;
+      valori[id]=valore;
+    }
+    const aperti=Object.fromEntries($$('#in details[data-conserva]').map(x=>[x.dataset.conserva,x.open]));
+    INN.bozze.set(key,{valori,aperti});
+  }
   function disegnaInn() {
-    const d = INN.d, casa = $('#in');
-    if (INN.aperta) { const p = d.proposte.find((x) => x.id === INN.aperta); if (p) { casa.innerHTML = innScheda(p); return; } INN.aperta = null; }
-    const dec = d.proposte.filter((p) => p.stato === 'decidere');
-    casa.innerHTML = '<h2 class="in-tit">Da decidere</h2>' + (dec.length ? '<div class="in-dec">' + dec.map((p) => '<section class="card in-prop">' + innChi(p.agente) + '<h3>' + esc(p.titolo) + '</h3><p>' + esc(p.testo) + '</p><button type="button" class="bottone primario" data-apri="' + esc(p.id) + '">Apri e decidi</button></section>').join('') + '</div>' : '<p class="vuoto">Nessuna decisione in attesa.</p>') +
-      '<h2 class="in-tit">L’ufficio</h2><div class="in-ufficio"><section class="card in-quadro">' + innMappa() + '</section><section class="card in-lato" id="in-lato">' + innLato() + '</section></div>' +
-      '<h2 class="in-tit">Memoria della squadra</h2><div id="in-memoria">' + innMemoria() + '</div><h2 class="in-tit">Archivio</h2><div id="in-arch">' + innArchivio() + '</div>';
+    const d=INN.d, casa=$('#in');
+    if (!casa) return;
+    innSalvaBozze();
+    const p=d.proposte.find(x=>x.id===INN.aperta);
+    if (!p) INN.aperta=null;
+    casa.innerHTML=p ? innScheda(p) : innPannello(d);
+    if (!casa.dataset) return;
+    const key=casa.dataset.pagina=p ? 'p/'+p.id : 's/'+INN.sezione;
+    const bozza=INN.bozze.get(key);
+    if (!bozza) return;
+    for (const x of $$('#in textarea,#in input:not([type=hidden]),#in select')) {
+      const id=x.id || (x.closest('[data-tema]')?.dataset.tema || x.closest('[data-modulo]')?.dataset.modulo || '') + '/' + x.name;
+      if (!Object.hasOwn(bozza.valori,id)) continue;
+      if (x.type==='radio') x.checked=x.value===bozza.valori[id];
+      else x.value=bozza.valori[id];
+    }
+    innEconomia();
+    for (const x of $$('#in details[data-conserva]')) if(Object.hasOwn(bozza.aperti,x.dataset.conserva)) x.open=bozza.aperti[x.dataset.conserva];
+  }
+  async function innOperazione(azione,corpo,form) {
+    if (INN.lavoro) return;
+    if (corpo.url && !innOnline(corpo.url)) { innNotifica(iT('Inserisci un link pubblico HTTPS.','Enter a public HTTPS link.'),true); return; }
+    if (azione==='rimuovi-fonte' && !await conferma(iT('Rimuovere la fonte?','Remove this source?'),iT('La fonte verrà rimossa dall’elenco.','The source will be removed from this list.'),iT('Rimuovi','Remove'))) return;
+    if (azione==='stato' && ['tenuta','tolta'].includes(corpo.stato) && !await conferma(iT('Chiudere la verifica?','Close the review?'),iT('Salvi solo l’esito. Il sito resta invariato.','Only the result will be recorded. The site stays unchanged.'),innEtichetta(INN_STATI[corpo.stato]))) return;
+    innOccupato(true);
+    innNotifica(iT('Operazione in corso…','Working…'));
+    try {
+      const r=await innApi(azione,corpo);
+      if (!r.ok) throw Error(r.messaggio || iT('Operazione non confermata.','Operation not confirmed.'));
+      form?.reset();
+      if (azione==='studia'||azione==='proponi') INN.sezione='idee';
+      if (azione==='ciclo') INN.sezione='analisi';
+      const aggiornato=await caricaInn();
+      const messaggio=azione==='incarico' && r.stato ? iT('Incarico · ','Task · ') + innEtichetta(r.stato) : r.messaggio || iT('Operazione completata.','Done.');
+      if (aggiornato) {
+        innNotifica(messaggio);
+        if (azione==='incarico') $('#in-incarichi .in-esito')?.scrollIntoView?.({block:'nearest'});
+      } else innNotifica(messaggio + iT(' La nuova lettura è fallita. Aggiorna i dati.',' The refresh failed. Reload the data.'),true);
+    } catch (e) { innNotifica(e.message,true); }
+    finally { innOccupato(false); }
+  }
+  function innInvia(e) {
+    const form=e.target.closest('form[data-modulo]');
+    if (!form) return;
+    e.preventDefault();
+    const azione=form.dataset.modulo, corpo=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,String(v).trim()]));
+    if (azione!=='fonte') corpo.id=INN.aperta;
+    if (azione==='incarico') {
+      const campi=['prezzoNetto','costoVariabileUnitario','costiFissi','unitaAggiuntive'];
+      const compilati=campi.filter(k=>corpo[k]!==undefined && corpo[k]!=='');
+      if(corpo.agente==='Dario' && compilati.length) {
+        if(campi.slice(0,3).some(k=>!compilati.includes(k))) {innNotifica(iT('Indica prezzo, costo unitario e costi fissi.','Provide price, unit cost and fixed costs.'),true);return;}
+        corpo.economia={valuta:'EUR',...Object.fromEntries(compilati.map(k=>[k,Number(corpo[k])]))};
+      }
+      for(const k of campi) delete corpo[k];
+    }
+    innOperazione(azione,corpo,form);
+  }
+  // L'artefatto locale gira in un documento isolato senza rete, accesso al genitore o moduli.
+  async function innMostra(id) {
+    if (INN.lavoro || $('#in-visore') || !INN.d?.centro?.incarichi?.some(t=>t.id===id && t.anteprima)) return;
+    innOccupato(true);
+    try {
+      const a=await innApi('artefatto',{id});
+      if (!$('#in')) return;
+      if (!a.html || typeof a.html!=='string') throw Error(iT('Anteprima non disponibile.','Preview unavailable.'));
+      const dialog=document.createElement('dialog');
+      dialog.id='in-visore';dialog.className='in-visore';dialog.setAttribute('aria-labelledby','in-visore-titolo');
+      const screen=matchMedia('(max-width: 720px)').matches ? 'telefono' : 'computer';
+      dialog.innerHTML='<header><h2 id="in-visore-titolo">' + iT('Prototipo isolato','Isolated prototype') + '</h2>' +
+        '<div class="segmenti" role="group" aria-label="' + iT('Dimensione','Size') + '">' +
+        '<button type="button" data-formato="telefono">' + iT('Telefono','Phone') + '</button><button type="button" data-formato="computer">' + iT('Computer','Desktop') + '</button></div>' +
+        (a.sorgente ? innBtn('data-scarica',iT('Scarica codice','Download code')) : '') + innBtn('data-chiudi autofocus',iT('Chiudi','Close')) +
+        '</header><div class="in-postazione">' + ['telefono','computer'].map((k,i)=>'<div class="in-tela" data-schermo="' + k + '"><iframe data-schermo="' + k + '" sandbox="allow-scripts" referrerpolicy="no-referrer" title="' + (i?iT('Anteprima al computer','Desktop preview'):iT('Anteprima al telefono','Phone preview')) + '"></iframe></div>').join('') + '</div>' +
+        '<footer><div id="in-layout" role="status" class="in-azioni"><b>' + iT('Controlli di Nina','Nina’s checks') + '</b><span data-layout="390">390 px …</span><span data-layout="1280">1280 px …</span></div><p class="nota">' + iT('Prova locale. Nessuna modifica al sito.','Local preview. No change to the website.') + '</p>' + innVerifiche(a.verifiche) + '</footer>';
+      document.body.appendChild(dialog);
+      const formato=k=>{
+        $('.in-postazione',dialog).dataset.schermo=k;
+        for (const f of $$('iframe',dialog)) {
+          const attivo=f.dataset.schermo===k;
+          f.setAttribute('aria-hidden',String(!attivo));f.tabIndex=attivo?0:-1;f.inert=!attivo;
+        }
+        $$('[data-formato]',dialog).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.formato===k)));
+      };
+      formato(screen);
+      const finestre=$$('iframe',dialog), risultati=new Map();
+      const messaggio=event=>{
+        const i=finestre.findIndex(f=>f.contentWindow && f.contentWindow===event.source);
+        if (i<0 || event.data?.tipo!=='inn-verifica' || !id || !dialog.open) return;
+        const {larghezza,overflow,azioni,corpo}=event.data;
+        if(larghezza!==[390,1280][i] || typeof overflow!=='boolean' ||
+           ![azioni,corpo].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=10000000)) return;
+        const firma=JSON.stringify([overflow,azioni,corpo]);
+        if(risultati.get(larghezza)===firma) return;
+        risultati.set(larghezza,firma);
+        const nodo=$('[data-layout="'+larghezza+'"]',dialog);
+        nodo.classList.toggle('in-errore',overflow || corpo<=40 || !azioni);
+        nodo.textContent=larghezza+' px · '+(corpo<=40 || !azioni ? iT('Contenuto incompleto','Incomplete content') : overflow ? iT('Contenuto fuori schermo','Content overflows') : iT('Larghezza corretta','Fits viewport'))+' · '+azioni+iT(' controlli',' controls');
+        innApi('layout',{id,larghezza,overflow,azioni,corpo}).catch(()=>{
+          if(risultati.get(larghezza)===firma) {
+            risultati.delete(larghezza);
+            nodo.textContent+=iT(' · Salvataggio fallito',' · Save failed');
+          }
+        });
+      };
+      const posto=$('.in-postazione',dialog);
+      // Mantiene le misure del contenuto anche su schermi più stretti.
+      const ridimensiona=()=>{
+        if (!dialog.open || !posto.clientWidth) return;
+        const larghezza=posto.clientWidth-24;
+        finestre.forEach((f,i)=>{
+          const scala=Math.min(1,Math.max(i===0 ? .68 : .53,larghezza/[390,1280][i]));
+          f.style.transform='scale('+scala+')';
+          const h=Math.max(560,Math.round((posto.clientHeight-24)/scala));
+          f.style.height=h+'px';
+          f.parentElement.style.width=Math.ceil([390,1280][i]*scala)+'px';
+          f.parentElement.style.height=Math.ceil(h*scala)+'px';
+        });
+      };
+      const osservatore=typeof ResizeObserver==='function'?new ResizeObserver(ridimensiona):null;
+      osservatore?.observe(posto);
+      window.addEventListener('message',messaggio);
+      dialog.addEventListener('close',()=>{ osservatore?.disconnect(); window.removeEventListener('message',messaggio); dialog.remove(); },{once:true});
+      dialog.addEventListener('click',e=>{
+        if(e.target.closest('[data-chiudi]')) dialog.close();
+        const b=e.target.closest('[data-formato]');if (b) formato(b.dataset.formato);
+        if (e.target.closest('[data-scarica]') && a.sorgente) {
+          const link=document.createElement('a');
+          link.href=URL.createObjectURL(new Blob([a.sorgente],{type:'text/plain;charset=utf-8'}));
+          link.download=(a.nomeFile || 'prototipo.txt').replace(/[^a-zA-Z0-9._-]/g,'-');
+          link.click();
+          setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+        }
+      });
+      const policy="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'";
+      dialog.showModal();ridimensiona();
+      for (const f of finestre) f.srcdoc='<!doctype html><meta http-equiv="Content-Security-Policy" content="' + policy + '">' + a.html.replace(/^\s*<!doctype html>/i,'');
+    } catch (e) { $('#in-visore')?.close(); $('#in-visore')?.remove(); innNotifica(e.message,true); }
+    finally { innOccupato(false); }
   }
   function innScheda(p) {
-    const msg = INN.d.messaggi.filter((m) => m.proposta === p.id), scambi = INN.d.scambi.filter((s) => s.proposta === p.id), voci = [['Prova', p.prova], ['Conti', p.conti], ['Obiezione', p.obiezione], ['Verifica', p.verifica]].filter((v) => v[1]);
-    const decidi = p.stato === 'decidere';
-    return '<button type="button" class="bottone in-torna" data-torna>← Ufficio</button><div class="in-scheda"><section class="card in-prop">' + innChi(p.agente) + '<h3>' + esc(p.titolo) + '</h3><p>' + esc(p.testo) + '</p>' +
-      (p.nuovo ? '<div class="in-adesso"><h3>' + esc(p.nuovo.nome) + ' (' + esc(p.nuovo.ruolo) + ')</h3><p>' + esc(p.nuovo.compito) + '</p><ul class="in-fa">' + p.nuovo.fa.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul></div>' : '') +
-      (voci.length ? '<dl>' + voci.map((v) => '<dt>' + v[0] + '</dt><dd>' + esc(v[1]) + '</dd>').join('') + '</dl>' : '') +
-      (decidi ? (p.scelte.length ? '<fieldset class="in-scelte"><legend class="solo-lettori">Alternative</legend>' + p.scelte.map((s) => '<label><input type="radio" name="in-scelta" value="' + esc(s.nome) + '"' + (s.consigliata ? ' checked' : '') + '><span>' + esc(s.nome) + (s.nota || s.consigliata ? '<small>' + esc([s.nota, s.consigliata ? 'consigliata da Ada' : ''].filter(Boolean).join(' · ')) + '</small>' : '') + '</span></label>').join('') + '</fieldset>' : '') +
-        '<div class="in-tasti"><button type="button" class="bottone primario" data-esito="si">Sì, procedi</button><button type="button" class="bottone" data-esito="no">No</button></div>'
-        : '<p class="in-stato">' + esc(INN_STATI[p.stato] || p.stato) + (p.scelta ? ': ' + esc(p.scelta) : '') + (p.motivo ? '. ' + esc(p.motivo) : '') + '</p>' + (['approvata', 'no'].includes(p.stato) ? '<div class="in-tasti"><button type="button" class="bottone" data-esito="riapri">Cambia decisione</button></div>' : '')) + '</section>' +
-      '<section class="card in-parla"><header><h2>Parlane con ' + esc(p.agente) + '</h2></header><div class="corpo"><ol class="in-chat" id="in-chat">' + msg.map(innBolla).join('') + '</ol>' +
-      '<form id="in-form"><label class="solo-lettori" for="in-testo">Il tuo messaggio</label><textarea id="in-testo" rows="3" maxlength="3000" placeholder="Scrivi che cosa ne pensi, che cosa cambieresti…"></textarea><div class="in-tasti"><button type="submit" class="bottone primario">Invia</button><span class="nota" role="status" id="in-nota"></span></div></form></div>' +
-      (scambi.length ? '<div class="corpo in-dietro"><h3>Che cosa si è detta la squadra</h3><ol class="in-scambi">' + scambi.map((x) => '<li>' + innAv(x.da) + '<div><p class="in-rotta"><b>' + esc(x.da) + '</b> a ' + esc(x.a) + '</p><p>' + esc(x.testo) + '</p></div></li>').join('') + '</ol></div>' : '') + '</section></div>';
+    const msg=INN.d.messaggi.filter(m=>m.proposta===p.id), scambi=INN.d.scambi.filter(s=>s.proposta===p.id);
+    const c=INN.d.centro, decidi=p.stato==='decidere', coda=p.stato==='coda';
+    const selezionata = $('#in input[name=in-scelta]:checked');
+    const sceltaPrecedente = selezionata?.closest?.('[data-idea]')?.dataset.idea === p.id ? selezionata.value : null;
+    const campi=[['prova',iT('Prova','Evidence')],['conti',iT('Conti','Costs and benefits')],['obiezione',iT('Obiezione','Objection')],['verifica',iT('Verifica','How to test')]];
+    const manca=campi.some(([k])=>k!=='obiezione' && (!p[k]?.trim() || /^(?:da (?:fare|vedere|definire|verificare)|n\/?d|nessun dato|manca|[-.?…]+)$/i.test(p[k].trim())));
+    const completa=c&&coda ? '<details class="in-apri" data-conserva="completa"><summary>' + iT('Completa le prove','Complete the evidence') + '</summary>' +
+      '<form class="in-form2" data-modulo="completa">' + campi.map(([k,n])=>'<label>' + n + '<textarea name="' + k + '" ' + (k==='obiezione'?'':'required ') + 'maxlength="500" rows="2">' + esc(p[k]) + '</textarea></label>').join('') +
+      innInvio(iT('Salva le prove','Save evidence')) + '</form></details>' + (manca ? '<p class="nota">' + iT('Completa prova, conti e criterio di verifica prima di decidere.','Add evidence, costs and a test criterion before deciding.') + '</p>' : innBtn('data-stato="decidere"',iT('Porta tra le decisioni','Move to decisions'))) : '';
+    const alternative = decidi && p.scelte.length ? '<fieldset class="in-scelte" data-idea="' + esc(p.id) + '"><legend>' + iT('Quale opzione preferisci?','Which option do you prefer?') + '</legend>' + p.scelte.map(s=>'<label><input type="radio" name="in-scelta" value="' + esc(s.nome) + '"' +
+      (sceltaPrecedente===s.nome ? ' checked' : '') + '><span>' + esc(s.nome) + (s.nota || s.consigliata ? '<small>' + esc([s.nota,s.consigliata ? iT('consigliata da Ada','recommended by Ada') : ''].filter(Boolean).join(' · ')) + '</small>' : '') + '</span></label>').join('') + '</fieldset>' : '';
+    return innBtn('data-torna',iT('Indietro','Back')) +
+      '<div id="in-notifica" class="in-avviso" role="status" aria-live="polite"></div><div class="in-scheda"><div class="in-progetto"><section class="card in-prop">' + innChi(p.agente) +
+      '<h3 tabindex="-1" id="in-id-titolo">' + esc(p.titolo) + '</h3><p>' + innTesto(p.testo || '') + '</p>' +
+      (p.nuovo ? '<div class="in-adesso"><h3>' + esc(p.nuovo.nome) + ' (' + esc(p.nuovo.ruolo) + ')</h3><p>' + esc(p.nuovo.compito) + '</p><ul class="in-fa">' + p.nuovo.fa.map(f=>'<li>' + esc(f) + '</li>').join('') + '</ul></div>' : '') +
+      innProve(p) + alternative + (decidi ? '<div class="in-tasti">' + innBtn('data-esito="si"',iT('Sì, procedi','Approve'),true) + innBtn('data-esito="no"',iT('No','Reject')) + '</div>' +
+        (!p.nuovo ? '<p class="nota">' + iT('L’approvazione registra la decisione. La pubblicazione è separata.','Approval records your decision. Publishing is a separate step.') + '</p>' : '') :
+        '<p class="in-stato">' + esc(INN_STATI[p.stato] || p.stato) + (p.scelta ? ' · ' + esc(p.scelta) : '') + (p.motivo ? '. ' + esc(p.motivo) : '') + '</p>' + completa +
+        (['approvata','no'].includes(p.stato) ? innBtn('data-esito="riapri"',iT('Cambia decisione','Reopen decision')) : '')) +
+      '</section>' + (c ? innMisura(p,c) : '') + '</div><div class="in-progetto">' +
+      (c ? (['scartata','no'].includes(p.stato) ? '' : innAssegna(p)) + '<div id="in-incarichi">' + innIncarichi(c,p.id) + '</div>' : '') +
+      '<section class="card in-parla"><header><h2>' + iT('Parlane con ','Talk to ') + esc(p.agente) + '</h2></header><div class="corpo"><ol class="in-chat" id="in-chat">' + msg.map(innBolla).join('') + '</ol>' +
+      '<form id="in-form"><label class="solo-lettori" for="in-testo">' + iT('Il tuo messaggio','Your message') + '</label><textarea id="in-testo" rows="3" maxlength="3000" placeholder="' + iT('Scrivi la tua domanda o chiedi una modifica','Ask a question or suggest a change') + '"></textarea><div class="in-tasti">' + innInvio(iT('Invia','Send')) + '<span class="nota" role="status" id="in-nota"></span></div></form></div>' +
+      (scambi.length ? '<div class="corpo in-dietro"><h3>' + iT('Che cosa si è detta la squadra','Team discussion') + '</h3><ol class="in-scambi">' + scambi.map(x=>'<li>' + innAv(x.da) + '<div><p class="in-rotta"><b>' + esc(x.da) + '</b>' + iT(' a ',' to ') + esc(x.a) + '</p><p>' + esc(x.testo) + '</p></div></li>').join('') + '</ol></div>' : '') + '</section></div></div>';
   }
-  // nei messaggi gli indirizzi si possono toccare (per esempio le schermate prima e dopo)
-  const innTesto = (t) => esc(t).replace(/https:\/\/[^\s<]+[^\s<.,;:)»]/g, (u) => '<a href="' + u + '" target="_blank" rel="noopener">' + (/claude\.ai/.test(u) ? 'Apri l’anteprima' : u) + '</a>');
+  function innTesto(t) {
+    return String(t ?? '').split(/(https:\/\/[^\s<>"']+[^\s<>"'.,;:)»])/gi).map((parte,i)=> i%2 && innOnline(parte) ? innLink(parte) : esc(parte)).join('');
+  }
   const innBolla = (m) => '<li class="' + (m.chi === 'Carmine' ? 'mia' : '') + '">' + (m.chi === 'Carmine' ? '' : '<b>' + esc(m.chi) + '</b>') + '<p>' + innTesto(m.testo) + '</p></li>';
   async function innClic(e) {
     const t = (s) => e.target.closest(s); let b;
-    if ((b = t('[data-apri]'))) { INN.aperta = b.dataset.apri; disegnaInn(); scrollTo(0, 0); return; }
-    if ((b = t('#in-nuovo-tema [type=submit]'))) { e.preventDefault(); const parola = $('#in-parola').value.trim(); if (!parola) { $('#in-parola').focus(); return; } innTema({ parola }, 'Tema aggiunto alla memoria', b); return; }
+    if (INN.lavoro) { e.preventDefault(); return; }
+    if ((b=t('[data-sezione]') || t('[data-salta]'))) {
+      INN.sezione=b.dataset.sezione || b.dataset.salta;
+      disegnaInn();
+      $('#in [data-sezione="'+ INN.sezione +'"]')?.focus?.({preventScroll:true});
+      return;
+    }
+    if ((b=t('[data-operazione]'))) {
+      const azione=b.dataset.operazione, id=b.dataset.id;
+      return innOperazione(azione,id ? {id:azione==='proponi'?Number(id):id} : {});
+    }
+    if ((b=t('[data-stato]'))) return innOperazione('stato',{id:INN.aperta,stato:b.dataset.stato});
+    if ((b=t('[data-anteprima]'))) return innMostra(b.dataset.anteprima);
+    if ((b=t('[data-rapido]'))) {
+      const agente=b.dataset.rapido;
+      const idea=INN.d.proposte.find(p=>p.id===INN.aperta);
+      if (!idea) return;
+      const richiesta = (agente==='Enrico' ? 'Crea un prototipo interattivo per telefono e computer. Mostra il prima e il dopo per ' : 'Collauda il prototipo e documenta le verifiche di ') + idea.titolo;
+      return innOperazione('incarico',{id:INN.aperta,agente,richiesta});
+    }
+    if ((b = t('[data-apri]'))) { INN.aperta = b.dataset.apri; disegnaInn(); $('#in-id-titolo')?.focus?.({preventScroll:true}); scrollTo(0, 0); return; }
+    if ((b = t('#in-nuovo-tema [type=submit]'))) { e.preventDefault(); const parola = $('#in-parola').value.trim(); if (!parola) { $('#in-parola').focus(); return; } innTema({ parola }, iT('Tema aggiunto alla memoria','Topic added to memory'), b); return; }
     if ((b = t('.in-tema>summary'))) { const casa = b.parentNode; if (casa.hasAttribute('data-tema-chiusi')) INN.chiusi = !casa.open; else INN.tema = casa.open ? null : Number(casa.dataset.tema) || casa.dataset.tema; return; }
     if ((b = t('[data-nota-tema],[data-chiudi-tema],[data-riapri-tema]'))) {
       const casa = b.closest('[data-tema]'), id = Number(casa.dataset.tema), testo = ($('textarea', casa) || {}).value;
-      if (b.hasAttribute('data-nota-tema')) { if (testo.trim()) innTema({ id, testo }, 'Precisazione salvata', b); else $('textarea', casa).focus(); }
-      else innTema({ id, chiudi: b.hasAttribute('data-chiudi-tema') }, b.hasAttribute('data-chiudi-tema') ? 'Tema chiuso' : 'Tema riaperto', b);
+      if (b.hasAttribute('data-nota-tema')) { if (testo.trim()) innTema({ id, testo }, iT('Precisazione salvata','Note saved'), b); else $('textarea', casa).focus(); }
+      else innTema({ id, chiudi: b.hasAttribute('data-chiudi-tema') }, b.hasAttribute('data-chiudi-tema') ? iT('Tema chiuso','Topic closed') : iT('Tema riaperto','Topic reopened'), b);
       return;
     }
-    if ((b = t('[data-salva-profilo]'))) { innTema({ obiettivo: $('#in-obiettivo').value, gusti: $('#in-gusti').value }, 'Salvato: lo leggono tutti gli agenti', b, 'profilo'); return; }
-    if (t('[data-torna]')) { INN.aperta = null; disegnaInn(); return; }
+    if ((b = t('[data-salva-profilo]'))) { innTema({ obiettivo: $('#in-obiettivo').value, gusti: $('#in-gusti').value }, iT('Profilo della squadra salvato','Team profile saved'), b, 'profilo'); return; }
+    if (t('[data-torna]')) { INN.aperta = null; disegnaInn(); $('#in [aria-pressed=true]')?.focus?.({preventScroll:true}); return; }
     if (t('[data-piu]')) { INN.tutti = true; $('#in-lato').innerHTML = innLato(); return; }
     if ((b = t('[data-arch],[data-idee]'))) { if (b.dataset.arch) INN.arch = b.dataset.arch; else INN.idee = b.dataset.idee; $('#in-arch').innerHTML = innArchivio(); return; }
     if (t('[data-tutti]')) { INN.filo = null; disegnaInn(); return; }
     if ((b = t('[data-nodo]') || t('[data-filo]'))) {
       const k = b.dataset.nodo || b.dataset.filo; INN.filo = INN.filo === k ? null : k;
       $$('#in .in-filo,#in .in-nodo').forEach((x) => x.classList.toggle('sel', !!INN.filo && (x.dataset.filo === INN.filo || x.dataset.nodo === INN.filo)));
-      $('#in-lato').innerHTML = innLato(); if (innerWidth <= 1100) $('#in-lato').scrollIntoView({ block: 'nearest' }); return;
+      $('#in-lato').innerHTML = innLato(); if (innerWidth <= 1100 || b.matches('button')) $('#in-lato').scrollIntoView({ block: 'nearest' }); return;
     }
     if ((b = t('[data-esito]'))) {
       const nuovo = (INN.d.proposte.find((p) => p.id === INN.aperta) || {}).nuovo, scelta = ($('#in input[name=in-scelta]:checked') || {}).value, bozza = ($('#in-testo') || {}).value;
-      if (bozza && bozza.trim() && !(await conferma('Hai un messaggio non inviato', 'Se decidi adesso il testo che hai scritto va perso.', 'Decidi lo stesso'))) return;
-      $$('#in [data-esito]').forEach((x) => { x.disabled = true; });
-      try { const r = await innApi('decidi', { id: INN.aperta, esito: b.dataset.esito, scelta }); segnaInn(r.decidere); if (b.dataset.esito !== 'riapri') INN.aperta = null; avviso(b.dataset.esito === 'si' ? (nuovo ? nuovo.nome + ' è in squadra' : 'Approvata: parte al prossimo giro') : b.dataset.esito === 'no' ? 'Va bene, non si fa' : 'Di nuovo da decidere'); await caricaInn(); }
-      catch (er) { avviso(er.message); $$('#in [data-esito]').forEach((x) => { x.disabled = false; }); }
+      const proposta = INN.d.proposte.find((p) => p.id === INN.aperta);
+      if (b.dataset.esito === 'si' && proposta?.scelte.length && !scelta) { avviso(iT('Scegli una delle alternative.','Choose an option.')); return; }
+      if (bozza && bozza.trim() && !(await conferma(iT('Hai un messaggio non inviato','Unsent message'), iT('Se decidi adesso il testo che hai scritto va perso.','You have not sent your draft yet. Continue?'), iT('Decidi lo stesso','Continue')))) return;
+      if (b.dataset.esito==='si' && !await conferma(iT('Confermi la scelta?','Confirm your choice?'),proposta.titolo + (scelta ? ' · ' + scelta : '') + (nuovo ? iT('. Aggiungerai questo agente alla squadra.','. This agent will join the team.') : iT('. La modifica non verrà pubblicata.','. This change will not be published.')), iT('Conferma','Confirm'))) return;
+      innOccupato(true);
+      try { const r = await innApi('decidi', { id: INN.aperta, esito: b.dataset.esito, scelta }); segnaInn(r.decidere); if (b.dataset.esito !== 'riapri') INN.aperta = null; avviso(b.dataset.esito === 'si' ? (nuovo ? nuovo.nome + iT(' è in squadra',' joined the team') : iT('Approvata, in attesa di presa in carico','Approved, awaiting assignment')) : b.dataset.esito === 'no' ? iT('Va bene, non si fa','Proposal rejected') : iT('Di nuovo da decidere','Decision reopened')); await caricaInn(); }
+      catch (er) { avviso(er.message); } finally { innOccupato(false); }
       return;
     }
     if ((b = t('#in-form [type=submit]'))) {
-      e.preventDefault(); const area = $('#in-testo'), testo = area.value.trim(), nota = $('#in-nota'), id = INN.aperta; if (!testo) { nota.textContent = 'Scrivi prima il messaggio.'; return; }
-      const agente = INN.d.proposte.find((p) => p.id === id).agente; b.disabled = INN.lavoro = true; nota.textContent = agente + ' sta rispondendo…';
+      e.preventDefault(); const area = $('#in-testo'), testo = area.value.trim(), nota = $('#in-nota'), id = INN.aperta; if (!testo) { nota.textContent = iT('Scrivi prima il messaggio.','Write your message first.'); return; }
+      const agente = INN.d.proposte.find((p) => p.id === id).agente; innOccupato(true); nota.textContent = iT('Invio in corso…','Sending…');
       try {
         const r = await innApi('scrivi', { id, testo });
-        INN.d.messaggi.push({ proposta: id, chi: 'Carmine', testo, quando: Date.now() }); if (r.risposta) INN.d.messaggi.push({ proposta: id, chi: agente, testo: r.risposta, quando: Date.now() });
-        INN.lavoro = false; if (INN.aperta === id) { disegnaInn(); if (!r.risposta) $('#in-nota').textContent = 'Messaggio salvato. ' + agente + ' ti risponde con il prossimo giro.'; }
-      } catch (er) { INN.lavoro = false; b.disabled = false; nota.textContent = er.message; }
+        INN.d.messaggi.push({ proposta: id, chi: 'Carmine', testo, quando: Date.now() }); if (r.risposta) INN.d.messaggi.push({ proposta: id, chi: r.agente || agente, testo: r.risposta, quando: Date.now() });
+        area.value='';
+        if (INN.aperta === id) {
+          if (!INN.d.centro || !await caricaInn()) disegnaInn();
+          if (r.incarico) { innNotifica(iT('Incarico registrato.','Task recorded.')); $('#in-incarichi .in-esito')?.scrollIntoView?.({block:'nearest'}); }
+          if (!r.risposta && $('#in-nota')) $('#in-nota').textContent = iT('Messaggio salvato. Risposta non disponibile.','Message saved. No reply is available.');
+        }
+        innOccupato(false);
+      } catch (er) { innOccupato(false); b.disabled = false; nota.textContent = er.message; }
     }
   }
 
