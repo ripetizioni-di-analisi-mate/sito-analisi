@@ -1,3 +1,4 @@
+import {fisica} from '../../fisica-scuola.mjs'
 import {serieGuidate} from '../../serie-guidate.mjs'
 import {geometria} from '../../figure-scuola.mjs'
 const t=String.raw
@@ -74,4 +75,48 @@ export default b=>{
  s(3,'Una lampada di potenza $P$ resta accesa per $t$ minuti al giorno per $n$ giorni. Trova il consumo in kilowattora.|A lamp of power $P$ is on for $t$ minutes per day for $n$ days. Find the energy used in kilowatt-hours.|Una lámpara de potencia $P$ permanece encendida $t$ minutos al día durante $n$ días. Calcula el consumo en kilovatios hora.',
  'P:W t:min n',i=>[10+i*5,30+15*i,20+i],'E:kWh',(p,m,n)=>p*m*n/60000,t`\frac{@1}{1000}\cdot\frac{@2}{60}\cdot @3`,
  'La potenza in kilowatt si ottiene dividendo i watt per mille. I minuti divisi per sessanta danno le ore giornaliere di accensione. Moltiplicando per il numero di giorni si ottiene il consumo complessivo.|Divide watts by a thousand to get kilowatts. Divide minutes by sixty to get operating hours per day. Multiply the daily energy use by the number of days to get the total.|Se dividen los vatios entre mil para obtener kilovatios. Los minutos divididos entre sesenta dan las horas diarias de uso. Al multiplicar el consumo diario por el número de días se obtiene el total.')
+  approfondimenti(b)
+}
+
+function approfondimenti(b) {
+ const {parte,serie:g,F}=fisica(b),T=String.raw
+ const r=n=>n+T`:\Omega`,a='I:A',v='V:V',t='t:s',e='E:J',p='P:W',R=r('R'),r1=r('R_1'),r2=r('R_2')
+ const pila=F('Generatore ideale collegato a un resistore|Ideal source connected to a resistor|Generador ideal conectado a una resistencia',
+ '0,1.8 0,3.8 2.7,3.8;4.7,3.8 7.4,3.8 7.4,0 0,0 0,1.2;-0.58,1.8 0.58,1.8;-0.3,1.2 0.3,1.2;2.7,3.4 4.7,3.4 4.7,4.2 2.7,4.2 2.7,3.4;5.4,4.5 6.9,4.5;6.5,4.7 6.9,4.5 6.5,4.3',
+ '-1,2.1,+;-1,0.9,−;1.2,1.5,V;3.7,4.85,R;6,5.1,I')
+ const ser=F('Due resistori attraversati dalla stessa corrente|Two resistors carrying the same current|Dos resistencias recorridas por la misma corriente',
+ '0,0 1.5,0;1.5,-0.4 3.5,-0.4 3.5,0.4 1.5,0.4 1.5,-0.4;3.5,0 5,0;5,-0.4 7,-0.4 7,0.4 5,0.4 5,-0.4;7,0 8.5,0;0,0.9 1.3,0.9;0.95,1.1 1.3,0.9 0.95,0.7',
+ '0.55,1.48,I;2.5,-1,R₁;6,-1,R₂;0,-0.6,A;8.5,-0.6,B')
+ const par=F('Due rami fra gli stessi due nodi|Two branches between the same two nodes|Dos ramas entre los mismos dos nodos',
+ '0,2 1.5,2;1.5,2 1.5,4 3.5,4;5.5,4 7.5,4 7.5,2;1.5,2 1.5,0 3.5,0;5.5,0 7.5,0 7.5,2;7.5,2 9,2;3.5,3.6 5.5,3.6 5.5,4.4 3.5,4.4 3.5,3.6;3.5,-0.4 5.5,-0.4 5.5,0.4 3.5,0.4 3.5,-0.4;2.65,4.2 3,4 2.65,3.8;2.65,0.2 3,0 2.65,-0.2',
+ '0,2.6,A;9,2.6,B;2.5,4.85,I₁;2.5,-0.85,I₂;4.5,2.88,R₁;4.5,1.12,R₂')
+ parte('incognite','Trovare la resistenza incognita|Finding an unknown resistance|Hallar la resistencia desconocida',['legge-ohm','resistori-serie','resistori-parallelo'])
+ g(1,'Determina la corrente che attraversa il resistore ohmico.|Find the current through the ohmic resistor.|Halla la corriente que pasa por la resistencia óhmica.',
+ v+' '+R,'6 120;12 40;9 360;1.5 50;4.5 30;24 64',a,(v,r)=>v/r,null,null,pila)
+ g(2,'Applichi la tensione $V$ alla serie. Trova la corrente e la caduta di tensione sul primo resistore.|Apply voltage $V$ across the pair in series. Find the current and voltage drop across the first resistor.|Aplicas la tensión $V$ a la asociación en serie. Halla la corriente y la caída de tensión en la primera resistencia.',
+ v+' '+r1+' '+r2,'9 12 18;6 20 60;12 100 140;24 40 80;4.5 15 30;10 75 125',a+' V_1:V',(v,r,s)=>[v/(r+s),v*r/(r+s)],null,null,ser)
+ g(3,'Conosci la tensione totale $V$, la caduta $V_2$ e la resistenza $R_1$. Trova la corrente e la seconda resistenza.|Given the total voltage $V$, the voltage drop $V_2$ and resistance $R_1$, find the current and the second resistance.|Conoces la tensión total $V$, la caída $V_2$ y la resistencia $R_1$. Calcula la corriente y la segunda resistencia.',
+ 'V:V V_2:V '+r1,'12 9 60;9 3 24;5 2 150;18 6 80;6 4.5 30;24 15 90;15 6 45',a+' '+r2,(v,u,r)=>[(v-u)/r,u*r/(v-u)],
+ [T`V_1=(15-6)\,\mathrm V=9\,\mathrm V`,T`I=\frac{V_1}{R_1}=\frac9{45}\,\mathrm A=0{,}2\,\mathrm A`,T`R_2=\frac{V_2}{I}=\frac6{0{,}2}\,\Omega`],
+ 'Per prima cosa ricava la tensione sul resistore noto. La corrente che trovi è anche quella del secondo resistore. Puoi così usare la seconda caduta di tensione per ricavare la resistenza incognita.|First find the voltage across the known resistor. Its current also flows through the second resistor. Use the second voltage drop to find the unknown resistance.|Primero calcula la tensión en la resistencia conocida. La misma corriente pasa por la segunda resistencia. Usa la segunda caída de tensión para calcular el valor desconocido.',ser)
+ g(3,'Conosci la tensione comune $V$, la corrente totale $I$ e la resistenza $R_1$. Trova la corrente nel secondo ramo e la sua resistenza.|Given the common voltage $V$, total current $I$ and resistance $R_1$, find the current and resistance in the second branch.|Conoces la tensión común $V$, la corriente total $I$ y la resistencia $R_1$. Halla la corriente de la segunda rama y su resistencia.',
+ v+' '+a+' '+r1,'12 0.5 40;9 0.45 30;6 0.25 60;24 0.8 60;5 0.3 100;3 0.12 50;12 0.7 30','I_2:A '+r2,(v,i,r)=>[i-v/r,v/(i-v/r)],
+ [T`I_1=\frac{12}{30}\,\mathrm A=0{,}4\,\mathrm A`,T`I_2=(0{,}7-0{,}4)\,\mathrm A=0{,}3\,\mathrm A`,T`R_2=\frac{12}{0{,}3}\,\Omega`],
+ 'La tensione è la stessa ai capi dei due rami. Trova la corrente nel primo e sottraila dalla corrente totale. Per il secondo ramo dividi la tensione comune per la corrente rimasta.|Both branches have the same voltage. Find the first branch current and subtract it from the total. For the second branch divide the common voltage by the remaining current.|La tensión es la misma en ambas ramas. Calcula la corriente de la primera y réstala de la total. Para la segunda divide la tensión común por la corriente restante.',par)
+ const uso=F('Due intervalli consecutivi a potenza costante|Two consecutive intervals at constant power|Dos intervalos consecutivos a potencia constante',
+ '0,5 0,0 8.5,0;0,5 -0.2,4.6;0,5 0.2,4.6;8.1,0.2 8.5,0 8.1,-0.2;0,3.8 3,3.8 3,1.8 7.5,1.8 7.5,0;3,1.8 3,0',
+ '-0.5,5,P;8.5,-0.55,t;1.5,2,P₁;5.25,0.9,P₂;1.5,-0.55,Δt₁;5.25,-0.55,Δt₂')
+ parte('consumi','Potenza variabile e consumi|Changing power and energy use|Potencia variable y consumo',['potenza-elettrica','energia-elettrica'])
+ g(1,'Trova in joule l’energia assorbita a potenza costante.|Find the energy used in joules at constant power.|Calcula en julios la energía consumida a potencia constante.',
+ p+' '+t,'4 75;18 120;45 60;2.5 40;120 90;0.6 300',e,(p,t)=>p*t)
+ g(2,'Conosci il valore della resistenza e la tensione ai suoi capi. Calcola la potenza dissipata.|Given the resistance and the voltage across it, calculate the power dissipated.|Conoces la resistencia y la tensión entre sus extremos. Calcula la potencia disipada.',
+ R+' '+v,'180 9;48 12;75 15;40 6;20 5;600 24',p,(r,v)=>v*v/r,null,null,pila)
+ g(2,'Un resistore dissipa la potenza $P_1$ alla tensione $V_1$. La tensione passa a $V_2$ e la resistenza resta costante. Trova la resistenza e la nuova potenza.|A resistor dissipates power $P_1$ at voltage $V_1$. The voltage changes to $V_2$ with resistance fixed. Find the resistance and new power.|Una resistencia disipa la potencia $P_1$ a la tensión $V_1$. La tensión cambia a $V_2$ y la resistencia permanece constante. Halla la resistencia y la nueva potencia.',
+ 'P_1:W V_1:V V_2:V','3 12 6;0.5 5 10;2.25 9 3;1.8 6 9;4 20 15;0.1 2 8;2 10 5',R+' P_2:W',(p,v,w)=>[v*v/p,p*w*w/(v*v)],
+ [T`P_1=\frac{V_1^2}R\quad\Rightarrow\quad R=\frac{10^2}{2}\,\Omega=50\,\Omega`,T`P_2=\frac{V_2^2}R=\frac{5^2}{50}\,\mathrm W`],
+ 'Ricava la resistenza dai primi due dati. La potenza dipende dal quadrato della tensione. Dimezzando la tensione, la potenza si riduce a un quarto.|Use the first two values to find resistance. Power depends on the square of voltage. Halving the voltage reduces power to one quarter.|Deduce la resistencia a partir de los dos primeros datos. La potencia depende del cuadrado de la tensión. Al reducir la tensión a la mitad, la potencia se reduce a la cuarta parte.',pila)
+ g(3,'Un apparecchio lavora prima a piena potenza e poi a potenza ridotta. I tempi indicano le durate delle due fasi. Calcola l’energia complessiva in kilowattora e in joule.|An appliance works first at full power and then at reduced power. The times are the durations of the two stages. Find the total energy in kilowatt-hours and joules.|Un aparato trabaja primero a plena potencia y después a potencia reducida. Los tiempos indican las duraciones de las dos fases. Calcula la energía total en kilovatios hora y en julios.',
+ T`P_1:W \Delta{t}_1:min P_2:W \Delta{t}_2:min`,'900 20 60 40;1800 10 120 50;1200 15 240 30;300 24 30 36;1500 18 90 60;600 45 150 12;1200 10 300 20','E:kWh E:J',(p,t,w,s)=>[(p*t+w*s)/60000,(p*t+w*s)*60],
+ [T`E_1=1200\cdot600\,\mathrm J=720000\,\mathrm J`,T`E_2=300\cdot1200\,\mathrm J=360000\,\mathrm J`,T`1\,\mathrm{kWh}=1000\cdot3600\,\mathrm J`,T`\frac{720000+360000}{3600000}=0{,}3`],
+ 'Ogni rettangolo rappresenta l’energia di una fase. Converti i minuti in secondi per calcolare le aree in joule. Sommando le aree e dividendo per i joule di un kilowattora ottieni il consumo in kilowattora.|Each rectangle represents the energy of one stage. Convert minutes to seconds to calculate areas in joules. Add the areas and divide by the number of joules in a kilowatt-hour to get the total in kilowatt-hours.|Cada rectángulo representa la energía de una fase. Convierte los minutos en segundos para calcular las áreas en julios. Suma las áreas y divide por los julios de un kilovatio hora para obtener el consumo en kilovatios hora.',uso)
 }

@@ -1,3 +1,4 @@
+import {fisica} from '../../fisica-scuola.mjs'
 import { serieGuidate } from '../../serie-guidate.mjs';
 
 const t = String.raw;
@@ -82,4 +83,55 @@ export default function (b) {
   s(3,t`Una piastra riceve calore alla potenza costante $P_i$ e disperde all’esterno una potenza media $P_u$. La sua capacità termica $C$ è costante. Quanto tempo serve per scaldarla di $\Delta T$ senza cambiamenti di stato?|A plate receives heat at constant power $P_i$ and loses heat at average power $P_u$. Its heat capacity $C$ is constant. How long does it take to warm by $\Delta T$ without changing phase?|Una placa recibe calor a potencia constante $P_i$ y pierde calor a potencia media $P_u$. Su capacidad térmica $C$ es constante. ¿Cuánto tarda en calentarse $\Delta T$ sin cambiar de estado?`,
     t`P_i:W P_u:W C:J/K \Delta{T}:K`,i=>[150+15*i,30+5*i,3*(120+10*i),8+i],'t:s',(p,q,c,d)=>c*d/(p-q),t`\frac{@3\cdot @4}{@1-@2}`,
     t`L’aumento di temperatura richiede l’energia $C\Delta T$. In ogni secondo la piastra trattiene in media $P_i-P_u$ joule. Dividendo l’energia richiesta per questa potenza si trova il tempo.|The temperature rise requires energy $C\Delta T$. The plate retains an average of $P_i-P_u$ joules per second. Divide the required energy by this net power to find the time.|El aumento de temperatura requiere una energía $C\Delta T$. La placa retiene en promedio $P_i-P_u$ julios cada segundo. Al dividir la energía necesaria entre esta potencia neta se obtiene el tiempo.`);
+  approfondimenti(b)
+}
+
+function approfondimenti(b) {
+ const {parte,serie:g,F}=fisica(b),T=String.raw
+ const C=n=>n+T`:{}^\circ{C}`,f=C('t_f'),q='Q:J',m='m:kg'
+ const con=(s,x)=>s.split('|').map((v,j)=>v+[' Usa ',' Use ',' Usa '][j]+'$'+x+'$.').join('|')
+ const eq=C('t_e'),x=C('t_1'),y=C('t_2')
+ const cont=F('Contatto termico in un sistema isolato|Thermal contact in an isolated system|Contacto térmico en un sistema aislado',
+ '0,0 8,0 8,3 0,3 0,0;4,0 4,3',
+ '2,2,C₁;6,2,C₂;2,1,t₁;6,1,t₂')
+ const isol=t=>t.split('|').map((v,j)=>['Due corpi formano un sistema isolato e restano nello stesso stato fisico. ','Two bodies form an isolated system with no phase change. ','Dos cuerpos forman un sistema aislado sin cambios de estado. '][j]+v).join('|')
+ const c1='C_1:J/K',c2='C_2:J/K'
+ const mix=F('Due porzioni di acqua in un recipiente isolato|Two portions of water in an insulated vessel|Dos porciones de agua en un recipiente aislado',
+ '0,5 0,3 3,3 3,5;5,5 5,3 8,3 8,5;1.5,2.8 3.2,1.7;2.65,1.75 3.2,1.7 2.98,2.2;6.5,2.8 4.8,1.7;5.35,1.75 4.8,1.7 5.02,2.2;1,1.4 1,0 7,0 7,1.4',
+ '1.5,4,m₁   t₁;6.5,4,m₂   t₂;4,0.7,tₑ')
+ const mescola=t=>t.split('|').map((v,j)=>['Mescoli due porzioni di acqua senza dispersioni. Trascura il recipiente. ','Mix two portions of water without heat loss. Ignore the vessel. ','Mezclas dos porciones de agua sin pérdidas de calor. Desprecia el recipiente. '][j]+v).join('|')
+ parte('bilanci','Bilanci termici e dosaggio dell’acqua|Heat balances and amounts of water|Balances térmicos y cantidades de agua',['equilibrio-termico','capacita-termica','bilancio-termico'])
+ g(1,isol('Se il primo scambia il calore $Q_1$, quanto vale $Q_2$ con il suo segno?|If the first exchanges heat $Q_1$, what is the signed value of $Q_2$?|Si el primero intercambia el calor $Q_1$, ¿cuánto vale $Q_2$ con su signo?'),
+ 'Q_1:J','240;-1250;750;-80;3600;-420;1800','Q_2:J',q=>-q,
+ [T`Q_1+Q_2=0`,T`Q_2=-Q_1=-(1800\,\mathrm J)`],
+ 'Osserva il sistema nel suo insieme. Ogni joule assorbito dal primo corpo viene ceduto dal secondo. Per questo i due calori hanno segni opposti.|Look at the whole system. Each joule absorbed by the first body is released by the second. The heat transfers therefore have opposite signs.|Observa el sistema completo. El segundo cuerpo cede cada julio que absorbe el primero. Por eso los dos calores tienen signos opuestos.',cont)
+ g(2,isol('Usa le capacità termiche per calcolare la temperatura di equilibrio.|Use the heat capacities to find the equilibrium temperature.|Usa las capacidades térmicas para calcular la temperatura de equilibrio.'),
+ c1+' '+x+' '+c2+' '+y,'200 18 600 66;350 80 150 20;120 10 180 65;450 70 300 25;80 15 320 60;720 88 180 28',eq,(c,x,k,y)=>(c*x+k*y)/(c+k),null,null,cont)
+ g(2,mescola('Calcola la temperatura finale comune.|Find the common final temperature.|Calcula la temperatura final común.'),
+ 'm_1:g '+x+' m_2:g '+y,'200 15 300 55;100 86 400 21;450 12 150 68;400 30 600 50;500 64 125 24;250 10 750 80',eq,(m,x,n,y)=>(m*x+n*y)/(m+n),null,null,mix)
+ g(3,mescola('Alla prima porzione aggiungi acqua calda a $t_2$. Quanti grammi devi aggiungere per raggiungere $t_e$?|Add hot water at $t_2$ to the first portion. How many grams must you add to reach $t_e$?|Añades agua caliente a $t_2$ a la primera porción. ¿Cuántos gramos debes añadir para llegar a $t_e$?'),
+ 'm_1:g '+x+' '+y+' '+eq,'300 15 75 35;200 10 70 50;450 20 80 40;600 12 72 27;250 24 54 34;120 15 60 45;400 16 76 36','m_2:g',(m,x,y,e)=>m*(e-x)/(y-e),
+ [T`m_1(t_e-t_1)=m_2(t_2-t_e)`,T`400(36-16)=m_2(76-36)`,T`m_2=\frac{400\cdot20}{40}\,\mathrm g`],
+ 'La prima porzione guadagna venti gradi, la seconda ne perde quaranta. Ogni grammo caldo fornisce il calore necessario a due grammi freddi. Serve metà della massa iniziale.|The first portion warms by twenty degrees and the second cools by forty. Each gram of hot water supplies enough heat for two grams of cold water. You need half the original mass.|La primera porción gana veinte grados y la segunda pierde cuarenta. Cada gramo de agua caliente aporta el calor necesario para dos gramos de agua fría. Necesitas la mitad de la masa inicial.',mix)
+ const fus=s=>con(s,T`L_f=334\,\mathrm{kJ/kg}`)
+ const pl=F('Durante il cambiamento di stato la temperatura resta costante a pressione fissa|During the phase change temperature stays constant at fixed pressure|Durante el cambio de estado la temperatura se mantiene constante a presión fija',
+ '0,5 0,0 8,0;0,2.4 7,2.4;0,5 -0.2,4.6;0,5 0.2,4.6;7.55,0.2 8,0 7.55,-0.2',
+ '-0.45,4.6,T;7.8,-0.6,Q;3.5,2.95,ΔT = 0')
+ const fasi=F('Fusione seguita dal riscaldamento dell’acqua|Melting followed by heating of water|Fusión seguida del calentamiento del agua',
+ '0,5 0,0 8,0;0,1.3 4,1.3 7,4.3;0,5 -0.2,4.6;0,5 0.2,4.6;7.55,0.2 8,0 7.55,-0.2;4,1.3 4,0',
+ '-0.55,4.6,t;7.8,-0.55,Q;-0.85,1.3,0 °C;2,1.85,Q₁;5.9,1.12,Q₂')
+ const processo=s=>con(s,T`L_f=334\,\mathrm{kJ/kg},\ c=4{,}18\,\mathrm{kJ/(kg\cdot K)}`)
+ parte('fasi','Quanta energia cambia lo stato fisico?|How much energy goes into a phase change?|¿Cuánta energía se dedica al cambio de estado?',['cambiamenti-di-stato','calore-latente','processi-in-piu-fasi'])
+ g(1,'La fusione assorbe $Q_1$. Scaldare l’acqua richiede poi $Q_2$. Trova l’energia totale in kilojoule.|Melting absorbs $Q_1$. Warming the water then takes $Q_2$. Find the total energy in kilojoules.|La fusión absorbe $Q_1$. Calentar después el agua requiere $Q_2$. Halla la energía total en kilojulios.',
+ 'Q_1:kJ Q_2:J','33.4 8360;66.8 25080;16.7 2090;167 31350;100.2 25080;50.1 9405','Q:kJ',(a,b)=>a+b/1000,null,null,fasi)
+ g(2,fus('L’acqua alla temperatura di solidificazione congela del tutto. Trova il calore scambiato dall’acqua in joule, con il segno.|Water at its freezing point freezes completely. Find the signed heat transfer to the water in joules.|El agua a la temperatura de solidificación se congela por completo. Calcula el calor intercambiado por el agua en julios con su signo.'),
+ 'm:g','35;80;125;260;465;650',q,m=>-334*m,null,null,pl)
+ g(3,con('Durante l’ebollizione dell’acqua il riscaldatore fornisce $E$ e una parte $E_d$ si disperde. Quanti grammi diventano vapore?|While water boils a heater supplies $E$ and a portion $E_d$ is lost. How many grams become vapour?|Durante la ebullición del agua el calentador aporta $E$ y se pierde una parte $E_d$. ¿Cuántos gramos se convierten en vapor?',T`L_v=2260\,\mathrm{kJ/kg}`),
+ 'E:kJ E_d:kJ','130 17;75 18.5;500 48;710 32;95 4.6;180 10.5;250 24','m:g',(e,d)=>1000*(e-d)/2260,
+ [T`Q=(250-24)\,\mathrm{kJ}=226\,\mathrm{kJ}`,T`m=\frac{Q}{L_v}=\frac{226}{2260}\,\mathrm{kg}=0{,}1\,\mathrm{kg}`,T`1\,\mathrm{kg}=1000\,\mathrm g`],
+ 'Sottrai il calore disperso. L’energia che resta è un decimo di quella necessaria per vaporizzare un chilogrammo. Converti la massa in grammi.|Subtract the heat loss. The remaining energy is one tenth of the energy needed to vaporise one kilogram. Convert the mass to grams.|Resta el calor perdido. La energía restante es una décima parte de la necesaria para vaporizar un kilogramo. Convierte la masa en gramos.',pl)
+ g(3,processo('Il ghiaccio a zero gradi Celsius assorbe $Q$, fonde del tutto e resta acqua liquida. Calcola la temperatura finale.|Ice at zero degrees Celsius absorbs $Q$ and melts completely. All the water remains liquid. Find the final temperature.|El hielo a cero grados Celsius absorbe $Q$ y se funde por completo. Toda el agua queda líquida. Calcula la temperatura final.'),
+ m+' Q:kJ','0.1 41.76;0.5 229.7;0.2 108.6;1 375.8;0.4 250.64;0.25 99.175;0.3 125.28',f,(m,q)=>(q/m-334)/4.18,
+ [T`Q_1=0{,}3\cdot334\,\mathrm{kJ}=100{,}2\,\mathrm{kJ}`,T`Q_2=(125{,}28-100{,}2)\,\mathrm{kJ}=25{,}08\,\mathrm{kJ}`,T`\Delta T=\frac{25{,}08}{0{,}3\cdot4{,}18}\,\mathrm K=20\,\mathrm K`],
+ 'Riserva prima il calore necessario alla fusione. Solo il resto scalda l’acqua. Poiché il riscaldamento parte da zero gradi Celsius, la variazione in kelvin coincide numericamente con la lettura finale in gradi Celsius.|First set aside the heat required for melting. Only the rest warms the water. As heating starts at zero degrees Celsius, the change in kelvin has the same numerical value as the final Celsius reading.|Separa primero el calor necesario para la fusión. Solo el resto calienta el agua. Como el calentamiento empieza a cero grados Celsius, la variación en kelvin coincide numéricamente con la lectura final en grados Celsius.',fasi)
 }
