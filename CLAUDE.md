@@ -1254,3 +1254,11 @@ Frazioni sempre in colonna (anche negli esponenti); connettivi espliciti (quindi
 - Dashboard → «Recensioni» (`recensioni()` in `worker/admin.mjs`): numero da leggere nella barra, voto medio, stelle e filtri, «Letta», «Elimina», «Rispondi» (una email per recensione, da `carmine@…`; se lo studente risponde arriva in «Email e risposte»).
 - Prova con l'accesso fatto: `?recensione=finestra` o `?recensione=cartoncino` (non conta nelle chiusure, ma l'invio salva davvero). Test: `npm run test:recensioni`.
 - Privacy IT, EN ed ES: paragrafo «Recensioni» (da far verificare a un professionista).
+
+## Innovazione: squadra di agenti (01/01/2027, richiesta di Carmine: «automatizzare anche il processo di innovazione»)
+- Scelte di Carmine: 12 agenti con un nome (`SQUADRA` in `worker/innovazione.mjs`), giri lunedì, mercoledì e venerdì, vista **«Ufficio»** con la mappa dei fili fra gli agenti, possibilità di **scrivere** sotto ogni proposta oltre a Sì e No, scambi e consigli fra gli agenti. «Tieni fuori GitHub per ora»: niente passaggio a repository privato, e idee, numeri e conversazioni non vanno mai nel repository.
+- Regole nel codice (`accogliGiro`): senza prova, conti e verifica un'idea non arriva a Carmine; al massimo 3 decisioni aperte; un «no» non si ripropone; «approvata» e «no» nascono solo dai tasti della dashboard. Esempio suo di idea inutile: il glossario.
+- Scambio con gli agenti: cartella «Innovazione sito» nel Drive di Carmine (stesso collegamento dell'Aula), letta ogni ora (cron `58 * * * *`): gli agenti lasciano `giro-AAAA-MM-GG.json`, il Worker scrive `stato.json` (decisioni, conversazioni, numeri complessivi, nessun dato degli studenti).
+- Martedì, giovedì e sabato `confronto`: due agenti discutono un'idea in coda con tre chiamate a Opus 5.6. Le risposte a Carmine usano lo stesso modello. Spesa in `sg_ia` con prefisso «inn:», tetto 2 $ al giorno e 30 $ al mese, fuori da quello di Pi.
+- Un filo è acceso solo se c'è stato uno scambio; il punto che corre segna gli scambi delle ultime 48 ore prima dell'ultimo.
+- Prove: `npm run test:innovazione` (modulo da solo).
