@@ -51,10 +51,10 @@ jobs:
       - name: Contenuti generati e date delle pagine
         run: node scripts/analisi-2-condivisi.mjs && node scripts/analisi-3-condivisi.mjs && node scripts/algebra-lineare-condivisi.mjs && node scripts/date-pagine.mjs
       - name: Pagine del pezzo ${{ matrix.pezzo }}
-        run: npx astro build
+        run: sudo systemd-run --scope --quiet -p MemoryMax=7500M -p MemorySwapMax=0 -p AllowedCPUs=0-1 --uid=$(id -u) --gid=$(id -g) --setenv=PATH="$PATH" --setenv=HOME="$HOME" --setenv=NODE_OPTIONS="$NODE_OPTIONS" --setenv=FRAMMENTO="$FRAMMENTO" npx astro build
         env:
           FRAMMENTO: ${{ matrix.pezzo }}/${{ env.PEZZI }}
-          NODE_OPTIONS: --max-old-space-size=12288
+          NODE_OPTIONS: --max-old-space-size=6144
       - name: Archivio del pezzo
         run: tar -I 'zstd -T0 -3' -cf pezzo.tar.zst -C dist .
       - uses: actions/upload-artifact@v7.0.2
@@ -64,7 +64,7 @@ jobs:
           compression-level: 0
           retention-days: 1
           if-no-files-found: error
-      - if: matrix.pezzo == 1 && github.event_name == 'push'
+      - if: false
         uses: actions/cache/save@v6.1.0
         with:
           path: |
@@ -119,11 +119,11 @@ jobs:
           restore-keys: immagini-og-v1-
       - name: Vetrine, lingue, immagini di anteprima, mappa del sito
         env:
-          NODE_OPTIONS: --max-old-space-size=8192
-        run: node scripts/vetrine.mjs && node scripts/lingue.mjs && node scripts/immagini-og.mjs && node scripts/sitemap-verificata.mjs
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: sudo systemd-run --scope --quiet -p MemoryMax=7500M -p MemorySwapMax=0 -p AllowedCPUs=0-1 --uid=$(id -u) --gid=$(id -g) --setenv=PATH="$PATH" --setenv=HOME="$HOME" --setenv=NODE_OPTIONS="$NODE_OPTIONS" bash -c 'node scripts/vetrine.mjs && node scripts/lingue.mjs && node scripts/immagini-og.mjs && node scripts/sitemap-verificata.mjs'
       - name: Test sul sito costruito
         run: node --test strumenti/analisi3.test.mjs strumenti/finanziaria.test.mjs strumenti/seo.test.mjs
-      - if: github.event_name == 'push'
+      - if: false
         uses: actions/cache/save@v6.1.0
         with:
           path: node_modules/.astro/og
