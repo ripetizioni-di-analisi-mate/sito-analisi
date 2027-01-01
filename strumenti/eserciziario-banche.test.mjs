@@ -258,3 +258,27 @@ test('Quarto anno · figure, misure cubiche e valori principali',async()=>{
     if(capitolo==='trigonometria')assert.equal(fine('seni'),'n=2');
   }
 });
+
+test('Quinto anno · grafici localizzati, derivata inversa e ottimizzazione',async()=>{
+  for(const [capitolo,id,risultato] of [
+    ['derivate','inversa',"g'(-3)=\\frac{1}{8}"],
+    ['teoremi-calcolo-differenziale','cauchy','c=12'],
+    ['studio-di-funzione','problemi','x=5,\\quad V_{\\max}=2000']
+  ]){
+    const banca=(await import('./eserciziario/corsi/matematica-superiori-5/'+capitolo+'.mjs')).default;
+    const parti=compilaBanca(banca).paragrafi;
+    const figure=parti.flatMap(p=>[...p.gruppi,...p.guide]).map(g=>g.schema).filter(Boolean);
+    assert.ok(new Set(figure.map(s=>s.titolo)).size>=2);
+    for(const s of figure){
+      for(const [lingua,t] of [['it',s.titolo],['en',s.titoloEn],['es',s.titoloEs]]){
+        const html=struttura({...s,spagnolo:lingua==='es'},lingua==='en');
+        assert.ok(t && html.includes('aria-label="'+t+'"') && html.includes('<figcaption>'+t+'</figcaption>'));
+      }
+    }
+    assert.equal(parti.find(p=>p.slug===id).guide.at(-1).passaggi.at(-1),risultato);
+    if(capitolo==='studio-di-funzione'){
+      const passi=parti.find(p=>p.slug==='stazionari').guide.at(-1).passaggi;
+      assert.notEqual(passi[0],passi[1]);
+    }
+  }
+});
