@@ -204,7 +204,7 @@ export const TESTI = {
     comprende: [
       'La teoria completa di ogni argomento della materia, con definizioni, teoremi e dimostrazioni',
       'Tutte le schede di esercizi svolti, con ogni passaggio spiegato',
-      'L’Eserciziario, con più di mille esercizi e i loro risultati (tranne nei test di ingresso e nel semestre filtro)',
+      'L’Eserciziario, con più di mille esercizi e i loro risultati (manca nei test di ingresso e in Fisica del semestre filtro)',
       'Le soluzioni di tutti gli esercizi da fare',
     ],
   },
