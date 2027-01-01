@@ -14,7 +14,7 @@ import { courseUrl } from '../data/stem-usa/catalog.mjs';
 import { usContentCounts } from '../lib/stem-usa-banks';
 import { url } from '../lib/url';
 import { STUDIO_GUIDATO } from '../data/studio-guidato.mjs';
-import { eserciziarioDi, esercizi as eserciziE, nomeEserciziario } from '../lib/eserciziario';
+import { contaEserciziario, nomeEserciziario } from '../lib/eserciziario';
 interface Props { lingua: Lingua; materia: string; usa?: boolean }
 const { lingua, materia, usa = false } = Astro.props;
 const t = T(lingua);
@@ -33,9 +33,11 @@ const hrefDiagnostico = es ? `/${materia}/simulazione?lingua=it#diagnostico` : b
 
 // Tabella «Gratis / Accesso completo» (versione B scelta da Carmine il 16/11/2026), per le materie ordinarie.
 // I numeri si contano dai contenuti, così la tabella segue da sola ogni materia.
-// Eserciziario: è la parte più grande della materia, quindi compare con il numero vero di esercizi.
-const nEserciziario = usa ? 0 : m.argomenti.reduce((n, a) => { const e = eserciziarioDi(materia, a.slug, lingua); return n + (e ? eserciziE(e).length : 0); }, 0);
-const nE = nEserciziario.toLocaleString(en ? 'en' : es ? 'es' : de ? 'de' : 'it', { useGrouping: 'always' });
+// Eserciziario: il numero vero di esercizi; dove nei gruppi cambiano solo i dati si scrive anche quanti sono i problemi.
+const ez = usa ? { n: 0, problemi: 0, serie: false } : contaEserciziario(materia, m.argomenti.map((a) => a.slug), lingua);
+const nEserciziario = ez.n;
+const cifra = (x: number) => x.toLocaleString(en ? 'en' : es ? 'es' : de ? 'de' : 'it', { useGrouping: 'always' });
+const nE = cifra(ez.n), nP = cifra(ez.problemi);
 const tabella = !usa && !scienza && !bocconi;
 const confronto: { voce: string; gratis: string; completo: string; uguale?: boolean }[] = [];
 if (tabella) {
@@ -79,7 +81,11 @@ if (tabella) {
     confronto.push({
       voce: nomeEserciziario(lingua),
       gratis: es ? 'La primera parte de cada tema' : de ? 'Der erste Teil jedes Kapitels' : en ? 'The first part of each chapter' : 'La prima parte di ogni capitolo',
-      completo: es ? `Los ${nE} ejercicios, con los resultados` : de ? `Alle ${nE} Aufgaben mit Ergebnissen` : en ? `All ${nE} exercises, with the results` : `Tutti i ${nE} esercizi, con i risultati`,
+      completo: ez.serie ? (es ? `${nP} problemas, cada uno con varias series de datos: ${nE} ejercicios con los resultados`
+        : de ? `${nP} Aufgabentypen mit jeweils mehreren Datensätzen: ${nE} Aufgaben mit Ergebnissen`
+        : en ? `${nP} problems, each with several sets of data: ${nE} exercises with the results`
+        : `${nP} problemi, ognuno con più serie di dati: ${nE} esercizi con i risultati`)
+        : es ? `Los ${nE} ejercicios, con los resultados` : de ? `Alle ${nE} Aufgaben mit Ergebnissen` : en ? `All ${nE} exercises, with the results` : `Tutti i ${nE} esercizi, con i risultati`,
     });
   }
   if (conSimulazione) confronto.push({
@@ -150,7 +156,7 @@ const invito = es ? {
       {usCounts!.review > 0 && <li><strong>{usCounts!.review} review questions</strong> with explanations</li>}
     </> : <>
       <li set:html={t.includeSoluzioni(dafare)} />
-      {scienza && nEserciziario > 0 && <li><strong>{nE} {es ? 'ejercicios' : de ? 'Aufgaben' : en ? 'exercises' : 'esercizi'}</strong> {es ? 'del cuaderno, con los resultados' : de ? 'in der Aufgabensammlung, mit Ergebnissen' : en ? 'in the workbook, with the results' : 'dell’Eserciziario, con i risultati'}</li>}
+      {scienza && nEserciziario > 0 && <li><strong>{ez.serie ? nP : nE} {ez.serie ? (es ? 'problemas' : de ? 'Aufgabentypen' : en ? 'problems' : 'problemi') : (es ? 'ejercicios' : de ? 'Aufgaben' : en ? 'exercises' : 'esercizi')}</strong> {es ? 'del cuaderno' : de ? 'in der Aufgabensammlung' : en ? 'in the workbook' : 'dell’Eserciziario'}{ez.serie ? (es ? ', con varias series de datos y los resultados' : de ? ', mit mehreren Datensätzen und Ergebnissen' : en ? ', with several sets of data and the results' : ', con più serie di dati e i risultati') : (es ? ', con los resultados' : de ? ', mit Ergebnissen' : en ? ', with the results' : ', con i risultati')}</li>}
       {scienza && <li><strong>{domande} {es ? 'preguntas cronometradas' : de ? "Fragen mit Zeitlimit" : en ? 'timed questions' : 'domande a tempo'}</strong> {es ? 'con explicaciones y un repaso de todos los temas' : de ? "mit Erklärungen und einer Wiederholung aller Themen" : en ? 'with explanations and a review covering all topics' : 'con spiegazione e ripasso su tutti gli argomenti'}</li>}
       {bocconi && <>
         <li><strong>{domande} {es ? 'preguntas cronometradas' : de ? "Fragen mit Zeitlimit" : en ? 'timed questions' : 'domande a tempo'}</strong> {es ? 'con explicaciones' : de ? "mit Erklärungen" : en ? 'with explanations' : 'con spiegazione'}</li>

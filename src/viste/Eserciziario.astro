@@ -11,7 +11,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { argomentoL, materiaL, link } from '../i18n';
 import { testiEserciziario } from '../lib/testi-eserciziario.mjs';
-import { nomeEserciziario, eserciziarioDi, esercizi as tuttiGliEsercizi, parteLibera, origineGuide } from '../lib/eserciziario';
+import { nomeEserciziario, contaEserciziario, eserciziarioDi, esercizi as tuttiGliEsercizi, parteLibera, origineGuide } from '../lib/eserciziario';
 import FiltroLivelli from '../components/FiltroLivelli.astro';
 import TeoriaEsercizio from '../components/TeoriaEsercizio.astro';
 import { nomiLivelli, tacche, type Livello } from '../lib/livelli-esercizi';
@@ -29,6 +29,8 @@ const L = {
   es: { esercizi: 'ejercicios', guide: 'Ejercicios guiados', guida: 'Ejercicio guiado', passi: 'resuelto paso a paso', risultato: 'Resultado' },
 }[lingua];
 const arg = argomentoL(lingua, materia, argomento);
+// Lo legge scripts/vetrine.mjs: dove nei gruppi cambiano solo i dati si conta il numero dei problemi.
+const conto = contaEserciziario(materia, [argomento], lingua);
 const base = `/${materia}/${argomento}`;
 
 // Testo con formule: $$…$$ in riga propria, $…$ nel testo.
@@ -93,7 +95,7 @@ const due = (n: number) => String(n).padStart(2, '0');
   lingua={lingua}
 >
   <h1 class="ez-lettori">{arg.titolo} · {nome}</h1>
-  <div class="ez" data-materia={materia} data-argomento={argomento}>
+  <div class="ez" data-materia={materia} data-argomento={argomento} data-problemi={conto.serie ? conto.problemi : undefined}>
     <FiltroLivelli materia={materia} lingua={lingua} conteggi={conteggi} modo="filtra" contenitore=".ez" />
 
     {dati.paragrafi.map((p, k) => {

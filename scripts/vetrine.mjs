@@ -107,7 +107,7 @@ const LINGUE = [
   { pref: '', sblocca: 'Sblocca ora',
     breve: BREVE_IT, nomi: DATI_IT.titoli, argomenti: DATI_IT.argomenti, fine: 'Fine dell’anteprima gratuita',
     titolo: (n) => (n === 1 ? 'La teoria di questo argomento continua con un altro paragrafo' : `La teoria di questo argomento continua con altri ${n} paragrafi`),
-    resto: (schede, esercizi, eserciziario) => `Nell’accesso completo si trovano anche ${schede === 1 ? 'l’altra scheda svolta' : `le altre ${schede} schede svolte`} di questo argomento${eserciziario ? `, l’Eserciziario con ${eserciziario} esercizi e i loro risultati` : ''} e le soluzioni dei ${esercizi} esercizi da fare.`,
+    resto: (schede, esercizi, eserciziario) => `Nell’accesso completo si trovano anche ${schede === 1 ? 'l’altra scheda svolta' : `le altre ${schede} schede svolte`} di questo argomento${eserciziario ? `, l’Eserciziario con ${eserciziario.problemi ? `${eserciziario.problemi} problemi, ognuno con più serie di dati,` : `${eserciziario.n} esercizi`} e i loro risultati` : ''} e le soluzioni dei ${esercizi} esercizi da fare.`,
     restoAnteprimaUnica: (schede) => `L’accesso completo include ${schede === 1 ? 'la scheda svolta' : `le ${schede} schede svolte`} di questo argomento.`,
     tasto: (nome, prezzo) => `Sblocca ${nome} · ${prezzo} €`,
     gratis: (url) => `Le prime ${SCHEDE_LIBERE} schede svolte di questo argomento sono gratuite e si trovano negli <a href="${url}">esercizi svolti</a>.`,
@@ -134,7 +134,7 @@ const LINGUE = [
   { pref: '/en', sblocca: 'Unlock now',
     breve: BREVE_EN, nomi: DATI_EN.titoli, argomenti: DATI_EN.argomenti, fine: 'End of the free preview',
     titolo: (n) => (n === 1 ? 'The theory of this topic continues with one more section' : `The theory of this topic continues with ${n} more sections`),
-    resto: (schede, esercizi) => `Full access also includes the remaining ${schede} sheet${schede === 1 ? '' : 's'} of worked examples for this topic and solutions to all ${esercizi} practice exercises.`,
+    resto: (schede, esercizi, eserciziario) => `Full access also includes the remaining ${schede} sheet${schede === 1 ? '' : 's'} of worked examples for this topic${eserciziario ? `, the workbook with ${eserciziario.problemi ? `${eserciziario.problemi} problems, each with several sets of data,` : `${eserciziario.n} exercises`} and their results` : ''} and solutions to all ${esercizi} practice exercises.`,
     restoAnteprimaUnica: (schede) => `Full access includes the ${schede === 1 ? 'worked sheet' : `${schede} worked sheets`} for this topic.`,
     tasto: (nome, prezzo) => `Unlock ${nome} · €${prezzo}`,
     gratis: (url) => `Read the first ${SCHEDE_LIBERE} <a href="${url}">sheets of worked examples</a> in this chapter for free.`,
@@ -165,7 +165,7 @@ const LINGUE = [
     }])),
     fine: 'Ende der kostenlosen Vorschau',
     titolo: (n) => n === 1 ? 'Ein weiterer Theorieabschnitt folgt' : `${n} weitere Theorieabschnitte folgen`,
-    resto: () => 'Der Vollzugang umfasst die gesamte Theorie und die Lösungen zu den Übungsaufgaben dieses Themas.',
+    resto: (schede, esercizi, eserciziario) => `Der Vollzugang umfasst die gesamte Theorie${eserciziario ? ', die Aufgabensammlung mit Ergebnissen' : ''} und die Lösungen zu den Übungsaufgaben dieses Themas.`,
     restoAnteprimaUnica: () => 'Mit dem Vollzugang erhältst du alle Lösungsbeispiele zu diesem Thema.',
     tasto: (name, preis) => `${name} für ${preis} € freischalten`,
     gratis: (url) => `Die ersten ${SCHEDE_LIBERE} Aufgabenblätter findest du kostenlos unter <a href="${url}">Aufgaben mit Lösungsweg</a>.`,
@@ -196,7 +196,7 @@ const LINGUE = [
     }])),
     fine: 'Fin de la vista previa gratuita',
     titolo: (n) => n === 1 ? 'Queda un apartado de teoría' : `Quedan ${n} apartados de teoría`,
-    resto: () => 'El acceso completo incluye la teoría de este tema y las soluciones de los ejercicios.',
+    resto: (schede, esercizi, eserciziario) => `El acceso completo incluye la teoría de este tema${eserciziario ? ', el cuaderno de ejercicios con los resultados' : ''} y las soluciones de los ejercicios.`,
     restoAnteprimaUnica: () => 'El acceso completo incluye los ejercicios resueltos de este tema.',
     tasto: (nombre, precio) => `Acceso a ${nombre} por ${precio} €`,
     gratis: (url) => `Puedes consultar gratis las ${SCHEDE_LIBERE} primeras fichas en <a href="${url}">Ejercicios resueltos</a>.`,
@@ -299,8 +299,10 @@ for (L of LINGUE) for (const materia of [...A_PAGAMENTO, ...MATERIE_CON_ACCOUNT]
       const daFare = contaPagine(join(cartella, 'esercizi'));
       const nome = T.breve[materia] || materia;
       const pagEs = join(cartella, 'eserciziario.html');
-      const nEs = existsSync(pagEs) ? (readFileSync(pagEs, 'utf8').match(/<li class="ez-es"/g) || []).length : 0;
-      const resto = anteprimaUnica ? (schede ? T.restoAnteprimaUnica(schede) : '') : T.resto(schede, daFare, nEs);
+      const codEs = existsSync(pagEs) ? readFileSync(pagEs, 'utf8') : '';
+      const nEs = (codEs.match(/<li class="ez-es"/g) || []).length;
+      const ezCap = nEs ? { n: nEs, problemi: Number(codEs.match(/data-problemi="(\d+)"/)?.[1] || 0) } : null;
+      const resto = anteprimaUnica ? (schede ? T.restoAnteprimaUnica(schede) : '') : T.resto(schede, daFare, ezCap);
       const schedeGratis = anteprimaUnica ? linkSchedaGratis
         : nSchede > 0 ? `<p class="velo-gratis">${T.gratis(`${T.pref}/${materia}/${argomento}/esercizi-svolti`)}</p>` : '';
       const invito = `<div class="velo-blocco fine-anteprima"><p class="velo-sopra">${T.fine}</p><p class="velo-titolo">${T.titolo(nascoste)}</p>`

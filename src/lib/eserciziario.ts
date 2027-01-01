@@ -60,6 +60,22 @@ export const haEserciziario = (materia: string, argomento: string, lingua = 'it'
 export const coppieEserciziario = (lingua = 'it') => Object.keys(TUTTI).filter((id) => disponibile(id, lingua)).map((k) => { const [materia, argomento] = k.split('/'); return { materia, argomento }; });
 export const esercizi = (e: Eserciziario) => e.paragrafi.flatMap((p) => p.gruppi.flatMap((g) => g.esercizi));
 
+// Un esercizio ridotto alla sua forma: via i numeri e i segni. Se tutti gli esercizi di un gruppo hanno la stessa forma,
+// il gruppo è un problema solo con più serie di dati.
+const forma = (t: string) => t.replace(/\d+(?:\{,\}\d+|[.,]\d+)?/g, '#').replace(/[+-]/g, '').replace(/#(?=[a-zA-Z\\(])/g, '').replace(/\s+/g, '');
+/**
+ * Quanti esercizi ha l'eserciziario di una materia e quanti problemi diversi. «serie» è vero quando in quasi tutti i
+ * gruppi cambiano soltanto i numeri: dove si compra va scritto, altrimenti il numero degli esercizi promette troppo.
+ */
+export function contaEserciziario(materia: string, argomenti: string[], lingua = 'it') {
+  let n = 0, problemi = 0, soloNumeri = 0;
+  for (const a of argomenti) for (const p of eserciziarioDi(materia, a, lingua)?.paragrafi ?? []) for (const g of p.gruppi) {
+    n += g.esercizi.length; problemi++;
+    if (g.esercizi.length > 1 && new Set(g.esercizi.map((e) => forma(e.t))).size === 1) soloNumeri++;
+  }
+  return { n, problemi, serie: n > 0 && soloNumeri / problemi >= 0.6 };
+}
+
 /** La parte k (da 0) si usa per intero anche senza la materia. */
 export const parteLibera = (k: number) => k < PARTI_LIBERE_ESERCIZIARIO;
 

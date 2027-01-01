@@ -204,7 +204,7 @@ export const TESTI = {
     comprende: [
       'La teoria completa di ogni argomento della materia, con definizioni, teoremi e dimostrazioni',
       'Tutte le schede di esercizi svolti, con ogni passaggio spiegato',
-      'L’Eserciziario, con più di mille esercizi e i loro risultati (manca nei test di ingresso)',
+      'L’Eserciziario, con centinaia di esercizi e i loro risultati (manca in TOLC-S e TIEC)',
       'Le soluzioni di tutti gli esercizi da fare',
     ],
   },
@@ -294,6 +294,7 @@ export const TESTI = {
     comprende: [
       'The complete theory of every topic of the subject, with definitions, theorems and proofs',
       'All sheets of worked examples, with every step explained',
+      'The workbook, with hundreds of exercises and their results (not in TOLC-S and TIEC)',
       'The solutions of all exercises',
     ],
   },
