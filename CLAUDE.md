@@ -1277,11 +1277,5 @@ Frazioni sempre in colonna (anche negli esponenti); connettivi espliciti (quindi
 
 ## Correzioni del giro della squadra (01/01/2027)
 - Riquadro di fine anteprima (`scripts/vetrine.mjs`): contava un paragrafo di troppo e metteva in fondo all'elenco «Continua a studiare», che è il titolo della finestra di invito a iscriversi (`InvitoIscrizione.astro`, dopo `</main>`). Ora si leggono solo i titoli dentro `<main>`. Una finestra nuova con un `<h2 id>` va sempre messa fuori da `<main>`.
-<<<<<<< HEAD
-- `numeri` di `stato.json` (`worker/innovazione.mjs`): aggiunti `personeVerificate` (tabella `presenze`; `visitatori` comprende anche i programmi che leggono il sito), `passiAcquisto` (anteprima aperta, fine anteprima, tasto di acquisto per materia) e `pagineAcquisto`. Prima i PDF dei post riempivano l'elenco e il tasto di acquisto non si vedeva.
-- Prezzi, domanda sulle lingue: aggiunto il tedesco (IT, EN, ES).
-- Rami in attesa della scelta del titolare, da non unire prima: `barra-ricerca-segue` (riga delle sezioni e ricerca che seguono chi legge, lente al telefono) ed `eserciziario-in-vista` (Eserciziario nella tabella di acquisto, nel riquadro di fine anteprima e in Prezzi; solo italiano nel riquadro).
-=======
 - Prezzi, domanda sulle lingue: aggiunto il tedesco (IT, EN, ES).
 - Rami in attesa della scelta del titolare, da non unire prima: `barra-ricerca-segue` (riga delle sezioni e ricerca che seguono chi legge, lente al telefono) ed `eserciziario-in-vista` (Eserciziario nella pagina Sblocca, nel riquadro «Accesso completo», nella fine dell'anteprima e in Prezzi).
->>>>>>> origin/main
