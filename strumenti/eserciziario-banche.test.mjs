@@ -178,3 +178,19 @@ test('Statistica · intervalli, esiti multipli e precisione dei risultati', asyn
   assert.throws(()=>risposta('[I]',[20,10]));
   assert.throws(()=>risposta('s',NaN));
 });
+
+test('Geometria del primo anno · didascalia e nome accessibile delle figure in ogni lingua', async () => {
+  for (const capitolo of ['geometria-piano-triangoli','parallele-e-quadrilateri','dati-e-statistica']) {
+    const banca = (await import('./eserciziario/corsi/matematica-superiori-1/'+capitolo+'.mjs')).default;
+    const parti = compilaBanca(banca).paragrafi;
+    for (const item of parti.flatMap(p=>[...p.gruppi,...p.guide])) {
+      const schema=item.schema;
+      if (capitolo==='dati-e-statistica'&&!schema) continue;
+      assert.ok(schema);
+      for (const [lingua,t] of [['it',schema.titolo],['en',schema.titoloEn],['es',schema.titoloEs]]) {
+        const html=struttura({...schema,spagnolo:lingua==='es'},lingua==='en');
+        assert.ok(t && html.includes('aria-label="'+t+'"') && html.includes('<figcaption>'+t+'</figcaption>'),t);
+      }
+    }
+  }
+});
