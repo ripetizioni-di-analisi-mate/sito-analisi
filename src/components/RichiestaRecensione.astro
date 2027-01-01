@@ -1,0 +1,44 @@
+---
+// Richiesta di recensione privata (Carmine, 01/01/2027): regole e archivio in worker/recensioni.mjs, finestra e cartoncino in
+// src/scripts/recensione/. Solo iscritti, solo su home, pagine delle materie e Account: mai in teoria, quiz, simulazioni e pagamento.
+// Il browser chiede al server al più una volta per periodo (localStorage `recensione-dopo`).
+// Prova, per chi ha fatto l'accesso: ?recensione=finestra oppure ?recensione=cartoncino (l'invio salva davvero).
+---
+<script>
+  import stile from '../scripts/recensione/stile.css?url';
+  const rad = document.documentElement;
+  const percorso = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  const lingua = /^(en|es)$/.test(rad.lang) ? rad.lang : 'it';
+  const leggi = (d: () => Storage, k: string) => { try { return d().getItem(k); } catch { return null; } };
+  const ricorda = (dopo?: number) => { try { if (dopo) localStorage.setItem('recensione-dopo', String(dopo)); } catch { /* senza memoria decide il server */ } };
+  const carica = async () => {
+    const foglio = new Promise<void>((fatto) => {
+      const l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = stile;
+      l.onload = l.onerror = () => fatto();
+      document.head.append(l);
+    });
+    const [m] = await Promise.all([import('../scripts/recensione/recensione.mjs'), foglio]);
+    return m;
+  };
+  const prova = new URLSearchParams(location.search).get('recensione');
+  const adatta = /^\/(?:(?:en|es)(?:\/account)?|account)?$/.test(percorso) || document.querySelector('[data-programma-materia]');
+  // Il tutorial viene prima: chi deve ancora vederlo non riceve la richiesta nella stessa visita.
+  const tutorial = leggi(() => sessionStorage, 'tutorial-sito') || (!rad.dataset.materie && !leggi(() => localStorage, 'tutorial-visto'));
+  if (rad.classList.contains('collegato')) {
+    if (prova === 'finestra' || prova === 'cartoncino') void carica().then((m) => m.apri(prova, { lingua, ricorda, prova: true }));
+    else if (adatta && !tutorial && !rad.dataset.demoFinite && Number(leggi(() => localStorage, 'recensione-dopo') || 0) < Date.now()) {
+      const scrive = () => document.activeElement?.matches('input, textarea, select, [contenteditable]');
+      const tenta = async () => {
+        // Mai sopra un'altra finestra, la scelta sui cookie, un avviso o mentre si scrive.
+        if (document.hidden || rad.classList.contains('con-consenso') || scrive()
+          || document.querySelector('dialog[open], .avviso-premio:not([hidden]), .avviso-duello:not([hidden]), .pannello-livello:not([hidden])')) return void setTimeout(tenta, 2000);
+        const m = await carica();
+        const r = await m.manda({ azione: 'chiedi' }).then((x: Response) => (x.ok ? x.json() : null));
+        ricorda(r?.dopo);
+        if (r?.modo) m.apri(r.modo, { lingua, ricorda });
+      };
+      setTimeout(() => void tenta().catch(() => {}), 4000);
+    }
+  }
+</script>

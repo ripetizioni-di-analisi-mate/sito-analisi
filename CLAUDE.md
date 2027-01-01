@@ -1246,3 +1246,11 @@ Frazioni sempre in colonna (anche negli esponenti); connettivi espliciti (quindi
 - Corretto nello stesso giorno: la linguetta «Messaggi» restava su «Caricamento…» dal 31/12 (chiamata a `contaRisposte`, tolta con le conversazioni; ora `segnaPosta`).
 - Pagine della privacy **non aggiornate**: manca una riga sugli auguri (da far verificare a un professionista).
 - Prove: `npm run test:saluto`.
+
+## Recensioni private degli studenti (01/01/2027, richiesta di Carmine: «raccolte in un opportuno spazio nella dashboard», non pubblicate)
+- Scelta fra A finestra al centro, B cartoncino, C riga nella pagina: **A la prima volta, B le volte dopo**. Voto da 1 a 5 stelle, commento, uno solo dei due oppure niente. **Nessuna scritta su chi legge la recensione** (Carmine ha fatto togliere «La legge solo Carmine»).
+- **Quando compare** (regole proposte da Claude, `REGOLE` in `worker/recensioni.mjs`): iscritti con almeno 3 giorni diversi di studio (tabella `studio`), dopo 4 secondi, solo su home, pagine delle materie e Account (IT, EN, ES). Chiusa: torna dopo 14 giorni. Risposta inviata: dopo 60 giorni. Mai sopra un'altra finestra, il tutorial o la scelta sui cookie. Decide il server; il browser ricorda la data in localStorage `recensione-dopo`.
+- Codice: `worker/recensioni.mjs` (tabelle `recensioni` e `recensioni_inviti`, rotte DO `/rec-*`, `/api/recensione`, `/admin/recensioni`), `src/components/RichiestaRecensione.astro`, `src/scripts/recensione/`, testi in `src/data/recensione-testi.mjs`. Al massimo 3 recensioni al giorno per account.
+- Dashboard → «Recensioni» (`recensioni()` in `worker/admin.mjs`): numero da leggere nella barra, voto medio, stelle e filtri, «Letta», «Elimina», «Rispondi» (una email per recensione, da `carmine@…`; se lo studente risponde arriva in «Email e risposte»).
+- Prova con l'accesso fatto: `?recensione=finestra` o `?recensione=cartoncino` (non conta nelle chiusure, ma l'invio salva davvero). Test: `npm run test:recensioni`.
+- Privacy IT, EN ed ES: paragrafo «Recensioni» (da far verificare a un professionista).

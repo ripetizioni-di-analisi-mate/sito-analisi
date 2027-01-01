@@ -66,6 +66,7 @@ import { creaTabelleRegali, archivioRegali, gestisciRegali } from './regali.mjs'
 import { creaTabelleDemo, archivioDemo, demoDi, datiDemo, materieProprie, attributiDemo } from './demo.mjs';
 import { creaTabelleEntrateEsterne, archivioEntrateEsterne, datiEntrateEsterne, gestisciEntrateEsterne, riceviEmailOrdini } from './entrate-esterne.mjs';
 import { creaTabelleRisposte, archivioRisposte, gestisciRisposte, perLeRisposte, riceviRisposta } from './saluto-iscritti.mjs';
+import { creaTabelleRecensioni, archivioRecensioni, gestisciRecensioni } from './recensioni.mjs';
 import { gestisciProvaSemrush } from './prova-semrush.mjs';
 import { creaTabellePacchetti, archivioPacchetti, completaPacchetto } from './pacchetti.mjs';
 import { creaTabelleStripeDigitale, archivioStripeDigitale, gestisciAcquisti, eventoDigitale, recuperaOrdiniDigitali } from './stripe-digitale.mjs';
@@ -270,6 +271,8 @@ export class Archivio {
     creaTabelleEntrateEsterne(this.sql);
     // risposte degli studenti al saluto di Carmine ai nuovi iscritti (worker/saluto-iscritti.mjs)
     creaTabelleRisposte(this.sql);
+    // recensioni private degli studenti (worker/recensioni.mjs)
+    creaTabelleRecensioni(this.sql);
     // PDF dei post di Instagram presi con il solo account gratuito (worker/pdf-post.mjs)
     creaTabellePdfPost(this.sql);
     creaTabellePostvendita(this.sql);
@@ -341,6 +344,7 @@ export class Archivio {
     if (pathname.startsWith('/pdfpost-')) { const r = archivioPdfPost(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/ee-')) { const r = archivioEntrateEsterne(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/saluto-')) { const r = archivioRisposte(this, pathname, c); if (r) return Response.json(r); }
+    if (pathname.startsWith('/rec-')) { const r = archivioRecensioni(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/bv-')) { const r = archivioBenvenuto(this, pathname, c); if (r) return Response.json(r); }
     if (pathname.startsWith('/pac-')) return Response.json(archivioPacchetti(this, pathname, c));
     if (pathname.startsWith('/sfi-')) { const r = archivioSfide(this, pathname, c); if (r) return Response.json(r); }
@@ -1194,6 +1198,9 @@ export default {
       const r = await gestisciRisposte(req, env, p, { aDO, leggiCookie, leggiToken });
       if (r) return r;
     }
+
+    // Recensioni private: richiesta allo studente e lettura in dashboard (worker/recensioni.mjs)
+    if (p === '/api/recensione' || p === '/admin/recensioni') return gestisciRecensioni(req, env, p, { aDO, leggiCookie, leggiToken, utenteCollegato });
 
     // Prova del collegamento con Instagram per i PDF dei post (worker/pdf-post.mjs): solo dalla dashboard
     if (p === '/admin/instagram') {
