@@ -6,11 +6,12 @@
 // 03/11 (SEO internazionale): la stessa riga anche nella home inglese, con le pagine gratuite tradotte.
 // 04/11: tolto il glossario (richiesta di Carmine).
 // 19/11: in testa gli esercizi svolti gratuiti di Analisi 1, prima linkati dalla frase introduttiva della home, tolta (richiesta di Carmine).
-import type { Lingua } from '../i18n';
+import { link, type Lingua } from '../i18n';
 import { url } from '../lib/url';
 import { percorsoRaccolta, raccolteSvolti } from '../lib/raccolte-svolti';
 const { lingua = 'it', usa = false } = Astro.props as { lingua?: Lingua; usa?: boolean };
-const raccoltaAnalisi = !usa && (lingua === 'it' || lingua === 'en') && (await raccolteSvolti(lingua)).has('analisi-1');
+const raccoltaAnalisi = !usa && lingua !== 'fr' && (await raccolteSvolti(lingua)).has('analisi-1');
+const gratis = lingua === 'de' ? 'Kostenlos' : lingua === 'en' ? 'Free' : 'Gratis';
 const voci = usa ? [
   { href: url('/us/calculus-1#course-practice'), titolo: 'Timed questions' },
   { href: url('/us/calculus-1/practice-exam'), titolo: 'Exam simulations' },
@@ -18,19 +19,26 @@ const voci = usa ? [
   { href: '/fr/matematica-da-zero', titolo: 'Les bases des mathématiques' },
   { href: '/fr/fisica-zero', titolo: 'Les bases de la physique' },
 ] : lingua === 'es' ? [
+  ...(raccoltaAnalisi ? [{ href: link(lingua, percorsoRaccolta('analisi-1')), titolo: 'Ejercicios resueltos de Análisis 1' }] : []),
   { href: '/es/matematica-da-zero', titolo: 'Matemáticas desde cero' },
   { href: '/es/fisica-zero', titolo: 'Física desde cero' },
   { href: '/es/formulari', titolo: 'Formularios' },
   { href: '/es/domande-a-tempo', titolo: 'Preguntas cronometradas' },
+  { href: '/es/concorsi/simulazione', titolo: 'Simulacro de oposiciones' },
 ] : lingua === 'de' ? [
+  ...(raccoltaAnalisi ? [{ href: link(lingua, percorsoRaccolta('analisi-1')), titolo: 'Lösungsbeispiele zu Analysis I' }] : []),
   { href: '/de/matematica-da-zero', titolo: 'Mathematik von Grund auf' },
   { href: '/de/fisica-zero', titolo: 'Physik von Grund auf' },
   { href: '/de/formulari', titolo: 'Formelsammlungen' },
   { href: '/de/domande-a-tempo', titolo: 'Fragen auf Zeit' },
+  { href: '/de/concorsi/simulazione', titolo: 'Auswahltest üben' },
 ] : lingua === 'en' ? [
-  ...(raccoltaAnalisi ? [{ href: '/en' + percorsoRaccolta('analisi-1'), titolo: 'Calculus 1 worked examples' }] : []),
+  ...(raccoltaAnalisi ? [{ href: link(lingua, percorsoRaccolta('analisi-1')), titolo: 'Calculus 1 worked examples' }] : []),
+  { href: '/en/matematica-da-zero', titolo: 'Maths from scratch' },
+  { href: '/en/fisica-zero', titolo: 'Physics from scratch' },
   { href: '/en/domande-a-tempo', titolo: 'Timed questions' },
   { href: '/en/formulari', titolo: 'Formula sheets' },
+  { href: '/en/concorsi/simulazione', titolo: 'Civil service practice test' },
 ] : [
   ...(raccoltaAnalisi ? [{ href: percorsoRaccolta('analisi-1'), titolo: 'Esercizi svolti di Analisi 1' }] : []),
   { href: '/domande-a-tempo', titolo: 'Domande a tempo' },
@@ -43,5 +51,5 @@ const voci = usa ? [
 ---
 <p class="gratis-c">
   <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="7" width="15" height="3.5" rx="0.8"/><path d="M4 10.5V17h12v-6.5M10 7v10M10 7c-1.2-2.8-5-3.3-5-1.2C5 7 8 7 10 7Zm0 0c1.2-2.8 5-3.3 5-1.2C15 7 12 7 10 7Z"/></svg>
-  <span><b>{lingua === 'de' ? 'Kostenlos' : lingua === 'en' ? 'Free' : 'Gratis'}</b>: {voci.map((v, i) => <>{i > 0 && ' · '}<a href={v.href}>{v.titolo}</a></>)}</span>
+  <span><b>{!usa && lingua !== 'fr' ? <a href={link(lingua, '/gratis')}>{gratis}</a> : gratis}</b>{lingua === 'fr' ? ': ' : ' · '}{voci.map((v, i) => <>{i > 0 && ' · '}<a href={v.href}>{v.titolo}</a></>)}</span>
 </p>

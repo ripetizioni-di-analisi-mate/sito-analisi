@@ -1,14 +1,23 @@
 ---
 // Riquadro dei pacchetti in home: riga bronzo «Studia di più, spendi meno».
 // Lo «scaffale» (14/11/2026) è stato tolto la sera stessa: attirava troppo l'attenzione (Carmine).
+import { link, type Lingua } from '../i18n';
+interface Props { lingua: Exclude<Lingua, 'fr'> }
+const { lingua } = Astro.props;
+const [titolo, pulsante] = {
+  it: ['Studia di più, spendi meno.', 'Scopri pacchetti e sconti'],
+  en: ['Study more for less.', 'Explore bundles and discounts'],
+  de: ['Mehr lernen, weniger zahlen.', 'Pakete und Rabatte ansehen'],
+  es: ['Estudia más por menos.', 'Ver paquetes y descuentos'],
+}[lingua];
 ---
-<a class="pacchetti-home" href="/pacchetti" data-sconto-bronzo>
+<a class="pacchetti-home" href={link(lingua, '/pacchetti')} data-sconto-bronzo>
   <span class="pacchetti-icona" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h8l10 10-7 7L3 10V4Z"/><circle cx="7.5" cy="8" r="1"/></svg>
   </span>
   <span class="pacchetti-testo">
-    <strong data-luccichio-bronzo>Studia di più, spendi meno.</strong>
-    <span data-luccichio-bronzo>Scopri pacchetti e sconti</span>
+    <strong data-luccichio-bronzo>{titolo}</strong>
+    <span data-luccichio-bronzo>{pulsante}</span>
   </span>
   <span class="pacchetti-freccia" aria-hidden="true">→</span>
 </a>

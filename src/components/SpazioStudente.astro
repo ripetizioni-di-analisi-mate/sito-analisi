@@ -10,12 +10,13 @@ import RadarStudente from './RadarStudente.astro';
 interface Props { lingua: Lingua }
 const { lingua } = Astro.props;
 const de = lingua === 'de';
+const es = lingua === 'es';
 const en = lingua === 'en';
 ---
 <section class="spazio-studente" data-solo-sessione data-nosnippet aria-labelledby="ss-saluto">
   <div class="ss-copertina">
     <div class="ss-dati">
-      <h2 class="ss-saluto" id="ss-saluto">{de ? 'Hallo, ' : en ? 'Hi, ' : 'Ciao, '}<span class="ss-nome"></span>.</h2>
+      <h2 class="ss-saluto" id="ss-saluto">{de ? 'Hallo, ' : es ? 'Hola, ' : en ? 'Hi, ' : 'Ciao, '}<span class="ss-nome"></span>.</h2>
       <p class="ss-titolo"><span class="ss-fascia"></span></p>
       <p class="ss-motto"><span class="ss-frase"></span></p>
       <div class="ss-cammino">
@@ -29,40 +30,44 @@ const en = lingua === 'en';
   </div>
   <a class="ss-continua" href={link(lingua, '/domande-a-tempo')}>
     <span class="ss-c-testo">
-      <small class="ss-c-su">{de ? 'Zum Einstieg' : en ? 'To get started' : 'Per cominciare'}</small>
-      <strong class="ss-c-titolo">{de ? 'Thema wählen und beginnen' : en ? 'Choose a topic and start' : 'Scegli un argomento e inizia'}</strong>
+      <small class="ss-c-su">{de ? 'Zum Einstieg' : es ? 'Para empezar' : en ? 'To get started' : 'Per cominciare'}</small>
+      <strong class="ss-c-titolo">{de ? 'Thema wählen und beginnen' : es ? 'Elige un tema para empezar' : en ? 'Choose a topic and start' : 'Scegli un argomento e inizia'}</strong>
       <span class="ss-c-dove" hidden></span>
     </span>
     <span class="ss-c-tasto" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></span>
   </a>
   <RadarStudente lingua={lingua} />
 </section>
+<style>
+  .ss-esame { max-width:calc(100% - 2.4rem); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ss-titolo, .ss-motto { overflow-wrap:anywhere; }
+</style>
 <script>
   import { caricaPercorsoStudio, leggiCatalogoStudio, prossimaAttivita, ultimaSessioneStudio } from '../lib/percorso-studio.mjs';
   (async () => {
-    const de = document.documentElement.lang === 'de';
-    const en = document.documentElement.lang === 'en';
-    const pref = de ? '/de' : en ? '/en' : '';
+    const lingua = document.documentElement.lang;
+    const de = lingua === 'de', en = lingua === 'en', sp = lingua === 'es';
+    const pref = de || en || sp ? '/' + lingua : '';
     const box = document.querySelector<HTMLElement>('.spazio-studente');
     if (!box || !document.documentElement.classList.contains('collegato')) return;
     const q = (s: string) => box.querySelector<HTMLElement>(s)!;
-    const d = await caricaPercorsoStudio(de ? 'de' : en ? 'en' : 'it');
+    const d = await caricaPercorsoStudio(lingua);
     if (!d) return;
     const catalogo = leggiCatalogoStudio();
-    const ultima = ultimaSessioneStudio(d.sessioni, catalogo, de ? 'de' : en ? 'en' : 'it');
+    const ultima = ultimaSessioneStudio(d.sessioni, catalogo, lingua);
     const c = q('.ss-continua') as HTMLAnchorElement;
     if (ultima) {
       // Ultimo argomento studiato: «Continua da qui», titolo dell'argomento, materia e sezione.
       c.href = ultima.href;
-      q('.ss-c-su').textContent = de ? 'Hier weiterlernen' : en ? 'Continue from here' : 'Continua da qui';
+      q('.ss-c-su').textContent = de ? 'Hier weiterlernen' : sp ? 'Continúa desde aquí' : en ? 'Continue from here' : 'Continua da qui';
       q('.ss-c-titolo').textContent = ultima.titolo;
-      const sezione = ultima.href === ultima.domande ? (de ? 'Fragen auf Zeit' : en ? 'Timed questions' : 'Domande a tempo') : (de ? 'Theorie' : en ? 'Theory' : 'Teoria');
+      const sezione = ultima.href === ultima.domande ? (de ? 'Fragen auf Zeit' : sp ? 'Preguntas cronometradas' : en ? 'Timed questions' : 'Domande a tempo') : (de ? 'Theorie' : sp ? 'Teoría' : en ? 'Theory' : 'Teoria');
       const dove = q('.ss-c-dove');
       dove.textContent = ultima.materia && ultima.materia !== ultima.titolo ? `${ultima.materia} · ${sezione}` : sezione;
       dove.hidden = false;
     } else {
       // Studente nuovo: la prossima attività (obiettivo della settimana o scelta di un argomento).
-      const attivita = prossimaAttivita(d, catalogo, de ? 'de' : en ? 'en' : 'it');
+      const attivita = prossimaAttivita(d, catalogo, lingua);
       c.href = attivita.href;
       q('.ss-c-titolo').textContent = attivita.testo;
     }
@@ -73,9 +78,10 @@ const en = lingua === 'en';
       const giorno = new Date(esame.data + 'T12:00:00');
       const n = Math.round((giorno.getTime() - new Date().setHours(12, 0, 0, 0)) / 86400000);
       if (n >= 0) {
-        es.querySelector('.ss-es-giorni')!.textContent = n > 1 ? (de ? `${n} Tage` : en ? `${n} days` : `${n} giorni`) : n === 1 ? (de ? 'Morgen' : en ? 'Tomorrow' : 'Domani') : (de ? 'Heute' : en ? 'Today' : 'Oggi');
-        es.querySelector('.ss-es-materia')!.textContent = n > 1 ? (de ? `bis zur Prüfung in „${esame.titolo}“` : en ? `to your ${esame.titolo} exam` : `all’esame di ${esame.titolo}`) : (de ? `Prüfung in „${esame.titolo}“` : en ? `${esame.titolo} exam` : `l’esame di ${esame.titolo}`);
-        es.title = `${esame.titolo} · ${giorno.toLocaleDateString(de ? 'de' : en ? 'en' : 'it', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`;
+        const titolo = catalogo[esame.materia]?.titolo || esame.titolo;
+        es.querySelector('.ss-es-giorni')!.textContent = n > 1 ? (de ? `${n} Tage` : sp ? `${n} días` : en ? `${n} days` : `${n} giorni`) : n === 1 ? (de ? 'Morgen' : sp ? 'Mañana' : en ? 'Tomorrow' : 'Domani') : (de ? 'Heute' : sp ? 'Hoy' : en ? 'Today' : 'Oggi');
+        es.querySelector('.ss-es-materia')!.textContent = n > 1 ? (de ? `bis zur Prüfung in „${titolo}“` : sp ? `para el examen de ${titolo}` : en ? `to your ${titolo} exam` : `all’esame di ${titolo}`) : (de ? `Prüfung in „${titolo}“` : sp ? `examen de ${titolo}` : en ? `${titolo} exam` : `l’esame di ${titolo}`);
+        es.title = `${titolo} · ${giorno.toLocaleDateString(lingua, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`;
         es.href = `${pref}/${esame.materia}`;
         es.hidden = false;
         box.classList.add('con-esame');

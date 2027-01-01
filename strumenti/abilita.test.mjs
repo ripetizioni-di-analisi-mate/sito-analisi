@@ -253,3 +253,39 @@ test('Carta mantiene la legenda per materie ridotte e protegge le etichette', ()
   assert.equal((ridotta.match(/class="hx-voce"/g) || []).length, 3);
   assert.doesNotMatch(ridotta, /NaN|undefined|Infinity/);
 });
+
+for (const [lingua, nome, abilita, argomenti, velocita, sblocca] of [
+  ['it', 'Limiti', 'Abilità', 'Argomenti', 'Velocità', 'Sblocca'],
+  ['en', 'Limits', 'Skills', 'Topics', 'Speed', 'Unlock'],
+  ['es', 'Límites', 'Habilidades', 'Temas', 'Rapidez', 'Desbloquear'],
+  ['de', 'Grenzwerte', 'Kompetenzen', 'Themen', 'Tempo', 'Freischalten'],
+]) {
+  test(`Esagono in ${lingua} · tab, sei dettagli, collegamenti e accesso`, () => {
+    const pref = lingua === 'it' ? '' : '/' + lingua;
+    const base = pref + '/analisi-1';
+    const materia = { ...MATERIA, pd: pref, a: MATERIA.a.map((a) => ({ ...a, b: a.s === 'limiti' ? nome : a.b })) };
+    const dati = { ...opzioni, lingua, materia };
+    const html = carta(dati);
+    assert.ok(html.includes('aria-label="' + abilita + ' · '));
+    assert.ok(html.includes('aria-label="' + velocita + ' 20%"'));
+    assert.equal((html.match(/class="hx-num"/g) || []).length, 6);
+    for (const [scelta, sezione] of Object.entries({
+      teoria: 'teoria', svolti: 'esercizi-svolti', dafare: 'esercizi',
+      velocita: 'domande', precisione: 'domande', costanza: '',
+    })) {
+      const m = modelloCarta({ ...dati, scelta });
+      assert.ok(m.dettaglio);
+      assert.ok(m.href.startsWith(base));
+      assert.ok(m.href.endsWith(sezione ? '/' + sezione : base));
+      assert.doesNotMatch(carta({ ...dati, scelta }), /NaN|undefined|Infinity/);
+    }
+    const temi = { ...dati, scheda: 'argomenti', scelta: 'limiti' };
+    assert.equal(modelloCarta(temi).t.argomenti, argomenti);
+    assert.ok(modelloCarta(temi).titolo.startsWith(nome + ' · '));
+    assert.equal(modelloCarta(temi).href, base + '/limiti/teoria');
+    const chiusa = { ...dati, bloccata: true, scelta: 'velocita' };
+    assert.equal(modelloCarta(chiusa).link, sblocca);
+    assert.equal(modelloCarta(chiusa).href, base + '/sblocca');
+    assert.doesNotMatch(carta(chiusa), /role="button"/);
+  });
+}

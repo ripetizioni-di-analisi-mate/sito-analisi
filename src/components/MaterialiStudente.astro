@@ -1,10 +1,16 @@
 ---
 import { materieL, link, type Lingua } from '../i18n';
 import { VIDEOCORSI, chiaveVideo } from '../data/videocorsi';
+import { NOMI_VIDEO_DE } from '../data/offerte-de.mjs';
+import { NOMI_VIDEO_ES } from '../data/offerte-es.mjs';
+import { NOMI_VIDEO_EN } from '../data/offerte-en.mjs';
 const { lingua } = Astro.props as { lingua: Lingua };
-const en = lingua === 'en';
+const t = (it: string, en: string, es: string, de: string) => lingua === 'de' ? de : lingua === 'es' ? es : lingua === 'en' ? en : it;
+const studia = t('Studia', 'Study', 'Estudiar', 'Lernen');
+const nomi: Record<string, string> = lingua === 'de' ? NOMI_VIDEO_DE : lingua === 'es' ? NOMI_VIDEO_ES : lingua === 'en' ? NOMI_VIDEO_EN : {};
+const apri = t('Apri i video', 'Open videos', 'Ver vídeos', 'Videos ansehen');
 const materie = materieL(lingua).filter((m) => m.attiva && m.prezzo);
-const video = en ? [] : VIDEOCORSI;
+const video = VIDEOCORSI.map((v) => ({ ...v, titolo: nomi[v.slug] || v.titolo }));
 const regole = [
   ...materie.map((m) => `html[data-materie~="${m.slug}"] .materiali-studente{display:block}html[data-materie~="${m.slug}"] .ms-materia-${m.slug}{display:flex}`),
   ...video.map((v) => `html[data-materie~="${chiaveVideo(v.slug)}"] .materiali-studente{display:block}html[data-materie~="${chiaveVideo(v.slug)}"] .ms-video-${v.slug}{display:flex}`),
@@ -12,29 +18,29 @@ const regole = [
 ---
 <style is:inline data-solo-sessione set:html={regole}></style>
 <section class="materiali-studente" data-solo-sessione data-nosnippet aria-labelledby="ms-titolo">
-  <div class="ms-testa"><h2 id="ms-titolo">{en ? 'Your study materials' : 'I tuoi materiali'}</h2><a href="#materie-home">{en ? 'All subjects' : 'Tutte le materie'} <span aria-hidden="true">→</span></a></div>
+  <div class="ms-testa"><h2 id="ms-titolo">{t('I tuoi materiali', 'Your study materials', 'Tus materiales', 'Deine Lernmaterialien')}</h2><a href="#materie-home">{t('Tutte le materie', 'All subjects', 'Todas las asignaturas', 'Alle Fächer')} <span aria-hidden="true">→</span></a></div>
   <ul>
     {materie.map((m) => <li class={`ms-materia-${m.slug}`} style={`--materia: ${m.colore}`}>
       <span class="ms-punto" aria-hidden="true"></span>
-      <div><h3>{m.titolo}</h3><p>{en ? 'Theory and exercises · Full access' : 'Teoria ed esercizi · Accesso completo'}</p></div>
-      <a href={link(lingua, `/${m.slug}`)} aria-label={`${en ? 'Study' : 'Studia'} ${m.titolo}`}>{en ? 'Study' : 'Studia'} <span aria-hidden="true">→</span></a>
+      <div><h3>{m.titolo}</h3><p>{t('Teoria ed esercizi · Accesso completo', 'Theory and exercises · Full access', 'Teoría y ejercicios · Acceso completo', 'Theorie und Übungen · Vollzugang')}</p></div>
+      <a href={link(lingua, `/${m.slug}`)} aria-label={`${studia} · ${m.titolo}`}>{studia} <span aria-hidden="true">→</span></a>
     </li>)}
     {video.map((v) => <li class={`ms-video-${v.slug}`} style="--materia: var(--video)">
-      <span class="ms-punto" aria-hidden="true"></span><div><h3>{v.titolo}</h3><p>{v.lezioni} lezioni registrate con PDF</p></div>
-      <a href="/account#videocorsi" aria-label={`Apri ${v.titolo}`}>Apri i video <span aria-hidden="true">→</span></a>
+      <span class="ms-punto" aria-hidden="true"></span><div><h3>{v.titolo}</h3><p>{v.lezioni} {t('lezioni registrate con PDF', 'recorded lessons with PDFs (in Italian)', 'clases grabadas con PDF (en italiano)', 'Videolektionen mit PDF (auf Italienisch)')}</p></div>
+      <a href={link(lingua, '/account') + '#videocorsi'} aria-label={`${apri} · ${v.titolo}`}>{apri} <span aria-hidden="true">→</span></a>
     </li>)}
   </ul>
 </section>
 <style>
   /* Righe sottili senza riquadro (08/11, con lo spazio personale «Copertina»). */
   .materiali-studente{display:none;margin:1.9rem 0 1.8rem;font-family:var(--ui)}
-  .ms-testa{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.6rem}
+  .ms-testa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.35rem 1rem;margin-bottom:.6rem}
   .ms-testa h2{margin:0;font:600 1.15rem var(--titoli);color:var(--inchiostro)}
   .ms-testa>a{font-size:.9rem;white-space:nowrap}
   ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--riga)}
   li{display:none;align-items:center;gap:.75rem;padding:.8rem .1rem;border-bottom:1px solid var(--riga)}
   .ms-punto{width:.55rem;height:.55rem;border-radius:50%;background:var(--materia);flex:none}
-  li>div{flex:1;min-width:0}h3{font:600 1rem var(--ui);margin:0 0 .1rem}p{font-size:.82rem;color:var(--inchiostro-2);margin:0}
+  li>div{flex:1;min-width:0;overflow-wrap:anywhere}h3{font:600 1rem var(--ui);margin:0 0 .1rem}p{font-size:.82rem;color:var(--inchiostro-2);margin:0}
   li>a{font:600 .9rem var(--ui);white-space:nowrap;text-decoration:none;color:var(--azione)}
   a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--accento);outline-offset:3px}
   /* Tutta la riga è cliccabile (15/11): il link «Studia» si estende sull'intera riga. */

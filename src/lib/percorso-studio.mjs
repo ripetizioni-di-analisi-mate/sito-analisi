@@ -69,7 +69,7 @@ export function destinazioneSessione(sessione, catalogo, lingua = 'it') {
 
 export function destinazioneObiettivo(obiettivo, catalogo, lingua = 'it') {
   if (!obiettivo || obiettivo.completato || typeof obiettivo.link !== 'string') return null;
-  const parti = obiettivo.link.match(/^\/(?:(?:en|de)\/)?([a-z0-9-]+)\/([a-z0-9-]+)\/domande$/);
+  const parti = obiettivo.link.match(/^\/(?:(?:en|de|es)\/)?([a-z0-9-]+)\/([a-z0-9-]+)\/domande$/);
   if (!parti) return null;
   return destinazioneSessione({ materia: parti[1], argomento: parti[2] }, catalogo, lingua)?.domande || null;
 }
@@ -77,7 +77,8 @@ export function destinazioneObiettivo(obiettivo, catalogo, lingua = 'it') {
 export function ultimaSessioneStudio(sessioni, catalogo, lingua = 'it') {
   for (const s of sessioni || []) {
     const destinazione = destinazioneSessione(s, catalogo, lingua);
-    if (destinazione) return destinazione;
+    if (destinazione) return s.risposte > 0 && destinazione.domande
+      ? { ...destinazione, href: destinazione.domande } : destinazione;
   }
   return null;
 }

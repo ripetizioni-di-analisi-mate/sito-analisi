@@ -4,7 +4,7 @@ import InvitaAmico from '../components/InvitaAmico.astro';
 import ScontoIscrizione from '../components/ScontoIscrizione.astro';
 import CorsoDalVivo from '../components/CorsoDalVivo.astro';
 import OrientamentoAccount from '../components/OrientamentoAccount.astro';
-import { materieL, testiJs, T, prefisso, type Lingua } from '../i18n';
+import { link, materieL, testiJs, T, prefisso, type Lingua } from '../i18n';
 import { usaProducts } from '../data/stem-usa/pricing';
 import { courseUrl } from '../data/stem-usa/catalog.mjs';
 import { accountTesti } from '../lib/account-testi.mjs';
@@ -69,10 +69,13 @@ const configurazione = JSON.stringify({ lingua, pref, materie, js }).replace(/</
             <div><strong id="exp-accumulata"></strong><span>{fr ? 'Expérience' : es ? 'Experiencia' : de ? 'Erfahrung' : en ? 'Experience' : 'Esperienza'}</span></div>
             <div><strong id="giorni-esame"></strong><span id="esame-etichetta"></span></div>
           </div>
-          {de && <p class="account-nota"><a href="/de/lega">Liga der Woche</a> · <a href="/de/duelli">Duelle</a> · <a href="/de/livelli-e-punti">Stufen und Punkte</a></p>}
-          {en && <p class="account-nota"><a href="/en/lega">Weekly league</a> · <a href="/en/duelli">Duels</a> · <a href="/en/livelli-e-punti">Levels and points</a></p>}
-          {es && <p class="account-nota"><a href="/es/lega">Liga semanal</a> · <a href="/es/duelli">Duelos</a> · <a href="/es/livelli-e-punti">Niveles y puntos</a></p>}
         </div>
+        {!fr && <p class="account-nota">
+          <a href={link(lingua, '/') + '#abilita'}>{de ? 'Kompetenzen und Themen' : es ? 'Habilidades y temas' : en ? 'Skills and topics' : 'Abilità e argomenti'}</a> ·
+          <a href={link(lingua, '/duelli')}>{de ? 'Duelle' : es ? 'Duelos' : en ? 'Duels' : 'Duelli'}</a> ·
+          <a href={link(lingua, '/lega')}>{de ? 'Wochenliga' : es ? 'Liga semanal' : en ? 'Weekly league' : 'Lega della settimana'}</a> ·
+          <a href={link(lingua, '/livelli-e-punti')}>{de ? 'Stufen und Punkte' : es ? 'Niveles y puntos' : en ? 'Levels and points' : 'Livelli e punti'}</a>
+        </p>}
       </section>
 
       <section id="impostazioni-account" class="ac-sezione" aria-labelledby="titolo-impostazioni">

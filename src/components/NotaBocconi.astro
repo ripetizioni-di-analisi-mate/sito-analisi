@@ -2,17 +2,20 @@
 import { BOCCONI } from '../data/bocconi.mjs';
 import { link } from '../i18n';
 import { nomiAllenamento } from '../lib/allenamento.mjs';
-interface Props { lingua: 'it' | 'en' | 'de' }
+interface Props { lingua: 'it' | 'en' | 'es' | 'de' }
 const { lingua } = Astro.props;
 const en = lingua === 'en';
+const es = lingua === 'es';
 const prove = `/${BOCCONI.slug}/simulazione`;
 const { diagnostico, simulazione } = nomiAllenamento(BOCCONI, lingua);
 ---
 <section class="bocconi-prove" aria-labelledby="bocconi-prove-titolo">
   <div>
-    <h2 id="bocconi-prove-titolo">{lingua === 'de' ? 'Probetests für den Bocconi-Test' : en ? 'Bocconi practice tests' : 'Prove del Test Bocconi'}</h2>
+    <h2 id="bocconi-prove-titolo">{lingua === 'de' ? 'Probetests für den Bocconi-Test' : es ? 'Pruebas de práctica del Test Bocconi' : en ? 'Bocconi practice tests' : 'Prove del Test Bocconi'}</h2>
     <p>{lingua === 'de'
       ? `Der Einstufungstest mit ${BOCCONI.diagnostico} Fragen zeigt dir, welche Lektionen du wiederholen solltest. Im vollständigen Kurs sind ${BOCCONI.simulazioni} Probetests mit jeweils ${BOCCONI.quesiti} Fragen enthalten.`
+      : es
+      ? `La prueba de diagnóstico de ${BOCCONI.diagnostico} preguntas indica qué lecciones debes repasar. El curso completo incluye ${BOCCONI.simulazioni} simulacros de ${BOCCONI.quesiti} preguntas cada uno.`
       : en
       ? `The ${BOCCONI.diagnostico}-question diagnostic shows which lessons to review. Full course access includes ${BOCCONI.simulazioni} mock tests with ${BOCCONI.quesiti} questions each.`
       : `Il diagnostico da ${BOCCONI.diagnostico} quesiti indica quali lezioni ripassare. Il corso completo include ${BOCCONI.simulazioni} simulazioni da ${BOCCONI.quesiti} quesiti ciascuna.`}</p>
@@ -25,6 +28,7 @@ const { diagnostico, simulazione } = nomiAllenamento(BOCCONI, lingua);
 <style>
   .bocconi-prove {
     display: grid;
+    margin-bottom: .6rem;
     grid-template-columns: minmax(0, 1fr);
     gap: .8rem;
     padding: 1rem 1.25rem;

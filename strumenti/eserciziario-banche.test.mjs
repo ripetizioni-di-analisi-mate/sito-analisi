@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import katex from 'katex';
 import { BANCHE_DE, compilaBanca } from '../src/lib/banca-eserciziario.mjs';
 import { problemi } from './eserciziario/problemi-fisica.mjs';
+import schemiDe from '../src/data/eserciziario-schemi-de.json' with { type: 'json' };
 import { struttura } from '../src/plugins/struttura.mjs';
 
 const pulisci = s => s.replace(/(\d)\{,\}(?=\d)/g, '$1.').replace(/\\text\{[^{}]*\}/g, '\\text{}').replace(/\s/g, '');
@@ -36,15 +37,25 @@ function formule(s) {
 const percorsi = globSync('strumenti/eserciziario/corsi/*/*.mjs');
 function controllaSchema(schema, lingua) {
   if (!schema) return;
-  const figura = struttura({ ...schema, spagnolo: lingua === 'es' }, lingua === 'en');
+  const tedesco = lingua === 'de';
+  const titolo = tedesco && schema.titolo ? schemiDe[schema.titolo] : schema.titolo;
+  if (tedesco && schema.titolo) assert.ok(titolo && titolo !== schema.titolo, schema.titolo);
+  const figura = struttura({ ...schema, titolo, tedesco, spagnolo: lingua === 'es' }, lingua === 'en');
   assert.match(figura, /<svg [^>]+role="img" aria-label="[^"]+"/);
   assert.doesNotMatch(figura, /NaN|undefined|Infinity|katex-error/);
 }
 assert.ok(percorsi.length);
-test('Banche tedesche di Analisi 3 presenti e verificabili', () => {
+test('Eserciziari tedeschi verificati per materia e capitolo', () => {
   const id = percorsi.map(p => p.split('/').slice(-2).join('/').replace(/\.mjs$/, ''));
   assert.equal(id.filter(k => k.startsWith('analisi-3/') && BANCHE_DE.has(k)).length, 8);
   for (const k of BANCHE_DE) assert.ok(id.includes(k), k);
+  assert.ok(BANCHE_DE.size >= 283);
+  const testi = JSON.parse(readFileSync('src/data/eserciziario-banche-de.json', 'utf8'));
+  for (const [it, de] of Object.entries(testi)) {
+    assert.ok(de.trim(), it);
+    assert.doesNotMatch(de, /\bZX\d+|<unk>|undefined/);
+    assert.deepEqual(de.match(/\$[^$]+\$/g), it.match(/\$[^$]+\$/g), it);
+  }
 });
 for (const path of percorsi) {
   const id = path.split('/').slice(-2).join('/').replace(/\.mjs$/, '');

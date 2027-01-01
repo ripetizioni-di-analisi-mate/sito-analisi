@@ -4,6 +4,7 @@
 // passo per passo, poi decine di esercizi con il risultato e la verifica della risposta), quinta linguetta del capitolo,
 // circa 200 esercizi per capitolo, prima un capitolo di prova (Analisi 1 · Limiti e continuità).
 import katex from 'katex';
+import schemiDe from '../data/eserciziario-schemi-de.json';
 import { struttura } from '../plugins/struttura.mjs';
 import type { SchemaE } from '../lib/eserciziario';
 import { getCollection, render } from 'astro:content';
@@ -37,8 +38,13 @@ const conFormule = (t: string) => t.split(/(\$\$[\s\S]+?\$\$|\$[^$]+\$)/g).map((
   /^\$\$[\s\S]+\$\$$/.test(x) ? formula(x.slice(2, -2), true) : /^\$[^$]+\$$/.test(x) ? formula(x.slice(1, -1), false) : protetto(x)).join('');
 
 // Ogni occorrenza ha identificativi SVG propri, anche nella parte gratuita.
-const disegna = (schema?: SchemaE) => schema
-  ? struttura({ ...schema, spagnolo: lingua === 'es' }, lingua === 'en') : '';
+function disegna(schema?: SchemaE) {
+  if (!schema) return '';
+  const de = lingua === 'de';
+  const titolo = de && schema.titolo ? schemiDe[schema.titolo as keyof typeof schemiDe] : schema.titolo;
+  if (de && schema.titolo && !titolo) throw new Error('Didascalia tedesca mancante in ' + base);
+  return struttura({ ...schema, titolo, tedesco: de, spagnolo: lingua === 'es' }, lingua === 'en');
+}
 
 // Esercizi guida: due per paragrafo, resi con gli stessi blocchi delle schede svolte.
 const raccolta = { it: 'eserciziario', en: 'eserciziario_en', es: 'eserciziario_es', de: 'eserciziario_de' } as const;

@@ -7,7 +7,8 @@ import { GRUPPI_FR } from '../data/materie-fr';
 import { SEO } from '../lib/seo-testi';
 import { SITO, assoluto, elencoCorsi } from '../lib/seo';
 import Base from '../layouts/Base.astro';
-import Stato from '../components/Stato.astro';
+import { STUDIO_GUIDATO } from '../data/studio-guidato.mjs';
+import { percorsoGuida } from '../data/guida-esame.mjs';
 import Presentazione from '../components/Presentazione.astro';
 import SpazioStudente from '../components/SpazioStudente.astro';
 import LezioniHome from '../components/LezioniHome.astro';
@@ -34,24 +35,30 @@ const de = lingua === 'de';
 const es = lingua === 'es';
 const fr = lingua === 'fr';
 const localizzato = linguaCatalogo(lingua);
+// Il catalogo in francese resta una vetrina. Le edizioni complete condividono l'area studente.
+const completa = !usa && !fr;
+const tradotta = completa && lingua !== 'it';
+const testo = (it: string, en: string, spagnolo: string, tedesco: string) =>
+  de ? tedesco : es ? spagnolo : lingua === 'en' ? en : it;
 const MATERIE = usa ? materieUsa : materieL(lingua).filter((m) => !localizzato || !m.attiva || paginaLocalizzata(lingua, `/${m.slug}`));
+const guidate = MATERIE.filter((m) => m.attiva && Object.hasOwn(STUDIO_GUIDATO, m.slug));
 const notaLingue = fr ? 'Le catalogue est en français. Chaque chapitre indique les langues dans lesquelles les supports sont disponibles.' : es ? 'En todas las asignaturas puedes estudiar la teoría, consultar ejercicios resueltos y practicar con preguntas cronometradas en español.' : 'In allen Fächern findest du die Theorie, Aufgaben mit Lösungen und Fragen auf Zeit auf Deutsch.';
-const schedeDettagliate = lingua === 'it' || usa;
+const schedeDettagliate = completa || usa;
 // Nastro «Best seller» sull'angolo della scheda (versione C scelta da Carmine il 17/11/2026), solo nella home italiana.
 const bestSeller = (slug: string) => lingua === 'it' && !usa && BEST_SELLER.has(slug);
 const hrefMateria = (slug: string) => usa ? url(courseUrl(slug)) : link(lingua, '/' + slug);
 const gruppi = (usa ? gruppiUsa : gruppiL(lingua)).map((nome, i) => ({
   nome,
   id: i === 0 ? 'materie-home' : `percorso-home-${i}`,
-  breve: nome.startsWith('TOLC') ? (lingua === 'en' ? 'Admission tests' : 'Test d’ingresso') : nome,
+  breve: nome.startsWith('TOLC') ? testo('Test d’ingresso', 'Admission tests', 'Pruebas de acceso', 'Aufnahmetests') : nome,
   href: usa && nome === highSchoolName ? url(highSchoolPath) : undefined,
   descrizione: usa && nome === highSchoolName ? 'Mathematics and science' : undefined,
 }));
 // Videocorso proprio di ogni materia (in italiano): quello che sblocca per prima la materia; il pacchetto di più corsi non ha una scheda sua.
-const videoDi = (slug: string) => lingua === 'it' ? VIDEOCORSI.find((v) => !v.pacchettoDi && v.sblocca[0] === slug) : undefined;
+const videoDi = (slug: string) => completa ? VIDEOCORSI.find((v) => !v.pacchettoDi && v.sblocca[0] === slug) : undefined;
 // "Sbloccata" compare solo su ciò che è nell'account: la teoria ed esercizi se la materia è sbloccata, il videocorso se è stato acquistato
 // (da solo o dentro un pacchetto). Il Worker scrive su <html> data-materie con le materie e le chiavi video-<slug>.
-const regoleSbloccato = lingua === 'it' || usa ? MATERIE.filter((m) => m.prezzo && m.attiva).map((m) => {
+const regoleSbloccato = schedeDettagliate ? MATERIE.filter((m) => m.prezzo && m.attiva).map((m) => {
   const v = videoDi(m.slug);
   const teoria = `html[data-materie~="${m.slug}"] [data-materia="${m.slug}"] .pulsante-teoria .ok{display:inline-flex}html[data-materie~="${m.slug}"] [data-materia="${m.slug}"] .nota-anteprima-scheda{display:none}html[data-materie~="${m.slug}"] [data-materia="${m.slug}"] .nota-accesso-scheda{display:inline}`;
   const video = v ? [v.slug, ...VIDEOCORSI.filter((p) => p.pacchettoDi?.includes(v.slug)).map((p) => p.slug)]
@@ -59,16 +66,29 @@ const regoleSbloccato = lingua === 'it' || usa ? MATERIE.filter((m) => m.prezzo 
   return teoria + video;
 }).join('') : '';
 // Conteggi veri di ogni materia, letti dai file dei contenuti (non scritti a mano).
-const [svolti, dafare, domande] = await Promise.all([getCollection('svolti'), getCollection('dafare'), getCollection('domande')]);
-const conta = (lista: { id: string }[], slug: string) => lista.filter((x) => x.id.startsWith(`${slug}/`)).length;
+const conta = (lista: { id: string }[]) => {
+  const numeri = new Map<string, number>();
+  for (const { id } of lista) {
+    const slug = id.split('/', 1)[0];
+    numeri.set(slug, (numeri.get(slug) ?? 0) + 1);
+  }
+  return (slug: string) => numeri.get(slug) ?? 0;
+};
+const [svolti, dafare, domande] = await Promise.all([
+  getCollection(de ? 'svolti_de' : es ? 'svolti_es' : tradotta ? 'svolti_en' : 'svolti').then(conta),
+  getCollection(de ? 'dafare_de' : es ? 'dafare_es' : tradotta ? 'dafare_en' : 'dafare').then(conta),
+  getCollection(de ? 'domande_de' : es ? 'domande_es' : tradotta ? 'domande_en' : 'domande').then(conta),
+]);
 const conti = (m: (typeof MATERIE)[number]) => {
   if (usa) {
     const counts = usContentCounts(m.slug, m.argomenti.length);
     return `${m.argomenti.length} topics · ${counts.worked} worked examples` +
       (counts.exercises ? ` · ${counts.exercises} exercises` : ` · ${counts.review} review questions`);
   }
-  const pratica = m.eserciziDaFare === false ? `${conta(domande, m.slug)} domande a tempo` : `${conta(dafare, m.slug)} esercizi da fare`;
-  return `${m.argomenti.length} argomenti · ${conta(svolti, m.slug)} schede svolte · ${pratica}`;
+  const pratica = m.eserciziDaFare === false || !dafare(m.slug)
+    ? `${domande(m.slug)} ${testo('domande a tempo', 'timed questions', 'preguntas cronometradas', 'Fragen auf Zeit')}`
+    : `${dafare(m.slug)} ${testo('esercizi da fare', 'practice exercises', 'ejercicios para practicar', 'Übungsaufgaben')}`;
+  return `${m.argomenti.length} ${t.argomenti} · ${svolti(m.slug)} ${testo('schede svolte', 'worked example sheets', 'fichas resueltas', 'Aufgabenblätter mit Lösungen')} · ${pratica}`;
 };
 const icona = {
   teoria: '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M12 2.5V6h3.5M7.8 10h5M7.8 13h5"/></svg>',
@@ -96,10 +116,10 @@ const icona = {
     <Presentazione lingua={lingua} motto={fr ? 'Ce que tu comprends aujourd’hui t’aide à progresser demain.' : es ? 'Lo que entiendes hoy te ayuda a avanzar mañana.' : de ? 'Was du heute verstehst, hilft dir morgen weiter.' : lingua === 'it' ? 'Ciò che comprendi oggi diventa la tua forza domani.' : 'What you understand today becomes your strength tomorrow.'} />
   </div>
   <h2 data-solo-sessione class="home-personale solo-collegati solo-lettori">{fr ? 'Ton espace de travail' : es ? 'Tu espacio de estudio' : de ? 'Dein Lernbereich' : lingua === 'it' ? 'Il tuo spazio di studio' : 'Your study space'}</h2>
-  {localizzato && <p class="solo-collegati nota-accesso"><a href={link(lingua, "/account")}>{fr ? "Ouvrir ton espace de travail" : es ? "Ir a tu espacio de estudio" : "Zu deinem Lernbereich"}</a>. {notaLingue}</p>}
+  {fr && <p class="solo-collegati nota-accesso"><a href={link(lingua, "/account")}>Ouvrir ton espace de travail</a>. {notaLingue}</p>}
   {/* Chi ha fatto l'accesso vede il suo spazio (livello, studio, materie) al posto della presentazione di Carmine. */}
-  {!localizzato && <><SpazioStudente lingua={lingua} /><MaterialiStudente lingua={lingua} /></>}
-  {lingua === 'it' && <div data-solo-sessione class="pacchetti-studente solo-collegati"><PacchettiHome /></div>}
+  {!fr && <><SpazioStudente lingua={lingua} /><MaterialiStudente lingua={lingua} /></>}
+  {completa && <div data-solo-sessione class="pacchetti-studente solo-collegati"><PacchettiHome lingua={lingua} /></div>}
   <form class="cerca-home" id="ricerca-principale" action={usa ? url('/us') : link(lingua, '/cerca')} data-us-search={usa || undefined} role="search">
     <div class="con-lente"><svg class="lente" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
     <input type="search" name="q" placeholder={t.cercaSegnaposto} aria-label={t.cercaNelSito} autocomplete="off" />
@@ -121,11 +141,35 @@ const icona = {
       {/* 30/12/2026: Galleria, riga visibile ai soli account GM (ANTEPRIME_ACCESE in src/data/anteprime-gm.mjs). */}
       <li data-orientamento-gm="galleria" hidden><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="1"/><path d="M5 13c2-7 4-7 5-3s3 4 5-3"/></svg><span><b><a href={url('/galleria')}>Galleria</a></b>: figure di Analisi e Fisica che cambiano con un cursore e quadri che si colorano studiando.</span></li>
     </ul>
+  ) : tradotta ? (
+    <ul class="legenda-home-2 strumenti-home">
+      {guidate.length > 0 && <li>
+        <Fragment set:html={icona.teoria} />
+        <details class="guidato-home">
+          <summary><b>{testo('Studio guidato', 'Guided study', 'Estudio guiado', 'Geführtes Lernen')}</b> · {testo('Scegli una materia', 'Choose a subject', 'Elige una asignatura', 'Fach auswählen')}</summary>
+          <ul>{guidate.map((m) => <li><a href={link(lingua, '/studio-guidato/' + m.slug)}>{m.titolo}</a></li>)}</ul>
+        </details>
+      </li>}
+      <li><Fragment set:html={icona.bussola} /><span>
+        <b><a href={url(percorsoGuida(lingua))}>{testo('Orientamento', 'Exam study plan', 'Plan de estudio para el examen', 'Lernplan für die Prüfung')}</a></b>
+        {' · '}<a href={link(lingua, '/compatibilita')}>{testo('Confronta il programma', 'Compare your syllabus', 'Comparar el temario', 'Prüfungsinhalte vergleichen')}</a>
+      </span></li>
+      <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10v4a5 5 0 0 1-10 0ZM5 5H2v1a4 4 0 0 0 4 4m9-5h3v1a4 4 0 0 1-4 4m-4 2v5m-4 0h8"/></svg><span>
+        <b><a href={link(lingua, '/duelli')}>{testo('Sfida un altro studente', 'Challenge another student', 'Reta a otro estudiante', 'Jemanden zum Duell herausfordern')}</a></b>
+        {' · '}<a href={link(lingua, '/lega')}>{testo('Lega della settimana', 'Weekly league', 'Liga semanal', 'Wochenliga')}</a>
+        {' · '}<a href={link(lingua, '/livelli-e-punti')}>{testo('Livelli e punti', 'Levels and points', 'Niveles y puntos', 'Stufen und Punkte')}</a>
+      </span></li>
+      <li><Fragment set:html={icona.videoFilo} /><span>
+        <b><a href={link(lingua, '/videocorsi')}>{testo('Videocorsi', 'Video courses', 'Cursos en vídeo', 'Videokurse')}</a></b>
+        {' · '}<a href={link(lingua, '/post-instagram')}>{testo('PDF di Instagram', 'Instagram PDFs', 'PDF de Instagram', 'Instagram-PDFs')}</a>
+        {' '}{testo('(in italiano)', '(both in Italian)', '(ambos en italiano)', '(beides auf Italienisch)')}
+      </span></li>
+    </ul>
   ) : (
     <p class="nota-anteprima solo-ospiti"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z"/><circle cx="10" cy="10" r="2.5"/></svg>{t.homeAnteprima}</p>
   )}
   {!usa && lingua !== 'it' && <div class="risorse-home"><GratisHome lingua={lingua} /></div>}
-  {lingua === 'it' && <div class="solo-ospiti"><PacchettiHome /></div>}
+  {completa && <div class="solo-ospiti"><PacchettiHome lingua={lingua} /></div>}
   <PercorsiHome lingua={lingua} gruppi={gruppi} />
   {usa && <p class="esito-ricerca-usa" role="status" data-esito-usa hidden></p>}
   {regoleSbloccato && <style is:inline data-solo-sessione set:html={regoleSbloccato}></style>}
@@ -134,13 +178,13 @@ const icona = {
       <summary class="nome-gruppo"><h2>{g}</h2><span class="conta-gruppo">{MATERIE.filter((m) => m.gruppo === g && m.attiva).length || (fr ? 'En préparation' : es ? 'En preparación' : de ? 'In Vorbereitung' : lingua === 'it' ? 'In preparazione' : 'Coming soon')}</span></summary>
       {!usa && ['Superiori', 'High school', GRUPPI_DE.Superiori, GRUPPI_ES.Superiori, GRUPPI_FR.Superiori].includes(g) && <NotaSuperiori lingua={lingua} />}
       {usa && g === highSchoolName && <p class="nota"><a href={url(highSchoolPath)}>Browse high school courses and curriculum guide</a></p>}
-      {lingua === 'it' && g === 'Concorsi' && (
+      {completa && g === testo('Concorsi', 'Public exams', GRUPPI_ES.Concorsi, GRUPPI_DE.Concorsi) && (
         <ul class="griglia-materie">
           <li style="--accento: #6d5a8a">
-            <a href="/concorsi">
-              <h3>Che cosa studiare per il tuo concorso</h3>
-              <p>Guida gratuita: gli argomenti di matematica e logica che compaiono nei concorsi pubblici, nei test delle forze dell'ordine e nei test di ammissione.</p>
-              <span class="conteggio">Guida gratuita</span>
+            <a href={link(lingua, '/concorsi')}>
+              <h3>{testo('Che cosa studiare per il tuo concorso', 'What to study for Italian civil service exams', 'Qué estudiar para una oposición en Italia', 'Lernstoff für Auswahlverfahren in Italien')}</h3>
+              <p>{testo("Guida gratuita: gli argomenti di matematica e logica che compaiono nei concorsi pubblici, nei test delle forze dell'ordine e nei test di ammissione.", 'Review the maths and reasoning topics covered in civil service, police and university entrance exams.', 'Repasa las matemáticas y el razonamiento lógico de las oposiciones, las pruebas policiales y los exámenes de acceso.', 'Hier findest du die Mathematik- und Logikthemen für Auswahltests im öffentlichen Dienst, bei der Polizei und an Hochschulen.')}</p>
+              <span class="conteggio">{testo('Guida gratuita', 'Free guide', 'Guía gratuita', 'Kostenloser Leitfaden')}</span>
             </a>
           </li>
         </ul>
@@ -164,18 +208,18 @@ const icona = {
                       </div>
                       <span class="piede-scheda pulsanti-scheda">
                         <a class="pulsante-scheda pulsante-teoria" href={hrefMateria(m.slug)}>
-                          <Fragment set:html={icona.teoria} />{usa ? 'Theory and exercises' : 'Teoria ed esercizi'}{m.prezzo && <span class="ok"><Fragment set:html={icona.ok} />{usa ? 'Unlocked' : 'Sbloccata'}</span>}
+                          <Fragment set:html={icona.teoria} />{testo('Teoria ed esercizi', 'Theory and exercises', 'Teoría y ejercicios', 'Theorie und Übungen')}{m.prezzo && <span class="ok"><Fragment set:html={icona.ok} />{t.sbloccata}</span>}
                         </a>
-                        {v && <a class="pulsante-scheda pulsante-video" href={`/videocorsi/${v.slug}`}><Fragment set:html={icona.video} />Videocorso<span class="ok"><Fragment set:html={icona.ok} />Sbloccato</span></a>}
+                        {v && <a class="pulsante-scheda pulsante-video" href={link(lingua, '/videocorsi/' + v.slug)}><Fragment set:html={icona.video} />{testo('Videocorso', 'Video course in Italian', 'Curso en vídeo en italiano', 'Videokurs auf Italienisch')}<span class="ok"><Fragment set:html={icona.ok} />{testo('Sbloccato', 'Unlocked', 'Desbloqueado', 'Freigeschaltet')}</span></a>}
                       </span>
-                      <small class="accesso-scheda">{usa ? `${m.prezzo} € · Full course` : m.prezzo ? <><span class="nota-anteprima-scheda">Anteprima gratuita</span><span class="nota-accesso-scheda">Accesso completo</span></> : 'Gratis con un account'}</small>
+                      <small class="accesso-scheda">{usa ? `${m.prezzo} € · Full course` : m.prezzo ? <><span class="nota-anteprima-scheda">{t.anteprimaBollino}</span><span class="nota-accesso-scheda">{testo('Accesso completo', 'Full access', 'Acceso completo', 'Vollzugang')}</span></> : testo('Gratis con un account', 'Free with an account', 'Gratis con una cuenta', 'Kostenlos mit Konto')}</small>
                     </>
                   );
                 })() : m.attiva ? (
                   <a href={hrefMateria(m.slug)}>
                     <h3>{nome}</h3>
                     <p>{m.descrizione}</p>
-                    <span class="piede-scheda">{localizzato ? (fr ? 'Voir le programme →' : es ? 'Ver el temario →' : 'Kursinhalte ansehen →') : <Stato prezzo={m.prezzo} lingua={lingua} />}</span>
+                    <span class="piede-scheda">Voir le programme →</span>
                   </a>
                 ) : (
                   <div>
@@ -202,12 +246,20 @@ const icona = {
   ))}
   {usa && <p data-usa-vuoto hidden>No courses match your search.</p>}
   {/* Videocorsi in vista (versione B dell'11/12/2026), in fondo alla home dal 14/12/2026; aperti a tutti dal 26/12/2026 (Carmine: «il resto va bene tutto»). */}
-  {lingua === 'it' && !usa && <VideocorsiHome />}
+  {completa && <VideocorsiHome lingua={lingua} />}
 </Base>
 <style>
   [data-catalogo-usa][hidden], [data-catalogo-usa] [hidden], .esito-ricerca-usa[hidden] { display: none !important; }
   .esito-ricerca-usa { font: .9rem var(--ui); color: var(--inchiostro-2); }
   .pacchetti-studente{padding-top:0}
+  .strumenti-home{margin-bottom:.4rem;overflow-wrap:anywhere}
+  .guidato-home{flex:1;min-width:0}
+  .guidato-home summary{cursor:pointer}
+  .guidato-home summary::marker{color:var(--azione)}
+  .guidato-home ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.15rem 1rem;margin:.5rem 0;padding:0}
+  .guidato-home a{display:block;width:100%;padding:.4rem 0}
+  .griglia-materie .pulsanti-scheda a.pulsante-scheda{white-space:normal;flex-wrap:wrap}
+  .scheda-materia h3,.conti-materia,.nome-gruppo h2,.nome-sottogruppo h3{overflow-wrap:anywhere;hyphens:auto}
   .home-intro:has(.nota-accesso), .home-intro:has(.sommario){margin-bottom:1.4rem}
   .home-intro .sommario{margin-top:0}
   .solo-lettori{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

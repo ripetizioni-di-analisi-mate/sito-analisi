@@ -9,6 +9,8 @@ import { STUDIO_GUIDATO } from '../data/studio-guidato.mjs';
 import Base from '../layouts/Base.astro';
 import { MATERIE_COMPATIBILITA } from '../data/compatibilita';
 import ProgrammaMateria from '../components/ProgrammaMateria.astro';
+import FreeCourseAccess from '../components/FreeCourseAccess.astro';
+import { conAccount } from '../data/con-account.mjs';
 import type { Materia } from '../data/materie';
 import { MATERIALI_DE } from '../data/materiali-de.mjs';
 import { RIPASSO, RIPASSO_OGGI } from '../data/livelli';
@@ -57,10 +59,13 @@ const incluso = ['Theorie zu allen Themen', 'Schritt für Schritt gelöste Aufga
     anteprima={url(`/${materia}/${argomenti[0].slug}/teoria`)} sblocca={m.prezzo ? url(`/${materia}/sblocca`) : url(`/accedi?nuovo=1&dopo=${encodeURIComponent(corso)}`)}
     incluso={incluso} argomenti={argomenti}
     ripasso={{ titolo: titoli.ripasso, domande: argomenti.reduce((n, a) => n + a.domande, 0), href: url(`/${materia}/${RIPASSO}/domande`),
-      simulazione: { href: url(`/${materia}/simulazione`), titolo: titoli.simulazione }, oggi: url(`/${materia}/${RIPASSO_OGGI}/domande`) }}
+      simulazione: { href: url(`/${materia}/simulazione${materia === 'test-bocconi' ? '#simulazioni' : ''}`), titolo: titoli.simulazione }, oggi: url(`/${materia}/${RIPASSO_OGGI}/domande`) }}
     teoremi={{ href: url(`/${materia}/teoremi`), teoremi: nTeoremi, definizioni: nDefinizioni }} />
+  {!m.prezzo && <FreeCourseAccess lingua="de" href={url(`/${materia}/${argomenti[0].slug}/teoria`)}
+    testo={conAccount(materia) ? 'Mit einem kostenlosen Konto erhältst du Zugang zur gesamten Theorie und zu allen Aufgaben mit Lösungen. Ohne Konto kannst du den Anfang der Theorie und die ersten drei Aufgabenblätter mit Lösungen zu jedem Thema lesen.' : undefined}>
+    {conAccount(materia) && <a class="link-sblocca solo-ospiti" href={url(`/accedi?nuovo=1&dopo=${encodeURIComponent(corso)}`)}>Kostenloses Konto erstellen</a>}
+  </FreeCourseAccess>}
   <nav class="materiales" aria-label="Ergänzende Materialien">
-    {materia === 'test-bocconi' && <a href="/de/test-bocconi/simulazione#diagnostico">Kostenloser Einstufungstest für den Bocconi-Aufnahmetest</a>}
     {materia.endsWith('-concorsi') && <a href="/de/concorsi/simulazione">Gemeinsame Probeprüfung für Mathematik und Logik</a>}
     {['tolc-i', 'tolc-e', 'tolc-s', 'tiec', 'test-bocconi', 'matematica-concorsi', 'logica-concorsi'].includes(materia) && <a href={url(`/${materia}/pratica`)}>Individuelles Übungstraining</a>}
     {FORMULARI_DE.includes(materia) && <a href={url(`/formulari/${materia}`)}>Formelsammlung für {m.titolo}</a>}
