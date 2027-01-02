@@ -127,7 +127,12 @@ export function cloudflare({ conto = process.env.CLOUDFLARE_ACCOUNT_ID, chiave =
       if (!esiste) return void await chiama(`${base}/scripts/${nome}?excludeScript=true`, { method: 'PUT', corpo: () => modulo, tentativi: 3 });
       // Prima si carica la versione senza attivarla, si legge come la vede Cloudflare e solo se è protetta va online.
       const { id } = await chiama(`${base}/scripts/${nome}/versions`, { method: 'POST', corpo: () => modulo, tentativi: 3 });
-      const file = (await chiama(`${base}/scripts/${nome}/versions/${id}`)).resources?.script_runtime?.assets;
+      // Appena caricata, la versione può non essere ancora leggibile (404 per qualche secondo).
+      let file;
+      for (let k = 0; k < 30 && !file; k++) {
+        file = await chiama(`${base}/scripts/${nome}/versions/${id}`).then((r) => r.resources?.script_runtime?.assets, (e) => { if (e.stato === 404) return null; throw e; });
+        if (!file) await attesa(1000);
+      }
       if (file?.raw_run_worker_first !== true || file?.serve_directly !== false) throw new Error(`La versione ${id} lascerebbe aperte le pagine riservate (${JSON.stringify(file)}): non è andata online`);
       await this.ripristina(id, messaggio);
       return id;
