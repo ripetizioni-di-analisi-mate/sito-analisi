@@ -23,10 +23,10 @@ It is a law, that is, a statement derived from experience and not provable from 
 A **temperature scale** assigns a number to temperature by means of a quantity that varies with it, such as the length of a column of mercury or the pressure of a gas at constant volume, and of two reproducible fixed points. Three scales are in use.
 
 - Celsius scale: $0\,^\circ\mathrm{C}$ is the melting point of ice and $100\,^\circ\mathrm{C}$ the boiling point of water at a pressure of $1\,\mathrm{atm}$.
-- Kelvin, or absolute, scale, which is the one used in the International System of Units: it has the same intervals as the Celsius scale and its zero at **absolute zero**, the minimum temperature, which cannot be reached; $T = t_C + 273{,}15$ holds, with $T$ in kelvins and $t_C$ in degrees Celsius.
+- Kelvin, or absolute, scale, which is the one used in the International System of Units: it has the same intervals as the Celsius scale and its zero at **absolute zero**, the minimum temperature, which cannot be reached; $T = t_C + 273.15$ holds, with $T$ in kelvins and $t_C$ in degrees Celsius.
 - Fahrenheit scale: ice melts at $32\,^\circ\mathrm{F}$ and water boils at $212\,^\circ\mathrm{F}$, therefore one hundred degrees Celsius correspond to one hundred eighty degrees Fahrenheit and $t_F = \dfrac{9}{5}\,t_C + 32$.
 
-Since the kelvin and the degree Celsius have the same size, a temperature *difference* has the same value on the two scales: $\Delta T = 20\,\mathrm{K}$ is equivalent to $\Delta t_C = 20\,^\circ\mathrm{C}$. In formulas that contain $T$ and not $\Delta T$, such as the equation of state of gases, the temperature in kelvins is used instead. For example $37\,^\circ\mathrm{C}$ corresponds to $310{,}15\,\mathrm{K}$ and to $\dfrac{9}{5} \cdot 37 + 32 = 98{,}6\,^\circ\mathrm{F}$.
+Since the kelvin and the degree Celsius have the same size, a temperature *difference* has the same value on the two scales: $\Delta T = 20\,\mathrm{K}$ is equivalent to $\Delta t_C = 20\,^\circ\mathrm{C}$. In formulas that contain $T$ and not $\Delta T$, such as the equation of state of gases, the temperature in kelvins is used instead. For example $37\,^\circ\mathrm{C}$ corresponds to $310.15\,\mathrm{K}$ and to $\dfrac{9}{5} \cdot 37 + 32 = 98.6\,^\circ\mathrm{F}$.
 :::
 
 ## Thermal expansion
@@ -36,7 +36,7 @@ When the temperature of a solid increases, its dimensions generally increase. Fo
 $$
 \Delta L = \alpha\, L_0\, \Delta T, \qquad L = L_0\,(1 + \alpha\,\Delta T) .
 $$
-The constant $\alpha$ is the **coefficient of linear expansion**; it is measured in $\mathrm{K^{-1}}$ and depends on the material; it is about $1{,}2 \cdot 10^{-5}\,\mathrm{K^{-1}}$ for steel and $2{,}3 \cdot 10^{-5}\,\mathrm{K^{-1}}$ for aluminum. The law is experimental and is used to size the expansion joints of bridges and railway tracks. A steel rail $10\,\mathrm{m}$ long that warms up by $30\,\mathrm{K}$ lengthens by $1{,}2 \cdot 10^{-5} \cdot 10 \cdot 30\,\mathrm{m} = 3{,}6\,\mathrm{mm}$.
+The constant $\alpha$ is the **coefficient of linear expansion**; it is measured in $\mathrm{K^{-1}}$ and depends on the material; it is about $1.2 \cdot 10^{-5}\,\mathrm{K^{-1}}$ for steel and $2.3 \cdot 10^{-5}\,\mathrm{K^{-1}}$ for aluminum. The law is experimental and is used to size the expansion joints of bridges and railway tracks. A steel rail $10\,\mathrm{m}$ long that warms up by $30\,\mathrm{K}$ lengthens by $1.2 \cdot 10^{-5} \cdot 10 \cdot 30\,\mathrm{m} = 3.6\,\mathrm{mm}$.
 :::
 
 :::teorema{#dilatazione-volumica titolo="Area and volume expansion"}
@@ -54,7 +54,7 @@ Between $0\,^\circ\mathrm{C}$ and $4\,^\circ\mathrm{C}$ water contracts when it 
 ## Heat and calorimetry
 
 :::definizione{#calore titolo="Heat"}
-**Heat** $Q$ is the energy that passes from one system to another because of a temperature difference. Heat is energy in transit; a body *possesses* internal energy and *exchanges* heat with other bodies. It is measured in joules. The old unit, the **calorie**, is the heat that raises from $14{,}5\,^\circ\mathrm{C}$ to $15{,}5\,^\circ\mathrm{C}$ the temperature of $1\,\mathrm{g}$ of water, and $1\,\mathrm{cal} = 4{,}186\,\mathrm{J}$. The equivalence was established by Joule, who heated a mass of water with a paddle wheel driven by falling weights and found that a given amount of mechanical work always corresponds to the same rise in temperature. In the convention adopted, $Q > 0$ when the system absorbs heat and $Q < 0$ when it releases heat.
+**Heat** $Q$ is the energy that passes from one system to another because of a temperature difference. Heat is energy in transit; a body *possesses* internal energy and *exchanges* heat with other bodies. It is measured in joules. The old unit, the **calorie**, is the heat that raises from $14.5\,^\circ\mathrm{C}$ to $15.5\,^\circ\mathrm{C}$ the temperature of $1\,\mathrm{g}$ of water, and $1\,\mathrm{cal} = 4.186\,\mathrm{J}$. The equivalence was established by Joule, who heated a mass of water with a paddle wheel driven by falling weights and found that a given amount of mechanical work always corresponds to the same rise in temperature. In the convention adopted, $Q > 0$ when the system absorbs heat and $Q < 0$ when it releases heat.
 :::
 
 :::definizione{#capacita-termica titolo="Heat capacity and specific heat capacity"}
@@ -66,7 +66,7 @@ and it is measured in $\mathrm{J/K}$. For a homogeneous body of mass $m$ the hea
 $$
 Q = m\,c\,\Delta T .
 $$
-Water has $c_a = 4186\,\mathrm{J/(kg\cdot K)}$, a high value compared with metals: about $900\,\mathrm{J/(kg\cdot K)}$ for aluminum, $450$ for iron, $385$ for copper. Therefore, for equal mass and equal heat absorbed, the temperature rise of water is about one eleventh of that of copper. Heating $2{,}0\,\mathrm{kg}$ of water from $20\,^\circ\mathrm{C}$ to $70\,^\circ\mathrm{C}$ requires $2{,}0 \cdot 4186 \cdot 50\,\mathrm{J} \approx 4{,}2 \cdot 10^5\,\mathrm{J}$.
+Water has $c_a = 4186\,\mathrm{J/(kg\cdot K)}$, a high value compared with metals: about $900\,\mathrm{J/(kg\cdot K)}$ for aluminum, $450$ for iron, $385$ for copper. Therefore, for equal mass and equal heat absorbed, the temperature rise of water is about one eleventh of that of copper. Heating $2.0\,\mathrm{kg}$ of water from $20\,^\circ\mathrm{C}$ to $70\,^\circ\mathrm{C}$ requires $2.0 \cdot 4186 \cdot 50\,\mathrm{J} \approx 4.2 \cdot 10^5\,\mathrm{J}$.
 :::
 
 :::osservazione{#calore-specifico-variabile titolo="Variable specific heat capacity"}
@@ -82,9 +82,9 @@ Two bodies with masses $m_1$, $m_2$, specific heat capacities $c_1$, $c_2$ and i
 $$
 T_e = \frac{m_1 c_1 T_1 + m_2 c_2 T_2}{m_1 c_1 + m_2 c_2} .
 $$
-$T_e$ is the average of the initial temperatures weighted by the heat capacities, therefore it lies between $T_1$ and $T_2$ and is closer to the temperature of the body with the larger heat capacity. The formula extends to several bodies by adding one term for each, and it holds with temperatures in degrees Celsius as well as in kelvins, because the shift of the zero cancels between numerator and denominator. Mixing $1{,}0\,\mathrm{kg}$ of water at $80\,^\circ\mathrm{C}$ with $2{,}0\,\mathrm{kg}$ of water at $20\,^\circ\mathrm{C}$ gives $T_e = \dfrac{80 + 2 \cdot 20}{3}\,^\circ\mathrm{C} = 40\,^\circ\mathrm{C}$.
+$T_e$ is the average of the initial temperatures weighted by the heat capacities, therefore it lies between $T_1$ and $T_2$ and is closer to the temperature of the body with the larger heat capacity. The formula extends to several bodies by adding one term for each, and it holds with temperatures in degrees Celsius as well as in kelvins, because the shift of the zero cancels between numerator and denominator. Mixing $1.0\,\mathrm{kg}$ of water at $80\,^\circ\mathrm{C}$ with $2.0\,\mathrm{kg}$ of water at $20\,^\circ\mathrm{C}$ gives $T_e = \dfrac{80 + 2 \cdot 20}{3}\,^\circ\mathrm{C} = 40\,^\circ\mathrm{C}$.
 
-::grafico{f="40+40*exp(-x);40-20*exp(-x)" asintoti="y=40" xmin=0 xmax=5 ymin=0 ymax=100 nomi="t,T" etichette="0.25,88,body 1;0.25,12,body 2;3.4,46,Tₑ = 40 °C" titolo="The temperatures of $1{,}0\,\mathrm{kg}$ of water at $80\,^\circ\mathrm{C}$ and of $2{,}0\,\mathrm{kg}$ of water at $20\,^\circ\mathrm{C}$ tend to $T_e = 40\,^\circ\mathrm{C}$; the temperature of the body with twice the heat capacity changes by half as much"}
+::grafico{f="40+40*exp(-x);40-20*exp(-x)" asintoti="y=40" xmin=0 xmax=5 ymin=0 ymax=100 nomi="t,T" etichette="0.25,88,body 1;0.25,12,body 2;3.4,46,Tₑ = 40 °C" titolo="The temperatures of $1.0\,\mathrm{kg}$ of water at $80\,^\circ\mathrm{C}$ and of $2.0\,\mathrm{kg}$ of water at $20\,^\circ\mathrm{C}$ tend to $T_e = 40\,^\circ\mathrm{C}$; the temperature of the body with twice the heat capacity changes by half as much"}
 
 :::dimostrazione
 The walls are adiabatic and the container absorbs no heat, therefore the heat released by one body is entirely absorbed by the other and the sum of the amounts of heat exchanged is zero:
@@ -106,9 +106,9 @@ During a **phase change** at constant pressure (melting, solidification, vaporiz
 $$
 Q = m\,\lambda ,
 $$
-where $\lambda$ is the **latent heat** of the transition, in $\mathrm{J/kg}$. For water at $1\,\mathrm{atm}$ the latent heat of fusion is $\lambda_f = 3{,}33 \cdot 10^5\,\mathrm{J/kg}$ at $0\,^\circ\mathrm{C}$ and the latent heat of vaporization is $\lambda_v = 2{,}26 \cdot 10^6\,\mathrm{J/kg}$ at $100\,^\circ\mathrm{C}$. In the reverse transition (solidification, condensation) the substance releases the same heat, therefore $Q = -m\,\lambda$. Melting $1\,\mathrm{kg}$ of ice requires as much heat as warming $1\,\mathrm{kg}$ of water by about $80\,\mathrm{K}$.
+where $\lambda$ is the **latent heat** of the transition, in $\mathrm{J/kg}$. For water at $1\,\mathrm{atm}$ the latent heat of fusion is $\lambda_f = 3.33 \cdot 10^5\,\mathrm{J/kg}$ at $0\,^\circ\mathrm{C}$ and the latent heat of vaporization is $\lambda_v = 2.26 \cdot 10^6\,\mathrm{J/kg}$ at $100\,^\circ\mathrm{C}$. In the reverse transition (solidification, condensation) the substance releases the same heat, therefore $Q = -m\,\lambda$. Melting $1\,\mathrm{kg}$ of ice requires as much heat as warming $1\,\mathrm{kg}$ of water by about $80\,\mathrm{K}$.
 
-::grafico{f="min(0,-20+20*x/0.418)+max(0,min(100,100*(x-3.748)/4.186))+max(0,20*(x-30.534)/0.402)+0*sqrt(30.936-x)" xmin=0 xmax=31 ymin=-40 ymax=160 nomi="Q,T" etichette="0.6,12,melting;13,112,vaporization" titolo="Temperature of $0{,}10\,\mathrm{kg}$ of water as a function of the heat absorbed, from ice at $-20\,^\circ\mathrm{C}$ to steam at $120\,^\circ\mathrm{C}$, with $Q$ in $10^4\,\mathrm{J}$; the horizontal segments correspond to the phase changes"}
+::grafico{f="min(0,-20+20*x/0.418)+max(0,min(100,100*(x-3.748)/4.186))+max(0,20*(x-30.534)/0.402)+0*sqrt(30.936-x)" xmin=0 xmax=31 ymin=-40 ymax=160 nomi="Q,T" etichette="0.6,12,melting;13,112,vaporization" titolo="Temperature of $0.10\,\mathrm{kg}$ of water as a function of the heat absorbed, from ice at $-20\,^\circ\mathrm{C}$ to steam at $120\,^\circ\mathrm{C}$, with $Q$ in $10^4\,\mathrm{J}$; the horizontal segments correspond to the phase changes"}
 
 :::
 
@@ -125,20 +125,20 @@ A plane wall of thickness $d$ and area $A$, with its faces kept at temperatures 
 $$
 P = \frac{Q}{\Delta t} = k\,A\,\frac{T_1 - T_2}{d} .
 $$
-It is an experimental law. The constant $k$ is the **thermal conductivity** of the material, in $\mathrm{W/(m\cdot K)}$, high in metals (about $400$ for copper) and low in insulators (about $0{,}04$ for glass wool). In the steady state the temperature inside the wall decreases linearly from one face to the other. The law is used to estimate the heat losses of a building: a wall of $10\,\mathrm{m^2}$, $30\,\mathrm{cm}$ thick, with $k = 0{,}60\,\mathrm{W/(m\cdot K)}$ and faces at $18\,^\circ\mathrm{C}$ and $4\,^\circ\mathrm{C}$, loses $P = 0{,}60 \cdot 10 \cdot \dfrac{14}{0{,}30}\,\mathrm{W} = 280\,\mathrm{W}$.
+It is an experimental law. The constant $k$ is the **thermal conductivity** of the material, in $\mathrm{W/(m\cdot K)}$, high in metals (about $400$ for copper) and low in insulators (about $0.04$ for glass wool). In the steady state the temperature inside the wall decreases linearly from one face to the other. The law is used to estimate the heat losses of a building: a wall of $10\,\mathrm{m^2}$, $30\,\mathrm{cm}$ thick, with $k = 0.60\,\mathrm{W/(m\cdot K)}$ and faces at $18\,^\circ\mathrm{C}$ and $4\,^\circ\mathrm{C}$, loses $P = 0.60 \cdot 10 \cdot \dfrac{14}{0.30}\,\mathrm{W} = 280\,\mathrm{W}$.
 
 ::grafico{f="18-14*x/30+0*sqrt(x*(30-x))" area="20;0;0;30" xmin=-10 xmax=40 ymin=0 ymax=20 nomi="x,T" punti="0,18,pieno;30,4,pieno" etichette="1.5,19,T₁ = 18 °C;31,6,T₂ = 4 °C" titolo="Temperature profile in the wall, with $x$ in centimeters: in the steady state $T$ decreases linearly from $T_1$ to $T_2$"}
 
 :::
 
 :::osservazione{#convezione-e-irraggiamento titolo="Convection and radiation"}
-Conduction transfers energy without displacement of matter. In fluids heat is also transferred by **convection**, which involves a transport of matter; the heated fluid expands, becomes less dense and rises, and its place is taken by colder fluid. **Radiation** is the emission of electromagnetic waves and occurs even in vacuum. A body of area $A$ and absolute temperature $T$ emits the power $P = e\,\sigma\,A\,T^4$ (**Stefan-Boltzmann law**), with $\sigma = 5{,}67 \cdot 10^{-8}\,\mathrm{W/(m^2\cdot K^4)}$ and emissivity $0 \le e \le 1$.
+Conduction transfers energy without displacement of matter. In fluids heat is also transferred by **convection**, which involves a transport of matter; the heated fluid expands, becomes less dense and rises, and its place is taken by colder fluid. **Radiation** is the emission of electromagnetic waves and occurs even in vacuum. A body of area $A$ and absolute temperature $T$ emits the power $P = e\,\sigma\,A\,T^4$ (**Stefan-Boltzmann law**), with $\sigma = 5.67 \cdot 10^{-8}\,\mathrm{W/(m^2\cdot K^4)}$ and emissivity $0 \le e \le 1$.
 :::
 
 ## Ideal gas and equation of state
 
 :::definizione{#gas-perfetto titolo="Ideal gas"}
-An **ideal gas** is a model of a gas in which the molecules have negligible volume of their own and interact only through elastic collisions, without forces at a distance. Rarefied real gases, at not too high pressures and at temperatures far from the liquefaction temperature, follow its behavior well; air at atmospheric pressure and room temperature is an example. The amount of gas is measured in **moles**. One mole contains $N_A = 6{,}022 \cdot 10^{23}$ particles (**Avogadro's number**), and $n = \dfrac{m}{M}$, where $M$ is the molar mass: $32{,}0\,\mathrm{g/mol}$ for oxygen $\mathrm{O_2}$, $28{,}0\,\mathrm{g/mol}$ for nitrogen $\mathrm{N_2}$, about $29\,\mathrm{g/mol}$ for air.
+An **ideal gas** is a model of a gas in which the molecules have negligible volume of their own and interact only through elastic collisions, without forces at a distance. Rarefied real gases, at not too high pressures and at temperatures far from the liquefaction temperature, follow its behavior well; air at atmospheric pressure and room temperature is an example. The amount of gas is measured in **moles**. One mole contains $N_A = 6.022 \cdot 10^{23}$ particles (**Avogadro's number**), and $n = \dfrac{m}{M}$, where $M$ is the molar mass: $32.0\,\mathrm{g/mol}$ for oxygen $\mathrm{O_2}$, $28.0\,\mathrm{g/mol}$ for nitrogen $\mathrm{N_2}$, about $29\,\mathrm{g/mol}$ for air.
 :::
 
 :::teorema{#leggi-dei-gas titolo="Boyle's, Charles's and Gay-Lussac's laws"}
@@ -148,7 +148,7 @@ For a fixed amount of ideal gas the following experimental laws hold.
 - **Charles's law**, at constant pressure: $V = V_0\,(1 + \alpha_0\, t_C)$, that is, $\dfrac{V}{T} = \text{constant}$.
 - **Gay-Lussac's law**, at constant volume: $p = p_0\,(1 + \alpha_0\, t_C)$, that is, $\dfrac{p}{T} = \text{constant}$.
 
-Here $V_0$ and $p_0$ are the values at $0\,^\circ\mathrm{C}$, and $\alpha_0 = \dfrac{1}{273{,}15}\,\mathrm{K^{-1}}$ is the same for all gases. Extrapolated, the laws of Charles and Gay-Lussac give zero volume and zero pressure at $t_C = -273{,}15\,^\circ\mathrm{C}$; this is the origin of the Kelvin scale, on which the laws become direct proportionalities. A gas enclosed in a rigid container at $27\,^\circ\mathrm{C}$ and brought to $327\,^\circ\mathrm{C}$ doubles its pressure, because the absolute temperature goes from $300\,\mathrm{K}$ to $600\,\mathrm{K}$.
+Here $V_0$ and $p_0$ are the values at $0\,^\circ\mathrm{C}$, and $\alpha_0 = \dfrac{1}{273.15}\,\mathrm{K^{-1}}$ is the same for all gases. Extrapolated, the laws of Charles and Gay-Lussac give zero volume and zero pressure at $t_C = -273.15\,^\circ\mathrm{C}$; this is the origin of the Kelvin scale, on which the laws become direct proportionalities. A gas enclosed in a rigid container at $27\,^\circ\mathrm{C}$ and brought to $327\,^\circ\mathrm{C}$ doubles its pressure, because the absolute temperature goes from $300\,\mathrm{K}$ to $600\,\mathrm{K}$.
 :::
 
 :::teorema{#equazione-di-stato titolo="Equation of state of the ideal gas"}
@@ -156,7 +156,7 @@ The equilibrium states of $n$ moles of ideal gas satisfy
 $$
 pV = nRT ,
 $$
-with $p$ in pascals, $V$ in cubic meters, $T$ in kelvins and $R = 8{,}314\,\mathrm{J/(mol\cdot K)}$ (**gas constant**). The equation summarizes in a single relation the laws of Boyle, Charles and Gay-Lussac and Avogadro's law, according to which equal volumes of different gases, at the same pressure and temperature, contain the same number of moles. Written with the number of molecules $N = n N_A$ it becomes $pV = N k_B T$, with $k_B = \dfrac{R}{N_A} = 1{,}38 \cdot 10^{-23}\,\mathrm{J/K}$ (**Boltzmann constant**). Two of the three variables $p$, $V$, $T$ determine the third, therefore the equilibrium state of a fixed amount of gas is a point of the **pressure–volume plane** $(V, p)$. One mole at $0\,^\circ\mathrm{C}$ and $1{,}013 \cdot 10^5\,\mathrm{Pa}$ occupies $V = \dfrac{8{,}314 \cdot 273{,}15}{1{,}013 \cdot 10^5}\,\mathrm{m^3} = 22{,}4 \cdot 10^{-3}\,\mathrm{m^3}$, that is, $22{,}4\,\mathrm{L}$.
+with $p$ in pascals, $V$ in cubic meters, $T$ in kelvins and $R = 8.314\,\mathrm{J/(mol\cdot K)}$ (**gas constant**). The equation summarizes in a single relation the laws of Boyle, Charles and Gay-Lussac and Avogadro's law, according to which equal volumes of different gases, at the same pressure and temperature, contain the same number of moles. Written with the number of molecules $N = n N_A$ it becomes $pV = N k_B T$, with $k_B = \dfrac{R}{N_A} = 1.38 \cdot 10^{-23}\,\mathrm{J/K}$ (**Boltzmann constant**). Two of the three variables $p$, $V$, $T$ determine the third, therefore the equilibrium state of a fixed amount of gas is a point of the **pressure–volume plane** $(V, p)$. One mole at $0\,^\circ\mathrm{C}$ and $1.013 \cdot 10^5\,\mathrm{Pa}$ occupies $V = \dfrac{8.314 \cdot 273.15}{1.013 \cdot 10^5}\,\mathrm{m^3} = 22.4 \cdot 10^{-3}\,\mathrm{m^3}$, that is, $22.4\,\mathrm{L}$.
 
 ::grafico{f="2/x;4/x;6/x" xmin=0 xmax=6 ymin=0 ymax=5 nomi="V,p" etichette="3.05,2.15,T₃;3.05,1.48,T₂;3.05,0.82,T₁" titolo="Isotherms of the ideal gas in the $(V, p)$ plane, in arbitrary units: they are branches of hyperbolas $pV = nRT$, farther from the axes for higher temperatures, with $T_1 < T_2 < T_3$"}
 
@@ -173,7 +173,7 @@ A gas at pressure $p$ is enclosed in a cylinder by a piston of area $A$. If the 
 $$
 L = \int_{V_i}^{V_f} p\, dV .
 $$
-The work is positive in an expansion, where $dV > 0$, negative in a compression and zero if the volume does not change. At constant pressure the integral equals $L = p\,(V_f - V_i)$; a gas at $2{,}0 \cdot 10^5\,\mathrm{Pa}$ that expands from $1{,}0\,\mathrm{L}$ to $3{,}0\,\mathrm{L}$ does $L = 2{,}0 \cdot 10^5 \cdot 2{,}0 \cdot 10^{-3}\,\mathrm{J} = 400\,\mathrm{J}$. In formulas volumes are expressed in cubic meters, with $1\,\mathrm{L} = 10^{-3}\,\mathrm{m^3}$.
+The work is positive in an expansion, where $dV > 0$, negative in a compression and zero if the volume does not change. At constant pressure the integral equals $L = p\,(V_f - V_i)$; a gas at $2.0 \cdot 10^5\,\mathrm{Pa}$ that expands from $1.0\,\mathrm{L}$ to $3.0\,\mathrm{L}$ does $L = 2.0 \cdot 10^5 \cdot 2.0 \cdot 10^{-3}\,\mathrm{J} = 400\,\mathrm{J}$. In formulas volumes are expressed in cubic meters, with $1\,\mathrm{L} = 10^{-3}\,\mathrm{m^3}$.
 :::
 
 :::richiamo{titolo="Definite integral"}
@@ -232,7 +232,7 @@ measured in $\mathrm{J/(mol\cdot K)}$. For an ideal gas the molar heat capacitie
 - **monatomic** gas (helium, argon): $c_V = \dfrac{3}{2}R$ and $c_p = \dfrac{5}{2}R$;
 - **diatomic** gas at room temperature (nitrogen, oxygen, air): $c_V = \dfrac{5}{2}R$ and $c_p = \dfrac{7}{2}R$.
 
-The ratio $\gamma = \dfrac{c_p}{c_V}$ is therefore $\dfrac{5}{3}$ for monatomic gases and $\dfrac{7}{5} = 1{,}40$ for diatomic ones, and it appears in adiabatic processes. In a constant-volume process $n$ moles absorb $Q = n\,c_V\,\Delta T$, in a constant-pressure one $Q = n\,c_p\,\Delta T$.
+The ratio $\gamma = \dfrac{c_p}{c_V}$ is therefore $\dfrac{5}{3}$ for monatomic gases and $\dfrac{7}{5} = 1.40$ for diatomic ones, and it appears in adiabatic processes. In a constant-volume process $n$ moles absorb $Q = n\,c_V\,\Delta T$, in a constant-pressure one $Q = n\,c_p\,\Delta T$.
 :::
 
 ::::teorema{#variazione-energia-interna titolo="Change in internal energy of the ideal gas"}
@@ -240,7 +240,7 @@ In *every* process of $n$ moles of ideal gas from the temperature $T_i$ to the t
 $$
 \Delta U = n\,c_V\,(T_f - T_i) ,
 $$
-even when the volume is not constant. The formula gives $\Delta U$ in all processes of the ideal gas; for example $2{,}0\,\mathrm{mol}$ of monatomic gas going from $300\,\mathrm{K}$ to $400\,\mathrm{K}$ have $\Delta U = 2{,}0 \cdot \dfrac{3}{2} \cdot 8{,}314 \cdot 100\,\mathrm{J} \approx 2{,}5\,\mathrm{kJ}$, whatever the process.
+even when the volume is not constant. The formula gives $\Delta U$ in all processes of the ideal gas; for example $2.0\,\mathrm{mol}$ of monatomic gas going from $300\,\mathrm{K}$ to $400\,\mathrm{K}$ have $\Delta U = 2.0 \cdot \dfrac{3}{2} \cdot 8.314 \cdot 100\,\mathrm{J} \approx 2.5\,\mathrm{kJ}$, whatever the process.
 
 :::dimostrazione
 Let $A$ and $B$ be the initial and final states, with temperatures $T_i$ and $T_f$, and let $C$ be the state with the same volume as $A$ and temperature $T_f$. Along the isochoric process $AC$ the work is zero, therefore by the first law $\Delta U_{AC} = Q_{AC} = n\,c_V\,(T_f - T_i)$. The states $C$ and $B$ have the same temperature and the internal energy of the ideal gas depends only on $T$, therefore $\Delta U_{CB} = 0$. Since $U$ is a state function, $\Delta U_{AB} = \Delta U_{AC} + \Delta U_{CB} = n\,c_V\,(T_f - T_i)$, whatever the process from $A$ to $B$.
@@ -270,7 +270,7 @@ In a constant-volume process of $n$ moles of ideal gas
 $$
 \frac{p}{T} = \text{constant}, \qquad L = 0, \qquad Q = \Delta U = n\,c_V\,\Delta T .
 $$
-The work is zero because $dV = 0$, and the first law gives $Q = \Delta U$. In the $(V, p)$ plane the isochoric process is a vertical segment, and all the heat absorbed increases the internal energy. A rigid container with $1{,}0\,\mathrm{mol}$ of air heated by $10\,\mathrm{K}$ absorbs $Q = \dfrac{5}{2} \cdot 8{,}314 \cdot 10\,\mathrm{J} \approx 208\,\mathrm{J}$.
+The work is zero because $dV = 0$, and the first law gives $Q = \Delta U$. In the $(V, p)$ plane the isochoric process is a vertical segment, and all the heat absorbed increases the internal energy. A rigid container with $1.0\,\mathrm{mol}$ of air heated by $10\,\mathrm{K}$ absorbs $Q = \dfrac{5}{2} \cdot 8.314 \cdot 10\,\mathrm{J} \approx 208\,\mathrm{J}$.
 :::
 
 :::teorema{#trasformazione-isobara titolo="Isobaric process"}
@@ -286,7 +286,7 @@ In a quasi-static process at constant temperature $T$ of $n$ moles of ideal gas,
 $$
 pV = \text{constant}, \qquad \Delta U = 0, \qquad Q = L = nRT \ln\frac{V_f}{V_i} .
 $$
-In an isothermal expansion the gas absorbs heat and returns all of it as work; in a compression it releases to the surroundings, as heat, the work it receives. Since $p_i V_i = p_f V_f$, the ratio of the volumes can be replaced by $\dfrac{p_i}{p_f}$. For $1{,}0\,\mathrm{mol}$ at $300\,\mathrm{K}$ that doubles its volume, $L = 8{,}314 \cdot 300 \cdot \ln 2\,\mathrm{J} \approx 1{,}73\,\mathrm{kJ}$.
+In an isothermal expansion the gas absorbs heat and returns all of it as work; in a compression it releases to the surroundings, as heat, the work it receives. Since $p_i V_i = p_f V_f$, the ratio of the volumes can be replaced by $\dfrac{p_i}{p_f}$. For $1.0\,\mathrm{mol}$ at $300\,\mathrm{K}$ that doubles its volume, $L = 8.314 \cdot 300 \cdot \ln 2\,\mathrm{J} \approx 1.73\,\mathrm{kJ}$.
 
 :::dimostrazione
 The temperature does not change and the internal energy of the ideal gas depends only on $T$, therefore $\Delta U = 0$ and by the first law $Q = L$. Along the process $p = \dfrac{nRT}{V}$ with $T$ constant, therefore
@@ -305,9 +305,9 @@ and the work done by the gas from the state $(p_i, V_i, T_i)$ to the state $(p_f
 $$
 L = -\Delta U = n\,c_V\,(T_i - T_f) = \frac{p_i V_i - p_f V_f}{\gamma - 1} .
 $$
-Since $\gamma > 1$, in the $(V, p)$ plane the adiabat through a point is steeper than the isotherm through the same point. In an adiabatic expansion the gas does work and cools down; in a compression it heats up, like the air in a bicycle pump. A diatomic gas compressed adiabatically to half its volume goes from $300\,\mathrm{K}$ to $300 \cdot 2^{0{,}40}\,\mathrm{K} \approx 396\,\mathrm{K}$.
+Since $\gamma > 1$, in the $(V, p)$ plane the adiabat through a point is steeper than the isotherm through the same point. In an adiabatic expansion the gas does work and cools down; in a compression it heats up, like the air in a bicycle pump. A diatomic gas compressed adiabatically to half its volume goes from $300\,\mathrm{K}$ to $300 \cdot 2^{0.40}\,\mathrm{K} \approx 396\,\mathrm{K}$.
 
-::grafico{f="4/x;2*(2/x)^1.4" punti="2,2,pieno,A" xmin=0 xmax=6 ymin=0 ymax=6 nomi="V,p" etichette="4.8,1.05,isotherm;4.4,0.3,adiabat" titolo="Isotherm $pV = \text{constant}$ and adiabat $pV^{\gamma} = \text{constant}$ with $\gamma = 1{,}4$ through the same state $A$, in arbitrary units; the adiabat is steeper"}
+::grafico{f="4/x;2*(2/x)^1.4" punti="2,2,pieno,A" xmin=0 xmax=6 ymin=0 ymax=6 nomi="V,p" etichette="4.8,1.05,isotherm;4.4,0.3,adiabat" titolo="Isotherm $pV = \text{constant}$ and adiabat $pV^{\gamma} = \text{constant}$ with $\gamma = 1.4$ through the same state $A$, in arbitrary units; the adiabat is steeper"}
 
 :::dimostrazione
 The heat exchanged is zero, therefore by the first law $dU = -p\,dV$; moreover, by the formula for the change in internal energy of the ideal gas, $dU = n\,c_V\,dT$. Substituting $p = \dfrac{nRT}{V}$ gives

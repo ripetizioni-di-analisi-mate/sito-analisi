@@ -16,7 +16,7 @@ A test charge $q_0$ moves along a curve $\gamma$ from $A$ to $B$ in an electrost
 $$
 W_{A \to B} = \int_\gamma q_0\, \vec{E} \cdot d\vec{\ell} = q_0 \int_\gamma \vec{E} \cdot d\vec{\ell} .
 $$
-In this subject work is denoted by $W$, because the letter $L$ is reserved for inductance. The work is proportional to $q_0$, so the ratio $\dfrac{W_{A \to B}}{q_0}$ depends only on the field and on the curve. In a uniform field and along a segment $\vec{s}$ the definition reduces to $W = q_0\, \vec{E} \cdot \vec{s}$; for example, a proton that moves $2{,}0\,\mathrm{cm}$ in the direction of a uniform field of $5{,}0 \cdot 10^3\,\mathrm{N/C}$ receives the work $1{,}60 \cdot 10^{-19} \cdot 5{,}0 \cdot 10^3 \cdot 0{,}020\,\mathrm{J} = 1{,}6 \cdot 10^{-17}\,\mathrm{J}$.
+In this subject work is denoted by $W$, because the letter $L$ is reserved for inductance. The work is proportional to $q_0$, so the ratio $\dfrac{W_{A \to B}}{q_0}$ depends only on the field and on the curve. In a uniform field and along a segment $\vec{s}$ the definition reduces to $W = q_0\, \vec{E} \cdot \vec{s}$; for example, a proton that moves $2.0\,\mathrm{cm}$ in the direction of a uniform field of $5.0 \cdot 10^3\,\mathrm{N/C}$ receives the work $1.60 \cdot 10^{-19} \cdot 5.0 \cdot 10^3 \cdot 0.020\,\mathrm{J} = 1.6 \cdot 10^{-17}\,\mathrm{J}$.
 :::
 
 ::::teorema{#lavoro-campo-carica-puntiforme titolo="Work in the field of a point charge"}
@@ -24,7 +24,7 @@ Let $Q$ be a point charge at rest and let $q_0$ be a test charge that goes from 
 $$
 W_{A \to B} = k Q q_0 \left( \frac{1}{r_A} - \frac{1}{r_B} \right) .
 $$
-The work depends only on the initial and final distances, so it is the same for all curves joining $A$ and $B$. If the charges have the same sign and $q_0$ moves away from $Q$, the work is positive, because the repulsive force has its radial component in the same direction as the displacement. For example, with $Q = 4{,}0\,\mathrm{nC}$, $q_0 = 1{,}0\,\mathrm{nC}$, $r_A = 2{,}0\,\mathrm{cm}$ and $r_B = 6{,}0\,\mathrm{cm}$ one obtains $W = 8{,}99 \cdot 10^9 \cdot 4{,}0 \cdot 10^{-18} \cdot (50 - 16{,}7)\,\mathrm{J} \approx 1{,}2 \cdot 10^{-6}\,\mathrm{J}$.
+The work depends only on the initial and final distances, so it is the same for all curves joining $A$ and $B$. If the charges have the same sign and $q_0$ moves away from $Q$, the work is positive, because the repulsive force has its radial component in the same direction as the displacement. For example, with $Q = 4.0\,\mathrm{nC}$, $q_0 = 1.0\,\mathrm{nC}$, $r_A = 2.0\,\mathrm{cm}$ and $r_B = 6.0\,\mathrm{cm}$ one obtains $W = 8.99 \cdot 10^9 \cdot 4.0 \cdot 10^{-18} \cdot (50 - 16.7)\,\mathrm{J} \approx 1.2 \cdot 10^{-6}\,\mathrm{J}$.
 
 ::grafico{assi=0 uguale=1 curve="(1.5+2*t-0.5*sin(pi*t))*cos(0.2618+0.8727*t+0.5*sin(pi*t)),(1.5+2*t-0.5*sin(pi*t))*sin(0.2618+0.8727*t+0.5*sin(pi*t)),0,1;3.5*cos(t),3.5*sin(t),0.2618,1.1345" linee="1.449,0.388 3.381,0.906" punti="0,0,pieno,+Q;1.449,0.388,pieno,A;1.479,3.172,pieno,B" etichette="0.35,2.3,γ₁;3.4,2.3,γ₂" xmin=-0.6 xmax=4.4 ymin=-0.5 ymax=4.4 legenda=0 titolo="Two curves from $A$ to $B$ in the field of $Q$: along $\gamma_2$ the radial segment gives all the work and the circular arc gives none, and along $\gamma_1$ the same work is obtained"}
 
@@ -87,7 +87,7 @@ The sign of $U$ is the sign of the product $q_1 q_2$.
 - If the charges have the same sign, $U > 0$ and $U$ decreases as $r$ increases; positive external work is needed to bring the charges closer.
 - If the charges have opposite signs, $U < 0$ and $U$ increases toward $0$ as $r$ increases; the system is bound, and the external work $\dfrac{k\,|q_1 q_2|}{r}$ is needed to separate the charges to infinite distance.
 
-For example, in the hydrogen atom the electron and the proton are about $5{,}3 \cdot 10^{-11}\,\mathrm{m}$ apart, and the potential energy is $U = -\dfrac{8{,}99 \cdot 10^9 \cdot (1{,}60 \cdot 10^{-19})^2}{5{,}3 \cdot 10^{-11}}\,\mathrm{J} \approx -4{,}3 \cdot 10^{-18}\,\mathrm{J}$.
+For example, in the hydrogen atom the electron and the proton are about $5.3 \cdot 10^{-11}\,\mathrm{m}$ apart, and the potential energy is $U = -\dfrac{8.99 \cdot 10^9 \cdot (1.60 \cdot 10^{-19})^2}{5.3 \cdot 10^{-11}}\,\mathrm{J} \approx -4.3 \cdot 10^{-18}\,\mathrm{J}$.
 
 ::grafico{f="1/x;-1/x" xmin=0 xmax=5 ymin=-3 ymax=3 nomi="r,U" legenda="q_1 q_2 > 0;q_1 q_2 < 0" titolo="Potential energy of two charges as a function of distance: positive and decreasing for charges of the same sign, negative and increasing toward $0$ for charges of opposite sign"}
 
@@ -107,7 +107,7 @@ The potential depends only on the source charges and on the position of $P$, and
 $$
 W_{A \to B} = -q\, \Delta V = q\,(V_A - V_B) .
 $$
-A positive charge left free moves toward lower potentials and a negative charge toward higher potentials; in both cases its potential energy decreases. For example, a charge of $3{,}0\,\mu\mathrm{C}$ that goes from a point at $120\,\mathrm{V}$ to a point at $20\,\mathrm{V}$ receives from the field the work $3{,}0 \cdot 10^{-6} \cdot 100\,\mathrm{J} = 3{,}0 \cdot 10^{-4}\,\mathrm{J}$.
+A positive charge left free moves toward lower potentials and a negative charge toward higher potentials; in both cases its potential energy decreases. For example, a charge of $3.0\,\mu\mathrm{C}$ that goes from a point at $120\,\mathrm{V}$ to a point at $20\,\mathrm{V}$ receives from the field the work $3.0 \cdot 10^{-6} \cdot 100\,\mathrm{J} = 3.0 \cdot 10^{-4}\,\mathrm{J}$.
 :::
 
 ::::teorema{#differenza-di-potenziale-e-campo titolo="Potential difference and field"}
@@ -127,7 +127,7 @@ In a uniform field $\vec{E}$, for any two points $A$ and $B$ the following relat
 $$
 V_B - V_A = -\vec{E} \cdot \overrightarrow{AB} = -E\, d ,
 $$
-where $d$ is the projection of the displacement from $A$ to $B$ onto the direction of $\vec{E}$, positive if in the same direction as the field. The potential decreases linearly along the field lines and remains constant in the directions perpendicular to the field. For example, between two flat parallel plates a distance $d = 5{,}0\,\mathrm{mm}$ apart with a potential difference of $200\,\mathrm{V}$ the field, uniform if edge effects are negligible, is $E = \dfrac{\Delta V}{d} = 4{,}0 \cdot 10^4\,\mathrm{V/m}$.
+where $d$ is the projection of the displacement from $A$ to $B$ onto the direction of $\vec{E}$, positive if in the same direction as the field. The potential decreases linearly along the field lines and remains constant in the directions perpendicular to the field. For example, between two flat parallel plates a distance $d = 5.0\,\mathrm{mm}$ apart with a potential difference of $200\,\mathrm{V}$ the field, uniform if edge effects are negligible, is $E = \dfrac{\Delta V}{d} = 4.0 \cdot 10^4\,\mathrm{V/m}$.
 
 ::grafico{assi=0 uguale=1 linee="0,0 0,4.5;6,0 6,4.5" vettori="0.4,0.4,1.6,0.4;0.4,2.2,1.6,2.2,E;0.4,4,1.6,4;4.3,0.4,5.5,0.4;4.3,4,5.5,4" segmenti="1.5,1.2,4.5,3.4;1.5,1.2,4.5,1.2;4.5,1.2,4.5,3.4" punti="1.5,1.2,pieno,A;4.5,3.4,pieno,B" etichette="3,0.85,d;-0.35,2.25,+;6.3,2.25,−" xmin=-0.6 xmax=6.6 ymin=-0.3 ymax=4.8 titolo="In the uniform field between two plates only the projection $d$ of the displacement $\overrightarrow{AB}$ onto the direction of the field matters, and $V_B - V_A = -E d$"}
 
@@ -143,9 +143,9 @@ because the dot product is the magnitude of $\vec{E}$ times the projection of $\
 :::definizione{#elettronvolt titolo="Electronvolt"}
 The **electronvolt** is the work that the field does on a charge $e$ when it crosses a potential difference of $1\,\mathrm{V}$ toward lower potentials,
 $$
-1\,\mathrm{eV} = 1{,}60 \cdot 10^{-19}\,\mathrm{C} \cdot 1\,\mathrm{V} = 1{,}60 \cdot 10^{-19}\,\mathrm{J} .
+1\,\mathrm{eV} = 1.60 \cdot 10^{-19}\,\mathrm{C} \cdot 1\,\mathrm{V} = 1.60 \cdot 10^{-19}\,\mathrm{J} .
 $$
-The electronvolt is a unit of energy, while the volt is the unit of potential. It is used for the energies of electrons, ions and nuclei, which in joules are very small numbers: an electron accelerated from rest through a potential difference of $2{,}0\,\mathrm{kV}$ acquires the kinetic energy $2{,}0\,\mathrm{keV} = 3{,}2 \cdot 10^{-16}\,\mathrm{J}$, and the potential energy of the hydrogen atom is about $-27\,\mathrm{eV}$.
+The electronvolt is a unit of energy, while the volt is the unit of potential. It is used for the energies of electrons, ions and nuclei, which in joules are very small numbers: an electron accelerated from rest through a potential difference of $2.0\,\mathrm{kV}$ acquires the kinetic energy $2.0\,\mathrm{keV} = 3.2 \cdot 10^{-16}\,\mathrm{J}$, and the potential energy of the hydrogen atom is about $-27\,\mathrm{eV}$.
 :::
 
 ## Potential of point charges
@@ -155,7 +155,7 @@ The potential of a point charge $Q$ at distance $r$, with $V = 0$ at infinite di
 $$
 V(r) = \frac{kQ}{r} .
 $$
-The potential has the sign of $Q$ and its absolute value decreases as $\dfrac{1}{r}$, more slowly than the magnitude of the field, which decreases as $\dfrac{1}{r^2}$. For example, at $30\,\mathrm{cm}$ from a charge of $2{,}0\,\mathrm{nC}$ the potential is $V = \dfrac{8{,}99 \cdot 10^9 \cdot 2{,}0 \cdot 10^{-9}}{0{,}30}\,\mathrm{V} \approx 60\,\mathrm{V}$.
+The potential has the sign of $Q$ and its absolute value decreases as $\dfrac{1}{r}$, more slowly than the magnitude of the field, which decreases as $\dfrac{1}{r^2}$. For example, at $30\,\mathrm{cm}$ from a charge of $2.0\,\mathrm{nC}$ the potential is $V = \dfrac{8.99 \cdot 10^9 \cdot 2.0 \cdot 10^{-9}}{0.30}\,\mathrm{V} \approx 60\,\mathrm{V}$.
 
 :::dimostrazione
 By the formula for the potential energy of two point charges, a test charge $q_0$ at distance $r$ from $Q$ has potential energy $U = \dfrac{kQq_0}{r}$. By the definition of potential one divides by $q_0$ and obtains $V = \dfrac{kQ}{r}$.
@@ -211,7 +211,7 @@ A thin ring of radius $R$ carries the charge $Q$ distributed uniformly. At a poi
 $$
 V(x) = \frac{kQ}{\sqrt{R^2 + x^2}} .
 $$
-The potential is maximum at the center, where it equals $\dfrac{kQ}{R}$, and for $x$ much greater than $R$ it tends to $\dfrac{kQ}{|x|}$, the potential of a point charge. For example, for $R = 5{,}0\,\mathrm{cm}$ and $Q = 10\,\mathrm{nC}$ the potential at the center is $\dfrac{8{,}99 \cdot 10^9 \cdot 1{,}0 \cdot 10^{-8}}{0{,}050}\,\mathrm{V} \approx 1{,}8\,\mathrm{kV}$.
+The potential is maximum at the center, where it equals $\dfrac{kQ}{R}$, and for $x$ much greater than $R$ it tends to $\dfrac{kQ}{|x|}$, the potential of a point charge. For example, for $R = 5.0\,\mathrm{cm}$ and $Q = 10\,\mathrm{nC}$ the potential at the center is $\dfrac{8.99 \cdot 10^9 \cdot 1.0 \cdot 10^{-8}}{0.050}\,\mathrm{V} \approx 1.8\,\mathrm{kV}$.
 
 ::grafico{assi=0 uguale=1 curve="0.35*cos(t),2*sin(t),0,6.29" linee="-1,0 5.6,0" segmenti="0,2,4,0;0,0,0,2" punti="0,2,pieno,dq;4,0,pieno,P;0,0,pieno" etichette="-0.45,1,R;2,-0.35,x;2.25,1.35,r" xmin=-1.2 xmax=5.8 ymin=-2.4 ymax=2.6 titolo="Every element $dq$ of the ring is separated from $P$ by the same distance $r = \sqrt{R^2 + x^2}$, so the potential at $P$ is $\dfrac{kQ}{r}$"}
 
@@ -277,7 +277,7 @@ An infinite straight wire carries a charge distributed uniformly with linear den
 $$
 V_B - V_A = \frac{\lambda}{2\pi\varepsilon_0} \ln \frac{r_A}{r_B} .
 $$
-The potential cannot be set to zero at infinity, because for $r_B \to +\infty$ the logarithm diverges; the charge of the wire indeed extends to infinity. One then chooses $V = 0$ at a finite distance $r_0$, and obtains $V(r) = \dfrac{\lambda}{2\pi\varepsilon_0} \ln \dfrac{r_0}{r}$. For $\lambda = 10\,\mathrm{nC/m}$ the difference between the potential at $1{,}0\,\mathrm{cm}$ and that at $10\,\mathrm{cm}$ from the wire is $2k\lambda \ln 10 \approx 4{,}1 \cdot 10^2\,\mathrm{V}$.
+The potential cannot be set to zero at infinity, because for $r_B \to +\infty$ the logarithm diverges; the charge of the wire indeed extends to infinity. One then chooses $V = 0$ at a finite distance $r_0$, and obtains $V(r) = \dfrac{\lambda}{2\pi\varepsilon_0} \ln \dfrac{r_0}{r}$. For $\lambda = 10\,\mathrm{nC/m}$ the difference between the potential at $1.0\,\mathrm{cm}$ and that at $10\,\mathrm{cm}$ from the wire is $2k\lambda \ln 10 \approx 4.1 \cdot 10^2\,\mathrm{V}$.
 
 :::dimostrazione
 By Gauss's law the field of the wire is radial and equals $E = \dfrac{\lambda}{2\pi\varepsilon_0\, r}$ (see the topic on electric flux and Gauss's law). Integrating along a radius, by the relation between potential difference and field
@@ -335,7 +335,7 @@ In a region free of charges the potential is $V(x, y) = a\,(x^2 - y^2)$ with $a 
 $$
 E_x = -\frac{\partial V}{\partial x} = -2ax , \qquad E_y = -\frac{\partial V}{\partial y} = 2ay .
 $$
-At the point with coordinates $(1{,}0\,\mathrm{m};\ 0{,}50\,\mathrm{m})$ one has $\vec{E} = (-80\,\hat{\imath} + 40\,\hat{\jmath})\,\mathrm{V/m}$, with magnitude $\sqrt{80^2 + 40^2}\,\mathrm{V/m} \approx 89\,\mathrm{V/m}$. The equipotential lines $x^2 - y^2 = \text{constant}$ are hyperbolas, and the field is perpendicular to them at every point.
+At the point with coordinates $(1.0\,\mathrm{m};\ 0.50\,\mathrm{m})$ one has $\vec{E} = (-80\,\hat{\imath} + 40\,\hat{\jmath})\,\mathrm{V/m}$, with magnitude $\sqrt{80^2 + 40^2}\,\mathrm{V/m} \approx 89\,\mathrm{V/m}$. The equipotential lines $x^2 - y^2 = \text{constant}$ are hyperbolas, and the field is perpendicular to them at every point.
 :::
 
 ## Energy of a system of charges
@@ -345,7 +345,7 @@ The electrostatic potential energy of a system of point charges $q_1, \dots, q_n
 $$
 U = \sum_{i < j} \frac{k\, q_i q_j}{r_{ij}} .
 $$
-The number $U$ is the external work needed to assemble the system by bringing the charges one at a time from infinity, with negligible speed; $-U$ is the external work needed to separate them again to infinite distances. For example, for the charges $+q$, $+q$, $-q$ at the vertices of an equilateral triangle of side $a$ there are three pairs and $U = \dfrac{kq^2}{a}(1 - 1 - 1) = -\dfrac{kq^2}{a}$; with $q = 1{,}0\,\mu\mathrm{C}$ and $a = 3{,}0\,\mathrm{cm}$ one obtains $U \approx -0{,}30\,\mathrm{J}$.
+The number $U$ is the external work needed to assemble the system by bringing the charges one at a time from infinity, with negligible speed; $-U$ is the external work needed to separate them again to infinite distances. For example, for the charges $+q$, $+q$, $-q$ at the vertices of an equilateral triangle of side $a$ there are three pairs and $U = \dfrac{kq^2}{a}(1 - 1 - 1) = -\dfrac{kq^2}{a}$; with $q = 1.0\,\mu\mathrm{C}$ and $a = 3.0\,\mathrm{cm}$ one obtains $U \approx -0.30\,\mathrm{J}$.
 
 ::grafico{assi=0 uguale=1 linee="0,0 4,0 2,3.464 0,0" punti="0,0,pieno,q₁;4,0,pieno,q₂;2,3.464,pieno,q₃" etichette="1.9,-0.4,r₁₂;0.55,1.85,r₁₃;3.05,1.85,r₂₃" xmin=-0.8 xmax=4.8 ymin=-0.8 ymax=4 titolo="Three charges and the three distances $r_{12}$, $r_{13}$, $r_{23}$: the energy of the system has one term for each pair"}
 
@@ -381,7 +381,7 @@ A particle that starts from rest and crosses a potential difference of absolute 
 $$
 v = \sqrt{\frac{2\, |q|\, |\Delta V|}{m}} .
 $$
-For example, an electron accelerated from rest through $100\,\mathrm{V}$ reaches $v = \sqrt{\dfrac{2 \cdot 1{,}60 \cdot 10^{-19} \cdot 100}{9{,}11 \cdot 10^{-31}}}\,\mathrm{m/s} \approx 5{,}9 \cdot 10^6\,\mathrm{m/s}$. The weight of the electron, about $9 \cdot 10^{-30}\,\mathrm{N}$, is negligible compared with electric forces such as $eE \approx 1{,}6 \cdot 10^{-17}\,\mathrm{N}$ in a field of only $100\,\mathrm{V/m}$.
+For example, an electron accelerated from rest through $100\,\mathrm{V}$ reaches $v = \sqrt{\dfrac{2 \cdot 1.60 \cdot 10^{-19} \cdot 100}{9.11 \cdot 10^{-31}}}\,\mathrm{m/s} \approx 5.9 \cdot 10^6\,\mathrm{m/s}$. The weight of the electron, about $9 \cdot 10^{-30}\,\mathrm{N}$, is negligible compared with electric forces such as $eE \approx 1.6 \cdot 10^{-17}\,\mathrm{N}$ in a field of only $100\,\mathrm{V/m}$.
 
 :::dimostrazione
 By the work-energy theorem the work done by the electric force, which is the only force, equals the change in kinetic energy, $W_{A \to B} = \dfrac{1}{2} m v_B^2 - \dfrac{1}{2} m v_A^2$. By the definition of potential $W_{A \to B} = q\,(V_A - V_B)$. Equating the two expressions and rearranging gives the claim. With $v_A = 0$ one has $\dfrac{1}{2} m v_B^2 = q\,(V_A - V_B) = |q|\,|\Delta V|$, from which the formula for the speed follows.
@@ -393,7 +393,7 @@ A particle of charge $q$ and kinetic energy $K_0$, very far from a fixed charge 
 $$
 K_0 = \frac{k\, q Q}{r_{\min}} \quad\Longrightarrow\quad r_{\min} = \frac{k\, q Q}{K_0} .
 $$
-For an alpha particle, of charge $2e$, with $K_0 = 5{,}0\,\mathrm{MeV}$, directed toward a gold nucleus of charge $79e$ considered at rest because it is much more massive, one obtains $r_{\min} = \dfrac{8{,}99 \cdot 10^9 \cdot 158 \cdot (1{,}60 \cdot 10^{-19})^2}{5{,}0 \cdot 10^6 \cdot 1{,}60 \cdot 10^{-19}}\,\mathrm{m} \approx 4{,}5 \cdot 10^{-14}\,\mathrm{m}$.
+For an alpha particle, of charge $2e$, with $K_0 = 5.0\,\mathrm{MeV}$, directed toward a gold nucleus of charge $79e$ considered at rest because it is much more massive, one obtains $r_{\min} = \dfrac{8.99 \cdot 10^9 \cdot 158 \cdot (1.60 \cdot 10^{-19})^2}{5.0 \cdot 10^6 \cdot 1.60 \cdot 10^{-19}}\,\mathrm{m} \approx 4.5 \cdot 10^{-14}\,\mathrm{m}$.
 
 ::grafico{f="2/x;1" punti="2,1,pieno" segmenti="2,0,2,1" etichette="2.4,0.2,r min;5.3,1.15,K₀" xmin=0 xmax=6 ymin=0 ymax=3 nomi="r,U" legenda="U(r) = \dfrac{kqQ}{r};K_0" titolo="The particle can be only where $U(r) \leq K_0$: the line with ordinate $K_0$ meets the potential energy curve at the turning point $r_{\min}$"}
 

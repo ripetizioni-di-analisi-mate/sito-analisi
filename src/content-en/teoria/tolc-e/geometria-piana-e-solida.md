@@ -20,7 +20,7 @@ An **angle** is the region of the plane between two rays with a common endpoint,
 
 Two lines meeting at a right angle are **perpendicular**. Two angles are **complementary** if their measures add up to $90^\circ$ and **supplementary** if they add up to $180^\circ$. An angle of $28^\circ$ has a complement of $90^\circ - 28^\circ = 62^\circ$ and a supplement of $180^\circ - 28^\circ = 152^\circ$.
 
-In a pie chart, a full turn represents the total, so a category accounting for $25\%$ of the total occupies an angle of $0{,}25 \cdot 360^\circ = 90^\circ$.
+In a pie chart, a full turn represents the total, so a category accounting for $25\%$ of the total occupies an angle of $0.25 \cdot 360^\circ = 90^\circ$.
 :::
 
 :::teorema{#angoli-tra-rette titolo="Vertical angles and parallel lines"}
@@ -111,9 +111,9 @@ In a right triangle with angles of $30^\circ$ and $60^\circ$, the shorter leg is
 :::definizione{#triangoli-simili titolo="Similar triangles"}
 Two triangles are **similar** if their corresponding angles are equal. The sides opposite equal angles are corresponding sides. In similar triangles, the ratio of corresponding side lengths is the same for all three pairs. This **scale factor** is denoted by $k$.
 
-Conversely, two triangles with proportional side lengths are similar. The triangle with sides $2$, $3$ and $4$ is similar to the triangle with sides $5$, $7{,}5$ and $10$ because the three ratios are equal.
+Conversely, two triangles with proportional side lengths are similar. The triangle with sides $2$, $3$ and $4$ is similar to the triangle with sides $5$, $7.5$ and $10$ because the three ratios are equal.
 $$
-\frac{5}{2} = \frac{7{,}5}{3} = \frac{10}{4} = 2{,}5.
+\frac{5}{2} = \frac{7.5}{3} = \frac{10}{4} = 2.5.
 $$
 The angles of a triangle add up to $180^\circ$, so two pairs of equal corresponding angles guarantee that the third pair is equal too. We can use this similarity test to find lengths that are difficult to measure. On level ground, a vertical pole and a building form similar right triangles with their shadows because sunlight strikes both at the same angle. Suppose a pole of height $3\,\mathrm{m}$ casts a shadow of length $2\,\mathrm{m}$ and the building casts a shadow of length $14\,\mathrm{m}$ at the same time. The building’s height $x$ satisfies $x : 14 = 3 : 2$, so $x = \dfrac{3 \cdot 14}{2} = 21\,\mathrm{m}$.
 :::
@@ -202,11 +202,11 @@ For $l = 4$, the area is $4\sqrt{3}$. Joining the center of a regular hexagon to
 :::definizione{#circonferenza-e-cerchio titolo="Circles and disks"}
 The **circle** with center $O$ and radius $r$ is the set of points in the plane at distance $r$ from $O$. The **disk** is the region bounded by the circle. A **chord** is a segment with both endpoints on the circle. A chord passing through the center is a **diameter** and has length $2r$. An **arc** is a portion of the circle between two of its points.
 
-The ratio of a circle’s circumference to its diameter is the same for every circle. This irrational number is denoted by the Greek letter $\pi$ (pi), with $\pi = 3{,}14159\dots$. In calculations we often use $\pi \approx 3{,}14$, where $\approx$ means “is approximately equal to”. The circumference $C$ of the circle and the area $A$ of the disk are
+The ratio of a circle’s circumference to its diameter is the same for every circle. This irrational number is denoted by the Greek letter $\pi$ (pi), with $\pi = 3.14159\dots$. In calculations we often use $\pi \approx 3.14$, where $\approx$ means “is approximately equal to”. The circumference $C$ of the circle and the area $A$ of the disk are
 $$
 C = 2\pi r, \qquad A = \pi r^2.
 $$
-For $r = 4\,\mathrm{cm}$ you get $C = 8\pi \approx 25{,}12\,\mathrm{cm}$ and $A = 16\pi \approx 50{,}24\,\mathrm{cm}^2$.
+For $r = 4\,\mathrm{cm}$ you get $C = 8\pi \approx 25.12\,\mathrm{cm}$ and $A = 16\pi \approx 50.24\,\mathrm{cm}^2$.
 
 The region between two concentric circles with radii $R > r$ is called an **annulus**. Subtract the area of the smaller disk from that of the larger one. For $R = 5$ and $r = 3$ the area is $25\pi - 9\pi = 16\pi$.
 :::
@@ -298,7 +298,7 @@ To convert units, square the length conversion factor for areas and cube it for 
 $$
 1\,\mathrm{m}^2 = 100^2\,\mathrm{cm}^2 = 10\,000\,\mathrm{cm}^2, \qquad 1\,\mathrm{m}^3 = 100^3\,\mathrm{cm}^3 = 1\,000\,000\,\mathrm{cm}^3.
 $$
-A square of side length $1\,\mathrm{m}$ contains $100$ rows of $100$ squares of side length $1\,\mathrm{cm}$. An area of $4500\,\mathrm{cm}^2$ is therefore equal to $\dfrac{4500}{10\,000} = 0{,}45\,\mathrm{m}^2$.
+A square of side length $1\,\mathrm{m}$ contains $100$ rows of $100$ squares of side length $1\,\mathrm{cm}$. An area of $4500\,\mathrm{cm}^2$ is therefore equal to $\dfrac{4500}{10\,000} = 0.45\,\mathrm{m}^2$.
 
 A **liter** is the volume of a cube with edge length one decimeter, or $10\,\mathrm{cm}$. One meter contains $10$ decimeters, so one cubic meter contains $10^3 = 1000$ liters.
 :::
@@ -324,11 +324,11 @@ If two sides of a right triangle match two numbers in a Pythagorean triple multi
 :::
 
 :::esempio{titolo="Estimating with an approximate value of pi"}
-Using $\pi \approx 3$ slightly underestimates a circle’s area. When the choices are far apart, this may be enough to identify the answer. A circle of radius $10$ has an area close to $3 \cdot 100 = 300$. Of the choices $31{,}4$, $62{,}8$, $314$ and $628$, only $314$ is near the estimate.
+Using $\pi \approx 3$ slightly underestimates a circle’s area. When the choices are far apart, this may be enough to identify the answer. A circle of radius $10$ has an area close to $3 \cdot 100 = 300$. Of the choices $31.4$, $62.8$, $314$ and $628$, only $314$ is near the estimate.
 :::
 
 :::esempio{titolo="Checking the unit of measurement"}
-Check whether the answer should be a length, area or volume. For a circle of radius $5\,\mathrm{cm}$, the circumference is $10\pi\,\mathrm{cm}$ and the area is $25\pi\,\mathrm{cm}^2$. Convert all lengths to the same unit before calculating. A rectangle measuring $50\,\mathrm{cm}$ by $2\,\mathrm{m}$ has area $0{,}5 \cdot 2 = 1\,\mathrm{m}^2$.
+Check whether the answer should be a length, area or volume. For a circle of radius $5\,\mathrm{cm}$, the circumference is $10\pi\,\mathrm{cm}$ and the area is $25\pi\,\mathrm{cm}^2$. Convert all lengths to the same unit before calculating. A rectangle measuring $50\,\mathrm{cm}$ by $2\,\mathrm{m}$ has area $0.5 \cdot 2 = 1\,\mathrm{m}^2$.
 :::
 
 :::esempio{titolo="Doubling the dimensions"}

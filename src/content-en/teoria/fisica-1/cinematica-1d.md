@@ -40,7 +40,7 @@ The **average velocity** between the instants $t_1$ and $t_2 > t_1$ is the ratio
 $$
 v_m = \frac{\Delta x}{\Delta t} = \frac{x(t_2) - x(t_1)}{t_2 - t_1} .
 $$
-It is measured in $\mathrm{m/s}$; to go from $\mathrm{km/h}$ to $\mathrm{m/s}$ one divides by $3{,}6$, since $1\,\mathrm{km/h} = \dfrac{1000\,\mathrm{m}}{3600\,\mathrm{s}}$. The sign of $v_m$ indicates the direction of the overall displacement, and in the position–time graph $v_m$ is the slope of the secant line through the points $(t_1, x(t_1))$ and $(t_2, x(t_2))$. The ratio of the distance traveled to the time taken is called the **average speed** and is always positive. For the position function $x(t) = 4t - t^2$ between $0$ and $5\,\mathrm{s}$ one has $v_m = \dfrac{-5\,\mathrm{m}}{5\,\mathrm{s}} = -1\,\mathrm{m/s}$, whereas the average speed is $\dfrac{13\,\mathrm{m}}{5\,\mathrm{s}} = 2{,}6\,\mathrm{m/s}$.
+It is measured in $\mathrm{m/s}$; to go from $\mathrm{km/h}$ to $\mathrm{m/s}$ one divides by $3.6$, since $1\,\mathrm{km/h} = \dfrac{1000\,\mathrm{m}}{3600\,\mathrm{s}}$. The sign of $v_m$ indicates the direction of the overall displacement, and in the position–time graph $v_m$ is the slope of the secant line through the points $(t_1, x(t_1))$ and $(t_2, x(t_2))$. The ratio of the distance traveled to the time taken is called the **average speed** and is always positive. For the position function $x(t) = 4t - t^2$ between $0$ and $5\,\mathrm{s}$ one has $v_m = \dfrac{-5\,\mathrm{m}}{5\,\mathrm{s}} = -1\,\mathrm{m/s}$, whereas the average speed is $\dfrac{13\,\mathrm{m}}{5\,\mathrm{s}} = 2.6\,\mathrm{m/s}$.
 :::
 
 :::richiamo{titolo="Derivative"}
@@ -69,7 +69,7 @@ The **average acceleration** between the instants $t_1$ and $t_2 > t_1$ is the r
 $$
 a_m = \frac{\Delta v}{\Delta t} = \frac{v(t_2) - v(t_1)}{t_2 - t_1} .
 $$
-It is measured in $\mathrm{m/s^2}$, and a constant acceleration of $1\,\mathrm{m/s^2}$ corresponds to a change in velocity of $1\,\mathrm{m/s}$ every second. A car that goes from rest to $100\,\mathrm{km/h}$, that is, to $27{,}8\,\mathrm{m/s}$, in $10\,\mathrm{s}$ has an average acceleration of $2{,}78\,\mathrm{m/s^2}$.
+It is measured in $\mathrm{m/s^2}$, and a constant acceleration of $1\,\mathrm{m/s^2}$ corresponds to a change in velocity of $1\,\mathrm{m/s}$ every second. A car that goes from rest to $100\,\mathrm{km/h}$, that is, to $27.8\,\mathrm{m/s}$, in $10\,\mathrm{s}$ has an average acceleration of $2.78\,\mathrm{m/s^2}$.
 :::
 
 :::definizione{#accelerazione-istantanea titolo="Instantaneous acceleration"}
@@ -126,9 +126,9 @@ v(t) = v_0 + a\,t ,
 \qquad
 x(t) = x_0 + v_0\,t + \frac{1}{2}\,a\,t^2 .
 $$
-The graph of the velocity is a straight line of slope $a$, the position–time graph is a parabola concave upward if $a > 0$ and concave downward if $a < 0$. With the two equations one answers every question about the motion, by writing the required quantity as a function of $t$ and imposing the required condition. A car traveling at $v_0 = 20\,\mathrm{m/s}$ that brakes with $a = -5{,}0\,\mathrm{m/s^2}$ stops when $v(t) = 0$, that is, after $t = \dfrac{v_0}{|a|} = 4{,}0\,\mathrm{s}$, and in that time it travels $v_0\,t + \dfrac{1}{2}\,a\,t^2 = 80\,\mathrm{m} - 40\,\mathrm{m} = 40\,\mathrm{m}$.
+The graph of the velocity is a straight line of slope $a$, the position–time graph is a parabola concave upward if $a > 0$ and concave downward if $a < 0$. With the two equations one answers every question about the motion, by writing the required quantity as a function of $t$ and imposing the required condition. A car traveling at $v_0 = 20\,\mathrm{m/s}$ that brakes with $a = -5.0\,\mathrm{m/s^2}$ stops when $v(t) = 0$, that is, after $t = \dfrac{v_0}{|a|} = 4.0\,\mathrm{s}$, and in that time it travels $v_0\,t + \dfrac{1}{2}\,a\,t^2 = 80\,\mathrm{m} - 40\,\mathrm{m} = 40\,\mathrm{m}$.
 
-::grafico{f="20*x-2.5*x^2+0*sqrt(x*(4-x))" punti="4,40,pieno" segmenti="0,40,4,40;4,0,4,40" xmin=-1 xmax=6 ymin=-5 ymax=45 nomi="t,x" titolo="Position–time graph of the braking, $x(t) = 20\,t - 2{,}5\,t^2$: the parabola has a horizontal tangent at the stopping instant $t = 4\,\mathrm{s}$, at the position $x = 40\,\mathrm{m}$"}
+::grafico{f="20*x-2.5*x^2+0*sqrt(x*(4-x))" punti="4,40,pieno" segmenti="0,40,4,40;4,0,4,40" xmin=-1 xmax=6 ymin=-5 ymax=45 nomi="t,x" titolo="Position–time graph of the braking, $x(t) = 20\,t - 2.5\,t^2$: the parabola has a horizontal tangent at the stopping instant $t = 4\,\mathrm{s}$, at the position $x = 40\,\mathrm{m}$"}
 
 :::dimostrazione
 The function $v(t) - a\,t$ has derivative $a - a = 0$, so it is constant; since at $t = 0$ it equals $v_0$, one has $v(t) = v_0 + a\,t$. In the same way the function
@@ -144,9 +144,9 @@ In uniformly accelerated motion, with the notation of the laws of motion, at eve
 $$
 v^2 = v_0^2 + 2\,a\,(x - x_0) ,
 $$
-where $x$ and $v$ are the position and the velocity at the same instant. Moreover, the average velocity between the instant $0$ and the instant $t$ is the arithmetic mean of the initial and final velocities, $v_m = \dfrac{v_0 + v}{2}$. The first formula does not contain time, and it is used when time is neither a datum nor an unknown of the problem. For example an airplane that starts from rest with acceleration $2{,}0\,\mathrm{m/s^2}$ and takes off at $80\,\mathrm{m/s}$ needs a runway with a length of at least
+where $x$ and $v$ are the position and the velocity at the same instant. Moreover, the average velocity between the instant $0$ and the instant $t$ is the arithmetic mean of the initial and final velocities, $v_m = \dfrac{v_0 + v}{2}$. The first formula does not contain time, and it is used when time is neither a datum nor an unknown of the problem. For example an airplane that starts from rest with acceleration $2.0\,\mathrm{m/s^2}$ and takes off at $80\,\mathrm{m/s}$ needs a runway with a length of at least
 $$
-\frac{v^2}{2a} = \frac{(80\,\mathrm{m/s})^2}{2 \cdot 2{,}0\,\mathrm{m/s^2}} = 1600\,\mathrm{m} .
+\frac{v^2}{2a} = \frac{(80\,\mathrm{m/s})^2}{2 \cdot 2.0\,\mathrm{m/s^2}} = 1600\,\mathrm{m} .
 $$
 
 :::dimostrazione
@@ -167,9 +167,9 @@ multiplying by $2a$ gives the first claim. For the second, the position function
 :::teorema{#legge-caduta-dei-gravi titolo="Law of falling bodies"}
 It is an experimental law, established by Galileo: near the Earth's surface and when air resistance is negligible, all bodies fall with the same constant acceleration, directed downward, of magnitude
 $$
-g = 9{,}81\,\mathrm{m/s^2} .
+g = 9.81\,\mathrm{m/s^2} .
 $$
-The vertical motion of a body that is dropped or thrown upward is therefore uniformly accelerated, and the kinematic equations for uniformly accelerated motion apply with $a = -g$ if the axis is oriented upward, with $a = +g$ if it is oriented downward. The acceleration is the same for every mass, therefore a stone and a lead sphere dropped together reach the ground together, as long as air resistance is negligible. The value of $g$ varies slightly with latitude and altitude, and for its origin we refer to the topic on gravitation. A body dropped from rest from a height $h = 20\,\mathrm{m}$ hits the ground after $t = \sqrt{\dfrac{2h}{g}} = 2{,}0\,\mathrm{s}$, with a speed of $\sqrt{2gh} = 19{,}8\,\mathrm{m/s}$.
+The vertical motion of a body that is dropped or thrown upward is therefore uniformly accelerated, and the kinematic equations for uniformly accelerated motion apply with $a = -g$ if the axis is oriented upward, with $a = +g$ if it is oriented downward. The acceleration is the same for every mass, therefore a stone and a lead sphere dropped together reach the ground together, as long as air resistance is negligible. The value of $g$ varies slightly with latitude and altitude, and for its origin we refer to the topic on gravitation. A body dropped from rest from a height $h = 20\,\mathrm{m}$ hits the ground after $t = \sqrt{\dfrac{2h}{g}} = 2.0\,\mathrm{s}$, with a speed of $\sqrt{2gh} = 19.8\,\mathrm{m/s}$.
 :::
 
 :::teorema{#lancio-verticale titolo="Kinematic equations for vertical launch"}
@@ -189,9 +189,9 @@ t_s = \frac{v_0}{g} ,
 \qquad
 h_{\max} = y_0 + \frac{v_0^2}{2g} .
 $$
-The motion is symmetric, that is, the body passes through the starting height again at the instant $2\,t_s$ with velocity $-v_0$, and it passes through every intermediate height twice, with opposite velocities. For $v_0 = 15\,\mathrm{m/s}$ one has $t_s = 1{,}53\,\mathrm{s}$, and the body rises $\dfrac{v_0^2}{2g} = 11{,}5\,\mathrm{m}$ above the launch point.
+The motion is symmetric, that is, the body passes through the starting height again at the instant $2\,t_s$ with velocity $-v_0$, and it passes through every intermediate height twice, with opposite velocities. For $v_0 = 15\,\mathrm{m/s}$ one has $t_s = 1.53\,\mathrm{s}$, and the body rises $\dfrac{v_0^2}{2g} = 11.5\,\mathrm{m}$ above the launch point.
 
-::grafico{f="15*x-4.905*x^2+0*sqrt(x*(3.0581-x))" punti="1.529,11.47,pieno" segmenti="1.529,0,1.529,11.47" xmin=-1 xmax=4 ymin=-2 ymax=14 nomi="t,y" titolo="Launch from the ground with $v_0 = 15\,\mathrm{m/s}$: the height $y(t) = v_0\,t - \dfrac{1}{2}\,g\,t^2$ is maximum, $11{,}5\,\mathrm{m}$, at the instant $t_s = 1{,}53\,\mathrm{s}$, and the graph is symmetric with respect to the line $t = t_s$"}
+::grafico{f="15*x-4.905*x^2+0*sqrt(x*(3.0581-x))" punti="1.529,11.47,pieno" segmenti="1.529,0,1.529,11.47" xmin=-1 xmax=4 ymin=-2 ymax=14 nomi="t,y" titolo="Launch from the ground with $v_0 = 15\,\mathrm{m/s}$: the height $y(t) = v_0\,t - \dfrac{1}{2}\,g\,t^2$ is maximum, $11.5\,\mathrm{m}$, at the instant $t_s = 1.53\,\mathrm{s}$, and the graph is symmetric with respect to the line $t = t_s$"}
 
 :::dimostrazione
 At the highest point the velocity goes from positive to negative, so it vanishes, and the equation $v_0 - g\,t_s = 0$ gives $t_s = \dfrac{v_0}{g}$. Substituting into the position function gives
@@ -229,7 +229,7 @@ Since $\dfrac{dx}{dt} = v$, the position function is an antiderivative of the ve
 ::::
 
 :::esempio{titolo="Distance traveled by an elevator"}
-An elevator starts from rest, accelerates uniformly for $2{,}0\,\mathrm{s}$ up to $3{,}0\,\mathrm{m/s}$, rises at constant velocity for $6{,}0\,\mathrm{s}$ and then slows down uniformly until it stops in $2{,}0\,\mathrm{s}$. The velocity graph bounds a trapezoid with the time axis, and the distance traveled is its area: $3{,}0\,\mathrm{m}$ in the first phase (triangle), $18\,\mathrm{m}$ in the second (rectangle) and $3{,}0\,\mathrm{m}$ in the third, $24\,\mathrm{m}$ in total. The accelerations of the three phases are the slopes of the three segments, namely $1{,}5\,\mathrm{m/s^2}$, $0$ and $-1{,}5\,\mathrm{m/s^2}$.
+An elevator starts from rest, accelerates uniformly for $2.0\,\mathrm{s}$ up to $3.0\,\mathrm{m/s}$, rises at constant velocity for $6.0\,\mathrm{s}$ and then slows down uniformly until it stops in $2.0\,\mathrm{s}$. The velocity graph bounds a trapezoid with the time axis, and the distance traveled is its area: $3.0\,\mathrm{m}$ in the first phase (triangle), $18\,\mathrm{m}$ in the second (rectangle) and $3.0\,\mathrm{m}$ in the third, $24\,\mathrm{m}$ in total. The accelerations of the three phases are the slopes of the three segments, namely $1.5\,\mathrm{m/s^2}$, $0$ and $-1.5\,\mathrm{m/s^2}$.
 
 ::grafico{f="min(1.5*x,3,1.5*(10-x))+0*sqrt(x*(10-x))" area="min(1.5*x,3,1.5*(10-x));0;0;10" xmin=-2 xmax=12 ymin=-1 ymax=4 nomi="t,v" titolo="Velocity of the elevator in $\mathrm{m/s}$ as a function of time in seconds: the area of the trapezoid, $3 + 18 + 3 = 24$, is the distance traveled in meters"}
 
@@ -274,9 +274,9 @@ v(t) = v_0\,e^{-k t} ,
 \qquad
 x(t) = x_0 + \frac{v_0}{k}\left(1 - e^{-k t}\right) .
 $$
-It is the model of a body slowed by viscous drag, like a boat with its engine off or a small sphere moving slowly in a liquid; the constant $k$ is measured in $\mathrm{s^{-1}}$. The velocity decreases exponentially and halves every $\dfrac{\ln 2}{k}$ seconds, while the position tends to $x_0 + \dfrac{v_0}{k}$; therefore the body travels in total the finite distance $\dfrac{v_0}{k}$. For a boat with $v_0 = 5{,}0\,\mathrm{m/s}$ and $k = 0{,}50\,\mathrm{s^{-1}}$ the velocity halves every $1{,}4\,\mathrm{s}$ and the total distance traveled is $10\,\mathrm{m}$.
+It is the model of a body slowed by viscous drag, like a boat with its engine off or a small sphere moving slowly in a liquid; the constant $k$ is measured in $\mathrm{s^{-1}}$. The velocity decreases exponentially and halves every $\dfrac{\ln 2}{k}$ seconds, while the position tends to $x_0 + \dfrac{v_0}{k}$; therefore the body travels in total the finite distance $\dfrac{v_0}{k}$. For a boat with $v_0 = 5.0\,\mathrm{m/s}$ and $k = 0.50\,\mathrm{s^{-1}}$ the velocity halves every $1.4\,\mathrm{s}$ and the total distance traveled is $10\,\mathrm{m}$.
 
-::grafico{f="5*exp(-0.5*x)+0*sqrt(x)" area="5*exp(-0.5*x);0;0;9" xmin=-1 xmax=9 ymin=-1 ymax=6 nomi="t,v" titolo="Velocity of the boat, $v(t) = 5\,e^{-0{,}5\,t}$: the region under the graph, extended to all positive times, has area $\dfrac{v_0}{k} = 10\,\mathrm{m}$, the total distance traveled"}
+::grafico{f="5*exp(-0.5*x)+0*sqrt(x)" area="5*exp(-0.5*x);0;0;9" xmin=-1 xmax=9 ymin=-1 ymax=6 nomi="t,v" titolo="Velocity of the boat, $v(t) = 5\,e^{-0.5\,t}$: the region under the graph, extended to all positive times, has area $\dfrac{v_0}{k} = 10\,\mathrm{m}$, the total distance traveled"}
 
 :::dimostrazione
 If $v_0 = 0$ the constant function $v = 0$ solves the equation $\dfrac{dv}{dt} = -k\,v$ with the initial condition, and the point remains at rest. If $v_0 \neq 0$, by the uniqueness of the solution of the initial value problem the velocity never vanishes and keeps the sign of $v_0$, so the variables can be separated:
@@ -299,7 +299,7 @@ If a constant acceleration $A > 0$ is added to the viscous drag, as for a body f
 $$
 v(t) = \frac{A}{k}\left(1 - e^{-k t}\right) .
 $$
-The velocity increases and tends to the **terminal velocity** $v_L = \dfrac{A}{k}$, the value at which the acceleration vanishes; after a time equal to a few times $\dfrac{1}{k}$ the motion is practically uniform. For $A = 8{,}0\,\mathrm{m/s^2}$ and $k = 2{,}0\,\mathrm{s^{-1}}$ the terminal velocity is $4{,}0\,\mathrm{m/s}$, and after $1{,}5\,\mathrm{s}$ the velocity has reached $95\%$ of it.
+The velocity increases and tends to the **terminal velocity** $v_L = \dfrac{A}{k}$, the value at which the acceleration vanishes; after a time equal to a few times $\dfrac{1}{k}$ the motion is practically uniform. For $A = 8.0\,\mathrm{m/s^2}$ and $k = 2.0\,\mathrm{s^{-1}}$ the terminal velocity is $4.0\,\mathrm{m/s}$, and after $1.5\,\mathrm{s}$ the velocity has reached $95\%$ of it.
 
 ::grafico{f="4*(1-exp(-2*x))+0*sqrt(x)" asintoti="y=4" segmenti="1.5,0,1.5,3.8" xmin=-1 xmax=4 ymin=-1 ymax=5 nomi="t,v" titolo="With $a = A - k\,v$ and starting from rest the velocity tends to the terminal velocity $v_L = \dfrac{A}{k}$; for $A = 8\,\mathrm{m/s^2}$ and $k = 2\,\mathrm{s^{-1}}$ one has $v_L = 4\,\mathrm{m/s}$"}
 

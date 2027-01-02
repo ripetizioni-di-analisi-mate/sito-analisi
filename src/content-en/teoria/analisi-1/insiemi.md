@@ -483,7 +483,7 @@ For $a > 0$, $a \neq 1$, the **exponential function** $f(x) = a^x$ has domain $\
 $$
 a^{x+y} = a^x\, a^y, \qquad a^{x-y} = \frac{a^x}{a^y}, \qquad (a^x)^y = a^{x y}, \qquad a^0 = 1 .
 $$
-For $a > 1$ the function is **strictly increasing**; for $0 < a < 1$ it is **strictly decreasing**. Since $a^x = \left(\dfrac{1}{a}\right)^{-x}$, the graphs for reciprocal bases are symmetric with respect to the $y$-axis. The base most used in analysis is the number $e = 2{,}71828\ldots$; the behavior at the ends of the domain and the standard limits involving $e$ are found in the chapter on limits.
+For $a > 1$ the function is **strictly increasing**; for $0 < a < 1$ it is **strictly decreasing**. Since $a^x = \left(\dfrac{1}{a}\right)^{-x}$, the graphs for reciprocal bases are symmetric with respect to the $y$-axis. The base most used in analysis is the number $e = 2.71828\ldots$; the behavior at the ends of the domain and the standard limits involving $e$ are found in the chapter on limits.
 
 ::grafico{f="exp(x)" xmin=-3 xmax=3 ymin=-1 ymax=8 asintoti="y=0" titolo="$y = e^x$: range $(0, +\infty)$, strictly increasing"}
 

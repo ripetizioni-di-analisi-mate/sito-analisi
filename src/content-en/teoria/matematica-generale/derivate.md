@@ -113,9 +113,9 @@ Let the cost $C(q)$, revenue $R(q)$ and profit $\pi(q) = R(q) - C(q)$ be differe
 $$
 C(q + \Delta q) - C(q) \approx C'(q)\,\Delta q ;
 $$
-With $\Delta q = 1$, marginal cost approximates the cost of producing one more unit. For $C(q) = 1000 + 20q + 0{,}01\,q^2$, the derivative is $C'(q) = 20 + 0{,}02\,q$. Thus $C'(100) = 22$ euros, while the actual cost of the 101st unit is $C(101) - C(100) = 22{,}01$ euros. For the inverse demand function $p = 100 - 0{,}5\,q$, revenue is $R(q) = 100q - 0{,}5\,q^2$ and marginal revenue is $R'(q) = 100 - q$. At $q = 60$, one more unit therefore brings in about $40$ euros, below the price of $70$, because selling the additional unit requires lowering the price of every unit.
+With $\Delta q = 1$, marginal cost approximates the cost of producing one more unit. For $C(q) = 1000 + 20q + 0.01\,q^2$, the derivative is $C'(q) = 20 + 0.02\,q$. Thus $C'(100) = 22$ euros, while the actual cost of the 101st unit is $C(101) - C(100) = 22.01$ euros. For the inverse demand function $p = 100 - 0.5\,q$, revenue is $R(q) = 100q - 0.5\,q^2$ and marginal revenue is $R'(q) = 100 - q$. At $q = 60$, one more unit therefore brings in about $40$ euros, below the price of $70$, because selling the additional unit requires lowering the price of every unit.
 
-::grafico{f="1000+20*x+0.01*x^2+0*sqrt(x);22*x+900+0*sqrt(x)" punti="100,3100,pieno" segmenti="100,0,100,3100" xmin=-40 xmax=360 ymin=-1000 ymax=9000 nomi="q,C" legenda="C(q) = 1000 + 20q + 0{,}01\,q^2;y = 22q + 900" titolo="The marginal cost $C'(100) = 22$ is the slope of the tangent to the cost graph at the point $(100, 3100)$"}
+::grafico{f="1000+20*x+0.01*x^2+0*sqrt(x);22*x+900+0*sqrt(x)" punti="100,3100,pieno" segmenti="100,0,100,3100" xmin=-40 xmax=360 ymin=-1000 ymax=9000 nomi="q,C" legenda="C(q) = 1000 + 20q + 0.01\,q^2;y = 22q + 900" titolo="The marginal cost $C'(100) = 22$ is the slope of the tangent to the cost graph at the point $(100, 3100)$"}
 :::
 
 :::osservazione{#marginale-e-medio titolo="Marginal cost and average cost"}
@@ -180,7 +180,7 @@ Let $f$ be continuous on $[a, b]$ and differentiable on $(a, b)$.
 - **Mean value theorem**: there is a point $c \in (a, b)$ such that $f'(c) = \dfrac{f(b) - f(a)}{b - a}$.
 - **Rolle's theorem**: if $f(a) = f(b)$ also holds, there is a point $c \in (a, b)$ such that $f'(c) = 0$.
 
-The mean value theorem states that at least one tangent has the same slope as the secant through the endpoints. Rolle's theorem is the case where the secant is horizontal. The link between the sign of the derivative and monotonicity, stated next, follows from the mean value theorem. For $f(x) = x^3$ on $[0, 2]$, the average slope is $\dfrac{8 - 0}{2} = 4$. Solving $3c^2 = 4$ gives $c = \dfrac{2}{\sqrt{3}} \approx 1{,}15$.
+The mean value theorem states that at least one tangent has the same slope as the secant through the endpoints. Rolle's theorem is the case where the secant is horizontal. The link between the sign of the derivative and monotonicity, stated next, follows from the mean value theorem. For $f(x) = x^3$ on $[0, 2]$, the average slope is $\dfrac{8 - 0}{2} = 4$. Solving $3c^2 = 4$ gives $c = \dfrac{2}{\sqrt{3}} \approx 1.15$.
 
 ::grafico{f="x^3;4*x-3.0792" segmenti="0,0,2,8" punti="0,0,pieno;2,8,pieno;1.1547,1.5396,pieno" xmin=-1 xmax=3 ymin=-2 ymax=10 legenda="y = x^3;y = 4x - \dfrac{16}{3\sqrt{3}}" titolo="For $x^3$ on $[0, 2]$, the dashed secant through $(0, 0)$ and $(2, 8)$ has slope $4$. The tangent at $c = \dfrac{2}{\sqrt{3}}$ has the same slope and is parallel to the secant"}
 
@@ -263,7 +263,7 @@ Let $f$ be differentiable at $x_0$. For small $h$
 $$
 f(x_0 + h) \approx f(x_0) + f'(x_0)\,h ,
 $$
-and the error divided by $h$ tends to $0$ as $h \to 0$. Near $x_0$, the tangent line thus approximates the function. The term $f'(x_0)\,h$ is the **differential** of $f$ at $x_0$. For example, $\sqrt{4{,}1} \approx \sqrt{4} + \dfrac{1}{2\sqrt{4}} \cdot 0{,}1 = 2{,}025$, compared with the value $2{,}0248\ldots$. For a cost function $C(q)$, the same formula gives $C(q + \Delta q) \approx C(q) + C'(q)\,\Delta q$, the estimate using marginal cost.
+and the error divided by $h$ tends to $0$ as $h \to 0$. Near $x_0$, the tangent line thus approximates the function. The term $f'(x_0)\,h$ is the **differential** of $f$ at $x_0$. For example, $\sqrt{4.1} \approx \sqrt{4} + \dfrac{1}{2\sqrt{4}} \cdot 0.1 = 2.025$, compared with the value $2.0248\ldots$. For a cost function $C(q)$, the same formula gives $C(q + \Delta q) \approx C(q) + C'(q)\,\Delta q$, the estimate using marginal cost.
 
-::grafico{f="sqrt(x);x/4+1" punti="4,2,pieno" xmin=-1 xmax=9 ymin=-1 ymax=4 legenda="y = \sqrt{x};y = \dfrac{x}{4} + 1" titolo="Near $x_0 = 4$ the graph of $\sqrt{x}$ and the tangent $y = \dfrac{x}{4} + 1$ almost overlap, hence $\sqrt{4{,}1} \approx \dfrac{4{,}1}{4} + 1 = 2{,}025$"}
+::grafico{f="sqrt(x);x/4+1" punti="4,2,pieno" xmin=-1 xmax=9 ymin=-1 ymax=4 legenda="y = \sqrt{x};y = \dfrac{x}{4} + 1" titolo="Near $x_0 = 4$ the graph of $\sqrt{x}$ and the tangent $y = \dfrac{x}{4} + 1$ almost overlap, hence $\sqrt{4.1} \approx \dfrac{4.1}{4} + 1 = 2.025$"}
 :::

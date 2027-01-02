@@ -164,7 +164,7 @@ Let $a > 0$ with $a \neq 1$. The **exponential function** with base $a$ is
 $$
 f(x) = a^{x}, \qquad x \in \mathbb{R} .
 $$
-It is always positive and equals $1$ at $x = 0$; it is increasing if $a > 1$ and decreasing if $0 < a < 1$. The properties of powers become $a^{x + y} = a^{x} a^{y}$ and $(a^{x})^{y} = a^{xy}$. The defining property of an exponential is that equal increments in the variable give equal *ratios* of the function values. Indeed, $\dfrac{a^{x + 1}}{a^{x}} = a$ for every $x$. An initial investment of $1000$ euros earning $5\%$ per year, with interest added at the end of each year, has a value after $t$ years of $1000 \cdot 1{,}05^{t}$ euros, because the balance is multiplied each year by $1{,}05$. The most common base in calculus is $e \approx 2{,}718$, which will be defined as a limit in the topic on limits.
+It is always positive and equals $1$ at $x = 0$; it is increasing if $a > 1$ and decreasing if $0 < a < 1$. The properties of powers become $a^{x + y} = a^{x} a^{y}$ and $(a^{x})^{y} = a^{xy}$. The defining property of an exponential is that equal increments in the variable give equal *ratios* of the function values. Indeed, $\dfrac{a^{x + 1}}{a^{x}} = a$ for every $x$. An initial investment of $1000$ euros earning $5\%$ per year, with interest added at the end of each year, has a value after $t$ years of $1000 \cdot 1.05^{t}$ euros, because the balance is multiplied each year by $1.05$. The most common base in calculus is $e \approx 2.718$, which will be defined as a limit in the topic on limits.
 :::
 
 :::definizione{#logaritmo titolo="Logarithm"}
@@ -180,9 +180,9 @@ $$
 \qquad
 \log_a x^{k} = k \log_a x ,
 $$
-and the change-of-base formula $\log_a x = \dfrac{\ln x}{\ln a}$. The logarithm is used to find an unknown exponent. For example, the investment in the definition of an exponential function doubles when $1{,}05^{t} = 2$, and taking the logarithm of both sides gives
+and the change-of-base formula $\log_a x = \dfrac{\ln x}{\ln a}$. The logarithm is used to find an unknown exponent. For example, the investment in the definition of an exponential function doubles when $1.05^{t} = 2$, and taking the logarithm of both sides gives
 $$
-t = \frac{\ln 2}{\ln 1{,}05} \approx 14{,}2 \text{ years} .
+t = \frac{\ln 2}{\ln 1.05} \approx 14.2 \text{ years} .
 $$
 
 ::grafico{f="exp(x);log(x)" segmenti="-3,-3,5,5" punti="0,1,pieno;1,0,pieno" xmin=-3 xmax=5 ymin=-3 ymax=5 uguale=1 legenda="y = e^{x};y = \ln x" titolo="The graphs of $e^{x}$ and $\ln x$ are symmetric with respect to the line $y = x$, because the two functions are inverses of each other"}
@@ -190,9 +190,9 @@ $$
 :::
 
 :::osservazione{#crescita-lineare-esponenziale titolo="Linear growth and exponential growth"}
-For each one-unit increase in the variable, a linear function grows by a fixed *amount* and an exponential with base $a > 1$ grows by a fixed *percentage*. For this reason, from some value of the variable onward, the exponential exceeds any linear function. The functions $1000 \cdot 1{,}05^{t}$ and $1000 + 50\,t$ are both equal to $1000$ for $t = 0$ and $1050$ for $t = 1$, but after $40$ years the first is worth about $7040$ euros and the second $3000$ euros. The two models describe compound interest and simple interest, which are covered in the financial mathematics topic.
+For each one-unit increase in the variable, a linear function grows by a fixed *amount* and an exponential with base $a > 1$ grows by a fixed *percentage*. For this reason, from some value of the variable onward, the exponential exceeds any linear function. The functions $1000 \cdot 1.05^{t}$ and $1000 + 50\,t$ are both equal to $1000$ for $t = 0$ and $1050$ for $t = 1$, but after $40$ years the first is worth about $7040$ euros and the second $3000$ euros. The two models describe compound interest and simple interest, which are covered in the financial mathematics topic.
 
-::grafico{f="1000*1.05^x+0*sqrt(x);1000+50*x+0*sqrt(x)" xmin=-5 xmax=45 ymin=-1000 ymax=9000 nomi="t,M" legenda="M = 1000 \cdot 1{,}05^{t};M = 1000 + 50\,t" titolo="An initial investment of $1000$ euros earning $5\%$ per year grows exponentially with compound interest and linearly with simple interest"}
+::grafico{f="1000*1.05^x+0*sqrt(x);1000+50*x+0*sqrt(x)" xmin=-5 xmax=45 ymin=-1000 ymax=9000 nomi="t,M" legenda="M = 1000 \cdot 1.05^{t};M = 1000 + 50\,t" titolo="An initial investment of $1000$ euros earning $5\%$ per year grows exponentially with compound interest and linearly with simple interest"}
 
 :::
 

@@ -10,34 +10,34 @@ We use **natural numbers** for counting. They are $0, 1, 2, 3, \dots$ and form t
 
 A **rational number** can be written as a fraction $\dfrac{a}{b}$, where $a$ and $b$ are integers and $b$ is nonzero (in symbols, $b \neq 0$). The set of rational numbers is denoted by $\mathbb{Q}$. Every integer is rational because $5 = \dfrac{5}{1}$.
 
-The **real numbers**, denoted by $\mathbb{R}$, are all numbers with a finite or infinite decimal expansion. A real number that is not rational is **irrational**. Examples include $\sqrt{2} = 1{,}41421\dots$, the positive number whose square is $2$, and $\pi = 3{,}14159\dots$, the ratio of a circle's circumference to its diameter.
+The **real numbers**, denoted by $\mathbb{R}$, are all numbers with a finite or infinite decimal expansion. A real number that is not rational is **irrational**. Examples include $\sqrt{2} = 1.41421\dots$, the positive number whose square is $2$, and $\pi = 3.14159\dots$, the ratio of a circle's circumference to its diameter.
 
 Each set contains the preceding one. The symbol $\subset$ means “is a subset of”, so we write
 $$
 \mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}.
 $$
-This classification helps you decide which set a result belongs to. For example, $\dfrac{12}{4} = 3$ is a natural number even though it is written as a fraction, whereas $\dfrac{12}{5} = 2{,}4$ is rational but is not an integer.
+This classification helps you decide which set a result belongs to. For example, $\dfrac{12}{4} = 3$ is a natural number even though it is written as a fraction, whereas $\dfrac{12}{5} = 2.4$ is rational but is not an integer.
 :::
 
 :::definizione{#numeri-decimali titolo="Decimal representation of a number"}
 Dividing the numerator by the denominator gives the decimal expansion of a fraction. There are two possibilities.
 
-- The division ends, giving a **terminating decimal** such as $\dfrac{3}{8} = 0{,}375$.
-- The division continues and a group of digits, called the **repeating block**, repeats indefinitely. This gives a **repeating decimal** such as $\dfrac{1}{3} = 0{,}333\dots$, written $0{,}\overline{3}$ with a bar above the repeating block.
+- The division ends, giving a **terminating decimal** such as $\dfrac{3}{8} = 0.375$.
+- The division continues and a group of digits, called the **repeating block**, repeats indefinitely. This gives a **repeating decimal** such as $\dfrac{1}{3} = 0.333\dots$, written $0{,}\overline{3}$ with a bar above the repeating block.
 
-The rational numbers are precisely those with terminating or repeating decimal expansions. An irrational number has infinitely many decimal digits that never settle into a repeating pattern. An expression such as $\sqrt{2} \approx 1{,}41$ therefore gives only an approximation. The symbol $\approx$ means “approximately equal to”.
+The rational numbers are precisely those with terminating or repeating decimal expansions. An irrational number has infinitely many decimal digits that never settle into a repeating pattern. An expression such as $\sqrt{2} \approx 1.41$ therefore gives only an approximation. The symbol $\approx$ means “approximately equal to”.
 :::
 
 :::teorema{#frazione-generatrice titolo="Converting a decimal to a fraction"}
 To write a terminating decimal as a fraction, use a power of $10$ as the denominator, with as many zeros as there are decimal places. Then reduce the fraction.
 $$
-0{,}125 = \frac{125}{1000} = \frac{1}{8}.
+0.125 = \frac{125}{1000} = \frac{1}{8}.
 $$
-For a repeating decimal such as $x = 0{,}\overline{27} = 0{,}272727\dots$, multiply by $100$ because the repeating block contains two digits. Subtract the original number to cancel the digits after the decimal point.
+For a repeating decimal such as $x = 0{,}\overline{27} = 0.272727\dots$, multiply by $100$ because the repeating block contains two digits. Subtract the original number to cancel the digits after the decimal point.
 $$
 \begin{aligned}
-100x &= 27{,}2727\dots\\[6pt]
-100x - x &= 27{,}2727\dots - 0{,}2727\dots = 27\\[6pt]
+100x &= 27.2727\dots\\[6pt]
+100x - x &= 27.2727\dots - 0.2727\dots = 27\\[6pt]
 x &= \frac{27}{99} = \frac{3}{11}.
 \end{aligned}
 $$
@@ -46,7 +46,7 @@ $$
 :::definizione{#retta-reale titolo="The real number line and ordering"}
 The **real number line** represents each real number by a point. Choose the point corresponding to $0$, a unit of length and a positive direction. A number $a$ is **less than** a number $b$, written $a < b$, when $a$ lies to the left of $b$. The symbol $\leq$ means “less than or equal to”. Similarly, $b > a$ is read as “$b$ is greater than $a$” and $\geq$ means “greater than or equal to”.
 
-Of two negative numbers, the one farther from zero is smaller. Since $-0{,}6$ lies to the left of $-0{,}55$, we have $-0{,}6 < -0{,}55$.
+Of two negative numbers, the one farther from zero is smaller. Since $-0.6$ lies to the left of $-0.55$, we have $-0.6 < -0.55$.
 :::
 
 ::grafico{assi=0 uguale=1 linee="-3.6,0 3.7,0;3.45,0.15 3.7,0 3.45,-0.15;-3,-0.1 -3,0.1;-2,-0.1 -2,0.1;-1,-0.1 -1,0.1;0,-0.1 0,0.1;1,-0.1 1,0.1;2,-0.1 2,0.1;3,-0.1 3,0.1" punti="-2.5,0,pieno;0.75,0,pieno;2.236,0,pieno" etichette="-3.12,-0.5,−3;-2.12,-0.5,−2;-1.12,-0.5,−1;-0.07,-0.5,0;0.93,-0.5,1;1.93,-0.5,2;2.93,-0.5,3;-2.57,0.35,a;0.68,0.35,b;2.17,0.35,c" xmin=-3.9 xmax=4 ymin=-0.9 ymax=0.8 titolo="Points $a = -\dfrac{5}{2}$, $b = \dfrac{3}{4}$ and $c = \sqrt{5}$ on the real number line. The numbers increase from left to right, so $a < b < c$"}
@@ -100,7 +100,7 @@ For fractions with the same positive denominator, compare the numerators. To com
 $$
 \frac{4}{7} = \frac{36}{63}, \qquad \frac{5}{9} = \frac{35}{63}.
 $$
-Since $36 > 35$, we have $\dfrac{4}{7} > \dfrac{5}{9}$. Comparing the decimal expansions gives the same result, with $\dfrac{4}{7} = 0{,}571\dots$ and $\dfrac{5}{9} = 0{,}555\dots$.
+Since $36 > 35$, we have $\dfrac{4}{7} > \dfrac{5}{9}$. Comparing the decimal expansions gives the same result, with $\dfrac{4}{7} = 0.571\dots$ and $\dfrac{5}{9} = 0.555\dots$.
 :::
 
 :::teorema{#operazioni-frazioni titolo="Operations with fractions"}
@@ -141,11 +141,11 @@ A **proportion** states that two ratios are equal, $a : b = c : d$. We call $a$ 
 $$
 \frac{a}{b} = \frac{c}{d} \quad\Longrightarrow\quad a \cdot d = b \cdot c.
 $$
-The arrow $\Longrightarrow$ means “implies”. Multiplying both sides of the proportion by $b \cdot d$ gives the equality on the right. This lets us find an unknown term. From $x : 12 = 5 : 8$ we get $8x = 60$, hence $x = \dfrac{15}{2} = 7{,}5$.
+The arrow $\Longrightarrow$ means “implies”. Multiplying both sides of the proportion by $b \cdot d$ gives the equality on the right. This lets us find an unknown term. From $x : 12 = 5 : 8$ we get $8x = 60$, hence $x = \dfrac{15}{2} = 7.5$.
 :::
 
 :::definizione{#proporzionalita titolo="Direct and inverse proportionality"}
-Two quantities are **directly proportional** when their ratio stays constant. If one doubles, so does the other. The cost of goods sold by weight is directly proportional to the quantity purchased. If $4\,\mathrm{kg}$ costs $10$ euros, the price of $1\,\mathrm{kg}$ is $\dfrac{10}{4} = 2{,}5$ euros, so $6\,\mathrm{kg}$ costs $6 \cdot 2{,}5 = 15$ euros.
+Two quantities are **directly proportional** when their ratio stays constant. If one doubles, so does the other. The cost of goods sold by weight is directly proportional to the quantity purchased. If $4\,\mathrm{kg}$ costs $10$ euros, the price of $1\,\mathrm{kg}$ is $\dfrac{10}{4} = 2.5$ euros, so $6\,\mathrm{kg}$ costs $6 \cdot 2.5 = 15$ euros.
 
 Two quantities are **inversely proportional** when their product stays constant. If one doubles, the other halves. For people working at the same rate, the time needed to finish a job is inversely proportional to the number of people doing it. If $4$ people take $9$ hours, the work requires $4 \cdot 9 = 36$ person-hours, so $6$ people take $\dfrac{36}{6} = 6$ hours.
 
@@ -153,15 +153,15 @@ To split a quantity in proportion to several numbers, divide the quantity by the
 :::
 
 :::definizione{#percentuale titolo="Percentage"}
-The symbol $\%$ means “percent” and represents a fraction with denominator $100$, as in $p\% = \dfrac{p}{100}$. Thus $35\% = \dfrac{35}{100} = 0{,}35$. Percentage problems involve three quantities, the total, the part and the percentage, linked by the following equation.
+The symbol $\%$ means “percent” and represents a fraction with denominator $100$, as in $p\% = \dfrac{p}{100}$. Thus $35\% = \dfrac{35}{100} = 0.35$. Percentage problems involve three quantities, the total, the part and the percentage, linked by the following equation.
 $$
 \text{part} = \frac{p}{100} \cdot \text{total}.
 $$
 Knowing any two of the quantities lets us find the third.
 
-- $15\%$ of $240$ is $0{,}15 \cdot 240 = 36$.
-- If $18$ out of $60$ students study away from home, the percentage is $\dfrac{18}{60} = 0{,}30 = 30\%$.
-- If $40\%$ of a number is $26$, the number is $\dfrac{26}{0{,}40} = 65$.
+- $15\%$ of $240$ is $0.15 \cdot 240 = 36$.
+- If $18$ out of $60$ students study away from home, the percentage is $\dfrac{18}{60} = 0.30 = 30\%$.
+- If $40\%$ of a number is $26$, the number is $\dfrac{26}{0.40} = 65$.
 :::
 
 :::teorema{#variazioni-percentuali titolo="Percentage increases and discounts"}
@@ -169,29 +169,29 @@ Increasing a quantity $Q$ by $p\%$ means adding to $Q$ an amount equal to $\dfra
 $$
 Q + \frac{p}{100}\,Q = Q \cdot \left(1 + \frac{p}{100}\right).
 $$
-Decreasing $Q$ by $p\%$ gives $Q \cdot \left(1 - \dfrac{p}{100}\right)$. The number by which we multiply $Q$ is the **change factor**. An increase of $12\%$ gives a factor of $1{,}12$, and a discount of $30\%$ gives a factor of $0{,}70$.
+Decreasing $Q$ by $p\%$ gives $Q \cdot \left(1 - \dfrac{p}{100}\right)$. The number by which we multiply $Q$ is the **change factor**. An increase of $12\%$ gives a factor of $1.12$, and a discount of $30\%$ gives a factor of $0.70$.
 
-A television priced at $450$ euros with a discount of $30\%$ costs $450 \cdot 0{,}70 = 315$ euros. To recover the original price, divide the discounted price by the factor. A price of $315$ euros after a discount of $30\%$ means the original price was $\dfrac{315}{0{,}70} = 450$ euros.
+A television priced at $450$ euros with a discount of $30\%$ costs $450 \cdot 0.70 = 315$ euros. To recover the original price, divide the discounted price by the factor. A price of $315$ euros after a discount of $30\%$ means the original price was $\dfrac{315}{0.70} = 450$ euros.
 
 The **percentage change** from an initial value to a final value compares the difference between the two values with the initial value.
 $$
 \frac{\text{final value} - \text{initial value}}{\text{initial value}}.
 $$
-When rent rises from $500$ to $540$ euros, the percentage increase is $\dfrac{540 - 500}{500} = \dfrac{40}{500} = 0{,}08 = 8\%$.
+When rent rises from $500$ to $540$ euros, the percentage increase is $\dfrac{540 - 500}{500} = \dfrac{40}{500} = 0.08 = 8\%$.
 :::
 
 :::teorema{#variazioni-successive titolo="Successive percentage changes"}
 For two successive percentage changes, the second applies to the value obtained after the first. We therefore multiply the change factors. A price of $100$ euros that rises by $10\%$ and then falls by $20\%$ becomes
 $$
-100 \cdot 1{,}10 \cdot 0{,}80 = 88 \text{ euro}.
+100 \cdot 1.10 \cdot 0.80 = 88 \text{ euro}.
 $$
-The overall factor is $1{,}10 \cdot 0{,}80 = 0{,}88$, corresponding to a decrease of $12\%$.
+The overall factor is $1.10 \cdot 0.80 = 0.88$, corresponding to a decrease of $12\%$.
 :::
 
 ::grafico{assi=0 uguale=1 poligoni="0,4 100,4 100,5.4 0,5.4;0,2 110,2 110,3.4 0,3.4;0,0 88,0 88,1.4 0,1.4" etichette="26,4.5,100 euro (initial price);28,2.5,110 euro (after +10%);20,0.5,88 euro (after −20%)" xmin=-5 xmax=120 ymin=-1 ymax=6.5 titolo="A price of $100$ euros rises by $10\%$ and then falls by $20\%$. The decrease is calculated on $110$ euros and amounts to $22$ euros"}
 
 :::attenzione
-Successive percentage changes cannot simply be added. An increase of $10\%$ followed by a decrease of $10\%$ does not restore the initial value. An amount of $100$ euros becomes $110$ euros and then $110 \cdot 0{,}90 = 99$ euros, since the second $10\%$ applies to $110$ euros and equals $11$ euros.
+Successive percentage changes cannot simply be added. An increase of $10\%$ followed by a decrease of $10\%$ does not restore the initial value. An amount of $100$ euros becomes $110$ euros and then $110 \cdot 0.90 = 99$ euros, since the second $10\%$ applies to $110$ euros and equals $11$ euros.
 :::
 
 ## Absolute value
@@ -261,11 +261,11 @@ A negative exponent therefore indicates a reciprocal, as in $2^{-3} = \dfrac{1}{
 :::definizione{#notazione-scientifica titolo="Scientific notation"}
 A positive number is in **scientific notation** when it has the form $a \cdot 10^k$ with $1 \leq a < 10$ and an integer $k$. The exponent $k$ indicates how many places to move the decimal point. It is positive for numbers greater than or equal to $10$ and negative for numbers less than $1$.
 $$
-4\,700\,000 = 4{,}7 \cdot 10^6, \qquad 0{,}00032 = 3{,}2 \cdot 10^{-4}.
+4\,700\,000 = 4.7 \cdot 10^6, \qquad 0.00032 = 3.2 \cdot 10^{-4}.
 $$
 This notation is useful for calculations involving very large or very small numbers, such as items in a government budget. In products and quotients, work separately with the decimal factors and the powers of $10$.
 $$
-\frac{8{,}4 \cdot 10^9}{2 \cdot 10^4} = \frac{8{,}4}{2} \cdot 10^{9-4} = 4{,}2 \cdot 10^5.
+\frac{8.4 \cdot 10^9}{2 \cdot 10^4} = \frac{8.4}{2} \cdot 10^{9-4} = 4.2 \cdot 10^5.
 $$
 :::
 
@@ -353,15 +353,15 @@ Positive numbers have the same order as their squares. To compare $3\sqrt{2}$ an
 ## Quick methods for multiple-choice questions
 
 :::osservazione
-The mathematics section of the TOLC-E gives you $13$ questions in $30$ minutes, just over two minutes per question on average. Each question has five options and only one correct answer. A correct answer earns $1$ point, an unanswered question earns $0$ points and an incorrect answer costs $0{,}25$ points.
+The mathematics section of the TOLC-E gives you $13$ questions in $30$ minutes, just over two minutes per question on average. Each question has five options and only one correct answer. A correct answer earns $1$ point, an unanswered question earns $0$ points and an incorrect answer costs $0.25$ points.
 :::
 
 :::esempio{titolo="Estimating the order of magnitude"}
-Rounding the numbers gives an estimate. When the options are far apart, the estimate can identify the answer. For instance, $19\%$ of $412$ is close to $20\%$ of $400$, or $80$. Of the options $7{,}83$, $78{,}28$, $216{,}8$ and $782{,}8$, only $78{,}28$ is close to this estimate.
+Rounding the numbers gives an estimate. When the options are far apart, the estimate can identify the answer. For instance, $19\%$ of $412$ is close to $20\%$ of $400$, or $80$. Of the options $7.83$, $78.28$, $216.8$ and $782.8$, only $78.28$ is close to this estimate.
 :::
 
 :::esempio{titolo="Checking answers by substitution"}
-When a question asks for a number satisfying a condition, try each option directly. For the question “$24\%$ of what number equals $60$?”, check the answer $250$ by calculating $0{,}24 \cdot 250 = 60$.
+When a question asks for a number satisfying a condition, try each option directly. For the question “$24\%$ of what number equals $60$?”, check the answer $250$ by calculating $0.24 \cdot 250 = 60$.
 :::
 
 :::esempio{titolo="Checking the sign"}
@@ -369,5 +369,5 @@ The sign of a result can rule out some answers before you calculate. An absolute
 :::
 
 :::esempio{titolo="Percentage changes starting from 100"}
-When a question on successive percentage changes gives no initial value, the overall percentage change is independent of that value. Starting with $100$ makes the final value easy to interpret. After an increase of $50\%$ and a decrease of $50\%$ we get $100 \cdot 1{,}5 \cdot 0{,}5 = 75$, so the overall change is a decrease of $25\%$.
+When a question on successive percentage changes gives no initial value, the overall percentage change is independent of that value. Starting with $100$ makes the final value easy to interpret. After an increase of $50\%$ and a decrease of $50\%$ we get $100 \cdot 1.5 \cdot 0.5 = 75$, so the overall change is a decrease of $25\%$.
 :::

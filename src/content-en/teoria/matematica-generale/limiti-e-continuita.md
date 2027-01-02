@@ -100,7 +100,7 @@ $$
 $$
 In other words, every exponential with base greater than $1$ grows faster than every power, and every power grows faster than any power of the logarithm. In a quotient or sum of terms tending to infinity, factor out the term that grows fastest, as in $\dfrac{x^3 + 2^{x}}{3 \cdot 2^{x}} = \dfrac{\dfrac{x^3}{2^{x}} + 1}{3} \to \dfrac{1}{3}$.
 
-::grafico{f="x^3;exp(x)" punti="1.857,6.406,pieno;4.536,93.35,pieno" segmenti="4.536,0,4.536,93.35" xmin=-1 xmax=6 ymin=-20 ymax=180 legenda="y = x^3;y = e^{x}" titolo="The graphs of $x^3$ and $e^{x}$ intersect at $x \approx 1{,}86$ and $x \approx 4{,}54$. For $x > 4{,}54$ (approximately), $e^{x}$ is greater than $x^3$, and $\dfrac{x^3}{e^{x}} \to 0$"}
+::grafico{f="x^3;exp(x)" punti="1.857,6.406,pieno;4.536,93.35,pieno" segmenti="4.536,0,4.536,93.35" xmin=-1 xmax=6 ymin=-20 ymax=180 legenda="y = x^3;y = e^{x}" titolo="The graphs of $x^3$ and $e^{x}$ intersect at $x \approx 1.86$ and $x \approx 4.54$. For $x > 4.54$ (approximately), $e^{x}$ is greater than $x^3$, and $\dfrac{x^3}{e^{x}} \to 0$"}
 
 :::
 
@@ -163,9 +163,9 @@ The function equal to $5$ for $0 < x \leq 2$ and to $8$ for $x > 2$ has a jump d
 ::::teorema{#teorema-degli-zeri titolo="Bolzano's theorem"}
 Let $f$ be continuous on the closed interval $[a, b]$, with $f(a)$ and $f(b)$ of opposite sign. Then there exists at least one point $c \in (a, b)$ such that $f(c) = 0$.
 
-The graph joins a point on one side of the $x$-axis to a point on the other without any breaks, so it meets the axis. The theorem guarantees a solution even when we have no method for solving the equation. The **bisection method** uses this result to approximate the solution. Evaluate $f$ at the midpoint of the interval, keep the half on which $f$ has opposite signs at the endpoints, and repeat. For $f(x) = x^3 + x - 1$, we have $f(0) = -1$ and $f(1) = 1$, so there is a zero in $(0, 1)$. Since $f\left( \dfrac{1}{2} \right) = -\dfrac{3}{8}$ and $f\left( \dfrac{3}{4} \right) = \dfrac{11}{64}$, the zero lies in $\left( \dfrac{1}{2}, \dfrac{3}{4} \right)$ and is approximately $0{,}682$.
+The graph joins a point on one side of the $x$-axis to a point on the other without any breaks, so it meets the axis. The theorem guarantees a solution even when we have no method for solving the equation. The **bisection method** uses this result to approximate the solution. Evaluate $f$ at the midpoint of the interval, keep the half on which $f$ has opposite signs at the endpoints, and repeat. For $f(x) = x^3 + x - 1$, we have $f(0) = -1$ and $f(1) = 1$, so there is a zero in $(0, 1)$. Since $f\left( \dfrac{1}{2} \right) = -\dfrac{3}{8}$ and $f\left( \dfrac{3}{4} \right) = \dfrac{11}{64}$, the zero lies in $\left( \dfrac{1}{2}, \dfrac{3}{4} \right)$ and is approximately $0.682$.
 
-::grafico{f="x^3+x-1" punti="0,-1,pieno;1,1,pieno;0.5,-0.375,pieno;0.75,0.1719,pieno;0.6823,0,vuoto" segmenti="0.5,0,0.5,-0.375;0.75,0,0.75,0.1719" xmin=-0.5 xmax=1.5 ymin=-1.5 ymax=2 titolo="$f(x) = x^3 + x - 1$ changes sign between $0$ and $1$, and then between $\dfrac{1}{2}$ and $\dfrac{3}{4}$; the zero is approximately $0{,}682$"}
+::grafico{f="x^3+x-1" punti="0,-1,pieno;1,1,pieno;0.5,-0.375,pieno;0.75,0.1719,pieno;0.6823,0,vuoto" segmenti="0.5,0,0.5,-0.375;0.75,0,0.75,0.1719" xmin=-0.5 xmax=1.5 ymin=-1.5 ymax=2 titolo="$f(x) = x^3 + x - 1$ changes sign between $0$ and $1$, and then between $\dfrac{1}{2}$ and $\dfrac{3}{4}$; the zero is approximately $0.682$"}
 
 :::dimostrazione
 Assume $f(a) < 0 < f(b)$; the opposite case is analogous. Let

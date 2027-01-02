@@ -10,21 +10,21 @@ Two point masses $m_1$ and $m_2$, at distance $r$ from each other, attract each 
 $$
 F = G\,\frac{m_1 m_2}{r^2} ,
 $$
-where $G = 6{,}67 \cdot 10^{-11}\,\mathrm{N\cdot m^2/kg^2}$ is the **universal gravitational constant**. In vector form, with $\hat{u}_r$ the unit vector pointing from $m_1$ toward $m_2$, the force that $m_1$ exerts on $m_2$ is
+where $G = 6.67 \cdot 10^{-11}\,\mathrm{N\cdot m^2/kg^2}$ is the **universal gravitational constant**. In vector form, with $\hat{u}_r$ the unit vector pointing from $m_1$ toward $m_2$, the force that $m_1$ exerts on $m_2$ is
 $$
 \vec{F}_{12} = -\,G\,\frac{m_1 m_2}{r^2}\,\hat{u}_r ,
 $$
 and the force that $m_2$ exerts on $m_1$ is $\vec{F}_{21} = -\vec{F}_{12}$, in agreement with Newton's third law.
 
-It is an experimental law, formulated by Newton and verified in the laboratory by Cavendish with the torsion balance, with which the value of $G$ was measured for the first time. It is used to compute the force between two bodies when their sizes are small compared with their distance, and, by superposition, the force between extended bodies. Two people of $70\,\mathrm{kg}$ and $60\,\mathrm{kg}$ at a distance of $1{,}0\,\mathrm{m}$ attract each other with a force of $6{,}67 \cdot 10^{-11} \cdot \dfrac{70 \cdot 60}{1{,}0^2}\,\mathrm{N} = 2{,}8 \cdot 10^{-7}\,\mathrm{N}$, less than a billionth of the weight of each; gravitation becomes relevant *only* when at least one of the masses is astronomical.
+It is an experimental law, formulated by Newton and verified in the laboratory by Cavendish with the torsion balance, with which the value of $G$ was measured for the first time. It is used to compute the force between two bodies when their sizes are small compared with their distance, and, by superposition, the force between extended bodies. Two people of $70\,\mathrm{kg}$ and $60\,\mathrm{kg}$ at a distance of $1.0\,\mathrm{m}$ attract each other with a force of $6.67 \cdot 10^{-11} \cdot \dfrac{70 \cdot 60}{1.0^2}\,\mathrm{N} = 2.8 \cdot 10^{-7}\,\mathrm{N}$, less than a billionth of the weight of each; gravitation becomes relevant *only* when at least one of the masses is astronomical.
 :::
 
 :::osservazione{#accelerazione-della-luna titolo="Acceleration of the Moon"}
-The $\dfrac{1}{r^2}$ dependence can be checked with the motion of the Moon. The Moon travels around the Earth on a nearly circular orbit of radius $d = 3{,}84 \cdot 10^8\,\mathrm{m}$ in $T = 27{,}3$ days, so its centripetal acceleration is
+The $\dfrac{1}{r^2}$ dependence can be checked with the motion of the Moon. The Moon travels around the Earth on a nearly circular orbit of radius $d = 3.84 \cdot 10^8\,\mathrm{m}$ in $T = 27.3$ days, so its centripetal acceleration is
 $$
-a_L = \frac{4\pi^2 d}{T^2} = 2{,}72 \cdot 10^{-3}\,\mathrm{m/s^2} .
+a_L = \frac{4\pi^2 d}{T^2} = 2.72 \cdot 10^{-3}\,\mathrm{m/s^2} .
 $$
-The Earth-Moon distance is about $60$ times the Earth's radius $R_T = 6{,}37 \cdot 10^6\,\mathrm{m}$; if the Earth's attraction decreases as $\dfrac{1}{r^2}$, at the distance of the Moon the gravitational acceleration is $g_0 \left( \dfrac{R_T}{d} \right)^2 = 2{,}70 \cdot 10^{-3}\,\mathrm{m/s^2}$, where $g_0 = 9{,}81\,\mathrm{m/s^2}$ is the value at the Earth's surface. The two values differ by about $1\%$, therefore the same force that makes bodies fall on the Earth keeps the Moon in orbit.
+The Earth-Moon distance is about $60$ times the Earth's radius $R_T = 6.37 \cdot 10^6\,\mathrm{m}$; if the Earth's attraction decreases as $\dfrac{1}{r^2}$, at the distance of the Moon the gravitational acceleration is $g_0 \left( \dfrac{R_T}{d} \right)^2 = 2.70 \cdot 10^{-3}\,\mathrm{m/s^2}$, where $g_0 = 9.81\,\mathrm{m/s^2}$ is the value at the Earth's surface. The two values differ by about $1\%$, therefore the same force that makes bodies fall on the Earth keeps the Moon in orbit.
 :::
 
 :::teorema{#principio-di-sovrapposizione titolo="Superposition principle"}
@@ -39,13 +39,13 @@ It is an experimental fact: the presence of the other masses does not change the
 :::
 
 :::esempio{titolo="Forces that cancel"}
-A body of mass $m = 1{,}0\,\mathrm{kg}$ is at the origin of an $x$ axis; a mass of $3{,}0\,\mathrm{kg}$ is at $x = 0{,}30\,\mathrm{m}$ and one of $12\,\mathrm{kg}$ at $x = -0{,}60\,\mathrm{m}$. The two forces have magnitudes
+A body of mass $m = 1.0\,\mathrm{kg}$ is at the origin of an $x$ axis; a mass of $3.0\,\mathrm{kg}$ is at $x = 0.30\,\mathrm{m}$ and one of $12\,\mathrm{kg}$ at $x = -0.60\,\mathrm{m}$. The two forces have magnitudes
 $$
-F_1 = G\,\frac{3{,}0 \cdot 1{,}0}{0{,}30^2}\,\mathrm{N} = 2{,}2 \cdot 10^{-9}\,\mathrm{N},
+F_1 = G\,\frac{3.0 \cdot 1.0}{0.30^2}\,\mathrm{N} = 2.2 \cdot 10^{-9}\,\mathrm{N},
 \qquad
-F_2 = G\,\frac{12 \cdot 1{,}0}{0{,}60^2}\,\mathrm{N} = 2{,}2 \cdot 10^{-9}\,\mathrm{N},
+F_2 = G\,\frac{12 \cdot 1.0}{0.60^2}\,\mathrm{N} = 2.2 \cdot 10^{-9}\,\mathrm{N},
 $$
-since $\dfrac{3{,}0}{0{,}09} = \dfrac{12}{0{,}36}$, and opposite directions, so the total force on the body is **zero**. The larger mass, being at twice the distance, exerts the same force as the smaller mass.
+since $\dfrac{3.0}{0.09} = \dfrac{12}{0.36}$, and opposite directions, so the total force on the body is **zero**. The larger mass, being at twice the distance, exerts the same force as the smaller mass.
 :::
 
 ## Gravitational field
@@ -70,13 +70,13 @@ where $\hat{u}_r$ is the unit vector pointing from $M$ toward the point consider
 :::
 
 :::esempio{titolo="Point of zero field between the Earth and the Moon"}
-With $M_T = 5{,}97 \cdot 10^{24}\,\mathrm{kg}$, $M_L = 7{,}35 \cdot 10^{22}\,\mathrm{kg}$ and distance $d = 3{,}84 \cdot 10^8\,\mathrm{m}$ between the centers, we look for the point of the Earth-Moon segment, at distance $x$ from the Earth, where the two fields have the same magnitude. Since the two fields have opposite directions, the total field is zero if
+With $M_T = 5.97 \cdot 10^{24}\,\mathrm{kg}$, $M_L = 7.35 \cdot 10^{22}\,\mathrm{kg}$ and distance $d = 3.84 \cdot 10^8\,\mathrm{m}$ between the centers, we look for the point of the Earth-Moon segment, at distance $x$ from the Earth, where the two fields have the same magnitude. Since the two fields have opposite directions, the total field is zero if
 $$
 \frac{G M_T}{x^2} = \frac{G M_L}{(d - x)^2}
 \quad\Longleftrightarrow\quad
-\frac{x}{d - x} = \sqrt{\frac{M_T}{M_L}} = 9{,}01 ,
+\frac{x}{d - x} = \sqrt{\frac{M_T}{M_L}} = 9.01 ,
 $$
-where the square root of two positive quantities has been taken. We obtain $x = \dfrac{9{,}01}{10{,}01}\,d = 3{,}46 \cdot 10^8\,\mathrm{m}$, that is, the point lies at about $90\%$ of the distance, close to the Moon.
+where the square root of two positive quantities has been taken. We obtain $x = \dfrac{9.01}{10.01}\,d = 3.46 \cdot 10^8\,\mathrm{m}$, that is, the point lies at about $90\%$ of the distance, close to the Moon.
 :::
 
 ## Gravitational potential energy
@@ -94,7 +94,7 @@ Let $M$ be a point mass placed at the origin and let $m$ be a point mass at dist
 $$
 U(r) = -\,\frac{G M m}{r} .
 $$
-The potential energy is negative at every finite distance and increases toward $0$ as $r$ increases: to move $m$ away, energy must be supplied. The formula also holds when $M$ is a spherically symmetric sphere, for points outside the sphere, with $r$ the distance from its center, as follows from the shell theorem. For example, to bring a body of $1\,\mathrm{kg}$ from the Earth's surface to infinite distance the work $\dfrac{G M_T m}{R_T} = 6{,}25 \cdot 10^7\,\mathrm{J}$ is required.
+The potential energy is negative at every finite distance and increases toward $0$ as $r$ increases: to move $m$ away, energy must be supplied. The formula also holds when $M$ is a spherically symmetric sphere, for points outside the sphere, with $r$ the distance from its center, as follows from the shell theorem. For example, to bring a body of $1\,\mathrm{kg}$ from the Earth's surface to infinite distance the work $\dfrac{G M_T m}{R_T} = 6.25 \cdot 10^7\,\mathrm{J}$ is required.
 
 :::dimostrazione
 We compute the work of the force along an arbitrary path from a point $A$ at distance $r_A$ to a point $B$ at distance $r_B$. An infinitesimal displacement $d\vec{s}$ is decomposed into a part along $\hat{u}_r$, of length $dr$, and a part perpendicular to $\hat{u}_r$. The force $\vec{F} = -\dfrac{GMm}{r^2}\,\hat{u}_r$ is radial, so the perpendicular part gives no contribution and $\vec{F} \cdot d\vec{s} = -\dfrac{GMm}{r^2}\,dr$. Therefore
@@ -134,7 +134,7 @@ For a body that rises from the Earth's surface, at distance $R_T$ from the cente
 $$
 \Delta U = G M_T m \left( \frac{1}{R_T} - \frac{1}{R_T + h} \right) = \frac{G M_T m\,h}{R_T (R_T + h)} .
 $$
-If $h$ is small compared with $R_T$, the denominator is about $R_T^2$, and since $\dfrac{G M_T}{R_T^2} = g_0$ we obtain $\Delta U \approx m g_0 h$, the potential energy of the weight used near the ground. The approximation overestimates $\Delta U$ by the factor $1 + \dfrac{h}{R_T}$: the error is $0{,}016\%$ for $h = 1\,\mathrm{km}$ and $16\%$ for $h = 1000\,\mathrm{km}$.
+If $h$ is small compared with $R_T$, the denominator is about $R_T^2$, and since $\dfrac{G M_T}{R_T^2} = g_0$ we obtain $\Delta U \approx m g_0 h$, the potential energy of the weight used near the ground. The approximation overestimates $\Delta U$ by the factor $1 + \dfrac{h}{R_T}$: the error is $0.016\%$ for $h = 1\,\mathrm{km}$ and $16\%$ for $h = 1000\,\mathrm{km}$.
 
 ::grafico{f="x>=1 ? -1/x : NaN;x-2" punti="1,-1,pieno" xmin=0 xmax=6 ymin=-1.3 ymax=1.2 nomi="r,U" etichette="4.2,-0.5,U = −GMm/r;2.75,0.45,tangent line" titolo="$U(r)$ for $r \geq R$, with $R = 1$ and $\dfrac{GMm}{R} = 1$; the tangent line at $r = R$ has slope $mg_0$ and corresponds to $U \approx mg_0 h$"}
 
@@ -181,7 +181,7 @@ g(r) =
 \dfrac{GM}{R^3}\,r & \text{if } r \leq R
 \end{cases}
 $$
-Outside, the sphere behaves like a point mass placed at the center; inside, the field grows linearly with $r$ and is zero at the center. The external result holds for every sphere whose density depends only on the distance from the center, so it applies to a good approximation to the Earth and the planets. For example, in the uniform model, halfway between the surface and the center of the Earth the field is $\dfrac{g_0}{2} = 4{,}9\,\mathrm{m/s^2}$.
+Outside, the sphere behaves like a point mass placed at the center; inside, the field grows linearly with $r$ and is zero at the center. The external result holds for every sphere whose density depends only on the distance from the center, so it applies to a good approximation to the Earth and the planets. For example, in the uniform model, halfway between the surface and the center of the Earth the field is $\dfrac{g_0}{2} = 4.9\,\mathrm{m/s^2}$.
 
 ::grafico{f="min(x,1/x^2)" segmenti="1,0,1,1" punti="1,1,pieno" etichette="1.1,1.15,r = R" xmin=0 xmax=4 ymin=0 ymax=1.3 nomi="r,g" titolo="Magnitude of the field of a uniform sphere with $R = 1$ and $\dfrac{GM}{R^2} = 1$: it grows linearly inside and decreases as $\dfrac{1}{r^2}$ outside"}
 
@@ -200,7 +200,7 @@ For a spherical planet of mass $M$ and radius $R$, the **gravitational accelerat
 $$
 g_0 = \frac{GM}{R^2} .
 $$
-With $M_T = 5{,}97 \cdot 10^{24}\,\mathrm{kg}$ and $R_T = 6{,}37 \cdot 10^6\,\mathrm{m}$ we obtain $g_0 = 9{,}81\,\mathrm{m/s^2}$; the measured value varies slightly with latitude, because of the rotation and the flattening of the Earth, effects that are neglected here. The relation $GM = g_0 R^2$ makes it possible to replace the product $GM$ with quantities measurable at the surface. Read the other way around, it gives the mass of the Earth from $g_0$, $R_T$ and $G$: $M_T = \dfrac{g_0 R_T^2}{G} = 5{,}97 \cdot 10^{24}\,\mathrm{kg}$.
+With $M_T = 5.97 \cdot 10^{24}\,\mathrm{kg}$ and $R_T = 6.37 \cdot 10^6\,\mathrm{m}$ we obtain $g_0 = 9.81\,\mathrm{m/s^2}$; the measured value varies slightly with latitude, because of the rotation and the flattening of the Earth, effects that are neglected here. The relation $GM = g_0 R^2$ makes it possible to replace the product $GM$ with quantities measurable at the surface. Read the other way around, it gives the mass of the Earth from $g_0$, $R_T$ and $G$: $M_T = \dfrac{g_0 R_T^2}{G} = 5.97 \cdot 10^{24}\,\mathrm{kg}$.
 :::
 
 :::richiamo{titolo="First-order approximation"}
@@ -216,7 +216,7 @@ and for $h$ small compared with $R$ the following approximation holds:
 $$
 g(h) \approx g_0 \left( 1 - \frac{2h}{R} \right) .
 $$
-The first formula gives the exact value at any altitude; the second shows that near the surface $g$ decreases by about $0{,}03\%$ for every kilometer of altitude, since $\dfrac{2}{6370} \approx 3 \cdot 10^{-4}$. For $h = 300\,\mathrm{km}$ the exact formula gives $g = 8{,}95\,\mathrm{m/s^2}$ and the approximate one $8{,}89\,\mathrm{m/s^2}$; at the altitude $h = R$ the field is one quarter of the surface value.
+The first formula gives the exact value at any altitude; the second shows that near the surface $g$ decreases by about $0.03\%$ for every kilometer of altitude, since $\dfrac{2}{6370} \approx 3 \cdot 10^{-4}$. For $h = 300\,\mathrm{km}$ the exact formula gives $g = 8.95\,\mathrm{m/s^2}$ and the approximate one $8.89\,\mathrm{m/s^2}$; at the altitude $h = R$ the field is one quarter of the surface value.
 
 :::dimostrazione
 At the altitude $h$ the distance from the center is $R + h$, so from the expression for the **field of a uniform sphere** outside it, we have $g(h) = \dfrac{GM}{(R + h)^2}$. Substituting $GM = g_0 R^2$ gives the first formula. Writing $\dfrac{R^2}{(R + h)^2} = \left( 1 + \dfrac{h}{R} \right)^{-2}$ and applying the first-order approximation with $x = \dfrac{h}{R}$ and $\alpha = -2$ gives the second.
@@ -242,7 +242,7 @@ A satellite of mass $m$ travels on a circular orbit of radius $r$ around a spher
 $$
 v = \sqrt{\frac{GM}{r}} , \qquad T = 2\pi\,\sqrt{\frac{r^3}{GM}} .
 $$
-Speed and period depend only on the mass of the central body and on the radius of the orbit, so satellites of different mass on the same orbit move together; moreover the speed decreases as $r$ increases. For an orbit grazing the Earth's surface, $r = R_T$, we have $v = \sqrt{g_0 R_T} = 7{,}91\,\mathrm{km/s}$ and $T = 5{,}06 \cdot 10^3\,\mathrm{s}$, about $84$ minutes.
+Speed and period depend only on the mass of the central body and on the radius of the orbit, so satellites of different mass on the same orbit move together; moreover the speed decreases as $r$ increases. For an orbit grazing the Earth's surface, $r = R_T$, we have $v = \sqrt{g_0 R_T} = 7.91\,\mathrm{km/s}$ and $T = 5.06 \cdot 10^3\,\mathrm{s}$, about $84$ minutes.
 
 ::grafico{curve="3*cos(t),3*sin(t),0,6.29;0.5*cos(t),0.5*sin(t),0,6.29" vettori="2.298,1.928,1.270,3.154,v;2.298,1.928,1.379,1.157,a" segmenti="0,0,2.298,1.928" punti="2.298,1.928,pieno,m" etichette="0.1,-0.85,M;1.25,0.5,r" xmin=-4 xmax=4 ymin=-3.8 ymax=3.8 uguale=1 titolo="In a circular orbit the velocity $\vec{v}$ is tangent to the orbit and the acceleration $\vec{a}$, due to gravity, is directed toward the center"}
 
@@ -260,13 +260,13 @@ The period is the time to travel the circumference, $T = \dfrac{2\pi r}{v} = 2\p
 :::osservazione{#satellite-geostazionario titolo="Geostationary satellite"}
 A **geostationary** satellite travels on a circular orbit in the equatorial plane, in the same direction as the Earth's rotation, with period equal to the Earth's rotation period, the sidereal day $T = 86\,164\,\mathrm{s}$; for this reason it always stays above the same point of the equator. From the formula for the period
 $$
-r = \sqrt[3]{\frac{G M_T T^2}{4\pi^2}} = 4{,}21 \cdot 10^7\,\mathrm{m} ,
+r = \sqrt[3]{\frac{G M_T T^2}{4\pi^2}} = 4.21 \cdot 10^7\,\mathrm{m} ,
 $$
 that is, about $36\,000\,\mathrm{km}$ of altitude. Antennas pointed at these satellites stay fixed, which is why these satellites are used for telecommunications.
 :::
 
 :::osservazione{#assenza-di-peso-in-orbita titolo="Weightlessness in orbit"}
-At the altitude of the International Space Station, about $400\,\mathrm{km}$, the **variation of g with altitude** gives $g = 8{,}69\,\mathrm{m/s^2}$, about $89\%$ of the value at the ground. Astronauts float because the station and their bodies have the same acceleration $\vec{g}$: they are in free fall together, so the floor exerts no normal force. What is perceived as weight is the constraint force, therefore in free fall the apparent weight is zero even though the gravitational force is present.
+At the altitude of the International Space Station, about $400\,\mathrm{km}$, the **variation of g with altitude** gives $g = 8.69\,\mathrm{m/s^2}$, about $89\%$ of the value at the ground. Astronauts float because the station and their bodies have the same acceleration $\vec{g}$: they are in free fall together, so the floor exerts no normal force. What is perceived as weight is the constraint force, therefore in free fall the apparent weight is zero even though the gravitational force is present.
 :::
 
 ::::teorema{#energia-di-un-satellite titolo="Energy of a satellite in a circular orbit"}
@@ -274,7 +274,7 @@ Under the assumptions of the theorem on **speed and period in a circular orbit**
 $$
 K = \frac{GMm}{2r}, \qquad U = -\,\frac{GMm}{r}, \qquad E = K + U = -\,\frac{GMm}{2r} .
 $$
-Hence $E = -K$ and $U = 2E$. The mechanical energy is negative and increases, approaching $0$, as $r$ increases: to bring a satellite to a higher orbit the work $E_2 - E_1 > 0$ must be supplied, even though in the new orbit its kinetic energy is *smaller*. A satellite of $1000\,\mathrm{kg}$ in a circular orbit at distance $2R_T$ from the center of the Earth has $E = -\dfrac{G M_T \cdot 1000}{4R_T} = -1{,}56 \cdot 10^{10}\,\mathrm{J}$.
+Hence $E = -K$ and $U = 2E$. The mechanical energy is negative and increases, approaching $0$, as $r$ increases: to bring a satellite to a higher orbit the work $E_2 - E_1 > 0$ must be supplied, even though in the new orbit its kinetic energy is *smaller*. A satellite of $1000\,\mathrm{kg}$ in a circular orbit at distance $2R_T$ from the center of the Earth has $E = -\dfrac{G M_T \cdot 1000}{4R_T} = -1.56 \cdot 10^{10}\,\mathrm{J}$.
 
 :::dimostrazione
 From the orbital speed $v^2 = \dfrac{GM}{r}$ it follows that $K = \dfrac{1}{2} m v^2 = \dfrac{GMm}{2r}$. The potential energy is the one given by the expression for **gravitational potential energy**, $U = -\dfrac{GMm}{r}$. Adding, we get $E = \dfrac{GMm}{2r} - \dfrac{GMm}{r} = -\dfrac{GMm}{2r}$, which is the negative of $K$.
@@ -292,7 +292,7 @@ A body is launched outward from the surface of a spherical planet of mass $M$ an
 $$
 v_f = \sqrt{\frac{2GM}{R}} = \sqrt{2 g_0 R}
 $$
-is the **escape velocity**. For the Earth $v_f = 11{,}2\,\mathrm{km/s}$, for the Moon $2{,}37\,\mathrm{km/s}$. The escape velocity does not depend on the mass of the launched body, and at the same distance from the center it is $\sqrt{2}$ times the speed of the circular orbit, since $\sqrt{\dfrac{2GM}{r}} = \sqrt{2}\,\sqrt{\dfrac{GM}{r}}$.
+is the **escape velocity**. For the Earth $v_f = 11.2\,\mathrm{km/s}$, for the Moon $2.37\,\mathrm{km/s}$. The escape velocity does not depend on the mass of the launched body, and at the same distance from the center it is $\sqrt{2}$ times the speed of the circular orbit, since $\sqrt{\dfrac{2GM}{r}} = \sqrt{2}\,\sqrt{\dfrac{GM}{r}}$.
 
 :::dimostrazione
 The only force is gravity, which is conservative, so the mechanical energy is conserved:
@@ -315,13 +315,13 @@ the value at which $U(r) = E$ and the kinetic energy vanishes. In unbound motion
 :::
 
 :::esempio{titolo="Maximum height of a vertical launch"}
-A body is launched vertically from the Earth's surface with $v_0 = 4{,}0\,\mathrm{km/s}$, less than the escape velocity, neglecting the atmosphere. At the highest point the velocity is zero, so conservation of energy gives
+A body is launched vertically from the Earth's surface with $v_0 = 4.0\,\mathrm{km/s}$, less than the escape velocity, neglecting the atmosphere. At the highest point the velocity is zero, so conservation of energy gives
 $$
 \frac{1}{2} v_0^2 - \frac{G M_T}{R_T} = -\,\frac{G M_T}{r_{\max}}
 \quad\Longrightarrow\quad
 \frac{1}{r_{\max}} = \frac{1}{R_T} - \frac{v_0^2}{2 G M_T} ,
 $$
-from which $r_{\max} = 7{,}30 \cdot 10^6\,\mathrm{m}$ and a maximum altitude of $9{,}3 \cdot 10^5\,\mathrm{m}$. The formula for uniformly accelerated motion, $\dfrac{v_0^2}{2g_0} = 8{,}2 \cdot 10^5\,\mathrm{m}$, underestimates the altitude, because it does not take into account the decrease of $g$ during the ascent.
+from which $r_{\max} = 7.30 \cdot 10^6\,\mathrm{m}$ and a maximum altitude of $9.3 \cdot 10^5\,\mathrm{m}$. The formula for uniformly accelerated motion, $\dfrac{v_0^2}{2g_0} = 8.2 \cdot 10^5\,\mathrm{m}$, underestimates the altitude, because it does not take into account the decrease of $g$ during the ascent.
 :::
 
 ## Kepler's laws
@@ -352,7 +352,7 @@ The quantity $\dfrac{dA}{dt}$ is the **areal velocity**. At the points of the or
 $$
 r_p v_p = r_a v_a ,
 $$
-and the planet is faster where it is closer to the Sun. The Earth has perihelion $1{,}471 \cdot 10^{11}\,\mathrm{m}$ and aphelion $1{,}521 \cdot 10^{11}\,\mathrm{m}$, therefore at perihelion it is faster than at aphelion by $3{,}4\%$.
+and the planet is faster where it is closer to the Sun. The Earth has perihelion $1.471 \cdot 10^{11}\,\mathrm{m}$ and aphelion $1.521 \cdot 10^{11}\,\mathrm{m}$, therefore at perihelion it is faster than at aphelion by $3.4\%$.
 
 :::dimostrazione
 Differentiating the cross product with the product rule we obtain
@@ -372,7 +372,7 @@ For bodies in circular orbit around the same central mass $M$, under the assumpt
 $$
 \frac{T^2}{r^3} = \frac{4\pi^2}{GM} ,
 $$
-with the same constant for all bodies. For two orbits around the same body we therefore have $\dfrac{T_1^2}{T_2^2} = \dfrac{r_1^3}{r_2^3}$, and for elliptical orbits the relation holds with the semi-major axis $a$ in place of $r$. The law makes it possible to measure the mass of the central body from the motion of one of its satellites: from the orbit of the Earth, with $r = 1{,}50 \cdot 10^{11}\,\mathrm{m}$ and $T = 3{,}156 \cdot 10^7\,\mathrm{s}$, we obtain $M_S = \dfrac{4\pi^2 r^3}{G T^2} = 2{,}0 \cdot 10^{30}\,\mathrm{kg}$.
+with the same constant for all bodies. For two orbits around the same body we therefore have $\dfrac{T_1^2}{T_2^2} = \dfrac{r_1^3}{r_2^3}$, and for elliptical orbits the relation holds with the semi-major axis $a$ in place of $r$. The law makes it possible to measure the mass of the central body from the motion of one of its satellites: from the orbit of the Earth, with $r = 1.50 \cdot 10^{11}\,\mathrm{m}$ and $T = 3.156 \cdot 10^7\,\mathrm{s}$, we obtain $M_S = \dfrac{4\pi^2 r^3}{G T^2} = 2.0 \cdot 10^{30}\,\mathrm{kg}$.
 
 ::grafico{f="x" punti="0.058,0.058,pieno;0.378,0.378,pieno,Venus;1,1,pieno,Earth;3.54,3.538,pieno,Mars" etichette="0.25,0.0,Mercury" xmin=0 xmax=4 ymin=0 ymax=4 uguale=1 nomi="a³,T²" titolo="With $a$ in astronomical units and $T$ in years, the four inner planets lie on the line $T^2 = a^3$"}
 

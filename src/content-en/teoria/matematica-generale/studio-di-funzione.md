@@ -337,8 +337,8 @@ R(q) = 60\,q\,e^{-\frac{q}{20}},
 \qquad
 R'(q) = 60\,e^{-\frac{q}{20}} \left( 1 - \frac{q}{20} \right) .
 $$
-The derivative is positive for $0 \leq q < 20$ and negative for $q > 20$, so maximum revenue is obtained with $q = 20$ units, at the price $p(20) = \dfrac{60}{e} \approx 22{,}07$ euros, and equals $R(20) = \dfrac{1200}{e} \approx 441{,}46$ euros.
+The derivative is positive for $0 \leq q < 20$ and negative for $q > 20$, so maximum revenue is obtained with $q = 20$ units, at the price $p(20) = \dfrac{60}{e} \approx 22.07$ euros, and equals $R(20) = \dfrac{1200}{e} \approx 441.46$ euros.
 
-::grafico{f="60*x*exp(-x/20)+0*sqrt(x)" punti="20,441.46,pieno" segmenti="20,0,20,441.46" xmin=-10 xmax=90 ymin=-50 ymax=450 nomi="q,R" titolo="The revenue $R(q) = 60\,q\,e^{-\frac{q}{20}}$ increases up to $q = 20$ and then decreases; the maximum value is $\dfrac{1200}{e} \approx 441{,}46$ euros"}
+::grafico{f="60*x*exp(-x/20)+0*sqrt(x)" punti="20,441.46,pieno" segmenti="20,0,20,441.46" xmin=-10 xmax=90 ymin=-50 ymax=450 nomi="q,R" titolo="The revenue $R(q) = 60\,q\,e^{-\frac{q}{20}}$ increases up to $q = 20$ and then decreases; the maximum value is $\dfrac{1200}{e} \approx 441.46$ euros"}
 
 :::

@@ -27,7 +27,7 @@ With a base less than $1$, a power with a positive exponent can give an argument
 :::
 
 :::osservazione{titolo="Special values"}
-From $a^0=1$ and $a^1=a$ it follows that $\log_a1=0$ and $\log_a a=1$. For base $e$ we write $\ln$, while for base ten we can write $\log_{10}$. In base ten, $0{,}001=10^{-3}$, so $\log_{10}(0{,}001)=-3$.
+From $a^0=1$ and $a^1=a$ it follows that $\log_a1=0$ and $\log_a a=1$. For base $e$ we write $\ln$, while for base ten we can write $\log_{10}$. In base ten, $0.001=10^{-3}$, so $\log_{10}(0.001)=-3$.
 :::
 
 :::esempio{titolo="Locating a value between two integer exponents"}
@@ -379,7 +379,7 @@ A population is modelled by $N(t)=100\cdot2^t$ for $t\ge0$, where $t$ is time in
 $$
 \begin{aligned}
 2^t&=5,\\[4pt]
-t&=\log_2 5=\frac{\ln 5}{\ln 2}\approx 2{,}322.
+t&=\log_2 5=\frac{\ln 5}{\ln 2}\approx 2.322.
 \end{aligned}
 $$
 If observations occur only at whole hours, we look for the smallest integer satisfying $100\cdot2^t\ge500$. Since $N(2)=400$ and $N(3)=800$, the first observation at or above the threshold occurs after $3$ hours. The comparison can also be made without approximating the logarithm, because $2^2<5<2^3$.

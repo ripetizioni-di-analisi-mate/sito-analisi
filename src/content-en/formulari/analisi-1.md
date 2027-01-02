@@ -598,7 +598,7 @@ $$
 \lim_{x \to \pm\infty} \left( 1 + \frac{a}{x} \right)^{x} = e^{a}, \qquad
 \lim_{x \to 0} (1 + x)^{\frac{1}{x}} = e
 $$
-The second holds for every $a \in \mathbb{R}$. The number $e = 2{,}71828\ldots$ is the base of the natural logarithms. They are used for the forms $1^{\infty}$.
+The second holds for every $a \in \mathbb{R}$. The number $e = 2.71828\ldots$ is the base of the natural logarithms. They are used for the forms $1^{\infty}$.
 :::
 
 :::formula{#limiti-notevoli-esponenziali titolo="Standard exponential and logarithmic limits"}

@@ -6,11 +6,11 @@ sommario: "Powers with real exponents, the exponential function, logarithms and 
 ## Powers with real exponents
 
 :::definizione{#potenza-esponente-reale titolo="Power with a real exponent"}
-For a base $a > 0$, the power with a rational exponent is defined by $a^{\frac{m}{n}} = \sqrt[n]{a^m}$, as discussed in the chapter on numbers, percentages, powers and roots. For an irrational exponent such as $\sqrt{2} = 1{,}41421\dots$, consider the powers with decimal exponents $1{,}4$, $1{,}41$ and $1{,}414$, which approach $\sqrt{2}$.
+For a base $a > 0$, the power with a rational exponent is defined by $a^{\frac{m}{n}} = \sqrt[n]{a^m}$, as discussed in the chapter on numbers, percentages, powers and roots. For an irrational exponent such as $\sqrt{2} = 1.41421\dots$, consider the powers with decimal exponents $1.4$, $1.41$ and $1.414$, which approach $\sqrt{2}$.
 $$
-2^{1{,}4} \approx 2{,}639, \qquad 2^{1{,}41} \approx 2{,}657, \qquad 2^{1{,}414} \approx 2{,}665.
+2^{1.4} \approx 2.639, \qquad 2^{1.41} \approx 2.657, \qquad 2^{1.414} \approx 2.665.
 $$
-The symbol $\approx$ means “approximately equal to”. The results approach a definite number denoted by $2^{\sqrt{2}}$, approximately $2{,}665$. This defines the **power** $a^x$ for every base $a > 0$ and every real exponent $x$. Its value is always positive.
+The symbol $\approx$ means “approximately equal to”. The results approach a definite number denoted by $2^{\sqrt{2}}$, approximately $2.665$. This defines the **power** $a^x$ for every base $a > 0$ and every real exponent $x$. Its value is always positive.
 
 The base must be positive because some powers of a negative base have no real value. For example, $(-4)^{\frac{1}{2}}$ would equal $\sqrt{-4}$, which is not a real number.
 :::
@@ -25,7 +25,7 @@ a^x \cdot a^y &= a^{x+y}, & \frac{a^x}{a^y} &= a^{x-y},\\[6pt]
 $$
 We also have $a^0 = 1$ and $a^{-x} = \dfrac{1}{a^x}$. These rules remain valid because every real exponent can be approximated by rational exponents for which the rules already hold.
 
-These rules let us rewrite different powers using the same base. Since $4 = 2^2$, we get $4^{1{,}5} = \left(2^2\right)^{1{,}5} = 2^{3} = 8$. Similarly, $9^x = \left(3^2\right)^x = 3^{2x}$ and $2^{x+3} = 2^x \cdot 2^3 = 8 \cdot 2^x$.
+These rules let us rewrite different powers using the same base. Since $4 = 2^2$, we get $4^{1.5} = \left(2^2\right)^{1.5} = 2^{3} = 8$. Similarly, $9^x = \left(3^2\right)^x = 3^{2x}$ and $2^{x+3} = 2^x \cdot 2^3 = 8 \cdot 2^x$.
 :::
 
 ## Exponential function
@@ -108,9 +108,9 @@ The third identity lets us evaluate a logarithm in one step, as in $\log_3 \sqrt
 :::
 
 :::definizione{#logaritmi-decimali-e-naturali titolo="Common and natural logarithms"}
-We use shorter notation for two bases. The **common logarithm** has base $10$ and in this chapter we write it as $\log x$, omitting the base. The **natural logarithm** has base $e = 2{,}71828\dots$, the irrational number known as Euler’s number, and we write it as $\ln x$.
+We use shorter notation for two bases. The **common logarithm** has base $10$ and in this chapter we write it as $\log x$, omitting the base. The **natural logarithm** has base $e = 2.71828\dots$, the irrational number known as Euler’s number, and we write it as $\ln x$.
 $$
-\log 100 = 2, \qquad \log 0{,}001 = -3, \qquad \ln e = 1, \qquad \ln e^3 = 3.
+\log 100 = 2, \qquad \log 0.001 = -3, \qquad \ln e = 1, \qquad \ln e^3 = 3.
 $$
 The common logarithm of a power of $10$ is its exponent, so it indicates the order of magnitude of a number. Since $e > 1$, base $e$ has all the properties of a base greater than $1$.
 :::
@@ -154,7 +154,7 @@ Choosing $c = b$ gives $\log_a b = \dfrac{1}{\log_b a}$ because $\log_b b = 1$. 
 :::
 
 :::esempio{titolo="Logarithms from a known value"}
-The approximation $\log 2 \approx 0{,}301$ lets us find other common logarithms. Since $5 = \dfrac{10}{2}$, the quotient rule gives $\log 5 = \log 10 - \log 2 \approx 1 - 0{,}301 = 0{,}699$. Since $8 = 2^3$, the power rule gives $\log 8 = 3 \cdot \log 2 \approx 0{,}903$.
+The approximation $\log 2 \approx 0.301$ lets us find other common logarithms. Since $5 = \dfrac{10}{2}$, the quotient rule gives $\log 5 = \log 10 - \log 2 \approx 1 - 0.301 = 0.699$. Since $8 = 2^3$, the power rule gives $\log 8 = 3 \cdot \log 2 \approx 0.903$.
 :::
 
 ## Logarithmic function
@@ -311,15 +311,15 @@ Omitting the domain restriction would include values for which the logarithm is 
 ## Compound interest, growth and halving
 
 :::definizione{#capitalizzazione-composta titolo="Compound interest"}
-The **principal** $C$ is the amount invested. The annual **interest rate** $i$ is the fraction of the principal earned as interest after one year. At a rate of $i = 5\% = 0{,}05$, an investment of $1\,000$ euros earns $50$ euros in a year. With **compound interest**, each year's interest is added to the principal and earns interest in the following year. The balance is therefore multiplied by $1 + i$ each year, so after $n$ years it becomes
+The **principal** $C$ is the amount invested. The annual **interest rate** $i$ is the fraction of the principal earned as interest after one year. At a rate of $i = 5\% = 0.05$, an investment of $1\,000$ euros earns $50$ euros in a year. With **compound interest**, each year's interest is added to the principal and earns interest in the following year. The balance is therefore multiplied by $1 + i$ each year, so after $n$ years it becomes
 $$
 M = C \cdot (1 + i)^n.
 $$
 The sum $M$ is the **accumulated amount**. An investment of $1\,000$ euros at an annual rate of $5\%$ gives the following amount after $2$ years.
 $$
-M = 1\,000 \cdot 1{,}05^2 = 1\,000 \cdot 1{,}1025 = 1\,102{,}50 \text{ euro}.
+M = 1\,000 \cdot 1.05^2 = 1\,000 \cdot 1.1025 = 1\,102.50 \text{ euro}.
 $$
-If interest were calculated each year only on the initial principal, the result would be $1\,000 + 2 \cdot 50 = 1\,100$ euros. The difference of $2{,}50$ euros is the interest earned in the second year on the $50$ euros earned in the first year. This formula is an example of successive percentage changes, where the factors are multiplied together.
+If interest were calculated each year only on the initial principal, the result would be $1\,000 + 2 \cdot 50 = 1\,100$ euros. The difference of $2.50$ euros is the interest earned in the second year on the $50$ euros earned in the first year. This formula is an example of successive percentage changes, where the factors are multiplied together.
 :::
 
 :::teorema{#crescita-e-decrescita-esponenziale titolo="Exponential growth and decay"}
@@ -329,9 +329,9 @@ Q(t) = Q_0 \cdot (1 + r)^t.
 $$
 The rate $r$ is positive for growth and negative for decline. The base $1 + r$ is greater than $1$ in the first case and between $0$ and $1$ in the second, so the function increases in the first case and decreases in the second.
 
-For a machine purchased for $10\,000$ euros that loses $20\%$ of its value each year, we have $r = -0{,}20$ and a base of $0{,}8$. After $3$ years its value is
+For a machine purchased for $10\,000$ euros that loses $20\%$ of its value each year, we have $r = -0.20$ and a base of $0.8$. After $3$ years its value is
 $$
-10\,000 \cdot 0{,}8^3 = 10\,000 \cdot 0{,}512 = 5\,120 \text{ euro}.
+10\,000 \cdot 0.8^3 = 10\,000 \cdot 0.512 = 5\,120 \text{ euro}.
 $$
 The loss in euros varies each year because $20\%$ applies to a steadily decreasing value. The loss is $2\,000$ euros in the first year, $1\,600$ euros in the second and $1\,280$ euros in the third.
 :::
@@ -341,7 +341,7 @@ The **doubling time** of a quantity growing at a rate of $r$ per period is the n
 $$
 t = \log_{1+r} 2 = \frac{\log 2}{\log (1 + r)}.
 $$
-The initial value $Q_0$ does not appear in the result, so the doubling time depends only on the rate. At an annual rate of $5\%$, an investment doubles in $\dfrac{\log 2}{\log 1{,}05} \approx 14{,}2$ years.
+The initial value $Q_0$ does not appear in the result, so the doubling time depends only on the rate. At an annual rate of $5\%$, an investment doubles in $\dfrac{\log 2}{\log 1.05} \approx 14.2$ years.
 
 A quantity that doubles every $T$ periods reaches $Q_0 \cdot 2^{\frac{t}{T}}$ after $t$ periods, because the exponent $\dfrac{t}{T}$ counts the doublings. Similarly, the **half-life** $T$ is the time needed for the value to fall by half. The quantity then follows the formula
 $$
@@ -353,7 +353,7 @@ An asset worth $8\,000$ euros loses half its value every $4$ years. In $12$ year
 :::
 
 :::esempio{titolo="Finding the number of years"}
-An investment of $2\,000$ euros at an annual compound rate of $10\%$ grows to $2\,420$ euros after $n$ years. The compound interest formula gives $2\,000 \cdot 1{,}1^n = 2\,420$, so $1{,}1^n = \dfrac{2\,420}{2\,000} = 1{,}21$. Since $1{,}1^2 = 1{,}21$, we have $n = 2$. When the right side is not a familiar power of the base, use logarithms to find the number of years. From $1{,}1^n = 1{,}5$ we get $n = \dfrac{\log 1{,}5}{\log 1{,}1}$.
+An investment of $2\,000$ euros at an annual compound rate of $10\%$ grows to $2\,420$ euros after $n$ years. The compound interest formula gives $2\,000 \cdot 1.1^n = 2\,420$, so $1.1^n = \dfrac{2\,420}{2\,000} = 1.21$. Since $1.1^2 = 1.21$, we have $n = 2$. When the right side is not a familiar power of the base, use logarithms to find the number of years. From $1.1^n = 1.5$ we get $n = \dfrac{\log 1.5}{\log 1.1}$.
 :::
 
 ## Quick methods for multiple-choice questions
@@ -389,5 +389,5 @@ The new base is greater than $1$, and the direction of the inequality reverses w
 :::
 
 :::esempio{titolo="Estimating a logarithm between two integers"}
-To locate a noninteger logarithm between consecutive integers, compare its argument with powers of the base. For $\log_3 50$ we have $27 < 50 < 81$, or $3^3 < 50 < 3^4$, so $\log_3 50$ lies between $3$ and $4$. Of the options $2{,}1$, $3{,}56$, $4{,}2$ and $16{,}7$, only $3{,}56$ lies between $3$ and $4$.
+To locate a noninteger logarithm between consecutive integers, compare its argument with powers of the base. For $\log_3 50$ we have $27 < 50 < 81$, or $3^3 < 50 < 3^4$, so $\log_3 50$ lies between $3$ and $4$. Of the options $2.1$, $3.56$, $4.2$ and $16.7$, only $3.56$ lies between $3$ and $4$.
 :::

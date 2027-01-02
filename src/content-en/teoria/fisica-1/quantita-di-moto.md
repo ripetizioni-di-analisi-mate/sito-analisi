@@ -10,7 +10,7 @@ Let $P$ be a particle of mass $m$ moving with velocity $\vec{v}$. The **momentum
 $$
 \vec{p} = m\,\vec{v} .
 $$
-It points in the same direction as the velocity and is measured in $\mathrm{kg\cdot m/s}$, a unit that coincides with $\mathrm{N\cdot s}$. Two bodies with the same velocity have momenta proportional to their masses; for example a car of $1200\,\mathrm{kg}$ at $15\,\mathrm{m/s}$ has $p = 1{,}8 \cdot 10^4\,\mathrm{kg\cdot m/s}$, a tennis ball of $0{,}058\,\mathrm{kg}$ at $30\,\mathrm{m/s}$ has $p \approx 1{,}7\,\mathrm{kg\cdot m/s}$. Momentum is the quantity that bodies exchange when they interact, and in collision problems it is the first quantity to write down.
+It points in the same direction as the velocity and is measured in $\mathrm{kg\cdot m/s}$, a unit that coincides with $\mathrm{N\cdot s}$. Two bodies with the same velocity have momenta proportional to their masses; for example a car of $1200\,\mathrm{kg}$ at $15\,\mathrm{m/s}$ has $p = 1.8 \cdot 10^4\,\mathrm{kg\cdot m/s}$, a tennis ball of $0.058\,\mathrm{kg}$ at $30\,\mathrm{m/s}$ has $p \approx 1.7\,\mathrm{kg\cdot m/s}$. Momentum is the quantity that bodies exchange when they interact, and in collision problems it is the first quantity to write down.
 :::
 
 :::teorema{#secondo-principio-quantita-di-moto titolo="Newton's second law in terms of momentum"}
@@ -18,7 +18,7 @@ Newton's second law, which is an experimental law and for which we refer to the 
 $$
 \vec{F} = \frac{d\vec{p}}{dt} ,
 $$
-where $\vec{F}$ is the resultant of the forces acting on the particle. If the mass is constant, then $\dfrac{d\vec{p}}{dt} = m\,\dfrac{d\vec{v}}{dt} = m\,\vec{a}$, so this form coincides with $\vec{F} = m\vec{a}$. The form with $\vec{p}$ states that the force measures the rate at which momentum changes, and from this form follow the impulse–momentum theorem and the equation of variable-mass systems. For example, if the momentum of a body increases uniformly by $6{,}0\,\mathrm{kg\cdot m/s}$ every $2{,}0\,\mathrm{s}$, the resultant force has magnitude $3{,}0\,\mathrm{N}$.
+where $\vec{F}$ is the resultant of the forces acting on the particle. If the mass is constant, then $\dfrac{d\vec{p}}{dt} = m\,\dfrac{d\vec{v}}{dt} = m\,\vec{a}$, so this form coincides with $\vec{F} = m\vec{a}$. The form with $\vec{p}$ states that the force measures the rate at which momentum changes, and from this form follow the impulse–momentum theorem and the equation of variable-mass systems. For example, if the momentum of a body increases uniformly by $6.0\,\mathrm{kg\cdot m/s}$ every $2.0\,\mathrm{s}$, the resultant force has magnitude $3.0\,\mathrm{N}$.
 :::
 
 ## Impulse and the impulse–momentum theorem
@@ -30,7 +30,7 @@ $$
 $$
 computed component by component. For a constant force the impulse is $\vec{J} = \vec{F}\,\Delta t$, with $\Delta t = t_2 - t_1$. If the force has a fixed direction, the magnitude of the impulse is the area under the graph of $F(t)$, and this makes it possible to compute it even when the force is known only at certain points or from a graph.
 
-::grafico{f="3*sin(pi*min(max(x,0),4)/4)" area="3*sin(pi*x/4);0;0;4" segmenti="0,1.91,4,1.91;4,0,4,1.91" etichette="4.15,1.85,Fₘ" xmin=-0.3 xmax=5.2 ymin=-0.4 ymax=3.6 nomi="t,F" titolo="The impulse of the force $F(t) = F_{\max} \sin \dfrac{\pi t}{\tau}$, with $F_{\max} = 3\,\mathrm{kN}$ and $\tau = 4\,\mathrm{ms}$, is the shaded area $J = \dfrac{2 F_{\max} \tau}{\pi} \approx 7{,}6\,\mathrm{N\cdot s}$; the dashed rectangle with base $\tau$ and height $F_m \approx 1{,}9\,\mathrm{kN}$ has the same area"}
+::grafico{f="3*sin(pi*min(max(x,0),4)/4)" area="3*sin(pi*x/4);0;0;4" segmenti="0,1.91,4,1.91;4,0,4,1.91" etichette="4.15,1.85,Fₘ" xmin=-0.3 xmax=5.2 ymin=-0.4 ymax=3.6 nomi="t,F" titolo="The impulse of the force $F(t) = F_{\max} \sin \dfrac{\pi t}{\tau}$, with $F_{\max} = 3\,\mathrm{kN}$ and $\tau = 4\,\mathrm{ms}$, is the shaded area $J = \dfrac{2 F_{\max} \tau}{\pi} \approx 7.6\,\mathrm{N\cdot s}$; the dashed rectangle with base $\tau$ and height $F_m \approx 1.9\,\mathrm{kN}$ has the same area"}
 
 :::
 
@@ -63,17 +63,17 @@ In the graph of $F(t)$ it is the height of the rectangle with base $\Delta t$ an
 :::
 
 :::esempio{titolo="Tennis ball against a wall"}
-A tennis ball of mass $m = 0{,}058\,\mathrm{kg}$ hits a wall perpendicularly with speed $30\,\mathrm{m/s}$ and bounces back at $25\,\mathrm{m/s}$; the contact lasts $\Delta t = 4{,}0\,\mathrm{ms}$. With the $x$ axis pointing from the wall outward, $v_1 = -30\,\mathrm{m/s}$ and $v_2 = 25\,\mathrm{m/s}$, therefore
+A tennis ball of mass $m = 0.058\,\mathrm{kg}$ hits a wall perpendicularly with speed $30\,\mathrm{m/s}$ and bounces back at $25\,\mathrm{m/s}$; the contact lasts $\Delta t = 4.0\,\mathrm{ms}$. With the $x$ axis pointing from the wall outward, $v_1 = -30\,\mathrm{m/s}$ and $v_2 = 25\,\mathrm{m/s}$, therefore
 $$
-J_x = m\,(v_2 - v_1) = 0{,}058 \cdot 55\,\mathrm{kg\cdot m/s} \approx 3{,}2\,\mathrm{N\cdot s},
+J_x = m\,(v_2 - v_1) = 0.058 \cdot 55\,\mathrm{kg\cdot m/s} \approx 3.2\,\mathrm{N\cdot s},
 \qquad
-F_m = \frac{J_x}{\Delta t} \approx 8{,}0 \cdot 10^{2}\,\mathrm{N} .
+F_m = \frac{J_x}{\Delta t} \approx 8.0 \cdot 10^{2}\,\mathrm{N} .
 $$
-The change in velocity is the sum of the two magnitudes, because the velocity reverses direction. The average force of the wall is about $1400$ times the weight of the ball, which is $0{,}57\,\mathrm{N}$.
+The change in velocity is the sum of the two magnitudes, because the velocity reverses direction. The average force of the wall is about $1400$ times the weight of the ball, which is $0.57\,\mathrm{N}$.
 :::
 
 :::osservazione{#forze-impulsive titolo="Impulsive forces"}
-Forces that are very intense and act for a very short time, such as the contact forces in a collision, are called **impulsive**. During a small interval $\Delta t$, a force of bounded magnitude, such as weight or friction, produces an impulse of magnitude at most $F_{\max}\,\Delta t$, which tends to zero with $\Delta t$; impulsive forces instead produce a finite impulse. Therefore, over the interval of the collision, all non-impulsive forces can be neglected. In the example of the tennis ball, the impulse of the weight during contact is $0{,}57 \cdot 0{,}004\,\mathrm{N\cdot s} \approx 2 \cdot 10^{-3}\,\mathrm{N\cdot s}$, compared with $3{,}2\,\mathrm{N\cdot s}$ for the impulse of the wall.
+Forces that are very intense and act for a very short time, such as the contact forces in a collision, are called **impulsive**. During a small interval $\Delta t$, a force of bounded magnitude, such as weight or friction, produces an impulse of magnitude at most $F_{\max}\,\Delta t$, which tends to zero with $\Delta t$; impulsive forces instead produce a finite impulse. Therefore, over the interval of the collision, all non-impulsive forces can be neglected. In the example of the tennis ball, the impulse of the weight during contact is $0.57 \cdot 0.004\,\mathrm{N\cdot s} \approx 2 \cdot 10^{-3}\,\mathrm{N\cdot s}$, compared with $3.2\,\mathrm{N\cdot s}$ for the impulse of the wall.
 :::
 
 ## Systems of particles and center of mass
@@ -101,7 +101,7 @@ z_{cm} = \frac{\sum_i m_i z_i}{M} .
 $$
 Each coordinate of the center of mass is the average of the coordinates of the particles, weighted by the masses; therefore the center of mass is closer to the particles of greater mass. For two particles on the $x$ axis the center of mass lies on the segment joining them and divides the segment into parts inversely proportional to the masses.
 
-::grafico{punti="1,1,pieno,m₁ = 2 kg;5,1,pieno,m₂ = 1 kg;3,5,pieno,m₃ = 1 kg;2.5,2,vuoto,CM" segmenti="1,1,5,1;5,1,3,5;3,5,1,1" xmin=-0.6 xmax=6.4 ymin=-0.6 ymax=5.8 uguale=1 titolo="The center of mass of the masses $m_1 = 2\,\mathrm{kg}$ at $(1, 1)$, $m_2 = 1\,\mathrm{kg}$ at $(5, 1)$, $m_3 = 1\,\mathrm{kg}$ at $(3, 5)$ has $x_{cm} = \dfrac{2 + 5 + 3}{4} = 2{,}5\,\mathrm{m}$ and $y_{cm} = \dfrac{2 + 1 + 5}{4} = 2\,\mathrm{m}$, and is closer to the larger mass"}
+::grafico{punti="1,1,pieno,m₁ = 2 kg;5,1,pieno,m₂ = 1 kg;3,5,pieno,m₃ = 1 kg;2.5,2,vuoto,CM" segmenti="1,1,5,1;5,1,3,5;3,5,1,1" xmin=-0.6 xmax=6.4 ymin=-0.6 ymax=5.8 uguale=1 titolo="The center of mass of the masses $m_1 = 2\,\mathrm{kg}$ at $(1, 1)$, $m_2 = 1\,\mathrm{kg}$ at $(5, 1)$, $m_3 = 1\,\mathrm{kg}$ at $(3, 5)$ has $x_{cm} = \dfrac{2 + 5 + 3}{4} = 2.5\,\mathrm{m}$ and $y_{cm} = \dfrac{2 + 1 + 5}{4} = 2\,\mathrm{m}$, and is closer to the larger mass"}
 
 :::
 
@@ -124,7 +124,7 @@ $$
 $$
 that is, it is obtained by treating each part as a particle located at its center of mass. The rule holds for any number of parts and makes it possible to compute the center of mass of L-shaped plates, of bodies with holes (subtracting the missing part as a negative mass) and of systems made of rods and spheres.
 
-::grafico{area="1;0;0;4|4;1;0;1" punti="2,0.5,pieno,C₁;0.5,2.5,pieno,C₂;1.357,1.357,vuoto,CM" segmenti="2,0.5,0.5,2.5" xmin=-0.6 xmax=4.6 ymin=-0.6 ymax=4.6 uguale=1 titolo="Uniform L-shaped plate made of a $4 \times 1$ rectangle (center $C_1$) and a $1 \times 3$ rectangle (center $C_2$): the center of mass lies on the segment $C_1C_2$ and has coordinates $x_{cm} = y_{cm} = \dfrac{4 \cdot 2 + 3 \cdot 0{,}5}{7} = \dfrac{19}{14}$"}
+::grafico{area="1;0;0;4|4;1;0;1" punti="2,0.5,pieno,C₁;0.5,2.5,pieno,C₂;1.357,1.357,vuoto,CM" segmenti="2,0.5,0.5,2.5" xmin=-0.6 xmax=4.6 ymin=-0.6 ymax=4.6 uguale=1 titolo="Uniform L-shaped plate made of a $4 \times 1$ rectangle (center $C_1$) and a $1 \times 3$ rectangle (center $C_2$): the center of mass lies on the segment $C_1C_2$ and has coordinates $x_{cm} = y_{cm} = \dfrac{4 \cdot 2 + 3 \cdot 0.5}{7} = \dfrac{19}{14}$"}
 
 :::dimostrazione
 Let $I_1$ and $I_2$ be the sets of indices of the particles of the two parts. By the definition of the center of mass of each part, $\sum_{i \in I_1} m_i\,\vec{r}_i = M_1\,\vec{r}_1$ and $\sum_{i \in I_2} m_i\,\vec{r}_i = M_2\,\vec{r}_2$. Splitting the sum that defines $\vec{r}_{cm}$ into the two parts we obtain
@@ -142,7 +142,7 @@ For a system of particles with constant total mass $M$, the velocity of the cent
 $$
 \vec{P} = M\,\vec{v}_{cm} .
 $$
-The total momentum of the system is therefore that of a single particle of mass $M$ moving with the center of mass. For two carts of $2{,}0\,\mathrm{kg}$ and $1{,}0\,\mathrm{kg}$ with velocities $3{,}0\,\mathrm{m/s}$ and $0$ we have $P = 6{,}0\,\mathrm{kg\cdot m/s}$, therefore $v_{cm} = 2{,}0\,\mathrm{m/s}$.
+The total momentum of the system is therefore that of a single particle of mass $M$ moving with the center of mass. For two carts of $2.0\,\mathrm{kg}$ and $1.0\,\mathrm{kg}$ with velocities $3.0\,\mathrm{m/s}$ and $0$ we have $P = 6.0\,\mathrm{kg\cdot m/s}$, therefore $v_{cm} = 2.0\,\mathrm{m/s}$.
 
 :::dimostrazione
 The masses are constant, so differentiating with respect to time the definition $M\,\vec{r}_{cm} = \sum_i m_i\,\vec{r}_i$ we obtain $M\,\vec{v}_{cm} = \sum_i m_i\,\vec{v}_i = \vec{P}$.
@@ -203,17 +203,17 @@ If the resultant of the external forces has zero component along a fixed directi
 :::
 
 :::esempio{titolo="Recoil"}
-A rifle of mass $M = 4{,}0\,\mathrm{kg}$, free to move, fires a bullet of mass $m = 10\,\mathrm{g}$ horizontally at $v = 400\,\mathrm{m/s}$. Before the shot the system is at rest and the forces of the gases are internal, so the horizontal component of momentum remains zero: $m\,v + M\,V = 0$, from which
+A rifle of mass $M = 4.0\,\mathrm{kg}$, free to move, fires a bullet of mass $m = 10\,\mathrm{g}$ horizontally at $v = 400\,\mathrm{m/s}$. Before the shot the system is at rest and the forces of the gases are internal, so the horizontal component of momentum remains zero: $m\,v + M\,V = 0$, from which
 $$
-V = -\frac{m}{M}\,v = -\frac{0{,}010}{4{,}0} \cdot 400\,\mathrm{m/s} = -1{,}0\,\mathrm{m/s} .
+V = -\frac{m}{M}\,v = -\frac{0.010}{4.0} \cdot 400\,\mathrm{m/s} = -1.0\,\mathrm{m/s} .
 $$
 The minus sign indicates that the rifle **recoils** in the direction opposite to the bullet, with a speed that is smaller the larger its mass.
 :::
 
 :::esempio{titolo="Person on a boat"}
-A person of mass $m = 70\,\mathrm{kg}$ walks from one end to the other of a boat of mass $M = 140\,\mathrm{kg}$ and length $L = 3{,}0\,\mathrm{m}$, initially at rest; the horizontal resistance of the water is neglected. The external forces are vertical and the system starts from rest, so the center of mass stays at rest horizontally. If the boat moves by $d$ in one direction, the person moves by $L - d$ relative to the water in the opposite direction, and the position of the center of mass does not change if $m\,(L - d) - M\,d = 0$, that is
+A person of mass $m = 70\,\mathrm{kg}$ walks from one end to the other of a boat of mass $M = 140\,\mathrm{kg}$ and length $L = 3.0\,\mathrm{m}$, initially at rest; the horizontal resistance of the water is neglected. The external forces are vertical and the system starts from rest, so the center of mass stays at rest horizontally. If the boat moves by $d$ in one direction, the person moves by $L - d$ relative to the water in the opposite direction, and the position of the center of mass does not change if $m\,(L - d) - M\,d = 0$, that is
 $$
-d = \frac{m\,L}{m + M} = \frac{70 \cdot 3{,}0}{210}\,\mathrm{m} = 1{,}0\,\mathrm{m} .
+d = \frac{m\,L}{m + M} = \frac{70 \cdot 3.0}{210}\,\mathrm{m} = 1.0\,\mathrm{m} .
 $$
 :::
 
@@ -236,7 +236,7 @@ V = \frac{m_1 v_1 + m_2 v_2}{m_1 + m_2},
 \qquad
 \Delta K = -\frac{1}{2}\,\frac{m_1 m_2}{m_1 + m_2}\,(v_1 - v_2)^2 .
 $$
-The velocity $V$ is the velocity of the center of mass, which the collision leaves unchanged. The kinetic energy always decreases, except in the case $v_1 = v_2$ in which there is no collision, and the loss depends only on the relative velocity. For $m_1 = 2{,}0\,\mathrm{kg}$ at $3{,}0\,\mathrm{m/s}$ against $m_2 = 1{,}0\,\mathrm{kg}$ at rest we obtain $V = 2{,}0\,\mathrm{m/s}$, and the kinetic energy goes from $9{,}0\,\mathrm{J}$ to $6{,}0\,\mathrm{J}$, with $\Delta K = -3{,}0\,\mathrm{J}$.
+The velocity $V$ is the velocity of the center of mass, which the collision leaves unchanged. The kinetic energy always decreases, except in the case $v_1 = v_2$ in which there is no collision, and the loss depends only on the relative velocity. For $m_1 = 2.0\,\mathrm{kg}$ at $3.0\,\mathrm{m/s}$ against $m_2 = 1.0\,\mathrm{kg}$ at rest we obtain $V = 2.0\,\mathrm{m/s}$, and the kinetic energy goes from $9.0\,\mathrm{J}$ to $6.0\,\mathrm{J}$, with $\Delta K = -3.0\,\mathrm{J}$.
 
 :::dimostrazione
 Conservation of momentum gives $m_1 v_1 + m_2 v_2 = (m_1 + m_2)\,V$, from which the first formula follows. For the second, $V$ is substituted into the final energy:
@@ -255,7 +255,7 @@ A bullet of mass $m$ and horizontal velocity $v$ embeds itself in a block of mas
 $$
 v = \frac{m + M}{m}\,\sqrt{2 g h} .
 $$
-The ballistic pendulum measures large speeds, such as that of a bullet, through a height of a few centimeters. With $m = 10\,\mathrm{g}$, $M = 2{,}0\,\mathrm{kg}$ and $h = 5{,}0\,\mathrm{cm}$ we obtain $v \approx 2{,}0 \cdot 10^{2}\,\mathrm{m/s}$; the kinetic energy remaining after the collision is the fraction $\dfrac{m}{m + M} \approx 0{,}5\,\%$ of that of the bullet.
+The ballistic pendulum measures large speeds, such as that of a bullet, through a height of a few centimeters. With $m = 10\,\mathrm{g}$, $M = 2.0\,\mathrm{kg}$ and $h = 5.0\,\mathrm{cm}$ we obtain $v \approx 2.0 \cdot 10^{2}\,\mathrm{m/s}$; the kinetic energy remaining after the collision is the fraction $\dfrac{m}{m + M} \approx 0.5\,\%$ of that of the bullet.
 
 ::grafico{curve="1+2.4*t,4.5-3.2*t,0,1;1+4*sin(t),4.5-4*cos(t),0,0.6435" vettori="-1.6,0.5,0.6,0.5,v" segmenti="1,4.5,1,0.5;1,0.5,3.4,0.5;3.4,0.5,3.4,1.3" punti="1,4.5,vuoto;1,0.5,pieno;3.4,1.3,pieno" etichette="3.55,0.8,h;1.15,0.05,M" xmin=-2 xmax=4.6 ymin=-0.4 ymax=5 uguale=1 titolo="The bullet embeds itself in the block at rest (perfectly inelastic collision), then the system rises along the dashed arc up to height $h$ (conservation of mechanical energy)"}
 
@@ -275,7 +275,7 @@ v_1' = \frac{(m_1 - m_2)\,v_1 + 2 m_2 v_2}{m_1 + m_2},
 \qquad
 v_2' = \frac{(m_2 - m_1)\,v_2 + 2 m_1 v_1}{m_1 + m_2} ,
 $$
-and the relative velocity changes sign: $v_2' - v_1' = -(v_2 - v_1)$. The formulas give the final velocities directly; the relation on the relative velocity, together with conservation of momentum, forms a linear system that is simpler to solve by hand. For $m_1 = 1{,}0\,\mathrm{kg}$ at $3{,}0\,\mathrm{m/s}$ against $m_2 = 2{,}0\,\mathrm{kg}$ at rest we obtain $v_1' = -1{,}0\,\mathrm{m/s}$ and $v_2' = 2{,}0\,\mathrm{m/s}$.
+and the relative velocity changes sign: $v_2' - v_1' = -(v_2 - v_1)$. The formulas give the final velocities directly; the relation on the relative velocity, together with conservation of momentum, forms a linear system that is simpler to solve by hand. For $m_1 = 1.0\,\mathrm{kg}$ at $3.0\,\mathrm{m/s}$ against $m_2 = 2.0\,\mathrm{kg}$ at rest we obtain $v_1' = -1.0\,\mathrm{m/s}$ and $v_2' = 2.0\,\mathrm{m/s}$.
 
 ::grafico{f="min(3*x,8-x);x+4;max(6,2*x+2)" punti="2,6,pieno" etichette="4.7,2.0,body 1;3.9,11.2,body 2;4.9,8.0,CM" xmin=-0.3 xmax=5.6 ymin=-0.6 ymax=14 nomi="t,x" titolo="Position-time graphs in the elastic collision between $m_1 = 1\,\mathrm{kg}$ with $v_1 = 3\,\mathrm{m/s}$ and $m_2 = 2\,\mathrm{kg}$ at rest at $x = 6\,\mathrm{m}$; after the collision $v_1' = -1\,\mathrm{m/s}$ and $v_2' = 2\,\mathrm{m/s}$, while the center of mass (dashed line) moves with constant velocity $v_{cm} = 1\,\mathrm{m/s}$"}
 
@@ -379,7 +379,7 @@ K^{*} = \frac{1}{2}\,\mu\,(v_1 - v_2)^2,
 \qquad
 \mu = \frac{m_1 m_2}{m_1 + m_2} ,
 $$
-where $\mu$ is called the **reduced mass**; the formula coincides with the energy loss of the perfectly inelastic collision. For $m_1 = 1{,}0\,\mathrm{kg}$ at $3{,}0\,\mathrm{m/s}$ and $m_2 = 2{,}0\,\mathrm{kg}$ at rest we have $K = 4{,}5\,\mathrm{J}$, $v_{cm} = 1{,}0\,\mathrm{m/s}$ and $\dfrac{1}{2}\,M v_{cm}^2 = 1{,}5\,\mathrm{J}$, therefore $K^{*} = 3{,}0\,\mathrm{J}$.
+where $\mu$ is called the **reduced mass**; the formula coincides with the energy loss of the perfectly inelastic collision. For $m_1 = 1.0\,\mathrm{kg}$ at $3.0\,\mathrm{m/s}$ and $m_2 = 2.0\,\mathrm{kg}$ at rest we have $K = 4.5\,\mathrm{J}$, $v_{cm} = 1.0\,\mathrm{m/s}$ and $\dfrac{1}{2}\,M v_{cm}^2 = 1.5\,\mathrm{J}$, therefore $K^{*} = 3.0\,\mathrm{J}$.
 :::
 
 ## Variable-mass systems and the rocket
@@ -405,7 +405,7 @@ A rocket expels gas with relative velocity of constant magnitude $u$, directed o
 $$
 v_f = v_i + u \ln \frac{M_i}{M_f} .
 $$
-The increase in velocity depends only on the exhaust velocity and on the mass ratio, and the required ratio grows exponentially with the required velocity, since $\dfrac{M_i}{M_f} = \exp\left(\dfrac{v_f - v_i}{u}\right)$. With $u = 2{,}5\,\mathrm{km/s}$ and $\dfrac{M_i}{M_f} = 4$ we obtain $v_f - v_i = 2{,}5 \ln 4\,\mathrm{km/s} \approx 3{,}5\,\mathrm{km/s}$; to double this value the mass ratio must go from $4$ to $16$. In the presence of weight, for a vertical launch the term $-g\,t$ is added, where $t$ is the burn time.
+The increase in velocity depends only on the exhaust velocity and on the mass ratio, and the required ratio grows exponentially with the required velocity, since $\dfrac{M_i}{M_f} = \exp\left(\dfrac{v_f - v_i}{u}\right)$. With $u = 2.5\,\mathrm{km/s}$ and $\dfrac{M_i}{M_f} = 4$ we obtain $v_f - v_i = 2.5 \ln 4\,\mathrm{km/s} \approx 3.5\,\mathrm{km/s}$; to double this value the mass ratio must go from $4$ to $16$. In the presence of weight, for a vertical launch the term $-g\,t$ is added, where $t$ is the burn time.
 
 :::dimostrazione
 Along the direction of motion, the **equation of variable-mass systems** with $\vec{F}_{\mathrm{est}} = \vec{0}$ and $u_x = -u$ gives $M\,\dfrac{dv}{dt} = -u\,\dfrac{dM}{dt}$. Dividing by $M$ and integrating in time from the initial to the final instant we obtain

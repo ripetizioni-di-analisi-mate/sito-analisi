@@ -259,7 +259,7 @@ When the question and an option both contain negatives, assess the option separa
 ## Quick methods for multiple-choice questions
 
 :::osservazione
-The TOLC-E reading section has $10$ questions in $30$ minutes, an average of $3$ minutes per question including reading. Exactly one of five choices is correct. A correct answer earns $1$ point, a blank earns $0$ and an incorrect answer costs $0{,}25$ points.
+The TOLC-E reading section has $10$ questions in $30$ minutes, an average of $3$ minutes per question including reading. Exactly one of five choices is correct. A correct answer earns $1$ point, a blank earns $0$ and an incorrect answer costs $0.25$ points.
 :::
 
 :::teorema{#frase-che-giustifica titolo="Sentence supporting the answer"}
@@ -289,11 +289,11 @@ Read the question first to decide where to focus. For a word in paragraph three,
 :::esempio{titolo="Expected score after eliminating options"}
 Guessing randomly among five options succeeds once in five on average. Over $20$ questions expect $4$ correct and $16$ incorrect answers, giving an average score of
 $$
-4 \cdot 1 - 16 \cdot 0{,}25 = 0.
+4 \cdot 1 - 16 \cdot 0.25 = 0.
 $$
 Eliminate two options with certainty and a random choice among three succeeds once in three on average. Over $12$ questions expect $4$ correct and $8$ incorrect answers, giving an average score of
 $$
-4 \cdot 1 - 8 \cdot 0{,}25 = 2.
+4 \cdot 1 - 8 \cdot 0.25 = 2.
 $$
-Eliminate one option with certainty and the chance is one in four. Over $16$ questions expect $4$ correct and $12$ incorrect answers, giving $4 \cdot 1 - 12 \cdot 0{,}25 = 1$. The expected score is positive once at least one incorrect option has been reliably eliminated.
+Eliminate one option with certainty and the chance is one in four. Over $16$ questions expect $4$ correct and $12$ incorrect answers, giving $4 \cdot 1 - 12 \cdot 0.25 = 1$. The expected score is positive once at least one incorrect option has been reliably eliminated.
 :::

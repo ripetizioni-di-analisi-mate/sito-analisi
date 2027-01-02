@@ -325,7 +325,7 @@ We can use the table to answer three types of questions.
 
 - **Absolute change.** Revenue at the city center store rose by $230 - 200 = 30$ thousand euros. At the port store it also rose by $30$ thousand euros.
 - **Percentage change.** Divide the change by the initial value. The increase was $\dfrac{30}{200} = 15\%$ at the city center store and $\dfrac{30}{120} = 25\%$ at the port store. The same increase in euros gives different percentages because the initial revenues differed.
-- **Share of the total.** In the second year, the port store accounted for $\dfrac{150}{450} = \dfrac{1}{3}$ of total revenue, or about $33{,}3\%$.
+- **Share of the total.** In the second year, the port store accounted for $\dfrac{150}{450} = \dfrac{1}{3}$ of total revenue, or about $33.3\%$.
 
 For more on calculating percentages, see the chapter on numbers and percentages.
 :::
@@ -333,7 +333,7 @@ For more on calculating percentages, see the chapter on numbers and percentages.
 ## Shortcuts for multiple-choice questions
 
 :::osservazione
-The logic section of the TOLC-E has $13$ questions and a time limit of $30$ minutes, giving you just over two minutes per question on average. Each question has five options and one correct answer. You earn $1$ point for a correct answer and $0$ points for a blank answer. An incorrect answer costs $0{,}25$ points.
+The logic section of the TOLC-E has $13$ questions and a time limit of $30$ minutes, giving you just over two minutes per question on average. Each question has five options and one correct answer. You earn $1$ point for a correct answer and $0$ points for a blank answer. An incorrect answer costs $0.25$ points.
 :::
 
 :::esempio{titolo="Negating a statement in two steps"}

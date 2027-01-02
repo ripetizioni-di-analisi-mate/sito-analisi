@@ -276,7 +276,7 @@ where $dx$ and $dy$ are the increments of the variables. For small increments th
 $$
 f(x_0 + dx, y_0 + dy) \approx f(x_0, y_0) + f_x(x_0, y_0)\,dx + f_y(x_0, y_0)\,dy ,
 $$
-The approximation follows from differentiability by neglecting the remainder. The right-hand side gives the height of the tangent plane. For $f(x, y) = x^2 + y^2$ at $(x_0, y_0) = (1, 2)$ with $dx = 0{,}1$ and $dy = -0{,}1$, the differential is $df = 2 \cdot 0{,}1 + 4 \cdot (-0{,}1) = -0{,}2$. Thus $f(1{,}1;\ 1{,}9) \approx 5 - 0{,}2 = 4{,}8$, compared with the exact value $1{,}21 + 3{,}61 = 4{,}82$.
+The approximation follows from differentiability by neglecting the remainder. The right-hand side gives the height of the tangent plane. For $f(x, y) = x^2 + y^2$ at $(x_0, y_0) = (1, 2)$ with $dx = 0.1$ and $dy = -0.1$, the differential is $df = 2 \cdot 0.1 + 4 \cdot (-0.1) = -0.2$. Thus $f(1.1;\ 1.9) \approx 5 - 0.2 = 4.8$, compared with the exact value $1.21 + 3.61 = 4.82$.
 :::
 
 ## Derivative along a curve
@@ -372,7 +372,7 @@ Let the production function $Q(K, L)$ be homogeneous of degree $r > 0$. Scaling 
 - **constant** if $r = 1$, because output increases by the same factor as the inputs;
 - **decreasing** if $r < 1$, because $t^{r} < t$.
 
-For a Cobb-Douglas function, returns to scale depend on the sum of the exponents $a + b$. The function $Q(K, L) = 5\,K^{\frac{1}{3}} L^{\frac{1}{2}}$ has degree $\dfrac{1}{3} + \dfrac{1}{2} = \dfrac{5}{6} < 1$, so it has decreasing returns to scale. Doubling capital and labor multiplies output by $2^{\frac{5}{6}} \approx 1{,}78$.
+For a Cobb-Douglas function, returns to scale depend on the sum of the exponents $a + b$. The function $Q(K, L) = 5\,K^{\frac{1}{3}} L^{\frac{1}{2}}$ has degree $\dfrac{1}{3} + \dfrac{1}{2} = \dfrac{5}{6} < 1$, so it has decreasing returns to scale. Doubling capital and labor multiplies output by $2^{\frac{5}{6}} \approx 1.78$.
 :::
 
 ::::teorema{#teorema-di-eulero titolo="Euler's theorem"}

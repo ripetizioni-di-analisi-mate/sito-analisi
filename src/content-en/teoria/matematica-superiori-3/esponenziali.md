@@ -335,13 +335,13 @@ The functions $2+2^x$ and $2-2^x$ have the same asymptote $y=2$. At the same inp
 ## Growth and decay
 
 :::definizione{#modelli titolo="A constant multiplication factor"}
-The model $N(t)=N_0q^t$ describes a quantity with initial value $N_0>0$ and factor $q>0$ per unit of time. Indeed $N(0)=N_0$ and $N(t+1)=qN(t)$. If the quantity grows by $10\%$ per unit, the new value is the previous value plus $10\%$ of it, so $q=1{,}10$. If it falls by $20\%$, $80\%$ remains, so $q=0{,}80$. Each percentage is taken from the value at the start of that step.
+The model $N(t)=N_0q^t$ describes a quantity with initial value $N_0>0$ and factor $q>0$ per unit of time. Indeed $N(0)=N_0$ and $N(t+1)=qN(t)$. If the quantity grows by $10\%$ per unit, the new value is the previous value plus $10\%$ of it, so $q=1.10$. If it falls by $20\%$, $80\%$ remains, so $q=0.80$. Each percentage is taken from the value at the start of that step.
 :::
 
 :::esempio{titolo="Two successive percentage reductions"}
-An initial quantity of $200$ falls by $20\%$ on two consecutive days. After the first day it is $200\cdot0{,}80=160$. After the second it is $160\cdot0{,}80=128$. The final-to-initial ratio is
+An initial quantity of $200$ falls by $20\%$ on two consecutive days. After the first day it is $200\cdot0.80=160$. After the second it is $160\cdot0.80=128$. The final-to-initial ratio is
 $$
-\frac{128}{200}=(0{,}80)^2=0{,}64.
+\frac{128}{200}=(0.80)^2=0.64.
 $$
 This leaves $64\%$ of the initial quantity, for a total reduction of $36\%$. The second decrease is $32$ units because the new reference value is $160$.
 :::
@@ -351,16 +351,16 @@ If a quantity doubles every $T>0$ units of time, then $\dfrac tT$ periods have e
 :::
 
 :::esempio{titolo="Comparing linear and exponential growth"}
-Two quantities both start at $100$. The first grows by $20$ units per day. The second grows by $20\%$ each day. With $t$ denoting the number of days, the models are $A(t)=100+20t$ and $B(t)=100(1{,}20)^t$, respectively.
+Two quantities both start at $100$. The first grows by $20$ units per day. The second grows by $20\%$ each day. With $t$ denoting the number of days, the models are $A(t)=100+20t$ and $B(t)=100(1.20)^t$, respectively.
 
 | $t$ | $A(t)$ | $B(t)$ |
 |---|---|---|
 | $0$ | $100$ | $100$ |
 | $1$ | $120$ | $120$ |
 | $2$ | $140$ | $144$ |
-| $3$ | $160$ | $172{,}8$ |
+| $3$ | $160$ | $172.8$ |
 
-On the first day the increases agree. Later the percentage applies to a quantity greater than $100$, so the increase grows. In the first model the difference $A(t+1)-A(t)$ stays at $20$. In the second, the ratio of $B(t+1)$ to $B(t)$ stays at $1{,}20$. These properties help select a model by comparing measurements at equally spaced times.
+On the first day the increases agree. Later the percentage applies to a quantity greater than $100$, so the increase grows. In the first model the difference $A(t+1)-A(t)$ stays at $20$. In the second, the ratio of $B(t+1)$ to $B(t)$ stays at $1.20$. These properties help select a model by comparing measurements at equally spaced times.
 :::
 
 :::osservazione{titolo="Finding the factor over a shorter period"}

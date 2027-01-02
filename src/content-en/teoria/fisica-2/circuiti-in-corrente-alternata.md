@@ -20,7 +20,7 @@ Consider a capacitor of capacitance $C$ with initial charge $Q_0$, connected at 
 $$
 q(t) = Q_0 \cos(\omega_0 t) , \qquad i(t) = -\omega_0 Q_0 \sin(\omega_0 t) , \qquad \omega_0 = \frac{1}{\sqrt{LC}} .
 $$
-The charge oscillates in harmonic motion with **natural angular frequency** $\omega_0$, period $T = 2\pi\sqrt{LC}$ and frequency $f_0 = \dfrac{1}{2\pi\sqrt{LC}}$, and the current has amplitude $I_0 = \omega_0 Q_0$. The $LC$ circuit is the simplest electrical oscillator and is used to generate signals of fixed frequency. With $L = 10\,\mathrm{mH}$ and $C = 1{,}0\,\mu\mathrm{F}$ we have $\omega_0 = \dfrac{1}{\sqrt{10^{-2} \cdot 10^{-6}}}\,\mathrm{rad/s} = 1{,}0 \cdot 10^4\,\mathrm{rad/s}$ and $f_0 \approx 1{,}6\,\mathrm{kHz}$.
+The charge oscillates in harmonic motion with **natural angular frequency** $\omega_0$, period $T = 2\pi\sqrt{LC}$ and frequency $f_0 = \dfrac{1}{2\pi\sqrt{LC}}$, and the current has amplitude $I_0 = \omega_0 Q_0$. The $LC$ circuit is the simplest electrical oscillator and is used to generate signals of fixed frequency. With $L = 10\,\mathrm{mH}$ and $C = 1.0\,\mu\mathrm{F}$ we have $\omega_0 = \dfrac{1}{\sqrt{10^{-2} \cdot 10^{-6}}}\,\mathrm{rad/s} = 1.0 \cdot 10^4\,\mathrm{rad/s}$ and $f_0 \approx 1.6\,\mathrm{kHz}$.
 
 ::grafico{assi=0 uguale=1 linee="-0.42,1.63 0.42,1.63;-0.42,1.37 0.42,1.37;0,1.63 0,3 4,3 4,2.1;4,0.9 4.05,0.91 4.09,0.93 4.12,0.96 4.14,1 4.15,1.05 4.14,1.1 4.12,1.14 4.09,1.17 4.05,1.19 4,1.2 4,1.2 4.05,1.21 4.09,1.23 4.12,1.26 4.14,1.3 4.15,1.35 4.14,1.4 4.12,1.44 4.09,1.47 4.05,1.49 4,1.5 4,1.5 4.05,1.51 4.09,1.53 4.12,1.56 4.14,1.6 4.15,1.65 4.14,1.7 4.12,1.74 4.09,1.77 4.05,1.79 4,1.8 4,1.8 4.05,1.81 4.09,1.83 4.12,1.86 4.14,1.9 4.15,1.95 4.14,2 4.12,2.04 4.09,2.07 4.05,2.09 4,2.1;4,0.9 4,0 0,0 0,1.37" vettori="2.4,3,1.6,3,i" etichette="-0.95,1.38,C;0.6,1.75,+q;0.6,1.0,−q;4.6,1.38,L" xmin=-1.4 xmax=5.4 ymin=-0.5 ymax=3.6 titolo="$LC$ circuit: the positive direction of $i$ is the one in which the current carries charge onto the plate with charge $q$, so $i = \dfrac{dq}{dt}$"}
 
@@ -47,7 +47,7 @@ In the $LC$ circuit the sum of the electric energy of the capacitor and the magn
 $$
 U = \frac{q^2}{2C} + \frac{1}{2} L i^2 = \frac{Q_0^2}{2C} .
 $$
-The energy passes from the electric field of the capacitor to the magnetic field of the inductor and back, twice per period. When the capacitor is discharged all the energy is in the inductor, and the current is maximum in magnitude; equating the two expressions of the energy we obtain $\dfrac{Q_0^2}{2C} = \dfrac{1}{2} L I_0^2$, that is, $I_0 = \dfrac{Q_0}{\sqrt{LC}} = \omega_0 Q_0$. In the circuit with $L = 10\,\mathrm{mH}$ and $C = 1{,}0\,\mu\mathrm{F}$, if the capacitor is charged to $10\,\mathrm{V}$, we have $Q_0 = 10\,\mu\mathrm{C}$, $U = 50\,\mu\mathrm{J}$ and $I_0 = 0{,}10\,\mathrm{A}$.
+The energy passes from the electric field of the capacitor to the magnetic field of the inductor and back, twice per period. When the capacitor is discharged all the energy is in the inductor, and the current is maximum in magnitude; equating the two expressions of the energy we obtain $\dfrac{Q_0^2}{2C} = \dfrac{1}{2} L I_0^2$, that is, $I_0 = \dfrac{Q_0}{\sqrt{LC}} = \omega_0 Q_0$. In the circuit with $L = 10\,\mathrm{mH}$ and $C = 1.0\,\mu\mathrm{F}$, if the capacitor is charged to $10\,\mathrm{V}$, we have $Q_0 = 10\,\mu\mathrm{C}$, $U = 50\,\mu\mathrm{J}$ and $I_0 = 0.10\,\mathrm{A}$.
 
 ::grafico{f="cos(x);-sin(x)" xmin=-0.5 xmax=13 ymin=-1.5 ymax=1.6 nomi="t," legenda="q(t);i(t)" titolo="Charge $q(t) = Q_0 \cos(\omega_0 t)$ and current $i(t) = -\omega_0 Q_0 \sin(\omega_0 t)$, measured in units of $Q_0$ and of $\omega_0 Q_0$, with time in units of $\dfrac{1}{\omega_0}$: the current is maximum in magnitude when the capacitor is discharged"}
 
@@ -97,7 +97,7 @@ The behavior depends on the comparison between $R$ and the **critical resistance
 - If $R = R_c$ (critical damping), the charge tends to zero without oscillating; among the regimes without oscillations it is the one in which the charge vanishes most rapidly.
 - If $R > R_c$ (overdamping), the charge tends to zero without oscillating, more slowly than in the critical case.
 
-The resistor plays in the circuit the role of viscous friction in the mechanical oscillator. With $L = 10\,\mathrm{mH}$, $C = 1{,}0\,\mu\mathrm{F}$ and $R = 2{,}0\,\Omega$ we have $R_c = 200\,\Omega$, so the circuit is underdamped, with $\gamma = 100\,\mathrm{s^{-1}}$ and $\omega_s \approx \omega_0 = 1{,}0 \cdot 10^4\,\mathrm{rad/s}$.
+The resistor plays in the circuit the role of viscous friction in the mechanical oscillator. With $L = 10\,\mathrm{mH}$, $C = 1.0\,\mu\mathrm{F}$ and $R = 2.0\,\Omega$ we have $R_c = 200\,\Omega$, so the circuit is underdamped, with $\gamma = 100\,\mathrm{s^{-1}}$ and $\omega_s \approx \omega_0 = 1.0 \cdot 10^4\,\mathrm{rad/s}$.
 
 ::grafico{f="exp(-0.12*x)*cos(2*x)" curve="t-21*floor(t/21),(1-2*floor(t/21))*exp(-0.12*(t-21*floor(t/21))),0,41.9" xmin=-0.5 xmax=20 ymin=-1.3 ymax=1.4 nomi="t,q" legenda="q(t);\pm Q_0 e^{-\gamma t}" titolo="Discharge of an underdamped $RLC$ circuit: the charge oscillates with angular frequency $\omega_s$ and its amplitude decreases as $Q_0 e^{-\gamma t}$, with $\gamma = \dfrac{R}{2L}$"}
 
@@ -115,7 +115,7 @@ so the energy decreases at the rate $R i^2$, which is the power dissipated by **
 $$
 U(t) \approx \frac{Q_0^2}{2C}\,e^{-2\gamma t} = U_0\, e^{-\frac{R}{L} t} .
 $$
-The energy halves after the time $\dfrac{L \ln 2}{R}$; in the circuit with $R = 2{,}0\,\Omega$ and $L = 10\,\mathrm{mH}$ this time is about $3{,}5\,\mathrm{ms}$, equal to about five and a half periods.
+The energy halves after the time $\dfrac{L \ln 2}{R}$; in the circuit with $R = 2.0\,\Omega$ and $L = 10\,\mathrm{mH}$ this time is about $3.5\,\mathrm{ms}$, equal to about five and a half periods.
 :::
 
 ## Alternating voltages and currents
@@ -161,7 +161,7 @@ If the voltage across a resistor of resistance $R$ is $v(t) = V_0 \sin(\omega t)
 $$
 i(t) = \frac{V_0}{R}\,\sin(\omega t) ,
 $$
-so it has amplitude $I_0 = \dfrac{V_0}{R}$ and is **in phase** with the voltage. The result follows from Ohm's law, which holds instant by instant, and the ratio of the rms values is also $\dfrac{V_{\text{eff}}}{I_{\text{eff}}} = R$. By the definition of rms value the average power dissipated is $R\,I_{\text{eff}}^2 = \dfrac{V_{\text{eff}}^2}{R}$; a $60\,\mathrm{W}$ incandescent lamp supplied at $230\,\mathrm{V}$ therefore has $R = \dfrac{230^2}{60}\,\Omega \approx 8{,}8 \cdot 10^2\,\Omega$ and carries the rms current $\dfrac{60}{230}\,\mathrm{A} \approx 0{,}26\,\mathrm{A}$.
+so it has amplitude $I_0 = \dfrac{V_0}{R}$ and is **in phase** with the voltage. The result follows from Ohm's law, which holds instant by instant, and the ratio of the rms values is also $\dfrac{V_{\text{eff}}}{I_{\text{eff}}} = R$. By the definition of rms value the average power dissipated is $R\,I_{\text{eff}}^2 = \dfrac{V_{\text{eff}}^2}{R}$; a $60\,\mathrm{W}$ incandescent lamp supplied at $230\,\mathrm{V}$ therefore has $R = \dfrac{230^2}{60}\,\Omega \approx 8.8 \cdot 10^2\,\Omega$ and carries the rms current $\dfrac{60}{230}\,\mathrm{A} \approx 0.26\,\mathrm{A}$.
 :::
 
 ::::teorema{#condensatore-in-alternata titolo="Capacitor in AC"}
@@ -171,7 +171,7 @@ i(t) = \omega C V_0 \cos(\omega t) = \frac{V_0}{X_C}\,\sin\left( \omega t + \fra
 \qquad
 X_C = \frac{1}{\omega C} .
 $$
-The current **leads** the voltage by $\dfrac{\pi}{2}$, that is, it reaches its maximum a quarter of a period earlier, and the amplitudes are related by $V_0 = X_C I_0$. The quantity $X_C$ is called **capacitive reactance** and is measured in ohms; in the ratio of the amplitudes it plays the role of resistance, but the capacitor does not dissipate energy. A $10\,\mu\mathrm{F}$ capacitor at the frequency of $50\,\mathrm{Hz}$ has $X_C = \dfrac{1}{314 \cdot 10^{-5}}\,\Omega \approx 318\,\Omega$, and under the grid voltage it carries the rms current $\dfrac{230}{318}\,\mathrm{A} \approx 0{,}72\,\mathrm{A}$.
+The current **leads** the voltage by $\dfrac{\pi}{2}$, that is, it reaches its maximum a quarter of a period earlier, and the amplitudes are related by $V_0 = X_C I_0$. The quantity $X_C$ is called **capacitive reactance** and is measured in ohms; in the ratio of the amplitudes it plays the role of resistance, but the capacitor does not dissipate energy. A $10\,\mu\mathrm{F}$ capacitor at the frequency of $50\,\mathrm{Hz}$ has $X_C = \dfrac{1}{314 \cdot 10^{-5}}\,\Omega \approx 318\,\Omega$, and under the grid voltage it carries the rms current $\dfrac{230}{318}\,\mathrm{A} \approx 0.72\,\mathrm{A}$.
 
 ::grafico{f="1.5*sin(x);cos(x)" segmenti="6.283,0,6.283,1;7.854,0,7.854,1.5" xmin=-0.5 xmax=13 ymin=-1.9 ymax=2.1 nomi="t," legenda="v(t);i(t)" titolo="Voltage across and current through a capacitor: the current reaches its maximum a quarter of a period before the voltage, that is, it leads by $\dfrac{\pi}{2}$"}
 
@@ -191,7 +191,7 @@ i(t) = -\frac{V_0}{\omega L}\cos(\omega t) = \frac{V_0}{X_L}\,\sin\left( \omega 
 \qquad
 X_L = \omega L .
 $$
-The current **lags** the voltage by $\dfrac{\pi}{2}$, and the amplitudes are related by $V_0 = X_L I_0$. The quantity $X_L$ is called **inductive reactance** and is measured in ohms, since $1\,\mathrm{H} \cdot 1\,\mathrm{s^{-1}} = 1\,\Omega$. A $0{,}50\,\mathrm{H}$ inductor at the frequency of $50\,\mathrm{Hz}$ has $X_L = 314 \cdot 0{,}50\,\Omega \approx 157\,\Omega$.
+The current **lags** the voltage by $\dfrac{\pi}{2}$, and the amplitudes are related by $V_0 = X_L I_0$. The quantity $X_L$ is called **inductive reactance** and is measured in ohms, since $1\,\mathrm{H} \cdot 1\,\mathrm{s^{-1}} = 1\,\Omega$. A $0.50\,\mathrm{H}$ inductor at the frequency of $50\,\mathrm{Hz}$ has $X_L = 314 \cdot 0.50\,\Omega \approx 157\,\Omega$.
 
 :::dimostrazione
 The potential drop across the inductor is $L\,\dfrac{di}{dt}$, so $\dfrac{di}{dt} = \dfrac{V_0}{L}\sin(\omega t)$ and, integrating,
@@ -211,7 +211,7 @@ The inductive reactance $X_L = \omega L$ grows with the angular frequency, while
 :::definizione{#fasore titolo="Phasor"}
 To a sinusoidal quantity $a(t) = A_0 \sin(\omega t + \alpha)$ we associate its **phasor**, the vector in the plane of length $A_0$ that makes the angle $\omega t + \alpha$ with the horizontal axis and therefore rotates counterclockwise with angular velocity $\omega$. The vertical component of the phasor is, at every instant, $a(t)$.
 
-The phasor makes operations on sinusoidal quantities with the same angular frequency geometric. Their phasors rotate together, so the phase shift between two quantities is the fixed angle between the phasors. Moreover the vertical component of a sum of vectors is the sum of the components, therefore the phasor of $a(t) + b(t)$ is the vector sum of the phasors. For example, $3\sin(\omega t) + 4\sin\left( \omega t + \dfrac{\pi}{2} \right)$ has as its phasor the sum of two perpendicular vectors of length $3$ and $4$, so it is a sinusoid of amplitude $5$ and phase $\arctan\dfrac{4}{3} \approx 0{,}93\,\mathrm{rad}$. In diagrams the phasors are drawn at time $t = 0$; the lengths are often the rms values instead of the amplitudes, since the former differ from the latter by the common factor $\sqrt{2}$ and the angles remain the same.
+The phasor makes operations on sinusoidal quantities with the same angular frequency geometric. Their phasors rotate together, so the phase shift between two quantities is the fixed angle between the phasors. Moreover the vertical component of a sum of vectors is the sum of the components, therefore the phasor of $a(t) + b(t)$ is the vector sum of the phasors. For example, $3\sin(\omega t) + 4\sin\left( \omega t + \dfrac{\pi}{2} \right)$ has as its phasor the sum of two perpendicular vectors of length $3$ and $4$, so it is a sinusoid of amplitude $5$ and phase $\arctan\dfrac{4}{3} \approx 0.93\,\mathrm{rad}$. In diagrams the phasors are drawn at time $t = 0$; the lengths are often the rms values instead of the amplitudes, since the former differ from the latter by the common factor $\sqrt{2}$ and the angles remain the same.
 
 ::grafico{curve="2*cos(t),2*sin(t),0,6.29" uguale=1 vettori="0,0,1.286,1.532,A₀" segmenti="1.286,1.532,0,1.532" punti="0,1.532,pieno" etichette="0.5,0.22,ωt + α;-0.45,1.68,a(t)" xmin=-2.7 xmax=2.9 ymin=-2.5 ymax=2.8 legenda=0 titolo="The phasor of $a(t) = A_0 \sin(\omega t + \alpha)$ is a vector of length $A_0$ that rotates counterclockwise with angular velocity $\omega$: its projection on the vertical axis is $a(t)$"}
 
@@ -268,13 +268,13 @@ The sign of the phase shift depends on which reactance prevails.
 :::
 
 :::esempio{titolo="RLC circuit supplied by the grid"}
-A $40\,\Omega$ resistor, a $0{,}20\,\mathrm{H}$ inductor and a $100\,\mu\mathrm{F}$ capacitor in series are supplied by the grid, with $V_{\text{eff}} = 230\,\mathrm{V}$ and $f = 50\,\mathrm{Hz}$. The reactances are $X_L = 314 \cdot 0{,}20\,\Omega \approx 62{,}8\,\Omega$ and $X_C = \dfrac{1}{314 \cdot 10^{-4}}\,\Omega \approx 31{,}8\,\Omega$, so
+A $40\,\Omega$ resistor, a $0.20\,\mathrm{H}$ inductor and a $100\,\mu\mathrm{F}$ capacitor in series are supplied by the grid, with $V_{\text{eff}} = 230\,\mathrm{V}$ and $f = 50\,\mathrm{Hz}$. The reactances are $X_L = 314 \cdot 0.20\,\Omega \approx 62.8\,\Omega$ and $X_C = \dfrac{1}{314 \cdot 10^{-4}}\,\Omega \approx 31.8\,\Omega$, so
 $$
-Z = \sqrt{40^2 + 31{,}0^2}\,\Omega \approx 50{,}6\,\Omega ,
+Z = \sqrt{40^2 + 31.0^2}\,\Omega \approx 50.6\,\Omega ,
 \qquad
-I_{\text{eff}} = \frac{230}{50{,}6}\,\mathrm{A} \approx 4{,}5\,\mathrm{A} ,
+I_{\text{eff}} = \frac{230}{50.6}\,\mathrm{A} \approx 4.5\,\mathrm{A} ,
 \qquad
-\varphi = \arctan\frac{31{,}0}{40} \approx 38^\circ .
+\varphi = \arctan\frac{31.0}{40} \approx 38^\circ .
 $$
 The circuit is inductive and the current lags the voltage by about $38^\circ$. The rms voltages across the components are $V_R = R I_{\text{eff}} \approx 182\,\mathrm{V}$, $V_L = X_L I_{\text{eff}} \approx 286\,\mathrm{V}$ and $V_C = X_C I_{\text{eff}} \approx 145\,\mathrm{V}$.
 
@@ -293,9 +293,9 @@ In the series $RLC$ circuit supplied with a voltage of fixed amplitude $V_0$ and
 $$
 I_0(\omega) = \frac{V_0}{\sqrt{R^2 + \left( \omega L - \frac{1}{\omega C} \right)^2}}
 $$
-is maximum for $\omega = \omega_0 = \dfrac{1}{\sqrt{LC}}$, the natural angular frequency of the $LC$ circuit. At **resonance** we have $X_L = X_C$, $Z = R$, $\varphi = 0$ and $I_0 = \dfrac{V_0}{R}$. Resonance makes it possible to select a frequency; for example, a radio receiver selects a station by adjusting the capacitance of an oscillating circuit until $f_0$ coincides with the frequency of the station. With $L = 0{,}25\,\mathrm{mH}$, a station at $1{,}0\,\mathrm{MHz}$ requires $C = \dfrac{1}{(2\pi f_0)^2 L} \approx 1{,}0 \cdot 10^{-10}\,\mathrm{F} = 100\,\mathrm{pF}$.
+is maximum for $\omega = \omega_0 = \dfrac{1}{\sqrt{LC}}$, the natural angular frequency of the $LC$ circuit. At **resonance** we have $X_L = X_C$, $Z = R$, $\varphi = 0$ and $I_0 = \dfrac{V_0}{R}$. Resonance makes it possible to select a frequency; for example, a radio receiver selects a station by adjusting the capacitance of an oscillating circuit until $f_0$ coincides with the frequency of the station. With $L = 0.25\,\mathrm{mH}$, a station at $1.0\,\mathrm{MHz}$ requires $C = \dfrac{1}{(2\pi f_0)^2 L} \approx 1.0 \cdot 10^{-10}\,\mathrm{F} = 100\,\mathrm{pF}$.
 
-::grafico{f="500/sqrt(50^2+(20*x-2000/x)^2)+0*sqrt(x);500/sqrt(100^2+(20*x-2000/x)^2)+0*sqrt(x)" asintoti="x=10" xmin=-0.4 xmax=19.5 ymin=-0.5 ymax=12 nomi="ω,I" legenda="R = 50\,\Omega;R = 100\,\Omega" titolo="Rms current as a function of the angular frequency ($\omega$ in $10^3\,\mathrm{rad/s}$, $I_{\text{eff}}$ in $\mathrm{mA}$) for $L = 20\,\mathrm{mH}$, $C = 0{,}50\,\mu\mathrm{F}$ and $V_{\text{eff}} = 0{,}50\,\mathrm{V}$: the maximum is at $\omega_0 = 10^4\,\mathrm{rad/s}$, and with the smaller resistance the peak is higher and narrower"}
+::grafico{f="500/sqrt(50^2+(20*x-2000/x)^2)+0*sqrt(x);500/sqrt(100^2+(20*x-2000/x)^2)+0*sqrt(x)" asintoti="x=10" xmin=-0.4 xmax=19.5 ymin=-0.5 ymax=12 nomi="ω,I" legenda="R = 50\,\Omega;R = 100\,\Omega" titolo="Rms current as a function of the angular frequency ($\omega$ in $10^3\,\mathrm{rad/s}$, $I_{\text{eff}}$ in $\mathrm{mA}$) for $L = 20\,\mathrm{mH}$, $C = 0.50\,\mu\mathrm{F}$ and $V_{\text{eff}} = 0.50\,\mathrm{V}$: the maximum is at $\omega_0 = 10^4\,\mathrm{rad/s}$, and with the smaller resistance the peak is higher and narrower"}
 
 :::dimostrazione
 The numerator $V_0$ does not depend on $\omega$, so $I_0$ is maximum where the denominator is minimum. The radicand is the sum of the constant $R^2$ and the square $\left( \omega L - \dfrac{1}{\omega C} \right)^2 \geq 0$, which vanishes if and only if $\omega L = \dfrac{1}{\omega C}$, that is, for $\omega^2 = \dfrac{1}{LC}$. At that point the denominator takes its minimum value $R$, and $\tan\varphi = 0$.
@@ -311,11 +311,11 @@ The **bandwidth** is the interval of angular frequencies in which $I_0 \geq \dfr
 $$
 \Delta\omega = \omega_+ - \omega_- = \frac{R}{L} = \frac{\omega_0}{Q} .
 $$
-A large quality factor corresponds to a narrow resonance, that is, to a highly selective circuit. The radio receiver circuit with $L = 0{,}25\,\mathrm{mH}$ and $f_0 = 1{,}0\,\mathrm{MHz}$, if it has $R = 10\,\Omega$, has $Q = \dfrac{2\pi \cdot 10^6 \cdot 2{,}5 \cdot 10^{-4}}{10} \approx 157$ and $\Delta\omega = 4{,}0 \cdot 10^4\,\mathrm{rad/s}$, that is, a band about $6{,}4\,\mathrm{kHz}$ wide in frequency.
+A large quality factor corresponds to a narrow resonance, that is, to a highly selective circuit. The radio receiver circuit with $L = 0.25\,\mathrm{mH}$ and $f_0 = 1.0\,\mathrm{MHz}$, if it has $R = 10\,\Omega$, has $Q = \dfrac{2\pi \cdot 10^6 \cdot 2.5 \cdot 10^{-4}}{10} \approx 157$ and $\Delta\omega = 4.0 \cdot 10^4\,\mathrm{rad/s}$, that is, a band about $6.4\,\mathrm{kHz}$ wide in frequency.
 :::
 
 :::osservazione{#tensioni-alla-risonanza titolo="Voltages across the inductor and the capacitor at resonance"}
-At resonance the voltages across the inductor and the capacitor have the same amplitude $X_L I_0 = \omega_0 L\,\dfrac{V_0}{R} = Q\,V_0$ and are in opposite phase, so their sum is zero at every instant and the source voltage equals the voltage across the resistor. If $Q$ is large, each of the two voltages is much larger than that of the source; for example, with $V_{\text{eff}} = 5{,}0\,\mathrm{V}$ and $Q = 20$ the capacitor is subjected to an rms voltage of $100\,\mathrm{V}$, and this is taken into account when choosing the components.
+At resonance the voltages across the inductor and the capacitor have the same amplitude $X_L I_0 = \omega_0 L\,\dfrac{V_0}{R} = Q\,V_0$ and are in opposite phase, so their sum is zero at every instant and the source voltage equals the voltage across the resistor. If $Q$ is large, each of the two voltages is much larger than that of the source; for example, with $V_{\text{eff}} = 5.0\,\mathrm{V}$ and $Q = 20$ the capacitor is subjected to an rms voltage of $100\,\mathrm{V}$, and this is taken into account when choosing the components.
 :::
 
 ## Power in alternating current
@@ -343,11 +343,11 @@ The **power factor** of a circuit is $\cos\varphi$, where $\varphi$ is the phase
 $$
 P = V_{\text{eff}}\, I_{\text{eff}}\,\frac{R}{Z} = R\, I_{\text{eff}}^2 .
 $$
-All the average power is dissipated in the resistor, while the inductor and the capacitor exchange energy with the source without absorbing any on average. In the $RLC$ circuit supplied by the grid we have $\cos\varphi = \dfrac{40}{50{,}6} \approx 0{,}79$ and $P = 40 \cdot 4{,}54^2\,\mathrm{W} \approx 8{,}3 \cdot 10^2\,\mathrm{W}$.
+All the average power is dissipated in the resistor, while the inductor and the capacitor exchange energy with the source without absorbing any on average. In the $RLC$ circuit supplied by the grid we have $\cos\varphi = \dfrac{40}{50.6} \approx 0.79$ and $P = 40 \cdot 4.54^2\,\mathrm{W} \approx 8.3 \cdot 10^2\,\mathrm{W}$.
 :::
 
 :::osservazione{#rifasamento titolo="Power factor correction"}
-A load that absorbs the average power $P$ at the voltage $V_{\text{eff}}$ draws from the line the current $I_{\text{eff}} = \dfrac{P}{V_{\text{eff}} \cos\varphi}$, which is larger the smaller the power factor. A $2{,}0\,\mathrm{kW}$ motor supplied at $230\,\mathrm{V}$ draws about $12\,\mathrm{A}$ with $\cos\varphi = 0{,}70$ and about $9{,}2\,\mathrm{A}$ with $\cos\varphi = 0{,}95$. The power dissipated in the wires of the line is proportional to $I_{\text{eff}}^2$, therefore the losses are smaller when the power factor is close to $1$. Motors are inductive loads, and their power factor is increased by connecting a capacitor in parallel, whose leading current compensates for the lagging component of the motor current; this operation is called **power factor correction**.
+A load that absorbs the average power $P$ at the voltage $V_{\text{eff}}$ draws from the line the current $I_{\text{eff}} = \dfrac{P}{V_{\text{eff}} \cos\varphi}$, which is larger the smaller the power factor. A $2.0\,\mathrm{kW}$ motor supplied at $230\,\mathrm{V}$ draws about $12\,\mathrm{A}$ with $\cos\varphi = 0.70$ and about $9.2\,\mathrm{A}$ with $\cos\varphi = 0.95$. The power dissipated in the wires of the line is proportional to $I_{\text{eff}}^2$, therefore the losses are smaller when the power factor is close to $1$. Motors are inductive loads, and their power factor is increased by connecting a capacitor in parallel, whose leading current compensates for the lagging component of the motor current; this operation is called **power factor correction**.
 :::
 
 ## Transformer
@@ -363,7 +363,7 @@ $$
 \qquad
 \frac{I_{2,\text{eff}}}{I_{1,\text{eff}}} = \frac{N_1}{N_2} ,
 $$
-where the second relation concerns the case in which a load is connected to the secondary. With $N_2 > N_1$ the transformer steps up the voltage and reduces the current, with $N_2 < N_1$ it steps down the voltage and increases the current, and the product $V_{\text{eff}} I_{\text{eff}}$ is the same in the two windings. A power supply that brings the grid voltage from $230\,\mathrm{V}$ to $6{,}0\,\mathrm{V}$ with $N_1 = 920$ turns has $N_2 = 920 \cdot \dfrac{6{,}0}{230} = 24$ turns. The transformer requires a varying voltage, because a DC voltage at the primary produces in steady state a constant flux, which induces no emf in the secondary.
+where the second relation concerns the case in which a load is connected to the secondary. With $N_2 > N_1$ the transformer steps up the voltage and reduces the current, with $N_2 < N_1$ it steps down the voltage and increases the current, and the product $V_{\text{eff}} I_{\text{eff}}$ is the same in the two windings. A power supply that brings the grid voltage from $230\,\mathrm{V}$ to $6.0\,\mathrm{V}$ with $N_1 = 920$ turns has $N_2 = 920 \cdot \dfrac{6.0}{230} = 24$ turns. The transformer requires a varying voltage, because a DC voltage at the primary produces in steady state a constant flux, which induces no emf in the secondary.
 
 ::grafico{assi=0 uguale=1 poligoni="1,0 2,0 2,4 1,4;4,0 5,0 5,4 4,4;2,3 4,3 4,4 2,4;2,0 4,0 4,1 2,1" linee="-0.5,0.8 0.8,0.8 2.2,1 0.8,1.2 2.2,1.4 0.8,1.6 2.2,1.8 0.8,2 2.2,2.2 0.8,2.4 2.2,2.6 0.8,2.8 2.2,3 0.8,3.2 -0.5,3.2;6.5,1.3 5.2,1.3 3.8,1.53 5.2,1.77 3.8,2 5.2,2.23 3.8,2.47 5.2,2.7 6.5,2.7" punti="-0.5,0.8,vuoto;-0.5,3.2,vuoto;6.5,1.3,vuoto;6.5,2.7,vuoto" etichette="-1.25,1.9,V₁;6.75,1.9,V₂;1.15,4.35,N₁;4.15,4.35,N₂" xmin=-1.5 xmax=7.5 ymin=-0.4 ymax=4.8 titolo="Transformer: the primary with $N_1$ turns and the secondary with $N_2$ turns are wound on the same iron core, which channels the magnetic flux from one to the other"}
 
@@ -381,5 +381,5 @@ A power plant that sends the power $P$ along a line of resistance $R_\ell$, with
 $$
 P_{\text{loss}} = R_\ell\, I^2 = \frac{R_\ell\, P^2}{V^2} .
 $$
-For the same transmitted power, the losses are inversely proportional to the square of the voltage. For $P = 1{,}0\,\mathrm{MW}$ and $R_\ell = 5{,}0\,\Omega$, $50\,\mathrm{kW}$ are lost at $10\,\mathrm{kV}$ and only $500\,\mathrm{W}$ at $100\,\mathrm{kV}$. For this reason electrical energy is transmitted at high voltage; transformers step up the voltage at the output of the power plant and step it down near the users, and the possibility of doing so is one of the reasons why the distribution grid operates in alternating current.
+For the same transmitted power, the losses are inversely proportional to the square of the voltage. For $P = 1.0\,\mathrm{MW}$ and $R_\ell = 5.0\,\Omega$, $50\,\mathrm{kW}$ are lost at $10\,\mathrm{kV}$ and only $500\,\mathrm{W}$ at $100\,\mathrm{kV}$. For this reason electrical energy is transmitted at high voltage; transformers step up the voltage at the output of the power plant and step it down near the users, and the possibility of doing so is one of the reasons why the distribution grid operates in alternating current.
 :::

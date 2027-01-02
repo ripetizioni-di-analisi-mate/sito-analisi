@@ -19,8 +19,8 @@ The denominator is the total for the group described by the table. Rounded perce
 In class A, $8$ out of $20$ students cycle to school. In class B, $9$ out of $30$ do. To compare how common cycling is, compare the two proportions.
 $$
 \begin{aligned}
-f_A&=\frac{8}{20}=\frac25=0{,}40,\\[4pt]
-f_B&=\frac{9}{30}=\frac3{10}=0{,}30.
+f_A&=\frac{8}{20}=\frac25=0.40,\\[4pt]
+f_B&=\frac{9}{30}=\frac3{10}=0.30.
 \end{aligned}
 $$
 Class B has one more cyclist, while the proportion is $10$ percentage points higher in class A. Across both classes, $17$ out of $50$ students cycle, which is $34\,\%$. The combined denominator accounts for the different class sizes.
@@ -223,7 +223,7 @@ The squared deviation contains the factor $a^2$. This factor is common to all ob
 ::::
 
 :::esempio{titolo="Converting metres to centimetres"}
-A set of lengths has mean $2{,}4\,\mathrm{m}$ and standard deviation $0{,}15\,\mathrm{m}$. The numerical values in centimetres are obtained with $a=100$ and $b=0$. The new mean is $240\,\mathrm{cm}$ and the standard deviation is $15\,\mathrm{cm}$. The numerical value of the variance changes from $0{,}0225$ to $225$ because its conversion factor is $100^2$.
+A set of lengths has mean $2.4\,\mathrm{m}$ and standard deviation $0.15\,\mathrm{m}$. The numerical values in centimetres are obtained with $a=100$ and $b=0$. The new mean is $240\,\mathrm{cm}$ and the standard deviation is $15\,\mathrm{cm}$. The numerical value of the variance changes from $0.0225$ to $225$ because its conversion factor is $100^2$.
 :::
 
 ## Pairs, covariance and correlation

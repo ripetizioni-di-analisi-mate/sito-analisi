@@ -23,7 +23,7 @@ Some questions ask you to translate a relationship described in words into an ex
 | twice the sum of $a$ and $3$ | $2(a + 3)$ |
 | the square of the difference between $a$ and $b$ | $(a - b)^2$ |
 | the difference between the squares of $a$ and $b$ | $a^2 - b^2$ |
-| the $p$ discounted price of $20\%$ | $0{,}80\,p$ |
+| the $p$ discounted price of $20\%$ | $0.80\,p$ |
 | half of the integer following $n$ | $\dfrac{n + 1}{2}$ |
 
 For $a = 5$ and $b = 2$ the third expression is $(5 - 2)^2 = 9$, while the fourth is $25 - 4 = 21$.
@@ -40,7 +40,7 @@ $$
 t &= \frac{1}{i}\left(\frac{M}{C} - 1\right) = \frac{M - C}{C\,i}.
 \end{aligned}
 $$
-With $C = 2\,000$ euros, $i = 0{,}05$ and $M = 2\,300$ euros, the result is $t = \dfrac{300}{2\,000 \cdot 0{,}05} = \dfrac{300}{100} = 3$ years. These two rules are the principles of equivalence used to solve equations, as discussed in the chapter on equations.
+With $C = 2\,000$ euros, $i = 0.05$ and $M = 2\,300$ euros, the result is $t = \dfrac{300}{2\,000 \cdot 0.05} = \dfrac{300}{100} = 3$ years. These two rules are the principles of equivalence used to solve equations, as discussed in the chapter on equations.
 :::
 
 ## Monomials

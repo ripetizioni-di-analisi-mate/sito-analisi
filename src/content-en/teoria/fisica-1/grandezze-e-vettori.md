@@ -8,11 +8,11 @@ sommario: How a physical quantity is measured in the International System, how f
 :::definizione{#grandezza-fisica titolo="Physical quantity"}
 A **physical quantity** is a property of a body or of a phenomenon that can be measured, that is, compared with a standard of the same kind chosen as the **unit of measurement**. The measurement is the number that expresses how many times the unit is contained in the quantity, and the value of the quantity is written as the product of that number and the unit:
 $$
-\ell = 2{,}5\,\mathrm{m}
+\ell = 2.5\,\mathrm{m}
 \quad\text{means}\quad
-\ell = 2{,}5 \cdot (1\,\mathrm{m}) .
+\ell = 2.5 \cdot (1\,\mathrm{m}) .
 $$
-The number depends on the chosen unit, because the same length is $2{,}5$ in meters and $250$ in centimeters. For this reason a numerical result in physics is complete *only* when it is accompanied by its unit of measurement.
+The number depends on the chosen unit, because the same length is $2.5$ in meters and $250$ in centimeters. For this reason a numerical result in physics is complete *only* when it is accompanied by its unit of measurement.
 :::
 
 :::definizione{#grandezze-fondamentali-e-derivate titolo="Base and derived quantities"}
@@ -62,7 +62,7 @@ To change units, each unit is replaced by its value in the new unit and the expr
 $$
 90\,\frac{\mathrm{km}}{\mathrm{h}} = 90 \cdot \frac{1000\,\mathrm{m}}{3600\,\mathrm{s}} = 25\,\mathrm{m/s} .
 $$
-The ratio $\dfrac{3600}{1000}$ equals $3{,}6$, therefore one goes from $\mathrm{km/h}$ to $\mathrm{m/s}$ by dividing by $3{,}6$, and in the opposite direction by multiplying by $3{,}6$. When a unit appears raised to a power, the conversion factor must be raised to the same power; a density of $1\,\mathrm{g/cm^3}$ is therefore
+The ratio $\dfrac{3600}{1000}$ equals $3.6$, therefore one goes from $\mathrm{km/h}$ to $\mathrm{m/s}$ by dividing by $3.6$, and in the opposite direction by multiplying by $3.6$. When a unit appears raised to a power, the conversion factor must be raised to the same power; a density of $1\,\mathrm{g/cm^3}$ is therefore
 $$
 1\,\frac{\mathrm{g}}{\mathrm{cm^3}} = \frac{10^{-3}\,\mathrm{kg}}{10^{-6}\,\mathrm{m^3}} = 10^{3}\,\mathrm{kg/m^3} .
 $$
@@ -115,16 +115,16 @@ The period **does not depend on the mass**. Dimensional analysis does not provid
 ## Scientific notation and significant figures
 
 :::definizione{#notazione-scientifica titolo="Scientific notation"}
-A number is written in **scientific notation** when it has the form $a \cdot 10^{n}$, with $1 \leq |a| < 10$ and $n$ an integer. The mass of the Earth is about $5{,}97 \cdot 10^{24}\,\mathrm{kg}$, the radius of the hydrogen atom in the Bohr model about $5{,}3 \cdot 10^{-11}\,\mathrm{m}$. In this form products and quotients are computed by separating the coefficients from the powers of ten:
+A number is written in **scientific notation** when it has the form $a \cdot 10^{n}$, with $1 \leq |a| < 10$ and $n$ an integer. The mass of the Earth is about $5.97 \cdot 10^{24}\,\mathrm{kg}$, the radius of the hydrogen atom in the Bohr model about $5.3 \cdot 10^{-11}\,\mathrm{m}$. In this form products and quotients are computed by separating the coefficients from the powers of ten:
 $$
-(3{,}0 \cdot 10^{8}) \cdot (2{,}0 \cdot 10^{-3}) = 6{,}0 \cdot 10^{5},
+(3.0 \cdot 10^{8}) \cdot (2.0 \cdot 10^{-3}) = 6.0 \cdot 10^{5},
 \qquad
-\frac{6{,}0 \cdot 10^{5}}{1{,}5 \cdot 10^{2}} = 4{,}0 \cdot 10^{3} .
+\frac{6.0 \cdot 10^{5}}{1.5 \cdot 10^{2}} = 4.0 \cdot 10^{3} .
 $$
 :::
 
 :::definizione{#cifre-significative titolo="Significant figures"}
-Every measurement has an uncertainty, and the number of digits with which a value is written indicates its precision. The **significant figures** of a number are all the digits starting from the first nonzero digit from the left; the leading zeros only indicate the position of the decimal separator. Therefore $0{,}00470$ has three significant figures, namely $4$, $7$ and the final zero, and $2{,}50\,\mathrm{kg}$ indicates a precision to the hundredth of a kilogram, whereas $2{,}5\,\mathrm{kg}$ to the tenth. Scientific notation removes the ambiguity of trailing zeros in integers: $1{,}20 \cdot 10^{3}\,\mathrm{m}$ has three significant figures, $1{,}2 \cdot 10^{3}\,\mathrm{m}$ has two.
+Every measurement has an uncertainty, and the number of digits with which a value is written indicates its precision. The **significant figures** of a number are all the digits starting from the first nonzero digit from the left; the leading zeros only indicate the position of the decimal separator. Therefore $0.00470$ has three significant figures, namely $4$, $7$ and the final zero, and $2.50\,\mathrm{kg}$ indicates a precision to the hundredth of a kilogram, whereas $2.5\,\mathrm{kg}$ to the tenth. Scientific notation removes the ambiguity of trailing zeros in integers: $1.20 \cdot 10^{3}\,\mathrm{m}$ has three significant figures, $1.2 \cdot 10^{3}\,\mathrm{m}$ has two.
 :::
 
 :::osservazione{#cifre-nei-calcoli titolo="Significant figures in calculations"}
@@ -133,11 +133,11 @@ A calculated result has at most the precision of the data, and two practical rul
 - In products and quotients the result has as many significant figures as the datum with the fewest.
 - In sums and differences the result has as many decimal places as the datum with the fewest.
 
-If a car covers $125\,\mathrm{m}$ in $4{,}8\,\mathrm{s}$, the average speed is $\dfrac{125\,\mathrm{m}}{4{,}8\,\mathrm{s}} = 26{,}04\ldots\,\mathrm{m/s}$, and since $4{,}8$ has two significant figures the result is written $26\,\mathrm{m/s}$. In intermediate steps at least one extra digit is kept and only the final result is rounded, so that rounding errors do not accumulate.
+If a car covers $125\,\mathrm{m}$ in $4.8\,\mathrm{s}$, the average speed is $\dfrac{125\,\mathrm{m}}{4.8\,\mathrm{s}} = 26.04\ldots\,\mathrm{m/s}$, and since $4.8$ has two significant figures the result is written $26\,\mathrm{m/s}$. In intermediate steps at least one extra digit is kept and only the final result is rounded, so that rounding errors do not accumulate.
 :::
 
 :::definizione{#ordine-di-grandezza titolo="Order of magnitude"}
-The **order of magnitude** of a positive number is the power of ten closest to the number on the logarithmic scale. Once the number is written as $a \cdot 10^{n}$ with $1 \leq a < 10$, the order of magnitude is $10^{n}$ if $a < \sqrt{10} \approx 3{,}16$ and $10^{n+1}$ if $a \geq \sqrt{10}$. A day lasts $24 \cdot 3600\,\mathrm{s} = 8{,}64 \cdot 10^{4}\,\mathrm{s}$, and since $8{,}64 > 3{,}16$ the order of magnitude is $10^{5}\,\mathrm{s}$. Order-of-magnitude estimates are used to check results, because a value that differs from the estimate by several orders of magnitude signals an error in the calculation or in the units.
+The **order of magnitude** of a positive number is the power of ten closest to the number on the logarithmic scale. Once the number is written as $a \cdot 10^{n}$ with $1 \leq a < 10$, the order of magnitude is $10^{n}$ if $a < \sqrt{10} \approx 3.16$ and $10^{n+1}$ if $a \geq \sqrt{10}$. A day lasts $24 \cdot 3600\,\mathrm{s} = 8.64 \cdot 10^{4}\,\mathrm{s}$, and since $8.64 > 3.16$ the order of magnitude is $10^{5}\,\mathrm{s}$. Order-of-magnitude estimates are used to check results, because a value that differs from the estimate by several orders of magnitude signals an error in the calculation or in the units.
 :::
 
 ## Scalar and vector quantities
@@ -194,9 +194,9 @@ The first two formulas follow from the definition of sine and cosine on the unit
 :::
 
 :::attenzione
-The function $\arctan$ returns angles between $-90^\circ$ and $90^\circ$, so it gives the angle of $\vec{A}$ *only* when $A_x > 0$. For $\vec{A} = (-3, 4)$ one obtains $\arctan\left(-\dfrac{4}{3}\right) \approx -53{,}1^\circ$, which is the angle of the opposite vector $(3, -4)$. Since $\vec{A}$ lies in the second quadrant, its angle is obtained by adding $180^\circ$, that is, $\theta \approx 126{,}9^\circ$.
+The function $\arctan$ returns angles between $-90^\circ$ and $90^\circ$, so it gives the angle of $\vec{A}$ *only* when $A_x > 0$. For $\vec{A} = (-3, 4)$ one obtains $\arctan\left(-\dfrac{4}{3}\right) \approx -53.1^\circ$, which is the angle of the opposite vector $(3, -4)$. Since $\vec{A}$ lies in the second quadrant, its angle is obtained by adding $180^\circ$, that is, $\theta \approx 126.9^\circ$.
 
-::grafico{vettori="0,0,-3,4,A;0,0,3,-4,−A" segmenti="-3,0,-3,4" xmin=-4 xmax=4 ymin=-4.6 ymax=4.6 uguale=1 titolo="$\vec{A} = (-3, 4)$ forms with the $x$-axis the angle $126{,}9^\circ$; the angle $-53{,}1^\circ$ given by the arctangent is that of $-\vec{A}$"}
+::grafico{vettori="0,0,-3,4,A;0,0,3,-4,−A" segmenti="-3,0,-3,4" xmin=-4 xmax=4 ymin=-4.6 ymax=4.6 uguale=1 titolo="$\vec{A} = (-3, 4)$ forms with the $x$-axis the angle $126.9^\circ$; the angle $-53.1^\circ$ given by the arctangent is that of $-\vec{A}$"}
 
 :::
 
@@ -211,13 +211,13 @@ The formulas follow by writing the vectors in terms of the unit vectors and coll
 :::
 
 :::esempio{titolo="Resultant of two forces"}
-A point is acted on by $\vec{F}_1$ of magnitude $10\,\mathrm{N}$ at $30^\circ$ and $\vec{F}_2$ of magnitude $6{,}0\,\mathrm{N}$ at $120^\circ$. The components are $\vec{F}_1 = (8{,}66;\ 5{,}00)\,\mathrm{N}$ and $\vec{F}_2 = (-3{,}00;\ 5{,}20)\,\mathrm{N}$, hence
+A point is acted on by $\vec{F}_1$ of magnitude $10\,\mathrm{N}$ at $30^\circ$ and $\vec{F}_2$ of magnitude $6.0\,\mathrm{N}$ at $120^\circ$. The components are $\vec{F}_1 = (8.66;\ 5.00)\,\mathrm{N}$ and $\vec{F}_2 = (-3.00;\ 5.20)\,\mathrm{N}$, hence
 $$
-\vec{R} = \vec{F}_1 + \vec{F}_2 = (5{,}66;\ 10{,}20)\,\mathrm{N},
+\vec{R} = \vec{F}_1 + \vec{F}_2 = (5.66;\ 10.20)\,\mathrm{N},
 \qquad
-R = \sqrt{5{,}66^2 + 10{,}20^2}\,\mathrm{N} \approx 11{,}7\,\mathrm{N} .
+R = \sqrt{5.66^2 + 10.20^2}\,\mathrm{N} \approx 11.7\,\mathrm{N} .
 $$
-Since $R_x > 0$, the angle is $\theta = \arctan\dfrac{10{,}20}{5{,}66} \approx 61{,}0^\circ$. The two forces are perpendicular, and indeed $R = \sqrt{10^2 + 6{,}0^2}\,\mathrm{N}$.
+Since $R_x > 0$, the angle is $\theta = \arctan\dfrac{10.20}{5.66} \approx 61.0^\circ$. The two forces are perpendicular, and indeed $R = \sqrt{10^2 + 6.0^2}\,\mathrm{N}$.
 
 ::grafico{vettori="0,0,8.66,5,F₁;0,0,-3,5.196,F₂;0,0,5.66,10.196,R" segmenti="8.66,5,5.66,10.196;-3,5.196,5.66,10.196" xmin=-4 xmax=10 ymin=-1 ymax=11 uguale=1 titolo="The resultant $\vec{R}$ of $\vec{F}_1$ and $\vec{F}_2$ is the diagonal of the parallelogram constructed on the two forces"}
 
@@ -249,7 +249,7 @@ If a body undergoes a straight-line displacement $\vec{s}$ while a constant forc
 $$
 L = \vec{F} \cdot \vec{s} = F s \cos\theta .
 $$
-The work depends only on the component of the force along the displacement, $F\cos\theta$, while the component perpendicular to the displacement does zero work. The work is positive (driving) for $\theta < 90^\circ$, zero for $\theta = 90^\circ$, negative (resistive) for $\theta > 90^\circ$. For this reason the normal force of the floor on a crate sliding horizontally does zero work. If the crate is dragged for $5{,}0\,\mathrm{m}$ with a force of $40\,\mathrm{N}$ inclined at $60^\circ$ to the horizontal, the force does the work $L = 40 \cdot 5{,}0 \cdot \cos 60^\circ\,\mathrm{J} = 1{,}0 \cdot 10^{2}\,\mathrm{J}$. The work done by variable forces and its connection with energy are treated in the topic on work and energy.
+The work depends only on the component of the force along the displacement, $F\cos\theta$, while the component perpendicular to the displacement does zero work. The work is positive (driving) for $\theta < 90^\circ$, zero for $\theta = 90^\circ$, negative (resistive) for $\theta > 90^\circ$. For this reason the normal force of the floor on a crate sliding horizontally does zero work. If the crate is dragged for $5.0\,\mathrm{m}$ with a force of $40\,\mathrm{N}$ inclined at $60^\circ$ to the horizontal, the force does the work $L = 40 \cdot 5.0 \cdot \cos 60^\circ\,\mathrm{J} = 1.0 \cdot 10^{2}\,\mathrm{J}$. The work done by variable forces and its connection with energy are treated in the topic on work and energy.
 
 ::grafico{vettori="0,0,5,0,s;0,0,2,3.464,F" segmenti="2,3.464,2,0" etichette="0.35,0.3,θ;1.2,-0.45,F cos θ" xmin=-0.6 xmax=5.8 ymin=-0.8 ymax=4 uguale=1 titolo="Only the component $F\cos\theta$ of the force, parallel to the displacement $\vec{s}$, does work"}
 
@@ -289,11 +289,11 @@ Its magnitude is $\tau = r F \sin\theta = F\,b$, where $b = r\sin\theta$ is the 
 :::
 
 :::esempio{titolo="Torque in components"}
-A force $\vec{F} = (2{,}0\,\hat{\imath} + 3{,}0\,\hat{\jmath})\,\mathrm{N}$ is applied at the point with position $\vec{r} = (0{,}50\,\hat{\imath} - 0{,}20\,\hat{\jmath})\,\mathrm{m}$ relative to the reference point. The two vectors lie in the $xy$-plane, so the cross product has only the $z$ component:
+A force $\vec{F} = (2.0\,\hat{\imath} + 3.0\,\hat{\jmath})\,\mathrm{N}$ is applied at the point with position $\vec{r} = (0.50\,\hat{\imath} - 0.20\,\hat{\jmath})\,\mathrm{m}$ relative to the reference point. The two vectors lie in the $xy$-plane, so the cross product has only the $z$ component:
 $$
-\tau_z = x F_y - y F_x = 0{,}50 \cdot 3{,}0 - (-0{,}20) \cdot 2{,}0 = 1{,}9\,\mathrm{N\cdot m} .
+\tau_z = x F_y - y F_x = 0.50 \cdot 3.0 - (-0.20) \cdot 2.0 = 1.9\,\mathrm{N\cdot m} .
 $$
-Therefore $\vec{\tau} = 1{,}9\,\hat{k}\,\mathrm{N\cdot m}$. The positive sign indicates that the force tends to rotate the body counterclockwise, as seen from the positive $z$-axis.
+Therefore $\vec{\tau} = 1.9\,\hat{k}\,\mathrm{N\cdot m}$. The positive sign indicates that the force tends to rotate the body counterclockwise, as seen from the positive $z$-axis.
 :::
 
 ## Derivative of a vector

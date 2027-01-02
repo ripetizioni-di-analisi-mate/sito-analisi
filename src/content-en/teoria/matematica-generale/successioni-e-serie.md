@@ -178,7 +178,7 @@ $$
 $$
 because the block ending at $\dfrac{1}{2^{m}}$ contains $2^{m-1}$ terms, each at least $\dfrac{1}{2^{m}}$, so its sum is at least $2^{m-1} \cdot \dfrac{1}{2^{m}} = \dfrac{1}{2}$; for example $\dfrac{1}{3} + \dfrac{1}{4} \geq \dfrac{2}{4}$. The partial sums therefore exceed any threshold, even though they grow very slowly.
 
-::grafico{punti="1,1.0000,pieno;2,1.5000,pieno;3,1.8333,pieno;4,2.0833,pieno;5,2.2833,pieno;6,2.4500,pieno;7,2.5929,pieno;8,2.7179,pieno;9,2.8290,pieno;10,2.9290,pieno;11,3.0199,pieno;12,3.1032,pieno;13,3.1801,pieno;14,3.2516,pieno;15,3.3182,pieno;16,3.3807,pieno;17,3.4396,pieno;18,3.4951,pieno;19,3.5477,pieno;20,3.5977,pieno;21,3.6454,pieno;22,3.6908,pieno;23,3.7343,pieno;24,3.7760,pieno;25,3.8160,pieno;26,3.8544,pieno;27,3.8915,pieno;28,3.9272,pieno;29,3.9617,pieno;30,3.9950,pieno" xmin=-4 xmax=32 ymin=-0.5 ymax=4.5 nomi="n,Sₙ" titolo="The partial sums of the harmonic series grow slowly, for example $S_{30} \approx 3{,}99$, but have no finite limit"}
+::grafico{punti="1,1.0000,pieno;2,1.5000,pieno;3,1.8333,pieno;4,2.0833,pieno;5,2.2833,pieno;6,2.4500,pieno;7,2.5929,pieno;8,2.7179,pieno;9,2.8290,pieno;10,2.9290,pieno;11,3.0199,pieno;12,3.1032,pieno;13,3.1801,pieno;14,3.2516,pieno;15,3.3182,pieno;16,3.3807,pieno;17,3.4396,pieno;18,3.4951,pieno;19,3.5477,pieno;20,3.5977,pieno;21,3.6454,pieno;22,3.6908,pieno;23,3.7343,pieno;24,3.7760,pieno;25,3.8160,pieno;26,3.8544,pieno;27,3.8915,pieno;28,3.9272,pieno;29,3.9617,pieno;30,3.9950,pieno" xmin=-4 xmax=32 ymin=-0.5 ymax=4.5 nomi="n,Sₙ" titolo="The partial sums of the harmonic series grow slowly, for example $S_{30} \approx 3.99$, but have no finite limit"}
 
 :::
 
@@ -201,9 +201,9 @@ For $q \neq 1$, the sum of the first $n$ terms is the sum of a geometric progres
 ::::
 
 :::esempio{titolo="Value of a perpetuity"}
-A perpetuity pays $500$ euros at the end of every year, indefinitely. At an annual interest rate of $5\%$, the payment due in $k$ years is worth $500 \cdot 1{,}05^{-k}$ today, since investing that amount now at $5\%$ compound interest yields $500$ euros in $k$ years. The present value of the perpetuity is the sum of these present values, a geometric series with first term $a = \dfrac{500}{1{,}05}$ and common ratio $q = \dfrac{1}{1{,}05} < 1$.
+A perpetuity pays $500$ euros at the end of every year, indefinitely. At an annual interest rate of $5\%$, the payment due in $k$ years is worth $500 \cdot 1.05^{-k}$ today, since investing that amount now at $5\%$ compound interest yields $500$ euros in $k$ years. The present value of the perpetuity is the sum of these present values, a geometric series with first term $a = \dfrac{500}{1.05}$ and common ratio $q = \dfrac{1}{1.05} < 1$.
 $$
-\sum_{k=1}^{\infty} \frac{500}{1{,}05^{k}} = \frac{\dfrac{500}{1{,}05}}{1 - \dfrac{1}{1{,}05}} = \frac{500}{1{,}05 - 1} = \frac{500}{0{,}05} = 10\,000 \text{ euros} .
+\sum_{k=1}^{\infty} \frac{500}{1.05^{k}} = \frac{\dfrac{500}{1.05}}{1 - \dfrac{1}{1.05}} = \frac{500}{1.05 - 1} = \frac{500}{0.05} = 10\,000 \text{ euros} .
 $$
 In general, the present value of a perpetuity with a periodic payment of $R$ at interest rate $i$ is $\dfrac{R}{i}$. The chapter on compounding, annuities, and amortization covers annuities.
 :::
@@ -213,10 +213,10 @@ In general, the present value of a perpetuity with a periodic payment of $R$ at 
 :::teorema{#numero-e titolo="The number e"}
 The sequence $a_n = \left( 1 + \dfrac{1}{n} \right)^{n}$ is increasing and bounded, so it converges. Its limit is denoted by $e$.
 $$
-e = \lim_{n \to +\infty} \left( 1 + \frac{1}{n} \right)^{n} \approx 2{,}71828 .
+e = \lim_{n \to +\infty} \left( 1 + \frac{1}{n} \right)^{n} \approx 2.71828 .
 $$
-The first values are $a_1 = 2$, $a_2 = 2{,}25$, $a_{10} \approx 2{,}5937$, $a_{100} \approx 2{,}7048$, and $a_{1000} \approx 2{,}7169$. Expanding the power by the binomial theorem proves that the sequence is increasing and bounded. Those facts are assumed here. The number $e$ appears as compounding becomes more frequent. With a nominal annual rate of $12\%$ compounded monthly, the monthly rate is $1\%$ and an initial $1000$ euros grows to $1000 \cdot 1{,}01^{12} \approx 1126{,}83$ euros in one year. If the year is divided into $n$ compounding periods, the balance is $1000 \left( 1 + \dfrac{0{,}12}{n} \right)^{n}$. As $n$ increases, the balance tends to $1000\,e^{0{,}12} \approx 1127{,}50$ euros. This is continuous compounding, discussed again in the chapter on compounding, annuities, and amortization.
+The first values are $a_1 = 2$, $a_2 = 2.25$, $a_{10} \approx 2.5937$, $a_{100} \approx 2.7048$, and $a_{1000} \approx 2.7169$. Expanding the power by the binomial theorem proves that the sequence is increasing and bounded. Those facts are assumed here. The number $e$ appears as compounding becomes more frequent. With a nominal annual rate of $12\%$ compounded monthly, the monthly rate is $1\%$ and an initial $1000$ euros grows to $1000 \cdot 1.01^{12} \approx 1126.83$ euros in one year. If the year is divided into $n$ compounding periods, the balance is $1000 \left( 1 + \dfrac{0.12}{n} \right)^{n}$. As $n$ increases, the balance tends to $1000\,e^{0.12} \approx 1127.50$ euros. This is continuous compounding, discussed again in the chapter on compounding, annuities, and amortization.
 
-::grafico{punti="1,2.0000,pieno;2,2.2500,pieno;3,2.3704,pieno;4,2.4414,pieno;5,2.4883,pieno;6,2.5216,pieno;7,2.5465,pieno;8,2.5658,pieno;9,2.5812,pieno;10,2.5937,pieno;11,2.6042,pieno;12,2.6130,pieno;13,2.6206,pieno;14,2.6272,pieno;15,2.6329,pieno;16,2.6379,pieno;17,2.6424,pieno;18,2.6464,pieno;19,2.6500,pieno;20,2.6533,pieno" asintoti="y=2.71828" xmin=-3 xmax=22 ymin=-0.3 ymax=3.2 nomi="n,aₙ" titolo="The terms of $\left( 1 + \dfrac{1}{n} \right)^{n}$ increase starting from $2$ and approach $e \approx 2{,}718$"}
+::grafico{punti="1,2.0000,pieno;2,2.2500,pieno;3,2.3704,pieno;4,2.4414,pieno;5,2.4883,pieno;6,2.5216,pieno;7,2.5465,pieno;8,2.5658,pieno;9,2.5812,pieno;10,2.5937,pieno;11,2.6042,pieno;12,2.6130,pieno;13,2.6206,pieno;14,2.6272,pieno;15,2.6329,pieno;16,2.6379,pieno;17,2.6424,pieno;18,2.6464,pieno;19,2.6500,pieno;20,2.6533,pieno" asintoti="y=2.71828" xmin=-3 xmax=22 ymin=-0.3 ymax=3.2 nomi="n,aₙ" titolo="The terms of $\left( 1 + \dfrac{1}{n} \right)^{n}$ increase starting from $2$ and approach $e \approx 2.718$"}
 
 :::

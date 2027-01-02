@@ -234,7 +234,7 @@ g(f(x)) = (x + 3)^2, \qquad f(g(x)) = x^2 + 3.
 $$
 At $x = 1$, the first expression gives $16$ and the second gives $4$. The order of composition matters.
 
-A discount of $20\%$ on a price of $x$ euros is represented by $s(x) = 0{,}8x$, and a voucher worth $10$ euros by $b(x) = x - 10$. For an item priced at $100$ euros, applying the discount first and then the voucher gives a final price of $b(s(100)) = 80 - 10 = 70$ euros. Using the voucher first and then applying the discount gives $s(b(100)) = 0{,}8 \cdot 90 = 72$ euros.
+A discount of $20\%$ on a price of $x$ euros is represented by $s(x) = 0.8x$, and a voucher worth $10$ euros by $b(x) = x - 10$. For an item priced at $100$ euros, applying the discount first and then the voucher gives a final price of $b(s(100)) = 80 - 10 = 70$ euros. Using the voucher first and then applying the discount gives $s(b(100)) = 0.8 \cdot 90 = 72$ euros.
 :::
 
 :::definizione{#funzione-inversa titolo="Inverse function"}

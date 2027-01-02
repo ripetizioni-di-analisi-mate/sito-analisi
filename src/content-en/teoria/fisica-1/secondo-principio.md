@@ -37,7 +37,7 @@ The **efficiency** of a heat engine is the ratio of the work produced in a cycle
 $$
 \eta = \frac{L}{Q_{\text{ass}}} = 1 - \frac{Q_{\text{ced}}}{Q_{\text{ass}}} .
 $$
-For an engine between two reservoirs the formula becomes $\eta = 1 + \dfrac{Q_2}{Q_1} = 1 - \dfrac{|Q_2|}{Q_1}$. The efficiency is a dimensionless number and measures what fraction of the heat absorbed becomes work. From the formula it follows that $\eta < 1$ whenever the engine releases heat; the second law states that this release is unavoidable. For example, an engine that in each cycle absorbs $2000\,\mathrm{J}$ and releases $1500\,\mathrm{J}$ produces $L = 500\,\mathrm{J}$ and has efficiency $\eta = 0{,}25$.
+For an engine between two reservoirs the formula becomes $\eta = 1 + \dfrac{Q_2}{Q_1} = 1 - \dfrac{|Q_2|}{Q_1}$. The efficiency is a dimensionless number and measures what fraction of the heat absorbed becomes work. From the formula it follows that $\eta < 1$ whenever the engine releases heat; the second law states that this release is unavoidable. For example, an engine that in each cycle absorbs $2000\,\mathrm{J}$ and releases $1500\,\mathrm{J}$ produces $L = 500\,\mathrm{J}$ and has efficiency $\eta = 0.25$.
 :::
 
 ## Refrigerators and heat pumps
@@ -117,7 +117,7 @@ $$
 \qquad\text{and}\qquad
 \eta_C = 1 - \frac{T_2}{T_1} .
 $$
-The efficiency depends only on the temperatures of the two reservoirs, expressed in kelvins. For a Carnot engine between $T_1 = 800\,\mathrm{K}$ and $T_2 = 300\,\mathrm{K}$ one obtains $\eta_C = 1 - \dfrac{3}{8} = 0{,}625$. The first relation can be written $\dfrac{Q_1}{T_1} + \dfrac{Q_2}{T_2} = 0$, and from this form the Clausius inequality and entropy arise.
+The efficiency depends only on the temperatures of the two reservoirs, expressed in kelvins. For a Carnot engine between $T_1 = 800\,\mathrm{K}$ and $T_2 = 300\,\mathrm{K}$ one obtains $\eta_C = 1 - \dfrac{3}{8} = 0.625$. The first relation can be written $\dfrac{Q_1}{T_1} + \dfrac{Q_2}{T_2} = 0$, and from this form the Clausius inequality and entropy arise.
 
 :::dimostrazione
 Along the isotherm $A \to B$ the internal energy of the ideal gas does not change, because it depends only on the temperature. Therefore, by the first law, the heat absorbed equals the work done by the gas:
@@ -150,7 +150,7 @@ $$
 \qquad
 \varepsilon_{\text{pc},C} = \frac{|Q_1|}{|Q_1| - Q_2} = \frac{T_1}{T_1 - T_2} .
 $$
-The coefficients of performance increase when the two temperatures are close. A Carnot refrigerator between $T_2 = 260\,\mathrm{K}$ and $T_1 = 300\,\mathrm{K}$ has $\varepsilon_C = \dfrac{260}{40} = 6{,}5$; a Carnot heat pump that heats a house at $300\,\mathrm{K}$ taking heat from the outside at $270\,\mathrm{K}$ has $\varepsilon_{\text{pc},C} = \dfrac{300}{30} = 10$.
+The coefficients of performance increase when the two temperatures are close. A Carnot refrigerator between $T_2 = 260\,\mathrm{K}$ and $T_1 = 300\,\mathrm{K}$ has $\varepsilon_C = \dfrac{260}{40} = 6.5$; a Carnot heat pump that heats a house at $300\,\mathrm{K}$ taking heat from the outside at $270\,\mathrm{K}$ has $\varepsilon_{\text{pc},C} = \dfrac{300}{30} = 10$.
 :::
 
 ## Carnot's theorem and thermodynamic temperature
@@ -179,7 +179,7 @@ For an arbitrary engine between $T_1$ and $T_2$ with $Q_1 > 0$, Carnot's theorem
 $$
 \frac{Q_1}{T_1} + \frac{Q_2}{T_2} \leq 0 ,
 $$
-with the equality sign *only* for reversible engines. This relation is the practical criterion for deciding whether a claimed engine is possible. An engine between $400\,\mathrm{K}$ and $300\,\mathrm{K}$ that absorbs $5000\,\mathrm{J}$ and produces $1500\,\mathrm{J}$ would release $3500\,\mathrm{J}$, and $\dfrac{5000}{400} - \dfrac{3500}{300} \approx 0{,}83\,\mathrm{J/K} > 0$; therefore an engine with this performance **does not exist**. Its claimed efficiency, $0{,}30$, indeed exceeds $\eta_C = 0{,}25$.
+with the equality sign *only* for reversible engines. This relation is the practical criterion for deciding whether a claimed engine is possible. An engine between $400\,\mathrm{K}$ and $300\,\mathrm{K}$ that absorbs $5000\,\mathrm{J}$ and produces $1500\,\mathrm{J}$ would release $3500\,\mathrm{J}$, and $\dfrac{5000}{400} - \dfrac{3500}{300} \approx 0.83\,\mathrm{J/K} > 0$; therefore an engine with this performance **does not exist**. Its claimed efficiency, $0.30$, indeed exceeds $\eta_C = 0.25$.
 :::
 
 :::definizione{#temperatura-termodinamica titolo="Thermodynamic temperature"}
@@ -187,7 +187,7 @@ By Carnot's theorem the ratio $\dfrac{|Q_2|}{Q_1}$ is the same for all reversibl
 $$
 \frac{T_2}{T_1} = \frac{|Q_2|}{Q_1} \qquad \text{(reversible engine operating between } T_1 \text{ and } T_2\text{)} ,
 $$
-with the unit fixed by assigning $T = 273{,}16\,\mathrm{K}$ to the triple point of water. The scale does not depend on any thermometric substance. The **efficiency of the Carnot cycle** computed for the ideal gas shows that the ratio of the amounts of heat coincides with the ratio of the ideal-gas temperatures, therefore the two scales coincide and the kelvin of the gas thermometer is the thermodynamic kelvin.
+with the unit fixed by assigning $T = 273.16\,\mathrm{K}$ to the triple point of water. The scale does not depend on any thermometric substance. The **efficiency of the Carnot cycle** computed for the ideal gas shows that the ratio of the amounts of heat coincides with the ratio of the ideal-gas temperatures, therefore the two scales coincide and the kelvin of the gas thermometer is the thermodynamic kelvin.
 :::
 
 ## Clausius inequality
@@ -243,7 +243,7 @@ that is, the two integrals are equal.
 $$
 S(B) - S(A) = \int_A^B \left( \frac{\delta Q}{T} \right)_{\text{rev}} ,
 $$
-where the integral is computed along any reversible process from $A$ to $B$. The unit of measurement is $\mathrm{J/K}$. Since $S$ is a state function, the change $\Delta S$ depends only on the initial and final states; for an irreversible process it is therefore computed along a conveniently chosen reversible process between the same states. In a reversible process $dS = \dfrac{\delta Q}{T}$, therefore $\delta Q = T\, dS$; a reversible adiabatic process has $\Delta S = 0$ and is called **isentropic**. For example, a system that reversibly absorbs $1200\,\mathrm{J}$ at the constant temperature of $300\,\mathrm{K}$ has $\Delta S = \dfrac{1200}{300} = 4{,}0\,\mathrm{J/K}$.
+where the integral is computed along any reversible process from $A$ to $B$. The unit of measurement is $\mathrm{J/K}$. Since $S$ is a state function, the change $\Delta S$ depends only on the initial and final states; for an irreversible process it is therefore computed along a conveniently chosen reversible process between the same states. In a reversible process $dS = \dfrac{\delta Q}{T}$, therefore $\delta Q = T\, dS$; a reversible adiabatic process has $\Delta S = 0$ and is called **isentropic**. For example, a system that reversibly absorbs $1200\,\mathrm{J}$ at the constant temperature of $300\,\mathrm{K}$ has $\Delta S = \dfrac{1200}{300} = 4.0\,\mathrm{J/K}$.
 :::
 
 :::osservazione{#diagramma-ts titolo="The TS plane"}
@@ -284,7 +284,7 @@ Let $n$ moles of ideal gas with molar heat capacity at constant volume $c_V$ go 
 $$
 \Delta S = n c_V \ln\frac{T_B}{T_A} + nR \ln\frac{V_B}{V_A} = n c_p \ln\frac{T_B}{T_A} - nR \ln\frac{p_B}{p_A} .
 $$
-The formula also holds for irreversible processes, because $S$ is a state function and only the pair of states matters. For example $2{,}0$ moles of monatomic gas, with $c_V = \dfrac{3}{2}R$, heated at constant volume from $300\,\mathrm{K}$ to $450\,\mathrm{K}$ have $\Delta S = 2{,}0 \cdot \dfrac{3}{2} \cdot 8{,}314 \cdot \ln 1{,}5 \approx 10{,}1\,\mathrm{J/K}$.
+The formula also holds for irreversible processes, because $S$ is a state function and only the pair of states matters. For example $2.0$ moles of monatomic gas, with $c_V = \dfrac{3}{2}R$, heated at constant volume from $300\,\mathrm{K}$ to $450\,\mathrm{K}$ have $\Delta S = 2.0 \cdot \dfrac{3}{2} \cdot 8.314 \cdot \ln 1.5 \approx 10.1\,\mathrm{J/K}$.
 
 :::dimostrazione
 $\Delta S$ is computed along a reversible process from $A$ to $B$. In an infinitesimal step the first law gives $\delta Q = dU + p\, dV$, with $dU = n c_V\, dT$ for the ideal gas and $p = \dfrac{nRT}{V}$ by the equation of state. Therefore
@@ -320,7 +320,7 @@ An ideal gas is enclosed in one half of a container with rigid and insulating wa
 $$
 \Delta S = nR \ln\frac{V_B}{V_A} = nR \ln 2 .
 $$
-For one mole $\Delta S = 8{,}314 \cdot \ln 2 \approx 5{,}76\,\mathrm{J/K} > 0 = \displaystyle\int \frac{\delta Q}{T}$, in agreement with the theorem on entropy in irreversible processes.
+For one mole $\Delta S = 8.314 \cdot \ln 2 \approx 5.76\,\mathrm{J/K} > 0 = \displaystyle\int \frac{\delta Q}{T}$, in agreement with the theorem on entropy in irreversible processes.
 :::
 
 ## Entropy of bodies and reservoirs
@@ -332,7 +332,7 @@ The following formulas hold, where $Q$ is the heat absorbed.
 - A body of mass $m$ and constant specific heat capacity $c$, heated or cooled from $T_A$ to $T_B$, has $\Delta S = m c \ln\dfrac{T_B}{T_A}$.
 - A mass $m$ that changes phase at the temperature $T$ with latent heat $\lambda$ has $\Delta S = \pm\dfrac{m \lambda}{T}$, with the positive sign for melting and vaporization.
 
-The reservoir exchanges heat at constant temperature, and the exchange can be regarded as reversible for the reservoir, therefore $\Delta S = \dfrac{Q}{T}$ even when the body it is in contact with has a different temperature. For the body, consider heating with a succession of reservoirs at gradually increasing temperatures, so that each exchange is reversible; then $\delta Q = m c\, dT$ and $\Delta S = \displaystyle\int_{T_A}^{T_B} \frac{m c\, dT}{T}$. In the phase change the temperature remains constant, therefore the heat $m\lambda$ is divided by $T$. For example $1{,}0\,\mathrm{kg}$ of water heated from $293\,\mathrm{K}$ to $353\,\mathrm{K}$, with $c = 4186\,\mathrm{J/(kg\cdot K)}$, has $\Delta S = 4186 \ln\dfrac{353}{293} \approx 780\,\mathrm{J/K}$, and $1{,}0\,\mathrm{kg}$ of ice melting at $273\,\mathrm{K}$, with $\lambda_f = 3{,}33 \cdot 10^5\,\mathrm{J/kg}$, has $\Delta S \approx 1{,}22 \cdot 10^3\,\mathrm{J/K}$.
+The reservoir exchanges heat at constant temperature, and the exchange can be regarded as reversible for the reservoir, therefore $\Delta S = \dfrac{Q}{T}$ even when the body it is in contact with has a different temperature. For the body, consider heating with a succession of reservoirs at gradually increasing temperatures, so that each exchange is reversible; then $\delta Q = m c\, dT$ and $\Delta S = \displaystyle\int_{T_A}^{T_B} \frac{m c\, dT}{T}$. In the phase change the temperature remains constant, therefore the heat $m\lambda$ is divided by $T$. For example $1.0\,\mathrm{kg}$ of water heated from $293\,\mathrm{K}$ to $353\,\mathrm{K}$, with $c = 4186\,\mathrm{J/(kg\cdot K)}$, has $\Delta S = 4186 \ln\dfrac{353}{293} \approx 780\,\mathrm{J/K}$, and $1.0\,\mathrm{kg}$ of ice melting at $273\,\mathrm{K}$, with $\lambda_f = 3.33 \cdot 10^5\,\mathrm{J/kg}$, has $\Delta S \approx 1.22 \cdot 10^3\,\mathrm{J/K}$.
 :::
 
 ## Principle of entropy increase
@@ -352,9 +352,9 @@ The system is isolated, therefore in every step of the process $\delta Q = 0$ an
 :::esempio{titolo="Heat transfer between two reservoirs"}
 An amount of heat $Q = 1000\,\mathrm{J}$ passes by conduction from a reservoir at $500\,\mathrm{K}$ to a reservoir at $250\,\mathrm{K}$. The hot reservoir absorbs $-1000\,\mathrm{J}$ and the cold one $+1000\,\mathrm{J}$, therefore
 $$
-\Delta S_{\text{u}} = -\frac{1000}{500} + \frac{1000}{250} = -2{,}0 + 4{,}0 = 2{,}0\,\mathrm{J/K} > 0 .
+\Delta S_{\text{u}} = -\frac{1000}{500} + \frac{1000}{250} = -2.0 + 4.0 = 2.0\,\mathrm{J/K} > 0 .
 $$
-The reverse transfer would give $\Delta S_{\text{u}} = -2{,}0\,\mathrm{J/K}$, and the principle excludes it; in this way the **Clausius statement** is recovered.
+The reverse transfer would give $\Delta S_{\text{u}} = -2.0\,\mathrm{J/K}$, and the principle excludes it; in this way the **Clausius statement** is recovered.
 :::
 
 :::osservazione{#equilibrio-e-massimo-di-entropia titolo="Equilibrium and maximum of entropy"}
@@ -362,7 +362,7 @@ Two bodies with heat capacity $C = 50\,\mathrm{J/K}$ at the temperatures $400\,\
 $$
 \Delta S(Q) = C \ln\frac{400 - \dfrac{Q}{C}}{400} + C \ln\frac{200 + \dfrac{Q}{C}}{200} .
 $$
-The function increases as long as the hot body is hotter than the other one and has its maximum at $Q = 5\,\mathrm{kJ}$, when both temperatures are $300\,\mathrm{K}$; there $\Delta S \approx 5{,}9\,\mathrm{J/K}$. The equilibrium state of an isolated system is therefore the state of **maximum entropy** compatible with the constraints.
+The function increases as long as the hot body is hotter than the other one and has its maximum at $Q = 5\,\mathrm{kJ}$, when both temperatures are $300\,\mathrm{K}$; there $\Delta S \approx 5.9\,\mathrm{J/K}$. The equilibrium state of an isolated system is therefore the state of **maximum entropy** compatible with the constraints.
 
 ::grafico{f="50*(log(1-x*20/400)+log(1+x*20/200))" punti="5,5.89,pieno" segmenti="5,0,5,5.89" xmin=-0.5 xmax=10.5 ymin=-0.5 ymax=7 nomi="Q,ΔS" titolo="Change in entropy (in $\mathrm{J/K}$) as a function of the heat transferred $Q$ (in $\mathrm{kJ}$): the maximum corresponds to thermal equilibrium at $300\,\mathrm{K}$"}
 
@@ -373,5 +373,5 @@ Let an engine operate between the reservoirs $T_1 > T_2$, absorb $Q_1$ and produ
 $$
 L_{\text{rev}} - L = -\,Q_2 - \frac{T_2}{T_1}\, Q_1 = T_2\, \Delta S_{\text{u}} .
 $$
-The work lost because of irreversibilities is therefore proportional to the entropy produced. For example, an engine between $500\,\mathrm{K}$ and $300\,\mathrm{K}$ that absorbs $1000\,\mathrm{J}$ and produces $250\,\mathrm{J}$ generates $\Delta S_{\text{u}} = -2{,}0 + 2{,}5 = 0{,}5\,\mathrm{J/K}$ and loses $300 \cdot 0{,}5 = 150\,\mathrm{J}$ compared with the $400\,\mathrm{J}$ of the reversible engine.
+The work lost because of irreversibilities is therefore proportional to the entropy produced. For example, an engine between $500\,\mathrm{K}$ and $300\,\mathrm{K}$ that absorbs $1000\,\mathrm{J}$ and produces $250\,\mathrm{J}$ generates $\Delta S_{\text{u}} = -2.0 + 2.5 = 0.5\,\mathrm{J/K}$ and loses $300 \cdot 0.5 = 150\,\mathrm{J}$ compared with the $400\,\mathrm{J}$ of the reversible engine.
 :::

@@ -523,24 +523,24 @@ If every column of $A$ sums to less than $1$, one can show that $(I_n - A)^{-1}$
 :::esempio{titolo="Economy with two sectors"}
 The technical coefficient matrix and final demand vector are
 $$
-A = \begin{pmatrix} 0{,}2 & 0{,}3 \\ 0{,}4 & 0{,}1 \end{pmatrix},
+A = \begin{pmatrix} 0.2 & 0.3 \\ 0.4 & 0.1 \end{pmatrix},
 \qquad
 d = \begin{pmatrix} 12 \\ 24 \end{pmatrix} .
 $$
-The columns of $A$ sum to $0{,}6$ and $0{,}4$, respectively, both less than $1$. We have
+The columns of $A$ sum to $0.6$ and $0.4$, respectively, both less than $1$. We have
 $$
-I_2 - A = \begin{pmatrix} 0{,}8 & -0{,}3 \\ -0{,}4 & 0{,}9 \end{pmatrix},
+I_2 - A = \begin{pmatrix} 0.8 & -0.3 \\ -0.4 & 0.9 \end{pmatrix},
 \qquad
-\det(I_2 - A) = 0{,}72 - 0{,}12 = 0{,}6 ,
+\det(I_2 - A) = 0.72 - 0.12 = 0.6 ,
 $$
 and applying the inverse formula for matrices of order $2$ gives
 $$
-x = \frac{1}{0{,}6} \begin{pmatrix} 0{,}9 & 0{,}3 \\ 0{,}4 & 0{,}8 \end{pmatrix} \begin{pmatrix} 12 \\ 24 \end{pmatrix}
-= \frac{1}{0{,}6} \begin{pmatrix} 18 \\ 24 \end{pmatrix}
+x = \frac{1}{0.6} \begin{pmatrix} 0.9 & 0.3 \\ 0.4 & 0.8 \end{pmatrix} \begin{pmatrix} 12 \\ 24 \end{pmatrix}
+= \frac{1}{0.6} \begin{pmatrix} 18 \\ 24 \end{pmatrix}
 = \begin{pmatrix} 30 \\ 40 \end{pmatrix} .
 $$
-The first sector must produce $30$ units. Intermediate demand accounts for $0{,}2 \cdot 30 + 0{,}3 \cdot 40 = 18$ of these units, and $12$ units meet final demand.
+The first sector must produce $30$ units. Intermediate demand accounts for $0.2 \cdot 30 + 0.3 \cdot 40 = 18$ of these units, and $12$ units meet final demand.
 
-::grafico{f="(0.8*x-12)/0.3;(24+0.4*x)/0.9" punti="30,40,pieno" etichette="44,60,sector 1;3,40,sector 2" xmin=0 xmax=72 ymin=0 ymax=72 nomi="x₁,x₂" titolo="The equations $0{,}8\,x_1 - 0{,}3\,x_2 = 12$ and $-0{,}4\,x_1 + 0{,}9\,x_2 = 24$ are two lines that meet in the first quadrant, at the point $(30, 40)$"}
+::grafico{f="(0.8*x-12)/0.3;(24+0.4*x)/0.9" punti="30,40,pieno" etichette="44,60,sector 1;3,40,sector 2" xmin=0 xmax=72 ymin=0 ymax=72 nomi="x₁,x₂" titolo="The equations $0.8\,x_1 - 0.3\,x_2 = 12$ and $-0.4\,x_1 + 0.9\,x_2 = 24$ are two lines that meet in the first quadrant, at the point $(30, 40)$"}
 
 :::

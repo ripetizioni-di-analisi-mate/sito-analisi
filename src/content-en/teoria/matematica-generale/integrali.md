@@ -435,7 +435,7 @@ q = 8 \ \text{ or } \ q = -10 ,
 $$
 and the solution with $q \geq 0$ is $q^* = 8$, with $p^* = 4 + 16 = 20$. The surpluses are
 $$
-S_C = \int_0^8 \left( 64 - q^2 \right) dq = 512 - \frac{512}{3} = \frac{1024}{3} \approx 341{,}33,
+S_C = \int_0^8 \left( 64 - q^2 \right) dq = 512 - \frac{512}{3} = \frac{1024}{3} \approx 341.33,
 \qquad
 S_P = \int_0^8 (16 - 2q)\,dq = 128 - 64 = 64 ,
 $$
@@ -450,9 +450,9 @@ An investment generates a **continuous cash flow** at a rate $f(t)$, in euros pe
 $$
 V = \int_0^{T} f(t)\,e^{-\delta t}\,dt .
 $$
-For a constant flow of $1000$ euros per year for $5$ years, with $\delta = 0{,}05$,
+For a constant flow of $1000$ euros per year for $5$ years, with $\delta = 0.05$,
 $$
-V = 1000 \int_0^5 e^{-0{,}05\,t}\,dt = \frac{1000}{0{,}05} \left( 1 - e^{-0{,}25} \right) = 20\,000 \left( 1 - e^{-0{,}25} \right) \approx 4423{,}98 \text{ euros},
+V = 1000 \int_0^5 e^{-0.05\,t}\,dt = \frac{1000}{0.05} \left( 1 - e^{-0.25} \right) = 20\,000 \left( 1 - e^{-0.25} \right) \approx 4423.98 \text{ euros},
 $$
-less than the $5000$ euros received in total because the future payments are discounted. For a perpetual flow, the present value is the improper integral $\displaystyle\int_0^{+\infty} 1000\,e^{-0{,}05\,t}\,dt = \dfrac{1000}{0{,}05} = 20\,000$ euros. Continuous compounding is covered in the financial mathematics chapter.
+less than the $5000$ euros received in total because the future payments are discounted. For a perpetual flow, the present value is the improper integral $\displaystyle\int_0^{+\infty} 1000\,e^{-0.05\,t}\,dt = \dfrac{1000}{0.05} = 20\,000$ euros. Continuous compounding is covered in the financial mathematics chapter.
 :::

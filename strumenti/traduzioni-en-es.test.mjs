@@ -12,10 +12,10 @@ import errori from '../src/data/studio-guidato-errori.json' with { type: 'json' 
 import rimandi from '../src/data/studio-guidato-rimandi.json' with { type: 'json' };
 
 const leggi = (file) => readFileSync(new URL('../src/' + file, import.meta.url), 'utf8');
-// MCD e mcm hanno le sigle GCD e LCM in inglese. Manteniamo il confronto esatto degli operandi.
+// MCD e mcm hanno le sigle GCD e LCM in inglese, e i decimali hanno il punto. Manteniamo il confronto esatto degli operandi.
 const matematica = (s, lingua = 'it') => [...s.matchAll(/\$\$[\s\S]*?\$\$|\$[^$\n]+?\$/g)].map((x) => {
   const formula = x[0].replace(/\\text\{[^{}]*\}/g, 'TEXT');
-  return lingua === 'en' ? formula.replaceAll('\\mathrm{GCD}', '\\mathrm{MCD}').replaceAll('\\mathrm{LCM}', '\\mathrm{mcm}') : formula;
+  return lingua === 'en' ? formula.replaceAll('\\mathrm{GCD}', '\\mathrm{MCD}').replaceAll('\\mathrm{LCM}', '\\mathrm{mcm}').replace(/(\d)\.(?=\d)/g, '$1{,}') : formula;
 });
 const sezioni = (s) => [...s.matchAll(/^(?:#{2,4} |::+[a-z]*|[-+] |\||\$\$|<\/?div)/gm)].map((x) => x[0]);
 const opzioni = (s) => [...s.matchAll(/^- (?:[A-E]\) )?(.+)$/gm)].map((x) => x[1].trim());

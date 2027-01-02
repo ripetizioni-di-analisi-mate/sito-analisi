@@ -19,13 +19,13 @@ $$
 1\,\mathrm{Pa} = 1\,\mathrm{N/m^2}
 $$
 $$
-1\,\frac{\mathrm{km}}{\mathrm{h}} = \frac{1}{3{,}6}\,\frac{\mathrm{m}}{\mathrm{s}},
+1\,\frac{\mathrm{km}}{\mathrm{h}} = \frac{1}{3.6}\,\frac{\mathrm{m}}{\mathrm{s}},
 \qquad
 1\,\mathrm{L} = 10^{-3}\,\mathrm{m^3},
 \qquad
 1\,\frac{\mathrm{g}}{\mathrm{cm^3}} = 10^{3}\,\frac{\mathrm{kg}}{\mathrm{m^3}},
 \qquad
-1\,\mathrm{kWh} = 3{,}6 \cdot 10^{6}\,\mathrm{J}
+1\,\mathrm{kWh} = 3.6 \cdot 10^{6}\,\mathrm{J}
 $$
 The base units of mechanics are the meter, kilogram, and second. All given values are converted to SI units before they are substituted into a formula.
 :::
@@ -55,9 +55,9 @@ In a valid physical relation, the two sides have the same dimensions, only terms
 
 :::formula{#cifre-significative titolo="Significant figures"}
 $$
-(3{,}0 \cdot 10^{8}) \cdot (2{,}0 \cdot 10^{-3}) = 6{,}0 \cdot 10^{5},
+(3.0 \cdot 10^{8}) \cdot (2.0 \cdot 10^{-3}) = 6.0 \cdot 10^{5},
 \qquad
-12{,}52 + 1{,}3 = 13{,}8
+12.52 + 1.3 = 13.8
 $$
 For products and quotients, the result has as many significant figures as the input with the fewest. For sums and differences, the result has as many decimal places as the input with the fewest.
 :::
@@ -156,7 +156,7 @@ v(t) = v_0 - g\,t,
 \qquad
 y(t) = y_0 + v_0\,t - \frac{1}{2}\,g\,t^2,
 \qquad
-g = 9{,}81\,\mathrm{m/s^2}
+g = 9.81\,\mathrm{m/s^2}
 $$
 The $y$ axis points upward and air resistance is negligible. A body released from rest at height $h$ reaches the ground after time $\sqrt{\dfrac{2h}{g}}$ with speed $\sqrt{2gh}$.
 :::
@@ -377,7 +377,7 @@ $N$ is the magnitude of the normal force. Static friction acts while the surface
 :::
 
 :::attenzione
-The formula $f_s = \mu_s N$ gives the maximum static friction. A block of $2{,}0\,\mathrm{kg}$ at rest on a floor with $\mu_s = 0{,}50$ remains at rest when pushed horizontally with $5{,}0\,\mathrm{N}$. The friction force has magnitude $5{,}0\,\mathrm{N}$, whereas $\mu_s N = 9{,}8\,\mathrm{N}$.
+The formula $f_s = \mu_s N$ gives the maximum static friction. A block of $2.0\,\mathrm{kg}$ at rest on a floor with $\mu_s = 0.50$ remains at rest when pushed horizontally with $5.0\,\mathrm{N}$. The friction force has magnitude $5.0\,\mathrm{N}$, whereas $\mu_s N = 9.8\,\mathrm{N}$.
 :::
 
 :::formula{#piano-inclinato titolo="Inclined plane"}
@@ -1007,7 +1007,7 @@ The laws and their consequences are derived in the chapter on [Gravitation](/en/
 $$
 F = G\,\frac{m_1 m_2}{r^2},
 \qquad
-G = 6{,}67 \cdot 10^{-11}\,\mathrm{N\cdot m^2/kg^2}
+G = 6.67 \cdot 10^{-11}\,\mathrm{N\cdot m^2/kg^2}
 $$
 The formula applies to point masses and to spherically symmetric bodies, with $r$ the distance between their centers. The force is attractive and acts along the line joining the centers. With several masses, the forces are added as vectors.
 :::
@@ -1057,7 +1057,7 @@ g(h) = g_0\,\frac{R^2}{(R + h)^2} \approx g_0 \left( 1 - \frac{2h}{R} \right),
 \qquad
 g(d) = g_0 \left( 1 - \frac{d}{R} \right)
 $$
-For Earth, $M_T = 5{,}97 \cdot 10^{24}\,\mathrm{kg}$, $R_T = 6{,}37 \cdot 10^6\,\mathrm{m}$, and $g_0 = 9{,}81\,\mathrm{m/s^2}$, and $GM = g_0 R^2$ holds. The approximation at altitude requires $h$ to be much smaller than $R$. The formula for depth applies to a uniform planet.
+For Earth, $M_T = 5.97 \cdot 10^{24}\,\mathrm{kg}$, $R_T = 6.37 \cdot 10^6\,\mathrm{m}$, and $g_0 = 9.81\,\mathrm{m/s^2}$, and $GM = g_0 R^2$ holds. The approximation at altitude requires $h$ to be much smaller than $R$. The formula for depth applies to a uniform planet.
 :::
 
 :::formula{#orbita-circolare titolo="Speed and period in a circular orbit"}
@@ -1068,7 +1068,7 @@ T = 2\pi\,\sqrt{\frac{r^3}{GM}},
 \qquad
 \frac{T^2}{r^3} = \frac{4\pi^2}{GM}
 $$
-The satellite follows a circular orbit of radius $r$ measured from the center of the planet, and the mass $M$ of the central body is much greater than that of the satellite. The third formula is Kepler's third law, which applies to an elliptical orbit when the semimajor axis replaces $r$. For a geostationary satellite, $r = 4{,}21 \cdot 10^7\,\mathrm{m}$.
+The satellite follows a circular orbit of radius $r$ measured from the center of the planet, and the mass $M$ of the central body is much greater than that of the satellite. The third formula is Kepler's third law, which applies to an elliptical orbit when the semimajor axis replaces $r$. For a geostationary satellite, $r = 4.21 \cdot 10^7\,\mathrm{m}$.
 :::
 
 :::formula{#energia-di-un-satellite titolo="Energy of a satellite in a circular orbit"}
@@ -1115,11 +1115,11 @@ $$
 p = \frac{F_\perp}{A}
 $$
 $$
-1\,\mathrm{atm} = 1{,}013 \cdot 10^5\,\mathrm{Pa} = 760\,\mathrm{mmHg},
+1\,\mathrm{atm} = 1.013 \cdot 10^5\,\mathrm{Pa} = 760\,\mathrm{mmHg},
 \qquad
 1\,\mathrm{bar} = 10^5\,\mathrm{Pa}
 $$
-$F_\perp$ is the component of the force perpendicular to the surface of area $A$. For water, $\rho = 1{,}00 \cdot 10^3\,\mathrm{kg/m^3}$, and for mercury, $13{,}6 \cdot 10^3\,\mathrm{kg/m^3}$.
+$F_\perp$ is the component of the force perpendicular to the surface of area $A$. For water, $\rho = 1.00 \cdot 10^3\,\mathrm{kg/m^3}$, and for mercury, $13.6 \cdot 10^3\,\mathrm{kg/m^3}$.
 :::
 
 :::formula{#legge-di-stevino titolo="Stevin's law and gauge pressure"}
@@ -1229,7 +1229,7 @@ The definitions and experimental laws are given in the chapter [Temperature, hea
 
 :::formula{#scale-termometriche titolo="Temperature scales"}
 $$
-T = t_C + 273{,}15,
+T = t_C + 273.15,
 \qquad
 t_F = \frac{9}{5}\,t_C + 32,
 \qquad
@@ -1274,9 +1274,9 @@ $$
 Q = \pm\, m\,\lambda
 $$
 $$
-\lambda_f = 3{,}33 \cdot 10^5\,\mathrm{J/kg},
+\lambda_f = 3.33 \cdot 10^5\,\mathrm{J/kg},
 \qquad
-\lambda_v = 2{,}26 \cdot 10^6\,\mathrm{J/kg}
+\lambda_v = 2.26 \cdot 10^6\,\mathrm{J/kg}
 $$
 The sign is positive for melting and vaporization and negative for solidification and condensation. During a phase change at constant pressure, the temperature remains constant. The values given are for water at $1\,\mathrm{atm}$. In heat balances involving phase changes, first check whether the available heat is sufficient to complete melting.
 :::
@@ -1287,7 +1287,7 @@ P = \frac{Q}{\Delta t} = k\,A\,\frac{T_1 - T_2}{d},
 \qquad
 P = e\,\sigma\,A\,T^4
 $$
-Fourier's law applies to a flat wall of thickness $d$ and area $A$ in steady state, with $k$ the thermal conductivity in $\mathrm{W/(m\cdot K)}$. The Stefan–Boltzmann law gives the power radiated by a body at absolute temperature $T$, with $\sigma = 5{,}67 \cdot 10^{-8}\,\mathrm{W/(m^2\cdot K^4)}$ and emissivity $0 \leq e \leq 1$.
+Fourier's law applies to a flat wall of thickness $d$ and area $A$ in steady state, with $k$ the thermal conductivity in $\mathrm{W/(m\cdot K)}$. The Stefan–Boltzmann law gives the power radiated by a body at absolute temperature $T$, with $\sigma = 5.67 \cdot 10^{-8}\,\mathrm{W/(m^2\cdot K^4)}$ and emissivity $0 \leq e \leq 1$.
 :::
 
 ## Ideal gas and the first law of thermodynamics
@@ -1303,13 +1303,13 @@ pV = N k_B T,
 n = \frac{m}{M}
 $$
 $$
-R = 8{,}314\,\mathrm{J/(mol\cdot K)},
+R = 8.314\,\mathrm{J/(mol\cdot K)},
 \qquad
-N_A = 6{,}022 \cdot 10^{23}\,\mathrm{mol^{-1}},
+N_A = 6.022 \cdot 10^{23}\,\mathrm{mol^{-1}},
 \qquad
-k_B = \frac{R}{N_A} = 1{,}38 \cdot 10^{-23}\,\mathrm{J/K}
+k_B = \frac{R}{N_A} = 1.38 \cdot 10^{-23}\,\mathrm{J/K}
 $$
-The equation applies to equilibrium states, with $p$ in pascals, $V$ in cubic meters, and $T$ in kelvins. $M$ is the molar mass. At $0\,^\circ\mathrm{C}$ and $1\,\mathrm{atm}$, one mole occupies $22{,}4\,\mathrm{L}$.
+The equation applies to equilibrium states, with $p$ in pascals, $V$ in cubic meters, and $T$ in kelvins. $M$ is the molar mass. At $0\,^\circ\mathrm{C}$ and $1\,\mathrm{atm}$, one mole occupies $22.4\,\mathrm{L}$.
 :::
 
 :::formula{#leggi-dei-gas titolo="Boyle's, Charles's, and Gay-Lussac's laws"}
@@ -1462,7 +1462,7 @@ The inequalities apply to any engine operating between two reservoirs at $T_1 > 
 :::
 
 :::attenzione
-Temperatures in the Carnot efficiency formula must be in kelvins. Between $500\,^\circ\mathrm{C}$ and $20\,^\circ\mathrm{C}$, the efficiency is $\eta_C = 1 - \dfrac{293{,}15}{773{,}15} \approx 0{,}62$, whereas using the ratio of the Celsius temperatures would give $1 - \dfrac{20}{500} = 0{,}96$.
+Temperatures in the Carnot efficiency formula must be in kelvins. Between $500\,^\circ\mathrm{C}$ and $20\,^\circ\mathrm{C}$, the efficiency is $\eta_C = 1 - \dfrac{293.15}{773.15} \approx 0.62$, whereas using the ratio of the Celsius temperatures would give $1 - \dfrac{20}{500} = 0.96$.
 :::
 
 :::formula{#disuguaglianza-di-clausius titolo="Clausius inequality"}

@@ -28,7 +28,7 @@ $$
 \qquad
 \omega^2 = \omega_0^2 + 2\alpha\,(\theta - \theta_0) .
 $$
-A grinding wheel that starts from rest with $\alpha = 4{,}0\,\mathrm{rad/s^2}$ rotates after $5{,}0\,\mathrm{s}$ at $\omega = 20\,\mathrm{rad/s}$ and has rotated through the angle $\theta - \theta_0 = 50\,\mathrm{rad}$, that is $\dfrac{50}{2\pi} \approx 8{,}0$ revolutions.
+A grinding wheel that starts from rest with $\alpha = 4.0\,\mathrm{rad/s^2}$ rotates after $5.0\,\mathrm{s}$ at $\omega = 20\,\mathrm{rad/s}$ and has rotated through the angle $\theta - \theta_0 = 50\,\mathrm{rad}$, that is $\dfrac{50}{2\pi} \approx 8.0$ revolutions.
 :::
 
 :::teorema{#velocita-dei-punti titolo="Velocity and acceleration of the points of the body"}
@@ -40,7 +40,7 @@ a_t = \alpha r ,
 \qquad
 a_c = \omega^2 r = \frac{v^2}{r} ,
 $$
-where $a_t$ is the tangential acceleration and $a_c$ the centripetal acceleration, directed toward the axis. The formulas follow from those of circular motion, treated in the topic on motion in the plane, because the arc traveled by $P$ is $s = r\theta$. In vector form, with the origin on the axis, $\vec{v} = \vec{\omega} \times \vec{r}$. A disk of radius $0{,}20\,\mathrm{m}$ rotating at $30\,\mathrm{rad/s}$ has on its rim $v = 6{,}0\,\mathrm{m/s}$ and $a_c = 180\,\mathrm{m/s^2}$.
+where $a_t$ is the tangential acceleration and $a_c$ the centripetal acceleration, directed toward the axis. The formulas follow from those of circular motion, treated in the topic on motion in the plane, because the arc traveled by $P$ is $s = r\theta$. In vector form, with the origin on the axis, $\vec{v} = \vec{\omega} \times \vec{r}$. A disk of radius $0.20\,\mathrm{m}$ rotating at $30\,\mathrm{rad/s}$ has on its rim $v = 6.0\,\mathrm{m/s}$ and $a_c = 180\,\mathrm{m/s^2}$.
 :::
 
 ## Torque and angular momentum
@@ -56,7 +56,7 @@ $$
 \qquad
 \vec{r} = \overrightarrow{OP} .
 $$
-Its magnitude is $\tau_O = rF\sin\varphi = F b$, where $\varphi$ is the angle between $\vec{r}$ and $\vec{F}$ and $b = r\sin\varphi$ is the **lever arm**, that is the distance of $O$ from the line of action of the force. The torque is measured in $\mathrm{N\cdot m}$. For a given force the torque grows with the lever arm, and it is zero when the line of action passes through $O$. A wrench $0{,}25\,\mathrm{m}$ long pushed at its end with $40\,\mathrm{N}$ perpendicular to the handle produces a torque of $10\,\mathrm{N\cdot m}$; with the force at $30^\circ$ to the handle the torque is $5{,}0\,\mathrm{N\cdot m}$.
+Its magnitude is $\tau_O = rF\sin\varphi = F b$, where $\varphi$ is the angle between $\vec{r}$ and $\vec{F}$ and $b = r\sin\varphi$ is the **lever arm**, that is the distance of $O$ from the line of action of the force. The torque is measured in $\mathrm{N\cdot m}$. For a given force the torque grows with the lever arm, and it is zero when the line of action passes through $O$. A wrench $0.25\,\mathrm{m}$ long pushed at its end with $40\,\mathrm{N}$ perpendicular to the handle produces a torque of $10\,\mathrm{N\cdot m}$; with the force at $30^\circ$ to the handle the torque is $5.0\,\mathrm{N\cdot m}$.
 
 For a body rotating about a $z$ axis what matters is the **axial torque** $\tau_z = \hat{k} \cdot \vec{\tau}_O$, with $O$ on the axis; it does not depend on the position of $O$ on the axis, because moving the reference point along the axis changes $\vec{r}$ by a vector parallel to $\hat{k}$. For a force in a plane perpendicular to the axis $\tau_z = \pm F b$, with the positive sign when the force tends to rotate the body counterclockwise.
 
@@ -77,7 +77,7 @@ Let a rigid body, made of particles of mass $m_i$, rotate with angular velocity 
 $$
 L_z = \Big( \sum_i m_i R_i^2 \Big)\,\omega .
 $$
-The coefficient of $\omega$ depends only on how the mass is distributed around the axis and is the moment of inertia of the body about the axis. Two masses of $0{,}50\,\mathrm{kg}$ at the ends of a light rod $0{,}60\,\mathrm{m}$ long, rotating at $4{,}0\,\mathrm{rad/s}$ about the perpendicular axis through the midpoint, have $L_z = 2 \cdot 0{,}50 \cdot 0{,}30^2 \cdot 4{,}0 = 0{,}36\,\mathrm{kg\cdot m^2/s}$.
+The coefficient of $\omega$ depends only on how the mass is distributed around the axis and is the moment of inertia of the body about the axis. Two masses of $0.50\,\mathrm{kg}$ at the ends of a light rod $0.60\,\mathrm{m}$ long, rotating at $4.0\,\mathrm{rad/s}$ about the perpendicular axis through the midpoint, have $L_z = 2 \cdot 0.50 \cdot 0.30^2 \cdot 4.0 = 0.36\,\mathrm{kg\cdot m^2/s}$.
 
 :::dimostrazione
 We choose the reference point $O$ on the axis and write the position of the $i$-th particle as $\vec{r}_i = \vec{R}_i + z_i\,\hat{k}$, with $\vec{R}_i$ perpendicular to the axis and of magnitude $R_i$. The particle describes a circle of radius $R_i$, so its velocity $\vec{v}_i$ is perpendicular both to $\hat{k}$ and to $\vec{R}_i$ and has magnitude $|\omega| R_i$. Then
@@ -122,7 +122,7 @@ The following moments of inertia of uniform bodies of mass $M$ hold.
 - Disk or solid cylinder of radius $R$, symmetry axis: $I = \dfrac{1}{2} M R^2$.
 - Solid sphere of radius $R$, axis through the center: $I = \dfrac{2}{5} M R^2$.
 
-A disk of $2{,}0\,\mathrm{kg}$ and radius $0{,}10\,\mathrm{m}$ has $I = \dfrac{1}{2} \cdot 2{,}0 \cdot 0{,}10^2 = 0{,}010\,\mathrm{kg\cdot m^2}$, while a ring with the same mass and the same radius has twice the moment of inertia, because all its mass is at the maximum distance from the axis.
+A disk of $2.0\,\mathrm{kg}$ and radius $0.10\,\mathrm{m}$ has $I = \dfrac{1}{2} \cdot 2.0 \cdot 0.10^2 = 0.010\,\mathrm{kg\cdot m^2}$, while a ring with the same mass and the same radius has twice the moment of inertia, because all its mass is at the maximum distance from the axis.
 
 :::dimostrazione
 For the rod we take the $x$ axis along the rod, with the origin at the center. The segment of length $dx$ has mass $dm = \dfrac{M}{L}\,dx$ and is at distance $|x|$ from the axis, therefore
@@ -192,7 +192,7 @@ Let a rigid body be constrained to rotate about a frictionless fixed axis $z$, a
 $$
 \tau_z = I\alpha ,
 $$
-where $\tau_z$ is the axial torque of the external forces other than the reaction forces exerted by the axis. It is the rotational analogue of Newton's second law $F = ma$. For a grinding wheel with $I = 0{,}20\,\mathrm{kg\cdot m^2}$ a torque of $1{,}0\,\mathrm{N\cdot m}$ produces $\alpha = 5{,}0\,\mathrm{rad/s^2}$.
+where $\tau_z$ is the axial torque of the external forces other than the reaction forces exerted by the axis. It is the rotational analogue of Newton's second law $F = ma$. For a grinding wheel with $I = 0.20\,\mathrm{kg\cdot m^2}$ a torque of $1.0\,\mathrm{N\cdot m}$ produces $\alpha = 5.0\,\mathrm{rad/s^2}$.
 
 :::dimostrazione
 We take a reference point $O$ on the axis and project the **angular momentum balance** onto the unit vector $\hat{k}$, which is constant; we obtain $\dfrac{dL_z}{dt} = \tau_z^{(e)}$. From the expression for the angular momentum of a rotating rigid body, we have $L_z = I\omega$, and $I$ is constant because the distances of the points from the axis do not change, so $\dfrac{dL_z}{dt} = I\,\dfrac{d\omega}{dt} = I\alpha$. A frictionless axis exerts forces applied at points of the axis; for these $\vec{r} = z\,\hat{k}$, and $\hat{k} \cdot (z\,\hat{k} \times \vec{F}) = 0$ because $\hat{k} \times \vec{F}$ is orthogonal to $\hat{k}$. Therefore the reaction forces exerted by the axis have zero axial torque, and $\tau_z^{(e)}$ reduces to the torque of the other forces.
@@ -200,7 +200,7 @@ We take a reference point $O$ on the axis and project the **angular momentum bal
 ::::
 
 :::esempio{titolo="Block hanging from a disk"}
-A uniform disk of mass $M = 3{,}0\,\mathrm{kg}$ and radius $R = 0{,}10\,\mathrm{m}$ rotates without friction about its own horizontal axis. An inextensible string of negligible mass, wound around the rim, supports a block of mass $m = 0{,}50\,\mathrm{kg}$. The string does not slip on the disk, so the acceleration of the block is equal to the tangential acceleration of the rim, $a = \alpha R$. Newton's second law for the block, the equation of rotational motion for the disk and the condition on the string form the system
+A uniform disk of mass $M = 3.0\,\mathrm{kg}$ and radius $R = 0.10\,\mathrm{m}$ rotates without friction about its own horizontal axis. An inextensible string of negligible mass, wound around the rim, supports a block of mass $m = 0.50\,\mathrm{kg}$. The string does not slip on the disk, so the acceleration of the block is equal to the tangential acceleration of the rim, $a = \alpha R$. Newton's second law for the block, the equation of rotational motion for the disk and the condition on the string form the system
 $$
 \begin{cases}
 m g - T = m a \\[4pt]
@@ -210,11 +210,11 @@ a = \alpha R
 $$
 From the last two equations $T = \dfrac{1}{2} M a$, and substituting into the first
 $$
-a = \frac{m g}{m + \dfrac{1}{2} M} = \frac{0{,}50 \cdot 9{,}81}{0{,}50 + 1{,}5}\,\mathrm{m/s^2} = 2{,}45\,\mathrm{m/s^2} ,
+a = \frac{m g}{m + \dfrac{1}{2} M} = \frac{0.50 \cdot 9.81}{0.50 + 1.5}\,\mathrm{m/s^2} = 2.45\,\mathrm{m/s^2} ,
 \qquad
-T = \frac{1}{2} M a = 3{,}68\,\mathrm{N} .
+T = \frac{1}{2} M a = 3.68\,\mathrm{N} .
 $$
-The tension is smaller than the weight $m g = 4{,}91\,\mathrm{N}$, so $a < g$.
+The tension is smaller than the weight $m g = 4.91\,\mathrm{N}$, so $a < g$.
 
 ::grafico{assi=0 uguale=1 poligoni="1,0 0.985,0.174 0.94,0.342 0.866,0.5 0.766,0.643 0.643,0.766 0.5,0.866 0.342,0.94 0.174,0.985 0,1 -0.174,0.985 -0.342,0.94 -0.5,0.866 -0.643,0.766 -0.766,0.643 -0.866,0.5 -0.94,0.342 -0.985,0.174 -1,0 -0.985,-0.174 -0.94,-0.342 -0.866,-0.5 -0.766,-0.643 -0.643,-0.766 -0.5,-0.866 -0.342,-0.94 -0.174,-0.985 0,-1 0.174,-0.985 0.342,-0.94 0.5,-0.866 0.643,-0.766 0.766,-0.643 0.866,-0.5 0.94,-0.342 0.985,-0.174;0.65,-3.1 1.35,-3.1 1.35,-2.3 0.65,-2.3" linee="1,0 1,-2.3;-1.4,1.4 1.4,1.4;0,0 0,1.4" vettori="1,0,1,-0.9,T;1,-2.3,1,-1.4,T;1,-2.7,1,-3.9,mg" punti="0,0,pieno" etichette="-0.35,-0.45,M;1.5,-2.85,m" xmin=-2.8 xmax=3.2 ymin=-4.1 ymax=1.6 titolo="The string exerts the tension $\vec{T}$ downward on the rim of the disk and upward on the block"}
 
@@ -225,7 +225,7 @@ A **physical pendulum** is a rigid body that oscillates in a vertical plane abou
 $$
 I_O\,\frac{d^2\theta}{dt^2} = -M g d\sin\theta .
 $$
-For small oscillations $\sin\theta \approx \theta$, and the equation becomes that of harmonic motion with angular frequency $\omega_0 = \sqrt{\dfrac{M g d}{I_O}}$, for which we refer to the topic on oscillations and harmonic motion. For a rod of length $L = 1{,}0\,\mathrm{m}$ suspended from one end, $d = \dfrac{L}{2}$ and $I_O = \dfrac{1}{3} M L^2$, so the period of small oscillations is $T_0 = 2\pi\sqrt{\dfrac{2L}{3g}} = 1{,}64\,\mathrm{s}$.
+For small oscillations $\sin\theta \approx \theta$, and the equation becomes that of harmonic motion with angular frequency $\omega_0 = \sqrt{\dfrac{M g d}{I_O}}$, for which we refer to the topic on oscillations and harmonic motion. For a rod of length $L = 1.0\,\mathrm{m}$ suspended from one end, $d = \dfrac{L}{2}$ and $I_O = \dfrac{1}{3} M L^2$, so the period of small oscillations is $T_0 = 2\pi\sqrt{\dfrac{2L}{3g}} = 1.64\,\mathrm{s}$.
 
 ::grafico{assi=0 uguale=1 poligoni="0.104,0.06 2.104,-3.404 1.896,-3.524 -0.104,-0.06" linee="-0.6,0 0.6,0" segmenti="0,0,0,-3.8;0,-1.732,1,-1.732" vettori="1,-1.732,1,-3.332,Mg" punti="0,0,pieno,O;1,-1.732,pieno,C" etichette="0.12,-1.05,θ;0.85,-0.6,d" xmin=-1.6 xmax=3.2 ymin=-4 ymax=0.6 titolo="The weight applied at $C$ has lever arm $d\sin\theta$ about the pivot $O$ and torque $-M g d\sin\theta$"}
 
@@ -238,7 +238,7 @@ The kinetic energy of a rigid body rotating with angular velocity $\omega$ about
 $$
 K = \frac{1}{2} I\omega^2 .
 $$
-A flywheel with $I = 4{,}0\,\mathrm{kg\cdot m^2}$ rotating at $100\,\mathrm{rad/s}$ has kinetic energy $K = 2{,}0 \cdot 10^4\,\mathrm{J}$.
+A flywheel with $I = 4.0\,\mathrm{kg\cdot m^2}$ rotating at $100\,\mathrm{rad/s}$ has kinetic energy $K = 2.0 \cdot 10^4\,\mathrm{J}$.
 
 :::dimostrazione
 The particle of mass $m_i$ at distance $R_i$ from the axis has speed $v_i = |\omega| R_i$, therefore
@@ -257,7 +257,7 @@ In a rotation from $\theta_1$ to $\theta_2$ the work is $W = \displaystyle\int_{
 $$
 W = \frac{1}{2} I\omega_2^2 - \frac{1}{2} I\omega_1^2 ,
 $$
-that is the work–energy theorem, treated in the topic on work and energy. A motor that applies $12\,\mathrm{N\cdot m}$ to a shaft turning at $100\,\mathrm{rad/s}$ delivers a power of $1{,}2\,\mathrm{kW}$.
+that is the work–energy theorem, treated in the topic on work and energy. A motor that applies $12\,\mathrm{N\cdot m}$ to a shaft turning at $100\,\mathrm{rad/s}$ delivers a power of $1.2\,\mathrm{kW}$.
 
 :::dimostrazione
 The point of application of the force, at distance $R$ from the axis, travels the arc $ds = R\,d\theta$ along the tangent to its circle. The radial and axial components of the force are perpendicular to the displacement and do no work, so $dW = F_t\,R\,d\theta$, where $F_t$ is the tangential component, taken positive in the direction in which $\theta$ increases. The same two components have zero axial torque, therefore $\tau_z = F_t R$ and $dW = \tau_z\,d\theta$; dividing by $dt$ we obtain $P = \tau_z\,\dfrac{d\theta}{dt} = \tau_z\,\omega$. For the last equality we sum over all the forces and use the equation of rotational motion $\tau_z = I\,\dfrac{d\omega}{dt}$:
@@ -289,7 +289,7 @@ In a uniform gravitational field, with the $z$ axis vertical and pointing upward
 $$
 U = M g z_C ,
 $$
-where $z_C$ is the height of the center of mass. A rod of $2{,}0\,\mathrm{kg}$ that raises its center of mass by $0{,}50\,\mathrm{m}$ increases its potential energy by $2{,}0 \cdot 9{,}81 \cdot 0{,}50\,\mathrm{J} = 9{,}81\,\mathrm{J}$.
+where $z_C$ is the height of the center of mass. A rod of $2.0\,\mathrm{kg}$ that raises its center of mass by $0.50\,\mathrm{m}$ increases its potential energy by $2.0 \cdot 9.81 \cdot 0.50\,\mathrm{J} = 9.81\,\mathrm{J}$.
 
 :::dimostrazione
 Summing the potential energies of the individual particles we obtain $U = \sum_i m_i g z_i = g\sum_i m_i z_i = M g z_C$, because by definition of the center of mass $\sum_i m_i z_i = M z_C$.
@@ -301,13 +301,13 @@ If the forces that do work are conservative and the constraints are ideal, the m
 :::
 
 :::esempio{titolo="Rod falling while rotating about one end"}
-A uniform rod of length $L = 1{,}2\,\mathrm{m}$, hinged without friction at one end, is released from rest in a horizontal position. When it passes through the vertical the center of mass has descended by $\dfrac{L}{2}$, so conservation of energy gives
+A uniform rod of length $L = 1.2\,\mathrm{m}$, hinged without friction at one end, is released from rest in a horizontal position. When it passes through the vertical the center of mass has descended by $\dfrac{L}{2}$, so conservation of energy gives
 $$
 M g\,\frac{L}{2} = \frac{1}{2} \cdot \frac{1}{3} M L^2\,\omega^2
 \quad\Longrightarrow\quad
-\omega = \sqrt{\frac{3g}{L}} = 4{,}95\,\mathrm{rad/s} .
+\omega = \sqrt{\frac{3g}{L}} = 4.95\,\mathrm{rad/s} .
 $$
-The free end has speed $v = \omega L = \sqrt{3gL} = 5{,}94\,\mathrm{m/s}$, greater than the speed $\sqrt{2gL} = 4{,}85\,\mathrm{m/s}$ of a stone falling freely from the same height.
+The free end has speed $v = \omega L = \sqrt{3gL} = 5.94\,\mathrm{m/s}$, greater than the speed $\sqrt{2gL} = 4.85\,\mathrm{m/s}$ of a stone falling freely from the same height.
 :::
 
 ## Conservation of angular momentum
@@ -325,11 +325,11 @@ By the **angular momentum balance** $\dfrac{d\vec{L}_O}{dt} = \vec{\tau}_O^{(e)}
 ::::
 
 :::esempio{titolo="Skater pulling in her arms"}
-A skater spins with $\omega_1 = 2{,}0\,\mathrm{rad/s}$ and moment of inertia $I_1 = 3{,}0\,\mathrm{kg\cdot m^2}$ about the vertical axis; by pulling in her arms she brings the moment of inertia to $I_2 = 1{,}2\,\mathrm{kg\cdot m^2}$. The friction of the skates is negligible, and the weight and the reaction force exerted by the ice are parallel to the axis, so their axial torque is zero and $L_z$ is conserved:
+A skater spins with $\omega_1 = 2.0\,\mathrm{rad/s}$ and moment of inertia $I_1 = 3.0\,\mathrm{kg\cdot m^2}$ about the vertical axis; by pulling in her arms she brings the moment of inertia to $I_2 = 1.2\,\mathrm{kg\cdot m^2}$. The friction of the skates is negligible, and the weight and the reaction force exerted by the ice are parallel to the axis, so their axial torque is zero and $L_z$ is conserved:
 $$
-\omega_2 = \frac{I_1}{I_2}\,\omega_1 = \frac{3{,}0}{1{,}2} \cdot 2{,}0\,\mathrm{rad/s} = 5{,}0\,\mathrm{rad/s} .
+\omega_2 = \frac{I_1}{I_2}\,\omega_1 = \frac{3.0}{1.2} \cdot 2.0\,\mathrm{rad/s} = 5.0\,\mathrm{rad/s} .
 $$
-The kinetic energy goes from $\dfrac{1}{2} I_1\omega_1^2 = 6{,}0\,\mathrm{J}$ to $\dfrac{1}{2} I_2\omega_2^2 = 15\,\mathrm{J}$. The increase of $9{,}0\,\mathrm{J}$ is the work of the arm muscles, which exert internal forces; their total torque is zero, so they leave $L_z$ unchanged, while their work changes the kinetic energy.
+The kinetic energy goes from $\dfrac{1}{2} I_1\omega_1^2 = 6.0\,\mathrm{J}$ to $\dfrac{1}{2} I_2\omega_2^2 = 15\,\mathrm{J}$. The increase of $9.0\,\mathrm{J}$ is the work of the arm muscles, which exert internal forces; their total torque is zero, so they leave $L_z$ unchanged, while their work changes the kinetic energy.
 :::
 
 :::osservazione{#urti-con-asse-fisso titolo="Collisions with a body constrained to an axis"}
@@ -434,7 +434,7 @@ A **lever** is a rigid body, usually a rod, free to rotate about a fixed point c
 $$
 F_2\,b_2 = F_1\,b_1 ,
 $$
-while the reaction force exerted by the fulcrum balances the resultant. To lift a boulder that presses with $600\,\mathrm{N}$ on a crowbar, with a load arm of $0{,}30\,\mathrm{m}$ and an effort arm of $0{,}90\,\mathrm{m}$, a force of $200\,\mathrm{N}$ is enough.
+while the reaction force exerted by the fulcrum balances the resultant. To lift a boulder that presses with $600\,\mathrm{N}$ on a crowbar, with a load arm of $0.30\,\mathrm{m}$ and an effort arm of $0.90\,\mathrm{m}$, a force of $200\,\mathrm{N}$ is enough.
 
 ::grafico{assi=0 uguale=1 poligoni="-1.2,1.5 3.2,1.5 3.2,1.7 -1.2,1.7;-0.45,0 0.45,0 0,1.5" linee="-1,0 1,0" vettori="-1,3.4,-1,1.72,F₁;3,2.28,3,1.72,F₂" segmenti="-1,1.5,-1,1.1;3,1.5,3,1.1;-1,1.1,0,1.1;0,1.1,3,1.1" etichette="-0.65,0.75,b₁;1.4,0.75,b₂" xmin=-1.8 xmax=3.8 ymin=-0.4 ymax=3.6 titolo="Lever with the fulcrum between the two forces: with $b_2 = 3 b_1$ the effort force is one third of the load force"}
 
@@ -449,7 +449,7 @@ N - m g = 0 \\[4pt]
 m g\,\dfrac{\ell}{2}\cos\theta - N_p\,\ell\sin\theta = 0
 \end{cases}
 $$
-therefore $N = m g$ and $f = N_p = \dfrac{m g}{2\tan\theta}$. The ladder stays at rest if $f \leq \mu_s N$, that is if $\tan\theta \geq \dfrac{1}{2\mu_s}$, so the smaller the angle $\theta$, the more friction is needed. For $\theta = 60^\circ$ we need $\mu_s \geq 0{,}29$.
+therefore $N = m g$ and $f = N_p = \dfrac{m g}{2\tan\theta}$. The ladder stays at rest if $f \leq \mu_s N$, that is if $\tan\theta \geq \dfrac{1}{2\mu_s}$, so the smaller the angle $\theta$, the more friction is needed. For $\theta = 60^\circ$ we need $\mu_s \geq 0.29$.
 
 ::grafico{assi=0 uguale=1 poligoni="2.5,0 2.673,0.1 0.173,4.43 0,4.33" linee="0,5 0,0 5,0" vettori="1.25,2.165,1.25,0.165,mg;2.5,0,2.5,2,N;2.5,0,1.923,0,f;0,4.33,0.577,4.33,Nₚ" punti="2.5,0,pieno,A;1.25,2.165,pieno" etichette="1.85,0.32,θ" xmin=-0.6 xmax=5.2 ymin=-0.6 ymax=5 titolo="Forces on the ladder leaning against a smooth wall: the weight at the midpoint, $\vec{N}$ and $\vec{f}$ at the foot $A$, $\vec{N}_p$ horizontal at the top"}
 
