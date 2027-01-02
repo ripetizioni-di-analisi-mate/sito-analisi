@@ -91,7 +91,10 @@ const senzaRagionamento = (t) => t.replace(/<think>[\s\S]*?<\/think>/g, '').trim
 // Risposta in streaming (testo semplice). salva(testo) e conta(modello, tin, tout) vengono chiamate alla fine.
 // fetchFn si può sostituire nelle prove.
 export function raccontaInStreaming(env, esito, { salva, conta, fetchFn = fetch } = {}) {
-  const istruzioni = esito.lingua === 'de'
+  const istruzioni = esito.lingua === 'fr'
+    ? ISTRUZIONI_RACCONTO.replace('Italiano matematico', 'Francese matematico') +
+      '\nRédige ton commentaire uniquement en français, avec un vocabulaire mathématique précis. Utilise « étude guidée » et « examen blanc ». Tutoie la personne.'
+    : esito.lingua === 'de'
     ? ISTRUZIONI_RACCONTO.replace('Italiano matematico', 'Tedesco matematico') +
       '\nSchreibe den Kommentar ausschließlich auf Deutsch. Verwende präzise mathematische Fachbegriffe, „Geführtes Lernen“ und „Probeprüfung“. Sprich die Person mit du an.'
     : esito.lingua === 'es'
@@ -162,7 +165,10 @@ Usa soltanto slug e indici presenti nell'elenco.`;
 
 // Restituisce { argomento, priorita, frase } oppure { argomento: null, frase } se la frase non si capisce; null se nessun modello risponde.
 export async function capisciBlocco(env, testo, catalogo, { conta, fetchFn = fetch, lingua = 'it' } = {}) {
-  const istruzioni = lingua === 'de'
+  const istruzioni = lingua === 'fr'
+    ? ISTRUZIONI_BLOCCO.replace('in italiano matematico corretto', 'in francese matematico corretto') +
+      '\nRédige uniquement en français le champ « frase » en tutoyant la personne. Conserve les clés JSON et les identifiants des chapitres.'
+    : lingua === 'de'
     ? ISTRUZIONI_BLOCCO.replace('in italiano matematico corretto', 'in tedesco matematico corretto') +
       '\nSchreibe das Feld „frase“ ausschließlich auf Deutsch und verwende die Anrede du. Behalte die JSON-Schlüssel und die Kennungen der Kapitel bei.'
     : lingua === 'es'

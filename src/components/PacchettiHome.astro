@@ -2,12 +2,13 @@
 // Riquadro dei pacchetti in home: riga bronzo «Studia di più, spendi meno».
 // Lo «scaffale» (14/11/2026) è stato tolto la sera stessa: attirava troppo l'attenzione (Carmine).
 import { link, type Lingua } from '../i18n';
-interface Props { lingua: Exclude<Lingua, 'fr'> }
+interface Props { lingua: Lingua }
 const { lingua } = Astro.props;
 const [titolo, pulsante] = {
   it: ['Studia di più, spendi meno.', 'Scopri pacchetti e sconti'],
   en: ['Study more for less.', 'Explore bundles and discounts'],
   de: ['Mehr lernen, weniger zahlen.', 'Pakete und Rabatte ansehen'],
+  fr: ["Étudie plus de matières à moindre coût.", "Voir les packs et les réductions"],
   es: ['Estudia más por menos.', 'Ver paquetes y descuentos'],
 }[lingua];
 ---

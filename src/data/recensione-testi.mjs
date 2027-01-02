@@ -21,6 +21,13 @@ export const TESTI_RECENSIONE = {
     invia: 'Absenden', non: 'Jetzt nicht', grazie: 'Vielen Dank!', arrivata: 'Deine Bewertung ist angekommen. Ich werde sie lesen.', torna: 'Weiterlernen',
     errore: 'Deine Bewertung konnte nicht gesendet werden. Dein Text ist noch da. Versuche es gleich noch einmal.', limite: 'Du hast heute schon drei Bewertungen abgegeben.',
   },
+  fr: {
+    regione: "Donner ton avis", titolo: "Que penses-tu du site ?", sotto: "Ton avis m’aide à savoir ce que je peux améliorer.", chiudi: "Fermer",
+    stella: (n) => (n === 1 ? "1 étoile" : n + " étoiles"), voti: ['', "Pas du tout satisfaisant", "Peu satisfaisant", "Assez bien", "Bien", "Très bien"],
+    commento: "Commentaire", facoltativo: '(facultatif)', esempio: "Ce qui t’aide, ce qui te manque…", solo: "Écrire seulement un commentaire",
+    invia: "Envoyer", non: "Pas maintenant", grazie: "Merci !", arrivata: "J’ai bien reçu ton avis et je le lirai.", torna: "Reprendre mes révisions",
+    errore: "Ton avis n’a pas été envoyé. Ton texte est toujours là. Réessaie dans un instant.", limite: "Tu as déjà envoyé trois avis aujourd’hui.",
+  },
   es: {
     regione: 'Opinión', titolo: '¿Qué te parece el sitio?', sotto: 'Me ayuda a entender qué mejorar.', chiudi: 'Cerrar',
     stella: (n) => (n === 1 ? '1 estrella' : n + ' estrellas'), voti: ['', 'Nada bien', 'Poco bien', 'Bastante bien', 'Bien', 'Muy bien'],

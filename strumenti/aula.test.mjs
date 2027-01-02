@@ -211,7 +211,9 @@ test('lezioni precedenti all\'iscrizione (12 € l\'una) e lezione del giorno di
 });
 
 
-test('a quale lezione va un PDF: nomi, materia, orari, Claude e dubbio', async () => {
+test('a quale lezione va un PDF: nomi, materia, orari, Claude e dubbio', async (t) => {
+  const adesso = Date.parse('2026-12-15T16:30:00Z');
+  t.mock.method(Date, 'now', () => adesso);
   const L = (id, inizio, nome, materia, studenti = [], tipo = 'individuale') => ({ id, inizio, nome, materia, studenti, tipo, argomenti: [] });
   const marta = L('M', '2026-12-15T14:00:00Z', 'Lezioni di Marta', 'Analisi 2', ['Marta Ricci']);
   const gruppo = L('G', '2026-12-15T15:00:00Z', 'Gruppo 10', 'Analisi 1', ['Anna Rossi', 'Ciro Rossi'], 'gruppo');
@@ -240,7 +242,6 @@ test('a quale lezione va un PDF: nomi, materia, orari, Claude e dubbio', async (
   o.sql.exec("UPDATE aula_lezioni SET inizio = '2026-12-15T14:00:00.000Z' WHERE corso = 'cm'");
   o.sql.exec("UPDATE aula_lezioni SET inizio = '2026-12-15T15:00:00.000Z' WHERE corso = 'cg'");
   const lm = o.riga("SELECT id FROM aula_lezioni WHERE corso = 'cm'").id, lg = o.riga("SELECT id FROM aula_lezioni WHERE corso = 'cg'").id;
-  const adesso = Date.parse('2026-12-15T16:30:00Z');
   const aDO = async (env, path, c = {}) => {
     if (path === '/pren-impostazione') return { valore: { google_refresh: 'R', google_drive: '1' }[c.chiave] ?? null };
     if (path === '/sg-ia-spesa') return { giorno: [], mese: [] };

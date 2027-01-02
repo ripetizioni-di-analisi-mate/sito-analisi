@@ -8,7 +8,7 @@
   import stile from '../scripts/recensione/stile.css?url';
   const rad = document.documentElement;
   const percorso = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
-  const lingua = /^(en|es|de)$/.test(rad.lang) ? rad.lang : 'it';
+  const lingua = /^(en|es|de|fr)$/.test(rad.lang) ? rad.lang : 'it';
   const leggi = (d: () => Storage, k: string) => { try { return d().getItem(k); } catch { return null; } };
   const ricorda = (dopo?: number) => { try { if (dopo) localStorage.setItem('recensione-dopo', String(dopo)); } catch { /* senza memoria decide il server */ } };
   const carica = async () => {
@@ -22,7 +22,7 @@
     return m;
   };
   const prova = new URLSearchParams(location.search).get('recensione');
-  const adatta = /^\/(?:(?:en|es|de)(?:\/account)?|account)?$/.test(percorso) || document.querySelector('[data-programma-materia]');
+  const adatta = /^\/(?:(?:en|es|de|fr)(?:\/account)?|account)?$/.test(percorso) || document.querySelector('[data-programma-materia]');
   // Il tutorial viene prima: chi deve ancora vederlo non riceve la richiesta nella stessa visita.
   const tutorial = leggi(() => sessionStorage, 'tutorial-sito') || (!rad.dataset.materie && !leggi(() => localStorage, 'tutorial-visto'));
   if (rad.classList.contains('collegato')) {

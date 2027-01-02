@@ -83,5 +83,5 @@ export const TESTI_DE = {
   prezziTitolo: 'Preise für einzelne Fächer | Ripetizioni di Analisi',
   prezziSommario: 'Du zahlst einmal pro Fach. Der Zugang bleibt ohne Abo und ohne Verlängerung auf bis zu drei Geräten verfügbar.',
   acquistoUnico: 'Einmalkauf', cosaComprende: 'Das ist im Vollzugang enthalten',
-  comprende: ['Die vollständige Theorie mit Definitionen, Sätzen und Beweisen', 'Aufgabenblätter mit ausführlichen Lösungswegen', 'Die Aufgabensammlung mit hunderten Aufgaben und ihren Ergebnissen (nicht in TOLC-S und TIEC)', 'Lösungen zu den Übungsaufgaben'],
+  comprende: ['Die vollständige Theorie mit Definitionen, Sätzen und Beweisen', 'Aufgabenblätter mit ausführlichen Lösungswegen', 'Die Aufgabensammlung mit hunderten Aufgaben und ihren Ergebnissen', 'Lösungen zu den Übungsaufgaben'],
 } satisfies Testi;

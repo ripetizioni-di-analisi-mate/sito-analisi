@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
 import { DatabaseSync } from 'node:sqlite';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -11,8 +11,13 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const tmp = mkdtempSync(join(tmpdir(),'stripe-postvendita-'));
 after(()=>rmSync(tmp,{recursive:true,force:true}));
 const bundle=join(tmp,'postvendita.mjs');
-execFileSync(process.execPath,[join(root,'node_modules/rolldown/bin/cli.mjs'),join(root,'worker/stripe-postvendita.mjs'),'--file',bundle,'--format','esm','--platform','node','--logLevel','silent']);
-const { creaTabellePostvendita, archivioPostvendita, gestisciPostvendita, webhookPostvendita }=await import(pathToFileURL(bundle));
+const entry=join(tmp,'entry.mjs');
+writeFileSync(entry,`
+  export * from ${JSON.stringify(join(root,'worker/stripe-postvendita.mjs'))};
+  export {creaTabelleRegali} from ${JSON.stringify(join(root,'worker/regali.mjs'))};
+`);
+execFileSync(process.execPath,[join(root,'node_modules/rolldown/bin/cli.mjs'),entry,'--file',bundle,'--format','esm','--platform','node','--logLevel','silent']);
+const { creaTabelleRegali, creaTabellePostvendita, archivioPostvendita, gestisciPostvendita, webhookPostvendita }=await import(pathToFileURL(bundle));
 
 function prepara(t) {
   const db=new DatabaseSync(':memory:'); t.after(()=>db.close());
@@ -20,6 +25,7 @@ function prepara(t) {
   const o={sql,riga:(q,...a)=>db.prepare(q).get(...a)??null,righe:(q,...a)=>db.prepare(q).all(...a)};
   sql.exec('CREATE TABLE ordini_stripe(id TEXT PRIMARY KEY,email TEXT,in_centesimi INTEGER,ordine TEXT,fatturazione TEXT,pagato TEXT,pagamento TEXT,stato TEXT,fattura TEXT,fattura_stato TEXT);CREATE TABLE abilitazioni(email TEXT, materia TEXT, origine TEXT);');
   creaTabellePostvendita(sql);
+  creaTabelleRegali(sql);
   function ordine(id,chiavi) {
     sql.exec('INSERT INTO ordini_stripe(id,email,in_centesimi,ordine,fatturazione,pagato,pagamento,stato) VALUES(?,?,?,?,?,?,?,?)',id,'u@example.test',4900,JSON.stringify({titolo:'Analisi',chiavi,abilitazioni:chiavi}),JSON.stringify({nome:'Persona',cognome:'Esempio',indirizzo:'Via di prova',cf:'CF-RISERVATO'}),new Date().toISOString(),'pi_'+id,'pagato');
   }

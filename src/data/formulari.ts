@@ -7,4 +7,5 @@ export const FORMULARI = ['precorso', 'analisi-1', 'analisi-2', 'fisica-1'] as c
 // In spagnolo si rendono visibili soltanto le materie con pagina e PDF pronti.
 export const FORMULARI_ES: readonly string[] = ['analisi-1', 'analisi-2', 'fisica-1', 'precorso'];
 export const FORMULARI_DE: readonly string[] = FORMULARI;
-export const pdfFormulario = (materia: string, lingua: 'it' | 'en' | 'es' | 'de' = 'it') => `/pdf/formulari/${lingua === 'it' ? '' : lingua + '/'}${materia}.pdf`;
+export const FORMULARI_FR: readonly string[] = FORMULARI;
+export const pdfFormulario = (materia: string, lingua: 'it' | 'en' | 'es' | 'de' | 'fr' = 'it') => `/pdf/formulari/${lingua === 'it' ? '' : lingua + '/'}${materia}.pdf`;

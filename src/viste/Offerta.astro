@@ -8,10 +8,10 @@ import { materieL } from '../i18n';
 import PREZZI from '../data/prezzi.json';
 import { SCONTI_PACCHETTI } from '../data/pacchetti.mjs';
 
-interface Props { lingua: 'it' | 'en' | 'es' | 'de' }
+interface Props { lingua: 'it' | 'en' | 'es' | 'de' | 'fr' }
 const { lingua } = Astro.props;
 const es = lingua === 'es';
-const de = lingua === 'de';
+const de = lingua === 'de', fr = lingua === 'fr';
 const en = lingua === 'en';
 const prezzi = PREZZI as Record<string, number>;
 const gruppi: { nome: string; materie: { slug: string; titolo: string; prezzo: number }[] }[] = [];
@@ -22,19 +22,19 @@ for (const m of materieL(lingua)) {
   g.materie.push({ slug: m.slug, titolo: m.titolo, prezzo: prezzi[m.slug] });
 }
 ---
-<Base titolo={de ? "Dein exklusives Angebot" : en ? "Your exclusive offer" : es ? 'Tu oferta exclusiva' : 'La tua offerta riservata'} descrizione={de ? "Ein exklusiver Rabatt auf ein oder mehrere Fächer." : en ? "An exclusive discount on one or more subjects." : es ? 'Descuento exclusivo al comprar una o varias asignaturas.' : 'Sconto riservato sul tuo acquisto di una o più materie.'} seo={{ noindex: true, soloQuestaLingua: false }} lingua={lingua}>
+<Base titolo={fr ? "Ton offre exclusive" : de ? "Dein exklusives Angebot" : en ? "Your exclusive offer" : es ? 'Tu oferta exclusiva' : 'La tua offerta riservata'} descrizione={fr ? "Une réduction exclusive sur une ou plusieurs matières." : de ? "Ein exklusiver Rabatt auf ein oder mehrere Fächer." : en ? "An exclusive discount on one or more subjects." : es ? 'Descuento exclusivo al comprar una o varias asignaturas.' : 'Sconto riservato sul tuo acquisto di una o più materie.'} seo={{ noindex: true, soloQuestaLingua: false }} lingua={lingua}>
   <div class="of" id="offerta">
-    <p class="sopratitolo">{de ? "Exklusives Angebot" : en ? "Exclusive offer" : es ? 'Oferta exclusiva' : 'Offerta riservata'}</p>
-    <h1 id="of-titolo">{de ? "Dein Angebot" : en ? "Your offer" : es ? 'Tu oferta' : 'La tua offerta'}</h1>
-    <p class="of-stato" id="of-stato">{de ? "Wird geladen…" : en ? "Loading…" : es ? 'Cargando…' : 'Caricamento…'}</p>
+    <p class="sopratitolo">{fr ? "Offre exclusive" : de ? "Exklusives Angebot" : en ? "Exclusive offer" : es ? 'Oferta exclusiva' : 'Offerta riservata'}</p>
+    <h1 id="of-titolo">{fr ? "Ton offre" : de ? "Dein Angebot" : en ? "Your offer" : es ? 'Tu oferta' : 'La tua offerta'}</h1>
+    <p class="of-stato" id="of-stato">{fr ? "Chargement…" : de ? "Wird geladen…" : en ? "Loading…" : es ? 'Cargando…' : 'Caricamento…'}</p>
 
     <div id="of-attiva" hidden>
       <div class="of-biglietto">
         <div>
-          <p class="of-sconto"><span id="of-perc"></span> {de ? "Rabatt auf deinen Einkauf" : en ? "off your purchase" : es ? 'en tu compra' : 'sul tuo acquisto'}</p>
-          <p class="of-sotto">{de ? "Wähle ein oder mehrere Fächer aus. Dein Rabatt wird beim Bezahlen automatisch abgezogen." : en ? "Choose one or more subjects. Your discount will apply automatically at checkout." : es ? 'Elige una o varias asignaturas. El descuento se aplicará automáticamente al pagar.' : 'Scegli una o più materie: lo sconto si applica da solo al pagamento.'}</p>
+          <p class="of-sconto"><span id="of-perc"></span> {fr ? "de réduction sur ton achat" : de ? "Rabatt auf deinen Einkauf" : en ? "off your purchase" : es ? 'en tu compra' : 'sul tuo acquisto'}</p>
+          <p class="of-sotto">{fr ? "Choisis une ou plusieurs matières. Ta réduction s’appliquera automatiquement au paiement." : de ? "Wähle ein oder mehrere Fächer aus. Dein Rabatt wird beim Bezahlen automatisch abgezogen." : en ? "Choose one or more subjects. Your discount will apply automatically at checkout." : es ? 'Elige una o varias asignaturas. El descuento se aplicará automáticamente al pagar.' : 'Scegli una o più materie: lo sconto si applica da solo al pagamento.'}</p>
         </div>
-        <p class="of-tempo">{de ? "Gültig für weitere" : en ? "Expires in" : es ? 'Caduca en' : 'Scade tra'}<b id="of-conto">--:--:--</b></p>
+        <p class="of-tempo">{fr ? "Expire dans" : de ? "Gültig für weitere" : en ? "Expires in" : es ? 'Caduca en' : 'Scade tra'}<b id="of-conto">--:--:--</b></p>
       </div>
 
       {gruppi.map((g) => (
@@ -55,22 +55,22 @@ for (const m of materieL(lingua)) {
       ))}
 
       <div class="of-barra" id="of-barra">
-        <p id="of-totale">{de ? "Wähle mindestens ein Fach aus." : en ? "Choose at least one subject." : es ? 'Elige al menos una asignatura.' : 'Scegli almeno una materia.'}</p>
-        <button class="bottone-primario" type="button" id="of-paga" disabled>{de ? "Zur Kasse" : en ? "Go to checkout" : es ? 'Ir al pago' : 'Vai al pagamento'}</button>
+        <p id="of-totale">{fr ? "Choisis au moins une matière." : de ? "Wähle mindestens ein Fach aus." : en ? "Choose at least one subject." : es ? 'Elige al menos una asignatura.' : 'Scegli almeno una materia.'}</p>
+        <button class="bottone-primario" type="button" id="of-paga" disabled>{fr ? "Passer au paiement" : de ? "Zur Kasse" : en ? "Go to checkout" : es ? 'Ir al pago' : 'Vai al pagamento'}</button>
       </div>
     </div>
   </div>
 
-  <script is:inline define:vars={{ SCONTI: SCONTI_PACCHETTI, es, en, de }}>
+  <script is:inline define:vars={{ SCONTI: SCONTI_PACCHETTI, es, en, de, fr }}>
     (async () => {
       const $ = (s) => document.querySelector(s);
       const stato = $('#of-stato');
-      const euro = (c) => (c / 100).toLocaleString(de ? "de-DE" : en ? "en-GB" : es ? 'es-ES' : 'it-IT', { style: 'currency', currency: 'EUR' });
+      const euro = (c) => (c / 100).toLocaleString(fr ? "fr-FR" : de ? "de-DE" : en ? "en-GB" : es ? 'es-ES' : 'it-IT', { style: 'currency', currency: 'EUR' });
       const scontoPacchetto = (n) => SCONTI.find((s) => n >= s.da)?.percentuale || 0;
       const rIo = await fetch('/api/io').catch(() => null);
       const io = rIo && rIo.ok ? await rIo.json() : null;
       if (!io) {
-        stato.innerHTML = de ? "Melde dich mit dem Konto an, das du bei der Registrierung erstellt hast, um deinen Rabatt zu sehen. <a class=\"bottone-primario\" href=\"/de/accedi?dopo=%2Fde%2Fofferta\">Anmelden</a>" : en ? "Sign in with the account you registered to see your discount. <a class=\"bottone-primario\" href=\"/en/accedi?dopo=%2Fen%2Fofferta\">Sign in</a>" : es
+        stato.innerHTML = fr ? "Connecte-toi au compte créé lors de ton inscription pour voir ta réduction. <a class=\"bottone-primario\" href=\"/fr/accedi?dopo=%2Ffr%2Fofferta\">Se connecter</a>" : de ? "Melde dich mit dem Konto an, das du bei der Registrierung erstellt hast, um deinen Rabatt zu sehen. <a class=\"bottone-primario\" href=\"/de/accedi?dopo=%2Fde%2Fofferta\">Anmelden</a>" : en ? "Sign in with the account you registered to see your discount. <a class=\"bottone-primario\" href=\"/en/accedi?dopo=%2Fen%2Fofferta\">Sign in</a>" : es
           ? 'Inicia sesión con la cuenta que usaste al registrarte para ver tu descuento. <a class="bottone-primario" href="/es/accedi?dopo=%2Fes%2Fofferta">Iniciar sesión</a>'
           : 'Accedi con l’account con cui ti sei iscritto per vedere il tuo sconto. <a class="bottone-primario" href="/accedi?dopo=%2Fofferta">Accedi</a>';
         return;
@@ -78,15 +78,15 @@ for (const m of materieL(lingua)) {
       const r = await fetch('/api/offerta-24h').catch(() => null);
       const d = r && r.ok ? await r.json() : {};
       if (!d.percentuale || !(d.scade > Date.now())) {
-        stato.innerHTML = de ? "Für dein Konto gibt es keine aktiven Angebote. Du hast dein Angebot möglicherweise schon genutzt oder es ist abgelaufen. <a href=\"/de\">Fächer ansehen</a>" : en ? "There are no active offers on your account. You may have used your offer or it may have expired. <a href=\"/en\">Browse subjects</a>" : es
+        stato.innerHTML = fr ? "Ton compte ne contient aucune offre active. Ton offre a peut-être déjà été utilisée ou a expiré. <a href=\"/fr\">Voir les matières</a>" : de ? "Für dein Konto gibt es keine aktiven Angebote. Du hast dein Angebot möglicherweise schon genutzt oder es ist abgelaufen. <a href=\"/de\">Fächer ansehen</a>" : en ? "There are no active offers on your account. You may have used your offer or it may have expired. <a href=\"/en\">Browse subjects</a>" : es
           ? 'No tienes ninguna oferta activa en tu cuenta. Es posible que ya la hayas utilizado o que haya caducado. <a href="/es">Ver las asignaturas</a>'
           : 'Nel tuo account non c’è un’offerta attiva: è già stata usata oppure è scaduta. <a href="/materie">Vai alle materie</a>';
         return;
       }
       const p = d.percentuale;
-      const senzaSconto = de ? "ohne Rabatt " : en ? "without discount " : es ? 'sin descuento ' : 'senza sconto ';
-      $('#of-titolo').textContent = de ? `Dein Rabatt von ${p} %` : en ? `Your ${p}% discount` : es ? `Tu descuento del ${p} %` : 'Il tuo sconto del ' + p + '%';
-      $('#of-perc').textContent = '−' + p + (de ? " %" : en ? "%" : es ? ' %' : '%');
+      const senzaSconto = fr ? "sans réduction " : de ? "ohne Rabatt " : en ? "without discount " : es ? 'sin descuento ' : 'senza sconto ';
+      $('#of-titolo').textContent = fr ? `Ta réduction de ${p} %` : de ? `Dein Rabatt von ${p} %` : en ? `Your ${p}% discount` : es ? `Tu descuento del ${p} %` : 'Il tuo sconto del ' + p + '%';
+      $('#of-perc').textContent = '−' + p + (fr ? "%" : de ? " %" : en ? "%" : es ? ' %' : '%');
       stato.hidden = true;
       $('#of-attiva').hidden = false;
 
@@ -105,18 +105,18 @@ for (const m of materieL(lingua)) {
       const aggiorna = () => {
         const s = scelte();
         paga.disabled = !s.length;
-        if (!s.length) { totale.textContent = de ? "Wähle mindestens ein Fach aus." : en ? "Choose at least one subject." : es ? 'Elige al menos una asignatura.' : 'Scegli almeno una materia.'; return; }
+        if (!s.length) { totale.textContent = fr ? "Choisis au moins une matière." : de ? "Wähle mindestens ein Fach aus." : en ? "Choose at least one subject." : es ? 'Elige al menos una asignatura.' : 'Scegli almeno una materia.'; return; }
         const cent = s.map((c) => Math.round(Number(c.dataset.prezzo) * 100));
         const pieno = cent.reduce((a, b) => a + b, 0), pk = s.length > 1 ? scontoPacchetto(s.length) : 0;
         const tot = p > pk ? Math.round(pieno * (100 - p) / 100) : cent.reduce((a, b) => a + Math.round(b * (100 - pk) / 100), 0);
-        const n = de ? (s.length === 1 ? '1 Fach' : s.length + ' Fächer') : en ? (s.length === 1 ? '1 subject' : s.length + ' subjects') : es ? (s.length === 1 ? '1 asignatura' : s.length + ' asignaturas') : (s.length === 1 ? '1 materia' : s.length + ' materie');
+        const n = fr ? (s.length === 1 ? "1 matière" : s.length + " matières") : de ? (s.length === 1 ? '1 Fach' : s.length + ' Fächer') : en ? (s.length === 1 ? '1 subject' : s.length + ' subjects') : es ? (s.length === 1 ? '1 asignatura' : s.length + ' asignaturas') : (s.length === 1 ? '1 materia' : s.length + ' materie');
         totale.innerHTML = n + ' · <b>' + euro(tot) + '</b> <small>' + senzaSconto + euro(pieno) + '</small>';
       };
       caselle.forEach((c) => c.addEventListener('change', aggiorna));
       paga.addEventListener('click', () => {
         const s = scelte().map((c) => c.value);
         if (!s.length) return;
-        location.assign((de ? "/de/acquisto?" : en ? "/en/acquisto?" : es ? '/es/acquisto?' : '/acquisto?') + new URLSearchParams(s.length === 1 ? { tipo: 'materia', slug: s[0] } : { tipo: 'materie', materie: s.join(',') }));
+        location.assign((fr ? "/fr/acquisto?" : de ? "/de/acquisto?" : en ? "/en/acquisto?" : es ? '/es/acquisto?' : '/acquisto?') + new URLSearchParams(s.length === 1 ? { tipo: 'materia', slug: s[0] } : { tipo: 'materie', materie: s.join(',') }));
       });
       aggiorna();
 

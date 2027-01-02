@@ -77,48 +77,48 @@ export function consensi(ar, idonei, ora = Date.now()) {
 
 // testi: quelli modificati dalla dashboard; gli originali stanno in TESTI_OFFERTA di worker/email-regole.mjs.
 export function componiOfferta24h(r, { percentuale, scade, link, disattiva, testi = {} }) {
-  const de = r.lingua === 'de', es = r.lingua === 'es', en = r.lingua === 'en', l = de ? 'de' : es ? 'es' : en ? 'en' : 'it';
+  const fr = r.lingua === 'fr', de = r.lingua === 'de', es = r.lingua === 'es', en = r.lingua === 'en', l = fr ? 'fr' : de ? 'de' : es ? 'es' : en ? 'en' : 'it';
   const mio = testi['offerta/' + l], { oggetto, testo } = mio || TESTI_OFFERTA[l];
   const nome = (r.nome || '').trim().split(/\s+/)[0];
-  const fino = de ? new Intl.DateTimeFormat('de-DE', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Europe/Rome' }).format(scade) + ' Uhr (Ortszeit in Italien)' : es
+  const fino = fr ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Europe/Rome' }).format(scade) + ' (heure de Rome)' : de ? new Intl.DateTimeFormat('de-DE', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Europe/Rome' }).format(scade) + ' Uhr (Ortszeit in Italien)' : es
     ? new Intl.DateTimeFormat('es-ES', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Europe/Rome' }).format(scade) + ' (hora de Italia)'
     : quando(scade, en);
   const dati = { nome, sconto: scontoScritto(percentuale, l) };
   const righe = paragrafi(testo, dati), subject = riempi(oggetto, dati);
   return componiEmail({
     lingua: l, subject,
-    titolo: mio ? subject : de ? `${percentuale} % Rabatt auf deinen Einkauf` : es ? `${percentuale} % de descuento en tu compra` : en ? percentuale + '% off your purchase' : 'Il ' + percentuale + '% sul tuo acquisto',
-    categoria: de ? 'Persönliches Angebot · 24 Stunden' : es ? 'Oferta personal · 24 horas' : en ? 'Personal offer · 24 hours' : 'Offerta riservata · 24 ore',
-    anteprima: de ? `Eine Nachricht von Carmine mit einem Rabatt, gültig bis ${fino}.` : es ? `Un mensaje de Carmine con un descuento válido hasta el ${fino}.`
+    titolo: mio ? subject : fr ? `${percentuale} % de réduction sur ton achat` : de ? `${percentuale} % Rabatt auf deinen Einkauf` : es ? `${percentuale} % de descuento en tu compra` : en ? percentuale + '% off your purchase' : 'Il ' + percentuale + '% sul tuo acquisto',
+    categoria: fr ? 'Offre personnelle · 24 heures' : de ? 'Persönliches Angebot · 24 Stunden' : es ? 'Oferta personal · 24 horas' : en ? 'Personal offer · 24 hours' : 'Offerta riservata · 24 ore',
+    anteprima: fr ? `Un message de Carmine avec une réduction valable jusqu’au ${fino}.` : de ? `Eine Nachricht von Carmine mit einem Rabatt, gültig bis ${fino}.` : es ? `Un mensaje de Carmine con un descuento válido hasta el ${fino}.`
       : en ? 'A message from Carmine, with a discount valid until ' + fino + '.'
       : 'Un messaggio di Carmine, con uno sconto valido fino a ' + fino + '.',
     bronzo: true,
     autore: {
       foto: SITO_EMAIL + '/email/carmine.jpg',
-      nome: en ? 'Carmine Tornincasa, Eng.' : 'Ing. Carmine Tornincasa',
-      ruolo: de ? 'Tausende Studierende und mehr als zehntausend Unterrichtsstunden' : es ? 'Miles de estudiantes y más de diez mil horas de clase'
+      nome: fr ? 'Carmine Tornincasa, ingénieur' : en ? 'Carmine Tornincasa, Eng.' : 'Ing. Carmine Tornincasa',
+      ruolo: fr ? 'Des milliers d’élèves et plus de dix mille heures de cours' : de ? 'Tausende Studierende und mehr als zehntausend Unterrichtsstunden' : es ? 'Miles de estudiantes y más de diez mil horas de clase'
         : en ? 'Thousands of students taught, more than ten thousand hours of lessons'
         : 'Migliaia di studenti seguiti, più di diecimila ore di lezione',
     },
     righe,
     biglietto: {
-      etichetta: de ? 'Dein Rabatt · 24 Stunden' : es ? 'Tu descuento · 24 horas' : en ? 'Your discount · 24 hours' : 'Il tuo sconto · 24 ore',
+      etichetta: fr ? 'Ta réduction · 24 heures' : de ? 'Dein Rabatt · 24 Stunden' : es ? 'Tu descuento · 24 horas' : en ? 'Your discount · 24 hours' : 'Il tuo sconto · 24 ore',
       valore: '−' + percentuale + '%',
-      sotto: de ? 'beim Kauf eines oder mehrerer Fächer' : es ? 'en la compra de una o varias asignaturas' : en ? 'on your purchase of one or more subjects' : 'sul tuo acquisto di una o più materie',
+      sotto: fr ? 'sur l’achat d’une ou de plusieurs matières' : de ? 'beim Kauf eines oder mehrerer Fächer' : es ? 'en la compra de una o varias asignaturas' : en ? 'on your purchase of one or more subjects' : 'sul tuo acquisto di una o più materie',
       timer: SITO_EMAIL + '/email/timer.gif?f=' + Math.round(scade) + '&t=verde',
-      nota: de ? 'Gültig bis ' + fino : es ? 'Válido hasta el ' + fino : en ? 'Valid until ' + fino : 'Valido fino a ' + fino,
-      pulsante: [de ? 'Fächer auswählen' : es ? 'Elegir asignaturas' : en ? 'Choose your subjects' : 'Scegli le materie', link],
+      nota: fr ? 'Valable jusqu’au ' + fino : de ? 'Gültig bis ' + fino : es ? 'Válido hasta el ' + fino : en ? 'Valid until ' + fino : 'Valido fino a ' + fino,
+      pulsante: [fr ? 'Choisir mes matières' : de ? 'Fächer auswählen' : es ? 'Elegir asignaturas' : en ? 'Choose your subjects' : 'Scegli le materie', link],
     },
     dopo: [
-      de ? 'Melde dich mit dem Konto an, das du bei der Registrierung erstellt hast. Der Rabatt wird beim Bezahlen automatisch abgezogen und gilt für einen einzigen Einkauf.' : es ? 'Inicia sesión con la cuenta que creaste y el descuento se aplicará automáticamente al pagar. Solo es válido para una compra.'
+      fr ? 'Connecte-toi avec le compte créé lors de ton inscription. La réduction s’applique automatiquement au paiement et n’est valable que pour un seul achat.' : de ? 'Melde dich mit dem Konto an, das du bei der Registrierung erstellt hast. Der Rabatt wird beim Bezahlen automatisch abgezogen und gilt für einen einzigen Einkauf.' : es ? 'Inicia sesión con la cuenta que creaste y el descuento se aplicará automáticamente al pagar. Solo es válido para una compra.'
         : en ? 'Sign in with the account you registered with and the discount is applied automatically at checkout, on a single purchase.'
         : 'Accedi con l’account con cui ti sei iscritto e lo sconto si applica da solo al pagamento, su un solo acquisto.',
     ],
     firma: 'Carmine',
-    motivo: de ? 'Du erhältst diese E-Mail, weil du ein Konto auf ripetizionidianalisi.com erstellt hast.' : es ? 'Recibes este correo porque has creado una cuenta en ripetizionidianalisi.com.'
+    motivo: fr ? 'Tu reçois cet e-mail parce que tu as créé un compte sur ripetizionidianalisi.com.' : de ? 'Du erhältst diese E-Mail, weil du ein Konto auf ripetizionidianalisi.com erstellt hast.' : es ? 'Recibes este correo porque has creado una cuenta en ripetizionidianalisi.com.'
       : en ? 'You are receiving this email because you created an account on ripetizionidianalisi.com.'
       : 'Ricevi questa email perché hai creato un account su ripetizionidianalisi.com.',
-    disattiva: [de ? 'Angebote abbestellen' : es ? 'Dejar de recibir ofertas' : en ? 'Do not send me offers' : 'Non ricevere altre offerte', disattiva],
+    disattiva: [fr ? 'Ne plus recevoir d’offres' : de ? 'Angebote abbestellen' : es ? 'Dejar de recibir ofertas' : en ? 'Do not send me offers' : 'Non ricevere altre offerte', disattiva],
   });
 }
 
@@ -132,7 +132,7 @@ export function percentualeValida(x) {
   return Number.isInteger(n) && n >= 5 && n <= 60 && Math.round(prezzoMinimo * (100 - n)) >= 50 ? n : null;
 }
 
-export const linkOfferta = (id, lingua) => SITO_EMAIL + '/offerta-email/tutte/' + id + (lingua === 'de' ? '?l=de' : lingua === 'es' ? '?l=es' : lingua === 'en' ? '?l=en' : '');
+export const linkOfferta = (id, lingua) => SITO_EMAIL + '/offerta-email/tutte/' + id + (lingua === 'fr' ? '?l=fr' : lingua === 'de' ? '?l=de' : lingua === 'es' ? '?l=es' : lingua === 'en' ? '?l=en' : '');
 
 async function anteprima(ar, c, firmaToken) {
   const percentuale = percentualeValida(c.percentuale);

@@ -6,12 +6,12 @@ import Base from '../layouts/Base.astro';
 import { link, type Lingua } from '../i18n';
 import { assoluto } from '../lib/seo';
 import { vociGlobali, iniziale, etichettaVoce, type VoceGlobale } from '../lib/voci-globali';
-import { ALIAS, ALIAS_EN, ALIAS_ES, ALIAS_DE } from '../data/alias-teoremi';
+import { ALIAS, ALIAS_EN, ALIAS_ES, ALIAS_DE, ALIAS_FR } from '../data/alias-teoremi';
 interface Props { lingua: Lingua; tipo: 'teoremi' | 'definizioni' }
 const { lingua, tipo } = Astro.props;
 const en = lingua === 'en';
 const es = lingua === 'es';
-const de = lingua === 'de';
+const de = lingua === 'de', fr = lingua === 'fr';
 const tutte = await vociGlobali(lingua);
 const voci = tutte.filter((v) => (tipo === 'definizioni') === (v.tipo === 'definizione'));
 // una riga per titolo (stessa chiave italiana), con le materie in cui compare
@@ -21,8 +21,8 @@ for (const v of voci) {
   r.voci.push(v);
   righe.set(v.chiave, r);
 }
-const alias = de ? ALIAS_DE : es ? ALIAS_ES : en ? ALIAS_EN : ALIAS;
-const titoliLocali = es || de ? new Set([...righe.values()].map((r) => r.titolo.toLowerCase())) : undefined;
+const alias = fr ? ALIAS_FR : de ? ALIAS_DE : es ? ALIAS_ES : en ? ALIAS_EN : ALIAS;
+const titoliLocali = es || de || fr ? new Set([...righe.values()].map((r) => r.titolo.toLowerCase())) : undefined;
 type Riga = { titolo: string; voci: VoceGlobale[]; rimando?: string };
 const elenco: Riga[] = [...righe.values()];
 if (tipo === 'teoremi') for (const [k, nomi] of Object.entries(alias)) {
@@ -37,7 +37,17 @@ for (const r of elenco) { const l = iniziale(r.titolo); lettere.set(l, [...(lett
 const nMaterie = new Set(voci.map((v) => v.materia)).size;
 const ambito = nMaterie === 1 ? 'una asignatura' : `${nMaterie} asignaturas`;
 const faecher = nMaterie === 1 ? 'einem Fach' : `${nMaterie} Fächern`;
-const t = de ? {
+const t = fr ? {
+  titolo: tipo === 'teoremi' ? "Tous les théorèmes" : "Toutes les définitions",
+  seo: tipo === 'teoremi' ? 'Théorèmes, démonstrations et exercices' : 'Définitions de mathématiques et de physique',
+  descr: tipo === 'teoremi'
+    ? `${righe.size} théorèmes et propositions issus de ${nMaterie} ${nMaterie === 1 ? 'matière' : 'matières'}, classés par ordre alphabétique. Chaque page contient l’énoncé, la démonstration et les exercices d’application.`
+    : `${righe.size} définitions issues de ${nMaterie} ${nMaterie === 1 ? 'matière' : 'matières'} de mathématiques et de physique, classées par ordre alphabétique. Chacune a sa propre page avec les exercices qui l’utilisent.`,
+  sopra: "Index", sommario: tipo === 'teoremi'
+    ? `${righe.size} théorèmes et propositions issus de ${nMaterie} ${nMaterie === 1 ? 'matière' : 'matières'}, classés par ordre alphabétique. Les autres noms d’un théorème renvoient à sa page. Si un résultat apparaît dans plusieurs matières, elles sont toutes indiquées.`
+    : `${righe.size} définitions issues de ${nMaterie} ${nMaterie === 1 ? 'matière' : 'matières'}, classées par ordre alphabétique. Si une définition apparaît dans plusieurs matières, elles sont toutes indiquées.`,
+  vedi: "voir", altro: tipo === 'teoremi' ? "Toutes les définitions" : "Tous les théorèmes", percorso: tipo === 'teoremi' ? "Théorèmes" : "Définitions",
+} : de ? {
   titolo: tipo === 'teoremi' ? 'Alle Sätze' : 'Alle Definitionen',
   seo: tipo === 'teoremi' ? 'Sätze, Beweise und Aufgaben im Überblick' : 'Definitionen aus Mathematik und Physik',
   descr: tipo === 'teoremi'

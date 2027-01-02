@@ -115,7 +115,7 @@ const cursos = Object.fromEntries(MATERIE_GRUPPI.map((m) => [m.titolo, MATERIE_D
 
   // Mantieni il frammento privato solo nel passaggio tra le versioni di questa pagina.
   if (t) document.querySelectorAll<HTMLAnchorElement>('a[data-lingua]').forEach((a) => {
-    if (a.origin === location.origin && ['/corsi-di-gruppo/la-tua-iscrizione', '/en/corsi-di-gruppo/la-tua-iscrizione', '/de/corsi-di-gruppo/la-tua-iscrizione', '/es/corsi-di-gruppo/la-tua-iscrizione'].includes(a.pathname)) a.hash = new URLSearchParams({ t }).toString();
+    if (a.origin === location.origin && ['/corsi-di-gruppo/la-tua-iscrizione', '/en/corsi-di-gruppo/la-tua-iscrizione', '/es/corsi-di-gruppo/la-tua-iscrizione', '/de/corsi-di-gruppo/la-tua-iscrizione', '/fr/corsi-di-gruppo/la-tua-iscrizione'].includes(a.pathname)) a.hash = new URLSearchParams({ t }).toString();
   });
 
   if (!t) $('sommario').textContent = 'Der Link ist unvollständig. Öffne den Link aus deiner Anmeldebestätigung erneut.';

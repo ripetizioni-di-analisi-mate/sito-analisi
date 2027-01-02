@@ -16,7 +16,7 @@ import { url } from '../lib/url';
 interface Props { lingua: Lingua; materia: string; usa?: boolean; pratica?: boolean }
 const { lingua, materia, usa = false, pratica = false } = Astro.props;
 const en = lingua === 'en';
-const de = lingua === 'de';
+const de = lingua === 'de', fr = lingua === 'fr';
 const es = lingua === 'es';
 const m = usa ? materiaUsa(materia)! : materiaL(lingua, materia);
 const semestreFiltro = materia.endsWith('-semestre-filtro');
@@ -38,11 +38,21 @@ const argomenti = datiArgomenti.filter(a => a.n > 0).map(a => ({ ...a, href: usa
   ? linkArgomentoUsa(materia, a.slug, 'esercizi') : link(lingua, `/${materia}/${a.slug}/esercizi`),
 }));
 // Gli esercizi selezionabili devono esistere anche nella lingua della simulazione.
-const tradotte = (en || es || de) && !usa ? new Set((await getCollection(de ? 'dafare_de' : es ? 'dafare_es' : 'dafare_en', (v) => v.id.startsWith(materia + '/'))).map((v) => v.id)) : undefined;
+const tradotte = (en || es || de || fr) && !usa ? new Set((await getCollection(fr ? "dafare_fr" : de ? 'dafare_de' : es ? 'dafare_es' : 'dafare_en', (v) => v.id.startsWith(materia + '/'))).map((v) => v.id)) : undefined;
 const pronta = !usa && argomenti.length > 0 && (!tradotte || dafare.filter((v) => v.id.startsWith(materia + '/')).every((v) => tradotte.has(v.id)));
 const hrefMateria = (section: string) => usa ? url(courseUrl(materia) + '/' + section) : link(lingua, `/${materia}/${section}`);
-const hrefSblocca = (es || de) && !m.prezzo ? link(lingua, `/accedi?nuovo=1&dopo=${encodeURIComponent(hrefMateria(pratica ? 'pratica' : 'simulazione'))}`) : hrefMateria('sblocca');
-const T = de ? {
+const hrefSblocca = (es || de || fr) && !m.prezzo ? link(lingua, `/accedi?nuovo=1&dopo=${encodeURIComponent(hrefMateria(pratica ? 'pratica' : 'simulazione'))}`) : hrefMateria('sblocca');
+const T = fr ? {
+  titolo: nomiProve.simulazione, sopra: nomiProve.ripasso,
+  sommario: `Cet examen blanc chronométré propose des exercices tirés au hasard de plusieurs chapitres du cours « ${m.titolo} ». Après avoir rendu ta copie, tu peux indiquer si chaque réponse est correcte, partiellement correcte ou incorrecte pour obtenir une note sur 30. L’accès complet au cours inclut les corrigés détaillés.`,
+  quanti: "Exercices", durata: "Durée", minuti: "minutes", argomenti: "Chapitres", tutti: "tous", nessuno: "aucun", inizia: "Commencer l’examen blanc",
+  consegna: "Rendre ma copie", rimasto: "Temps restant", scaduto: "Le temps est écoulé. Ta copie a été remise.", punti: "points",
+  esercizio: "Exercice", valuta: "Comment ça s’est passé ?", giusto: "Bonne réponse", parziale: "Partiellement correct", sbagliato: "Incorrect",
+  risultato: "Note", tempo: "Temps utilisé", nuova: "Nouvel examen blanc", soluzione: "Solution", riservata: "L’accès complet au cours inclut le corrigé détaillé.", sblocca: m.prezzo ? 'Débloquer le cours' : 'Créer un compte',
+  caricamento: "Préparation du sujet…", errore: "Impossible de charger les exercices. Recharge la page.", storico: "Examens blancs précédents", vota: "Évalue chaque exercice pour voir ta note.", conferma: "Veux-tu rendre ta copie maintenant ?",
+  originale: "Ouvrir cet exercice dans le cours",
+  confronto: "Ta note est supérieure à celles obtenues dans § des # examens blancs terminés dans cette matière.",
+} : de ? {
   titolo: nomiProve.simulazione, sopra: nomiProve.ripasso,
   sommario: `Die Probeprüfung für „${m.titolo}“ enthält zufällig ausgewählte Aufgaben zu verschiedenen Themen. Nach der Abgabe siehst du die Lösungen, wenn du den Kurs freigeschaltet hast. Bewerte jede Aufgabe als richtig, teilweise richtig oder falsch. Insgesamt sind 30 Punkte möglich.`,
   quanti: 'Aufgaben', durata: 'Dauer', minuti: 'Minuten', argomenti: 'Themen', tutti: 'alle', nessuno: 'keine', inizia: 'Probeprüfung starten',
@@ -83,13 +93,26 @@ const T = de ? {
   originale: 'Apri l’esercizio nella materia',
   confronto: 'Il tuo punteggio è più alto del § delle simulazioni di questa materia valutate sul sito (# simulazioni).',
 };
-if (superiori && !es && !de) {
+if (superiori && !es && !de && !fr) {
   T.sommario = en ? `A timed class test with exercises from different topics of ${m.titolo}, chosen at random among the practice exercises. At the end the solutions appear (for those who have unlocked the subject) and you mark each exercise as correct, partly correct or wrong: the score is out of 30.` : `Una verifica in classe a tempo con esercizi di argomenti diversi di ${m.titolo}, scelti a caso tra gli esercizi da fare. Alla consegna compaiono le soluzioni (per chi ha sbloccato la materia) e ogni esercizio si valuta come corretto, parziale o sbagliato: il punteggio è su 30.`;
   T.inizia = en ? 'Start the class test' : 'Inizia la verifica';
   T.nuova = en ? 'New class test simulation' : 'Nuova simulazione di verifica';
   T.storico = en ? 'Previous class test simulations' : 'Simulazioni di verifiche precedenti';
 }
-if (de && (semestreFiltro || pratica)) {
+if (fr && (semestreFiltro || pratica)) {
+  if (pratica) T.titolo = 'Entraînement personnalisé';
+  T.sommario = `Choisis des chapitres du cours « ${m.titolo} » et résous les exercices en temps limité. Après avoir rendu ta copie, tu peux consulter les corrigés disponibles et évaluer tes réponses. Le score t’aide à orienter tes révisions.`;
+  T.inizia = 'Commencer l’entraînement';
+  T.nuova = 'Nouvel entraînement';
+  T.storico = 'Entraînements précédents';
+  T.confronto = 'Ton score est supérieur à ceux obtenus dans § des # entraînements terminés dans cette matière.';
+} else if (fr && /^(fisica|matematica)-superiori-/.test(materia)) {
+  T.sommario = T.sommario.replace('Cet examen blanc', 'Ce contrôle blanc');
+  T.inizia = 'Commencer le contrôle blanc';
+  T.nuova = 'Nouveau contrôle blanc';
+  T.storico = 'Contrôles blancs précédents';
+  T.confronto = T.confronto.replace('examens blancs', 'contrôles blancs');
+} else if (de && (semestreFiltro || pratica)) {
   if (pratica) T.titolo = 'Individuell zusammengestellte Übungen';
   T.sommario = `Wähle Themen aus „${m.titolo}“ und bearbeite die Aufgaben mit Zeitlimit. Nach der Abgabe kannst du die verfügbaren Lösungen einsehen und deine Antworten bewerten. Die Punktzahl dient der Selbsteinschätzung.`;
   T.inizia = 'Übung starten';
@@ -114,7 +137,7 @@ if (de && (semestreFiltro || pratica)) {
   T.inizia = en ? 'Start practice' : 'Inizia l’allenamento';
   T.nuova = en ? 'New practice paper' : 'Nuovo allenamento';
 }
-if (pratica && !de) {
+if (pratica && !de && !fr) {
   T.titolo = es ? 'Práctica personalizada con ejercicios' : 'Custom exercise practice';
   T.sommario = es
     ? `Elige los temas de ${m.titolo} y resuelve una selección de ejercicios con límite de tiempo. Al finalizar, podrás consultar las soluciones disponibles y evaluar tus respuestas.`
@@ -131,10 +154,10 @@ if (pratica && !de) {
     <h1>{T.titolo}</h1>
     <p class="sommario">{T.sommario}</p>
     {semestreFiltro && materia !== 'matematica-semestre-filtro' && <NotaSemestreFiltro lingua={lingua} materia={materia} />}
-    {materia === 'matematica-semestre-filtro' && <p>{de ? 'Mathematikübungen zur Vorbereitung auf das italienische Auswahlsemester.' : es ? 'Ejercicios de matemáticas para preparar el semestre de selección.' : en ? 'A preparatory mathematics practice paper for the filter semester.' : 'Compito di matematica preparatoria per il semestre filtro.'}</p>}
+    {materia === 'matematica-semestre-filtro' && <p>{fr ? "Un sujet d’entraînement en mathématiques pour préparer le semestre de sélection." : de ? 'Mathematikübungen zur Vorbereitung auf das italienische Auswahlsemester.' : es ? 'Ejercicios de matemáticas para preparar el semestre de selección.' : en ? 'A preparatory mathematics practice paper for the filter semester.' : 'Compito di matematica preparatoria per il semestre filtro.'}</p>}
 
-    {(en || es || de) && !usa && ['tolc-i', 'tolc-s', 'tolc-e', 'tiec', 'test-bocconi', 'logica-concorsi', 'matematica-concorsi'].includes(materia) &&
-      <p><a href={hrefMateria('simulazione')}>{de ? 'Vollständigen Probetest öffnen' : es ? 'Abrir el simulacro completo' : 'Open the full mock test'}</a></p>}
+    {(en || es || de || fr) && !usa && ['tolc-i', 'tolc-s', 'tolc-e', 'tiec', 'test-bocconi', 'logica-concorsi', 'matematica-concorsi'].includes(materia) &&
+      <p><a href={hrefMateria('simulazione')}>{fr ? 'Ouvrir l’examen blanc complet' : de ? 'Vollständigen Probetest öffnen' : es ? 'Abrir el simulacro completo' : 'Open the full mock test'}</a></p>}
     <form class="sim-impostazioni">
       <div class="sim-scelte">
         <label>{T.quanti}
@@ -165,14 +188,14 @@ if (pratica && !de) {
         <p class="sim-voto"></p>
         <p class="sim-nota"></p>
         <p class="sim-confronto" hidden></p>
-        <p><a class="bottone-secondario" href={hrefMateria(de && pratica ? 'pratica' : 'simulazione')}>{T.nuova}</a></p>
+        <p><a class="bottone-secondario" href={hrefMateria(pratica ? 'pratica' : 'simulazione')}>{T.nuova}</a></p>
       </div>
     </div>
   </div>
   <slot />
   {pronta && <details>
-    <summary>{de ? 'Übungsaufgaben zur Vorbereitung nach Thema' : es ? 'Ejercicios para preparar el simulacro' : en ? 'Practice by topic before the mock exam' : 'Esercizi per preparare la simulazione'}</summary>
-    <ul>{argomenti.map((a) => <li><a href={a.href}>{a.titolo}</a> · {a.n} {de ? 'Aufgaben' : es ? 'ejercicios' : en ? 'exercises' : 'esercizi'}</li>)}</ul>
+    <summary>{fr ? "Entraîne-toi par thème avant l’examen blanc" : de ? 'Übungsaufgaben zur Vorbereitung nach Thema' : es ? 'Ejercicios para preparar el simulacro' : en ? 'Practice by topic before the mock exam' : 'Esercizi per preparare la simulazione'}</summary>
+    <ul>{argomenti.map((a) => <li><a href={a.href}>{a.titolo}</a> · {a.n} {fr ? "exercices" : de ? 'Aufgaben' : es ? 'ejercicios' : en ? 'exercises' : 'esercizi'}</li>)}</ul>
   </details>}
 </Base>
 
@@ -182,7 +205,7 @@ if (pratica && !de) {
   const argomenti: { slug: string; titolo: string; breve: string; n: number; href: string }[] = JSON.parse(radice.dataset.argomenti!);
   const { materia, sblocca } = radice.dataset as { materia: string; sblocca: string };
   const en = document.documentElement.lang === 'en';
-  const de = document.documentElement.lang === 'de';
+  const de = document.documentElement.lang === 'de', fr = document.documentElement.lang === 'fr';
   const es = document.documentElement.lang === 'es';
   const form = radice.querySelector<HTMLFormElement>('.sim-impostazioni')!;
   const compito = radice.querySelector<HTMLElement>('.sim-compito')!;
@@ -191,7 +214,7 @@ if (pratica && !de) {
   const consegnaB = radice.querySelector<HTMLButtonElement>('.sim-consegna')!;
   const esitoEl = radice.querySelector<HTMLElement>('.sim-esito')!;
   const CHIAVE = `simulazioni-${materia}`;
-  const num = (x: number) => x.toLocaleString(de ? 'de-DE' : es ? 'es-ES' : en ? 'en-US' : 'it-IT', { maximumFractionDigits: 1 });
+  const num = (x: number) => x.toLocaleString(fr ? "fr-FR" : de ? 'de-DE' : es ? 'es-ES' : en ? 'en-US' : 'it-IT', { maximumFractionDigits: 1 });
   const mescola = <X,>(a: X[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
   // Simulazioni già fatte (solo in questo browser).
@@ -202,7 +225,7 @@ if (pratica && !de) {
     const box = radice.querySelector<HTMLElement>('.sim-storico')!;
     box.hidden = false;
     box.querySelector('ol')!.innerHTML = storico.slice(-5).reverse().map((v) =>
-      `<li>${new Date(v.quando).toLocaleDateString(de ? 'de-DE' : es ? 'es-ES' : en ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'short' })} · <strong>${num(v.voto)}/30</strong> · ${v.n} ${de ? 'Aufgaben' : es ? 'ejercicios' : en ? 'exercises' : 'esercizi'} · ${v.minuti} min</li>`).join('');
+      `<li>${new Date(v.quando).toLocaleDateString(fr ? "fr-FR" : de ? 'de-DE' : es ? 'es-ES' : en ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'short' })} · <strong>${num(v.voto)}/30</strong> · ${v.n} ${fr ? "exercices" : de ? 'Aufgaben' : es ? 'ejercicios' : en ? 'exercises' : 'esercizi'} · ${v.minuti} min</li>`).join('');
   }
 
   form.querySelector('[data-tutti]')!.addEventListener('click', () => form.querySelectorAll<HTMLInputElement>('input[name=arg]').forEach((x) => { x.checked = true; }));
@@ -335,7 +358,7 @@ if (pratica && !de) {
         const d = r && r.ok ? await r.json().catch(() => null) : null;
         const c = radice.querySelector<HTMLElement>('.sim-confronto')!;
         if (d?.percentile === undefined) { c.hidden = true; return; }
-        c.innerHTML = T.confronto.replace('§', `<strong>${d.percentile}${de || es ? '&nbsp;' : ''}%</strong>`).replace('#', d.confronto.toLocaleString(de ? 'de-DE' : es ? 'es-ES' : en ? 'en-US' : 'it-IT'));
+        c.innerHTML = T.confronto.replace('§', `<strong>${d.percentile}${de || es || fr ? '&nbsp;' : ''}%</strong>`).replace('#', d.confronto.toLocaleString(fr ? "fr-FR" : de ? 'de-DE' : es ? 'es-ES' : en ? 'en-US' : 'it-IT'));
         c.hidden = false;
       }, 600);
     };

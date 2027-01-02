@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { materiaL } from '../../../i18n';
+import { FORMULARI_FR, pdfFormulario } from '../../../data/formulari';
+import { SITO, assoluto } from '../../../lib/seo';
+
+export async function getStaticPaths() {
+  const voci = await getCollection('formulari_fr');
+  return voci.filter((v) => FORMULARI_FR.includes(v.id)).map((v) => ({ params: { materia: v.id }, props: { voce: v } }));
+}
+const { voce } = Astro.props;
+const slug = voce.id;
+const m = materiaL('fr', slug);
+const { Content, headings } = await render(voce);
+const sezioni = headings.filter((h) => h.depth === 2);
+const pdf = pdfFormulario(slug, 'fr');
+const indirizzo = `/fr/formulari/${slug}`;
+const tradotti = new Set((await getCollection('formulari_fr')).map((v) => v.id));
+const altri = FORMULARI_FR.filter((x) => x !== slug && tradotti.has(x)).map((x) => ({ slug: x, titolo: materiaL('fr', x).titolo }));
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: voce.data.titolo,
+  description: voce.data.descrizione,
+  inLanguage: 'fr',
+  // gratis con un account: agli ospiti le prime sezioni (src/data/con-account.mjs)
+  isAccessibleForFree: false,
+  hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.contenuto-riservato' },
+  learningResourceType: 'Formulaire',
+  educationalLevel: 'Enseignement supérieur',
+  about: m.titolo,
+  url: assoluto(indirizzo),
+  author: { '@type': 'Person', name: 'Carmine Tornincasa', url: assoluto('/fr/chi-sono') },
+  publisher: { '@type': 'Organization', name: 'Ripetizioni di Analisi', url: SITO },
+  encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: assoluto(pdf) },
+}];
+---
+<Base titolo={voce.data.titolo} descrizione={voce.data.descrizione} lingua="fr" percorso={[{ titolo: 'Formulaires', href: '/fr/formulari' }, { titolo: m.titolo }]} seo={{ titolo: `${voce.data.titolo} (PDF gratuit)`, schema }}>
+  <div class="formulario" style={`--accento: ${m.colore}`}>
+    <p class="sopratitolo">Formulaire gratuit</p>
+    <h1>{voce.data.titolo}</h1>
+    <p class="sommario">{voce.data.sommario}</p>
+
+    <div class="scarica-formulario" id="scarica">
+      <p class="scarica-testo solo-ospiti">Les premières sections sont en libre accès. Avec un compte gratuit, tu peux consulter le formulaire complet et télécharger le PDF prêt à imprimer.</p>
+      <p class="scarica-testo solo-collegati">Ton compte te permet de consulter le formulaire complet et de télécharger le PDF prêt à imprimer.</p>
+      <a class="bottone-primario scarica-pdf solo-collegati" href={pdf} download>Télécharger le PDF</a>
+      <a class="bottone-primario scarica-pdf solo-ospiti" href={`/fr/accedi?nuovo=1&dopo=${encodeURIComponent(indirizzo + '#scarica')}`}>Créer un compte gratuit et télécharger le PDF</a>
+      <p class="nota-accesso solo-ospiti">Tu as déjà un compte ? <a href={`/fr/accedi?dopo=${encodeURIComponent(indirizzo + '#scarica')}`}>Se connecter</a></p>
+    </div>
+
+    <nav class="indice-formulario" aria-label="Sections du formulaire">
+      <ol>{sezioni.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+    </nav>
+
+    <div class="testo-studio testo-formulario">
+      <Content />
+    </div>
+
+    <aside class="formulario-fine">
+      <p>Retrouve le cours complet, les démonstrations et les exemples résolus pas à pas dans <a href={`/fr/${slug}`}>{m.titolo}</a>.</p>
+      {altri.length > 0 && <p>Autres formulaires · {altri.map((a, i) => <>{i > 0 && ' · '}<a href={`/fr/formulari/${a.slug}`}>{a.titolo}</a></>)}.</p>}
+    </aside>
+  </div>
+</Base>

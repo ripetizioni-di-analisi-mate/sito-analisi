@@ -1,9 +1,18 @@
 ---
-interface Props { lingua: 'it' | 'en' | 'es' | 'de' }
+interface Props { lingua: 'it' | 'en' | 'es' | 'de' | 'fr' }
 const { lingua } = Astro.props;
 ---
 <details class="programma-analisi">
-  {lingua === 'de' ? <>
+  {lingua === 'fr' ? <>
+    <summary>Quels chapitres réviser pour l’Analyse III ou l’analyse complexe ?</summary>
+    <p>Les programmes varient selon l’université et le cursus. Compare le programme de ton examen aux modules ci-dessous.</p>
+    <ul>
+      <li><strong>Analyse complexe</strong> traite des notions suivantes <a href="/fr/analisi-3/funzioni-complesse/teoria">les fonctions holomorphes et les logarithmes</a>, puis <a href="/fr/analisi-3/integrali-complessi-e-residui/teoria">les intégrales curvilignes, la formule intégrale de Cauchy, les séries de Laurent et les résidus</a>.</li>
+      <li><strong>Analyse de Fourier et méthodes mathématiques</strong> traite des suites et séries de fonctions, des séries et transformées de Fourier, des transformées de Laplace et des équations aux dérivées partielles.</li>
+      <li><strong>Analyse réelle et fonctionnelle</strong> traite de la mesure et de l’intégration de Lebesgue, des espaces Lᵖ, de Hilbert et de Banach, ainsi que des opérateurs.</li>
+    </ul>
+    <p>Les trois chapitres sur les suites et séries de fonctions, les séries entières et les séries de Fourier sont communs à l’Analyse II et à l’Analyse III. <a href="/fr/analisi-2">Programme d’Analyse II</a> présente les autres chapitres d’analyse à plusieurs variables.</p>
+  </> : lingua === 'de' ? <>
     <summary>Welche Kapitel brauche ich für Analysis III oder Funktionentheorie?</summary>
     <p>Der Prüfungsstoff hängt von der Hochschule und dem Studiengang ab. Vergleiche die Themen deiner Prüfung mit diesen drei Bereichen.</p>
     <ul>

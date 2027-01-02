@@ -17,7 +17,7 @@ with sync_playwright() as p:
     except Exception: b=p.chromium.launch(executable_path=chrome, args=['--no-sandbox'])
     pg=b.new_page()
     lingua = os.environ.get('LINGUA', 'it')
-    pagina, di = {'it': ('pagina', 'di'), 'en': ('page', 'of'), 'es': ('página', 'de'), 'de': ('Seite', 'von')}[lingua]
+    pagina, di = {'it': ('pagina', 'di'), 'en': ('page', 'of'), 'es': ('página', 'de'), 'de': ('Seite', 'von'), 'fr': ('page', 'sur')}[lingua]
     prefisso = '' if lingua == 'it' else lingua + '/'
     cartella = 'public/pdf/formulari/' + prefisso
     os.makedirs(cartella, exist_ok=True)
@@ -26,7 +26,7 @@ with sync_playwright() as p:
         if not risposta.ok or not pg.locator('.stampa .blocco-formula').count() or pg.locator('.katex-error').count():
             raise ValueError(f'Pagina di stampa non valida: {m} ({lingua})')
         pg.emulate_media(media='print')
-        if lingua in ('es', 'de'):
+        if lingua in ('es', 'de', 'fr'):
             # Link pubblici e formule leggibili entro la larghezza utile del foglio A4.
             pg.add_style_tag(content='@media print { .stampa { max-width: 182mm; } .stampa h2, .stampa h2 + p { break-after: avoid; } }')
             pg.evaluate("""async () => {
@@ -41,6 +41,12 @@ with sync_playwright() as p:
                     const ratio = (eq.clientWidth - 4) / tex.getBoundingClientRect().width;
                     tex.style.width = '';
                     if (ratio < 1) tex.style.fontSize = (parseFloat(getComputedStyle(tex).fontSize) * ratio) + 'px';
+                    // Le tabelle di KaTeX conservano spazi fissi fra le colonne.
+                    // Misura di nuovo la riga composta prima di accettare la pagina.
+                    if (eq.scrollWidth > eq.clientWidth + 2 && tex.getBoundingClientRect().width) {
+                        const correttivo = (eq.clientWidth - 8) / eq.scrollWidth;
+                        tex.style.fontSize = (parseFloat(getComputedStyle(tex).fontSize) * correttivo) + 'px';
+                    }
                     if (eq.scrollWidth > eq.clientWidth + 2) throw Error('Formula troppo larga: ' + eq.dataset.tex);
                 }
             }""")

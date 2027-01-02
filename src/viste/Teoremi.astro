@@ -11,7 +11,7 @@ interface Props { lingua: Lingua; materia: string }
 const { lingua, materia } = Astro.props;
 const en = lingua === 'en';
 const es = lingua === 'es';
-const de = lingua === 'de';
+const de = lingua === 'de', fr = lingua === 'fr';
 const m = materiaL(lingua, materia);
 const senzaInglese = !en && materia.endsWith('-semestre-filtro') && !(await getCollection('teoria_en')).some((v) => v.id.startsWith(`${materia}/`));
 const indice = await indiceAnalitico(lingua, materia, m.argomenti.map((a) => a.slug));
@@ -19,11 +19,11 @@ const tutte = indice.flatMap((a) => a.voci);
 const nDef = tutte.filter((v) => v.tipo === 'definizione').length;
 const nTeo = tutte.length - nDef;
 // Nella descrizione per Google i teoremi con un nome proprio (Teorema di …, Criterio di …) vengono prima.
-const nominato = (t: string) => de ? /(?:satz|regel|formel|kriterium|lemma) (?:von|nach) |scher? (?:Satz|Regel|Formel)|sche[rs]? (?:Satz|Regel|Formel|Kriterium)/i.test(t) : es ? /^(Teorema|Criterio|Lema|Fórmula|Regla)\b.*\b(de|del)\s+[A-ZÀ-Ü]/.test(t) : /^(Teorema|Criterio|Lemma|Formula|Regola|Theorem|Test|Rule)\b.*\b(di|del|della|dei|degli|of)\s+[A-ZÀ-Ü]/.test(t) || /'s (theorem|test|rule|formula|criterion)/i.test(t);
-const teorema = (t: string) => de ? /satz\b/i.test(t) : es ? /^Teorema de/.test(t) : /^Teorema di|theorem$/i.test(t);
+const nominato = (t: string) => fr ? /^(?:Théorème|Règle|Formule|Critère|Lemme|Inégalité|Principe)\b.*(?:\bde\s+|\bd[’'])[A-ZÀ-Ü]/.test(t) : de ? /(?:satz|regel|formel|kriterium|lemma) (?:von|nach) |scher? (?:Satz|Regel|Formel)|sche[rs]? (?:Satz|Regel|Formel|Kriterium)/i.test(t) : es ? /^(Teorema|Criterio|Lema|Fórmula|Regla)\b.*\b(de|del)\s+[A-ZÀ-Ü]/.test(t) : /^(Teorema|Criterio|Lemma|Formula|Regola|Theorem|Test|Rule)\b.*\b(di|del|della|dei|degli|of)\s+[A-ZÀ-Ü]/.test(t) || /'s (theorem|test|rule|formula|criterion)/i.test(t);
+const teorema = (t: string) => fr ? /^Théorème\b/i.test(t) : de ? /satz\b/i.test(t) : es ? /^Teorema de/.test(t) : /^Teorema di|theorem$/i.test(t);
 const primi = [...tutte.filter((v) => v.tipo !== 'definizione' && nominato(v.titolo) && teorema(v.titolo)), ...tutte.filter((v) => v.tipo !== 'definizione' && nominato(v.titolo)), ...tutte.filter((v) => v.tipo !== 'definizione')].map((v) => v.titolo).filter((x, i, a) => a.indexOf(x) === i);
 const haAltra = (await indiceAnalitico(en ? 'it' : 'en', materia, m.argomenti.map((a) => a.slug))).length > 0;
-const ETICHETTA = de
+const ETICHETTA = fr ? { definizione: 'Définition', teorema: "Théorème", proposizione: "Proposition" } : de
   ? { definizione: 'Definition', teorema: 'Satz', proposizione: 'Aussage' }
   : es
   ? { definizione: 'Definición', teorema: 'Teorema', proposizione: 'Proposición' }
@@ -32,7 +32,7 @@ const ETICHETTA = de
   : { definizione: 'Definizione', teorema: 'Teorema', proposizione: 'Proposizione' };
 // Ogni voce ha la sua pagina (/<materia>/<argomento>/teoria/<ancora>): enunciato, dimostrazione, esercizi che la usano.
 const href = (a: string, ancora?: string) => link(lingua, `/${materia}/${a}/teoria${ancora ? `/${ancora}` : ''}`);
-const sommario = de
+const sommario = fr ? `Les ${nDef} définitions et les ${nTeo} théorèmes du cours « ${m.titolo} », dans l’ordre des chapitres. Chaque notion a sa propre page avec énoncé, démonstration et exercices.` : de
   ? `Hier findest du ${nDef} Definitionen und ${nTeo} Sätze und Aussagen aus dem Kurs ${m.titolo}, nach Kapiteln geordnet. Jeder Eintrag führt zum vollständigen Text mit den zugehörigen Beweisen und Aufgaben.`
   : es
   ? `Las ${nDef} definiciones y los ${nTeo} teoremas de ${m.titolo}, en el orden de los temas. Cada entrada tiene su propia página con el enunciado, la demostración y los ejercicios en los que se aplica.`
@@ -42,7 +42,7 @@ const sommario = de
 // Elenco per i motori di ricerca: gli argomenti con le loro voci, come indice del corso.
 const schema = [{
   '@type': 'ItemList',
-  name: de ? `Sätze und Definitionen für ${m.titolo}` : es ? `Teoremas y definiciones de ${m.titolo}` : en ? `Definitions and theorems of ${m.titolo}` : `Teoremi e definizioni di ${m.titolo}`,
+  name: fr ? `Définitions et théorèmes du cours « ${m.titolo} »` : de ? `Sätze und Definitionen für ${m.titolo}` : es ? `Teoremas y definiciones de ${m.titolo}` : en ? `Definitions and theorems of ${m.titolo}` : `Teoremi e definizioni di ${m.titolo}`,
   numberOfItems: tutte.length,
   itemListElement: indice.flatMap((a) => a.voci).slice(0, 400).map((v, i) => ({ '@type': 'ListItem', position: i + 1, name: v.titolo,
     url: assoluto(href(indice.find((x) => x.voci.includes(v))!.argomento, v.ancora)) })),
@@ -51,19 +51,19 @@ const schema = [{
 }];
 ---
 <Base
-  titolo={de ? `Sätze und Definitionen · ${m.titolo}` : es ? `Teoremas y definiciones · ${m.titolo}` : en ? `Definitions and theorems · ${m.titolo}` : `Teoremi e definizioni · ${m.titolo}`}
+  titolo={fr ? `Définitions et théorèmes · ${m.titolo}` : de ? `Sätze und Definitionen · ${m.titolo}` : es ? `Teoremas y definiciones · ${m.titolo}` : en ? `Definitions and theorems · ${m.titolo}` : `Teoremi e definizioni · ${m.titolo}`}
   descrizione={SEO(lingua).teoremiDescr(m.titolo, nDef, nTeo, primi)}
   seo={{ titolo: SEO(lingua).teoremi(m.titolo, m.breve), schema, soloQuestaLingua: !haAltra, senzaInglese }}
-  percorso={[{ titolo: de ? 'Sätze und Definitionen' : es ? 'Teoremas y definiciones' : en ? 'Definitions and theorems' : 'Teoremi e definizioni' }]}
+  percorso={[{ titolo: fr ? "Définitions et théorèmes" : de ? 'Sätze und Definitionen' : es ? 'Teoremas y definiciones' : en ? 'Definitions and theorems' : 'Teoremi e definizioni' }]}
   materia={materia} lingua={lingua}
 >
-  <p class="sopratitolo">{de ? 'Fachregister' : es ? 'Índice analítico' : en ? 'Index' : 'Indice analitico'}</p>
-  <h1>{de ? `Sätze und Definitionen für ${m.titolo}` : es ? `Teoremas y definiciones de ${m.titolo}` : en ? `Definitions and theorems of ${m.titolo}` : `Teoremi e definizioni di ${m.titolo}`}</h1>
+  <p class="sopratitolo">{fr ? "Index" : de ? 'Fachregister' : es ? 'Índice analítico' : en ? 'Index' : 'Indice analitico'}</p>
+  <h1>{fr ? `Définitions et théorèmes du cours « ${m.titolo} »` : de ? `Sätze und Definitionen für ${m.titolo}` : es ? `Teoremas y definiciones de ${m.titolo}` : en ? `Definitions and theorems of ${m.titolo}` : `Teoremi e definizioni di ${m.titolo}`}</h1>
   <p class="sommario">{sommario}</p>
-  <nav class="indice-analitico-salti" aria-label={de ? 'Themen' : es ? 'Temas' : en ? 'Topics' : 'Argomenti'}>
+  <nav class="indice-analitico-salti" aria-label={fr ? "Chapitres" : de ? 'Themen' : es ? 'Temas' : en ? 'Topics' : 'Argomenti'}>
     {indice.map((a) => <a href={`#${a.argomento}`}>{argomentoL(lingua, materia, a.argomento).breve}</a>)}
   </nav>
-  <p class="voce-tutte"><a href={link(lingua, '/teoremi')}>{de ? 'Alle Sätze' : es ? 'Todos los teoremas del sitio' : en ? 'All the theorems on the site' : 'Tutti i teoremi del sito'} →</a> · <a href={link(lingua, '/definizioni')}>{de ? 'Alle Definitionen' : es ? 'Todas las definiciones' : en ? 'All the definitions' : 'Tutte le definizioni'} →</a></p>
+  <p class="voce-tutte"><a href={link(lingua, '/teoremi')}>{fr ? "Tous les théorèmes du site" : de ? 'Alle Sätze' : es ? 'Todos los teoremas del sitio' : en ? 'All the theorems on the site' : 'Tutti i teoremi del sito'} →</a> · <a href={link(lingua, '/definizioni')}>{fr ? "Toutes les définitions" : de ? 'Alle Definitionen' : es ? 'Todas las definiciones' : en ? 'All the definitions' : 'Tutte le definizioni'} →</a></p>
   {indice.map((a) => (
     <section class="indice-analitico" id={a.argomento}>
       <h2><a href={href(a.argomento)}>{argomentoL(lingua, materia, a.argomento).titolo}</a></h2>

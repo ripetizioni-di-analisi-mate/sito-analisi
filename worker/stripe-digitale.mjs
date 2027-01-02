@@ -3,6 +3,8 @@ import { riepilogoMaterie, riepilogoVideo, videoPosseduti, videoSovrapposti } fr
 import { materieProprie } from './demo.mjs';
 import { MATERIE_EN } from '../src/data/materie-en.ts';
 import { NOMI_PACCHETTI_EN, NOMI_VIDEO_EN } from '../src/data/offerte-en.mjs';
+import { MATERIE_FR } from '../src/data/materie-fr.ts';
+import { NOMI_PACCHETTI_FR, NOMI_VIDEO_FR } from '../src/data/offerte-fr.mjs';
 import { MATERIE_DE } from '../src/data/materie-de.ts';
 import { NOMI_PACCHETTI_DE, NOMI_VIDEO_DE } from '../src/data/offerte-de.mjs';
 import { MATERIE_ES } from '../src/data/materie-es.ts';
@@ -27,14 +29,25 @@ const errore = (msg, status) => risposta({ errore: msg }, status);
 const lista = (s) => [...new Set(s)];
 const parse = (r) => r && { ...r, ordine: JSON.parse(r.ordine) };
 const sovrapposti = (a, b) => a.some((k) => b.includes(k));
-const formatoEuro = (n, en, es = false, de = false) =>
-  new Intl.NumberFormat(de ? 'de-DE' : es ? 'es-ES' : en ? 'en-IE' : 'it-IT', { style: 'currency', currency: 'EUR' }).format(n / 100);
+const formatoEuro = (n, en, es = false, de = false, fr = false) =>
+  new Intl.NumberFormat(fr ? 'fr-FR' : de ? 'de-DE' : es ? 'es-ES' : en ? 'en-IE' : 'it-IT', { style: 'currency', currency: 'EUR' }).format(n / 100);
 
 // La lingua del contratto accettato resta in ordine.lingua. Le fatture e le notifiche
 // amministrative conservano i titoli del listino anche per gli acquisti in spagnolo e in tedesco.
-const linguaCliente = (q) => q.linguaInterfaccia === 'de' ? 'de' : q.linguaInterfaccia === 'es' ? 'es' : q.lingua;
-const prefissoCliente = (q) => linguaCliente(q) === 'de' ? '/de' : linguaCliente(q) === 'es' ? '/es' : q.lingua === 'en' ? '/en' : '';
+const linguaCliente = (q) => q.linguaInterfaccia === 'fr' ? 'fr' : q.linguaInterfaccia === 'de' ? 'de' : q.linguaInterfaccia === 'es' ? 'es' : q.lingua;
+const prefissoCliente = (q) => linguaCliente(q) === 'fr' ? '/fr' : linguaCliente(q) === 'de' ? '/de' : linguaCliente(q) === 'es' ? '/es' : q.lingua === 'en' ? '/en' : '';
 function descrizioneCliente(q) {
+  if (linguaCliente(q) === 'fr' && !q.regalo && Array.isArray(q.chiavi)) {
+    const prodotti = q.chiavi.map((chiave, i) => {
+      const nome = NOMI_VIDEO_FR[chiave.replace(/^video-/, '')];
+      if (chiave.startsWith('video-') && nome) return `Cours vidéo « ${nome} » (en italien)`;
+      return MATERIE_FR[chiave]?.[0] || q.prodotti[i];
+    });
+    const titolo = q.tipo === 'materie' ? `${prodotti.length} matières`
+      : q.tipo === 'video' ? `Pack de cours vidéo « ${NOMI_PACCHETTI_FR[q.selezione.pacchetto] || q.titolo} » (en italien)`
+      : prodotti[0] || q.titolo;
+    return { titolo, prodotti };
+  }
   if (linguaCliente(q) === 'de' && !q.regalo && Array.isArray(q.chiavi)) {
     const prodotti = q.chiavi.map((chiave, i) => {
       const nome = NOMI_VIDEO_DE[chiave.replace(/^video-/, '')];
@@ -417,7 +430,7 @@ export async function preventivoDigitale(c, io, h) {
     risorse: regalo ? risorse.map((k) => 'regalo:' + k) : risorse,
     ...(regalo ? { regalo: { abilitazioni } } : {}),
     lingua: en ? 'en' : 'it',
-    ...((c.lingua === 'de' || c.lingua === 'es') && !regalo ? { linguaInterfaccia: c.lingua } : {}),
+    ...((c.lingua === 'fr' || c.lingua === 'de' || c.lingua === 'es') && !regalo ? { linguaInterfaccia: c.lingua } : {}),
     selezione,
     codice,
   };
@@ -456,55 +469,57 @@ async function confermaOrdine(env, h, r) {
   const q = r.ordine,
     en = q.lingua === 'en',
     es = linguaCliente(q) === 'es',
+    fr = linguaCliente(q) === 'fr',
     de = linguaCliente(q) === 'de',
     pref = en ? '/en' : '';
   const { titolo, prodotti } = descrizioneCliente(q);
-  const paginaLegale = (path) => SITO_EMAIL + pref + path + (de || es ? '?lingua=it' : '');
+  const paginaLegale = (path) => SITO_EMAIL + pref + path + (fr || de || es ? '?lingua=it' : '');
   if (q.regalo) return confermaRegalo(env, h, r);
   if (q.tipo === 'materia' || q.tipo === 'materie')
     await h.dopoAcquistoMateria(env, h.aDO, SITO_EMAIL, { email: r.email, transazione: r.pagamento, sconto: q.sconto?.id });
   await avvisoAcquisto(env, r);
   const messaggio = componiEmail({
     lingua: linguaCliente(q),
-    subject: (de ? 'Kaufbestätigung · ' : es ? 'Confirmación de compra · ' : en ? 'Purchase confirmation · ' : 'Conferma di acquisto · ') + titolo,
-    categoria: de ? 'Digitaler Kauf' : es ? 'Compra digital' : en ? 'Digital purchase' : 'Acquisto digitale',
-    titolo: de ? 'Deine Zahlung ist bestätigt' : es ? 'Tu pago está confirmado' : en ? 'Your payment is confirmed' : 'Il tuo pagamento è confermato',
+    subject: (fr ? 'Confirmation d’achat · ' : de ? 'Kaufbestätigung · ' : es ? 'Confirmación de compra · ' : en ? 'Purchase confirmation · ' : 'Conferma di acquisto · ') + titolo,
+    categoria: fr ? 'Achat numérique' : de ? 'Digitaler Kauf' : es ? 'Compra digital' : en ? 'Digital purchase' : 'Acquisto digitale',
+    titolo: fr ? 'Ton paiement est confirmé' : de ? 'Deine Zahlung ist bestätigt' : es ? 'Tu pago está confirmado' : en ? 'Your payment is confirmed' : 'Il tuo pagamento è confermato',
     righe: [
-      de ? 'Du hast digitale Lernmaterialien bei Carmine Tornincasa gekauft. Dein Kauf ist jetzt in deinem Konto verfügbar.' : es ? 'Has comprado material de estudio digital de Carmine Tornincasa. Ya está disponible en tu cuenta.' : en
+      fr ? 'Tu as acheté des ressources pédagogiques numériques auprès de Carmine Tornincasa. Ton achat est désormais accessible depuis ton compte.' : de ? 'Du hast digitale Lernmaterialien bei Carmine Tornincasa gekauft. Dein Kauf ist jetzt in deinem Konto verfügbar.' : es ? 'Has comprado material de estudio digital de Carmine Tornincasa. Ya está disponible en tu cuenta.' : en
         ? 'You purchased digital study content from Carmine Tornincasa. Your order is available in your account.'
         : 'Hai acquistato da Carmine Tornincasa del materiale digitale di studio. Trovi il tuo acquisto nel tuo account.',
-      (de ? 'Bestellnummer: ' : es ? 'Número de pedido: ' : en ? 'Order number: ' : 'Numero d’ordine: ') + r.id,
-      (de ? 'Kaufdatum: ' : es ? 'Fecha de compra: ' : en ? 'Purchase date: ' : 'Data dell’acquisto: ') +
-        new Date(r.pagato).toLocaleString(de ? 'de-DE' : es ? 'es-ES' : en ? 'en-GB' : 'it-IT', { timeZone: 'Europe/Rome', timeZoneName: 'short' }),
-      (de ? 'Enthaltene Produkte: ' : es ? 'Productos incluidos: ' : en ? 'Included products: ' : 'Prodotti inclusi: ') + prodotti.join(', '),
+      (fr ? 'Numéro de commande : ' : de ? 'Bestellnummer: ' : es ? 'Número de pedido: ' : en ? 'Order number: ' : 'Numero d’ordine: ') + r.id,
+      (fr ? 'Date d’achat : ' : de ? 'Kaufdatum: ' : es ? 'Fecha de compra: ' : en ? 'Purchase date: ' : 'Data dell’acquisto: ') +
+        new Date(r.pagato).toLocaleString(fr ? 'fr-FR' : de ? 'de-DE' : es ? 'es-ES' : en ? 'en-GB' : 'it-IT', { timeZone: 'Europe/Rome', timeZoneName: 'short' }),
+      (fr ? 'Produits inclus : ' : de ? 'Enthaltene Produkte: ' : es ? 'Productos incluidos: ' : en ? 'Included products: ' : 'Prodotti inclusi: ') + prodotti.join(', '),
     ],
-    scheda: { etichetta: titolo, valore: formatoEuro(r.in_centesimi, en, es, de) },
+    scheda: { etichetta: titolo, valore: formatoEuro(r.in_centesimi, en, es, de, fr) },
     // Gli ordini fino al 22 novembre 2026 riportano la rinuncia al recesso accettata al pagamento.
     // Quelli successivi non la chiedono: l'email ricorda i 14 giorni per recedere.
     dopo: [
       ...(q.consensoFornitura
         ? [
-            de ? 'Vor der Zahlung hast du die Verkaufsbedingungen akzeptiert und die folgende Erklärung bestätigt. Deine gesetzlichen Rechte bei mangelhaften Inhalten bleiben bestehen.' : es ? 'Antes de pagar aceptaste las condiciones de venta y confirmaste la declaración que figura a continuación. Conservas tus derechos en caso de que el contenido sea defectuoso.' : en
+            fr ? 'Avant le paiement, tu as accepté les conditions de vente et confirmé la déclaration suivante. Tes droits légaux en cas de défaut de conformité des contenus restent inchangés.' : de ? 'Vor der Zahlung hast du die Verkaufsbedingungen akzeptiert und die folgende Erklärung bestätigt. Deine gesetzlichen Rechte bei mangelhaften Inhalten bleiben bestehen.' : es ? 'Antes de pagar aceptaste las condiciones de venta y confirmaste la declaración que figura a continuación. Conservas tus derechos en caso de que el contenido sea defectuoso.' : en
               ? 'Before payment you accepted the terms of sale and made the following declaration. Your statutory rights for defective content still apply.'
               : 'Prima del pagamento hai accettato le condizioni di vendita e confermato la dichiarazione riportata qui sotto. Restano validi i diritti per i contenuti difettosi.',
             q.consensoFornitura,
           ]
         : [
-            de ? 'Vor der Zahlung hast du die Verkaufsbedingungen akzeptiert. Du kannst den Vertrag innerhalb von 14 Tagen ab dem Kaufdatum ohne Angabe von Gründen widerrufen. Den Widerruf kannst du über die unten verlinkte Seite erklären. Deine gesetzlichen Rechte bei mangelhaften Inhalten bleiben bestehen.' : es ? 'Antes de pagar aceptaste las condiciones de venta. Dispones de 14 días desde la fecha de compra para desistir del contrato sin indicar el motivo. Puedes enviar la declaración de desistimiento desde la página enlazada a continuación. Conservas tus derechos en caso de que el contenido sea defectuoso.' : en
+            fr ? 'Avant le paiement, tu as accepté les conditions de vente. Tu peux te rétracter sans donner de motif dans les 14 jours suivant la date d’achat, en utilisant le lien ci-dessous. Tes droits légaux en cas de défaut de conformité des contenus restent inchangés.' : de ? 'Vor der Zahlung hast du die Verkaufsbedingungen akzeptiert. Du kannst den Vertrag innerhalb von 14 Tagen ab dem Kaufdatum ohne Angabe von Gründen widerrufen. Den Widerruf kannst du über die unten verlinkte Seite erklären. Deine gesetzlichen Rechte bei mangelhaften Inhalten bleiben bestehen.' : es ? 'Antes de pagar aceptaste las condiciones de venta. Dispones de 14 días desde la fecha de compra para desistir del contrato sin indicar el motivo. Puedes enviar la declaración de desistimiento desde la página enlazada a continuación. Conservas tus derechos en caso de que el contenido sea defectuoso.' : en
               ? 'Before payment you accepted the terms of sale. You have 14 days from the purchase date to withdraw from the contract without giving a reason. You can submit your withdrawal from the page linked below. Your statutory rights for defective content still apply.'
               : 'Prima del pagamento hai accettato le condizioni di vendita. Hai 14 giorni dalla data dell’acquisto per recedere dal contratto senza indicare il motivo. La dichiarazione di recesso si invia dalla pagina indicata qui sotto. Restano validi i diritti per i contenuti difettosi.',
           ]),
-      (de ? 'Fassung der Verkaufsbedingungen (auf Italienisch): ' : es ? 'Versión de las condiciones de venta (en italiano): ' : en ? 'Terms version: ' : 'Versione dei termini: ') + q.versioneCondizioni,
+      (fr ? 'Version des conditions de vente (en italien) : ' : de ? 'Fassung der Verkaufsbedingungen (auf Italienisch): ' : es ? 'Versión de las condiciones de venta (en italiano): ' : en ? 'Terms version: ' : 'Versione dei termini: ') + q.versioneCondizioni,
       paginaLegale('/termini'),
       paginaLegale('/rimborsi'),
       paginaLegale('/recesso'),
+      ...(fr ? ['Traduction française', SITO_EMAIL + '/fr/termini', SITO_EMAIL + '/fr/rimborsi', SITO_EMAIL + '/fr/recesso'] : []),
       ...(de ? ['Deutsche Übersetzung', SITO_EMAIL + '/de/termini', SITO_EMAIL + '/de/rimborsi', SITO_EMAIL + '/de/recesso'] : []),
       ...(es ? ['Traducción al español', SITO_EMAIL + '/es/termini', SITO_EMAIL + '/es/rimborsi', SITO_EMAIL + '/es/recesso'] : []),
       'Carmine Tornincasa · P. IVA 04779350612 · carminetornincasa98@gmail.com',
     ],
     pulsante: q.tipo === 'post'
-      ? ['Scarica i PDF dei post', SITO_EMAIL + PAGINA_POST]
-      : [de ? 'Zum Konto' : es ? 'Abrir mi cuenta' : en ? 'Open your account' : 'Apri il tuo account', SITO_EMAIL + prefissoCliente(q) + '/account'],
+      ? [fr ? 'Télécharger les PDF des publications' : 'Scarica i PDF dei post', SITO_EMAIL + PAGINA_POST]
+      : [fr ? 'Accéder à mon compte' : de ? 'Zum Konto' : es ? 'Abrir mi cuenta' : en ? 'Open your account' : 'Apri il tuo account', SITO_EMAIL + prefissoCliente(q) + '/account'],
   });
   messaggio.attachments = [allegatoContrattoDigitale(q.lingua, q.versioneCondizioni)];
   const esito = await inviaEmailResend(env, r.email, messaggio, 'conferma-digitale-' + r.id, 'acquisto-digitale');
@@ -757,6 +772,48 @@ const erroriEN = {
   'Pacchetto non disponibile.': 'This bundle is unavailable.',
   'Il prezzo del pacchetto deve essere aggiornato.': 'The bundle price needs to be updated.',
 };
+const erroriFR = {
+  'Controlla i dati di fatturazione inseriti.': 'Vérifie les informations de facturation.',
+  'Seleziona il Paese di residenza dell’intestatario.': 'Sélectionne le pays de résidence de la personne à qui la facture est adressée.',
+  'Completa nome, cognome, indirizzo e comune di residenza dell’intestatario.': 'Indique le prénom, le nom, l’adresse et la commune de résidence de la personne à qui la facture est adressée.',
+  'Il CAP italiano deve avere cinque cifre.': 'Un code postal italien doit comporter cinq chiffres.',
+  'Inserisci la sigla della provincia (due lettere).': 'Indique le code de la province (deux lettres).',
+  'Controlla il codice fiscale dell’intestatario della fattura.': 'Vérifie le code fiscal de la personne à qui la facture est adressée.',
+  'Ricarica la pagina per leggere le condizioni di vendita aggiornate.': 'Recharge la page pour lire les conditions de vente mises à jour.',
+  'Accetta le condizioni di vendita per continuare.': 'Accepte les conditions de vente pour continuer.',
+  'Il prezzo è cambiato. Aggiorna il riepilogo prima di pagare.': 'Le prix a changé. Actualise le récapitulatif avant de payer.',
+  'Hai già acquistato questo materiale.': 'Tu as déjà acheté ces ressources.',
+  'Hai già accesso a questo materiale. Controlla il tuo account prima di acquistare.': 'Tu as déjà accès à ces ressources. Vérifie ton compte avant de les acheter.',
+  'Il tuo account è cambiato. Aggiorna il riepilogo prima di pagare.': 'Ton compte a été modifié. Actualise le récapitulatif avant de payer.',
+  'Pagamento già aperto o limite di tentativi raggiunto. Riprova più tardi.': 'Un paiement est déjà en cours ou tu as atteint la limite de tentatives. Réessaie plus tard.',
+  'Hai già un pagamento aperto per questo acquisto o sconto. Puoi annullarlo prima di riprovare.': 'Un paiement est déjà en cours pour cet achat ou cette réduction. Tu peux l’annuler avant de réessayer.',
+  'Verifica lo stato del pagamento prima di riprovare.': 'Vérifie l’état du paiement avant de réessayer.',
+  'Pagamento temporaneamente non disponibile.': 'Le paiement est temporairement indisponible.',
+  'Non è stato possibile aprire il pagamento. Riprova tra poco.': 'Impossible d’ouvrir la page de paiement. Réessaie dans quelques instants.',
+  'Ordine non trovato.': 'Commande introuvable.',
+  'Sessione non valida.': 'Session non valide.',
+  'Verifica del pagamento in corso. Riprova.': 'Vérification du paiement en cours. Réessaie.',
+  'Sessione in preparazione. Riprova tra due minuti.': 'La page de paiement est en cours de préparation. Réessaie dans deux minutes.',
+  'Verifica il tuo ordine.': 'Vérifie ta commande.',
+  'Verifica il tuo ordine prima di riprovare.': 'Vérifie ta commande avant de réessayer.',
+  'Tutti i PDF dei post si scaricano gratis con un account.': 'Avec un compte, tu peux télécharger gratuitement tous les PDF des publications.',
+  'Richiesta non consentita.': 'Requête non autorisée.',
+  'Accedi al tuo account per continuare.': 'Connecte-toi à ton compte pour continuer.',
+  'Metodo non consentito.': 'Méthode non autorisée.',
+  'Formato non valido.': 'Format non valide.',
+  'Richiesta non valida.': 'Requête non valide.',
+  'Richiesta troppo grande.': 'Requête trop volumineuse.',
+  'Pagina non trovata.': 'Page introuvable.',
+  'Prodotto non acquistabile.': 'Ce produit n’est pas en vente.',
+  'Questo prodotto non si può regalare.': 'Ce produit ne peut pas être offert.',
+  'Con il tuo account scarichi già tutti i PDF dei post.': 'Ton compte te permet déjà de télécharger tous les PDF des publications.',
+  'Scegli un prodotto.': 'Choisis un produit.',
+  'Scegli almeno due materie diverse.': 'Choisis au moins deux matières différentes.',
+  'Una delle materie scelte non è acquistabile.': 'L’une des matières sélectionnées n’est pas en vente.',
+  'Scegli un pacchetto di videocorsi.': 'Choisis un pack de cours vidéo.',
+  'Pacchetto non disponibile.': 'Ce pack est indisponible.',
+  'Il prezzo del pacchetto deve essere aggiornato.': 'Le prix du pack doit être actualisé.',
+};
 const erroriDE = {
   'Controlla i dati di fatturazione inseriti.': 'Überprüfe deine Rechnungsdaten.',
   'Seleziona il Paese di residenza dell’intestatario.': 'Wähle das Wohnsitzland des Rechnungsempfängers aus.',
@@ -845,10 +902,11 @@ const erroriES = {
 export async function gestisciAcquisti(req, env, p, h) {
   const url = new URL(req.url),
     origine = url.origin;
+  let fr = url.searchParams.get('lingua') === 'fr';
   let de = url.searchParams.get('lingua') === 'de';
   let en = url.searchParams.get('lingua') === 'en';
   let es = url.searchParams.get('lingua') === 'es';
-  const messaggio = (s) => de ? (erroriDE[s] || 'Diese Bestellung ist nicht verfügbar. Überprüfe deine Auswahl und versuche es erneut.') : en ? (erroriEN[s] || 'This order is unavailable. Check your selection and try again.') : es ? (erroriES[s] || 'Este pedido no está disponible. Revisa tu selección e inténtalo de nuevo.') : s;
+  const messaggio = (s) => fr ? (erroriFR[s] || 'Cette commande est indisponible. Vérifie ta sélection et réessaie.') : de ? (erroriDE[s] || 'Diese Bestellung ist nicht verfügbar. Überprüfe deine Auswahl und versuche es erneut.') : en ? (erroriEN[s] || 'This order is unavailable. Check your selection and try again.') : es ? (erroriES[s] || 'Este pedido no está disponible. Revisa tu selección e inténtalo de nuevo.') : s;
   const errore = (s, stato) => risposta({ errore: messaggio(s) }, stato);
   if (
     req.method !== 'GET' &&
@@ -908,6 +966,7 @@ export async function gestisciAcquisti(req, env, p, h) {
     return errore('Richiesta non valida.', 400);
   }
   if (!c || typeof c !== 'object' || Array.isArray(c)) return errore('Richiesta non valida.', 400);
+  if (c.lingua === 'fr') fr = true;
   if (c.lingua === 'de') de = true;
   if (c.lingua === 'es') es = true;
   if (c.lingua === 'en') en = true;

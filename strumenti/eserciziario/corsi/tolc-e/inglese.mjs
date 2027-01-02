@@ -125,7 +125,7 @@ The stock is currently [being counted/been counted/be counted] by the staff.
 The smaller the batch, [the higher/higher than/the high] the unit cost.
 All offers must [be received/be receive/received] by Friday.
 This is one of [the safest/safest of/safer than] options available.
-By last June both sites [had been sold/had sold them/have being sold] at auction.
+By last June both sites [had been sold/had been sell/have being sold] at auction.
 The two estimates are almost [as high as/as higher than/highest as] ours.
 The goods should [have been insured/have be insured/had been insure] before dispatch.
 No other outlet sells as [much/many/few] coffee as this one.

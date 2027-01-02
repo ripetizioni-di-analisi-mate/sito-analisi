@@ -4,14 +4,19 @@
 //  - dove = 'indice': in cima all'indice laterale, su ogni pagina, voci scritte per esteso;
 //  - dove = 'testata': tasto «Lezioni» subito dopo il nome del sito (a sinistra),
 //    che apre il menu con le due voci.
-// Solo in italiano.
-interface Props { dove: 'indice' | 'testata' }
-const { dove } = Astro.props;
+import type { Lingua } from '../i18n';
+interface Props { dove: 'indice' | 'testata'; lingua?: Lingua }
+const { dove, lingua = 'it' } = Astro.props;
+const fr = lingua === 'fr';
+const titolo = fr ? 'Cours avec Carmine' : 'Lezioni con Carmine';
 const icone = {
   individuale: '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3M7 11.5h2M11 11.5h2M7 14.2h2"/></svg>',
   gruppo: '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.6"/><circle cx="13.6" cy="7.6" r="2.1"/><path d="M2.5 16.5c.6-2.6 2.3-4 4.5-4s3.9 1.4 4.5 4M12 12.6c.5-.2 1-.3 1.6-.3 1.9 0 3.3 1.2 3.9 3.6"/></svg>',
 };
-const voci = [
+const voci = fr ? [
+  { href: '/fr/prenota', icona: icone.individuale, titolo: 'Cours particuliers en italien', sotto: 'Choisis le jour et l’heure' },
+  { href: '/fr/corsi-di-gruppo', icona: icone.gruppo, titolo: 'Cours en groupe en italien', sotto: 'Inscriptions ouvertes' },
+] : [
   { href: '/prenota', icona: icone.individuale, titolo: 'Lezione individuale', sotto: 'Scegli giorno e ora' },
   { href: '/corsi-di-gruppo', icona: icone.gruppo, titolo: 'Corso di gruppo', sotto: 'Iscrizioni aperte' },
 ];
@@ -19,7 +24,7 @@ const qui = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '');
 ---
 {dove === 'indice' && (
   <div class="lezioni-indice">
-    <p class="indice-materia"><span>Lezioni con Carmine</span></p>
+    <p class="indice-materia"><span>{titolo}</span></p>
     <ol class="indice-materie">
       {voci.map((v) => (
         <li style="--colore-materia: var(--accento)">
@@ -34,7 +39,7 @@ const qui = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '');
 )}
 {dove === 'testata' && (
   <details class="lezioni-testata">
-    <summary aria-label="Lezioni con Carmine"><span class="lt-testo">Lezioni</span></summary>
+    <summary aria-label={titolo}><span class="lt-testo">{fr ? 'Cours' : 'Lezioni'}</span></summary>
     <div class="lt-menu">
       {voci.map((v) => (
         <a href={v.href} aria-current={qui.startsWith(v.href) ? 'page' : undefined}><span class="lezioni-icona" set:html={v.icona} /><span><strong>{v.titolo}</strong><small>{v.sotto}</small></span></a>

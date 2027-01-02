@@ -101,10 +101,15 @@ export function archivioPostvendita(o, p, c) {
 }
 
 async function notificheRecesso(env, x, aDO) {
-  const de = x.lingua_recesso === 'de', en = x.lingua_recesso === 'en', es = x.lingua_recesso === 'es', titolo = parse(x.ordine).titolo;
+  const fr = x.lingua_recesso === 'fr', de = x.lingua_recesso === 'de', en = x.lingua_recesso === 'en', es = x.lingua_recesso === 'es', titolo = parse(x.ordine).titolo;
   if (!x.conferma) {
-    const ora = de || es ? new Intl.DateTimeFormat(de ? 'de-DE' : 'es-ES', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Rome' }).format(new Date(x.inviato)) : dataOra(x.inviato,en);
-    const righe = de ? [
+    const ora = fr || de || es ? new Intl.DateTimeFormat(fr ? 'fr-FR' : de ? 'de-DE' : 'es-ES', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Rome' }).format(new Date(x.inviato)) : dataOra(x.inviato,en);
+    const righe = fr ? [
+      `Nous avons reçu ta déclaration de rétractation le ${ora} (heure de Rome).`,
+      `« Je soussigné(e), ${x.dichiarante}, déclare me rétracter du contrat portant sur ${titolo}. »`,
+      `Commande ${x.id}. Adresse de confirmation : ${x.recapito}.`,
+      'Nous te communiquerons la suite donnée à ta demande. Conserve cet e-mail.',
+    ] : de ? [
       `Deine Widerrufserklärung ist am ${ora} Uhr (Ortszeit Rom) eingegangen.`,
       `„Ich, ${x.dichiarante}, widerrufe hiermit meinen Vertrag über ${titolo}.“`,
       `Bestellung ${x.id}. Eingangsbestätigung an ${x.recapito}.`,
@@ -125,7 +130,7 @@ async function notificheRecesso(env, x, aDO) {
       `Ordine ${x.id}. Recapito per la conferma: ${x.recapito}.`,
       'Ti contatteremo per comunicarti l’esito. Conserva questa email.',
     ];
-    const msg = componiEmail({ subject: de ? 'Deine Widerrufserklärung ist eingegangen' : es ? 'Hemos recibido tu declaración de desistimiento' : en ? 'Your withdrawal declaration was received' : 'Abbiamo ricevuto la tua dichiarazione di recesso', lingua:x.lingua_recesso, righe });
+    const msg = componiEmail({ subject: fr ? 'Nous avons reçu ta déclaration de rétractation' : de ? 'Deine Widerrufserklärung ist eingegangen' : es ? 'Hemos recibido tu declaración de desistimiento' : en ? 'Your withdrawal declaration was received' : 'Abbiamo ricevuto la tua dichiarazione di recesso', lingua:x.lingua_recesso, righe });
     if ((await inviaEmailResend(env,x.recapito,msg,'recesso-cliente-'+x.id,'recesso')).ok) await aDO(env,'/postvendita-email-ok',{id:x.id,tipo:'cliente'});
   }
   if (!x.avviso) {
@@ -207,19 +212,19 @@ export async function gestisciPostvendita(req,env,p,h) {
   }
   if (!p.startsWith('/api/stripe/postvendita/')) return null;
   const io=await h.utenteCollegato(env,req);
-  if (!io?.email) return json({errore:'Accesso richiesto'},401);
+  if (!io?.email) return json({errore:u.searchParams.get('lingua')==='fr'?'Connecte-toi pour continuer.':'Accesso richiesto'},401);
   if (p==='/api/stripe/postvendita/ordini' && req.method==='GET') return json({email:io.email,nome:io.nome||'',ordini:await h.aDO(env,'/postvendita-miei',{email:io.email})});
   if (p==='/api/stripe/postvendita/recesso' && post) {
     const c=await req.json().catch(()=>null);
     const nome=typeof c?.nome==='string' ? c.nome.trim() : '', recapito=typeof c?.recapito==='string' ? c.recapito.trim() : '';
     if (typeof c?.id!=='string'||c.id.length>80||c.conferma!==true||!nome||nome.length>180||/[\u0000-\u001f]/.test(nome)||recapito.length>200||!/^\S+@[^\s@]+\.[^\s@]+$/.test(recapito)||/[<>,;\r\n]/.test(recapito))
-      return json({errore:'Dati della dichiarazione non validi'},400);
-    const x=await h.aDO(env,'/postvendita-recesso',{id:c.id,email:io.email,nome,recapito,lingua:c.lingua==='de'?'de':c.lingua==='es'?'es':c.lingua==='en'?'en':'it'});
-    if (!x) return json({errore:'Ordine non trovato'},404);
+      return json({errore:c?.lingua==='fr'?'Vérifie les informations de ta déclaration.':'Dati della dichiarazione non validi'},400);
+    const x=await h.aDO(env,'/postvendita-recesso',{id:c.id,email:io.email,nome,recapito,lingua:c.lingua==='fr' ? 'fr' : c.lingua==='de'?'de':c.lingua==='es'?'es':c.lingua==='en'?'en':'it'});
+    if (!x) return json({errore:c.lingua==='fr'?'Commande introuvable.':'Ordine non trovato'},404);
     await notificheRecesso(env,x,h.aDO);
     return json({id:x.id,inviato:x.inviato,nome:x.dichiarante,recapito:x.recapito,titolo:parse(x.ordine).titolo});
   }
-  return json({errore:'Richiesta non disponibile'},404);
+  return json({errore:u.searchParams.get('lingua')==='fr'?'Requête indisponible.':'Richiesta non disponibile'},404);
 }
 
 async function paginaVendite(env,aDO,url) {

@@ -23,21 +23,21 @@ const conDomandeUsa = Boolean(usTimedTopics[materia ?? '']?.length || (await cat
 const sezioni = !visibile ? [] : usa ? ['teoria', 'esercizi-svolti', 'esercizi', ...(conDomandeUsa ? ['domande'] : [])]
   : sezioniStudio(await disponibilitaStudio(materia!, argomento!, lingua));
 // Eserciziario: quinta linguetta, dopo gli esercizi da fare, solo nei capitoli che lo hanno.
-if (visibile && !usa && (lingua === 'it' || en || es || lingua === 'de') && haEserciziario(materia!, argomento!, lingua)) {
+if (visibile && !usa && (lingua === 'it' || en || es || lingua === 'de' || lingua === 'fr') && haEserciziario(materia!, argomento!, lingua)) {
   const dopoEsercizi = Math.max(sezioni.indexOf('esercizi'), sezioni.indexOf('esercizi-svolti'), 0) + 1;
   sezioni.splice(dopoEsercizi, 0, 'eserciziario');
 }
-const href = (topic: string, section: string) => usa ? linkArgomentoUsa(materia!, topic, section) : link(lingua, (es || lingua === 'de') && !paginaLocalizzata(lingua, '/' + materia + '/' + topic + '/' + section)
+const href = (topic: string, section: string) => usa ? linkArgomentoUsa(materia!, topic, section) : link(lingua, (es || lingua === 'de' || lingua === 'fr') && !paginaLocalizzata(lingua, '/' + materia + '/' + topic + '/' + section)
     ? '/' + materia + '#' + topic : '/' + materia + '/' + topic + '/' + section);
-const nomi = { ...T(lingua).sezioni, eserciziario: nomeEserciziario(lingua), domande: lingua === 'de' ? 'Fragen auf Zeit' : es ? 'Preguntas cronometradas' : en ? 'Timed questions' : 'Domande a tempo' };
+const nomi = { ...T(lingua).sezioni, eserciziario: nomeEserciziario(lingua), domande: lingua === 'fr' ? "Questions chronométrées" : lingua === 'de' ? 'Fragen auf Zeit' : es ? 'Preguntas cronometradas' : en ? 'Timed questions' : 'Domande a tempo' };
 const dopo = visibile ? m?.argomenti[i + 1] : undefined;
 const indice = visibile && !usa ? await indiceCapitolo(lingua, materia!, argomento!) : undefined;
-const testoIndietro = lingua === 'de' ? 'Zurück' : es ? 'Volver' : en ? 'Back' : 'Torna indietro';
+const testoIndietro = lingua === 'fr' ? "Retour" : lingua === 'de' ? 'Zurück' : es ? 'Volver' : en ? 'Back' : 'Torna indietro';
 const freccia = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 10h-11M9 4.5L3.5 10 9 15.5"/></svg>';
 ---
 {visibile && <>
   <div class:list={["studio-percorso-desktop", { "studio-cinque": sezioni.length >= 5 }]}>
-    <nav class="studio-sezioni" aria-label={lingua === 'de' ? 'Abschnitte dieses Themas' : es ? 'Secciones del tema' : en ? 'Sections of this topic' : 'Sezioni di questo argomento'}>
+    <nav class="studio-sezioni" aria-label={lingua === 'fr' ? "Sections du chapitre" : lingua === 'de' ? 'Abschnitte dieses Themas' : es ? 'Secciones del tema' : en ? 'Sections of this topic' : 'Sezioni di questo argomento'}>
       {indietro && <a class="studio-indietro" href={indietro} title={testoIndietro} aria-label={testoIndietro} set:html={freccia} />}
       <ol>
         {sezioni.map((s) => (
@@ -51,8 +51,8 @@ const freccia = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke=
   <div class="studio-mobile">
     {indietro && <a class="studio-indietro" href={indietro} title={testoIndietro} aria-label={testoIndietro} set:html={freccia} />}
     <details class="studio-percorso-mobile">
-      <summary>{lingua === 'de' ? 'Lernweg' : es ? 'Itinerario de estudio' : en ? 'Study path' : 'Percorso'}<span> · {nomi[sezione!]}</span></summary>
-      <nav class="studio-sezioni" aria-label={lingua === 'de' ? 'Abschnitte dieses Themas' : es ? 'Secciones del tema' : en ? 'Sections of this topic' : 'Sezioni di questo argomento'}>
+      <summary>{lingua === 'fr' ? "Parcours d’études" : lingua === 'de' ? 'Lernweg' : es ? 'Itinerario de estudio' : en ? 'Study path' : 'Percorso'}<span> · {nomi[sezione!]}</span></summary>
+      <nav class="studio-sezioni" aria-label={lingua === 'fr' ? "Sections du chapitre" : lingua === 'de' ? 'Abschnitte dieses Themas' : es ? 'Secciones del tema' : en ? 'Sections of this topic' : 'Sezioni di questo argomento'}>
         <ol>
           {sezioni.map((s, n) => (
             <li>
@@ -62,7 +62,7 @@ const freccia = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke=
             </li>
           ))}
         </ol>
-        {dopo && <a class="studio-salta" href={href(dopo.slug, 'teoria')}>{lingua === 'de' ? 'Nächstes Thema' : es ? 'Tema siguiente' : en ? 'Next topic' : 'Argomento successivo'}<span aria-hidden="true"> →</span><span class="studio-salta-titolo"> · {dopo.breve}</span></a>}
+        {dopo && <a class="studio-salta" href={href(dopo.slug, 'teoria')}>{lingua === 'fr' ? "Chapitre suivant" : lingua === 'de' ? 'Nächstes Thema' : es ? 'Tema siguiente' : en ? 'Next topic' : 'Argomento successivo'}<span aria-hidden="true"> →</span><span class="studio-salta-titolo"> · {dopo.breve}</span></a>}
       </nav>
     </details>
   </div>

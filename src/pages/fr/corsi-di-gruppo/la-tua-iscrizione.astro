@@ -1,0 +1,123 @@
+---
+// Pagina personale dell'iscritto a un corso di gruppo: data d'esame, dettagli e tracce (link nell'email di iscrizione).
+import Base from '../../../layouts/Base.astro';
+import StileLezioni from '../../../components/StileLezioni.astro';
+import { FILE_GRUPPI, MATERIE_GRUPPI } from '../../../data/gruppi';
+import { MATERIE_FR } from '../../../data/materie-fr';
+const cursos = Object.fromEntries(MATERIE_GRUPPI.map((m) => [m.titolo, MATERIE_FR[m.slug][0]]));
+---
+<Base lingua="fr" titolo="Ton inscription" percorso={[{ titolo: 'Cours collectifs', href: '/fr/corsi-di-gruppo' }, { titolo: 'Ton inscription' }]}
+  seo={{ noindex: true }}>
+  <StileLezioni />
+  <div class="prenota gruppi" data-max={FILE_GRUPPI.maxFile}>
+    <p class="sopratitolo">Cours collectifs</p>
+    <p class="nota-passo"><strong>Les cours se déroulent en italien.</strong></p>
+    <h1 id="titolo" data-cursos={JSON.stringify(cursos)}>Ton inscription</h1>
+    <p class="sommario" id="sommario">Chargement de ton inscription…</p>
+
+    <div id="contenuto" hidden>
+      <section class="passo">
+        <h2>Anciens sujets d’examen</h2>
+        <p class="nota-passo">Les anciens sujets d’examen de ton enseignant nous aident à préparer le cours. Tu peux envoyer jusqu’à {FILE_GRUPPI.maxFile} PDF ou photos.</p>
+        <ul class="elenco-tracce" id="tracce"></ul>
+        <label class="bottone-secondario carica"><input type="file" id="nuove" multiple accept="application/pdf,image/*" />Ajouter des sujets</label>
+        <p class="esito-modulo" id="esito-tracce" role="status"></p>
+      </section>
+
+      <form id="dettagli" class="passo" novalidate>
+        <h2>Informations sur l’examen et le cours</h2>
+        <div class="modulo">
+          <label><span>Date de l’examen <small>si tu la connais</small></span><input name="data_esame" type="date" /></label>
+          <label><span>Enseignant</span><input name="docente" maxlength="80" /></label>
+          <label><span>Université</span><input name="universita" maxlength="120" /></label>
+          <label><span>Cursus</span><input name="corso_laurea" maxlength="120" /></label>
+          <label class="largo"><span>Remarques</span><textarea name="note" maxlength="800" placeholder="Sujets qui te posent problème ou dates d’examen prévues"></textarea></label>
+        </div>
+        <div class="tasti"><button type="submit" class="bottone-primario">Enregistrer</button></div>
+        <p class="esito-modulo" id="esito-dettagli" role="status"></p>
+      </form>
+      <p class="nota-termini">Dès que le groupe sera constitué, je t’enverrai les horaires sur WhatsApp. Si tu as des questions, écris-moi sur <a href="https://wa.me/393885680393" target="_blank" rel="noopener">WhatsApp</a>.</p>
+    </div>
+  </div>
+</Base>
+
+<style is:global>
+  .gruppi h2 { font-size: 1.25rem; margin: 0 0 0.4rem; }
+  .elenco-tracce { list-style: none; padding: 0; margin: 0 0 0.9rem; display: grid; gap: 0.4rem; }
+  .elenco-tracce li { display: flex; align-items: center; gap: 0.6rem; justify-content: space-between; background: white; border: 1px solid var(--riga); border-radius: var(--raggio); padding: 0.5rem 0.8rem; }
+  .elenco-tracce li span { overflow-wrap: anywhere; }
+  .elenco-tracce li small { color: var(--inchiostro-2); margin-left: 0.4rem; }
+  .elenco-tracce button { font: inherit; font-size: 0.85rem; background: none; border: 0; color: var(--c-attenzione); cursor: pointer; flex: none; }
+  .elenco-tracce .vuoto { background: none; border: 0; padding: 0; color: var(--inchiostro-2); }
+  .gruppi .carica { display: inline-block; position: relative; overflow: hidden; }
+  .gruppi .carica:focus-within { outline: 2px solid currentColor; }
+  .gruppi .carica input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0; }
+</style>
+
+<script>
+  import { inviaTraccia } from '../../../lib/tracce';
+  import { errorGrupo, errorArchivo } from '../../../lib/gruppi-fr';
+  const t = new URLSearchParams(location.hash.slice(1)).get('t') || '';
+  const $ = (id: string) => document.getElementById(id)!;
+  const nombres: Record<string, string> = JSON.parse($('titolo').dataset.cursos || '{}');
+  const form = $('dettagli') as HTMLFormElement;
+  const esc = (x: string) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const kb = (n: number) => (n > 1048576 ? `${(n / 1048576).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} Mo` : `${Math.max(1, Math.round(n / 1024))} Ko`);
+  const mensaje = (e: unknown) => e instanceof Error && !(e instanceof TypeError) ? e.message : 'Problème de connexion. Réessaie.';
+  const post = async (url: string, corpo: object) => {
+    const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t, ...corpo }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(errorGrupo(d.errore));
+    return d;
+  };
+
+  function mostra(d: any) {
+    const i = d.iscritto;
+    $('titolo').textContent = `Cours · ${nombres[i.materia] || i.materia}`;
+    $('sommario').textContent = `Inscription de ${i.nome} ${i.cognome} (${i.email}).`;
+    for (const k of ['data_esame', 'docente', 'universita', 'corso_laurea', 'note']) (form.elements.namedItem(k) as HTMLInputElement).value = i[k] || '';
+    const ul = $('tracce');
+    ul.innerHTML = d.file.length
+      ? d.file.map((f: any) => `<li><span>${esc(f.nome)}<small>${kb(f.dimensione)}</small></span><button type="button" data-id="${esc(f.id)}">Supprimer</button></li>`).join('')
+      : '<li class="vuoto">Tu n’as pas encore déposé de sujet d’examen.</li>';
+    ul.querySelectorAll<HTMLButtonElement>('button[data-id]').forEach((b) => b.addEventListener('click', async () => {
+      b.disabled = true;
+      try { mostra(await post('/api/gruppi/file-elimina', { file: b.dataset.id })); } catch (e: any) { $('esito-tracce').textContent = mensaje(e); b.disabled = false; }
+    }));
+    $('contenuto').hidden = false;
+  }
+
+  ($('nuove') as HTMLInputElement).addEventListener('change', async (e) => {
+    const input = e.target as HTMLInputElement;
+    const esito = $('esito-tracce');
+    const file = Array.from(input.files || []);
+    const problemi: string[] = [];
+    let ultimo: any = null;
+    esito.classList.remove('errore');
+    for (let k = 0; k < file.length; k++) {
+      esito.textContent = `Envoi du fichier ${k + 1} sur ${file.length}…`;
+      try { ultimo = await inviaTraccia(t, file[k]); } catch (err: any) { problemi.push(errorArchivo(err, file[k])); }
+    }
+    if (ultimo) mostra(ultimo);
+    esito.classList.toggle('errore', problemi.length > 0);
+    esito.textContent = problemi.length ? problemi.join(' ') : 'Fichiers envoyés.';
+    input.value = '';
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const esito = $('esito-dettagli');
+    const f = new FormData(form);
+    const corpo = Object.fromEntries(['data_esame', 'docente', 'universita', 'corso_laurea', 'note'].map((k) => [k, String(f.get(k) || '')]));
+    try { mostra(await post('/api/gruppi/aggiorna', corpo)); esito.classList.remove('errore'); esito.textContent = 'Modifications enregistrées.'; }
+    catch (err: any) { esito.classList.add('errore'); esito.textContent = mensaje(err); }
+  });
+
+  // Mantieni il frammento privato solo nel passaggio tra le versioni di questa pagina.
+  if (t) document.querySelectorAll<HTMLAnchorElement>('a[data-lingua]').forEach((a) => {
+    if (a.origin === location.origin && ['/corsi-di-gruppo/la-tua-iscrizione', '/en/corsi-di-gruppo/la-tua-iscrizione', '/es/corsi-di-gruppo/la-tua-iscrizione', '/de/corsi-di-gruppo/la-tua-iscrizione', '/fr/corsi-di-gruppo/la-tua-iscrizione'].includes(a.pathname)) a.hash = new URLSearchParams({ t }).toString();
+  });
+
+  if (!t) $('sommario').textContent = 'Le lien est incomplet. Ouvre à nouveau le lien figurant dans ton e-mail de confirmation.';
+  else post('/api/gruppi/io', {}).then(mostra).catch((e) => { $('sommario').textContent = `${mensaje(e)} Ouvre à nouveau le lien figurant dans ton e-mail de confirmation.`; });
+</script>

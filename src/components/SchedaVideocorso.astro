@@ -2,31 +2,31 @@
 // Scheda di un videocorso: usata in home, nella pagina dei videocorsi e nei prezzi.
 import { materieL } from '../i18n';
 import { oreTotali, prezzoSeparato, valoreMateriale, type Videocorso } from '../data/videocorsi';
-interface Props { v: Videocorso; compatta?: boolean; es?: boolean; en?: boolean; de?: boolean }
-const { v, compatta = false, es = false, en = false, de = false } = Astro.props;
-const MATERIE = materieL(de ? 'de' : en ? "en" : es ? 'es' : 'it');
+interface Props { v: Videocorso; compatta?: boolean; es?: boolean; en?: boolean; fr?: boolean; de?: boolean }
+const { v, compatta = false, es = false, en = false, fr = false, de = false } = Astro.props;
+const MATERIE = materieL(fr ? "fr" : de ? 'de' : en ? "en" : es ? 'es' : 'it');
 const sblocca = v.sblocca.map((s) => MATERIE.find((m) => m.slug === s)).filter(Boolean);
 const separato = prezzoSeparato(v);
 const materiale = valoreMateriale(v);
 ---
-<a class:list={['scheda-video', { compatta }]} href={`${de ? "/de" : en ? "/en" : es ? '/es' : ''}/videocorsi/${v.slug}`} style={`--accento: ${v.colore}`}>
+<a class:list={['scheda-video', { compatta }]} href={`${fr ? "/fr" : de ? "/de" : en ? "/en" : es ? '/es' : ''}/videocorsi/${v.slug}`} style={`--accento: ${v.colore}`}>
   <span class="video-icona" aria-hidden="true">
     <span class="video-pi">π</span>
     <svg class="video-play" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" /><path d="M8 6.2v7.6l6-3.8z" fill="white" /></svg>
   </span>
   <span class="video-corpo">
     <span class="video-titolo">{v.titolo}</span>
-    <span class="video-dati">{de ? <>{v.lezioni} Lektionen · ca. {oreTotali(v)} Stunden · Videos und PDFs auf Italienisch</> : en ? <>{v.lezioni} lessons · about {oreTotali(v)} hours · videos and PDFs in Italian</> : es ? <>{v.lezioni} clases · unas {oreTotali(v)} horas · vídeos y PDF en italiano</> : <>{v.lezioni} lezioni · circa {oreTotali(v)} ore · video e PDF</>}</span>
+    <span class="video-dati">{fr ? <>{v.lezioni} séances · environ {oreTotali(v)} heures · vidéos et PDF en italien</> : de ? <>{v.lezioni} Lektionen · ca. {oreTotali(v)} Stunden · Videos und PDFs auf Italienisch</> : en ? <>{v.lezioni} lessons · about {oreTotali(v)} hours · videos and PDFs in Italian</> : es ? <>{v.lezioni} clases · unas {oreTotali(v)} horas · vídeos y PDF en italiano</> : <>{v.lezioni} lezioni · circa {oreTotali(v)} ore · video e PDF</>}</span>
     {!compatta && <span class="video-sommario">{v.sommario}</span>}
     <span class="video-sblocca">
-      <span class="video-sblocca-etichetta">{de ? "Sofortiger Zugang zu" : en ? "Immediate access to" : es ? "Acceso inmediato a" : "Sblocca subito sul sito"}</span>
+      <span class="video-sblocca-etichetta">{fr ? "Accès immédiat à" : de ? "Sofortiger Zugang zu" : en ? "Immediate access to" : es ? "Acceso inmediato a" : "Sblocca subito sul sito"}</span>
       {sblocca.map((m) => <span class="video-chip" style={`--c: ${m!.colore}`}>{m!.breve}</span>)}
     </span>
-    {materiale > 0 && <span class="video-materiale">{de ? <>Spare {materiale} € bei den Lernmaterialien</> : en ? <>Save €{materiale} on study materials</> : es ? <>Ahorras {materiale} € en material didáctico</> : <>Risparmi {materiale} € di materiale didattico</>}</span>}
+    {materiale > 0 && <span class="video-materiale">{fr ? <>Économise {materiale} € sur les supports de cours</> : de ? <>Spare {materiale} € bei den Lernmaterialien</> : en ? <>Save €{materiale} on study materials</> : es ? <>Ahorras {materiale} € en material didáctico</> : <>Risparmi {materiale} € di materiale didattico</>}</span>}
     <span class="video-piede">
       <span class="video-prezzo">{v.prezzo} €</span>
-      {separato > v.prezzo && <span class="video-risparmio">{de ? <>statt {separato} € beim Einzelkauf</> : en ? <>instead of €{separato} separately</> : es ? <>en lugar de {separato} € por separado</> : <>invece di {separato} € comprando i corsi separati</>}</span>}
-      <span class="video-vai">{de ? "Kurs ansehen →" : en ? "View course →" : es ? "Ver el curso →" : "Scopri il corso →"}</span>
+      {separato > v.prezzo && <span class="video-risparmio">{fr ? <>au lieu de {separato} € séparément</> : de ? <>statt {separato} € beim Einzelkauf</> : en ? <>instead of €{separato} separately</> : es ? <>en lugar de {separato} € por separado</> : <>invece di {separato} € comprando i corsi separati</>}</span>}
+      <span class="video-vai">{fr ? "Voir le cours →" : de ? "Kurs ansehen →" : en ? "View course →" : es ? "Ver el curso →" : "Scopri il corso →"}</span>
     </span>
   </span>
 </a>

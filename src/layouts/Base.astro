@@ -66,14 +66,14 @@ const t = T(lingua);
 const m = materia ? (usa ? materiaUsa(materia) : materiaL(lingua, materia)) : undefined;
 const versioneIt = senzaLingua(Astro.url.pathname);
 const paginaPratica = versioneIt.endsWith('/pratica');
-const guidaEsame = versioneIt === '/guida-esame' || (lingua === 'it' && versioneIt === '/orientamento');
+const guidaEsame = versioneIt === '/guida-esame' || ((lingua === 'it' || lingua === 'fr') && versioneIt === '/orientamento');
 const paginaOrientamento = guidaEsame || versioneIt === '/orientamento' || versioneIt.startsWith('/orientamento/');
 const de = lingua === 'de';
 const es = lingua === 'es';
 const fr = lingua === 'fr';
 const localizzato = linguaCatalogo(lingua);
 // Se manca la pagina spagnola, destinazioneLocalizzata porta al corso o alla home in spagnolo.
-const cambioLingua = LINGUE.filter((l) => l.codice !== lingua && (!usa || (l.codice !== 'es' && l.codice !== 'de'))).map((l) => ({
+const cambioLingua = LINGUE.filter((l) => l.codice !== lingua && (!usa || (l.codice !== 'es' && l.codice !== 'de' && l.codice !== 'fr'))).map((l) => ({
   ...l,
   href: usa ? `${link(l.codice, '/')}?${PARAMETRO_CATALOGO}=${CATALOGO_PREDEFINITO}&lingua=${l.codice}`
     : guidaEsame ? url(percorsoGuida(l.codice))
@@ -85,7 +85,7 @@ const cambioLingua = LINGUE.filter((l) => l.codice !== lingua && (!usa || (l.cod
 }));
 const versoIt = altraLingua(Astro.url.pathname, 'it');
 const legali = ['/privacy', '/termini'].map((path) => ({
-  path, href: localizzato && !es && !de ? `${link('it', path)}?lingua=it` : link(lingua, path),
+  path, href: link(lingua, path),
 }));
 // Domande a tempo dell'argomento della pagina, se ci sono (collegamento nel pannello del livello).
 const domandeDisponibili = await catalogoDomande(lingua);
@@ -113,7 +113,7 @@ const qui = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') ||
 const argomentoNormale = m?.argomenti.some((a) => a.slug === argomento);
 const tappe = argomentoNormale && ['teoria', 'esercizi-svolti', 'esercizi', 'domande'].includes(sezione ?? '')
   ? tappeStudio(materia, argomento, domandeQui, lingua, m?.eserciziDaFare !== false)
-    .filter((p) => !(es || de) || paginaLocalizzata(lingua, '/' + materia + '/' + argomento + '/' + p.slug))
+    .filter((p) => !(es || de || fr) || paginaLocalizzata(lingua, '/' + materia + '/' + argomento + '/' + p.slug))
     .map((p) => ({ ...p, href: usa ? linkArgomentoUsa(materia!, argomento!, p.slug) : url(p.href) })) : [];
 const tappa = tappe.findIndex((p) => p.slug === sezione);
 // Le pagine di elenco proseguono nello stesso argomento; le singole schede
@@ -126,7 +126,7 @@ const avanti: Passo | undefined = tappaDopo ? {
   titolo: tappaDopo.titolo,
   sotto: m?.argomenti.find((a) => a.slug === argomento)?.breve,
   href: tappaDopo.href,
-  etichetta: lingua === 'de' ? 'Mit diesem Thema fortfahren' : es ? 'Continuar con este tema' : en ? 'Continue with this topic' : 'Continua su questo argomento',
+  etichetta: lingua === 'fr' ? "Poursuivre avec ce thème" : lingua === 'de' ? 'Mit diesem Thema fortfahren' : es ? 'Continuar con este tema' : en ? 'Continue with this topic' : 'Continua su questo argomento',
 } : successivo;
 // Pagine di studio di un capitolo (teoria, esercizi svolti, esercizi da fare, domande a tempo, con le pagine singole):
 // in alto solo la riga delle sezioni con la freccia indietro, la ricerca nel capitolo e Concentrazione (19/11/2026).
@@ -136,7 +136,7 @@ const posSezione = partiQui.lastIndexOf(sezione ?? '');
 const indietroStudio = posSezione >= 0 && posSezione < partiQui.length - 1 ? partiQui.slice(0, posSezione + 1).join('/') : hrefMateria;
 // «Argomento successivo» non è più in alto al computer: lo si ripete fra i passi in fondo alla pagina.
 const posArgomento = m?.argomenti.findIndex((a) => a.slug === argomento) ?? -1;
-const argomentoDopo = paginaStudio && !usa && (lingua === 'it' || lingua === 'en' || es || de) && posArgomento >= 0 ? m?.argomenti[posArgomento + 1] : undefined;
+const argomentoDopo = paginaStudio && !usa && (lingua === 'it' || lingua === 'en' || es || de || fr) && posArgomento >= 0 ? m?.argomenti[posArgomento + 1] : undefined;
 const hrefArgomentoDopo = argomentoDopo ? link(lingua, `/${materia}/${argomentoDopo.slug}/teoria`) : undefined;
 const giaIndicato = (tappaDopo && successivo && successivo.href !== avanti?.href) || successivo?.href === hrefArgomentoDopo || avanti?.href === hrefArgomentoDopo;
 const prossimoArgomento = hrefArgomentoDopo && !giaIndicato ? { titolo: argomentoDopo!.breve, href: hrefArgomentoDopo } : undefined;
@@ -144,7 +144,7 @@ const versioneEn = nellaLingua('en', versioneIt);
 const versioniLocalizzate = lingueLocalizzate(versioneIt).map((l) => ({ l, path: nellaLingua(l, versioneIt) }));
 // seo.canonico: la pagina è la copia di un'altra (src/lib/canonici.ts); ai motori si indica l'originale, nella stessa lingua,
 // e non si dichiarano versioni in altre lingue (le dichiara l'originale).
-const originaleDisponibile = seo.canonico && (!(es || de) || paginaLocalizzata(lingua, seo.canonico));
+const originaleDisponibile = seo.canonico && (!(es || de || fr) || paginaLocalizzata(lingua, seo.canonico));
 const canonico = assoluto(nonTradotta ? versioneIt : originaleDisponibile ? link(lingua, seo.canonico!) : qui);
 const bilingue = !usa && !seo.soloQuestaLingua && !nonTradotta && sezione !== 'stampa' && !originaleDisponibile;
 const alternati = guidaEsame ? [
@@ -176,9 +176,9 @@ const schema = {
 };
 // Immagine di anteprima dei link (WhatsApp, Instagram, Telegram…): una per materia e una per argomento e sezione,
 // disegnate dopo la build da scripts/immagini-og.mjs; le altre pagine usano /og.png (in inglese /og-en.png, scripts/og-generale.mjs).
-const og = !localizzato && !usa && anteprima({ lingua, materia: m, argomento, sezione, titoloArgomento: m && argomento ? m.argomenti.find((a) => a.slug === argomento)?.titolo : undefined });
+const og = (!localizzato || fr) && !usa && anteprima({ lingua, materia: m, argomento, sezione, titoloArgomento: m && argomento ? m.argomenti.find((a) => a.slug === argomento)?.titolo : undefined });
 const immagineOg = `${SITO}${og ? og.percorso : ogGenerale(lingua)}`;
-const altOg = og ? og.alt : localizzato ? 'Ripetizioni di Analisi' : altGenerale(lingua);
+const altOg = og ? og.alt : localizzato && !fr ? 'Ripetizioni di Analisi' : altGenerale(lingua);
 // Le pagine con contenuti di studio ricevono le protezioni contro copia e stampa.
 const contenuto = Boolean(materia && argomento) && sezione !== 'stampa';
 // Spunte delle materie sbloccate: il Worker scrive su <html> data-materie="analisi-1 precorso ...".
@@ -322,19 +322,19 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
           <span class="iniziale" aria-hidden="true"></span>
           <span class="se-ospite">{t.accedi}</span><span class="se-collegato">{t.account}</span>
         </a>
-        {(!localizzato || es || de) && (
+        {(!localizzato || es || de || fr) && (
           <>
             {/* Lega della settimana con un'icona accanto al riquadro del livello (versione L2 scelta da Carmine il 14/12/2026); nel pannello restano le due pillole. */}
             {!usa && (
-              <a class="lega-testata" href={link(lingua, '/lega')} aria-label={en ? 'Weekly league' : lingua === 'de' ? 'Wochenliga' : es ? 'Liga semanal' : 'Lega della settimana'} title={en ? 'Weekly league' : lingua === 'de' ? 'Wochenliga' : es ? 'Liga semanal' : 'Lega della settimana'}>
+              <a class="lega-testata" href={link(lingua, '/lega')} aria-label={en ? 'Weekly league' : lingua === 'fr' ? "Ligue hebdomadaire" : lingua === 'de' ? 'Wochenliga' : es ? 'Liga semanal' : 'Lega della settimana'} title={en ? 'Weekly league' : lingua === 'fr' ? "Ligue hebdomadaire" : lingua === 'de' ? 'Wochenliga' : es ? 'Liga semanal' : 'Lega della settimana'}>
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3h7.6v3.8a3.8 3.8 0 0 1-7.6 0V3Z"/><path d="M6.2 4.4H3.6v.9a2.6 2.6 0 0 0 2.7 2.6M13.8 4.4h2.6v.9a2.6 2.6 0 0 1-2.7 2.6"/><path d="M10 10.6v3.2M7.6 13.8h4.8M6.6 17h6.8"/></svg>
               </a>
             )}
-            <button class="bottone-livello" type="button" aria-label={en ? 'Level' : lingua === 'de' ? 'Stufe' : es ? 'Nivel' : 'Livello'} aria-expanded="false" aria-controls="pannello-livello">
+            <button class="bottone-livello" type="button" aria-label={en ? 'Level' : lingua === 'fr' ? "Niveau" : lingua === 'de' ? 'Stufe' : es ? 'Nivel' : 'Livello'} aria-expanded="false" aria-controls="pannello-livello">
               <span class="stemma-testata" aria-hidden="true"></span>
               <span class="righe-livello">
                 <span class="nome-utente">{t.account}</span>
-                <span class="fascia-testata"><span class="fascia-con-punto"><span class="fascia-nome">{en ? 'Bronze I' : lingua === 'de' ? 'Bronze I' : es ? 'Bronce I' : 'Bronzo I'}</span> · </span><span class="liv-etichetta">{en ? 'Lv.' : lingua === 'de' ? 'St.' : es ? 'Niv.' : 'Liv.'}</span> <span class="numero-livello">1</span><span class="exp-con-punto"> · <span class="exp-livello">0</span> {en || lingua === 'de' ? 'XP' : es ? 'XP' : 'EXP'}</span></span>
+                <span class="fascia-testata"><span class="fascia-con-punto"><span class="fascia-nome">{en ? 'Bronze I' : lingua === 'fr' ? 'Bronze I' : lingua === 'de' ? 'Bronze I' : es ? 'Bronce I' : 'Bronzo I'}</span> · </span><span class="liv-etichetta">{en ? 'Lv.' : lingua === 'fr' ? "Niv." : lingua === 'de' ? 'St.' : es ? 'Niv.' : 'Liv.'}</span> <span class="numero-livello">1</span><span class="exp-con-punto"> · <span class="exp-livello">0</span> {en || lingua === 'de' || lingua === 'fr' ? 'XP' : es ? 'XP' : 'EXP'}</span></span>
               </span>
               <span class="barra-testata" aria-hidden="true"><span></span></span>
             </button>
@@ -343,23 +343,23 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
               <p class="pl-fascia"><strong></strong><span></span></p>
               <p class="pl-mancano"></p>
               <div class="pl-oggi">
-                <p><strong class="pl-oggi-minuti">–</strong><span data-singolare={en ? 'minute of study today' : lingua === 'de' ? 'Lernminute heute' : es ? 'minuto de estudio hoy' : 'minuto di studio oggi'}>{en ? 'minutes of study today' : lingua === 'de' ? 'Lernminuten heute' : es ? 'minutos de estudio hoy' : 'minuti di studio oggi'}</span></p>
-                <p><strong class="pl-oggi-corrette">–</strong><span data-singolare={en ? 'correct answer today' : lingua === 'de' ? 'richtige Antwort heute' : es ? 'respuesta correcta hoy' : 'risposta corretta oggi'}>{en ? 'correct answers today' : lingua === 'de' ? 'richtige Antworten heute' : es ? 'respuestas correctas hoy' : 'risposte corrette oggi'}</span></p>
-                <p><strong class="pl-oggi-giorni">–</strong><span data-singolare={en ? 'day of study this week' : lingua === 'de' ? 'Lerntag in dieser Woche' : es ? 'día de estudio esta semana' : 'giorno di studio questa settimana'}>{en ? 'days of study this week' : lingua === 'de' ? 'Lerntage in dieser Woche' : es ? 'días de estudio esta semana' : 'giorni di studio questa settimana'}</span></p>
+                <p><strong class="pl-oggi-minuti">–</strong><span data-singolare={en ? 'minute of study today' : lingua === 'fr' ? "minute d’étude aujourd’hui" : lingua === 'de' ? 'Lernminute heute' : es ? 'minuto de estudio hoy' : 'minuto di studio oggi'}>{en ? 'minutes of study today' : lingua === 'fr' ? "minutes d’étude aujourd’hui" : lingua === 'de' ? 'Lernminuten heute' : es ? 'minutos de estudio hoy' : 'minuti di studio oggi'}</span></p>
+                <p><strong class="pl-oggi-corrette">–</strong><span data-singolare={en ? 'correct answer today' : lingua === 'fr' ? "bonne réponse aujourd’hui" : lingua === 'de' ? 'richtige Antwort heute' : es ? 'respuesta correcta hoy' : 'risposta corretta oggi'}>{en ? 'correct answers today' : lingua === 'fr' ? "bonnes réponses aujourd’hui" : lingua === 'de' ? 'richtige Antworten heute' : es ? 'respuestas correctas hoy' : 'risposte corrette oggi'}</span></p>
+                <p><strong class="pl-oggi-giorni">–</strong><span data-singolare={en ? 'day of study this week' : lingua === 'fr' ? "jour d’étude cette semaine" : lingua === 'de' ? 'Lerntag in dieser Woche' : es ? 'día de estudio esta semana' : 'giorno di studio questa settimana'}>{en ? 'days of study this week' : lingua === 'fr' ? "jours d’étude cette semaine" : lingua === 'de' ? 'Lerntage in dieser Woche' : es ? 'días de estudio esta semana' : 'giorni di studio questa settimana'}</span></p>
               </div>
               <a class="pl-continua" data-qui={domandeQui ? '1' : ''} href={usa
                 ? (domandeQui ? linkArgomentoUsa(materia!, argomento!, 'domande')
                   : materia && usTimedTopics[materia] ? linkArgomentoUsa(materia, RIPASSO, 'domande')
                   : url(courseUrl(materia || calculusSlug) + '#course-practice'))
-                : link(lingua, domandeQui ? `/${materia}/${argomento}/domande` : '/domande-a-tempo')}>{en ? 'Continue with the timed questions' : lingua === 'de' ? 'Weiter zu den Fragen auf Zeit' : es ? 'Continuar con las preguntas cronometradas' : 'Continua con le domande a tempo'}</a>
+                : link(lingua, domandeQui ? `/${materia}/${argomento}/domande` : '/domande-a-tempo')}>{en ? 'Continue with the timed questions' : lingua === 'fr' ? "Passer aux questions chronométrées" : lingua === 'de' ? 'Weiter zu den Fragen auf Zeit' : es ? 'Continuar con las preguntas cronometradas' : 'Continua con le domande a tempo'}</a>
               {/* Lega della settimana e duelli (versione A2 scelta da Carmine il 03/11/2026) */}
               {!usa && (
                 <div class="pl-sfide">
-                  <a href={link(lingua, '/lega')}><span class="pl-sf-medaglia" aria-hidden="true"></span><span class="pl-sf-lega">{en ? 'Weekly league' : lingua === 'de' ? 'Wochenliga' : es ? 'Liga semanal' : 'Lega della settimana'}</span></a>
-                  <a href={link(lingua, '/duelli')}><span class="pl-sf-icona" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.4"/><circle cx="14" cy="7" r="2.4"/><path d="M2 16c.5-2.4 2-3.7 4-3.7s3.5 1.3 4 3.7M10 16c.5-2.4 2-3.7 4-3.7s3.5 1.3 4 3.7"/></svg></span><span>{en ? 'Duels' : lingua === 'de' ? 'Duelle' : es ? 'Duelos' : 'Duelli'}</span></a>
+                  <a href={link(lingua, '/lega')}><span class="pl-sf-medaglia" aria-hidden="true"></span><span class="pl-sf-lega">{en ? 'Weekly league' : lingua === 'fr' ? "Ligue hebdomadaire" : lingua === 'de' ? 'Wochenliga' : es ? 'Liga semanal' : 'Lega della settimana'}</span></a>
+                  <a href={link(lingua, '/duelli')}><span class="pl-sf-icona" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.4"/><circle cx="14" cy="7" r="2.4"/><path d="M2 16c.5-2.4 2-3.7 4-3.7s3.5 1.3 4 3.7M10 16c.5-2.4 2-3.7 4-3.7s3.5 1.3 4 3.7"/></svg></span><span>{en ? 'Duels' : lingua === 'fr' ? "Duels" : lingua === 'de' ? 'Duelle' : es ? 'Duelos' : 'Duelli'}</span></a>
                 </div>
               )}
-              <a class="pl-account" href={link(lingua, '/account')}>{en ? 'Open your account' : lingua === 'de' ? 'Mein Konto öffnen' : es ? 'Abrir mi cuenta' : 'Apri il tuo account'}</a>
+              <a class="pl-account" href={link(lingua, '/account')}>{en ? 'Open your account' : lingua === 'fr' ? "Ouvrir ton compte" : lingua === 'de' ? 'Mein Konto öffnen' : es ? 'Abrir mi cuenta' : 'Apri il tuo account'}</a>
             </div>
           </>
         )}
@@ -377,7 +377,7 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
     </div>
   </header>
 
-  {lingua === 'it' && !usa && <RichiamoCorso dove="striscia" />}
+  {(lingua === 'it' || fr) && !usa && <RichiamoCorso dove="striscia" />}
   <slot name="sotto-testata" />
 
   <div class="corpo">
@@ -411,7 +411,7 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
         {paginaStudio && <NavigazioneStudio materia={materia} argomento={argomento} sezione={sezione} lingua={lingua} usa={usa} indietro={indietroStudio} />}
         <slot />
         {(precedente || avanti || prossimoArgomento) && (
-          <nav class="passi" aria-label={lingua === 'de' ? "Vorherige und nächste Seite" : es ? "Página anterior y siguiente" : "Pagina precedente e successiva"}>
+          <nav class="passi" aria-label={lingua === 'fr' ? "Pages précédente et suivante" : lingua === 'de' ? "Vorherige und nächste Seite" : es ? "Página anterior y siguiente" : "Pagina precedente e successiva"}>
             {avanti && <a class="successivo" href={avanti.href}><small>{avanti.etichetta ?? t.successivo}</small><span>{avanti.titolo}{avanti.sotto ? <em> · {avanti.sotto}</em> : ''}</span><span class="freccia-avanti" aria-hidden="true">→</span></a>}
             {tappaDopo && successivo && successivo.href !== avanti?.href && <a class="altro-argomento" href={successivo.href}>{successivo.etichetta ?? t.argomentoSuccessivo}: {successivo.titolo} →</a>}
             {prossimoArgomento && <a class="altro-argomento" href={prossimoArgomento.href}>{t.argomentoSuccessivo}: {prossimoArgomento.titolo} →</a>}
@@ -426,12 +426,12 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
   <footer class="pie">
     <nav class="pie-link" aria-label={fr ? 'Informations' : es ? 'Información' : de ? 'Informationen' : en ? 'Information' : 'Informazioni'}>
       <a href={link(lingua, '/chi-sono')}>{t.chiSono}</a>
-      {(lingua === 'it' || en || es || de) && <a href={link(lingua, '/recensioni')}>{lingua === 'de' ? 'Erfahrungsberichte' : es ? 'Opiniones' : en ? 'Student reviews' : 'Recensioni'}</a>}
-      {(lingua === 'it' || en || es || de) && <a href={link(lingua, '/ripetizioni-analisi')}>{lingua === 'de' ? 'Online-Nachhilfe' : es ? 'Clases online' : en ? 'Online tutoring' : 'Ripetizioni online'}</a>}
-      {(lingua === 'it' || en || es || de) && <a href={link(lingua, '/materie')}>{lingua === 'de' ? 'Alle Fächer' : es ? 'Todas las asignaturas' : en ? 'All subjects' : 'Tutte le materie'}</a>}
+      {(lingua === 'it' || en || es || de || fr) && <a href={link(lingua, '/recensioni')}>{lingua === 'fr' ? "Avis des élèves" : lingua === 'de' ? 'Erfahrungsberichte' : es ? 'Opiniones' : en ? 'Student reviews' : 'Recensioni'}</a>}
+      {(lingua === 'it' || en || es || de || fr) && <a href={link(lingua, '/ripetizioni-analisi')}>{lingua === 'fr' ? "Cours particuliers en ligne" : lingua === 'de' ? 'Online-Nachhilfe' : es ? 'Clases online' : en ? 'Online tutoring' : 'Ripetizioni online'}</a>}
+      {(lingua === 'it' || en || es || de || fr) && <a href={link(lingua, '/materie')}>{lingua === 'fr' ? "Toutes les matières" : lingua === 'de' ? 'Alle Fächer' : es ? 'Todas las asignaturas' : en ? 'All subjects' : 'Tutte le materie'}</a>}
       <a href={link(lingua, '/prezzi')}>{t.prezzi}</a>
       <a href={link(lingua, '/contatti')}>{t.contatti}</a>
-      {legali.map(({ href }, i) => <a href={href} hreflang={localizzato && !es && !de ? 'it' : undefined}>{[t.privacy, t.termini][i]}{fr ? ' (en italien)' : ''}</a>)}
+      {legali.map(({ href }, i) => <a href={href}>{[t.privacy, t.termini][i]}</a>)}
       {cambioLingua.map(({ codice, nome, href }) => <a href={href} hreflang={codice} lang={codice} data-lingua={codice}>{nome}</a>)}
     </nav>
     {CATALOGO_USA_PUBBLICO && <StudyCountry lingua={lingua} corrente={usa ? 'US' : CATALOGO_PREDEFINITO} />}
@@ -448,12 +448,12 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
     </a>
   </div>
 
-  {(lingua === 'it' || lingua === 'en' || lingua === 'es' || de) && !usa && sezione !== 'stampa' && <TutorialSito lingua={lingua} />}
-  {(lingua === 'it' || lingua === 'en' || lingua === 'es' || de) && !usa && sezione !== 'stampa' && <RichiestaRecensione />}
-  {(!localizzato || es || de) && sezione !== 'stampa' && <BarraSconto lingua={lingua} />}
+  {(lingua === 'it' || lingua === 'en' || lingua === 'es' || de || fr) && !usa && sezione !== 'stampa' && <TutorialSito lingua={lingua} />}
+  {(lingua === 'it' || lingua === 'en' || lingua === 'es' || de || fr) && !usa && sezione !== 'stampa' && <RichiestaRecensione />}
+  {(!localizzato || es || de || fr) && sezione !== 'stampa' && <BarraSconto lingua={lingua} />}
   {sezione !== 'stampa' && MISURAZIONE_ATTIVA && <ConsensoCookie lingua={lingua} />}
-  {(lingua === 'it' || lingua === 'en' || lingua === 'es' || de) && sezione !== 'stampa' && <DemoMateria />}
-  {(lingua === 'it' || lingua === 'en' || lingua === 'es' || de) && sezione !== 'stampa' &&
+  {(lingua === 'it' || lingua === 'en' || lingua === 'es' || de || fr) && sezione !== 'stampa' && <DemoMateria />}
+  {(lingua === 'it' || lingua === 'en' || lingua === 'es' || de || fr) && sezione !== 'stampa' &&
     !/^\/(?:accedi|account|reimposta-password|acquisto|prenota|corsi-di-gruppo|prezzi|offerta|pacchetti|invito|privacy|termini|rimborsi|recesso|contatti)(?:\/|$)/.test(versioneIt) &&
     !versioneIt.endsWith('/sblocca') && <InvitoIscrizione lingua={lingua} />}
   <script type="application/json" id="catalogo-percorso" data-solo-sessione is:inline set:html={JSON.stringify(catalogoPercorso)}></script>
@@ -562,12 +562,12 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
     const bl = document.querySelector<HTMLButtonElement>('.bottone-livello');
     const pl = document.getElementById('pannello-livello');
     const inglese = document.documentElement.lang === 'en';
-    const tedesco = document.documentElement.lang === 'de';
+    const tedesco = document.documentElement.lang === 'de', francese = document.documentElement.lang === 'fr';
     const spagnolo = document.documentElement.lang === 'es';
-    const linguaLivello = inglese ? 'en' : tedesco ? 'de' : spagnolo ? 'es' : 'it';
+    const linguaLivello = inglese ? 'en' : francese ? "fr" : tedesco ? 'de' : spagnolo ? 'es' : 'it';
     const linguaCatalogo = LINGUE_CATALOGO.some((l) => l === document.documentElement.lang);
-    const num = (x: number) => x.toLocaleString(inglese ? 'en-US' : tedesco ? 'de-DE' : spagnolo ? 'es-ES' : 'it-IT');
-    const XP = inglese || tedesco || spagnolo ? 'XP' : 'EXP';
+    const num = (x: number) => x.toLocaleString(inglese ? 'en-US' : francese ? "fr-FR" : tedesco ? 'de-DE' : spagnolo ? 'es-ES' : 'it-IT');
+    const XP = inglese || tedesco || spagnolo || francese ? 'XP' : 'EXP';
     function mostraLivello(st: Stato) {
       if (!bl || !pl) return;
       const r = rangoDi(st.livello);
@@ -582,13 +582,13 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
       bl.querySelector('.numero-livello')!.textContent = String(st.livello);
       bl.querySelector('.fascia-nome')!.textContent = rango;
       bl.querySelector('.exp-livello')!.textContent = num(st.exp);
-      bl.setAttribute('aria-label', `${bl.querySelector('.nome-utente')?.textContent || ''}, ${inglese ? 'level' : tedesco ? 'Stufe' : spagnolo ? 'nivel' : 'livello'} ${st.livello}, ${rango}, ${num(st.exp)} ${XP}`);
-      pl.querySelector('.pl-stemma')!.innerHTML = stemmaSVG(r, { perc: st.perc, id: 'p', nastro: true, livello: st.livello, etichetta: inglese ? 'LV.' : tedesco ? 'ST.' : spagnolo ? 'NIV.' : 'LIV.' });
+      bl.setAttribute('aria-label', `${bl.querySelector('.nome-utente')?.textContent || ''}, ${inglese ? 'level' : francese ? "niveau" : tedesco ? 'Stufe' : spagnolo ? 'nivel' : 'livello'} ${st.livello}, ${rango}, ${num(st.exp)} ${XP}`);
+      pl.querySelector('.pl-stemma')!.innerHTML = stemmaSVG(r, { perc: st.perc, id: 'p', nastro: true, livello: st.livello, etichetta: inglese ? 'LV.' : francese ? "NIV." : tedesco ? 'ST.' : spagnolo ? 'NIV.' : 'LIV.' });
       pl.querySelector('.pl-fascia strong')!.textContent = `${rango} · ${st.fascia}`;
       if (st.frase) pl.querySelector('.pl-fascia span')!.textContent = st.frase;
       pl.querySelector('.pl-mancano')!.innerHTML = st.prossimo === null
-        ? `${num(st.exp)} ${XP} · ${inglese ? 'maximum level' : tedesco ? 'höchste Stufe' : spagnolo ? 'nivel máximo' : 'livello massimo'}`
-        : `${num(st.exp)} ${XP} · ${inglese ? '' : tedesco ? 'noch ' : spagnolo ? (st.mancano === 1 ? 'falta ' : 'faltan ') : (st.mancano === 1 ? 'manca ' : 'mancano ')}<strong>${num(st.mancano)}&nbsp;${XP}</strong> ${inglese ? 'to&nbsp;level' : tedesco ? 'bis Stufe' : spagnolo ? 'para el nivel' : 'al&nbsp;livello'}&nbsp;${st.livello + 1}`;
+        ? `${num(st.exp)} ${XP} · ${inglese ? 'maximum level' : francese ? "niveau maximal" : tedesco ? 'höchste Stufe' : spagnolo ? 'nivel máximo' : 'livello massimo'}`
+        : `${num(st.exp)} ${XP} · ${inglese ? '' : francese ? "" : tedesco ? 'noch ' : spagnolo ? (st.mancano === 1 ? 'falta ' : 'faltan ') : (st.mancano === 1 ? 'manca ' : 'mancano ')}<strong>${num(st.mancano)}&nbsp;${XP}</strong> ${inglese ? 'to&nbsp;level' : francese ? "pour atteindre le&nbsp;niveau" : tedesco ? 'bis Stufe' : spagnolo ? 'para el nivel' : 'al&nbsp;livello'}&nbsp;${st.livello + 1}`;
     }
     // Studio di oggi e della settimana: si chiede al server quando il pannello si apre.
     let percorsoChiesto = 0;
@@ -620,10 +620,10 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
       if (lg && sf) {
         sf.querySelector('.pl-sf-lega')!.textContent = inglese
           ? `${lg.nome} League${lg.posizione ? ` · #${lg.posizione}` : ''}`
-          : tedesco ? `${lg.nome}-Liga${lg.posizione ? ` · Platz ${lg.posizione}` : ''}`
+          : francese ? `Ligue ${lg.nome}${lg.posizione ? ` · N° ${lg.posizione}` : ''}` : tedesco ? `${lg.nome}-Liga${lg.posizione ? ` · Platz ${lg.posizione}` : ''}`
           : spagnolo ? `Liga ${lg.nome}${lg.posizione ? ` · ${lg.posizione}.º` : ''}`
           : lg.posizione ? `Lega ${lg.nome} · ${lg.posizione}°` : `Lega ${lg.nome}`;
-        sf.querySelector('.pl-sf-medaglia')!.innerHTML = medagliaLega(lg.lega, lg.nome, 'mp', inglese ? 'League' : tedesco ? 'Liga' : spagnolo ? 'Liga' : 'Lega');
+        sf.querySelector('.pl-sf-medaglia')!.innerHTML = medagliaLega(lg.lega, lg.nome, 'mp', inglese ? 'League' : francese ? "Ligue" : tedesco ? 'Liga' : spagnolo ? 'Liga' : 'Lega');
       }
     }
     if (bl?.dataset.stato) {
@@ -664,7 +664,7 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
         if (document.visibilityState !== 'visible' || !document.hasFocus() || Date.now() - ultimaAzione > 120000) return;
         const r = await fetch('/api/studio', {
           method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ materia: rad0.dataset.studioMateria, argomento: rad0.dataset.studioArgomento, lingua: rad0.lang === 'de' ? 'de' : rad0.lang === 'es' ? 'es' : inglese ? 'en' : 'it' }),
+          body: JSON.stringify({ materia: rad0.dataset.studioMateria, argomento: rad0.dataset.studioArgomento, lingua: rad0.lang === 'fr' ? "fr" : rad0.lang === 'de' ? 'de' : rad0.lang === 'es' ? 'es' : inglese ? 'en' : 'it' }),
         }).catch(() => null);
         const d = r && r.ok ? await r.json().catch(() => null) : null;
         if (d?.stato) dispatchEvent(new CustomEvent('livello', { detail: d.stato }));
@@ -672,13 +672,13 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
         // Invito a un duello ricevuto mentre si studia (worker/sfide.mjs): un avviso in basso con Accetta e Più tardi.
         const inv = (d?.inviti || []).find((x: any) => !visti.has(x.codice));
         const box = document.querySelector<HTMLElement>('.avviso-duello');
-        if (inv && box && (!linguaCatalogo || spagnolo || tedesco)) {
+        if (inv && box && (!linguaCatalogo || spagnolo || tedesco || francese)) {
           visti.add(inv.codice);
           const esc = (x: string) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-          const prefisso = inglese ? '/en' : tedesco ? '/de' : spagnolo ? '/es' : '';
-          const sfida = inglese ? 'challenges you to a duel on' : tedesco ? 'fordert dich zu einem Duell heraus in' : spagnolo ? 'te reta a un duelo de' : 'ti sfida a un duello su';
+          const prefisso = inglese ? '/en' : francese ? "/fr" : tedesco ? '/de' : spagnolo ? '/es' : '';
+          const sfida = inglese ? 'challenges you to a duel on' : francese ? "te défie en duel sur" : tedesco ? 'fordert dich zu einem Duell heraus in' : spagnolo ? 'te reta a un duelo de' : 'ti sfida a un duello su';
           box.innerHTML = `<span><strong>${esc(inv.da)}</strong> ${sfida} ${esc(inv.argomento || inv.materia)}.</span>`
-            + `<a class="bottone-primario" href="${prefisso}/duelli?d=${encodeURIComponent(inv.codice)}&accetta=1">${inglese ? 'Accept' : tedesco ? 'Annehmen' : spagnolo ? 'Aceptar' : 'Accetta'}</a><button type="button" class="bottone-secondario">${inglese ? 'Later' : tedesco ? 'Später' : spagnolo ? 'Más tarde' : 'Più tardi'}</button>`;
+            + `<a class="bottone-primario" href="${prefisso}/duelli?d=${encodeURIComponent(inv.codice)}&accetta=1">${inglese ? 'Accept' : francese ? "Accepter" : tedesco ? 'Annehmen' : spagnolo ? 'Aceptar' : 'Accetta'}</a><button type="button" class="bottone-secondario">${inglese ? 'Later' : francese ? "Plus tard" : tedesco ? 'Später' : spagnolo ? 'Más tarde' : 'Più tardi'}</button>`;
           box.querySelector('button')!.addEventListener('click', () => { box.hidden = true; });
           box.hidden = false;
         }

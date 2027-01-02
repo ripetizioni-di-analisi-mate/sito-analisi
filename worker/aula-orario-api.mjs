@@ -88,9 +88,9 @@ export async function proposteScadute(env, aDO, tornate) {
       `La lezione resta quindi ${quandoOra(x.k)}, come l’avevi prenotata.`], ACCOUNT).catch(registra('email'));
   }
 }
-async function email(env, a, oggetto, righe, tasto) {
+async function email(env, a, oggetto, righe, tasto, lingua = 'it') {
   if (!a) return false;
-  const messaggio = componiEmail({ subject: oggetto, categoria: 'Aula', righe, pulsante: tasto });
+  const messaggio = componiEmail({ lingua, subject: oggetto, categoria: lingua === 'fr' ? 'Classe virtuelle' : 'Aula', righe, pulsante: tasto });
   return (await inviaEmailResend(env, a, messaggio, undefined, 'aula')).ok;
 }
 
@@ -200,7 +200,15 @@ export async function apiOrarioStudente(req, env, ctx, p, { aDO, json, io, id, p
     // l'evento nel calendario di Carmine: se Google non risponde la prenotazione resta valida
     const evento = await creaEvento(env, aDO, r, nome).catch(registra('evento'));
     if (evento) await aDO(env, '/aula-orario-evento', { id: r.id, evento });
-    ctx.waitUntil(email(env, io.email, 'Lezione prenotata: ' + quandoOra(k), [`La lezione${r.corso?.materia ? ' di ' + r.corso.materia : ''} è prenotata per ${quandoOra(k)}.`,
+    if (c.lingua === 'fr') {
+      const debut = istanteDa(k);
+      const horaire = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Rome', weekday: 'long', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }).formatRange(debut, debut + ORA_MS);
+      ctx.waitUntil(email(env, io.email, 'Cours réservé · ' + horaire, [
+        `Ton cours${r.corso?.materia ? ' « ' + r.corso.materia + ' »' : ''} est réservé pour le ${horaire} (heure de Rome).`,
+        'À l’heure prévue, clique sur « Rejoindre le cours » dans ton compte.',
+        'Tu peux annuler ta réservation depuis ton compte jusqu’au début du cours. Toute séance réservée et non annulée est considérée comme effectuée.',
+      ], ['Accéder à mon compte', SITO + '/fr/account#prenota-lezione'], 'fr').catch(registra('email')));
+    } else ctx.waitUntil(email(env, io.email, 'Lezione prenotata: ' + quandoOra(k), [`La lezione${r.corso?.materia ? ' di ' + r.corso.materia : ''} è prenotata per ${quandoOra(k)}.`,
       'All’ora della lezione si entra dal tasto «Entra in lezione» del tuo account.',
       'La prenotazione si disdice dal tuo account fino all’inizio della lezione. Un’ora prenotata e non disdetta conta come lezione svolta.'],
     ['Apri il tuo account', SITO + '/account#prenota-lezione']).catch(registra('email')));

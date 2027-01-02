@@ -5,19 +5,19 @@ import { VERSIONE_CONDIZIONI } from '../data/consenso-digitale.mjs';
 import { materieL, prefisso, type Lingua } from '../i18n';
 interface Props { lingua: Lingua }
 const { lingua } = Astro.props;
-const de = lingua === 'de';
+const de = lingua === 'de', fr = lingua === 'fr';
 const en = lingua === 'en';
 const es = lingua === 'es';
 const pref = prefisso(lingua);
-const titolo = es ? 'Tu compra' : de ? "Dein Einkauf" : en ? 'Your purchase' : 'Il tuo acquisto';
+const titolo = es ? 'Tu compra' : fr ? "Ton achat" : de ? "Dein Einkauf" : en ? 'Your purchase' : 'Il tuo acquisto';
 const materie = Object.fromEntries(materieL(lingua).filter((m) => m.attiva && m.prezzo).map((m) => [m.slug, m.breve]));
 ---
-<Base titolo={titolo} lingua={lingua} descrizione={es ? 'Revisa tu pedido e introduce los datos de facturación.' : de ? "Überprüfe deine Bestellung und deine Rechnungsdaten." : en ? 'Review your order and billing details.' : 'Controlla il tuo ordine e inserisci i dati per la fattura.'} percorso={[{ titolo }]} seo={{ noindex: true }}>
+<Base titolo={titolo} lingua={lingua} descrizione={es ? 'Revisa tu pedido e introduce los datos de facturación.' : fr ? "Vérifie ta commande et tes coordonnées de facturation." : de ? "Überprüfe deine Bestellung und deine Rechnungsdaten." : en ? 'Review your order and billing details.' : 'Controlla il tuo ordine e inserisci i dati per la fattura.'} percorso={[{ titolo }]} seo={{ noindex: true }}>
   <div class="acquisto" data-acquisto-digitale data-lingua={lingua} data-materie={JSON.stringify(materie)}>
-    <p class="sopratitolo">{es ? 'Material de estudio digital' : de ? "Digitale Lernmaterialien" : en ? 'Digital study materials' : 'Materiale di studio digitale'}</p>
+    <p class="sopratitolo">{es ? 'Material de estudio digital' : fr ? "Supports de cours numériques" : de ? "Digitale Lernmaterialien" : en ? 'Digital study materials' : 'Materiale di studio digitale'}</p>
     <h1>{titolo}</h1>
-    <p id="stato-acquisto" role="status" aria-live="polite">{es ? 'Cargando tu pedido…' : de ? "Bestellung wird geladen…" : en ? 'Loading your order…' : 'Caricamento dell’ordine…'}</p>
-    <noscript>{es ? 'Activa JavaScript en tu navegador para completar la compra.' : de ? "Aktiviere JavaScript, um deinen Einkauf abzuschließen." : en ? 'Enable JavaScript to complete your purchase.' : 'Per completare l’acquisto, attiva JavaScript nel browser.'}</noscript>
+    <p id="stato-acquisto" role="status" aria-live="polite">{es ? 'Cargando tu pedido…' : fr ? "Chargement de ta commande…" : de ? "Bestellung wird geladen…" : en ? 'Loading your order…' : 'Caricamento dell’ordine…'}</p>
+    <noscript>{es ? 'Activa JavaScript en tu navegador para completar la compra.' : fr ? "Active JavaScript pour terminer ton achat." : de ? "Aktiviere JavaScript, um deinen Einkauf abzuschließen." : en ? 'Enable JavaScript to complete your purchase.' : 'Per completare l’acquisto, attiva JavaScript nel browser.'}</noscript>
     <a class="bottone-primario" id="azione-acquisto" hidden></a>
     <form id="calcolatore-cf-locale" hidden novalidate></form>
     <form id="modulo-digitale" hidden>
@@ -25,22 +25,22 @@ const materie = Object.fromEntries(materieL(lingua).filter((m) => m.attiva && m.
       <section class="carrello" aria-labelledby="titolo-prodotto">
         <div><h2 id="titolo-prodotto"></h2><p id="voci-prodotto" hidden></p>
           <p class="sconto" id="sconto-digitale" hidden></p>
-          <span>{es ? 'Pago único' : de ? "Einmaliger Kauf" : en ? 'One-time purchase' : 'Acquisto una tantum'}</span>
+          <span>{es ? 'Pago único' : fr ? "Achat unique" : de ? "Einmaliger Kauf" : en ? 'One-time purchase' : 'Acquisto una tantum'}</span>
         </div>
-        <div class="importo"><span>{es || en || de ? 'Total' : 'Totale'}</span><strong id="totale-digitale"></strong></div>
+        <div class="importo"><span>{es || en || de || fr ? 'Total' : 'Totale'}</span><strong id="totale-digitale"></strong></div>
       </section>
 
       <div class="codice-promo">
         <button type="button" class="codice-apri" id="codice-apri">
           <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3.5 12.6V5a1.5 1.5 0 0 1 1.5-1.5h7.6l8 8a1.5 1.5 0 0 1 0 2.1l-7.5 7.5a1.5 1.5 0 0 1-2.1 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.5" fill="currentColor"/></svg>
-          <span>{es ? '¿Tienes un código promocional?' : de ? "Hast du einen Rabattcode?" : en ? 'Have a promo code?' : 'Hai un codice promozionale?'}</span>
+          <span>{es ? '¿Tienes un código promocional?' : fr ? "Tu as un code promo ?" : de ? "Hast du einen Rabattcode?" : en ? 'Have a promo code?' : 'Hai un codice promozionale?'}</span>
         </button>
         <div class="codice-campo" id="codice-campo" hidden>
-          <input id="codice-input" aria-label={es ? 'Código promocional' : de ? "Rabattcode" : en ? 'Promo code' : 'Codice promozionale'} maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder={es ? 'Introduce el código' : de ? "Code eingeben" : en ? 'Enter the code' : 'Scrivi il codice'} />
-          <button type="button" class="bottone-secondario" id="codice-applica">{es ? 'Aplicar' : de ? "Anwenden" : en ? 'Apply' : 'Applica'}</button>
+          <input id="codice-input" aria-label={es ? 'Código promocional' : fr ? "Code promo" : de ? "Rabattcode" : en ? 'Promo code' : 'Codice promozionale'} maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder={es ? 'Introduce el código' : fr ? "Saisis le code" : de ? "Code eingeben" : en ? 'Enter the code' : 'Scrivi il codice'} />
+          <button type="button" class="bottone-secondario" id="codice-applica">{es ? 'Aplicar' : fr ? "Appliquer" : de ? "Anwenden" : en ? 'Apply' : 'Applica'}</button>
         </div>
         <p class="codice-riga"><span id="codice-esito" class="codice-esito" role="status" aria-live="polite"></span>
-          <button type="button" class="codice-togli" id="codice-togli" hidden>{es ? 'Quitar' : de ? "Entfernen" : en ? 'Remove' : 'Togli'}</button></p>
+          <button type="button" class="codice-togli" id="codice-togli" hidden>{es ? 'Quitar' : fr ? "Retirer" : de ? "Entfernen" : en ? 'Remove' : 'Togli'}</button></p>
       </div>
 
       {lingua === 'it' && (
@@ -65,21 +65,21 @@ const materie = Object.fromEntries(materieL(lingua).filter((m) => m.attiva && m.
       )}
 
       <section class="dati" aria-labelledby="dati-fattura">
-        <h2 id="dati-fattura">{es ? 'Datos de facturación' : de ? "Rechnungsdaten" : en ? 'Billing details' : 'Dati per la fattura'}</h2>
-        <p id="nota-fattura">{es ? 'Introduce los datos de la persona a cuyo nombre se emitirá la factura. El material estará disponible en la cuenta con la que realizas la compra.' : de ? "Gib die Daten des Rechnungsempfängers ein. Die Lernmaterialien werden im Konto freigeschaltet, das du für diesen Kauf verwendest." : en ? 'Enter the details of the person receiving the invoice. The study materials will be available in the account used for this purchase.' : 'Inserisci i dati della persona a cui intestare la fattura. Il materiale sarà disponibile nell’account con cui stai acquistando.'}</p>
+        <h2 id="dati-fattura">{es ? 'Datos de facturación' : fr ? "Coordonnées de facturation" : de ? "Rechnungsdaten" : en ? 'Billing details' : 'Dati per la fattura'}</h2>
+        <p id="nota-fattura">{es ? 'Introduce los datos de la persona a cuyo nombre se emitirá la factura. El material estará disponible en la cuenta con la que realizas la compra.' : fr ? "Saisis les coordonnées du destinataire de la facture. Les supports de cours seront disponibles dans le compte utilisé pour l’achat." : de ? "Gib die Daten des Rechnungsempfängers ein. Die Lernmaterialien werden im Konto freigeschaltet, das du für diesen Kauf verwendest." : en ? 'Enter the details of the person receiving the invoice. The study materials will be available in the account used for this purchase.' : 'Inserisci i dati della persona a cui intestare la fattura. Il materiale sarà disponibile nell’account con cui stai acquistando.'}</p>
         <CampiFattura lingua={lingua} />
-        <p class="nota"><a href={pref + '/privacy#fatturazione-digitale'} target="_blank" rel="noopener">{es ? 'Cómo se utilizan tus datos de facturación' : de ? "Wie wir deine Rechnungsdaten verwenden" : en ? 'How your billing details are used' : 'Come vengono trattati i dati di fatturazione'}</a></p>
+        <p class="nota"><a href={pref + '/privacy#fatturazione-digitale'} target="_blank" rel="noopener">{es ? 'Cómo se utilizan tus datos de facturación' : fr ? "Utilisation de tes coordonnées de facturation" : de ? "Wie wir deine Rechnungsdaten verwenden" : en ? 'How your billing details are used' : 'Come vengono trattati i dati di fatturazione'}</a></p>
       </section>
 
-      <section class="conferma" aria-label={es ? 'Confirma tu pedido' : de ? "Bestellung bestätigen" : en ? 'Confirm your order' : 'Conferma ordine'}>
-        <label><input type="checkbox" name="condizioni" required /><span>{es ? 'Acepto las ' : de ? "Ich akzeptiere die " : en ? 'I accept the ' : 'Accetto i '}<a href={es || de ? '/termini?lingua=it' : pref + '/termini'} target="_blank" rel="noopener">{es ? 'condiciones de venta (en italiano)' : de ? "Verkaufsbedingungen (auf Italienisch)" : en ? 'terms of sale' : 'termini di vendita'}</a>.</span></label>
-        <button class="bottone-primario" id="paga-digitale" type="submit" disabled>{es ? 'Continuar a Stripe' : de ? "Weiter zu Stripe" : en ? 'Continue to Stripe' : 'Continua su Stripe'}</button>
-        <p class="nota">{es ? 'Confirmarás el pago en Stripe. Recibirás un correo de confirmación en español y las condiciones de venta en italiano.' : de ? "Die Zahlung bestätigst du bei Stripe. Die Verkaufsbedingungen erhältst du auf Italienisch." : en ? 'You will confirm the payment on Stripe.' : 'Confermerai il pagamento nella pagina di Stripe.'} {de && <a href="/de/termini" target="_blank" rel="noopener">Deutsche Übersetzung lesen</a>}{es && <a href="/es/termini" target="_blank" rel="noopener">Consultar la traducción al español</a>}</p>
+      <section class="conferma" aria-label={es ? 'Confirma tu pedido' : fr ? "Confirmer ta commande" : de ? "Bestellung bestätigen" : en ? 'Confirm your order' : 'Conferma ordine'}>
+        <label><input type="checkbox" name="condizioni" required /><span>{es ? 'Acepto las ' : fr ? "J’accepte les " : de ? "Ich akzeptiere die " : en ? 'I accept the ' : 'Accetto i '}<a href={es || de || fr ? '/termini?lingua=it' : pref + '/termini'} target="_blank" rel="noopener">{es ? 'condiciones de venta (en italiano)' : fr ? "conditions de vente (en italien)" : de ? "Verkaufsbedingungen (auf Italienisch)" : en ? 'terms of sale' : 'termini di vendita'}</a>.</span></label>
+        <button class="bottone-primario" id="paga-digitale" type="submit" disabled>{es ? 'Continuar a Stripe' : fr ? "Continuer vers Stripe" : de ? "Weiter zu Stripe" : en ? 'Continue to Stripe' : 'Continua su Stripe'}</button>
+        <p class="nota">{es ? 'Confirmarás el pago en Stripe. Recibirás un correo de confirmación en español y las condiciones de venta en italiano.' : fr ? "Tu confirmeras le paiement sur Stripe. Les conditions de vente te seront envoyées en italien." : de ? "Die Zahlung bestätigst du bei Stripe. Die Verkaufsbedingungen erhältst du auf Italienisch." : en ? 'You will confirm the payment on Stripe.' : 'Confermerai il pagamento nella pagina di Stripe.'} {fr && <a href="/fr/termini" target="_blank" rel="noopener">Lire la traduction française</a>}{de && <a href="/de/termini" target="_blank" rel="noopener">Deutsche Übersetzung lesen</a>}{es && <a href="/es/termini" target="_blank" rel="noopener">Consultar la traducción al español</a>}</p>
         <p id="errore-acquisto" class="errore" role="alert"></p>
-        <button id="annulla-pendente" class="bottone-secondario" type="button" hidden>{es ? 'Cancelar el pago anterior' : de ? "Vorherigen Bezahlvorgang abbrechen" : en ? 'Cancel the previous checkout' : 'Annulla il pagamento precedente'}</button>
+        <button id="annulla-pendente" class="bottone-secondario" type="button" hidden>{es ? 'Cancelar el pago anterior' : fr ? "Annuler la demande de paiement précédente" : de ? "Vorherigen Bezahlvorgang abbrechen" : en ? 'Cancel the previous checkout' : 'Annulla il pagamento precedente'}</button>
       </section>
     </form>
-    <p class="nota assistenza">{es ? '¿Necesitas ayuda con la compra? ' : de ? "Brauchst du Hilfe beim Kauf? " : en ? 'Need help with your purchase? ' : 'Hai bisogno di aiuto con l’acquisto? '}<a href={pref + '/contatti'}>{es ? 'Contacta con Carmine' : de ? "Carmine kontaktieren" : en ? 'Contact Carmine' : 'Contatta Carmine'}</a>.</p>
+    <p class="nota assistenza">{es ? '¿Necesitas ayuda con la compra? ' : fr ? "Besoin d’aide pour ton achat ? " : de ? "Brauchst du Hilfe beim Kauf? " : en ? 'Need help with your purchase? ' : 'Hai bisogno di aiuto con l’acquisto? '}<a href={pref + '/contatti'}>{es ? 'Contacta con Carmine' : fr ? "Contacter Carmine" : de ? "Carmine kontaktieren" : en ? 'Contact Carmine' : 'Contatta Carmine'}</a>.</p>
   </div>
 </Base>
 <script>

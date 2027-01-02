@@ -83,5 +83,5 @@ export const TESTI_ES = {
   prezziTitolo: 'Precios por asignatura | Ripetizioni di Analisi',
   prezziSommario: 'Un solo pago por asignatura, sin suscripción ni renovaciones. Puedes acceder desde un máximo de tres dispositivos.',
   acquistoUnico: 'Pago único', cosaComprende: 'Qué incluye el acceso completo',
-  comprende: ['La teoría completa con definiciones, teoremas y demostraciones', 'Fichas de ejercicios resueltos paso a paso', 'El cuaderno con cientos de ejercicios y sus resultados (no está en TOLC-S ni en TIEC)', 'Soluciones de los ejercicios de práctica'],
+  comprende: ['La teoría completa con definiciones, teoremas y demostraciones', 'Fichas de ejercicios resueltos paso a paso', 'El cuaderno con cientos de ejercicios y sus resultados', 'Soluciones de los ejercicios de práctica'],
 } satisfies Testi;

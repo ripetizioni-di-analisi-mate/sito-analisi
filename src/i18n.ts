@@ -86,20 +86,21 @@ export function sezioniL(l: Lingua) {
 type Collezione = 'teoria' | 'svolti' | 'dafare';
 const TRADOTTE = {
   en: { teoria: 'teoria_en', svolti: 'svolti_en', dafare: 'dafare_en' },
+  fr: { teoria: 'teoria_fr', svolti: 'svolti_fr', dafare: 'dafare_fr' },
   de: { teoria: 'teoria_de', svolti: 'svolti_de', dafare: 'dafare_de' },
   es: { teoria: 'teoria_es', svolti: 'svolti_es', dafare: 'dafare_es' },
 } as const;
 
 export async function voceL(l: Lingua, c: Collezione, id: string) {
-  if (l === 'en' || l === 'es' || l === 'de') {
+  if (l === 'en' || l === 'es' || l === 'de' || l === 'fr') {
     const t = await getEntry(TRADOTTE[l][c], id);
     if (t) return { voce: t as any, tradotta: true };
   }
-  if (l === 'es' || l === 'de') return { voce: undefined, tradotta: false };
+  if (l === 'es' || l === 'de' || l === 'fr') return { voce: undefined, tradotta: false };
   return { voce: (await getEntry(c, id)) as any, tradotta: l === 'it' };
 }
 export async function vociL(l: Lingua, c: Collezione) {
-  if (l === 'es' || l === 'de') return await getCollection(TRADOTTE[l][c]);
+  if (l === 'es' || l === 'de' || l === 'fr') return await getCollection(TRADOTTE[l][c]);
   const it = await getCollection(c);
   if (l === 'it') return it as any[];
   if (linguaCatalogo(l)) return [];
@@ -204,7 +205,7 @@ export const TESTI = {
     comprende: [
       'La teoria completa di ogni argomento della materia, con definizioni, teoremi e dimostrazioni',
       'Tutte le schede di esercizi svolti, con ogni passaggio spiegato',
-      'L’Eserciziario, con centinaia di esercizi e i loro risultati (manca in TOLC-S e TIEC)',
+      'L’Eserciziario, con centinaia di esercizi e i loro risultati',
       'Le soluzioni di tutti gli esercizi da fare',
     ],
   },
@@ -294,7 +295,7 @@ export const TESTI = {
     comprende: [
       'The complete theory of every topic of the subject, with definitions, theorems and proofs',
       'All sheets of worked examples, with every step explained',
-      'The workbook, with hundreds of exercises and their results (not in TOLC-S and TIEC)',
+      'The workbook, with hundreds of exercises and their results',
       'The solutions of all exercises',
     ],
   },

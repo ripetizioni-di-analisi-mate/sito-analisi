@@ -10,7 +10,7 @@ const TITOLI = JSON.parse(readFileSync(new URL('../src/data/studio-guidato-riman
 const titoli = { 'analisi-1': Object.fromEntries(capitoli('analisi-1').map((a) => [a, a])), precorso: {}, nomeMateria: 'Analisi 1', nomi: { 'analisi-1': 'Analisi 1', precorso: 'Precorso' } };
 // Materie aggiunte il 14/11/2026 notte (Logica per concorsi, Analisi 3): nomi come in titoliGuidati del Worker.
 const NOMI = { 'analisi-1': 'Analisi 1', 'analisi-2': 'Analisi 2', 'analisi-3': 'Analisi 3', 'logica-concorsi': 'Logica per concorsi', 'fisica-1': 'Fisica 1', 'meccanica-razionale': 'Meccanica razionale', idraulica: 'Idraulica', precorso: 'Precorso' };
-const TITOLI_ALTRE = Object.fromEntries(['logica-concorsi', 'analisi-3', 'meccanica-razionale', 'idraulica'].map((m) => [m, { [m]: Object.fromEntries(capitoli(m).map((a) => [a, a])), 'analisi-1': {}, 'analisi-2': {}, 'fisica-1': {}, precorso: {}, nomi: NOMI }]));
+const TITOLI_ALTRE = Object.fromEntries(['logica-concorsi', 'analisi-3', 'meccanica-razionale', 'idraulica', 'precorso'].map((m) => [m, { 'analisi-1': {}, 'analisi-2': {}, 'fisica-1': {}, precorso: {}, [m]: Object.fromEntries(capitoli(m).map((a) => [a, a])), nomi: NOMI }]));
 const titoliFisica = { 'fisica-1': Object.fromEntries(capitoli('fisica-1').map((a) => [a, a])), 'analisi-1': {}, precorso: {}, nomi: { 'fisica-1': 'Fisica 1', 'analisi-1': 'Analisi 1', precorso: 'Precorso' } };
 
 // Studente simulato: sa(k, livello) dice se risponde bene a una domanda dell'abilità k («materia/argomento#i»).
@@ -318,4 +318,47 @@ test('priorità di «Cosa ti blocca?»: le abilità scelte vengono chieste per p
   assert.equal(prossima(s).k, 'analisi-1/limiti#3');
   registra(s, true, 0, true);
   assert.equal(prossima(s).k, 'analisi-1/limiti#1');
+});
+
+// ---------- Precorso (01/01/2027): le basi sono i capitoli precedenti del Precorso ----------
+const ORDINE_PRECORSO = ['logica', 'potenze-e-radici', 'polinomi', 'equazioni-polinomiali', 'valore-assoluto', 'irrazionali', 'logaritmiche', 'esponenziali', 'goniometriche', 'geometria-analitica'];
+test('Precorso: dieci capitoli nell\'ordine del programma, basi mai in un capitolo successivo e senza giri', () => {
+  assert.deepEqual(capitoli('precorso'), ORDINE_PRECORSO);
+  const basi = (k) => { const [ma, i] = k.split('#'); return RIMANDI[ma][Number(i)].split('|')[2].split(',').filter(Boolean); };
+  for (const a of ORDINE_PRECORSO) RIMANDI[`precorso/${a}`].forEach((_, i) => {
+    const k = `precorso/${a}#${i}`;
+    for (const b of basi(k)) {
+      const [m, resto] = b.split('/');
+      assert.equal(m, 'precorso', `${k} → ${b}`);
+      assert.ok(ORDINE_PRECORSO.indexOf(resto.split('#')[0]) <= ORDINE_PRECORSO.indexOf(a), `${k} → ${b}`);
+    }
+    const visti = new Set(); let fila = basi(k);
+    while (fila.length) { const x = fila.pop(); assert.notEqual(x, k, `giro su ${k}`); if (!visti.has(x)) { visti.add(x); fila.push(...basi(x)); } }
+  });
+});
+
+test('Precorso: preparato, tutto sbagliato, una sola abilità sbagliata, in ogni capitolo', () => {
+  for (const a of ORDINE_PRECORSO) {
+    const n = CLASSI.abilita[`precorso/${a}`].length;
+    const bravo = simula(tutto, { argomento: a }, 'precorso');
+    assert.equal(bravo.e.domande, n, a);
+    assert.equal(bravo.e.lacune.length, 0, a);
+    const no = simula(() => false, { argomento: a }, 'precorso');
+    assert.ok(no.e.domande <= REGOLE_SG.maxDomandeTest, `${a}: ${no.e.domande}`);
+    for (let i = 0; i < n; i++) {
+      const k = `precorso/${a}#${i}`;
+      const { e, chieste } = simula((q) => q !== k, { argomento: a }, 'precorso');
+      assert.deepEqual(e.lacune.map((l) => l.k), [k]);
+      assert.equal(new Set(chieste.map((c) => c.id)).size, chieste.length, `${k}: domanda ripetuta`);
+      assert.ok(e.lacune[0].teoria.length && e.lacune[0].teoria.every((t) => t.href.startsWith(`/precorso/${a}/teoria#`)), k);
+    }
+  }
+});
+
+test('Precorso: la base in un capitolo precedente viene verificata e va per prima', () => {
+  const k = 'precorso/irrazionali#1', base = 'precorso/valore-assoluto#0';
+  const { e, chieste } = simula((q) => q !== k && q !== base, { argomento: 'irrazionali' }, 'precorso');
+  assert.ok(chieste.some((c) => c.k === base));
+  assert.deepEqual(e.lacune.map((l) => l.k), [base, k]);
+  assert.deepEqual(e.lacune[0].per, [CLASSI.abilita['precorso/irrazionali'][1]]);
 });

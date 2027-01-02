@@ -7,7 +7,7 @@ import { testiEserciziario } from '../src/lib/testi-eserciziario.mjs';
 const senzaTesto = (s) => s.replace(/\\text\{[^{}]*\}/g, '\\text{}');
 const formule = (s) => s.match(/\$\$[\s\S]+?\$\$|\$[^$]+\$/g) ?? [];
 
-for (const lingua of ['en', 'es', 'de']) {
+for (const lingua of ['en', 'es', 'de', 'fr']) {
   test('Eserciziario ' + lingua + ': consegne, testi e risultati conservano tutte le formule', () => {
     const t = testiEserciziario(lingua);
     const controlla = (it, traduzione) => {
@@ -25,8 +25,11 @@ for (const lingua of ['en', 'es', 'de']) {
     const file = globSync('src/data/eserciziario/*/*.json');
     assert.ok(file.length);
     for (const percorso of file) {
+      const id = percorso.split('/').slice(-2).join('/').replace(/\.json$/, '');
       for (const p of JSON.parse(readFileSync(percorso, 'utf8')).paragrafi) {
         assert.ok(t.titolo(p.titolo).length);
+        const dir = 'src/content-' + lingua + '/eserciziario/' + id + '/' + p.slug;
+        assert.deepEqual(globSync(dir + '/*.md').sort(), [dir + '/1.md', dir + '/2.md']);
         for (const g of p.gruppi) {
           confronta(g.consegna, t.consegna(g.consegna));
           for (const e of g.esercizi) {
