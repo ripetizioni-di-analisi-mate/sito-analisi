@@ -23,8 +23,10 @@ const dati = (m) => {
   for (let k = 2; k <= (d.parti ?? 1); k++) Object.assign(d.argomenti, JSON.parse(readFileSync(join(root, 'dist/dati-domande', `${m}--${k}.json`), 'utf8')).argomenti);
   return d;
 };
+// Venti materie aggiunte il 02/01/2027 (strumenti/sg-pubblica.py).
+const NUOVE = ['statistica', 'matematica-finanziaria', ...[1, 2, 3, 4, 5].flatMap((n) => [`matematica-superiori-${n}`, `fisica-superiori-${n}`]), 'matematica-da-zero', 'matematica-concorsi', 'matematica-semestre-filtro', 'fisica-semestre-filtro', 'tolc-i', 'tolc-e', 'tolc-s', 'tiec'];
 // Si caricano solo le materie presenti nella build: ogni test usa le sue.
-const DATI = Object.fromEntries(['analisi-1', 'analisi-2', 'analisi-3', 'precorso', 'fisica-1', 'logica-concorsi', 'meccanica-razionale', 'idraulica', 'algebra-lineare', 'matematica-generale', 'fisica-2', 'statica', 'scienza-delle-costruzioni', 'test-bocconi', 'fisica-zero']
+const DATI = Object.fromEntries(['analisi-1', 'analisi-2', 'analisi-3', 'precorso', 'fisica-1', 'logica-concorsi', 'meccanica-razionale', 'idraulica', 'algebra-lineare', 'matematica-generale', 'fisica-2', 'statica', 'scienza-delle-costruzioni', 'test-bocconi', 'fisica-zero', ...NUOVE]
   .filter((m) => existsSync(join(root, 'dist/dati-domande', `${m}.json`))).map((m) => [m, dati(m)]));
 const corretta = (id, m) => DATI[m].argomenti[id.split('/')[0]].find((q) => q.id === id).corretta;
 
@@ -81,7 +83,7 @@ test('test completo: domande senza la soluzione, esito con i rimandi, ricontroll
       const stato = JSON.parse(Buffer.from(r.d.token.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString());
       const q = stato.s.q;
       const giusta = Number(corretta(q.id, q.m)) - 1;
-      r = await b.api(tok, '/api/studio-guidato/rispondi', { token: r.d.token, scelta: sbagliate.includes(q.k) ? (giusta + 1) % 4 : giusta });
+      r = await b.api(tok, '/api/studio-guidato/rispondi', { token: r.d.token, scelta: sbagliate.includes(q.k) ? (giusta + 1) % r.d.domanda.scelte.length : giusta });
       assert.ok(++n <= 12);
     }
     return r.d;
@@ -108,12 +110,12 @@ test('Fisica 1: test su un capitolo con la base in Analisi 1, nomi delle materie
   let n = 0;
   while (!r.d.fine) {
     assert.equal(r.status, 200, JSON.stringify(r.d));
-    assert.ok(r.d.domanda.testo && r.d.domanda.scelte.length === 4, 'testo e quattro risposte');
+    assert.ok(r.d.domanda.testo && r.d.domanda.scelte.length >= 4, 'testo e risposte');
     assert.ok(!('corretta' in r.d.domanda) && !('spiegazione' in r.d.domanda));
     const q = JSON.parse(Buffer.from(r.d.token.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString()).s.q;
     etichette.push([q.m, r.d.domanda.base, r.d.domanda.materiaBase]);
     const giusta = Number(corretta(q.id, q.m)) - 1;
-    r = await b.api(tok, '/api/studio-guidato/rispondi', { token: r.d.token, scelta: sbagliate.includes(q.k) ? (giusta + 1) % 4 : giusta });
+    r = await b.api(tok, '/api/studio-guidato/rispondi', { token: r.d.token, scelta: sbagliate.includes(q.k) ? (giusta + 1) % r.d.domanda.scelte.length : giusta });
     assert.ok(++n <= 12);
   }
   assert.ok(etichette.some(([m, base, nome]) => m === 'analisi-1' && base === true && nome === 'Analisi 1'));
@@ -147,11 +149,11 @@ const giro = async (b, tok, inizio, sbagliate) => {
   let n = 0;
   while (!r.d.fine) {
     assert.equal(r.status, 200, JSON.stringify(r.d));
-    assert.ok(r.d.domanda.testo && r.d.domanda.scelte.length === 4, 'testo e quattro risposte');
+    assert.ok(r.d.domanda.testo && r.d.domanda.scelte.length >= 4, 'testo e risposte');
     const q = JSON.parse(Buffer.from(r.d.token.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString()).s.q;
     etichette.push([q.m, r.d.domanda.base, r.d.domanda.materiaBase]);
     const giusta = Number(corretta(q.id, q.m)) - 1;
-    r = await b.api(tok, '/api/studio-guidato/rispondi', { token: r.d.token, scelta: sbagliate.includes(q.k) ? (giusta + 1) % 4 : giusta });
+    r = await b.api(tok, '/api/studio-guidato/rispondi', { token: r.d.token, scelta: sbagliate.includes(q.k) ? (giusta + 1) % r.d.domanda.scelte.length : giusta });
     assert.ok(++n <= 20);
   }
   return { esito: r.d.esito, etichette, n };
@@ -276,6 +278,33 @@ test('Precorso: ogni capitolo in cinque lingue, rimandi che esistono nelle pagin
     for (const s of r.s) assert.ok(existsSync(join(root, 'dist', lingua, 'precorso', a, 'esercizi-svolti', `${s.n}.html`)), `${lingua} ${a}/${s.n}`);
     for (const x of r.t) assert.ok(readFileSync(join(root, 'dist', lingua, 'precorso', a, 'teoria.html'), 'utf8').includes(`id="${x.id}"`), `${lingua} ${a}#${x.id}`);
   });
+});
+
+// Si provano le materie presenti nella build (SOLO_MATERIE), poche per volta: con molte la build locale finisce la memoria.
+for (const m of NUOVE) test(`${m}: ogni capitolo dal Worker e rimandi che esistono nelle pagine, in ogni lingua`, { skip: !DATI[m] }, async (t) => {
+  const { STUDIO_GUIDATO } = await import(pathToFileURL(join(root, 'src/data/studio-guidato.mjs')));
+  const { DATI_ES } = await import(pathToFileURL(join(root, 'worker/studio-guidato-es.mjs')));
+  const leggi = (f) => JSON.parse(readFileSync(join(root, f), 'utf8'));
+  const RIM = leggi('src/data/studio-guidato-rimandi.json');
+  const b = banco(t);
+  const tok = await b.utente(`gm-${m}@test.invalid`, true);
+  const cataloghi = { '': RIM, es: DATI_ES.rimandi, ...Object.fromEntries(['en', 'de', 'fr'].map((l) => [l, leggi(`src/content-${l}/studio-guidato/catalogo.json`).rimandi])) };
+  for (const a of Object.keys(STUDIO_GUIDATO[m].dipendenze)) {
+    const k = `${m}/${a}`, basi = RIM[k].flatMap((r) => r.b);
+    assert.equal((await giro(b, tok, { materia: m, argomento: a }, [])).esito.lacune.length, 0, k);
+    if (basi.every((x) => DATI[x.split('/')[0]])) {
+      const { esito } = await giro(b, tok, { materia: m, argomento: a }, [...RIM[k].map((_, i) => `${k}#${i}`), ...basi]);
+      assert.ok(esito.lacune.length && esito.lacune.every((l) => l.nome && l.teoria.length && l.teoria.every((x) => x.titolo && x.href)), k);
+    }
+    for (const [lingua, c] of Object.entries(cataloghi)) {
+      const pagina = readFileSync(join(root, 'dist', lingua, m, a, 'teoria.html'), 'utf8');
+      c[k].forEach((r, i) => {
+        assert.deepEqual(r.b, RIM[k][i].b, `${lingua} ${k}#${i}`);
+        for (const x of r.t) assert.ok(pagina.includes(`id="${x.id}"`), `${lingua} ${k}#${x.id}`);
+        for (const s of r.s) assert.ok(existsSync(join(root, 'dist', lingua, m, a, 'esercizi-svolti', `${s.n}.html`)), `${lingua} ${k}/${s.n}`);
+      });
+    }
+  }
 });
 
 test('Studio guidato in francese, tedesco, inglese e spagnolo: domande, risultati, link e progressi della lingua scelta', async (t) => {
