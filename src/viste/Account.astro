@@ -54,6 +54,8 @@ const configurazione = JSON.stringify({ lingua, pref, materie, js }).replace(/</
         <ul class="contenuti-account" id="contenuti-account"></ul>
         <p class="account-nota" id="materie-vuote" hidden>{s.vuoto} <a href={pref || '/'}>{s.esplora}</a></p>
         <p class="account-nota" id="video-errore" hidden></p>
+        {/* Funzione di recesso in vista per chi ha un acquisto recente (art. 54-bis del Codice del consumo); la procedura è in /recesso. */}
+        <p class="account-nota" id="riga-recesso" hidden><span id="recesso-acquisto"></span><a href={pref + '/recesso'}>{fr ? 'Exerce ici ton droit de rétractation' : de ? 'Hier Vertrag widerrufen' : es ? 'Desistir del contrato aquí' : en ? 'Withdraw from your contract here' : 'Recedi dal contratto qui'}</a></p>
         {lingua === 'it' && <OrientamentoAccount />}
       </section>
 

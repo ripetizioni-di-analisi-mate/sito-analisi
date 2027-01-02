@@ -84,7 +84,7 @@ const cambioLingua = LINGUE.filter((l) => l.codice !== lingua && (!usa || (l.cod
       ? link('en', sezione === 'domande' && materia ? '/' + materia : '/') : altraLingua(Astro.url.pathname, l.codice),
 }));
 const versoIt = altraLingua(Astro.url.pathname, 'it');
-const legali = ['/privacy', '/termini'].map((path) => ({
+const legali = ['/privacy', '/termini', '/rimborsi'].map((path) => ({
   path, href: link(lingua, path),
 }));
 // Domande a tempo dell'argomento della pagina, se ci sono (collegamento nel pannello del livello).
@@ -431,7 +431,7 @@ const regoleStato = (usa ? materieUsa : MATERIE).filter((x) => x.prezzo).map((x)
       {(lingua === 'it' || en || es || de || fr) && <a href={link(lingua, '/materie')}>{lingua === 'fr' ? "Toutes les matières" : lingua === 'de' ? 'Alle Fächer' : es ? 'Todas las asignaturas' : en ? 'All subjects' : 'Tutte le materie'}</a>}
       <a href={link(lingua, '/prezzi')}>{t.prezzi}</a>
       <a href={link(lingua, '/contatti')}>{t.contatti}</a>
-      {legali.map(({ href }, i) => <a href={href}>{[t.privacy, t.termini][i]}</a>)}
+      {legali.map(({ href }, i) => <a href={href}>{[t.privacy, t.termini, t.rimborsi][i]}</a>)}
       {cambioLingua.map(({ codice, nome, href }) => <a href={href} hreflang={codice} lang={codice} data-lingua={codice}>{nome}</a>)}
     </nav>
     {CATALOGO_USA_PUBBLICO && <StudyCountry lingua={lingua} corrente={usa ? 'US' : CATALOGO_PREDEFINITO} />}

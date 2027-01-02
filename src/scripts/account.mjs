@@ -94,6 +94,19 @@ export function avviaAccount(root) {
     li.append(link);
     return li;
   }
+  // Riga «Recedi dal contratto qui»: chi ha un ordine digitale degli ultimi 14 giorni (con margine per il giorno
+  // dell'acquisto e le scadenze festive) e non ha già inviato la dichiarazione. Se gli ordini non si leggono la riga resta visibile.
+  async function mostraRecesso() {
+    const riga = q('riga-recesso');
+    try {
+      const { ordini = [] } = await api('/api/stripe/postvendita/ordini');
+      const recente = ordini.find((o) => !o.inviato && Date.now() - Date.parse(o.pagato) < 17 * 864e5);
+      if (!recente) return;
+      const giorno = new Date(recente.pagato).toLocaleDateString(fr ? 'fr-FR' : de ? 'de-DE' : es ? 'es-ES' : en ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'long', timeZone: 'Europe/Rome' });
+      q('recesso-acquisto').textContent = (fr ? `Achat du ${giorno}` : de ? `Kauf vom ${giorno}` : es ? `Compra del ${giorno}` : en ? `Purchase of ${giorno}` : `Acquisto del ${giorno}`) + ' · ';
+    } catch { if (!(io.materie || []).length) return; }
+    riga.hidden = false;
+  }
   async function mostraContenuti() {
     const lista = q('contenuti-account');
     const acquistate = new Set(io.materie || []);
@@ -365,7 +378,7 @@ export function avviaAccount(root) {
     // Con ANTEPRIME_GM spento (src/data/anteprime-gm.mjs) anche il GM vede l'Account come ogni altro studente.
     document.querySelectorAll('[data-orientamento-gm]').forEach((el) => { el.hidden = !(ANTEPRIME_GM && io.gm === true); });
     if (ANTEPRIME_GM && lingua === 'it' && io.gm === true) avviaRisultatiSalvati(root);
-    await Promise.allSettled([mostraContenuti(), caricaPercorso(), caricaDispositivi(), caricaPreferenzeEmail()]);
+    await Promise.allSettled([mostraContenuti(), mostraRecesso(), caricaPercorso(), caricaDispositivi(), caricaPreferenzeEmail()]);
     daHash();
   })();
 }
