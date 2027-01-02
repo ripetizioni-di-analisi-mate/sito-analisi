@@ -123,7 +123,14 @@ export function cloudflare({ conto = process.env.CLOUDFLARE_ACCOUNT_ID, chiave =
       dati.keep_bindings = [...new Set([...(dati.keep_bindings ?? []), 'secret_text', 'secret_key'])];
       dati.annotations = { 'workers/message': messaggio.slice(0, 100), 'workers/triggered_by': 'corsie' };
       modulo.set('metadata', JSON.stringify(dati));
-      return chiama(`${base}/scripts/${nome}?include_subdomain_availability=false&excludeScript=true`, { method: 'PUT', corpo: () => modulo, tentativi: 3 });
+      const esiste = await chiama(`${base}/scripts/${nome}/deployments`).then(() => true, (e) => { if (e.stato === 404) return false; throw e; });
+      if (!esiste) return void await chiama(`${base}/scripts/${nome}?excludeScript=true`, { method: 'PUT', corpo: () => modulo, tentativi: 3 });
+      // Prima si carica la versione senza attivarla, si legge come la vede Cloudflare e solo se è protetta va online.
+      const { id } = await chiama(`${base}/scripts/${nome}/versions`, { method: 'POST', corpo: () => modulo, tentativi: 3 });
+      const file = (await chiama(`${base}/scripts/${nome}/versions/${id}`)).resources?.script_runtime?.assets;
+      if (file?.raw_run_worker_first !== true || file?.serve_directly !== false) throw new Error(`La versione ${id} lascerebbe aperte le pagine riservate (${JSON.stringify(file)}): non è andata online`);
+      await this.ripristina(id, messaggio);
+      return id;
     },
     async versioneOnline() {
       const r = await chiama(`${base}/scripts/${nome}/deployments`);
@@ -134,9 +141,10 @@ export function cloudflare({ conto = process.env.CLOUDFLARE_ACCOUNT_ID, chiave =
       const r = await chiama(`${base}/scripts/${nome}/versions?per_page=5`);
       return [...(r.items ?? [])].sort((a, b) => b.number - a.number)[0]?.id ?? null;
     },
-    async ripristina(versione) {
+    // Attiva una versione già caricata: quella nuova oppure, per tornare indietro, una precedente.
+    async ripristina(versione, messaggio = 'Ritorno automatico alla versione precedente') {
       return chiama(`${base}/scripts/${nome}/deployments`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        corpo: JSON.stringify({ strategy: 'percentage', versions: [{ version_id: versione, percentage: 100 }], annotations: { 'workers/message': 'Ritorno automatico alla versione precedente' } }) });
+        corpo: JSON.stringify({ strategy: 'percentage', versions: [{ version_id: versione, percentage: 100 }], annotations: { 'workers/message': messaggio.slice(0, 100) } }) });
     },
     async orari(crons) {
       return chiama(`${base}/scripts/${nome}/schedules`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, corpo: JSON.stringify(crons.map((cron) => ({ cron }))) });

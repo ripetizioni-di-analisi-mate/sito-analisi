@@ -36,7 +36,8 @@ try {
   for (let i = 0; i < 60; i++) metti(`/p${i}.html`, `<p>pagina ${i} ${nome}</p>`);
   let r = await cf.caricaFile(file, (p) => contenuti.get(p));
   await pubblica('uno', r.jwt);
-  const v1 = await cf.versioneOnline();
+  let v1;
+  for (let k = 0; k < 20 && !v1; k++) { v1 = await cf.versioneOnline().catch(() => null); if (!v1) await attesa(1000); }
   const conto = await cf.chiama(`/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/subdomain`);
   await cf.chiama(`${cf.base}/scripts/${nome}/subdomain`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, corpo: JSON.stringify({ enabled: true }) });
   const url = `https://${nome}.${conto.subdomain}.workers.dev`;
@@ -60,6 +61,19 @@ try {
 
   await pubblica('tre');
   await controlla('solo programma:', '/p3', 'tre|200|<p>CAMBIATA'); await controlla('pagina assente:', '/nonesiste', 'tre|404'); await riservata('tre');
+
+  // Un pacchetto senza protezione deve essere rifiutato prima di andare online.
+  const aperto = await leggiModulo(join(progetto, 'p.bin'));
+  for (const [che, impostazioni] of [['senza impostazioni', undefined], ['con protezione spenta', { run_worker_first: false }]]) {
+    const esito = await cf.pubblica(aperto, { impostazioni }).then(() => 'PUBBLICATO', (e) => e.message);
+    if (esito === 'PUBBLICATO') process.exitCode = 1;
+    dico(esito === 'PUBBLICATO' ? 'NON VA' : 'OK', `pacchetto ${che}:`, esito);
+  }
+  const { jwt } = await cf.caricaFile(file, (p) => contenuti.get(p));
+  const finto = { run_worker_first: true, toJSON: () => ({ not_found_handling: '404-page' }) }; // come il 02/01: l'impostazione si perde per strada
+  const esito = await cf.pubblica(aperto, { jwt, impostazioni: finto }).then(() => 'PUBBLICATO', (e) => e.message);
+  if (esito === 'PUBBLICATO') process.exitCode = 1;
+  dico(esito === 'PUBBLICATO' ? 'NON VA' : 'OK', 'impostazione persa:', esito); await riservata('tre');
 
   await cf.ripristina(v1);
   await controlla('ritorno indietro:', '/p3', 'uno|200|<p>pagina 3'); await riservata('uno');
