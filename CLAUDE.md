@@ -10,7 +10,7 @@ Note per una nuova chat di Claude che riprende il lavoro con Carmine (aggiornate
 - Testi legali (privacy, termini): vanno verificati da un professionista.
 
 ## Tecnica
-- Codice: GitHub `ripetizioni-di-analisi-mate/sito-analisi` (clone locale usato finora: `/home/claude/sito-analisi1`). Ogni push su `main` viene pubblicato da GitHub Actions (`.github/workflows/pubblica.yml`, circa 5-7 minuti; vedi «Pubblicazione con GitHub Actions in 8 pezzi»). La build Git di Cloudflare è staccata dal 14/11/2026.
+- Codice: GitHub `ripetizioni-di-analisi-mate/sito-analisi` (clone locale usato finora: `/home/claude/sito-analisi1`). Ogni push su `main` viene pubblicato da GitHub Actions per **corsie** (`.github/workflows/pubblica.yml`, pochi minuti; dal 02/01/2027, leggere `scripts/corsie/LEGGIMI.md`): va online solo ciò che è cambiato, e quando serve il resto lo rifà in sottofondo `completa.yml`. La build Git di Cloudflare è staccata dal 14/11/2026.
 - Astro (sito statico) + Worker Cloudflare (`worker/index.mjs`: account studenti, sessioni, oscuramento dei contenuti a pagamento, webhook Paddle, conteggio visite; Durable Object `Archivio` con SQLite).
 - Build: `npm run build` (usa già `NODE_OPTIONS=--max-old-space-size=4096`; 3094 pagine, ~3 minuti). Se il processo viene ucciso (exit 137) basta rilanciarlo.
 - Contenuti: `src/content/{teoria,svolti,dafare}/<materia>/…` (italiano) e `src/content-en/…` (inglese, tutte le materie tradotte). Materie e argomenti in `src/data/materie.ts`, prezzi in `src/data/prezzi.json`.
@@ -62,7 +62,7 @@ Prezzi dal 29/10 pomeriggio (sito e Paddle allineati): Precorso 29 €, Analisi 
 ## ERRORI DA NON RIPETERE (importante)
 1. **Riscritture estese per "rendere più chiaro" un argomento: bocciate.** La revisione pilota di Limiti e continuità (+45% di testo, aperture "Il percorso", paragrafi di spiegazione aggiunti da agenti) è stata giudicata peggiore: frasi poco naturali, "non sei umano". È stata annullata. Ora la regola è: **correzioni puntuali di una o due frasi** nei punti che indica Carmine, scritte come le direbbe un docente a lezione (vedi skill "scrittura-umana-carmine"). Esempio approvato (Analisi 2, punti del disco): "Sia $P_0$ un punto con $x^2+y^2<1$. La sua distanza dall'origine è $\|P_0\|<1$, quindi la sua distanza dalla circonferenza è $1-\|P_0\|$. Il disco di centro $P_0$ e raggio $r=1-\|P_0\|$ è perciò contenuto in $A$, e $P_0$ è interno." Non riproporre interventi a tappeto; lavorare sui passaggi che lui segnala (screenshot).
 2. Il blocco `:::percorso` e la mappa `revisioni/percorso/analisi-1.md` esistono ma **non vanno usati** senza il suo ok (erano parte del pilota bocciato).
-3. Prima di dire che qualcosa è online, aspettare che il build di Cloudflare sia finito (5-10 minuti) e controllare la pagina vera.
+3. Prima di dire che qualcosa è online, aspettare che il workflow «Pubblica il sito» sia verde (pochi minuti) e controllare la pagina vera. Se ha avviato «Ricostruzione completa», dire a Carmine che le pagine secondarie arrivano con quella. Non aprire rami `build-pezzi/…` per testi, Worker, PDF o singole viste: non occorrono più.
 4. Non dare per scontato che Carmine capisca termini tecnici o inglesi: spiegare cosa deve premere e dove.
 5. Nelle risposte a lui: brevi, concrete, senza riepiloghi dei passaggi fatti.
 6. **Cambiamenti visibili della grafica o delle pagine principali (home, testata, account): prima le alternative (A, B, C con schermate), poi si pubblica solo quella che sceglie.** Il 01/11 lo spazio personale in home è stato pubblicato senza chiedere ed è stato tolto; il codice delle tre versioni è nel ramo `spazio-studente` (A = riquadro completo; B e C erano varianti di prova fatte con il CSS).
@@ -435,6 +435,8 @@ Frazioni sempre in colonna (anche negli esponenti); connettivi espliciti (quindi
 - Era la materia grave più visitata (53% rispetto ad Analisi 1). Riscritti da capo i 12 capitoli al livello di Matematica 5° anno: teoria (circa 6.000 parole, 40 blocchi, 7 dimostrazioni, 10 figure per capitolo), 8 schede da 3 esercizi (mediana 306 parole), 14 tracce, 90 domande a tempo. Ora 97%.
 - Brief: `istruzioni-agenti/brief-matematica-superiori-4.md`, `brief-verifica-matematica-superiori-4.md`, `brief-domande-matematica-superiori-4.md`. Un agente per capitolo, poi verifica con sympy, poi domande.
 - Solo italiano. Ramo `rifai-matematica-quarta`, PR #120. Build locale con `SOLO_MATERIE="matematica-superiori-4,analisi-1"` (con la sola materia le pagine spagnole di Analisi 1 fanno fallire la build).
+
+> **Superato in parte il 02/01/2027**: la pubblicazione ora è per corsie, vedi `scripts/corsie/LEGGIMI.md`. Gli 8 pezzi restano in `completa.yml`.
 
 ## Pubblicazione con GitHub Actions in 8 pezzi (14/11/2026, richiesta di Carmine: «velocizza la pubblicazione, il costo non è un problema»)
 - Workflow `.github/workflows/pubblica.yml` (push su `main`, rami `build-pezzi/**` per le prove senza pubblicazione, avvio a mano). Tre job: **pezzi** (8 macchine, `FRAMMENTO=i/8 npx astro build`), **controlli** (verifiche di Analisi 3 e Matematica finanziaria, in parallelo), **pubblica** (unisce i pezzi, poi vetrine, lingue, immagini di anteprima, mappa del sito, test, `npx wrangler@4.162.0 deploy`). Prova del 14/11: 5 min 14 s in tutto, contro i circa 20 minuti della build di Cloudflare.
