@@ -1,0 +1,145 @@
+---
+// Corsi di gruppo dal vivo: come funzionano e iscrizione (worker/gruppi.mjs). Il prezzo per lezione non si mostra.
+import Base from '../../../layouts/Base.astro';
+import StileLezioni from '../../../components/StileLezioni.astro';
+import { MATERIE_GRUPPI, FILE_GRUPPI } from '../../../data/gruppi';
+
+import { MATERIE_FR } from '../../../data/materie-fr';
+
+const WHATSAPP = 'https://wa.me/393885680393';
+const cursos = MATERIE_GRUPPI.map((m) => ({ slug: m.slug, titulo: MATERIE_FR[m.slug][0] }));
+---
+<Base lingua="fr" titolo="Cours collectifs" percorso={[{ titolo: 'Cours collectifs' }]}
+  descrizione="Cours collectifs d’analyse 1 et 2 et de mathématiques pour l’économie avec Carmine Tornincasa. Les séances sont enregistrées et se déroulent en italien à partir d’annales d’examens."
+  seo={{ titolo: 'Cours collectifs en italien | Ripetizioni di Analisi' }}>
+  <StileLezioni />
+  <div class="prenota gruppi">
+    <p class="sopratitolo">En ligne et en direct</p>
+    <h1>Cours collectifs</h1>
+    <p class="sommario"><strong>Les cours se déroulent en italien.</strong> Les matières proposées sont {new Intl.ListFormat('fr').format(cursos.map((m) => m.titulo))}. Les sujets d’examen envoyés par les participants servent de base au cours.</p>
+    <a class="autore-acquisto" href="/fr/chi-sono">
+      <img src="/chi-sono/carmine-320.webp" width="320" height="320" alt="" />
+      <span>Ton professeur, <b>Carmine Tornincasa</b>, est ingénieur. Il a accompagné plus de mille élèves en plus de dix mille heures de cours.</span>
+    </a>
+
+    <h2>Déroulement des cours</h2>
+    <ul class="punti">
+      <li>Chaque semaine, deux ou trois séances d’une heure ont lieu en ligne. Nous fixons les horaires ensemble dès que le groupe est constitué.</li>
+      <li>Toutes les séances sont enregistrées. Si tu en manques une, tu peux la rattraper.</li>
+      <li>Nous travaillons sur les annales des enseignants des membres du groupe. Compte environ 30 heures pour l’analyse 1 et 20 heures pour l’analyse 2.</li>
+      <li>Tu peux participer même si tu as besoin de revoir certaines bases. Le <a href="/fr/precorso">cours préparatoire</a> t’y aidera.</li>
+      <li>Tu peux suivre seulement une partie du cours. Le paiement se fait toutes les cinq ou six heures de cours.</li>
+      <li>Un groupe WhatsApp permet d’échanger et de travailler ensemble entre les séances.</li>
+    </ul>
+
+    <h2>Comment t’inscrire</h2>
+    <ol class="passi-gruppo">
+      <li><strong>Remplis le formulaire</strong> ci-dessous. Ton numéro de téléphone est nécessaire pour t’ajouter au groupe WhatsApp.</li>
+      <li><strong>Attends que le groupe se forme.</strong> Dès qu’il y aura assez d’inscriptions, je t’enverrai les horaires sur WhatsApp.</li>
+      <li><strong>En attendant, envoie les anciens sujets d’examen</strong> de ton enseignant et indique la date de ton examen sur ta page personnelle. Tu recevras le lien par e-mail en italien après ton inscription.</li>
+    </ol>
+
+    <form id="modulo-gruppo" class="passo" novalidate>
+      <h2 id="iscrizione">Inscription</h2>
+      <p class="nota-passo">Les cours et l’e-mail de confirmation sont en italien.</p>
+      <fieldset class="materie-lezione">
+        <legend class="nota-passo">Cours</legend>
+        {cursos.map((m) => (<label><input type="radio" name="materia" value={m.slug} /><span>{m.titulo}</span></label>))}
+      </fieldset>
+      <div class="modulo">
+        <label>Prénom<input name="nome" autocomplete="given-name" required maxlength="60" /></label>
+        <label>Nom<input name="cognome" autocomplete="family-name" required maxlength="60" /></label>
+        <label>Adresse e-mail<input name="email" type="email" autocomplete="email" required maxlength="200" /></label>
+        <label>Téléphone (WhatsApp)<input name="telefono" type="tel" autocomplete="tel" required maxlength="20" placeholder="+39 …" /></label>
+        <label><span>Université <small>facultatif</small></span><input name="universita" maxlength="120" /></label>
+        <label><span>Cursus <small>facultatif</small></span><input name="corso_laurea" maxlength="120" /></label>
+        <label><span>Enseignant <small>facultatif</small></span><input name="docente" maxlength="80" /></label>
+        <label><span>Date de l’examen <small>si tu la connais</small></span><input name="data_esame" type="date" /></label>
+        <label class="largo"><span>Remarques <small>facultatif</small></span><textarea name="note" maxlength="800" placeholder="Sujets qui te posent problème ou dates d’examen prévues"></textarea></label>
+        <label class="largo"><span>Anciens sujets d’examen <small>facultatif, jusqu’à {FILE_GRUPPI.maxFile} PDF ou photos</small></span><span class="bottone-secondario archivos"><span id="nombre-archivos">Choisir des fichiers</span><input name="tracce" type="file" multiple accept="application/pdf,image/*" /></span></label>
+      </div>
+      <p class="nota-termini">Nous utilisons tes informations pour organiser le cours et créer le groupe WhatsApp. Consulte la <a href="/fr/privacy">politique de confidentialité</a>.</p>
+      <div class="tasti"><button type="submit" class="bottone-primario" id="invia">M’inscrire</button></div>
+      <p class="esito-modulo" id="esito" role="status"></p>
+    </form>
+    <div id="fatto" class="avviso-lezione" hidden></div>
+
+    <p class="nota-termini">Pour toute question sur les cours collectifs, écris-moi sur <a href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a>. Si tu préfères les cours particuliers, tu peux <a href="/fr/prenota">choisir un créneau et le réserver</a>.</p>
+  </div>
+</Base>
+
+<style is:global>
+  .gruppi h2 { font-size: 1.25rem; margin: 2rem 0 0.6rem; }
+  .gruppi .punti li, .gruppi .passi-gruppo li { margin: 0.45rem 0; }
+  .gruppi #fatto p { margin: 0.4rem 0; }
+  .gruppi #fatto .tasti { margin-bottom: 0.2rem; }
+  .gruppi .archivos { position: relative; overflow: hidden; overflow-wrap: anywhere; }
+  .gruppi .archivos:focus-within { outline: 2px solid currentColor; }
+  .gruppi .archivos input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0; }
+</style>
+
+<script>
+  import { inviaTraccia } from '../../../lib/tracce';
+  import { errorGrupo, errorArchivo } from '../../../lib/gruppi-fr';
+  const modulo = document.getElementById('modulo-gruppo') as HTMLFormElement;
+  const esito = document.getElementById('esito')!;
+  const invia = document.getElementById('invia') as HTMLButtonElement;
+  const fatto = document.getElementById('fatto')!;
+  const errore = (m: string) => { esito.classList.add('errore'); esito.textContent = m; };
+
+  const adjuntos = modulo.elements.namedItem('tracce') as HTMLInputElement;
+  adjuntos.addEventListener('change', () => {
+    const archivos = Array.from(adjuntos.files || []);
+    document.getElementById('nombre-archivos')!.textContent = archivos.map((f) => f.name).join(' · ') || 'Choisir des fichiers';
+  });
+
+  fetch('/api/io').then((r) => (r.ok ? r.json() : null)).then((io) => {
+    if (!io) return;
+    const [n, ...c] = String(io.nome || '').trim().split(/\s+/);
+    const set = (k: string, v: string) => { const el = modulo.elements.namedItem(k) as HTMLInputElement; if (el && !el.value && v) el.value = v; };
+    set('nome', n || ''); set('cognome', c.join(' ')); set('email', io.email || '');
+  }).catch(() => {});
+
+  modulo.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = new FormData(modulo);
+    const v = (k: string) => String(f.get(k) || '').trim();
+    if (!v('materia')) return errore('Choisis un cours.');
+    if (v('nome').length < 2 || v('cognome').length < 2) return errore('Indique ton prénom et ton nom.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return errore('Indique une adresse e-mail valide.');
+    if (!/^[+0-9 ]{6,20}$/.test(v('telefono'))) return errore('Indique un numéro de téléphone valide.');
+    const file = adjuntos.files;
+    esito.classList.remove('errore'); esito.textContent = 'Envoi de ton inscription…';
+    invia.disabled = true;
+    try {
+      const corpo: Record<string, string> = {};
+      for (const k of ['materia', 'nome', 'cognome', 'email', 'telefono', 'universita', 'corso_laurea', 'docente', 'data_esame', 'note']) corpo[k] = v(k);
+      const r = await fetch('/api/gruppi/iscriviti', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) { invia.disabled = false; return errore(errorGrupo(d.errore)); }
+      // conversione per Google Ads (src/data/misurazione.ts)
+      if (!d.gia) { try { (window as any).misura?.('gruppo', { email: v('email') }); } catch {} }
+      if (d.gia) {
+        modulo.hidden = true; fatto.hidden = false;
+        fatto.innerHTML = '<p><strong>Ton inscription à ce cours est déjà enregistrée.</strong> Je t’ai envoyé un e-mail en italien avec le lien vers ta page personnelle. Tu peux y déposer les anciens sujets d’examen et indiquer la date de ton examen.</p>';
+        return;
+      }
+      const problemi: string[] = [];
+      let n = 0;
+      for (const x of Array.from(file || [])) {
+        esito.textContent = `Envoi du fichier ${++n} sur ${file!.length}…`;
+        try { await inviaTraccia(d.t, x); } catch (err: any) { problemi.push(errorArchivo(err, x)); }
+      }
+      modulo.hidden = true; fatto.hidden = false;
+      fatto.innerHTML = `<p><strong>Inscription reçue.</strong> Dès que le groupe sera constitué, je t’enverrai les horaires sur WhatsApp.</p>
+        <p>Sur ta page personnelle, tu peux déposer d’autres sujets d’examen et modifier la date de ton examen. Tu retrouveras le lien dans l’e-mail de confirmation en italien.</p>
+        ${problemi.length ? `<p class="esito-modulo errore"></p>` : ''}
+        <div class="tasti"><a class="bottone-primario" href="/fr/corsi-di-gruppo/la-tua-iscrizione#t=${encodeURIComponent(d.t)}">Accéder à ma page personnelle</a></div>`;
+      if (problemi.length) fatto.querySelector('.errore')!.textContent = problemi.join(' ');
+      fatto.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch {
+      invia.disabled = false;
+      errore('Problème de connexion. Réessaie plus tard.');
+    }
+  });
+</script>

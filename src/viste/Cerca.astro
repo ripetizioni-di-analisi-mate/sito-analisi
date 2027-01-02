@@ -17,7 +17,7 @@ const x = fr ? {
   parola: 'Chapitre ou mot-clé', materia: 'Matière', tutteMaterie: 'Toutes les matières', tipo: 'Contenu', tuttiTipi: 'Tous les contenus',
   corsi: 'Matières et cours', argomenti: 'Chapitres', esercizi: 'Exercices et quiz', videocorsi: 'Cours en vidéo',
   filtri: 'Filtres de recherche', togliFiltri: 'Réinitialiser les filtres', inizio: 'Saisis un mot-clé ou choisis une matière.',
-  sommario: 'Recherche une matière ou un chapitre, puis consulte les supports dans les langues disponibles.',
+  sommario: 'Recherche un chapitre, un théorème ou un exercice. Filtre les résultats par matière et par type de contenu.',
   breve: 'Saisis au moins deux lettres ou un chiffre.', caricamento: 'Chargement de l’index de recherche…',
   errore: 'Impossible de charger la recherche. Vérifie ta connexion et réessaie.', riprova: 'Réessayer',
   nessuno: 'Aucun résultat. Essaie un mot-clé plus court ou modifie les filtres.', uno: '1 résultat', risultati: '§ résultats',
@@ -60,11 +60,17 @@ const x = fr ? {
   suggerimento: 'Prova con', altri: 'Mostra altri §', senzaJs: 'Per usare la ricerca occorre attivare JavaScript nel browser.',
 };
 const gruppi = [{ c: 'corsi', titolo: x.corsi, max: 5 }, { c: 'argomenti', titolo: x.argomenti, max: 8 },
-  ...(!localizzato || es || de ? [{ c: 'esercizi', titolo: x.esercizi, max: 8 }] : []), ...(lingua === 'it' ? [{ c: 'videocorsi', titolo: x.videocorsi, max: 5 }] : [])];
+  ...(!localizzato || es || de || fr ? [{ c: 'esercizi', titolo: x.esercizi, max: 8 }] : []), ...(lingua === 'it' || fr ? [{ c: 'videocorsi', titolo: x.videocorsi, max: 5 }] : [])];
 const materie = materieL(lingua).filter((m) => m.attiva && (!localizzato || paginaLocalizzata(lingua, `/${m.slug}`)));
 const video = Object.fromEntries(VIDEOCORSI.map((v) => [v.slug, v.sblocca]));
 const concorsi = materie.filter((m) => m.gruppo === 'Concorsi').map((m) => m.slug);
-const collegamenti = lingua === 'it' ? {
+const collegamenti = fr ? {
+  '/fr/prenota': MATERIE_LEZIONI.map((m) => m.slug),
+  '/fr/compatibilita': MATERIE_COMPATIBILITA,
+  '/fr/concorsi': concorsi,
+  '/fr/concorsi/simulazione': concorsi,
+  '/fr/corsi-di-gruppo': MATERIE_GRUPPI.map((g) => g.slug),
+} : lingua === 'it' ? {
   ...Object.fromEntries(MATERIE_GRUPPI.map((g) => [`/corsi-di-gruppo\nCorso di gruppo di ${g.titolo}`, [g.slug]])),
   '/prenota': MATERIE_LEZIONI.map((m) => m.slug),
   '/compatibilita': MATERIE_COMPATIBILITA,

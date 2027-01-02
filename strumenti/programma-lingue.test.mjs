@@ -1,4 +1,4 @@
-// Sul sito costruito oppure su una selezione di materie con le quattro lingue.
+// Sul sito costruito oppure su una selezione di materie con le cinque lingue.
 // Il controllo degli eserciziari è facoltativo per consentire traduzioni in corso.
 // Esempio: DIST_CORSI=dist VERIFICA_ESERCIZIARI=1 node --test strumenti/programma-lingue.test.mjs
 import assert from 'node:assert/strict';
@@ -13,7 +13,7 @@ import { TOLC } from '../src/data/tolc.mjs';
 
 const dist = process.env.DIST_CORSI || 'dist';
 const verificaEserciziari = process.env.VERIFICA_ESERCIZIARI === '1';
-const lingue = ['it', 'en', 'es', 'de'];
+const lingue = ['it', 'en', 'es', 'de', 'fr'];
 const percorso = (l, m) => join(dist, l === 'it' ? '' : l, m + '.html');
 const materie = MATERIE_ES_COMPLETE.filter((m) => lingue.some((l) => existsSync(percorso(l, m))));
 

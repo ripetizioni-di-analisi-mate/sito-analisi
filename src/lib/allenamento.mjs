@@ -4,6 +4,18 @@ import { MATERIE_ES_COMPLETE } from '../data/materiali-es.mjs';
 // Nomi comuni a indice, pagine, ricerca e anteprime dei link.
 // Il gruppo italiano e quello tradotto identificano lo stesso percorso scolastico.
 export function nomiAllenamento(materia, lingua = 'it') {
+  if (lingua === 'fr') {
+    const slug = materia?.slug;
+    if (slug === BOCCONI.slug) return { ripasso: 'Entraînement au test Bocconi', simulazione: 'Tests blancs complets', diagnostico: 'Test de niveau gratuit' };
+    if (['tolc-i', 'tolc-e', 'tolc-s', 'tiec'].includes(slug)) {
+      const nom = slug.toUpperCase();
+      return { ripasso: `Entraînement au ${nom}`, simulazione: `${nom} blanc` };
+    }
+    if (slug?.endsWith('-semestre-filtro')) return { ripasso: 'Exercices et révisions', simulazione: 'Exercices chronométrés' };
+    if (/^(fisica|matematica)-superiori-/.test(slug) || materia?.gruppo === 'Superiori') return { ripasso: 'Préparer un contrôle', simulazione: 'Contrôle blanc' };
+    if (slug?.endsWith('-concorsi')) return { ripasso: 'Préparation au concours', simulazione: 'Concours blanc' };
+    return { ripasso: 'Révisions pour l’examen', simulazione: 'Examen blanc' };
+  }
   if (lingua === 'de') {
     if (materia?.slug === BOCCONI.slug) return { ripasso: 'Übungen zum Bocconi-Test', simulazione: 'Vollständige Probetests', diagnostico: 'Kostenloser Einstufungstest' };
     if (['tolc-i', 'tolc-e', 'tolc-s', 'tiec'].includes(materia?.slug)) {

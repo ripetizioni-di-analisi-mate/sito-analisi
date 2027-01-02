@@ -6,7 +6,7 @@ import { FASI, GIORNO_ULTIMA, TESTI_PROMEMORIA } from './promemoria-testi.mjs';
 import { FESTE, lingueFesta, TESTI_AUGURI } from './auguri.mjs';
 
 const GIORNO = 86400000, ORA = GIORNO / 24;
-export const LINGUE_EMAIL = ['it', 'en', 'es', 'de'];
+export const LINGUE_EMAIL = ['it', 'en', 'es', 'de', 'fr'];
 // Richieste della dashboard (worker/email-ora.mjs), raggiunte da /admin/risposte?messaggi=<azione>.
 export const AZIONI_MESSAGGI = ['quadro', 'regole', 'interruttore', 'testo', 'anteprima', 'prova', 'cerca', 'prepara', 'invia', 'ferma', 'storico'];
 
@@ -228,7 +228,7 @@ export function paragrafi(testo, dati) {
 }
 
 // ---------- testi originali ----------
-export const SALUTI = { it: 'Ciao {nome},', en: 'Hi {nome},', es: 'Hola, {nome}:', de: 'Hallo {nome},' };
+export const SALUTI = { it: 'Ciao {nome},', en: 'Hi {nome},', es: 'Hola, {nome}:', fr: 'Bonjour {nome},', de: 'Hallo {nome},' };
 export const FIRMA_SALUTO = 'Carmine';
 
 export const TESTO_SALUTO = {
@@ -243,6 +243,11 @@ export const TESTO_SALUTO = {
 };
 
 export const TESTI_LEGA = {
+  fr: {
+    oggetto: 'Ligue {lega} · Tu occupes maintenant la place n° {adesso}',
+    testo: [SALUTI.fr, 'Un autre élève t’a dépassé. Tu passes de la place n° {prima} à la place n° {adesso} du classement.',
+      'Tu peux gagner des XP en répondant aux questions chronométrées, en faisant des exercices et en étudiant activement.'].join('\n\n'),
+  },
   de: {
     oggetto: '{lega}-Liga · Du bist jetzt auf Platz {adesso}',
     testo: ['Hallo {nome},', 'jemand hat dich überholt. Du bist in der Rangliste von Platz {prima} auf Platz {adesso} gerückt.',
@@ -266,6 +271,11 @@ export const TESTI_LEGA = {
 };
 // «Manda ora» per la lega: chi lo riceve non è stato per forza superato, quindi il testo dice solo la posizione.
 export const TESTI_LEGA_ORA = {
+  fr: {
+    oggetto: 'Ligue {lega} · Ton classement de la semaine',
+    testo: [SALUTI.fr, 'Cette semaine, tu occupes la place n° {adesso} dans la ligue {lega}.',
+      'Le classement se clôture dimanche soir. Tu peux gagner des XP avec les questions chronométrées, les exercices et l’étude active.'].join('\n\n'),
+  },
   de: {
     oggetto: '{lega}-Liga · Dein Platz in der Wochenwertung',
     testo: ['Hallo {nome},', 'diese Woche belegst du in der {lega}-Liga Platz {adesso}.',
@@ -290,6 +300,16 @@ export const TESTI_LEGA_ORA = {
 
 // Ordine scelto da Carmine: chi sono, cosa faccio, cosa amo, quanto tengo ai miei studenti, poi l'offerta.
 export const TESTI_OFFERTA = {
+  fr: {
+    oggetto: '{nome}, profite de {sconto} de réduction pendant 24 heures',
+    testo: [SALUTI.fr,
+      'Je m’appelle Carmine Tornincasa. Je suis ingénieur civil, titulaire d’un master en mathématiques. J’ai commencé à enseigner les maths quand j’étais encore au lycée. Depuis, j’ai accompagné des milliers d’élèves et donné plus de dix mille heures de cours.',
+      'Je donne des cours de soutien en sciences et en mathématiques, en individuel, en groupe et en vidéo. C’est de ces cours qu’est né Ripetizionidianalisi.com. Tu y trouveras des cours avec démonstrations, des exercices que je résous étape par étape comme au tableau, des exercices à faire avec correction immédiate, des questions chronométrées et des examens blancs.',
+      'Ce que j’aime le plus dans ce métier, c’est le moment où une notion qui paraissait impossible devient claire. Je le vois sur le visage de mes élèves pendant les cours et je le lis dans les messages qu’ils m’envoient après l’examen.',
+      'J’ai conçu ce site pour t’accompagner aussi quand tu étudies en autonomie, tard le soir ou la veille de l’examen. Dans les matières principales, l’étude guidée te pose quelques questions pour te conseiller un paragraphe à revoir. Pi, l’assistant du site, répond à tes questions sur le cours et les exercices.',
+      'Tu as créé ton compte il y a quelques jours et je souhaite te faciliter les premiers pas. Pendant les prochaines 24 heures, tu bénéficies de {sconto} de réduction sur un achat, pour une ou plusieurs matières de ton choix sur le site.',
+    ].join('\n\n'),
+  },
   de: {
     oggetto: '{nome}, 24 Stunden lang {sconto} Rabatt auf deinen Einkauf',
     testo: [SALUTI.de,
@@ -331,7 +351,7 @@ export const TESTI_OFFERTA = {
     ].join('\n\n'),
   },
 };
-export const scontoScritto = (percentuale, lingua) => percentuale + (lingua === 'es' || lingua === 'de' ? ' %' : '%');
+export const scontoScritto = (percentuale, lingua) => percentuale + (lingua === 'es' || lingua === 'fr' || lingua === 'de' ? ' %' : '%');
 
 const esteso = (s) => s.replace(/\{n\}/g, '{nome}').replace(/\{a\}/g, '{argomento}').replace(/\{m\}/g, '{materia}');
 

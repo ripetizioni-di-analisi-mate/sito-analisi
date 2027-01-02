@@ -2,14 +2,14 @@
 // Pagina «Recensioni»: gli screenshot dei messaggi degli studenti (gli stessi di Chi sono),
 // ognuno porta alle storie in evidenza su Instagram. Link nel piè di pagina.
 import Base from '../layouts/Base.astro';
-interface Props { lingua?: 'it' | 'en' | 'es' | 'de' }
+interface Props { lingua?: 'it' | 'en' | 'es' | 'de' | 'fr' }
 const { lingua = 'it' } = Astro.props;
-const de = lingua === 'de', es = lingua === 'es', en = lingua === 'en';
-const titolo = es ? 'Opiniones de estudiantes' : de ? "Erfahrungsberichte von Studierenden" : en ? 'Student reviews' : 'Recensioni';
-const nota = es ? 'Mensajes de estudiantes después de sus exámenes. Toca una captura para ver las historias destacadas de Instagram con los mensajes originales en italiano.' : de ? "Nachrichten von Studierenden nach ihren Prüfungen. Wähle einen Screenshot aus, um die italienischen Originalnachrichten in den Instagram-Highlights anzusehen." : en ? 'Messages from students after their exams. Select a screenshot to see the original messages in Italian in the Instagram highlights.' : 'I messaggi degli studenti dopo l’esame. Toccando uno screenshot si aprono le storie in evidenza su Instagram, dove ci sono tutti gli originali.';
+const de = lingua === 'de', fr = lingua === 'fr', es = lingua === 'es', en = lingua === 'en';
+const titolo = es ? 'Opiniones de estudiantes' : fr ? "Avis des élèves" : de ? "Erfahrungsberichte von Studierenden" : en ? 'Student reviews' : 'Recensioni';
+const nota = es ? 'Mensajes de estudiantes después de sus exámenes. Toca una captura para ver las historias destacadas de Instagram con los mensajes originales en italiano.' : fr ? "Messages reçus après les examens. Sélectionne une capture d’écran pour lire les messages d’origine en italien dans les stories à la une sur Instagram." : de ? "Nachrichten von Studierenden nach ihren Prüfungen. Wähle einen Screenshot aus, um die italienischen Originalnachrichten in den Instagram-Highlights anzusehen." : en ? 'Messages from students after their exams. Select a screenshot to see the original messages in Italian in the Instagram highlights.' : 'I messaggi degli studenti dopo l’esame. Toccando uno screenshot si aprono le storie in evidenza su Instagram, dove ci sono tutti gli originali.';
 const IN_EVIDENZA = 'https://www.instagram.com/stories/highlights/18377269690180577/';
 const SCREEN = Array.from({ length: 14 }, (_, i) => `/chi-sono/risultati/${String(i + 1).padStart(2, '0')}.webp`);
-const ALT = de ? "Italienische Originalnachricht nach einer Prüfung aus den Instagram-Highlights" : en ? 'A student’s message in Italian after an exam, from the Instagram highlights' : es ? 'Mensaje de un estudiante en italiano después del examen, de las historias destacadas de Instagram' : 'Messaggio di uno studente dopo l’esame, dalle storie in evidenza su Instagram';
+const ALT = fr ? "Message en italien d’un élève après un examen, extrait des stories à la une sur Instagram" : de ? "Italienische Originalnachricht nach einer Prüfung aus den Instagram-Highlights" : en ? 'A student’s message in Italian after an exam, from the Instagram highlights' : es ? 'Mensaje de un estudiante en italiano después del examen, de las historias destacadas de Instagram' : 'Messaggio di uno studente dopo l’esame, dalle storie in evidenza su Instagram';
 const icIg = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>';
 ---
 <Base titolo={lingua === 'it' ? 'Recensioni degli studenti' : titolo} descrizione={nota} lingua={lingua} percorso={[{ titolo }]} seo={{ titolo: lingua === 'it' ? 'Recensioni degli studenti dopo l’esame' : titolo }}>
@@ -24,7 +24,7 @@ const icIg = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke
     </div>
 
     <p class="rec-fondo">
-      <a class="rec-tasto" href={IN_EVIDENZA} target="_blank" rel="noopener"><Fragment set:html={icIg} />{es ? 'Todas las opiniones en Instagram' : de ? "Alle Erfahrungsberichte auf Instagram" : en ? 'All reviews on Instagram' : 'Tutte le recensioni su Instagram'}</a>
+      <a class="rec-tasto" href={IN_EVIDENZA} target="_blank" rel="noopener"><Fragment set:html={icIg} />{es ? 'Todas las opiniones en Instagram' : fr ? "Tous les avis sur Instagram" : de ? "Alle Erfahrungsberichte auf Instagram" : en ? 'All reviews on Instagram' : 'Tutte le recensioni su Instagram'}</a>
     </p>
   </article>
 </Base>

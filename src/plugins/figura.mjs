@@ -32,6 +32,7 @@
 //   titolo     didascalia (formule fra dollari)
 import katex from 'katex';
 import { etichettaDe } from './figure-de.mjs';
+import { etichettaFr } from './figure-fr.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const didascalia = (t) => String(t).split(/(\$[^$]+\$)/g).map((p) => (/^\$[^$]+\$$/.test(p)
@@ -131,11 +132,12 @@ function etichetteDi(attr, n, predefinite) {
   if (!e || e === 'no') return null;
   if (e === 'lettere') return Array.from({ length: n }, (_, i) => String.fromCharCode(65 + i));
   if (e === 'numeri') return Array.from({ length: n }, (_, i) => String(i + 1));
-  return String(e).split(',').map((x) => attr.tedesco ? etichettaDe(x.trim()) : x.trim());
+  const traduci = attr.francese ? etichettaFr : attr.tedesco ? etichettaDe : (t) => t;
+  return String(e).split(',').map((x) => traduci(x.trim()));
 }
 
 function avvolgi(svg, attr, larghezza) {
-  const descr = attr.titolo || (attr.tedesco ? 'Abbildung' : attr.inglese ? 'Figure' : 'Figura');
+  const descr = attr.titolo || (attr.tedesco ? 'Abbildung' : attr.inglese || attr.francese ? 'Figure' : 'Figura');
   return `<figure class="grafico figura-logica">${svg.replace('<svg ', `<svg role="img" aria-label="${esc(testoSemplice(descr))}" style="max-width: ${larghezza}px" `)}${attr.titolo ? `<figcaption>${didascalia(attr.titolo)}</figcaption>` : ''}</figure>`;
 }
 

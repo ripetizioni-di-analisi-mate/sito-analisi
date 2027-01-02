@@ -1260,8 +1260,8 @@ export async function emettiFattura(env, aDO, idPagamento) {
 }
 
 // ---------- email ----------
-async function emailStudente(env, a, oggetto, righe, tasto) {
-  const messaggio = componiEmail({ subject: oggetto, categoria: 'Aula', righe, pulsante: tasto });
+async function emailStudente(env, a, oggetto, righe, tasto, lingua = 'it') {
+  const messaggio = componiEmail({ lingua, subject: oggetto, categoria: lingua === 'fr' ? 'Classe virtuelle' : 'Aula', righe, pulsante: tasto });
   return (await inviaEmailResend(env, a, messaggio, undefined, 'aula')).ok;
 }
 
@@ -1572,7 +1572,10 @@ export async function gestisciAula(req, env, ctx, p, h) {
       if (r.nuovo) {
         const st = await stanzaMeet(env, aDO, r.nome, r.corso).catch((e) => { console.log('aula meet', String(e?.message || e)); return null; });
         if (st?.link) await aDO(env, '/aula-corso-meet', { id: r.corso, meet: st.link, meetEvento: st.evento || null });
-        ctx.waitUntil(emailStudente(env, email, 'La tua registrazione alle lezioni individuali', [
+        if (c.lingua === 'fr') ctx.waitUntil(emailStudente(env, email, 'Ton inscription aux cours particuliers', [
+          `Bonjour ${nome},`, 'Ton inscription est confirmée. Tu peux réserver un créneau et rejoindre le cours depuis ton compte. Après chaque séance, tu y trouveras la vidéo, le PDF et le solde à régler.',
+        ], ['Accéder à mon compte', `${origine}/fr/account#prenota-lezione`], 'fr'));
+        else ctx.waitUntil(emailStudente(env, email, 'La tua registrazione alle lezioni individuali', [
           `Ciao ${nome},`, 'la tua registrazione è fatta. Dal tuo Account prenoti l’ora della lezione ed entri in lezione; dopo ogni lezione trovi lì il video, il PDF e il saldo.',
         ], ['Apri il tuo Account', `${origine}/account#prenota-lezione`]));
       }
@@ -1580,7 +1583,11 @@ export async function gestisciAula(req, env, ctx, p, h) {
     }
     const r = await aDO(env, '/aula-iscrivi', { codice: String(c.codice || ''), email, nome, cognome, telefono, google, fatturazione: f.dati, personale });
     if (!r.ok) return json({ errore: 'Invito non valido.' }, 400);
-    ctx.waitUntil(emailStudente(env, email, 'La tua iscrizione al corso dal vivo', [
+    if (c.lingua === 'fr') ctx.waitUntil(emailStudente(env, email, 'Ton inscription au cours en direct', [
+      `Bonjour ${nome},`, 'Ton inscription est confirmée. Sur la page du cours, tu peux rejoindre une séance, retrouver les vidéos et les PDF des séances précédentes, consulter ton solde et payer par carte.',
+      'Tu peux aussi ouvrir cette page depuis la rubrique « Ton cours en direct » de ton compte.',
+    ], ['Accéder à mon cours', `${origine}/fr/corso-dal-vivo?c=${r.corso}`], 'fr'));
+    else ctx.waitUntil(emailStudente(env, email, 'La tua iscrizione al corso dal vivo', [
       `Ciao ${nome},`, 'la tua iscrizione è registrata. Nella pagina del corso trovi il tasto per entrare in lezione, le lezioni svolte con video e PDF, il saldo e il tasto per pagare con la carta.',
       'La pagina si apre anche dal tuo Account, nel riquadro «Il tuo corso dal vivo».',
     ], ['Apri il tuo corso', `${origine}/corso-dal-vivo?c=${r.corso}`]));

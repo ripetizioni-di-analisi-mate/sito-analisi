@@ -1,5 +1,5 @@
 ---
-import MateriaLocalizzata from '../../viste/MateriaLocalizzata.astro';
+import MateriaCompletaFr from '../../viste/MateriaCompletaFr.astro';
 import { materieL } from '../../i18n';
 import { paginaLocalizzata } from '../../lib/lingue-sito';
 
@@ -9,4 +9,4 @@ export function getStaticPaths() {
 }
 const { m } = Astro.props;
 ---
-<MateriaLocalizzata lingua="fr" m={m} />
+<MateriaCompletaFr m={m} />

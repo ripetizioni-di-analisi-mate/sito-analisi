@@ -1,30 +1,31 @@
 ---
 import { GRUPPI_DE } from '../data/materie-de';
+import { GRUPPI_FR } from '../data/materie-fr';
 import Base from '../layouts/Base.astro';
 import { link, materieL } from '../i18n';
 import { GRUPPI_EN } from '../data/materie-en';
 import { GRUPPI_ES } from '../data/materie-es';
-interface Props { lingua: 'en' | 'es' | 'de' }
+interface Props { lingua: 'en' | 'es' | 'de' | 'fr' }
 const { lingua } = Astro.props;
 const es = lingua === 'es';
 const materie = materieL(lingua).filter((m) => m.attiva);
 const gruppi = [...new Set(materie.map((m) => m.gruppo))];
-const G = lingua === 'de' ? GRUPPI_DE : es ? GRUPPI_ES : GRUPPI_EN;
+const G = lingua === 'fr' ? GRUPPI_FR : lingua === 'de' ? GRUPPI_DE : es ? GRUPPI_ES : GRUPPI_EN;
 const descrizioni = {
-  [G.Università]: lingua === 'de' ? 'Mathematik, Physik, Wirtschaft und Ingenieurwissenschaften mit Theorie und Lösungsbeispielen zu jedem Thema.' : es ? 'Programas de matemáticas, física, economía e ingeniería con teoría y ejercicios resueltos por tema.' : 'Mathematics, physics, economics and engineering courses with theory and worked examples by topic.',
-  [G.Superiori]: lingua === 'de' ? 'Mathematik und Physik nach Schuljahr, mit Erklärungen und Übungsaufgaben zur Prüfungsvorbereitung.' : es ? 'Matemáticas y física por curso escolar con explicaciones y ejercicios para los exámenes.' : 'Mathematics and physics by school year with explanations and practice for tests.',
-  [G.Concorsi]: lingua === 'de' ? 'Rechnen und logisches Denken für Auswahlverfahren im italienischen öffentlichen Dienst.' : es ? 'Cálculo y razonamiento lógico para las pruebas de las oposiciones en Italia.' : 'Calculations and logical reasoning for Italian civil service tests.',
-  [G['Percorso per principianti']]: lingua === 'de' ? 'Kostenlose Kurse zu Grundrechenarten, Gleichungen und physikalischen Grundgesetzen.' : es ? 'Cursos gratuitos para repasar las operaciones, las ecuaciones y las leyes básicas de la física.' : 'Free courses reviewing arithmetic, equations and fundamental laws of physics.',
-  [G['Semestre filtro']]: lingua === 'de' ? 'Mathematische und physikalische Grundlagen für das Auswahlsemester im Medizinstudium in Italien.' : es ? 'Fundamentos de matemáticas y física para el semestre de selección de Medicina en Italia.' : 'Mathematics and physics foundations for the Italian medical school selection semester.',
-  [G['TOLC, OFA e test di ingresso']]: lingua === 'de' ? 'Bereite dich mit Wiederholungsaufgaben, erklärten Lösungen und Probeprüfungen auf die Zulassungstests vor.' : es ? 'Prepara las pruebas de acceso con repasos por tema, preguntas explicadas y simulacros.' : 'Prepare for admission tests with topic reviews, explained answers and mock exams.',
+  [G.Università]: lingua === 'fr' ? "Cours de mathématiques, de physique, d’économie et de sciences de l’ingénieur avec des exercices corrigés par thème." : lingua === 'de' ? 'Mathematik, Physik, Wirtschaft und Ingenieurwissenschaften mit Theorie und Lösungsbeispielen zu jedem Thema.' : es ? 'Programas de matemáticas, física, economía e ingeniería con teoría y ejercicios resueltos por tema.' : 'Mathematics, physics, economics and engineering courses with theory and worked examples by topic.',
+  [G.Superiori]: lingua === 'fr' ? "Mathématiques et physique par année de lycée, avec des explications et des exercices pour préparer les contrôles." : lingua === 'de' ? 'Mathematik und Physik nach Schuljahr, mit Erklärungen und Übungsaufgaben zur Prüfungsvorbereitung.' : es ? 'Matemáticas y física por curso escolar con explicaciones y ejercicios para los exámenes.' : 'Mathematics and physics by school year with explanations and practice for tests.',
+  [G.Concorsi]: lingua === 'fr' ? "Calcul et raisonnement logique pour les concours de la fonction publique en Italie." : lingua === 'de' ? 'Rechnen und logisches Denken für Auswahlverfahren im italienischen öffentlichen Dienst.' : es ? 'Cálculo y razonamiento lógico para las pruebas de las oposiciones en Italia.' : 'Calculations and logical reasoning for Italian civil service tests.',
+  [G['Percorso per principianti']]: lingua === 'fr' ? "Cours gratuits pour revoir l’arithmétique, les équations et les lois fondamentales de la physique." : lingua === 'de' ? 'Kostenlose Kurse zu Grundrechenarten, Gleichungen und physikalischen Grundgesetzen.' : es ? 'Cursos gratuitos para repasar las operaciones, las ecuaciones y las leyes básicas de la física.' : 'Free courses reviewing arithmetic, equations and fundamental laws of physics.',
+  [G['Semestre filtro']]: lingua === 'fr' ? "Bases de mathématiques et de physique pour le semestre de sélection des études de santé en Italie." : lingua === 'de' ? 'Mathematische und physikalische Grundlagen für das Auswahlsemester im Medizinstudium in Italien.' : es ? 'Fundamentos de matemáticas y física para el semestre de selección de Medicina en Italia.' : 'Mathematics and physics foundations for the Italian medical school selection semester.',
+  [G['TOLC, OFA e test di ingresso']]: lingua === 'fr' ? "Prépare les tests d’admission avec des révisions par thème, des réponses expliquées et des examens blancs." : lingua === 'de' ? 'Bereite dich mit Wiederholungsaufgaben, erklärten Lösungen und Probeprüfungen auf die Zulassungstests vor.' : es ? 'Prepara las pruebas de acceso con repasos por tema, preguntas explicadas y simulacros.' : 'Prepare for admission tests with topic reviews, explained answers and mock exams.',
 };
-const titolo = lingua === 'de' ? 'Alle Fächer' : es ? 'Todas las asignaturas' : 'All subjects';
-const sommario = lingua === 'de' ? 'Kurse mit Theorie, Lösungsbeispielen und Wiederholungsfragen. Zu jedem Fach findest du die Kursinhalte und eine Vorschau.' : es ? 'cursos con teoría, ejercicios resueltos y preguntas de repaso. En cada asignatura encontrarás el programa y las muestras disponibles.' : 'courses with theory, worked examples and review questions. Each subject page lists the syllabus and available previews.';
+const titolo = lingua === 'fr' ? "Toutes les matières" : lingua === 'de' ? 'Alle Fächer' : es ? 'Todas las asignaturas' : 'All subjects';
+const sommario = lingua === 'fr' ? "cours avec la théorie, des exercices corrigés et des questions de révision. Chaque matière présente le programme et les aperçus disponibles." : lingua === 'de' ? 'Kurse mit Theorie, Lösungsbeispielen und Wiederholungsfragen. Zu jedem Fach findest du die Kursinhalte und eine Vorschau.' : es ? 'cursos con teoría, ejercicios resueltos y preguntas de repaso. En cada asignatura encontrarás el programa y las muestras disponibles.' : 'courses with theory, worked examples and review questions. Each subject page lists the syllabus and available previews.';
 ---
 <Base titolo={titolo} lingua={lingua} descrizione={materie.length + ' ' + sommario} percorso={[{ titolo }]}>
-  <h1>{lingua === 'de' ? 'Fächer, Kursinhalte und Lösungsbeispiele' : es ? 'Asignaturas, programas y ejercicios resueltos' : 'Subjects, syllabuses and worked examples'}</h1>
+  <h1>{lingua === 'fr' ? "Matières, programmes et exercices corrigés" : lingua === 'de' ? 'Fächer, Kursinhalte und Lösungsbeispiele' : es ? 'Asignaturas, programas y ejercicios resueltos' : 'Subjects, syllabuses and worked examples'}</h1>
   <p class="sommario">{materie.length} {sommario}</p>
-  <nav aria-label={lingua === 'de' ? 'Lernwege' : es ? 'Itinerarios de estudio' : 'Study paths'}>
+  <nav aria-label={lingua === 'fr' ? "Parcours d’études" : lingua === 'de' ? 'Lernwege' : es ? 'Itinerarios de estudio' : 'Study paths'}>
     <ul>{gruppi.map((g, i) => <li><a href={`#gruppo-${i}`}>{g}</a></li>)}</ul>
   </nav>
   {gruppi.map((g, i) => <section aria-labelledby={`gruppo-${i}`}>
@@ -33,7 +34,7 @@ const sommario = lingua === 'de' ? 'Kurse mit Theorie, Lösungsbeispielen und Wi
       {materie.filter((m) => m.gruppo === g).map((m) => <li>
         <h3><a href={link(lingua, '/' + m.slug)}>{m.titolo}</a></h3>
         <p>{m.descrizione}</p>
-        <p class="nota">{m.argomenti.length} {lingua === 'de' ? 'Kapitel' : es ? 'capítulos' : 'chapters'} · {m.prezzo ? lingua === 'de' ? 'Kostenlose Vorschau und kostenpflichtiger Vollzugang' : es ? 'Muestras gratuitas y acceso completo de pago' : 'Free previews and paid full access' : lingua === 'de' ? 'Kostenloser Zugang' : es ? 'Acceso gratuito' : 'Free access'}</p>
+        <p class="nota">{m.argomenti.length} {lingua === 'fr' ? "chapitres" : lingua === 'de' ? 'Kapitel' : es ? 'capítulos' : 'chapters'} · {m.prezzo ? lingua === 'fr' ? "Aperçus gratuits et accès complet payant" : lingua === 'de' ? 'Kostenlose Vorschau und kostenpflichtiger Vollzugang' : es ? 'Muestras gratuitas y acceso completo de pago' : 'Free previews and paid full access' : lingua === 'fr' ? "Accès gratuit" : lingua === 'de' ? 'Kostenloser Zugang' : es ? 'Acceso gratuito' : 'Free access'}</p>
       </li>)}
     </ul>
   </section>)}

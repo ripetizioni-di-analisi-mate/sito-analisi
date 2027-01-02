@@ -170,4 +170,15 @@ const svolti_de = defineCollection({ loader: senzaHtml('./src/content-de/svolti'
 const dafare_de = defineCollection({ loader: glob({ pattern: ['*/*/*.md', ...escludi], base: './src/content-de/dafare' }), schema: dafare.schema });
 const domande_de = defineCollection({ loader: senzaHtml('./src/content-de/domande'), schema: domande.schema });
 
-export const collections = { teoria, svolti, dafare, eserciziario, eserciziario_en, eserciziario_es, domande, domande_en, teoria_en, svolti_en, dafare_en, teoria_es, svolti_es, dafare_es, domande_es, teoria_us, svolti_us, dafare_us, domande_us, formulari, formulari_en, formulari_es, teoria_de, svolti_de, dafare_de, domande_de, formulari_de, eserciziario_de };
+const eserciziario_fr = defineCollection({
+  loader: glob({ pattern: ['*/*/*/*.md', ...escludiGuide], base: './src/content-fr/eserciziario' }),
+  schema: eserciziario.schema,
+});
+
+const formulari_fr = defineCollection({ loader: glob({ pattern: ['*.md'], base: './src/content-fr/formulari' }), schema: formulari.schema });
+const teoria_fr = defineCollection({ loader: senzaHtml('./src/content-fr/teoria', ['*/*.md', ...escludi]), schema: teoria.schema });
+const svolti_fr = defineCollection({ loader: senzaHtml('./src/content-fr/svolti'), schema: svolti.schema });
+const dafare_fr = defineCollection({ loader: glob({ pattern: ['*/*/*.md', ...escludi], base: './src/content-fr/dafare' }), schema: dafare.schema });
+const domande_fr = defineCollection({ loader: senzaHtml('./src/content-fr/domande'), schema: domande.schema });
+
+export const collections = { teoria, svolti, dafare, eserciziario, eserciziario_en, eserciziario_es, domande, domande_en, teoria_en, svolti_en, dafare_en, teoria_es, svolti_es, dafare_es, domande_es, teoria_us, svolti_us, dafare_us, domande_us, formulari, formulari_en, formulari_es, teoria_de, svolti_de, dafare_de, domande_de, formulari_de, eserciziario_de, teoria_fr, svolti_fr, dafare_fr, domande_fr, formulari_fr, eserciziario_fr };

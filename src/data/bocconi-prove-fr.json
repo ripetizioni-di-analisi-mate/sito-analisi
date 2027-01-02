@@ -1,0 +1,2577 @@
+{
+  "1": [
+    {
+      "id": "1-funzioni-e-geometria-4",
+      "prompt": "Quelle est la solution de l’équation $\\log_2 x+\\log_4 x=6$ ?",
+      "options": [
+        "$64$",
+        "$12$",
+        "$16$",
+        "$32$",
+        "$8$"
+      ],
+      "explanation": "Pour $x>0$, $\\log_4 x=\\dfrac{\\log_2 x}{\\log_2 4}=\\dfrac12\\log_2 x$. L’équation devient $\\dfrac32\\log_2 x=6$, donc $\\log_2 x=4$ et $x=16$."
+    },
+    {
+      "id": "1-pensiero-critico-9",
+      "prompt": "Deux opérateurs ont effectué les onze mesures de la journée. Le registre indique que chacun en a effectué au moins quatre et que chaque mesure est attribuée à un seul opérateur. Il ne donne pas les totaux individuels.\n\nAffirmation. Le premier opérateur a effectué exactement sept mesures.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "Les répartitions $(7,4)$ et $(6,5)$ respectent le total et les deux minimums. L’affirmation est vraie dans le premier cas et fausse dans le second. On ne peut donc pas déterminer le nombre de mesures de chaque opérateur."
+    },
+    {
+      "id": "1-ragionamento-numerico-4",
+      "prompt": "Un même service dispose de deux guichets. Son objectif annuel est d’augmenter d’au moins 15 % le nombre total de dossiers traités.\n\n| Guichet | Année précédente | Année en cours |\n| --- | ---: | ---: |\n| A | 80 | 96 |\n| B | 150 | 168 |\n\nCombien de dossiers supplémentaires faut-il traiter cette année pour atteindre l’objectif ?",
+      "options": [
+        "$2$",
+        "$1$",
+        "$15$",
+        "$5$",
+        "$0$"
+      ],
+      "explanation": "Le total de l’année précédente était $230$ et celui de l’année en cours est $264$. Le seuil vaut $230\\cdot 1.15=264.5$. Le plus petit entier qui convient est donc $265$. Il manque un dossier."
+    },
+    {
+      "id": "1-pensiero-critico-7",
+      "prompt": "Un atelier expose toute sa production de la semaine, soit huit pièces. Trois sont en céramique et cinq en verre. Aucune ne contient les deux matériaux. L’atelier pourra ajouter de nouvelles pièces lors de sa prochaine exposition.\n\nAffirmation. La production de la semaine exposée comprend deux pièces qui ne sont ni en céramique ni en verre.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "Les trois pièces en céramique et les cinq pièces en verre sont huit objets distincts. Elles constituent toute la production exposée. Il ne reste donc aucune pièce hors de ces catégories."
+    },
+    {
+      "id": "1-pensiero-critico-3",
+      "prompt": "Une enquête recense les retards de deux groupes distincts. Lundi, on compte 40 arrivées dans le groupe A et 60 dans le groupe B. Mardi, on en compte 60 dans A et 40 dans B. Chaque jour, $20\\%$ des arrivées de A et $10\\%$ de celles de B sont en retard.\n\nI. Au total, les retards sont plus nombreux mardi que lundi.\n\nII. Le nombre de retards dans B augmente de lundi à mardi.\n\nIII. Les deux jours, la proportion de retards est plus élevée dans A.\n\nQuelles propositions sont vraies ?",
+      "options": [
+        "Tous les trois.",
+        "I et III seulement.",
+        "I et II seulement.",
+        "II seulement.",
+        "III seulement."
+      ],
+      "explanation": "Le total des retards est de $8+6=14$ lundi et de $12+4=16$ mardi. I est donc vraie. B passe de 6 à 4 retards, donc II est fausse. Les deux jours, la proportion de retards dans A est le double de celle de B. III est donc vraie."
+    },
+    {
+      "id": "1-ragionamento-numerico-6",
+      "prompt": "Par rapport à l’année de référence, l’indice du prix moyen d’un magazine est de $112$ et celui du nombre d’exemplaires vendus de $75$. Le chiffre d’affaires annuel actuel est de $630{,}000\\,\\mathrm{EUR}$. Quel était celui de l’année de référence, sachant qu’il est égal au prix moyen multiplié par le nombre d’exemplaires vendus ?",
+      "options": [
+        "$529\\,200\\,\\mathrm{EUR}$",
+        "$840\\,000\\,\\mathrm{EUR}$",
+        "$705\\,600\\,\\mathrm{EUR}$",
+        "$750\\,000\\,\\mathrm{EUR}$",
+        "$562\\,500\\,\\mathrm{EUR}$"
+      ],
+      "explanation": "Le coefficient multiplicateur du chiffre d’affaires est le produit de ceux du prix moyen et des ventes, chacun rapporté à sa propre base. Il vaut $1.12\\cdot 0.75=0.84$. Le chiffre d’affaires de l’année de référence est donc $\\dfrac{630{,}000}{0.84}=750{,}000\\,\\mathrm{EUR}$."
+    },
+    {
+      "id": "1-comprensione-del-testo-10",
+      "prompt": "> Un fournisseur de contenants vend le même modèle en deux tailles. En juin, elle a livré plus de petites dimensions que de grandes dimensions. Le rapport donne le même prix unitaire de 8 euros pour les deux tailles. Il ne donne aucun coût de production ou de livraison.\n\nEn supposant que chaque conteneur livré a été facturé au prix unitaire dans le rapport, qu’est-ce qui suit ?",
+      "options": [
+        "Le coût de livraison de la petite taille est nécessairement plus élevé.",
+        "Le montant facturé pour la petite taille est plus élevé que pour la grande.",
+        "Le chiffre d’affaires total est le même pour les deux tailles.",
+        "La grande taille a la même marge par unité que la petite.",
+        "La petite taille a un prix plus bas que la grande taille."
+      ],
+      "explanation": "La valeur facturée est le prix unitaire multiplié par le nombre d’unités. Au même prix, la taille avec plus d’unités vendues donne la valeur la plus élevée."
+    },
+    {
+      "id": "1-funzioni-e-geometria-5",
+      "prompt": "Une couronne circulaire a pour aire $20\\pi\\,\\mathrm{cm}^2$. Le rayon intérieur vaut $\\dfrac23$ du rayon extérieur. Quelle est la circonférence du cercle extérieur ?",
+      "options": [
+        "$8\\pi\\,\\mathrm{cm}$",
+        "$12\\pi\\,\\mathrm{cm}$",
+        "$18\\pi\\,\\mathrm{cm}$",
+        "$4\\pi\\sqrt5\\,\\mathrm{cm}$",
+        "$6\\pi\\,\\mathrm{cm}$"
+      ],
+      "explanation": "Soit $R$ le rayon extérieur. L’aire vaut $\\pi R^2-\\pi\\left(\\dfrac23R\\right)^2=\\dfrac59\\pi R^2$. Ainsi, $R^2=36$ et $R=6\\,\\mathrm{cm}$. La circonférence vaut $2\\pi R=12\\pi\\,\\mathrm{cm}$."
+    },
+    {
+      "id": "1-comprensione-del-testo-11",
+      "prompt": "> Un journal recueille des corrections sur une page qui reste accessible après la publication d’un article. Dans l’impression, une correction ne peut apparaître que dans un numéro ultérieur, alors qu’en ligne elle est directement liée au texte qu’elle modifie. Les lecteurs en ligne peuvent donc consulter l’article et la correction ensemble. Une personne qui ne dépose que la copie imprimée originale doit également obtenir la version ultérieure.\n\nQuel est le but principal du passage ?",
+      "options": [
+        "Pour comparer la façon dont les lecteurs trouvent des corrections dans l’édition imprimée et sur le site Web.",
+        "Décrire comment est imprimé le prochain numéro d’un journal.",
+        "Pour expliquer pourquoi les corrections ne modifient que les titres de l’article.",
+        "Pour recommander de supprimer la page des corrections en ligne.",
+        "Pour prouver que les articles en ligne ont besoin de plus de corrections que les articles imprimés."
+      ],
+      "explanation": "Le passage suit la correction dans les deux formats et explique ce que les lecteurs ont besoin de consulter dans chacun. La comparaison concerne l’accès à la correction."
+    },
+    {
+      "id": "1-comprensione-del-testo-1",
+      "prompt": "> Afin d’identifier les salles appropriées pour le stockage des affiches, les archives mettent des capteurs dans les salles vides. Les tableaux montrent des moyennes mensuelles très similaires pour l’humidité. Cependant, la vérification des relevés horaires a révélé de grandes balançoires dans la pièce au-dessus de la cuisine, concentrées autour de l’heure où les ventilateurs d’extraction s’allument.\n>\n> L’enregistrement de sélection conserve à la fois les moyennes et les données horaires dans les fichiers. Il cite les fluctuations comme la raison pour exclure cette pièce.\n\nQuel rôle jouent les lectures horaires dans le passage ?",
+      "options": [
+        "Ils identifient la source des moyennes mensuelles qui diffèrent déjà d’une chambre à l’autre.",
+        "Ils montrent que les ventilateurs d’extraction réduisent l’humidité moyenne dans tout le bâtiment.",
+        "Ils révèlent une différence pertinente à la décision que les moyennes mensuelles n’ont pas montré.",
+        "Ils établissent combien de temps les affiches resteront à l’archive.",
+        "Ils expliquent comment les affiches ont été restaurées."
+      ],
+      "explanation": "La moyenne mensuelle décrit le niveau moyen. Les lectures horaires révèlent des balançoires dans une pièce particulière. Le record donne expressément ces balançoires comme la raison pour l’exclure."
+    },
+    {
+      "id": "1-comprensione-del-testo-7",
+      "prompt": "> Deux agences ont adopté une procédure d’envoi électronique des factures. Dans la première, 60 des 150 factures du mois ont été envoyées de cette façon. Dans la seconde, ce sont 72 factures sur 180. Le rapport distingue le nombre de documents de la part qu’ils représentent dans chaque agence.\n\nQuelle comparaison correspond aux chiffres ?",
+      "options": [
+        "La deuxième succursale a envoyé 72 % de ses factures selon la nouvelle procédure.",
+        "La deuxième succursale a envoyé plus de factures en utilisant la nouvelle procédure, mais la part est la même dans les deux succursales.",
+        "Les deux branches ont envoyé le même nombre de factures en utilisant la nouvelle procédure.",
+        "La deuxième succursale a envoyé une part plus faible de ses factures en utilisant la nouvelle procédure.",
+        "La première succursale a envoyé plus de factures en utilisant la nouvelle procédure et la part est la même dans les deux succursales."
+      ],
+      "explanation": "Les rapports $\\dfrac{60}{150}$ et $\\dfrac{72}{180}$ se simplifient tous deux en $\\dfrac{2}{5}$, tandis que 72 est supérieur à 60."
+    },
+    {
+      "id": "1-ragionamento-numerico-1",
+      "prompt": "Un comité compare quatre lots. Les appareils présentant des défauts d’aspect sont comptés parmi les appareils refusés. Pour accepter un lot, il faut au plus cinq défauts d’aspect et au moins 80 % d’appareils conformes.\n\n| Lot | Appareils contrôlés | Appareils refusés | Défauts d’aspect |\n| --- | ---: | ---: | ---: |\n| A | 35 | 8 | 4 |\n| B | 40 | 8 | 6 |\n| C | 45 | 9 | 5 |\n| D | 50 | 11 | 5 |\n\nQuel lot satisfait aux deux critères ?",
+      "options": [
+        "B",
+        "Pas de lot",
+        "D",
+        "A",
+        "C"
+      ],
+      "explanation": "Le seuil de conformité autorise au plus un cinquième d’appareils refusés. Les maximums sont respectivement $7$, $8$, $9$ et $10$. B et C respectent ce seuil, mais B présente $6$ défauts d’aspect. Seul C respecte les deux conditions."
+    },
+    {
+      "id": "1-comprensione-del-testo-6",
+      "prompt": "> Le règlement d’un festival de théâtre autorise une compagnie à concourir pour deux prix si au moins deux de ses membres jouent dans des spectacles différents. D’après le programme, Nora et Dario font partie de la même compagnie. Nora joue dans le premier spectacle et Dario intervient uniquement comme technicien dans le second. Tous les autres membres de la compagnie jouent dans le premier spectacle.\n\nPourquoi cette compagnie ne remplit-elle pas la condition du règlement ?",
+      "options": [
+        "Les règles exigent que les membres appartiennent à différentes sociétés.",
+        "Nora et Dario se produisent dans la deuxième production.",
+        "Le travail technique n’est accepté que s’il est effectué sur la première production.",
+        "Les membres qui jouent tous apparaissent dans la même production.",
+        "Une entreprise ne peut entrer qu’une seule production."
+      ],
+      "explanation": "La condition concerne les membres qui jouent sur scène. Dario est seulement technicien dans le second spectacle et tous les comédiens de la compagnie jouent dans le premier."
+    },
+    {
+      "id": "1-ragionamento-numerico-5",
+      "prompt": "Une équipe effectue $25$ mesures de moyenne $12$ et une autre en effectue $15$ de moyenne $20$. On écarte cinq mesures de la deuxième équipe, de moyenne $22$, en raison d’une erreur. Quelle est la moyenne de l’ensemble des mesures valides ?",
+      "options": [
+        "$14$",
+        "$16$",
+        "$12$",
+        "$18$",
+        "$15$"
+      ],
+      "explanation": "La somme initiale vaut $25\\cdot 12+15\\cdot 20=600$. En retranchant $5\\cdot 22=110$, il reste $490$ pour $35$ mesures. Leur moyenne vaut $14$."
+    },
+    {
+      "id": "1-numeri-e-algebra-1",
+      "prompt": "Évaluer $\\dfrac{-3+(-2)^3}{4-\\left(\\dfrac12\\right)^{-1}}$.",
+      "options": [
+        "$-\\dfrac{11}2$",
+        "$-11$",
+        "$-\\dfrac{11}6$",
+        "$\\dfrac52$",
+        "$-\\dfrac52$"
+      ],
+      "explanation": "Le cube de $-2$ vaut $-8$ et l’exposant $-1$ donne l’inverse $2$. On obtient $\\dfrac{-3-8}{4-2}=-\\dfrac{11}2$."
+    },
+    {
+      "id": "1-probabilita-e-statistica-8",
+      "prompt": "Deux ensembles de données sont $2,2,8,8$ et $2,5,5,8$. Quel est le rapport entre la variance descriptive du premier ensemble et celle du second ?",
+      "options": [
+        "$\\dfrac{1}{2}$",
+        "$1$",
+        "$2$",
+        "$\\dfrac{3}{2}$",
+        "$4$"
+      ],
+      "explanation": "Les deux moyennes valent $5$. Dans la première série, chacun des quatre écarts au carré vaut $9$. Dans la seconde, seules les deux valeurs extrêmes donnent un écart au carré de $9$. Les deux dénominateurs valent $4$, donc le rapport vaut $2$."
+    },
+    {
+      "id": "1-numeri-e-algebra-6",
+      "prompt": "L’équation $2x^2+bx-12=0$ a la racine $x=2$. Quelle est l’autre racine ?",
+      "options": [
+        "$-2$",
+        "$-6$",
+        "$-3$",
+        "$6$",
+        "$3$"
+      ],
+      "explanation": "En substituant $2$, on obtient $8+2b-12=0$, donc $b=2$. L’équation du second degré devient $2(x-2)(x+3)$. L’autre racine est donc $-3$."
+    },
+    {
+      "id": "1-probabilita-e-statistica-5",
+      "prompt": "Cinq élèves sont dans la classe $A$ et trois dans la classe $B$. On tire au hasard deux noms sans remise. Sachant que les élèves appartiennent à deux classes différentes, quelle est la probabilité que le premier soit dans la classe $A$ ?",
+      "options": [
+        "$\\dfrac{5}{8}$",
+        "$\\dfrac{3}{8}$",
+        "$\\dfrac{5}{7}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{15}{28}$"
+      ],
+      "explanation": "Chaque paire ordonnée de la forme $A,B$ a une paire correspondante de la forme $B,A$, obtenue en l’inversant. Puisque les paires ordonnées sont également probables, exactement la moitié des paires de différentes classes commencent par $A$."
+    },
+    {
+      "id": "1-funzioni-e-geometria-3",
+      "prompt": "Pour quelles valeurs de $x$ la somme $|x-1|+|x-5|$ est-elle égale à $4$ ?",
+      "options": [
+        "$(1,5)$",
+        "$\\{1,5\\}$",
+        "$[1,5]$",
+        "$(-\\infty,1]\\cup[5,+\\infty)$",
+        "$\\{3\\}$"
+      ],
+      "explanation": "La somme est la distance à $1$ plus la distance à $5$. Si $x$ se situe entre les points, y compris l’un ou l’autre des points, la somme est $5-1=4$. Un point extérieur ajoute deux fois la distance au point final le plus proche, de sorte que la somme dépasse $4$."
+    },
+    {
+      "id": "1-comprensione-del-testo-2",
+      "prompt": "> Une entreprise de livraison compare les temps d’arrivée réels avec les temps promis. Le bulletin hebdomadaire comprend des colis qui arrivent à leurs destinataires et des colis laissés aux points de collecte. Les envois retirés par l’expéditeur avant le départ apparaissent dans un tableau séparé. Si le destinataire demande un changement d’adresse après le départ, le colis reste dans le compte hebdomadaire à condition qu’il arrive d’ici le dimanche, le dernier jour inclus dans le compte hebdomadaire.\n\nComment un colis est-il traité s’il arrive d’ici dimanche après que le destinataire demande un changement d’adresse une fois qu’il est en transit ?",
+      "options": [
+        "Il est placé dans le tableau des envois retirés par les expéditeurs.",
+        "Elle est exclue parce que le changement a été demandé après le départ.",
+        "Il n’apparaît que s’il est laissé à un point de collecte.",
+        "Elle n’est enregistrée que dans le bulletin de la semaine suivante.",
+        "Il apparaît toujours dans le compte hebdomadaire."
+      ],
+      "explanation": "La dernière phrase traite des modifications demandées par le destinataire une fois qu’un colis est en transit. Le passage conserve le colis dans le compte s’il arrive à la fin de la semaine."
+    },
+    {
+      "id": "1-probabilita-e-statistica-4",
+      "prompt": "Deux roues indépendantes indiquent chacune un nombre choisi uniformément dans $1,2,3$. Quelle est la probabilité que le plus grand de ces deux nombres vaille exactement $2$ ?",
+      "options": [
+        "$\\dfrac{2}{9}$",
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{4}{9}$",
+        "$\\dfrac{5}{9}$",
+        "$\\dfrac{2}{3}$"
+      ],
+      "explanation": "Dans quatre couples ordonnés, les deux valeurs sont inférieures ou égales à $2$. On exclut $(1,1)$, seul couple de maximum $1$. Trois des neuf couples équiprobables conviennent, d’où $\\dfrac39=\\dfrac13$."
+    },
+    {
+      "id": "1-numeri-e-algebra-8",
+      "prompt": "Si $5x+3y=19$ et $2x-y=1$, que vaut $x+2y$ ?",
+      "options": [
+        "$9$",
+        "$7$",
+        "$8$",
+        "$10$",
+        "$5$"
+      ],
+      "explanation": "La réorganisation donne $y=2x-1$. La substitution dans la première équation donne $11x-3=19$, donc $x=2$ et $y=3$. D’où $x+2y=8$."
+    },
+    {
+      "id": "1-numeri-e-algebra-7",
+      "prompt": "Résoudre $-2x^2+8x-6<0$.",
+      "options": [
+        "$(-\\infty,1]\\cup[3,+\\infty)$",
+        "$(-\\infty,1)\\cup(3,+\\infty)$",
+        "$[1,3]$",
+        "$(-\\infty,3)$",
+        "$(1,3)$"
+      ],
+      "explanation": "Le trinôme s’écrit $-2(x-1)(x-3)$. Il est négatif quand le produit des deux facteurs est positif, donc pour $x<1$ ou $x>3$. L’inégalité est stricte et exclut les deux racines."
+    },
+    {
+      "id": "1-ragionamento-numerico-2",
+      "prompt": "Une communauté d’énergie produit $1.25\\,\\mathrm{MWh}$ en une journée. Elle utilise $650\\,\\mathrm{kWh}$ localement. Le stockage perd $8\\%$ de l’énergie laissée après l’utilisation locale, et toute l’énergie conservée est exportée. Combien de kilowatt-heures sont exportées ?",
+      "options": [
+        "$500\\,\\mathrm{kWh}$",
+        "$600\\,\\mathrm{kWh}$",
+        "$552\\,\\mathrm{kWh}$",
+        "$648\\,\\mathrm{kWh}$",
+        "$598\\,\\mathrm{kWh}$"
+      ],
+      "explanation": "La production exprimée dans l’unité demandée vaut $1{,}250\\,\\mathrm{kWh}$. Après consommation locale, il reste $600\\,\\mathrm{kWh}$. La part conservée après stockage est $92\\%$. Les exportations valent donc $600\\cdot 0.92=552\\,\\mathrm{kWh}$."
+    },
+    {
+      "id": "1-probabilita-e-statistica-1",
+      "prompt": "Un robot part de $(0,0)$ et doit atteindre $(3,2)$ par pas successifs vers la droite ou vers le haut. Combien de chemins évitent $(1,1)$ ?",
+      "options": [
+        "$5$",
+        "$6$",
+        "$4$",
+        "$8$",
+        "$10$"
+      ],
+      "explanation": "Chaque chemin comporte trois pas à droite et deux vers le haut, soit $\\binom52=10$ chemins au total. Il y a deux façons d’atteindre $(1,1)$. Il reste alors deux pas à droite et un vers le haut, dans trois ordres possibles. En retirant $2\\cdot3=6$, on obtient $4$."
+    },
+    {
+      "id": "1-pensiero-critico-6",
+      "prompt": "Un consortium précise que tous les véhicules ayant emprunté la route de la colline mardi avaient déjà réussi le contrôle des freins. Le véhicule M a emprunté cette route mardi. Le rapport traite du contrôle des feux dans une section distincte.\n\nAffirmation. M avait réussi le contrôle des freins avant d’être utilisé mardi.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "M appartient au groupe utilisé le mardi sur la route de la colline. La règle s’applique à chaque véhicule de ce groupe et indique que le véhicule passe son inspection des freins avant son utilisation."
+    },
+    {
+      "id": "1-pensiero-critico-1",
+      "prompt": "Un service d’archives ne diffuse un extrait que s’il a été traduit ou annoté. Tout extrait annoté a un réviseur. L’extrait X a été diffusé et n’a pas de réviseur. L’extrait Y a été traduit.\n\nI. X a été traduit.\n\nII. X a été annoté.\n\nIII. Y a été diffusé.\n\nQuelles propositions sont nécessairement vraies ?",
+      "options": [
+        "I et III seulement.",
+        "II et III seulement.",
+        "Tous les trois.",
+        "I seulement.",
+        "II seulement."
+      ],
+      "explanation": "Sans réviseur, X n’a pas été annoté. Puisqu’il a été diffusé, il a nécessairement été traduit. La traduction de Y satisfait à une condition de diffusion, mais rien ne dit si Y a été diffusé. Seule I est nécessairement vraie."
+    },
+    {
+      "id": "1-comprensione-del-testo-4",
+      "prompt": "> Des bénévoles d’une réserve naturelle enregistrent des chants d’oiseaux le long de deux sentiers. Sur le premier, ils utilisent le même enregistreur tout au long. Sur le second, ils ont commuté les appareils à mi-chemin de l’enquête, et le nouveau microphone capte les sons de plus loin. Les deux groupes ont détecté plus d’appels après avril, mais le rapport utilise la première piste pour comparer les chiffres au fil du temps et présente la deuxième comme une série distincte.\n\nQuelle déclaration reprend le mieux l’idée principale ?",
+      "options": [
+        "La méthode d’enregistrement uniforme rend le premier sentier mieux adapté pour comparer les appels au fil du temps.",
+        "Les appels enregistrés ont augmenté exactement de la même quantité sur les deux sentiers.",
+        "La première piste a été choisie parce que ses appels étaient plus faciles à distinguer.",
+        "Le rapport recommande de remplacer les enregistreurs des deux sentiers.",
+        "Le nouveau microphone prouve que le nombre d’oiseaux a augmenté sur le deuxième sentier."
+      ],
+      "explanation": "Le texte relie la comparaison dans le temps à l’emploi d’un même appareil. Le changement de sensibilité du microphone a affecté l’autre série, qui est donc présentée séparément."
+    },
+    {
+      "id": "1-comprensione-del-testo-8",
+      "prompt": "> Pendant six mois, un centre sportif a offert des cours individuels et des cours en petits groupes. Les participants du groupe pourraient changer de créneau horaire si un endroit était disponible. Les séances individuelles ont dû être réorganisées directement avec l’instructeur. Le centre a ensuite raccourci la date limite pour demander des modifications aux sessions de groupe, tout en laissant la procédure pour les sessions individuelles en place.\n\nQuelle option préserve le changement et sa portée ?",
+      "options": [
+        "Les séances individuelles peuvent être réorganisées sans contacter l’instructeur.",
+        "L’exigence d’un endroit disponible a été supprimée pour les groupes.",
+        "Le centre a raccourci les deux types de classe.",
+        "Les séances individuelles sont désormais réorganisées selon la procédure de groupe.",
+        "La date limite pour les demandes a été raccourcie pour les groupes, alors que la procédure individuelle reste en place."
+      ],
+      "explanation": "La dernière phrase concerne le délai pour les modifications de classe demandées par les groupes. La deuxième partie confirme que la procédure pour les sessions individuelles est toujours d’application."
+    },
+    {
+      "id": "1-comprensione-del-testo-3",
+      "prompt": "> L’éditeur avait réservé de l’argent pour d’éventuelles réimpressions. Toutefois, après une panne d’équipement, il a dû payer pour une autre version imprimée des guides d’étude. Trois écoles avaient déjà commandé des exemplaires pour la livraison en septembre. Les comptes indiquent que la réserve a été utilisée pour répondre à ces livraisons.\n\nÀ quoi se réfère la réserve ?",
+      "options": [
+        "Le calendrier de livraison est disponible en septembre.",
+        "Un stock de guides a été laissé dans l’entrepôt après la réimpression.",
+        "L’argent mis de côté par l’éditeur pour les réimpressions possibles.",
+        "Une commande supplémentaire pour les écoles qui achèteront des copies plus tard.",
+        "Les écoles se sont inquiétées de la qualité des guides."
+      ],
+      "explanation": "L’action décrite est de payer pour un autre tirage. L’argent mis de côté au début est la ressource utilisée pour couvrir ce coût."
+    },
+    {
+      "id": "1-comprensione-del-testo-9",
+      "prompt": "> Pour décider s’il faut publier une seule carte de randonnée, les rédacteurs ont recueilli les commentaires des guides sur les premières ébauches. Le format lié était populaire pour les longues routes, où une seule carte signifie éviter un changement de feuille. Les guides qui mènent des promenades plus courtes ont souligné le poids et le volume du volume.\n>\n> Les éditeurs publieront la carte en tant que volume lié et sur des feuilles séparées, en utilisant la même échelle pour les deux.\n\nQue fait le deuxième paragraphe ?",
+      "options": [
+        "Il décrit une décision qui répond aux différents besoins identifiés dans le premier.",
+        "Il explique comment les itinéraires utilisés pour recueillir les commentaires ont été choisis.",
+        "Il présente le format préféré par les guides sur toutes les routes.",
+        "Il mesure la différence d’échelle entre les deux éditions.",
+        "Il montre pourquoi l’utilisation de feuilles séparées raccourcit les itinéraires."
+      ],
+      "explanation": "Le retour d’information fait la distinction entre l’utilisation sur des trajets longs et courts. Le deuxième paragraphe donne la décision de maintenir les deux formats à la même échelle."
+    },
+    {
+      "id": "1-probabilita-e-statistica-3",
+      "prompt": "On choisit trois sommets d’un octogone régulier. Combien de triplets contiennent deux sommets opposés, c’est-à-dire les extrémités d’un diamètre du cercle circonscrit ?",
+      "options": [
+        "$12$",
+        "$16$",
+        "$28$",
+        "$56$",
+        "$24$"
+      ],
+      "explanation": "Il y a quatre paires de sommets opposés et, pour chacune, six choix de troisième sommet. Un triplet ne peut contenir deux paires opposées, car il faudrait quatre sommets. On obtient donc $4\\cdot6=24$ triplets."
+    },
+    {
+      "id": "1-probabilita-e-statistica-6",
+      "prompt": "On choisit le sac $A$ avec la probabilité $\\dfrac23$ et le sac $B$ avec la probabilité $\\dfrac13$. Dans $A$, la moitié des billes sont rouges et les autres blanches. Dans $B$, les trois quarts sont rouges et les autres blanches. On effectue deux tirages indépendants avec remise dans le sac choisi. Les billes sont de même couleur. Quelle est la probabilité d’avoir choisi le sac $B$ ?",
+      "options": [
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{5}{8}$",
+        "$\\dfrac{5}{24}$",
+        "$\\dfrac{8}{13}$",
+        "$\\dfrac{5}{13}$"
+      ],
+      "explanation": "Dans $A$, la probabilité d’obtenir deux billes de même couleur est $\\left(\\dfrac12\\right)^2+\\left(\\dfrac12\\right)^2=\\dfrac12$. Dans $B$, elle vaut $\\left(\\dfrac34\\right)^2+\\left(\\dfrac14\\right)^2=\\dfrac58$. En pondérant par les probabilités de choix des sacs, on obtient les contributions $\\dfrac8{24}$ et $\\dfrac5{24}$. Parmi les tirages de même couleur, la part de $B$ vaut $\\dfrac5{8+5}=\\dfrac5{13}$."
+    },
+    {
+      "id": "1-funzioni-e-geometria-7",
+      "prompt": "Quelle est l’équation de la tangente au cercle $(x-1)^2+(y+3)^2=25$ au point $(4,1)$ ?",
+      "options": [
+        "$3x+4y=12$",
+        "$3x+4y=16$",
+        "$4x-3y=13$",
+        "$y=1$",
+        "$4x+3y=19$"
+      ],
+      "explanation": "Le rayon qui relie le centre $(1,-3)$ à $(4,1)$ a pour pente $\\dfrac43$. La tangente est perpendiculaire au rayon, donc sa pente vaut $-\\dfrac34$. Son équation $y-1=-\\dfrac34(x-4)$ équivaut à $3x+4y=16$."
+    },
+    {
+      "id": "1-pensiero-critico-8",
+      "prompt": "Un fonds permet aux bénéficiaires de subventions individuelles d’assister à un séminaire sans frais. Les bénéficiaires des subventions de groupe suivent les modalités convenues avec l’organisation qui les représente. Jo a une subvention de groupe et s’est inscrit au séminaire.\n\nDéclaration. Jo assiste sans payer de frais.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "Les conditions d’octroi du groupe peuvent renoncer aux frais ou exiger le paiement. Le passage confirme l’inscription de Jo et ne précise aucune des conditions financières."
+    },
+    {
+      "id": "1-numeri-e-algebra-2",
+      "prompt": "Sur un plan à l’échelle indiquée, on représente une surface pavée de $60\\,\\mathrm{m}^2$. L’échelle est $1:500$. Quelle est l’aire de cette surface sur le plan, en centimètres carrés ?",
+      "options": [
+        "$0.24\\,\\mathrm{cm}^2$",
+        "$1\\,200\\,\\mathrm{cm}^2$",
+        "$24\\,\\mathrm{cm}^2$",
+        "$2.4\\,\\mathrm{cm}^2$",
+        "$120\\,\\mathrm{cm}^2$"
+      ],
+      "explanation": "L’aire réelle vaut $60\\cdot10\\,000=600\\,000\\,\\mathrm{cm}^2$. Pour les aires, on élève l’échelle au carré. Il faut donc diviser par $500^2=250\\,000$, ce qui donne $2.4\\,\\mathrm{cm}^2$."
+    },
+    {
+      "id": "1-numeri-e-algebra-3",
+      "prompt": "Dans un ensemble de référence fini $U$, on a $\\lvert A\\setminus B\\rvert=17$, $\\lvert A\\cap B\\rvert=5$, $\\lvert B\\rvert=12$ et $\\lvert U\\setminus(A\\cup B)\\rvert=4$. Déterminer $\\lvert U\\setminus A\\rvert$.",
+      "options": [
+        "$9$",
+        "$16$",
+        "$7$",
+        "$28$",
+        "$11$"
+      ],
+      "explanation": "À l’extérieur de $A$, on trouve les éléments de $B$ seulement et ceux qui n’appartiennent à aucun des deux ensembles. On en compte $12-5=7$ du premier type et $4$ du second, soit $11$ au total."
+    },
+    {
+      "id": "1-numeri-e-algebra-5",
+      "prompt": "Évaluer $\\dfrac{\\sqrt{98}+\\sqrt{18}}{\\sqrt8}$.",
+      "options": [
+        "$5$",
+        "$7$",
+        "$10$",
+        "$2$",
+        "$\\dfrac52$"
+      ],
+      "explanation": "Les racines du numérateur sont $7\\sqrt2$ et $3\\sqrt2$, tandis que le dénominateur est $2\\sqrt2$. Le quotient est $\\dfrac{(7+3)\\sqrt2}{2\\sqrt2}=5$."
+    },
+    {
+      "id": "1-funzioni-e-geometria-6",
+      "prompt": "Les droites $y=3x-6$ et $y=kx+2$ se coupent en un point dont la coordonnée $x$ vaut $4$. Que vaut $k$ ?",
+      "options": [
+        "$1$",
+        "$-1$",
+        "$3$",
+        "$\\dfrac32$",
+        "$2$"
+      ],
+      "explanation": "La première droite donne $y=6$ pour $x=4$. Pour passer par le même point, la seconde doit vérifier $4k+2=6$. La résolution donne $k=1$."
+    },
+    {
+      "id": "1-ragionamento-numerico-3",
+      "prompt": "Le tableau indique le volume d’eau dans deux réservoirs. Entre les relevés, le volume de chacun varie à vitesse constante.\n\n| Heures écoulées | Réservoir A (L) | Réservoir B (L) |\n| --- | ---: | ---: |\n| 2 | 36 | 60 |\n| 6 | 68 | 44 |\n\nAu bout de combien d’heures les volumes sont-ils égaux ?",
+      "options": [
+        "4 heures",
+        "2 heures",
+        "6 heures",
+        "5 heures",
+        "3 heures"
+      ],
+      "explanation": "Après $2$ heures, B contient $60-36=24\\,\\mathrm{L}$ de plus que A. Après $6$ heures, A contient $68-44=24\\,\\mathrm{L}$ de plus que B. La différence varie de façon affine et s’annule donc au milieu de l’intervalle, après $4$ heures."
+    },
+    {
+      "id": "1-funzioni-e-geometria-8",
+      "prompt": "Pour quelles valeurs de $\\theta\\in[0,\\pi]$ a-t-on $\\sin\\theta\\geq\\dfrac12$ ?",
+      "options": [
+        "$\\left[\\dfrac{\\pi}{6},\\dfrac{5\\pi}{6}\\right]$",
+        "$\\left(\\dfrac{\\pi}{6},\\dfrac{5\\pi}{6}\\right)$",
+        "$\\left[\\dfrac{\\pi}{3},\\dfrac{2\\pi}{3}\\right]$",
+        "$\\left[0,\\dfrac{\\pi}{6}\\right]$",
+        "$\\left[\\dfrac{\\pi}{6},\\dfrac{\\pi}{2}\\right]$"
+      ],
+      "explanation": "Dans le premier quadrant, le sinus croît de $0$ à $1$ et atteint $\\dfrac12$ en $\\dfrac{\\pi}{6}$. Par symétrie par rapport à $\\dfrac{\\pi}{2}$, il reprend cette valeur en $\\dfrac{5\\pi}{6}$. Entre ces deux angles, le sinus est supérieur ou égal à $\\dfrac12$."
+    },
+    {
+      "id": "1-probabilita-e-statistica-7",
+      "prompt": "Dans un diagramme circulaire représentant $200$ voix, $A,B,C$ correspondent respectivement à $72^\\circ,108^\\circ,180^\\circ$. Toutes les voix supplémentaires vont à $B$. Combien faut-il en ajouter pour que $B$ obtienne la moitié des voix ?",
+      "options": [
+        "$40$",
+        "$80$",
+        "$60$",
+        "$100$",
+        "$140$"
+      ],
+      "explanation": "Au départ, $B$ a $200\\cdot\\dfrac{108}{360}=60$ voix. Les autres groupes conservent leurs $140$ voix. Pour représenter la moitié du total, $B$ doit atteindre $140$ voix. Il faut donc en ajouter $80$."
+    },
+    {
+      "id": "1-probabilita-e-statistica-2",
+      "prompt": "Les codes à trois lettres utilisent des lettres distinctes de deux voyelles et de quatre consonnes. La dernière lettre doit être une consonne, et chaque code doit contenir au moins une voyelle. Combien de codes peuvent être formés ?",
+      "options": [
+        "$56$",
+        "$48$",
+        "$64$",
+        "$72$",
+        "$80$"
+      ],
+      "explanation": "Une fois l’un des quatre consonnes finales fixé, il reste cinq lettres pour les deux premières positions. Il y a des choix $5\\cdot4$ commandés, dont $3\\cdot2$ n’utilise pas de voyelle. Le total est donc $4(20-6)=56$."
+    },
+    {
+      "id": "1-pensiero-critico-5",
+      "prompt": "Chacune des trois cartes Nord, Sud et Centre est signée par Rina, Timo ou les deux. Rina n’a pas signé Nord. Timo n’a pas signé Centre.\n\nI. Nord est signée par Timo.\n\nII. Centre est signée par Rina.\n\nIII. Une même personne a signé les trois cartes.\n\nQuelles propositions sont nécessairement vraies ?",
+      "options": [
+        "I et II seulement.",
+        "III seulement.",
+        "I et III seulement.",
+        "II et III seulement.",
+        "Tous les trois."
+      ],
+      "explanation": "Seul Timo peut avoir signé Nord et seule Rina peut avoir signé Centre. Chacun a donc omis au moins une carte. III est fausse, quelle que soit la signature de Sud."
+    },
+    {
+      "id": "1-funzioni-e-geometria-1",
+      "prompt": "Quel est le domaine de définition de $f(x)=\\sqrt{4-|x|}+\\log_2(x-1)$ ?",
+      "options": [
+        "$(1,4)$",
+        "$(-4,4]$",
+        "$[1,4]$",
+        "$(1,4]$",
+        "$[-4,+\\infty)$"
+      ],
+      "explanation": "La racine carrée est définie pour $|x|\\leq 4$, tandis que le logarithme exige $x>1$. L’intersection de $[-4,4]$ et $(1,+\\infty)$ donne $(1,4]$."
+    },
+    {
+      "id": "1-comprensione-del-testo-5",
+      "prompt": "> Le centre de réutilisation a prolongé ses horaires du samedi afin de recevoir plus de donneurs. Le rapport du premier mois enregistre plus d’articles déposés le samedi. Il précise toutefois que les collections à domicile ont été suspendues pour le même mois, ce qui a incité certains donateurs à apporter eux-mêmes des articles au centre. Le centre reprendra son évaluation une fois que les collections à domicile reprendront.\n\nQu’est-ce que la phrase contenant \"quoiqu’en soit\" ?",
+      "options": [
+        "Il indique le nombre exact d’articles reçus avant la prolongation des heures d’ouverture.",
+        "Il confirme que tous les donateurs utilisent toujours le service de collecte à domicile.",
+        "Il attribue une partie particulière des nouvelles heures d’ouverture aux collections à domicile.",
+        "Il introduit une circonstance qui limite la mesure dans laquelle l’augmentation peut être attribuée aux nouvelles heures d’ouverture.",
+        "Il montre que l’évaluation finale a déjà été achevée."
+      ],
+      "explanation": "La phrase ajoute un changement qui s’est produit en même temps et décrit ses effets sur certains donateurs. Par conséquent, l’augmentation des baisses à elle seule ne peut pas séparer l’effet d’heures plus longues de l’effet de suspendre les collections de maisons."
+    },
+    {
+      "id": "1-funzioni-e-geometria-2",
+      "prompt": "Soient $f(x)=x^2$ et $g(x)=x+2$. Pour quelle valeur de $x$ a-t-on $(f\\circ g)(x)=(g\\circ f)(x)$ ?",
+      "options": [
+        "$-2$",
+        "$\\dfrac12$",
+        "$0$",
+        "$2$",
+        "$-\\dfrac12$"
+      ],
+      "explanation": "Les deux composées sont $(x+2)^2$ et $x^2+2$. En les égalant puis en soustrayant $x^2$, on obtient $4x+4=2$, d’où $x=-\\dfrac12$."
+    },
+    {
+      "id": "1-pensiero-critico-2",
+      "prompt": "Cinq lectures $A,B,C,D,E$ occupent cinq positions distinctes. $C$ est au milieu. $E$ est avant $A$, et exactement une lecture se trouve entre elles. $B$ vient après $A$. Quel ordre répond à toutes les contraintes ?",
+      "options": [
+        "$E,D,C,A,B$",
+        "$D,A,C,E,B$",
+        "$B,E,C,A,D$",
+        "$E,A,C,D,B$",
+        "$D,E,C,A,B$"
+      ],
+      "explanation": "Pour laisser exactement une lecture entre $E$ et $A$, leurs positions doivent être 1 et 3, 2 et 4, ou 3 et 5. La position 3 appartient à $C$, donc seulement 2 et 4 restent. $B$ doit suivre $A$, donc il est cinquième, et $D$ prend la première place."
+    },
+    {
+      "id": "1-numeri-e-algebra-4",
+      "prompt": "Simplifier $(x+4)^2-(x-4)^2$.",
+      "options": [
+        "$16x+32$",
+        "$16x$",
+        "$0$",
+        "$16x^2$",
+        "$8x$"
+      ],
+      "explanation": "Les termes quadratiques et constants annulent dans la soustraction. Les termes linéaires donnent $8x-(-8x)=16x$."
+    },
+    {
+      "id": "1-pensiero-critico-4",
+      "prompt": "Pour les commandes passées au plus tard le 20 mai, les participants du groupe A reçoivent le document imprimé, sauf ceux qui choisissent l’option numérique seulement. Quiconque choisit cette option reçoit le fichier seul. Luce et Vale font partie du groupe A et sont en ordre le 18 mai. Vale seule choisit l’option numérique seulement. Quelle conclusion suit-elle ?",
+      "options": [
+        "Ni reçoit l’impression.",
+        "Luce reçoit l’impression et le format de Vale ne peut être déterminé.",
+        "Luce reçoit l’imprimé et Vale reçoit le fichier seul.",
+        "Les deux reçoivent l’impression.",
+        "Luce ne reçoit que le fichier et Vale reçoit l’impression."
+      ],
+      "explanation": "La commande de Luce relève du groupe et des dates et ne répond pas à l’exception, donc elle reçoit l’impression. Le choix de Vale relève de l’exception, et la deuxième règle spécifie la livraison du fichier seul."
+    }
+  ],
+  "2": [
+    {
+      "id": "2-pensiero-critico-5",
+      "prompt": "Six instruments $M,N,P,Q,R,S$ sont répartis entre les armoires $X$ et $Y$, trois par armoire. L’instrument $Q$ est dans $Y$ avec $R$. Les instruments $M$ et $P$ sont dans la même armoire. Les instruments $N$ et $M$ sont dans des armoires différentes. Quelle paire se trouve nécessairement dans la même armoire ?",
+      "options": [
+        "$N$ et $P$",
+        "$P$ et $S$",
+        "$M$ et $N$",
+        "$R$ et $S$",
+        "$M$ et $Q$"
+      ],
+      "explanation": "Dans $Y$, il ne reste qu’une place après $Q$ et $R$. La paire $M,P$ est donc dans $X$. Il faut alors placer $N$ dans $Y$, qui est maintenant pleine. L’instrument $S$ occupe la troisième place dans $X$, aux côtés de $P$."
+    },
+    {
+      "id": "2-comprensione-del-testo-6",
+      "prompt": "> Les inscriptions dans une compétition sont divisées en trois groupes. Sur les 40 participants de la catégorie junior, 25 % ont demandé le transport d’équipement. Sur les 60 personnes de la catégorie des adultes, 50 % l’ont demandé. Vingt autres entrants font partie de la catégorie de démonstration, pour laquelle le service n’est pas disponible.\n\nCombien de nouveaux venus ont demandé le transport d’équipement ?",
+      "options": [
+        "35.",
+        "75.",
+        "30.",
+        "40.",
+        "50."
+      ],
+      "explanation": "Un quart de 40 juniors donne 10 demandes. La moitié des 60 adultes donne 30. Ajouter les deux chiffres, puisque le groupe de démonstration ne contribue pas aux demandes."
+    },
+    {
+      "id": "2-numeri-e-algebra-2",
+      "prompt": "Après une réduction de $20\\,\\%$, un article coûte $10\\,\\mathrm{EUR}$ de moins qu’après une réduction de $10\\,\\%$ appliquée au même prix de départ. Quel est le prix de départ ?",
+      "options": [
+        "$50\\,\\mathrm{EUR}$",
+        "$80\\,\\mathrm{EUR}$",
+        "$90\\,\\mathrm{EUR}$",
+        "$125\\,\\mathrm{EUR}$",
+        "$100\\,\\mathrm{EUR}$"
+      ],
+      "explanation": "Pour le prix d’origine $B$, la différence est $(0.9-0.8)B=0.1B$. Puisqu’elle équivaut à $10\\,\\mathrm{EUR}$, nous obtenons $B=100\\,\\mathrm{EUR}$."
+    },
+    {
+      "id": "2-comprensione-del-testo-5",
+      "prompt": "> Une piste sur un chemin de fer modèle s’étend jusqu’au dépôt. Les règles permettent aux trains plus longs de ne l’utiliser que lorsque la voie adjacente est libre, car leur dernier wagon reste brièvement sur la section partagée. Les trains courts peuvent atteindre le dépôt même lorsque la voie adjacente est occupée.\n\nComment la position du dernier wagon se rapporte-t-elle à la règle pour les trains longs ?",
+      "options": [
+        "Il est une conséquence de permettre le passage de trains courts.",
+        "Il explique pourquoi seuls les trains longs utilisent le dépôt.",
+        "Il montre que la voie adjacente n’est occupée qu’après le passage de trains courts.",
+        "Il établit le temps qu’il faut pour construire le dépôt.",
+        "Il explique pourquoi la voie adjacente doit être dégagée."
+      ],
+      "explanation": "Le dernier wagon d’un long train reste sur la section partagée pendant un certain temps. Le mot *car* lie ce fait à la nécessité de garder la voie adjacente dégagée."
+    },
+    {
+      "id": "2-comprensione-del-testo-10",
+      "prompt": "> Après la prolongation d’un itinéraire, les coûts totaux de la ligne ont augmenté en un mois, et le nombre de voyages enregistrés a également augmenté. Le rapport indique que le coût moyen par trajet est calculé en divisant les coûts mensuels par le nombre de trajets. Le tableau indique l’orientation des deux changements et reporte la publication des chiffres complets.\n\nQue peut-on conclure du coût moyen par trajet ?",
+      "options": [
+        "Le coût moyen a nécessairement diminué parce que les voyages ont augmenté.",
+        "Le coût moyen peut être déterminé à partir du seul nombre de trajets.",
+        "Le coût moyen a nécessairement augmenté parce que le coût total a augmenté.",
+        "L’orientation du changement dépend de l’augmentation des coûts et des voyages.",
+        "Les deux augmentations laissent nécessairement le coût moyen inchangé."
+      ],
+      "explanation": "Le rapport de deux quantités en hausse peut augmenter, diminuer ou rester le même selon leur croissance relative. Le tableau donne les directions de changement et retient les montants."
+    },
+    {
+      "id": "2-pensiero-critico-3",
+      "prompt": "Un service enregistre 200 livraisons au printemps et 250 en été. Au printemps, 30 livraisons sont en retard. En été, le nombre de livraisons en retard augmente de cinq.\n\nI. Le nombre absolu de livraisons en retard augmente.\n\nII. La proportion de livraisons en retard diminue.\n\nIII. Le nombre de livraisons à l’heure diminue en été.\n\nQuelles propositions sont vraies ?",
+      "options": [
+        "I et II seulement.",
+        "I seulement.",
+        "II et III seulement.",
+        "I et III seulement.",
+        "Tous les trois."
+      ],
+      "explanation": "Le nombre de retards passe de 30 à 35, donc il augmente. Les proportions sont respectivement $\\dfrac{30}{200}=15\\%$ et $\\dfrac{35}{250}=14\\%$, donc la proportion diminue. Le nombre de livraisons à l’heure passe de 170 à 215, ce qui rend III fausse."
+    },
+    {
+      "id": "2-funzioni-e-geometria-1",
+      "prompt": "Quel est le domaine de définition de $f(x)=\\sqrt{\\dfrac{x-2}{x+1}}$ ?",
+      "options": [
+        "$(-1,2]$",
+        "$(-\\infty,-1)\\cup[2,+\\infty)$",
+        "$(-\\infty,-1]\\cup(2,+\\infty)$",
+        "$[-1,2]$",
+        "$[2,+\\infty)$"
+      ],
+      "explanation": "Pour $x<-1$, le numérateur et le dénominateur sont négatifs, donc le quotient est positif. Pour $-1<x<2$ ils ont des signes opposés. Pour $x\\geq 2$ le quotient est non négatif, avec $x=2$ autorisé. Chez $x=-1$ le dénominateur est zéro."
+    },
+    {
+      "id": "2-funzioni-e-geometria-6",
+      "prompt": "Pour quelles pentes $m$ la droite passant par $(-2,3)$ contient-elle au moins un point tel que $x>0$ et $y>0$ ?",
+      "options": [
+        "$m>0$",
+        "$m\\geq-\\dfrac32$",
+        "$m\\in\\mathbb R$",
+        "$m>-\\dfrac32$",
+        "$m<-\\dfrac32$"
+      ],
+      "explanation": "L’équation est $y=3+m(x+2)$. Si $m>-\\dfrac32$, la coordonnée $y$ en $x=0$ est positive et le reste pour $x>0$ suffisamment petit. Si $m\\leq-\\dfrac32$, alors $y\\leq3-\\dfrac32(x+2)<0$ pour tout $x>0$."
+    },
+    {
+      "id": "2-probabilita-e-statistica-8",
+      "prompt": "Les valeurs $2,4,6,9$ ont pour effectifs respectifs $1,3,k,2$, où $k$ est un entier positif ou nul. Quel est le plus petit $k$ pour lequel la médiane vaut $6$ ?",
+      "options": [
+        "$1$",
+        "$2$",
+        "$4$",
+        "$3$",
+        "$5$"
+      ],
+      "explanation": "Les quatre premières observations sont inférieures à $6$. Pour $k=0$ et $k=1$, les positions moyennes sont parmi les quatre premières. Pour $k=2$, les valeurs moyennes sont $4$ et $6$, dont la moyenne est $5$. Pour $k=3$, la position médiane est la cinquième, qui a une valeur $6$."
+    },
+    {
+      "id": "2-probabilita-e-statistica-7",
+      "prompt": "Dans un échantillon, la fréquence relative conjointe de $A$ et $B$ est $18\\%$. De ceux qui satisfont $B$, $45\\%$ satisfait $A$. De ceux qui satisfont $A$, $30\\%$ satisfait $B$. Quelle est la fréquence relative des observations qui satisfont à au moins une condition ?",
+      "options": [
+        "$18\\%$",
+        "$55\\%$",
+        "$64\\%$",
+        "$100\\%$",
+        "$82\\%$"
+      ],
+      "explanation": "La fréquence marginale de $B$ est $\\dfrac{0.18}{0.45}=0.40$ et celle de $A$ est $\\dfrac{0.18}{0.30}=0.60$. Pour obtenir la fréquence de la réunion, on retranche une fois la fréquence conjointe, d’où $0.40+0.60-0.18=0.82$."
+    },
+    {
+      "id": "2-funzioni-e-geometria-5",
+      "prompt": "Un trapèze rectangle a pour bases $9\\,\\mathrm{cm}$ et $5\\,\\mathrm{cm}$ et pour hauteur $3\\,\\mathrm{cm}$. Quel est son périmètre ?",
+      "options": [
+        "$20\\,\\mathrm{cm}$",
+        "$24\\,\\mathrm{cm}$",
+        "$17\\,\\mathrm{cm}$",
+        "$21\\,\\mathrm{cm}$",
+        "$22\\,\\mathrm{cm}$"
+      ],
+      "explanation": "Le côté perpendiculaire aux bases mesure $3\\,\\mathrm{cm}$. Le côté oblique est l’hypoténuse d’un triangle rectangle dont les côtés de l’angle droit mesurent $3$ et $9-5=4$ centimètres. Sa longueur vaut donc $5\\,\\mathrm{cm}$. La somme des longueurs vaut $9+5+3+5=22\\,\\mathrm{cm}$."
+    },
+    {
+      "id": "2-numeri-e-algebra-6",
+      "prompt": "Dans $q=\\dfrac{u+v}{u-v}$, avec $u\\ne v$ et $q\\ne1$, quelle expression isole $u$ ?",
+      "options": [
+        "$\\dfrac{v(q+1)}{q-1}$",
+        "$\\dfrac{v(q-1)}{q-2}$",
+        "$-v(q+1)$",
+        "$\\dfrac{v(q-1)}{q+1}$",
+        "$v(q-1)$"
+      ],
+      "explanation": "En développant, on obtient $qu-qv=u+v$, d’où $(q-1)u=(q+1)v$. Le coefficient de $u$ est non nul par hypothèse, donc on peut diviser par $q-1$."
+    },
+    {
+      "id": "2-numeri-e-algebra-1",
+      "prompt": "Si $a\\le-1$ et $b\\ge3$, quelle est la plus grande valeur possible de $a-2b$ ?",
+      "options": [
+        "$7$",
+        "$-7$",
+        "$-1$",
+        "$5$",
+        "$-5$"
+      ],
+      "explanation": "La deuxième condition implique $-2b\\le-6$. Donc $a-2b\\le-1-6=-7$. L’égalité est atteinte à $a=-1$ et $b=3$."
+    },
+    {
+      "id": "2-comprensione-del-testo-4",
+      "prompt": "> Trois coopératives ont ouvert un point de vente partagé pour vendre leurs biens. Pour ceux qui dépendaient auparavant de livraisons occasionnelles, le point de vente permettait un contact plus régulier avec les clients. La coopérative qui avait déjà un magasin utilisait plutôt l’espace partagé pour ne présenter que de nouveaux produits. Le rapport propose deux critères pour la première année, à savoir des ventes régulières pour certaines coopératives et des commandes de produits nouvellement introduits pour l’autre.\n\nQuelle déclaration résume la raison de l’utilisation de deux critères ?",
+      "options": [
+        "Les coopératives utilisent le nouveau point de vente à des fins différentes, ce qui nécessite des mesures différentes.",
+        "Les commandes de nouveaux produits représentent l’ensemble des activités des coopératives.",
+        "La coopérative avec un magasin utilise le point de vente pour surveiller les coûts de livraison.",
+        "Toutes les coopératives utilisent le nouvel espace uniquement pour lancer de nouveaux produits.",
+        "Le rapport prévoit classer chaque coopérative selon la taille de l’entrepôt."
+      ],
+      "explanation": "Le passage identifie deux utilisations de l’espace et les relie aux critères d’évaluation. Les ventes stables et les commandes de nouveaux produits correspondent à des objectifs différents."
+    },
+    {
+      "id": "2-probabilita-e-statistica-1",
+      "prompt": "Une bibliothèque classe des manuels dans trois domaines $A,B,C$, qui comptent respectivement $30,25,20$ livres. Les paires de domaines $AB,AC,BC$ ont respectivement $10,8,7$ livres en commun, en comptant les trois livres communs aux trois domaines. Combien de manuels distincts sont répertoriés ?",
+      "options": [
+        "$50$",
+        "$56$",
+        "$62$",
+        "$53$",
+        "$75$"
+      ],
+      "explanation": "Les effectifs par domaine totalisent $75$. En retranchant les intersections deux à deux, de somme $10+8+7=25$, on a compté puis retranché trois fois les trois ouvrages communs aux trois domaines. Il faut donc les ajouter une fois. Le total est $75-25+3=53$."
+    },
+    {
+      "id": "2-probabilita-e-statistica-2",
+      "prompt": "Une suite de sept caractères contient exactement trois fois $R$, deux fois $S$ et deux fois $T$. Combien de ces suites se lisent de la même façon dans les deux sens ?",
+      "options": [
+        "$3$",
+        "$9$",
+        "$6$",
+        "$12$",
+        "$18$"
+      ],
+      "explanation": "Les positions symétriques portent deux caractères identiques. Seul $R$ a un effectif impair, donc $R$ occupe le centre. Les trois premières positions contiennent un caractère de chaque type dans $3!=6$ ordres possibles. La symétrie détermine les trois dernières positions."
+    },
+    {
+      "id": "2-numeri-e-algebra-4",
+      "prompt": "Pour quelle valeur de $a$ le polynôme $(ax^2+2)(x-1)-ax^3+x^2$ est-il de degré exactement $1$ ?",
+      "options": [
+        "$2$",
+        "$1$",
+        "$-1$",
+        "$-2$",
+        "$0$"
+      ],
+      "explanation": "Après développement, les termes de degré trois s’annulent et il reste $(1-a)x^2+2x-2$. Le coefficient du terme de degré deux doit être nul et celui du terme de degré un vaut toujours $2$. On en déduit $a=1$."
+    },
+    {
+      "id": "2-numeri-e-algebra-7",
+      "prompt": "Pour quelles valeurs de $x$ a-t-on $|x-1|<|x-5|$ ?",
+      "options": [
+        "$(3,+\\infty)$",
+        "$(-\\infty,3]$",
+        "$(-\\infty,3)$",
+        "$(1,5)$",
+        "$(1,3)$"
+      ],
+      "explanation": "Les deux membres étant positifs ou nuls, on peut comparer leurs carrés. On obtient $-2x+1<-10x+25$, soit $8x<24$, d’où $x<3$."
+    },
+    {
+      "id": "2-ragionamento-numerico-3",
+      "prompt": "Pour une exposition, on relève le tarif du billet et la réservation éventuelle de la place à l’avance. Chaque vente figure dans une seule case intérieure.\n\n| Billet | Avec réservation | Sans réservation | Total |\n| --- | ---: | ---: | ---: |\n| Plein tarif | 49 | 21 | 70 |\n| Tarif réduit | ? | 24 | ? |\n\nSur un total de 150 entrées, quelle fraction a fait l’objet d’une réservation ?",
+      "options": [
+        "$\\dfrac{7}{10}$",
+        "$\\dfrac{8}{15}$",
+        "$\\dfrac{49}{150}$",
+        "$\\dfrac{3}{10}$",
+        "$\\dfrac{11}{15}$"
+      ],
+      "explanation": "Il y a $21+24=45$ entrées sans réservation. Les $150-45=105$ autres entrées ont été réservées. Leur part dans le total vaut $\\dfrac{105}{150}=\\dfrac{7}{10}$."
+    },
+    {
+      "id": "2-funzioni-e-geometria-8",
+      "prompt": "Soit $\\theta=\\arctan\\left(-\\dfrac34\\right)$. Que vaut $\\cos\\theta$ ?",
+      "options": [
+        "$\\dfrac35$",
+        "$\\dfrac43$",
+        "$\\dfrac45$",
+        "$-\\dfrac45$",
+        "$-\\dfrac35$"
+      ],
+      "explanation": "L’angle donné par l’arc tangente est compris entre $-\\dfrac{\\pi}{2}$ et $0$. Son cosinus est donc positif. Le rapport $\\dfrac34$ des côtés de l’angle droit donne une hypoténuse de $5$ unités. Le cosinus vaut donc $\\dfrac45$."
+    },
+    {
+      "id": "2-comprensione-del-testo-2",
+      "prompt": "> Personnes inscrites pour le nouveau tour de travail d’essai sur des pièces pré-coupées d’aluminium. Les candidats qui détiennent déjà un certificat assistent à l’explication et peuvent aller directement à la deuxième opération pratique. Les autres effectuent d’abord un ajustement avec les conseils du technicien. Dans les deux cas, l’essai se termine par la mesure de la pièce usinée.\n\nQuelle activité les candidats peuvent-ils sauter s’ils détiennent déjà le certificat ?",
+      "options": [
+        "Travail sur la pièce en aluminium.",
+        "Mesure de la pièce usinée.",
+        "L’ajustement initial avec l’orientation du technicien.",
+        "L’explication des opérations.",
+        "La deuxième opération pratique."
+      ],
+      "explanation": "Les candidats avec le certificat continuent d’assister à l’explication et peuvent commencer par la deuxième opération. Le réglage spécifié pour tous les autres est la première opération et peut être ignoré."
+    },
+    {
+      "id": "2-probabilita-e-statistica-3",
+      "prompt": "On choisit sans tenir compte de l’ordre deux entiers distincts compris entre $1$ et $10$. Combien de paires ont une somme divisible par $3$ ?",
+      "options": [
+        "$15$",
+        "$12$",
+        "$18$",
+        "$20$",
+        "$30$"
+      ],
+      "explanation": "Les restes possibles du modulo $3$ sont $0,1,2$, se produisant en trois, quatre et trois nombres, respectivement. La somme est divisible par $3$ avec deux restes zéro ou un chacun de $1$ et $2$. Le total est $\\binom32+4\\cdot3=3+12=15$."
+    },
+    {
+      "id": "2-probabilita-e-statistica-5",
+      "prompt": "Pour deux événements $A,B$, on a $P(B)=\\dfrac12$, $P(A)=\\dfrac9{20}$ et $P(A\\mid B^c)=\\dfrac25$. Déterminer $P(B\\mid A)$.",
+      "options": [
+        "$\\dfrac{4}{9}$",
+        "$\\dfrac{5}{9}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{1}{4}$",
+        "$\\dfrac{2}{5}$"
+      ],
+      "explanation": "La partie de $A$ à l’extérieur de $B$ a une probabilité $\\dfrac12\\cdot\\dfrac25=\\dfrac15$. Dans $B$ cela laisse $\\dfrac9{20}-\\dfrac15=\\dfrac14$. Diviser par $P(A)=\\dfrac9{20}$ donne $\\dfrac59$."
+    },
+    {
+      "id": "2-probabilita-e-statistica-4",
+      "prompt": "On tire au hasard deux cartes distinctes parmi quatre cartes numérotées de $1$ à $4$. Quelle est la probabilité qu’une seule des deux cartes porte un numéro pair ou que la somme des numéros soit au moins $6$, en incluant les cas où les deux conditions sont réunies ?",
+      "options": [
+        "$\\dfrac{2}{3}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{1}{3}$",
+        "$1$",
+        "$\\dfrac{5}{6}$"
+      ],
+      "explanation": "Sur six paires non ordonnées, quatre contiennent un numéro pair et un numéro impair. Les deux paires dont la somme est au moins $6$ sont $\\{2,4\\}$ et $\\{3,4\\}$. Seule $\\{3,4\\}$ figure déjà parmi les quatre. La réunion compte donc $4+2-1=5$ paires et sa probabilité vaut $\\dfrac56$."
+    },
+    {
+      "id": "2-comprensione-del-testo-1",
+      "prompt": "> Un essai examine les signes qui restent sur les bâtiments après les changements d’affaires. Il décrit d’abord le lettrage peint découvert lors de la restauration d’une façade. Il présente ensuite deux photographies de la même rue, séparées de trente ans. Presque tous les noms de magasin changent entre les photographies, tandis que le lettrage peint reste visible. La conclusion porte sur la durée des différents éléments d’un front de magasin.\n\nQuelle fonction les deux photographies servent-elles ?",
+      "options": [
+        "Ils documentent que le lettrage a été peint après la deuxième photographie.",
+        "Ils sont utilisés pour compter les nouvelles entreprises ouvertes à travers le district.",
+        "Ils établissent quand tous les magasins ont changé de propriétaire.",
+        "Ils montrent le processus de restauration en détail.",
+        "Ils permettent de comparer les éléments qui ont changé avec ceux visibles dans les deux images à partir du même endroit."
+      ],
+      "explanation": "L’essai compare deux images d’un même endroit dans des années différentes. Les noms changés et le lettrage encore visibles illustrent la différence de pouvoir durable décrite dans la conclusion."
+    },
+    {
+      "id": "2-comprensione-del-testo-11",
+      "prompt": "> Les catalogueurs ont comparé deux cartes d’une zone humide. Le premier établit une frontière étroite entre les terres cultivées et les marais parce qu’il a été utilisé pour enregistrer les terres imposables. La seconde enregistre également les zones inondées seulement pendant la saison des pluies parce qu’il a été utilisé pour planifier les travaux de drainage. La comparaison montre pourquoi deux dessins d’un même lieu et d’une même année donnent des limites différentes.\n\nQuel titre représente le mieux le passage ?",
+      "options": [
+        "Différentes limites dans deux cartes tracées à des fins différentes.",
+        "Augmentation des précipitations entre la première et la deuxième carte.",
+        "Origines d’une taxe sur toutes les terres inondées.",
+        "Raisons de la disparition des terres cultivées.",
+        "Corriger les limites par un nouveau relevé."
+      ],
+      "explanation": "Le passage relie les limites aux fins des cartes. L’enregistrement des terrains taxables et les travaux de drainage de planification exigent des informations différentes sur le même endroit."
+    },
+    {
+      "id": "2-numeri-e-algebra-3",
+      "prompt": "Soient $A=\\{-1,0,1\\}$ et $B=\\{-1,0,1,2\\}$. Combien de couples $(a,b)\\in A\\times B$ vérifient $a<b$ ?",
+      "options": [
+        "$12$",
+        "$3$",
+        "$4$",
+        "$6$",
+        "$9$"
+      ],
+      "explanation": "Pour $a=-1$ il y a trois choix pour $b$. Pour $a=0$ il y en a deux, et pour $a=1$ il y en a un. Cela donne des paires de $3+2+1=6$."
+    },
+    {
+      "id": "2-pensiero-critico-4",
+      "prompt": "Un bureau avise les demandeurs par courrier pour chaque cas dans le trimestre, sauf les cas avec une adresse électronique certifiée. Pour ces cas, il n’envoie qu’un message électronique. Un cas dans le trimestre a une adresse e-mail certifiée. Dans un autre cas, l’adresse n’est pas précisée et le bureau n’a envoyé qu’un message électronique, conformément à la même règle. Quelle conclusion suit-elle ?",
+      "options": [
+        "Le premier cas reçoit également un avis postal.",
+        "On ne peut déterminer si la seconde a une adresse certifiée.",
+        "La seconde n’a certainement pas d’adresse certifiée.",
+        "Le premier cas reçoit un message électronique seul, et le second a une adresse certifiée.",
+        "Tous deux reçoivent un avis postal."
+      ],
+      "explanation": "Le premier cas satisfait à l’exception énoncée, de sorte que son avis est électronique seulement. Sans une adresse certifiée, le deuxième exigerait un avis postal en vertu de la règle. Étant donné que son avis est uniquement électronique, il doit avoir une adresse certifiée."
+    },
+    {
+      "id": "2-comprensione-del-testo-8",
+      "prompt": "> L’exposition a ouvert des réservations scolaires en mars pour des groupes d’au moins dix élèves. À partir d’avril, il a également accepté des groupes plus petits, tout en conservant un créneau en semaine pour les visites avec un éducateur. Il n’y a pas de visites guidées par des éducateurs le samedi, quelle que soit la taille du groupe.\n\nQuelle déclaration conserve à la fois le changement d’avril et la disponibilité de l’éducateur ?",
+      "options": [
+        "L’éducateur est disponible même le samedi si le groupe compte dix élèves ou plus.",
+        "À partir d’avril, des groupes plus petits sont également acceptés et des visites dirigées par des éducateurs sont disponibles en semaine.",
+        "A partir d’avril, les groupes d’au moins dix peuvent réserver seulement le samedi.",
+        "À partir d’avril, les groupes scolaires ne sont acceptés que lors de visites sans éducateur.",
+        "Des groupes plus petits ont été acceptés en mars s’ils étaient accompagnés d’un éducateur."
+      ],
+      "explanation": "La deuxième phrase ajoute des groupes plus petits et garde le créneau en semaine. La dernière phrase exclut les visites dirigées par un éducateur le samedi, quelle que soit la taille du groupe."
+    },
+    {
+      "id": "2-numeri-e-algebra-8",
+      "prompt": "Soient $x$ et $y$ deux nombres réels tels que $x+y=-3$ et $x^2+y^2=13$. Que vaut $xy$ ?",
+      "options": [
+        "$-2$",
+        "$-4$",
+        "$-11$",
+        "$2$",
+        "$4$"
+      ],
+      "explanation": "La quadrature de la somme donne $9=13+2xy$. Soustraction de $13$ et division par $2$ donne $xy=-2$."
+    },
+    {
+      "id": "2-pensiero-critico-6",
+      "prompt": "Un haut-parleur ne peut utiliser l’entrée réservée qu’après avoir validé sa carte. Le laissez-passer de Remo attend sa validation. Le centre dispose également d’une entrée publique régie par une règle distincte.\n\nDéclaration. Actuellement, Remo peut utiliser l’entrée réservée.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "La validation est requise pour l’entrée réservée et n’a pas encore eu lieu. Le passage exclut l’utilisation de cette entrée même si une règle différente peut s’appliquer au public."
+    },
+    {
+      "id": "2-comprensione-del-testo-9",
+      "prompt": "> Après deux plaintes concernant le même article, l’entrepôt a commencé à vérifier les marchandises par échantillonnage. Cinq éléments sont choisis au hasard dans chaque lot. Les résultats de ces éléments aident le superviseur à décider s’il faut inspecter l’ensemble du lot.\n\nQu’implique l’inspection par échantillonnage ?",
+      "options": [
+        "Inspection d’une partie sélectionnée des articles dans chaque lot.",
+        "Inspecter directement chaque article dans chaque lot.",
+        "Choisir un lot et en contrôler systématiquement tous les articles.",
+        "Contrôler uniquement les deux articles qui ont fait l’objet de réclamations.",
+        "Utiliser le même élément de référence pour tous les lots."
+      ],
+      "explanation": "Le passage indique que cinq éléments sont sélectionnés dans chaque lot. La vérification de l’ensemble du lot est une décision ultérieure, de sorte que l’échantillon se compose de la partie examinée."
+    },
+    {
+      "id": "2-ragionamento-numerico-1",
+      "prompt": "Deux autobus effectuent chacun un trajet. Le nombre de passagers reste constant pendant chaque trajet.\n\n| Trajet | Distance (km) | Passagers | Émissions (kg) |\n| --- | ---: | ---: | ---: |\n| A | 20 | 30 | 48 |\n| B | 25 | 40 | 60 |\n\nDe combien de grammes par passager-kilomètre les émissions du trajet A dépassent-elles celles du trajet B ?",
+      "options": [
+        "20",
+        "60",
+        "40",
+        "12",
+        "80"
+      ],
+      "explanation": "A émet $48{,}000$ grammes sur $20\\cdot 30=600$ passagers-kilomètres, soit $80$ grammes par unité. B émet $60{,}000$ grammes sur $25\\cdot 40=1{,}000$, soit $60$ grammes par unité. La différence vaut $20$ grammes par passager-kilomètre."
+    },
+    {
+      "id": "2-ragionamento-numerico-6",
+      "prompt": "La chaîne A produit $64$ pièces, dont $48$ sont conformes. La chaîne B produit $80$ pièces, dont $48$ sont conformes. On contrôle de nouveau les $16$ pièces refusées de A et $8$ sont acceptées. Aucun autre résultat ne change. Quel est le nouveau taux global de conformité des pièces produites ?",
+      "options": [
+        "$\\dfrac{3}{4}$",
+        "$\\dfrac{7}{9}$",
+        "$\\dfrac{2}{3}$",
+        "$\\dfrac{13}{20}$",
+        "$\\dfrac{13}{18}$"
+      ],
+      "explanation": "Le nombre de pièces conformes passe à $48+48+8=104$. La production reste de $64+80=144$ pièces, puisque le deuxième contrôle porte sur des pièces existantes. Le taux vaut $\\dfrac{104}{144}=\\dfrac{13}{18}$."
+    },
+    {
+      "id": "2-funzioni-e-geometria-7",
+      "prompt": "Une parabole d’axe $x=2$ passe par $(0,3)$ et $(3,0)$. Que vaut sa coordonnée $y$ pour $x=5$ ?",
+      "options": [
+        "$9$",
+        "$8$",
+        "$4$",
+        "$10$",
+        "$12$"
+      ],
+      "explanation": "La forme canonique est $y=a(x-2)^2+k$. Les points donnés imposent $4a+k=3$ et $a+k=0$, d’où $a=1$ et $k=-1$. Pour $x=5$, on obtient $(5-2)^2-1=8$."
+    },
+    {
+      "id": "2-pensiero-critico-2",
+      "prompt": "Chaque distributeur de l’étage supérieur porte une lettre. Aucun distributeur portant une lettre n’est réservé aux livraisons. Au moins un distributeur est réservé aux livraisons. Quelle situation est compatible avec ces faits ?",
+      "options": [
+        "Tous les distributeurs réservés à la livraison sont par écrit.",
+        "Il n’y a pas de distributeurs réservés aux livraisons.",
+        "À l’étage inférieur, il y a un distributeur à lettres et un autre distributeur réservé aux livraisons.",
+        "Il y a un distributeur sans lettre à l’étage supérieur.",
+        "Il y a un distributeur réservé aux livraisons à l’étage supérieur."
+      ],
+      "explanation": "Un distributeur à lettres non réservé et un distributeur à lettres non réservé pour les livraisons peuvent coexister à l’étage inférieur. Les faits excluent les distributeurs non-lettrés à l’étage et tout distributeur qui est à la fois réservé et écrit. Ils établissent également l’existence d’un distributeur réservé."
+    },
+    {
+      "id": "2-comprensione-del-testo-3",
+      "prompt": "> Une équipe de rédaction a attribué à chaque article un code de section et une date de livraison. Pour les documents traduits, il a ensuite ajouté la langue source à côté du code. L’éditeur trie les documents à cette date tout en gardant les deux autres champs visibles.\n\nÀ quelles informations se réfère cette date ?",
+      "options": [
+        "La date de publication de la section.",
+        "La date à laquelle la traduction a commencé.",
+        "La date de livraison attribuée à chaque article.",
+        "La date à laquelle l’éditeur trie les documents.",
+        "La date à laquelle les codes ont été créés."
+      ],
+      "explanation": "La seule date introduite avant la phrase sur le tri est la date de livraison. Le code et la langue sont les deux champs qui restent visibles."
+    },
+    {
+      "id": "2-funzioni-e-geometria-2",
+      "prompt": "On pose $f(t)=t^2+1$ pour $t\\geq 0$ et $g(x)=x^2+2x+2$ pour tout réel $x$. Que vaut $(f^{-1}\\circ g)(x)$ ?",
+      "options": [
+        "$\\sqrt{x^2+2x+2}$",
+        "$|x|+1$",
+        "$|x+1|$",
+        "$(x+1)^2$",
+        "$x+1$"
+      ],
+      "explanation": "La restriction $t\\geq 0$ donne $f^{-1}(y)=\\sqrt{y-1}$ pour $y\\geq 1$. Depuis $g(x)-1=(x+1)^2$, la racine carrée est définie pour chaque entrée réelle et égale $|x+1|$."
+    },
+    {
+      "id": "2-probabilita-e-statistica-6",
+      "prompt": "Une expérience emploie la méthode $A$ avec la probabilité $p$ et la méthode $B$ sinon. La probabilité de réussite vaut $\\dfrac15$ avec $A$ et $\\dfrac35$ avec $B$. Parmi les valeurs proposées pour $p$, quelle est la plus petite pour laquelle $A$ est plus probable que $B$ sachant qu’il y a eu réussite ?",
+      "options": [
+        "$\\dfrac{4}{5}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{3}{5}$",
+        "$\\dfrac{3}{4}$",
+        "$\\dfrac{9}{10}$"
+      ],
+      "explanation": "Parmi les réussites, comparez les contributions $\\dfrac p5$ et $\\dfrac{3(1-p)}5$. La première dépasse la seconde si $p>3(1-p)$, ou $p>\\dfrac34$. Parmi les valeurs proposées au-dessus de ce seuil, $\\dfrac45$ est la plus petite."
+    },
+    {
+      "id": "2-funzioni-e-geometria-3",
+      "prompt": "Combien de vraies solutions $\\bigl||x|-3\\bigr|=2$ ont-elles ?",
+      "options": [
+        "$4$",
+        "$1$",
+        "$2$",
+        "$0$",
+        "$3$"
+      ],
+      "explanation": "En posant $u=|x|$, on obtient $|u-3|=2$, donc $u=1$ ou $u=5$. Ces deux valeurs sont positives et ont chacune deux antécédents, soit quatre valeurs distinctes."
+    },
+    {
+      "id": "2-pensiero-critico-7",
+      "prompt": "Un programme est adopté à l’un des deux endroits. Au bout d’un mois, l’endroit qui l’utilise enregistre 18 participants de plus que le mois précédent. Le rapport ne donne que ce décompte et note que les heures d’ouverture ont également changé ce mois-là.\n\nDéclaration. Comme les heures d’ouverture n’ont pas changé, l’adoption du programme aurait encore augmenté la participation.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "Le nombre observé est conforme à une augmentation attribuable au programme ou à une augmentation attribuable entièrement aux heures. Puisque l’emplacement a changé les deux facteurs, le résultat avec des heures inchangées ne peut pas être déterminé."
+    },
+    {
+      "id": "2-ragionamento-numerico-2",
+      "prompt": "Le tableau indique la distance et la durée de deux trajets à vélo en graduations sur les échelles correspondantes. À partir de zéro, une graduation représente 6 km pour la distance et 12 minutes pour la durée.\n\n| Trajet | Graduations de distance | Graduations de durée |\n| --- | ---: | ---: |\n| 1 | 2 | 3 |\n| 2 | 3 | 3 |\n\nQuelle est la vitesse moyenne sur l’ensemble des deux trajets ?",
+      "options": [
+        "$20\\,\\mathrm{km/h}$",
+        "$12.5\\,\\mathrm{km/h}$",
+        "$25\\,\\mathrm{km/h}$",
+        "$30\\,\\mathrm{km/h}$",
+        "$36\\,\\mathrm{km/h}$"
+      ],
+      "explanation": "Les distances sont $2\\cdot 6=12\\,\\mathrm{km}$ et $3\\cdot 6=18\\,\\mathrm{km}$. Les deux trajets prennent $3\\cdot 12=36$ minutes, donnant $72$ minutes au total. La vitesse moyenne est $\\dfrac{30}{72}\\cdot 60=25\\,\\mathrm{km/h}$."
+    },
+    {
+      "id": "2-ragionamento-numerico-5",
+      "prompt": "Pendant cinq jours, un laboratoire utilise chaque jour entre $19$ et $21$ unités de réactif au prix de $7\\,\\mathrm{EUR}$ l’unité. Il paie aussi un montant fixe de $85\\,\\mathrm{EUR}$ par semaine. Quel est le budget hebdomadaire minimal qui couvre tous les coûts possibles ?",
+      "options": [
+        "$735\\,\\mathrm{EUR}$",
+        "$785\\,\\mathrm{EUR}$",
+        "$750\\,\\mathrm{EUR}$",
+        "$820\\,\\mathrm{EUR}$",
+        "$905\\,\\mathrm{EUR}$"
+      ],
+      "explanation": "Sur cinq jours, on peut utiliser au plus $5\\cdot 21=105$ unités. Le coût maximal vaut $105\\cdot 7+85=820\\,\\mathrm{EUR}$ et il est atteint pour $21$ unités par jour."
+    },
+    {
+      "id": "2-pensiero-critico-8",
+      "prompt": "Une collection atteint son seuil une fois qu’au moins 150 exemplaires ont été livrés. Au premier ramassage 92 exemplaires sont livrés, et au second 59 autres, tous distincts du premier ensemble. La distribution aux lecteurs aura lieu après le troisième ramassage.\n\nDéclaration. Après le deuxième ramassage, la collection a déjà atteint son seuil.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "Les deux livraisons sont distinctes, de sorte que le total est $92+59=151$. Ceci dépasse 150, qui est un seuil de livraison et n’est pas affecté par la distribution ultérieure."
+    },
+    {
+      "id": "2-pensiero-critico-1",
+      "prompt": "Pour s’inscrire à un atelier, il faut signer un formulaire. Si le formulaire est signé et le paiement intégralement effectué, l’inscription est confirmée. Lina a signé le formulaire, mais son inscription n’est pas confirmée. Omar a signé le formulaire et son paiement est enregistré comme complet.\n\nI. Le paiement de Lina n’est pas enregistré comme complet.\n\nII. L’inscription d’Omar est confirmée.\n\nIII. Toute inscription confirmée fait nécessairement suite à un paiement complet.\n\nQuelles propositions sont nécessairement vraies ?",
+      "options": [
+        "I et III seulement.",
+        "II et III seulement.",
+        "II seulement.",
+        "Tous les trois.",
+        "I et II seulement."
+      ],
+      "explanation": "Lina a signé le formulaire. Un paiement complet entraînerait une confirmation, qu’elle n’a pas reçue. I est donc vraie. Omar remplit les deux conditions et son inscription est confirmée. La signature est nécessaire, mais le texte n’exclut pas une confirmation sans paiement avec un formulaire signé, par exemple en cas de dispense de frais."
+    },
+    {
+      "id": "2-numeri-e-algebra-5",
+      "prompt": "Évaluer $\\dfrac{(2^{-3})^2\\cdot 4^4}{8}$.",
+      "options": [
+        "$2$",
+        "$8$",
+        "$\\dfrac12$",
+        "$\\dfrac14$",
+        "$16$"
+      ],
+      "explanation": "Exprimer chaque terme comme une puissance de $2$. Le numérateur devient $2^{-6}\\cdot 2^8$ et le dénominateur est $2^3$. L’exposant global est $-6+8-3=-1$, donc le résultat est $\\dfrac12$."
+    },
+    {
+      "id": "2-pensiero-critico-9",
+      "prompt": "De tous les articles examinés, douze ont une annexe graphique. Aucun article avec une pièce jointe graphique n’est anonyme. L’article V est en cours de révision et est anonyme. La liste publiée ne précise pas si V a un autre type de pièce jointe.\n\nDéclaration. V est l’un des douze articles avec une pièce jointe graphique.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "L’adhésion aux douze impliquerait une pièce jointe graphique et donc que V n’était pas anonyme. L’anonymat de V exclut cette classification indépendamment de toute autre pièce jointe."
+    },
+    {
+      "id": "2-ragionamento-numerico-4",
+      "prompt": "Le premier mois, un organisme effectue $240$ visites, dont $25\\%$ à domicile. Le deuxième mois, le nombre total de visites augmente de $25\\%$ et la part des visites à domicile tombe à $22\\%$. Quelle est la variation relative du nombre de visites à domicile entre les deux mois ?",
+      "options": [
+        "$-3\\%$",
+        "$+10\\%$",
+        "$+25\\%$",
+        "$+6\\%$",
+        "$-12\\%$"
+      ],
+      "explanation": "Le premier mois, on compte $240\\cdot 0.25=60$ visites à domicile. Le deuxième mois, le total est de $300$ visites, dont $300\\cdot 0.22=66$ à domicile. L’augmentation relative vaut $\\dfrac{66-60}{60}=10\\%$."
+    },
+    {
+      "id": "2-comprensione-del-testo-7",
+      "prompt": "> Une société de production ne sous-traite des travaux que pour les studios qui détiennent une licence pour le logiciel qu’elle utilise et qui disposent d’une salle de projection pour l’examen. La demande de Studio Aurora énumère la licence. L’espace pour la disponibilité d’une salle de projection est vide. L’entreprise vient de commencer à examiner les demandes.\n\nQuelle conclusion sur Studio Aurora est soutenue ?",
+      "options": [
+        "L’examen des demandes a déjà donné lieu à un contrat.",
+        "La demande confirme une exigence et laisse l’autre ouverte.",
+        "La salle de projection est facultative si le studio est titulaire d’une licence.",
+        "La réponse vide prouve que le studio n’a pas de salle de projection.",
+        "La seule licence confirme les deux exigences."
+      ],
+      "explanation": "La demande ne porte que sur la licence, de sorte que la disponibilité de la chambre doit encore être confirmée."
+    },
+    {
+      "id": "2-funzioni-e-geometria-4",
+      "prompt": "Pour quelles valeurs de $x$ a-t-on $\\log_2(3-x)\\geq\\log_2(x+1)$ ?",
+      "options": [
+        "$(-1,1]$",
+        "$(-1,3)$",
+        "$(-1,1)$",
+        "$[1,3)$",
+        "$(-\\infty,1]$"
+      ],
+      "explanation": "La positivité des arguments exige $-1<x<3$. Le logarithme de base $2$ est croissant. La comparaison équivaut donc à $3-x\\geq x+1$, ce qui donne $x\\leq1$. Il faut prendre l’intersection avec le domaine de définition."
+    }
+  ],
+  "3": [
+    {
+      "id": "3-pensiero-critico-3",
+      "prompt": "Deux guichets classent chaque demande dans une seule catégorie, directe ou transférée.\n\n| Guichet | Directes | Transférées |\n| --- | --- | --- |\n| Nord | 24 | 16 |\n| Sud | 15 | 25 |\n\nI. Les deux guichets enregistrent le même nombre total de demandes.\n\nII. Les demandes directes sont globalement plus nombreuses que les demandes transférées.\n\nIII. La proportion de demandes transférées est plus forte au Sud.\n\nQuelles propositions sont vraies ?",
+      "options": [
+        "I seulement.",
+        "I et II seulement.",
+        "II et III seulement.",
+        "Tous les trois.",
+        "I et III seulement."
+      ],
+      "explanation": "Les totaux sont $24+16=40$ et $15+25=40$. I est vraie. On compte $24+15=39$ demandes directes et $16+25=41$ demandes transférées. II est fausse. À dénominateur égal, 25 demandes transférées représentent une part plus importante que 16. III est donc vraie."
+    },
+    {
+      "id": "3-funzioni-e-geometria-7",
+      "prompt": "Pour quelles valeurs de $m$ la droite $y=mx$ est-elle sécante à la parabole $y=x^2+2$ en deux points distincts ?",
+      "options": [
+        "$|m|\\geq2\\sqrt2$",
+        "$m\\neq0$",
+        "$|m|<2\\sqrt2$",
+        "$m>2\\sqrt2$",
+        "$|m|>2\\sqrt2$"
+      ],
+      "explanation": "L’équation de l’intersection est $x^2-mx+2=0$. Elle possède deux racines réelles distinctes lorsque le discriminant $m^2-8$ est strictement positif, d’où $|m|>\\sqrt8=2\\sqrt2$."
+    },
+    {
+      "id": "3-probabilita-e-statistica-1",
+      "prompt": "Combien de couples ordonnés $(x,y)$ d’entiers de $1$ à $5$ vérifient à la fois $x+y\\le6$ et $x\\ne y$ ?",
+      "options": [
+        "$8$",
+        "$12$",
+        "$10$",
+        "$14$",
+        "$15$"
+      ],
+      "explanation": "En fixant $x=1,2,3,4,5$, on obtient $5,4,3,2,1$ valeurs possibles de $y$ pour une somme au plus égale à $6$. Parmi ces $15$ couples, les trois couples diagonaux sont $(1,1),(2,2),(3,3)$. Il reste $15-3=12$ couples."
+    },
+    {
+      "id": "3-comprensione-del-testo-1",
+      "prompt": "> Une équipe qui étudie les lettres d’un compositeur a trouvé de nombreuses notes sur le dos des enveloppes. L’essai s’ouvre avec une enveloppe qui donne une adresse et trois sommes d’argent. Il note ensuite que les mêmes sommes figurent dans le cahier de caisse de la famille. La comparaison s’étend à d’autres enveloppes pour établir quand le compositeur les a également utilisées pour enregistrer les dépenses.\n\nQuel rôle joue l’exemple d’ouverture ?",
+      "options": [
+        "Il prouve que le compositeur a gardé le livre de caisse.",
+        "Il indique la période pendant laquelle toutes les lettres ont été envoyées.",
+        "Il explique comment la famille a choisi l’adresse.",
+        "Elle remplace l’examen des autres enveloppes par une conclusion générale.",
+        "Il introduit un cas qui suggère de comparer les enveloppes avec le carnet de caisse."
+      ],
+      "explanation": "Les trois sommes de l’exemple réapparaissent dans le carnet de caisse. Cette correspondance conduit à la comparaison avec les autres enveloppes."
+    },
+    {
+      "id": "3-pensiero-critico-8",
+      "prompt": "Un espace d’exposition comprend les catégories F et G. Selon ses règles, aucun objet ne peut appartenir aux deux. Le catalogue indique que l’objet R appartient à F et que d’autres documents sont mis à jour.\n\nDéclaration. R appartient à G.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "Le fait que R le place en F. La règle interdit l’appartenance à G en même temps, donc l’énoncé est faux. Les enregistrements mis à jour n’affectent pas la classification donnée pour R."
+    },
+    {
+      "id": "3-funzioni-e-geometria-3",
+      "prompt": "Pour quelles valeurs de $k$ la droite $y=k$ coupe-t-elle $y=3-2x^4$ en exactement deux points ?",
+      "options": [
+        "$k<3$",
+        "$k=3$",
+        "$k<0$",
+        "$k>3$",
+        "$k\\leq 3$"
+      ],
+      "explanation": "À l’intersection, on a $x^4=\\dfrac{3-k}{2}$. La puissance quatrième prend chaque valeur strictement positive en deux points opposés et la valeur $0$ uniquement en $x=0$. Elle ne prend pas de valeur négative. Il faut donc $3-k>0$."
+    },
+    {
+      "id": "3-ragionamento-numerico-4",
+      "prompt": "Le budget d’un projet passe de $500{,}000\\,\\mathrm{EUR}$ à $400{,}000\\,\\mathrm{EUR}$. Initialement, $40\\%$ du budget sont affectés au personnel et le reste aux autres dépenses. Le montant consacré au personnel reste constant. De quel pourcentage le montant des autres dépenses diminue-t-il ?",
+      "options": [
+        "$33\\dfrac{1}{3}\\%$",
+        "$50\\%$",
+        "$20\\%$",
+        "$25\\%$",
+        "$40\\%$"
+      ],
+      "explanation": "Le personnel coûte $200{,}000\\,\\mathrm{EUR}$ dans les deux budgets. Les autres dépenses passent de $300{,}000$ à $200{,}000\\,\\mathrm{EUR}$. La baisse de $100{,}000$ sur une base de $300{,}000$ représente un tiers."
+    },
+    {
+      "id": "3-pensiero-critico-5",
+      "prompt": "À partir d’avril, la date limite pour une inspection de routine effectuée entièrement dans les locaux de l’organisme est de cinq jours. Toute inspection qui nécessite l’accès à un site externe a une date limite de dix jours, qu’elle soit courante ou non. K ouvre en avril, est de routine et nécessite un accès externe. H ouvre en avril, est de routine et a lieu entièrement dans les locaux de l’agence. Quelle conclusion suit-elle ?",
+      "options": [
+        "Le délai de K ne peut pas être déterminé. Celui de H est de cinq jours.",
+        "Le délai est de dix jours pour K et de cinq pour H.",
+        "La date limite est de cinq jours pour les deux.",
+        "Le délai est de dix jours pour les deux.",
+        "La date limite est de cinq jours pour K et de dix pour H."
+      ],
+      "explanation": "L’exigence d’accès externe fait en sorte que la date limite de dix jours s’applique à K. H est de routine et n’exige aucun accès externe, de sorte que la date limite de cinq jours s’applique."
+    },
+    {
+      "id": "3-numeri-e-algebra-3",
+      "prompt": "Parmi les entiers de $1$ à $21$ inclus, combien sont multiples d’un seul des deux nombres $4$ et $6$ ?",
+      "options": [
+        "$6$",
+        "$9$",
+        "$7$",
+        "$8$",
+        "$5$"
+      ],
+      "explanation": "Il y a cinq multiples de $4$ et trois de $6$. Leur seul multiple commun ici est $12$, leur multiple le moins commun. Supprimer $12$ de chaque groupe pour obtenir $5+3-2=6$."
+    },
+    {
+      "id": "3-funzioni-e-geometria-1",
+      "prompt": "On pose $f(x)=2x+3$ pour $-1\\leq x<1$ et $f(x)=8-x$ pour $1\\leq x\\leq4$. Quel est l’ensemble des valeurs prises par $f$ ?",
+      "options": [
+        "$[1,4]\\cup(5,7]$",
+        "$[1,7]$",
+        "$(1,7]$",
+        "$[1,5)$",
+        "$[4,7]$"
+      ],
+      "explanation": "Les deux branches ont respectivement pour images $[1,5)$ et $[4,7]$. Les intervalles se recouvrent entre $4$ et $5$. Leur réunion est donc $[1,7]$."
+    },
+    {
+      "id": "3-comprensione-del-testo-6",
+      "prompt": "> L’école ne permet l’inscription d’un projet à l’exposition de fin d’année que si au moins deux élèves signent son rapport et que les matériaux parviennent au laboratoire en fermant l’exposition. Le rapport du groupe G est signé par trois étudiants. Le laboratoire ferme à 16 heures, et les matériaux du groupe sont arrivés à 16 h 20. Le rapport est soumis avant 16 heures.\n\nQue peut conclure l’organisateur en appliquant la règle ?",
+      "options": [
+        "Le groupe remplit les deux conditions parce que le rapport est arrivé avant 16 heures.",
+        "L’école utilise le temps que le rapport a été envoyé comme date limite.",
+        "Le groupe satisfait à l’exigence de signature, mais ses documents sont arrivés après la date limite.",
+        "Le groupe doit réduire le nombre de signatures à deux pour le projet à saisir.",
+        "Le délai de livraison ne s’applique qu’aux projets signés par deux personnes."
+      ],
+      "explanation": "Trois signatures respectent le minimum de deux. La date limite s’applique aux documents, qui sont arrivés vingt minutes après la fermeture."
+    },
+    {
+      "id": "3-numeri-e-algebra-4",
+      "prompt": "Pour quelles valeurs de $k$ le polynôme $x^2-8x+k$ est-il positif ou nul pour tout réel $x$ ?",
+      "options": [
+        "$k\\ge16$",
+        "$k\\ge0$",
+        "$k>16$",
+        "$k\\ge8$",
+        "$k\\le16$"
+      ],
+      "explanation": "En complétant le carré, on obtient $(x-4)^2+k-16$. Le carré atteint son minimum nul en $x=4$. Le polynôme est donc toujours positif ou nul si et seulement si $k-16\\ge0$."
+    },
+    {
+      "id": "3-ragionamento-numerico-5",
+      "prompt": "L’indice mensuel de la valeur des exportations passe de $96$ en mars à $112$ en avril, sur la même base de $100$. La hausse réelle est de $80{,}000\\,\\mathrm{EUR}$. Quelle était la valeur réelle des exportations en mars ?",
+      "options": [
+        "$960\\,000\\,\\mathrm{EUR}$",
+        "$480\\,000\\,\\mathrm{EUR}$",
+        "$420\\,000\\,\\mathrm{EUR}$",
+        "$500\\,000\\,\\mathrm{EUR}$",
+        "$560\\,000\\,\\mathrm{EUR}$"
+      ],
+      "explanation": "La différence de $16$ points d’indice correspond à $16\\%$ de la valeur de référence. Celle-ci vaut donc $\\dfrac{80{,}000}{0.16}=500{,}000\\,\\mathrm{EUR}$. Un indice de $96$ en mars représente $96\\%$ de cette base, soit $480{,}000\\,\\mathrm{EUR}$."
+    },
+    {
+      "id": "3-ragionamento-numerico-6",
+      "prompt": "Une entreprise compare deux groupes de périodes de travail. Le premier comprend huit périodes de trois heures, avec une moyenne de $30$ dossiers traités par heure. Le second comprend quatre périodes de deux heures, avec une moyenne de $42$ dossiers par heure. Quel est le taux horaire global, en additionnant les heures de toutes les périodes ?",
+      "options": [
+        "$38$",
+        "$34$",
+        "$35$",
+        "$33$",
+        "$36$"
+      ],
+      "explanation": "Les groupes totalisent respectivement $24$ et $8$ heures, soit $24\\cdot30+8\\cdot42=1{,}056$ dossiers au total. En divisant par $32$ heures, on obtient $33$ dossiers par heure."
+    },
+    {
+      "id": "3-probabilita-e-statistica-4",
+      "prompt": "On effectue deux essais indépendants. Les probabilités de réussite sont respectivement $\\dfrac14$ et $\\dfrac12$. Quelle est la probabilité d’obtenir exactement une réussite ?",
+      "options": [
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{1}{8}$",
+        "$\\dfrac{3}{8}$",
+        "$\\dfrac{5}{8}$",
+        "$\\dfrac{3}{4}$"
+      ],
+      "explanation": "On peut réussir puis échouer, avec la probabilité $\\dfrac14\\cdot\\dfrac12=\\dfrac18$, ou échouer puis réussir, avec la probabilité $\\dfrac34\\cdot\\dfrac12=\\dfrac38$. Ces deux cas sont incompatibles. Leurs probabilités s’additionnent et donnent $\\dfrac12$."
+    },
+    {
+      "id": "3-comprensione-del-testo-5",
+      "prompt": "> Le même volume d’eau a été fourni aux parcelles d’essai. Le rapport note que plus d’herbe a grandi dans une parcelle. Il ajoute cependant que le sol de cette parcelle est resté à l’ombre plus longtemps à cause d’un mur. Le groupe effectuera une comparaison supplémentaire en utilisant des parcelles exposées au soleil pendant la même durée.\n\nComment l’information sur l’ombre se rapporte-t-elle à la comparaison annoncée à la fin ?",
+      "options": [
+        "Il montre que le mur a été construit après le procès et n’a pas affecté la lumière.",
+        "Il établit que l’eau doit être fournie à chaque parcelle dans la prochaine comparaison.",
+        "Il établit que toutes les parcelles ont reçu la même quantité de lumière.",
+        "Il permet de calculer la quantité d’eau absorbée par la parcelle.",
+        "Il identifie une condition à maintenir constante dans la prochaine comparaison."
+      ],
+      "explanation": "Lors de la première comparaison, les parcelles ne bénéficiaient pas du même temps d’ensoleillement. La dernière phrase propose de comparer des parcelles exposées aussi longtemps au soleil, ce qui élimine cette différence."
+    },
+    {
+      "id": "3-ragionamento-numerico-3",
+      "prompt": "Le registre indique le nombre cumulé de dossiers traités, du relevé initial à la fin de chaque semaine.\n\n| Fin de semaine | Bureau A | Bureau B |\n| --- | ---: | ---: |\n| 0 | 20 | 12 |\n| 1 | 30 | 22 |\n| 2 | 50 | 52 |\n| 3 | 67 | 68 |\n| 4 | 76 | 78 |\n\nPendant quelle semaine A traite-t-il plus de dossiers que B alors que B conserve le total cumulé le plus élevé en fin de semaine ?",
+      "options": [
+        "Semaine 4",
+        "Semaine 1",
+        "Semaine 2",
+        "En aucune semaine",
+        "Semaine 3"
+      ],
+      "explanation": "Les augmentations de A sont $10,20,17,9$ et celles de B sont $10,30,16,10$. A ne dépasse B que pendant la troisième semaine. À la fin de celle-ci, B cumule $68$ dossiers contre $67$ pour A. La seconde condition est donc également remplie."
+    },
+    {
+      "id": "3-numeri-e-algebra-6",
+      "prompt": "Résoudre $\\dfrac2{x-1}=\\dfrac1{x+2}$.",
+      "options": [
+        "$\\{-2\\}$",
+        "$\\varnothing$",
+        "$\\{5\\}$",
+        "$\\{-5\\}$",
+        "$\\{1\\}$"
+      ],
+      "explanation": "Sur le domaine $x\\notin\\{-2,1\\}$, on multiplie les deux membres par $(x-1)(x+2)$. On obtient $2(x+2)=x-1$, d’où $x=-5$, qui appartient bien au domaine."
+    },
+    {
+      "id": "3-pensiero-critico-2",
+      "prompt": "Cinq démonstrations $L,M,N,P,Q$ ont lieu successivement. La démonstration $M$ vient en troisième position. La démonstration $Q$ est la première ou la dernière. La démonstration $L$ précède $Q$. La démonstration $P$ ne précède pas immédiatement $Q$ et $N$ précède $M$. Quelle paire contient exactement les deux démonstrations qui peuvent passer en premier ?",
+      "options": [
+        "$N$ et $P$",
+        "$L$ et $P$",
+        "$L$ et $N$",
+        "$N$ et $Q$",
+        "$M$ et $P$"
+      ],
+      "explanation": "Comme $L$ précède $Q$, la démonstration $Q$ vient en dernier. La démonstration $P$ n’est pas quatrième et $N$ précède $M$, qui est troisième. Elles occupent donc les deux premières places. Les ordres $N,P,M,L,Q$ et $P,N,M,L,Q$ respectent les contraintes. Chacune peut donc passer en premier."
+    },
+    {
+      "id": "3-numeri-e-algebra-5",
+      "prompt": "Pour quelles valeurs de $x$ l’expression $\\sqrt{(x+1)(x-3)}$ est-elle définie alors que le produit $\\sqrt{x+1}\\sqrt{x-3}$ n’a pas de valeur réelle ?",
+      "options": [
+        "$(-1,3)$",
+        "$[3,+\\infty)$",
+        "$(-\\infty,-1]$",
+        "$[-1,3]$",
+        "$(-\\infty,-1)$"
+      ],
+      "explanation": "La racine unique est définie quand le produit est positif ou nul, soit pour $x\\le-1$ ou $x\\ge3$. Le produit des deux racines exige deux radicandes positifs ou nuls, d’où $x\\ge3$. Il reste donc $x\\le-1$."
+    },
+    {
+      "id": "3-funzioni-e-geometria-2",
+      "prompt": "Soient $f(x)=x-4$ et $g(x)=x^3$ définies sur $\\mathbb R$. Quelle est la fonction réciproque de $g\\circ f$ ?",
+      "options": [
+        "$\\sqrt[3]{y}+4$",
+        "$\\sqrt[3]{y}-4$",
+        "$\\sqrt[3]{y+4}$",
+        "$(y+4)^3$",
+        "$\\sqrt[3]{y-4}$"
+      ],
+      "explanation": "La composée donne $y=(x-4)^3$. En prenant la racine cubique, on trouve $\\sqrt[3]{y}=x-4$, d’où $x=\\sqrt[3]{y}+4$. Les opérations inverses s’effectuent dans l’ordre inverse de la composition."
+    },
+    {
+      "id": "3-pensiero-critico-6",
+      "prompt": "Une association organise une journée de visites en deux sessions. Exactement seize personnes s’inscrivent, chacune choisissant une seule session. Les séances du matin et de l’après-midi peuvent accueillir chacune au maximum dix personnes. Le rapport n’énumère pas les choix individuels.\n\nDéclaration. Plus de gens s’inscrivent le matin que l’après-midi.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "Neuf inscriptions le matin et sept l’après-midi répondent aux deux limites et rendent la déclaration vraie. Sept le matin et neuf l’après-midi remplissent les mêmes conditions et la rendent fausse."
+    },
+    {
+      "id": "3-comprensione-del-testo-4",
+      "prompt": "> Un laboratoire universitaire peut réparer un type de microscope en remplaçant un module entier en une journée. La réparation de la composante défaillante prend seulement deux jours mais produit moins de déchets. Le gestionnaire choisit le remplacement des modules pour les instruments nécessaires aux examens déjà prévus. Pour les autres, le gestionnaire commande la réparation de la composante individuelle.\n\nQuel résumé reprend le critère utilisé pour choisir entre les réparations ?",
+      "options": [
+        "Le laboratoire pèse à quel moment l’instrument est nécessaire et choisit en conséquence entre vitesse et moins de déchets.",
+        "Pour les instruments nécessaires aux examens, le laboratoire préfère une réparation de deux jours.",
+        "La décision dépend du type d’examen effectué avec chaque microscope.",
+        "La procédure plus longue a été abandonnée pour tous les instruments.",
+        "Le laboratoire remplace toujours l’ensemble du module pour produire moins de déchets."
+      ],
+      "explanation": "La réparation rapide est réservée aux instruments nécessaires à des dates déjà fixées. Les autres peuvent suivre la procédure qui prend plus de temps et produit moins de déchets."
+    },
+    {
+      "id": "3-comprensione-del-testo-9",
+      "prompt": "> Le programme d’une conférence ajoute une pause entre les présentations dans deux salles. Les orateurs de la première pièce doivent laisser libre cours à un couloir utilisé par les gens qui entrent dans la seconde. Le nouveau calendrier reprend de dix minutes le début de la deuxième session. Les organisateurs ont maintenu la durée des pourparlers inchangés.\n\nQuelle relation entre la rupture et le retard est soutenue par le passage ?",
+      "options": [
+        "La pause permet d’effacer le passage et se reflète dans la nouvelle période de début de la deuxième session.",
+        "La pause rend la deuxième pièce inutile.",
+        "Le délai est destiné à prolonger chaque discours de dix minutes.",
+        "Le passage doit rester occupé jusqu’à la fin de la deuxième session.",
+        "Le couloir a été fermé parce que les orateurs présents dans la deuxième salle ont changé de discours."
+      ],
+      "explanation": "La phrase sur le corridor explique la nécessité d’une pause. La suivante donne le départ ultérieur dans le nouveau calendrier, et la dernière maintient la durée des pourparlers inchangés."
+    },
+    {
+      "id": "3-numeri-e-algebra-1",
+      "prompt": "Combien d’entiers appartiennent à $(-4.6,-1.2]$ ?",
+      "options": [
+        "$5$",
+        "$4$",
+        "$3$",
+        "$2$",
+        "$1$"
+      ],
+      "explanation": "Les entiers strictement supérieurs à $-4.6$ et au plus $-1.2$ sont $-4$, $-3$ et $-2$, donc il y en a trois."
+    },
+    {
+      "id": "3-funzioni-e-geometria-6",
+      "prompt": "Le point $P$ divise le segment de $A=(-2,4)$ à $B=(7,-2)$ de sorte que $\\dfrac{AP}{PB}=\\dfrac12$. Quelles sont les coordonnées de $P$ ?",
+      "options": [
+        "$(-1,3)$",
+        "$(1,2)$",
+        "$(3,-2)$",
+        "$(4,0)$",
+        "$\\left(\\dfrac52,1\\right)$"
+      ],
+      "explanation": "La longueur $AP$ vaut le tiers de $AB$. Chaque composante du déplacement de $A$ à $P$ est donc le tiers de la composante correspondante de $A$ à $B$. En ajoutant le tiers de $(9,-6)$ à $(-2,4)$, on obtient $(1,2)$."
+    },
+    {
+      "id": "3-pensiero-critico-4",
+      "prompt": "Un poste de travail peut être réservé si et seulement s’il est gratuit et que le lecteur a des privilèges de réservation. Chaque lecteur avec des privilèges de réservation a terminé l’orientation. Le lecteur L a terminé l’orientation. La station de travail S est gratuite. Qu’est-ce qui suit pour savoir si L peut réserver S ?",
+      "options": [
+        "L ne peut pas le réserver parce que l’orientation complète exclut les privilèges.",
+        "On ne peut déterminer si S est libre.",
+        "L peut le réserver même si les privilèges sont refusés.",
+        "L peut le réserver s’il y a des privilèges, et les privilèges ne peuvent pas être déterminés.",
+        "L peut certainement le réserver parce que l’orientation est terminée."
+      ],
+      "explanation": "Le poste de travail est libre, donc les privilèges sont la seule condition restante pour L. L’orientation est nécessaire pour les recevoir. Le passage permet à la fois que L reçoit des privilèges après l’orientation et que les privilèges exigent une autre condition L n’a pas été remplie."
+    },
+    {
+      "id": "3-numeri-e-algebra-2",
+      "prompt": "Un article coûte $45\\,\\mathrm{EUR}$. On applique un bon de réduction d’un montant fixe de $6\\,\\mathrm{EUR}$ et une remise de $20\\,\\%$ calculée sur le prix au moment de la remise. De combien le prix final est-il plus élevé lorsqu’on utilise le bon en premier ?",
+      "options": [
+        "$0\\,\\mathrm{EUR}$",
+        "$6\\,\\mathrm{EUR}$",
+        "$4.8\\,\\mathrm{EUR}$",
+        "$7.2\\,\\mathrm{EUR}$",
+        "$1.2\\,\\mathrm{EUR}$"
+      ],
+      "explanation": "En appliquant le bon en premier, on obtient $(45-6)\\cdot0.8=31.2\\,\\mathrm{EUR}$. En l’appliquant en dernier, on obtient $45\\cdot0.8-6=30\\,\\mathrm{EUR}$. La différence vaut $1.2\\,\\mathrm{EUR}$."
+    },
+    {
+      "id": "3-probabilita-e-statistica-2",
+      "prompt": "Six objets distincts sont assignés à six positions distinctes. L’objet $A$ ne peut pas occuper la position $1$, et l’objet $B$ ne peut pas occuper la position $2$. Combien d’affectations sont autorisées ?",
+      "options": [
+        "$480$",
+        "$520$",
+        "$600$",
+        "$504$",
+        "$624$"
+      ],
+      "explanation": "Sur $6!=720$ affectations, $5!=120$ placent $A$ en position $1$ et $120$ autres placent $B$ en position $2$. Les $4!=24$ affectations qui enfreignent les deux restrictions seraient retranchées deux fois. Il reste donc $720-120-120+24=504$ affectations autorisées."
+    },
+    {
+      "id": "3-probabilita-e-statistica-6",
+      "prompt": "Un réseau envoie $30\\%$ de ses messages sur le canal $A$ et les autres sur $B$. Le taux de livraison est de $90\\%$ sur $A$ et de $60\\%$ sur $B$. On choisit au hasard un des messages livrés, tous ayant la même probabilité d’être choisis. Quelle est la probabilité qu’il ait été envoyé sur $A$ ?",
+      "options": [
+        "$\\dfrac{3}{10}$",
+        "$\\dfrac{9}{10}$",
+        "$\\dfrac{27}{100}$",
+        "$\\dfrac{9}{23}$",
+        "$\\dfrac{23}{30}$"
+      ],
+      "explanation": "Pour cent messages, on attend $30\\cdot\\dfrac9{10}=27$ livraisons par $A$ et $70\\cdot\\dfrac6{10}=42$ par $B$. On attend donc $69$ livraisons pour cent messages. Le canal $A$ en assure une part égale à $\\dfrac{27}{69}=\\dfrac9{23}$."
+    },
+    {
+      "id": "3-funzioni-e-geometria-4",
+      "prompt": "Quel est l’ensemble des solutions de $2^x+2^{-x}=\\dfrac52$ ?",
+      "options": [
+        "$\\{-2,2\\}$",
+        "$\\left\\{-\\dfrac12,\\dfrac12\\right\\}$",
+        "$\\{-1,1\\}$",
+        "$\\{1\\}$",
+        "$\\{0,1\\}$"
+      ],
+      "explanation": "En posant $u=2^x>0$, on obtient $u+\\dfrac1u=\\dfrac52$. On multiplie par $2u$ et on factorise, d’où $(2u-1)(u-2)=0$. Les racines $\\dfrac12$ et $2$ correspondent respectivement à $x=-1$ et $x=1$."
+    },
+    {
+      "id": "3-ragionamento-numerico-2",
+      "prompt": "Trois activités sont ouvertes au même groupe. On peut en pratiquer plusieurs. Chaque ligne qui mentionne deux activités inclut les personnes qui en pratiquent trois.\n\n| Activités pratiquées | Participants |\n| --- | ---: |\n| A et B | 24 |\n| A et C | 16 |\n| B et C | 15 |\n| A, B et C | 8 |\n\nCombien de personnes pratiquent exactement deux activités ?",
+      "options": [
+        "$31$",
+        "$55$",
+        "$47$",
+        "$23$",
+        "$39$"
+      ],
+      "explanation": "Pour chaque paire, on retranche les $8$ participants qui pratiquent les trois activités. Les groupes restants sont disjoints et totalisent $16+8+7=31$ personnes."
+    },
+    {
+      "id": "3-ragionamento-numerico-1",
+      "prompt": "Un réservoir contient $1.8\\,\\mathrm{m^3}$ d’eau. Le nettoyage en utilise $450\\,\\mathrm{L}$ et le refroidissement $180\\,\\mathrm{L}$. On verse le reste dans des bouteilles de $0.75\\,\\mathrm{L}$, conditionnées par cartons de $24$. Combien de cartons complets peut-on préparer ?",
+      "options": [
+        "$90$",
+        "$75$",
+        "$65$",
+        "$48$",
+        "$100$"
+      ],
+      "explanation": "Un mètre cube vaut $1{,}000\\,\\mathrm{L}$. Il reste donc $1{,}800-450-180=1{,}170\\,\\mathrm{L}$. Un carton complet contient $24\\cdot 0.75=18\\,\\mathrm{L}$. Le quotient $\\dfrac{1{,}170}{18}$ vaut $65$."
+    },
+    {
+      "id": "3-probabilita-e-statistica-3",
+      "prompt": "On choisit trois personnes parmi quatre paires. Aucune paire ne peut être retenue en entier. Combien de triplets peut-on former ?",
+      "options": [
+        "$24$",
+        "$40$",
+        "$32$",
+        "$48$",
+        "$56$"
+      ],
+      "explanation": "Il faut choisir trois paires distinctes, ce qui donne $\\binom43=4$ possibilités. On peut retenir l’un ou l’autre des membres de chaque paire, soit $4\\cdot2^3=32$ triplets."
+    },
+    {
+      "id": "3-probabilita-e-statistica-8",
+      "prompt": "Dans la série $4,6,6,8,25$, on remplace la valeur $25$ par $15$. Quelle est la différence entre la nouvelle moyenne et la nouvelle médiane, dans cet ordre ?",
+      "options": [
+        "$\\dfrac{2}{5}$",
+        "$\\dfrac{9}{5}$",
+        "$2$",
+        "$\\dfrac{13}{5}$",
+        "$\\dfrac{19}{5}$"
+      ],
+      "explanation": "L’ordre des observations est inchangé, donc la médiane est $6$. Les nouvelles observations se résument à $39$, ce qui donne une moyenne de $\\dfrac{39}{5}$. La différence est $\\dfrac{39}{5}-6=\\dfrac95$."
+    },
+    {
+      "id": "3-comprensione-del-testo-11",
+      "prompt": "> L’archive crée un enregistrement pour chaque volume reçu. Quarante disques montrent un don et trente un achat. Le nom du donateur est manquant pour cinq des volumes donnés. Les dossiers sans nom indiquent toujours comment l’article a entré la collection.\n\nCombien de dossiers dans le groupe des quarante dons doivent énumérer un donateur ?",
+      "options": [
+        "Soixante-cinq.",
+        "Trente-cinq.",
+        "Cinq.",
+        "Trente.",
+        "Quarante."
+      ],
+      "explanation": "Les cinq cas non désignés sont inclus dans les quarante dossiers de dons. La soustraction laisse 35 dossiers qui énumèrent un donateur. Les dossiers d’achat sont à l’extérieur de ce groupe."
+    },
+    {
+      "id": "3-funzioni-e-geometria-8",
+      "prompt": "Quelle est la plus petite période strictement positive de $y=2\\cos(3x)-1$, avec $x$ exprimé en radians ?",
+      "options": [
+        "$2\\pi$",
+        "$\\dfrac{\\pi}{3}$",
+        "$\\dfrac{2\\pi}{3}$",
+        "$\\dfrac{\\pi}{2}$",
+        "$6\\pi$"
+      ],
+      "explanation": "Pour que le graphique se répète, l’argument $3x$ doit changer d’un tour complet de radians $2\\pi$. Le plus petit changement positif de $x$ qui produit ce changement est $\\dfrac{2\\pi}{3}$. Le facteur $2$ et le décalage vertical laissent la période inchangée."
+    },
+    {
+      "id": "3-probabilita-e-statistica-5",
+      "prompt": "On choisit uniformément un entier de $1$ à $12$. On sait qu’il est divisible par $2$ ou par $3$, éventuellement par les deux. Quelle est la probabilité qu’il soit divisible par $6$ ?",
+      "options": [
+        "$\\dfrac{1}{6}$",
+        "$\\dfrac{1}{5}$",
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{1}{4}$"
+      ],
+      "explanation": "Il y a six multiples de $2$ et quatre multiples de $3$. Les deux multiples de $6$ se produisent dans les deux groupes, de sorte que les résultats de $6+4-2=8$ répondent à la condition. Deux sont favorables. Le rapport est $\\dfrac28=\\dfrac14$."
+    },
+    {
+      "id": "3-comprensione-del-testo-10",
+      "prompt": "> Le service des achats reçoit des devis couvrant les matériaux, le transport et l’installation. Certains fournisseurs énumèrent les trois articles séparément, tandis que d’autres donnent un chiffre global. Avant de comparer les dépenses estimatives pour les matériaux, le Ministère demande également à ces derniers fournisseurs une ventilation. Les devis contiennent toujours un total pour le travail complet.\n\nQu’est-ce que le ministère essaie de faire en demandant une panne ?",
+      "options": [
+        "Demander à chaque fournisseur de fournir les matériaux sans transport.",
+        "Pour supprimer le prix total des devis.",
+        "Pour exclure tous les fournisseurs qui offrent l’installation.",
+        "Pour rendre les coûts matériels comparables en les séparant des coûts des autres services.",
+        "Remplacer la comparaison des coûts par la comparaison de la vitesse d’installation."
+      ],
+      "explanation": "La demande est présentée avant une comparaison centrée sur un seul article. La ventilation le sépare du transport et de l’installation tout en préservant le total."
+    },
+    {
+      "id": "3-numeri-e-algebra-7",
+      "prompt": "Résoudre $\\dfrac{(x-4)(x+1)^2}{(x+1)^2}\\le0$.",
+      "options": [
+        "$(-\\infty,4]$",
+        "$(-\\infty,-1)\\cup(-1,4]$",
+        "$(-\\infty,-1]\\cup(-1,4)$",
+        "$(-\\infty,-1)\\cup(-1,4)$",
+        "$(-1,4]$"
+      ],
+      "explanation": "Le dénominateur impose $x\\ne-1$. Sur le domaine de définition, le quotient se simplifie en $x-4$. La condition devient donc $x\\le4$, en excluant $-1$."
+    },
+    {
+      "id": "3-comprensione-del-testo-7",
+      "prompt": "> Au premier trimestre, 20% des résidents qui ont réservé le service ont utilisé l’application. Au trimestre suivant, la part était de 30 %. Le bulletin calcule la variation relative de l’action en utilisant le premier trimestre comme base. Le nombre total de réservations n’a pas été publié.\n\nQuel changement relatif devrait être apporté à la part du bulletin ?",
+      "options": [
+        "Une augmentation de 50 points de pourcentage.",
+        "Une augmentation de 50%.",
+        "Une augmentation de 20%.",
+        "Une augmentation de 30%.",
+        "Une augmentation de 10%."
+      ],
+      "explanation": "La part augmente de 10 points de pourcentage par rapport à sa valeur initiale de 20 %. Le rapport $\\dfrac{30-20}{20}=\\dfrac{1}{2}$ donne une augmentation relative de $50\\%$."
+    },
+    {
+      "id": "3-pensiero-critico-7",
+      "prompt": "Les demandes enregistrées avant 16 h reçoivent toujours un reçu ce jour-là. La demande R a été enregistrée à 15 h 50. Les demandes enregistrées après 16 h peuvent recevoir leurs reçus le lendemain.\n\nDéclaration. R reçoit un reçu le jour où il est enregistré.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "15 h 50 est avant 16 h, donc R relève de la première règle. Pour ce groupe, un reçu du même jour est garanti."
+    },
+    {
+      "id": "3-comprensione-del-testo-2",
+      "prompt": "> L’entreprise a déplacé le début de son délai de livraison jusqu’au moment où les marchandises quittent l’entrepôt. Il enregistre toujours le temps de préparation des commandes, mais sous une rubrique distincte. Pour les produits nécessitant un montage, la préparation commence lorsque tous les composants sont disponibles. Pour les produits prêts à l’emploi, il commence lorsque la commande est confirmée.\n\nQuand commence la préparation enregistrée pour les produits qui nécessitent un assemblage ?",
+      "options": [
+        "Quand le produit quitte l’entrepôt.",
+        "Lorsque le premier composant requis arrive.",
+        "Lorsque tous les composants sont disponibles.",
+        "Lorsque le rapport sur les délais de livraison est terminé.",
+        "Lorsque la commande est confirmée, indépendamment de la disponibilité des composants."
+      ],
+      "explanation": "La troisième phrase concerne les éléments nécessitant un montage et exige que tous les composants soient disponibles."
+    },
+    {
+      "id": "3-probabilita-e-statistica-7",
+      "prompt": "En avril, un groupe enregistre $180$ réservations, dont $30\\%$ à tarif réduit. En mai, on compte $240$ réservations, dont $25\\%$ à tarif réduit. De combien le nombre de réservations à tarif réduit de mai dépasse-t-il celui d’avril ?",
+      "options": [
+        "$6$",
+        "$5$",
+        "$12$",
+        "$30$",
+        "$60$"
+      ],
+      "explanation": "Les nombres sont $180\\cdot0.30=54$ et $240\\cdot0.25=60$. La fréquence relative diminue alors que le total augmente. La différence dans les nombres est $60-54=6$."
+    },
+    {
+      "id": "3-comprensione-del-testo-8",
+      "prompt": "> La première série de bons d’achats du consortium a été limitée aux entreprises du centre historique. Au deuxième tour, les entreprises des districts extérieurs ont également été acceptées si elles avaient suivi le cours requis. Les demandes de la première ronde demeurent valides sans présentation de nouveau. Le consortium évaluera ceux déjà reçus aux côtés des nouveaux.\n\nQuelle déclaration conserve à la fois la nouvelle condition et le statut des demandes antérieures ?",
+      "options": [
+        "Le deuxième tour est réservé aux entreprises du centre historique qui présentent une nouvelle demande.",
+        "Toutes les entreprises des districts extérieurs ont été acceptées sans conditions.",
+        "Le consortium a reporté toutes les demandes des districts extérieurs à la première ronde.",
+        "Les entreprises des districts extérieurs peuvent y participer si elles ont terminé le cours, et les candidatures de premier cycle demeurent valides.",
+        "Les entreprises précédemment acceptées doivent soumettre de nouveau leurs demandes aux côtés des nouvelles."
+      ],
+      "explanation": "Le deuxième tour modifie le groupe admissible, avec une exigence de cours pour les districts extérieurs. La troisième phrase préserve la validité des demandes antérieures."
+    },
+    {
+      "id": "3-pensiero-critico-9",
+      "prompt": "Quatre échantillons sont examinés un à la fois. L’échantillon C est examiné avant A, et l’échantillon B est examiné après A. La position de D n’est pas spécifiée.\n\nDéclaration. B est examiné après C.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "L’ordre place C en premier parmi les trois, suivi de A et puis de B. D. peut changer les écarts entre ces trois examens tout en laissant l’ordre de C et B inchangés."
+    },
+    {
+      "id": "3-pensiero-critico-1",
+      "prompt": "Toutes les photos de la série « Urban » sont géolocalisées. Aucune photo en noir et blanc n’est géolocalisée. Au moins une photo en noir et blanc montre un panorama.\n\nI. Au moins une photo de panorama est extérieure à la série « Urban ».\n\nII. Aucune photo de panorama ne fait partie de la série « Urban ».\n\nIII. Au moins une photo de panorama n’est pas géolocalisée.\n\nQuelles propositions sont nécessairement vraies ?",
+      "options": [
+        "III seulement.",
+        "Tous les trois.",
+        "I et III seulement.",
+        "I et II seulement.",
+        "II et III seulement."
+      ],
+      "explanation": "La photographie en noir et blanc d’un panorama manque de coordonnées et se trouve donc en dehors de l’Urban. Cela établit I et III. Il pourrait également y avoir une photographie couleur d’un panorama avec des coordonnées dans la série Urban, donc II ne peut pas être déterminé."
+    },
+    {
+      "id": "3-funzioni-e-geometria-5",
+      "prompt": "Un parterre rectangulaire mesure $8\\,\\mathrm{m}$ sur $5\\,\\mathrm{m}$. Une allée de largeur constante l’entoure et forme avec lui un rectangle plus grand. L’allée seule a une aire de $30\\,\\mathrm{m}^2$. Quelle est sa largeur ?",
+      "options": [
+        "$\\dfrac32\\,\\mathrm{m}$",
+        "$2\\,\\mathrm{m}$",
+        "$\\dfrac{15}{13}\\,\\mathrm{m}$",
+        "$1\\,\\mathrm{m}$",
+        "$\\dfrac12\\,\\mathrm{m}$"
+      ],
+      "explanation": "Si la largeur vaut $w$ mètres, les côtés extérieurs mesurent $8+2w$ et $5+2w$. On a donc $(8+2w)(5+2w)=40+30=70$, d’où $4w^2+26w-30=(w-1)(4w+30)=0$. L’unique racine positive est $1$."
+    },
+    {
+      "id": "3-numeri-e-algebra-8",
+      "prompt": "Dans le système $y=2x-1$, $x^2+y^2=1$, quelle est la coordonnée $y$ de la solution vérifiant $x>0$ ?",
+      "options": [
+        "$-1$",
+        "$\\dfrac35$",
+        "$-\\dfrac35$",
+        "$\\dfrac15$",
+        "$\\dfrac45$"
+      ],
+      "explanation": "En substituant $2x-1$ à $y$, on obtient $5x^2-4x=0$, donc $x=0$ ou $x=\\dfrac45$. Pour la coordonnée $x$ positive, on a $y=\\dfrac85-1=\\dfrac35$."
+    },
+    {
+      "id": "3-comprensione-del-testo-3",
+      "prompt": "> L’association a demandé aux municipalités une chambre et un point de contact. Certaines municipalités ont nommé une pièce, tandis que d’autres ont suggéré plusieurs espaces. La personne de contact contribuera à l’évaluation de ces propositions avant l’établissement du calendrier.\n\nÀ quoi se réfèrent ces propositions ?",
+      "options": [
+        "Les suggestions des municipalités au sujet des espaces qui pourraient être utilisés.",
+        "Les noms de tous les contacts.",
+        "Les participants ont demandé à s’inscrire.",
+        "Les horaires déjà établis par l’association.",
+        "Les frais cités par les municipalités."
+      ],
+      "explanation": "La phrase précédente présente les pièces et autres espaces proposés. Le contact aide à les évaluer et est donc distinct de ce qui est évalué."
+    }
+  ],
+  "4": [
+    {
+      "id": "4-comprensione-del-testo-7",
+      "prompt": "> Lors d’un examen d’un programme de formation, le bureau a compté les étudiants du soir et combien avaient une bourse. Au premier semestre, le chiffre était de 25 sur 100. Dans la seconde, c’était 36 sur 120. Le bureau sépare le changement de part du changement du nombre d’étudiants qui reçoivent des bourses.\n\nComment la part a-t-elle changé au deuxième semestre ?",
+      "options": [
+        "Elle a diminué de 5 points de pourcentage.",
+        "Elle a augmenté de 5 points de pourcentage.",
+        "Il a augmenté de 11 points de pourcentage.",
+        "Elle est restée la même.",
+        "Elle a augmenté de 20 points de pourcentage."
+      ],
+      "explanation": "Les parts sont $\\dfrac{25}{100}=25\\%$ et $\\dfrac{36}{120}=30\\%$. Elles diffèrent de 5 points de pourcentage. L’augmentation de 11 se réfère au nombre d’étudiants ayant une bourse."
+    },
+    {
+      "id": "4-comprensione-del-testo-6",
+      "prompt": "> Les produits reçus par l’entrepôt avant mardi passent par l’inspection standard. Les produits arrivant à partir de mardi ne peuvent passer par cette même inspection qu’avec l’autorisation spéciale du superviseur. La liste montre que le lot F est arrivé mercredi et qu’il a déjà fait l’objet d’une inspection standard.\n\nEn supposant que la procédure a été suivie, que suit le lot F ?",
+      "options": [
+        "Elle a reçu une autorisation spéciale du superviseur.",
+        "Il est arrivé avant chaque lot reçu lundi.",
+        "C’était le premier lot à arriver mercredi.",
+        "Elle attend toujours l’inspection standard.",
+        "Il a dépassé l’inspection standard."
+      ],
+      "explanation": "Le mercredi se situe dans la période pour laquelle l’autorisation est requise. Puisque le lot a déjà fait l’objet d’une inspection standard et que la procédure est supposée avoir été suivie, l’autorisation a été accordée."
+    },
+    {
+      "id": "4-probabilita-e-statistica-3",
+      "prompt": "Un jury de quatre personnes comprend deux personnes choisies parmi les cinq du groupe $A$ et deux parmi les quatre du groupe $B$. Un membre précis de $A$ et un membre précis de $B$ ne peuvent pas siéger ensemble. Combien de jurys peut-on former ?",
+      "options": [
+        "$36$",
+        "$44$",
+        "$54$",
+        "$48$",
+        "$60$"
+      ],
+      "explanation": "Sans cette restriction, on a $\\binom52\\binom42=60$ choix. Si l’on inclut les deux membres incompatibles, il reste quatre choix dans $A$ et trois dans $B$. En excluant ces $12$ jurys, il en reste $60-12=48$."
+    },
+    {
+      "id": "4-funzioni-e-geometria-2",
+      "prompt": "Sur quel intervalle la fonction $f(x)=\\sqrt{(x-3)^2}$ est-elle injective ?",
+      "options": [
+        "$[1,4]$",
+        "$[2,5]$",
+        "$[3,7]$",
+        "$[0,4]$",
+        "$[-1,6]$"
+      ],
+      "explanation": "On a $f(x)=|x-3|$. Sur $[3,7]$, on a $f(x)=x-3$, donc la fonction est strictement croissante. Chaque autre intervalle contient deux points situés de part et d’autre de $3$, à égale distance de $3$, qui ont donc la même image."
+    },
+    {
+      "id": "4-comprensione-del-testo-1",
+      "prompt": "> Une revue fait remarquer que dans les premières histoires d’une collection, le lecteur apprend immédiatement le nom du narrateur. Il cite ensuite une histoire qui semble d’abord être racontée par la sœur du protagoniste, jusqu’à ce que la dernière page identifie un voisin comme le narrateur. La revue donne plus d’espace à cet exemple parce qu’elle introduit le groupe d’histoires dans lequel l’identité de l’orateur devient partie intégrante de l’intrigue.\n\nPourquoi la revue donne-t-elle plus de place à l’histoire avec le voisin ?",
+      "options": [
+        "Parce que la revue essaie de reconstruire la vie du voisin.",
+        "Parce qu’il corrige l’ordre de publication des premières histoires.",
+        "Parce qu’il montre que l’identité du narrateur est toujours connue avant la dernière page.",
+        "Parce qu’il illustre le passage à des histoires qui laissent l’identité du narrateur incertaine.",
+        "Parce que c’est la seule histoire de la collection avec un protagoniste."
+      ],
+      "explanation": "Dans l’histoire, l’identité ne devient claire qu’à la fin. L’exemple introduit ainsi le groupe d’histoires où découvrir qui parle fait partie de l’intrigue."
+    },
+    {
+      "id": "4-probabilita-e-statistica-7",
+      "prompt": "Le tableau classe les fruits contrôlés.\n\n| État | Pomme | Poire | Orange |\n|---|---:|---:|---:|\n| Accepté | 12 | 18 | 24 |\n| Refusé | 8 | 2 | 6 |\n\nParmi les pommes et les oranges, quelle est la fréquence relative des fruits refusés ?",
+      "options": [
+        "$\\dfrac{1}{5}$",
+        "$\\dfrac{8}{35}$",
+        "$\\dfrac{2}{5}$",
+        "$\\dfrac{7}{25}$",
+        "$\\dfrac{18}{25}$"
+      ],
+      "explanation": "Les deux colonnes retenues comptent $8+6=14$ refus sur $12+8+24+6=50$ fruits. On exclut les poires du dénominateur. La fréquence cherchée est donc $\\dfrac{14}{50}=\\dfrac7{25}$."
+    },
+    {
+      "id": "4-ragionamento-numerico-2",
+      "prompt": "Un restaurant encaisse $1{,}000\\,\\mathrm{EUR}$ pour les réservations de deux salles. La petite salle rapporte $30\\%$ et la grande salle le reste. Si les recettes de la petite salle baissent de $10\\%$, de quel pourcentage celles de la grande salle doivent-elles augmenter pour que les recettes totales augmentent exactement de $4\\%$ ?",
+      "options": [
+        "$10\\%$",
+        "$4\\%$",
+        "$14\\%$",
+        "$23\\dfrac{1}{3}\\%$",
+        "$7\\%$"
+      ],
+      "explanation": "Les recettes de la petite salle passent de $300$ à $270\\,\\mathrm{EUR}$, soit une baisse de $30\\,\\mathrm{EUR}$. Pour que le total augmente de $40\\,\\mathrm{EUR}$, la grande salle doit rapporter $40+30=70\\,\\mathrm{EUR}$ de plus. Cela représente $10\\%$ de sa recette initiale de $700\\,\\mathrm{EUR}$."
+    },
+    {
+      "id": "4-numeri-e-algebra-4",
+      "prompt": "Combien d’entiers $x$ de $-1$ à $3$ inclus vérifient $x^3-4x^2+3x<0$ ?",
+      "options": [
+        "$3$",
+        "$1$",
+        "$4$",
+        "$5$",
+        "$2$"
+      ],
+      "explanation": "Le polynôme se factorise en $x(x-1)(x-3)$. Pour $x=-1$, les trois facteurs sont négatifs. Pour $x=2$, seul le dernier est négatif. Les autres entiers, $0$, $1$ et $3$, donnent zéro."
+    },
+    {
+      "id": "4-probabilita-e-statistica-6",
+      "prompt": "Un échantillon sur dix contient une impureté. Les deux tests sont indépendants une fois fixé l’état de l’échantillon. Chacun donne un résultat positif avec une probabilité de $\\dfrac34$ en présence de l’impureté et de $\\dfrac14$ en son absence. Sachant que les deux tests sont positifs, quelle est la probabilité que l’impureté soit présente ?",
+      "options": [
+        "$\\dfrac{1}{4}$",
+        "$\\dfrac{9}{16}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{3}{4}$",
+        "$\\dfrac{9}{10}$"
+      ],
+      "explanation": "La probabilité d’avoir deux résultats positifs et une impureté est $\\dfrac1{10}\\left(\\dfrac34\\right)^2=\\dfrac9{160}$. Celle d’avoir deux résultats positifs sans impureté vaut $\\dfrac9{10}\\left(\\dfrac14\\right)^2=\\dfrac9{160}$. Ces probabilités étant égales, la moitié des échantillons donnant deux résultats positifs contiennent l’impureté."
+    },
+    {
+      "id": "4-comprensione-del-testo-10",
+      "prompt": "> Le bureau a reçu trente demandes de visite, dont dix-huit indiquent le délai demandé. Une demande ne peut être examinée pour une période donnée que si elle désigne à la fois une période et une personne-ressource. Le résumé donne les deux chefs d’accusation, mais ne précise pas combien de demandes nomment une personne-ressource.\n\nQuel est le nombre maximal de demandes qui pourraient satisfaire aux deux exigences, étant donné seulement l’information communiquée ?",
+      "options": [
+        "Trente.",
+        "Douze.",
+        "Zéro.",
+        "Cinq.",
+        "Dix-huit ans."
+      ],
+      "explanation": "Les deux informations sont nécessaires. Seulement dix-huit demandes indiquent la période, donc pas plus de dix-huit peut répondre à l’autre condition ainsi."
+    },
+    {
+      "id": "4-comprensione-del-testo-9",
+      "prompt": "> Pour décrire le passage de l’impression manuelle à l’impression automatique, le chapitre reproduit deux pages produites à l’aide de techniques différentes. Il les montre à la même échelle afin que les lecteurs puissent comparer comment les lignes sont alignées. La partie suivante traite du temps de production et introduit un journal qui enregistre les heures requises par chaque technique. Les deux pages restent affichées près du journal.\n\nQuelle distinction le chapitre fait-il entre les pages et le journal ?",
+      "options": [
+        "Les deux sources ne servent qu’à mesurer la taille du type.",
+        "Le journal établit quelle page était affichée pendant plus de jours.",
+        "Les pages documentent l’alignement des lignes, et le journal documente le temps de production.",
+        "Les pages indiquent les heures de travail nécessaires pour chaque copie.",
+        "Les pages documentent le temps de production, et le journal mesure l’alignement."
+      ],
+      "explanation": "Afficher les pages à la même échelle permet de comparer visuellement l’alignement. Le journal ajoute des temps de production, en utilisant les heures enregistrées."
+    },
+    {
+      "id": "4-ragionamento-numerico-3",
+      "prompt": "Le graphique indique la demande mensuelle pour quatre services. L’axe horizontal identifie le service.\n\n::grafico{xmin=0 xmax=5 ymin=0 ymax=46 poligoni=\"0.7,0 1.3,0 1.3,18 0.7,18;1.7,0 2.3,0 2.3,26 1.7,26;2.7,0 3.3,0 3.3,20 2.7,20;3.7,0 4.3,0 4.3,36 3.7,36\" etichette=\"1,20,18;2,28,26;3,22,20;4,38,36\" titolo=\"Demande mensuelle par service, respectivement 18, 26, 20 et 36 unités.\"}\n\n| Service | Capacité mensuelle |\n| --- | ---: |\n| 1 | 20 |\n| 2 | 40 |\n| 3 | 24 |\n| 4 | 45 |\n\nQuel service faut-il développer en priorité si le critère retenu est la demande en proportion de sa capacité ?",
+      "options": [
+        "Service 2",
+        "Les services 3 et 4 sont liés.",
+        "Service 3",
+        "Service 4",
+        "Service 1"
+      ],
+      "explanation": "Les proportions sont $\\dfrac{18}{20}=90\\%$, $\\dfrac{26}{40}=65\\%$, $\\dfrac{20}{24}=\\dfrac{5}{6}$ et $\\dfrac{36}{45}=80\\%$. La plus élevée est $90\\%$, celle du service 1."
+    },
+    {
+      "id": "4-comprensione-del-testo-11",
+      "prompt": "> Une petite épicerie compare les résultats du déplacement des paniers de fruits à l’entrée. Au cours de la première semaine, les achats de fruits en vrac ont augmenté tandis que les ventes de fruits préemballés ont diminué. Les recettes totales provenant des fruits sont demeurées stables. Le gestionnaire continuera de suivre les deux types de vente séparément pour voir si le déménagement entraîne un changement durable des préférences.\n\nQuelle déclaration reprend le mieux le point du rapport ?",
+      "options": [
+        "Des recettes totales stables peuvent accompagner un changement dans la combinaison des ventes.",
+        "Des paniers à l’entrée ont été utilisés pour comparer les prix dans tous les départements.",
+        "Déplacement des paniers a augmenté les recettes totales pour chaque type de fruits.",
+        "Les fruits préemballés seront enlevés parce qu’ils ont augmenté les recettes.",
+        "Le gestionnaire a conclu que les préférences ont changé pour de bon."
+      ],
+      "explanation": "Le total reste stable pendant que les deux types de vente se déplacent dans des directions opposées. Les suivre séparément montrera si le changement persiste."
+    },
+    {
+      "id": "4-numeri-e-algebra-7",
+      "prompt": "Résoudre $|4-x|\\ge x+2$.",
+      "options": [
+        "$[1,+\\infty)$",
+        "$(-\\infty,1]$",
+        "$(-\\infty,1)$",
+        "$(-\\infty,-2]$",
+        "$[-2,1]$"
+      ],
+      "explanation": "Pour $x\\le-2$, la condition est vérifiée car le second membre est négatif ou nul. Pour $x>-2$, les deux membres sont positifs ou nuls et on peut comparer leurs carrés. La différence $(4-x)^2-(x+2)^2=12-12x$ est positive ou nulle lorsque $x\\le1$. La réunion des deux cas donne le résultat."
+    },
+    {
+      "id": "4-pensiero-critico-3",
+      "prompt": "En un mois, le service A clôt 48 dossiers sur 60 et le service B en clôt 70 sur 100. Le rapport ne distingue pas les types de dossiers.\n\nI. B clôt plus de dossiers que A.\n\nII. A clôt une plus grande proportion de dossiers.\n\nIII. Transférer un dossier de B à A garantirait sa clôture.\n\nQuelles propositions sont nécessairement vraies ?",
+      "options": [
+        "I et II seulement.",
+        "I seulement.",
+        "II et III seulement.",
+        "I et III seulement.",
+        "Tous les trois."
+      ],
+      "explanation": "B clôt 70 dossiers et A en clôt 48. I est donc vraie. Les taux sont $\\dfrac{48}{60}=80\\%$ pour A et $70\\%$ pour B. II est vraie. Ces taux concernent des dossiers différents et ne garantissent pas le résultat d’un transfert. III ne découle pas des données."
+    },
+    {
+      "id": "4-funzioni-e-geometria-3",
+      "prompt": "Quelles sont les coordonnées $x$ des points d’intersection de $y=|x|$ et $y=x^2-2$ ?",
+      "options": [
+        "$\\left\\{-\\sqrt2,\\sqrt2\\right\\}$",
+        "$\\{-1,1\\}$",
+        "$\\{-2,-1,1,2\\}$",
+        "$\\{-2,2\\}$",
+        "$\\{2\\}$"
+      ],
+      "explanation": "En posant $u=|x|\\geq 0$, on obtient $u^2-u-2=(u-2)(u+1)=0$. On exclut la racine $u=-1$, tandis que $u=2$ correspond à $x=-2$ et $x=2$."
+    },
+    {
+      "id": "4-funzioni-e-geometria-8",
+      "prompt": "Dans un triangle rectangle d’hypoténuse $12$, le côté opposé à l’angle aigu $\\theta$ a pour longueur $8$. Que vaut $\\cos(2\\theta)$ ?",
+      "options": [
+        "$\\dfrac49$",
+        "$\\dfrac19$",
+        "$-\\dfrac19$",
+        "$\\dfrac23$",
+        "$\\dfrac59$"
+      ],
+      "explanation": "Le sinus est $\\dfrac{8}{12}=\\dfrac23$. L’identité $\\cos(2\\theta)=1-2\\sin^2\\theta$ donne $1-2\\cdot\\dfrac49=\\dfrac19$."
+    },
+    {
+      "id": "4-pensiero-critico-4",
+      "prompt": "Une bibliothèque distingue les demandes ordinaires de celles des invités. Les demandes ordinaires déposées pendant les dix premiers jours du mois donnent droit à un casier pendant trente jours. Un invité qui fait sa demande pendant cette période avec son code d’invitation obtient un casier pour cinq jours. En dehors de cette période, une procédure distincte s’applique, sans autre précision. Ivo et Lia sont invités et présentent leur code respectivement le 10 et le 11 du mois. Que peut-on conclure ?",
+      "options": [
+        "Lia obtient un casier pour cinq jours et la durée accordée à Ivo est indéterminée.",
+        "On leur attribue un casier pendant trente jours.",
+        "Ivo obtient un casier pour cinq jours et la durée accordée à Lia est indéterminée.",
+        "Les deux ont un casier pendant cinq jours.",
+        "Ivo a un casier pour trente jours et Lia pour cinq."
+      ],
+      "explanation": "Le 10 est compris dans la période et Ivo a fourni son code. Il a donc droit à un casier pendant cinq jours. Le 11 est hors période et les modalités de la procédure qui s’applique à Lia sont inconnues. On ne peut pas déterminer la durée qui lui est accordée."
+    },
+    {
+      "id": "4-numeri-e-algebra-5",
+      "prompt": "Évaluer $\\sqrt[3]{-54}\\cdot\\sqrt[3]{4}$ en utilisant des racines réelles.",
+      "options": [
+        "$-6$",
+        "$-18$",
+        "$-12$",
+        "$6$",
+        "$-3$"
+      ],
+      "explanation": "Le produit est la racine cubique réelle de $(-54)\\cdot4=-216$, car son cube est le produit des deux radicandes. Puisque $(-6)^3=-216$, la valeur est $-6$."
+    },
+    {
+      "id": "4-probabilita-e-statistica-4",
+      "prompt": "Deux clients choisissent indépendamment et avec la même probabilité l’un des quatre créneaux consécutifs $1,2,3,4$. Quelle est la probabilité que leurs créneaux soient distants d’au moins deux positions ?",
+      "options": [
+        "$\\dfrac{3}{16}$",
+        "$\\dfrac{1}{4}$",
+        "$\\dfrac{3}{8}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{5}{8}$"
+      ],
+      "explanation": "Parmi les $16$ couples ordonnés équiprobables, quatre correspondent au même créneau et six à des créneaux voisins, car chacune des trois paires voisines admet deux ordres. Il reste donc $16-4-6=6$ cas favorables et la probabilité vaut $\\dfrac6{16}=\\dfrac38$."
+    },
+    {
+      "id": "4-probabilita-e-statistica-1",
+      "prompt": "On choisit deux cases d’une grille de trois lignes et quatre colonnes sans tenir compte de l’ordre. Elles doivent être sur des lignes et dans des colonnes différentes. Combien de paires peut-on choisir ?",
+      "options": [
+        "$24$",
+        "$30$",
+        "$48$",
+        "$72$",
+        "$36$"
+      ],
+      "explanation": "Pour la première case, on a $12$ choix. Il reste deux lignes et trois colonnes possibles, soit $2\\cdot3=6$ choix pour la seconde case. On obtient $72$ couples ordonnés. Chaque paire est comptée deux fois, d’où $36$."
+    },
+    {
+      "id": "4-pensiero-critico-2",
+      "prompt": "On répartit les essais $R,S,T,U$ dans quatre créneaux, un par essai. L’essai $R$ précède $T$. L’essai $U$ suit immédiatement $S$. L’essai $T$ ne vient pas en dernier. Quel ordre est possible ?",
+      "options": [
+        "$S,R,U,T$",
+        "$R,T,S,U$",
+        "$S,U,R,T$",
+        "$R,S,T,U$",
+        "$T,R,S,U$"
+      ],
+      "explanation": "Les positions consécutives possibles pour $S,U$ sont 1 et 2, 2 et 3 ou 3 et 4. Dans les deux premiers cas, la contrainte qui impose $R$ avant $T$ placerait $T$ en quatrième position, ce qui est interdit. Les essais $S,U$ occupent donc les deux dernières places et $R,T$ les deux premières."
+    },
+    {
+      "id": "4-numeri-e-algebra-2",
+      "prompt": "Le prix unitaire d’un produit baisse de $10\\,\\%$ et le chiffre d’affaires augmente de $8\\,\\%$. Le chiffre d’affaires est le produit du prix unitaire et de la quantité vendue. De quel pourcentage la quantité vendue augmente-t-elle ?",
+      "options": [
+        "$18\\,\\%$",
+        "$2\\,\\%$",
+        "$20\\,\\%$",
+        "$8\\,\\%$",
+        "$10\\,\\%$"
+      ],
+      "explanation": "Le chiffre d’affaires est multiplié par $1.08$ et le prix unitaire par $0.9$. Le coefficient multiplicateur de la quantité est donc $\\dfrac{1.08}{0.9}=1.2$, soit une hausse de $20\\,\\%$."
+    },
+    {
+      "id": "4-funzioni-e-geometria-6",
+      "prompt": "Quelles sont les coordonnées $y$ des points de l’axe vertical situés à une distance de $5$ du point $A=(-3,2)$ ?",
+      "options": [
+        "$\\{-3,7\\}$",
+        "$\\{-2,6\\}$",
+        "$\\{2,6\\}$",
+        "$\\{-4,4\\}$",
+        "$\\{-2,4\\}$"
+      ],
+      "explanation": "Un point de l’axe vertical a pour coordonnées $(0,y)$. En égalant le carré de la distance à $25$, on obtient $9+(y-2)^2=25$. On a donc $y-2=\\pm4$ et les coordonnées $y$ sont $-2$ et $6$."
+    },
+    {
+      "id": "4-ragionamento-numerico-5",
+      "prompt": "L’année de référence, le volume livré par B dépassait celui de A de $20\\%$. Cette année, les indices sont $135$ pour A et $120$ pour B, chacun rapporté à sa propre base. De quel pourcentage du volume actuel de A le volume actuel de B dépasse-t-il celui de A ?",
+      "options": [
+        "$5\\%$",
+        "$12\\dfrac{1}{2}\\%$",
+        "$20\\%$",
+        "$6\\dfrac{2}{3}\\%$",
+        "$9\\%$"
+      ],
+      "explanation": "En prenant $100$ pour volume initial de A, on obtient $120$ pour celui de B. Les volumes actuels sont $135$ et $120\\cdot1.2=144$. L’écart relatif vaut $\\dfrac{144-135}{135}=\\dfrac{1}{15}=6\\dfrac{2}{3}\\%$."
+    },
+    {
+      "id": "4-funzioni-e-geometria-7",
+      "prompt": "Quelle est la longueur de la corde découpée par la droite $y=x$ sur le cercle $(x-2)^2+(y-2)^2=18$ ?",
+      "options": [
+        "$12\\sqrt2$",
+        "$6$",
+        "$3\\sqrt2$",
+        "$9$",
+        "$6\\sqrt2$"
+      ],
+      "explanation": "Le centre $(2,2)$ appartient à la droite $y=x$. La corde passe donc par le centre et constitue un diamètre. Le rayon vaut $\\sqrt{18}=3\\sqrt2$, donc la longueur de la corde vaut $6\\sqrt2$."
+    },
+    {
+      "id": "4-funzioni-e-geometria-1",
+      "prompt": "Quel est l’ensemble des valeurs prises par $f(x)=\\dfrac{1}{x^2+4}$ sur le domaine $\\mathbb R$ ?",
+      "options": [
+        "$\\left(0,\\dfrac14\\right]$",
+        "$\\left(0,\\dfrac14\\right)$",
+        "$(0,+\\infty)$",
+        "$\\left[\\dfrac14,+\\infty\\right)$",
+        "$\\left[0,\\dfrac14\\right]$"
+      ],
+      "explanation": "Le dénominateur prend toutes les valeurs supérieures ou égales à $4$. Son inverse est positif et atteint $\\dfrac14$ lorsque $x=0$. Il tend vers $0$ lorsque le dénominateur augmente, donc $0$ est exclu."
+    },
+    {
+      "id": "4-ragionamento-numerico-6",
+      "prompt": "Les durées enregistrées pour $40$ livraisons ont une moyenne de $29$ minutes. Une livraison de $50$ minutes a été comptabilisée pour $26$ et une autre de $15$ pour $39$. Quelle est la moyenne après correction des deux durées ?",
+      "options": [
+        "30,2 minutes",
+        "29 minutes",
+        "31 minutes",
+        "29,6 minutes",
+        "28 minutes"
+      ],
+      "explanation": "La première correction ajoute $50-26=24$ minutes au total. La seconde en retire $39-15=24$. La durée totale et le nombre de livraisons restent inchangés. La moyenne reste donc de $29$ minutes."
+    },
+    {
+      "id": "4-numeri-e-algebra-1",
+      "prompt": "Quelle est l’abscisse du milieu du segment d’extrémités $-\\dfrac76$ et $\\dfrac53$ sur la droite graduée ?",
+      "options": [
+        "$\\dfrac{17}{12}$",
+        "$\\dfrac14$",
+        "$\\dfrac12$",
+        "$-\\dfrac14$",
+        "$\\dfrac16$"
+      ],
+      "explanation": "La somme des abscisses des extrémités est $-\\dfrac76+\\dfrac{10}6=\\dfrac12$. Sa moitié vaut $\\dfrac14$."
+    },
+    {
+      "id": "4-pensiero-critico-8",
+      "prompt": "Un réseau local peut afficher des avis sur la carte principale, la carte latérale ou les deux. Chaque avis de sécurité est affiché sur la carte principale. L’avis F apparaît là-bas. Le passage n’identifie pas son sujet.\n\nDéclaration. F est un avis de sécurité.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "Les avis de sécurité forment un sous-ensemble des avis sur le tableau principal. F pourrait être un avis de sécurité ou un avis différent affiché sur le même tableau. Les deux situations respectent les règles."
+    },
+    {
+      "id": "4-pensiero-critico-1",
+      "prompt": "Dans un laboratoire, une session à distance ne peut démarrer qu’avec une connexion activée. Une session n’est enregistrée qu’en présence d’un consentement écrit. La session K a commencé à distance et n’a pas de consentement écrit. La session H dispose d’une connexion activée.\n\nI. K disposait d’une connexion activée au début.\n\nII. K est enregistrée.\n\nIII. H se déroule à distance.\n\nQuelle est la suite des trois évaluations ?",
+      "options": [
+        "Impossible à déterminer, faux, vrai.",
+        "Vrai, faux, faux.",
+        "Faux, vrai, vrai.",
+        "Vrai, faux, impossible à déterminer.",
+        "Vrai, vrai, impossible à déterminer."
+      ],
+      "explanation": "K a commencé à distance, donc il avait la connexion requise au début. L’absence de consentement exclut l’enregistrement. Pour H, la connexion convient à la fois à une session distante et à une session en personne avec une connexion activée. III ne peut donc pas être déterminé."
+    },
+    {
+      "id": "4-probabilita-e-statistica-2",
+      "prompt": "Combien de nombres à quatre chiffres avec des chiffres distincts choisis à partir de $0,1,2,3,4,5$ sont des multiples de $5$ ?",
+      "options": [
+        "$96$",
+        "$108$",
+        "$60$",
+        "$120$",
+        "$144$"
+      ],
+      "explanation": "Un multiple de $5$ se termine en $0$ ou $5$. S’il se termine en $0$, les trois premiers chiffres ont des ordres $5\\cdot4\\cdot3=60$ possibles. Si elle se termine en $5$, le premier chiffre a quatre choix parce que $0$ est exclu. Les chiffres du milieu ont encore quatre et trois choix. Le total est $60+48=108$."
+    },
+    {
+      "id": "4-funzioni-e-geometria-5",
+      "prompt": "Un triangle a pour aire $36\\,\\mathrm{cm}^2$. On relie les milieux de ses trois côtés et on retire le triangle intérieur ainsi formé. Quelle aire reste-t-il ?",
+      "options": [
+        "$30\\,\\mathrm{cm}^2$",
+        "$18\\,\\mathrm{cm}^2$",
+        "$27\\,\\mathrm{cm}^2$",
+        "$24\\,\\mathrm{cm}^2$",
+        "$9\\,\\mathrm{cm}^2$"
+      ],
+      "explanation": "Chaque segment joignant deux milieux est parallèle au troisième côté et mesure la moitié de sa longueur. Le rapport de similitude est $\\dfrac12$. L’aire du triangle intérieur est donc le quart de l’aire initiale, soit $\\left(\\dfrac12\\right)^2\\cdot36=9\\,\\mathrm{cm}^2$. Il reste $27\\,\\mathrm{cm}^2$."
+    },
+    {
+      "id": "4-numeri-e-algebra-8",
+      "prompt": "Quelle paire $(x,y)$ avec $x<0$ et $y>0$ résout $x^2+y^2=10$, $x^2-y^2=8$ ?",
+      "options": [
+        "$(-1,3)$",
+        "$(-4,2)$",
+        "$(-3,-1)$",
+        "$(-3,1)$",
+        "$(3,1)$"
+      ],
+      "explanation": "L’ajout des équations donne $2x^2=18$, et la soustraction donne $2y^2=2$. Les conditions de signe sélectionnez $x=-3$ et $y=1$."
+    },
+    {
+      "id": "4-numeri-e-algebra-6",
+      "prompt": "Les deux racines de $x^2+cx+12=0$ sont positives et diffèrent par $1$. Trouver $c$.",
+      "options": [
+        "$-7$",
+        "$-5$",
+        "$7$",
+        "$-12$",
+        "$-13$"
+      ],
+      "explanation": "Si la plus petite racine est $r>0$, leur produit est $r(r+1)=12$. L’équation $(r-3)(r+4)=0$ a la seule solution positive $r=3$. Les racines sont $3$ et $4$, donc l’extension $(x-3)(x-4)$ donne le coefficient linéaire $-7$."
+    },
+    {
+      "id": "4-pensiero-critico-5",
+      "prompt": "Un registre de laboratoire contient des dossiers de deux services. Chaque dossier du service C porte au moins une signature. Tout dossier portant un tampon vert provient du service D. Il existe au moins un dossier portant un tampon vert. Quelle information supplémentaire suffit pour conclure que D possède au moins un dossier signé ?",
+      "options": [
+        "Chaque dossier du service D figure dans le registre.",
+        "Au moins un dossier de C est signé.",
+        "Chaque dossier non signé de D porte un tampon vert.",
+        "Tous les dossiers signés proviennent du service C.",
+        "Tous les dossiers sont signés."
+      ],
+      "explanation": "Il existe un dossier portant un tampon vert. Les hypothèses le rattachent à D et la règle supplémentaire lui attribue une signature. Un même dossier possède donc les deux propriétés. Les autres informations laissent ouverte la possibilité qu’aucun dossier de D ne soit signé."
+    },
+    {
+      "id": "4-comprensione-del-testo-2",
+      "prompt": "> Pour tester une surface de plancher, un service d’ingénierie a choisi une journée sèche comme référence. Le protocole comprend des essais avec deux chariots, un vide et un chargé. La friction est enregistrée pendant les deux phases. Toutefois, la distance d’arrêt n’est mesurée qu ' avec le chariot chargé, et cette mesure est répétée deux fois.\n\nQuelle mesure s’applique exclusivement au chariot chargé ?",
+      "options": [
+        "L’intervalle entre l’exécution vide et l’exécution chargée.",
+        "La charge maximale du chariot.",
+        "Des pluies le jour de référence.",
+        "La distance s’arrête.",
+        "Fréction."
+      ],
+      "explanation": "La dernière phrase réserve la distance d’arrêt pour le chariot chargé. La phrase précédente indique que le frottement est mesuré sur les deux parcours."
+    },
+    {
+      "id": "4-ragionamento-numerico-4",
+      "prompt": "Chaque personne assiste à une conférence selon une seule modalité et fait ou non une présentation. Le tableau recense tous les participants.\n\n| Modalité | Total | Intervenants | Étudiants intervenants |\n| --- | ---: | ---: | ---: |\n| En présentiel | 180 | 72 | 30 |\n| En ligne | 120 | 36 | 24 |\n\nQuelle fraction des intervenants *ne sont pas* étudiants ?",
+      "options": [
+        "$\\dfrac{7}{12}$",
+        "$\\dfrac{9}{50}$",
+        "$\\dfrac{1}{2}$",
+        "$\\dfrac{1}{3}$",
+        "$\\dfrac{9}{25}$"
+      ],
+      "explanation": "On compte $72+36=108$ intervenants, dont $30+24=54$ sont étudiants. Les $108-54=54$ autres intervenants ne sont pas étudiants. Ils représentent exactement la moitié des intervenants."
+    },
+    {
+      "id": "4-ragionamento-numerico-1",
+      "prompt": "Une pompe ajoute de l’eau à un débit de $0.36\\,\\mathrm{m^3/h}$ pendant $30$ minutes. Une seconde pompe fournit un débit de $3\\,\\mathrm{L/min}$ pendant les $20$ dernières minutes de cette même période. Au total, on prélève $24\\,\\mathrm{L}$ pendant cette période. De combien de litres le volume d’eau augmente-t-il ?",
+      "options": [
+        "$216\\,\\mathrm{L}$",
+        "$156\\,\\mathrm{L}$",
+        "$240\\,\\mathrm{L}$",
+        "$264\\,\\mathrm{L}$",
+        "$204\\,\\mathrm{L}$"
+      ],
+      "explanation": "La première pompe ajoute $360\\cdot \\dfrac{30}{60}=180\\,\\mathrm{L}$. La seconde ajoute $3\\cdot20=60\\,\\mathrm{L}$. L’augmentation nette est $180+60-24=216\\,\\mathrm{L}$."
+    },
+    {
+      "id": "4-pensiero-critico-6",
+      "prompt": "Un compteur attribue chaque consultation à l’une des deux catégories. Il enregistre 18 consultations dans la première catégorie et 12 dans la seconde. Le rapport traite les visites de la page d’accueil séparément des consultations.\n\nDéclaration. La première catégorie représente moins de la moitié des consultations enregistrées.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "Les catégories sont disjointes et couvrent toutes les consultations, donc le total est $18+12=30$. La moitié est de 15, ce qui est inférieur à 18. La première catégorie représente donc plus de la moitié."
+    },
+    {
+      "id": "4-numeri-e-algebra-3",
+      "prompt": "L’ensemble de référence $U$ contient $20$ éléments. Si $\\lvert A^c\\rvert=4$, $\\lvert B^c\\rvert=5$ et $\\lvert A^c\\cup B^c\\rvert=7$, que vaut $\\lvert A\\cup B\\rvert$ ?",
+      "options": [
+        "$16$",
+        "$13$",
+        "$18$",
+        "$7$",
+        "$2$"
+      ],
+      "explanation": "Les complémentaires ont $4+5-7=2$ éléments communs. Ces éléments n’appartiennent ni à $A$ ni à $B$. La réunion contient donc $20-2=18$ éléments."
+    },
+    {
+      "id": "4-pensiero-critico-9",
+      "prompt": "Trois groupes $J,K,L$ occupent les salles 1, 2 et 3, à raison d’un groupe par salle. Le groupe $J$ n’occupe pas la salle 2. Le groupe $K$ occupe une salle dont le numéro est supérieur à celui de la salle de $L$.\n\nAffirmation. Le groupe $K$ occupe la salle 3.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "Si $J$ occupe la salle 1, $L$ occupe la salle 2 et $K$ la salle 3. Si $J$ occupe la salle 3, $L$ occupe la salle 1 et $K$ la salle 2. Ces deux répartitions respectent les contraintes et donnent des réponses opposées."
+    },
+    {
+      "id": "4-comprensione-del-testo-4",
+      "prompt": "> Pour planifier les horaires du personnel d’un bâtiment historique, la municipalité a compté les visiteurs sur trois créneaux. Le plus fréquenté était celui du soir. Les groupes scolaires du matin ont cependant besoin de plus d’accompagnateurs par groupe et empruntent des entrées différentes. Le plan final tient compte du nombre de visiteurs et des modalités d’entrée des groupes pour répartir le personnel.\n\nQuelle est l’idée principale de ce plan ?",
+      "options": [
+        "Le créneau du matin sera supprimé parce qu’il est moins fréquenté.",
+        "Les affectations du personnel dépendent du nombre de visiteurs ainsi que des besoins des différentes visites.",
+        "Les fêtes scolaires ne sont admises que le soir.",
+        "Les chiffres du créneau le plus fréquenté suffisent pour répartir le personnel.",
+        "Le nombre d’employés correspond toujours au nombre de groupes présents."
+      ],
+      "explanation": "Les chiffres du soir montrent pourquoi le nombre de visiteurs est important. Les visites de l’école du matin montrent pourquoi le plan compte également pour les entrées et les escortes."
+    },
+    {
+      "id": "4-pensiero-critico-7",
+      "prompt": "Pour utiliser un poste de travail mobile, il faut au moins l’une des deux autorisations, celle de jour ou celle du soir. Les autorisations du soir sont obligatoirement inscrites sur un registre distinct. Ada y figure comme titulaire d’une autorisation du soir.\n\nAffirmation. Ada satisfait à la condition de détention d’une autorisation.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "Ada figure au registre des titulaires d’une autorisation du soir. Elle possède donc au moins une des deux autorisations et remplit la condition demandée."
+    },
+    {
+      "id": "4-funzioni-e-geometria-4",
+      "prompt": "Pour quelles valeurs de $x$ a-t-on $\\log_2(2^x+1)>x+1$ ?",
+      "options": [
+        "$x<0$",
+        "$x<1$",
+        "$x>0$",
+        "$x\\leq 0$",
+        "$\\mathbb R$"
+      ],
+      "explanation": "L’argument $2^x+1$ est toujours positif. En écrivant $x+1=\\log_2(2^{x+1})$ et en utilisant la croissance du logarithme, on obtient $2^x+1>2\\cdot2^x$, soit $2^x<1$. L’exponentielle est croissante et $2^0=1$, donc $x<0$."
+    },
+    {
+      "id": "4-comprensione-del-testo-5",
+      "prompt": "> Le manuel de l’enregistreur permet deux langues pour les étiquettes de fichiers. Lorsqu’un fichier est envoyé à un groupe externe, le système ajoute automatiquement un code numérique. Le code a été introduit parce que les destinataires peuvent utiliser un logiciel qui affiche des étiquettes dans différentes langues. Le code reste le même dans toutes les versions du même fichier.\n\nQuelle relation entre les étiquettes et les codes est soutenue par le passage ?",
+      "options": [
+        "Le code fournit une référence qui reste la même lorsque la langue indiquée sur l’étiquette peut varier.",
+        "Le code supprime l’option de choisir la langue de l’étiquette.",
+        "La langue de l’étiquette est déterminée par celui qui a changé le code pour la dernière fois.",
+        "Le code change chaque fois que la langue change.",
+        "Les étiquettes en deux langues ne sont ajoutées que si le code diffère selon les versions."
+      ],
+      "explanation": "La troisième phrase dit que la façon dont les étiquettes sont affichées peut dépendre du logiciel. La dernière établit que le code reste le même et fournit une référence commune."
+    },
+    {
+      "id": "4-comprensione-del-testo-8",
+      "prompt": "> Le conseil a approuvé une allocation budgétaire pour la remise en état de trois cours. Le tableau distingue les travaux déjà attribués à un entrepreneur des travaux pour lesquels seule la conception a été approuvée. L’une des trois cours se situe dans la deuxième catégorie. Le paiement de cette cour suivra la nomination d’un entrepreneur et l’achèvement des travaux.\n\nQuelle déclaration conserve la distinction entre l’approbation et le paiement de la cour dans la deuxième catégorie ?",
+      "options": [
+        "Le conseil a exclu cette cour parce que ses dépenses n’étaient pas approuvées.",
+        "L’allocation budgétaire correspond au montant déjà versé à l’entrepreneur pour cette cour.",
+        "La conception est approuvée, tandis que le paiement suivra la nomination d’un entrepreneur et l’achèvement des travaux.",
+        "Un entrepreneur a déjà été nommé, et le paiement précédera les travaux.",
+        "Le paiement a déjà été effectué, tandis que la conception attend l’approbation."
+      ],
+      "explanation": "La cour est dans le groupe avec seulement la conception approuvée. La phrase finale place le paiement après la nomination de l’entrepreneur et l’achèvement des travaux."
+    },
+    {
+      "id": "4-probabilita-e-statistica-5",
+      "prompt": "Pour deux événements indépendants, $P(A)=\\dfrac12$ et $P(A\\cup B)=\\dfrac45$. Trouver $P(B)$.",
+      "options": [
+        "$\\dfrac{3}{5}$",
+        "$\\dfrac{1}{5}$",
+        "$\\dfrac{3}{10}$",
+        "$\\dfrac{2}{5}$",
+        "$\\dfrac{4}{5}$"
+      ],
+      "explanation": "En posant $p=P(B)$, l’indépendance donne $P(A\\cap B)=\\dfrac p2$. La réunion a pour probabilité $\\dfrac12+p-\\dfrac p2=\\dfrac12+\\dfrac p2$. En égalant cette expression à $\\dfrac45$, on obtient $p=\\dfrac35$."
+    },
+    {
+      "id": "4-comprensione-del-testo-3",
+      "prompt": "> Un livre de photographies comporte une courte note à la fin de chaque série. L’une d’elles indique qu’en plaçant l’appareil très bas, le photographe maintient au premier plan les carreaux du sol. Le sujet de la photo, une personne debout, occupe une petite partie du centre. Le terme « premier plan » y décrit la position apparente des objets dans l’image.\n\nÀ quoi renvoie « premier plan » dans ce contexte ?",
+      "options": [
+        "La zone centrale occupée par la personne debout.",
+        "L’étage du bâtiment où se trouve la personne.",
+        "La première photo prise pour la série.",
+        "La note qui précède toute la série.",
+        "La partie de la scène qui semble la plus proche de la caméra."
+      ],
+      "explanation": "La note associe ce terme aux carreaux que la position basse de l’appareil met en valeur. Il désigne ici la partie de la scène qui semble la plus proche."
+    },
+    {
+      "id": "4-probabilita-e-statistica-8",
+      "prompt": "Un ensemble de trois observations a une moyenne $5$ et une variance descriptive $4$. Un second ensemble de cinq observations a la même moyenne et la même variance descriptive $12$. Quelle est la variance descriptive des huit observations ensemble ?",
+      "options": [
+        "$6$",
+        "$8$",
+        "$10$",
+        "$16$",
+        "$9$"
+      ],
+      "explanation": "La moyenne combinée est toujours $5$, de sorte que chaque écart est le même que dans son groupe d’origine. La somme des écarts carrés est $3\\cdot4+5\\cdot12=72$. La variance combinée est $\\dfrac{72}{8}=9$."
+    }
+  ],
+  "diagnostico": [
+    {
+      "id": "diagnostico-probabilita-e-statistica-1",
+      "prompt": "On choisit deux cartes postales parmi six cartes distinctes. Inverser les deux cartes ne change pas la sélection. Combien de sélections sont possibles ?",
+      "options": [
+        "$12$",
+        "$20$",
+        "$15$",
+        "$30$"
+      ],
+      "explanation": "Il y a $6\\cdot5$ choix ordonnés. Chaque paire apparaît dans deux ordres différents. On obtient donc $\\dfrac{6\\cdot5}{2}=15$."
+    },
+    {
+      "id": "diagnostico-ragionamento-numerico-1",
+      "prompt": "Un registre indique les quantités en milliers d’articles. On y lit $0.85$ pour une agence. À combien d’articles cela correspond-il ?",
+      "options": [
+        "$850$",
+        "$8500$",
+        "$805$",
+        "$85$"
+      ],
+      "explanation": "Une unité du registre représente $1{,}000$ articles. En effectuant le produit $0.85\\cdot 1{,}000$, on obtient $850$."
+    },
+    {
+      "id": "diagnostico-probabilita-e-statistica-2",
+      "prompt": "Sur trente candidats, douze ont terminé le module $A$ et huit ont terminé à la fois $A$ et $B$. On choisit un candidat au hasard parmi ceux qui ont terminé $A$, tous ayant la même probabilité d’être choisis. Quelle est la probabilité qu’il ait aussi terminé $B$ ?",
+      "options": [
+        "$\\dfrac{2}{3}$",
+        "$\\dfrac{4}{15}$",
+        "$\\dfrac{2}{5}$",
+        "$\\dfrac{3}{4}$"
+      ],
+      "explanation": "La condition précise un groupe de douze candidats, dont huit ont terminé les deux modules. Le rapport est $\\dfrac8{12}=\\dfrac23$."
+    },
+    {
+      "id": "diagnostico-comprensione-del-testo-1",
+      "prompt": "> Un atelier de céramique accepte de cuire des pièces dans ses locaux. Le formulaire se remplit en ligne. Seuls les clients qui l’ont déjà rempli peuvent déposer des pièces, entre 10 h et 13 h.\n\nQuelle condition doit déjà être remplie au moment du dépôt ?",
+      "options": [
+        "Avoir rempli le formulaire en ligne.",
+        "L’atelier doit avoir livré les pièces.",
+        "La cuisson doit être terminée.",
+        "Avoir visité les locaux avant 10 h."
+      ],
+      "explanation": "La dernière phrase exige que le formulaire soit déjà rempli. La plage de 10 h à 13 h correspond au dépôt."
+    },
+    {
+      "id": "diagnostico-numeri-e-algebra-2",
+      "prompt": "Factoriser $t(s+3)+3(s+3)$.",
+      "options": [
+        "$(s+3)(t+3)$",
+        "$(s+3)(t+6)$",
+        "$(s+t)(s+3)$",
+        "$(t+3)(s+6)$"
+      ],
+      "explanation": "Le facteur $s+3$ est commun aux deux termes. En le mettant en facteur, il reste $t$ et $3$, d’où $(s+3)(t+3)$."
+    },
+    {
+      "id": "diagnostico-probabilita-e-statistica-3",
+      "prompt": "Voici cinq temps d’attente en minutes. $8,4,11,3,4$. Quelle est leur médiane en minutes ?",
+      "options": [
+        "$3$",
+        "$6$",
+        "$8$",
+        "$4$"
+      ],
+      "explanation": "Par ordre croissant, les temps d’attente sont $3,4,4,8,11$. Sur cinq mesures, la troisième est la médiane, soit $4$."
+    },
+    {
+      "id": "diagnostico-ragionamento-numerico-2",
+      "prompt": "La part des réparations sous garantie passe de $40\\%$ à $30\\%$. Quelle est la baisse relative de cette proportion ?",
+      "options": [
+        "$30\\%$",
+        "$10\\%$",
+        "$25\\%$",
+        "$75\\%$"
+      ],
+      "explanation": "La différence est de $10$ points de pourcentage sur une base de $40$. La diminution relative est de $\\dfrac{10}{40}=25\\%$."
+    },
+    {
+      "id": "diagnostico-numeri-e-algebra-1",
+      "prompt": "Supposons $x<0$ et $y>0$. Quel est le signe de $\\dfrac{x-y}{xy}$ ?",
+      "options": [
+        "Négatif",
+        "Positif",
+        "Cela dépend des valeurs",
+        "Zéro"
+      ],
+      "explanation": "Soustraire le nombre positif $y$ au nombre négatif $x$ donne un numérateur négatif. Le produit $xy$ est aussi négatif, car ses facteurs sont de signes opposés. Le quotient est donc positif."
+    },
+    {
+      "id": "diagnostico-funzioni-e-geometria-2",
+      "prompt": "Deux rectangles semblables ont des aires dans le rapport $\\dfrac{25}{49}$. Le périmètre du plus grand vaut $28\\,\\mathrm{m}$. Quel est celui du plus petit ?",
+      "options": [
+        "$25\\,\\mathrm{m}$",
+        "$20\\,\\mathrm{m}$",
+        "$\\dfrac{100}{7}\\,\\mathrm{m}$",
+        "$14\\,\\mathrm{m}$"
+      ],
+      "explanation": "Le rapport des longueurs est la racine carrée du rapport des aires, soit $\\dfrac57$. Les périmètres sont des longueurs. Le plus petit vaut donc $28\\cdot\\dfrac57=20\\,\\mathrm{m}$."
+    },
+    {
+      "id": "diagnostico-ragionamento-numerico-3",
+      "prompt": "Un trajet comprend $3$ heures à la vitesse moyenne de $40\\,\\mathrm{km/h}$ et $2$ heures à la vitesse de $60\\,\\mathrm{km/h}$. Quelle est la vitesse moyenne sur l’ensemble du trajet ?",
+      "options": [
+        "$50\\,\\mathrm{km/h}$",
+        "$48\\,\\mathrm{km/h}$",
+        "$44\\,\\mathrm{km/h}$",
+        "$52\\,\\mathrm{km/h}$"
+      ],
+      "explanation": "La distance totale vaut $3\\cdot 40+2\\cdot 60=240\\,\\mathrm{km}$. En la divisant par la durée totale de $5$ heures, on obtient $48\\,\\mathrm{km/h}$."
+    },
+    {
+      "id": "diagnostico-numeri-e-algebra-3",
+      "prompt": "Quel intervalle satisfait à la fois $|x+3|\\le2$ et $x>-4$ ?",
+      "options": [
+        "$[-4,-1]$",
+        "$[-5,-1]$",
+        "$(-4,-1]$",
+        "$(-4,-1)$"
+      ],
+      "explanation": "La condition sur la valeur absolue donne $-2\\le x+3\\le2$, soit $-5\\le x\\le-1$. L’intersection avec $x>-4$ donne $(-4,-1]$."
+    },
+    {
+      "id": "diagnostico-pensiero-critico-2",
+      "prompt": "Quatre livraisons $A,B,C,D$ sont prévues du lundi au jeudi, une par jour. La livraison $B$ a lieu mercredi, $C$ précède $B$ et $D$ suit $B$. Quelle livraison a lieu jeudi ?",
+      "options": [
+        "$D$",
+        "$A$",
+        "$C$",
+        "$B$"
+      ],
+      "explanation": "Jeudi est le seul jour disponible après mercredi. La contrainte sur $D$ en fixe donc le jour, même si l’ordre de $A$ et $C$ reste indéterminé."
+    },
+    {
+      "id": "diagnostico-funzioni-e-geometria-3",
+      "prompt": "Quel angle aigu a pour tangente $\\sqrt3$ ?",
+      "options": [
+        "$75^\\circ$",
+        "$30^\\circ$",
+        "$60^\\circ$",
+        "$45^\\circ$"
+      ],
+      "explanation": "Pour $60^\\circ$, le sinus vaut $\\dfrac{\\sqrt3}{2}$ et le cosinus vaut $\\dfrac12$. La tangente vaut donc $\\sqrt3$. Elle est strictement croissante entre $0^\\circ$ et $90^\\circ$, ce qui garantit l’unicité de l’angle aigu."
+    },
+    {
+      "id": "diagnostico-comprensione-del-testo-2",
+      "prompt": "> Un petit marché réalisait l’essentiel de ses ventes le week-end. Une ouverture à l’essai le mercredi a surtout attiré la clientèle des magasins voisins, qui souhaitait de plus petits conditionnements. Le marché continuera d’ouvrir en milieu de semaine avec un assortiment adapté à ces demandes.\n\nQuelle idée résume le texte ?",
+      "options": [
+        "Le marché remplacera les ouvertures du week-end par des ouvertures du mercredi.",
+        "Le marché a réduit les ventes en éliminant les petits paquets.",
+        "L’essai a identifié des clients ayant des besoins particuliers et le marché adaptera son stock de mercredi en conséquence.",
+        "L’essai montre que les clients du week-end achètent des paquets plus petits."
+      ],
+      "explanation": "Le passage relie l’ouverture d’essai aux demandes des clients. La décision finale maintient mercredi ouverture et adapte le stock à ces demandes."
+    },
+    {
+      "id": "diagnostico-comprensione-del-testo-3",
+      "prompt": "> Le vitrage des fenêtres de la mairie a été remplacé pendant l’hiver de l’essai. La consommation de chauffage a baissé par rapport à l’hiver précédent. Le relevé indique aussi une hausse des températures extérieures et ne fournit aucune autre mesure.\n\nQuelle conclusion peut-on tirer de ce seul relevé ?",
+      "options": [
+        "Toute la baisse est due aux températures extérieures.",
+        "La consommation a diminué en hiver lorsque le vitrage et les températures extérieures ont changé.",
+        "Toute la baisse est due au nouveau vitrage.",
+        "Les températures étaient identiques au cours des deux hivers."
+      ],
+      "explanation": "Le relevé fait état de deux changements simultanés et d’une baisse de consommation. Il faudrait une autre comparaison pour isoler l’effet de chacun des deux changements."
+    },
+    {
+      "id": "diagnostico-pensiero-critico-3",
+      "prompt": "Toute demande qui suit la procédure ordinaire doit comporter au moins deux références. La demande H suit cette procédure. L’avis n’indique pas quelles pièces ont été jointes à H.\n\nAffirmation. La demande H a été déposée avec au moins deux références.",
+      "options": [
+        "Vrai",
+        "Faux",
+        "Impossible à déterminer"
+      ],
+      "explanation": "L’avis énonce une exigence sans dire si elle a été respectée. Une demande complète avec deux références et une demande déposée avec une seule référence sont toutes deux compatibles avec les faits."
+    },
+    {
+      "id": "diagnostico-pensiero-critico-1",
+      "prompt": "Tous les documents de la série R sont datés. Quelle information supplémentaire suffit à elle seule pour conclure qu’il existe au moins un document daté ?",
+      "options": [
+        "La série R a un titre.",
+        "Tous les documents datés appartiennent à la série R.",
+        "Un document d’une autre série n’est pas daté.",
+        "La série R contient au moins un document."
+      ],
+      "explanation": "Si R contient un document, la règle s’applique à lui et il est donc daté. Un titre, des renseignements sur d’autres séries ou de simples inclusions d’ensembles ne suffisent pas à établir cette existence."
+    },
+    {
+      "id": "diagnostico-funzioni-e-geometria-1",
+      "prompt": "Pour quelle valeur de la variable la fonction $f(x)=\\sqrt{6-2x}$ prend-elle la valeur $4$ ?",
+      "options": [
+        "$-5$",
+        "$-1$",
+        "$5$",
+        "$1$"
+      ],
+      "explanation": "La valeur cherchée étant positive, on peut élever les deux membres au carré pour obtenir $6-2x=16$. On en déduit $x=-5$, ce qui donne bien $16$ sous le radical."
+    }
+  ]
+}

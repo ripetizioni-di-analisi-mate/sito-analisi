@@ -33,7 +33,7 @@ const tipi: Record<string, string> = {
 const descrizioni: Record<string, string> = fr ? {
   universita: 'Mathématiques et physique', superiori: 'Mathématiques et physique',
   concorsi: 'Mathématiques et raisonnement logique', basi: 'Les bases des mathématiques et de la physique',
-  semestre: 'Semestre de sélection', test: 'TOLC et OFA',
+  semestre: 'Semestre de sélection', test: 'TOLC et OFA', video: 'Vidéos et PDF en italien',
 } : es ? {
   universita: 'Matemáticas y física', superiori: 'Matemáticas y física',
   concorsi: 'Matemáticas y razonamiento lógico', basi: 'Matemáticas y física desde el principio',
@@ -63,7 +63,7 @@ const icone: Record<string, string> = {
   test: '<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="m9 13 2 2 4-4"/>',
 };
 const tipo = tipi[gruppo] || 'test';
-const nome = tipo === 'basi' ? (fr ? 'Reprendre les bases' : es ? 'Desde cero' : de ? 'Grundlagen' : inglese ? 'From scratch' : 'Da zero')
+const nome = fr && tipo === 'video' ? 'Cours vidéo' : tipo === 'basi' ? (fr ? 'Reprendre les bases' : es ? 'Desde cero' : de ? 'Grundlagen' : inglese ? 'From scratch' : 'Da zero')
   : tipo === 'test' ? (de || es || fr ? gruppo : inglese ? 'Admission tests' : 'Test d’ingresso') : gruppo;
 ---
 <svg class="icona-percorso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><Fragment set:html={icone[tipo]} /></svg>

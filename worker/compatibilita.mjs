@@ -242,7 +242,7 @@ async function esegui(env, modello, input) {
 }
 
 const ISTRUZIONI_LETTURA = (titolo) => `Questa immagine può essere una pagina di un compito d'esame universitario oppure del programma di un corso (syllabus, elenco degli argomenti). La materia selezionata, ${titolo}, può essere sbagliata: trascrivi ciò che compare nella pagina.
-Il documento può essere in italiano, inglese, tedesco o spagnolo. Mantieni sempre la lingua originale, senza tradurre il testo.
+Il documento può essere in italiano, inglese, francese, tedesco o spagnolo. Mantieni sempre la lingua originale, senza tradurre il testo.
 Trascrivi il testo degli esercizi e delle domande oppure tutti gli argomenti e sottoargomenti del programma, nell'ordine in cui compaiono, con le formule in LaTeX tra $…$.
 Mantieni il numero di ogni esercizio, le lettere dei punti (a, b, c…) e il punteggio, se è indicato. Trascrivi anche le definizioni e le formule comuni ai sottopunti.
 Per un programma conserva titoli, elenchi, numerazione, teoremi e indicazioni sulle dimostrazioni richieste. Un programma è valido anche senza esercizi o formule. Non trasformare gli argomenti in esercizi e non aggiungere contenuti.
@@ -292,7 +292,7 @@ Catalogo (A = argomento, S = scheda di esercizi svolti con parole chiave, metodi
 ${catalogoTesto}
 
 Regole
-- Confronta per significato anche se il documento è in inglese, tedesco o spagnolo e il catalogo è in italiano. Scrivi la richiesta in breve nella lingua del documento. Mantieni invariati i codici e le etichette del formato di risposta.
+- Confronta per significato anche se il documento è in inglese, francese, tedesco o spagnolo e il catalogo è in italiano. Scrivi la richiesta in breve nella lingua del documento. Mantieni invariati i codici e le etichette del formato di risposta.
 - Prima delle richieste scrivi TIPO_DOCUMENTO|PROGRAMMA se il documento è un programma o un elenco di contenuti da studiare, altrimenti TIPO_DOCUMENTO|ESAME se contiene domande o esercizi da svolgere. L'assenza di esercizi non rende invalido un programma.
 - Per un programma, ogni argomento o sottoargomento distinto è una richiesta. Dividi le voci che elencano più contenuti, conserva i nomi e l'ordine, e numerale progressivamente 1, 2, 3… senza duplicare i titoli generali. Non inventare esercizi, domande, punteggi o dimostrazioni richieste. Ignora nomi, recapiti, CFU, ore, bibliografia, modalità d'esame e altre informazioni amministrative.
 - Per ogni voce di programma usa T e il codice T del contenuto teorico corrispondente. Usa E e un codice S o T quando la voce richiede un procedimento di calcolo. Un contenuto spiegato è coperto anche senza un esercizio identico. Il solo titolo generico del capitolo non basta se manca il contenuto specifico; conserva anche le voci fuori catalogo con codici -. Una dimostrazione serve solo se il programma la richiede esplicitamente. Per i programmi il campo punti è sempre -: numeri di capitolo, CFU e ore non sono punteggi.

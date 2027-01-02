@@ -197,7 +197,7 @@ function misuraSezioni(o,ora){
     (SELECT 1 FROM inn_risultati r WHERE r.id='auto14-'||l.proposta)
     ORDER BY l.quando DESC LIMIT 50`,Math.floor(ora/giorno)*giorno-14*giorno);
   for(const r of righe){
-    const path=new URL(r.url).pathname.replace(/^\/+|\/+$/g,'').replace(/^(en|es|de)\//,'');
+    const path=new URL(r.url).pathname.replace(/^\/+|\/+$/g,'').replace(/^(en|es|de|fr)\//,'');
     if(path&&!/^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(path))continue;
     const sezione=path||'home',d=data(r.quando),partenza=data(r.quando-14*giorno),fine=data(r.quando+14*giorno);
     const v=o.riga(`SELECT SUM(CASE WHEN giorno<? THEN n END) AS prima,SUM(CASE WHEN giorno>? THEN n END) AS dopo,

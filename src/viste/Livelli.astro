@@ -8,22 +8,22 @@ import { FASCE, sogliaLivello, PUNTI, OBIETTIVI, TRAGUARDI_FISSI, PUNTI_MATERIA_
 interface Props { lingua: Lingua }
 const { lingua } = Astro.props;
 const en = lingua === 'en';
-const de = lingua === 'de';
+const de = lingua === 'de', fr = lingua === 'fr';
 const es = lingua === 'es';
-const XP = de || en || es ? 'XP' : 'EXP';
-const num = (x: number) => x.toLocaleString(de ? 'de-DE' : es ? 'es-ES' : en ? 'en-US' : 'it-IT');
+const XP = de || en || es || fr ? 'XP' : 'EXP';
+const num = (x: number) => x.toLocaleString(fr ? "fr-FR" : de ? 'de-DE' : es ? 'es-ES' : en ? 'en-US' : 'it-IT');
 const puntiObiettivi = Object.values(OBIETTIVI).map((o) => o.punti);
 // EXP dei blocchi di 10 minuti nella prima ora di studio di fila (10, 10, 20, 30, 40, 50)
 const blocchi = Array.from({ length: 6 }, (_, b) => Array.from({ length: 10 }, (_, k) => puntiMinuto(b * 10 + k + 1)).reduce((x, y) => x + y, 0));
 const primaOra = blocchi.reduce((x, y) => x + y, 0);
 const [prima, cento, ore] = TRAGUARDI_FISSI;
-const titolo = de ? 'Stufen und Punkte' : es ? 'Niveles y puntos' : en ? 'Levels and points' : 'Livelli e punti';
+const titolo = fr ? "Niveaux et points" : de ? 'Stufen und Punkte' : es ? 'Niveles y puntos' : en ? 'Levels and points' : 'Livelli e punti';
 ---
 <Base titolo={titolo} percorso={[{ titolo }]} lingua={lingua}
-  descrizione={de ? 'So sammelst du Erfahrungspunkte (XP), erreichst die 100 Stufen und erfüllst Wochenziele und Meilensteine.' : es ? 'Cómo ganar puntos de experiencia (XP) mientras estudias, avanzar por los 100 niveles y alcanzar los objetivos semanales y los logros.' : en ? 'How you earn experience points (XP) studying on the site, the 100 levels, weekly goals and milestones.' : 'Come si guadagnano i punti esperienza (EXP) studiando sul sito, i 100 livelli, gli obiettivi della settimana e i traguardi.'}>
+  descrizione={fr ? "Découvre comment gagner des points d’expérience (XP) en étudiant sur le site, les 100 niveaux, les objectifs de la semaine et les étapes à franchir." : de ? 'So sammelst du Erfahrungspunkte (XP), erreichst die 100 Stufen und erfüllst Wochenziele und Meilensteine.' : es ? 'Cómo ganar puntos de experiencia (XP) mientras estudias, avanzar por los 100 niveles y alcanzar los objetivos semanales y los logros.' : en ? 'How you earn experience points (XP) studying on the site, the 100 levels, weekly goals and milestones.' : 'Come si guadagnano i punti esperienza (EXP) studiando sul sito, i 100 livelli, gli obiettivi della settimana e i traguardi.'}>
   <article class="pagina-livelli">
     <h1>{titolo}</h1>
-    {de ? (
+    {fr ? (<p class="sommario">Avec un compte, tu gagnes des points d’expérience (XP) en lisant les cours et les exercices et en répondant aux questions chronométrées. Tes points font monter ton niveau et restent enregistrés dans ton compte. Une réponse incorrecte rapporte zéro point.</p>) : de ? (
       <p class="sommario">Mit einem Konto sammelst du Erfahrungspunkte (XP), wenn du Theorie liest, Aufgaben bearbeitest und Fragen auf Zeit beantwortest. Deine Punkte bleiben im Konto gespeichert und du steigst damit in höhere Stufen auf. Für eine falsche Antwort gibt es keine Punkte.</p>
     ) : es ? (
       <p class="sommario">Con una cuenta, ganas puntos de experiencia (XP) al estudiar la teoría, practicar con los ejercicios y responder a las preguntas cronometradas. Tus puntos se guardan en la cuenta y te permiten subir de nivel. Las respuestas incorrectas valen cero puntos.</p>
@@ -33,25 +33,28 @@ const titolo = de ? 'Stufen und Punkte' : es ? 'Niveles y puntos' : en ? 'Levels
       <p class="sommario">Chi ha un account accumula punti esperienza (EXP) mentre studia sul sito: leggendo la teoria e gli esercizi e rispondendo alle domande a tempo. I punti fanno salire di livello e restano salvati nell’account. Una risposta sbagliata vale zero punti.</p>
     )}
 
-    <h2>{de ? 'So sammelst du Punkte' : es ? 'Cómo ganar puntos' : en ? 'How you earn points' : 'Come si guadagnano i punti'}</h2>
+    <h2>{fr ? "Comment gagner des points" : de ? 'So sammelst du Punkte' : es ? 'Cómo ganar puntos' : en ? 'How you earn points' : 'Come si guadagnano i punti'}</h2>
     <dl class="tabella-punti">
-      <div><dt>{de ? 'Richtige Antwort auf eine Frage auf Zeit' : es ? 'Respuesta correcta a una pregunta cronometrada' : en ? 'Correct answer to a timed question' : 'Risposta corretta a una domanda a tempo'}</dt><dd>{PUNTI.corretta} {XP}</dd></div>
-      <div><dt>{de ? 'Zusatzpunkte für eine richtige Antwort innerhalb der ersten Minute' : es ? 'Puntos extra por acertar en el primer minuto' : en ? 'Correct answer given within the first minute' : 'Risposta corretta data nel primo minuto'}</dt><dd>+{PUNTI.veloce} {XP}</dd></div>
-      <div><dt>{de ? 'Richtig gelöste Aufgabe mit automatisch überprüfter Antwort (einmal pro Aufgabe)' : es ? 'Ejercicio resuelto con verificación automática de la respuesta (una vez por ejercicio)' : en ? 'Exercise to do solved, with the answer checked by the site (once per exercise)' : 'Esercizio da fare risolto, con la risposta verificata dal sito (una volta per esercizio)'}</dt><dd>{PUNTI.esercizio} {XP}</dd></div>
-      <div><dt>{de ? `Für jede der ersten ${STUDIO.primiMinuti} Minuten aktiven Lernens am Stück` : es ? `Cada uno de los primeros ${STUDIO.primiMinuti} minutos consecutivos de estudio activo` : en ? `Each of the first ${STUDIO.primiMinuti} minutes of active study in a row` : `Ogni minuto dei primi ${STUDIO.primiMinuti} di studio attivo di fila`}</dt><dd>1 {XP}</dd></div>
-      <div><dt>{de ? `Danach steigt die Punktzahl pro Minute alle ${STUDIO.ogniMinuti} Minuten um einen Punkt` : es ? `Cada minuto adicional. Ganas un punto más por minuto cada ${STUDIO.ogniMinuti} minutos` : en ? `Each minute after that: one more point every ${STUDIO.ogniMinuti} minutes` : `Ogni minuto successivo: un punto in più ogni ${STUDIO.ogniMinuti} minuti`}</dt><dd>{de ? `bis zu ${STUDIO.maxMinuto}` : es ? `hasta ${STUDIO.maxMinuto}` : en ? `up to ${STUDIO.maxMinuto}` : `fino a ${STUDIO.maxMinuto}`} {XP}</dd></div>
-      <div><dt>{de ? 'Jede volle Stunde Lernen am Stück' : es ? 'Cada hora de estudio sin interrupción' : en ? 'Every hour of study in a row' : 'Ogni ora di studio di fila'}</dt><dd>+{STUDIO.premioOra} {XP}</dd></div>
-      <div><dt>{de ? `Sieg in einem der ersten ${DUELLO.premiAlGiorno} Duelle des Tages (bei einem Unentschieden je ${DUELLO.pareggio} XP)` : es ? `Victoria en uno de los primeros ${DUELLO.premiAlGiorno} duelos del día (en caso de empate, ${DUELLO.pareggio} XP para cada participante)` : en ? `Duel won (first ${DUELLO.premiAlGiorno} duels of the day; ${DUELLO.pareggio} XP each for a draw)` : <>Duello vinto (primi {DUELLO.premiAlGiorno} duelli del giorno; {DUELLO.pareggio} EXP a testa in caso di parità)</>}</dt><dd>+{DUELLO.vittoria} {XP}</dd></div>
-      <div><dt>{de ? 'Erreichtes Wochenziel' : es ? 'Objetivo semanal cumplido' : en ? 'Weekly goal completed' : 'Obiettivo della settimana completato'}</dt><dd>{Math.min(...puntiObiettivi)}–{Math.max(...puntiObiettivi)} {XP}</dd></div>
+      <div><dt>{fr ? "Bonne réponse à une question chronométrée" : de ? 'Richtige Antwort auf eine Frage auf Zeit' : es ? 'Respuesta correcta a una pregunta cronometrada' : en ? 'Correct answer to a timed question' : 'Risposta corretta a una domanda a tempo'}</dt><dd>{PUNTI.corretta} {XP}</dd></div>
+      <div><dt>{fr ? "Bonne réponse dans la première minute" : de ? 'Zusatzpunkte für eine richtige Antwort innerhalb der ersten Minute' : es ? 'Puntos extra por acertar en el primer minuto' : en ? 'Correct answer given within the first minute' : 'Risposta corretta data nel primo minuto'}</dt><dd>+{PUNTI.veloce} {XP}</dd></div>
+      <div><dt>{fr ? "Exercice résolu avec une réponse vérifiée par le site (une seule fois par exercice)" : de ? 'Richtig gelöste Aufgabe mit automatisch überprüfter Antwort (einmal pro Aufgabe)' : es ? 'Ejercicio resuelto con verificación automática de la respuesta (una vez por ejercicio)' : en ? 'Exercise to do solved, with the answer checked by the site (once per exercise)' : 'Esercizio da fare risolto, con la risposta verificata dal sito (una volta per esercizio)'}</dt><dd>{PUNTI.esercizio} {XP}</dd></div>
+      <div><dt>{fr ? `Chaque minute de travail actif pendant les ${STUDIO.primiMinuti} premières minutes consécutives` : de ? `Für jede der ersten ${STUDIO.primiMinuti} Minuten aktiven Lernens am Stück` : es ? `Cada uno de los primeros ${STUDIO.primiMinuti} minutos consecutivos de estudio activo` : en ? `Each of the first ${STUDIO.primiMinuti} minutes of active study in a row` : `Ogni minuto dei primi ${STUDIO.primiMinuti} di studio attivo di fila`}</dt><dd>1 {XP}</dd></div>
+      <div><dt>{fr ? `Ensuite, le gain par minute augmente d’un point toutes les ${STUDIO.ogniMinuti} minutes` : de ? `Danach steigt die Punktzahl pro Minute alle ${STUDIO.ogniMinuti} Minuten um einen Punkt` : es ? `Cada minuto adicional. Ganas un punto más por minuto cada ${STUDIO.ogniMinuti} minutos` : en ? `Each minute after that: one more point every ${STUDIO.ogniMinuti} minutes` : `Ogni minuto successivo: un punto in più ogni ${STUDIO.ogniMinuti} minuti`}</dt><dd>{fr ? `jusqu’à ${STUDIO.maxMinuto}` : de ? `bis zu ${STUDIO.maxMinuto}` : es ? `hasta ${STUDIO.maxMinuto}` : en ? `up to ${STUDIO.maxMinuto}` : `fino a ${STUDIO.maxMinuto}`} {XP}</dd></div>
+      <div><dt>{fr ? "Chaque heure de travail sans interruption" : de ? 'Jede volle Stunde Lernen am Stück' : es ? 'Cada hora de estudio sin interrupción' : en ? 'Every hour of study in a row' : 'Ogni ora di studio di fila'}</dt><dd>+{STUDIO.premioOra} {XP}</dd></div>
+      <div><dt>{fr ? `Duel gagné parmi les ${DUELLO.premiAlGiorno} premiers duels de la journée (${DUELLO.pareggio} XP par joueur en cas d’égalité)` : de ? `Sieg in einem der ersten ${DUELLO.premiAlGiorno} Duelle des Tages (bei einem Unentschieden je ${DUELLO.pareggio} XP)` : es ? `Victoria en uno de los primeros ${DUELLO.premiAlGiorno} duelos del día (en caso de empate, ${DUELLO.pareggio} XP para cada participante)` : en ? `Duel won (first ${DUELLO.premiAlGiorno} duels of the day; ${DUELLO.pareggio} XP each for a draw)` : <>Duello vinto (primi {DUELLO.premiAlGiorno} duelli del giorno; {DUELLO.pareggio} EXP a testa in caso di parità)</>}</dt><dd>+{DUELLO.vittoria} {XP}</dd></div>
+      <div><dt>{fr ? "Objectif de la semaine atteint" : de ? 'Erreichtes Wochenziel' : es ? 'Objetivo semanal cumplido' : en ? 'Weekly goal completed' : 'Obiettivo della settimana completato'}</dt><dd>{Math.min(...puntiObiettivi)}–{Math.max(...puntiObiettivi)} {XP}</dd></div>
     </dl>
-    <p>{de ? `Je länger du am Stück lernst, desto mehr Punkte sammelst du. In der ersten Stunde erhältst du für die sechs Zeitabschnitte von je zehn Minuten der Reihe nach ${blocchi.join(', ')} XP. Das sind zusammen ${primaOra} XP plus ${STUDIO.premioOra} XP für die volle Stunde. Danach bekommst du alle zehn Minuten ${10 * STUDIO.maxMinuto} XP. Nach einer Lernpause von ${STUDIO.pausaMinuti} Minuten beginnt die Zählung wieder bei 1 XP pro Minute. Es gibt keine Tageshöchstgrenze.` : es
+    <p>{fr ? `Plus tu étudies longtemps sans pause, plus tu gagnes de points. Au cours de la première heure, les six tranches de dix minutes rapportent successivement ${blocchi.join(', ')} XP, soit ${primaOra} XP au total, auxquels s’ajoute un bonus de ${STUDIO.premioOra} XP pour l’heure complète. Ensuite, chaque tranche de dix minutes rapporte ${10 * STUDIO.maxMinuto} XP. Après ${STUDIO.pausaMinuti} minutes de pause, le compteur repart à 1 XP par minute. Il n’y a pas de limite quotidienne.` : de ? `Je länger du am Stück lernst, desto mehr Punkte sammelst du. In der ersten Stunde erhältst du für die sechs Zeitabschnitte von je zehn Minuten der Reihe nach ${blocchi.join(', ')} XP. Das sind zusammen ${primaOra} XP plus ${STUDIO.premioOra} XP für die volle Stunde. Danach bekommst du alle zehn Minuten ${10 * STUDIO.maxMinuto} XP. Nach einer Lernpause von ${STUDIO.pausaMinuti} Minuten beginnt die Zählung wieder bei 1 XP pro Minute. Es gibt keine Tageshöchstgrenze.` : es
       ? `Cuanto más tiempo estudies seguido, más puntos ganas. Durante la primera hora, cada bloque de diez minutos suma, por orden, ${blocchi.join(', ')} XP. En total son ${primaOra} XP, más ${STUDIO.premioOra} XP por completar la hora. A partir de entonces, cada diez minutos ganas ${10 * STUDIO.maxMinuto} XP. Tras ${STUDIO.pausaMinuti} minutos sin estudiar, vuelves a ganar 1 XP por minuto. No hay límite diario.`
       : en ? `Study in a row is worth more and more: in an hour the blocks of ten minutes are worth ${blocchi.join(', ')} XP, that is ${primaOra} XP, plus the ${STUDIO.premioOra} XP reward for the hour. From then on every ten minutes are worth ${10 * STUDIO.maxMinuto} XP. After ${STUDIO.pausaMinuti} minutes without study the count starts again from 1 XP per minute. There is no daily limit.`
       : `Lo studio di fila vale sempre di più: in un'ora i blocchi da dieci minuti valgono ${blocchi.join(', ')} EXP, cioè ${primaOra} EXP, più il premio di ${STUDIO.premioOra} EXP per l'ora. Da lì in avanti ogni dieci minuti valgono ${10 * STUDIO.maxMinuto} EXP. Dopo ${STUDIO.pausaMinuti} minuti senza studio il conteggio riparte da 1 EXP al minuto. Non c'è un limite giornaliero.`}</p>
-    <p>{de ? 'Du hast für jede Frage zwei Minuten Zeit. Sobald du deine Antwort bestätigst, siehst du die ausführliche Erklärung und die dafür erhaltenen Punkte. Am Ende der Sitzung zeigt dir die Übersicht, wie lange du aktiv gelernt hast, wie viele Antworten richtig waren und wie viele Punkte du gesammelt hast.' : es ? 'Tienes dos minutos para responder a cada pregunta. Al confirmar la respuesta, verás la explicación completa y los puntos obtenidos. Al terminar la sesión, el resumen muestra el tiempo de estudio activo, los aciertos y los puntos que has ganado.' : en ? 'Each question has two minutes. As soon as you confirm the answer, the full explanation appears with the points earned. When you end the session, the summary shows the active study time, the correct answers and the points earned.' : 'Ogni domanda ha due minuti di tempo. Dopo la conferma della risposta compare subito la spiegazione completa, con i punti ottenuti. Quando si termina la sessione, il riepilogo mostra il tempo di studio attivo, le risposte corrette e i punti guadagnati.'}</p>
+    <p>{fr ? "Tu as deux minutes par question. Dès que tu valides ta réponse, l’explication complète et les points gagnés s’affichent. À la fin de la séance, le bilan indique ton temps de travail actif, tes bonnes réponses et les points gagnés." : de ? 'Du hast für jede Frage zwei Minuten Zeit. Sobald du deine Antwort bestätigst, siehst du die ausführliche Erklärung und die dafür erhaltenen Punkte. Am Ende der Sitzung zeigt dir die Übersicht, wie lange du aktiv gelernt hast, wie viele Antworten richtig waren und wie viele Punkte du gesammelt hast.' : es ? 'Tienes dos minutos para responder a cada pregunta. Al confirmar la respuesta, verás la explicación completa y los puntos obtenidos. Al terminar la sesión, el resumen muestra el tiempo de estudio activo, los aciertos y los puntos que has ganado.' : en ? 'Each question has two minutes. As soon as you confirm the answer, the full explanation appears with the points earned. When you end the session, the summary shows the active study time, the correct answers and the points earned.' : 'Ogni domanda ha due minuti di tempo. Dopo la conferma della risposta compare subito la spiegazione completa, con i punti ottenuti. Quando si termina la sessione, il riepilogo mostra il tempo di studio attivo, le risposte corrette e i punti guadagnati.'}</p>
 
-    <h2>{de ? 'Was als aktive Lernzeit zählt' : es ? 'Qué cuenta como estudio activo' : en ? 'Points only for those who are studying' : 'Punti solo a chi sta studiando'}</h2>
-    {de ? (
+    <h2>{fr ? "Des points pour le travail actif" : de ? 'Was als aktive Lernzeit zählt' : es ? 'Qué cuenta como estudio activo' : en ? 'Points only for those who are studying' : 'Punti solo a chi sta studiando'}</h2>
+    {fr ? (<>
+        <p>Le temps de travail est compté uniquement quand tu consultes au premier plan une page de cours, d’exercices corrigés, d’exercices à faire ou de questions chronométrées et que tu fais défiler le texte, touches l’écran ou ouvres une solution. Après deux minutes d’inactivité, le compteur s’arrête. Il repart à ta prochaine action. Une page ouverte dans un autre onglet ne te rapporte pas de temps de travail.</p>
+        <p>Si tu as déjà répondu correctement à une question au cours des {PUNTI.giorniDimezzati} derniers jours, elle te rapporte la moitié des points. Le site vérifie les réponses côté serveur.</p>
+      </>) : de ? (
       <>
         <p>Die Lernzeit zählt, solange du im Vordergrund eine Seite mit Theorie, gelösten Aufgaben, Übungsaufgaben oder Fragen auf Zeit nutzt. Dazu gehört zum Beispiel, dass du im Text scrollst, den Bildschirm antippst oder eine Lösung öffnest. Nach zwei Minuten ohne Aktivität pausiert die Zählung bis zur nächsten Aktion. Tabs im Hintergrund sammeln keine Lernzeit.</p>
         <p>Hast du eine Frage in den letzten {PUNTI.giorniDimezzati} Tagen schon einmal richtig beantwortet, bekommst du dafür die Hälfte der Punkte. Der Server prüft deine Antworten.</p>
@@ -73,8 +76,8 @@ const titolo = de ? 'Stufen und Punkte' : es ? 'Niveles y puntos' : en ? 'Levels
       </>
     )}
 
-    <h2>{de ? 'Die Stufen' : es ? 'Los niveles' : en ? 'The levels' : 'I livelli'}</h2>
-    {de ? (
+    <h2>{fr ? "Les niveaux" : de ? 'Die Stufen' : es ? 'Los niveles' : en ? 'The levels' : 'I livelli'}</h2>
+    {fr ? (<p>Il y a 100 niveaux. Pour passer du niveau <i>n</i> au niveau <i>n</i> + 1, il te faut 60 + 10 · (<i>n</i> − 1) XP. Le premier passage demande 60 XP, puis chaque niveau exige 10 XP de plus. Tous les dix niveaux, ton titre change et ton blason passe à une matière plus précieuse, du bronze au diamant. Chaque titre comporte trois grades, I, II et III, à raison d’un grade tous les trois niveaux. Ton blason gagne un chevron à chaque grade.</p>) : de ? (
       <p>Es gibt 100 Stufen. Für den Aufstieg von Stufe <i>n</i> zu Stufe <i>n</i> + 1 benötigst du 60 + 10 · (<i>n</i> − 1) XP. Für den ersten Aufstieg sind es 60 XP, für jeden weiteren 10 XP mehr. Alle zehn Stufen ändern sich dein Titel und das Material deines Wappens, von Bronze bis Diamant. Jeder Titel umfasst drei Grade, I, II und III. Mit jedem Grad erhält das Wappen einen weiteren Winkel.</p>
     ) : es ? (
       <p>Hay 100 niveles. Para pasar del nivel <i>n</i> al nivel <i>n</i> + 1 necesitas 60 + 10 · (<i>n</i> − 1) XP. Para el primer ascenso necesitas 60 XP y para cada ascenso posterior, 10 XP más. Cada diez niveles cambia el título y el material del escudo, del bronce al diamante. Cada título tiene tres grados, I, II y III. Al subir de grado, el escudo gana un galón.</p>
@@ -88,12 +91,12 @@ const titolo = de ? 'Stufen und Punkte' : es ? 'Niveles y puntos' : en ? 'Levels
         const gradi = [[f.da, f.da + 2], [f.da + 3, f.da + 5], [f.da + 6, f.a]];
         return (
           <li>
-            <strong>{de ? f.nomeDe : es ? f.nomeEs : en ? f.nomeEn : f.nome} · {de ? RANGHI[i].de : es ? RANGHI[i].es : en ? RANGHI[i].en : RANGHI[i].it}</strong>
-            <em>{de ? f.fraseDe : es ? f.fraseEs : en ? f.fraseEn : f.frase}</em>
-            <span>{de ? `ab ${num(sogliaLivello(f.da))} XP` : es ? `desde ${num(sogliaLivello(f.da))} XP` : en ? `from ${num(sogliaLivello(f.da))} XP` : `da ${num(sogliaLivello(f.da))} EXP`}</span>
+            <strong>{fr ? f.nomeFr : de ? f.nomeDe : es ? f.nomeEs : en ? f.nomeEn : f.nome} · {fr ? RANGHI[i].fr : de ? RANGHI[i].de : es ? RANGHI[i].es : en ? RANGHI[i].en : RANGHI[i].it}</strong>
+            <em>{fr ? f.fraseFr : de ? f.fraseDe : es ? f.fraseEs : en ? f.fraseEn : f.frase}</em>
+            <span>{fr ? `à partir de ${num(sogliaLivello(f.da))} XP` : de ? `ab ${num(sogliaLivello(f.da))} XP` : es ? `desde ${num(sogliaLivello(f.da))} XP` : en ? `from ${num(sogliaLivello(f.da))} XP` : `da ${num(sogliaLivello(f.da))} EXP`}</span>
             <span class="gradi-fascia">
               {gradi.map(([da, a], g) => (
-                <span class="grado-fascia"><span class="fascia-stemma" set:html={stemmaSVG(i + 1, { perc: 100, id: `r${i}g${g}`, grado: g + 1 })} /><b>{ROMANI[g]}</b><small>{de ? `Stufen ${da}–${a}` : es ? `niveles ${da}–${a}` : en ? `levels ${da}–${a}` : `livelli ${da}–${a}`}</small></span>
+                <span class="grado-fascia"><span class="fascia-stemma" set:html={stemmaSVG(i + 1, { perc: 100, id: `r${i}g${g}`, grado: g + 1 })} /><b>{ROMANI[g]}</b><small>{fr ? `niveaux ${da} à ${a}` : de ? `Stufen ${da}–${a}` : es ? `niveles ${da}–${a}` : en ? `levels ${da}–${a}` : `livelli ${da}–${a}`}</small></span>
               ))}
             </span>
           </li>
@@ -101,8 +104,12 @@ const titolo = de ? 'Stufen und Punkte' : es ? 'Niveles y puntos' : en ? 'Levels
       })}
     </ul>
 
-    <h2>{de ? 'Ziele und Meilensteine' : es ? 'Objetivos y logros' : en ? 'Goals and milestones' : 'Obiettivi e traguardi'}</h2>
-    {de ? (
+    <h2>{fr ? "Objectifs et étapes" : de ? 'Ziele und Meilensteine' : es ? 'Objetivos y logros' : en ? 'Goals and milestones' : 'Obiettivi e traguardi'}</h2>
+    {fr ? (<>
+        <p>Chaque lundi, tu reçois trois objectifs à atteindre dans la semaine sur les thèmes que tu étudies. Dès que tu atteins un objectif, les points correspondants s’ajoutent à ton total.</p>
+        <p>Les étapes franchies restent enregistrées dans ton compte et te rapportent aussi des points. Tu gagnes {prima.punti} XP pour ta première bonne réponse, {cento.punti} XP après cent bonnes réponses et {ore.punti} XP après dix heures de travail. Tu gagnes {PUNTI_MATERIA_COMPLETA} XP quand tu as travaillé au moins une fois chaque chapitre d’une matière.</p>
+        <p>Tous les dix niveaux, tu franchis une étape qui te rapporte 5 XP par niveau atteint. Tu gagnes ainsi 50 XP au niveau 10, 100 XP au niveau 20, et ainsi de suite jusqu’à 500 XP au niveau 100.</p>
+      </>) : de ? (
       <>
         <p>Jeden Montag erhältst du drei Wochenziele zu den Themen, an denen du gerade arbeitest. Sobald du ein Ziel erreichst, werden dir die Punkte gutgeschrieben.</p>
         <p>Meilensteine bleiben in deinem Konto gespeichert und bringen ebenfalls Punkte. Für die erste richtige Antwort erhältst du {prima.punti} XP, für hundert richtige Antworten {cento.punti} XP und für zehn Stunden Lernzeit {ore.punti} XP. Hast du jedes Thema eines Fachs mindestens einmal bearbeitet, bekommst du {PUNTI_MATERIA_COMPLETA} XP.</p>
@@ -125,6 +132,6 @@ const titolo = de ? 'Stufen und Punkte' : es ? 'Niveles y puntos' : en ? 'Levels
         <p>I traguardi restano nell’account e danno anch’essi punti: la prima risposta corretta {prima.punti} EXP, cento risposte corrette {cento.punti} EXP, dieci ore di studio {ore.punti} EXP, ogni argomento di una materia provato almeno una volta {PUNTI_MATERIA_COMPLETA} EXP. Ogni dieci livelli si ottiene un traguardo che vale 5 EXP per livello raggiunto: 50 EXP al livello 10, 100 al livello 20, fino a 500 al livello 100.</p>
       </>
     )}
-    <p class="ingresso-azioni"><a class="bottone-primario" href={link(lingua, '/account') + '#percorso'}>{de ? 'Dein Lernfortschritt' : es ? 'Tu progreso' : en ? 'Your progress' : 'Il tuo percorso'}</a></p>
+    <p class="ingresso-azioni"><a class="bottone-primario" href={link(lingua, '/account') + '#percorso'}>{fr ? "Ta progression" : de ? 'Dein Lernfortschritt' : es ? 'Tu progreso' : en ? 'Your progress' : 'Il tuo percorso'}</a></p>
   </article>
 </Base>

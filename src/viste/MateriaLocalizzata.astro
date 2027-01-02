@@ -77,7 +77,7 @@ const capitoli = m.argomenti.map((a) => {
         En español hay {a.traduzione.svolti.length} fichas resueltas y {a.traduzione.esercizi.length} ejercicios para practicar. En italiano e inglés encontrarás más ejercicios.
       </p>}
       {a.altre.length > 0 && <details>
-        <summary>{a.locali.length ? testo.altreLingue : `${testo.disponibles} ${new Intl.ListFormat(lingua).format(a.altre.map((l) => lingua === 'de' ? l.nome : l.nome.toLocaleLowerCase(lingua)))}`}</summary>
+        <summary>{a.locali.length ? testo.altreLingue : `${testo.disponibles} ${new Intl.ListFormat(lingua).format(a.altre.map((l) => lingua === 'fr' ? l.nome : lingua === 'de' ? l.nome : l.nome.toLocaleLowerCase(lingua)))}`}</summary>
         {a.altre.map(({ nome, risorse }) => <div class="lingua-capitolo">
           <p>{nome}</p>
           <ul class="risorse-capitolo">

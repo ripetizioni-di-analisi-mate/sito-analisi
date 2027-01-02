@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { materiaL } from '../../../i18n';
+import { FORMULARI_FR } from '../../../data/formulari';
+
+const voci = (await getCollection('formulari_fr'))
+  .filter((v) => FORMULARI_FR.includes(v.id))
+  .sort((a, b) => FORMULARI_FR.indexOf(a.id) - FORMULARI_FR.indexOf(b.id));
+---
+<Base titolo="Formulaires gratuits en PDF" descrizione="Retrouve les formules et leurs conditions d’application. Avec un compte gratuit, tu peux consulter tous les formulaires en entier et les télécharger en PDF." lingua="fr" percorso={[{ titolo: 'Formulaires' }]}>
+  <p class="sopratitolo">Gratuit</p>
+  <h1>Formulaires</h1>
+  <p class="sommario">Retrouve les formules et leurs conditions d’application dans l’ordre du programme d’examen. Les premières sections sont en libre accès. Un compte gratuit te permet de consulter tous les formulaires en entier et de télécharger les PDF.</p>
+  <ul class="griglia-materie">
+    {voci.map((v) => {
+      const m = materiaL('fr', v.id);
+      return (
+        <li style={`--accento: ${m.colore}`}>
+          <a href={`/fr/formulari/${v.id}`}>
+            <h3>{v.data.titolo}</h3>
+            <p>{v.data.sommario}</p>
+            <span class="conteggio">Gratuit · PDF avec un compte</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</Base>

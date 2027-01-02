@@ -30,19 +30,26 @@ async function moduloTs(file, sostituzioni = []) {
 }
 const PREZZI = readFileSync(join(RADICE, 'src/data/prezzi.json'), 'utf8');
 const { MATERIE } = await moduloTs('src/data/materie.ts', [[/^import PREZZI from '\.\/prezzi\.json';$/m, `const PREZZI = ${PREZZI};`]]);
+const { MATERIE_FR, ARGOMENTI_FR } = await moduloTs('src/data/materie-fr.ts');
 const { MATERIE_EN } = await moduloTs('src/data/materie-en.ts');
 // Materie nella lingua data, come materieL in src/i18n.ts: in inglese i nomi di materie-en.ts, se ci sono.
 function materiaL(lingua, slug) {
   const m = MATERIE.find((x) => x.slug === slug);
+  if (m && lingua === 'fr' && MATERIE_FR[slug]) {
+    const [titolo] = MATERIE_FR[slug];
+    return { ...m, titolo, breve: titolo, argomenti: m.argomenti.map((a) => ({
+      ...a, titolo: ARGOMENTI_FR[slug + '/' + a.slug] ?? ARGOMENTI_FR[a.slug] ?? a.titolo,
+    })) };
+  }
   const e = lingua === 'en' ? MATERIE_EN[slug] : null;
   if (!m || !e) return m;
   return { ...m, titolo: e.titolo, breve: e.breve, argomenti: m.argomenti.map((a) => ({ ...a, ...(e.argomenti[a.slug] ?? {}) })) };
 }
-// Dall'indirizzo /og/[en/]<materia>[/<argomento>/<sezione>].png ai testi dell'immagine.
+// Dall'indirizzo /og/[en/|fr/]<materia>[/<argomento>/<sezione>].png ai testi dell'immagine.
 function datiDi(percorso) {
-  const m = percorso.match(/^\/og\/(en\/)?([a-z0-9-]+)(?:\/([a-z0-9-]+)\/([a-z-]+))?\.png$/);
+  const m = percorso.match(/^\/og\/((?:en|fr)\/)?([a-z0-9-]+)(?:\/([a-z0-9-]+)\/([a-z-]+))?\.png$/);
   if (!m) return null;
-  const lingua = m[1] ? 'en' : 'it';
+  const lingua = m[1] ? m[1].slice(0, -1) : 'it';
   const materia = materiaL(lingua, m[2]);
   if (!materia) return null;
   const titoloArgomento = m[3] ? materia.argomenti.find((a) => a.slug === m[3])?.titolo : undefined;

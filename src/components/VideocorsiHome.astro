@@ -5,38 +5,39 @@
 import { link, materieL, type Lingua } from '../i18n';
 import { VIDEOCORSI, oreTotali, prezzoSeparato } from '../data/videocorsi';
 import { videocorsoDe } from '../data/videocorsi-de';
+import { videocorsoFr } from '../data/videocorsi-fr';
 import { videocorsoEs } from '../data/videocorsi-es';
 import { videocorsoEn } from '../data/videocorsi-en';
-interface Props { lingua: Exclude<Lingua, 'fr'> }
+interface Props { lingua: Lingua }
 const { lingua } = Astro.props;
 const materie = materieL(lingua);
 const nome = (s: string) => materie.find((m) => m.slug === s)?.breve ?? s;
-const testo = (it: string, en: string, es: string, de: string) => ({ it, en, es, de })[lingua];
+const testo = (it: string, en: string, es: string, de: string, fr: string) => ({ it, en, es, de, fr })[lingua];
 const breveTitolo = (v: (typeof VIDEOCORSI)[number]) => lingua === 'it'
   ? v.titolo.replace(/^Videocorso di /, '')
   : lingua === 'de' && v.slug === 'matematica-generale' ? 'Wirtschafts\u00admathematik'
-    : ({ en: videocorsoEn, es: videocorsoEs, de: videocorsoDe })[lingua](v).breve;
+    : ({ en: videocorsoEn, es: videocorsoEs, de: videocorsoDe, fr: videocorsoFr })[lingua](v).breve;
 const play = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.2" fill="currentColor"/><path d="M8.2 6.4v7.2l5.6-3.6z" fill="#fff"/></svg>';
 ---
   <section class="vh vh-b" aria-labelledby="vh-b-titolo">
     <div class="vh-b-testa">
-      <h2 id="vh-b-titolo"><span class="vh-b-icona" set:html={play} /><span>{testo('Videocorsi di Carmine', 'Carmine’s video courses', 'Cursos en vídeo de Carmine', 'Carmines Videokurse')}<small>{testo('video e PDF di ogni lezione', 'Videos and PDFs in Italian', 'Vídeos y PDF en italiano', 'Videos und PDFs auf Italienisch')}</small></span></h2>
-      <a href={link(lingua, '/videocorsi')}>{testo('Come funzionano', 'How it works', 'Cómo funcionan', 'So geht’s')}</a>
+      <h2 id="vh-b-titolo"><span class="vh-b-icona" set:html={play} /><span>{testo('Videocorsi di Carmine', 'Carmine’s video courses', 'Cursos en vídeo de Carmine', 'Carmines Videokurse', "Les cours vidéo de Carmine")}<small>{testo('video e PDF di ogni lezione', 'Videos and PDFs in Italian', 'Vídeos y PDF en italiano', 'Videos und PDFs auf Italienisch', "Vidéos et PDF en italien")}</small></span></h2>
+      <a href={link(lingua, '/videocorsi')}>{testo('Come funzionano', 'How it works', 'Cómo funcionan', 'So geht’s', "Comment ça marche")}</a>
     </div>
     <ul class="vh-b-righe">
       {VIDEOCORSI.slice().sort((a, b) => Number(!!a.pacchettoDi) - Number(!!b.pacchettoDi)).map((v) => (
         <li style={`--vc: ${v.colore}`} data-video={v.slug}>
           <a href={link(lingua, '/videocorsi/' + v.slug)}>
-            <span class="vh-b-nome">{breveTitolo(v)}{v.pacchettoDi && <em>{testo('insieme', 'bundle', 'paquete', 'Paket')}</em>}</span>
-            <span class="vh-b-dati">{v.lezioni} {testo('lezioni · circa', 'lessons · about', 'clases · unas', 'Lektionen · ca.')} {oreTotali(v)} {testo('ore', 'hours', 'horas', 'Stunden')}</span>
+            <span class="vh-b-nome">{breveTitolo(v)}{v.pacchettoDi && <em>{testo('insieme', 'bundle', 'paquete', 'Paket', "pack")}</em>}</span>
+            <span class="vh-b-dati">{v.lezioni} {testo('lezioni · circa', 'lessons · about', 'clases · unas', 'Lektionen · ca.', "séances · environ")} {oreTotali(v)} {testo('ore', 'hours', 'horas', 'Stunden', "heures")}</span>
             <span class="vh-b-incl">{v.sblocca.map((s) => <span>{nome(s)}</span>)}</span>
-            <span class="vh-b-prezzo">{v.prezzo} €{v.pacchettoDi && <small>{testo('invece di', 'instead of', 'en lugar de', 'statt')} {prezzoSeparato(v)} €</small>}</span>
+            <span class="vh-b-prezzo">{v.prezzo} €{v.pacchettoDi && <small>{testo('invece di', 'instead of', 'en lugar de', 'statt', "au lieu de")} {prezzoSeparato(v)} €</small>}</span>
             <span class="vh-b-freccia" aria-hidden="true">›</span>
           </a>
         </li>
       ))}
     </ul>
-    <p class="vh-b-nota">{testo('Con ogni videocorso le materie indicate si sbloccano sul sito.', 'Each video course unlocks the subjects listed alongside it on this site.', 'Cada curso en vídeo desbloquea las asignaturas indicadas en la web.', 'Jeder Videokurs schaltet die angegebenen Fächer auf der Website frei.')}</p>
+    <p class="vh-b-nota">{testo('Con ogni videocorso le materie indicate si sbloccano sul sito.', 'Each video course unlocks the subjects listed alongside it on this site.', 'Cada curso en vídeo desbloquea las asignaturas indicadas en la web.', 'Jeder Videokurs schaltet die angegebenen Fächer auf der Website frei.', "Chaque cours vidéo débloque également les matières indiquées à côté sur ce site.")}</p>
   </section>
 
 <style>

@@ -11,7 +11,7 @@ for(const p of globSync('strumenti/eserciziario/corsi/*/inglese.mjs')){
  test(p+' · alternativa corretta e spiegazione in tutte le lingue',async()=>{
   const modulo=(await import('../'+p)).default
   const chiavi=sorgente.split('\n').filter(s=>/\[[^\[\]]+\/[^\[\]]+\/[^\[\]]+\]/.test(s))
-  for(const l of ['it','en','es','de']){
+  for(const l of ['it','en','es','de','fr']){
    let n=0
    const lettere=new Set()
    const controlla=(testo,esito,soluzione)=>{

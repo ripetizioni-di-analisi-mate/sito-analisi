@@ -4,7 +4,7 @@ import { sezioneTest, testiTest } from '../data/test-lingue.mjs';
 import { link } from '../i18n';
 
 interface Props {
-  lingua: 'it' | 'en' | 'es' | 'de';
+  lingua: 'it' | 'en' | 'es' | 'de' | 'fr';
   materia: keyof typeof TOLC;
   capitoli: number;
   domande: number;
@@ -17,61 +17,61 @@ const t = testiTest(lingua);
 const inglese = conf.sezioni.find((s) => s.slug === 'inglese')!;
 const matematica = TOLC.tiec.sezioni.find((s) => s.slug === 'matematica')!;
 const logica = TOLC.tiec.sezioni.find((s) => s.slug === 'logica')!;
-const intestazione = t(`Come funziona il ${conf.nome}`, `How the ${conf.nome} works`, `Cómo funciona el ${conf.nome}`, `So läuft der ${conf.nome} ab`);
+const intestazione = t(`Come funziona il ${conf.nome}`, `How the ${conf.nome} works`, `Cómo funciona el ${conf.nome}`, `So läuft der ${conf.nome} ab`, `Déroulement du ${conf.nome}`);
 const istruzioni = t(
   tiec ? 'Studia un capitolo, prova i quiz, poi fai la prova completa come il giorno del test.' : 'Studia un argomento, prova i quiz, poi mettiti alla prova con i tempi del test.',
   'Study a topic, practice with the questions, then take a full timed mock test.',
   'Estudia un tema, practica con las preguntas y haz un simulacro completo con tiempo limitado.',
-  'Bearbeite ein Kapitel, übe mit den Fragen und mache anschließend einen vollständigen Probetest mit Zeitlimit.',
+  'Bearbeite ein Kapitel, übe mit den Fragen und mache anschließend einen vollständigen Probetest mit Zeitlimit.', "Étudie un chapitre, entraîne-toi avec les questions, puis passe un test blanc complet et chronométré.",
 );
 const conteggi = t(
   `${capitoli} capitoli · ${domande} quiz · ${schede} schede svolte`,
   `${capitoli} topics · ${domande} questions · ${schede} sheets of worked examples`,
   `${capitoli} temas · ${domande} preguntas · ${schede} fichas de ejercicios resueltos`,
-  `${capitoli} Kapitel · ${domande} Fragen · ${schede} Aufgabenblätter mit Lösungen`,
+  `${capitoli} Kapitel · ${domande} Fragen · ${schede} Aufgabenblätter mit Lösungen`, `${capitoli} chapitres · ${domande} questions · ${schede} fiches d’exercices corrigés`,
 );
 const durata = t(
   `${conf.quesiti} quesiti in ${conf.minuti} minuti`, `${conf.quesiti} questions in ${conf.minuti} minutes`,
-  `${conf.quesiti} preguntas en ${conf.minuti} minutos`, `${conf.quesiti} Fragen in ${conf.minuti} Minuten`,
+  `${conf.quesiti} preguntas en ${conf.minuti} minutos`, `${conf.quesiti} Fragen in ${conf.minuti} Minuten`, `${conf.quesiti} questions en ${conf.minuti} minutes`,
 );
 const regole = tiec ? t(
   `4 risposte per quesito. Per l’idoneità servono almeno ${logica.soglia} risposte esatte in Logica, Comprensione e Inglese e almeno ${matematica.soglia} in Matematica. Con meno di ${matematica.vpi} esatte in Matematica la Cattolica assegna un OFA.`,
   `Four options per question. You need at least ${logica.soglia} correct answers in each of logic, reading comprehension and English, and ${matematica.soglia} in mathematics. Fewer than ${matematica.vpi} correct answers in mathematics means an additional study requirement (OFA) at Cattolica.`,
   `Cuatro opciones por pregunta. Para aprobar necesitas al menos ${logica.soglia} aciertos en cada una de las secciones de lógica, comprensión e inglés, y ${matematica.soglia} en matemáticas. Con menos de ${matematica.vpi} aciertos en matemáticas, la Cattolica exige formación complementaria (OFA).`,
-  `Vier Antwortmöglichkeiten pro Frage. Zum Bestehen brauchst du in Logik, Textverständnis und Englisch jeweils mindestens ${logica.soglia} richtige Antworten und in Mathematik mindestens ${matematica.soglia}. Bei weniger als ${matematica.vpi} richtigen Antworten in Mathematik verlangt die Cattolica eine zusätzliche Studienleistung (OFA).`,
+  `Vier Antwortmöglichkeiten pro Frage. Zum Bestehen brauchst du in Logik, Textverständnis und Englisch jeweils mindestens ${logica.soglia} richtige Antworten und in Mathematik mindestens ${matematica.soglia}. Bei weniger als ${matematica.vpi} richtigen Antworten in Mathematik verlangt die Cattolica eine zusätzliche Studienleistung (OFA).`, `Quatre choix par question. Il faut au moins ${logica.soglia} bonnes réponses dans chacune des sections de logique, de compréhension écrite et d’anglais, et ${matematica.soglia} en mathématiques. À la Cattolica, moins de ${matematica.vpi} bonnes réponses en mathématiques entraînent une obligation de formation complémentaire (OFA).`,
 ) : t(
   `+1 corretta, −0,25 errata, 0 omessa. Inglese separato con ${inglese.numero} quesiti in ${inglese.minuti} minuti, senza penalità.`,
   `One point for a correct answer, −0.25 for an incorrect answer and 0 for a blank. The separate English section has ${inglese.numero} questions in ${inglese.minuti} minutes and no penalty for wrong answers.`,
   `Un punto por acierto, −0,25 por error y 0 por pregunta en blanco. La sección de inglés se puntúa por separado, con ${inglese.numero} preguntas en ${inglese.minuti} minutos y sin penalización.`,
-  `Für eine richtige Antwort gibt es 1 Punkt, für eine falsche −0,25 Punkte und für eine ausgelassene Frage 0 Punkte. Englisch wird gesondert bewertet und umfasst ${inglese.numero} Fragen in ${inglese.minuti} Minuten ohne Punktabzug.`,
+  `Für eine richtige Antwort gibt es 1 Punkt, für eine falsche −0,25 Punkte und für eine ausgelassene Frage 0 Punkte. Englisch wird gesondert bewertet und umfasst ${inglese.numero} Fragen in ${inglese.minuti} Minuten ohne Punktabzug.`, `Une bonne réponse vaut un point, une mauvaise réponse −0,25 point et une question sans réponse 0 point. La section d’anglais, distincte, comporte ${inglese.numero} questions en ${inglese.minuti} minutes, sans pénalité en cas d’erreur.`,
 );
-const simulazione = t(`Simulazione ${conf.nome}`, `${conf.nome} mock test`, `Simulacro del ${conf.nome}`, `Probetest für den ${conf.nome}`);
+const simulazione = t(`Simulazione ${conf.nome}`, `${conf.nome} mock test`, `Simulacro del ${conf.nome}`, `Probetest für den ${conf.nome}`, `Test blanc ${conf.nome}`);
 const fonte = tiec
-  ? t('Struttura e soglie della Cattolica', 'Cattolica test format and minimum scores', 'Estructura y mínimos de la Cattolica', 'Testaufbau und Mindestpunktzahlen der Cattolica')
-  : t('Struttura e programma CISIA', 'CISIA test format and syllabus', 'Estructura y temario del CISIA', 'Testaufbau und Themenkatalog des CISIA');
+  ? t('Struttura e soglie della Cattolica', 'Cattolica test format and minimum scores', 'Estructura y mínimos de la Cattolica', 'Testaufbau und Mindestpunktzahlen der Cattolica', "Format du test de la Cattolica et scores minimums")
+  : t('Struttura e programma CISIA', 'CISIA test format and syllabus', 'Estructura y temario del CISIA', 'Testaufbau und Themenkatalog des CISIA', "Format et programme du test CISIA");
 const nota = tiec ? t(
   'Quesiti originali di allenamento con spiegazioni, sul programma pubblicato dalla Cattolica. Preparazione indipendente. Le prove proposte non sono quesiti ufficiali dell’Università Cattolica. Il punteggio di ammissione comprende anche voti scolastici e certificazioni. Controlla il bando del tuo corso.',
   'These independent practice questions are based on the Università Cattolica syllabus. Admission scores also take school grades and certificates into account. Check the admission notice for your degree.',
   'Preguntas originales de práctica basadas en el temario de la Università Cattolica, sin carácter oficial. Las notas escolares y las certificaciones también cuentan para la admisión. Consulta la convocatoria de tu grado.',
-  'Diese Übungsfragen mit Erklärungen wurden unabhängig von der Università Cattolica nach ihrem veröffentlichten Themenkatalog erstellt. Für die Zulassung zählen auch Schulnoten und Zertifikate. Prüfe die Ausschreibung deines Studiengangs.',
+  'Diese Übungsfragen mit Erklärungen wurden unabhängig von der Università Cattolica nach ihrem veröffentlichten Themenkatalog erstellt. Für die Zulassung zählen auch Schulnoten und Zertifikate. Prüfe die Ausschreibung deines Studiengangs.', "Ces questions d’entraînement indépendantes s’appuient sur le programme de l’Università Cattolica. Les notes scolaires et les certificats comptent aussi dans le score d’admission. Consulte l’avis d’admission de ta formation.",
 ) : t(
   'Prima raccolta di allenamento con quesiti originali e spiegazioni. Preparazione indipendente. Le prove proposte non sono test ufficiali CISIA. Controlla il bando del tuo ateneo per il test richiesto e le soglie di ammissione.',
   'These original practice questions and explanations are independent of CISIA. Check which test and minimum scores your university requires.',
   'Preguntas originales de práctica con explicaciones, independientes del CISIA. Consulta qué prueba y qué puntuación mínima exige tu universidad.',
-  'Diese Übungsfragen mit Erklärungen wurden unabhängig vom CISIA erstellt. Den erforderlichen Test und die Mindestpunktzahlen findest du in den Zulassungsbedingungen deiner Hochschule.',
+  'Diese Übungsfragen mit Erklärungen wurden unabhängig vom CISIA erstellt. Den erforderlichen Test und die Mindestpunktzahlen findest du in den Zulassungsbedingungen deiner Hochschule.', "Ces questions originales et leurs explications sont indépendantes du CISIA. Vérifie le test et les scores minimums exigés par ton université.",
 );
 ---
 <aside class="nota-tolc" aria-label={intestazione}>
   <div class="tolc-intro">
     <span class="sopratitolo">{lingua === 'it' ? `Il tuo ingresso a ${conf.area}` : sezioneTest(conf.area, lingua)}</span>
-    <h2>{t('Un percorso verso il tuo test.', `Preparing for the ${conf.nome}`, `Preparación para el ${conf.nome}`, `Vorbereitung auf den ${conf.nome}`)}</h2>
+    <h2>{t('Un percorso verso il tuo test.', `Preparing for the ${conf.nome}`, `Preparación para el ${conf.nome}`, `Vorbereitung auf den ${conf.nome}`, `Préparation au ${conf.nome}`)}</h2>
     <p>{istruzioni}</p>
   </div>
   <p class="tolc-raccolta"><strong>{conteggi}</strong></p>
   <dl class:list={{ quattro: tiec }}>{conf.sezioni.map((s) => <div>
     <dt>{sezioneTest(s.titolo, lingua)}</dt>
-    <dd><strong>{s.numero}</strong> {t('quesiti', 'questions', 'preguntas', 'Fragen')} <span>· {'soglia' in s
-      ? t(`soglia ${s.soglia}`, `at least ${s.soglia} correct`, `mínimo ${s.soglia} aciertos`, `mindestens ${s.soglia} richtig`)
+    <dd><strong>{s.numero}</strong> {t('quesiti', 'questions', 'preguntas', 'Fragen', "questions")} <span>· {'soglia' in s
+      ? t(`soglia ${s.soglia}`, `at least ${s.soglia} correct`, `mínimo ${s.soglia} aciertos`, `mindestens ${s.soglia} richtig`, `au moins ${s.soglia} bonnes réponses`)
       : `${s.minuti} min`}</span></dd>
   </div>)}</dl>
   <p class="tolc-punti"><strong>{durata}</strong> · {regole}</p>

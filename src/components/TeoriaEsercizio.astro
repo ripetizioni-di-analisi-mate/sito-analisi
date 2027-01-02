@@ -10,9 +10,8 @@ const teoria = riferimenti.length ? await voceL(lingua, 'teoria', id) : undefine
 const linguaTeoria = lingua === 'en' && !teoria?.tradotta ? 'it' : lingua;
 const base = '/' + id + '/teoria';
 const blocchi = titoliAncore(teoria?.voce?.body);
-// La stessa raccolta genera le pagine singole in italiano e in inglese.
-// I capitoli spagnoli hanno soltanto i rimandi interni alla teoria.
-const voci = teoria?.voce && (linguaTeoria === 'it' || linguaTeoria === 'en')
+// Se una voce ha una pagina propria la si apre direttamente, altrimenti si usa l’ancora nel capitolo.
+const voci = teoria?.voce
   ? (await tutteLeVoci(linguaTeoria)).get(id) ?? [] : [];
 const collegamenti = new Map<string, string>();
 for (const ancora of teoria?.voce ? riferimenti : []) {

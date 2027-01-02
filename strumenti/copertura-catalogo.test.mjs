@@ -8,13 +8,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { MATERIE_ES_COMPLETE, MATERIALI_ES } from '../src/data/materiali-es.mjs';
+import { MATERIE_FR, ARGOMENTI_FR } from '../src/data/materie-fr.ts';
 import { MATERIE_EN } from '../src/data/materie-en.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const archivio = (l) => join(root, 'src', 'content' + (l === 'it' ? '' : '-' + l));
 const files = (l, tipo, k) => readdirSync(join(archivio(l), tipo, k)).filter((v) => v.endsWith('.md')).sort();
 const leggi = (l, tipo, k) => readFileSync(join(archivio(l), tipo, k), 'utf8');
-test('Tutti i corsi attivi in inglese e spagnolo seguono il catalogo e la chiave di correzione italiani', async (t) => {
+test('Tutti i corsi attivi in inglese, spagnolo, tedesco e francese seguono il catalogo e la chiave di correzione italiani', async (t) => {
   const temp = mkdtempSync(join(tmpdir(), 'copertura-catalogo-'));
   t.after(() => rmSync(temp, { recursive: true, force: true }));
   const entry = join(temp, 'entry.mjs'), out = join(temp, 'materie.mjs');
@@ -25,15 +26,15 @@ test('Tutti i corsi attivi in inglese e spagnolo seguono il catalogo e la chiave
   const corsi = MATERIE.filter((m) => m.attiva);
   let capitoli = 0, schede = 0, esercizi = 0, quiz = 0;
   for (const m of corsi) {
-    assert.ok(MATERIE_ES_COMPLETE.includes(m.slug) && MATERIE_EN[m.slug]?.titolo, m.slug);
+    assert.ok(MATERIE_ES_COMPLETE.includes(m.slug) && MATERIE_EN[m.slug]?.titolo && MATERIE_FR[m.slug]?.every(Boolean), m.slug);
     for (const a of m.argomenti) {
       capitoli++;
       const k = m.slug + '/' + a.slug;
-      assert.ok(MATERIE_EN[m.slug].argomenti[a.slug]?.titolo && MATERIALI_ES[k], k);
-      for (const l of ['it', 'en', 'es']) assert.match(leggi(l, 'teoria', k + '.md'), /^titolo:\s*\S+/m, l + '/' + k);
+      assert.ok(MATERIE_EN[m.slug].argomenti[a.slug]?.titolo && MATERIALI_ES[k] && (ARGOMENTI_FR[k] || ARGOMENTI_FR[a.slug]), k);
+      for (const l of ['it', 'en', 'es', 'de', 'fr']) assert.match(leggi(l, 'teoria', k + '.md'), /^titolo:\s*\S+/m, l + '/' + k);
       for (const tipo of ['svolti','dafare','domande']) {
         const elenco = files('it', tipo, k);
-        for (const l of ['en', 'es']) assert.deepEqual(files(l, tipo, k), elenco, [l, tipo, k].join('/'));
+        for (const l of ['en', 'es', 'de', 'fr']) assert.deepEqual(files(l, tipo, k), elenco, [l, tipo, k].join('/'));
         const es = MATERIALI_ES[k];
         if (tipo === 'svolti') {
           schede += elenco.length;
@@ -47,7 +48,7 @@ test('Tutti i corsi attivi in inglese e spagnolo seguono il catalogo e la chiave
           const numero = ['tolc-i', 'tolc-e', 'tolc-s'].includes(m.slug) ? 5 : 4;
           for (const f of elenco) {
             let indice;
-            for (const l of ['it', 'en', 'es']) {
+            for (const l of ['it', 'en', 'es', 'de', 'fr']) {
               const id = k + '/' + f, s = leggi(l, tipo, id);
               const scelta = Number(s.match(/^corretta:\s*["']?(\d+)/m)?.[1]);
               if (l === 'it') indice = scelta;

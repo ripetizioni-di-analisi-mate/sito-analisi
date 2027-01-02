@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LEZIONI } from '../../data/lezioni';
+---
+<Base lingua="fr" titolo="Remboursements et droit de rétractation" percorso={[{ titolo: 'Remboursements et rétractation' }]} descrizione="Comment demander le remboursement d’une matière, d’un pack ou d’un cours vidéo acheté en ligne ou annuler un cours avec Carmine.">
+  <p class="sopratitolo">Aide à l’achat</p>
+  <h1>Remboursements et droit de rétractation</h1>
+  <p class="sommario">Pour un achat numérique, vérifie le nom du vendeur dans ta confirmation de commande. Pour un cours particulier payable après la séance, gère ta réservation dans ton compte. Si tu as payé à l’avance, utilise le lien de réservation dans l’e-mail de confirmation.</p>
+
+  <h2>Matières, packs et cours vidéo préenregistrés</h2>
+  <p>Pour un achat auprès de Carmine Tornincasa réglé via Stripe, connecte-toi au compte utilisé pour le paiement et sélectionne la commande. Indique ou confirme ton nom et ton adresse e-mail, puis confirme ta rétractation. Tu recevras par e-mail une copie de ta déclaration avec la date et l’heure de son envoi.</p>
+  <p><a class="bottone-primario" href="/fr/recesso">Exercer mon droit de rétractation</a></p>
+  <p>Tu peux aussi écrire à <a href="mailto:carminetornincasa98@gmail.com">Carmine Tornincasa</a> pour lui communiquer clairement ta décision. Tu peux par exemple écrire « Je souhaite me rétracter de l’achat de [produit], commande [référence] du [date]. » Précise ton prénom, ton nom et l’adresse e-mail utilisée lors de l’achat. Tu peux envoyer cet e-mail même si tu n’arrives pas à te connecter à ton compte.</p>
+  <p>Si tu effectues un achat en tant que consommateur dans l’Union européenne, tu disposes en principe de <strong>14 jours à compter de la conclusion du contrat</strong> pour te rétracter sans avoir à donner de motif. Pour les contenus numériques fournis en ligne, tu ne perds ce droit dès le début de la fourniture que si tu as expressément demandé qu’elle commence immédiatement, reconnu que cela te ferait perdre ton droit de rétractation et reçu une confirmation du contrat et de ces deux déclarations sur un support durable, par exemple par e-mail.</p>
+  <p>Si tu exerces valablement ton droit de rétractation, Carmine te rembourse dans les 14 jours suivant ta notification, par le même moyen de paiement que celui utilisé pour l’achat, sauf accord exprès de ta part pour un autre mode de remboursement. Tes droits légaux en cas de contenu défectueux ou non conforme à la description restent applicables.</p>
+
+  <h2>Achats antérieurs auprès de Paddle</h2>
+  <p>Si ton reçu désigne Paddle comme vendeur, utilise le lien d’assistance qui y figure ou contacte le <a href="https://paddle.net/">service d’assistance aux acheteurs de Paddle</a> pour demander un remboursement. Pour les achats admissibles, le portail Paddle permet aussi d’exercer le droit de rétractation dans le délai prévu. La <a href="https://www.paddle.com/legal/refund-policy">politique de remboursement de Paddle</a> et les protections impératives prévues par la loi s’appliquent à ces commandes.</p>
+
+  <h2>Problèmes d’accès ou de contenu</h2>
+  <p>Si la ressource achetée est inaccessible, défectueuse ou non conforme à sa description, <a href="mailto:carminetornincasa98@gmail.com">écris à Carmine Tornincasa</a> en précisant le produit, l’adresse e-mail utilisée pour l’achat et le problème rencontré. Tes droits légaux en cas de défaut de conformité restent applicables.</p>
+
+  <h2>Cours particuliers et collectifs en direct</h2>
+  <p>Si tu <a href="/fr/prenota#condizioni">réserves depuis cette page</a>, tu paies après le cours. Tu peux annuler ta réservation depuis <a href="/fr/account#prenota-lezione">ton compte</a> jusqu’au début de la séance. Toute séance non annulée est facturée.</p>
+  <p>Si tu as payé un cours particulier à l’avance via Stripe au moment de la réservation, utilise le lien de l’e-mail de confirmation pour le déplacer ou l’annuler. Si tu annules au moins {LEZIONI.rimborsoOre} heures avant le début de la séance, tu obtiens un remboursement intégral sur la carte utilisée pour le paiement. Pour les annulations plus tardives, les <a href="/prenota#condizioni" hreflang="it">conditions de réservation (en italien)</a> s’appliquent, sans préjudice de tes droits légaux.</p>
+  <p>Carmine gère directement les paiements des cours collectifs en direct. Pour une annulation ou une demande de remboursement concernant ton groupe, <a href="/fr/contatti">contacte Carmine</a> en indiquant le cours et la date du paiement.</p>
+  <p><small>Dernière mise à jour le 9 novembre 2026.</small></p>
+</Base>

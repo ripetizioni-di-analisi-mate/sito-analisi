@@ -11,73 +11,73 @@ import Base from '../layouts/Base.astro';
 import { materiaL } from '../i18n';
 import { MATERIE } from '../data/materie';
 import { catalogoDomande } from '../lib/domande';
-interface Props { materia?: string; lingua?: 'it' | 'en' | 'es' | 'de' }
+interface Props { materia?: string; lingua?: 'it' | 'en' | 'es' | 'de' | 'fr' }
 const { materia } = Astro.props;
 const catalogo = await catalogoDomande(lingua);
 const materie = MATERIE.filter((m) => m.gruppo === 'Concorsi' && m.attiva && catalogo[m.slug]?.length)
   .map((m) => materiaL(lingua, m.slug))
   .map((m) => ({ slug: m.slug, titolo: m.titolo, breve: m.breve, colore: m.colore, argomenti: m.argomenti.filter((a) => catalogo[m.slug].includes(a.slug)).map((a) => ({ slug: a.slug, breve: a.breve })) }));
 const preselezionate = materia ? [materia] : materie.map((m) => m.slug);
-const titolo = trTest('Simulazione della prova a quiz', 'Civil service mock test', 'Simulacro de oposiciones', 'Probetest für Auswahlverfahren im öffentlichen Dienst');
-const sommario = lingua === 'de' ? 'Wähle die Fächer für deinen Multiple-Choice-Test. Lege die Anzahl der Fragen, die Dauer und die Bewertung nach den Vorgaben der Ausschreibung fest. Die Auswertung erfolgt bei der Abgabe automatisch.' : lingua === 'en' ? 'Take a multiple-choice test covering your selected subjects. Set the number of questions, duration and scoring to match your exam notice. Your test is graded when you submit it.' : lingua === 'es' ? 'Prueba de opción múltiple con corrección automática al entregar. Elige las asignaturas y ajusta el número de preguntas, el tiempo y la puntuación según la convocatoria de tu oposición.' : materia
+const titolo = trTest('Simulazione della prova a quiz', 'Civil service mock test', 'Simulacro de oposiciones', 'Probetest für Auswahlverfahren im öffentlichen Dienst', "Épreuve blanche pour les concours de la fonction publique");
+const sommario = lingua === 'fr' ? "Passe un QCM sur les matières de ton choix. Règle le nombre de questions, la durée et le barème en fonction de l’avis de concours. La correction est automatique dès que tu rends ta copie." : lingua === 'de' ? 'Wähle die Fächer für deinen Multiple-Choice-Test. Lege die Anzahl der Fragen, die Dauer und die Bewertung nach den Vorgaben der Ausschreibung fest. Die Auswertung erfolgt bei der Abgabe automatisch.' : lingua === 'en' ? 'Take a multiple-choice test covering your selected subjects. Set the number of questions, duration and scoring to match your exam notice. Your test is graded when you submit it.' : lingua === 'es' ? 'Prueba de opción múltiple con corrección automática al entregar. Elige las asignaturas y ajusta el número de preguntas, el tiempo y la puntuación según la convocatoria de tu oposición.' : materia
   ? `Una prova a risposta multipla con domande di ${materie.find((m) => m.slug === materia)?.titolo ?? ''} prese da tutti gli argomenti e corretta in automatico alla consegna. Numero di quesiti, durata e punteggio si impostano come nel bando del proprio concorso.`
   : 'Una prova a risposta multipla con domande di matematica e di logica prese da tutti gli argomenti, come nelle prove preselettive, e corretta in automatico alla consegna. Numero di quesiti, durata e punteggio si impostano come nel bando del proprio concorso.';
-const percorso = materia ? [{ titolo: trTest("Prove d'esame", "Exam practice", "Práctica de examen", 'Prüfungsvorbereitung') }, { titolo }] : [{ titolo: trTest('Concorsi', 'Civil service exams', 'Oposiciones', 'Auswahlverfahren im öffentlichen Dienst'), href: prefisso + '/concorsi' }, { titolo }];
+const percorso = materia ? [{ titolo: trTest("Prove d'esame", "Exam practice", "Práctica de examen", 'Prüfungsvorbereitung', "Entraînement aux examens") }, { titolo }] : [{ titolo: trTest('Concorsi', 'Civil service exams', 'Oposiciones', 'Auswahlverfahren im öffentlichen Dienst', "Concours de la fonction publique"), href: prefisso + '/concorsi' }, { titolo }];
 ---
 <Base titolo={titolo} descrizione={sommario} percorso={percorso} materia={materia} sezione={materia ? 'simulazione' : undefined}
   lingua={lingua} seo={{ canonico: materia ? '/concorsi/simulazione' : undefined, noindex: !materie.length, soloQuestaLingua: false, senzaInglese: false }}>
   <div class="simulazione simulazione-quiz" data-materie={JSON.stringify(materie)} data-lingua={lingua}>
-    <p class="sopratitolo">{materia ? trTest("Prove d'esame", "Exam practice", "Práctica de examen", 'Prüfungsvorbereitung') : trTest('Concorsi', 'Civil service exams', 'Oposiciones', 'Auswahlverfahren im öffentlichen Dienst')}</p>
+    <p class="sopratitolo">{materia ? trTest("Prove d'esame", "Exam practice", "Práctica de examen", 'Prüfungsvorbereitung', "Entraînement aux examens") : trTest('Concorsi', 'Civil service exams', 'Oposiciones', 'Auswahlverfahren im öffentlichen Dienst', "Concours de la fonction publique")}</p>
     <h1>{titolo}</h1>
     <p class="sommario">{sommario}</p>
 
-    {materie.length === 0 ? <p>{trTest("Le domande delle materie dei concorsi sono in preparazione.", "Practice questions for civil service exams are in preparation.", "Estamos preparando las preguntas para las oposiciones.", 'Die Übungsfragen für Auswahlverfahren im öffentlichen Dienst werden vorbereitet.')}</p> : (
+    {materie.length === 0 ? <p>{trTest("Le domande delle materie dei concorsi sono in preparazione.", "Practice questions for civil service exams are in preparation.", "Estamos preparando las preguntas para las oposiciones.", 'Die Übungsfragen für Auswahlverfahren im öffentlichen Dienst werden vorbereitet.', "Les questions d’entraînement aux concours de la fonction publique sont en cours de préparation.")}</p> : (
     <form class="sim-impostazioni">
       <fieldset>
-        <legend>{trTest("Materie", "Subjects", "Asignaturas", 'Fächer')}</legend>
+        <legend>{trTest("Materie", "Subjects", "Asignaturas", 'Fächer', "Matières")}</legend>
         <div class="sim-argomenti">
           {materie.map((m) => <label><input type="checkbox" name="materia" value={m.slug} checked={preselezionate.includes(m.slug)} /> {m.titolo}</label>)}
         </div>
       </fieldset>
       <div class="sim-scelte">
-        <label>{trTest("Quesiti", "Questions", "Preguntas", 'Fragen')}
+        <label>{trTest("Quesiti", "Questions", "Preguntas", 'Fragen', "Questions")}
           <select name="numero">{[20, 30, 40, 50, 60].map((x) => <option value={x} selected={x === 30}>{x}</option>)}</select>
         </label>
-        <label>{trTest("Durata", "Duration", "Duración", 'Dauer')}
-          <select name="durata">{[15, 20, 30, 40, 45, 60, 90].map((x) => <option value={x} selected={x === 30}>{x} {trTest("minuti", "minutes", "minutos", 'Minuten')}</option>)}</select>
+        <label>{trTest("Durata", "Duration", "Duración", 'Dauer', "Durée")}
+          <select name="durata">{[15, 20, 30, 40, 45, 60, 90].map((x) => <option value={x} selected={x === 30}>{x} {trTest("minuti", "minutes", "minutos", 'Minuten', "minutes")}</option>)}</select>
         </label>
       </div>
       <fieldset class="sim-punteggio">
-        <legend>{trTest("Punteggio", "Scoring", "Puntuación", 'Bewertung')}</legend>
-        <p class="sim-spiega-punti">{trTest("Ogni risposta vale i punti indicati qui sotto. Il punteggio della prova è la somma dei punti di tutti i quesiti.", "Each answer is worth the points shown below. The sum of these points gives your test score.", "Cada respuesta vale los puntos que se indican a continuación. La puntuación de la prueba es la suma de esos puntos.", 'Für jede Antwort erhältst du die unten angegebene Punktzahl. Die Summe ergibt dein Testergebnis.')}</p>
-        <div class="sim-modelli" role="group" aria-label={trTest("Punteggi più usati nei bandi", "Common scoring schemes", "Puntuaciones habituales en las convocatorias", 'Übliche Bewertungsschemata')}>
-          <button type="button" data-p="1,0,0">{trTest("Senza penalità", "No penalty", "Sin penalización", 'Kein Punktabzug')}</button>
-          <button type="button" data-p="1,-0.25,0">{trTest("Errata −0,25", "Incorrect −0.25", "Incorrecta −0,25", 'Falsch −0,25')}</button>
-          <button type="button" data-p="1,-0.33,0">{trTest("Errata −0,33", "Incorrect −0.33", "Incorrecta −0,33", 'Falsch −0,33')}</button>
+        <legend>{trTest("Punteggio", "Scoring", "Puntuación", 'Bewertung', "Barème")}</legend>
+        <p class="sim-spiega-punti">{trTest("Ogni risposta vale i punti indicati qui sotto. Il punteggio della prova è la somma dei punti di tutti i quesiti.", "Each answer is worth the points shown below. The sum of these points gives your test score.", "Cada respuesta vale los puntos que se indican a continuación. La puntuación de la prueba es la suma de esos puntos.", 'Für jede Antwort erhältst du die unten angegebene Punktzahl. Die Summe ergibt dein Testergebnis.', "Chaque réponse vaut le nombre de points indiqué ci-dessous. Ton résultat correspond à la somme de ces points.")}</p>
+        <div class="sim-modelli" role="group" aria-label={trTest("Punteggi più usati nei bandi", "Common scoring schemes", "Puntuaciones habituales en las convocatorias", 'Übliche Bewertungsschemata', "Barèmes courants")}>
+          <button type="button" data-p="1,0,0">{trTest("Senza penalità", "No penalty", "Sin penalización", 'Kein Punktabzug', "Sans pénalité")}</button>
+          <button type="button" data-p="1,-0.25,0">{trTest("Errata −0,25", "Incorrect −0.25", "Incorrecta −0,25", 'Falsch −0,25', "Mauvaise réponse −0,25")}</button>
+          <button type="button" data-p="1,-0.33,0">{trTest("Errata −0,33", "Incorrect −0.33", "Incorrecta −0,33", 'Falsch −0,33', "Mauvaise réponse −0,33")}</button>
         </div>
         <div class="sim-scelte sim-pesi">
-          <label>{trTest("Risposta corretta", "Correct answer", "Respuesta correcta", 'Richtige Antwort')} <span class="sim-campo-punti"><input type="text" name="corretta" value="1" inputmode="decimal" /> {trTest("punti", "points", "puntos", 'Punkte')}</span></label>
-          <label>{trTest("Risposta errata", "Incorrect answer", "Respuesta incorrecta", 'Falsche Antwort')} <span class="sim-campo-punti"><input type="text" name="errata" value="0" /> {trTest("punti", "points", "puntos", 'Punkte')}</span></label>
-          <label>{trTest("Risposta non data", "Unanswered question", "Pregunta en blanco", 'Unbeantwortete Frage')} <span class="sim-campo-punti"><input type="text" name="nondata" value="0" /> {trTest("punti", "points", "puntos", 'Punkte')}</span></label>
+          <label>{trTest("Risposta corretta", "Correct answer", "Respuesta correcta", 'Richtige Antwort', "Bonne réponse")} <span class="sim-campo-punti"><input type="text" name="corretta" value="1" inputmode="decimal" /> {trTest("punti", "points", "puntos", 'Punkte', "points")}</span></label>
+          <label>{trTest("Risposta errata", "Incorrect answer", "Respuesta incorrecta", 'Falsche Antwort', "Mauvaise réponse")} <span class="sim-campo-punti"><input type="text" name="errata" value="0" /> {trTest("punti", "points", "puntos", 'Punkte', "points")}</span></label>
+          <label>{trTest("Risposta non data", "Unanswered question", "Pregunta en blanco", 'Unbeantwortete Frage', "Question sans réponse")} <span class="sim-campo-punti"><input type="text" name="nondata" value="0" /> {trTest("punti", "points", "puntos", 'Punkte', "points")}</span></label>
         </div>
         <p class="sim-esempio" aria-live="polite"></p>
         <div class="sim-scelte">
-          <label>{trTest("Punteggio minimo per superare la prova", "Minimum passing score", "Puntuación mínima para aprobar", 'Mindestpunktzahl zum Bestehen')} <span class="sim-campo-punti"><input type="text" name="soglia" inputmode="decimal" placeholder={trTest("facoltativo", "optional", "opcional", 'optional')} /> <span class="sim-su"></span></span></label>
+          <label>{trTest("Punteggio minimo per superare la prova", "Minimum passing score", "Puntuación mínima para aprobar", 'Mindestpunktzahl zum Bestehen', "Seuil de réussite")} <span class="sim-campo-punti"><input type="text" name="soglia" inputmode="decimal" placeholder={trTest("facoltativo", "optional", "opcional", 'optional', "facultatif")} /> <span class="sim-su"></span></span></label>
         </div>
-        <p class="sim-nota-punti">{trTest("I valori di ogni prova sono scritti nel bando del concorso.", "Check your exam notice for the applicable scores.", "Consulta la convocatoria de tu oposición para conocer los valores de la prueba.", 'Die geltenden Punktwerte findest du in der Ausschreibung.')}</p>
+        <p class="sim-nota-punti">{trTest("I valori di ogni prova sono scritti nel bando del concorso.", "Check your exam notice for the applicable scores.", "Consulta la convocatoria de tu oposición para conocer los valores de la prueba.", 'Die geltenden Punktwerte findest du in der Ausschreibung.', "Vérifie le barème dans l’avis de concours.")}</p>
       </fieldset>
-      <button type="submit" class="bottone-primario">{trTest("Inizia la simulazione", "Start mock test", "Empezar el simulacro", 'Probetest starten')}</button>
+      <button type="submit" class="bottone-primario">{trTest("Inizia la simulazione", "Start mock test", "Empezar el simulacro", 'Probetest starten', "Commencer l’épreuve blanche")}</button>
       <p class="sim-errore" hidden></p>
     </form>
     )}
 
-    <div class="sim-storico" hidden><h2>{trTest("Simulazioni precedenti", "Previous tests", "Simulacros anteriores", 'Frühere Tests')}</h2><ol></ol></div>
+    <div class="sim-storico" hidden><h2>{trTest("Simulazioni precedenti", "Previous tests", "Simulacros anteriores", 'Frühere Tests', "Épreuves précédentes")}</h2><ol></ol></div>
 
     <div class="sim-compito" hidden>
       <div class="sim-barra">
-        <span class="sim-tempo"><small>{trTest("Tempo rimasto", "Time remaining", "Tiempo restante", 'Verbleibende Zeit')}</small> <strong>–</strong></span>
+        <span class="sim-tempo"><small>{trTest("Tempo rimasto", "Time remaining", "Tiempo restante", 'Verbleibende Zeit', "Temps restant")}</small> <strong>–</strong></span>
         <span class="sim-date"></span>
-        <button type="button" class="bottone-primario sim-consegna">{trTest("Consegna", "Submit", "Entregar", 'Abgeben')}</button>
+        <button type="button" class="bottone-primario sim-consegna">{trTest("Consegna", "Submit", "Entregar", 'Abgeben', "Valider")}</button>
       </div>
       <ol class="sim-esercizi sim-quesiti"></ol>
       <div class="sim-esito" hidden>
@@ -85,12 +85,12 @@ const percorso = materia ? [{ titolo: trTest("Prove d'esame", "Exam practice", "
         <p class="sim-nota"></p>
         <table class="sim-conto"><tbody></tbody></table>
         <p class="sim-confronto" hidden></p>
-        <table class="sim-tabella"><thead><tr><th>{trTest("Argomento", "Topic", "Tema", 'Thema')}</th><th>{trTest("Corrette", "Correct", "Correctas", 'Richtig')}</th><th></th></tr></thead><tbody></tbody></table>
-        <p><a class="bottone-secondario sim-nuova" href="">{trTest("Nuova simulazione", "New mock test", "Nuevo simulacro", 'Neuer Probetest')}</a></p>
+        <table class="sim-tabella"><thead><tr><th>{trTest("Argomento", "Topic", "Tema", 'Thema', "Thème")}</th><th>{trTest("Corrette", "Correct", "Correctas", 'Richtig', "Bonne réponse")}</th><th></th></tr></thead><tbody></tbody></table>
+        <p><a class="bottone-secondario sim-nuova" href="">{trTest("Nuova simulazione", "New mock test", "Nuevo simulacro", 'Neuer Probetest', "Nouvelle épreuve blanche")}</a></p>
       </div>
     </div>
   </div>
-  {lingua !== 'it' && materia && <p class="sommario"><a href={`${prefisso}/${materia}/pratica`}>{trTest('Esercitazione personalizzata', 'Custom practice with exercises', 'Práctica personalizada con ejercicios', 'Individuell zusammengestellte Übungen')}</a></p>}
+  {lingua !== 'it' && materia && <p class="sommario"><a href={`${prefisso}/${materia}/pratica`}>{trTest('Esercitazione personalizzata', 'Custom practice with exercises', 'Práctica personalizada con ejercicios', 'Individuell zusammengestellte Übungen', "Entraînement personnalisé avec des exercices")}</a></p>}
 </Base>
 
 <script>
@@ -111,7 +111,7 @@ const percorso = materia ? [{ titolo: trTest("Prove d'esame", "Exam practice", "
   const esitoEl = radice.querySelector<HTMLElement>('.sim-esito')!;
   const LETTERE = ['A', 'B', 'C', 'D', 'E'];
   const CHIAVE = 'simulazioni-quiz' + prefisso, RECENTI = 'simulazione-quiz-recenti' + prefisso;
-  const num = (x: number) => x.toLocaleString(trTest('it-IT', 'en-GB', 'es-ES', 'de-DE'), { maximumFractionDigits: 2 });
+  const num = (x: number) => x.toLocaleString(trTest('it-IT', 'en-GB', 'es-ES', 'de-DE', "fr-FR"), { maximumFractionDigits: 2 });
   const leggi = <X,>(k: string, d: X): X => { try { return JSON.parse(localStorage.getItem(k) || '') ?? d; } catch { return d; } };
   const scrivi = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* niente memoria */ } };
   const mescola = <X,>(a: X[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -125,14 +125,14 @@ const percorso = materia ? [{ titolo: trTest("Prove d'esame", "Exam practice", "
     const box = radice.querySelector<HTMLElement>('.sim-storico')!;
     box.hidden = false;
     box.querySelector('ol')!.innerHTML = storico.slice(-5).reverse().map((v) =>
-      `<li>${new Date(v.quando).toLocaleDateString(trTest('it-IT', 'en-GB', 'es-ES', 'de-DE'), { day: 'numeric', month: 'short' })} · <strong>${num(v.punti)} ${trTest("su", "out of", "de", 'von')} ${num(v.massimo)}</strong> · ${v.giuste} ${trTest("corrette,", "correct,", "correctas,", 'richtig,')} ${v.errate} ${trTest("errate,", "incorrect,", "incorrectas,", 'falsch,')} ${v.vuote} ${trTest("non date su", "skipped out of", "en blanco de", 'ausgelassen von')} ${v.n} · ${v.minuti} min${v.superata === undefined ? '' : v.superata ? trTest(" · superata", " · passed", " · aprobada", ' · bestanden') : trTest(" · non superata", " · failed", " · no aprobada", ' · nicht bestanden')}</li>`).join('');
+      `<li>${new Date(v.quando).toLocaleDateString(trTest('it-IT', 'en-GB', 'es-ES', 'de-DE', "fr-FR"), { day: 'numeric', month: 'short' })} · <strong>${num(v.punti)} ${trTest("su", "out of", "de", 'von', "sur")} ${num(v.massimo)}</strong> · ${v.giuste} ${trTest("corrette,", "correct,", "correctas,", 'richtig,', "bonnes réponses,")} ${v.errate} ${trTest("errate,", "incorrect,", "incorrectas,", 'falsch,', "mauvaises réponses,")} ${v.vuote} ${trTest("non date su", "skipped out of", "en blanco de", 'ausgelassen von', "questions sans réponse sur")} ${v.n} · ${v.minuti} min${v.superata === undefined ? '' : v.superata ? trTest(" · superata", " · passed", " · aprobada", ' · bestanden', " · réussi") : trTest(" · non superata", " · failed", " · no aprobada", ' · nicht bestanden', " · non réussi")}</li>`).join('');
   }
 
   let token = '', domande: Domanda[] = [], ordini: number[][] = [], risposte: (number | null)[] = [];
   let fine = 0, inizio = 0, timer = 0, consegnato = false;
   let pesi = { corretta: 1, errata: 0, nondata: 0 }, soglia: number | null = null, piuMaterie = false;
   const etichetta = (m: string, a: string) => (piuMaterie ? `${nomeMat(m)} · ${nomeArg(m, a)}` : nomeArg(m, a));
-  const minutiTesto = (n: number) => lingua === 'de' ? `${n} min` : `${n} ${n === 1 ? 'minuto' : 'minuti'}`;
+  const minutiTesto = (n: number) => lingua === 'fr' ? `${n} min` : lingua === 'de' ? `${n} min` : `${n} ${n === 1 ? 'minuto' : 'minuti'}`;
 
   // Numeri con il segno davanti (+1, −0,25, 0) e moltiplicazioni scritte per esteso.
   const segno = (x: number) => (x > 0 ? '+' : x < 0 ? '−' : '') + num(Math.abs(x));
@@ -145,8 +145,8 @@ const percorso = materia ? [{ titolo: trTest("Prove d'esame", "Exam practice", "
     const c = leggiNum('corretta') ?? 1, e = leggiNum('errata') ?? 0, v = leggiNum('nondata') ?? 0;
     const g = Math.round((n * 2) / 3), s = Math.round(n / 5), z = n - g - s;
     const tot = Math.round((g * c + s * e + z * v) * 100) / 100;
-    form.querySelector('.sim-esempio')!.innerHTML = `${trTest("Con", "With", "Con", 'Bei')} ${n} ${trTest("quesiti il punteggio massimo è <strong>", "questions the maximum score is <strong>", "preguntas la puntuación máxima es de <strong>", 'Fragen beträgt die Höchstpunktzahl <strong>')}${num(n * c)} ${trTest("punti</strong>. Per esempio,", "points</strong>. For example,", "puntos</strong>. Por ejemplo,", 'Punkte</strong>. Bei')} ${g} ${trTest("risposte corrette,", "correct answers,", "respuestas correctas,", 'richtigen Antworten,')} ${s} ${trTest("errate e", "incorrect and", "incorrectas y", 'falschen und')} ${z} ${trTest("non date danno", "skipped give", "en blanco suman", 'ausgelassenen Fragen ergibt sich')} ${g} × ${fattore(c)} + ${s} × ${fattore(e)} + ${z} × ${fattore(v)} = <strong>${num(tot)} ${trTest("punti</strong>.", "points</strong>.", "puntos</strong>.", 'Punkte</strong>.')}`;
-    form.querySelector('.sim-su')!.textContent = `${lingua === 'de' ? 'von' : 'su'} ${num(n * c)} ${trTest("punti", "points", "puntos", 'Punkte')}`;
+    form.querySelector('.sim-esempio')!.innerHTML = `${trTest("Con", "With", "Con", 'Bei', "Avec")} ${n} ${trTest("quesiti il punteggio massimo è <strong>", "questions the maximum score is <strong>", "preguntas la puntuación máxima es de <strong>", 'Fragen beträgt die Höchstpunktzahl <strong>', "questions, le score maximal est de <strong>")}${num(n * c)} ${trTest("punti</strong>. Per esempio,", "points</strong>. For example,", "puntos</strong>. Por ejemplo,", 'Punkte</strong>. Bei', "points</strong>. Par exemple,")} ${g} ${trTest("risposte corrette,", "correct answers,", "respuestas correctas,", 'richtigen Antworten,', "bonnes réponses,")} ${s} ${trTest("errate e", "incorrect and", "incorrectas y", 'falschen und', "mauvaises réponses et")} ${z} ${trTest("non date danno", "skipped give", "en blanco suman", 'ausgelassenen Fragen ergibt sich', "questions sans réponse donnent")} ${g} × ${fattore(c)} + ${s} × ${fattore(e)} + ${z} × ${fattore(v)} = <strong>${num(tot)} ${trTest("punti</strong>.", "points</strong>.", "puntos</strong>.", 'Punkte</strong>.', "points</strong>.")}`;
+    form.querySelector('.sim-su')!.textContent = `${lingua === 'fr' ? 'sur' : lingua === 'de' ? 'von' : 'su'} ${num(n * c)} ${trTest("punti", "points", "puntos", 'Punkte', "points")}`;
     const attuale = [c, e, v].join(',');
     form.querySelectorAll<HTMLButtonElement>('.sim-modelli button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === attuale)));
   };
@@ -161,14 +161,14 @@ const percorso = materia ? [{ titolo: trTest("Prove d'esame", "Exam practice", "
   form?.addEventListener('change', aggiornaEsempio);
   aggiornaEsempio();
 
-  const aggiornaDate = () => { dateEl.textContent = `${trTest("Risposte date:", "Answered:", "Respondidas:", 'Beantwortet')} ${risposte.filter((r) => r !== null).length} ${trTest("su", "out of", "de", 'von')} ${domande.length}`; };
+  const aggiornaDate = () => { dateEl.textContent = `${trTest("Risposte date:", "Answered:", "Respondidas:", 'Beantwortet', "Réponses données :")} ${risposte.filter((r) => r !== null).length} ${trTest("su", "out of", "de", 'von', "sur")} ${domande.length}`; };
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const err = form.querySelector<HTMLElement>('.sim-errore')!;
     err.hidden = true;
     const scelte = [...form.querySelectorAll<HTMLInputElement>('input[name=materia]:checked')].map((x) => x.value);
-    if (!scelte.length) { err.textContent = trTest("Scegli almeno una materia.", "Select at least one subject.", "Selecciona al menos una asignatura.", 'Wähle mindestens ein Fach.'); err.hidden = false; return; }
+    if (!scelte.length) { err.textContent = trTest("Scegli almeno una materia.", "Select at least one subject.", "Selecciona al menos una asignatura.", 'Wähle mindestens ein Fach.', "Choisis au moins une matière."); err.hidden = false; return; }
     const val = (n: string) => { const v = (form.elements.namedItem(n) as HTMLInputElement).value.trim().replace(',', '.').replace('−', '-'); return v === '' || Number.isNaN(Number(v)) ? null : Number(v); };
     pesi = { corretta: val('corretta') ?? 1, errata: val('errata') ?? 0, nondata: val('nondata') ?? 0 };
     soglia = val('soglia');
@@ -182,7 +182,7 @@ const percorso = materia ? [{ titolo: trTest("Prove d'esame", "Exam practice", "
       if (!r.ok) throw new Error(d.errore || 'rete');
       token = d.token; domande = d.domande;
     } catch (x) {
-      err.textContent = x instanceof Error && x.message !== 'rete' ? x.message : trTest("Le domande non si sono caricate. Ricarica la pagina.", "Questions did not load. Reload the page.", "No se han cargado las preguntas. Recarga la página.", 'Die Fragen konnten nicht geladen werden. Lade die Seite neu.');
+      err.textContent = x instanceof Error && x.message !== 'rete' ? x.message : trTest("Le domande non si sono caricate. Ricarica la pagina.", "Questions did not load. Reload the page.", "No se han cargado las preguntas. Recarga la página.", 'Die Fragen konnten nicht geladen werden. Lade die Seite neu.', "Impossible de charger les questions. Recharge la page.");
       err.hidden = false; bottone.disabled = false; return;
     }
     scrivi(RECENTI, [...leggi<string[]>(RECENTI, []).filter((x) => !domande.some((q) => q.id === x)), ...domande.map((q) => q.id)].slice(-600));
@@ -193,7 +193,7 @@ const percorso = materia ? [{ titolo: trTest("Prove d'esame", "Exam practice", "
     domande.forEach((q, i) => {
       const li = document.createElement('li');
       li.className = 'sim-esercizio sim-quesito';
-      li.innerHTML = `${trTest("<p class=\"sim-testa\"><strong>Quesito", "<p class=\"sim-testa\"><strong>Question", "<p class=\"sim-testa\"><strong>Pregunta", '<p class="sim-testa"><strong>Frage')} ${i + 1}</strong> <span>${etichetta(q.materia, q.argomento)}</span></p><div class="testo-domanda">${q.testo}</div><div class="scelte" role="radiogroup"></div>`;
+      li.innerHTML = `${trTest("<p class=\"sim-testa\"><strong>Quesito", "<p class=\"sim-testa\"><strong>Question", "<p class=\"sim-testa\"><strong>Pregunta", '<p class="sim-testa"><strong>Frage', "<p class=\"sim-testa\"><strong>Question")} ${i + 1}</strong> <span>${etichetta(q.materia, q.argomento)}</span></p><div class="testo-domanda">${q.testo}</div><div class="scelte" role="radiogroup"></div>`;
       const box = li.querySelector<HTMLElement>('.scelte')!;
       ordini[i].forEach((orig, k) => {
         const b = document.createElement('button');
@@ -236,8 +236,8 @@ const percorso = materia ? [{ titolo: trTest("Prove d'esame", "Exam practice", "
     consegnaB.hidden = true;
     dateEl.hidden = true;
     const minuti = Math.max(1, Math.round((Math.min(Date.now(), fine) - inizio) / 60000));
-    radice.querySelector<HTMLElement>('.sim-tempo')!.innerHTML = `${trTest("<small>Tempo impiegato</small> <strong>", "<small>Time taken</small> <strong>", "<small>Tiempo empleado</small> <strong>", '<small>Bearbeitungszeit</small> <strong>')}${minuti} min</strong>`;
-    if (scaduto) { const p = document.createElement('p'); p.className = 'sim-scaduto'; p.textContent = trTest("Tempo scaduto: la prova è stata consegnata.", "Time is up. The test has been submitted.", "Se acabó el tiempo. La prueba se ha entregado.", 'Die Zeit ist abgelaufen. Der Test wurde abgegeben.'); compito.prepend(p); }
+    radice.querySelector<HTMLElement>('.sim-tempo')!.innerHTML = `${trTest("<small>Tempo impiegato</small> <strong>", "<small>Time taken</small> <strong>", "<small>Tiempo empleado</small> <strong>", '<small>Bearbeitungszeit</small> <strong>', "<small>Temps utilisé</small> <strong>")}${minuti} min</strong>`;
+    if (scaduto) { const p = document.createElement('p'); p.className = 'sim-scaduto'; p.textContent = trTest("Tempo scaduto: la prova è stata consegnata.", "Time is up. The test has been submitted.", "Se acabó el tiempo. La prueba se ha entregado.", 'Die Zeit ist abgelaufen. Der Test wurde abgegeben.', "Le temps est écoulé. Ta copie a été remise."); compito.prepend(p); }
     let esiti: { id: string; corretta: number; spiegazione: string }[] = [];
     let confronto: { percentile?: number; confronto: number } | null = null;
     for (let tentativo = 0; tentativo < 3 && !esiti.length; tentativo++) {
@@ -246,7 +246,7 @@ const percorso = materia ? [{ titolo: trTest("Prove d'esame", "Exam practice", "
         if (r.ok) { const d = await r.json(); esiti = d.esiti; confronto = d.confronto; }
       } catch { /* riprova */ }
     }
-    if (!esiti.length) { radice.querySelector('.sim-nota')!.textContent = trTest("La correzione non è arrivata: controlla la connessione e ricarica la pagina.", "Could not retrieve your results. Check your connection and reload the page.", "No se ha recibido la corrección. Comprueba la conexión y recarga la página.", 'Die Ergebnisse konnten nicht abgerufen werden. Überprüfe deine Verbindung und lade die Seite neu.'); esitoEl.hidden = false; return; }
+    if (!esiti.length) { radice.querySelector('.sim-nota')!.textContent = trTest("La correzione non è arrivata: controlla la connessione e ricarica la pagina.", "Could not retrieve your results. Check your connection and reload the page.", "No se ha recibido la corrección. Comprueba la conexión y recarga la página.", 'Die Ergebnisse konnten nicht abgerufen werden. Überprüfe deine Verbindung und lade die Seite neu.', "Impossible de récupérer tes résultats. Vérifie ta connexion et recharge la page."); esitoEl.hidden = false; return; }
     let giuste = 0, errate = 0, vuote = 0;
     const perArg = new Map<string, { m: string; a: string; g: number; n: number }>();
     domande.forEach((q, i) => {
@@ -264,30 +264,30 @@ const percorso = materia ? [{ titolo: trTest("Prove d'esame", "Exam practice", "
         if (ordini[i][j] === corr) b.classList.add('scelta-giusta');
         else if (ordini[i][j] === r) b.classList.add('scelta-sbagliata');
       });
-      const esito = r === null ? trTest("Non data", "Unanswered", "En blanco", 'Unbeantwortet') : giusta ? trTest("Corretta", "Correct", "Correcta", 'Richtig') : trTest("Errata", "Incorrect", "Incorrecta", 'Falsch');
+      const esito = r === null ? trTest("Non data", "Unanswered", "En blanco", 'Unbeantwortet', "Sans réponse") : giusta ? trTest("Corretta", "Correct", "Correcta", 'Richtig', "Bonne réponse") : trTest("Errata", "Incorrect", "Incorrecta", 'Falsch', "Réponse incorrecte");
       li.querySelector('.sim-testa')!.insertAdjacentHTML('beforeend', `<em class="sim-esito-quesito">${esito}</em>`);
       const sp = document.createElement('div');
       sp.className = 'spiegazione';
-      sp.innerHTML = `${trTest("<h2>Spiegazione</h2>", "<h2>Explanation</h2>", "<h2>Explicación</h2>", '<h2>Erklärung</h2>')}${esiti[i].spiegazione}`;
+      sp.innerHTML = `${trTest("<h2>Spiegazione</h2>", "<h2>Explanation</h2>", "<h2>Explicación</h2>", '<h2>Erklärung</h2>', "<h2>Explication</h2>")}${esiti[i].spiegazione}`;
       li.append(sp);
     });
     const punti = Math.round((giuste * pesi.corretta + errate * pesi.errata + vuote * pesi.nondata) * 100) / 100;
     const massimo = Math.round(domande.length * pesi.corretta * 100) / 100;
     const superata = soglia === null || Number.isNaN(soglia) ? undefined : punti >= soglia;
-    radice.querySelector('.sim-voto')!.innerHTML = `${trTest("Punteggio: <strong>", "Score: <strong>", "Puntuación: <strong>", 'Punktzahl <strong>')}${num(punti)}${trTest("</strong> su", "</strong> out of", "</strong> de", '</strong> von')} ${num(massimo)}${superata === undefined ? '' : superata ? trTest(" · <span class=\"sim-superata\">prova superata</span>", " · <span class=\"sim-superata\">passed</span>", " · <span class=\"sim-superata\">prueba aprobada</span>", ' · <span class="sim-superata">bestanden</span>') : trTest(" · <span class=\"sim-non-superata\">prova non superata</span>", " · <span class=\"sim-non-superata\">failed</span>", " · <span class=\"sim-non-superata\">prueba no aprobada</span>", ' · <span class="sim-non-superata">nicht bestanden</span>')}`;
-    radice.querySelector('.sim-nota')!.textContent = lingua === 'de' ? `${giuste} richtig, ${errate} falsch, ${vuote} ausgelassen · ${domande.length} Fragen in ${minutiTesto(minuti)}.` : `${giuste} ${trTest("risposte corrette,", "correct answers,", "respuestas correctas,", 'richtigen Antworten,')} ${errate} ${trTest("errate e", "incorrect and", "incorrectas y", 'falschen und')} ${vuote} ${trTest("non date su", "skipped out of", "en blanco de", 'ausgelassen von')} ${domande.length} ${trTest("quesiti, in", "questions, in", "preguntas, en", 'Fragen in')} ${minutiTesto(minuti)}.`;
-    const riga = (nome: string, k: number, p: number) => `<tr><td>${nome}</td><td>${k} × ${fattore(p)}</td><td>${segno(Math.round(k * p * 100) / 100) || '0'} ${trTest("punti</td></tr>", "points</td></tr>", "puntos</td></tr>", 'Punkte</td></tr>')}`;
-    radice.querySelector('.sim-conto tbody')!.innerHTML = riga(trTest("Risposte corrette", "Correct answers", "Respuestas correctas", 'Richtige Antworten'), giuste, pesi.corretta) + riga(trTest("Risposte errate", "Incorrect answers", "Respuestas incorrectas", 'Falsche Antworten'), errate, pesi.errata) + riga(trTest("Risposte non date", "Skipped questions", "Preguntas en blanco", 'Ausgelassene Fragen'), vuote, pesi.nondata)
-      + `${trTest("<tr class=\"sim-conto-totale\"><td>Punteggio</td><td></td><td>", "<tr class=\"sim-conto-totale\"><td>Score</td><td></td><td>", "<tr class=\"sim-conto-totale\"><td>Puntuación</td><td></td><td>", '<tr class="sim-conto-totale"><td>Punktzahl</td><td></td><td>')}${num(punti)} ${trTest("punti su", "points out of", "puntos de", 'Punkte von')} ${num(massimo)}${soglia === null || Number.isNaN(soglia) ? '' : ` (${lingua === 'de' ? 'Mindestwert' : 'minimo'} ${num(soglia)})`}</td></tr>`;
+    radice.querySelector('.sim-voto')!.innerHTML = `${trTest("Punteggio: <strong>", "Score: <strong>", "Puntuación: <strong>", 'Punktzahl <strong>', "Score : <strong>")}${num(punti)}${trTest("</strong> su", "</strong> out of", "</strong> de", '</strong> von', "</strong> sur")} ${num(massimo)}${superata === undefined ? '' : superata ? trTest(" · <span class=\"sim-superata\">prova superata</span>", " · <span class=\"sim-superata\">passed</span>", " · <span class=\"sim-superata\">prueba aprobada</span>", ' · <span class="sim-superata">bestanden</span>', " · <span class=\"sim-superata\">réussi</span>") : trTest(" · <span class=\"sim-non-superata\">prova non superata</span>", " · <span class=\"sim-non-superata\">failed</span>", " · <span class=\"sim-non-superata\">prueba no aprobada</span>", ' · <span class="sim-non-superata">nicht bestanden</span>', " · <span class=\"sim-non-superata\">non réussi</span>")}`;
+    radice.querySelector('.sim-nota')!.textContent = lingua === 'fr' ? `${giuste} ${giuste > 1 ? 'bonnes réponses' : 'bonne réponse'}, ${errate} ${errate > 1 ? 'erreurs' : 'erreur'}, ${vuote} sans réponse · ${domande.length} questions en ${minutiTesto(minuti)}.` : lingua === 'de' ? `${giuste} richtig, ${errate} falsch, ${vuote} ausgelassen · ${domande.length} Fragen in ${minutiTesto(minuti)}.` : `${giuste} ${trTest("risposte corrette,", "correct answers,", "respuestas correctas,", 'richtigen Antworten,', "bonnes réponses,")} ${errate} ${trTest("errate e", "incorrect and", "incorrectas y", 'falschen und', "mauvaises réponses et")} ${vuote} ${trTest("non date su", "skipped out of", "en blanco de", 'ausgelassen von', "questions sans réponse sur")} ${domande.length} ${trTest("quesiti, in", "questions, in", "preguntas, en", 'Fragen in', "questions, en")} ${minutiTesto(minuti)}.`;
+    const riga = (nome: string, k: number, p: number) => `<tr><td>${nome}</td><td>${k} × ${fattore(p)}</td><td>${segno(Math.round(k * p * 100) / 100) || '0'} ${trTest("punti</td></tr>", "points</td></tr>", "puntos</td></tr>", 'Punkte</td></tr>', "points</td></tr>")}`;
+    radice.querySelector('.sim-conto tbody')!.innerHTML = riga(trTest("Risposte corrette", "Correct answers", "Respuestas correctas", 'Richtige Antworten', "Bonnes réponses"), giuste, pesi.corretta) + riga(trTest("Risposte errate", "Incorrect answers", "Respuestas incorrectas", 'Falsche Antworten', "Mauvaises réponses"), errate, pesi.errata) + riga(trTest("Risposte non date", "Skipped questions", "Preguntas en blanco", 'Ausgelassene Fragen', "Questions sans réponse"), vuote, pesi.nondata)
+      + `${trTest("<tr class=\"sim-conto-totale\"><td>Punteggio</td><td></td><td>", "<tr class=\"sim-conto-totale\"><td>Score</td><td></td><td>", "<tr class=\"sim-conto-totale\"><td>Puntuación</td><td></td><td>", '<tr class="sim-conto-totale"><td>Punktzahl</td><td></td><td>', "<tr class=\"sim-conto-totale\"><td>Score</td><td></td><td>")}${num(punti)} ${trTest("punti su", "points out of", "puntos de", 'Punkte von', "points sur")} ${num(massimo)}${soglia === null || Number.isNaN(soglia) ? '' : ` (${lingua === 'fr' ? 'minimum' : lingua === 'de' ? 'Mindestwert' : 'minimo'} ${num(soglia)})`}</td></tr>`;
     // Confronto con le simulazioni svolte da altri con le stesse materie (quota di risposte corrette).
     if (confronto?.percentile !== undefined) {
       const c = radice.querySelector<HTMLElement>('.sim-confronto')!;
-      c.innerHTML = `${trTest("Hai dato più risposte corrette del <strong>", "You scored higher than <strong>", "Has conseguido más aciertos que el <strong>", 'Du hast besser abgeschnitten als <strong>')}${confronto.percentile}${trTest("%</strong> di chi ha svolto una simulazione con", "%</strong> of people who took a mock test with", "%</strong> de quienes hicieron un simulacro con", ' %</strong> der Teilnehmenden an einem Probetest mit')} ${piuMaterie ? trTest("le stesse materie", "the same subjects", "las mismas asignaturas", 'denselben Fächern') : trTest("la stessa materia", "the same subject", "la misma asignatura", 'demselben Fach')} (${confronto.confronto.toLocaleString(trTest('it-IT', 'en-GB', 'es-ES', 'de-DE'))} ${trTest("simulazioni).", "mock tests).", "simulacros).", 'Probetests).')}`;
+      c.innerHTML = `${trTest("Hai dato più risposte corrette del <strong>", "You scored higher than <strong>", "Has conseguido más aciertos que el <strong>", 'Du hast besser abgeschnitten als <strong>', "Tu as obtenu un meilleur score que <strong>")}${confronto.percentile}${trTest("%</strong> di chi ha svolto una simulazione con", "%</strong> of people who took a mock test with", "%</strong> de quienes hicieron un simulacro con", ' %</strong> der Teilnehmenden an einem Probetest mit', " %</strong> des personnes ayant passé une épreuve blanche sur")} ${piuMaterie ? trTest("le stesse materie", "the same subjects", "las mismas asignaturas", 'denselben Fächern', "les mêmes matières") : trTest("la stessa materia", "the same subject", "la misma asignatura", 'demselben Fach', "la même matière")} (${confronto.confronto.toLocaleString(trTest('it-IT', 'en-GB', 'es-ES', 'de-DE', "fr-FR"))} ${trTest("simulazioni).", "mock tests).", "simulacros).", 'Probetests).', "épreuves blanches).")}`;
       c.hidden = false;
     }
     radice.querySelector('.sim-tabella tbody')!.innerHTML = [...perArg.values()]
       .sort((x, y) => x.g / x.n - y.g / y.n)
-      .map((v) => `<tr><td>${nomeArg(v.m, v.a)}${piuMaterie ? ` <small>${nomeMat(v.m)}</small>` : ''}</td><td>${v.g} ${trTest("su", "out of", "de", 'von')} ${v.n}</td><td><a href="${prefisso}/${v.m}/${v.a}${trTest("/domande\">Esercitati</a></td></tr>", "/domande\">Practise</a></td></tr>", "/domande\">Practicar</a></td></tr>", '/domande">Üben</a></td></tr>')}`).join('');
+      .map((v) => `<tr><td>${nomeArg(v.m, v.a)}${piuMaterie ? ` <small>${nomeMat(v.m)}</small>` : ''}</td><td>${v.g} ${trTest("su", "out of", "de", 'von', "sur")} ${v.n}</td><td><a href="${prefisso}/${v.m}/${v.a}${trTest("/domande\">Esercitati</a></td></tr>", "/domande\">Practise</a></td></tr>", "/domande\">Practicar</a></td></tr>", '/domande">Üben</a></td></tr>', "/domande\">S’entraîner</a></td></tr>")}`).join('');
     esitoEl.hidden = false;
     compito.insertBefore(esitoEl, elenco);
     storico = [...storico, { quando: inizio, punti, massimo, n: domande.length, giuste, errate, vuote, minuti, superata }].slice(-20);
@@ -296,6 +296,6 @@ const percorso = materia ? [{ titolo: trTest("Prove d'esame", "Exam practice", "
   }
   consegnaB.addEventListener('click', () => {
     const mancano = risposte.filter((r) => r === null).length;
-    if (confirm(mancano ? `${trTest("Mancano", "Unanswered questions:", "Preguntas sin responder:", 'Offene Fragen')} ${mancano} ${trTest("risposte. Consegnare la prova adesso?", "left. Submit the test now?", "pendientes. ¿Entregar la prueba ahora?", '· Test jetzt abgeben?')}` : trTest("Consegnare la prova adesso?", "Submit the test now?", "¿Entregar la prueba ahora?", 'Test jetzt abgeben?'))) consegna();
+    if (confirm(mancano ? `${trTest("Mancano", "Unanswered questions:", "Preguntas sin responder:", 'Offene Fragen', "Il reste")} ${mancano} ${trTest("risposte. Consegnare la prova adesso?", "left. Submit the test now?", "pendientes. ¿Entregar la prueba ahora?", '· Test jetzt abgeben?', "questions sans réponse. Veux-tu rendre ta copie maintenant ?")}` : trTest("Consegnare la prova adesso?", "Submit the test now?", "¿Entregar la prueba ahora?", 'Test jetzt abgeben?', "Veux-tu rendre ta copie maintenant ?"))) consegna();
   });
 </script>

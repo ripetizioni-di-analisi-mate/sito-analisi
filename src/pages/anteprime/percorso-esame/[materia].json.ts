@@ -28,6 +28,7 @@ const TIPO_PER_GRUPPO: Record<string, string> = { 'Università': 'esame', 'Semes
 const tipoDi = (m: { slug: string; gruppo: string }) => (m.slug === 'precorso' ? 'precorso' : TIPO_PER_GRUPPO[m.gruppo] ?? 'test');
 // Il semestre filtro è l'ingresso a tre corsi di laurea: si propongono quelli al posto dell'elenco generale.
 const CORSI_SEMESTRE_FILTRO = {
+  fr: [['medicina', 'Médecine et chirurgie'], ['odontoiatria', 'Odontologie et prothèse dentaire'], ['veterinaria', 'Médecine vétérinaire']],
   de: [['medicina', 'Humanmedizin'], ['odontoiatria', 'Zahnmedizin und Zahnprothetik'], ['veterinaria', 'Tiermedizin']],
   en: [['medicina', 'Medicine and Surgery'], ['odontoiatria', 'Dentistry and Prosthodontics'], ['veterinaria', 'Veterinary Medicine']],
   es: [['medicina', 'Medicina y Cirugía'], ['odontoiatria', 'Odontología y Prótesis Dental'], ['veterinaria', 'Veterinaria']],
@@ -52,7 +53,7 @@ function basiRichieste(materie: typeof MATERIE, dipendenze?: Record<string, { ba
     .slice(0, QUANTE_BASI);
 }
 
-const lingue = ['it', 'en', 'es', 'de'] as const;
+const lingue = ['it', 'en', 'es', 'de', 'fr'] as const;
 export const getStaticPaths = () => conPercorso().flatMap((m) => lingue.map((lingua) => ({
   params: { materia: catalogoGuida(lingua, m.slug) },
   props: { lingua, slug: m.slug },
@@ -65,10 +66,10 @@ export const GET: APIRoute = async ({ props }) => {
   // La classificazione per area usa sempre le chiavi italiane. Solo i titoli cambiano.
   const originale = conPercorso().find((x) => x.slug === slug)!;
   const del = (id: string) => id.startsWith(`${m.slug}/`);
-  const svolti = (await getCollection(lingua === 'de' ? 'svolti_de' : lingua === 'en' ? 'svolti_en' : lingua === 'es' ? 'svolti_es' : 'svolti')).filter((v) => del(v.id));
-  const dafare = (await getCollection(lingua === 'de' ? 'dafare_de' : lingua === 'en' ? 'dafare_en' : lingua === 'es' ? 'dafare_es' : 'dafare')).filter((v) => del(v.id));
-  const domande = (await getCollection(lingua === 'de' ? 'domande_de' : lingua === 'en' ? 'domande_en' : lingua === 'es' ? 'domande_es' : 'domande')).filter((v) => del(v.id));
-  const teoria = new Map((await getCollection(lingua === 'de' ? 'teoria_de' : lingua === 'en' ? 'teoria_en' : lingua === 'es' ? 'teoria_es' : 'teoria')).map((v) => [v.id, v.body || '']));
+  const svolti = (await getCollection(lingua === 'fr' ? 'svolti_fr' : lingua === 'de' ? 'svolti_de' : lingua === 'en' ? 'svolti_en' : lingua === 'es' ? 'svolti_es' : 'svolti')).filter((v) => del(v.id));
+  const dafare = (await getCollection(lingua === 'fr' ? 'dafare_fr' : lingua === 'de' ? 'dafare_de' : lingua === 'en' ? 'dafare_en' : lingua === 'es' ? 'dafare_es' : 'dafare')).filter((v) => del(v.id));
+  const domande = (await getCollection(lingua === 'fr' ? 'domande_fr' : lingua === 'de' ? 'domande_de' : lingua === 'en' ? 'domande_en' : lingua === 'es' ? 'domande_es' : 'domande')).filter((v) => del(v.id));
+  const teoria = new Map((await getCollection(lingua === 'fr' ? 'teoria_fr' : lingua === 'de' ? 'teoria_de' : lingua === 'en' ? 'teoria_en' : lingua === 'es' ? 'teoria_es' : 'teoria')).map((v) => [v.id, v.body || '']));
   const indice = await indiceAnalitico(lingua, m.slug, m.argomenti.map((a) => a.slug));
   const dipendenze = (STUDIO_GUIDATO as Record<string, { dipendenze: Record<string, { interni: string[]; basi?: string[] }> }>)[m.slug]?.dipendenze;
   const capitoli = m.argomenti.map((a) => {

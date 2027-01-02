@@ -3,7 +3,7 @@
 // Dati: src/data/eserciziario/<materia>/<argomento>.json, scritti e verificati con strumenti/eserciziario/.
 // Esercizi guida: collezione «eserciziario», src/content/eserciziario/<materia>/<argomento>/<paragrafo>/<n>.md.
 import type { Livello } from './livelli-esercizi';
-import { BANCHE_DE, compilaBanca } from './banca-eserciziario.mjs';
+import { BANCHE_DE, BANCHE_FR, compilaBanca } from './banca-eserciziario.mjs';
 import { compilaChiave } from '../../worker/valuta.mjs';
 import { PARTI_LIBERE_ESERCIZIARIO, PUNTI_ESERCIZIARIO } from '../data/eserciziario-regole.mjs';
 
@@ -44,10 +44,12 @@ if (import.meta.env.SSR) {
 }
 
 // Le intestazioni e le linguette usano lo stesso nome in ogni vista.
-export const nomeEserciziario = (lingua: string) => lingua === 'en' ? 'Workbook' : lingua === 'de' ? 'Aufgabensammlung' : lingua === 'es' ? 'Cuaderno de ejercicios' : 'Eserciziario';
+export const nomeEserciziario = (lingua: string) => lingua === 'en' ? 'Workbook' : lingua === 'de' ? 'Aufgabensammlung' : lingua === 'es' ? 'Cuaderno de ejercicios' : lingua === 'fr' ? 'Cahier d’exercices' : 'Eserciziario';
 
 function disponibile(id: string, lingua: string) {
-  return id in TUTTI && (lingua !== 'de' || !banche.has(id) || BANCHE_DE.has(id));
+  if (!(id in TUTTI)) return false;
+  if (!banche.has(id)) return true;
+  return lingua === 'de' ? BANCHE_DE.has(id) : lingua === 'fr' ? BANCHE_FR.has(id) : true;
 }
 
 export function eserciziarioDi(materia: string, argomento: string, lingua = 'it'): Eserciziario | undefined {

@@ -3,6 +3,7 @@
 import type { Lingua } from '../i18n';
 import { MATERIE } from '../data/materie';
 import { MATERIE_DE } from '../data/materie-de';
+import { MATERIE_FR } from '../data/materie-fr';
 import { MATERIE_EN } from '../data/materie-en';
 
 // Tipo di materia: decide le parole dei titoli (un concorso ha «quiz», non «teoremi»; alle superiori ci sono
@@ -260,4 +261,25 @@ const DE: typeof IT = {
   voce: (v, tipo, dim, b, a) => scegli(`${v} · ${tipo === 'definizione' ? 'Definition' : dim ? 'Aussage und Beweis' : 'Aussage'} | ${a} · ${b}`, `${v} | ${a}`, v),
   voceDescr: (v, tipo, dim, a, m, testo, alias = []) => taglia(`${v}${alias.length ? ` (${alias[0]})` : ''} · ${m}, ${a}. ${testo || (tipo === 'definizione' ? 'Definition mit Anwendungen.' : dim ? 'Aussage und Beweis mit Aufgaben.' : 'Aussage mit Aufgaben.')}`),
 };
-export const SEO = (l: Lingua) => l === 'de' ? DE : l === 'es' ? ES : l === 'en' ? EN : IT;
+const FR: typeof IT = {
+  home: 'Mathématiques et physique · Cours et exercices | Ripetizioni di Analisi',
+  homeDescr: 'Révise les maths et la physique du lycée à l’université avec des cours, des démonstrations, des exercices corrigés et des quiz chronométrés.',
+  materia: (m) => scegli(`${m} · Cours et exercices corrigés`, m),
+  materiaDescr: (m, d, n) => taglia(`${m} · ${n} chapitres avec cours, exercices corrigés et entraînement. ${d}`),
+  teoria: (a, m) => `${a} · Cours | ${m}`,
+  svoltiLista: (a, m) => `${a} · Exercices corrigés | ${m}`,
+  svoltiListaDescr: (a, m, n) => `${m} · ${a}. Entraîne-toi avec ${n} fiche${n > 1 ? 's' : ''} d’exercices et des corrections détaillées.`,
+  scheda: (s, m) => `${s} · Exercices corrigés | ${m}`,
+  schedaDescr: (s, a, m) => `${m} · ${a}. ${s} avec des solutions expliquées étape par étape.`,
+  dafareLista: (a, m) => `${a} · Exercices à faire | ${m}`,
+  dafareListaDescr: (a, m, n) => `${m} · ${a}. Résous ${n} exercice${n > 1 ? 's' : ''} et vérifie tes réponses.`,
+  dafare: (s, m) => `${s} · Exercice | ${m}`,
+  dafareDescr: (s, a, m, text) => text || `${m} · ${a}. Exercice « ${s} ».`,
+  livello: 'Enseignement supérieur',
+  livelloDi: (m) => MATERIE.find(x => x.attiva && MATERIE_FR[x.slug]?.[0] === m)?.gruppo === 'Superiori' ? 'Enseignement secondaire' : 'Études et préparation aux examens',
+  teoremi: (m, b) => scegli(`${m} · Théorèmes et définitions | Ripetizioni di Analisi`, `${b} · Théorèmes et définitions`),
+  teoremiDescr: (m, nd, nt, primi) => conNomi(`${m} · ${nt} théorèmes et ${nd} définitions avec démonstrations et exercices`, primi),
+  voce: (v, tipo, dim, b, a) => scegli(`${v} · ${tipo === 'definizione' ? 'Définition' : dim ? 'Énoncé et démonstration' : 'Énoncé'} | ${a} · ${b}`, `${v} | ${a}`, v),
+  voceDescr: (v, tipo, dim, a, m, testo, alias = []) => taglia(`${v}${alias.length ? ` (${alias[0]})` : ''} · ${m}, ${a}. ${testo || (tipo === 'definizione' ? 'Définition et applications.' : dim ? 'Énoncé, démonstration et exercices.' : 'Énoncé et exercices.')}`),
+};
+export const SEO = (l: Lingua) => l === 'fr' ? FR : l === 'de' ? DE : l === 'es' ? ES : l === 'en' ? EN : IT;

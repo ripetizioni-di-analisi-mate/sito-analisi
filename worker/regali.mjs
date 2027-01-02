@@ -10,6 +10,8 @@
 // Prezzo: listino, con lo sconto dei pacchetti per più materie e i codici promozionali; il 10% del primo acquisto,
 // l'invito e le offerte personali non si applicano, perché riguardano il materiale di chi compra.
 import { MATERIE_EN } from '../src/data/materie-en.ts';
+import { MATERIE_FR } from '../src/data/materie-fr.ts';
+import { NOMI_VIDEO_FR } from '../src/data/offerte-fr.mjs';
 import { MATERIE_DE } from '../src/data/materie-de.ts';
 import { NOMI_VIDEO_DE } from '../src/data/offerte-de.mjs';
 import { MATERIE_ES } from '../src/data/materie-es.ts';
@@ -39,7 +41,7 @@ const GIORNI_MAX = 90;
 const oggiRoma = (t = Date.now()) =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(t);
 const dataLunga = (giorno, lingua = 'it') =>
-  new Intl.DateTimeFormat({ it: 'it-IT', en: 'en-GB', es: 'es-ES', de: 'de-DE' }[lingua], { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(Date.parse(giorno + 'T12:00:00Z'));
+  new Intl.DateTimeFormat({ it: 'it-IT', en: 'en-GB', es: 'es-ES', de: 'de-DE', fr: 'fr-FR' }[lingua], { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(Date.parse(giorno + 'T12:00:00Z'));
 
 // Dati del regalo scritti nella pagina di acquisto. Restituisce { dati } oppure { errore }.
 export function leggiRegalo(input, adesso = Date.now()) {
@@ -72,6 +74,10 @@ export function leggiRegalo(input, adesso = Date.now()) {
 
 // Riga del riepilogo su come arriva il regalo (email di conferma, biglietto, dashboard).
 export function fraseConsegna(d, lingua = 'it') {
+  if (lingua === 'fr') {
+    if (d.consegna !== 'email') return 'Donne au destinataire le code et le lien qui figurent sur cette carte.';
+    return d.giorno ? `Envoi prévu à ${d.email} dans la matinée du ${dataLunga(d.giorno, lingua)}.` : `Envoi immédiat par e-mail à ${d.email}.`;
+  }
   if (lingua === 'de') {
     if (d.consegna !== 'email') return 'Gib der beschenkten Person den Code und den Link dieser Karte.';
     return d.giorno ? `Versand an ${d.email} am Vormittag des ${dataLunga(d.giorno, lingua)}.` : `Sofortiger Versand per E-Mail an ${d.email}.`;
@@ -206,6 +212,14 @@ export async function inviaRegaliProgrammati(env, aDO) {
 // ---------- pagine e API ----------
 const risposta = (d, status = 200) => Response.json(d, { status, headers: { 'cache-control': 'private, no-store' } });
 const ERRORI = {
+  fr: {
+    inesistente: 'Aucun cadeau ne correspond à ce code. Vérifie que tu l’as saisi en entier.',
+    annullato: 'Ce cadeau a été annulé. Écris à Carmine pour en savoir plus.',
+    riscattato: 'Ce cadeau a déjà été activé sur un autre compte.',
+    posseduto: 'Tu as déjà accès à toutes les ressources de ce cadeau. Écris à Carmine pour l’échanger contre une autre matière.',
+    account: 'Connecte-toi pour activer ton cadeau.',
+    vietato: 'Requête non autorisée.',
+  },
   de: {
     inesistente: 'Für diesen Code wurde kein Geschenk gefunden. Prüfe, ob du den vollständigen Code eingegeben hast.',
     annullato: 'Dieses Geschenk wurde storniert. Bei Fragen wende dich an Carmine.',
@@ -243,20 +257,20 @@ const ERRORI = {
 // Cambiano soltanto i nomi mostrati. L’ordine, il messaggio del mittente e le abilitazioni restano invariati.
 function descrizioneRegalo(r, lingua) {
   if (lingua === 'it') return { titolo: r.titolo, prodotti: r.prodotti };
-  const en = lingua === 'en', de = lingua === 'de';
+  const en = lingua === 'en', de = lingua === 'de', fr = lingua === 'fr';
   // Le materie incluse nei video non sono prodotti acquistati separatamente.
   const video = r.abilitazioni.filter((k) => k.startsWith('video-'));
   const chiavi = video.length ? video : r.abilitazioni;
   const prodotti = r.prodotti.map((originale, i) => {
     const k = chiavi[i];
     if (!k) return originale;
-    if (!video.length) return (de ? MATERIE_DE[k]?.[0] : en ? MATERIE_EN[k]?.titolo : MATERIE_ES[k]?.[0]) || originale;
-    const nome = (de ? NOMI_VIDEO_DE : en ? NOMI_VIDEO_EN : NOMI_VIDEO_ES)[k.slice(6)];
-    return nome ? de ? `Videokurs ${nome} (auf Italienisch)` : en ? `${nome} video course (in Italian)` : `Videocurso de ${nome} (en italiano)` : originale;
+    if (!video.length) return (fr ? MATERIE_FR[k]?.[0] : de ? MATERIE_DE[k]?.[0] : en ? MATERIE_EN[k]?.titolo : MATERIE_ES[k]?.[0]) || originale;
+    const nome = (fr ? NOMI_VIDEO_FR : de ? NOMI_VIDEO_DE : en ? NOMI_VIDEO_EN : NOMI_VIDEO_ES)[k.slice(6)];
+    return nome ? fr ? `Cours vidéo « ${nome} » (en italien)` : de ? `Videokurs ${nome} (auf Italienisch)` : en ? `${nome} video course (in Italian)` : `Videocurso de ${nome} (en italiano)` : originale;
   });
   const titolo = prodotti.length === 1 ? prodotti[0]
-    : video.length ? de ? 'Videokurspaket (auf Italienisch)' : en ? 'Video course bundle (in Italian)' : 'Paquete de videocursos (en italiano)'
-    : prodotti.length > 3 ? `${prodotti.length} ${de ? 'Fächer' : en ? 'subjects' : 'asignaturas'}`
+    : video.length ? fr ? 'Pack de cours vidéo (en italien)' : de ? 'Videokurspaket (auf Italienisch)' : en ? 'Video course bundle (in Italian)' : 'Paquete de videocursos (en italiano)'
+    : prodotti.length > 3 ? `${prodotti.length} ${fr ? 'matières' : de ? 'Fächer' : en ? 'subjects' : 'asignaturas'}`
     : new Intl.ListFormat(lingua).format(prodotti);
   return { titolo: titolo || r.titolo, prodotti };
 }
@@ -274,7 +288,7 @@ export async function gestisciRegali(req, env, p, h) {
   const url = new URL(req.url);
   if (p === '/admin/regali') return paginaAdmin(req, env, h);
   const richiesta = url.searchParams.get('l');
-  const lingua = richiesta === 'de' || richiesta === 'es' || richiesta === 'en' ? richiesta : 'it';
+  const lingua = richiesta === 'fr' || richiesta === 'de' || richiesta === 'es' || richiesta === 'en' ? richiesta : 'it';
   const TESTI = ERRORI[lingua];
   if (p === '/api/regalo' && req.method === 'GET') {
     const codice = normalizzaCodiceRegalo(url.searchParams.get('c'));

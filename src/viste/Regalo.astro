@@ -2,43 +2,43 @@
 // Riscatto dei codici esistenti. La pagina per acquistare nuovi regali resta disattivata.
 import Base from '../layouts/Base.astro';
 import { prefisso, link } from '../i18n';
-interface Props { lingua: 'it' | 'en' | 'es' | 'de' }
+interface Props { lingua: 'it' | 'en' | 'es' | 'de' | 'fr' }
 const { lingua } = Astro.props;
 const pref = prefisso(lingua);
-const t = (it: string, en: string, es: string, de: string) => ({ it, en, es, de })[lingua];
-const titolo = t("Il tuo regalo", "Your gift", "Tu regalo", "Dein Geschenk");
-const descrizione = t("Apri il regalo con il codice che hai ricevuto: il materiale entra nel tuo account.", "Enter your gift code to add the materials to your account.", "Introduce el código de regalo para añadir el material a tu cuenta.", "Gib deinen Geschenkcode ein, um die Materialien deinem Konto hinzuzufügen.");
+const t = (it: string, en: string, es: string, de: string, fr: string) => ({ it, en, es, de, fr })[lingua];
+const titolo = t("Il tuo regalo", "Your gift", "Tu regalo", "Dein Geschenk", "Ton cadeau");
+const descrizione = t("Apri il regalo con il codice che hai ricevuto: il materiale entra nel tuo account.", "Enter your gift code to add the materials to your account.", "Introduce el código de regalo para añadir el material a tu cuenta.", "Gib deinen Geschenkcode ein, um die Materialien deinem Konto hinzuzufügen.", "Saisis ton code cadeau pour ajouter les ressources à ton compte.");
 const testi = {
-  codice: t("Codice non valido.", "Invalid gift code.", "Código de regalo no válido.", "Ungültiger Geschenkcode."),
-  rete: t("Connessione non disponibile. Riprova.", "Connection unavailable. Please try again.", "No hay conexión. Inténtalo de nuevo.", "Keine Verbindung. Bitte versuche es erneut."),
-  annullato: t("Questo regalo è stato annullato.", "This gift has been cancelled.", "Se ha cancelado este regalo.", "Dieses Geschenk wurde storniert."),
-  apertura: t("Apertura del biglietto…", "Opening your gift card…", "Abriendo la tarjeta de regalo…", "Deine Geschenkkarte wird geöffnet…"),
-  fatto: t("Il regalo è nel tuo account.", "Your gift is now in your account.", "El regalo ya está en tu cuenta.", "Dein Geschenk ist jetzt in deinem Konto verfügbar."),
-  account: t("Apri il tuo account", "Go to your account", "Ir a tu cuenta", "Zum Konto"),
-  apri: t("Apri ", "Open ", "Abrir ", "Öffnen: "),
-  regalo: t(" ti ha fatto un regalo", " sent you a gift", " te ha hecho un regalo", " hat dir etwas geschenkt"),
-  riscattato: t("Questo regalo è già stato aperto. Se lo hai aperto tu, accedi con lo stesso account.", "This gift has already been redeemed. If you redeemed it, sign in with the same account.", "Este regalo ya se ha canjeado. Si lo canjeaste tú, inicia sesión con la misma cuenta.", "Dieses Geschenk wurde bereits eingelöst. Falls du es selbst eingelöst hast, melde dich mit demselben Konto an."),
-  accedi: t("Accedi", "Sign in", "Iniciar sesión", "Anmelden"),
-  informazioni: t("Per riceverlo serve un account: il materiale resta lì, senza scadenza.", "You need an account to redeem this gift. The materials will stay in your account permanently.", "Necesitas una cuenta para canjear el regalo. El material se quedará en tu cuenta sin fecha de caducidad.", "Du brauchst ein Konto, um dieses Geschenk einzulösen. Die Materialien bleiben dauerhaft in deinem Konto verfügbar."),
-  registrati: t("Crea un account gratuito", "Create a free account", "Crear una cuenta gratuita", "Kostenloses Konto erstellen"),
-  gia: t("Ho già un account", "I already have an account", "Ya tengo una cuenta", "Ich habe bereits ein Konto"),
-  riscatta: t("Apri il regalo", "Redeem gift", "Canjear el regalo", "Geschenk einlösen"),
-  errore: t("Il regalo non si è aperto. Riprova.", "Couldn’t redeem your gift. Please try again.", "No se ha podido canjear el regalo. Inténtalo de nuevo.", "Das Geschenk konnte nicht eingelöst werden. Bitte versuche es erneut."),
+  codice: t("Codice non valido.", "Invalid gift code.", "Código de regalo no válido.", "Ungültiger Geschenkcode.", "Code cadeau invalide."),
+  rete: t("Connessione non disponibile. Riprova.", "Connection unavailable. Please try again.", "No hay conexión. Inténtalo de nuevo.", "Keine Verbindung. Bitte versuche es erneut.", "Connexion indisponible. Réessaie."),
+  annullato: t("Questo regalo è stato annullato.", "This gift has been cancelled.", "Se ha cancelado este regalo.", "Dieses Geschenk wurde storniert.", "Ce cadeau a été annulé."),
+  apertura: t("Apertura del biglietto…", "Opening your gift card…", "Abriendo la tarjeta de regalo…", "Deine Geschenkkarte wird geöffnet…", "Ouverture de ta carte cadeau…"),
+  fatto: t("Il regalo è nel tuo account.", "Your gift is now in your account.", "El regalo ya está en tu cuenta.", "Dein Geschenk ist jetzt in deinem Konto verfügbar.", "Ton cadeau est désormais disponible dans ton compte."),
+  account: t("Apri il tuo account", "Go to your account", "Ir a tu cuenta", "Zum Konto", "Accéder à ton compte"),
+  apri: t("Apri ", "Open ", "Abrir ", "Öffnen: ", "Ouvrir "),
+  regalo: t(" ti ha fatto un regalo", " sent you a gift", " te ha hecho un regalo", " hat dir etwas geschenkt", " t’a envoyé un cadeau"),
+  riscattato: t("Questo regalo è già stato aperto. Se lo hai aperto tu, accedi con lo stesso account.", "This gift has already been redeemed. If you redeemed it, sign in with the same account.", "Este regalo ya se ha canjeado. Si lo canjeaste tú, inicia sesión con la misma cuenta.", "Dieses Geschenk wurde bereits eingelöst. Falls du es selbst eingelöst hast, melde dich mit demselben Konto an.", "Ce cadeau a déjà été activé. Si c’est toi qui l’as activé, connecte-toi au même compte."),
+  accedi: t("Accedi", "Sign in", "Iniciar sesión", "Anmelden", "Se connecter"),
+  informazioni: t("Per riceverlo serve un account: il materiale resta lì, senza scadenza.", "You need an account to redeem this gift. The materials will stay in your account permanently.", "Necesitas una cuenta para canjear el regalo. El material se quedará en tu cuenta sin fecha de caducidad.", "Du brauchst ein Konto, um dieses Geschenk einzulösen. Die Materialien bleiben dauerhaft in deinem Konto verfügbar.", "Il te faut un compte pour activer ce cadeau. Tu garderas ensuite un accès permanent aux ressources dans ton compte."),
+  registrati: t("Crea un account gratuito", "Create a free account", "Crear una cuenta gratuita", "Kostenloses Konto erstellen", "Créer un compte gratuit"),
+  gia: t("Ho già un account", "I already have an account", "Ya tengo una cuenta", "Ich habe bereits ein Konto", "J’ai déjà un compte"),
+  riscatta: t("Apri il regalo", "Redeem gift", "Canjear el regalo", "Geschenk einlösen", "Activer mon cadeau"),
+  errore: t("Il regalo non si è aperto. Riprova.", "Couldn’t redeem your gift. Please try again.", "No se ha podido canjear el regalo. Inténtalo de nuevo.", "Das Geschenk konnte nicht eingelöst werden. Bitte versuche es erneut.", "Impossible d’activer ton cadeau. Réessaie."),
 };
 ---
 <Base {lingua} {titolo} {descrizione} percorso={[{ titolo }]} seo={{ noindex: true }}>
   <div class="ra" id="apri-regalo">
-    <p class="sopratitolo">{t("Regali", "Gifts", "Regalos", "Geschenke")}</p>
+    <p class="sopratitolo">{t("Regali", "Gifts", "Regalos", "Geschenke", "Cadeaux")}</p>
     <h1>{titolo}</h1>
     <p id="ra-stato" role="status" aria-live="polite"></p>
 
     <form id="ra-codice" hidden>
-      <label for="ra-input">{t("Scrivi il codice del regalo", "Enter your gift code", "Escribe el código de regalo", "Geschenkcode eingeben")}</label>
+      <label for="ra-input">{t("Scrivi il codice del regalo", "Enter your gift code", "Escribe el código de regalo", "Geschenkcode eingeben", "Saisis ton code cadeau")}</label>
       <div class="ra-riga">
         <input id="ra-input" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHJK" required />
-        <button class="bottone-primario">{t("Apri", "Open", "Abrir", "Öffnen")}</button>
+        <button class="bottone-primario">{t("Apri", "Open", "Abrir", "Öffnen", "Ouvrir")}</button>
       </div>
-      <p class="ra-nota">{t("Il codice è nell’email del regalo oppure nel biglietto che ti hanno consegnato.", "You’ll find the code in your gift email or on the card you received.", "Encontrarás el código en el correo del regalo o en la tarjeta que te han entregado.", "Du findest den Code in der E-Mail zum Geschenk oder auf deiner Geschenkkarte.")}</p>
+      <p class="ra-nota">{t("Il codice è nell’email del regalo oppure nel biglietto che ti hanno consegnato.", "You’ll find the code in your gift email or on the card you received.", "Encontrarás el código en el correo del regalo o en la tarjeta que te han entregado.", "Du findest den Code in der E-Mail zum Geschenk oder auf deiner Geschenkkarte.", "Tu trouveras le code dans l’e-mail annonçant ton cadeau ou sur la carte que tu as reçue.")}</p>
     </form>
 
     <article class="ra-biglietto" id="ra-biglietto" hidden>
@@ -50,7 +50,7 @@ const testi = {
       <div class="ra-azioni" id="ra-azioni"></div>
       <p class="ra-errore" id="ra-errore" role="alert"></p>
     </article>
-    <p class="ra-nota ra-aiuto">{t("Qualcosa non torna? ", "Need help? ", "¿Necesitas ayuda? ", "Brauchst du Hilfe? ")}<a href={link(lingua, '/contatti')}>{t("Scrivi a Carmine", "Contact Carmine", "Escribe a Carmine", "Carmine kontaktieren")}</a>.</p>
+    <p class="ra-nota ra-aiuto">{t("Qualcosa non torna? ", "Need help? ", "¿Necesitas ayuda? ", "Brauchst du Hilfe? ", "Besoin d’aide ? ")}<a href={link(lingua, '/contatti')}>{t("Scrivi a Carmine", "Contact Carmine", "Escribe a Carmine", "Carmine kontaktieren", "Contacter Carmine")}</a>.</p>
   </div>
 
   <script>

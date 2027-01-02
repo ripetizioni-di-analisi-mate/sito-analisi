@@ -4,7 +4,7 @@ export function conservaRiferimento(pagina: 'confermata' | 'gestisci', valore: s
   if (!valore) return;
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-lingua]')) {
     const lingua = a.dataset.lingua;
-    if (!lingua || !['it', 'en', 'es', 'de'].includes(lingua)) continue;
+    if (!lingua || !['it', 'en', 'es', 'de', 'fr'].includes(lingua)) continue;
     const destinazione = (lingua === 'it' ? '' : '/' + lingua) + '/prenota/' + pagina;
     const link = new URL(a.href);
     if (link.origin !== location.origin || link.pathname.replace(/(?:\.html|\/)$/, '') !== destinazione) continue;
@@ -15,16 +15,17 @@ export function conservaRiferimento(pagina: 'confermata' | 'gestisci', valore: s
   }
 }
 
-export function linkGestioneLocalizzato(link: string, lingua: 'en' | 'es' | 'de') {
+export function linkGestioneLocalizzato(link: string, lingua: 'en' | 'es' | 'de' | 'fr') {
   const destinazione = new URL(link, location.origin);
   const t = new URLSearchParams(destinazione.hash.slice(1)).get('t');
   if (destinazione.origin !== location.origin || destinazione.pathname !== '/prenota/gestisci' || !t) return '/' + lingua + '/prenota/gestisci';
   return '/' + lingua + '/prenota/gestisci#' + new URLSearchParams({ t }).toString();
 }
 
-export function orarioLocalizzato(inizio: number, durata: number, timeZone: string, en: boolean, de = false) {
-  const giorno = new Intl.DateTimeFormat(de ? 'de-DE' : en ? 'en-GB' : 'es-ES', { timeZone, dateStyle: 'full' }).format(inizio);
-  const ore = new Intl.DateTimeFormat(de ? 'de-DE' : en ? 'en-GB' : 'es-ES', { timeZone, hour: '2-digit', minute: '2-digit' });
+export function orarioLocalizzato(inizio: number, durata: number, timeZone: string, en: boolean, de = false, fr = false) {
+  const giorno = new Intl.DateTimeFormat(fr ? "fr-FR" : de ? 'de-DE' : en ? 'en-GB' : 'es-ES', { timeZone, dateStyle: 'full' }).format(inizio);
+  const ore = new Intl.DateTimeFormat(fr ? "fr-FR" : de ? 'de-DE' : en ? 'en-GB' : 'es-ES', { timeZone, hour: '2-digit', minute: '2-digit' });
+  if (fr) return `${giorno}, de ${ore.format(inizio)} à ${ore.format(inizio + durata * 60000)} (heure italienne)`;
   if (de) return `${giorno}, ${ore.format(inizio)}–${ore.format(inizio + durata * 60000)} Uhr (Ortszeit Italien)`;
   if (en) return `${giorno}, ${ore.format(inizio)}–${ore.format(inizio + durata * 60000)} (Italian time)`;
   return `${giorno}, de ${ore.format(inizio)} a ${ore.format(inizio + durata * 60000)} (hora de Italia)`;
@@ -116,4 +117,33 @@ export function errorePrenotazioneDe(messaggio: string, ore?: number) {
   if (ore && messaggio === `Mancano meno di ${ore} ore alla lezione: il rimborso non è più previsto.`)
     return `Der Unterricht beginnt in weniger als ${ore} Stunden. Eine Rückerstattung ist nicht mehr möglich.`;
   return Object.hasOwn(messaggiDe, messaggio) ? messaggiDe[messaggio] : 'Anfrage fehlgeschlagen. Bitte versuche es später erneut.';
+}
+
+const messaggiFr: Record<string, string> = {
+  'Le prenotazioni online non sono ancora attive.': 'Les réservations en ligne ne sont pas encore disponibles.',
+  'Il calendario non risponde. Riprova tra poco.': 'Le calendrier ne répond pas. Réessaie dans quelques instants.',
+  'Scegli la materia.': 'Choisis une matière.',
+  'Scrivi nome e cognome.': 'Indique ton prénom et ton nom.',
+  'Scrivi un indirizzo email valido.': 'Saisis une adresse e-mail valide.',
+  'Scrivi un numero di telefono valido.': 'Saisis un numéro de téléphone valide.',
+  'Controlla i dati di fatturazione inseriti.': 'Vérifie tes coordonnées de facturation.',
+  'Seleziona il Paese di residenza dell’intestatario.': 'Sélectionne le pays de résidence du destinataire de la facture.',
+  'Completa nome, cognome, indirizzo e comune di residenza dell’intestatario.': 'Renseigne le prénom, le nom, l’adresse et la commune de résidence du destinataire de la facture.',
+  'Il CAP italiano deve avere cinque cifre.': 'Le code postal italien doit comporter cinq chiffres.',
+  'Inserisci la sigla della provincia (due lettere).': 'Saisis le code de la province en deux lettres.',
+  'Controlla il codice fiscale dell’intestatario della fattura.': 'Vérifie le code fiscal italien du destinataire de la facture.',
+  'Per prenotare servono le condizioni accettate.': 'Accepte les conditions pour réserver.',
+  'Questo orario non è più libero. Scegline un altro.': 'Ce créneau n’est plus disponible. Choisis-en un autre.',
+  'Ci sono già prenotazioni in attesa di pagamento da questo indirizzo. Completa quelle o riprova tra mezz’ora.': 'Des réservations sont déjà en attente de paiement pour cette adresse. Finalise-les ou réessaie dans une demi-heure.',
+  'Il pagamento non si è aperto. Riprova tra poco.': 'La page de paiement n’a pas pu s’ouvrir. Réessaie dans quelques instants.',
+  'Prenotazione non trovata.': 'Réservation introuvable.',
+  'Il rimborso non è andato a buon fine. Scrivimi su WhatsApp e lo sistemo io.': 'Le remboursement a échoué. Écris-moi sur WhatsApp pour que je puisse régler le problème.',
+};
+
+export function errorePrenotazioneFr(messaggio: string, ore?: number) {
+  if (ore && messaggio === `Mancano meno di ${ore} ore alla lezione: non si può più spostare dal sito.`)
+    return `Le cours commence dans moins de ${ore} heures. Tu ne peux plus le déplacer en ligne.`;
+  if (ore && messaggio === `Mancano meno di ${ore} ore alla lezione: il rimborso non è più previsto.`)
+    return `Le cours commence dans moins de ${ore} heures. Le remboursement n’est plus possible.`;
+  return Object.hasOwn(messaggiFr, messaggio) ? messaggiFr[messaggio] : 'La demande a échoué. Réessaie dans quelques instants.';
 }

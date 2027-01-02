@@ -5,10 +5,10 @@
 import { componiEmail, SITO_EMAIL } from './email.mjs';
 
 export const TIPO_AUGURI = 'auguri';
-const SALUTI = { it: 'Ciao {nome},', en: 'Hi {nome},', es: 'Hola, {nome}:', de: 'Hallo {nome},' };
+const SALUTI = { it: 'Ciao {nome},', en: 'Hi {nome},', es: 'Hola, {nome}:', fr: 'Bonjour {nome},', de: 'Hallo {nome},' };
 const testo = (lingua, oggetto, ...righe) => ({ oggetto, testo: [SALUTI[lingua], ...righe].join('\n\n') });
 
-// Le feste italiane esistono solo in italiano; Capodanno, Pasqua e Natale anche in inglese, spagnolo e tedesco.
+// Le feste italiane esistono solo in italiano; Capodanno, Pasqua e Natale anche in inglese, spagnolo, francese e tedesco.
 export const TESTI_AUGURI = {
   it: {
     capodanno: testo('it', 'Buon {anno}, {nome}!',
@@ -47,6 +47,18 @@ export const TESTI_AUGURI = {
     natale: testo('en', 'Merry Christmas, {nome}!',
       'I wish you and your family a merry Christmas.',
       'Thank you for your trust this year. I hope you get some rest and spend time with the people you love.'),
+  },
+  fr: {
+    capodanno: testo('fr', 'Bonne année {anno}, {nome} !',
+      'Je t’écris simplement pour te souhaiter une très bonne année.',
+      'Je te souhaite une belle année {anno}. Si tu as un examen ou un contrôle dans les mois à venir, j’espère que tu pourras t’y préparer et l’aborder sereinement.',
+      'Merci pour ta confiance ces derniers mois. Profite de cette journée, les exercices peuvent attendre demain.'),
+    pasqua: testo('fr', 'Joyeuses Pâques, {nome} !',
+      'Je te souhaite de joyeuses Pâques, à toi et à ta famille.',
+      'J’espère que tu pourras te reposer et passer du temps avec tes proches.'),
+    natale: testo('fr', 'Joyeux Noël, {nome} !',
+      'Je te souhaite un joyeux Noël, à toi et à ta famille.',
+      'Merci pour ta confiance cette année. J’espère que tu pourras te reposer et profiter de tes proches.'),
   },
   de: {
     capodanno: testo('de', 'Frohes neues Jahr {anno}, {nome}!',
@@ -114,6 +126,7 @@ export function daChiave(chiave) {
 
 // ---------- email ----------
 const MOTIVO = {
+  fr: ['Tu reçois cet e-mail parce que tu as créé un compte sur ripetizionidianalisi.com.', 'Ne plus recevoir ce type d’e-mail'],
   de: ['Du erhältst diese E-Mail, weil du ein Konto auf ripetizionidianalisi.com erstellt hast.', 'Keine weiteren E-Mails dieser Art erhalten'],
   it: ['Ricevi questa email perché hai creato un account su ripetizionidianalisi.com.', 'Non ricevere altre email come questa'],
   en: ['You are receiving this email because you created an account on ripetizionidianalisi.com.', 'Stop receiving emails like this'],
@@ -127,6 +140,6 @@ export function componiAuguri(u, { festa, anno }, linkNo, testi, { paragrafi, ri
   const subject = riempi(scelto.oggetto, dati), righe = paragrafi(scelto.testo, dati);
   return componiEmail({
     lingua, subject, titolo: subject, anteprima: righe[1] || righe[0], righe, firma: 'Carmine',
-    motivo: MOTIVO[lingua][0], disattiva: [MOTIVO[lingua][1], linkNo || SITO_EMAIL + '/account#impostazioni'],
+    motivo: MOTIVO[lingua][0], disattiva: [MOTIVO[lingua][1], linkNo || SITO_EMAIL + (lingua === 'fr' ? '/fr' : '') + '/account#impostazioni'],
   });
 }
