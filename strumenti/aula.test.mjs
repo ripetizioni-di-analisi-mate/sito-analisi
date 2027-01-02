@@ -491,17 +491,31 @@ test('storico dei ragazzi già seguiti: lezioni e saldi inseriti a mano, link pe
   assert.equal(ra2.fatte, 1); assert.equal(ra2.pagato, 0); assert.equal(ra2.dovuto, 40);
 });
 
-test('storico: un corso appena inserito con lezioni vecchie non si chiude subito', () => {
+test('nessun corso si chiude da solo; quelli chiusi in automatico si riaprono una volta', () => {
   const db = new DatabaseSync(':memory:');
   const sql = { exec(q, ...p) { if (!p.length && q.trim().split(';').filter((x) => x.trim()).length > 1) { db.exec(q); return []; }
     const st = db.prepare(q); return /^\s*(SELECT|WITH)/i.test(q) ? st.all(...p.map((x) => x === undefined ? null : x)) : (st.run(...p.map((x) => x === undefined ? null : x)), []); } };
   const o = { sql, righe: (q, ...p) => [...sql.exec(q, ...p)], riga(q, ...p) { return this.righe(q, ...p)[0] ?? null; } };
   A.creaTabelleAula(sql);
   const call = (path, c = {}) => JSON.parse(JSON.stringify(A.archivioAula(o, path, c)));
-  call('/aula-crea-corso', { id: 'i9', tipo: 'individuale', nome: 'Luca', materia: 'Analisi 1', prezzo: 40, ogni: 1 });
-  call('/aula-storico-lezioni', { corso: 'i9', n: 3, date: ['2026-10-01', '2026-10-08', '2026-10-15'], oggi: '2026-12-16' });
-  assert.deepEqual(call('/aula-manutenzione', { oggi: '2026-12-16' }).chiusi, []);
-  assert.deepEqual(call('/aula-manutenzione', { oggi: '2026-12-27' }).chiusi, ['Luca'], 'dopo 10 giorni senza lezioni nuove sì');
+  const chiudi = (id, g) => o.sql.exec("UPDATE aula_corsi SET stato = 'chiuso', chiuso = ? WHERE id = ?", g, id);
+  const stati = () => Object.fromEntries(o.righe('SELECT id, stato FROM aula_corsi').map((c) => [c.id, c.stato]));
+  for (const [id, tipo] of [['auto', 'individuale'], ['mano', 'individuale'], ['vuoto', 'individuale'], ['fermo', 'individuale'], ['gruppo', 'gruppo'], ['gauto', 'gruppo']]) {
+    call('/aula-crea-corso', { id, tipo, nome: id, materia: 'Analisi 1', prezzo: 40, ogni: tipo === 'gruppo' ? 5 : 1 });
+    if (id !== 'vuoto') call('/aula-studente-nuovo', { corso: id, nome: id, cognome: 'Rossi', telefono: '3', email: '', oggi: '2026-12-16' });
+    call('/aula-storico-lezioni', { corso: id, n: 1, date: ['2026-12-10'], oggi: '2026-12-16' });
+  }
+  for (const id of ['auto', 'vuoto', 'gauto']) chiudi(id, '2026-12-26'); // vecchia regola: 16 + 10 giorni
+  chiudi('mano', '2026-12-20');
+  assert.deepEqual(call('/aula-manutenzione', { oggi: '2027-01-02' }).riaperti.sort(), ['auto', 'gauto']);
+  const dopo = { auto: 'attivo', gauto: 'attivo', fermo: 'attivo', gruppo: 'attivo', mano: 'chiuso', vuoto: 'chiuso' };
+  assert.deepEqual(stati(), dopo);
+  // mesi dopo nessuno è uscito, e un corso chiuso da Carmine al decimo giorno non si riapre
+  call('/aula-manutenzione', { oggi: '2027-04-02' });
+  assert.deepEqual(stati(), dopo);
+  chiudi('auto', '2026-12-26');
+  assert.deepEqual(call('/aula-manutenzione', { oggi: '2027-04-03' }).riaperti, []);
+  assert.equal(stati().auto, 'chiuso');
 });
 
 test('pagamento lezione per lezione: data, importo, interruttore, cancellazione completa, vecchio saldo convertito', () => {

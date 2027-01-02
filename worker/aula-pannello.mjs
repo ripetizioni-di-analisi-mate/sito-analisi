@@ -315,7 +315,10 @@ function cliente() {
     contaPosta();
     const r = await fetch('/admin/aula/api/quadro');
     if (r.status === 401 || r.redirected) { location.href = '/admin'; return; }
-    Q = await r.json();
+    // se il server risponde con un errore restano a schermo gli ultimi dati buoni
+    const d = await r.json().catch(() => null);
+    if (!r.ok || !d || !Array.isArray(d.righe)) throw new Error('quadro non letto');
+    Q = d;
     segnaAgg();
     disegna();
   }
@@ -702,7 +705,7 @@ function cliente() {
         + '<div style="font-size:13px;color:#64748b;margin-top:2px">' + esc([c.orari, euro(c.prezzo) + ' a lezione, pagamento ogni ' + c.ogni].filter(Boolean).join(' · ')) + '</div></div>'
         + '<div style="display:flex;gap:8px;flex-wrap:wrap">' + (c.meet ? '<a class="tasto" href="/admin/aula/entra/' + c.id + '" target="_blank" rel="noopener">Apri l’aula</a>' : '<button class="tasto" data-act="modifica-corso" data-a="' + c.id + '">Aggiungi il link di Meet</button>')
         + '<button class="tasto chiaro" data-act="copia-invito" data-a="' + c.invito + '">Copia link d’iscrizione</button><button class="tasto chiaro" data-act="modifica-corso" data-a="' + c.id + '">Modifica</button></div></div>'
-        + (c.stato === 'chiuso' ? '<div class="avviso g">Chiuso il ' + data(c.chiuso) + ' (10 giorni senza lezioni). Si riapre da solo alla prossima entrata.</div>' : '')
+        + (c.stato === 'chiuso' ? '<div class="avviso g">Chiuso il ' + data(c.chiuso) + '. Si riapre da solo alla prossima entrata.</div>' : '')
         + '<div class="num4"><div><b>' + c.lezioniFatte + '</b><span>ore di lezione</span></div><div><b>' + attiviI.length + '</b><span>iscritti attivi</span></div><div><b>' + nonContate + '</b><span>' + (nonContate === 1 ? 'lezione non contata' : 'lezioni non contate') + '</span></div>'
         + '<div style="' + (debito(c) > 0 ? 'background:#fdecec' : '') + '"><b style="color:' + (debito(c) > 0 ? '#b91c1c' : '#166534') + '">' + euro(debito(c)) + '</b><span>da incassare</span>'
         + '<span class="n4l"' + (debito(c) > 0 ? '' : ' style="color:#64748b;font-weight:400"') + '>' + testoLez(sommaLez(c.iscritti.filter((i) => dovutoOra(i) > 0))) + '</span></div></div>'
@@ -866,7 +869,7 @@ function cliente() {
       + kv('Google Drive (PDF, registrazioni, accessi ai video)', Q.drive.collegato ? 'collegato' + (Q.drive.cartella ? ' · <a href="' + esc(Q.drive.cartella) + '" target="_blank" rel="noopener">cartella «' + esc(Q.drive.nomeCartella) + '»</a>' : '') : '<a href="/admin/google/collega?drive=1">Collega Google Drive e Meet</a>')
       + kv('IBAN mostrato agli studenti', Q.iban ? esc(ibanSpazi(Q.iban)) : '<b style="color:#b91c1c">manca (segreto AULA_IBAN su Cloudflare)</b>')
       + kv('Fatture in Cloud', Q.fic ? 'collegato · ' + (!Q.ficAttive ? 'fatture automatiche spente' : Q.ficInvio ? 'creazione e invio allo SdI' : 'creazione; invio allo SdI a mano') : '<b style="color:#b91c1c">non collegato</b>')
-      + kv('Regole', 'gruppi ' + euro(Q.regole.gruppo.prezzo) + ' a lezione, pagamento ogni ' + Q.regole.gruppo.ogni + '; individuali ' + euro(Q.regole.individuale.prezzo) + '; rosso dopo ' + Q.regole.giorniRosso + ' giorni; corso chiuso dopo ' + Q.regole.giorniChiusura + ' giorni senza lezioni; lezione contata da 30 minuti insieme')
+      + kv('Regole', 'gruppi ' + euro(Q.regole.gruppo.prezzo) + ' a lezione, pagamento ogni ' + Q.regole.gruppo.ogni + '; individuali ' + euro(Q.regole.individuale.prezzo) + '; rosso dopo ' + Q.regole.giorniRosso + ' giorni; gruppi e studenti si chiudono solo a mano; lezione contata da 30 minuti insieme')
       + '<details style="padding:10px 0"><summary style="cursor:pointer;color:#475569">Indirizzo per gli SMS della banca (Comandi Rapidi)</summary><p style="word-break:break-all;font-size:12px;color:#64748b">' + esc(Q.sms) + '</p></details></div>'
       + (Q.meet.collegato ? '' : '<div class="avviso b">Il collegamento chiede a Google tre permessi insieme: calendario, Drive e la lettura delle riunioni di Meet. Lascia selezionate tutte le voci.</div>');
   }

@@ -8,7 +8,7 @@
 //    in entrambi lo studente può pagare quante lezioni vuole (credito);
 //  - gruppi (scelta di Carmine del 16/12/2026): verde finché le lezioni non pagate sono meno di 5 (75 €), arancione
 //    («giallo» nel codice) a 5, rosso oltre; individuali: giallo alla lezione non pagata, rosso dopo 3 giorni;
-//  - un corso senza lezioni da 10 giorni si chiude da solo (resta «da saldare» finché qualcuno deve pagare);
+//  - nessun corso si chiude da solo: gruppi e individuali li chiude Carmine (02/01/2027; prima dopo 10 giorni senza lezioni);
 //  - a ogni pagamento la fattura su Fatture in Cloud (segreto FIC_TOKEN; invio allo SdI solo con AULA_FIC_INVIO = "1").
 // Dal 15/12/2026 l'Aula sta dentro il sito: lo studente si iscrive al corso con l'account del sito (stessa email),
 // trova il riquadro «Il tuo corso dal vivo» nell'Account e la pagina /corso-dal-vivo con il registro delle lezioni
@@ -32,7 +32,7 @@ export const AULA = {
   gruppo: { prezzo: 15, ogni: 5 },   // ogni = lezioni non pagate che fanno scattare l'arancione (oltre: rosso)
   individuale: { prezzo: 40, ogni: 1 },
   giorniRosso: 3,       // giorni di giallo prima del rosso
-  giorniChiusura: 10,   // giorni senza lezioni dopo i quali un corso si chiude
+  giorniChiusura: 10,   // vecchia regola, tolta il 02/01/2027: serve solo a riconoscere i corsi chiusi in automatico
   assenzeAvviso: 3,     // lezioni di fila senza entrare: «forse ha lasciato?»
   arretrata: 12,        // gruppi: prezzo di un'ora di lezione svolta prima dell'iscrizione, sbloccata dallo studente (2 ore = 24 €)
   intestatario: 'Carmine Tornincasa',
@@ -838,18 +838,25 @@ export function archivioAula(o, pathname, c) {
     case '/aula-bonifico-chiudi':
       o.sql.exec('UPDATE aula_bonifici SET stato = ? WHERE id = ?', c.stato, c.id);
       return { ok: true, bonifico: o.riga('SELECT * FROM aula_bonifici WHERE id = ?', c.id) };
-    case '/aula-manutenzione': { // corsi senza lezioni da 10 giorni: chiusi
-      const chiusi = [];
-      for (const co of o.righe("SELECT * FROM aula_corsi WHERE stato = 'attivo'")) {
-        // le lezioni dello storico valgono dal giorno in cui sono state inserite: un corso appena ripreso non si chiude subito
-        const ult = o.riga(`SELECT MAX(CASE WHEN storico IS NOT NULL AND storico > giorno THEN storico ELSE giorno END) AS g
-          FROM aula_lezioni WHERE corso = ? AND annullata = 0`, co.id).g || co.creato.slice(0, 10);
-        if (giorni(ult, oggi) >= AULA.giorniChiusura) {
-          o.sql.exec("UPDATE aula_corsi SET stato = 'chiuso', chiuso = ? WHERE id = ?", oggi, co.id);
-          chiusi.push(co.nome);
+    case '/aula-manutenzione': {
+      // Nessuna chiusura automatica (02/01/2027, Carmine: «qui spariscono i miei studenti ogni tanto», «anche i gruppi devono rimanere,
+      // poi li chiudo io»). Prima ogni corso senza lezioni da 10 giorni si chiudeva e lo studente usciva dall'elenco.
+      // Una volta sola si riaprono i corsi chiusi in automatico che hanno ancora iscritti, riconosciuti dalla data (chiusi proprio
+      // al decimo giorno); quelli chiusi in un altro giorno li ha chiusi lui e restano così.
+      const riaperti = [];
+      if (!o.riga("SELECT 1 FROM aula_impostazioni WHERE chiave = 'corsi_riaperti'")) {
+        for (const co of o.righe(`SELECT * FROM aula_corsi WHERE stato = 'chiuso' AND chiuso IS NOT NULL
+          AND id IN (SELECT corso FROM aula_iscrizioni WHERE stato = 'attivo')`)) {
+          // le lezioni dello storico valevano dal giorno in cui erano state inserite
+          const ult = o.riga(`SELECT MAX(CASE WHEN storico IS NOT NULL AND storico > giorno THEN storico ELSE giorno END) AS g
+            FROM aula_lezioni WHERE corso = ? AND annullata = 0`, co.id).g || co.creato.slice(0, 10);
+          if (giorni(ult, co.chiuso) !== AULA.giorniChiusura) continue;
+          o.sql.exec("UPDATE aula_corsi SET stato = 'attivo', chiuso = NULL WHERE id = ?", co.id);
+          riaperti.push(co.nome);
         }
+        o.sql.exec("INSERT INTO aula_impostazioni (chiave, valore) VALUES ('corsi_riaperti', ?)", oggi);
       }
-      return { chiusi };
+      return { riaperti };
     }
     case '/aula-impostazione':
       if ('valore' in c) {
@@ -1680,10 +1687,10 @@ export async function gestisciAula(req, env, ctx, p, h) {
   return null;
 }
 
-// Cron orario: chiude i corsi fermi e riprova le fatture rimaste in errore (una volta al giorno, alle 9).
+// Cron orario: riprova le fatture rimaste in errore (una volta al giorno, alle 9).
 export async function manutenzioneAula(env, aDO) {
   const r = await aDO(env, '/aula-manutenzione', {});
-  if (r.chiusi?.length) console.log('aula: corsi chiusi', r.chiusi.join(', '));
+  if (r.riaperti?.length) console.log('aula: corsi riaperti', r.riaperti.length);
   // Pagamenti Stripe rimasti aperti o in attesa del bonifico (se un avviso del webhook non è arrivato).
   await riconciliaAula(env, { aDO, emettiFattura }).catch((e) => console.log('aula stripe controllo', String(e?.message || e)));
   return r;
