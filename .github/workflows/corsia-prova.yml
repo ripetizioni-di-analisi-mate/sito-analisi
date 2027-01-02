@@ -1,0 +1,23 @@
+name: Prova corsie
+on:
+  push:
+    branches: ['corsie-prova/**']
+permissions: { contents: read, actions: read }
+env: { GH_TOKEN: "${{ github.token }}" }
+jobs:
+  anteprime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: npm ci --no-audit --no-fund && (cd scripts/corsie && npm ci --no-audit --no-fund)
+      - run: |
+          mkdir -p /tmp/intero; : > /tmp/elenco
+          for i in 1 2 3 4 5 6 7 8; do
+            gh run download 53296535020 -R $GITHUB_REPOSITORY -n pezzo-$i -D /tmp/v/$i
+            tar -I zstd -tf /tmp/v/$i/pezzo.tar.zst >> /tmp/elenco
+            tar -I zstd -xf /tmp/v/$i/pezzo.tar.zst -C /tmp/intero --wildcards './analisi-1/*' './en/analisi-1/*' './formulari/*' || true
+            rm /tmp/v/$i/pezzo.tar.zst
+          done
+          find /tmp/intero -name '*.html' | wc -l
+          node prova-dopo.mjs
