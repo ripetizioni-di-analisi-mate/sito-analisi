@@ -144,5 +144,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   await generaSitemap(directory);
   const { raccogliEsercizi, raccogliVetrine } = await import('./raccogli-vetrine.mjs');
   raccogliVetrine(directory);
-  raccogliEsercizi(directory);
+  // Si raccolgono solo se il server di questa versione sa leggerli: altrimenti chi ha la materia troverebbe un 404.
+  const server = await readFile(new URL('../worker/index.mjs', import.meta.url), 'utf8');
+  if (server.includes('conPagineRaccolte(')) raccogliEsercizi(directory);
+  else console.log('Esercizi singoli non raggruppati: il server non usa ancora conPagineRaccolte');
 }

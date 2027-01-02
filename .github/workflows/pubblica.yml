@@ -122,7 +122,7 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=8192
         run: node scripts/vetrine.mjs && node scripts/lingue.mjs && node scripts/immagini-og.mjs && node scripts/sitemap-verificata.mjs
       - name: Test sul sito costruito
-        run: node --test strumenti/analisi3.test.mjs strumenti/finanziaria.test.mjs strumenti/seo.test.mjs
+        run: node --test strumenti/analisi3.test.mjs strumenti/finanziaria.test.mjs strumenti/seo.test.mjs strumenti/vetrine-raccolte.test.mjs
       - if: github.event_name == 'push'
         uses: actions/cache/save@v6.1.0
         with:
