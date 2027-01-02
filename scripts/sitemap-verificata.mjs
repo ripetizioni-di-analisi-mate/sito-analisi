@@ -142,6 +142,7 @@ export async function generaSitemap(directory = 'dist') {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const directory = process.argv[2] || 'dist';
   await generaSitemap(directory);
-  const { raccogliVetrine } = await import('./raccogli-vetrine.mjs');
+  const { raccogliEsercizi, raccogliVetrine } = await import('./raccogli-vetrine.mjs');
   raccogliVetrine(directory);
+  raccogliEsercizi(directory);
 }
