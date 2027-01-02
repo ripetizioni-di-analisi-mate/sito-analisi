@@ -11,7 +11,7 @@ export default b=>{
  },'Tre cifre decimali indicano millesimi. Dividi entrambi i termini per venticinque e continua a ridurre finché sono coprimi.|Three decimal places represent thousandths. Divide both terms by twenty-five and keep reducing until they are coprime.|Tres cifras decimales indican milésimas. Divide ambos términos por veinticinco y sigue simplificando hasta que sean coprimos.|Drei Nachkommastellen stehen für Tausendstel. Teile Zähler und Nenner durch fünfundzwanzig und kürze weiter, bis sie teilerfremd sind.')
  z(2,'Converti in frazione. La barra copre le due cifre periodiche.|Convert to a fraction. The bar covers the two repeating digits.|Convierte en fracción. La barra cubre las dos cifras periódicas.|Schreibe als Bruch. Der Strich kennzeichnet die beiden periodischen Ziffern.',i=>{
   const a=2+i,d=13+10*i
-  return [t`${a}{,}\overline{${d}}`,f(99*a+d,99)]
+  return [[',','.',',',','].map(sep=>t`${a}\text{${sep}}\overline{${d}}`),f(99*a+d,99)]
  })
  z(3,'Ordina i valori crescenti usando le lettere.|Put the values in increasing order using their letters.|Ordena los valores de menor a mayor usando las letras.|Ordne die Werte aufsteigend mithilfe ihrer Buchstaben.',i=>{
   const n=2+i,h=[t`${n}`,t`\sqrt{${n*n+n}}`,t`\frac{${2*n+1}}{2}`],k=i%3
