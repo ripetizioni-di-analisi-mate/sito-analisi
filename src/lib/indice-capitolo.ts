@@ -58,7 +58,7 @@ async function costruisci(lingua: Lingua, materia: string, argomento: string): P
   const dafare = await Promise.all(perArgomento(await getCollection(lingua === 'fr' ? "dafare_fr" : lingua === 'de' ? 'dafare_de' : lingua === 'es' ? 'dafare_es' : 'dafare'), materia, argomento).map(async (e) => {
     const v = lingua === 'de' || lingua === 'es' || lingua === 'fr' ? e : (await voceL(lingua, 'dafare', e.id)).voce ?? e;
     const testo = piano((v.body ?? '').split(/^:::\s*soluzione/m)[0]).slice(0, 240);
-    return { n: numero(e.id), t: conFormule(v.data.titolo), p: testo, h: link(lingua, `${base}/esercizi/${numero(e.id)}`) };
+    return { n: numero(e.id), t: conFormule(v.data.titolo), p: testo, h: link(lingua, `${base}/esercizi#esercizio-${numero(e.id)}`) };
   }));
 
   return { teoria, svolti: svolti.sort((a, b) => a.n - b.n), dafare: dafare.sort((a, b) => a.n - b.n) };

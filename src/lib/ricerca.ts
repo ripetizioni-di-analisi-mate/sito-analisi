@@ -84,7 +84,7 @@ export async function vociRicerca(l: Exclude<Lingua, LinguaCatalogo>): Promise<V
   }
   for (const v of await vociL(l, 'dafare')) {
     const [ms, as] = v.id.split('/');
-    voci.push({ t: `${t.esercizioDaFare} ${numero(v.id)} · ${v.data.titolo}`, s: `${t.sezioni.esercizi} · ${argomentoL(l, ms, as).breve}`, m: materiaL(l, ms).breve, h: link(l, `/${ms}/${as}/esercizi/${numero(v.id)}`), p: `${v.data.parole.join(' ')} esercizi da fare tracce soluzione`, c: 'esercizi' });
+    voci.push({ t: `${t.esercizioDaFare} ${numero(v.id)} · ${v.data.titolo}`, s: `${t.sezioni.esercizi} · ${argomentoL(l, ms, as).breve}`, m: materiaL(l, ms).breve, h: link(l, `/${ms}/${as}/esercizi#esercizio-${numero(v.id)}`), p: `${v.data.parole.join(' ')} esercizi da fare tracce soluzione`, c: 'esercizi' });
   }
   for (const m of materie) {
     const con = domande[m.slug] ?? [];

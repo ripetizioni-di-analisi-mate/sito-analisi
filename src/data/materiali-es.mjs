@@ -384,6 +384,6 @@ export const MATERIALI_ES = {
 export const PERCORSI_STUDIO_ES = Object.entries(MATERIALI_ES).flatMap(([capitolo, risorse]) => [
   '/' + capitolo + '/teoria',
   ...(risorse.svolti.length ? ['/' + capitolo + '/esercizi-svolti', ...risorse.svolti.map((n) => '/' + capitolo + '/esercizi-svolti/' + n)] : []),
-  ...(risorse.esercizi.length ? ['/' + capitolo + '/esercizi', ...risorse.esercizi.map((n) => '/' + capitolo + '/esercizi/' + n)] : []),
+  ...(risorse.esercizi.length ? ['/' + capitolo + '/esercizi'] : []),
   ...(risorse.domande ? ['/' + capitolo + '/domande'] : []),
 ]);

@@ -10,6 +10,7 @@ import { vicini, perArgomento, numero, disponibilitaStudio } from '../lib/nav';
 import { risultatoDi } from '../lib/risposte';
 import { chiavePubblica } from '../../worker/valuta.mjs';
 import VerificaRisposta from '../components/VerificaRisposta.astro';
+import TeoriaEsercizio from '../components/TeoriaEsercizio.astro';
 import FiltroLivelli from '../components/FiltroLivelli.astro';
 import { livelliSezione, nomiLivelli, perLivello, tacche, type Livello } from '../lib/livelli-esercizi';
 interface Props { lingua: Lingua; materia: string; argomento: string }
@@ -95,7 +96,7 @@ const I = {
       {inOrdine.map(({ v, Content }, i) => {
         const n = numero(v.id), simile = simili[v.id], liv = livelli?.[n];
         return (
-          <section class="traccia df-voce" id={`esercizio-${n}`} data-n={n} data-livello={liv} data-pagina={link(lingua, `${base}/esercizi/${n}`)}>
+          <section class="traccia df-voce" id={`esercizio-${n}`} data-n={n} data-livello={liv} data-pagina={link(lingua, `${base}/esercizi#esercizio-${n}`)}>
             <details name="df-esercizi">
               <summary class="df-riga"><span class="df-num">{livelli ? i + 1 : n}</span><h2>{v.data.titolo}</h2>{liv && <span class="lv-et"><Fragment set:html={tacche(liv)} /><span>{nomiLiv[liv - 1]}</span></span>}<span class="df-stato"></span><span class="df-frec" set:html={I.giu} /></summary>
               <div class="df-corpo">
@@ -109,6 +110,7 @@ const I = {
                   <button type="button" class="df-segnala">{L.segnala}</button>
                 </div>
                 {simile && <p class="df-simile" hidden><Fragment set:html={I.foglio} /><span>{L.stessoTipo} <a href={link(lingua, `${base}/esercizi-svolti/${simile.n}`)}>{L.scheda} {simile.n} · {simile.titolo}</a></span></p>}
+                <div class="df-teoria" hidden><TeoriaEsercizio {lingua} {materia} {argomento} riferimenti={v.data.teoria} /></div>
               </div>
             </details>
           </section>
@@ -162,6 +164,7 @@ const I = {
   .df-simile[hidden] { display: none; }
   .df-simile svg { width: 1.05rem; height: 1.05rem; margin-top: 0.15rem; color: var(--verde); }
   .df-simile a { font-weight: 600; color: var(--verde); }
+  .df-teoria .collegamenti { margin: 0.5rem 0 0; padding: 0; background: none; font-size: 0.92rem; }
   /* Con lo script attivo la soluzione si apre dal tasto «Soluzione»; senza script resta la riga «Mostra soluzione» di sempre. */
   .df-attivo details.blocco-soluzione:not([open]), .df-attivo .traccia:not(.df-sol) .soluzione-riservata { display: none; }
   .df-attivo .traccia:not(.df-sol) .df-sotto { display: none; }
@@ -216,7 +219,7 @@ const I = {
       const modulo = v.querySelector<HTMLElement>('form.verifica');
       if (modulo) new MutationObserver(() => { if (modulo.dataset.esito === 'giusta') segna(n, 'ok'); }).observe(modulo, { attributes: true, attributeFilter: ['data-esito'] });
       const tasto = v.querySelector<HTMLButtonElement>('[data-aiuto="soluzione"]')!;
-      const simile = v.querySelector<HTMLElement>('.df-simile');
+      const simile = v.querySelector<HTMLElement>('.df-simile'), teoria = v.querySelector<HTMLElement>('.df-teoria');
       // La soluzione (o, nell'anteprima, la riga «soluzione riservata») si apre sotto la riga degli aiuti.
       // Ai motori di ricerca verificati il Worker consegna la soluzione dentro .contenuto-riservato: si sposta con il suo contenitore.
       const sotto = v.querySelector<HTMLElement>('.testo-studio details.blocco-soluzione, .testo-studio .soluzione-riservata');
@@ -232,6 +235,7 @@ const I = {
         v.classList.toggle('df-sol', apri);
         if (soluzione) soluzione.open = apri;
         if (simile) simile.hidden = !apri;
+        if (teoria) teoria.hidden = !apri;
         tasto.setAttribute('aria-expanded', String(apri));
         if (apri && soluzione) { segna(n, 'vista'); dispatchEvent(new Event('resize')); }
       });
@@ -245,6 +249,8 @@ const I = {
     const daIndirizzo = () => {
       const v = /^#esercizio-\d+$/.test(location.hash) ? df.querySelector<HTMLElement>(location.hash) : null;
       const d = v?.querySelector('details');
+      // Se il filtro dei livelli nasconde l'esercizio chiesto, si mostrano tutti.
+      if (v?.hidden) df.querySelector<HTMLElement>('.lvf button[data-livello="0"]')?.click();
       if (d && !d.open) { d.open = true; v!.scrollIntoView({ block: 'start' }); }
     };
     daIndirizzo();

@@ -7,7 +7,6 @@ import Teoria from '../../../../viste/Teoria.astro';
 import SvoltiLista from '../../../../viste/SvoltiLista.astro';
 import Svolto from '../../../../viste/Svolto.astro';
 import DafareLista from '../../../../viste/DafareLista.astro';
-import Dafare from '../../../../viste/Dafare.astro';
 import Domande from '../../../../viste/Domande.astro';
 
 export async function getStaticPaths() {
@@ -30,5 +29,5 @@ const p = { lingua: 'fr' as const, materia: materia!, argomento: argomento! };
 ---
 {sezione === 'teoria' && <Teoria {...p} />}
 {sezione === 'esercizi-svolti' && (n ? <Svolto {...p} n={n} /> : <SvoltiLista {...p} />)}
-{sezione === 'esercizi' && (n ? <Dafare {...p} n={n} /> : <DafareLista {...p} />)}
+{sezione === 'esercizi' && <DafareLista {...p} />}
 {sezione === 'domande' && <Domande {...p} totale={totale} />}

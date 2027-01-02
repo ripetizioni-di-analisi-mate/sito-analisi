@@ -165,7 +165,7 @@ const schema = [{
         <>
           <p class="voce-gruppo">{testi.dafare}</p>
           <ul class="elenco-esercizi">
-            {dafareT.map((e) => <li><a href={link(lingua, `${base}/esercizi/${e.n}`)}><span class="numero">{e.n}</span><span>{e.titolo}</span></a></li>)}
+            {dafareT.map((e) => <li><a href={link(lingua, `${base}/esercizi#esercizio-${e.n}`)}><span class="numero">{e.n}</span><span>{e.titolo}</span></a></li>)}
           </ul>
         </>
       )}

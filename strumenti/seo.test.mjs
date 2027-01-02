@@ -188,6 +188,12 @@ test('gli URL didattici storici propongono lo stesso contenuto o la raccolta di 
     assert.deepEqual(alternativaStudio(pref + '/algebra-lineare/prove-d-esame/esercizi-svolti'),
       { percorso: pref + '/algebra-lineare/esercizi-svolti-gratuiti', stato: 301 });
   }
+  // Le pagine con un solo esercizio da fare: si apre l'elenco del capitolo, nella stessa lingua, su quell'esercizio.
+  for (const pref of ['', '/en', '/es', '/de', '/fr']) for (const coda of ['', '/', '.html'])
+    assert.deepEqual(alternativaStudio(pref + '/analisi-1/limiti/esercizi/12' + coda),
+      { percorso: pref + '/analisi-1/limiti/esercizi#esercizio-12', stato: 301 });
+  for (const altra of ['/analisi-1/limiti/esercizi', '/analisi-1/limiti/esercizi-svolti/12', '/vetrine/analisi-1/limiti/esercizi/12', '/analisi-1/limiti/esercizi/12/x'])
+    assert.equal(alternativaStudio(altra), undefined);
   for (const privato of ['/prova-font', '/en/account', '/en/lega', '/en/admin', '/en/analisi-1/ripasso-di-oggi/domande'])
     assert.equal(alternativaStudio(privato), undefined);
 });
