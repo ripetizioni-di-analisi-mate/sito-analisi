@@ -10399,7 +10399,12 @@
             "titolo": "Logische Verknüpfungen"
           }
         ],
-        "s": [],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Wahrheitstafeln und logische Äquivalenzen"
+          }
+        ],
         "b": []
       },
       {
@@ -10415,7 +10420,9 @@
             "titolo": "Aussagen mit Quantoren negieren"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logica#0"
+        ]
       },
       {
         "t": [
@@ -10430,7 +10437,9 @@
             "titolo": "Kontraposition und Umkehrung von Implikationen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logica#0"
+        ]
       },
       {
         "t": [
@@ -10445,7 +10454,9 @@
             "titolo": "Notwendige und hinreichende Bedingungen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logica#2"
+        ]
       },
       {
         "t": [
@@ -10460,7 +10471,9 @@
             "titolo": "Aussagen mit Quantoren negieren"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logica#1"
+        ]
       },
       {
         "t": [
@@ -10475,7 +10488,9 @@
             "titolo": "Widerspruchsbeweise"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logica#2"
+        ]
       }
     ],
     "precorso/potenze-e-radici": [
@@ -10503,11 +10518,17 @@
         ],
         "s": [
           {
+            "n": 5,
+            "titolo": "Terme mit rationalen Exponenten"
+          },
+          {
             "n": 1,
             "titolo": "Terme mithilfe der Potenzgesetze vereinfachen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
       },
       {
         "t": [
@@ -10522,7 +10543,9 @@
             "titolo": "Wurzelterme vereinfachen und ihre Definitionsmenge bestimmen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
       },
       {
         "t": [
@@ -10537,7 +10560,9 @@
             "titolo": "Den Nenner rational machen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#2"
+        ]
       },
       {
         "t": [
@@ -10552,7 +10577,9 @@
             "titolo": "Potenzen und Wurzeln vergleichen und der Größe nach ordnen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#1"
+        ]
       },
       {
         "t": [
@@ -10562,6 +10589,10 @@
           }
         ],
         "s": [
+          {
+            "n": 6,
+            "titolo": "Wurzelterme mit Variablen und Beträgen"
+          },
           {
             "n": 2,
             "titolo": "Wurzelterme vereinfachen und ihre Definitionsmenge bestimmen"
@@ -10584,7 +10615,9 @@
             "titolo": "Binomische Formeln und Ausklammern"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
       },
       {
         "t": [
@@ -10594,7 +10627,9 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
       },
       {
         "t": [
@@ -10609,7 +10644,9 @@
             "titolo": "Polynomdivision mit dem Divisionsalgorithmus"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#1"
+        ]
       },
       {
         "t": [
@@ -10628,7 +10665,9 @@
             "titolo": "Horner-Schema und Restsatz"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#2"
+        ]
       },
       {
         "t": [
@@ -10643,7 +10682,9 @@
             "titolo": "Binomische Formeln und Ausklammern"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#0"
+        ]
       },
       {
         "t": [
@@ -10658,7 +10699,9 @@
             "titolo": "Faktorisieren durch Ausklammern in Gruppen und Zerlegen normierter quadratischer Trinome"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#0"
+        ]
       },
       {
         "t": [
@@ -10673,7 +10716,9 @@
             "titolo": "Polynome dritten und vierten Grades vollständig faktorisieren"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#3"
+        ]
       }
     ],
     "precorso/equazioni-polinomiali": [
@@ -10700,7 +10745,10 @@
             "titolo": "Quadratische Gleichungen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#0",
+          "precorso/potenze-e-radici#2"
+        ]
       },
       {
         "t": [
@@ -10715,7 +10763,10 @@
             "titolo": "Gleichungen höheren Grades"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#5",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -10734,7 +10785,9 @@
             "titolo": "Ungleichungssysteme"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
       },
       {
         "t": [
@@ -10749,7 +10802,9 @@
             "titolo": "Quadratische Ungleichungen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -10764,7 +10819,10 @@
             "titolo": "Ungleichungen höheren Grades mit einer Vorzeichentabelle lösen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#5",
+          "precorso/equazioni-polinomiali#4"
+        ]
       },
       {
         "t": [
@@ -10787,7 +10845,10 @@
             "titolo": "Bruchungleichungen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#5",
+          "precorso/polinomi#5"
+        ]
       }
     ],
     "precorso/valore-assoluto": [
@@ -10803,7 +10864,9 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#5"
+        ]
       },
       {
         "t": [
@@ -10818,7 +10881,10 @@
             "titolo": "Gleichungen der Form |A| = k und |A| = |B|"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#0",
+          "precorso/equazioni-polinomiali#0"
+        ]
       },
       {
         "t": [
@@ -10833,7 +10899,10 @@
             "titolo": "Gleichungen der Form |A| = B"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#1",
+          "precorso/equazioni-polinomiali#3"
+        ]
       },
       {
         "t": [
@@ -10848,7 +10917,10 @@
             "titolo": "Gleichungen der Form |A| = k und |A| = |B|"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#1",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -10871,7 +10943,10 @@
             "titolo": "Ungleichungen der Form |A| > k und Betragsungleichungen mit einem Term auf der rechten Seite"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#0",
+          "precorso/equazioni-polinomiali#3"
+        ]
       },
       {
         "t": [
@@ -10886,7 +10961,10 @@
             "titolo": "Ungleichungen der Form |A| > k und Betragsungleichungen mit einem Term auf der rechten Seite"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#4",
+          "precorso/equazioni-polinomiali#3"
+        ]
       },
       {
         "t": [
@@ -10901,7 +10979,10 @@
             "titolo": "Gleichungen und Ungleichungen mit zwei Beträgen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#0",
+          "precorso/equazioni-polinomiali#3"
+        ]
       }
     ],
     "precorso/irrazionali": [
@@ -10913,7 +10994,10 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#4",
+          "precorso/equazioni-polinomiali#6"
+        ]
       },
       {
         "t": [
@@ -10923,7 +11007,9 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#0"
+        ]
       },
       {
         "t": [
@@ -10938,7 +11024,10 @@
             "titolo": "Gleichungen der Form √A = B"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/irrazionali#0",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -10953,7 +11042,10 @@
             "titolo": "Gleichungen mit zwei Wurzeln"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/irrazionali#2",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -10968,7 +11060,10 @@
             "titolo": "Ungleichungen der Form √A < B"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/irrazionali#0",
+          "precorso/equazioni-polinomiali#4"
+        ]
       },
       {
         "t": [
@@ -10983,7 +11078,10 @@
             "titolo": "Ungleichungen der Form √A > B"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/irrazionali#0",
+          "precorso/equazioni-polinomiali#4"
+        ]
       },
       {
         "t": [
@@ -10993,7 +11091,9 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/irrazionali#0"
+        ]
       },
       {
         "t": [
@@ -11008,7 +11108,9 @@
             "titolo": "Gleichungen und Ungleichungen mit Kubikwurzeln und mit verschiedenen Wurzelexponenten"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#2"
+        ]
       }
     ],
     "precorso/esponenziali": [
@@ -11020,7 +11122,10 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#0",
+          "precorso/potenze-e-radici#1"
+        ]
       },
       {
         "t": [
@@ -11030,7 +11135,9 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#4"
+        ]
       },
       {
         "t": [
@@ -11045,7 +11152,10 @@
             "titolo": "Exponentialgleichungen mit gleicher Basis"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/esponenziali#0",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -11060,7 +11170,10 @@
             "titolo": "Exponentialgleichungen durch Logarithmieren lösen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#1",
+          "precorso/esponenziali#0"
+        ]
       },
       {
         "t": [
@@ -11075,7 +11188,10 @@
             "titolo": "Exponentialgleichungen durch Substitution lösen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/esponenziali#2",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -11090,7 +11206,10 @@
             "titolo": "Exponentialungleichungen mit einer Basis größer als 1 oder kleiner als 1"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/esponenziali#1",
+          "precorso/equazioni-polinomiali#3"
+        ]
       },
       {
         "t": [
@@ -11105,7 +11224,10 @@
             "titolo": "Exponentialungleichungen durch Substitution lösen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/esponenziali#5",
+          "precorso/equazioni-polinomiali#4"
+        ]
       }
     ],
     "precorso/logaritmiche": [
@@ -11117,7 +11239,9 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#1"
+        ]
       },
       {
         "t": [
@@ -11127,7 +11251,10 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#0",
+          "precorso/potenze-e-radici#0"
+        ]
       },
       {
         "t": [
@@ -11140,8 +11267,16 @@
             "titolo": "Bedingungen für die Definitionsmenge"
           }
         ],
-        "s": [],
-        "b": []
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Definitionsmengen von Funktionen mit Logarithmen"
+          }
+        ],
+        "b": [
+          "precorso/logaritmiche#0",
+          "precorso/equazioni-polinomiali#4"
+        ]
       },
       {
         "t": [
@@ -11156,7 +11291,10 @@
             "titolo": "Gleichungen mit einem Logarithmus auf der einen und einer Zahl auf der anderen Seite"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#0",
+          "precorso/equazioni-polinomiali#0"
+        ]
       },
       {
         "t": [
@@ -11175,7 +11313,10 @@
             "titolo": "Gleichungen mit je einem Logarithmus auf beiden Seiten"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#1",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -11190,7 +11331,10 @@
             "titolo": "Gleichungen mithilfe der Logarithmengesetze und durch Substitution lösen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#3",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -11209,7 +11353,10 @@
             "titolo": "Logarithmische Ungleichungen mit einer Basis zwischen 0 und 1"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#2",
+          "precorso/equazioni-polinomiali#3"
+        ]
       }
     ],
     "precorso/goniometriche": [
@@ -11231,7 +11378,10 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/goniometriche#0",
+          "precorso/polinomi#0"
+        ]
       },
       {
         "t": [
@@ -11241,7 +11391,9 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/goniometriche#0"
+        ]
       },
       {
         "t": [
@@ -11256,7 +11408,9 @@
             "titolo": "Elementare trigonometrische Gleichungen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/goniometriche#0"
+        ]
       },
       {
         "t": [
@@ -11271,7 +11425,10 @@
             "titolo": "Gleichungen auf elementare Gleichungen zurückführen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/goniometriche#1",
+          "precorso/polinomi#5"
+        ]
       },
       {
         "t": [
@@ -11286,7 +11443,10 @@
             "titolo": "Quadratische Gleichungen in Sinus oder Kosinus"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/goniometriche#3",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -11301,7 +11461,10 @@
             "titolo": "Homogene und lineare Gleichungen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/goniometriche#3",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -11316,7 +11479,10 @@
             "titolo": "Elementare trigonometrische Ungleichungen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/goniometriche#3",
+          "precorso/equazioni-polinomiali#4"
+        ]
       }
     ],
     "precorso/geometria-analitica": [
@@ -11327,8 +11493,15 @@
             "titolo": "Die kartesische Ebene"
           }
         ],
-        "s": [],
-        "b": []
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Geraden, Kreise und Parabeln aus vorgegebenen Bedingungen bestimmen"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#2"
+        ]
       },
       {
         "t": [
@@ -11343,7 +11516,9 @@
             "titolo": "Geraden durch zwei Punkte, parallele und senkrechte Geraden"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
       },
       {
         "t": [
@@ -11358,7 +11533,9 @@
             "titolo": "Geraden durch zwei Punkte, parallele und senkrechte Geraden"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/geometria-analitica#1"
+        ]
       },
       {
         "t": [
@@ -11367,8 +11544,16 @@
             "titolo": "Die Gerade"
           }
         ],
-        "s": [],
-        "b": []
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Sekanten und Tangenten eines Kreises"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1",
+          "precorso/valore-assoluto#0"
+        ]
       },
       {
         "t": [
@@ -11383,7 +11568,9 @@
             "titolo": "Parabeln zeichnen und ihre Scheitel- und Schnittpunkte bestimmen"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -11398,7 +11585,10 @@
             "titolo": "Kreisgleichungen und quadratische Ergänzung"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#0",
+          "precorso/geometria-analitica#0"
+        ]
       },
       {
         "t": [
@@ -11413,7 +11603,9 @@
             "titolo": "Ellipsen und Hyperbeln in Normalform"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/geometria-analitica#5"
+        ]
       },
       {
         "t": [
@@ -11428,7 +11620,9 @@
             "titolo": "Ellipsen und Hyperbeln in Normalform"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/geometria-analitica#6"
+        ]
       }
     ],
     "logica-concorsi/insiemi-e-venn": [

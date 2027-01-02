@@ -2,13 +2,14 @@
 import { materieL, link, type Lingua } from '../i18n';
 import { VIDEOCORSI, chiaveVideo } from '../data/videocorsi';
 import { NOMI_VIDEO_DE } from '../data/offerte-de.mjs';
+import { NOMI_VIDEO_FR } from '../data/offerte-fr.mjs';
 import { NOMI_VIDEO_ES } from '../data/offerte-es.mjs';
 import { NOMI_VIDEO_EN } from '../data/offerte-en.mjs';
 const { lingua } = Astro.props as { lingua: Lingua };
-const t = (it: string, en: string, es: string, de: string) => lingua === 'de' ? de : lingua === 'es' ? es : lingua === 'en' ? en : it;
-const studia = t('Studia', 'Study', 'Estudiar', 'Lernen');
-const nomi: Record<string, string> = lingua === 'de' ? NOMI_VIDEO_DE : lingua === 'es' ? NOMI_VIDEO_ES : lingua === 'en' ? NOMI_VIDEO_EN : {};
-const apri = t('Apri i video', 'Open videos', 'Ver vídeos', 'Videos ansehen');
+const t = (it: string, en: string, es: string, de: string, fr: string) => lingua === 'fr' ? fr : lingua === 'de' ? de : lingua === 'es' ? es : lingua === 'en' ? en : it;
+const studia = t('Studia', 'Study', 'Estudiar', 'Lernen', "Étudier");
+const nomi: Record<string, string> = lingua === 'fr' ? NOMI_VIDEO_FR : lingua === 'de' ? NOMI_VIDEO_DE : lingua === 'es' ? NOMI_VIDEO_ES : lingua === 'en' ? NOMI_VIDEO_EN : {};
+const apri = t('Apri i video', 'Open videos', 'Ver vídeos', 'Videos ansehen', "Accéder aux vidéos");
 const materie = materieL(lingua).filter((m) => m.attiva && m.prezzo);
 const video = VIDEOCORSI.map((v) => ({ ...v, titolo: nomi[v.slug] || v.titolo }));
 const regole = [
@@ -18,15 +19,15 @@ const regole = [
 ---
 <style is:inline data-solo-sessione set:html={regole}></style>
 <section class="materiali-studente" data-solo-sessione data-nosnippet aria-labelledby="ms-titolo">
-  <div class="ms-testa"><h2 id="ms-titolo">{t('I tuoi materiali', 'Your study materials', 'Tus materiales', 'Deine Lernmaterialien')}</h2><a href="#materie-home">{t('Tutte le materie', 'All subjects', 'Todas las asignaturas', 'Alle Fächer')} <span aria-hidden="true">→</span></a></div>
+  <div class="ms-testa"><h2 id="ms-titolo">{t('I tuoi materiali', 'Your study materials', 'Tus materiales', 'Deine Lernmaterialien', "Tes supports de cours")}</h2><a href="#materie-home">{t('Tutte le materie', 'All subjects', 'Todas las asignaturas', 'Alle Fächer', "Toutes les matières")} <span aria-hidden="true">→</span></a></div>
   <ul>
     {materie.map((m) => <li class={`ms-materia-${m.slug}`} style={`--materia: ${m.colore}`}>
       <span class="ms-punto" aria-hidden="true"></span>
-      <div><h3>{m.titolo}</h3><p>{t('Teoria ed esercizi · Accesso completo', 'Theory and exercises · Full access', 'Teoría y ejercicios · Acceso completo', 'Theorie und Übungen · Vollzugang')}</p></div>
+      <div><h3>{m.titolo}</h3><p>{t('Teoria ed esercizi · Accesso completo', 'Theory and exercises · Full access', 'Teoría y ejercicios · Acceso completo', 'Theorie und Übungen · Vollzugang', "Théorie et exercices · Accès complet")}</p></div>
       <a href={link(lingua, `/${m.slug}`)} aria-label={`${studia} · ${m.titolo}`}>{studia} <span aria-hidden="true">→</span></a>
     </li>)}
     {video.map((v) => <li class={`ms-video-${v.slug}`} style="--materia: var(--video)">
-      <span class="ms-punto" aria-hidden="true"></span><div><h3>{v.titolo}</h3><p>{v.lezioni} {t('lezioni registrate con PDF', 'recorded lessons with PDFs (in Italian)', 'clases grabadas con PDF (en italiano)', 'Videolektionen mit PDF (auf Italienisch)')}</p></div>
+      <span class="ms-punto" aria-hidden="true"></span><div><h3>{v.titolo}</h3><p>{v.lezioni} {t('lezioni registrate con PDF', 'recorded lessons with PDFs (in Italian)', 'clases grabadas con PDF (en italiano)', 'Videolektionen mit PDF (auf Italienisch)', "cours enregistrés avec PDF (en italien)")}</p></div>
       <a href={link(lingua, '/account') + '#videocorsi'} aria-label={`${apri} · ${v.titolo}`}>{apri} <span aria-hidden="true">→</span></a>
     </li>)}
   </ul>

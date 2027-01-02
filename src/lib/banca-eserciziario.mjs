@@ -1,8 +1,9 @@
 import tedesco from '../data/eserciziario-banche-de.json' with { type: 'json' };
+import francese from '../data/eserciziario-banche-fr.json' with { type: 'json' };
 
-// Banche aggiuntive per le quali esiste anche la traduzione tedesca.
+// Banche aggiuntive tradotte sia in tedesco sia in francese.
 // Gli eserciziari su file JSON e i capitoli condivisi usano le traduzioni della sorgente.
-export const BANCHE_DE = new Set([
+const bancheComuni = [
   'algebra-lineare/applicazioni-lineari',
   'algebra-lineare/autovalori',
   'algebra-lineare/coniche-e-quadriche',
@@ -286,12 +287,75 @@ export const BANCHE_DE = new Set([
   'statistica/test-di-ipotesi',
   'statistica/variabili-continue',
   'statistica/variabili-discrete',
-]);
+  'matematica-semestre-filtro/calcolo-e-proporzioni',
+  'matematica-semestre-filtro/equazioni-e-formule',
+  'matematica-semestre-filtro/esponenziali-e-logaritmi',
+  'matematica-semestre-filtro/funzioni-e-grafici',
+  'matematica-semestre-filtro/potenze-e-notazione-scientifica',
+  'matematica-semestre-filtro/trigonometria',
+  'matematica-semestre-filtro/unita-di-misura',
+  'matematica-semestre-filtro/vettori-e-componenti',
+  'fisica-semestre-filtro/elettricita-e-magnetismo',
+  'fisica-semestre-filtro/fluidi',
+  'fisica-semestre-filtro/meccanica',
+  'fisica-semestre-filtro/metodi-della-fisica',
+  'fisica-semestre-filtro/onde-meccaniche',
+  'fisica-semestre-filtro/radiazioni-e-ottica',
+  'fisica-semestre-filtro/termodinamica',
+  'test-bocconi/comprensione-del-testo',
+  'test-bocconi/funzioni-e-geometria',
+  'test-bocconi/numeri-e-algebra',
+  'test-bocconi/pensiero-critico',
+  'test-bocconi/probabilita-e-statistica',
+  'test-bocconi/ragionamento-numerico',
+  'tolc-i/aritmetica-e-algebra',
+  'tolc-i/chimica',
+  'tolc-i/comprensione-verbale',
+  'tolc-i/fisica',
+  'tolc-i/funzioni-e-grafici',
+  'tolc-i/geometria',
+  'tolc-i/inglese',
+  'tolc-i/logica',
+  'tolc-i/trigonometria-e-statistica',
+  'tolc-e/comprensione-verbale',
+  'tolc-e/equazioni-disequazioni-e-sistemi',
+  'tolc-e/esponenziali-e-logaritmi',
+  'tolc-e/funzioni-e-grafici',
+  'tolc-e/geometria-analitica',
+  'tolc-e/geometria-piana-e-solida',
+  'tolc-e/inglese',
+  'tolc-e/logica',
+  'tolc-e/numeri-percentuali-potenze-e-radici',
+  'tolc-e/polinomi-e-calcolo-letterale',
+  'tiec/calcolo-letterale-e-frazioni-algebriche',
+  'tiec/comprensione-del-testo',
+  'tiec/equazioni-disequazioni-e-sistemi',
+  'tiec/geometria-analitica-e-trigonometria',
+  'tiec/inglese',
+  'tiec/insiemi-numeri-e-percentuali',
+  'tiec/logica',
+  'tiec/potenze-esponenziali-e-logaritmi',
+  'tolc-s/aritmetica-e-algebra',
+  'tolc-s/biologia',
+  'tolc-s/chimica',
+  'tolc-s/comprensione-verbale',
+  'tolc-s/fisica',
+  'tolc-s/funzioni-e-grafici',
+  'tolc-s/geometria',
+  'tolc-s/inglese',
+  'tolc-s/logica',
+  'tolc-s/probabilita-e-dati',
+  'tolc-s/scienze-della-terra',
+  'tolc-s/trigonometria-e-statistica',
+];
+export const BANCHE_DE = new Set(bancheComuni);
+export const BANCHE_FR = new Set(bancheComuni);
 
 // Sorgenti comuni alle edizioni. La numerazione riparte a ogni capitolo.
-// Le formule sono condivise, il testo in lingua si specifica con [it, en, es] o "it|en|es".
+// Le formule sono condivise, i nuovi testi usano [it, en, es, de, fr] oppure "it|en|es|de|fr".
+// I dizionari completano le banche precedenti a tre o quattro lingue.
 export function compilaBanca(scrivi, lingua = 'it') {
-  const indice = ['it', 'en', 'es', 'de'].indexOf(lingua);
+  const indice = ['it', 'en', 'es', 'de', 'fr'].indexOf(lingua);
   if (indice < 0) throw new Error('Lingua sconosciuta: ' + lingua);
   const paragrafi = [];
   let p, g, disegno, n = 0;
@@ -300,13 +364,13 @@ export function compilaBanca(scrivi, lingua = 'it') {
   const decimali = s => lingua === 'en' ? s.replace(/(\d)\{,\}(?=\d)/g, '$1.') : s;
   function localizza(valore) {
     const v = Array.isArray(valore) ? valore : valore.split(/\|(?=(?:[^$]*\$[^$]*\$)*[^$]*$)/);
-    if (v.length !== 3 || v.some(s => typeof s !== 'string' || !s.trim())) {
+    if (![3,4,5].includes(v.length) || v.some(s => typeof s !== 'string' || !s.trim())) {
       throw new Error('Traduzione incompleta: ' + valore);
     }
-    if (lingua === 'de') {
+    if (indice >= v.length) {
       const originale = v[0].trim();
-      const tradotto = tedesco[originale];
-      if (typeof tradotto !== 'string' || !tradotto.trim()) throw new Error('Eserciziario: traduzione tedesca mancante per ' + originale);
+      const tradotto = (lingua === 'de' ? tedesco : francese)[originale];
+      if (typeof tradotto !== 'string' || !tradotto.trim()) throw new Error('Eserciziario: traduzione ' + lingua + ' mancante per ' + originale);
       return tradotto;
     }
     return decimali(v[indice].trim());

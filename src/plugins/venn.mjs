@@ -1,5 +1,6 @@
 import katex from 'katex';
 import { etichettaDe } from './figure-de.mjs';
+import { etichettaFr } from './figure-fr.mjs';
 // Diagrammi di Venn generati a tempo di build (SVG).
 //
 // ::venn{tipo="due" zone="ab" titolo="A ∩ B"}
@@ -55,7 +56,7 @@ export function venn(attr) {
   const id = `v${++contatore}`;
   const S = SCHEMI[attr.tipo] || SCHEMI.due;
   const lettere = Object.keys(S.cerchi);
-  const traduci = attr.tedesco ? etichettaDe : (t) => t;
+  const traduci = attr.francese ? etichettaFr : attr.tedesco ? etichettaDe : (t) => t;
   const nomi = String(attr.etichetteNomi || attr.nomi || 'A,B,C').split(',').map((x) => x.trim());
   const zone = String(attr.zone || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
   const conU = attr.universo === '1' || attr.universo === 1 || attr.universo === true || zone.includes('u') || /(^|;)\s*u:/.test(attr.elementi || '');
@@ -88,7 +89,7 @@ export function venn(attr) {
     return c ? `<text class="elementi" x="${c[0]}" y="${c[1] + 6}" text-anchor="middle">${esc(traduci(el.trim()).replace(/,/g, ', '))}</text>` : '';
   }).join('');
 
-  const descr = attr.titolo || (attr.tedesco ? 'Venn-Diagramm' : attr.inglese ? 'Venn diagram' : attr.spagnolo ? 'Diagrama de Venn' : 'Diagramma di Venn');
+  const descr = attr.titolo || (attr.francese ? 'Diagramme de Venn' : attr.tedesco ? 'Venn-Diagramm' : attr.inglese ? 'Venn diagram' : attr.spagnolo ? 'Diagrama de Venn' : 'Diagramma di Venn');
   return `<figure class="grafico venn"><svg viewBox="0 0 ${S.W} ${S.H}" style="max-width: 480px" role="img" aria-label="${esc(testoSemplice(descr))}">
 <defs>${clip}${maschere}</defs>
 ${universo}${colori}${contorni}${etichette}${elementi}

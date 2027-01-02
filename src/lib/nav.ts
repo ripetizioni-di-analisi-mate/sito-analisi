@@ -11,7 +11,7 @@ let raccolteStudio: Promise<{ svolti: Set<string>; dafare: Set<string> }> | unde
 // Le collezioni italiane sono anche la riserva delle pagine non ancora tradotte.
 // Si legge una volta sola l'elenco dei contenuti disponibili durante la build.
 export async function disponibilitaStudio(m: string, argomento: string, l: Lingua = 'it'): Promise<DisponibilitaStudio> {
-  if (l === 'es' || l === 'de') {
+  if (l === 'es' || l === 'de' || l === 'fr') {
     const base = '/' + m + '/' + argomento;
     return {
       svolti: paginaLocalizzata(l, base + '/esercizi-svolti'),
@@ -33,8 +33,8 @@ export function vicini(m: string, argomento: string, sezione: string, l: Lingua 
   const t = T(l);
   const mat = materiaL(l, m);
   const d = destinazioniStudio(mat.argomenti.map((a) => a.slug), argomento, sezione, disponibili);
-  const nomi = { ...t.sezioni, domande: l === 'de' ? 'Fragen auf Zeit' : l === 'es' ? 'Preguntas cronometradas' : l === 'en' ? 'Timed questions' : 'Domande a tempo' };
-  const etichette: Record<string, string> = l === 'de'
+  const nomi = { ...t.sezioni, domande: l === 'fr' ? "Questions chronométrées" : l === 'de' ? 'Fragen auf Zeit' : l === 'es' ? 'Preguntas cronometradas' : l === 'en' ? 'Timed questions' : 'Domande a tempo' };
+  const etichette: Record<string, string> = l === 'fr' ? { 'esercizi-svolti': "Passer aux exercices corrigés", esercizi: "Essaie de ton côté", domande: "Vérifie tes connaissances" } : l === 'de'
     ? { 'esercizi-svolti': 'Weiter zu den Lösungsbeispielen', esercizi: 'Selbst üben', domande: 'Wissen überprüfen' }
     : l === 'es'
     ? { 'esercizi-svolti': 'Continúa con los ejemplos', esercizi: 'Practica por tu cuenta', domande: 'Pon a prueba lo aprendido' }
@@ -50,7 +50,7 @@ export function vicini(m: string, argomento: string, sezione: string, l: Lingua 
     return {
       titolo: altro ? a.titolo : nomi[v.sezione],
       sotto: altro ? nomi.teoria : a.breve,
-      href: link(l, (l === 'de' || l === 'es') && !paginaLocalizzata(l, ruta) ? '/' + m + '#' + a.slug : ruta),
+      href: link(l, (l === 'de' || l === 'es' || l === 'fr') && !paginaLocalizzata(l, ruta) ? '/' + m + '#' + a.slug : ruta),
       ...(avanti ? { etichetta: altro ? t.argomentoSuccessivo : etichette[v.sezione] ?? t.successivo } : {}),
     };
   };

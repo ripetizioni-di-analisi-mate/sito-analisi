@@ -4,22 +4,23 @@ import Base from '../layouts/Base.astro';
 import StileLezioni from '../components/StileLezioni.astro';
 import { LEZIONI, MATERIE_LEZIONI } from '../data/lezioni';
 import { MATERIE_DE } from '../data/materie-de';
+import { MATERIE_FR } from '../data/materie-fr';
 import { MATERIE_EN } from '../data/materie-en';
 import { MATERIE_ES } from '../data/materie-es';
-interface Props { lingua: 'it' | 'en' | 'es' | 'de' }
+interface Props { lingua: 'it' | 'en' | 'es' | 'de' | 'fr' }
 const { lingua } = Astro.props;
 const es = lingua === 'es';
-const de = lingua === 'de';
+const de = lingua === 'de', fr = lingua === 'fr';
 const en = lingua === 'en';
-const nomiMaterie = es || en || de ? JSON.stringify(Object.fromEntries(MATERIE_LEZIONI.map((m) => [m.titolo, de ? MATERIE_DE[m.slug][0] : en ? MATERIE_EN[m.slug].titolo : MATERIE_ES[m.slug][0]]))) : undefined;
+const nomiMaterie = es || en || de || fr ? JSON.stringify(Object.fromEntries(MATERIE_LEZIONI.map((m) => [m.titolo, fr ? MATERIE_FR[m.slug][0] : de ? MATERIE_DE[m.slug][0] : en ? MATERIE_EN[m.slug].titolo : MATERIE_ES[m.slug][0]]))) : undefined;
 ---
-<Base lingua={lingua} titolo={de ? "Unterricht gebucht" : en ? "Lesson booked" : es ? 'Clase reservada' : 'Lezione prenotata'} percorso={[{ titolo: de ? "Unterricht buchen" : en ? "Book a lesson" : es ? 'Reservar una clase' : 'Prenota una lezione', href: de ? "/de/prenota" : en ? "/en/prenota" : es ? '/es/prenota' : '/prenota' }, { titolo: de ? "Bestätigung" : en ? "Confirmation" : es ? 'Confirmación' : 'Conferma' }]}
+<Base lingua={lingua} titolo={fr ? "Cours réservé" : de ? "Unterricht gebucht" : en ? "Lesson booked" : es ? 'Clase reservada' : 'Lezione prenotata'} percorso={[{ titolo: fr ? "Réserver un cours" : de ? "Unterricht buchen" : en ? "Book a lesson" : es ? 'Reservar una clase' : 'Prenota una lezione', href: fr ? "/fr/prenota" : de ? "/de/prenota" : en ? "/en/prenota" : es ? '/es/prenota' : '/prenota' }, { titolo: fr ? "Confirmation" : de ? "Bestätigung" : en ? "Confirmation" : es ? 'Confirmación' : 'Conferma' }]}
   seo={{ noindex: true }}>
   <StileLezioni />
   <div class="prenota" data-materie={nomiMaterie} data-durata={LEZIONI.durata} data-fuso={LEZIONI.fusoOrario}>
-    <p class="sopratitolo">{de ? "Online-Einzelunterricht auf Italienisch" : en ? "Private online lesson · Taught in Italian" : es ? 'Clase particular en línea · Se imparte en italiano' : 'Lezione individuale online'}</p>
-    <h1 id="titolo">{de ? "Zahlung wird geprüft…" : en ? "Checking payment…" : es ? 'Comprobando el pago…' : 'Controllo del pagamento…'}</h1>
-    <div id="contenuto"><p class="sommario">{de ? "Bitte warte, bis deine Zahlung bestätigt ist." : en ? "Please wait while we receive confirmation of your payment." : es ? 'Espera un momento mientras recibimos la confirmación del pago.' : 'Un momento: aspetto la conferma del pagamento.'}</p></div>
+    <p class="sopratitolo">{fr ? "Cours particulier en ligne · En italien" : de ? "Online-Einzelunterricht auf Italienisch" : en ? "Private online lesson · Taught in Italian" : es ? 'Clase particular en línea · Se imparte en italiano' : 'Lezione individuale online'}</p>
+    <h1 id="titolo">{fr ? "Vérification du paiement…" : de ? "Zahlung wird geprüft…" : en ? "Checking payment…" : es ? 'Comprobando el pago…' : 'Controllo del pagamento…'}</h1>
+    <div id="contenuto"><p class="sommario">{fr ? "Merci de patienter pendant la confirmation de ton paiement." : de ? "Bitte warte, bis deine Zahlung bestätigt ist." : en ? "Please wait while we receive confirmation of your payment." : es ? 'Espera un momento mientras recibimos la confirmación del pago.' : 'Un momento: aspetto la conferma del pagamento.'}</p></div>
   </div>
 </Base>
 
@@ -31,12 +32,12 @@ const nomiMaterie = es || en || de ? JSON.stringify(Object.fromEntries(MATERIE_L
   const contenuto = document.getElementById('contenuto')!;
   const s = new URLSearchParams(location.search).get('s') || '';
   const es = document.documentElement.lang === 'es';
-  const de = document.documentElement.lang === 'de';
+  const de = document.documentElement.lang === 'de', fr = document.documentElement.lang === 'fr';
   const en = document.documentElement.lang === 'en';
   const datos = document.querySelector<HTMLElement>('.prenota')!.dataset;
   const titulos: Record<string, string> = JSON.parse(datos.materie || '{}');
-  const asignatura = (d: any) => es || en || de ? titulos[d.materia] || (de ? "Mathematik" : en ? 'Mathematics' : 'Matemáticas') : d.materia;
-  const horario = (d: any) => es || en || de ? orarioLocalizzato(d.inizio, Number(datos.durata), datos.fuso!, en, de) : d.quando;
+  const asignatura = (d: any) => es || en || de || fr ? titulos[d.materia] || (fr ? "Mathématiques" : de ? "Mathematik" : en ? 'Mathematics' : 'Matemáticas') : d.materia;
+  const horario = (d: any) => es || en || de || fr ? orarioLocalizzato(d.inizio, Number(datos.durata), datos.fuso!, en, de, fr) : d.quando;
   const esc = (x: string) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
   conservaRiferimento('confermata', s);
@@ -46,15 +47,22 @@ const nomiMaterie = es || en || de ? JSON.stringify(Object.fromEntries(MATERIE_L
     if (d?.stato === 'pagata') {
       // conversione per Google Ads, una volta per prenotazione (src/data/misurazione.ts)
       try { if (!sessionStorage.getItem(`misurata-${s}`)) { sessionStorage.setItem(`misurata-${s}`, '1'); (window as any).misura?.('lezione', { valore: prezzoLezione, id: s, email: d.email }); } } catch {}
-      titolo.textContent = de ? "Unterricht gebucht" : en ? "Lesson booked" : es ? 'Clase reservada' : 'Lezione prenotata';
-      contenuto.innerHTML = `<p class="sommario">${de ? `Zahlung erhalten. Du erhältst eine Bestätigungs-E-Mail und eine Google-Kalender-Einladung mit dem Google-Meet-Link an ${esc(d.email)}. Beide sind auf Italienisch.` : en ? `Payment received. You’ll receive a confirmation email and a Google Calendar invitation with the Google Meet link at ${esc(d.email)}. Both are in Italian.` : es ? `Hemos recibido el pago. Recibirás en ${esc(d.email)} el correo de confirmación y la invitación de Google Calendar con el enlace de Google Meet, ambos en italiano.` : `Il pagamento è stato ricevuto. All’indirizzo ${esc(d.email)} arrivano l’email di conferma e l’invito di Google Calendar con il link di Google Meet.`}</p>
-        <div class="scheda-lezione"><dl><dt>${de ? "Fach" : en ? "Subject" : es ? 'Asignatura' : 'Materia'}</dt><dd>${esc(asignatura(d))}</dd><dt>${de ? "Datum und Uhrzeit" : en ? "Date and time" : es ? 'Fecha y hora' : 'Quando'}</dt><dd>${esc(horario(d))}</dd>
-        <dt>${de ? "Ort" : en ? "Location" : es ? 'Lugar' : 'Dove'}</dt><dd>${d.meet ? `<a href="${esc(d.meet)}" target="_blank" rel="noopener">Google Meet</a>` : de ? "Google Meet, Link in der Einladung" : en ? "Google Meet, link in the invitation" : es ? 'Google Meet, enlace en la invitación' : 'Google Meet, link nell’invito'}</dd></dl></div>
-        <p>${de ? "Vor dem Unterricht kannst du mir eine frühere Klausur oder Aufgaben schicken, die du besprechen möchtest, über" : en ? "Before the lesson, you can send me a past paper or exercises you would like to cover on" : es ? 'Antes de la clase puedes enviarme un modelo de examen o los ejercicios que quieras preparar por' : 'Una traccia d’esame o degli esercizi su cui lavorare si possono mandare prima della lezione su'} <a href="https://wa.me/393885680393" target="_blank" rel="noopener">WhatsApp</a>.</p>
-        <div class="tasti"><a class="bottone-primario" href="${esc(es || en || de ? linkGestioneLocalizzato(d.gestione, de ? 'de' : en ? 'en' : 'es') : d.gestione)}">${de ? "Termin verschieben oder stornieren" : en ? "Reschedule or cancel" : es ? 'Cambiar la fecha o cancelar' : 'Sposta o disdici'}</a><a class="bottone-secondario" href="${de ? "/de/" : en ? "/en/" : es ? '/es/' : '/'}">${de ? "Zurück zur Website" : en ? "Back to the website" : es ? 'Volver a la web' : 'Torna al sito'}</a></div>`;
+      titolo.textContent = fr ? "Cours réservé" : de ? "Unterricht gebucht" : en ? "Lesson booked" : es ? 'Clase reservada' : 'Lezione prenotata';
+      contenuto.innerHTML = `<p class="sommario">${fr ? `Paiement reçu. Tu recevras à l’adresse ${esc(d.email)} un e-mail de confirmation et une invitation Google Agenda avec le lien Google Meet. Les deux messages sont en italien.` : de ? `Zahlung erhalten. Du erhältst eine Bestätigungs-E-Mail und eine Google-Kalender-Einladung mit dem Google-Meet-Link an ${esc(d.email)}. Beide sind auf Italienisch.` : en ? `Payment received. You’ll receive a confirmation email and a Google Calendar invitation with the Google Meet link at ${esc(d.email)}. Both are in Italian.` : es ? `Hemos recibido el pago. Recibirás en ${esc(d.email)} el correo de confirmación y la invitación de Google Calendar con el enlace de Google Meet, ambos en italiano.` : `Il pagamento è stato ricevuto. All’indirizzo ${esc(d.email)} arrivano l’email di conferma e l’invito di Google Calendar con il link di Google Meet.`}</p>
+        <div class="scheda-lezione"><dl><dt>${fr ? "Matière" : de ? "Fach" : en ? "Subject" : es ? 'Asignatura' : 'Materia'}</dt><dd>${esc(asignatura(d))}</dd><dt>${fr ? "Date et heure" : de ? "Datum und Uhrzeit" : en ? "Date and time" : es ? 'Fecha y hora' : 'Quando'}</dt><dd>${esc(horario(d))}</dd>
+        <dt>${fr ? "Lieu" : de ? "Ort" : en ? "Location" : es ? 'Lugar' : 'Dove'}</dt><dd>${d.meet ? `<a href="${esc(d.meet)}" target="_blank" rel="noopener">Google Meet</a>` : fr ? "Google Meet, lien dans l’invitation" : de ? "Google Meet, Link in der Einladung" : en ? "Google Meet, link in the invitation" : es ? 'Google Meet, enlace en la invitación' : 'Google Meet, link nell’invito'}</dd></dl></div>
+        <p>${fr ? "Avant le cours, tu peux m’envoyer un ancien sujet d’examen ou les exercices que tu souhaites travailler sur" : de ? "Vor dem Unterricht kannst du mir eine frühere Klausur oder Aufgaben schicken, die du besprechen möchtest, über" : en ? "Before the lesson, you can send me a past paper or exercises you would like to cover on" : es ? 'Antes de la clase puedes enviarme un modelo de examen o los ejercicios que quieras preparar por' : 'Una traccia d’esame o degli esercizi su cui lavorare si possono mandare prima della lezione su'} <a href="https://wa.me/393885680393" target="_blank" rel="noopener">WhatsApp</a>.</p>
+        <div class="tasti"><a class="bottone-primario" href="${esc(es || en || de || fr ? linkGestioneLocalizzato(d.gestione, fr ? "fr" : de ? 'de' : en ? 'en' : 'es') : d.gestione)}">${fr ? "Déplacer ou annuler" : de ? "Termin verschieben oder stornieren" : en ? "Reschedule or cancel" : es ? 'Cambiar la fecha o cancelar' : 'Sposta o disdici'}</a><a class="bottone-secondario" href="${fr ? "/fr/" : de ? "/de/" : en ? "/en/" : es ? '/es/' : '/'}">${fr ? "Retour au site" : de ? "Zurück zur Website" : en ? "Back to the website" : es ? 'Volver a la web' : 'Torna al sito'}</a></div>`;
       return;
     }
     if (tentativo < 15 && (!d || d.stato === 'in-attesa')) { setTimeout(() => controlla(tentativo + 1), 2000); return; }
+    if (fr) {
+      titolo.textContent = d ? 'Paiement non finalisé' : 'Réservation introuvable';
+      contenuto.innerHTML = d
+        ? '<p class="sommario">Le paiement n’a pas abouti. Le créneau est à nouveau disponible. Tu peux <a href="/fr/prenota">réserver un autre cours</a>.</p>'
+        : '<p class="sommario">Nous n’avons pas encore reçu la confirmation du paiement. Si ton compte a été débité, tu devrais recevoir un e-mail de confirmation dans quelques minutes. Si tu ne le reçois pas, écris-moi sur <a href="https://wa.me/393885680393">WhatsApp</a>.</p>';
+      return;
+    }
     if (de) {
       titolo.textContent = d ? 'Zahlung nicht abgeschlossen' : 'Buchung nicht gefunden';
       contenuto.innerHTML = d

@@ -33,7 +33,8 @@ const albero = (d) => h('div', { width: 1200, height: 630, flexDirection: 'colum
       h('div', { width: 12, height: 12, borderRadius: 999, backgroundColor: VERDE, marginRight: 14 }),
       DOMINIO)));
 
-for (const [lingua, file] of [['it', 'og.png'], ['en', 'og-en.png']]) {
+for (const [lingua, file] of [['it', 'og.png'], ['en', 'og-en.png'], ['fr', 'og-fr.png']]) {
+  if (process.env.LINGUA && process.env.LINGUA !== lingua) continue;
   const svg = await satori(albero(OG_GENERALE[lingua]), { width: 1200, height: 630, fonts: FONT });
   const png = await sharp(Buffer.from(svg), { density: 72 }).png({ palette: true, colours: 64, quality: 90, compressionLevel: 9, effort: 7 }).toBuffer();
   writeFileSync(join(RADICE, 'public', file), png);

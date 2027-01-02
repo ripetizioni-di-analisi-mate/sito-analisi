@@ -207,6 +207,23 @@ const TESTI_SALVATI = {
     accediAvviso: 'Melde dich mit deinem GM-Konto an, um die Lernberatung zu öffnen.', accedi: 'Anmelden',
     servizio: 'Der Dienst ist derzeit nicht verfügbar. Versuch es in Kürze erneut.',
   },
+  fr: {
+    caricamento: "Chargement des résultats…",
+    privati: "Tes résultats sont visibles uniquement dans ton compte.",
+    vuoto: "Les résultats que tu choisis d’enregistrer après un test apparaîtront ici.",
+    titolo: "Orientation pour tes études", scade: "Expire le", aggiornato: "Test mis à jour",
+    elimina: "Supprimer", conferma: "Confirmer la suppression", annulla: "Annuler", riprova: "Réessayer",
+    rimossa: "Le résultat a été supprimé de ton compte. La copie enregistrée dans ce navigateur a également été supprimée.",
+    revocato: "Le résultat a été supprimé de ton compte. L’accès GM n’est plus disponible. La copie locale a été conservée.",
+    cambiatoDopo: "Le résultat a été supprimé de ton compte. Un changement de compte a ensuite empêché la suppression de la copie du navigateur. Actualise la liste.",
+    localeNonDisponibile: "Le résultat a été supprimé de ton compte. Nous n’avons pas pu vérifier si la copie du navigateur a été supprimée. Tu peux la gérer depuis la page du test ou les paramètres de ton navigateur.",
+    localeAggiornata: "Le résultat a été supprimé de ton compte. La copie locale a été modifiée pendant l’opération et a donc été conservée.",
+    localeDiversa: "Le résultat a été supprimé de ton compte. Le brouillon d’un autre test reste disponible dans ce navigateur.",
+    eliminato: "Le résultat a été supprimé de ton compte.", nessunRisultato: "Aucun résultat n’est enregistré dans ton compte.",
+    accountCambiato: "Le compte a changé dans un autre onglet. Actualise la liste avant de continuer.",
+    accediAvviso: "Connecte-toi avec ton compte GM pour accéder à l’orientation pour tes études.", accedi: "Se connecter",
+    servizio: "Le service est temporairement indisponible. Réessaie dans un instant.",
+  },
   en: {
     caricamento: 'Loading your results…',
     privati: 'Your results are visible only in your account.',
@@ -232,6 +249,22 @@ function erroreRisultatiSalvati(error, lingua) {
   const s = TESTI_SALVATI[lingua];
   if (error.codice === 'account-cambiato') return s.accountCambiato;
   if (lingua === 'it') return error.message || s.servizio;
+  if (lingua === 'fr') {
+    if (error.status === 401 || error.codice === 'accesso') return s.accediAvviso;
+    if (error.status === 403 || error.codice === 'riservato-gm') return 'Cet aperçu est réservé aux comptes GM.';
+    if (error.status === 405) return 'Requête non autorisée. Recharge la page et réessaie.';
+    if (error.message === 'La connessione non è disponibile. Riprova tra poco.') return 'Connexion impossible. Réessaie dans quelques instants.';
+    if (error.message === 'Aggiorna l’elenco prima di eliminare un risultato.') return 'Actualise la liste avant de supprimer un résultat.';
+    const avvisi = {
+      'account-non-valido': 'Recharge la page pour vérifier ton compte.',
+      origine: 'Rouvre le test sur ce site.',
+      formato: 'Format non valide. Recharge la page et réessaie.',
+      richiesta: 'Choisis le résultat à supprimer.',
+      dimensione: 'Les données envoyées sont trop volumineuses. Recharge la page et réessaie.',
+      indisponibile: 'Tes résultats sont temporairement indisponibles. Réessaie dans quelques instants.',
+    };
+    return Object.hasOwn(avvisi, error.codice) ? avvisi[error.codice] : s.servizio;
+  }
   if (lingua === 'de') {
     if (error.status === 401 || error.codice === 'accesso') return s.accediAvviso;
     if (error.status === 403 || error.codice === 'riservato-gm') return 'Diese Vorschau ist GM-Konten vorbehalten.';
@@ -276,7 +309,7 @@ export function avviaRisultatiSalvati(contesto = document, lingua = document.doc
     const codice = box.dataset.oriLingua || lingua;
     const linguaBox = Object.hasOwn(TESTI_SALVATI, codice) ? codice : 'it';
     const s = TESTI_SALVATI[linguaBox];
-    const locale = { it: 'it-IT', en: 'en-GB', de: 'de-DE' }[linguaBox];
+    const locale = { it: 'it-IT', en: 'en-GB', de: 'de-DE', fr: "fr-FR" }[linguaBox];
     box.lang = linguaBox;
     let titoliMaterie = {};
     try {

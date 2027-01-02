@@ -50,7 +50,7 @@ Un corps de $2\,\mathrm{kg}$ qui se déplace à $3\,\mathrm{m/s}$ possède une �
 $$
 K=\frac{1}{2}\cdot2\cdot3^2\,\mathrm{J}=9\,\mathrm{J}.
 $$
-À $6\,\mathrm{m/s}$, son énergie cinétique vaut $K=36\,\mathrm{J}$. Comme $K$ est proportionnelle au carré de la vitesse, doubler la vitesse multiplie l’énergie cinétique par quatre.
+À $6\,\mathrm{m/s}$, son énergie cinétique vaut $K=36\,\mathrm{J}$. Comme cette énergie est proportionnelle au carré de la vitesse, elle est multipliée par quatre quand la vitesse double.
 
 ::grafico{f="x^2" xmin=0 xmax=6 ymin=0 ymax=40 nomi="v,K" punti="3,9;6,36" legenda="K=v^2" titolo="Énergie cinétique d’un corps de $2\,\mathrm{kg}$. La vitesse $v$ est en $\mathrm{m/s}$ et $K$ en joules."}
 :::
@@ -135,7 +135,7 @@ Si la dissipation et la vitesse sont négligeables, ce travail augmente l’éne
 ::::
 
 :::esempio{titolo="Travail et aire sous le graphique de la force"}
-Dans le modèle idéal, on déforme lentement de $3\,\mathrm{m}$ un ressort dont la raideur vaut $k=2\,\mathrm{N/m}$. La force finale vaut $6\,\mathrm{N}$. L’aire du triangle vaut donc $\dfrac{3\cdot6}{2}=9\,\mathrm{J}$. Si on appliquait la valeur finale de la force à tout le déplacement, on obtiendrait $18\,\mathrm{J}$. Cette valeur est le double du travail réel, car la force augmente progressivement.
+Dans le modèle idéal, on déforme lentement un ressort de raideur $k=2\,\mathrm{N/m}$ de $3\,\mathrm{m}$. La force finale vaut $6\,\mathrm{N}$. L’aire du triangle vaut donc $\dfrac{3\cdot6}{2}=9\,\mathrm{J}$. Si on appliquait la valeur finale de la force à tout le déplacement, on obtiendrait $18\,\mathrm{J}$. Cette valeur est le double du travail réel, car la force augmente progressivement.
 
 ::grafico{f="2*x" area="2*x;0;0;3" xmin=0 xmax=4 ymin=0 ymax=8 nomi="x,F" punti="3,6" legenda="F=2x" titolo="Dans le modèle idéal, $x$ est en mètres et $F$ en newtons. L’aire colorée représente un travail de $9\,\mathrm{J}$."}
 :::

@@ -240,7 +240,7 @@ export function disegnaSvg(a, id, traduci = (t) => t) {
   const ty = tacche(ymin, ymax).map((v) =>
     `<line x1="${ox - 4}" y1="${sy(v).toFixed(1)}" x2="${ox + 4}" y2="${sy(v).toFixed(1)}"/>` +
     `<text x="${ox - 8}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end">${v}</text>`).join('');
-  const [nx = '', ny = ''] = a.nomi ? String(a.nomi).split(',').map((v) => a.tedesco && v.trim() === 'quota' ? 'Anteil' : traduci(v.trim())) : ['x', 'y'];
+  const [nx = '', ny = ''] = a.nomi ? String(a.nomi).split(',').map((v) => a.tedesco && v.trim() === 'quota' ? 'Anteil' : a.francese && v.trim() === 'quota' ? 'part' : traduci(v.trim())) : ['x', 'y'];
   // Un nome con unità di misura richiede più spazio di quello dopo la freccia.
   const nomeXEsteso = nx.length > 2;
 
@@ -312,8 +312,8 @@ export function disegnaSvg(a, id, traduci = (t) => t) {
   const larghezza = Math.min(520, Math.round((340 * W) / H));
 
   const descr = a.titolo || (typeof a.f === 'string' && a.f
-    ? (a.tedesco ? `Graph von y = ${a.f}` : a.spagnolo ? `Gráfica de y = ${a.f}` : `Grafico di y = ${a.f}`)
-    : (a.tedesco ? 'Darstellung im kartesischen Koordinatensystem' : a.spagnolo ? 'Figura en el plano cartesiano' : 'Figura nel piano cartesiano'));
+    ? (a.francese ? `Courbe de y = ${a.f}` : a.inglese ? `Graph of y = ${a.f}` : a.tedesco ? `Graph von y = ${a.f}` : a.spagnolo ? `Gráfica de y = ${a.f}` : `Grafico di y = ${a.f}`)
+    : (a.francese ? 'Figure dans le plan cartésien' : a.inglese ? 'Figure in the Cartesian plane' : a.tedesco ? 'Darstellung im kartesischen Koordinatensystem' : a.spagnolo ? 'Figura en el plano cartesiano' : 'Figura nel piano cartesiano'));
 
   return `<svg viewBox="0 0 ${W} ${H}" style="max-width: ${larghezza}px" role="img" aria-label="${esc(testoSemplice(descr))}">
 <defs><marker id="${id}-freccia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>${punta(0)}${punta(1)}${punta(2)}</defs>

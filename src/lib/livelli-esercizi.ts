@@ -32,6 +32,7 @@ export function livelloDomanda(materia: string, argomento: string, n: number): L
 /** Nomi dei tre livelli: il terzo è «Livello esame» all'università, «Livello verifica» alle superiori, «Avanzato» altrove. */
 export function nomiLivelli(materia: string, lingua: string): [string, string, string] {
   const gruppo = MATERIE.find((m) => m.slug === materia)?.gruppo || '';
+  if (lingua === 'fr') return ['Débutant', 'Intermédiaire', gruppo === 'Università' ? 'Niveau examen' : 'Avancé'];
   if (lingua === 'de') return ['Grundlagen', 'Mittelstufe', gruppo === 'Università' ? 'Prüfungsniveau' : gruppo === 'Superiori' ? 'Klassenarbeitsniveau' : 'Fortgeschritten'];
   if (lingua === 'es') return ['Básico', 'Intermedio', gruppo === 'Università' ? 'Nivel de examen' : 'Avanzado'];
   const en = lingua === 'en';

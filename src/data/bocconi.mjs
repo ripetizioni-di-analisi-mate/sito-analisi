@@ -12,14 +12,15 @@ export const BOCCONI = {
     en: fonteInglese,
     es: fonteInglese,
     de: fonteInglese,
+    fr: fonteInglese,
   },
 };
 
 export const AREE_BOCCONI = {
-  matematica: { it: 'Matematica', en: 'Mathematics', de: 'Mathematik', es: 'Matemáticas', quesiti: 24 },
-  comprensione: { it: 'Comprensione del testo', en: 'Reading comprehension', de: 'Leseverständnis', es: 'Comprensión lectora', quesiti: 11 },
-  numerico: { it: 'Ragionamento numerico', en: 'Numerical reasoning', de: 'Numerisches Denken', es: 'Razonamiento numérico', quesiti: 6 },
-  critico: { it: 'Pensiero critico', en: 'Critical thinking', de: 'Kritisches Denken', es: 'Pensamiento crítico', quesiti: 9 },
+  matematica: { it: 'Matematica', en: 'Mathematics', de: 'Mathematik', fr: "Mathématiques", es: 'Matemáticas', quesiti: 24 },
+  comprensione: { it: 'Comprensione del testo', en: 'Reading comprehension', de: 'Leseverständnis', fr: "Compréhension écrite", es: 'Comprensión lectora', quesiti: 11 },
+  numerico: { it: 'Ragionamento numerico', en: 'Numerical reasoning', de: 'Numerisches Denken', fr: "Raisonnement numérique", es: 'Razonamiento numérico', quesiti: 6 },
+  critico: { it: 'Pensiero critico', en: 'Critical thinking', de: 'Kritisches Denken', fr: "Esprit critique", es: 'Pensamiento crítico', quesiti: 9 },
 };
 
 export const PROVE_BOCCONI = ['diagnostico', ...Array.from({ length: BOCCONI.simulazioni }, (_, i) => String(i + 1))];

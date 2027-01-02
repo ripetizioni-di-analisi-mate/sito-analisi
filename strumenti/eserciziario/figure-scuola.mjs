@@ -4,9 +4,11 @@ import {inferenza} from './inferenza.mjs'
 export function geometria(b){
  const {s,righe,dec}=inferenza(b),T=String.raw
  function figura(didascalia,linee,etichette,extra={}){
-   const [it,en,es]=didascalia.split('|')
+   const [it,en,es,de,fr]=didascalia.split('|')
    if(!it||!en||!es)throw Error(didascalia)
    return {linee,etichette,riferimento:0,etichetteGrandi:1,...extra,
+     ...(de ? {titoloDe:de+' · Nicht maßstabsgetreu'} : {}),
+     ...(fr ? {titoloFr:fr+' · Figure non à l’échelle'} : {}),
      titolo:it+' · Figura non in scala',titoloEn:en+' · Not to scale',titoloEs:es+' · Figura sin escala'}
  }
  function serie(fig,l,t,nomi,casi,k,f,passi,nota){

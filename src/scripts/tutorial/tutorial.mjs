@@ -10,7 +10,7 @@ const VISTO = 'tutorial-visto';
 const CONTATO = 'tutorial-contato';
 const rad = document.documentElement;
 const codice = document.getElementById('tutorial-regole')?.dataset.lingua;
-const lingua = codice === 'en' || codice === 'es' || codice === 'de' ? codice : 'it';
+const lingua = codice === 'en' || codice === 'es' || codice === 'de' || codice === 'fr' ? codice : 'it';
 const L = TESTI_TUTORIAL[lingua];
 const prefisso = lingua === 'it' ? '' : '/' + lingua;
 const home = prefisso || '/?lingua=it';

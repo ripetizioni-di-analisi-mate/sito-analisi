@@ -3,7 +3,7 @@
 import { getCollection } from 'astro:content';
 import { materieL, type Lingua } from '../i18n';
 export async function elencoDomande(lingua: Lingua = 'it') {
-  const domande = await getCollection(lingua === 'de' ? 'domande_de' : lingua === 'es' ? 'domande_es' : lingua === 'en' ? 'domande_en' : 'domande');
+  const domande = await getCollection(lingua === 'fr' ? "domande_fr" : lingua === 'de' ? 'domande_de' : lingua === 'es' ? 'domande_es' : lingua === 'en' ? 'domande_en' : 'domande');
   const conta = (p: string) => domande.filter((v) => v.id.startsWith(p)).length;
   const materie = materieL(lingua).filter((m) => m.attiva && conta(`${m.slug}/`) > 0).map((m) => ({
     slug: m.slug, titolo: m.titolo, gruppo: m.gruppo, colore: m.colore, concorsi: m.gruppo === 'Concorsi',

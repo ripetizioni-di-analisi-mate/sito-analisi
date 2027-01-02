@@ -13,9 +13,9 @@ import '../styles/orientamento-home.css';
 import '../scripts/percorso-esame/stile.css';
 
 // Le stesse materie che hanno il catalogo della guida (src/pages/anteprime/percorso-esame/[materia].json.ts).
-interface Props { lingua?: 'it' | 'en' | 'es' | 'de' }
+interface Props { lingua?: 'it' | 'en' | 'es' | 'de' | 'fr' }
 const { lingua = 'it' } = Astro.props;
-const t = (it: string, en: string, es: string, de: string) => ({ it, en, es, de })[lingua];
+const t = (it: string, en: string, es: string, de: string, fr: string) => ({ it, en, es, de, fr })[lingua];
 const materie = materieL(lingua);
 const conGuida = MATERIE.filter((m) => m.attiva && m.argomenti.length >= 3 && (m.prezzo ?? 0) > 0);
 const aree = gruppi()
@@ -32,47 +32,47 @@ const ICONE_AREE: Record<string, string> = {
 const tipoArea = (nome: string) => nome.startsWith('Universit') ? 'universita' : nome.startsWith('Superiori') ? 'superiori'
   : nome.startsWith('Concorsi') ? 'concorsi' : nome.startsWith('Semestre') ? 'semestre' : 'test';
 const nomeArea = (nome: string) => ({
-  universita: t(nome, 'University', 'Universidad', "Universität"),
-  superiori: t(nome, 'High school', 'Secundaria y bachillerato', "Oberstufe"),
-  concorsi: t(nome, 'Public service exams', 'Oposiciones', "Auswahlverfahren im öffentlichen Dienst"),
-  semestre: t(nome, 'Medical admissions semester', 'Semestre de acceso a Medicina', "Eingangssemester für Medizin"),
-  test: t('Test d’ingresso', 'Entrance tests', 'Pruebas de acceso', "Aufnahmetests"),
+  universita: t(nome, 'University', 'Universidad', "Universität", "Université"),
+  superiori: t(nome, 'High school', 'Secundaria y bachillerato', "Oberstufe", "Lycée"),
+  concorsi: t(nome, 'Public service exams', 'Oposiciones', "Auswahlverfahren im öffentlichen Dienst", "Concours de la fonction publique"),
+  semestre: t(nome, 'Medical admissions semester', 'Semestre de acceso a Medicina', "Eingangssemester für Medizin", "Semestre de sélection en médecine"),
+  test: t('Test d’ingresso', 'Entrance tests', 'Pruebas de acceso', "Aufnahmetests", "Tests d’admission"),
 })[tipoArea(nome)];
-const titolo = t('Orientamento', 'Study planner', 'Orientación', "Lernplanung");
-const domanda = t('Che cosa stai preparando?', 'What are you preparing for?', '¿Qué estás preparando?', "Worauf bereitest du dich vor?");
+const titolo = t('Orientamento', 'Study planner', 'Orientación', "Lernplanung", "Planificateur de révisions");
+const domanda = t('Che cosa stai preparando?', 'What are you preparing for?', '¿Qué estás preparando?', "Worauf bereitest du dich vor?", "Que prépares-tu ?");
 const intro = t('Scegli la materia: ti chiedo qualcosa sulla tua situazione e ti preparo ore di studio e tappe fino alla prova.',
   'Choose a subject and answer a few questions. I’ll estimate how much study time you need and plan the steps up to your exam.',
-  'Elige una asignatura y responde a unas preguntas. Calcularé cuántas horas necesitas para estudiar y prepararé un plan hasta el examen.', "Wähle ein Fach und beantworte ein paar Fragen. Ich schätze dann deinen Zeitbedarf und erstelle einen Lernplan bis zur Prüfung.");
-const descrizione = t('Scegli la materia e ricevi una guida personale: le ore di studio che ti servono e le tappe fino alla prova.', 'Choose a subject to get a personal study plan with estimated hours and steps before your exam.', 'Elige una asignatura y obtén un plan personal con las horas de estudio y los pasos hasta tu examen.', "Wähle ein Fach und erhalte deinen persönlichen Lernplan mit Zeitbedarf und Etappen bis zur Prüfung.");
+  'Elige una asignatura y responde a unas preguntas. Calcularé cuántas horas necesitas para estudiar y prepararé un plan hasta el examen.', "Wähle ein Fach und beantworte ein paar Fragen. Ich schätze dann deinen Zeitbedarf und erstelle einen Lernplan bis zur Prüfung.", "Choisis une matière et réponds à quelques questions. J’estimerai le temps de travail nécessaire et je répartirai tes révisions jusqu’à l’examen.");
+const descrizione = t('Scegli la materia e ricevi una guida personale: le ore di studio che ti servono e le tappe fino alla prova.', 'Choose a subject to get a personal study plan with estimated hours and steps before your exam.', 'Elige una asignatura y obtén un plan personal con las horas de estudio y los pasos hasta tu examen.', "Wähle ein Fach und erhalte deinen persönlichen Lernplan mit Zeitbedarf und Etappen bis zur Prüfung.", "Choisis une matière pour obtenir un programme personnalisé avec le nombre d’heures estimé et les étapes avant l’examen.");
 ---
 <Base {lingua} {titolo} percorso={[{ titolo }]} {descrizione}
-  seo={{ titolo: t('Orientamento: la tua guida personale', 'Your personal study plan', 'Tu plan de estudio personal', "Dein persönlicher Lernplan"), noindex: true }}>
+  seo={{ titolo: t('Orientamento: la tua guida personale', 'Your personal study plan', 'Tu plan de estudio personal', "Dein persönlicher Lernplan", "Ton programme de révision personnalisé"), noindex: true }}>
   <div class="orientamento ori-home og" data-guida-scelta
-    data-vuoto={t('Nessuna materia con questo nome.', 'No subject matches that name.', 'No hay asignaturas con ese nombre.', "Kein Fach mit diesem Namen gefunden.")}>
+    data-vuoto={t('Nessuna materia con questo nome.', 'No subject matches that name.', 'No hay asignaturas con ese nombre.', "Kein Fach mit diesem Namen gefunden.", "Aucune matière ne correspond à ce nom.")}>
     <div class="ori-home-testata">
       <p class="sopratitolo">{titolo}</p>
     </div>
     <h1>{domanda}</h1>
     <p class="og-intro">{intro}</p>
-    <p class="og-errore" role="status" data-guida-errore hidden>{t('La guida non si apre in questo momento. Riprova fra poco.', 'Couldn’t open your plan. Please try again shortly.', 'No se ha podido abrir el plan. Inténtalo de nuevo en unos instantes.', "Dein Lernplan lässt sich gerade nicht öffnen. Versuch es gleich noch einmal.")}</p>
-    <button type="button" class="og-riapri" data-og-apri>{t('Scegli la materia', 'Choose a subject', 'Elige la asignatura', "Fach auswählen")}</button>
-    <p class="og-piede">{t('Le risposte restano su questo dispositivo.', 'Your answers stay on this device.', 'Tus respuestas se quedan en este dispositivo.', "Deine Antworten bleiben auf diesem Gerät.")}<span data-orientamento-gm hidden>{t(' Il test sulle basi resta disponibile: ', ' You can still take the foundations test in Italian. ', ' Sigue disponible la prueba de conocimientos básicos en italiano. ', " Den Grundlagentest gibt es weiterhin auf Italienisch. ")}<a href="/orientamento/studio">{t('Da dove comincio?', 'Where do I start?', '¿Por dónde empiezo?', "Wo fange ich an?")}</a></span></p>
+    <p class="og-errore" role="status" data-guida-errore hidden>{t('La guida non si apre in questo momento. Riprova fra poco.', 'Couldn’t open your plan. Please try again shortly.', 'No se ha podido abrir el plan. Inténtalo de nuevo en unos instantes.', "Dein Lernplan lässt sich gerade nicht öffnen. Versuch es gleich noch einmal.", "Impossible d’ouvrir ton programme. Réessaie dans un instant.")}</p>
+    <button type="button" class="og-riapri" data-og-apri>{t('Scegli la materia', 'Choose a subject', 'Elige la asignatura', "Fach auswählen", "Choisir une matière")}</button>
+    <p class="og-piede">{t('Le risposte restano su questo dispositivo.', 'Your answers stay on this device.', 'Tus respuestas se quedan en este dispositivo.', "Deine Antworten bleiben auf diesem Gerät.", "Tes réponses restent sur cet appareil.")}<span data-orientamento-gm hidden>{t(' Il test sulle basi resta disponibile: ', ' You can still take the foundations test in Italian. ', ' Sigue disponible la prueba de conocimientos básicos en italiano. ', " Den Grundlagentest gibt es weiterhin auf Italienisch. ", " Tu peux toujours passer le test de connaissances de base en italien. ")}<a href="/orientamento/studio">{t('Da dove comincio?', 'Where do I start?', '¿Por dónde empiezo?', "Wo fange ich an?", "Par où commencer ?")}</a></span></p>
 
     <dialog class="pe og-dlg" aria-labelledby="og-titolo" data-og-dlg>
       <header class="pe-testa">
-        <p class="og-occhiello">{t('La tua guida personale', 'Your personal study plan', 'Tu plan de estudio personal', "Dein persönlicher Lernplan")}</p>
-        <button type="button" class="pe-chiudi" data-og-chiudi aria-label={t('Chiudi', 'Close', 'Cerrar', "Schließen")}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+        <p class="og-occhiello">{t('La tua guida personale', 'Your personal study plan', 'Tu plan de estudio personal', "Dein persönlicher Lernplan", "Ton programme de révision personnalisé")}</p>
+        <button type="button" class="pe-chiudi" data-og-chiudi aria-label={t('Chiudi', 'Close', 'Cerrar', "Schließen", "Fermer")}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
       </header>
       <div class="pe-corpo og-corpo" tabindex="-1" autofocus>
         <h2 id="og-titolo">{domanda}</h2>
         <p class="og-sotto">{intro}</p>
         <label class="og-cerca">
-          <input type="search" placeholder={t('Scrivi la materia: Analisi 1, Fisica, TOLC-I…', 'Type a subject, e.g. Calculus 1, Physics, TOLC-I…', 'Escribe una asignatura, p. ej., Cálculo 1, Física, TOLC-I…', "Fach eingeben, z. B. Analysis 1, Physik, TOLC-I …")} aria-label={t('Scrivi la materia', 'Type a subject', 'Escribe la asignatura', "Fach eingeben")} autocomplete="off" data-og-cerca>
+          <input type="search" placeholder={t('Scrivi la materia: Analisi 1, Fisica, TOLC-I…', 'Type a subject, e.g. Calculus 1, Physics, TOLC-I…', 'Escribe una asignatura, p. ej., Cálculo 1, Física, TOLC-I…', "Fach eingeben, z. B. Analysis 1, Physik, TOLC-I …", "Saisis une matière, par exemple Analyse I, Physique, TOLC-I…")} aria-label={t('Scrivi la materia', 'Type a subject', 'Escribe la asignatura', "Fach eingeben", "Saisis une matière")} autocomplete="off" data-og-cerca>
         </label>
         <div class="og-trovate" data-og-trovate hidden></div>
         <div data-og-sezione-aree>
-          <p class="og-oppure">{t('oppure scegli l’area', 'or choose an area', 'o elige el área', "oder einen Bereich auswählen")}</p>
-          <div class="og-aree" role="group" aria-label={t('Aree', 'Areas', 'Áreas', "Bereiche")}>
+          <p class="og-oppure">{t('oppure scegli l’area', 'or choose an area', 'o elige el área', "oder einen Bereich auswählen", "ou choisis un domaine")}</p>
+          <div class="og-aree" role="group" aria-label={t('Aree', 'Areas', 'Áreas', "Bereiche", "Domaines")}>
             {aree.map((area, i) => (
               <button type="button" class="og-chip" aria-expanded="false" data-og-area={i}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONE_AREE[tipoArea(area.nome)]} />
@@ -89,7 +89,7 @@ const descrizione = t('Scegli la materia e ricevi una guida personale: le ore di
                     <button type="button" class="og-materia" data-guida-materia={m.slug}
                       data-catalogo={url(`/anteprime/percorso-esame/${catalogoGuida(lingua, m.slug)}.json`)}>
                       <span class="og-nome">{m.titolo}</span>
-                      <span class="og-stato" data-guida-stato hidden>{t('Guida pronta', 'Plan ready', 'Plan listo', "Plan erstellt")}</span>
+                      <span class="og-stato" data-guida-stato hidden>{t('Guida pronta', 'Plan ready', 'Plan listo', "Plan erstellt", "Programme prêt")}</span>
                       <svg class="og-freccia" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>
                     </button>
                   </li>

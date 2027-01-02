@@ -44,8 +44,10 @@ export function serieGuidate(b) {
       if (i<8) b.es(l,testo,esito);
       else {
         const letterale = formula.replace(/@(\d+)/g,(_,n)=>campi[n-1][0]);
-        const valori = formula.replace(/@(\d+)/g,(_,n)=>{
-          const num = numero(v[n-1]);
+        const valori = formula.replace(/@(\d+)/g,(_,n,pos)=>{
+          // Nelle funzioni trigonometriche va indicato se l'angolo è in gradi.
+          const gradi = campi[n-1][1]==='°' && /\\(?:sin|cos|tan)\s*(?:\\left)?\(\s*$/.test(formula.slice(0,pos));
+          const num = numero(v[n-1]) + (gradi ? unita('°') : '');
           return v[n-1]<0 || num.includes('cdot') ? '('+num+')' : num;
         });
         const passi = [testo, y+'='+letterale, y+'='+(u ? t`\left(${valori}\right)` : valori)+unita(u), esito];

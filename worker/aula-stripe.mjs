@@ -32,7 +32,7 @@ export function importoPagamento(isc, n, conArretrate) {
 
 // Apre la pagina di pagamento di Stripe. h = { aDO, origine }
 export async function apriPagamento(env, h, { studente, iscrizione, lezioni, conArretrate, email, lingua }) {
-  const de = lingua === 'de';
+  const fr = lingua === 'fr', de = lingua === 'de';
   const { aDO, origine } = h;
   if (!env.STRIPE_SECRET_KEY) return { errore: 'Il pagamento online non è ancora attivo. Scrivi a Carmine su WhatsApp.', status: 503 };
   const f = leggiFatturazione(studente.fatturazione || {});
@@ -51,17 +51,24 @@ export async function apriPagamento(env, h, { studente, iscrizione, lezioni, con
   const voce = [n ? `${n} ${n === 1 ? 'lezione' : 'lezioni'} ${c.tipo === 'gruppo' ? 'del corso di gruppo' : 'individuali'}` : '',
     arretrate ? 'lezioni precedenti all’iscrizione' : ''].filter(Boolean).join(' e ');
   const nome = `${voce[0].toUpperCase()}${voce.slice(1)} · ${c.nome}`.slice(0, 250);
-  const pagina = `${origine}${de ? '/de' : ''}/corso-dal-vivo?c=${encodeURIComponent(c.id)}`;
+  let nomeCliente = nome;
+  if (fr) {
+    const tipo = c.tipo === 'gruppo' ? 'collectif' : 'particulier';
+    const voceFr = [n ? `${n} cours ${tipo}${n === 1 ? '' : 's'}` : '',
+      arretrate ? 'cours suivis avant l’inscription' : ''].filter(Boolean).join(' et ');
+    nomeCliente = `${voceFr[0].toUpperCase()}${voceFr.slice(1)} · ${c.nome}`.slice(0, 250);
+  }
+  const pagina = `${origine}${fr ? '/fr' : de ? '/de' : ''}/corso-dal-vivo?c=${encodeURIComponent(c.id)}`;
   const meta = { aula_pagamento: '1', corso: c.id, studente: studente.id, lezioni: String(n), arretrate: String(arretrate) };
   const s = await stripe(env, 'POST', '/checkout/sessions', {
-    mode: 'payment', locale: de ? 'de' : 'it', customer: cliente, client_reference_id: 'aula-' + studente.id,
+    mode: 'payment', locale: fr ? 'fr' : de ? 'de' : 'it', customer: cliente, client_reference_id: 'aula-' + studente.id,
     // Dal 16/12/2026 solo carta (scelta di Carmine). Il bonifico su Stripe si riaccende con AULA_BONIFICO_STRIPE = "1".
     ...(env.AULA_BONIFICO_STRIPE === '1' ? {
       payment_method_types: { 0: 'card', 1: 'customer_balance' },
       payment_method_options: { customer_balance: { funding_type: 'bank_transfer',
         bank_transfer: { type: 'eu_bank_transfer', eu_bank_transfer: { country: env.AULA_IBAN_PAESE || 'IE' } } } },
     } : { payment_method_types: { 0: 'card' } }),
-    line_items: { 0: { quantity: 1, price_data: { currency: 'eur', unit_amount: Math.round(importo * 100), product_data: { name: nome } } } },
+    line_items: { 0: { quantity: 1, price_data: { currency: 'eur', unit_amount: Math.round(importo * 100), product_data: { name: nomeCliente } } } },
     metadata: meta,
     payment_intent_data: { description: nome, metadata: meta },
     success_url: pagina + '&sessione={CHECKOUT_SESSION_ID}',

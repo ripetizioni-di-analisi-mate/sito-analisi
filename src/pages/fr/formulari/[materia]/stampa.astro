@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import { materiaL } from '../../../../i18n';
+import { FORMULARI_FR } from '../../../../data/formulari';
+
+export async function getStaticPaths() {
+  const voci = await getCollection('formulari_fr');
+  return voci.filter((v) => FORMULARI_FR.includes(v.id)).map((v) => ({ params: { materia: v.id }, props: { voce: v } }));
+}
+const { voce } = Astro.props;
+const m = materiaL('fr', voce.id);
+const { Content } = await render(voce);
+---
+<Base titolo={`${voce.data.titolo} · Imprimer`} sezione="stampa" lingua="fr" seo={{ soloQuestaLingua: true }}>
+  <div class="stampa testo-studio testo-formulario formulario" style={`--accento: ${m.colore}`}>
+    <p class="sopratitolo">Formulaire gratuit · ripetizionidianalisi.com</p>
+    <h1>{voce.data.titolo}</h1>
+    <p class="sommario">{voce.data.sommario}</p>
+    <p class="nota-pdf">© 2026 Carmine Tornincasa. Réservé à un usage personnel à des fins d’étude. Toute reproduction ou diffusion, même partielle, nécessite une autorisation écrite. Cours et exemples corrigés sur <a href={`https://ripetizionidianalisi.com/fr/${voce.id}`}>ripetizionidianalisi.com/fr/{voce.id}</a>.</p>
+    <Content />
+  </div>
+</Base>

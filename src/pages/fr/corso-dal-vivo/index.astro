@@ -1,0 +1,15 @@
+---
+// Pagina del corso dal vivo dello studente (15/12/2026): stato dei pagamenti con IBAN e causale, registro delle
+// lezioni a tabella (numero, argomenti, video, PDF: versione «1» scelta da Carmine), email Google per i video.
+// Si apre dal riquadro dell'Account; i dati arrivano da /api/aula/io solo a chi è iscritto (worker/aula.mjs).
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/corso-dal-vivo.css';
+---
+<Base lingua="fr" titolo="Cours en direct" descrizione="Retrouve les vidéos et les PDF du cours en italien, tes paiements et le lien pour rejoindre la séance." seo={{ noindex: true }}>
+  <div class="cdv-pagina" id="cdv-pagina"><p class="cdv-nota" role="status">Chargement…</p></div>
+  <script>
+    import { paginaCorso } from '../../../scripts/corso-dal-vivo.mjs';
+    const contenitore = document.getElementById('cdv-pagina');
+    if (contenitore) paginaCorso(contenitore);
+  </script>
+</Base>

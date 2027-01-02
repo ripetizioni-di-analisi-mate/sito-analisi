@@ -8,18 +8,18 @@ import { materieL, prefisso, type Lingua } from '../i18n';
 import { testi } from '../lib/radar-carta.mjs';
 import { risultatoDi } from '../lib/risposte';
 interface Props { lingua: Lingua }
-const lingua = Astro.props.lingua === 'fr' ? 'it' : Astro.props.lingua;
+const lingua = Astro.props.lingua;
 const en = lingua === 'en';
-const de = lingua === 'de';
+const de = lingua === 'de', fr = lingua === 'fr';
 const es = lingua === 'es';
 const t = testi[lingua];
 const pref = prefisso(lingua);
 const [teoria, svolti, dafare, domande] = await Promise.all([
-  getCollection(de ? 'teoria_de' : es ? 'teoria_es' : en ? 'teoria_en' : 'teoria'),
-  getCollection(de ? 'svolti_de' : es ? 'svolti_es' : en ? 'svolti_en' : 'svolti'),
+  getCollection(fr ? "teoria_fr" : de ? 'teoria_de' : es ? 'teoria_es' : en ? 'teoria_en' : 'teoria'),
+  getCollection(fr ? "svolti_fr" : de ? 'svolti_de' : es ? 'svolti_es' : en ? 'svolti_en' : 'svolti'),
   // La verifica automatica usa le stesse chiavi e gli stessi numeri di esercizio in tutte le lingue.
   getCollection('dafare'),
-  getCollection(de ? 'domande_de' : es ? 'domande_es' : en ? 'domande_en' : 'domande'),
+  getCollection(fr ? "domande_fr" : de ? 'domande_de' : es ? 'domande_es' : en ? 'domande_en' : 'domande'),
 ]);
 const conta = (lista: { id: string }[]) => {
   const n = new Map<string, number>();
@@ -43,21 +43,21 @@ const totali = materieL(lingua).filter((m) => m.attiva).map((m) => {
 });
 const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
 ---
-<aside id="abilita" class="radar-studente" data-radar-studente data-vista="carta" data-lingua={lingua} data-secondi={PUNTI.secondiVeloce} aria-label={de ? 'Kompetenzen und Themen' : es ? 'Habilidades y temas' : en ? 'Skills and topics' : 'Abilità e argomenti'} hidden>
+<aside id="abilita" class="radar-studente" data-radar-studente data-vista="carta" data-lingua={lingua} data-secondi={PUNTI.secondiVeloce} aria-label={fr ? "Compétences et chapitres" : de ? 'Kompetenzen und Themen' : es ? 'Habilidades y temas' : en ? 'Skills and topics' : 'Abilità e argomenti'} hidden>
   <div class="rs-testa">
-    <div class="rs-schede" role="tablist" aria-label={de ? 'Lernfortschritt nach' : es ? 'Progreso por' : en ? 'Progress by' : 'Progressi per'}>
+    <div class="rs-schede" role="tablist" aria-label={fr ? "Progression par" : de ? 'Lernfortschritt nach' : es ? 'Progreso por' : en ? 'Progress by' : 'Progressi per'}>
       <button type="button" role="tab" data-rs-scheda="abilita" id="rs-abilita" aria-controls="rs-pannello" aria-selected="true">{t.abilita}</button>
       <button type="button" role="tab" data-rs-scheda="argomenti" id="rs-argomenti" aria-controls="rs-pannello" aria-selected="false">{t.argomenti}</button>
     </div>
     <div class="rs-scelta">
       <button type="button" class="rs-materia" data-rs-materia aria-haspopup="listbox" aria-controls="rs-menu" aria-expanded="false"></button>
-      <ul class="rs-menu" id="rs-menu" data-rs-menu role="listbox" aria-label={de ? 'Fächer' : es ? 'Asignaturas' : en ? 'Courses' : 'Materie'} hidden></ul>
+      <ul class="rs-menu" id="rs-menu" data-rs-menu role="listbox" aria-label={fr ? "Matières" : de ? 'Fächer' : es ? 'Asignaturas' : en ? 'Courses' : 'Materie'} hidden></ul>
     </div>
   </div>
   <div class="rs-contenuto" id="rs-pannello" role="tabpanel" aria-labelledby="rs-abilita" tabindex="0"></div>
   <script type="application/json" data-rs-totali set:html={dati}></script>
   {/* 26/12/2026: riquadro delle lezioni sotto il grafico (per ora solo account GM, vedi LezioniHome.astro). */}
-  {lingua === 'it' && <LezioniHome posto="studente" />}
+  {(lingua === 'it' || fr) && <LezioniHome posto="studente" />}
 </aside>
 <style is:global>
   html.collegato .spazio-studente { position:relative }
@@ -142,8 +142,8 @@ const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
     .hx-grafico {width:97%}
   }
   @container progressi (max-width:21rem) {
-    .radar-studente:is(:lang(de),:lang(es)) .rs-testa {grid-template-columns:1fr;justify-items:center;row-gap:0}
-    .radar-studente:is(:lang(de),:lang(es)) .rs-scelta {margin:auto}
+    .radar-studente:is(:lang(de),:lang(es),:lang(fr)) .rs-testa {grid-template-columns:1fr;justify-items:center;row-gap:0}
+    .radar-studente:is(:lang(de),:lang(es),:lang(fr)) .rs-scelta {margin:auto}
   }
   @container progressi (max-width:17.2rem) {
     .radar-studente .rs-testa {display:flex;justify-content:center;flex-wrap:wrap}
@@ -170,7 +170,7 @@ const dati = JSON.stringify(totali).replace(/</g, '\\u003c');
   async function avvia(box: HTMLElement) {
     const q = <E extends HTMLElement>(s: string) => box.querySelector<E>(s)!;
     const lang = box.dataset.lingua;
-    const lingua = lang === 'de' || lang === 'en' || lang === 'es' ? lang : 'it';
+    const lingua = lang === 'de' || lang === 'en' || lang === 'es' || lang === 'fr' ? lang : 'it';
     const t = testi[lingua];
     const pannello = q('#rs-pannello');
     const testa = q('.rs-testa');

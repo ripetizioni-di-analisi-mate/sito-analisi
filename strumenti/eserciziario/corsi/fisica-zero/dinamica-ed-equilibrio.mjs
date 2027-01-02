@@ -1,3 +1,4 @@
+import {fisica} from '../../fisica-scuola.mjs'
 import {serieGuidate} from '../../serie-guidate.mjs'
 import {geometria} from '../../figure-scuola.mjs'
 const t=String.raw
@@ -64,4 +65,33 @@ export default b=>{
  s(3,'Una cassa scivola verso destra su un piano orizzontale. Un traino orizzontale $F$ agisce verso destra. Oltre al traino agiscono peso, reazione e attrito dinamico. Trova l’accelerazione, positiva verso destra.|A crate slides right on a horizontal surface. A horizontal pull $F$ acts to the right. The other forces are weight, normal force and kinetic friction. Find the acceleration, taking right as positive.|Una caja se desliza hacia la derecha sobre un plano horizontal. Una tracción horizontal $F$ actúa hacia la derecha. Las otras fuerzas son el peso, la reacción y el rozamiento cinético. Halla la aceleración con sentido positivo hacia la derecha.',
  t`F:N m:kg \mu_d g:m/s^2`,i=>[6+2*i,3+i%4,(1+i%5)/10,10],'a:m/s^2',(f,m,u,g)=>f/m-u*g,t`\frac{@1-@3\cdot @2\cdot @4}{@2}`,
  'In verticale la reazione compensa il peso. L’attrito è diretto a sinistra perché la cassa scivola a destra. Si sottrae il modulo dell’attrito dal traino e si divide la risultante per la massa.|Vertically the normal force balances the weight. Friction acts to the left because the crate slides right. Subtract the friction magnitude from the pull and divide the net force by the mass.|En la vertical la reacción compensa el peso. El rozamiento apunta a la izquierda porque la caja se desliza a la derecha. Se resta el módulo del rozamiento de la tracción y se divide la resultante por la masa.')
+ applicazioniAttrito(b)
+}
+
+function applicazioniAttrito(b){
+ const {parte,serie:s,F}=fisica(b),T=String.raw
+
+ const blocco='-0.8,-0.65 0.8,-0.65 0.8,0.65 -0.8,0.65 -0.8,-0.65'
+ const piano=blocco+';-4,-0.65 4,-0.65'
+ const frecce=(titolo,base,nomi,v)=>F(titolo,base,nomi,{frecce:v})
+ const attrito=(d)=>frecce('Traino e attrito sul blocco|Pull and friction on the block|Tracción y rozamiento sobre el bloque',piano,'-2.6,0.52,'+d+';2.65,0.52,F;0.55,1.88,N;0.55,-1.88,P','-0.8,0,-4,0;0.8,0,4,0;0,0.65,0,2.7;0,-0.65,0,-2.7')
+ parte('applicazioni-attrito','Attrito, soglia e arresto|Friction, the sliding threshold and stopping|Rozamiento, umbral de deslizamiento y parada',['attrito-statico','attrito-dinamico','equilibrio','secondo-principio'])
+ s(1,'Una slitta scorre a destra su una pista orizzontale. L’attrito è l’unica forza orizzontale. Conosci la normale e il coefficiente dinamico. Trova la componente dell’attrito, positiva a destra.|A sled slides right along a level track. Friction is the only horizontal force. Given the normal force and the kinetic friction coefficient, find the friction component, taking right as positive.|Un trineo desliza a la derecha sobre una pista horizontal. El rozamiento es la única fuerza horizontal. Dadas la normal y el coeficiente dinámico, halla la componente del rozamiento tomando la derecha como positiva.',
+ T`N:N \mu_d`,'125 0.08;145 0.12;220 0.15;340 0.06;185 0.1;215 0.04','F_{d,x}:N',(n,u)=>-n*u,
+ null,null,
+ frecce('Attrito opposto al moto|Friction opposes motion|Rozamiento opuesto al movimiento',piano,'-2.55,0.52,Fd;2.55,1.8,v','-0.8,0,-4,0;0.5,1.32,4,1.32'))
+ s(2,'Un blocco resta fermo su un piano orizzontale. In orizzontale agiscono soltanto la trazione $F$ e l’attrito. Trova il modulo effettivo dell’attrito statico e di quanto si può ancora aumentare il tiro prima di superare il limite.|A block remains at rest on a level surface. The only horizontal forces are a pull $F$ and friction. Find the actual static friction magnitude and how much more pull is possible before exceeding the limit.|Un bloque permanece en reposo en un plano horizontal. Solo actúan horizontalmente una tracción $F$ y el rozamiento. Halla el módulo del rozamiento estático real y cuánto puede aumentar la tracción sin superar el límite.',
+ T`N:N \mu_s F:N`,'64 0.25 9;35 0.4 14;75 0.32 15;88 0.5 31;60 0.35 18;48 0.25 7;70 0.3 13',T`F_s:N \Delta{F}:N`,(n,u,f)=>[f,n*u-f],
+ [T`F_s=F=13\,\mathrm N`,T`F_{\max}=\mu_s N=0{,}3\cdot70\,\mathrm N=21\,\mathrm N`,T`\Delta{F}=F_{\max}-F=(21-13)\,\mathrm N`],
+ 'L’attrito si adatta al tiro. Il prodotto fra coefficiente e reazione dà il limite disponibile. Aggiungendo otto newton al tiro iniziale si arriva proprio alla soglia.|Friction adjusts to the pull. The coefficient times the normal force gives the available limit. Adding eight newtons to the initial pull reaches that threshold exactly.|El rozamiento se adapta al tirón. El producto del coeficiente por la normal da el límite disponible. Al añadir ocho newtons a la tracción inicial se alcanza justo el umbral.',attrito('Fₛ'))
+ s(3,'Per evitare che un pacco di peso $P$ scivoli sul banco orizzontale sotto un tiro orizzontale $F$, lo si preme verso il basso. Quanto deve valere almeno la forza aggiuntiva in newton? Considera le forze come applicate a un punto.|To keep a parcel of weight $P$ from sliding on a horizontal counter under a horizontal pull $F$, you press it down. What minimum extra downward force in newtons is needed? Model the parcel as a particle.|Para evitar que un paquete de peso $P$ deslice sobre una mesa horizontal bajo una tracción horizontal $F$, se presiona hacia abajo. ¿Qué fuerza adicional mínima en newtons se necesita? Modela el paquete como una partícula.',
+ T`P:N F:N \mu_s`,'47 17 0.25;65 24 0.4;56 28 0.5;78 27 0.3;44 16 0.2;32 11 0.25;55 28 0.4',T`D_{\min}:N`,(p,f,u)=>Math.max(0,f/u-p),
+ [T`N=P+D,\qquad F\le\mu_s N`,T`N\ge\dfrac{F}{\mu_s}=\dfrac{28}{0{,}4}\,\mathrm N=70\,\mathrm N`,T`D\ge(70-55)\,\mathrm N`],
+ 'Dividi il tiro per il coefficiente per trovare la reazione necessaria. Il peso ne fornisce già una parte. Se basta da solo, la forza in più è zero. Qui servono quindici newton.|Divide the pull by the coefficient to find the required normal force. Weight already supplies part of the load. If it is sufficient the extra force is zero. Here fifteen newtons are needed.|Divide la tracción por el coeficiente para hallar la normal necesaria. El peso ya aporta una parte. Si basta por sí solo la fuerza adicional es cero. Aquí se necesitan quince newtons.',
+ frecce('La spinta verticale aumenta la reazione|The downward push increases the normal force|El empuje hacia abajo aumenta la normal',piano,'-0.97,1.8,N;0.97,1.8,D;0.5,-1.95,P;-2.55,0.52,Fₛ;2.6,0.52,F','-0.42,0,-0.42,2.7;0.42,2.7,0.42,0.65;0,0,0,-2.7;-0.8,0,-4,0;0.8,0,4,0'))
+
+ s(3,'Un blocco parte con velocità $v_0$ verso destra su un piano orizzontale. In orizzontale agisce solo un attrito dinamico costante di modulo $F_d$. Calcola l’accelerazione con segno positivo a destra e il tempo fino al primo arresto.|A block starts moving right with speed $v_0$ on a level surface. Constant kinetic friction of magnitude $F_d$ is the only horizontal force. Find the acceleration, taking right as positive, and the time until the block first stops.|Un bloque inicia el movimiento hacia la derecha con rapidez $v_0$ sobre un plano horizontal. Solo actúa horizontalmente un rozamiento dinámico constante de módulo $F_d$. Calcula la aceleración tomando la derecha como positiva y el tiempo hasta la primera parada.',
+ 'm:kg v_0:m/s F_d:N','12 9 18;15 6 24;18 8 36;14 5 17.5;8 7 12.8;11 9 13.2','a:m/s^2 t:s',(m,v,f)=>[-f/m,m*v/f],
+ null,null,
+ frecce('Velocità iniziale e forza frenante|Initial velocity and braking force|Velocidad inicial y fuerza de frenado',piano,'-2.55,0.52,Fd;2.55,1.8,v₀','-0.8,0,-4,0;0.5,1.32,4,1.32'))
 }

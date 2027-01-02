@@ -1,0 +1,10 @@
+---
+import Base from '../../../layouts/Base.astro';
+import IscrizioneAula from '../../../components/IscrizioneAula.astro';
+import { LEZIONI } from '../../../data/lezioni';
+---
+<Base lingua="fr" titolo="Réserver un cours" percorso={[{ titolo: 'Réserver un cours' }]}
+  descrizione={`Réserve une heure de mathématiques en italien avec Carmine Tornincasa. Choisis ton créneau et paie après la séance. Une heure sur Google Meet coûte ${LEZIONI.prezzo} €.`}
+  seo={{ titolo: 'Réserver un cours particulier en italien | Ripetizioni di Analisi' }}>
+  <IscrizioneAula sito lingua="fr" />
+</Base>

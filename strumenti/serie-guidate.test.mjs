@@ -31,3 +31,14 @@ test('un dato mancante, una guida ripetuta o una divisione per zero impediscono 
   assert.throws(()=>prova(i=>[i%8,1]),/Dati ripetuti/)
   assert.throws(()=>prova(i=>[i,8-i]),/non finito/)
 })
+test('la sostituzione numerica distingue gradi e radianti negli argomenti trigonometrici',()=>{
+  const righe=[]
+  const {s}=serieGuidate({gruppo(){},es(){},guida:(_,passi)=>righe.push(passi)})
+  s(1,'','a:°',i=>[80+5*i],'y',a=>Math.cos(a*Math.PI/180),t`\cos(@1)`,nota)
+  s(1,'','a:°',i=>[15+5*i],'y',a=>Math.sin(a*Math.PI/180),t`\sin\left(@1\right)`,nota)
+  s(1,'','a:rad',i=>[i/8],'y',a=>Math.sin(a),t`\sin(@1)`,nota)
+  assert.equal(righe[0][1],t`y=\cos(a)`)
+  assert.equal(righe[0][2],t`y=\cos(120^\circ)`)
+  assert.equal(righe[1][2],t`y=\sin\left(55^\circ\right)`)
+  assert.equal(righe[2][2],t`y=\sin(1)`)
+})

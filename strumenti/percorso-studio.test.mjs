@@ -60,7 +60,7 @@ test('un obiettivo incompleto valido ha precedenza e il prefisso inglese compare
   assert.equal(d.testo, 'Continue with the timed questions');
 });
 
-for (const [lingua, materia, titolo] of [['es', 'Análisis 1', 'Límites'], ['de', 'Analysis I', 'Grenzwerte']]) {
+for (const [lingua, materia, titolo] of [['es', 'Análisis 1', 'Límites'], ['de', 'Analysis I', 'Grenzwerte'], ['fr', 'Analyse I', 'Limites et continuité']]) {
   test(`Home e account in ${lingua} riprendono quiz, teoria e obiettivi nella lingua scelta`, () => {
     const c = creaCatalogoStudio([
       { slug: 'analisi-1', titolo: materia, attiva: true, argomenti: [{ slug: 'limiti', titolo }] },
@@ -72,7 +72,7 @@ for (const [lingua, materia, titolo] of [['es', 'Análisis 1', 'Límites'], ['de
     assert.equal(ripresa.materia, materia);
     assert.equal(ripresa.href, base + 'domande');
     assert.equal(ultimaSessioneStudio([{ ...sessione, risposte: 0 }], c, lingua).href, base + 'teoria');
-    for (const pref of ['', '/en', '/es', '/de']) {
+    for (const pref of ['', '/en', '/es', '/de', '/fr']) {
       assert.equal(destinazioneObiettivo({ link: pref + '/analisi-1/limiti/domande' }, c, lingua), base + 'domande');
     }
     assert.equal(prossimaAttivita({}, c, lingua).href, `/${lingua}/domande-a-tempo`);

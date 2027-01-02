@@ -9,7 +9,10 @@ import type { IndiceCapitolo } from '../lib/indice-capitolo';
 interface Props { lingua?: Lingua; sezione?: string; indice?: IndiceCapitolo; modo: 'desktop' | 'mobile'; breve?: boolean }
 const { lingua = 'it', sezione = '', indice, modo, breve = false } = Astro.props;
 const en = lingua === 'en', es = lingua === 'es';
-const testi = lingua === 'de' ? {
+const testi = lingua === 'fr' ? {
+  campo: "Rechercher dans ce chapitre", pagina: "Sur cette page", teoria: "Théorie", svolti: "Exercices corrigés", dafare: "Exercices d’entraînement",
+  nessuno: "Aucun résultat dans ce chapitre.", volte: "fois", titolo: "Titre de section", altri: "et {n} autres sur cette page", testo: 'Texte',
+} : lingua === 'de' ? {
   campo: 'Kapitel durchsuchen', pagina: 'Auf dieser Seite', teoria: 'Theorie', svolti: 'Gelöste Aufgaben', dafare: 'Übungsaufgaben',
   nessuno: 'Keine Treffer in diesem Kapitel.', volte: 'Treffer', titolo: 'Abschnittstitel', altri: 'und {n} weitere Stellen auf dieser Seite', testo: 'Text',
 } : es ? {

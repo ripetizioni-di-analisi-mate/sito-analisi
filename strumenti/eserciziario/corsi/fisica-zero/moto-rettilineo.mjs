@@ -1,3 +1,4 @@
+import {fisica} from '../../fisica-scuola.mjs'
 import {geometria} from '../../figure-scuola.mjs'
 import {serieGuidate} from '../../serie-guidate.mjs'
 const t=String.raw
@@ -29,7 +30,7 @@ export default b=>{
 
  parte('unita','Velocità in unità diverse|Velocity in different units|Velocidad en distintas unidades',['conversione-velocita','moto-uniforme'])
  s(1,t`Esprimi in $\mathrm{m/s}$ la velocità indicata dal tachimetro.|Express the speedometer reading in $\mathrm{m/s}$.|Expresa en $\mathrm{m/s}$ la velocidad indicada por el velocímetro.`,
- 'v:km/h',i=>[27+9*i],'v:m/s',v=>v/3.6,t`\frac{@1}{3{,}6}`,
+ t`v_{\mathrm{km/h}}:km/h`,i=>[27+9*i],t`v_{\mathrm{m/s}}:m/s`,v=>v/3.6,t`\frac{@1}{3{,}6}`,
  'Un chilometro equivale a mille metri e un’ora a 3600 secondi. Moltiplicare per il rapporto tra questi due numeri equivale a dividere per 3,6.|One kilometre is a thousand metres and one hour is 3600 seconds. Multiplying by the ratio of these numbers is equivalent to dividing by 3.6.|Un kilómetro equivale a mil metros y una hora a 3600 segundos. Multiplicar por el cociente de estos números equivale a dividir por 3,6.')
  s(2,'Un motoscafo percorre $s$ nel tempo $t$ a velocità costante. Quanti chilometri percorrerebbe in un’ora?|A motorboat covers $s$ in time $t$ at constant speed. How many kilometres would it cover in one hour?|Una lancha recorre $s$ en el tiempo $t$ a velocidad constante. ¿Cuántos kilómetros recorrería en una hora?',
  's:m t:s',i=>[(8+i)*(21+i),21+i],'d:km',(d,v)=>3.6*d/v,t`\frac{@1}{@2}\cdot 3{,}6`)
@@ -67,4 +68,44 @@ export default b=>{
  s(3,t`Due corridori partono dalla stessa linea e corrono nello stesso verso a velocità costanti. $B$ parte con ritardo $\tau$. A quale distanza dalla linea raggiunge $A$?|Two runners set off from the same line in the same direction at constant speeds. $B$ starts $\tau$ later. How far from the line does the second runner catch $A$?|Dos corredores parten de la misma línea en el mismo sentido a velocidades constantes. $B$ sale con un retraso $\tau$. ¿A qué distancia de la línea alcanza a $A$?`,
  t`v_A:m/s v_B:m/s \tau:s`,i=>[3+i%2,5+i%2+i%3,6+2*i],'x:m',(a,b,d)=>b*a*d/(b-a),t`@2\cdot\frac{@1\cdot @3}{@2-@1}`,
  t`Alla partenza di $B$, il vantaggio di $A$ è $v_A\tau$. Dividendo il vantaggio per la differenza di velocità si ottiene il tempo di corsa di $B$. Moltiplicandolo per $v_B$ si trova il punto di incontro.|When $B$ starts, $A$ has a lead of $v_A\tau$. Dividing this lead by the speed difference gives the running time of $B$. Multiplying by $v_B$ gives the meeting position.|Cuando sale $B$, la ventaja de $A$ es $v_A\tau$. Al dividir la ventaja por la diferencia de velocidades se obtiene el tiempo de carrera de $B$. Multiplicando por $v_B$ se halla el punto de encuentro.`)
+ graficiOrari(b)
+}
+
+function graficiOrari(b){
+ const {parte,F,num,s,misure,righe}=fisica(b),T=String.raw
+ const fig=(tit,{linee='',etichette='',...extra})=>b.schema(F(tit,linee,etichette,extra))
+ 
+ function serie(l,t,campi,casi,uscita,calcolo,formula,legge,nota){
+  const nomi=campi.split(' ').map(c=>c.split(':')[0])
+  const [q,u]=uscita.split(':')
+  const dati=casi.split(';').map(r=>r.split(' ').map(Number))
+  const valori=dati.at(-1)
+  const lett=q+'='+formula.replaceAll('9{,}81','g').replace(/@(\d)/g,(_,n)=>nomi[n-1])
+  const numeri=formula.replace(/@(\d)/g,(_,n)=>valori[n-1]<0?'('+num(valori[n-1])+')':num(valori[n-1]))
+  const sost=q+'='+T`\left(${numeri}\right)`+(u==='%'?T`\,\%`:u?T`\,\mathrm{${u}}`:'')
+  s(l,t,dati,(...z)=>{
+   const r=misure(uscita,calcolo(...z))
+   const esempio=z.every((x,j)=>x===valori[j])&&Boolean(nota)
+   return [misure(campi,...z),esempio?r:righe(lett,r)]
+  },nota?[...[legge].flat(),lett,sost]:null,nota)
+ }
+
+ parte('grafici','Leggere il grafico posizione-tempo|Reading a position–time graph|Leer la gráfica posición-tiempo',['grafico-orario','velocita-media','rapidita-media'])
+ const assi=(tit,curva,extra={})=>fig(tit,{linee:curva,frecce:'0,0,9,0;0,0,0,6.6',etichette:'9,-0.5,t;-0.5,6.5,x',...extra})
+ assi('Posizione costante fra A e B|Constant position from A to B|Posición constante entre A y B','1,3 7,3;-0.16,1 0.16,1;-0.16,2 0.16,2;-0.16,3 0.16,3',{tratteggi:'0,3 1,3;1,3 1,0;7,3 7,0',etichette:'9,-0.5,t;-0.5,6.5,x;1,3.55,A;7,3.55,B;-0.5,3,3;0,-0.5,0'})
+ serie(1,T`Il tratto orizzontale è a tre divisioni sopra lo zero dell’asse posizione. Ogni divisione vale $c$ metri. Quale posizione mantiene l’oggetto?|The horizontal segment lies three divisions above zero on the position axis. Each division represents $c$ metres. What position does the object maintain?|El tramo horizontal se encuentra tres divisiones por encima del cero del eje de posición. Cada división representa $c$ metros. ¿Qué posición mantiene el objeto?`,
+ 'c:m','2.5;4;6;7.5;12;15','x:m',x=>3*x,T`3\cdot @1`)
+ assi('Una retta discendente da A a B|A line descending from A to B|Una recta descendente de A a B','1,5 7,2',{tratteggi:'1,5 1,0;7,2 7,0;1,5 0,5;7,2 0,2',etichette:'9,-0.5,t;-0.5,6.5,x;1.4,5.55,A;7.5,2.4,B;1,-0.6,t_A;7,-0.6,t_B;-0.6,5,x_A;-0.6,2,x_B'})
+ serie(2,T`Leggi le coordinate dei due punti della retta dai dati. Calcola la pendenza, cioè la velocità del moto.|Use the given coordinates of the two points on the line. Find the slope, which is the velocity.|Usa las coordenadas dadas de los dos puntos de la recta. Calcula la pendiente, que es la velocidad.`,
+ 't_A:s x_A:m t_B:s x_B:m','2 24 6 10;1 17 9 5;4 34 10 16;5 40 15 15;3 29 7 11;6 36 16 24;3 32 11 12','v:m/s',(a,x,c,y)=>(y-x)/(c-a),T`\dfrac{@4-@2}{@3-@1}`,
+ [T`\Delta t=11-3=8\,\mathrm s`,T`\Delta x=12-32=-20\,\mathrm m`],
+ T`Sottrai la lettura iniziale da quella finale su ciascun asse. In otto secondi la posizione cala di venti metri. Dividendo ottieni una pendenza negativa, come suggerisce la retta discendente.|Subtract the starting reading from the final reading on each axis. Position falls twenty metres in eight seconds. Division gives a negative slope, as the descending line suggests.|Resta la lectura inicial de la final en cada eje. La posición disminuye veinte metros en ocho segundos. La división da una pendiente negativa, como sugiere la recta descendente.`)
+ assi('Un tratto in moto seguito da una sosta|Motion followed by a stop|Movimiento seguido de una parada','0,0 4,4 8,4',{tratteggi:'4,4 4,0;8,4 8,0',etichette:'9,-0.5,t;-0.5,6.5,x;4,-0.6,t_1;8,-0.6,t_2;0,-0.5,0'})
+ serie(2,T`Sul grafico il punto parte dall’origine e si muove a velocità $v$ fino a $t_1$, poi resta fermo fino a $t_2$. Trova la velocità media dall’inizio alla fine.|The graph starts at the origin. The object moves at velocity $v$ until $t_1$ and stays still until $t_2$. Find the average velocity over the whole time.|El gráfico parte del origen. El móvil avanza a velocidad $v$ hasta $t_1$ y queda parado hasta $t_2$. Halla la velocidad media en todo el intervalo.`,
+ 'v:m/s t_1:s t_2:s','3 6 10;4 9 15;1.5 8 12;5 12 20;2.4 15 24;3.5 14 25','v_m:m/s',(v,t,u)=>v*t/u,T`\dfrac{@1\cdot @2}{@3}`)
+ assi('Andata, sosta e rientro parziale|Outward trip, stop and partial return|Ida, parada y vuelta parcial','0,0 3,5 5,5 8,2',{tratteggi:'0,5 3,5;8,2 0,2;8,2 8,0',etichette:'9,-0.5,t;-0.5,6.5,x;-0.6,5,H;-0.6,2,h;8,-0.6,T;0,-0.5,0'})
+ serie(3,T`La posizione va da zero ad $H$, resta costante e scende a $h$. L’intero moto dura $T$. Calcola la rapidità media includendo la sosta.|Position rises from zero to $H$, remains constant and falls to $h$. The trip lasts $T$. Find average speed including the stop.|La posición pasa de cero a $H$, permanece constante y baja a $h$. El viaje dura $T$. Calcula la rapidez media incluyendo la parada.`,
+ 'H:m h:m T:s','24 8 25;36 12 40;48 16 50;50 25 60;72 24 80;40 15 50;45 15 50','u_m:m/s',(x,y,t)=>(2*x-y)/t,T`\dfrac{2\cdot @1-@2}{@3}`,
+ [T`s_1=45\,\mathrm m,\qquad s_2=45-15=30\,\mathrm m`,T`s=45+30=75\,\mathrm m`],
+ T`Il tratto orizzontale aggiunge tempo ma nessuna distanza. Il tratto discendente aggiunge trenta metri di cammino. Dividi i 75 metri totali per cinquanta secondi. Moltiplicando la risposta per cinquanta ritrovi 75.|The horizontal segment adds time but no distance. The descending segment adds thirty metres of travel. Divide the total 75 metres by fifty seconds. Multiply your answer by fifty to recover 75.|El tramo horizontal añade tiempo sin distancia. El tramo descendente añade treinta metros de recorrido. Divide los 75 metros totales por cincuenta segundos. Al multiplicar la respuesta por cincuenta recuperas 75.`)
 }

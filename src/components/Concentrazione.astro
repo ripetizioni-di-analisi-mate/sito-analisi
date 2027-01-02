@@ -3,7 +3,11 @@ import type { Lingua } from '../i18n';
 interface Props { lingua?: Lingua }
 const { lingua = 'it' } = Astro.props;
 const en = lingua === 'en';
-const testi = lingua === 'de' ? {
+const testi = lingua === 'fr' ? {
+  etichetta: "Mode concentration", attiva: "Mode concentration activé",
+  descrizione: "Masque le sommaire latéral et la barre promotionnelle pendant tes révisions. La navigation et Pi restent disponibles.",
+  acceso: "Mode concentration activé. Le bouton du menu permet d’ouvrir le sommaire.", spento: "Affichage habituel rétabli.",
+} : lingua === 'de' ? {
   etichetta: 'Fokusmodus', attiva: 'Fokusmodus aktiv',
   descrizione: 'Blende das Seitenmenü und die Angebotsleiste beim Lernen aus. Die Navigation und Pi bleiben verfügbar.',
   acceso: 'Fokusmodus aktiv. Das Inhaltsverzeichnis lässt sich über das Menü öffnen.', spento: 'Standardansicht wiederhergestellt.',

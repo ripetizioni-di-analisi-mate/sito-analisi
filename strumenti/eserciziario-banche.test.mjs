@@ -5,17 +5,30 @@ import { readFileSync, globSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import katex from 'katex';
-import { BANCHE_DE, compilaBanca } from '../src/lib/banca-eserciziario.mjs';
+import { BANCHE_DE, BANCHE_FR, compilaBanca } from '../src/lib/banca-eserciziario.mjs';
 import { problemi } from './eserciziario/problemi-fisica.mjs';
-import schemiDe from '../src/data/eserciziario-schemi-de.json' with { type: 'json' };
+import { schemaEserciziario } from '../src/lib/testi-eserciziario.mjs';
 import { struttura } from '../src/plugins/struttura.mjs';
 
 const pulisci = s => s.replace(/(\d)\{,\}(?=\d)/g, '$1.').replace(/\\text\{[^{}]*\}/g, '\\text{}').replace(/\s/g, '');
 function controlla(tex) {
   katex.renderToString(tex, { strict: false, throwOnError: true, displayMode: true });
-  assert.doesNotMatch(tex, /[\x00-\x08\x0b-\x1f]|NaN|undefined|@[a-z0-9]/i);
+  assert.doesNotMatch(tex, /[\x00-\x08\x0b-\x1f]|undefined|@[a-z0-9]/i);
+  // Il valore JavaScript NaN resta un errore anche nel testo. Le lettere
+  // minuscole interne a parole come "dominante" sono invece prosa normale.
+  assert.doesNotMatch(tex, /NaN/);
+  assert.doesNotMatch(tex.replace(/\\text\{[^{}]*\}/g, ''), /nan/i);
+  assert.doesNotMatch(tex, /\bnan\b/i);
   return pulisci(tex);
 }
+test('Controllo dei valori non numerici e dei termini in lingua naturale', () => {
+  for (const parola of ['dominante', 'finance', 'Kostenanteile']) {
+    assert.doesNotThrow(() => controlla(String.raw`\text{${parola}}`));
+  }
+  for (const valore of ['NaN', 'x=nan', '2NaN', 'NAN', String.raw`\text{NaN}`, String.raw`\text{valore nan}`]) {
+    assert.throws(() => controlla(valore), assert.AssertionError);
+  }
+});
 test('Sostituzioni in unità SI e angoli in gradi negli esempi di fisica', () => {
   const T=String.raw;
   const guide=[];
@@ -37,29 +50,36 @@ function formule(s) {
 const percorsi = globSync('strumenti/eserciziario/corsi/*/*.mjs');
 function controllaSchema(schema, lingua) {
   if (!schema) return;
-  const tedesco = lingua === 'de';
-  const titolo = tedesco && schema.titolo ? schemiDe[schema.titolo] : schema.titolo;
-  if (tedesco && schema.titolo) assert.ok(titolo && titolo !== schema.titolo, schema.titolo);
-  const figura = struttura({ ...schema, titolo, tedesco, spagnolo: lingua === 'es' }, lingua === 'en');
+  const localizzato = schemaEserciziario(schema, lingua);
+  if (['de','fr'].includes(lingua) && schema.titolo) assert.notEqual(localizzato.titolo, schema.titolo);
+  const figura = struttura(localizzato, lingua === 'en');
   assert.match(figura, /<svg [^>]+role="img" aria-label="[^"]+"/);
   assert.doesNotMatch(figura, /NaN|undefined|Infinity|katex-error/);
 }
 assert.ok(percorsi.length);
-test('Eserciziari tedeschi verificati per materia e capitolo', () => {
-  const id = percorsi.map(p => p.split('/').slice(-2).join('/').replace(/\.mjs$/, ''));
-  assert.equal(id.filter(k => k.startsWith('analisi-3/') && BANCHE_DE.has(k)).length, 8);
-  for (const k of BANCHE_DE) assert.ok(id.includes(k), k);
-  assert.ok(BANCHE_DE.size >= 283);
-  const testi = JSON.parse(readFileSync('src/data/eserciziario-banche-de.json', 'utf8'));
-  for (const [it, de] of Object.entries(testi)) {
-    assert.ok(de.trim(), it);
-    assert.doesNotMatch(de, /\bZX\d+|<unk>|undefined/);
-    assert.deepEqual(de.match(/\$[^$]+\$/g), it.match(/\$[^$]+\$/g), it);
-  }
-});
+for (const [lingua, banche] of [['de', BANCHE_DE], ['fr', BANCHE_FR]]) {
+  test('Eserciziari ' + lingua + ' verificati per materia e capitolo', () => {
+    const id = percorsi.map(p => p.split('/').slice(-2).join('/').replace(/\.mjs$/, ''));
+    assert.equal(id.filter(k => k.startsWith('analisi-3/') && banche.has(k)).length, 8);
+    assert.equal(id.filter(k => k.startsWith('fisica-semestre-filtro/') && banche.has(k)).length, 7);
+    for (const k of banche) assert.ok(id.includes(k), k);
+    assert.ok(banche.size >= 298);
+    if (process.env.ESERCIZIARI_COMPLETI === '1') assert.deepEqual(new Set(id), banche);
+    for (const nome of ['banche','schemi']) {
+      const testi = JSON.parse(readFileSync('src/data/eserciziario-' + nome + '-' + lingua + '.json', 'utf8'));
+      for (const [it, testo] of Object.entries(testi)) {
+        assert.ok(testo.trim(), it);
+        assert.doesNotMatch(testo, /\bZX\d+|<unk>|undefined|▁/);
+        assert.deepEqual(testo.match(/\$[^$]+\$/g), it.match(/\$[^$]+\$/g), it);
+      }
+    }
+  });
+}
 for (const path of percorsi) {
   const id = path.split('/').slice(-2).join('/').replace(/\.mjs$/, '');
-  const lingue = BANCHE_DE.has(id) ? ['it', 'en', 'es', 'de'] : ['it', 'en', 'es'];
+  const lingue = ['it', 'en', 'es'];
+  if (BANCHE_DE.has(id)) lingue.push('de');
+  if (BANCHE_FR.has(id)) lingue.push('fr');
   test(id + ' · tracce, livelli, guide, rimandi e formule ' + lingue.join('/').toUpperCase(), async () => {
     const banca = (await import(pathToFileURL(resolve(path)))).default;
     let riferimento;
@@ -363,3 +383,32 @@ test('Fisica del secondo anno · tempi positivi e incidenza critica',async()=>{
     for(const segno of ['<','>'])assert.ok(risposte.some(s=>s.includes(segno+'n_2')&&!s.includes(caso)));
   }
 });
+
+test('Le cinque lingue della stessa serie preservano testo matematico e didascalia', async () => {
+  const { geometria } = await import('./eserciziario/figure-scuola.mjs')
+  function esempio(b) {
+    const { figura } = geometria(b)
+    for (const slug of ['a','b']) {
+      const t = 'Misura $2{,}5$.|Measure $2{,}5$.|Mide $2{,}5$.|Miss $2{,}5$.|Mesurer $2{,}5$.'
+      b.parte(slug,['Segmento','Segment','Segmento','Strecke','Segment'],['retta'])
+      b.schema(figura('Retta|Line|Recta|Gerade|Droite','0,0 1,1','0,0,A'))
+      b.gruppo(t)
+      b.es(1,'x=2{,}5','x=2{,}5')
+      for (let k=0;k<2;k++) b.guida(t,['x','2{,}5','x=2{,}5'],t)
+    }
+  }
+  const p = compilaBanca(esempio,'de').paragrafi[0]
+  assert.equal(p.titolo,'Strecke')
+  assert.equal(p.guide[0].domanda,'Miss $2{,}5$.')
+  assert.equal(p.guide[0].schema.titoloDe,'Gerade · Nicht maßstabsgetreu')
+  const fr = compilaBanca(esempio,'fr').paragrafi[0]
+  assert.equal(fr.titolo,'Segment')
+  assert.equal(fr.guide[0].domanda,'Mesurer $2{,}5$.')
+  const figura = struttura(schemaEserciziario(fr.guide[0].schema,'fr'))
+  assert.match(figura,/aria-label="Droite · Figure non à l’échelle"/)
+  assert.ok(figura.includes('<figcaption>Droite · Figure non à l’échelle</figcaption>'))
+  assert.throws(()=>schemaEserciziario({titolo:'Voce non tradotta'},'fr'),/Didascalia fr mancante/)
+  assert.throws(()=>compilaBanca(b=>b.parte('a','Voce non tradotta|Word|Voz|Wort',['a']),'fr'),/traduzione fr mancante/)
+  assert.equal(compilaBanca(esempio,'en').paragrafi[0].gruppi[0].consegna,'Measure $2.5$.')
+  assert.throws(()=>compilaBanca(b=>b.parte('a','Voce|Word|Voz|',['a']),'de'),/Traduzione incompleta/)
+})
