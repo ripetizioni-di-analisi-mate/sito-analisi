@@ -56,7 +56,7 @@ const play = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10
   .vh-b-testa > a { font-size: 0.88rem; color: var(--accento); text-decoration: underline; text-underline-offset: 2px; }
   .vh-b-righe { list-style: none; margin: 0; padding: 0; }
   .vh-b-righe li + li { border-top: 1px solid var(--riga); }
-  .vh-b-righe a { display: grid; grid-template-columns: 13.5rem 1fr auto auto 1rem; align-items: center; gap: 0.9rem; padding: 0.7rem 1rem 0.7rem 0.85rem; border-left: 3px solid var(--vc); }
+  .vh-b-righe a { display: grid; grid-template-columns: 13.5rem minmax(7.5rem, 1fr) minmax(0, auto) auto 1rem; align-items: center; gap: 0.9rem; padding: 0.7rem 1rem 0.7rem 0.85rem; border-left: 3px solid var(--vc); }
   .vh-b-righe a:hover { background: var(--carta); }
   .vh-b-nome { font-family: var(--titoli); font-size: 1.06rem; font-weight: 600; color: var(--inchiostro); }
   .vh-b-nome em { font-style: normal; font-family: var(--ui); font-size: 0.72rem; font-weight: 700; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 99px; background: var(--bronzo-fondo); color: var(--bronzo); vertical-align: 0.12rem; }
