@@ -121,9 +121,9 @@ export function cloudflare({ conto = process.env.CLOUDFLARE_ACCOUNT_ID, chiave =
       else { delete dati.assets; dati.keep_assets = true; }
       // I segreti (password, chiavi) restano quelli già salvati su Cloudflare.
       dati.keep_bindings = [...new Set([...(dati.keep_bindings ?? []), 'secret_text', 'secret_key'])];
-      dati.annotations = { 'workers/message': messaggio.slice(0, 100), 'workers/triggered_by': 'corsie' };
+      dati.annotations = { 'workers/message': messaggio.slice(0, 100) };
       modulo.set('metadata', JSON.stringify(dati));
-      const esiste = await chiama(`${base}/scripts/${nome}/deployments`).then(() => true, (e) => { if (e.stato === 404) return false; throw e; });
+      const esiste = await chiama(`${base}/scripts/${nome}/deployments`).then((r) => r.deployments?.length > 0, (e) => { if (e.stato === 404) return false; throw e; });
       if (!esiste) return void await chiama(`${base}/scripts/${nome}?excludeScript=true`, { method: 'PUT', corpo: () => modulo, tentativi: 3 });
       // Prima si carica la versione senza attivarla, si legge come la vede Cloudflare e solo se è protetta va online.
       const { id } = await chiama(`${base}/scripts/${nome}/versions`, { method: 'POST', corpo: () => modulo, tentativi: 3 });
