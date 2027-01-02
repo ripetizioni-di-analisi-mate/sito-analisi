@@ -71,7 +71,7 @@ $$
 \qquad
 (a - b)^2 = a^2 - 2ab + b^2 .
 $$
-Le carré d’un binomial est le carré du premier terme plus **double du produit** des deux termes plus le carré du second terme. Par exemple, $(3x - 2y)^2 = 9x^2 - 12xy + 4y^2$, où $-12xy = 2 \cdot 3x \cdot (-2y)$. La formule nous permet d’étendre sans multiplier terme par terme. Lire en sens inverse, il aide à identifier un carré parfait lors de l’factorisation.
+Le carré d’un binomial est le carré du premier terme plus **double du produit** des deux termes plus le carré du second terme. Par exemple, $(3x - 2y)^2 = 9x^2 - 12xy + 4y^2$, où $-12xy = 2 \cdot 3x \cdot (-2y)$. La formule nous permet d’étendre sans multiplier terme par terme. Lire en sens inverse, il aide à identifier un carré parfait lors de la factorisation.
 
 ::grafico{assi=0 uguale=1 poligoni="0,0 3,0 3,3 0,3;3,3 5,3 5,5 3,5" linee="0,0 5,0 5,5 0,5 0,0;3,0 3,5;0,3 5,3" etichette="1.5,1.5,a²;4,4,b²;4,1.5,ab;1.5,4,ab;1.5,-0.5,a;4,-0.5,b;-0.5,1.5,a;-0.5,4,b" xmin=-1.2 xmax=6 ymin=-1.2 ymax=5.8 titolo="Le carré avec la longueur du côté $a + b$ se compose d’un carré de la surface $a^2$, un carré de la surface $b^2$ et deux rectangles de la surface $ab$ chacun"}
 
@@ -184,7 +184,7 @@ Si un polynôme a des coefficients entiers, recherchez ses zéros entiers parmi 
 ## Factorisation
 
 :::definizione{#scomposizione titolo="Factorisation"}
-Pour **facteur** un polynôme est de l’écrire comme produit de polynômes de degré inférieur. Un polynôme qui ne peut pas être pris en compte de cette façon est **irréductible**. Une factorisation est complète lorsque tous les facteurs sont irréductibles. Par exemple, $x^3 - 4x = x(x - 2)(x + 2)$. L’factorisation nous aide à simplifier les expressions rationnelles et à résoudre les équations et les inégalités, comme l’illustre le chapitre sur les équations, les inégalités et les systèmes.
+Pour **facteur** un polynôme est de l’écrire comme produit de polynômes de degré inférieur. Un polynôme qui ne peut pas être pris en compte de cette façon est **irréductible**. Une factorisation est complète lorsque tous les facteurs sont irréductibles. Par exemple, $x^3 - 4x = x(x - 2)(x + 2)$. La factorisation nous aide à simplifier les expressions rationnelles et à résoudre les équations et les inégalités, comme l’illustre le chapitre sur les équations, les inégalités et les systèmes.
 :::
 
 :::teorema{#raccoglimento titolo="Mise en facteur commun et factorisation par regroupement"}

@@ -158,7 +158,7 @@ Le carré d’une somme diffère de la somme des carrés parce que l’expansion
 :::definizione{#scomposizione titolo="Factorisation"}
 Pour **facteur** un polynôme est de l’écrire comme un produit de polynômes de degré inférieur. Cela inverse la multiplication. De $(x + 3)(x + 2) = x^2 + 5x + 6$ nous voyons que $x^2 + 5x + 6$ facteurs comme $(x + 3)(x + 2)$. Un polynôme qui ne peut pas être exprimé en tant que produit de polynômes de moindre degré est **irréductible**. Tous les polynômes linéaires, comme $x - 4$, sont irréductibles.
 
-L’factorisation nous permet de simplifier les fractions algébriques et de trouver le plus grand diviseur commun et le moins commun multiple de polynômes. Il aide également à résoudre les équations de degré supérieur à une, comme discuté dans le chapitre sur les équations.
+La factorisation nous permet de simplifier les fractions algébriques et de trouver le plus grand diviseur commun et le moins commun multiple de polynômes. Il aide également à résoudre les équations de degré supérieur à une, comme discuté dans le chapitre sur les équations.
 :::
 
 :::teorema{#raccoglimento titolo="Mise en facteur et factorisation par regroupement"}

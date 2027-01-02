@@ -268,7 +268,7 @@ Une équation est appelée **rationnel** ici si l’inconnu apparaît dans au mo
 $$
 \frac{3}{x} = \frac{1}{x - 2}
 $$
-est une équation rationnelle. Une fraction avec zéro dans son dénominateur n’est pas définie. Par conséquent, comme nous l’avons vu dans le chapitre sur l’factorisation, nous écrivons les **restrictions de domaine**, c’est-à-dire les conditions qui rendent tous les dénominateurs non nuls. En d’autres termes, les restrictions de domaine nous indiquent quels nombres nous pouvons remplacer par $x$.
+est une équation rationnelle. Une fraction avec zéro dans son dénominateur n’est pas définie. Par conséquent, comme nous l’avons vu dans le chapitre sur la factorisation, nous écrivons les **restrictions de domaine**, c’est-à-dire les conditions qui rendent tous les dénominateurs non nuls. En d’autres termes, les restrictions de domaine nous indiquent quels nombres nous pouvons remplacer par $x$.
 :::
 
 :::teorema{#risoluzione-equazione-fratta titolo="Résoudre une équation rationnelle"}

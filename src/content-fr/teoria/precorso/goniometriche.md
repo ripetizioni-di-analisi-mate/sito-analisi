@@ -335,7 +335,7 @@ qui donne $x = -\dfrac{\pi}{6} + 2n\pi$ ou $x = \dfrac{\pi}{2} + 2n\pi$.
 :::
 
 :::attenzione
-Diviser par un facteur qui peut s’annuler **perd des solutions**. Dans l’équation $\sin x \cos x = \cos x$, l’factorisation donne $\cos x\,(\sin x - 1) = 0$, avec les familles $x = \dfrac{\pi}{2} + n\pi$ (à partir du premier facteur) et $x = \dfrac{\pi}{2} + 2n\pi$ (à partir du second, déjà contenu dans le premier) ; diviser par $\cos x$ aurait laissé *seulement* $\sin x = 1$.
+Diviser par un facteur qui peut s’annuler **perd des solutions**. Dans l’équation $\sin x \cos x = \cos x$, la factorisation donne $\cos x\,(\sin x - 1) = 0$, avec les familles $x = \dfrac{\pi}{2} + n\pi$ (à partir du premier facteur) et $x = \dfrac{\pi}{2} + 2n\pi$ (à partir du second, déjà contenu dans le premier) ; diviser par $\cos x$ aurait laissé *seulement* $\sin x = 1$.
 :::
 
 ## Inéquations élémentaires

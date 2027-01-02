@@ -99,7 +99,7 @@ et les facteurs trinômes
 $$
 ax^2 + bx + c = a\,(x - x_1)(x - x_2) .
 $$
-Les deux égalités découlent de la **Formule quadrimatique**, en ajoutant et en multipliant les expressions des racines ; la factorisation est vérifiée en élargissant le $a\,(x - x_1)(x - x_2) = ax^2 - a\,(x_1 + x_2)\,x + a\,x_1 x_2$ et en remplaçant la somme et le produit. On y trouve des racines entières mentalement et des facteurs trinômes : pour $x^2 - 7x + 12$ deux nombres avec la somme $7$ et le produit $12$ sont $3$ et $4$, de sorte que les racines sont $3$ et $4$ et le trinôme est $(x - 3)(x - 4)$. Lorsque les racines sont rationnelles, la même factorisation est également obtenue en trouvant les racines rationnelles et en appliquant la division synthétique, comme dans le chapitre sur l’factorisation des polynômes ; la formule de résolution du second degré lui donne aussi quand les racines sont irrationnelles.
+Les deux égalités découlent de la **Formule quadrimatique**, en ajoutant et en multipliant les expressions des racines ; la factorisation est vérifiée en élargissant le $a\,(x - x_1)(x - x_2) = ax^2 - a\,(x_1 + x_2)\,x + a\,x_1 x_2$ et en remplaçant la somme et le produit. On y trouve des racines entières mentalement et des facteurs trinômes : pour $x^2 - 7x + 12$ deux nombres avec la somme $7$ et le produit $12$ sont $3$ et $4$, de sorte que les racines sont $3$ et $4$ et le trinôme est $(x - 3)(x - 4)$. Lorsque les racines sont rationnelles, la même factorisation est également obtenue en trouvant les racines rationnelles et en appliquant la division synthétique, comme dans le chapitre sur la factorisation des polynômes ; la formule de résolution du second degré lui donne aussi quand les racines sont irrationnelles.
 
 :::dimostrazione
 Par la formule de résolution du second degré, les racines sont $x_1 = \dfrac{-b - \sqrt{\Delta}}{2a}$ et $x_2 = \dfrac{-b + \sqrt{\Delta}}{2a}$. En somme, les termes avec $\sqrt{\Delta}$ annuler, donc
@@ -137,7 +137,7 @@ $x^3 - 3x + 2 = 0$. Comme $P(1) = 1 - 3 + 2 = 0$, le binomial $x - 1$ divise $P$
 $$
 x^3 - 3x + 2 = (x - 1)(x^2 + x - 2) = (x - 1)^2 (x + 2) ,
 $$
-où $x^2 + x - 2 = (x - 1)(x + 2)$ est un **trinôme quadrimétrique monique**. Par la **règle du produit nul** les solutions sont $x = 1$ (double) et $x = -2$.
+où $x^2 + x - 2 = (x - 1)(x + 2)$ est un **trinôme du second degré monique**. Par la **règle du produit nul** les solutions sont $x = 1$ (double) et $x = -2$.
 
 ::grafico{f="x^3-3*x+2" xmin=-2.8 xmax=2.4 ymin=-3 ymax=7 punti="-2,0,pieno;1,0,pieno" titolo="$y = x^3 - 3x + 2 = (x - 1)^2 (x + 2)$ traverse l’axe $x$ à la solution simple $-2$ et la touche à la double solution $1$"}
 
@@ -357,7 +357,7 @@ $\dfrac{x}{x + 2} \geq \dfrac{1}{x}$. Les restrictions de domaine sont $x \neq -
 $$
 \frac{x^2 - (x + 2)}{x\,(x + 2)} \geq 0 \quad\Longrightarrow\quad \frac{(x + 1)(x - 2)}{x\,(x + 2)} \geq 0 ,
 $$
-où le numérateur $x^2 - x - 2$ est un trinôme quadrimétrique monique. Chaque facteur linéaire est négatif avant son zéro et positif après lui.
+où le numérateur $x^2 - x - 2$ est un trinôme du second degré monique. Chaque facteur linéaire est négatif avant son zéro et positif après lui.
 $$
 \begin{array}{c|ccccc}
  & x < -2 & -2 < x < -1 & -1 < x < 0 & 0 < x < 2 & x > 2 \\ \hline

@@ -43,7 +43,7 @@ $$
 Si $A(\delta_0)=L(\delta_0)>0$, alors $S'(\delta_0)=0$ si et seulement si $D_A(\delta_0)=D_L(\delta_0)$. Les deux parités fixent l’excédent initial et éliminent le terme linéaire dans son expansion.
 
 :::dimostrazione
-Le taux change ensemble à toutes les échéances, de sorte que chaque terme de la somme peut être différencié par rapport à la même variable. La dérivée de $a_k e^{-\delta t_k}$ est $-t_k a_k e^{-\delta t_k}$. Le résumé et l’factorisation $A$ donnent $A'=-AD_A$. De même, $L'=-LD_L$, qui donne l’expression de $S'$. Si les deux valeurs actuelles coïncident, alors $S'=L(D_L-D_A)$. Depuis $L>0$, ce produit est zéro précisément lorsque les durations correspondent.
+Le taux change ensemble à toutes les échéances, de sorte que chaque terme de la somme peut être différencié par rapport à la même variable. La dérivée de $a_k e^{-\delta t_k}$ est $-t_k a_k e^{-\delta t_k}$. En sommant les termes et en mettant $A$ en facteur, on obtient $A'=-AD_A$. De même, $L'=-LD_L$, qui donne l’expression de $S'$. Si les deux valeurs actuelles coïncident, alors $S'=L(D_L-D_A)$. Depuis $L>0$, ce produit est zéro précisément lorsque les durations correspondent.
 :::
 ::::
 

@@ -41,7 +41,7 @@ Pour un point du plan, la coordonnée horizontale est appelée la coordonnée $x
 Une équation du second degré avec un terme manquant peut être résolue sans la formule.
 
 - Si $b=0$ (il n’y a pas de terme dans $x$), l’équation est appelée **pure**. De $ax^2+c=0$ nous obtenons $x^2=-\dfrac ca$.
-- Si $c=0$ (il n’y a pas de terme constant), l’équation est appelée une équation **sans terme constant**. L’factorisation de $x$ donne $x(ax+b)=0$.
+- Si $c=0$ (il n’y a pas de terme constant), l’équation est appelée une équation **sans terme constant**. La factorisation de $x$ donne $x(ax+b)=0$.
 :::dimostrazione
 Une équation pure. Soustraire $c$ et diviser par $a$, qui est non nul, pour obtenir $x^2=-\dfrac ca$. Noter la droite par $u$. La racine carrée $\sqrt u$ d’un nombre $u>0$ est le nombre positif dont le carré est $u$.
 
@@ -62,11 +62,11 @@ Pour trouver où ils se trouvent, comparez $6$ avec les carrés $2^2=4$ et $3^2=
 :::
 
 :::esempio{titolo="Garder zéro comme racine"}
-Dans $3x^2+2x=0$ les deux termes partagent le facteur $x$. L’factorisation de $x$ donne $x(3x+2)=0$. Par la propriété de produit zéro, $x=0$ ou $3x+2=0$, qui est $x=-\dfrac23$. Les racines distinctes sont donc $0$ et $-\dfrac23$.
+Dans $3x^2+2x=0$ les deux termes partagent le facteur $x$. La factorisation de $x$ donne $x(3x+2)=0$. Par la propriété de produit zéro, $x=0$ ou $3x+2=0$, qui est $x=-\dfrac23$. Les racines distinctes sont donc $0$ et $-\dfrac23$.
 
 La division par $x$ au début n’est valable que pour $x\ne0$, et le cas exclu est lui-même une solution ; par conséquent, la division ne donnerait que $-\dfrac23$. Le graphique de $y=3x^2+2x$ correspond à l’axe horizontal en deux points. À l’origine, le premier facteur $x$ est zéro ; au point où la coordonnée horizontale $-\dfrac23$ est établie, le deuxième facteur $3x+2$ est zéro.
 
-::grafico{f="3*x^2+2*x" xmin=-1.4 xmax=0.7 ymin=-0.55 ymax=2.4 punti="-0.666666667,0,pieno;0,0,pieno" etichette="-0.79,-0.2,−2⁄3" titolo="L’factorisation révèle les deux zéros"}
+::grafico{f="3*x^2+2*x" xmin=-1.4 xmax=0.7 ymin=-0.55 ymax=2.4 punti="-0.666666667,0,pieno;0,0,pieno" etichette="-0.79,-0.2,−2⁄3" titolo="La factorisation révèle les deux zéros"}
 :::
 
 ## La formule de résolution du second degré

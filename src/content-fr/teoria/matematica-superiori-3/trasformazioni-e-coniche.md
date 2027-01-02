@@ -130,7 +130,7 @@ Si $A=C=0$, l’équation est linéaire dans les coordonnées. Il décrit une dr
 :::
 
 :::esempio{titolo="Une famille qui change de type"}
-Dans la famille $(x-1)^2-4(y+2)^2=t$, lorsque $t>0$ le terme $x$ reste positif après division et que l’hyperbole a un axe transversal horizontal. Lorsque $t<0$ le terme $y$ devient positif, de sorte que l’axe transversal est vertical. Quand $t=0$, l’factorisation donne
+Dans la famille $(x-1)^2-4(y+2)^2=t$, lorsque $t>0$ le terme $x$ reste positif après division et que l’hyperbole a un axe transversal horizontal. Lorsque $t<0$ le terme $y$ devient positif, de sorte que l’axe transversal est vertical. Quand $t=0$, la factorisation donne
 $$
 \big(x-1-2(y+2)\big)\big(x-1+2(y+2)\big)=0 .
 $$

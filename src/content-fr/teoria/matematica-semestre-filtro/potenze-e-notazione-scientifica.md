@@ -79,7 +79,7 @@ $$
 &=1000.
 \end{aligned}
 $$
-Un exposant commun permet de combiner des puissances avec différentes bases. Par exemple, $3^4\cdot2^4=(3\cdot2)^4=6^4$. Si les exposants diffèrent, l’factorisation des bases peut donner une base commune. En $4^3\cdot2^{-4}$, puisque $4=2^2$, le produit est égal à $2^6\cdot2^{-4}=2^2$. Le résultat peut également être vérifié en divisant $64$ par $16$.
+Un exposant commun permet de combiner des puissances avec différentes bases. Par exemple, $3^4\cdot2^4=(3\cdot2)^4=6^4$. Si les exposants diffèrent, la factorisation des bases peut donner une base commune. En $4^3\cdot2^{-4}$, puisque $4=2^2$, le produit est égal à $2^6\cdot2^{-4}=2^2$. Le résultat peut également être vérifié en divisant $64$ par $16$.
 :::
 
 :::esempio{titolo="Puissances d’une longueur mesurée"}

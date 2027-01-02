@@ -69,7 +69,7 @@ Le terme $3$ dans le facteur restant est un **terme constant**, c’est-à-dire 
 ## Factorisation par regroupement
 
 ::::teorema{#parziale titolo="Le même facteur dans les différents groupes"}
-Dans **factoring par regroupement**, les termes d’un polynôme sont divisés en groupes, et dans chaque groupe un facteur commun seulement aux termes de ce groupe est retiré. Si après cette étape les groupes sont écrits comme $UQ$ et $VQ$, c’est-à-dire qu’ils contiennent le même facteur $Q$, leur somme est
+Dans **factorisation par regroupement**, les termes d’un polynôme sont divisés en groupes, et dans chaque groupe un facteur commun seulement aux termes de ce groupe est retiré. Si après cette étape les groupes sont écrits comme $UQ$ et $VQ$, c’est-à-dire qu’ils contiennent le même facteur $Q$, leur somme est
 
 $$
 UQ+VQ=Q(U+V).

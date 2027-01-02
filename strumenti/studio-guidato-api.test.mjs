@@ -240,6 +240,44 @@ test('Successioni, Test Bocconi e Fisica zero: ogni capitolo senza errori e con 
   }
 });
 
+// Precorso (01/01/2027). Build: SOLO_MATERIE="analisi-1,precorso,test-bocconi,fisica-zero"
+test('Precorso: ogni capitolo in cinque lingue, rimandi che esistono nelle pagine, «Non so da dove iniziare»', async (t) => {
+  const { STUDIO_GUIDATO } = await import(pathToFileURL(join(root, 'src/data/studio-guidato.mjs')));
+  const CL = JSON.parse(readFileSync(join(root, 'src/data/studio-guidato-livelli.json'), 'utf8'));
+  const RIM = JSON.parse(readFileSync(join(root, 'src/data/studio-guidato-rimandi.json'), 'utf8'));
+  const b = banco(t);
+  const tok = await b.utente('gm-precorso@test.invalid', true);
+  for (const a of Object.keys(STUDIO_GUIDATO.precorso.dipendenze)) {
+    const ok = await giro(b, tok, { materia: 'precorso', argomento: a }, []);
+    assert.equal(ok.esito.lacune.length, 0, a);
+    for (const [i, r] of RIM[`precorso/${a}`].entries()) {
+      // Sbagliate l'abilità e le sue basi negli altri capitoli: una base viene chiesta e va per prima.
+      const k = `precorso/${a}#${i}`;
+      const fuori = r.b.filter((x) => !x.startsWith(`precorso/${a}#`));
+      const { esito } = await giro(b, tok, { materia: 'precorso', argomento: a }, [k, ...fuori]);
+      if (fuori.length) assert.ok(fuori.includes(esito.lacune[0].k), `${k}: ${esito.lacune.map((l) => l.k)}`);
+      assert.ok(esito.lacune.some((l) => l.k === k), k);
+      for (const l of esito.lacune) {
+        assert.equal(l.materia, 'Precorso');
+        for (const x of l.teoria) {
+          const [pagina, ancora] = x.href.split('#');
+          assert.ok(readFileSync(join(root, 'dist', `${pagina}.html`), 'utf8').includes(`id="${ancora}"`), x.href);
+        }
+        for (const x of l.schede) assert.ok(existsSync(join(root, 'dist', `${x.href}.html`)), x.href);
+      }
+    }
+  }
+  const cerca = await giro(b, tok, { materia: 'precorso' }, CL.abilita['precorso/valore-assoluto'].map((_, i) => `precorso/valore-assoluto#${i}`));
+  assert.equal(cerca.esito.capitolo, 'valore-assoluto');
+  for (const lingua of ['en', 'es', 'de', 'fr']) for (const a of Object.keys(STUDIO_GUIDATO.precorso.dipendenze)) RIM[`precorso/${a}`].forEach((_, i) => {
+    const file = lingua === 'es' ? 'src/content-es/studio-guidato/precorso.json' : `src/content-${lingua}/studio-guidato/catalogo.json`;
+    const r = JSON.parse(readFileSync(join(root, file), 'utf8')).rimandi[`precorso/${a}`][i];
+    assert.deepEqual(r.b, RIM[`precorso/${a}`][i].b, `${lingua} ${a}#${i}`);
+    for (const s of r.s) assert.ok(existsSync(join(root, 'dist', lingua, 'precorso', a, 'esercizi-svolti', `${s.n}.html`)), `${lingua} ${a}/${s.n}`);
+    for (const x of r.t) assert.ok(readFileSync(join(root, 'dist', lingua, 'precorso', a, 'teoria.html'), 'utf8').includes(`id="${x.id}"`), `${lingua} ${a}#${x.id}`);
+  });
+});
+
 test('Studio guidato in francese, tedesco, inglese e spagnolo: domande, risultati, link e progressi della lingua scelta', async (t) => {
   const b = banco(t);
   const tok = await b.utente('gm-lingue@test.invalid', true);

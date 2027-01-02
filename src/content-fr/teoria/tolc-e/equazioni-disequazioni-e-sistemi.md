@@ -65,7 +65,7 @@ Les nombres $a$, $b$ et $c$ sont les **coefficients**, et $c$ est également app
 Si l’un des termes manque, nous pouvons résoudre l’équation sans la formule de résolution du second degré.
 
 - Si $b = 0$, l’équation n’a pas de terme linéaire et prend la forme $ax^2 + c = 0$. Isoler $x^2$. Si le nombre de réponses est positif, les deux solutions sont opposées. Si elle est négative, il n’y a pas de vraies solutions car un carré ne peut pas être négatif.
-- Si $c = 0$, l’équation n’a pas de terme constant et prend la forme $ax^2 + bx = 0$. L’factorisation de $x$ donne $x(ax + b) = 0$. Un produit peut être zéro seulement si au moins un facteur est zéro, de sorte que les solutions sont $x = 0$ et $x = -\dfrac{b}{a}$.
+- Si $c = 0$, l’équation n’a pas de terme constant et prend la forme $ax^2 + bx = 0$. La factorisation de $x$ donne $x(ax + b) = 0$. Un produit peut être zéro seulement si au moins un facteur est zéro, de sorte que les solutions sont $x = 0$ et $x = -\dfrac{b}{a}$.
 
 L’équation $2x^2 - 50 = 0$ simplifie $x^2 = 25$, donc $x = \pm 5$. Nous lisons $x = \pm 5$ comme « $x$ égale plus ou moins $5$ », ce qui donne les deux solutions $x = 5$ et $x = -5$. L’équation $x^2 + 9 = 0$ n’a pas de vraies solutions car elle nécessite $x^2 = -9$. Pour l’équation $4x^2 + 6x = 0$ sans terme constant, écrire
 $$

@@ -157,7 +157,7 @@ V_{\text{nouveaux}} = V \cdot \left( 1 + \frac{p}{100} \right),
 \qquad
 V_{\text{après remise}} = V \cdot \left( 1 - \frac{p}{100} \right) .
 $$
-Augmenter $V$ par $p\%$ signifie ajouter à $V$ le montant $\dfrac{p}{100} \cdot V$. L’factorisation $V$ donne la première formule. Pour une remise, soustrayez ce montant. Un prix de $80$ euros augmenté de $15\%$ devient $80 \cdot 1.15 = 92$ euros. Un prix de $45$ euros actualisé par $20\%$ devient $45 \cdot 0.8 = 36$ euros. Le nombre que vous multipliez par, comme $1.15$ ou $0.8$, est le **coefficient multiplicateur**.
+Augmenter $V$ de $p\%$ signifie ajouter à $V$ le montant $\dfrac{p}{100} \cdot V$. La mise en facteur de $V$ donne la première formule. Pour une remise, soustrayez ce montant. Un prix de $80$ euros augmenté de $15\%$ devient $80 \cdot 1.15 = 92$ euros. Un prix de $45$ euros actualisé par $20\%$ devient $45 \cdot 0.8 = 36$ euros. Le nombre que vous multipliez par, comme $1.15$ ou $0.8$, est le **coefficient multiplicateur**.
 
 ::grafico{f="1.2*x+0*sqrt(x);0.8*x+0*sqrt(x)" punti="50,60,pieno;50,40,pieno" segmenti="50,0,50,60" xmin=-10 xmax=90 ymin=-10 ymax=90 nomi="x,y" legenda="y = 1.2\,x;y = 0.8\,x" titolo="Une augmentation de $20\%$ multiplie le prix $x$ de $1.2$. Une réduction de $20\%$ le multiplie par $0.8$. Un prix de $50$ euros devient $60$ euros ou $40$ euros, respectivement"}
 

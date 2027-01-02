@@ -86,7 +86,7 @@ Les bases $A$ et $B$ peuvent elles-mêmes être des polynômes. Dans $(x + 1)^2 
 $$
 (x + 1)^2 - 4 = (x + 1 - 2)(x + 1 + 2) = (x - 1)(x + 3) .
 $$
-L’élargissement du carré donne d’abord $x^2 + 2x - 3$, ce qui nécessite une deuxième étape avec le trinôme quadrimétrique monique ; la différence de carrés donne les facteurs en une seule étape.
+L’élargissement du carré donne d’abord $x^2 + 2x - 3$, ce qui nécessite une deuxième étape avec le trinôme du second degré monique ; la différence de carrés donne les facteurs en une seule étape.
 :::
 
 :::attenzione
@@ -354,7 +354,7 @@ La factorisation d’un polynôme se produit dans l’ordre suivant, et après *
 
 1. Facteurs communs.
 2. Reconnaître les identités algébriques standard : carré et cube d’un binomial, différence de carrés, somme et différence de cubes.
-3. Pour les trinômes de la forme $x^2 + sx + p$, le trinôme quadrimétrique monique.
+3. Pour les trinômes de la forme $x^2 + sx + p$, le trinôme du second degré monique.
 4. Avec quatre termes ou plus, factoring en regroupant.
 5. Trouver des racines rationnelles et une division synthétique : chaque racine $c$ trouvée produit le facteur $x - c$ et diminue le degré du quotient par un. Cette étape s’applique également aux trinômes quadratiques $ax^2 + bx + c$ avec des racines rationnelles et $a \neq 1$, qui ne sont pas des trinômes quadratiques moniques.
 
@@ -365,7 +365,7 @@ La factorisation **fin** lorsque chaque facteur a un degré $1$ ou est un facteu
 $$
 2x^4 + 2x^3 - 12x^2 = 2x^2\,(x^2 + x - 6) = 2x^2\,(x + 3)(x - 2)
 $$
-La première étape est **en tenant compte du facteur commun** $2x^2$. Le facteur $x^2 + x - 6$ est un **trinôme quadrimétrique monique**, puisque $3 + (-2) = 1$ et $3 \cdot (-2) = -6$, donc il est un facteur $(x + 3)(x - 2)$. Les facteurs non constants, à savoir $x$ (qui apparaît deux fois), $x + 3$ et $x - 2$, ont tous un degré $1$, donc la factorisation est **terminée**.
+La première étape est **en tenant compte du facteur commun** $2x^2$. Le facteur $x^2 + x - 6$ est un **trinôme du second degré monique**, puisque $3 + (-2) = 1$ et $3 \cdot (-2) = -6$, donc il est un facteur $(x + 3)(x - 2)$. Les facteurs non constants, à savoir $x$ (qui apparaît deux fois), $x + 3$ et $x - 2$, ont tous un degré $1$, donc la factorisation est **terminée**.
 
 ::grafico{f="2*x^4+2*x^3-12*x^2" xmin=-3.6 xmax=2.5 ymin=-35 ymax=15 punti="-3,0,pieno;0,0,pieno;2,0,pieno" titolo="$y = 2x^4 + 2x^3 - 12x^2$ : à la racine simple $-3$ et $2$, le graphique traverse l’axe $x$ ; à la racine $0$, double en raison du facteur $x^2$, il touche l’axe sans le traverser"}
 

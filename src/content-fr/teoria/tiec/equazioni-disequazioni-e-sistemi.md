@@ -111,7 +111,7 @@ Lorsqu’il n’y a pas de terme constant, évitez de diviser les deux côtés p
 ## Équations rationnelles menant au second degré
 
 :::teorema{#fratte-secondo-grado titolo="Équations rationnelles se ramenant au second degré"}
-Suivez les mêmes étapes que pour les équations rationnelles qui se réduisent à une équation linéaire. Indiquer les restrictions de domaine, effacer le dénominateur commun, résoudre l’équation polynôme résultante, et vérifier les solutions par rapport aux restrictions. Souvent, l’équation polynôme est quadratique et une racine fait un dénominateur zéro. Pour trouver le dénominateur commun, il faut prendre en compte les dénominateurs, comme dans $x^2 - 4 = (x - 2)(x + 2)$. L’factorisation est couvert dans le chapitre sur les expressions algébriques et rationnelles.
+Suivez les mêmes étapes que pour les équations rationnelles qui se réduisent à une équation linéaire. Indiquer les restrictions de domaine, effacer le dénominateur commun, résoudre l’équation polynôme résultante, et vérifier les solutions par rapport aux restrictions. Souvent, l’équation polynôme est quadratique et une racine fait un dénominateur zéro. Pour trouver le dénominateur commun, il faut prendre en compte les dénominateurs, comme dans $x^2 - 4 = (x - 2)(x + 2)$. La factorisation est couvert dans le chapitre sur les expressions algébriques et rationnelles.
 :::
 
 :::esempio{titolo="Une solution admissible et une solution à écarter"}

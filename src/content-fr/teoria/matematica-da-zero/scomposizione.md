@@ -81,7 +81,7 @@ Un nombre négatif peut également être pris en compte. Par exemple, $-2x - 6 =
 :::
 
 :::teorema{#raccoglimento-parziale titolo="Factorisation par regroupement"}
-Lorsqu’aucun facteur n’est commun à tous les termes, nous pouvons les diviser en groupes et en tenir compte dans chaque groupe. Si le même polynôme reste dans les deux groupes, nous le prenons en considération à son tour. Cette méthode s’appelle **factoring par regroupement**. Par exemple,
+Lorsqu’aucun facteur n’est commun à tous les termes, nous pouvons les diviser en groupes et en tenir compte dans chaque groupe. Si le même polynôme reste dans les deux groupes, nous le prenons en considération à son tour. Cette méthode s’appelle **factorisation par regroupement**. Par exemple,
 $$
 \begin{aligned}
 ax + ay + 2x + 2y &= a\,(x + y) + 2\,(x + y) \\[6pt]

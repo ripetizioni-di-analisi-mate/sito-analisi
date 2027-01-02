@@ -691,7 +691,7 @@
     ],
     "matematica-generale/limiti-e-continuita": [
       "Définition d’une limite et de limites unilatérales",
-      "Facturation et rationalisation des formulaires 0/0",
+      "Factorisation et rationalisation des formes indéterminées 0/0",
       "Limites des polynômes et des radicaux à l’infini",
       "Limites usuelles",
       "Comparaison des taux de croissance à l’infini",
@@ -837,7 +837,7 @@
       "Degré et principe d’identité polynôme",
       "Division polynomiale",
       "Reste et théorème des facteurs",
-      "Facturation à l’aide d’identités de produits spéciales",
+      "Factorisation à l’aide des identités remarquables",
       "Facteurs communs, regroupements et trinômes",
       "Racines rationnelles et multiplicité"
     ],
@@ -5165,7 +5165,7 @@
       },
       {
         "id": "differenza-quadrati-senza-radice",
-        "nome": "Facturation d’une différence de carrés avec $B^2$ au lieu de sa base $B$",
+        "nome": "Factorisation d’une différence de carrés avec $B^2$ au lieu de sa base $B$",
         "fatto": "Il vaut $A^2 - B^2 = (A - B)(A + B)$, où $A$ et $B$ sont les bases des deux carrés.",
         "abilita": 4
       },
@@ -5219,7 +5219,7 @@
       },
       {
         "id": "trinomio-speciale-somma-prodotto",
-        "nome": "Facturation d’un quadratique sans vérifier la somme signée et le produit",
+        "nome": "Factorisation d’un trinôme du second degré sans vérifier la somme signée et le produit",
         "fatto": "Il est égal à $x^2 + sx + p = (x + a)(x + b)$ lorsque $a + b = s$ et $a \\cdot b = p$, y compris les signes.",
         "abilita": 5
       },
@@ -5316,11 +5316,11 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Borne supérieure et borne inférieure de nombres"
+            "titolo": "Bornes supérieure et inférieure d’ensembles de nombres"
           },
           {
             "n": 3,
-            "titolo": "Vérification de la sup et inf avec la caractérisation de l’epsilon"
+            "titolo": "Vérification des bornes supérieure et inférieure à l’aide de la caractérisation par epsilon"
           }
         ],
         "b": [
@@ -5366,7 +5366,7 @@
         "s": [
           {
             "n": 8,
-            "titolo": "Calculs avec coefficients binômes et théorème binôme"
+            "titolo": "Calculs avec les coefficients binomiaux et le binôme de Newton"
           }
         ],
         "b": [
@@ -5383,7 +5383,7 @@
         "s": [
           {
             "n": 9,
-            "titolo": "Domaines de fonctions composites"
+            "titolo": "Domaines de définition de fonctions composées"
           }
         ],
         "b": [
@@ -5404,7 +5404,7 @@
         "s": [
           {
             "n": 10,
-            "titolo": "Injectivité et fonctions inverses"
+            "titolo": "Injectivité et fonctions réciproques"
           },
           {
             "n": 11,
@@ -5546,7 +5546,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "équations du second degré avec discriminant négatif"
+            "titolo": "Équations du second degré avec discriminant négatif"
           },
           {
             "n": 6,
@@ -5607,7 +5607,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Limites de vérification avec la définition"
+            "titolo": "Vérification de limites à partir de la définition"
           }
         ],
         "b": [
@@ -5643,7 +5643,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Limites avec le théorème de compression"
+            "titolo": "Limites et théorème des gendarmes"
           }
         ],
         "b": [
@@ -5661,7 +5661,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Suites monotone et suites définies par récurrence"
+            "titolo": "Suites monotones et suites définies par récurrence"
           }
         ],
         "b": [
@@ -5718,7 +5718,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Subséquences et limites qui n’existent pas"
+            "titolo": "Sous-suites et non-existence de limites"
           }
         ],
         "b": [
@@ -5780,7 +5780,7 @@
           },
           {
             "n": 9,
-            "titolo": "Limites avec la hiérarchie des infinités"
+            "titolo": "Limites et comparaison des ordres de croissance"
           }
         ],
         "b": [
@@ -5822,7 +5822,7 @@
           },
           {
             "n": 6,
-            "titolo": "Formes 1 à l’infini puissance"
+            "titolo": "Formes indéterminées du type « un à la puissance infinie »"
           }
         ],
         "b": [
@@ -5839,7 +5839,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Limites avec fonctions asymptotiques"
+            "titolo": "Calcul de limites à l’aide d’équivalents"
           }
         ],
         "b": [
@@ -5860,7 +5860,7 @@
         "s": [
           {
             "n": 10,
-            "titolo": "Continuité des fonctions par pièce avec un paramètre"
+            "titolo": "Continuité des fonctions à paramètre définies par morceaux"
           }
         ],
         "b": [
@@ -5906,7 +5906,7 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Différenciation des fonctions et des fonctions à la pièce avec valeur absolue"
+            "titolo": "Dérivabilité des fonctions définies par morceaux et des fonctions avec valeur absolue"
           },
           {
             "n": 1,
@@ -5927,7 +5927,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Dérivées des fonctions composites"
+            "titolo": "Dérivées de fonctions composées"
           }
         ],
         "b": [
@@ -5944,7 +5944,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Droites fortes"
+            "titolo": "Droites tangentes"
           }
         ],
         "b": [
@@ -5965,7 +5965,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Applications du théorème de Lagrange et de la monotonicité"
+            "titolo": "Applications du théorème des accroissements finis et monotonie"
           }
         ],
         "b": [
@@ -5982,7 +5982,7 @@
         "s": [
           {
             "n": 8,
-            "titolo": "Extensions Taylor des fonctions composites et des estimations avec le reste de Lagrange"
+            "titolo": "Développements de Taylor de fonctions composées et estimations du reste de Lagrange"
           }
         ],
         "b": [
@@ -6022,7 +6022,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Dessins de courbes des fonctions rationnelles"
+            "titolo": "Étude de fonctions rationnelles"
           }
         ],
         "b": [
@@ -6039,11 +6039,11 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Dessins de courbes des fonctions rationnelles"
+            "titolo": "Étude de fonctions rationnelles"
           },
           {
             "n": 3,
-            "titolo": "Dessins courbes avec exponentiels"
+            "titolo": "Étude de fonctions comportant une exponentielle"
           }
         ],
         "b": [
@@ -6060,11 +6060,11 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Dessins courbes avec exponentiels"
+            "titolo": "Étude de fonctions comportant une exponentielle"
           },
           {
             "n": 4,
-            "titolo": "Dessins courbes avec logarithmes"
+            "titolo": "Étude de fonctions comportant un logarithme"
           }
         ],
         "b": [
@@ -6085,7 +6085,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Dessins de courbes des fonctions rationnelles"
+            "titolo": "Étude de fonctions rationnelles"
           }
         ],
         "b": [
@@ -6102,7 +6102,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Dessin des fonctions trigonométriques sur une période"
+            "titolo": "Étude de fonctions trigonométriques sur une période"
           }
         ],
         "b": []
@@ -6121,7 +6121,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Dessins courbes avec arctangente"
+            "titolo": "Étude de fonctions comportant une arctangente"
           }
         ],
         "b": [
@@ -6150,11 +6150,11 @@
         "s": [
           {
             "n": 8,
-            "titolo": "Dessins courbes avec un point d’angle ou un point de rebroussement"
+            "titolo": "Étude de fonctions avec un point anguleux ou un point de rebroussement"
           },
           {
             "n": 2,
-            "titolo": "Dessins courbes avec valeur absolue"
+            "titolo": "Étude de fonctions avec valeur absolue"
           }
         ],
         "b": [
@@ -6177,7 +6177,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Intégrités de base et quasi-base"
+            "titolo": "Intégrales immédiates et quasi immédiates"
           }
         ],
         "b": [
@@ -6215,7 +6215,7 @@
           },
           {
             "n": 5,
-            "titolo": "Intégrales définies avec changement de limites"
+            "titolo": "Intégrales définies avec changement de bornes"
           }
         ],
         "b": [
@@ -6253,11 +6253,11 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Zones entre les courbes"
+            "titolo": "Aires entre des courbes"
           },
           {
             "n": 8,
-            "titolo": "Intègres avec valeur absolue"
+            "titolo": "Intégrales avec valeur absolue"
           }
         ],
         "b": [
@@ -6274,7 +6274,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Dérivées des fonctions intégrales avec limites variables"
+            "titolo": "Dérivées de fonctions intégrales à bornes variables"
           }
         ],
         "b": [
@@ -6303,7 +6303,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Intégrités explicites sur intervalles non limites"
+            "titolo": "Calcul explicite d’intégrales sur des intervalles non bornés"
           }
         ],
         "b": [
@@ -6320,7 +6320,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Intégrités explicites des fonctions non bornées"
+            "titolo": "Calcul explicite d’intégrales de fonctions non bornées"
           }
         ],
         "b": [
@@ -6366,7 +6366,7 @@
         "s": [
           {
             "n": 8,
-            "titolo": "Intégrités oscillantes et convergence absolue"
+            "titolo": "Intégrales oscillantes et convergence absolue"
           }
         ],
         "b": []
@@ -6381,11 +6381,11 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Intègres avec un paramètre sur les intervalles non liés"
+            "titolo": "Intégrales à paramètre sur des intervalles non bornés"
           },
           {
             "n": 6,
-            "titolo": "Intégrés avec un paramètre et une fonction non liée"
+            "titolo": "Intégrales à paramètre de fonctions non bornées"
           }
         ],
         "b": [
@@ -6402,7 +6402,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Intègres avec deux points critiques"
+            "titolo": "Intégrales à deux points critiques"
           }
         ],
         "b": [
@@ -6438,7 +6438,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Sommes des séries télescoping"
+            "titolo": "Sommes de séries télescopiques"
           }
         ],
         "b": []
@@ -6602,7 +6602,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "équations de Bernoulli"
+            "titolo": "Équations de Bernoulli"
           }
         ],
         "b": [
@@ -6619,7 +6619,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "équations homogènes de deuxième ordre avec coefficients constants"
+            "titolo": "Équations homogènes de deuxième ordre avec coefficients constants"
           }
         ],
         "b": [
@@ -6636,7 +6636,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "équations non homogènes avec méthode des coefficients indéterminés"
+            "titolo": "Équations non homogènes avec méthode des coefficients indéterminés"
           }
         ],
         "b": [
@@ -6717,11 +6717,11 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Disques, régions extérieures et annulaires"
+            "titolo": "Disques, régions extérieures et couronnes circulaires"
           },
           {
             "n": 5,
-            "titolo": "Ellipses avec centre à l’origine et loin de l’origine"
+            "titolo": "Ellipses centrées à l’origine ou en un autre point"
           }
         ],
         "b": [
@@ -6743,7 +6743,7 @@
           },
           {
             "n": 7,
-            "titolo": "Hyperboles dirigés vers leurs asymptotes"
+            "titolo": "Hyperboles rapportées à leurs asymptotes"
           }
         ],
         "b": [
@@ -6769,7 +6769,7 @@
           },
           {
             "n": 9,
-            "titolo": "Inégalités avec les logarithmes, exponentiels et racines"
+            "titolo": "Inéquations avec logarithmes, exponentielles et racines"
           }
         ],
         "b": [
@@ -6817,7 +6817,7 @@
           },
           {
             "n": 13,
-            "titolo": "Intérieur, limites et sommets d’un ensemble"
+            "titolo": "Intérieur, frontière et sommets d’un ensemble"
           }
         ],
         "b": [
@@ -6841,7 +6841,7 @@
         "s": [
           {
             "n": 8,
-            "titolo": "Les régions planes et leurs limites"
+            "titolo": "Tracé de régions planes et de leurs frontières"
           },
           {
             "n": 1,
@@ -6921,7 +6921,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Limites avec limites supérieures"
+            "titolo": "Calcul de limites par majoration"
           },
           {
             "n": 4,
@@ -6947,7 +6947,7 @@
           },
           {
             "n": 7,
-            "titolo": "Prolongations par continuité"
+            "titolo": "Prolongements par continuité"
           }
         ],
         "b": [
@@ -6965,11 +6965,11 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Continuité des fonctions définies à la pièce"
+            "titolo": "Étude de la continuité de fonctions définies par morceaux"
           },
           {
             "n": 7,
-            "titolo": "Prolongations par continuité"
+            "titolo": "Prolongements par continuité"
           }
         ],
         "b": [
@@ -7062,7 +7062,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Dérivées directionnels et direction de la montée la plus raide"
+            "titolo": "Dérivées directionnelles et direction de plus forte pente"
           }
         ],
         "b": [
@@ -7113,7 +7113,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Polynôme Taylor de deuxième ordre"
+            "titolo": "Polynôme de Taylor d’ordre deux"
           }
         ],
         "b": [
@@ -7172,7 +7172,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Deuxièmes dérivées et étude locale de la fonction implicite"
+            "titolo": "Dérivées secondes et étude locale de la fonction implicite"
           }
         ],
         "b": [
@@ -7190,7 +7190,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Droites Tangentes à courbes implicitement définies"
+            "titolo": "Droites tangentes à des courbes définies implicitement"
           }
         ],
         "b": [
@@ -7282,7 +7282,7 @@
           },
           {
             "n": 2,
-            "titolo": "Points critiques des fonctions avec exponentiels et logarithmes"
+            "titolo": "Points critiques de fonctions avec exponentielles et logarithmes"
           }
         ],
         "b": [
@@ -7299,7 +7299,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Points critiques avec Hessienne dégénéré et étude directe du signe"
+            "titolo": "Points critiques à hessienne dégénérée et étude directe du signe"
           }
         ],
         "b": [
@@ -7317,11 +7317,11 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Extrema absolu sur rectangles et triangles"
+            "titolo": "Extrema absolus sur des rectangles et des triangles"
           },
           {
             "n": 5,
-            "titolo": "Extrema absolu sur les cercles et les disques"
+            "titolo": "Extrema absolus sur des cercles et des disques"
           }
         ],
         "b": [
@@ -7339,7 +7339,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Multiplicateurs de lagrange avec une contrainte"
+            "titolo": "Multiplicateurs de Lagrange avec une contrainte"
           }
         ],
         "b": [
@@ -7361,7 +7361,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Multiplicateurs de lagrange avec une contrainte"
+            "titolo": "Multiplicateurs de Lagrange avec une contrainte"
           }
         ],
         "b": [
@@ -7420,7 +7420,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Droites Tangent aux courbes paramétriques"
+            "titolo": "Droites tangentes à des courbes paramétrées"
           },
           {
             "n": 1,
@@ -7476,7 +7476,7 @@
           },
           {
             "n": 7,
-            "titolo": "Intègres sur courbes régulières à la pièce"
+            "titolo": "Intégrales sur des courbes régulières par morceaux"
           }
         ],
         "b": [
@@ -7494,7 +7494,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Centroides de courbes homogènes"
+            "titolo": "Barycentres de courbes homogènes"
           }
         ],
         "b": [
@@ -7512,11 +7512,11 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Travaux d’un champ le long d’une courbe"
+            "titolo": "Travail d’un champ le long d’une courbe"
           },
           {
             "n": 7,
-            "titolo": "Intègres sur courbes régulières à la pièce"
+            "titolo": "Intégrales sur des courbes régulières par morceaux"
           }
         ],
         "b": [
@@ -7538,7 +7538,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Travaux d’un champ le long d’une courbe"
+            "titolo": "Travail d’un champ le long d’une courbe"
           }
         ],
         "b": [
@@ -7583,7 +7583,7 @@
           },
           {
             "n": 7,
-            "titolo": "Potentiel et travail des domaines dans l’espace"
+            "titolo": "Potentiels et travail de champs dans l’espace"
           }
         ],
         "b": [
@@ -7622,7 +7622,7 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Champs irrotationnels sur des domaines non simplement connectés"
+            "titolo": "Champs irrotationnels sur des domaines non simplement connexes"
           }
         ],
         "b": [
@@ -7643,7 +7643,7 @@
           },
           {
             "n": 7,
-            "titolo": "Potentiel et travail des domaines dans l’espace"
+            "titolo": "Potentiels et travail de champs dans l’espace"
           }
         ],
         "b": [
@@ -7774,7 +7774,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Changements de variables avec le jacobin"
+            "titolo": "Changements de variables et jacobien"
           }
         ],
         "b": [
@@ -7851,7 +7851,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Plan normal vectoriel et plan tangent vers les surfaces paramétriques"
+            "titolo": "Vecteur normal et plan tangent à une surface paramétrée"
           }
         ],
         "b": [
@@ -7869,7 +7869,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Plan normal vectoriel et plan tangent vers les surfaces paramétriques"
+            "titolo": "Vecteur normal et plan tangent à une surface paramétrée"
           }
         ],
         "b": [
@@ -7887,11 +7887,11 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Zones de surfaces cartésiennes"
+            "titolo": "Aires de surfaces cartésiennes"
           },
           {
             "n": 3,
-            "titolo": "Zones de surfaces de révolution et parties de sphères et de cylindres"
+            "titolo": "Aires de surfaces de révolution et de portions de sphères et de cylindres"
           }
         ],
         "b": [
@@ -8016,7 +8016,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Convergence uniforme avec le critère de soutien"
+            "titolo": "Convergence uniforme et critère de la borne supérieure"
           }
         ],
         "b": [
@@ -8189,7 +8189,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Étude complète du comportement aux points d’arrêt"
+            "titolo": "Étude complète du comportement aux extrémités de l’intervalle"
           },
           {
             "n": 1,
@@ -8215,7 +8215,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Extensions par différenciation et intégration term-par-term"
+            "titolo": "Développements par dérivation et intégration terme à terme"
           }
         ],
         "b": [
@@ -8233,7 +8233,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Série Taylor centrée sur un point autre que l’origine"
+            "titolo": "Séries de Taylor centrées en un point autre que l’origine"
           }
         ],
         "b": [
@@ -8255,7 +8255,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Extensions de Maclaurin par substitution et manipulation"
+            "titolo": "Développements de Maclaurin par substitution et manipulation"
           }
         ],
         "b": [
@@ -8273,7 +8273,7 @@
         "s": [
           {
             "n": 8,
-            "titolo": "Sommes de séries numériques avec expansions standard"
+            "titolo": "Sommes de séries numériques à partir de développements usuels"
           }
         ],
         "b": [
@@ -8327,11 +8327,11 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Série Fourier de vagues carrées et de fonctions d’étape"
+            "titolo": "Séries de Fourier de signaux carrés et de fonctions en escalier"
           },
           {
             "n": 3,
-            "titolo": "Série de polynômes de Fourier sur [−π, π)"
+            "titolo": "Séries de Fourier de polynômes sur [−π, π)"
           }
         ],
         "b": [
@@ -8353,7 +8353,7 @@
           },
           {
             "n": 1,
-            "titolo": "Série Fourier de vagues carrées et de fonctions d’étape"
+            "titolo": "Séries de Fourier de signaux carrés et de fonctions en escalier"
           }
         ],
         "b": [
@@ -8392,7 +8392,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Série de polynômes de Fourier sur [−π, π)"
+            "titolo": "Séries de Fourier de polynômes sur [−π, π)"
           }
         ],
         "b": [
@@ -8431,7 +8431,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Série Fourier avec une période générale"
+            "titolo": "Séries de Fourier de période quelconque"
           }
         ],
         "b": [
@@ -8509,7 +8509,7 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Suites cauchy et exhaustivité"
+            "titolo": "Suites de Cauchy et complétude"
           }
         ],
         "b": [
@@ -8531,7 +8531,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Fonctions et contractions de Lipschitz"
+            "titolo": "Fonctions lipschitziennes et contractions"
           }
         ],
         "b": [
@@ -8553,7 +8553,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Fonctions et contractions de Lipschitz"
+            "titolo": "Fonctions lipschitziennes et contractions"
           },
           {
             "n": 6,
@@ -8605,7 +8605,7 @@
           },
           {
             "n": 8,
-            "titolo": "équations intégrales de Fredholm et de Volterra"
+            "titolo": "Équations intégrales de Fredholm et de Volterra"
           }
         ],
         "b": [
@@ -8697,7 +8697,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Problèmes de cauchy sans unicité"
+            "titolo": "Problèmes de Cauchy sans unicité"
           }
         ],
         "b": [
@@ -8715,7 +8715,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Analyse qualitative et existence mondiale"
+            "titolo": "Analyse qualitative et existence globale"
           }
         ],
         "b": [
@@ -8737,11 +8737,11 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Intervalle maximal et éclatement"
+            "titolo": "Intervalle maximal et explosion en temps fini"
           },
           {
             "n": 7,
-            "titolo": "Analyse qualitative et existence mondiale"
+            "titolo": "Analyse qualitative et existence globale"
           }
         ],
         "b": [
@@ -8763,7 +8763,7 @@
         "s": [
           {
             "n": 8,
-            "titolo": "Lentille de Gronwall et dépendance aux données"
+            "titolo": "Lemme de Grönwall et dépendance par rapport aux données"
           }
         ],
         "b": [
@@ -8801,7 +8801,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Convergence uniforme avec le critère de soutien"
+            "titolo": "Convergence uniforme et critère de la borne supérieure"
           }
         ],
         "b": [
@@ -8974,7 +8974,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Étude complète du comportement aux points d’arrêt"
+            "titolo": "Étude complète du comportement aux extrémités de l’intervalle"
           },
           {
             "n": 1,
@@ -9000,7 +9000,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Extensions par différenciation et intégration term-par-term"
+            "titolo": "Développements par dérivation et intégration terme à terme"
           }
         ],
         "b": [
@@ -9018,7 +9018,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Série Taylor centrée sur un point autre que l’origine"
+            "titolo": "Séries de Taylor centrées en un point autre que l’origine"
           }
         ],
         "b": [
@@ -9040,7 +9040,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Extensions de Maclaurin par substitution et manipulation"
+            "titolo": "Développements de Maclaurin par substitution et manipulation"
           }
         ],
         "b": [
@@ -9058,7 +9058,7 @@
         "s": [
           {
             "n": 8,
-            "titolo": "Sommes de séries numériques avec expansions standard"
+            "titolo": "Sommes de séries numériques à partir de développements usuels"
           }
         ],
         "b": [
@@ -9112,11 +9112,11 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Série Fourier de vagues carrées et de fonctions d’étape"
+            "titolo": "Séries de Fourier de signaux carrés et de fonctions en escalier"
           },
           {
             "n": 3,
-            "titolo": "Série de polynômes de Fourier sur [−π, π)"
+            "titolo": "Séries de Fourier de polynômes sur [−π, π)"
           }
         ],
         "b": [
@@ -9138,7 +9138,7 @@
           },
           {
             "n": 1,
-            "titolo": "Série Fourier de vagues carrées et de fonctions d’étape"
+            "titolo": "Séries de Fourier de signaux carrés et de fonctions en escalier"
           }
         ],
         "b": [
@@ -9177,7 +9177,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Série de polynômes de Fourier sur [−π, π)"
+            "titolo": "Séries de Fourier de polynômes sur [−π, π)"
           }
         ],
         "b": [
@@ -9216,7 +9216,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Série Fourier avec une période générale"
+            "titolo": "Séries de Fourier de période quelconque"
           }
         ],
         "b": [
@@ -9236,7 +9236,7 @@
         "s": [
           {
             "n": 8,
-            "titolo": "Limites le long des sentiers et limites uniformes"
+            "titolo": "Limites le long de chemins et limites uniformes"
           }
         ],
         "b": [
@@ -9294,7 +9294,7 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Équations impliquant le complexe exponentielle"
+            "titolo": "Équations faisant intervenir l’exponentielle complexe"
           }
         ],
         "b": [
@@ -9334,11 +9334,11 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Conjugaisons harmoniques de polynômes"
+            "titolo": "Conjuguées harmoniques de polynômes"
           },
           {
             "n": 10,
-            "titolo": "Différentiel, images et conjugués harmoniques"
+            "titolo": "Différentielles, images et conjuguées harmoniques"
           }
         ],
         "b": [
@@ -9360,7 +9360,7 @@
           },
           {
             "n": 10,
-            "titolo": "Différentiel, images et conjugués harmoniques"
+            "titolo": "Différentielles, images et conjuguées harmoniques"
           }
         ],
         "b": [
@@ -9393,7 +9393,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Intégrités de contour le long des segments utilisant des primitives"
+            "titolo": "Intégrales sur des segments à l’aide de primitives"
           }
         ],
         "b": [
@@ -9411,7 +9411,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Dérivées de la formule intégrale de Cauchys"
+            "titolo": "Calcul de dérivées par la formule intégrale de Cauchy"
           },
           {
             "n": 8,
@@ -9433,11 +9433,11 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Coefficients Laurent dans un disque perforé"
+            "titolo": "Coefficients de Laurent dans un disque épointé"
           },
           {
             "n": 9,
-            "titolo": "Extensions Laurent et annulation de pôles"
+            "titolo": "Développements de Laurent et élimination de pôles"
           }
         ],
         "b": [
@@ -9499,11 +9499,11 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Intègres de fonctions rationnelles sur la droite réelle"
+            "titolo": "Intégrales de fonctions rationnelles sur la droite réelle"
           },
           {
             "n": 10,
-            "titolo": "Intégrités réelles et comptage zéro"
+            "titolo": "Intégrales réelles et dénombrement des zéros"
           }
         ],
         "b": [
@@ -9521,11 +9521,11 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Compter des zéros avec le théorème Rouché"
+            "titolo": "Dénombrement des zéros avec le théorème de Rouché"
           },
           {
             "n": 10,
-            "titolo": "Intégrités réelles et comptage zéro"
+            "titolo": "Intégrales réelles et dénombrement des zéros"
           }
         ],
         "b": [
@@ -9565,7 +9565,7 @@
           },
           {
             "n": 8,
-            "titolo": "Mesures des ensembles et des montants sur les ensembles de niveaux"
+            "titolo": "Mesures d’ensembles et sommes sur les ensembles de niveau"
           }
         ],
         "b": [
@@ -9583,11 +9583,11 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Intégraux de fonctions simples"
+            "titolo": "Intégrales de fonctions étagées"
           },
           {
             "n": 8,
-            "titolo": "Mesures des ensembles et des montants sur les ensembles de niveaux"
+            "titolo": "Mesures d’ensembles et sommes sur les ensembles de niveau"
           }
         ],
         "b": [
@@ -9605,11 +9605,11 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Modification des fonctions sur les ensembles nuls"
+            "titolo": "Modification de fonctions sur des ensembles de mesure nulle"
           },
           {
             "n": 8,
-            "titolo": "Mesures des ensembles et des montants sur les ensembles de niveaux"
+            "titolo": "Mesures d’ensembles et sommes sur les ensembles de niveau"
           }
         ],
         "b": [
@@ -9627,11 +9627,11 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Concentration et Fatou, lemme"
+            "titolo": "Concentration et lemme de Fatou"
           },
           {
             "n": 9,
-            "titolo": "Interchangeant les limites et les intégrales"
+            "titolo": "Interversion de la limite et de l’intégrale"
           }
         ],
         "b": [
@@ -9653,7 +9653,7 @@
           },
           {
             "n": 9,
-            "titolo": "Interchangeant les limites et les intégrales"
+            "titolo": "Interversion de la limite et de l’intégrale"
           }
         ],
         "b": [
@@ -9671,11 +9671,11 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Intégraux de fonctions non négatives sur les espaces de produits"
+            "titolo": "Intégrales de fonctions positives sur des espaces produits"
           },
           {
             "n": 10,
-            "titolo": "Intégrités et intégrales itérées selon un paramètre"
+            "titolo": "Intégrales itérées et intégrales à paramètre"
           }
         ],
         "b": [
@@ -9697,7 +9697,7 @@
           },
           {
             "n": 10,
-            "titolo": "Intégrités et intégrales itérées selon un paramètre"
+            "titolo": "Intégrales itérées et intégrales à paramètre"
           }
         ],
         "b": [
@@ -9717,7 +9717,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Normes des monomes en L²"
+            "titolo": "Normes de monômes dans L²"
           },
           {
             "n": 2,
@@ -9813,7 +9813,7 @@
           },
           {
             "n": 10,
-            "titolo": "Coefficients d’expansion orthonormé et fonctionnalité"
+            "titolo": "Coefficients dans une base orthonormée et fonctionnelles"
           }
         ],
         "b": [
@@ -9831,7 +9831,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Normes fonctionnelles via le théorème de représentation Riesz"
+            "titolo": "Normes de fonctionnelles et théorème de représentation de Riesz"
           }
         ],
         "b": [
@@ -9848,7 +9848,7 @@
         "s": [
           {
             "n": 10,
-            "titolo": "Coefficients d’expansion orthonormé et fonctionnalité"
+            "titolo": "Coefficients dans une base orthonormée et fonctionnelles"
           }
         ],
         "b": [
@@ -9867,7 +9867,7 @@
         "s": [
           {
             "n": 10,
-            "titolo": "Complèteté, limiteté et compacité"
+            "titolo": "Complétude, caractère borné et compacité"
           }
         ],
         "b": [
@@ -9889,7 +9889,7 @@
           },
           {
             "n": 2,
-            "titolo": "Normes des opérateurs intégrés"
+            "titolo": "Normes d’opérateurs intégraux"
           }
         ],
         "b": [
@@ -9911,11 +9911,11 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Normes de fonctionnement de l’évaluation"
+            "titolo": "Normes des fonctionnelles d’évaluation"
           },
           {
             "n": 8,
-            "titolo": "Normes d’agrément et de rapprochement des opérateurs"
+            "titolo": "Normes atteintes et approchées"
           }
         ],
         "b": [
@@ -9933,11 +9933,11 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Points fixes des contractions d’affines"
+            "titolo": "Points fixes de contractions affines"
           },
           {
             "n": 5,
-            "titolo": "Une erreur postérieure limite pour les itéréats"
+            "titolo": "Estimations a posteriori de l’erreur des itérées"
           }
         ],
         "b": [
@@ -9955,7 +9955,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Inversés via la série Neumann"
+            "titolo": "Inverses obtenus à l’aide de la série de Neumann"
           },
           {
             "n": 9,
@@ -9976,7 +9976,7 @@
         "s": [
           {
             "n": 10,
-            "titolo": "Complèteté, limiteté et compacité"
+            "titolo": "Complétude, caractère borné et compacité"
           }
         ],
         "b": [
@@ -10011,7 +10011,7 @@
           },
           {
             "n": 10,
-            "titolo": "Complèteté, limiteté et compacité"
+            "titolo": "Complétude, caractère borné et compacité"
           }
         ],
         "b": [
@@ -10044,11 +10044,11 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Transformations des exponentielles à deux faces"
+            "titolo": "Transformées d’exponentielles bilatérales"
           },
           {
             "n": 2,
-            "titolo": "Transformation des fonctions d’indicateur"
+            "titolo": "Transformées de fonctions indicatrices"
           }
         ],
         "b": [
@@ -10066,7 +10066,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Déplacements spatiaux"
+            "titolo": "Translations dans l’espace"
           },
           {
             "n": 8,
@@ -10088,7 +10088,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Transformations de produits dérivées avec la variable indépendante"
+            "titolo": "Transformées de dérivées et de produits par la variable"
           }
         ],
         "b": [
@@ -10106,7 +10106,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Convolutions des fonctions d’indicateur au point médian"
+            "titolo": "Convolutions de fonctions indicatrices au point médian"
           },
           {
             "n": 9,
@@ -10128,7 +10128,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Normes informatiques avec le théorème Plancherel"
+            "titolo": "Calcul de normes par le théorème de Plancherel"
           },
           {
             "n": 9,
@@ -10150,7 +10150,7 @@
         "s": [
           {
             "n": 10,
-            "titolo": "Distributions et problèmes d’équation thermique"
+            "titolo": "Distributions et problèmes liés à l’équation de la chaleur"
           }
         ],
         "b": [
@@ -10168,7 +10168,7 @@
         "s": [
           {
             "n": 10,
-            "titolo": "Distributions et problèmes d’équation thermique"
+            "titolo": "Distributions et problèmes liés à l’équation de la chaleur"
           }
         ],
         "b": [
@@ -10204,11 +10204,11 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Transformations des fonctions de puissance"
+            "titolo": "Transformées de fonctions puissances"
           },
           {
             "n": 3,
-            "titolo": "Transformations des oscillations atténuées"
+            "titolo": "Transformées d’oscillations amorties"
           }
         ],
         "b": [
@@ -10239,11 +10239,11 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Délais de prescription"
+            "titolo": "Termes de forçage retardés"
           },
           {
             "n": 8,
-            "titolo": "Transformations de signaux définis à la pièce et périodiques"
+            "titolo": "Transformées de signaux définis par morceaux et de signaux périodiques"
           }
         ],
         "b": [
@@ -10309,7 +10309,7 @@
           },
           {
             "n": 10,
-            "titolo": "Problèmes de valeur initiale et équations Volterra via Laplace transforms"
+            "titolo": "Problèmes de Cauchy et de Volterra par transformation de Laplace"
           }
         ],
         "b": [
@@ -10327,7 +10327,7 @@
         "s": [
           {
             "n": 10,
-            "titolo": "Problèmes de valeur initiale et équations Volterra via Laplace transforms"
+            "titolo": "Problèmes de Cauchy et de Volterra par transformation de Laplace"
           }
         ],
         "b": [
@@ -10347,7 +10347,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Classer les PDE de deuxième ordre"
+            "titolo": "Classification des EDP du second ordre"
           }
         ],
         "b": [
@@ -10369,7 +10369,7 @@
           },
           {
             "n": 8,
-            "titolo": "équations de transport avec données d’entrée"
+            "titolo": "Équations de transport avec données d’entrée"
           }
         ],
         "b": [
@@ -10404,11 +10404,11 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Modes d’équation thermique avec paramètres fixes"
+            "titolo": "Modes de l’équation de la chaleur à extrémités fixes"
           },
           {
             "n": 9,
-            "titolo": "équations de chaleur et d’onde avec données et sources de limites"
+            "titolo": "Équations de la chaleur et des ondes avec conditions aux limites et sources"
           }
         ],
         "b": [
@@ -10426,7 +10426,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "D. Formule de la méthode de l’Alembert pour les données polynômes"
+            "titolo": "Formule de d’Alembert avec données polynomiales"
           }
         ],
         "b": [
@@ -10448,11 +10448,11 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Modes d’équation de vague à vitesse initiale nulle"
+            "titolo": "Modes de l’équation des ondes à vitesse initiale nulle"
           },
           {
             "n": 9,
-            "titolo": "équations de chaleur et d’onde avec données et sources de limites"
+            "titolo": "Équations de la chaleur et des ondes avec conditions aux limites et sources"
           }
         ],
         "b": [
@@ -10571,7 +10571,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Composants vectoriaux et montants des déplacements"
+            "titolo": "Composantes des vecteurs et sommes de déplacements"
           }
         ],
         "b": [
@@ -10592,7 +10592,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Composants vectoriaux et montants des déplacements"
+            "titolo": "Composantes des vecteurs et sommes de déplacements"
           },
           {
             "n": 4,
@@ -10670,7 +10670,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Mouvements rectilignes uniformes et problèmes de réunion"
+            "titolo": "Mouvements rectilignes uniformes et problèmes de rencontre"
           }
         ],
         "b": [
@@ -10721,7 +10721,7 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Mouvements et zones multi-étapes sous le graphique de vitesse"
+            "titolo": "Mouvements en plusieurs phases et aires sous la courbe de vitesse"
           }
         ],
         "b": [
@@ -11098,7 +11098,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Vitesses et distances d’arrêt avec le théorème de l’énergie de travail"
+            "titolo": "Vitesses et distances d’arrêt par le théorème de l’énergie cinétique"
           }
         ],
         "b": [
@@ -11201,7 +11201,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Oscillateurs à ressort de masse"
+            "titolo": "Oscillateurs masse-ressort"
           }
         ],
         "b": [
@@ -11366,7 +11366,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Chocages parfaitement inélastiques et pendules balistiques"
+            "titolo": "Chocs parfaitement inélastiques et pendules balistiques"
           }
         ],
         "b": [
@@ -11383,7 +11383,7 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Choc en élasticité dans une dimension"
+            "titolo": "Chocs élastiques à une dimension"
           }
         ],
         "b": [
@@ -11539,7 +11539,7 @@
           },
           {
             "n": 7,
-            "titolo": "Échelles de retenue et corps de basculement"
+            "titolo": "Échelles en appui et basculement des corps"
           }
         ],
         "b": [
@@ -11558,7 +11558,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Forces gravitationnelles entre les corps pointus et sphériques"
+            "titolo": "Forces gravitationnelles entre corps ponctuels et sphériques"
           }
         ],
         "b": [
@@ -11604,7 +11604,7 @@
           },
           {
             "n": 6,
-            "titolo": "Vitesse d’évacuation et lancements verticaux"
+            "titolo": "Vitesse de libération et lancers verticaux"
           }
         ],
         "b": [
@@ -11737,7 +11737,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Presses hydrauliques et ascenseurs"
+            "titolo": "Presses et élévateurs hydrauliques"
           }
         ],
         "b": [
@@ -11880,7 +11880,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Balances thermiques avec changements d’état"
+            "titolo": "Bilans thermiques avec changements d’état"
           }
         ],
         "b": [
@@ -12030,11 +12030,11 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Moteurs à carnot et limites d’efficacité"
+            "titolo": "Machines de Carnot et limites du rendement"
           },
           {
             "n": 5,
-            "titolo": "Cycles de carnots d’un gaz parfait"
+            "titolo": "Cycles de Carnot d’un gaz parfait"
           }
         ],
         "b": [
@@ -12055,7 +12055,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Moteurs à carnot et limites d’efficacité"
+            "titolo": "Machines de Carnot et limites du rendement"
           }
         ],
         "b": []
@@ -12091,7 +12091,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Changements entropieux du gaz parfait"
+            "titolo": "Variations d’entropie d’un gaz parfait"
           }
         ],
         "b": [
@@ -12407,7 +12407,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Motions de charges dans un champ électrique uniforme"
+            "titolo": "Mouvement de charges dans un champ électrique uniforme"
           },
           {
             "n": 7,
@@ -13024,7 +13024,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Lorentz forces sur les charges de déplacement"
+            "titolo": "Forces de Lorentz sur des charges en mouvement"
           }
         ],
         "b": [
@@ -13041,7 +13041,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Lorentz forces sur les charges de déplacement"
+            "titolo": "Forces de Lorentz sur des charges en mouvement"
           }
         ],
         "b": [
@@ -13348,7 +13348,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Barres roulant sur rails"
+            "titolo": "Barres en mouvement sur des rails"
           }
         ],
         "b": [
@@ -13473,7 +13473,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Oscillations assombries dans les circuits RLC"
+            "titolo": "Oscillations amorties dans les circuits RLC"
           }
         ],
         "b": [
@@ -13531,7 +13531,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Impédance et changement de phase dans les circuits de série"
+            "titolo": "Impédance et déphasage dans les circuits en série"
           }
         ],
         "b": [
@@ -13762,7 +13762,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Infraction à la loi de Snell"
+            "titolo": "Réfraction et loi de Snell-Descartes"
           }
         ],
         "b": [
@@ -13779,7 +13779,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Reflection interne totale et angles critiques"
+            "titolo": "Réflexion totale et angles limites"
           }
         ],
         "b": [
@@ -13845,7 +13845,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Interactions à double fente"
+            "titolo": "Interférences à deux fentes"
           }
         ],
         "b": [
@@ -13867,7 +13867,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Diffraction et réseaux à simple fente"
+            "titolo": "Diffraction par une fente et réseaux de diffraction"
           }
         ],
         "b": [
@@ -13988,7 +13988,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "équations du second degré avec discriminant négatif"
+            "titolo": "Équations du second degré avec discriminant négatif"
           },
           {
             "n": 6,
@@ -14107,7 +14107,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Végétaux orthogonaux et projections orthogonales"
+            "titolo": "Vecteurs orthogonaux et projections orthogonales"
           }
         ],
         "b": [
@@ -14128,7 +14128,7 @@
           },
           {
             "n": 5,
-            "titolo": "Zones de parallélogrammes et de triangles"
+            "titolo": "Aires de parallélogrammes et de triangles"
           }
         ],
         "b": []
@@ -14160,7 +14160,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Volumes et coplanarité avec le produit triple scalaire"
+            "titolo": "Volumes et coplanarité à l’aide du produit mixte"
           }
         ],
         "b": [
@@ -14183,7 +14183,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Combinations linéaires, transposes et matrices symétriques"
+            "titolo": "Combinaisons linéaires, transposées et matrices symétriques"
           }
         ],
         "b": []
@@ -14198,7 +14198,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Combinations linéaires, transposes et matrices symétriques"
+            "titolo": "Combinaisons linéaires, transposées et matrices symétriques"
           }
         ],
         "b": [
@@ -14232,7 +14232,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Matrices qui se déplacent avec une matrice donnée"
+            "titolo": "Matrices qui commutent avec une matrice donnée"
           },
           {
             "n": 2,
@@ -14253,7 +14253,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Combinations linéaires, transposes et matrices symétriques"
+            "titolo": "Combinaisons linéaires, transposées et matrices symétriques"
           }
         ],
         "b": []
@@ -14293,7 +14293,7 @@
           },
           {
             "n": 4,
-            "titolo": "Inversations avec la méthode Gauss-Jordan"
+            "titolo": "Inversion de matrices par la méthode de Gauss-Jordan"
           }
         ],
         "b": []
@@ -14316,7 +14316,7 @@
           },
           {
             "n": 4,
-            "titolo": "Inversations avec la méthode Gauss-Jordan"
+            "titolo": "Inversion de matrices par la méthode de Gauss-Jordan"
           }
         ],
         "b": []
@@ -14333,7 +14333,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "2×2 et 3×3 déterminants avec la règle de Sarrus"
+            "titolo": "Déterminants d’ordre 2 et 3 et règle de Sarrus"
           }
         ],
         "b": [
@@ -14350,7 +14350,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Déterminants avec expansion Laplace"
+            "titolo": "Calcul de déterminants par développement de Laplace"
           }
         ],
         "b": []
@@ -14442,7 +14442,7 @@
           },
           {
             "n": 7,
-            "titolo": "équations et inverses de matrice avec un paramètre"
+            "titolo": "Équations et inverses de matrice avec un paramètre"
           }
         ],
         "b": [
@@ -14463,7 +14463,7 @@
           },
           {
             "n": 7,
-            "titolo": "équations et inverses de matrice avec un paramètre"
+            "titolo": "Équations et inverses de matrice avec un paramètre"
           }
         ],
         "b": [
@@ -14555,7 +14555,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Cohérence et nombre de solutions avec le théorème Rouché-Capelli"
+            "titolo": "Compatibilité et nombre de solutions par le théorème de Rouché-Capelli"
           }
         ],
         "b": []
@@ -14871,7 +14871,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Compositions, isomorphismes et cartes inverses"
+            "titolo": "Compositions, isomorphismes et applications réciproques"
           }
         ],
         "b": [
@@ -14889,7 +14889,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Compositions, isomorphismes et cartes inverses"
+            "titolo": "Compositions, isomorphismes et applications réciproques"
           }
         ],
         "b": [
@@ -14961,11 +14961,11 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Valeurs propres et espaces propres de 2×2 matrices"
+            "titolo": "Valeurs propres et espaces propres de matrices 2×2"
           },
           {
             "n": 2,
-            "titolo": "Valeurs propres et espaces propres de 3×3 matrices"
+            "titolo": "Valeurs propres et espaces propres de matrices 3×3"
           }
         ],
         "b": [
@@ -15001,11 +15001,11 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Valeurs propres et espaces propres de 2×2 matrices"
+            "titolo": "Valeurs propres et espaces propres de matrices 2×2"
           },
           {
             "n": 2,
-            "titolo": "Valeurs propres et espaces propres de 3×3 matrices"
+            "titolo": "Valeurs propres et espaces propres de matrices 3×3"
           }
         ],
         "b": [
@@ -15026,7 +15026,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Valeurs propres et espaces propres de 3×3 matrices"
+            "titolo": "Valeurs propres et espaces propres de matrices 3×3"
           }
         ],
         "b": [
@@ -15044,7 +15044,7 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Contrôle de la diagonabilité avec le critère de multiplicité"
+            "titolo": "Diagonalisabilité et critère des multiplicités"
           }
         ],
         "b": [
@@ -15066,7 +15066,7 @@
           },
           {
             "n": 6,
-            "titolo": "Puissances des matrices diagonales"
+            "titolo": "Puissances de matrices diagonalisables"
           }
         ],
         "b": [
@@ -15171,7 +15171,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Bases orthonormales avec le processus Gram-Schmidt"
+            "titolo": "Bases orthonormées et procédé de Gram-Schmidt"
           }
         ],
         "b": [
@@ -15269,7 +15269,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "équations paramétriques et cartésiennes des droites"
+            "titolo": "Équations paramétriques et cartésiennes des droites"
           }
         ],
         "b": [
@@ -15313,7 +15313,7 @@
           },
           {
             "n": 7,
-            "titolo": "Distances entre les droites de calage et les droites de la distance minimale"
+            "titolo": "Distances entre droites non coplanaires et perpendiculaires communes"
           }
         ],
         "b": [
@@ -15349,7 +15349,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Distances entre les points, les droites et les avions"
+            "titolo": "Distances entre points, droites et plans"
           }
         ],
         "b": [
@@ -15507,11 +15507,11 @@
         "s": [
           {
             "n": 5,
-            "titolo": "La classification des coniques comme paramètre varie"
+            "titolo": "Classification des coniques en fonction d’un paramètre"
           },
           {
             "n": 6,
-            "titolo": "Dégénérer les coniques et leur division en droites"
+            "titolo": "Coniques dégénérées et décomposition en droites"
           }
         ],
         "b": [
@@ -15533,7 +15533,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Reconnaissant les quadrics"
+            "titolo": "Reconnaissance des quadriques"
           }
         ],
         "b": [
@@ -15554,7 +15554,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Reconnaissant les quadrics"
+            "titolo": "Reconnaissance des quadriques"
           }
         ],
         "b": [
@@ -15596,7 +15596,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Gamme, monotonicité et injection"
+            "titolo": "Ensemble image, monotonie et injectivité"
           }
         ],
         "b": [
@@ -15613,11 +15613,11 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Fonctions inverses et fonctions composites"
+            "titolo": "Fonctions réciproques et fonctions composées"
           },
           {
             "n": 2,
-            "titolo": "Gamme, monotonicité et injection"
+            "titolo": "Ensemble image, monotonie et injectivité"
           }
         ],
         "b": [
@@ -15635,7 +15635,7 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Lignes et fonctions linéaires"
+            "titolo": "Droites et fonctions linéaires"
           }
         ],
         "b": [
@@ -15671,7 +15671,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "équations et inégalités exponentielles et logarithmiques"
+            "titolo": "Équations et inégalités exponentielles et logarithmiques"
           }
         ],
         "b": [
@@ -15707,7 +15707,7 @@
         "s": [
           {
             "n": 8,
-            "titolo": "Point de seuil et coût moyen"
+            "titolo": "Seuil de rentabilité et coût moyen"
           }
         ],
         "b": [
@@ -15727,7 +15727,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Termes de suite, monotonicité et limitedness"
+            "titolo": "Termes, monotonie et caractère borné des suites"
           }
         ],
         "b": [
@@ -15820,7 +15820,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Condition nécessaire et séries télescopage"
+            "titolo": "Condition nécessaire de convergence et séries télescopiques"
           }
         ],
         "b": [
@@ -15837,7 +15837,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Série géométrique et décimales répétées"
+            "titolo": "Séries géométriques et développements décimaux périodiques"
           },
           {
             "n": 7,
@@ -16016,7 +16016,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Théorème de Bolzano, bisection et théorème de valeur extrême"
+            "titolo": "Théorème de Bolzano, dichotomie et théorème des bornes atteintes"
           }
         ],
         "b": [
@@ -16036,7 +16036,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Dérivées de la définition et droites tangentes"
+            "titolo": "Dérivées à partir de la définition et droites tangentes"
           }
         ],
         "b": [
@@ -16058,11 +16058,11 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Dérivées de la définition et droites tangentes"
+            "titolo": "Dérivées à partir de la définition et droites tangentes"
           },
           {
             "n": 8,
-            "titolo": "Approximativements linéaires et différentiel"
+            "titolo": "Approximations linéaires et différentielles"
           }
         ],
         "b": [
@@ -16084,7 +16084,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Produits dérivées des produits et quotients"
+            "titolo": "Dérivées de produits et de quotients"
           }
         ],
         "b": [
@@ -16102,7 +16102,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Dérivées des fonctions composites"
+            "titolo": "Dérivées de fonctions composées"
           }
         ],
         "b": [
@@ -16196,7 +16196,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Extrema local utilisant le première dérivée"
+            "titolo": "Extrema locaux et critère de la dérivée première"
           }
         ],
         "b": [
@@ -16244,11 +16244,11 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Esquisse des fonctions rationnelles"
+            "titolo": "Étude de fonctions rationnelles"
           },
           {
             "n": 4,
-            "titolo": "Esquisser des fonctions exponentielles"
+            "titolo": "Étude de fonctions exponentielles"
           }
         ],
         "b": [
@@ -16266,7 +16266,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Maxima absolu et minima à intervalles fermés"
+            "titolo": "Maxima et minima absolus sur des intervalles fermés"
           }
         ],
         "b": [
@@ -16382,7 +16382,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Les intégrales de la définition et le théorème fondamental du calcul"
+            "titolo": "Intégrales définies et théorème fondamental de l’analyse"
           }
         ],
         "b": [
@@ -16399,7 +16399,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Les intégrales de la définition et le théorème fondamental du calcul"
+            "titolo": "Intégrales définies et théorème fondamental de l’analyse"
           }
         ],
         "b": [
@@ -16547,7 +16547,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Les rentes ordinaires et les rentes dues"
+            "titolo": "Rentes à terme échu et à terme à échoir"
           },
           {
             "n": 6,
@@ -16626,7 +16626,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Déterminants informatiques"
+            "titolo": "Calcul de déterminants"
           }
         ],
         "b": []
@@ -16810,7 +16810,7 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Deuxièmes dérivées partiels et matrices hessiennes"
+            "titolo": "Dérivées partielles secondes et matrices hessiennes"
           }
         ],
         "b": [
@@ -16892,11 +16892,11 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Points fixes et test hessien"
+            "titolo": "Points stationnaires et critère de la hessienne"
           },
           {
             "n": 4,
-            "titolo": "Points fixes de fonctions avec exponentielles et logarithmes"
+            "titolo": "Points stationnaires de fonctions avec exponentielles et logarithmes"
           }
         ],
         "b": [
@@ -16914,11 +16914,11 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Points fixes et test hessien"
+            "titolo": "Points stationnaires et critère de la hessienne"
           },
           {
             "n": 4,
-            "titolo": "Points fixes de fonctions avec exponentielles et logarithmes"
+            "titolo": "Points stationnaires de fonctions avec exponentielles et logarithmes"
           }
         ],
         "b": [
@@ -16940,7 +16940,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Points fixes avec zéro déterminant hessien"
+            "titolo": "Points stationnaires à déterminant hessien nul"
           }
         ],
         "b": [
@@ -16957,7 +16957,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Maxima absolu et minima sur ensembles fermés et bornés"
+            "titolo": "Maxima et minima absolus sur des ensembles fermés et bornés"
           }
         ],
         "b": [
@@ -16975,7 +16975,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Extreme contraint avec la méthode de substitution"
+            "titolo": "Extrema sous contrainte par substitution"
           }
         ],
         "b": [
@@ -16992,7 +16992,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Extrema contraint avec multiplicateurs Lagrange"
+            "titolo": "Extrema sous contrainte et multiplicateurs de Lagrange"
           }
         ],
         "b": [
@@ -17054,7 +17054,12 @@
             "titolo": "Connecteurs logiques"
           }
         ],
-        "s": [],
+        "s": [
+          {
+            "n": 5,
+            "titolo": "Tableaux de vérité et équivalences logiques"
+          }
+        ],
         "b": []
       },
       {
@@ -17070,7 +17075,9 @@
             "titolo": "Négations de propositions avec des quantificateurs"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logica#0"
+        ]
       },
       {
         "t": [
@@ -17082,10 +17089,12 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Contraposées et inverses des implications"
+            "titolo": "Contraposées et réciproques d’implications"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logica#0"
+        ]
       },
       {
         "t": [
@@ -17100,7 +17109,9 @@
             "titolo": "Conditions nécessaires et suffisantes"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logica#2"
+        ]
       },
       {
         "t": [
@@ -17115,7 +17126,9 @@
             "titolo": "Négations de propositions avec des quantificateurs"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logica#1"
+        ]
       },
       {
         "t": [
@@ -17127,10 +17140,12 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Preuves de contradiction"
+            "titolo": "Démonstrations par l’absurde"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logica#2"
+        ]
       }
     ],
     "precorso/potenze-e-radici": [
@@ -17158,11 +17173,17 @@
         ],
         "s": [
           {
+            "n": 5,
+            "titolo": "Expressions contenant des puissances à exposants rationnels"
+          },
+          {
             "n": 1,
             "titolo": "Simplifications avec les propriétés des puissances"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
       },
       {
         "t": [
@@ -17174,10 +17195,12 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Simplifications et conditions d’existence avec racines"
+            "titolo": "Simplification de radicaux et conditions d’existence"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
       },
       {
         "t": [
@@ -17192,7 +17215,9 @@
             "titolo": "Rationalisations"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#2"
+        ]
       },
       {
         "t": [
@@ -17204,10 +17229,12 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Comparaison et commande des puissances et des racines"
+            "titolo": "Comparaison et classement de puissances et de racines"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#1"
+        ]
       },
       {
         "t": [
@@ -17218,8 +17245,12 @@
         ],
         "s": [
           {
+            "n": 6,
+            "titolo": "Radicaux avec des variables et valeur absolue"
+          },
+          {
             "n": 2,
-            "titolo": "Simplifications et conditions d’existence avec racines"
+            "titolo": "Simplification de radicaux et conditions d’existence"
           }
         ],
         "b": []
@@ -17236,10 +17267,12 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Produits spéciaux et factorisation"
+            "titolo": "Identités remarquables et mise en facteur"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
       },
       {
         "t": [
@@ -17249,7 +17282,9 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#0"
+        ]
       },
       {
         "t": [
@@ -17261,10 +17296,12 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Division longue polynomiale"
+            "titolo": "Division euclidienne de polynômes par l’algorithme de division"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#1"
+        ]
       },
       {
         "t": [
@@ -17280,10 +17317,12 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Ruffini et le reste théorème"
+            "titolo": "Règle de Ruffini et théorème du reste"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#2"
+        ]
       },
       {
         "t": [
@@ -17295,10 +17334,12 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Produits spéciaux et factorisation"
+            "titolo": "Identités remarquables et mise en facteur"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#0"
+        ]
       },
       {
         "t": [
@@ -17310,10 +17351,12 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Facturations par regroupement et trinômes spéciaux"
+            "titolo": "Factorisation par regroupement et trinômes particuliers"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#0"
+        ]
       },
       {
         "t": [
@@ -17325,10 +17368,12 @@
         "s": [
           {
             "n": 4,
-            "titolo": "factorisations complètes des polynômes cubiques et quartiques"
+            "titolo": "Factorisation complète de polynômes du troisième et du quatrième degré"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#3"
+        ]
       }
     ],
     "precorso/equazioni-polinomiali": [
@@ -17355,7 +17400,10 @@
             "titolo": "Équations du second degré"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#0",
+          "precorso/potenze-e-radici#2"
+        ]
       },
       {
         "t": [
@@ -17370,7 +17418,10 @@
             "titolo": "Équations de degré supérieur"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#5",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -17389,7 +17440,9 @@
             "titolo": "Systèmes d’inéquations"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
       },
       {
         "t": [
@@ -17404,7 +17457,9 @@
             "titolo": "Inéquations du second degré"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -17416,10 +17471,13 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Inégalités de degré supérieur avec la table des signes"
+            "titolo": "Inéquations de degré supérieur et tableau de signes"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#5",
+          "precorso/equazioni-polinomiali#4"
+        ]
       },
       {
         "t": [
@@ -17435,14 +17493,17 @@
         "s": [
           {
             "n": 7,
-            "titolo": "équations et inégalités rationnelles"
+            "titolo": "Équations et inéquations rationnelles"
           },
           {
             "n": 5,
             "titolo": "Inéquations rationnelles"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#5",
+          "precorso/polinomi#5"
+        ]
       }
     ],
     "precorso/valore-assoluto": [
@@ -17458,7 +17519,9 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#5"
+        ]
       },
       {
         "t": [
@@ -17473,7 +17536,10 @@
             "titolo": "Équations de la forme |A| = k et |A| = |B|"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#0",
+          "precorso/equazioni-polinomiali#0"
+        ]
       },
       {
         "t": [
@@ -17488,7 +17554,10 @@
             "titolo": "Équations de la forme |A| = B"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#1",
+          "precorso/equazioni-polinomiali#3"
+        ]
       },
       {
         "t": [
@@ -17503,7 +17572,10 @@
             "titolo": "Équations de la forme |A| = k et |A| = |B|"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#1",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -17526,7 +17598,10 @@
             "titolo": "Inéquations de la forme |A| > k et inéquations avec une expression dans le membre de droite"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#0",
+          "precorso/equazioni-polinomiali#3"
+        ]
       },
       {
         "t": [
@@ -17541,7 +17616,10 @@
             "titolo": "Inéquations de la forme |A| > k et inéquations avec une expression dans le membre de droite"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#4",
+          "precorso/equazioni-polinomiali#3"
+        ]
       },
       {
         "t": [
@@ -17553,10 +17631,13 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Équations et inégalités avec deux valeurs absolues"
+            "titolo": "Équations et inéquations à deux valeurs absolues"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#0",
+          "precorso/equazioni-polinomiali#3"
+        ]
       }
     ],
     "precorso/irrazionali": [
@@ -17568,7 +17649,10 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#4",
+          "precorso/equazioni-polinomiali#6"
+        ]
       },
       {
         "t": [
@@ -17578,7 +17662,9 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/valore-assoluto#0"
+        ]
       },
       {
         "t": [
@@ -17593,7 +17679,10 @@
             "titolo": "Équations de la forme √A = B"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/irrazionali#0",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -17605,10 +17694,13 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Équations à deux racines"
+            "titolo": "Équations à deux radicaux"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/irrazionali#2",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -17620,10 +17712,13 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Inégalités de la forme √A < B"
+            "titolo": "Inéquations de la forme √A < B"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/irrazionali#0",
+          "precorso/equazioni-polinomiali#4"
+        ]
       },
       {
         "t": [
@@ -17635,10 +17730,13 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Inégalités de la forme √A > B"
+            "titolo": "Inéquations de la forme √A > B"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/irrazionali#0",
+          "precorso/equazioni-polinomiali#4"
+        ]
       },
       {
         "t": [
@@ -17648,7 +17746,9 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/irrazionali#0"
+        ]
       },
       {
         "t": [
@@ -17660,10 +17760,12 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Équations et inégalités avec les racines cubes et les racines mixtes"
+            "titolo": "Équations et inéquations avec des racines cubiques ou d’indices différents"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#2"
+        ]
       }
     ],
     "precorso/esponenziali": [
@@ -17675,7 +17777,10 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#0",
+          "precorso/potenze-e-radici#1"
+        ]
       },
       {
         "t": [
@@ -17685,7 +17790,9 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#4"
+        ]
       },
       {
         "t": [
@@ -17700,7 +17807,10 @@
             "titolo": "Équations exponentielles de même base"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/esponenziali#0",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -17712,10 +17822,13 @@
         "s": [
           {
             "n": 2,
-            "titolo": "équations exponentielles résolues avec le logarithme"
+            "titolo": "Résolution d’équations exponentielles à l’aide du logarithme"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#1",
+          "precorso/esponenziali#0"
+        ]
       },
       {
         "t": [
@@ -17727,10 +17840,13 @@
         "s": [
           {
             "n": 3,
-            "titolo": "équations exponentielles avec substitution"
+            "titolo": "Équations exponentielles par changement de variable"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/esponenziali#2",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -17742,10 +17858,13 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Inégalités apparentes avec base supérieure à 1 et avec base inférieure à 1"
+            "titolo": "Inéquations exponentielles de base supérieure ou inférieure à 1"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/esponenziali#1",
+          "precorso/equazioni-polinomiali#3"
+        ]
       },
       {
         "t": [
@@ -17757,10 +17876,13 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Inégalités apparentes avec substitution"
+            "titolo": "Inéquations exponentielles par changement de variable"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/esponenziali#5",
+          "precorso/equazioni-polinomiali#4"
+        ]
       }
     ],
     "precorso/logaritmiche": [
@@ -17772,7 +17894,9 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/potenze-e-radici#1"
+        ]
       },
       {
         "t": [
@@ -17782,7 +17906,10 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#0",
+          "precorso/potenze-e-radici#0"
+        ]
       },
       {
         "t": [
@@ -17795,8 +17922,16 @@
             "titolo": "Conditions de définition"
           }
         ],
-        "s": [],
-        "b": []
+        "s": [
+          {
+            "n": 8,
+            "titolo": "Domaines de définition de fonctions contenant des logarithmes"
+          }
+        ],
+        "b": [
+          "precorso/logaritmiche#0",
+          "precorso/equazioni-polinomiali#4"
+        ]
       },
       {
         "t": [
@@ -17808,10 +17943,13 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Équations avec logarithme égal à un nombre"
+            "titolo": "Équations où un logarithme est égal à un nombre"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#0",
+          "precorso/equazioni-polinomiali#0"
+        ]
       },
       {
         "t": [
@@ -17823,14 +17961,17 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Équations avec les propriétés des logarithmes et avec substitution"
+            "titolo": "Équations résolues à l’aide des propriétés des logarithmes et par substitution"
           },
           {
             "n": 1,
             "titolo": "Équations avec un logarithme de chaque côté"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#1",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -17842,10 +17983,13 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Équations avec les propriétés des logarithmes et avec substitution"
+            "titolo": "Équations résolues à l’aide des propriétés des logarithmes et par substitution"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#3",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -17857,14 +18001,17 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Inégalités logarithmiques avec une base supérieure à 1"
+            "titolo": "Inéquations logarithmiques de base supérieure à 1"
           },
           {
             "n": 5,
-            "titolo": "Inégalités logarithmiques avec base entre 0 et 1"
+            "titolo": "Inéquations logarithmiques de base comprise entre 0 et 1"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/logaritmiche#2",
+          "precorso/equazioni-polinomiali#3"
+        ]
       }
     ],
     "precorso/goniometriche": [
@@ -17886,7 +18033,10 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/goniometriche#0",
+          "precorso/polinomi#0"
+        ]
       },
       {
         "t": [
@@ -17896,7 +18046,9 @@
           }
         ],
         "s": [],
-        "b": []
+        "b": [
+          "precorso/goniometriche#0"
+        ]
       },
       {
         "t": [
@@ -17908,10 +18060,12 @@
         "s": [
           {
             "n": 1,
-            "titolo": "équations trigonométriques élémentaires"
+            "titolo": "Équations trigonométriques élémentaires"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/goniometriche#0"
+        ]
       },
       {
         "t": [
@@ -17926,7 +18080,10 @@
             "titolo": "Équations réductibles aux équations élémentaires"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/goniometriche#1",
+          "precorso/polinomi#5"
+        ]
       },
       {
         "t": [
@@ -17941,7 +18098,10 @@
             "titolo": "Équations du second degré en sinus ou en cosinus"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/goniometriche#3",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -17956,7 +18116,10 @@
             "titolo": "Équations homogènes et équations linéaires"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/goniometriche#3",
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -17971,7 +18134,10 @@
             "titolo": "Inéquations trigonométriques élémentaires"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/goniometriche#3",
+          "precorso/equazioni-polinomiali#4"
+        ]
       }
     ],
     "precorso/geometria-analitica": [
@@ -17982,8 +18148,15 @@
             "titolo": "Le plan cartésien"
           }
         ],
-        "s": [],
-        "b": []
+        "s": [
+          {
+            "n": 7,
+            "titolo": "Droites, cercles et paraboles dans des conditions données"
+          }
+        ],
+        "b": [
+          "precorso/potenze-e-radici#2"
+        ]
       },
       {
         "t": [
@@ -17995,10 +18168,12 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Droites à travers deux points, droites parallèles et perpendiculaires"
+            "titolo": "Droites passant par deux points, parallèles et perpendiculaires"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#0"
+        ]
       },
       {
         "t": [
@@ -18010,10 +18185,12 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Droites à travers deux points, droites parallèles et perpendiculaires"
+            "titolo": "Droites passant par deux points, parallèles et perpendiculaires"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/geometria-analitica#1"
+        ]
       },
       {
         "t": [
@@ -18022,8 +18199,16 @@
             "titolo": "La droite"
           }
         ],
-        "s": [],
-        "b": []
+        "s": [
+          {
+            "n": 6,
+            "titolo": "Droites sécantes et tangentes à un cercle"
+          }
+        ],
+        "b": [
+          "precorso/geometria-analitica#1",
+          "precorso/valore-assoluto#0"
+        ]
       },
       {
         "t": [
@@ -18035,10 +18220,12 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Paraboles avec sommet, intersections et graphe"
+            "titolo": "Paraboles, sommet, intersections et représentation graphique"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/equazioni-polinomiali#1"
+        ]
       },
       {
         "t": [
@@ -18050,10 +18237,13 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Cercles et achèvement du carré"
+            "titolo": "Cercles et complétion du carré"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/polinomi#0",
+          "precorso/geometria-analitica#0"
+        ]
       },
       {
         "t": [
@@ -18068,7 +18258,9 @@
             "titolo": "Ellipses et hyperboles sous forme canonique"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/geometria-analitica#5"
+        ]
       },
       {
         "t": [
@@ -18083,7 +18275,9 @@
             "titolo": "Ellipses et hyperboles sous forme canonique"
           }
         ],
-        "b": []
+        "b": [
+          "precorso/geometria-analitica#6"
+        ]
       }
     ],
     "fisica-zero/grandezze-e-unita": [
@@ -18314,7 +18508,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Réarrangement de la surface et des formules de masse volumique"
+            "titolo": "Formules inverses pour les aires et les masses volumiques"
           }
         ],
         "b": [
@@ -19133,7 +19327,7 @@
           },
           {
             "n": 5,
-            "titolo": "Pression sur le fond et les niveaux des récipientx de communication"
+            "titolo": "Comparaison des pressions au fond des récipients et vases communicants"
           }
         ],
         "b": [
@@ -19151,7 +19345,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Pression sur le fond et les niveaux des récipientx de communication"
+            "titolo": "Comparaison des pressions au fond des récipients et vases communicants"
           }
         ],
         "b": []
@@ -19201,7 +19395,7 @@
         "s": [
           {
             "n": 8,
-            "titolo": "Volume et flottation immergés"
+            "titolo": "Volumes immergés et flottabilité"
           },
           {
             "n": 7,
@@ -19370,7 +19564,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Soldes des charges électriques"
+            "titolo": "Bilans de charge électrique"
           }
         ],
         "b": [
@@ -19451,11 +19645,11 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Résisteurs connectés en série"
+            "titolo": "Résistances en série"
           },
           {
             "n": 7,
-            "titolo": "Circuits parallèles de série"
+            "titolo": "Circuits mixtes série-parallèle"
           }
         ],
         "b": [
@@ -19472,11 +19666,11 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Résistants connectés en parallèle"
+            "titolo": "Résistances en parallèle"
           },
           {
             "n": 7,
-            "titolo": "Circuits parallèles de série"
+            "titolo": "Circuits mixtes série-parallèle"
           }
         ],
         "b": [
@@ -20281,7 +20475,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "poutres en L et portiques de portails à corps unique"
+            "titolo": "Poutres coudées et portiques monoblocs"
           },
           {
             "n": 6,
@@ -20479,7 +20673,7 @@
           },
           {
             "n": 4,
-            "titolo": "Des treillis de poutre en console"
+            "titolo": "Poutres en treillis en porte-à-faux"
           }
         ],
         "b": [
@@ -20940,7 +21134,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Réactions de poutres sur deux appuis et surplombées"
+            "titolo": "Réactions d’appui des poutres sur appuis simples et des poutres à porte-à-faux"
           }
         ],
         "b": [
@@ -20958,7 +21152,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Réactions de poutres sur deux appuis et surplombées"
+            "titolo": "Réactions d’appui des poutres sur appuis simples et des poutres à porte-à-faux"
           }
         ],
         "b": [
@@ -21000,7 +21194,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Réactions de poutres sur deux appuis et surplombées"
+            "titolo": "Réactions d’appui des poutres sur appuis simples et des poutres à porte-à-faux"
           },
           {
             "n": 5,
@@ -21607,7 +21801,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Mouvements d’avion en coordonnées polaires et vitesse aréolaire"
+            "titolo": "Mouvements plans en coordonnées polaires et vitesse aréolaire"
           }
         ],
         "b": [
@@ -21674,7 +21868,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Accélération de la coriolis et composition des accélérations"
+            "titolo": "Accélération de Coriolis et composition des accélérations"
           }
         ],
         "b": [
@@ -21935,7 +22129,7 @@
           },
           {
             "n": 3,
-            "titolo": "Points limités à des courbes et des surfaces lisses"
+            "titolo": "Points matériels contraints à se déplacer sur des courbes et des surfaces lisses"
           }
         ],
         "b": [
@@ -21992,7 +22186,7 @@
           },
           {
             "n": 3,
-            "titolo": "Points limités à des courbes et des surfaces lisses"
+            "titolo": "Points matériels contraints à se déplacer sur des courbes et des surfaces lisses"
           }
         ],
         "b": [
@@ -22292,7 +22486,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Réactions contraignantes au principe des travaux virtuels"
+            "titolo": "Réactions de liaison par le principe des travaux virtuels"
           }
         ],
         "b": [
@@ -22352,7 +22546,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Oscillateurs harmoniques à ressorts ou à ressorts"
+            "titolo": "Oscillateurs harmoniques à un ou plusieurs ressorts"
           }
         ],
         "b": [
@@ -23422,7 +23616,7 @@
         "s": [
           {
             "n": 8,
-            "titolo": "Portiques Poutre en console et axes locaux"
+            "titolo": "Portiques en console et axes locaux"
           }
         ],
         "b": [
@@ -24081,7 +24275,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Les états de contrainte et les principaux contrainte"
+            "titolo": "États plans de contrainte et contraintes principales"
           }
         ],
         "b": [
@@ -24132,7 +24326,7 @@
           },
           {
             "n": 3,
-            "titolo": "Les états de contrainte et les principaux contrainte"
+            "titolo": "États plans de contrainte et contraintes principales"
           }
         ],
         "b": [
@@ -24366,7 +24560,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Réactions d’appui dans les poutres en console à propped"
+            "titolo": "Réactions d’appui des poutres encastrées et étayées"
           }
         ],
         "b": [
@@ -24405,7 +24599,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Réactions d’appui dans les poutres en console à propped"
+            "titolo": "Réactions d’appui des poutres encastrées et étayées"
           }
         ],
         "b": [
@@ -25659,7 +25853,7 @@
           },
           {
             "n": 6,
-            "titolo": "Forces sur les diffuseurs et les dilatations de tuyaux"
+            "titolo": "Poussées sur les diffuseurs et les élargissements de section"
           }
         ],
         "b": [
@@ -25695,7 +25889,7 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Forces sur les virages et les vérins de déflecteur à 180°"
+            "titolo": "Poussées sur les coudes à 180° et les aubes déflectrices"
           }
         ],
         "b": [
@@ -25864,7 +26058,7 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Dilatations et contractions soudaines"
+            "titolo": "Élargissement brusque et rétrécissement brusque"
           },
           {
             "n": 3,
@@ -26145,7 +26339,7 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Tuyaux à retrait uniforme"
+            "titolo": "Conduites à débit uniformément réparti sur leur longueur"
           }
         ],
         "b": [
@@ -27877,7 +28071,7 @@
         "s": [
           {
             "n": 3,
-            "titolo": "Paires et régions ordonnées d’un diagramme"
+            "titolo": "Couples et régions d’un diagramme"
           }
         ],
         "b": []
@@ -28053,7 +28247,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Zones de figures aériennes"
+            "titolo": "Aires de figures planes"
           }
         ],
         "b": [
@@ -28070,7 +28264,7 @@
         "s": [
           {
             "n": 6,
-            "titolo": "Parallèle, perpendiculaire et entrelacée..."
+            "titolo": "Droites parallèles, perpendiculaires et intersections avec les axes"
           }
         ],
         "b": [
@@ -28088,7 +28282,7 @@
         "s": [
           {
             "n": 7,
-            "titolo": "Secants et tangents aux coniques"
+            "titolo": "Sécantes et tangentes aux coniques"
           }
         ],
         "b": [
@@ -28141,7 +28335,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Commandes et permutations"
+            "titolo": "Ordres et permutations"
           }
         ],
         "b": [
@@ -28246,7 +28440,7 @@
         "s": [
           {
             "n": 8,
-            "titolo": "Centre, propagation et transformations"
+            "titolo": "Tendance centrale, dispersion et transformations"
           }
         ],
         "b": [
@@ -28400,7 +28594,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Rubriques et conversions unitaires"
+            "titolo": "En-têtes et conversions d’unités"
           }
         ],
         "b": [
@@ -28522,7 +28716,7 @@
         "s": [
           {
             "n": 8,
-            "titolo": "Seuils entiers et créances définitives"
+            "titolo": "Seuils entiers et affirmations certaines"
           }
         ],
         "b": [
@@ -28541,7 +28735,7 @@
         "s": [
           {
             "n": 1,
-            "titolo": "Incidences et cas éventuels"
+            "titolo": "Implications et cas possibles"
           }
         ],
         "b": []
@@ -28556,7 +28750,7 @@
         "s": [
           {
             "n": 2,
-            "titolo": "Quantités et inclusions"
+            "titolo": "Quantificateurs et inclusions"
           }
         ],
         "b": [
@@ -28592,7 +28786,7 @@
         "s": [
           {
             "n": 4,
-            "titolo": "Contraintes de commande et d’attribution"
+            "titolo": "Contraintes d’ordre et d’affectation"
           }
         ],
         "b": []
@@ -28607,7 +28801,7 @@
         "s": [
           {
             "n": 5,
-            "titolo": "Exceptions et dates d’entrée en vigueur"
+            "titolo": "Règles avec exceptions et échéances"
           }
         ],
         "b": [
