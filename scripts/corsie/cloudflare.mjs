@@ -149,5 +149,8 @@ export async function leggiModulo(file) {
   const dati = readFileSync(file);
   const limite = dati.subarray(0, 200).toString('latin1').match(/^--([^\r\n]+)/)?.[1];
   if (!limite) throw new Error(`Pacchetto del programma non riconosciuto: ${file}`);
-  return new Response(dati, { headers: { 'Content-Type': `multipart/form-data; boundary=${limite}` } }).formData();
+  const modulo = await new Response(dati, { headers: { 'Content-Type': `multipart/form-data; boundary=${limite}` } }).formData();
+  // wrangler non carica la mappa dei sorgenti (25 MB): serve solo per le prove in locale.
+  for (const k of [...modulo.keys()]) if (k.endsWith('.map')) modulo.delete(k);
+  return modulo;
 }

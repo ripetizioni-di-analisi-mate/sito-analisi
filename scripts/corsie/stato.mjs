@@ -2,6 +2,7 @@
 // delle corsie veloci, in refs/corsie/stato. refs/corsie/lucchetto impedisce a due pubblicazioni di sovrapporsi.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
@@ -30,7 +31,7 @@ function scriviRef(ref, prima, file, contenuto) {
   const blob = gitCon(contenuto, 'hash-object', '-w', '--stdin');
   const albero = gitCon(`100644 blob ${blob}\t${file}\n`, 'mktree');
   const commit = git('commit-tree', albero, '-m', file);
-  git('push', '--no-verify', '-q', `--force-with-lease=${ref}:${prima === ZERO ? '' : prima}`, 'origin', `+${commit}:${ref}`);
+  git('push', '--no-verify', '-q', `--force-with-lease=${ref}:${prima === ZERO ? '' : prima}`, 'origin', `${commit}:${ref}`);
   return commit;
 }
 function leggiRef(ref, file) {
@@ -44,7 +45,7 @@ export async function conLucchetto(lavoro, massimo = 8 * 60_000) {
   const inizio = Date.now();
   let mio;
   for (;;) {
-    try { mio = scriviRef(LUCCHETTO, ZERO, 'lucchetto.json', JSON.stringify({ run: process.env.GITHUB_RUN_ID, quando: Date.now() })); break; } catch { /* occupato */ }
+    try { mio = scriviRef(LUCCHETTO, ZERO, 'lucchetto.json', JSON.stringify({ run: process.env.GITHUB_RUN_ID, quando: Date.now(), firma: randomUUID() })); break; } catch { /* occupato */ }
     const altro = (() => { try { return leggiRef(LUCCHETTO, 'lucchetto.json'); } catch { return null; } })();
     // Una pubblicazione interrotta a metà non deve bloccare le altre per sempre.
     if (altro && Date.now() - altro.dati.quando > 10 * 60_000) {
