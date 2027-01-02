@@ -11,6 +11,7 @@ import blake3 from 'blake3-wasm';
 import mime from 'mime';
 
 const API = process.env.CLOUDFLARE_API_BASE || 'https://api.cloudflare.com/client/v4';
+const ATTESA_GUASTO = Number(process.env.CORSIE_ATTESA_GUASTO) || 20_000;
 const MASSIMO_FILE = 25 * 1024 * 1024;
 export const attesa = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
@@ -76,9 +77,10 @@ export function cloudflare({ conto = process.env.CLOUDFLARE_ACCOUNT_ID, chiave =
     const quanti = singoli ? Math.max(1, Math.floor(Number(diretto.edge_kv_upload_concurrency)) || 20) : contemporanei;
     const totale = gruppi.reduce((n, g) => n + g.length, 0);
     const tipo = (p) => { const t = mime.getType(p); return !t ? 'application/null' : t.startsWith('text/') ? `${t}; charset=utf-8` : t; };
-    let jwt = '', k = 0, fatti = 0, detto = Date.now();
+    // Se Cloudflare si inceppa (errori 500, permesso scaduto) il giro si chiude qui e il prossimo riparte da ciò che manca.
+    let jwt = '', k = 0, fatti = 0, detto = Date.now(), guasto = null;
     await Promise.all(Array.from({ length: Math.min(quanti, gruppi.length) }, async () => {
-      while (k < gruppi.length) {
+      while (k < gruppi.length && !guasto) try {
         const gruppo = gruppi[k++].map((h) => { const p = perImpronta.get(h); return { h, dati: leggi(p), tipo: tipo(p) }; });
         const r = singoli
           ? await chiama(`${base}/assets/upload/${gruppo[0].h}`, { method: 'POST', autorizzazione: sessione.jwt, headers: { 'Content-Type': gruppo[0].tipo }, corpo: gruppo[0].dati })
@@ -90,8 +92,12 @@ export function cloudflare({ conto = process.env.CLOUDFLARE_ACCOUNT_ID, chiave =
         if (r?.jwt) jwt = r.jwt;
         fatti += gruppo.length;
         if (Date.now() - detto > 30_000) { detto = Date.now(); console.log(`  caricati ${fatti} di ${totale}`); }
+      } catch (e) {
+        if (e.stato && e.stato !== 401 && e.stato < 429) throw e; // richiesta sbagliata: riprovare non serve
+        guasto ??= e;
       }
     }));
+    if (guasto) { console.log(`  interrotto dopo ${fatti} file di ${totale} (${guasto.message.slice(0, 140)}): riprendo fra 20 s`); await attesa(ATTESA_GUASTO); return ''; }
     if (!jwt) throw new Error('Caricamento senza conferma finale');
     console.log(`  caricati ${fatti} file in ${((Date.now() - inizio) / 1000).toFixed(1)} s`);
     return jwt;
@@ -103,7 +109,7 @@ export function cloudflare({ conto = process.env.CLOUDFLARE_ACCOUNT_ID, chiave =
     // `recupera(percorsi)` prepara un lettore per quelli che qui non ci sono.
     // Dopo un caricamento grande Cloudflare può perdere una parte dei file senza segnalarlo (02/01/2027: 28.987 caricati,
     // 9.683 ancora mancanti al controllo, poi 3.324): si ripete finché non ne manca più nessuno.
-    async caricaFile(file, leggi, { contemporanei = 6, recupera, giri = 8 } = {}) {
+    async caricaFile(file, leggi, { contemporanei = 4, recupera, giri = 12 } = {}) {
       const manifest = Object.fromEntries(Object.entries(file).map(([p, [hash, size]]) => [p, { hash, size }]));
       const perImpronta = new Map(Object.entries(file).map(([p, [h]]) => [h, p]));
       // Si carica solo un contenuto che corrisponde all'impronta dichiarata: qui può esserci una versione più vecchia dello stesso file.
@@ -130,7 +136,7 @@ export function cloudflare({ conto = process.env.CLOUDFLARE_ACCOUNT_ID, chiave =
         caricati += chiesti.length;
       }
       // Pochi file richiesti ogni volta non sono una perdita: l'ultimo caricamento è confermato e basta.
-      if (chiesti.length <= 50) return { jwt, caricati };
+      if (jwt && chiesti.length <= 50) return { jwt, caricati };
       throw new Error(`Dopo ${giri} giri a Cloudflare mancano ancora ${chiesti.length} file: non pubblico`);
     },
     // Mette online il programma (Worker). Con jwt usa i file appena dichiarati, senza jwt tiene quelli già online
