@@ -10,5 +10,5 @@ salvaStato({ prova: 1 }, prima?._ref); const s = statoBreve(); assert.equal(s.pr
 salvaStato({ ...s, prova: 2 }); assert.equal(statoBreve().prova, 2);
 assert.throws(() => salvaStato({ ...s, prova: 3 })); console.log('stato ok: una scrittura vecchia viene rifiutata');
 const sha = git('rev-parse', 'HEAD'); console.log('ordine', ordine(sha));
-console.log('cambiati da 41d588026:', cambiatiFra('41d588026', sha).length);
+console.log('cambiati da 41d588026:', cambiatiFra('41d588026d3249ca3ac23a1b3ea865e5a1c09447', sha).length);
 git('push', '-q', 'origin', `:refs/corsie/stato-${process.env.CORSIE_PROVA}`);

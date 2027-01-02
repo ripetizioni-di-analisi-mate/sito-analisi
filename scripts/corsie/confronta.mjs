@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { fileDi } from './cloudflare.mjs';
 const [a, b] = process.argv.slice(2);
 const pulisci = (h) => h.replace(/\b(cursore|fg|fi|g|s|v)\d+(?:k[0-9a-f]{7})?(?=["')\s-])/g, '$1N').replace(/\/risorse\/([\w@-]+?)[._-][\w-]{8}\.(js|css)/g, '/risorse/$1.$2').replace(/data-astro-cid-\w+/g, '')
-  .replace(/<meta (?:property="article:modified_time"|name="last-modified") content="[^"]*">/g, '').replace(/"dateModified":"[^"]*",?/g, '');
+  .replace(/<meta (?:property="article:modified_time"|name="last-modified") content="[^"]*">/g, '').replace(/,?"dateModified":"[^"]*"/g, '');
 let uguali = 0, assenti = 0; const diverse = [];
 for (const f of fileDi(b)) {
   if (!f.endsWith('.html')) continue;
