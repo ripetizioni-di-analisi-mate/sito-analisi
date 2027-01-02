@@ -70,47 +70,68 @@ export function cloudflare({ conto = process.env.CLOUDFLARE_ACCOUNT_ID, chiave =
   }
   const segno = (jwt) => { try { return JSON.parse(Buffer.from(jwt.split('.')[1], 'base64').toString()); } catch { return {}; } };
 
+  async function carica(sessione, perImpronta, leggi, contemporanei, inizio) {
+    const diretto = segno(sessione.jwt), singoli = diretto.wrangler_single_asset_uploads === true;
+    const gruppi = singoli ? sessione.buckets.flat().map((h) => [h]) : sessione.buckets;
+    const quanti = singoli ? Math.max(1, Math.floor(Number(diretto.edge_kv_upload_concurrency)) || 20) : contemporanei;
+    const totale = gruppi.reduce((n, g) => n + g.length, 0);
+    const tipo = (p) => { const t = mime.getType(p); return !t ? 'application/null' : t.startsWith('text/') ? `${t}; charset=utf-8` : t; };
+    let jwt = '', k = 0, fatti = 0, detto = Date.now();
+    await Promise.all(Array.from({ length: Math.min(quanti, gruppi.length) }, async () => {
+      while (k < gruppi.length) {
+        const gruppo = gruppi[k++].map((h) => { const p = perImpronta.get(h); return { h, dati: leggi(p), tipo: tipo(p) }; });
+        const r = singoli
+          ? await chiama(`${base}/assets/upload/${gruppo[0].h}`, { method: 'POST', autorizzazione: sessione.jwt, headers: { 'Content-Type': gruppo[0].tipo }, corpo: gruppo[0].dati })
+          : await chiama(`${base}/assets/upload?base64=true`, { method: 'POST', autorizzazione: sessione.jwt, corpo: () => {
+            const f = new FormData();
+            for (const g of gruppo) f.append(g.h, new File([g.dati.toString('base64')], g.h, { type: g.tipo }), g.h);
+            return f;
+          } });
+        if (r?.jwt) jwt = r.jwt;
+        fatti += gruppo.length;
+        if (Date.now() - detto > 30_000) { detto = Date.now(); console.log(`  caricati ${fatti} di ${totale}`); }
+      }
+    }));
+    if (!jwt) throw new Error('Caricamento senza conferma finale');
+    console.log(`  caricati ${fatti} file in ${((Date.now() - inizio) / 1000).toFixed(1)} s`);
+    return jwt;
+  }
+
   return {
     chiama, base,
-    // Dichiara l'elenco completo e carica solo i file che Cloudflare non ha. `leggi(percorso)` restituisce il file locale.
-    async caricaFile(file, leggi, contemporanei = 6) {
-      const inizio = Date.now();
+    // Dichiara l'elenco completo e carica solo i file che Cloudflare non ha. `leggi(percorso)` restituisce il file locale,
+    // `recupera(percorsi)` prepara un lettore per quelli che qui non ci sono.
+    // Dopo un caricamento grande Cloudflare può perdere una parte dei file senza segnalarlo (02/01/2027: 28.987 caricati,
+    // 9.683 ancora mancanti al controllo, poi 3.324): si ripete finché non ne manca più nessuno.
+    async caricaFile(file, leggi, { contemporanei = 6, recupera, giri = 8 } = {}) {
       const manifest = Object.fromEntries(Object.entries(file).map(([p, [hash, size]]) => [p, { hash, size }]));
-      const sessione = await chiama(`${base}/scripts/${nome}/assets-upload-session`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, corpo: JSON.stringify({ manifest }) });
-      const daCaricare = (sessione.buckets ?? []).flat().length;
-      console.log(`  elenco di ${Object.keys(file).length} file accettato in ${((Date.now() - inizio) / 1000).toFixed(1)} s, da caricare ${daCaricare}`);
-      if (!daCaricare) { if (!sessione.jwt) throw new Error('Cloudflare non ha dato il permesso di completare'); return { jwt: sessione.jwt, caricati: 0 }; }
       const perImpronta = new Map(Object.entries(file).map(([p, [h]]) => [h, p]));
-      const diretto = segno(sessione.jwt);
-      const singoli = diretto.wrangler_single_asset_uploads === true;
-      const gruppi = singoli ? sessione.buckets.flat().map((h) => [h]) : sessione.buckets;
-      const quanti = singoli ? Math.max(1, Math.floor(Number(diretto.edge_kv_upload_concurrency)) || 20) : contemporanei;
-      const tipo = (p) => { const t = mime.getType(p); return !t ? 'application/null' : t.startsWith('text/') ? `${t}; charset=utf-8` : t; };
-      let jwt = '', k = 0, fatti = 0, detto = Date.now();
-      await Promise.all(Array.from({ length: Math.min(quanti, gruppi.length) }, async () => {
-        while (k < gruppi.length) {
-          const gruppo = gruppi[k++].map((h) => {
-            const p = perImpronta.get(h);
-            const dati = p && leggi(p);
-            if (!dati) { const e = new Error(`Cloudflare chiede un file che qui non c'è: ${p ?? h}`); e.serveCompleta = true; throw e; }
-            return { h, dati, tipo: tipo(p) };
-          });
-          const r = singoli
-            ? await chiama(`${base}/assets/upload/${gruppo[0].h}`, { method: 'POST', autorizzazione: sessione.jwt, headers: { 'Content-Type': gruppo[0].tipo }, corpo: gruppo[0].dati })
-            : await chiama(`${base}/assets/upload?base64=true`, { method: 'POST', autorizzazione: sessione.jwt, corpo: () => {
-              const f = new FormData();
-              for (const g of gruppo) f.append(g.h, new File([g.dati.toString('base64')], g.h, { type: g.tipo }), g.h);
-              return f;
-            } });
-          if (r?.jwt) jwt = r.jwt;
-          fatti += gruppo.length;
-          if (Date.now() - detto > 15_000) { detto = Date.now(); console.log(`  caricati ${fatti} di ${daCaricare}`); }
+      // Si carica solo un contenuto che corrisponde all'impronta dichiarata: qui può esserci una versione più vecchia dello stesso file.
+      const giusto = (leggi) => (p) => { const d = leggi?.(p); return d && impronta(d, p) === file[p][0] ? d : null; };
+      leggi = giusto(leggi);
+      let caricati = 0, jwt = '', riserva, chiesti = [];
+      for (let giro = 1; giro <= giri; giro++) {
+        const inizio = Date.now();
+        const sessione = await chiama(`${base}/scripts/${nome}/assets-upload-session`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, corpo: JSON.stringify({ manifest }) });
+        chiesti = (sessione.buckets ?? []).flat();
+        console.log(`  elenco di ${Object.keys(file).length} file accettato in ${((Date.now() - inizio) / 1000).toFixed(1)} s, da caricare ${chiesti.length}${giro > 1 ? ` (controllo ${giro - 1})` : ''}`);
+        if (!chiesti.length) {
+          if (!sessione.jwt) throw new Error('Cloudflare non ha dato il permesso di completare');
+          return { jwt: sessione.jwt, caricati };
         }
-      }));
-      if (!jwt) throw new Error('Caricamento senza conferma finale');
-      console.log(`  caricati ${fatti} file in ${((Date.now() - inizio) / 1000).toFixed(1)} s`);
-      return { jwt, caricati: fatti };
+        const assenti = chiesti.map((h) => perImpronta.get(h)).filter((p) => !p || !(leggi(p) ?? riserva?.(p)));
+        if (assenti.length) {
+          if (recupera && !riserva) { console.log(`  ${assenti.length} file non sono qui: li prendo dalla copia completa`); riserva = giusto(await recupera(assenti)); }
+          const ancora = assenti.filter((p) => !p || !riserva?.(p));
+          if (ancora.length) throw Object.assign(new Error(`Cloudflare chiede ${ancora.length} file che non si trovano, per esempio ${ancora[0]}`), { serveCompleta: true });
+        }
+        jwt = await carica(sessione, perImpronta, (p) => leggi(p) ?? riserva?.(p), contemporanei, inizio);
+        caricati += chiesti.length;
+      }
+      // Pochi file richiesti ogni volta non sono una perdita: l'ultimo caricamento è confermato e basta.
+      if (chiesti.length <= 50) return { jwt, caricati };
+      throw new Error(`Dopo ${giri} giri a Cloudflare mancano ancora ${chiesti.length} file: non pubblico`);
     },
     // Mette online il programma (Worker). Con jwt usa i file appena dichiarati, senza jwt tiene quelli già online
     // con le loro impostazioni (keep_assets). `impostazioni` viene da impostazioniFile() in pacchetto.mjs.

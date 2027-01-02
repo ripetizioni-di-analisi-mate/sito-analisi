@@ -81,6 +81,18 @@ async function controllaSito(altre = []) {
   return '';
 }
 
+// Copia dell'intero sito ricostruito (artefatto `sito-completo`): si scarica solo se Cloudflare chiede file che qui non ci sono.
+async function dallaCopia(run, percorsi) {
+  const inizio = Date.now(), dove = '/tmp/copia-completa';
+  rmSync(dove, { recursive: true, force: true }); mkdirSync(join(dove, 'dist'), { recursive: true });
+  try { execFileSync('gh', ['run', 'download', String(run), '-R', process.env.GITHUB_REPOSITORY, '-n', 'sito-completo', '-D', dove], { stdio: 'inherit' }); }
+  catch { return () => null; }
+  writeFileSync(join(dove, 'elenco'), percorsi.filter(Boolean).map((a) => `./${decodeURIComponent(a.slice(1))}`).join('\n'));
+  try { execFileSync('tar', ['-I', 'zstd', '-xf', join(dove, 'sito.tar.zst'), '-C', join(dove, 'dist'), '-T', join(dove, 'elenco')], { stdio: ['ignore', 'ignore', 'ignore'] }); } catch { /* qualche file può mancare */ }
+  console.log(`  copia completa aperta in ${secondi(inizio)}`);
+  return (a) => { const f = join(dove, 'dist', decodeURIComponent(a.slice(1))); return existsSync(f) ? readFileSync(f) : null; };
+}
+
 // Unico punto in cui il sito cambia.
 async function mettiOnline({ tipo, sha, voci = {}, tolte = [], intero, leggiFile = () => null, altre = [], veloce = true, riallinea = false }) {
   const inizio = Date.now(), n = ordine(sha);
@@ -121,7 +133,7 @@ async function mettiOnline({ tipo, sha, voci = {}, tolte = [], intero, leggiFile
       daDichiarare = cambiate > 0 || !allineato;
       console.log(`File cambiati: ${cambiate}`);
     }
-    const jwt = daDichiarare ? (await cf.caricaFile(file, leggiFile)).jwt : undefined;
+    const jwt = daDichiarare ? (await cf.caricaFile(file, leggiFile, { recupera: (p) => dallaCopia(base.run, p) })).jwt : undefined;
     const modulo = await leggiModulo(PACCHETTO);
     if (A_VUOTO) { console.log('Prova a vuoto: niente pubblicazione'); return null; }
     await cf.pubblica(modulo, { jwt, impostazioni: impostazioniFile(conf), messaggio: `${tipo} ${sha.slice(0, 9)}` });
@@ -265,7 +277,7 @@ const comandi = {
     const date = existsSync('src/data/date-pagine.json') ? leggi('src/data/date-pagine.json') : undefined;
     writeFileSync('stato-completo.json.gz', gzipSync(JSON.stringify({ file, date })));
     console.log(`${Object.keys(file).length} file, elenco di ${(statSync('stato-completo.json.gz').size / 1048576).toFixed(1)} MB`);
-    await cloudflare({ nome: NOME }).caricaFile(file, (a) => readFileSync(join('dist', decodeURIComponent(a.slice(1)))), Number(process.env.CORSIE_CONTEMPORANEI) || 10);
+    await cloudflare({ nome: NOME }).caricaFile(file, (a) => readFileSync(join('dist', decodeURIComponent(a.slice(1)))));
   },
   async completa() {
     await mettiOnline({ tipo: 'completa', sha: git('rev-parse', 'HEAD'), intero: leggi('corsie-dist.json'),
