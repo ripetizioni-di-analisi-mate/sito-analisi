@@ -1027,6 +1027,94 @@
      ]
     }
    ]
+  },
+  {
+   "slug": "studio-con-valore-assoluto",
+   "titolo": "Studio completo con il valore assoluto",
+   "teoria": [
+    "schema-dello-studio",
+    "grafico-qualitativo"
+   ],
+   "scheda": 2,
+   "gruppi": [
+    {
+     "consegna": "Studiare la funzione e tracciarne il grafico qualitativo. Nel risultato sono riportati il dominio, gli asintoti, i punti di massimo e di minimo relativo e i punti in cui la funzione non è derivabile.",
+     "esercizi": [
+      {
+       "n": 150,
+       "l": 2,
+       "t": "$$f(x) = \\frac{x}{1 + |x|}$$",
+       "r": "\\begin{array}{l} \\displaystyle \\text{Dominio: } \\mathbb{R} \\\\[7pt] \\displaystyle \\text{Asintoti: } y = 1 \\ (x \\to +\\infty) \\\\[7pt] \\displaystyle \\phantom{\\text{Asintoti: }} y = -1 \\ (x \\to -\\infty) \\\\[7pt] \\displaystyle \\text{Massimi relativi: } \\text{nessuno} \\\\[7pt] \\displaystyle \\text{Minimi relativi: } \\text{nessuno} \\\\[7pt] \\displaystyle \\text{Non derivabile in: } \\text{nessun punto} \\end{array}"
+      },
+      {
+       "n": 151,
+       "l": 2,
+       "t": "$$f(x) = \\sqrt{|x|}\\,e^{-x}$$",
+       "r": "\\begin{array}{l} \\displaystyle \\text{Dominio: } \\mathbb{R} \\\\[7pt] \\displaystyle \\text{Asintoti: } y = 0 \\ (x \\to +\\infty) \\\\[7pt] \\displaystyle \\text{Massimi relativi: } \\left(\\frac{1}{2}, \\frac{1}{\\sqrt{2e}}\\right) \\\\[7pt] \\displaystyle \\text{Minimi relativi: } (0, 0) \\\\[7pt] \\displaystyle \\text{Non derivabile in: } x = 0 \\text{ (cuspide)} \\end{array}"
+      },
+      {
+       "n": 152,
+       "l": 2,
+       "t": "$$f(x) = x\\,\\ln|x|$$",
+       "r": "\\begin{array}{l} \\displaystyle \\text{Dominio: } \\mathbb{R} \\setminus \\{0\\} \\\\[7pt] \\displaystyle \\text{Asintoti: } \\text{nessuno, perché } \\lim_{x \\to 0} f(x) = 0 \\\\[7pt] \\displaystyle \\text{Massimi relativi: } \\left(-\\frac{1}{e}, \\frac{1}{e}\\right) \\\\[7pt] \\displaystyle \\text{Minimi relativi: } \\left(\\frac{1}{e}, -\\frac{1}{e}\\right) \\\\[7pt] \\displaystyle \\text{Non derivabile in: } \\text{nessun punto} \\end{array}"
+      },
+      {
+       "n": 153,
+       "l": 2,
+       "t": "$$f(x) = \\arctan|x| - \\frac{1}{2}\\ln\\left(1 + x^{2}\\right)$$",
+       "r": "\\begin{array}{l} \\displaystyle \\text{Dominio: } \\mathbb{R} \\\\[7pt] \\displaystyle \\text{Asintoti: } \\text{nessuno} \\\\[7pt] \\displaystyle \\text{Massimi relativi: } \\left(\\pm 1, \\frac{\\pi}{4} - \\frac{\\ln 2}{2}\\right) \\\\[7pt] \\displaystyle \\text{Minimi relativi: } (0, 0) \\\\[7pt] \\displaystyle \\text{Non derivabile in: } x = 0 \\text{ (angoloso)} \\end{array}"
+      },
+      {
+       "n": 154,
+       "l": 2,
+       "t": "$$f(x) = \\frac{\\ln|x|}{x}$$",
+       "r": "\\begin{array}{l} \\displaystyle \\text{Dominio: } \\mathbb{R} \\setminus \\{0\\} \\\\[7pt] \\displaystyle \\text{Asintoti: } x = 0,\\ \\ y = 0 \\\\[7pt] \\displaystyle \\text{Massimi relativi: } \\left(e, \\frac{1}{e}\\right) \\\\[7pt] \\displaystyle \\text{Minimi relativi: } \\left(-e, -\\frac{1}{e}\\right) \\\\[7pt] \\displaystyle \\text{Non derivabile in: } \\text{nessun punto} \\end{array}"
+      },
+      {
+       "n": 155,
+       "l": 2,
+       "t": "$$f(x) = \\arctan\\left|x^{2} - 1\\right|$$",
+       "r": "\\begin{array}{l} \\displaystyle \\text{Dominio: } \\mathbb{R} \\\\[7pt] \\displaystyle \\text{Asintoti: } y = \\frac{\\pi}{2} \\\\[7pt] \\displaystyle \\text{Massimi relativi: } \\left(0, \\frac{\\pi}{4}\\right) \\\\[7pt] \\displaystyle \\text{Minimi relativi: } (-1, 0),\\ (1, 0) \\\\[7pt] \\displaystyle \\text{Non derivabile in: } x = \\pm 1 \\text{ (angolosi)} \\end{array}"
+      },
+      {
+       "n": 156,
+       "l": 3,
+       "t": "$$f(x) = \\sqrt{\\left|x^{2} - 4\\right|}$$",
+       "r": "\\begin{array}{l} \\displaystyle \\text{Dominio: } \\mathbb{R} \\\\[7pt] \\displaystyle \\text{Asintoti: } y = x \\ (x \\to +\\infty) \\\\[7pt] \\displaystyle \\phantom{\\text{Asintoti: }} y = -x \\ (x \\to -\\infty) \\\\[7pt] \\displaystyle \\text{Massimi relativi: } (0, 2) \\\\[7pt] \\displaystyle \\text{Minimi relativi: } (-2, 0),\\ (2, 0) \\\\[7pt] \\displaystyle \\text{Non derivabile in: } x = \\pm 2 \\text{ (cuspidi)} \\end{array}"
+      },
+      {
+       "n": 157,
+       "l": 3,
+       "t": "$$f(x) = e^{|x - 1|} - x$$",
+       "r": "\\begin{array}{l} \\displaystyle \\text{Dominio: } \\mathbb{R} \\\\[7pt] \\displaystyle \\text{Asintoti: } \\text{nessuno} \\\\[7pt] \\displaystyle \\text{Massimi relativi: } \\text{nessuno} \\\\[7pt] \\displaystyle \\text{Minimi relativi: } (1, 0) \\\\[7pt] \\displaystyle \\text{Non derivabile in: } x = 1 \\text{ (angoloso)} \\end{array}"
+      },
+      {
+       "n": 158,
+       "l": 3,
+       "t": "$$f(x) = e^{\\frac{1}{1 - |x|}}$$",
+       "r": "\\begin{array}{l} \\displaystyle \\text{Dominio: } \\mathbb{R} \\setminus \\{-1, 1\\} \\\\[7pt] \\displaystyle \\text{Asintoti: } x = -1,\\ \\ x = 1,\\ \\ y = 1 \\\\[7pt] \\displaystyle \\text{Massimi relativi: } \\text{nessuno} \\\\[7pt] \\displaystyle \\text{Minimi relativi: } (0, e) \\\\[7pt] \\displaystyle \\text{Non derivabile in: } x = 0 \\text{ (angoloso)} \\end{array}"
+      },
+      {
+       "n": 159,
+       "l": 3,
+       "t": "$$f(x) = x - 2\\arctan|x|$$",
+       "r": "\\begin{array}{l} \\displaystyle \\text{Dominio: } \\mathbb{R} \\\\[7pt] \\displaystyle \\text{Asintoti: } y = x - \\pi \\\\[7pt] \\displaystyle \\text{Massimi relativi: } (0, 0) \\\\[7pt] \\displaystyle \\text{Minimi relativi: } \\left(1, 1 - \\frac{\\pi}{2}\\right) \\\\[7pt] \\displaystyle \\text{Non derivabile in: } x = 0 \\text{ (angoloso)} \\end{array}"
+      },
+      {
+       "n": 160,
+       "l": 3,
+       "t": "$$f(x) = \\arctan\\frac{1}{|x|} + \\frac{x}{2}$$",
+       "r": "\\begin{array}{l} \\displaystyle \\text{Dominio: } \\mathbb{R} \\setminus \\{0\\} \\\\[7pt] \\displaystyle \\text{Asintoti: } y = \\frac{x}{2} \\\\[7pt] \\displaystyle \\text{Massimi relativi: } \\text{nessuno} \\\\[7pt] \\displaystyle \\text{Minimi relativi: } \\left(1, \\frac{\\pi}{4} + \\frac{1}{2}\\right) \\\\[7pt] \\displaystyle \\text{Non derivabile in: } \\text{nessun punto} \\end{array}"
+      },
+      {
+       "n": 161,
+       "l": 3,
+       "t": "$$f(x) = \\sqrt{\\left|x^{2} - 2x\\right|} - x$$",
+       "r": "\\begin{array}{l} \\displaystyle \\text{Dominio: } \\mathbb{R} \\\\[7pt] \\displaystyle \\text{Asintoti: } y = -1 \\ (x \\to +\\infty) \\\\[7pt] \\displaystyle \\phantom{\\text{Asintoti: }} y = -2x + 1 \\ (x \\to -\\infty) \\\\[7pt] \\displaystyle \\text{Massimi relativi: } \\left(1 - \\frac{\\sqrt{2}}{2}, \\sqrt{2} - 1\\right) \\\\[7pt] \\displaystyle \\text{Minimi relativi: } (0, 0),\\ (2, -2) \\\\[7pt] \\displaystyle \\text{Non derivabile in: } x = 0,\\ x = 2 \\text{ (cuspidi)} \\end{array}"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -13,11 +13,11 @@ E=[
 ('sqrt|x^2-4|',lambda x:mp.sqrt(A(x*x-4)),[],[(0,2)],[(-2,0),(2,0)],[(-2,-mp.inf,mp.inf),(2,-mp.inf,mp.inf)],[],(1,0),(-1,0)),
 ('e^|x-1| - x',lambda x:mp.exp(A(x-1))-x,[],[],[(1,0)],[(1,-2,0)],[],None,None),
 ('x-2arctan|x|',lambda x:x-2*mp.atan(A(x)),[],[(0,0)],[(1,1-mp.pi/2)],[(0,3,-1)],[],(1,-mp.pi),(1,-mp.pi)),
-('x e^(1/|x|)',lambda x:x*mp.exp(1/A(x)),[0],[(-1,-e)],[(1,e)],[],[0],(1,1),(1,-1)),
-('(x-1)^2 e^-|x|',lambda x:(x-1)**2*mp.exp(-A(x)),[],[(-1,4/e),(3,4/e**3)],[(1,0)],[(0,-1,-3)],[],(0,0),(0,0)),
+('arctan(1/|x|)+x/2',lambda x:mp.atan(1/A(x))+x/2,[0],[],[(1,mp.pi/4+mp.mpf(1)/2)],[],[],(.5,0),(.5,0)),
+('sqrt|x^2-2x|-x',lambda x:mp.sqrt(A(x*x-2*x))-x,[],[(1-mp.sqrt(2)/2,mp.sqrt(2)-1)],[(0,0),(2,-2)],[(0,-mp.inf,mp.inf),(2,-mp.inf,mp.inf)],[],(0,-1),(-2,1)),
 ('arctan|x^2-1|',lambda x:mp.atan(A(x*x-1)),[],[(0,mp.pi/4)],[(-1,0),(1,0)],[(-1,-2,2),(1,-2,2)],[],(0,mp.pi/2),(0,mp.pi/2)),
 ('GUIDA1 (x+2)e^-|x|',lambda x:(x+2)*mp.exp(-A(x)),[],[(0,2)],[(-3,-e**-3)],[(0,3,-1)],[],(0,0),(0,0)),
-('GUIDA2 sqrt(x^2(x+3))',lambda x:mp.sqrt(x*x*(x+3)),None,[(-2,2)],[(0,0)],[(0,-mp.sqrt(3),mp.sqrt(3))],[],None,None),
+('GUIDA2 ln|x^2-2x|',lambda x:mp.log(A(x*x-2*x)),[0,2],[(1,0)],[],[],[0,2],None,None),
 ]
 def scan(f,a=-12.0,b=12.0,h=0.001,off=0.00037):
     import math
@@ -43,7 +43,7 @@ ok=True
 for nome,f,ex,mx,mn,nd,vert,ap,am in E:
     M,m,N=scan(f); ex2=ex or []
     lim=lambda L:[x for x in L if all(abs(x-a)>0.02 for a in ex2)]
-    M,m,N=lim(M),lim(m),lim([x for x in N if all(abs(x-a)>0.5 for a in (ex2+([-3] if nome.startswith('GUIDA2') else [])))])
+    M,m,N=lim(M),lim(m),lim([x for x in N if all(abs(x-a)>0.5 for a in ex2)])
     chk=[len(M)==len(mx) and all(abs(a-float(b[0]))<.01 for a,b in zip(M,sorted(mx))),
          len(m)==len(mn) and all(abs(a-float(b[0]))<.01 for a,b in zip(m,sorted(mn))),
          all(abs(f(mp.mpf(x))-y)<1e-20 for x,y in mx+mn),
@@ -53,10 +53,10 @@ for nome,f,ex,mx,mn,nd,vert,ap,am in E:
         L=(f(mp.mpf(x))-f(x-d))/d; R=(f(x+d)-f(mp.mpf(x)))/d
         chk.append((abs(L-l)<1e-4 if mp.isfinite(l) else L<-1e4) and (abs(R-r)<1e-4 if mp.isfinite(r) else R>1e4))
     for a in ex2:
-        big=max(abs(f(a+s*mp.mpf(10)**-k)) for s in(1,-1) for k in (200,)) if 'ln' in nome else max(abs(f(a+s*mp.mpf('0.005'))) for s in(1,-1))
+        big=max(abs(f(a+s*mp.mpf(10)**-k)) for s in(1,-1) for k in (200,)) if 'ln|' in nome else max(abs(f(a+s*mp.mpf('0.005'))) for s in(1,-1))
         chk.append((big>50)==(a in vert) if 'ln|x^2' not in nome else big>400)
     for s,as_ in ((1,ap),(-1,am)):
-        if nome.startswith('GUIDA2') and s<0: continue
+        pass
         t=[s*mp.mpf(10)**k for k in(4,6,8)]
         if as_: chk.append(abs(f(t[2])-as_[0]*t[2]-as_[1])<1e-5)
         else:
