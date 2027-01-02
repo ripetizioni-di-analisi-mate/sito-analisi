@@ -1293,3 +1293,12 @@ Frazioni sempre in colonna (anche negli esponenti); connettivi espliciti (quindi
 - Corretto lo spagnolo: i 78 rimandi del Precorso usavano le ancore italiane e 57 non esistevano nella pagina spagnola.
 - Prova dell'API in quattro lingue, con ancore e schede cercate nelle pagine: build `SOLO_MATERIE="analisi-1,precorso,test-bocconi,fisica-zero"`, poi `node --test strumenti/studio-guidato-api.test.mjs`.
 - In Analisi 2 il capitolo Equazioni differenziali resta fuori dal test di proposito: è quello condiviso con Analisi 1.
+
+## Studio guidato in tutte le materie (02/01/2027, richiesta di Carmine: «procedi con le altre discipline», «non ti fermare»)
+- Aggiunte le ultime 20 materie (Statistica, Matematica finanziaria, Matematica e Fisica 1°-5° anno, Matematica zero, Matematica per concorsi, semestre filtro, TOLC-I, TOLC-E, TOLC-S, TIEC): 211 capitoli, circa 1.600 abilità, 19.000 domande. Lo Studio guidato è attivo in tutte le 35 materie online, in italiano, inglese, spagnolo e tedesco. Nessuna domanda è stata riscritta.
+- Metodo: un fascicolo per capitolo con paragrafi, schede e le 90 domande in breve (`strumenti/sg-compatto/prepara.py`), un agente ogni 4-7 capitoli (`istruzioni-agenti/brief-studio-guidato-compatto.md`: 6-8 abilità con i nomi in cinque lingue, livello e abilità di ogni domanda, paragrafi e schede), controllo con `controlla.py` e rilettura di un campione. Le **basi** sono scritte da chi guida il lavoro, non dagli agenti. I file di lavoro stanno fuori dal repository.
+- Unione: `python3 strumenti/sg-pubblica.py <materie>` fa tutto (livelli, `RIMANDI`, `studio-guidato-rimandi.json`, cataloghi en, de, es e fr se c'è). Lo spagnolo delle materie nuove è in `src/content-es/studio-guidato/altre-materie.json`. `strumenti/sg-ancore-lingue.mjs` legge i paragrafi della teoria tradotta.
+- Le basi fuori dalla materia puntano spesso a Matematica zero e Fisica zero (gratuite con l'account) per TOLC, TIEC e concorsi, all'anno precedente per le superiori. In inglese, comprensione del testo e scienze quasi nessuna base esterna.
+- Non fatti per queste materie: gli errori tipici (`studio-guidato-errori.json`), che restano nelle materie di prima.
+- Una materia nuova con le domande a tempo va aggiunta anche qui, altrimenti la sua pagina dice «In preparazione».
+- Prove: `npm run test:studio-guidato`; `strumenti/studio-guidato-api.test.mjs` prova dal Worker le materie presenti nella build e controlla che paragrafi e schede esistano nelle pagine in ogni lingua.

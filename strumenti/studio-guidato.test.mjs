@@ -355,6 +355,36 @@ test('Precorso: preparato, tutto sbagliato, una sola abilità sbagliata, in ogni
   }
 });
 
+// Venti materie aggiunte il 02/01/2027 (strumenti/sg-pubblica.py).
+const NUOVE = ['statistica', 'matematica-finanziaria', ...[1, 2, 3, 4, 5].flatMap((n) => [`matematica-superiori-${n}`, `fisica-superiori-${n}`]), 'matematica-da-zero', 'matematica-concorsi', 'matematica-semestre-filtro', 'fisica-semestre-filtro', 'tolc-i', 'tolc-e', 'tolc-s', 'tiec'];
+for (const materia of NUOVE) test(`${materia}: domande per ogni abilità, basi esistenti e mai in un capitolo successivo, ogni capitolo provato`, () => {
+  const ordine = capitoli(materia);
+  const tit = { [materia]: Object.fromEntries(ordine.map((a) => [a, a])), nomi: { [materia]: materia } };
+  const giro = (sa, a) => {
+    const s = creaStato({ materia, argomento: a }); let q, n = 0;
+    while ((q = prossima(s))) { registra(s, sa(q.k)); assert.ok(++n <= REGOLE_SG.maxDomandeTest, a); }
+    return esito(s, tit);
+  };
+  for (const a of ordine) {
+    const nomi = CLASSI.abilita[`${materia}/${a}`];
+    assert.ok(nomi.length >= 6 && nomi.length <= 8, a);
+    assert.ok(banca(materia)[a].length >= 90, a);
+    assert.equal(giro(tutto, a).lacune.length, 0, a);
+    giro(() => false, a);
+    nomi.forEach((_, i) => {
+      const k = `${materia}/${a}#${i}`, q = banca(materia)[a].filter((x) => x.ab === i);
+      assert.ok(q.length >= 6 && q.some((x) => x.livello === 1) && q.filter((x) => x.livello === 2).length >= 2, `${k}: ${q.length} domande`);
+      const basi = RIMANDI[`${materia}/${a}`][i].split('|')[2].split(',').filter(Boolean);
+      for (const b of basi) {
+        const [arg, idx] = b.split('#');
+        assert.ok(CLASSI.abilita[arg]?.[Number(idx)] && b !== k, `${k}: base ${b}`);
+        if (arg.startsWith(`${materia}/`)) assert.ok(ordine.indexOf(arg.split('/')[1]) <= ordine.indexOf(a), `${k}: base ${b}`);
+      }
+      assert.ok(giro((x) => x !== k && !basi.includes(x), a).lacune.some((l) => l.k === k), k);
+    });
+  }
+});
+
 test('Precorso: la base in un capitolo precedente viene verificata e va per prima', () => {
   const k = 'precorso/irrazionali#1', base = 'precorso/valore-assoluto#0';
   const { e, chieste } = simula((q) => q !== k && q !== base, { argomento: 'irrazionali' }, 'precorso');
