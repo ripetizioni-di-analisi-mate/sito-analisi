@@ -18,6 +18,7 @@ import { BOCCONI } from '../data/bocconi.mjs';
 import { TOLC } from '../data/tolc.mjs';
 import { link } from '../i18n';
 
+import { compitiDi } from '../data/compiti-svolti';
 interface Argomento { slug: string; titolo: string; riassunto?: string; pronto: boolean; svolti: number; dafare: number; verificabili: number; domande: number }
 interface Props {
   materia: string;
@@ -112,6 +113,9 @@ const I = {
   spunta: ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 2.2),
   chiudi: ic('<path d="M6 6l12 12M18 6 6 18"/>'),
 };
+// Compiti ed esercitazioni d'esame svolti (PDF dei post), con il rimando già filtrato sulla materia.
+const compiti = lingua === 'it' ? compitiDi(materia) : [];
+const linkCompiti = `/post-instagram?materia=${materia}`;
 const pre = fr ? "/fr" : de ? '/de' : es ? '/es' : en ? '/en' : '';
 // Eserciziario (27/12/2026, richiesta di Carmine: la voce mancava fra quelle del capitolo): nei capitoli che lo hanno.
 const nEserciziario = (slug: string) => haEserciziario(materia, slug, lingua) ? eserciziE(eserciziarioDi(materia, slug)!).length : 0;
@@ -209,6 +213,7 @@ const href = (slug: string, sezione: string) => `${sezione === 'domande' && ling
         <div class="pm-voci">
           <a class="pm-v" href={ripasso.href}><span class="pm-vr"><span set:html={I.domande} /><span class="pm-vn">{L.ripassoV}</span><span class="pm-vc">{ripasso.domande}</span><span set:html={I.avanti} /></span></a>
           {ripasso.simulazione && <a class="pm-v" href={ripasso.simulazione.href}><span class="pm-vr"><span set:html={I.foglio} /><span class="pm-vn">{ripasso.simulazione.titolo}</span><span set:html={I.avanti} /></span></a>}
+          {compiti.length > 0 && <a class="pm-v" href={linkCompiti}><span class="pm-vr"><span set:html={I.foglio} /><span class="pm-vn">Compiti ed esercitazioni</span><span class="pm-vc">{compiti.length}</span><span set:html={I.avanti} /></span></a>}
           <a class="pm-v solo-collegati" href={ripasso.oggi}><span class="pm-vr"><span set:html={I.svolti} /><span class="pm-vn">{L.oggi}</span><span class="pm-vc" data-pm-ripasso></span><span set:html={I.avanti} /></span></a>
         </div>
       </li>

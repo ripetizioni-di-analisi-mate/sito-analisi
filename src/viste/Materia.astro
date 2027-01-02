@@ -50,6 +50,7 @@ const domande = await getCollection(linguaDomande === 'en' ? 'domande_en' : 'dom
 const conta = (lista: { id: string }[], a: string) => lista.filter((v) => v.id.startsWith(`${materia}/${a}/`)).length;
 const domandeMateria = domande.filter((v) => v.id.startsWith(`${materia}/`)).length;
 import { RIPASSO, RIPASSO_OGGI } from '../data/livelli';
+import { compitiDi } from '../data/compiti-svolti';
 import { risultatoDi } from '../lib/risposte';
 // Progressi (con l'account): esercizi da fare con la verifica della risposta, per argomento.
 const verificabili = (a: string) => dafare.filter((v) => v.id.startsWith(`${materia}/${a}/`) && risultatoDi(v)).length;
@@ -90,6 +91,8 @@ const incluso = [
   domandeMateria > 0 && (en ? 'Timed questions' : 'Domande a tempo'),
   domandeMateria > 0 && !quizPerEsercitarsi && nomeCompito,
   guidata && (en ? 'Guided study' : 'Studio guidato'),
+  // Voce del riquadro di acquisto: solo con la scelta «riga e riquadro».
+  lingua === 'it' && compitiDi(materia).length > 0 && 'Compiti ed esercitazioni d’esame in PDF, tutti subito',
 ].filter((v): v is string => Boolean(v));
 // Stima dell'impegno per i dati strutturati del corso (Google la richiede): ore di studio per capitolo.
 const ORE_PER_CAPITOLO = 5;
