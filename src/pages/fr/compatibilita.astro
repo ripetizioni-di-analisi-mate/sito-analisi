@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import CompatibilitaEsame from '../../components/CompatibilitaEsame.astro';
+const titolo = 'Comparer le contenu de ton examen';
+---
+<Base lingua="fr" titolo={titolo} percorso={[{ titolo }]}
+  descrizione="Compare ton sujet d’examen ou ton programme avec nos cours et retrouve les leçons et exercices en français pour chaque thème.">
+  <div class="pagina-compat">
+    <p class="sopratitolo">Examens universitaires</p>
+    <h1>{titolo}</h1>
+    <p class="sommario">Envoie un sujet d’examen ou le programme de ton cours en français, en italien, en anglais, en espagnol ou en allemand. Tu verras quels thèmes nos cours abordent et où t’entraîner en français. Les énoncés restent dans la langue du document.</p>
+    <CompatibilitaEsame fr />
+  </div>
+</Base>
+
+<style is:global>
+  .pagina-compat { max-width: 44rem; }
+</style>

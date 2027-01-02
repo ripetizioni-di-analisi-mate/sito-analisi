@@ -1,3 +1,4 @@
+import { MATERIE_FR } from '../src/data/materie-fr.ts';
 import { MATERIE_DE } from '../src/data/materie-de.ts';
 import { MATERIE } from '../src/data/materie.ts';
 import { MATERIE_EN } from '../src/data/materie-en.ts';
@@ -17,7 +18,7 @@ const slugs = JSON.stringify([...materie.keys()]);
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const problema = (errore, stato = 400) => ({ errore, stato });
 // Promozioni via email spente il 18/11/2026 (Carmine non vuole offerte via email).
-const disponibile = () => false;
+export const promozioniEmail = { disponibili: () => false };
 const prezzoScontato = (prezzo, percentuale) => Math.round(Math.round(prezzo * 100) * (100 - percentuale) / 100);
 
 export function creaTabellePromozioni(sql) {
@@ -80,23 +81,27 @@ function destinatari(ar, materia, origine, emails, cerca = '') {
 }
 
 function titolo(slug, lingua) {
-  return (lingua === 'de' && MATERIE_DE[slug]?.[0]) || (lingua === 'es' && MATERIE_ES[slug]?.[0]) || (lingua === 'en' && MATERIE_EN[slug]?.titolo) || materie.get(slug)?.titolo;
+  return (lingua === 'fr' && MATERIE_FR[slug]?.[0]) || (lingua === 'de' && MATERIE_DE[slug]?.[0]) || (lingua === 'es' && MATERIE_ES[slug]?.[0]) || (lingua === 'en' && MATERIE_EN[slug]?.titolo) || materie.get(slug)?.titolo;
 }
 
 function componiPromozione(r, piano, { link, disattiva }) {
-  const de = r.lingua === 'de', es = r.lingua === 'es', en = r.lingua === 'en';
+  const fr = r.lingua === 'fr', de = r.lingua === 'de', es = r.lingua === 'es', en = r.lingua === 'en';
   const origine = titolo(r.origine, r.lingua), materia = titolo(piano.materia, r.lingua);
   const prezzo = materie.get(piano.materia).prezzo;
   const percentuale = piano.percentuale;
-  const euro = (x) => new Intl.NumberFormat(de ? 'de-DE' : es ? 'es-ES' : en ? 'en-IE' : 'it-IT', { style: 'currency', currency: 'EUR' }).format(x);
+  const euro = (x) => new Intl.NumberFormat(fr ? 'fr-FR' : de ? 'de-DE' : es ? 'es-ES' : en ? 'en-IE' : 'it-IT', { style: 'currency', currency: 'EUR' }).format(x);
   return componiEmail({
-    lingua: de ? 'de' : es ? 'es' : en ? 'en' : 'it',
-    subject: de ? `${percentuale} % Rabatt auf ${materia}` : es ? `${percentuale} % de descuento en ${materia}` : en ? percentuale + '% off ' + materia : materia + ' con il ' + percentuale + '% di sconto',
-    titolo: de ? 'Ein Angebot für dein nächstes Fach' : es ? 'Una oferta para tu próxima asignatura' : en ? 'An offer for your next subject' : 'Una proposta per continuare a studiare',
-    categoria: de ? 'Persönliches Angebot' : es ? 'Oferta personal' : en ? 'Personal offer' : 'Offerta riservata',
-    anteprima: de ? 'Ein persönliches Angebot von Carmine zum Weiterlernen.' : es ? 'Una oferta de Carmine para seguir estudiando.' : en ? 'A personal offer from Carmine.' : 'Un’offerta di Carmine per il tuo percorso di studio.',
+    lingua: fr ? 'fr' : de ? 'de' : es ? 'es' : en ? 'en' : 'it',
+    subject: fr ? `${percentuale} % de réduction sur le cours « ${materia} »` : de ? `${percentuale} % Rabatt auf ${materia}` : es ? `${percentuale} % de descuento en ${materia}` : en ? percentuale + '% off ' + materia : materia + ' con il ' + percentuale + '% di sconto',
+    titolo: fr ? 'Une offre pour ta prochaine matière' : de ? 'Ein Angebot für dein nächstes Fach' : es ? 'Una oferta para tu próxima asignatura' : en ? 'An offer for your next subject' : 'Una proposta per continuare a studiare',
+    categoria: fr ? 'Offre personnelle' : de ? 'Persönliches Angebot' : es ? 'Oferta personal' : en ? 'Personal offer' : 'Offerta riservata',
+    anteprima: fr ? 'Une offre personnelle de Carmine pour poursuivre tes études.' : de ? 'Ein persönliches Angebot von Carmine zum Weiterlernen.' : es ? 'Una oferta de Carmine para seguir estudiando.' : en ? 'A personal offer from Carmine.' : 'Un’offerta di Carmine per il tuo percorso di studio.',
     bronzo: true,
-    righe: de ? [
+    righe: fr ? [
+      r.nome ? `Bonjour ${r.nome},` : 'Bonjour,',
+      `Ton compte te donne déjà accès au cours « ${origine} ».`,
+      `Pour saluer tes efforts, je t’offre une réduction de ${percentuale} % sur le cours « ${materia} ».`,
+    ] : de ? [
       r.nome ? `Hallo ${r.nome},` : 'Hallo,',
       `du hast bereits Zugang zum Fach ${origine}.`,
       `Als Anerkennung für deinen Einsatz biete ich dir ${percentuale} % Rabatt auf ${materia} an.`,
@@ -114,11 +119,11 @@ function componiPromozione(r, piano, { link, disattiva }) {
       'Per premiare il tuo impegno, ti propongo di continuare con ' + materia + ' e ti riservo uno sconto del ' + percentuale + '%.',
     ],
     scheda: { etichetta: materia, prima: euro(prezzo), valore: euro(prezzoScontato(prezzo, percentuale) / 100) + ' · −' + percentuale + '%',
-      nota: de ? 'Sieben Tage ab Versand dieser E-Mail gültig.' : es ? 'Válida durante 7 días a partir de la fecha de envío de este correo.' : en ? 'Valid for 7 days from the date of this email.' : 'Valida per 7 giorni dalla data di invio.' },
-    dopo: [de ? 'Öffne das Angebot und melde dich an. Du kannst den Rabatt einmal für dieses Fach einlösen.' : es ? 'Abre la oferta e inicia sesión en tu cuenta. Puedes usar el descuento una sola vez para esta asignatura.' : en ? 'Open the offer and sign in to use it once on this subject.' : 'Apri l’offerta e accedi al tuo account per usare lo sconto una sola volta su questa materia.'],
-    pulsante: [de ? 'Angebot ansehen' : es ? 'Ver mi oferta' : en ? 'Open your offer' : 'Apri la tua offerta', link],
-    motivo: de ? 'Du hast zugestimmt, Angebote per E-Mail zu erhalten.' : es ? 'Has confirmado que quieres recibir ofertas por correo electrónico.' : en ? 'You confirmed that you want to receive offers by email.' : 'Hai confermato di voler ricevere offerte via email.',
-    disattiva: [de ? 'Übungen und Angebote abbestellen' : es ? 'Dejar de recibir ejercicios y ofertas' : en ? 'Unsubscribe' : 'Disattiva esercizi e offerte', disattiva],
+      nota: fr ? 'Valable pendant sept jours à compter de l’envoi de cet e-mail.' : de ? 'Sieben Tage ab Versand dieser E-Mail gültig.' : es ? 'Válida durante 7 días a partir de la fecha de envío de este correo.' : en ? 'Valid for 7 days from the date of this email.' : 'Valida per 7 giorni dalla data di invio.' },
+    dopo: [fr ? 'Ouvre l’offre et connecte-toi. Tu peux utiliser cette réduction une seule fois pour cette matière.' : de ? 'Öffne das Angebot und melde dich an. Du kannst den Rabatt einmal für dieses Fach einlösen.' : es ? 'Abre la oferta e inicia sesión en tu cuenta. Puedes usar el descuento una sola vez para esta asignatura.' : en ? 'Open the offer and sign in to use it once on this subject.' : 'Apri l’offerta e accedi al tuo account per usare lo sconto una sola volta su questa materia.'],
+    pulsante: [fr ? 'Voir l’offre' : de ? 'Angebot ansehen' : es ? 'Ver mi oferta' : en ? 'Open your offer' : 'Apri la tua offerta', link],
+    motivo: fr ? 'Tu as accepté de recevoir des offres par e-mail.' : de ? 'Du hast zugestimmt, Angebote per E-Mail zu erhalten.' : es ? 'Has confirmado que quieres recibir ofertas por correo electrónico.' : en ? 'You confirmed that you want to receive offers by email.' : 'Hai confermato di voler ricevere offerte via email.',
+    disattiva: [fr ? 'Ne plus recevoir d’exercices ni d’offres' : de ? 'Übungen und Angebote abbestellen' : es ? 'Dejar de recibir ejercicios y ofertas' : en ? 'Unsubscribe' : 'Disattiva esercizi e offerte', disattiva],
   });
 }
 
@@ -170,7 +175,7 @@ async function inviaPromozione(ar, bozza, firmaToken) {
   if (esistente?.iniziato > Date.now() - BLOCCO_INVIO)
     return problema('Invio in verifica. Attendi qualche secondo e riprova con questa anteprima.', 409);
   const payload = await Promise.all(bozza.destinatari.map(async (r) => {
-    const link = SITO_EMAIL + '/offerta-email/' + bozza.materia + '/' + r.id + (r.lingua === 'de' ? '?l=de' : r.lingua === 'es' ? '?l=es' : r.lingua === 'en' ? '?l=en' : '');
+    const link = SITO_EMAIL + '/offerta-email/' + bozza.materia + '/' + r.id + (r.lingua === 'fr' ? '?l=fr' : r.lingua === 'de' ? '?l=de' : r.lingua === 'es' ? '?l=es' : r.lingua === 'en' ? '?l=en' : '');
     const t = await firmaToken(env, { scopo: 'offerte-email', r: r.email, l: r.lingua });
     const disattiva = SITO_EMAIL + '/email/disattiva?t=' + encodeURIComponent(t);
     return { from: mittenteEmail(env), to: [r.email], ...componiPromozione(r, bozza, { link, disattiva }),
@@ -228,10 +233,10 @@ export async function archivioPromozioni(ar, p, c, firmaToken, leggiToken) {
   // Tabella dei messaggi e «Manda ora» (27/12/2026).
   if (p.startsWith('/promo-ora-')) return archivioMessaggi(ar, p.slice('/promo-ora-'.length), c, firmaToken);
   if (p === '/promo-catalogo') {
-    return { disponibile: disponibile(ar.env), massimoDestinatari: MAX_DESTINATARI,
+    return { disponibile: promozioniEmail.disponibili(), massimoDestinatari: MAX_DESTINATARI,
       materie: [...materie.values()].map(({ slug, titolo }) => ({ slug, titolo })) };
   }
-  if (!disponibile(ar.env)) return problema('Invio delle promozioni o pagamento Stripe non disponibile.', 503);
+  if (!promozioniEmail.disponibili()) return problema('Invio delle promozioni o pagamento Stripe non disponibile.', 503);
   if (p === '/promo-candidati') {
     const origine = c.origine || '';
     if (!selezioneValida(c.materia, origine)) return problema('Scegli le materie della promozione.');

@@ -10,13 +10,13 @@ export const schedePercorso: Record<string, string> = {
 };
 interface Props { lingua: Lingua; materia: string }
 const { lingua, materia } = Astro.props;
-const de = lingua === 'de';
+const de = lingua === 'de', fr = lingua === 'fr';
 const en = lingua === 'en';
 ---
 <div id="anteprima-percorso-acquisto" hidden data-materia={materia} data-argomento={schedePercorso[materia]} data-lingua={lingua}
   data-catalogo={url(`/anteprime/percorso-acquisto/${lingua}.json`)} data-logo={url('/logo.svg')}>
-  <span>{de ? "Dein persönlicher Lernplan" : en ? 'Your personal study plan' : 'Il tuo piano di studio personale'}</span>
-  <button type="button" data-avvia-anteprima>{de ? "Lernplan erstellen" : en ? 'Build my plan' : 'Costruisci il mio piano'}</button>
+  <span>{fr ? "Ton programme de révision personnalisé" : de ? "Dein persönlicher Lernplan" : en ? 'Your personal study plan' : 'Il tuo piano di studio personale'}</span>
+  <button type="button" data-avvia-anteprima>{fr ? "Créer mon programme" : de ? "Lernplan erstellen" : en ? 'Build my plan' : 'Costruisci il mio piano'}</button>
 </div>
 <script>
   const modo = new URLSearchParams(location.search).get('anteprima-percorso');
@@ -25,10 +25,10 @@ const en = lingua === 'en';
     import('../scripts/anteprima-consulenza/percorso.mjs').then(mod => mod.attivaAnteprima(avvio, modo)).catch(() => {
       avvio.hidden = false;
       const pulsante = avvio.querySelector('button')!;
-      const de = avvio.dataset.lingua === 'de';
+      const de = avvio.dataset.lingua === 'de', fr = avvio.dataset.lingua === 'fr';
       const en = avvio.dataset.lingua === 'en';
-      avvio.querySelector('span')!.textContent = de ? "Der Lernplan konnte nicht geladen werden." : en ? 'The plan could not load.' : 'Caricamento del piano interrotto.';
-      pulsante.textContent = de ? "Erneut versuchen" : en ? 'Try again' : 'Riprova';
+      avvio.querySelector('span')!.textContent = fr ? "Impossible de charger le programme." : de ? "Der Lernplan konnte nicht geladen werden." : en ? 'The plan could not load.' : 'Caricamento del piano interrotto.';
+      pulsante.textContent = fr ? "Réessayer" : de ? "Erneut versuchen" : en ? 'Try again' : 'Riprova';
       pulsante.onclick = () => location.reload();
     });
   }

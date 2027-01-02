@@ -4,12 +4,26 @@
 // materie universitarie si arriva con ?materia=<slug>. Worker: worker/compatibilita.mjs.
 import { materiaL } from '../i18n';
 import { MATERIE_COMPATIBILITA, MAX_CARATTERI_TESTO, MAX_PAGINE, PESI, SOGLIA_CONSIGLIATO } from '../data/compatibilita';
-interface Props { de?: boolean; es?: boolean; en?: boolean }
-const { de = false, es = false, en = false } = Astro.props;
-const elenco = MATERIE_COMPATIBILITA.map((s) => materiaL(de ? 'de' : en ? 'en' : es ? 'es' : 'it', s)!);
-const titulos = de || es || en ? JSON.stringify(Object.fromEntries(elenco.flatMap((m) =>
+interface Props { fr?: boolean; de?: boolean; es?: boolean; en?: boolean }
+const { fr = false, de = false, es = false, en = false } = Astro.props;
+const elenco = MATERIE_COMPATIBILITA.map((s) => materiaL(fr ? "fr" : de ? 'de' : en ? 'en' : es ? 'es' : 'it', s)!);
+const titulos = de || es || en || fr ? JSON.stringify(Object.fromEntries(elenco.flatMap((m) =>
   [[m.slug, m.titolo], ...m.argomenti.map((a) => [m.slug + '/' + a.slug, a.titolo])]))) : undefined;
-const descrizioni: Record<string, string> = de ? {
+const descrizioni: Record<string, string> = fr ? {
+  'analisi-1': "Limites, dérivées et intégrales",
+  'analisi-2': "Plusieurs variables, courbes et surfaces",
+  'analisi-3': "Analyse complexe et transformées",
+  'statistica': "Probabilités et inférence",
+  'statica': "Forces et équilibre",
+  'meccanica-razionale': "Cinématique et dynamique",
+  'scienza-delle-costruzioni': "Contraintes, déformations et stabilité des structures",
+  'idraulica': "Statique et dynamique des fluides",
+  'algebra-lineare': "Matrices, vecteurs et géométrie",
+  'fisica-1': "Mécanique et thermodynamique",
+  'fisica-2': "Électromagnétisme et ondes",
+  'matematica-generale': "Mathématiques pour l’économie",
+  'matematica-finanziaria': "Mathématiques financières",
+} : de ? {
   'analisi-1': 'Grenzwerte, Ableitungen und Integrale',
   'analisi-2': 'Mehrere Variablen, Kurven und Flächen',
   'analisi-3': 'Funktionentheorie und Integraltransformationen',
@@ -70,53 +84,53 @@ const descrizioni: Record<string, string> = de ? {
 <div class="compat" id="compat" data-titulos={titulos} data-max-pagine={MAX_PAGINE} data-soglia={SOGLIA_CONSIGLIATO} data-peso-parziale={PESI.argomento} data-prezzi={JSON.stringify(Object.fromEntries(elenco.map((m) => [m.slug, m.prezzo])))}>
   <form class="compat-modulo" id="compat-modulo" novalidate>
     <div class="compat-intro">
-      <span class="compat-occhiello">{de ? "Klausur oder Lehrplan" : en ? "Exam paper or syllabus" : es ? "Examen o programa" : "Compito o programma"}</span>
-      <span class="compat-gratis">{de ? "Kostenlos · Ohne Konto" : en ? "Free · No account required" : es ? "Gratis · Sin cuenta" : "Gratuito · Senza account"}</span>
+      <span class="compat-occhiello">{fr ? "Sujet d’examen ou programme" : de ? "Klausur oder Lehrplan" : en ? "Exam paper or syllabus" : es ? "Examen o programa" : "Compito o programma"}</span>
+      <span class="compat-gratis">{fr ? "Gratuit · Sans compte" : de ? "Kostenlos · Ohne Konto" : en ? "Free · No account required" : es ? "Gratis · Sin cuenta" : "Gratuito · Senza account"}</span>
     </div>
     <fieldset class="compat-scelta">
-      <legend><span class="compat-numero" aria-hidden="true">1</span>{de ? "Fach auswählen" : en ? "Choose a subject" : es ? "Elige la asignatura" : "Scegli la materia"}</legend>
-      <div class="compat-pillole" role="radiogroup" aria-label={de ? "Prüfungsfach" : en ? "Exam subject" : es ? "Asignatura del examen" : "Materia dell’esame"}>
+      <legend><span class="compat-numero" aria-hidden="true">1</span>{fr ? "Choisir une matière" : de ? "Fach auswählen" : en ? "Choose a subject" : es ? "Elige la asignatura" : "Scegli la materia"}</legend>
+      <div class="compat-pillole" role="radiogroup" aria-label={fr ? "Matière de l’examen" : de ? "Prüfungsfach" : en ? "Exam subject" : es ? "Asignatura del examen" : "Materia dell’esame"}>
         {elenco.map((m) => (<label><input type="radio" name="materia" value={m.slug} /><span class="compat-materia-card"><b>{m.titolo}</b><small>{descrizioni[m.slug]}</small></span></label>))}
       </div>
     </fieldset>
     <div class="compat-documento">
-      <h2 class="compat-titolo-passo"><span class="compat-numero" aria-hidden="true">2</span>{de ? "Klausur oder Lehrplan hinzufügen" : en ? "Add your exam paper or syllabus" : es ? "Añade el examen o el programa" : "Aggiungi il compito o il programma"}</h2>
+      <h2 class="compat-titolo-passo"><span class="compat-numero" aria-hidden="true">2</span>{fr ? "Ajoute ton sujet d’examen ou ton programme" : de ? "Klausur oder Lehrplan hinzufügen" : en ? "Add your exam paper or syllabus" : es ? "Añade el examen o el programa" : "Aggiungi il compito o il programma"}</h2>
       <label class="compat-carica">
         <input type="file" name="file" accept="image/*,application/pdf" multiple />
         <span class="compat-upload-icona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-4 4 4-4 4 4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span>
-        <b id="compat-carica-titolo">{de ? "Klausur oder Lehrplan hochladen" : en ? "Upload your exam paper or course syllabus" : es ? "Sube el examen o el programa de la asignatura" : "Carica il compito o il programma del corso"}</b>
-        <span id="compat-carica-dettaglio">{de ? "Ziehe die Dateien hierher oder wähle sie auf deinem Gerät aus." : en ? "Drop files here or choose them from your device" : es ? "Arrastra los archivos aquí o elígelos en tu dispositivo" : "Trascina qui i file oppure scegli dal dispositivo"}</span>
-        <span class="compat-formati">{de ? `JPG, PNG oder PDF · Klausuren mit bis zu ${MAX_PAGINE} Seiten. Lehrpläne als PDF dürfen länger sein.` : en ? `JPG, PNG or PDF · Up to ${MAX_PAGINE} pages for exam papers. PDF syllabuses can be longer.` : es ? `Foto JPG o PNG, o PDF · Exámenes de hasta ${MAX_PAGINE} páginas. Se admiten programas en PDF más largos.` : `Foto JPG / PNG o PDF · Compiti fino a ${MAX_PAGINE} pagine, programmi in PDF anche più lunghi`}</span>
+        <b id="compat-carica-titolo">{fr ? "Importe ton sujet d’examen ou le programme du cours" : de ? "Klausur oder Lehrplan hochladen" : en ? "Upload your exam paper or course syllabus" : es ? "Sube el examen o el programa de la asignatura" : "Carica il compito o il programma del corso"}</b>
+        <span id="compat-carica-dettaglio">{fr ? "Dépose tes fichiers ici ou choisis-les sur ton appareil" : de ? "Ziehe die Dateien hierher oder wähle sie auf deinem Gerät aus." : en ? "Drop files here or choose them from your device" : es ? "Arrastra los archivos aquí o elígelos en tu dispositivo" : "Trascina qui i file oppure scegli dal dispositivo"}</span>
+        <span class="compat-formati">{fr ? `JPG, PNG ou PDF · Jusqu’à ${MAX_PAGINE} pages pour un sujet d’examen. Les programmes en PDF peuvent être plus longs.` : de ? `JPG, PNG oder PDF · Klausuren mit bis zu ${MAX_PAGINE} Seiten. Lehrpläne als PDF dürfen länger sein.` : en ? `JPG, PNG or PDF · Up to ${MAX_PAGINE} pages for exam papers. PDF syllabuses can be longer.` : es ? `Foto JPG o PNG, o PDF · Exámenes de hasta ${MAX_PAGINE} páginas. Se admiten programas en PDF más largos.` : `Foto JPG / PNG o PDF · Compiti fino a ${MAX_PAGINE} pagine, programmi in PDF anche più lunghi`}</span>
       </label>
       <ul class="compat-file" id="compat-file"></ul>
       <details class="compat-incolla">
-        <summary>{de ? "Möchtest du den Text lieber einfügen?" : en ? "Prefer to paste the text?" : es ? "¿Prefieres pegar el texto?" : "Preferisci incollare il testo?"}</summary>
-        <label for="compat-testo" class="compat-etichetta-testo">{de ? "Text der Klausur oder des Lehrplans" : en ? "Exam paper or syllabus text" : es ? "Texto del examen o del programa" : "Testo del compito o del programma"}</label>
-        <textarea id="compat-testo" name="testo" rows="6" maxlength={MAX_CARATTERI_TESTO} placeholder={de ? "Füge hier Aufgaben, Fragen oder die Themen des Lehrplans ein …" : en ? "Paste your exercises, questions or list of topics here…" : es ? "Pega los ejercicios, las preguntas o la lista de temas del programa…" : "Incolla gli esercizi, le domande o l’elenco degli argomenti del programma…"}></textarea>
+        <summary>{fr ? "Tu préfères coller le texte ?" : de ? "Möchtest du den Text lieber einfügen?" : en ? "Prefer to paste the text?" : es ? "¿Prefieres pegar el texto?" : "Preferisci incollare il testo?"}</summary>
+        <label for="compat-testo" class="compat-etichetta-testo">{fr ? "Texte du sujet d’examen ou du programme" : de ? "Text der Klausur oder des Lehrplans" : en ? "Exam paper or syllabus text" : es ? "Texto del examen o del programa" : "Testo del compito o del programma"}</label>
+        <textarea id="compat-testo" name="testo" rows="6" maxlength={MAX_CARATTERI_TESTO} placeholder={fr ? "Colle ici tes exercices, tes questions ou la liste des chapitres…" : de ? "Füge hier Aufgaben, Fragen oder die Themen des Lehrplans ein …" : en ? "Paste your exercises, questions or list of topics here…" : es ? "Pega los ejercicios, las preguntas o la lista de temas del programa…" : "Incolla gli esercizi, le domande o l’elenco degli argomenti del programma…"}></textarea>
       </details>
     </div>
     <div class="compat-tasti">
-      <button type="submit" class="bottone-primario" id="compat-invia">{de ? "Abdeckung prüfen" : en ? "Check coverage" : es ? "Comparar con el material" : "Controlla la compatibilità"}</button>
+      <button type="submit" class="bottone-primario" id="compat-invia">{fr ? "Vérifier les notions couvertes" : de ? "Abdeckung prüfen" : en ? "Check coverage" : es ? "Comparar con el material" : "Controlla la compatibilità"}</button>
       <span class="esito-modulo compat-stato" id="compat-stato" role="status"></span>
     </div>
-    <p class="compat-nota">{de ? "Wir erkennen die Art des Dokuments automatisch. Decke vor dem Hochladen Namen, Matrikelnummern und Kontaktdaten ab. Um unsere Materialien zu verbessern, speichern wir den Text ohne personenbezogene Daten. " : en ? "We detect the document type automatically. Hide names, student IDs and contact details before uploading. We keep the text without personal data to improve our materials. " : es ? "El tipo de documento se reconoce automáticamente. Oculta nombres, números de matrícula y datos de contacto antes de subirlo. Conservamos el texto sin datos personales para mejorar el material. " : "Il tipo di documento viene riconosciuto automaticamente. Copri nomi, matricole e recapiti prima di caricarlo. Il testo si conserva senza dati personali per migliorare il materiale. "}<a href={de ? "/de/privacy" : en ? "/en/privacy" : es ? "/es/privacy" : "/privacy"}>{de ? "Datenschutzerklärung" : en ? "Privacy policy" : es ? "Política de privacidad" : "Informativa sulla privacy"}</a>.</p>
+    <p class="compat-nota">{fr ? "Nous détectons automatiquement le type de document. Masque les noms, numéros d’étudiant et coordonnées avant l’envoi. Nous conservons le texte sans données personnelles pour améliorer nos supports. " : de ? "Wir erkennen die Art des Dokuments automatisch. Decke vor dem Hochladen Namen, Matrikelnummern und Kontaktdaten ab. Um unsere Materialien zu verbessern, speichern wir den Text ohne personenbezogene Daten. " : en ? "We detect the document type automatically. Hide names, student IDs and contact details before uploading. We keep the text without personal data to improve our materials. " : es ? "El tipo de documento se reconoce automáticamente. Oculta nombres, números de matrícula y datos de contacto antes de subirlo. Conservamos el texto sin datos personales para mejorar el material. " : "Il tipo di documento viene riconosciuto automaticamente. Copri nomi, matricole e recapiti prima di caricarlo. Il testo si conserva senza dati personali per migliorare il materiale. "}<a href={fr ? "/fr/privacy" : de ? "/de/privacy" : en ? "/en/privacy" : es ? "/es/privacy" : "/privacy"}>{fr ? "Politique de confidentialité" : de ? "Datenschutzerklärung" : en ? "Privacy policy" : es ? "Política de privacidad" : "Informativa sulla privacy"}</a>.</p>
   </form>
   <div class="compat-attesa" id="compat-attesa" hidden>
     <div class="compat-attesa-testa">
       <span class="compat-spinner" aria-hidden="true"></span>
       <div class="compat-attesa-testo" role="status" aria-live="polite" aria-atomic="true">
-        <strong id="compat-attesa-titolo">{de ? "Abdeckung wird geprüft" : en ? "Checking coverage" : es ? "Comparación en curso" : "Verifica compatibilità in corso"}</strong>
-        <p id="compat-fase">{de ? "Dokument wird vorbereitet …" : en ? "Preparing the document…" : es ? "Preparando el documento…" : "Preparazione del documento…"}</p>
+        <strong id="compat-attesa-titolo">{fr ? "Vérification des notions couvertes" : de ? "Abdeckung wird geprüft" : en ? "Checking coverage" : es ? "Comparación en curso" : "Verifica compatibilità in corso"}</strong>
+        <p id="compat-fase">{fr ? "Préparation du document…" : de ? "Dokument wird vorbereitet …" : en ? "Preparing the document…" : es ? "Preparando el documento…" : "Preparazione del documento…"}</p>
       </div>
-      <div class="compat-percentuale" aria-hidden="true"><b id="compat-percentuale">0%</b><small id="compat-percentuale-etichetta">{de ? "geschätzt" : en ? "estimated" : es ? "estimado" : "stimato"}</small></div>
+      <div class="compat-percentuale" aria-hidden="true"><b id="compat-percentuale">0%</b><small id="compat-percentuale-etichetta">{fr ? "estimation" : de ? "geschätzt" : en ? "estimated" : es ? "estimado" : "stimato"}</small></div>
     </div>
-    <div class="compat-loading" id="compat-loading" role="progressbar" aria-label={de ? "Fortschritt der Analyse" : en ? "Analysis progress" : es ? "Progreso del análisis" : "Avanzamento della verifica"} aria-describedby="compat-fase" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext={de ? "Etwa 0 %" : en ? "0% estimated" : es ? "0 % estimado" : "0% stimato"}><span></span></div>
-    <ol class="compat-passaggi" aria-label={de ? "Schritte des Vergleichs" : en ? "Steps in the comparison" : es ? "Fases de la comparación" : "Fasi della verifica"}>
-      <li data-fase="lettura">{de ? "Dokument lesen" : en ? "Reading your document" : es ? "Lectura del documento" : "Lettura del documento"}</li>
-      <li data-fase="confronto">{de ? "Mit dem Kursmaterial vergleichen" : en ? "Comparing with the course materials" : es ? "Comparación con el material" : "Confronto con il materiale"}</li>
-      <li data-fase="risultato">{de ? "Ergebnis" : en ? "Results" : es ? "Resultado" : "Risultato"}</li>
+    <div class="compat-loading" id="compat-loading" role="progressbar" aria-label={fr ? "Progression de l’analyse" : de ? "Fortschritt der Analyse" : en ? "Analysis progress" : es ? "Progreso del análisis" : "Avanzamento della verifica"} aria-describedby="compat-fase" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext={fr ? "0 % estimé" : de ? "Etwa 0 %" : en ? "0% estimated" : es ? "0 % estimado" : "0% stimato"}><span></span></div>
+    <ol class="compat-passaggi" aria-label={fr ? "Étapes de la comparaison" : de ? "Schritte des Vergleichs" : en ? "Steps in the comparison" : es ? "Fases de la comparación" : "Fasi della verifica"}>
+      <li data-fase="lettura">{fr ? "Lecture de ton document" : de ? "Dokument lesen" : en ? "Reading your document" : es ? "Lectura del documento" : "Lettura del documento"}</li>
+      <li data-fase="confronto">{fr ? "Comparaison avec le contenu du cours" : de ? "Mit dem Kursmaterial vergleichen" : en ? "Comparing with the course materials" : es ? "Comparación con el material" : "Confronto con il materiale"}</li>
+      <li data-fase="risultato">{fr ? "Résultats" : de ? "Ergebnis" : en ? "Results" : es ? "Resultado" : "Risultato"}</li>
     </ol>
-    <p class="compat-attesa-nota" id="compat-attesa-nota">{de ? "Das kann einen Moment dauern. Das Ergebnis erscheint hier automatisch." : en ? "This may take a moment. The result will appear here automatically." : es ? "El proceso puede tardar un momento. El resultado aparecerá automáticamente en esta página." : "Può richiedere qualche istante. Attendi qui: il risultato apparirà automaticamente."}</p>
+    <p class="compat-attesa-nota" id="compat-attesa-nota">{fr ? "Cette opération peut prendre un moment. Le résultat s’affichera ici automatiquement." : de ? "Das kann einen Moment dauern. Das Ergebnis erscheint hier automatisch." : en ? "This may take a moment. The result will appear here automatically." : es ? "El proceso puede tardar un momento. El resultado aparecerá automáticamente en esta página." : "Può richiedere qualche istante. Attendi qui: il risultato apparirà automaticamente."}</p>
   </div>
   <section class="compat-esito" id="compat-esito" hidden aria-live="polite"></section>
 </div>

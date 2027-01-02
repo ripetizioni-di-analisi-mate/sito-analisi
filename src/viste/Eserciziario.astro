@@ -4,19 +4,18 @@
 // passo per passo, poi decine di esercizi con il risultato e la verifica della risposta), quinta linguetta del capitolo,
 // circa 200 esercizi per capitolo, prima un capitolo di prova (Analisi 1 · Limiti e continuità).
 import katex from 'katex';
-import schemiDe from '../data/eserciziario-schemi-de.json';
 import { struttura } from '../plugins/struttura.mjs';
 import type { SchemaE } from '../lib/eserciziario';
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { argomentoL, materiaL, link } from '../i18n';
-import { testiEserciziario } from '../lib/testi-eserciziario.mjs';
+import { schemaEserciziario, testiEserciziario } from '../lib/testi-eserciziario.mjs';
 import { nomeEserciziario, eserciziarioDi, esercizi as tuttiGliEsercizi, parteLibera, origineGuide } from '../lib/eserciziario';
 import FiltroLivelli from '../components/FiltroLivelli.astro';
 import TeoriaEsercizio from '../components/TeoriaEsercizio.astro';
 import { nomiLivelli, tacche, type Livello } from '../lib/livelli-esercizi';
 
-interface Props { materia: string; argomento: string; lingua?: 'it' | 'en' | 'es' | 'de' }
+interface Props { materia: string; argomento: string; lingua?: 'it' | 'en' | 'es' | 'de' | 'fr' }
 const { materia, argomento, lingua = 'it' } = Astro.props;
 const nome = nomeEserciziario(lingua);
 const dati = eserciziarioDi(materia, argomento, lingua)!;
@@ -26,6 +25,7 @@ const L = {
   it: { esercizi: 'esercizi', guide: 'Esercizi guida', guida: 'Esercizio guida', passi: 'svolto passo per passo', risultato: 'Risultato' },
   en: { esercizi: 'exercises', guide: 'Worked examples', guida: 'Example', passi: 'step-by-step solution', risultato: 'Answer' },
   de: { esercizi: 'Aufgaben', guide: 'Lösungsbeispiele', guida: 'Beispiel', passi: 'Schritt für Schritt gelöst', risultato: 'Ergebnis' },
+  fr: { esercizi: 'exercices', guide: 'Exercices guidés', guida: 'Exercice guidé', passi: 'solution étape par étape', risultato: 'Résultat' },
   es: { esercizi: 'ejercicios', guide: 'Ejercicios guiados', guida: 'Ejercicio guiado', passi: 'resuelto paso a paso', risultato: 'Resultado' },
 }[lingua];
 const arg = argomentoL(lingua, materia, argomento);
@@ -40,14 +40,11 @@ const conFormule = (t: string) => t.split(/(\$\$[\s\S]+?\$\$|\$[^$]+\$)/g).map((
 // Ogni occorrenza ha identificativi SVG propri, anche nella parte gratuita.
 function disegna(schema?: SchemaE) {
   if (!schema) return '';
-  const de = lingua === 'de';
-  const titolo = de && schema.titolo ? schema.titoloDe ?? schemiDe[schema.titolo as keyof typeof schemiDe] : schema.titolo;
-  if (de && schema.titolo && !titolo) throw new Error('Didascalia tedesca mancante in ' + base);
-  return struttura({ ...schema, titolo, tedesco: de, spagnolo: lingua === 'es' }, lingua === 'en');
+  return struttura(schemaEserciziario(schema, lingua), lingua === 'en');
 }
 
 // Esercizi guida: due per paragrafo, resi con gli stessi blocchi delle schede svolte.
-const raccolta = { it: 'eserciziario', en: 'eserciziario_en', es: 'eserciziario_es', de: 'eserciziario_de' } as const;
+const raccolta = { it: 'eserciziario', en: 'eserciziario_en', es: 'eserciziario_es', de: 'eserciziario_de', fr: 'eserciziario_fr' } as const;
 const sorgente = origineGuide(materia + '/' + argomento);
 const guide = dati.paragrafi[0].guide ? [] : (await getCollection(raccolta[lingua])).filter((v) => v.id.startsWith(sorgente + '/'));
 const guidePer: Record<string, { n: number; Content?: any; html?: string }[]> = {};
@@ -72,6 +69,7 @@ const descrizione = {
   it: `${tutti.length} esercizi con il risultato e ${nGuide} esercizi guida svolti su ${arg.titolo}, ${corso}: divisi per parte del programma e per livello.`,
   en: `${arg.titolo} · ${corso}. Explore ${tutti.length} exercises with answers and ${nGuide} worked examples, organised by topic and difficulty.`,
   de: `${arg.titolo} · ${corso}. Übe mit ${tutti.length} Aufgaben mit Ergebnissen und ${nGuide} ausführlichen Lösungsbeispielen.`,
+  fr: `${arg.titolo} · ${corso}. Entraîne-toi avec ${tutti.length} exercices avec réponses et ${nGuide} exercices guidés, classés par thème et par niveau.`,
   es: `${arg.titolo} · ${corso}. Practica con ${tutti.length} ejercicios con resultado y ${nGuide} ejercicios guiados, organizados por tema y nivel.`,
 }[lingua];
 const conteggi = { 1: 0, 2: 0, 3: 0 } as Record<Livello, number>;
@@ -253,6 +251,7 @@ const due = (n: number) => String(n).padStart(2, '0');
     const scala = document.documentElement.lang === 'en' ? ['Enlarge diagram', 'Fit to width']
       : document.documentElement.lang === 'es' ? ['Ampliar esquema', 'Ajustar al ancho']
       : document.documentElement.lang === 'de' ? ['Abbildung vergrößern', 'An die Breite anpassen']
+      : document.documentElement.lang === 'fr' ? ['Agrandir le schéma', 'Adapter à la largeur']
       : ['Ingrandisci schema', 'Adatta alla larghezza'];
     for (const figura of ez.querySelectorAll<HTMLElement>('.ez-gruppo > figure.struttura, .ez-guida figure.struttura')) {
       const tasto = document.createElement('button');

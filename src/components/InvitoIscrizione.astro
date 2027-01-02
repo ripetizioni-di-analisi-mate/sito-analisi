@@ -2,13 +2,13 @@
 import { link } from '../i18n';
 import { url } from '../lib/url';
 
-interface Props { lingua: 'it' | 'en' | 'es' | 'de' }
+interface Props { lingua: 'it' | 'en' | 'es' | 'de' | 'fr' }
 const { lingua } = Astro.props;
 const t = lingua === 'es' ? {
   titolo: 'Sigue estudiando',
   testo: 'Con una cuenta gratuita podrás retomar el estudio desde esta página y consultar tu progreso cuando vuelvas.',
   iscrizione: 'Registrarme gratis', gia: '¿Ya tienes una cuenta?', accesso: 'Iniciar sesión',
-} : lingua === 'de' ? { titolo: 'Weiterlernen', testo: 'Mit einem kostenlosen Konto kannst du beim nächsten Besuch dort weiterlernen, wo du aufgehört hast, und deinen Fortschritt sehen.', iscrizione: 'Kostenlos registrieren', gia: 'Hast du schon ein Konto?', accesso: 'Anmelden' } : lingua === 'en' ? {
+} : lingua === 'fr' ? { titolo: "Continuer à étudier", testo: "Avec un compte gratuit, tu retrouveras tes progrès et tu pourras reprendre là où tu t’es arrêté à ta prochaine visite.", iscrizione: "S’inscrire gratuitement", gia: "Tu as déjà un compte ?", accesso: "Se connecter" } : lingua === 'de' ? { titolo: 'Weiterlernen', testo: 'Mit einem kostenlosen Konto kannst du beim nächsten Besuch dort weiterlernen, wo du aufgehört hast, und deinen Fortschritt sehen.', iscrizione: 'Kostenlos registrieren', gia: 'Hast du schon ein Konto?', accesso: 'Anmelden' } : lingua === 'en' ? {
   titolo: 'Keep studying',
   testo: 'With a free account, you can pick up where you left off and see your progress next time you visit.',
   iscrizione: 'Sign up for free', gia: 'Already have an account?', accesso: 'Sign in',

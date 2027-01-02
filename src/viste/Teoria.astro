@@ -21,19 +21,19 @@ const resa = voce ? await resaVoce(tradotta ? lingua : 'it', 'teoria', voce) : n
 const sezioni = resa?.headings.filter((h) => h.depth === 2) ?? [];
 // Teoremi e criteri con un nome proprio (Teorema di Binet, Criterio di Leibniz…): sono le parole che gli studenti
 // cercano, quindi compaiono nella descrizione per i motori di ricerca, prima del sommario.
-const NOME = /^(Teorema|Criterio|Formula|Lemma|Regola|Principio|Disuguaglianza|Legge|Theorem|Test|Rule|Principle|Inequality|Law)\b/i;
-const PROPRIO = /\s(di|del|della|dei|degli|delle|de|d')\s*[A-Z]|[A-Z][a-z]+'s\b|\s[A-Z][a-zé]+(\s|$)/;
+const NOME = /^(Teorema|Criterio|Formula|Lemma|Regola|Principio|Disuguaglianza|Legge|Theorem|Test|Rule|Principle|Inequality|Law|Théorème|Critère|Formule|Règle|Lemme|Principe|Inégalité|Loi)\b/i;
+const PROPRIO = /\s(di|del|della|dei|degli|delle|de|d[’'])\s*[A-Z]|[A-Z][a-z]+'s\b|\s[A-Z][a-zé]+(\s|$)/;
 const tuttiNomi = [...new Set([...(voce?.body ?? '').matchAll(/^:{3,4}teorema\{[^}]*titolo="([^"]+)"/gm)].map((x) => x[1]).filter((x) => NOME.test(x) && !x.includes('$')))];
 const nominati = [...tuttiNomi.filter((x) => PROPRIO.test(x.slice(1))), ...tuttiNomi.filter((x) => !PROPRIO.test(x.slice(1)))];
 const descrizioneSeo = (() => {
   const somm = voce?.data.sommario ?? '';
   // Sommari brevi: davanti si mettono capitolo e materia, così la descrizione dice anche di quale corso si tratta.
   if (!nominati.length) return somm.length < 110 ? `${arg.breve} · ${materiaL(lingua, materia).breve}. ${somm}` : somm;
-  const testa = `${lingua === 'en' ? 'Theorems' : lingua === 'de' ? 'Sätze' : lingua === 'es' ? 'Teoremas' : 'Teoremi'}: ${nominati.slice(0, 4).join(', ')}.`;
+  const testa = `${lingua === 'en' ? 'Theorems' : lingua === 'fr' ? "Théorèmes" : lingua === 'de' ? 'Sätze' : lingua === 'es' ? 'Teoremas' : 'Teoremi'}: ${nominati.slice(0, 4).join(', ')}.`;
   return `${testa} ${somm}`.trim();
 })();
-const svolti = perArgomento(await getCollection(lingua === 'de' ? 'svolti_de' : lingua === 'es' ? 'svolti_es' : 'svolti'), materia, argomento);
-const dafare = perArgomento(await getCollection(lingua === 'de' ? 'dafare_de' : lingua === 'es' ? 'dafare_es' : 'dafare'), materia, argomento);
+const svolti = perArgomento(await getCollection(lingua === 'fr' ? "svolti_fr" : lingua === 'de' ? 'svolti_de' : lingua === 'es' ? 'svolti_es' : 'svolti'), materia, argomento);
+const dafare = perArgomento(await getCollection(lingua === 'fr' ? "dafare_fr" : lingua === 'de' ? 'dafare_de' : lingua === 'es' ? 'dafare_es' : 'dafare'), materia, argomento);
 const titoliSvolti = Object.fromEntries((await Promise.all(svolti.map((e) => voceL(lingua, 'svolti', e.id)))).map(({ voce: v }) => [v.id, v.data.titolo]));
 const { precedente, successivo } = vicini(materia, argomento, 'teoria', lingua, await disponibilitaStudio(materia, argomento, lingua));
 // Argomento successivo della materia, per chi segue solo il filo della teoria.

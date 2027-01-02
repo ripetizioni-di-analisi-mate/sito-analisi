@@ -1,6 +1,20 @@
-// Le due lingue condividono numeri, formule, ordine, chiavi e livelli con l'originale.
+// Le traduzioni condividono numeri, formule, ordine, chiavi e livelli con l'originale.
 // Ogni @ nelle consegne e nelle tracce corrisponde a una formula, in ordine.
 import testi from '../data/eserciziario-testi.json' with { type: 'json' };
+import schemiDe from '../data/eserciziario-schemi-de.json' with { type: 'json' };
+import schemiFr from '../data/eserciziario-schemi-fr.json' with { type: 'json' };
+
+// Conserva il disegno condiviso tra la traccia e l'esempio. Le nuove didascalie
+// possono essere fornite direttamente dalla banca, le precedenti dai dizionari.
+export function schemaEserciziario(schema, lingua) {
+  const tedesco = lingua === 'de', francese = lingua === 'fr';
+  let titolo = schema.titolo;
+  if (titolo && (tedesco || francese)) {
+    titolo = tedesco ? schema.titoloDe ?? schemiDe[titolo] : schema.titoloFr ?? schemiFr[titolo];
+    if (!titolo) throw new Error('Didascalia ' + lingua + ' mancante per ' + schema.titolo);
+  }
+  return { ...schema, titolo, tedesco, francese, spagnolo: lingua === 'es' };
+}
 
 export function testiEserciziario(lingua) {
   const originale = (s) => s;
@@ -14,7 +28,8 @@ export function testiEserciziario(lingua) {
     const chiave = testo.trim();
     if (!/\p{L}/u.test(chiave)) return comando;
     const tende = /^\s*\S+\s*\\to\b/.test(s.slice(posizione + comando.length));
-    const valore = lingua === 'en' && chiave === 'per' && tende ? 'as' : traduci('formula', chiave);
+    const valore = chiave === 'per' && tende && lingua === 'en' ? 'as'
+      : chiave === 'per' && tende && lingua === 'fr' ? 'lorsque' : traduci('formula', chiave);
     return '\\text{' + testo.replace(chiave, () => valore) + '}';
   });
   const frase = (tipo, s) => {

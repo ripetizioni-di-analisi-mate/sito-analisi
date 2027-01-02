@@ -24,16 +24,16 @@ function htmlDi(chiave: string, body: string): Promise<string> {
 
 import { livelloDomanda } from './livelli-esercizi';
 export interface Domanda { id: string; n: number; testo: string; scelte: string[]; corretta: number; spiegazione: string; l?: number }
-type Lingua = 'it' | 'en' | 'es' | 'de' | 'us';
+type Lingua = 'it' | 'en' | 'es' | 'de' | 'fr' | 'us';
 // Con lingua 'us': i corsi americani scritti sul programma statunitense (src/content-us/).
-const COLLEZIONI = { it: 'domande', en: 'domande_en', es: 'domande_es', de: 'domande_de', us: 'domande_us' } as const;
+const COLLEZIONI = { it: 'domande', en: 'domande_en', es: 'domande_es', de: 'domande_de', fr: "domande_fr", us: 'domande_us' } as const;
 
 const senzaSoluzione = (html: string) => html.replace(/<details[^>]*blocco-soluzione[\s\S]*?<\/details>/g, '').trim();
 
 // In inglese: le domande tradotte; la traccia inglese se c'è, altrimenti quella italiana.
 // Con `solo` si rendono soltanto gli argomenti indicati (un pezzo del file della materia, vedi partiDomande).
 export async function domandePer(materia: string, lingua: Lingua = 'it', solo?: string[]): Promise<Record<string, Domanda[]>> {
-  const tracce = new Map((await getCollection(lingua === 'us' ? 'dafare_us' : lingua === 'de' ? 'dafare_de' : lingua === 'es' ? 'dafare_es' : 'dafare')).map((e) => [e.id, e]));
+  const tracce = new Map((await getCollection(lingua === 'us' ? 'dafare_us' : lingua === 'fr' ? "dafare_fr" : lingua === 'de' ? 'dafare_de' : lingua === 'es' ? 'dafare_es' : 'dafare')).map((e) => [e.id, e]));
   const tracceEn = lingua === 'en' ? new Map((await getCollection('dafare_en')).map((e) => [e.id, e])) : new Map();
   const out: Record<string, Domanda[]> = {};
   for (const e of await getCollection(COLLEZIONI[lingua] as 'domande')) {
@@ -90,7 +90,7 @@ const partiMemo = new Map<string, Promise<string[][]>>();
 export function partiDomande(materia: string, lingua: Lingua = 'it'): Promise<string[][]> {
   const chiave = `${lingua}/${materia}`;
   if (!partiMemo.has(chiave)) partiMemo.set(chiave, (async () => {
-    const tracce = new Map((await getCollection(lingua === 'us' ? 'dafare_us' : lingua === 'de' ? 'dafare_de' : lingua === 'es' ? 'dafare_es' : 'dafare')).map((e) => [e.id, e]));
+    const tracce = new Map((await getCollection(lingua === 'us' ? 'dafare_us' : lingua === 'fr' ? "dafare_fr" : lingua === 'de' ? 'dafare_de' : lingua === 'es' ? 'dafare_es' : 'dafare')).map((e) => [e.id, e]));
     const peso = new Map<string, number>();
     for (const e of await getCollection(COLLEZIONI[lingua] as 'domande')) {
       const [m, a] = e.id.split('/');
@@ -133,7 +133,7 @@ export async function datiPezzo(nome: string, lingua: Lingua = 'it'): Promise<{ 
 // Materia → argomenti che hanno almeno una domanda (per le pagine e per i traguardi).
 const memo: Partial<Record<Lingua, Promise<Record<string, string[]>>>> = {};
 export function catalogoDomande(lingua: Lingua | LinguaCatalogo = 'it'): Promise<Record<string, string[]>> {
-  if (lingua !== 'it' && lingua !== 'en' && lingua !== 'es' && lingua !== 'de' && lingua !== 'us') return Promise.resolve({});
+  if (lingua !== 'it' && lingua !== 'en' && lingua !== 'es' && lingua !== 'de' && lingua !== 'fr' && lingua !== 'us') return Promise.resolve({});
   return (memo[lingua] ??= calcolaCatalogo(lingua));
 }
 async function calcolaCatalogo(lingua: Lingua): Promise<Record<string, string[]>> {

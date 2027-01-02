@@ -4,13 +4,36 @@ import { materieL } from '../i18n';
 import '../styles/orientamento.css';
 import '../styles/orientamento-home.css';
 
-interface Props { lingua: 'it' | 'en' | 'de' }
+interface Props { lingua: 'it' | 'en' | 'de' | 'fr' }
 const { lingua } = Astro.props;
 const en = lingua === 'en';
 const materie = materieL(lingua).filter((m) => m.attiva);
 const titoliMaterie = Object.fromEntries(materie.map((m) => [m.slug, m.titolo]));
-const de = lingua === 'de';
-const t = de ? {
+const de = lingua === 'de', fr = lingua === 'fr';
+const t = fr ? {
+  pagina: "Orientation", etichetta: "Orientation pour tes études", anteprima: "Aperçu GM",
+  titolo: "Par où dois-je commencer ?",
+  descrizione: "Évalue tes bases et découvre quoi étudier en premier, avec des liens vers les explications et les exercices.",
+  materie: "matières", domande: "questions de départ", inizia: "Choisir une matière",
+  linguaTest: "Le test et ses résultats sont actuellement en italien.",
+  come: "Comment ça marche",
+  passi: [
+    { titolo: "Choisis ton point de départ", testo: "Sélectionne une matière et ton objectif." },
+    { titolo: "Évalue tes bases", testo: "Réponds aux questions. Jusqu’à six questions complémentaires peuvent t’aider à préciser tes réponses." },
+    { titolo: "Commence à étudier", testo: "Obtiens jusqu’à trois activités pratiques, avec des explications, des exemples et des exercices." },
+  ],
+  risultati: "Tes résultats enregistrés", account: "Ouvrir ton compte",
+  caricamento: "Chargement des résultats…", riprova: "Réessayer",
+  risultatiLingua: "Les résultats enregistrés s’ouvrent en italien.",
+  privacyTitolo: "Tu choisis ce que tu veux enregistrer.",
+  privacy: "Tu peux conserver tes réponses sur cet appareil ou choisir d’enregistrer un résultat dans ton compte.",
+  conservazione: "Conservation et suppression",
+  metodo: "Comment nous préparons ton programme de révision",
+  metodoTitolo: "De la réponse à l’activité",
+  metodoDomande: "Le test commence par trois questions pour chacune des six compétences indiquées au départ. Si tes réponses donnent des indications contradictoires pour une même compétence, une question supplémentaire s’ajoute. Tu peux vérifier chaque correction à l’aide des solutions.",
+  metodoPiano: "Tes réponses permettent de distinguer les notions nouvelles, les étapes à revoir et les questions résolues. Le programme donne la priorité aux bases à revoir ou à acquérir, suit les prérequis de la matière et propose des liens vers les explications, les exemples et les exercices. Un résultat positif ne concerne que les questions auxquelles tu as répondu.",
+  termini: "Conditions d’utilisation", informativa: "Confidentialité des réponses",
+} : de ? {
   pagina: 'Lernberatung', etichetta: 'Lernberatung', anteprima: 'GM-Vorschau',
   titolo: 'Wo fange ich an?',
   descrizione: 'Überprüfe deine Vorkenntnisse und finde heraus, was du zuerst lernen solltest. Zu jedem Vorschlag gibt es passende Erklärungen und Aufgaben.',
@@ -80,7 +103,7 @@ const t = de ? {
   metodoPiano: 'Le risposte distinguono argomenti nuovi, passaggi da riprendere e quesiti risolti. Il piano dà precedenza alle basi da riprendere o studiare, segue l’ordine dei prerequisiti della disciplina e collega teoria, esempi ed esercizi. Un risultato positivo riguarda soltanto i quesiti svolti.',
   termini: 'Condizioni del servizio', informativa: 'Informativa sulle risposte',
 };
-const legale = (path: string) => `${de ? '/de' : en ? '/en' : ''}${path}#orientamento`;
+const legale = (path: string) => `${fr ? "/fr" : de ? '/de' : en ? '/en' : ''}${path}#orientamento`;
 ---
 <Base lingua={lingua} titolo={t.pagina} percorso={[{ titolo: t.pagina }]}
   descrizione={t.descrizione} seo={{ titolo: `${t.etichetta}: ${t.titolo.toLowerCase()}`, noindex: true }}>
@@ -96,6 +119,7 @@ const legale = (path: string) => `${de ? '/de' : en ? '/en' : ''}${path}#orienta
       <div class="ori-home-inizio">
         <h1 id="ori-home-titolo">{t.titolo}</h1>
         <p class="ori-home-intro">{t.descrizione}</p>
+        {fr && <p><a href="/fr/guida-esame">Créer mon programme de révision en français</a></p>}
         {de && <p><a href="/de/guida-esame">Persönlichen Lernplan auf Deutsch erstellen</a></p>}
         <ul class="ori-home-dati" role="list">
           <li><strong>{materie.length}</strong> {t.materie}</li>
@@ -104,7 +128,7 @@ const legale = (path: string) => `${de ? '/de' : en ? '/en' : ''}${path}#orienta
         <a class="ori-home-inizia" href="/orientamento/studio" hreflang="it">
           {t.inizia}<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
         </a>
-        {(en || de) && <p class="ori-home-lingua">{t.linguaTest}</p>}
+        {(en || de || fr) && <p class="ori-home-lingua">{t.linguaTest}</p>}
       </div>
       <div class="ori-home-percorso">
         <h2>{t.come}</h2>
@@ -122,12 +146,12 @@ const legale = (path: string) => `${de ? '/de' : en ? '/en' : ''}${path}#orienta
       data-orientamento-salvati data-ori-lingua={lingua} data-ori-titoli-materie={JSON.stringify(titoliMaterie)}>
       <div class="ori-testata-sezione">
         <h2 id="ori-salvati-titolo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>{t.risultati}</h2>
-        <a href={de ? '/de/account#orientamento' : '/account#orientamento'} hreflang={de ? 'de' : 'it'}>{t.account} <span aria-hidden="true">→</span></a>
+        <a href={fr ? "/fr/account#orientamento" : de ? '/de/account#orientamento' : '/account#orientamento'} hreflang={fr ? "fr" : de ? 'de' : 'it'}>{t.account} <span aria-hidden="true">→</span></a>
       </div>
       <p class="ori-nota" data-ori-salvati-stato role="status">{t.caricamento}</p>
       <ul class="ori-lista-salvati" data-ori-salvati-lista></ul>
       <button type="button" class="ori-testo-bottone" data-ori-salvati-riprova hidden>{t.riprova}</button>
-      {(en || de) && <p class="ori-home-lingua">{t.risultatiLingua}</p>}
+      {(en || de || fr) && <p class="ori-home-lingua">{t.risultatiLingua}</p>}
     </section>
     <p class="ori-home-privacy">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 2 6 2.5V9c0 4-3 6.5-6 8-3-1.5-6-4-6-8V4.5z"/><path d="m7 9.5 2 2 4-4"/></svg>

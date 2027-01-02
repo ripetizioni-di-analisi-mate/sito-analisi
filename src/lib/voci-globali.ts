@@ -21,7 +21,7 @@ const cache = new Map<Lingua, Promise<VoceGlobale[]>>();
 export function vociGlobali(lingua: Lingua): Promise<VoceGlobale[]> {
   if (!cache.has(lingua)) cache.set(lingua, (async () => {
     const it = await tutteLeVoci('it');
-    const tradotte = lingua === 'de' || lingua === 'en' || lingua === 'es' ? await tutteLeVoci(lingua) : it;
+    const tradotte = lingua === 'de' || lingua === 'en' || lingua === 'es' || lingua === 'fr' ? await tutteLeVoci(lingua) : it;
     const out: VoceGlobale[] = [];
     for (const m of MATERIE) {
       if (!m.attiva) continue;

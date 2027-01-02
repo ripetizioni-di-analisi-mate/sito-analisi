@@ -49,13 +49,13 @@ function mostra() {
   const f = finite[0];
   if (!f || !f.s) return;
   const en = document.documentElement.lang === 'en';
-  const de = document.documentElement.lang === 'de';
+  const de = document.documentElement.lang === 'de', fr = document.documentElement.lang === 'fr';
   const es = document.documentElement.lang === 'es';
-  const materia = es || en || de ? leggiCatalogoStudio()[f.s]?.titolo || f.t : f.t;
+  const materia = es || en || de || fr ? leggiCatalogoStudio()[f.s]?.titolo || f.t : f.t;
   const prezzo = typeof f.p === 'number' ? ` · ${f.p} €` : '';
   const t = en
     ? { occhiello: 'Free trial', titolo: `Your free trial of ${materia} has ended.`, testo: 'The subject is back to the free preview. Your progress stays in your account.', si: `Unlock ${materia}${prezzo}`, no: 'Not now' }
-    : de ? { occhiello: 'Kostenloser Testzugang', titolo: `Dein Testzugang für ${materia} ist abgelaufen.`, testo: 'Du kannst weiterhin die kostenlose Vorschau nutzen. Dein Fortschritt bleibt in deinem Konto gespeichert.', si: `${materia} freischalten${prezzo}`, no: 'Jetzt nicht' }
+    : fr ? { occhiello: "Essai gratuit", titolo: `Ton essai gratuit pour ${materia} est terminé.`, testo: "Tu as de nouveau accès à l’aperçu gratuit de cette matière. Ta progression reste enregistrée dans ton compte.", si: `Débloquer ${materia}${prezzo}`, no: "Pas maintenant" } : de ? { occhiello: 'Kostenloser Testzugang', titolo: `Dein Testzugang für ${materia} ist abgelaufen.`, testo: 'Du kannst weiterhin die kostenlose Vorschau nutzen. Dein Fortschritt bleibt in deinem Konto gespeichert.', si: `${materia} freischalten${prezzo}`, no: 'Jetzt nicht' }
     : es ? { occhiello: 'Prueba gratuita', titolo: `Tu prueba gratuita de ${materia} ha terminado.`, testo: 'Vuelves a tener acceso a la vista previa gratuita. Tu progreso queda guardado en tu cuenta.', si: `Desbloquear ${materia}${prezzo}`, no: 'Ahora no' }
     : { occhiello: 'Prova gratuita', titolo: `La prova gratuita di ${f.t} è terminata.`, testo: 'La materia è tornata in anteprima. I progressi fatti restano nel tuo account.', si: `Sblocca ${f.b || f.t}${prezzo}`, no: 'Non ora' };
 
@@ -80,7 +80,7 @@ function mostra() {
   azioni.className = 'demo-fine-azioni';
   const si = document.createElement('a');
   si.className = 'demo-fine-si';
-  si.href = `${en ? '/en' : de ? '/de' : es ? '/es' : ''}/${f.s}/sblocca`;
+  si.href = `${en ? '/en' : fr ? "/fr" : de ? '/de' : es ? '/es' : ''}/${f.s}/sblocca`;
   si.textContent = t.si;
   const no = document.createElement('button');
   no.type = 'button';

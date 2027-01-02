@@ -87,7 +87,7 @@ export async function versoLaLinguaGiusta(req, env, url) {
   // Un indirizzo inglese condiviso mantiene la lingua anche in Italia.
   // La preferenza salvata dallo studente continua ad avere la precedenza.
   if (corrente === 'en' && !sceltaEsplicita) return null;
-  const guida = percorso === percorsoGuida(corrente);
+  const guida = percorso === percorsoGuida(corrente) || percorso === '/fr/orientamento';
   const italiano = guida ? '/guida-esame' : percorso.slice(prefisso.length) || '/';
   if (ESCLUSI.test(italiano)) return null;
   const tradotte = await pagineTradotte(env);

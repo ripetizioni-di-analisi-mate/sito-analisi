@@ -48,7 +48,7 @@ const regalo = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="
   (async () => {
     const box = document.getElementById('invita-amico');
     if (!box) return;
-    const r = await fetch(de ? '/api/invito?lingua=de' : es ? '/api/invito?lingua=es' : '/api/invito').catch(() => null);
+    const r = await fetch(fr ? '/api/invito?lingua=fr' : de ? '/api/invito?lingua=de' : es ? '/api/invito?lingua=es' : '/api/invito').catch(() => null);
     const d = r && r.ok ? await r.json() : null;
     if (!d || !d.attivo || !d.link) return;
     const numeri = [];

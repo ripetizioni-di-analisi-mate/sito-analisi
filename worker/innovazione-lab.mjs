@@ -40,13 +40,13 @@ const patchRicerca = `diff --git a/src/components/NavigazioneStudio.astro b/src/
 --- a/src/components/NavigazioneStudio.astro
 +++ b/src/components/NavigazioneStudio.astro
 @@ -35,7 +35,7 @@
- const testoIndietro = lingua === 'de' ? 'Zurück' : es ? 'Volver' : en ? 'Back' : 'Torna indietro';
+ const testoIndietro = lingua === 'fr' ? 'Retour' : lingua === 'de' ? 'Zurück' : es ? 'Volver' : en ? 'Back' : 'Torna indietro';
  const freccia = '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 10h-11M9 4.5L3.5 10 9 15.5"/></svg>';
  ---
 -{visibile && <>
 +{visibile && <div class="studio-segue">
    <div class:list={["studio-percorso-desktop", { "studio-cinque": sezioni.length >= 5 }]}>
-     <nav class="studio-sezioni" aria-label={lingua === 'de' ? 'Abschnitte dieses Themas' : es ? 'Secciones del tema' : en ? 'Sections of this topic' : 'Sezioni di questo argomento'}>
+     <nav class="studio-sezioni" aria-label={lingua === 'fr' ? 'Sections de ce chapitre' : lingua === 'de' ? 'Abschnitte dieses Themas' : es ? 'Secciones del tema' : en ? 'Sections of this topic' : 'Sezioni di questo argomento'}>
        {indietro && <a class="studio-indietro" href={indietro} title={testoIndietro} aria-label={testoIndietro} set:html={freccia} />}
 @@ -67,7 +67,7 @@
      </details>

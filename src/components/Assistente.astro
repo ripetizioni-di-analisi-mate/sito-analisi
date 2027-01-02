@@ -7,7 +7,7 @@ interface Props { materia?: string; argomento?: string; sezione?: string; lingua
 const { materia, argomento, sezione, lingua } = Astro.props;
 const en = lingua === 'en';
 const s = lingua === 'fr' ? {
-  apri: 'Demande à Pi', nome: 'Pi', bottone: 'Demande à Pi', sotto: 'Assistant de travail', online: 'En ligne', chiudi: 'Fermer',
+  apri: 'Demande à Pi', nome: 'Pi', bottone: 'Demande à Pi', sotto: 'Assistant de révision', online: 'En ligne', chiudi: 'Fermer',
   parte: 'Ta question porte sur', cambia: 'Choisis un autre passage de la page.',
   scrivi: 'Écris ta question…', invia: 'Envoyer',
   barra: 'Pose une question à Pi sur le cours ou les exercices', benvenuto: ['Bonjour, je suis ', 'Pi', '. Je t’aide à comprendre le cours et les exercices.'], chiudiFumetto: 'Fermer le message',
@@ -134,8 +134,8 @@ const s = lingua === 'fr' ? {
     let immagine: string | null = null;
     const studio = document.querySelector<HTMLElement>('.testo-studio');
     const spagnolo = pannello.dataset.lingua === 'es';
-    const tedesco = pannello.dataset.lingua === 'de';
-    const titoloEsercizio = tedesco ? /^aufgabe-/ : spagnolo ? /^ejercicio-/ : /^esercizio-/;
+    const tedesco = pannello.dataset.lingua === 'de', francese = pannello.dataset.lingua === 'fr';
+    const titoloEsercizio = francese ? /^exercice-/ : tedesco ? /^aufgabe-/ : spagnolo ? /^ejercicio-/ : /^esercizio-/;
     let conversazione: Messaggio[] = [];
     let parte: HTMLElement | null = null;
     // Parte scelta con un tasto «Chiedi a Pi» accanto a un esercizio: vale finché lo studente non tocca un altro riquadro.
@@ -272,7 +272,7 @@ const s = lingua === 'fr' ? {
 
     // La conversazione resta salvata nel browser: cambiando pagina continua (per 24 ore).
     // La cronologia in tedesco e spagnolo non deve riaprire automaticamente risposte in italiano.
-    const CHIAVE = tedesco ? 'pi-conversazione-de' : spagnolo ? 'pi-conversazione-es' : 'pi-conversazione';
+    const CHIAVE = francese ? "pi-conversazione-fr" : tedesco ? 'pi-conversazione-de' : spagnolo ? 'pi-conversazione-es' : 'pi-conversazione';
     function salva() {
       try { localStorage.setItem(CHIAVE, JSON.stringify({ t: Date.now(), m: conversazione.slice(-30) })); } catch {}
     }
@@ -398,7 +398,7 @@ const s = lingua === 'fr' ? {
             conversazione.push({ ruolo: 'assistente', testo: d.risposta });
             salva();
             aggiungi({ ruolo: 'assistente', testo: d.risposta });
-          } else errore(d.errore || (tedesco ? 'Pi hat nicht geantwortet. Versuch es erneut.' : spagnolo ? 'Pi no ha respondido. Vuelve a intentarlo.' : 'Errore.'));
+          } else errore(d.errore || (francese ? 'Pi n’a pas répondu. Réessaie.' : tedesco ? 'Pi hat nicht geantwortet. Versuch es erneut.' : spagnolo ? 'Pi no ha respondido. Vuelve a intentarlo.' : 'Errore.'));
           if (typeof d.rimasti === 'number') rimasti.textContent = `${d.rimasti} ${testi.rimasti}.`;
         }
       } catch {
@@ -536,8 +536,8 @@ const s = lingua === 'fr' ? {
     if (sez === 'esercizi') {
       const tracce = [...document.querySelectorAll<HTMLElement>('section.traccia')];
       const singola = !tracce.length ? studio : null;
-      const domanda = tedesco ? 'Gib mir einen Tipp, wie ich diese Aufgabe angehen kann.' : spagnolo ? 'Dame una pista para empezar este ejercicio.' : inglese ? 'Give me a hint to start this exercise.' : 'Dammi un indizio per iniziare questo esercizio.';
-      const testoTasto = tedesco ? 'Pi um einen Tipp bitten' : spagnolo ? 'Pide una pista a Pi' : inglese ? 'Ask Pi for a hint' : 'Chiedi un indizio a Pi';
+      const domanda = francese ? "Donne-moi un indice pour commencer cet exercice." : tedesco ? 'Gib mir einen Tipp, wie ich diese Aufgabe angehen kann.' : spagnolo ? 'Dame una pista para empezar este ejercicio.' : inglese ? 'Give me a hint to start this exercise.' : 'Dammi un indizio per iniziare questo esercizio.';
+      const testoTasto = francese ? "Demander un indice à Pi" : tedesco ? 'Pi um einen Tipp bitten' : spagnolo ? 'Pide una pista a Pi' : inglese ? 'Ask Pi for a hint' : 'Chiedi un indizio a Pi';
       // Il tasto sta a destra nella riga «Mostra soluzione» (versione C scelta da Carmine il 04/11); senza soluzione, sotto l'esercizio.
       const metti = (corpo: HTMLElement, b: HTMLButtonElement, altrimenti: () => void) => {
         const sommario = corpo.querySelector<HTMLElement>(':scope > details.blocco-soluzione > summary');
@@ -559,7 +559,7 @@ const s = lingua === 'fr' ? {
         const nodi: Element[] = [h];
         let n = h.nextElementSibling;
         while (n && n.tagName !== 'H2') { nodi.push(n); n = n.nextElementSibling; }
-        const b = tastoPi(tedesco ? 'Pi zu dieser Aufgabe fragen' : spagnolo ? 'Pregunta a Pi sobre este ejercicio' : inglese ? 'Ask Pi about this exercise' : 'Chiedi a Pi su questo esercizio', () => ({ el: h, titolo: h.textContent?.trim() || '', nodi }));
+        const b = tastoPi(francese ? "Interroger Pi sur cet exercice" : tedesco ? 'Pi zu dieser Aufgabe fragen' : spagnolo ? 'Pregunta a Pi sobre este ejercicio' : inglese ? 'Ask Pi about this exercise' : 'Chiedi a Pi su questo esercizio', () => ({ el: h, titolo: h.textContent?.trim() || '', nodi }));
         (nodi[nodi.length - 1] as HTMLElement).after(b);
       }
     }

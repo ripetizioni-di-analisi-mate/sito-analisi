@@ -10,9 +10,10 @@ import { execFileSync } from 'node:child_process';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const tmp = mkdtempSync(join(tmpdir(), 'email-automatiche-'));
 const entry = join(tmp, 'entry.mjs'), bundle = join(tmp, 'bundle.mjs');
-writeFileSync(entry, `export { Archivio, firmaToken, default as worker } from ${JSON.stringify(join(root, 'worker/index.mjs'))};`);
+writeFileSync(entry, `export { promozioniEmail } from ${JSON.stringify(join(root, 'worker/promozioni-email.mjs'))};
+export { Archivio, firmaToken, default as worker } from ${JSON.stringify(join(root, 'worker/index.mjs'))};`);
 execFileSync(process.execPath, [join(root, 'node_modules/rolldown/bin/cli.mjs'), entry, '--file', bundle, '--format', 'esm', '--platform', 'node', '--logLevel', 'silent'], { cwd: root });
-const { Archivio, firmaToken, worker } = await import(pathToFileURL(bundle));
+const { Archivio, firmaToken, worker, promozioniEmail } = await import(pathToFileURL(bundle));
 after(() => rmSync(tmp, { recursive: true, force: true }));
 
 const GIORNO = 86400000;
@@ -33,7 +34,7 @@ function banco(t) {
     getAlarm: async () => null,
     setAlarm: async () => {},
   } };
-  const env = { RESEND_API_KEY: 'resend-simulato', STRIPE_SECRET_KEY: 'stripe-simulato', CHIAVE_ACCESSO: 'chiave-simulata', ADMIN_PASSWORD: 'admin-simulata' };
+  const env = { EMAIL_PAUSA_MS: '0', RESEND_API_KEY: 'resend-simulato', STRIPE_SECRET_KEY: 'stripe-simulato', CHIAVE_ACCESSO: 'chiave-simulata', ADMIN_PASSWORD: 'admin-simulata' };
   const ar = new Archivio(state, env);
   env.ARCHIVIO = { idFromName: () => 'locale', get: () => ({ fetch: (url, opts) => ar.fetch(new Request(url, opts)) }) };
   const ctx = { waitUntil() {} };
@@ -75,8 +76,42 @@ function banco(t) {
     get ora() { return ora; }, avanza(ms) { ora += ms; }, errore(stato) { erroreInvio = stato; } };
 }
 
+// Esercita anche i flussi storici, isolandoli dai promemoria. Il mock vale solo per il singolo test.
+function bancoPromozioni(t) {
+  const b = banco(t);
+  b.env.PROMEMORIA = '0';
+  t.mock.method(promozioniEmail, 'disponibili', () => true);
+  return b;
+}
+
+test('le promozioni restano spente anche con consenso confermato e credenziali configurate', async (t) => {
+  const b = banco(t);
+  b.env.STRIPE_WEBHOOK_SECRET = 'webhook-simulato';
+  b.env.PROMEMORIA = '0';
+  const email = 'prova@esempio.test', cliente = 'cliente@esempio.test';
+  b.utente(email, b.ora - 2 * GIORNO);
+  b.utente(cliente, b.ora - 7 * GIORNO);
+  b.compra(cliente, 'analisi-1', b.ora - 7 * GIORNO);
+  for (const e of [email, cliente]) {
+    assert.equal((await b.apri(await b.conferma(e), 'POST')).status, 200);
+    assert.equal((await b.api('/em-preferenze', { email: e })).offerte, true);
+  }
+  await b.cron();
+  const { flussi } = await b.api('/em-dashboard');
+  for (const tipo of ['prima-prova', 'seconda-materia']) {
+    assert.equal(flussi.find(f => f.tipo === tipo).disponibile, false);
+  }
+  assert.deepEqual(await b.api('/em-offerta', { email: cliente, materia: 'analisi-2' }), {});
+  assert.equal((await b.api('/promo-catalogo')).disponibile, false);
+  for (const path of ['/promo-anteprima', '/promo-invia']) {
+    assert.equal((await b.api(path, { emails: [email], materia: 'analisi-2', percentuale: 20 })).stato, 503);
+  }
+  assert.equal(b.invii.length, 0);
+  assert.equal(b.promozioni.length, 0);
+});
+
 test('prima prova solo dopo doppia conferma e senza studio già iniziato', async (t) => {
-  const b = banco(t), email = 'andrea@esempio.test', altro = 'elena@esempio.test';
+  const b = bancoPromozioni(t), email = 'andrea@esempio.test', altro = 'elena@esempio.test';
   b.utente(email, b.ora - 2 * GIORNO);
   b.utente(altro, b.ora - 2 * GIORNO);
   b.studia(altro);
@@ -160,7 +195,7 @@ test('di notte non parte nulla; tetto gratuito rispettato e tetto alto che raggi
 });
 
 test('offerta limitata ad Analisi 2, attribuita una sola volta e assente per chi la possiede', async (t) => {
-  const b = banco(t), email = 'andrea@esempio.test', altro = 'elena@esempio.test', senza = 'marco@esempio.test';
+  const b = bancoPromozioni(t), email = 'andrea@esempio.test', altro = 'elena@esempio.test', senza = 'marco@esempio.test';
   for (const e of [email, altro, senza]) b.utente(e);
   for (const e of [email, altro, senza]) b.compra(e, 'analisi-1');
   b.compra(altro, 'analisi-2');
@@ -183,7 +218,7 @@ test('offerta limitata ad Analisi 2, attribuita una sola volta e assente per chi
 });
 
 test('un errore temporaneo conserva chiave e corpo e la revoca cancella i prossimi tentativi', async (t) => {
-  const b = banco(t), email = 'andrea@esempio.test', altro = 'elena@esempio.test';
+  const b = bancoPromozioni(t), email = 'andrea@esempio.test', altro = 'elena@esempio.test';
   for (const e of [email, altro]) {
     b.utente(e, b.ora - 2 * GIORNO);
     await b.apri(await b.conferma(e), 'POST');
@@ -220,7 +255,7 @@ test('lo storico recupera gli invii precedenti senza duplicare i promemoria e us
   await b.cron(false);
   const flussi = (await b.api('/em-dashboard')).flussi;
   assert.equal(flussi.find((f) => f.tipo === 'studio').avvio, quando - 1000);
-  assert.equal(flussi.find((f) => f.tipo === 'prima-prova').avvio, b.ora);
+  assert.equal(flussi.find((f) => f.tipo === 'prima-prova').avvio, null);
 });
 
 test('gli invii di servizio sono consultabili per tipo e giorno solo dall’amministratore', async (t) => {
@@ -247,7 +282,7 @@ test('gli invii di servizio sono consultabili per tipo e giorno solo dall’ammi
 });
 
 test('promozione per più account consenzienti, con sconto personale e storico senza duplicati', async (t) => {
-  const b = banco(t);
+  const b = bancoPromozioni(t);
   b.env.STRIPE_WEBHOOK_SECRET = 'webhook-simulato';
   const email = 'andrea@esempio.test', altra = 'elena@esempio.test', senzaConsenso = 'no@esempio.test';
   for (const [e, materia] of [[email, 'analisi-1'], [altra, 'fisica-1'], [senzaConsenso, 'analisi-1']]) {
@@ -311,7 +346,7 @@ test('promozione per più account consenzienti, con sconto personale e storico s
 });
 
 test('un consenso revocato dopo l’anteprima impedisce l’invio della promozione', async (t) => {
-  const b = banco(t), email = 'andrea@esempio.test';
+  const b = bancoPromozioni(t), email = 'andrea@esempio.test';
   b.env.STRIPE_WEBHOOK_SECRET = 'webhook-simulato';
   b.utente(email);
   b.db.prepare('INSERT INTO abilitazioni (email, materia, creato) VALUES (?, ?, ?)').run(email, 'analisi-1', new Date(b.ora).toISOString());

@@ -8,7 +8,7 @@ import { TESTI_TUTORIAL } from '../data/tutorial-lingue.mjs';
 import type { Lingua } from '../i18n';
 interface Props { lingua?: Lingua }
 const { lingua = 'it' } = Astro.props;
-const linguaGuida = lingua === 'en' || lingua === 'es' || lingua === 'de' ? lingua : 'it';
+const linguaGuida = lingua === 'en' || lingua === 'es' || lingua === 'de' || lingua === 'fr' ? lingua : 'it';
 ---
 <script is:inline>
   // Fra una tappa e l'altra il velo c'è dal primo istante, prima che si carichi la guida.
@@ -23,7 +23,7 @@ const linguaGuida = lingua === 'en' || lingua === 'es' || lingua === 'de' ? ling
   const regole = JSON.parse(document.getElementById('tutorial-regole')!.textContent || '{}');
   const rad = document.documentElement;
   const lingua = document.getElementById('tutorial-regole')!.dataset.lingua;
-  const home = lingua === 'en' || lingua === 'es' || lingua === 'de' ? '/' + lingua : '/';
+  const home = lingua === 'en' || lingua === 'es' || lingua === 'de' || lingua === 'fr' ? '/' + lingua : '/';
   const percorso = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
   const leggi = (d: Storage, k: string) => { try { return d.getItem(k); } catch { return null; } };
   let foglio: Promise<void> | undefined;

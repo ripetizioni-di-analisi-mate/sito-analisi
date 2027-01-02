@@ -47,7 +47,7 @@ export function briciole(voci: { nome: string; url: string }[]) {
 export function elencoCorsi(materie: { slug: string; titolo: string; descrizione: string }[], lingua: Lingua) {
   return {
     '@type': 'ItemList',
-    name: lingua === 'it' ? 'Materie e programmi di studio' : 'Subjects and study programmes',
+    name: lingua === 'fr' ? 'Matières et programmes de cours' : lingua === 'it' ? 'Materie e programmi di studio' : 'Subjects and study programmes',
     numberOfItems: materie.length,
     itemListElement: materie.map((materia, i) => ({
       '@type': 'ListItem', position: i + 1,

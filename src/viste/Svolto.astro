@@ -20,7 +20,7 @@ interface Props { lingua: Lingua; materia: string; argomento: string; n: string 
 const { lingua, materia, argomento, n } = Astro.props;
 const t = T(lingua);
 const id = `${materia}/${argomento}/${n}`;
-const schedeMateria = (await getCollection(lingua === 'de' ? 'svolti_de' : lingua === 'es' ? 'svolti_es' : 'svolti')).filter((v) => v.id.startsWith(`${materia}/`));
+const schedeMateria = (await getCollection(lingua === 'fr' ? "svolti_fr" : lingua === 'de' ? 'svolti_de' : lingua === 'es' ? 'svolti_es' : 'svolti')).filter((v) => v.id.startsWith(`${materia}/`));
 const fratelli = perArgomento(schedeMateria, materia, argomento);
 const i = fratelli.findIndex((x) => x.id === id);
 const { voce, tradotta } = await voceL(lingua, 'svolti', id);
@@ -40,7 +40,7 @@ const passo = (v: { id: string } | undefined, tt?: string) => v && { titolo: `${
 const schedaConPercorso = n === '1' && (lingua === 'it' || lingua === 'en') && schedePercorso[materia] === argomento;
 // Percorso verso l'esame (anteprima con ?anteprima-esame=1): stesse materie del catalogo /anteprime/percorso-esame/.
 // La guida vale per ogni materia a pagamento: le domande cambiano con l'area (esame, verifica, test, concorso).
-const conPercorsoEsame = ['it', 'es', 'en', 'de'].includes(lingua) && (PREZZI as Record<string, number>)[materia] > 0 && materiaL(lingua, materia).argomenti.length >= 3;
+const conPercorsoEsame = ['it', 'es', 'en', 'de', 'fr'].includes(lingua) && (PREZZI as Record<string, number>)[materia] > 0 && materiaL(lingua, materia).argomenti.length >= 3;
 const fineSchede = vicini(materia, argomento, 'esercizi-svolti', lingua, await disponibilitaStudio(materia, argomento, lingua)).successivo;
 ---
 <Base
@@ -70,15 +70,15 @@ const fineSchede = vicini(materia, argomento, 'esercizi-svolti', lingua, await d
     <p class="salta-esercizi">{t.vaiA}: {salti.map((s: { slug: string; text: string }) => <a href={`#${s.slug}`}>{s.text}</a>)}</p>
   )}
   <div class="modalita-passi" hidden>
-    <label><input type="checkbox" data-passi /> <span>{lingua === 'de' ? 'Schritt für Schritt' : lingua === 'en' ? 'One step at a time' : lingua === 'es' ? 'Un paso cada vez' : 'Un passaggio alla volta'}</span></label>
-    <small>{lingua === 'de' ? 'Nach der Aufgabenstellung kannst du jeden Lösungsschritt einzeln einblenden.' : lingua === 'en' ? 'After the statement, the solution appears one step at a time.' : lingua === 'es' ? 'Tras el enunciado, la solución aparece paso a paso.' : 'Dopo la traccia, lo svolgimento compare un passaggio alla volta.'}</small>
+    <label><input type="checkbox" data-passi /> <span>{lingua === 'fr' ? "Étape par étape" : lingua === 'de' ? 'Schritt für Schritt' : lingua === 'en' ? 'One step at a time' : lingua === 'es' ? 'Un paso cada vez' : 'Un passaggio alla volta'}</span></label>
+    <small>{lingua === 'fr' ? "Après l’énoncé, la solution s’affiche étape par étape." : lingua === 'de' ? 'Nach der Aufgabenstellung kannst du jeden Lösungsschritt einzeln einblenden.' : lingua === 'en' ? 'After the statement, the solution appears one step at a time.' : lingua === 'es' ? 'Tras el enunciado, la solución aparece paso a paso.' : 'Dopo la traccia, lo svolgimento compare un passaggio alla volta.'}</small>
   </div>
   <div class="testo-studio" set:html={resa.html} />
 </Base>
 
 <script is:inline define:vars={{ testi: lingua === 'en'
   ? { prossimo: 'Show the next step', tutto: 'show everything', di: 'of' }
-  : lingua === 'de' ? { prossimo: 'Nächsten Schritt anzeigen', tutto: 'Alle Schritte anzeigen', di: 'von' }
+  : lingua === 'fr' ? { prossimo: "Afficher l’étape suivante", tutto: "tout afficher", di: "sur" } : lingua === 'de' ? { prossimo: 'Nächsten Schritt anzeigen', tutto: 'Alle Schritte anzeigen', di: 'von' }
   : lingua === 'es' ? { prossimo: 'Mostrar el paso siguiente', tutto: 'mostrar todo', di: 'de' }
   : { prossimo: 'Mostra il passaggio successivo', tutto: 'mostra tutto', di: 'di' } }}>
   // Modalità «un passaggio alla volta»: dopo la traccia (segno .fine-traccia) i passaggi dello svolgimento

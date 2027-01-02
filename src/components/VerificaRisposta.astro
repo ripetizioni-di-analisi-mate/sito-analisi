@@ -1,5 +1,6 @@
 ---
 import { etichetteEserciziDe } from '../data/etichette-esercizi-de';
+import { etichetteEserciziFr } from '../data/etichette-esercizi-fr';
 // La verifica del Worker è disponibile solo per i risultati che il sito riconosce.
 import { type Lingua } from '../i18n';
 import ETICHETTE_ESERCIZI_ALGEBRA_LINEARE_ES from '../content-es/etichette-esercizi/algebra-lineare.json';
@@ -35,7 +36,7 @@ const conFormule = (t: string) => t.split(/(\$[^$]+\$)/g).map((x) => (/^\$[^$]+\
 const en = lingua === 'en';
 const es = lingua === 'es';
 const materia = id.split('/', 1)[0];
-const etichette: Readonly<Record<string, string>> | undefined = lingua === 'de' ? etichetteEserciziDe[materia] : en ? etichetteEserciziEn[materia]
+const etichette: Readonly<Record<string, string>> | undefined = lingua === 'fr' ? etichetteEserciziFr[materia] : lingua === 'de' ? etichetteEserciziDe[materia] : en ? etichetteEserciziEn[materia]
   : es && materia === 'matematica-superiori-2' ? ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_2_ES
   : es && materia === 'matematica-superiori-1' ? ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_1_ES
   : es && materia === 'matematica-superiori-3' ? ETICHETTE_ESERCIZI_MATEMATICA_SUPERIORI_3_ES
@@ -63,43 +64,47 @@ const unidadesEs: Readonly<Record<string, string>> = {
   elettroni: 'electrones', spire: 'espiras', fotoni: 'fotones', anni: 'años',
   gradi: 'grados', modi: 'formas', numeri: 'números', euro: 'euros',
 };
+const unitesFr: Readonly<Record<string, string>> = {
+  elettroni: 'électrons', spire: 'spires', fotoni: 'photons', anni: 'ans',
+  gradi: 'degrés', modi: 'façons', numeri: 'nombres', euro: 'euros',
+};
 const einheitenDe: Readonly<Record<string, string>> = {
   elettroni: 'Elektronen', spire: 'Windungen', fotoni: 'Photonen', anni: 'Jahre',
   gradi: 'Grad', modi: 'Möglichkeiten', numeri: 'Zahlen', euro: 'Euro',
 };
-const leggibile = (u?: string) => u && (en ? (unitaEn[u] ?? u) : lingua === 'de' ? (einheitenDe[u] ?? testoCasella(u)) : es ? (unidadesEs[u] ?? testoCasella(u)) : u).replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\^-1/g, '⁻¹').replace(/\^-2/g, '⁻²');
+const leggibile = (u?: string) => u && (en ? (unitaEn[u] ?? u) : lingua === 'fr' ? (unitesFr[u] ?? testoCasella(u)) : lingua === 'de' ? (einheitenDe[u] ?? testoCasella(u)) : es ? (unidadesEs[u] ?? testoCasella(u)) : u).replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\^-1/g, '⁻¹').replace(/\^-2/g, '⁻²');
 const unitaLeggibile = leggibile(unita);
 const campo = `verifica-${id.replace(/[^a-z0-9]+/gi, '-')}`;
 const esempio = tipo === 'numero'
-  ? (en ? 'e.g. 3/2, e^6, sqrt(2), pi/4, -inf' : lingua === 'de' ? 'z. B. 3/2, e^6, sqrt(2), pi/4, -inf' : es ? 'p. ej., 3/2, e^6, sqrt(2), pi/4, -inf' : 'per esempio 3/2, e^6, sqrt(2), pi/4, -inf')
-  : (en ? 'e.g. x^2/2 + ln|x|, 3x^2, e^x sin x' : lingua === 'de' ? 'z. B. x^2/2 + ln|x|, 3x^2, e^x sin x' : es ? 'p. ej., x^2/2 + ln|x|, 3x^2, e^x sin x' : 'per esempio x^2/2 + ln|x|, 3x^2, e^x sin x');
+  ? (en ? 'e.g. 3/2, e^6, sqrt(2), pi/4, -inf' : lingua === 'fr' ? "Ex. 3/2, e^6, sqrt(2), pi/4, -inf" : lingua === 'de' ? 'z. B. 3/2, e^6, sqrt(2), pi/4, -inf' : es ? 'p. ej., 3/2, e^6, sqrt(2), pi/4, -inf' : 'per esempio 3/2, e^6, sqrt(2), pi/4, -inf')
+  : (en ? 'e.g. x^2/2 + ln|x|, 3x^2, e^x sin x' : lingua === 'fr' ? "Ex. x^2/2 + ln|x|, 3x^2, e^x sin x" : lingua === 'de' ? 'z. B. x^2/2 + ln|x|, 3x^2, e^x sin x' : es ? 'p. ej., x^2/2 + ln|x|, 3x^2, e^x sin x' : 'per esempio x^2/2 + ln|x|, 3x^2, e^x sin x');
 const tasti = [
-  { simbolo: '□', modello: '/(|)', nome: en ? 'Fraction' : lingua === 'de' ? 'Bruch' : es ? 'Fracción' : 'Frazione', accoda: true },
-  { simbolo: '□', modello: '^(|)', nome: en ? 'Power' : lingua === 'de' ? 'Potenz' : es ? 'Potencia' : 'Potenza', accoda: true },
-  { simbolo: '√□', modello: '√(|)', nome: en ? 'Square root' : lingua === 'de' ? 'Quadratwurzel' : es ? 'Raíz cuadrada' : 'Radice quadrata' },
-  { simbolo: '∛□', modello: '∛(|)', nome: en ? 'Cube root' : lingua === 'de' ? 'Kubikwurzel' : es ? 'Raíz cúbica' : 'Radice cubica' },
-  { simbolo: '(□)', modello: '(|)', nome: en ? 'Parentheses' : lingua === 'de' ? 'Klammern' : es ? 'Paréntesis' : 'Parentesi' },
-  { simbolo: 'π', modello: 'π', nome: en ? 'Pi' : lingua === 'de' ? 'Pi' : es ? 'Pi' : 'Pi greco' },
-  { simbolo: '∞', modello: '∞', nome: en ? 'Infinity' : lingua === 'de' ? 'Unendlich' : es ? 'Infinito' : 'Infinito' },
-  { simbolo: 'e', modello: 'e', nome: en ? 'Euler’s number' : lingua === 'de' ? 'Eulersche Zahl' : es ? 'Número de Euler' : 'Numero di Nepero' },
-  { simbolo: 'ln(□)', modello: 'ln(|)', nome: en ? 'Natural logarithm' : lingua === 'de' ? 'Natürlicher Logarithmus' : es ? 'Logaritmo natural' : 'Logaritmo naturale' },
-  { simbolo: 'logₐ□', modello: 'log_|()', nome: en ? 'Logarithm: base, then argument' : lingua === 'de' ? 'Logarithmus mit Basis und Argument' : es ? 'Logaritmo: base y argumento' : 'Logaritmo: prima la base, poi l’argomento' },
+  { simbolo: '□', modello: '/(|)', nome: en ? 'Fraction' : lingua === 'fr' ? "Fraction" : lingua === 'de' ? 'Bruch' : es ? 'Fracción' : 'Frazione', accoda: true },
+  { simbolo: '□', modello: '^(|)', nome: en ? 'Power' : lingua === 'fr' ? "Puissance" : lingua === 'de' ? 'Potenz' : es ? 'Potencia' : 'Potenza', accoda: true },
+  { simbolo: '√□', modello: '√(|)', nome: en ? 'Square root' : lingua === 'fr' ? "Racine carrée" : lingua === 'de' ? 'Quadratwurzel' : es ? 'Raíz cuadrada' : 'Radice quadrata' },
+  { simbolo: '∛□', modello: '∛(|)', nome: en ? 'Cube root' : lingua === 'fr' ? "Racine cubique" : lingua === 'de' ? 'Kubikwurzel' : es ? 'Raíz cúbica' : 'Radice cubica' },
+  { simbolo: '(□)', modello: '(|)', nome: en ? 'Parentheses' : lingua === 'fr' ? "Parenthèses" : lingua === 'de' ? 'Klammern' : es ? 'Paréntesis' : 'Parentesi' },
+  { simbolo: 'π', modello: 'π', nome: en ? 'Pi' : lingua === 'fr' ? 'Pi' : lingua === 'de' ? 'Pi' : es ? 'Pi' : 'Pi greco' },
+  { simbolo: '∞', modello: '∞', nome: en ? 'Infinity' : lingua === 'fr' ? "Infini" : lingua === 'de' ? 'Unendlich' : es ? 'Infinito' : 'Infinito' },
+  { simbolo: 'e', modello: 'e', nome: en ? 'Euler’s number' : lingua === 'fr' ? "Nombre d’Euler" : lingua === 'de' ? 'Eulersche Zahl' : es ? 'Número de Euler' : 'Numero di Nepero' },
+  { simbolo: 'ln(□)', modello: 'ln(|)', nome: en ? 'Natural logarithm' : lingua === 'fr' ? "Logarithme népérien" : lingua === 'de' ? 'Natürlicher Logarithmus' : es ? 'Logaritmo natural' : 'Logaritmo naturale' },
+  { simbolo: 'logₐ□', modello: 'log_|()', nome: en ? 'Logarithm: base, then argument' : lingua === 'fr' ? "Logarithme, d’abord la base puis l’argument" : lingua === 'de' ? 'Logarithmus mit Basis und Argument' : es ? 'Logaritmo: base y argumento' : 'Logaritmo: prima la base, poi l’argomento' },
 ];
 ---
 <form class="verifica zona-libera" data-id={id} data-tipo={tipo} data-senza-indizio={mostraIndizio ? undefined : ''} data-campi={tipo === 'multi' ? JSON.stringify(campi.map((c) => ({ t: c.t, vars: c.vars, var: c.var, n: c.n, giro: c.giro, righe: c.righe, colonne: c.colonne }))) : undefined} novalidate>
   {tipo === 'multi' ? (
     <>
-      <p class="verifica-titolo">{en ? 'Write your results' : lingua === 'de' ? 'Gib deine Ergebnisse ein' : es ? 'Escribe tus resultados' : 'Scrivi i risultati'}</p>
+      <p class="verifica-titolo">{en ? 'Write your results' : lingua === 'fr' ? "Saisis tes résultats" : lingua === 'de' ? 'Gib deine Ergebnisse ein' : es ? 'Escribe tus resultados' : 'Scrivi i risultati'}</p>
       <div class="vm">
         {campi.map((c, i) => {
           const idc = `${campo}-${i}`;
           const v = (c.vars ?? ['x']).join(', ');
-          const esempio = c.t === 'numero' ? (en ? 'e.g. 3/2, sqrt(2)' : lingua === 'de' ? 'z. B. 3/2, sqrt(2)' : es ? 'p. ej., 3/2, sqrt(2)' : 'es. 3/2, sqrt(2)')
-            : c.t === 'funzione' ? `${en ? 'e.g.' : lingua === 'de' ? 'z. B.' : es ? 'p. ej.,' : 'es.'} ${c.vars?.length === 1 && c.vars[0] !== 'x' ? `2${c.vars[0]}^2` : '2x^2 + 1'}`
-            : c.t === 'equazione' ? `${en ? 'e.g.' : lingua === 'de' ? 'z. B.' : es ? 'p. ej.,' : 'es.'} ${c.vars?.includes('z') ? 'x + y - z = 1' : 'y = 2x - 1'}`
-            : c.t === 'valori' ? (c.ordine ? `${en ? 'e.g.' : lingua === 'de' ? 'z. B.' : es ? 'p. ej.,' : 'es.'} (1; 2${c.n! > 2 ? '; 0' : ''})` : `${en ? 'e.g.' : lingua === 'de' ? 'z. B.' : es ? 'p. ej.,' : 'es.'} 2; -3`)
-            : c.t === 'intervallo' ? (en ? `e.g. ${c.var ?? 'x'} < 1 or ${c.var ?? 'x'} >= 3` : lingua === 'de' ? `z. B. ${c.var ?? "x"} < 1 U ${c.var ?? "x"} >= 3` : es ? `p. ej., ${c.var ?? 'x'} < 1 o ${c.var ?? 'x'} >= 3` : `es. ${c.var ?? 'x'} < 1 o ${c.var ?? 'x'} >= 3`) : '';
-          const etichetta = c.e ? conFormule(testoCasella(c.e)) : `${en ? 'Result' : lingua === 'de' ? 'Ergebnis' : es ? 'Resultado' : 'Risultato'} ${i + 1}`;
+          const esempio = c.t === 'numero' ? (en ? 'e.g. 3/2, sqrt(2)' : lingua === 'fr' ? "Ex. 3/2, sqrt(2)" : lingua === 'de' ? 'z. B. 3/2, sqrt(2)' : es ? 'p. ej., 3/2, sqrt(2)' : 'es. 3/2, sqrt(2)')
+            : c.t === 'funzione' ? `${en ? 'e.g.' : lingua === 'fr' ? "Ex." : lingua === 'de' ? 'z. B.' : es ? 'p. ej.,' : 'es.'} ${c.vars?.length === 1 && c.vars[0] !== 'x' ? `2${c.vars[0]}^2` : '2x^2 + 1'}`
+            : c.t === 'equazione' ? `${en ? 'e.g.' : lingua === 'fr' ? "Ex." : lingua === 'de' ? 'z. B.' : es ? 'p. ej.,' : 'es.'} ${c.vars?.includes('z') ? 'x + y - z = 1' : 'y = 2x - 1'}`
+            : c.t === 'valori' ? (c.ordine ? `${en ? 'e.g.' : lingua === 'fr' ? "Ex." : lingua === 'de' ? 'z. B.' : es ? 'p. ej.,' : 'es.'} (1; 2${c.n! > 2 ? '; 0' : ''})` : `${en ? 'e.g.' : lingua === 'fr' ? "Ex." : lingua === 'de' ? 'z. B.' : es ? 'p. ej.,' : 'es.'} 2; -3`)
+            : c.t === 'intervallo' ? (en ? `e.g. ${c.var ?? 'x'} < 1 or ${c.var ?? 'x'} >= 3` : lingua === 'fr' ? `Ex. ${c.var ?? "x"} < 1 ou ${c.var ?? "x"} >= 3` : lingua === 'de' ? `z. B. ${c.var ?? "x"} < 1 U ${c.var ?? "x"} >= 3` : es ? `p. ej., ${c.var ?? 'x'} < 1 o ${c.var ?? 'x'} >= 3` : `es. ${c.var ?? 'x'} < 1 o ${c.var ?? 'x'} >= 3`) : '';
+          const etichetta = c.e ? conFormule(testoCasella(c.e)) : `${en ? 'Result' : lingua === 'fr' ? "Résultat" : lingua === 'de' ? 'Ergebnis' : es ? 'Resultado' : 'Risultato'} ${i + 1}`;
           return (
             <div class="vm-riga" data-i={i} data-t={c.t}>
               {c.t === 'scelta' || c.t === 'matrice'
@@ -113,7 +118,7 @@ const tasti = [
                 ) : c.t === 'matrice' ? (
                   <div class="vm-matrice" role="group" aria-labelledby={`${idc}-et`} style={`--colonne:${c.colonne}`}>
                     {Array.from({ length: c.righe! }, (_, r) => Array.from({ length: c.colonne! }, (_, k) => (
-                      <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" data-r={r} data-c={k} aria-label={`${en ? 'Row' : lingua === 'de' ? 'Zeile' : es ? 'Fila' : 'Riga'} ${r + 1}, ${en ? 'column' : lingua === 'de' ? 'Spalte' : es ? 'columna' : 'colonna'} ${k + 1}`} />
+                      <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" data-r={r} data-c={k} aria-label={`${en ? 'Row' : lingua === 'fr' ? "Ligne" : lingua === 'de' ? 'Zeile' : es ? 'Fila' : 'Riga'} ${r + 1}, ${en ? 'column' : lingua === 'fr' ? "colonne" : lingua === 'de' ? 'Spalte' : es ? 'columna' : 'colonna'} ${k + 1}`} />
                     )))}
                   </div>
                 ) : (
@@ -122,19 +127,19 @@ const tasti = [
                 {c.u && <span class="vm-unita">{leggibile(c.u)}</span>}
                 <span class="vm-segno" aria-hidden="true"></span>
               </div>
-              {c.primitiva && <small class="vm-nota">{en ? 'The constant c can be left out.' : lingua === 'de' ? 'Du kannst die Konstante c weglassen.' : es ? 'Puedes omitir la constante c.' : 'La costante c si può tralasciare.'}</small>}
+              {c.primitiva && <small class="vm-nota">{en ? 'The constant c can be left out.' : lingua === 'fr' ? "Tu peux omettre la constante c." : lingua === 'de' ? 'Du kannst die Konstante c weglassen.' : es ? 'Puedes omitir la constante c.' : 'La costante c si può tralasciare.'}</small>}
               <p class="vm-lettura" aria-live="polite"></p>
             </div>
           );
         })}
       </div>
       {campi.some((c) => c.t === 'valori' || c.t === 'intervallo') && (
-        <p class="vm-aiuto">{en ? 'Separate several values with a semicolon; join intervals with “or” or U.' : lingua === 'de' ? 'Trenne mehrere Werte mit einem Semikolon. Verbinde Intervalle mit U.' : es ? 'Separa varios valores con punto y coma; une intervalos con «o» o U.' : 'Più valori si separano con il punto e virgola; gli intervalli si uniscono con «o» oppure U.'}</p>
+        <p class="vm-aiuto">{en ? 'Separate several values with a semicolon; join intervals with “or” or U.' : lingua === 'fr' ? "Sépare les valeurs par un point-virgule et réunis les intervalles avec « ou » ou U." : lingua === 'de' ? 'Trenne mehrere Werte mit einem Semikolon. Verbinde Intervalle mit U.' : es ? 'Separa varios valores con punto y coma; une intervalos con «o» o U.' : 'Più valori si separano con il punto e virgola; gli intervalli si uniscono con «o» oppure U.'}</p>
       )}
-      <div class="vm-invia"><button type="submit">{en ? 'Submit' : lingua === 'de' ? 'Absenden' : es ? 'Enviar' : 'Invia'}</button></div>
+      <div class="vm-invia"><button type="submit">{en ? 'Submit' : lingua === 'fr' ? "Valider" : lingua === 'de' ? 'Absenden' : es ? 'Enviar' : 'Invia'}</button></div>
       {campi.some((c) => !['scelta'].includes(c.t)) && (
         <details class="verifica-tastiera">
-          <summary>{en ? 'Math keyboard' : lingua === 'de' ? 'Mathematische Tastatur' : es ? 'Teclado matemático' : 'Tastiera matematica'}</summary>
+          <summary>{en ? 'Math keyboard' : lingua === 'fr' ? "Clavier mathématique" : lingua === 'de' ? 'Mathematische Tastatur' : es ? 'Teclado matemático' : 'Tastiera matematica'}</summary>
           <div class="verifica-tasti">
             {[...tasti, { simbolo: '≤', modello: '<=', nome: '≤' }, { simbolo: '≥', modello: '>=', nome: '≥' }, { simbolo: ';', modello: '; ', nome: ';' }].map(({ simbolo, modello, nome, accoda }: any) => (
               <button type="button" data-modello={modello} data-accoda={accoda ? '' : undefined} aria-label={nome} title={nome}>
@@ -151,24 +156,24 @@ const tasti = [
     </>
   ) : tipo === 'scelta' ? (
     <>
-      <p class="verifica-titolo" id={`${campo}-scelta`}>{en ? 'Choose your answer' : lingua === 'de' ? 'Wähle deine Antwort' : es ? 'Elige tu respuesta' : 'Scegli la tua risposta'}</p>
+      <p class="verifica-titolo" id={`${campo}-scelta`}>{en ? 'Choose your answer' : lingua === 'fr' ? "Choisis ta réponse" : lingua === 'de' ? 'Wähle deine Antwort' : es ? 'Elige tu respuesta' : 'Scegli la tua risposta'}</p>
       <div class="verifica-lettere" role="group" aria-labelledby={`${campo}-scelta`}>
         {(es && materia === 'tiec' ? ['A', 'B', 'C', 'D'] : ['A', 'B', 'C', 'D', 'E']).map((l) => <button type="submit" name="lettera" value={l}>{l}</button>)}
       </div>
       <p class="verifica-esito" role="status" aria-live="polite"></p>
     </>
   ) : (<>
-  <label for={campo}>{en ? 'Write your answer' : lingua === 'de' ? 'Gib deine Antwort ein' : es ? 'Escribe tu respuesta' : 'Scrivi la tua risposta'}{primitiva && <small>{en ? ' (the constant c can be left out)' : lingua === 'de' ? ' (du kannst die Konstante c weglassen)' : es ? ' (puedes omitir la constante c)' : ' (la costante c si può tralasciare)'}</small>}{unitaLeggibile && <small class="verifica-unita">{en ? ` · in ${unitaLeggibile}` : lingua === 'de' ? ` · in ${unitaLeggibile}` : es ? ` · en ${unitaLeggibile}` : ` · in ${unitaLeggibile}`}</small>}</label>
+  <label for={campo}>{en ? 'Write your answer' : lingua === 'fr' ? "Saisis ta réponse" : lingua === 'de' ? 'Gib deine Antwort ein' : es ? 'Escribe tu respuesta' : 'Scrivi la tua risposta'}{primitiva && <small>{en ? ' (the constant c can be left out)' : lingua === 'fr' ? " (tu peux omettre la constante c)" : lingua === 'de' ? ' (du kannst die Konstante c weglassen)' : es ? ' (puedes omitir la constante c)' : ' (la costante c si può tralasciare)'}</small>}{unitaLeggibile && <small class="verifica-unita">{en ? ` · in ${unitaLeggibile}` : lingua === 'fr' ? ` · in ${unitaLeggibile}` : lingua === 'de' ? ` · in ${unitaLeggibile}` : es ? ` · en ${unitaLeggibile}` : ` · in ${unitaLeggibile}`}</small>}</label>
   <div class="verifica-riga">
     {tipo ? (
       <input id={campo} type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder={esempio} />
     ) : (
       <textarea id={campo} rows="3" autocomplete="off" aria-describedby={`${campo}-confronto`}></textarea>
     )}
-    <button type="submit">{en ? 'Submit' : lingua === 'de' ? 'Absenden' : es ? 'Enviar' : 'Invia'}</button>
+    <button type="submit">{en ? 'Submit' : lingua === 'fr' ? "Valider" : lingua === 'de' ? 'Absenden' : es ? 'Enviar' : 'Invia'}</button>
   </div>
   <details class="verifica-tastiera">
-    <summary>{en ? 'Math keyboard' : lingua === 'de' ? 'Mathematische Tastatur' : es ? 'Teclado matemático' : 'Tastiera matematica'}</summary>
+    <summary>{en ? 'Math keyboard' : lingua === 'fr' ? "Clavier mathématique" : lingua === 'de' ? 'Mathematische Tastatur' : es ? 'Teclado matemático' : 'Tastiera matematica'}</summary>
     <div class="verifica-tasti">
       {tasti.map(({ simbolo, modello, nome, accoda }) => (
         <button type="button" data-modello={modello} data-accoda={accoda ? '' : undefined} aria-label={nome} title={nome}>
@@ -183,7 +188,7 @@ const tasti = [
   {tipo ? (
     <p class="verifica-lettura" aria-live="polite"></p>
   ) : (
-    <p id={`${campo}-confronto`} class="verifica-confronto">{en ? 'Submit your answer to compare it with the solution.' : lingua === 'de' ? 'Sende deine Antwort ab, um sie mit der Lösung zu vergleichen.' : es ? 'Envía tu respuesta para compararla con la solución.' : 'Premi «Invia» per confrontare la tua risposta con la soluzione.'}</p>
+    <p id={`${campo}-confronto`} class="verifica-confronto">{en ? 'Submit your answer to compare it with the solution.' : lingua === 'fr' ? "Valide ta réponse pour la comparer à la solution." : lingua === 'de' ? 'Sende deine Antwort ab, um sie mit der Lösung zu vergleichen.' : es ? 'Envía tu respuesta para compararla con la solución.' : 'Premi «Invia» per confrontare la tua risposta con la soluzione.'}</p>
   )}
   <p class="verifica-esito" role="status" aria-live="polite"></p>
   </>)}
@@ -257,8 +262,20 @@ const tasti = [
   import { leggi, latex, senzaUnitaScritta, senzaCostante, leggiInsieme, leggiValori } from '../../worker/valuta.mjs';
   // Una funzione scritta con la costante in fondo («… + c») si legge senza la costante: nelle primitive il correttore la tralascia.
   const leggiFunzione = (v: string, vars: string[] = ['x']) => leggi(v, vars) || leggi(senzaCostante(v), vars);
-  const lingua = document.documentElement.lang === 'de' ? 'de' : document.documentElement.lang === 'es' ? 'es' : document.documentElement.lang === 'en' ? 'en' : 'it';
-  const T = lingua === 'de' ? {
+  const lingua = document.documentElement.lang === 'fr' ? "fr" : document.documentElement.lang === 'de' ? 'de' : document.documentElement.lang === 'es' ? 'es' : document.documentElement.lang === 'en' ? 'en' : 'it';
+  const T = lingua === 'fr' ? {
+    leggo: "Interprété comme", illeggibile: "Réponse illisible. Exemples possibles : 3/2, sqrt(2), e^6, pi/4, inf, x^2 + ln|x|.",
+    giusta: "Bonne réponse.", sbagliata: "Le résultat est différent. Réessaie ou demande un indice à Pi sous l’exercice.",
+    vicina: "C’est une approximation du résultat. Saisis la valeur exacte avec des fractions, des racines, π ou e.",
+    riprova: "Le résultat est différent. Vérifie ton calcul et réessaie.", rete: "Erreur de connexion. Réessaie.", exp: 'XP',
+    vuota: "Saisis ta réponse avant de la valider.",
+    confronto: "Compare ta réponse à la solution. Cet exercice nécessite une vérification manuelle.",
+    riservata: "Débloque la matière pour comparer ta réponse à la solution.",
+    senzaSoluzione: "La solution n’est pas disponible sur cette page.",
+    'forma-prodotto': "La valeur est correcte. Écris le résultat sous forme de produit de facteurs.", 'forma-sviluppata': "La valeur est correcte. Écris le résultat sans parenthèses, sous forme de somme de termes.", 'forma-razionale': "La valeur est correcte. Le dénominateur ne doit contenir aucune racine.",
+    parziale: "{g} résultats corrects sur {n}. Vérifie les cases signalées.", vuote: "Remplis toutes les cases avant de valider.", illeggibiliMulti: "Certaines valeurs sont illisibles. Vérifie les cases marquées d’un point d’interrogation.", vicinaMulti: "L’une des valeurs est approchée. Saisis sa valeur exacte.",
+    noScelta: "Réponse incorrecte. Réessaie ou demande un indice à Pi sous l’exercice.", noSceltaBreve: "Réponse incorrecte. Réessaie.",
+  } : lingua === 'de' ? {
     leggo: 'Erkannt als', illeggibile: 'Die Eingabe lässt sich nicht auswerten. Probiere etwa 3/2, sqrt(2), e^6, pi/4, inf oder x^2 + ln|x|.',
     giusta: 'Richtig!', sbagliata: 'Das Ergebnis stimmt noch nicht. Versuche es erneut oder bitte Pi unter der Aufgabe um einen Hinweis.',
     vicina: 'Dein Ergebnis liegt nahe am gesuchten Wert. Gib den exakten Wert mit Brüchen, Wurzeln, π oder e an.',
