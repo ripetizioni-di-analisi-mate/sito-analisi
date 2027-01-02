@@ -11,6 +11,7 @@ import { dirname, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { cloudflare, elencoDi, fileDi, impronta, indirizzo, leggiModulo, attesa } from './cloudflare.mjs';
+import { impacchetta as prepara, impostazioniFile, leggiConfig } from './pacchetto.mjs';
 import { piano, unita } from './piano.mjs';
 import { baseCompleta, cambiatiFra, conLucchetto, elencoOnline, git, ordine, salvaStato, statoBreve } from './stato.mjs';
 
@@ -22,20 +23,14 @@ const A_VUOTO = process.env.CORSIE_A_VUOTO === '1';      // fa tutto tranne pubb
 const SITO = process.env.CORSIE_SITO || 'https://ripetizionidianalisi.com';
 const PIANO = 'corsie-piano.json', SCELTE = 'corsie-scelte.json', PACCHETTO = 'corsie-programma.bin';
 const AGGIUNTE_GRANDI = 200; // oltre queste pagine nuove (una lingua, una materia) esce tutto insieme
-const config = (cartella = '.') => JSON.parse(readFileSync(join(cartella, 'wrangler.jsonc'), 'utf8').replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (t, s) => s ?? '').replace(/,(\s*[}\]])/g, '$1'));
+const config = leggiConfig;
 const NOME = PROVA ? `sito-analisi-${PROVA}` : config().name;
 const uscita = (k, v) => { console.log(`${k}=${v}`); if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`); };
 const secondi = (da) => `${((Date.now() - da) / 1000).toFixed(1)} s`;
 const leggi = (f) => JSON.parse(readFileSync(f, 'utf8'));
 
 // ---------- pacchetto del programma ----------
-function impacchetta(cartella = '.') {
-  const inizio = Date.now();
-  mkdirSync(join(cartella, 'dist'), { recursive: true }); // wrangler vuole che la cartella esista
-  execFileSync(join(RADICE, 'scripts/corsie/node_modules/.bin/wrangler'), ['deploy', '--dry-run', `--outfile=${join(RADICE, PACCHETTO)}`],
-    { cwd: cartella, stdio: ['ignore', 'pipe', 'inherit'], env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
-  console.log(`Programma preparato in ${secondi(inizio)}`);
-}
+const impacchetta = (cartella = '.') => prepara(cartella, join(RADICE, PACCHETTO));
 // Il programma che va online è sempre il più recente fra questo commit e quello già pubblicato.
 function programmaPiuRecente(stato, sha, n) {
   if (stato?.codice && stato.codice.ordine > n) {
@@ -56,24 +51,38 @@ function programmaPiuRecente(stato, sha, n) {
   return { codice: { sha, ordine: n }, conf: config() };
 }
 
+// Schede svolte oltre le gratuite, lette come ospite: devono mostrare l'invito all'acquisto al posto dello svolgimento.
+const RISERVATE = ['/analisi-1/limiti/esercizi-svolti/6', '/fisica-1/cinematica-1d/esercizi-svolti/5', '/en/analisi-1/derivate/esercizi-svolti/7'];
+async function controllaProtezioni() {
+  let viste = 0;
+  for (const p of RISERVATE) {
+    const r = await fetch(SITO + p, { headers: { 'cache-control': 'no-cache', 'accept-language': p.startsWith('/en') ? 'en' : 'it' }, signal: AbortSignal.timeout(15_000) }).catch(() => null);
+    if (!r?.ok) { await r?.body?.cancel(); continue; }
+    viste++;
+    if (!(await r.text()).includes('svolgimento-riservato')) return `la pagina riservata ${p} si legge senza acquisto`;
+  }
+  return viste ? '' : 'non riesco a controllare le pagine riservate';
+}
 async function controllaSito(altre = []) {
+  // Due volte: subito, e di nuovo quando la versione nuova è arrivata in tutta la rete di Cloudflare.
+  if (!PROVA) for (const pausa of [0, 6000]) { await attesa(pausa); const aperta = await controllaProtezioni(); if (aperta) return aperta; }
   for (const p of ['/', '/accedi', '/analisi-1', ...altre]) {
     let ultimo;
     for (let k = 0; k < 4; k++) {
       try {
-        const r = await fetch(SITO + p, { headers: { 'user-agent': 'Mozilla/5.0 (corsie di pubblicazione)', 'cache-control': 'no-cache' }, signal: AbortSignal.timeout(15_000) });
+        const r = await fetch(SITO + p, { headers: { 'cache-control': 'no-cache' }, signal: AbortSignal.timeout(15_000) });
         ultimo = r.status; await r.body?.cancel();
         if (r.status < 500) break;
       } catch (e) { ultimo = e.message; }
       await attesa(1500);
     }
-    if (typeof ultimo !== 'number' || ultimo >= 500) return `${p} risponde ${ultimo}`;
+    if (typeof ultimo !== 'number' || ultimo >= 500) return `la pagina ${p} risponde ${ultimo}`;
   }
   return '';
 }
 
 // Unico punto in cui il sito cambia.
-async function mettiOnline({ tipo, sha, voci = {}, tolte = [], intero, leggiFile = () => null, altre = [], veloce = true }) {
+async function mettiOnline({ tipo, sha, voci = {}, tolte = [], intero, leggiFile = () => null, altre = [], veloce = true, riallinea = false }) {
   const inizio = Date.now(), n = ordine(sha);
   if (!existsSync(PACCHETTO)) impacchetta(); // prima del blocco, per tenerlo chiuso il meno possibile
   const cf = cloudflare({ nome: NOME });
@@ -81,7 +90,7 @@ async function mettiOnline({ tipo, sha, voci = {}, tolte = [], intero, leggiFile
     const stato = statoBreve();
     const online = await cf.versioneOnline().catch((e) => { if (e.stato === 404) return null; throw e; });
     if (!intero && !stato) throw Object.assign(new Error('Prima serve una ricostruzione completa'), { serveCompleta: true });
-    if (!intero && online !== stato.versione) throw Object.assign(new Error('Il sito è stato pubblicato per un’altra strada: serve una ricostruzione completa'), { serveCompleta: true });
+    if (!intero && !riallinea && online !== stato.versione) throw Object.assign(new Error('Il sito è stato pubblicato per un’altra strada: serve una ricostruzione completa'), { serveCompleta: true });
     const { codice, conf } = programmaPiuRecente(stato, sha, n);
     const crons = conf.triggers?.crons ?? [], migrazioni = (conf.migrations ?? []).length;
     if (stato && stato.migrazioni !== migrazioni) throw new Error('È cambiato l’archivio (migrations in wrangler.jsonc): pubblicare una volta con «npx wrangler deploy»');
@@ -94,7 +103,7 @@ async function mettiOnline({ tipo, sha, voci = {}, tolte = [], intero, leggiFile
       file = elencoOnline(intero, recenti);
     } else {
       // Cloudflare copia i file dall'ultima versione caricata: se non è quella online (dopo un ritorno indietro) si ridichiarano.
-      const allineato = (await cf.ultimaCaricata()) === online;
+      const allineato = !riallinea && (await cf.ultimaCaricata()) === online;
       const soloProgramma = allineato && !Object.keys(voci).length && !tolte.length;
       const vecchio = soloProgramma ? {} : elencoOnline(baseCompleta(stato).file, recenti);
       let cambiate = 0;
@@ -115,7 +124,7 @@ async function mettiOnline({ tipo, sha, voci = {}, tolte = [], intero, leggiFile
     const jwt = daDichiarare ? (await cf.caricaFile(file, leggiFile)).jwt : undefined;
     const modulo = await leggiModulo(PACCHETTO);
     if (A_VUOTO) { console.log('Prova a vuoto: niente pubblicazione'); return null; }
-    await cf.pubblica(modulo, { jwt, messaggio: `${tipo} ${sha.slice(0, 9)}` });
+    await cf.pubblica(modulo, { jwt, impostazioni: impostazioniFile(conf), messaggio: `${tipo} ${sha.slice(0, 9)}` });
     if (JSON.stringify(crons) !== JSON.stringify(stato?.crons ?? null) && !PROVA) await cf.orari(crons);
     const problema = await controllaSito(altre);
     if (problema && online) {
@@ -237,6 +246,11 @@ const comandi = {
     const p = leggi(PIANO);
     if (!statoBreve()) return;
     await conLucchetto(async () => { const s = statoBreve(), n = ordine(p.sha); if (n > s.veloce.ordine) salvaStato({ ...s, veloce: { sha: p.sha, ordine: n } }, s._ref); });
+  },
+
+  // Rimette online l'ultimo sito conosciuto (elenco conservato e programma di main) dopo un ritorno indietro.
+  async riallinea() {
+    await mettiOnline({ tipo: 'riallinea', sha: git('rev-parse', 'HEAD'), riallinea: true, veloce: false });
   },
 
   async daFare() {

@@ -112,17 +112,30 @@ export function cloudflare({ conto = process.env.CLOUDFLARE_ACCOUNT_ID, chiave =
       console.log(`  caricati ${fatti} file in ${((Date.now() - inizio) / 1000).toFixed(1)} s`);
       return { jwt, caricati: fatti };
     },
-    // Mette online il programma (Worker). Con jwt usa i file appena dichiarati, senza jwt tiene quelli già online.
-    async pubblica(modulo, { jwt, messaggio = '' } = {}) {
+    // Mette online il programma (Worker). Con jwt usa i file appena dichiarati, senza jwt tiene quelli già online
+    // con le loro impostazioni (keep_assets). `impostazioni` viene da impostazioniFile() in pacchetto.mjs.
+    async pubblica(modulo, { jwt, impostazioni, messaggio = '' } = {}) {
       const dati = JSON.parse(modulo.get('metadata'));
-      const configurazione = dati.assets?.config ?? {};
-      if (jwt) { dati.assets = { jwt, config: configurazione }; delete dati.keep_assets; }
+      if (impostazioni?.run_worker_first !== true) throw new Error('Mancano le impostazioni di protezione delle pagine: non pubblico');
+      if (jwt) { dati.assets = { jwt, config: impostazioni }; delete dati.keep_assets; }
       else { delete dati.assets; dati.keep_assets = true; }
       // I segreti (password, chiavi) restano quelli già salvati su Cloudflare.
       dati.keep_bindings = [...new Set([...(dati.keep_bindings ?? []), 'secret_text', 'secret_key'])];
-      dati.annotations = { 'workers/message': messaggio.slice(0, 100), 'workers/triggered_by': 'corsie' };
+      dati.annotations = { 'workers/message': messaggio.slice(0, 100) };
       modulo.set('metadata', JSON.stringify(dati));
-      return chiama(`${base}/scripts/${nome}?include_subdomain_availability=false&excludeScript=true`, { method: 'PUT', corpo: () => modulo, tentativi: 3 });
+      const esiste = await chiama(`${base}/scripts/${nome}/deployments`).then((r) => r.deployments?.length > 0, (e) => { if (e.stato === 404) return false; throw e; });
+      if (!esiste) return void await chiama(`${base}/scripts/${nome}?excludeScript=true`, { method: 'PUT', corpo: () => modulo, tentativi: 3 });
+      // Prima si carica la versione senza attivarla, si legge come la vede Cloudflare e solo se è protetta va online.
+      const { id } = await chiama(`${base}/scripts/${nome}/versions`, { method: 'POST', corpo: () => modulo, tentativi: 3 });
+      // Appena caricata, la versione può non essere ancora leggibile (404 per qualche secondo).
+      let file;
+      for (let k = 0; k < 30 && !file; k++) {
+        file = await chiama(`${base}/scripts/${nome}/versions/${id}`).then((r) => r.resources?.script_runtime?.assets, (e) => { if (e.stato === 404) return null; throw e; });
+        if (!file) await attesa(1000);
+      }
+      if (file?.raw_run_worker_first !== true || file?.serve_directly !== false) throw new Error(`La versione ${id} lascerebbe aperte le pagine riservate (${JSON.stringify(file)}): non è andata online`);
+      await this.ripristina(id, messaggio);
+      return id;
     },
     async versioneOnline() {
       const r = await chiama(`${base}/scripts/${nome}/deployments`);
@@ -133,9 +146,10 @@ export function cloudflare({ conto = process.env.CLOUDFLARE_ACCOUNT_ID, chiave =
       const r = await chiama(`${base}/scripts/${nome}/versions?per_page=5`);
       return [...(r.items ?? [])].sort((a, b) => b.number - a.number)[0]?.id ?? null;
     },
-    async ripristina(versione) {
+    // Attiva una versione già caricata: quella nuova oppure, per tornare indietro, una precedente.
+    async ripristina(versione, messaggio = 'Ritorno automatico alla versione precedente') {
       return chiama(`${base}/scripts/${nome}/deployments`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        corpo: JSON.stringify({ strategy: 'percentage', versions: [{ version_id: versione, percentage: 100 }], annotations: { 'workers/message': 'Ritorno automatico alla versione precedente' } }) });
+        corpo: JSON.stringify({ strategy: 'percentage', versions: [{ version_id: versione, percentage: 100 }], annotations: { 'workers/message': messaggio.slice(0, 100) } }) });
     },
     async orari(crons) {
       return chiama(`${base}/scripts/${nome}/schedules`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, corpo: JSON.stringify(crons.map((cron) => ({ cron }))) });
