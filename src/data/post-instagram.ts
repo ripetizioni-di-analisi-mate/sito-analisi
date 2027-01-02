@@ -1,3 +1,4 @@
+// Pubblicazione: la modifica di questo file passa dalla corsia veloce (scripts/corsie/LEGGIMI.md).
 // PDF dei post di Instagram (richiesta di Carmine del 06/12/2026): ogni carosello pubblicato si scarica in PDF
 // dalla pagina /post-instagram con un account (il Worker controlla l'accesso a /pdf/post/<slug>.pdf):
 // tutti i post, senza limite, con un account anche gratuito (dall'08/12/2026 sera, POST_GRATIS_PER_TUTTI in fondo).
