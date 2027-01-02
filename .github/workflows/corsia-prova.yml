@@ -8,27 +8,13 @@ permissions:
   actions: write
 env:
   GH_TOKEN: ${{ github.token }}
-  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 jobs:
-  cloudflare:
+  freddo: &costruisci
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with: { sparse-checkout: scripts/corsie }
-      - run: cd scripts/corsie && npm ci --no-audit --no-fund
-      - run: node scripts/corsie/prova-cloudflare.mjs
-  pagine:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { caso: post, piano: '{"corsia":"pagine","componenti":["src/pages/post-instagram.astro","src/pages/en/post-instagram.astro"],"gruppi":[],"tutte":false}' }
-          - { caso: capitolo, piano: '{"corsia":"pagine","componenti":[],"gruppi":["/analisi-1/limiti/esercizi-svolti","/analisi-1#"],"tutte":false}' }
-          - { caso: tutte, piano: '{"corsia":"pagine","componenti":[],"gruppi":[],"tutte":true}' }
+    timeout-minutes: 25
+    env:
+      CASO: freddo
+      PIANO_JSON: '{"corsia":"pagine","componenti":[],"gruppi":["/analisi-1/limiti/teoria"],"tutte":false}'
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.1.0
@@ -39,22 +25,41 @@ jobs:
           path: |
             node_modules/.astro/data-store
             node_modules/.astro/impronta-plugin
-          key: astro-prova-${{ github.run_id }}-${{ matrix.caso }}
-          restore-keys: |
-            astro-prova-
-            astro-deposito-v1-
+            node_modules/.astro/voci-teoria
+          key: astro-prova3-${{ github.run_id }}-${{ github.job }}
+          restore-keys: astro-prova3-
       - run: node scripts/analisi-2-condivisi.mjs && node scripts/analisi-3-condivisi.mjs && node scripts/algebra-lineare-condivisi.mjs
       - name: Costruzione
-        run: echo "$PIANO" > corsie-piano.json && npx astro build 2>&1 | grep -v "character metrics" | grep -vE "^\S+ +(├|└)" | cut -c1-200
+        run: echo "$PIANO_JSON" > corsie-piano.json && npx astro build 2>&1 | grep -v "character metrics" | grep -vE "├|└|LaTeX-incomp" | cut -c1-200
         env:
-          PIANO: ${{ matrix.piano }}
           CORSIA_PIANO: corsie-piano.json
           NODE_OPTIONS: --max-old-space-size=12288
-      - run: find dist -name '*.html' | wc -l; du -sh dist; find dist -name '*.html' | head -5; head -c 400 corsie-scelte.json
-      - if: matrix.caso == 'post'
+      - run: find dist -name '*.html' | wc -l; du -sh node_modules/.astro/* ; ls node_modules/.astro/voci-teoria | wc -l; head -c 300 corsie-scelte.json
+      - name: Confronto con il sito pubblicato
+        run: |
+          R=53296535020
+          for i in 1 2 3 4 5 6 7 8; do
+            (mkdir -p /tmp/v/$i && gh run download $R -R $GITHUB_REPOSITORY -n pezzo-$i -D /tmp/v/$i && mkdir -p /tmp/vecchio && tar -I zstd -xf /tmp/v/$i/pezzo.tar.zst -C /tmp/vecchio --wildcards '*.html' && rm /tmp/v/$i/pezzo.tar.zst) &
+          done; wait
+          node scripts/corsie/confronta.mjs /tmp/vecchio dist
+      - if: github.job == 'freddo'
         uses: actions/cache/save@v6.1.0
         with:
           path: |
             node_modules/.astro/data-store
             node_modules/.astro/impronta-plugin
-          key: astro-prova-${{ github.run_id }}-${{ matrix.caso }}
+            node_modules/.astro/voci-teoria
+          key: astro-prova3-${{ github.run_id }}-${{ github.job }}
+  capitolo:
+    <<: *costruisci
+    needs: freddo
+    env:
+      CASO: capitolo
+      PIANO_JSON: '{"corsia":"pagine","componenti":[],"gruppi":["/analisi-1/limiti","/analisi-1#"],"tutte":false}'
+  tutte:
+    <<: *costruisci
+    needs: freddo
+    env:
+      CASO: tutte
+      CORSIE_MASSIMO_PAGINE: 3000
+      PIANO_JSON: '{"corsia":"pagine","componenti":[],"gruppi":[],"tutte":true}'

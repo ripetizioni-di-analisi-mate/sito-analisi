@@ -6,6 +6,7 @@
 import { getCollection } from 'astro:content';
 import { MATERIE_ES_COMPLETE } from '../data/materiali-es.mjs';
 import { resaVoce } from './resa';
+import { dalDeposito } from './deposito-voci.mjs';
 import type { Lingua } from '../i18n';
 import type { TipoVoce } from './indice-analitico';
 
@@ -118,10 +119,15 @@ export function tutteLeVoci(lingua: Lingua): Promise<Map<string, VoceTeoria[]>> 
     const m = new Map<string, VoceTeoria[]>();
     for (const v of teoria) {
       if (lingua === 'es' && !MATERIE_ES_COMPLETE.includes(v.id.split('/')[0])) continue;
-      const html = (await resaVoce(lingua === 'de' || lingua === 'en' || lingua === 'es' || lingua === 'fr' ? lingua : 'it', 'teoria', v as any)).html;
+      const l = lingua === 'de' || lingua === 'en' || lingua === 'es' || lingua === 'fr' ? lingua : 'it';
       const titoli: Record<string, string> = {};
       for (const r of ((v as any).body ?? '').matchAll(/^:{3,4}(?:definizione|teorema|proposizione)\{#([\w-]+)[^}]*?titolo="([^"]+)"/gm)) titoli[r[1]] = r[2].replace(/\$/g, '');
-      if (html) m.set(v.id, vociDaHtml(html, titoli));
+      // null: capitolo senza HTML
+      const voci = await dalDeposito(`${l}/${v.id}`, (v as any).body ?? '', async () => {
+        const html = (await resaVoce(l, 'teoria', v as any)).html;
+        return html ? vociDaHtml(html, titoli) : null;
+      }) as VoceTeoria[] | null;
+      if (voci) m.set(v.id, voci);
     }
     return m;
   })());
