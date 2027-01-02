@@ -6,7 +6,7 @@ export const TESTI_ES = {
   indice: 'Índice', chiudi: 'Cerrar', cerca: 'Buscar', accedi: 'Iniciar sesión', account: 'Cuenta', ilTuoAccount: 'Tu cuenta',
   sbloccata: 'Desbloqueada', materie: 'Asignaturas', altreMaterie: 'otras asignaturas', contatti: 'Contacto y ayuda',
   chiSono: 'Sobre mí', prezzi: 'Precios', privacy: 'Política de privacidad', termini: 'Condiciones de uso y derechos de autor', rimborsi: 'Política de reembolso',
-  copyright: '© 2026 Carmine Tornincasa · N.º de IVA italiano 04779350612. Todos los derechos reservados. Se requiere autorización por escrito para reproducir o difundir el contenido, incluso de forma parcial.',
+  copyright: '© 2026-2027 Carmine Tornincasa · N.º de IVA italiano 04779350612. Todos los derechos reservados. Se requiere autorización por escrito para reproducir o difundir el contenido, incluso de forma parcial.',
   notaTermini: 'Al realizar la compra, aceptas las <a href="/termini?lingua=it" hreflang="it">condiciones de uso (en italiano)</a>. El acceso es personal y el material no se puede compartir ni difundir.',
   precedente: 'Anterior', successivo: 'Siguiente', argomentoSuccessivo: 'Siguiente tema', tornaSu: 'Volver arriba',
   whatsapp: 'Escríbeme por WhatsApp', lingua: 'Idioma', inPreparazione: 'en preparación', argomenti: 'temas',

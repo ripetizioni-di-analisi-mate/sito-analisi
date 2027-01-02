@@ -1305,3 +1305,4 @@ Frazioni sempre in colonna (anche negli esponenti); connettivi espliciti (quindi
 - Non fatti per queste materie: gli errori tipici (`studio-guidato-errori.json`), che restano nelle materie di prima.
 - Una materia nuova con le domande a tempo va aggiunta anche qui, altrimenti la sua pagina dice «In preparazione».
 - Prove: `npm run test:studio-guidato`; `strumenti/studio-guidato-api.test.mjs` prova dal Worker le materie presenti nella build e controlla che paragrafi e schede esistano nelle pagine in ogni lingua.
+- **Pagine singole degli esercizi da fare** (02/01/2027, ramo `raccogli-esercizi-singoli`, in attesa della scelta di Carmine): 26.030 file su circa 96.400. Il ramo le raccoglie in un file per capitolo (`conPagineRaccolte` in `worker/vetrine.mjs`); manca la riga nel file principale del server e finché non c'è la raccolta non parte. L'alternativa è non costruirle: `/<materia>/<capitolo>/esercizi#esercizio-<n>` apre già l'esercizio dentro l'elenco.

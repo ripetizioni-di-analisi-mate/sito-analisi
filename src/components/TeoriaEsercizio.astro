@@ -21,6 +21,6 @@ for (const ancora of teoria?.voce ? riferimenti : []) {
   else collegamenti.set(base, argomentoL(linguaTeoria, materia, argomento).titolo);
 }
 ---
-{collegamenti.size > 0 && <p class="collegamenti">{T(lingua).teoriaUsata}{linguaTeoria !== lingua ? ' (in Italian)' : ''}:
+{collegamenti.size > 0 && <p class="collegamenti">{T(lingua).teoriaUsata}{linguaTeoria !== lingua ? ' (in Italian)' : ''}{lingua === 'fr' ? '\u00a0: ' : ': '}
   {[...collegamenti].map(([percorso, titolo]) => <a href={link(linguaTeoria, percorso)} hreflang={linguaTeoria}>{titolo}</a>)}
 </p>}

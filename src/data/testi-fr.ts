@@ -6,7 +6,7 @@ export const TESTI_FR = {
   indice: 'Sommaire', chiudi: 'Fermer', cerca: 'Rechercher', accedi: 'Se connecter', account: 'Compte', ilTuoAccount: 'Ton compte',
   sbloccata: 'Débloquée', materie: 'Matières', altreMaterie: 'autres matières', contatti: 'Contact et assistance',
   chiSono: 'À propos', prezzi: 'Tarifs', privacy: 'Politique de confidentialité', termini: 'Conditions d’utilisation et droits d’auteur', rimborsi: 'Politique de remboursement',
-  copyright: '© 2026 Carmine Tornincasa · N° de TVA italien 04779350612. Tous droits réservés. Toute reproduction ou diffusion, même partielle, exige une autorisation écrite.',
+  copyright: '© 2026-2027 Carmine Tornincasa · N° de TVA italien 04779350612. Tous droits réservés. Toute reproduction ou diffusion, même partielle, exige une autorisation écrite.',
   notaTermini: 'En effectuant ton achat, tu acceptes les <a href="/fr/termini">conditions d’utilisation</a>. L’accès est personnel. Le partage et la diffusion des supports sont interdits.',
   precedente: 'Précédent', successivo: 'Suivant', argomentoSuccessivo: 'Chapitre suivant', tornaSu: 'Retour en haut',
   whatsapp: 'Écris-moi sur WhatsApp', lingua: 'Langue', inPreparazione: 'en préparation', argomenti: 'chapitres',
