@@ -35,13 +35,6 @@ jobs:
           CORSIA_PIANO: corsie-piano.json
           NODE_OPTIONS: --max-old-space-size=12288
       - run: find dist -name '*.html' | wc -l; du -sh node_modules/.astro/* ; ls node_modules/.astro/voci-teoria | wc -l; head -c 300 corsie-scelte.json
-      - name: Confronto con il sito pubblicato
-        run: |
-          R=53296535020
-          for i in 1 2 3 4 5 6 7 8; do
-            (mkdir -p /tmp/v/$i && gh run download $R -R $GITHUB_REPOSITORY -n pezzo-$i -D /tmp/v/$i && mkdir -p /tmp/vecchio && tar -I zstd -xf /tmp/v/$i/pezzo.tar.zst -C /tmp/vecchio --wildcards '*.html' && rm /tmp/v/$i/pezzo.tar.zst) &
-          done; wait
-          node scripts/corsie/confronta.mjs /tmp/vecchio dist
       - if: github.job == 'freddo'
         uses: actions/cache/save@v6.1.0
         with:
@@ -50,6 +43,15 @@ jobs:
             node_modules/.astro/impronta-plugin
             node_modules/.astro/voci-teoria
           key: astro-prova3-${{ github.run_id }}-${{ github.job }}
+      - name: Confronto con il sito pubblicato
+        if: ${{ !cancelled() }}
+        run: |
+          (cd scripts/corsie && npm ci --no-audit --no-fund)
+          R=53296535020
+          for i in 1 2 3 4 5 6 7 8; do
+            (mkdir -p /tmp/v/$i && gh run download $R -R $GITHUB_REPOSITORY -n pezzo-$i -D /tmp/v/$i && mkdir -p /tmp/vecchio && tar -I zstd -xf /tmp/v/$i/pezzo.tar.zst -C /tmp/vecchio --wildcards '*.html' && rm /tmp/v/$i/pezzo.tar.zst) &
+          done; wait
+          node scripts/corsie/confronta.mjs /tmp/vecchio dist
   caldo:
     needs: freddo
     runs-on: ubuntu-latest
@@ -65,3 +67,26 @@ jobs:
       CORSIE_MASSIMO_PAGINE: 3000
       PIANO_JSON: ${{ matrix.piano }}
     steps: *passi
+  programma:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CORSIE_PROVA: prova
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/src/content*/*
+            /src/content*/studio-guidato
+            !/public
+            !/revisioni
+            !/strumenti
+      - run: npm ci --no-audit --no-fund
+        working-directory: scripts/corsie
+      - run: node scripts/corsie/corsie.mjs impacchetta && ls -la corsie-programma.bin
+      - run: |
+          node --input-type=module -e "import {leggiModulo} from './scripts/corsie/cloudflare.mjs'; const m=await leggiModulo('corsie-programma.bin'); const d=JSON.parse(m.get('metadata')); d.bindings=d.bindings.map(b=>b.type+':'+b.name); console.log(JSON.stringify(d), [...m.keys()])"
+      - run: node scripts/corsie/prova-stato.mjs

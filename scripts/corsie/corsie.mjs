@@ -22,7 +22,7 @@ const A_VUOTO = process.env.CORSIE_A_VUOTO === '1';      // fa tutto tranne pubb
 const SITO = process.env.CORSIE_SITO || 'https://ripetizionidianalisi.com';
 const PIANO = 'corsie-piano.json', SCELTE = 'corsie-scelte.json', PACCHETTO = 'corsie-programma.bin';
 const AGGIUNTE_GRANDI = 200; // oltre queste pagine nuove (una lingua, una materia) esce tutto insieme
-const config = () => JSON.parse(readFileSync('wrangler.jsonc', 'utf8').replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (t, s) => s ?? '').replace(/,(\s*[}\]])/g, '$1'));
+const config = (cartella = '.') => JSON.parse(readFileSync(join(cartella, 'wrangler.jsonc'), 'utf8').replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (t, s) => s ?? '').replace(/,(\s*[}\]])/g, '$1'));
 const NOME = PROVA ? `sito-analisi-${PROVA}` : config().name;
 const uscita = (k, v) => { console.log(`${k}=${v}`); if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`); };
 const secondi = (da) => `${((Date.now() - da) / 1000).toFixed(1)} s`;
@@ -47,13 +47,13 @@ function programmaPiuRecente(stato, sha, n) {
     const qui = (...a) => execFileSync('git', a, { cwd: dove, stdio: ['ignore', 'ignore', 'inherit'] });
     qui('sparse-checkout', 'set', '--no-cone', '/*', '!/src/content*/*', '/src/content*/studio-guidato', '!/public', '!/revisioni', '!/strumenti');
     qui('checkout', '-q', stato.codice.sha);
-    const conf = JSON.parse(JSON.stringify(stato.codice));
+    const conf = config(dove);
     impacchetta(dove);
     git('worktree', 'remove', '--force', dove);
-    return conf;
+    return { codice: stato.codice, conf };
   }
   if (!existsSync(PACCHETTO)) impacchetta();
-  return { sha, ordine: n };
+  return { codice: { sha, ordine: n }, conf: config() };
 }
 
 async function controllaSito(altre = []) {
@@ -75,13 +75,15 @@ async function controllaSito(altre = []) {
 // Unico punto in cui il sito cambia.
 async function mettiOnline({ tipo, sha, voci = {}, tolte = [], intero, leggiFile = () => null, altre = [], veloce = true }) {
   const inizio = Date.now(), n = ordine(sha);
+  if (!existsSync(PACCHETTO)) impacchetta(); // prima del blocco, per tenerlo chiuso il meno possibile
   const cf = cloudflare({ nome: NOME });
   return conLucchetto(async () => {
     const stato = statoBreve();
     const online = await cf.versioneOnline().catch((e) => { if (e.stato === 404) return null; throw e; });
     if (!intero && !stato) throw Object.assign(new Error('Prima serve una ricostruzione completa'), { serveCompleta: true });
     if (!intero && online !== stato.versione) throw Object.assign(new Error('Il sito è stato pubblicato per un’altra strada: serve una ricostruzione completa'), { serveCompleta: true });
-    const c = config(), crons = c.triggers?.crons ?? [], migrazioni = (c.migrations ?? []).length;
+    const { codice, conf } = programmaPiuRecente(stato, sha, n);
+    const crons = conf.triggers?.crons ?? [], migrazioni = (conf.migrations ?? []).length;
     if (stato && stato.migrazioni !== migrazioni) throw new Error('È cambiato l’archivio (migrations in wrangler.jsonc): pubblicare una volta con «npx wrangler deploy»');
 
     let recenti = { ...(stato?.recenti ?? {}) }, file, base = stato?.base, daDichiarare = true;
@@ -110,7 +112,6 @@ async function mettiOnline({ tipo, sha, voci = {}, tolte = [], intero, leggiFile
       daDichiarare = cambiate > 0 || !allineato;
       console.log(`File cambiati: ${cambiate}`);
     }
-    const codice = programmaPiuRecente(stato, sha, n);
     const jwt = daDichiarare ? (await cf.caricaFile(file, leggiFile)).jwt : undefined;
     const modulo = await leggiModulo(PACCHETTO);
     if (A_VUOTO) { console.log('Prova a vuoto: niente pubblicazione'); return null; }
@@ -239,8 +240,9 @@ const comandi = {
   },
 
   async daFare() {
-    const s = statoBreve(), sha = git('rev-parse', 'HEAD');
-    uscita('serve', !s || s.base.sha !== sha ? 'si' : 'no');
+    const s = statoBreve(), sha = git('ls-remote', 'origin', 'refs/heads/main').split(/\s/)[0];
+    uscita('sha', sha);
+    uscita('serve', s?.base?.sha === sha ? 'no' : 'si');
   },
 
   async carica() {
@@ -256,6 +258,12 @@ const comandi = {
       leggiFile: (a) => { const f = join('dist', decodeURIComponent(a.slice(1))); return existsSync(f) ? readFileSync(f) : null; } });
   },
   async impacchetta() { impacchetta(); },
+  // Verifiche dei contenuti che la ricostruzione completa fa sempre: qui solo se la modifica li riguarda.
+  async controlli() {
+    const g = leggi(PIANO).gruppi ?? [];
+    if (g.some((x) => x.includes('/analisi-3/'))) execFileSync('node', ['strumenti/verifica-analisi3.mjs'], { stdio: 'inherit' });
+    if (g.some((x) => x.includes('/matematica-finanziaria/'))) execFileSync('node', ['strumenti/finanziaria/verifica.mjs'], { stdio: 'inherit' });
+  },
 };
 
 try { await (comandi[comando] ?? (() => { throw new Error(`Comando sconosciuto: ${comando}`); }))(); }
