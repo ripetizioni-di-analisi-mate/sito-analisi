@@ -63,7 +63,7 @@ export default b=>{
  })
  z(3,'Scrivi il periodico misto come frazione ridotta. Solo l’ultima cifra si ripete.|Write the mixed recurring decimal as a reduced fraction. Only the last digit repeats.|Escribe el periódico mixto como fracción irreducible. Solo se repite la última cifra.|Schreibe die gemischt periodische Dezimalzahl als gekürzten Bruch. Nur die letzte Ziffer wiederholt sich.',i=>{
   const a=i+1,c=(i+3)%8+1,h=2+i%4,n=10*h+a
-  return [t`${h}{,}${a}\overline{${c}}`,f(9*n+c,90),t`10x=${n}{,}\overline{${c}},\quad100x=${10*n+c}{,}\overline{${c}}`,t`90x=${10*n+c}-${n}=${9*n+c}`]
+  return [t`${h}{,}${a}\overline{${c}}`,f(9*n+c,90),[',','.',',',','].map(sep=>t`10x=${n}\text{${sep}}\overline{${c}},\quad100x=${10*n+c}\text{${sep}}\overline{${c}}`),t`90x=${10*n+c}-${n}=${9*n+c}`]
  },'Allinea le parti periodiche moltiplicando per dieci e per cento. La sottrazione elimina le infinite cifre comuni.|Multiply by ten and by one hundred to align the recurring parts. Subtraction cancels the shared infinite tail.|Multiplica por diez y por cien para alinear los períodos. La resta cancela las infinitas cifras comunes.|Multipliziere mit zehn und hundert, um die Perioden auszurichten. Beim Subtrahieren fallen alle gemeinsamen Nachkommastellen weg.')
 
  parte('confronti','Confronti e distanze sulla retta|Comparisons and distances on the line|Comparaciones y distancias en la recta|Vergleiche und Abstände auf der Zahlengeraden',['confronto-frazioni','confronto-radici-potenze','valore-assoluto'])

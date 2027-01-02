@@ -72,7 +72,7 @@ export default function(b) {
       [3,'Restrizione espressa da “solo”|Restriction marked by “only”|Restricción marcada por “solo”|Einschränkung durch “nur”'],
       [5,'Lacuna informativa|Information gap|Laguna de información|Datenlücke'],
       ['=4','Sette imprese hanno tenuto i vecchi telai.|Seven firms kept their old looms.|Siete empresas conservaron sus telares.|Sieben Betriebe behielten ihre alten Webstühle.'],
-      ['-3','Tutte le imprese con telaio nuovo hanno assunto.|All firms with new looms hired staff.|Todas las empresas con telar nuevo contrataron personal.|Alle Betriebe mit neuem Webstuhl stellten Personal ein.'],
+      ['-23','Tutte le imprese con telaio nuovo hanno assunto.|All firms with new looms hired staff.|Todas las empresas con telar nuevo contrataron personal.|Alle Betriebe mit neuem Webstuhl stellten Personal ein.'],
       ['+23','Tre acquirenti di telai non hanno assunto.|Three loom buyers hired nobody.|Tres compradores de telares no contrataron personal.|Drei Käufer von Webstühlen stellten niemanden ein.'],
       ['?','In tutto il distretto hanno assunto solo due imprese.~assunzioni nelle altre sette|Only two firms in the district hired staff.~hiring by the other seven|Solo dos empresas del distrito contrataron personal.~contratación de las otras siete|Im ganzen Bezirk stellten nur zwei Betriebe ein.~Einstellungen der übrigen sieben']
     ],
