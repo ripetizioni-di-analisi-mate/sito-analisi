@@ -55,7 +55,7 @@ export default b=>{
   const a=4+i
   return [t`a=${a}`,t`c=${a}\sqrt2`,t`\cos45^\circ=\frac{${a}}{c}`,t`c=\frac{${a}}{\sqrt2/2}`]
  },'Gli angoli acuti sono uguali e quindi misurano entrambi quarantacinque gradi.|The two acute angles are equal and therefore each is forty-five degrees.|Los ángulos agudos son iguales y miden cuarenta y cinco grados cada uno.|Die spitzen Winkel sind gleich groß und betragen deshalb jeweils fünfundvierzig Grad.')
- z(2,t`I lati $a,b$ comprendono un angolo di $60^\circ$. Trova l’area esatta.|Sides $a,b$ enclose an angle of $60^\circ$. Find the exact area.|Los lados $a,b$ forman un ángulo de $60^\circ$. Halla el área exacta.|Die Seiten $a,b$ schließen einen Winkel von $60^\circ$ ein. Bestimme die exakte Fläche.`,i=>{
+ z(2,t`In un triangolo i lati $a,b$ comprendono un angolo di $60^\circ$. Trova l’area esatta.|In a triangle, sides $a,b$ enclose an angle of $60^\circ$. Find the exact area.|En un triángulo, los lados $a,b$ forman un ángulo de $60^\circ$. Halla el área exacta.|In einem Dreieck schließen die Seiten $a,b$ einen Winkel von $60^\circ$ ein. Bestimme die exakte Fläche.`,i=>{
   const a=3+i,d=6+i
   return [t`a=${2*a},\quad b=${2*d}`,t`S=${a*d}\sqrt3`]
  })

@@ -263,6 +263,6 @@ The ferry runs every forty minutes from 8 am. The first departure after 9 am is 
 Reverse the row ABCD, then remove its first letter. The result is [CBA/DCB/BCD].
 Three boxes start empty. Put a stone in each of A, B and C, then move the stone from A to B. Box B now holds [two stones/one stone/three stones].
 `,
- 'Both sides richiede di compilare anche il retro. Lasciarlo vuoto significa non avere terminato il modulo.|Both sides includes the back of the form. Leaving it blank means the form is incomplete.|Both sides incluye el reverso del formulario. Si se deja vacío, el formulario está incompleto.|Both sides schließt die Rückseite ein. Bleibt sie leer, ist das Formular unvollständig.',
+ 'L’espressione «both sides» indica che va compilato anche il retro. Lasciarlo vuoto significa non avere terminato il modulo.|The phrase “both sides” includes the back of the form. Leaving it blank means the form is incomplete.|La expresión «both sides» incluye el reverso del formulario. Si se deja vacío, el formulario está incompleto.|Der Ausdruck „both sides“ schließt die Rückseite ein. Bleibt sie leer, ist das Formular unvollständig.',
  'La scatola B riceve prima la propria pietra e poi quella di A. La pietra di C non viene spostata.|Box B receives its own stone first and then the one from A. The stone in C stays put.|La caja B recibe primero su piedra y luego la de A. La piedra de C permanece donde estaba.|Zuerst erhält die Schachtel B ihren eigenen Stein, dann den aus A. Der Stein in C bleibt liegen.')
 }
