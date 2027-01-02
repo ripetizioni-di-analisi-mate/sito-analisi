@@ -1,0 +1,60 @@
+# Prova temporanea delle corsie di pubblicazione: non tocca il sito.
+name: Prova corsie
+on:
+  push:
+    branches: ['corsie-prova/**']
+permissions:
+  contents: write
+  actions: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+jobs:
+  cloudflare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: { sparse-checkout: scripts/corsie }
+      - run: cd scripts/corsie && npm ci --no-audit --no-fund
+      - run: node scripts/corsie/prova-cloudflare.mjs
+  pagine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { caso: post, piano: '{"corsia":"pagine","componenti":["src/pages/post-instagram.astro","src/pages/en/post-instagram.astro"],"gruppi":[],"tutte":false}' }
+          - { caso: capitolo, piano: '{"corsia":"pagine","componenti":[],"gruppi":["/analisi-1/limiti/esercizi-svolti","/analisi-1#"],"tutte":false}' }
+          - { caso: tutte, piano: '{"corsia":"pagine","componenti":[],"gruppi":[],"tutte":true}' }
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with: { node-version: '24', cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/cache/restore@v6.1.0
+        with:
+          path: |
+            node_modules/.astro/data-store
+            node_modules/.astro/impronta-plugin
+          key: astro-prova-${{ github.run_id }}-${{ matrix.caso }}
+          restore-keys: |
+            astro-prova-
+            astro-deposito-v1-
+      - run: node scripts/analisi-2-condivisi.mjs && node scripts/analisi-3-condivisi.mjs && node scripts/algebra-lineare-condivisi.mjs
+      - name: Costruzione
+        run: echo "$PIANO" > corsie-piano.json && npx astro build 2>&1 | grep -v "character metrics" | grep -vE "^\S+ +(├|└)" | cut -c1-200
+        env:
+          PIANO: ${{ matrix.piano }}
+          CORSIA_PIANO: corsie-piano.json
+          NODE_OPTIONS: --max-old-space-size=12288
+      - run: find dist -name '*.html' | wc -l; du -sh dist; find dist -name '*.html' | head -5; head -c 400 corsie-scelte.json
+      - if: matrix.caso == 'post'
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: |
+            node_modules/.astro/data-store
+            node_modules/.astro/impronta-plugin
+          key: astro-prova-${{ github.run_id }}-${{ matrix.caso }}
