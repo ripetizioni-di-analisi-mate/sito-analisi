@@ -1,0 +1,51 @@
+---
+// Sotto un compito svolto (pagina dei PDF dei post): per ogni esercizio la scheda del sito con esercizi dello stesso tipo.
+// Compare dopo lo scaricamento del PDF (PostInstagram.astro, `apriSimili`). Solo italiano. Se nessuna scheda del compito
+// è gratuita, la voce compare solo a chi ha la materia (classe ps-solo): agli altri offrirebbe soltanto tracce.
+import { getCollection } from 'astro:content';
+import { ESERCIZI_SIMILI } from '../data/post-esercizi-simili';
+import { url } from '../lib/url';
+interface Props { slug: string }
+const righe = ESERCIZI_SIMILI[Astro.props.slug] ?? [];
+const schede = righe.length ? new Map((await getCollection('svolti')).map((s) => [s.id.replace(/\.md$/, ''), s.data])) : new Map();
+const voci = righe.map(([es, dove, nome]) => {
+  if (dove.startsWith('T:')) { const [p, a] = dove.slice(2).split('#'); return { es, href: url(`/${p}/teoria/${a}`), titolo: nome!, tipo: 'teoria' as const, materia: p.split('/')[0] }; }
+  const d = schede.get(dove) as { titolo: string; gratis?: boolean } | undefined;
+  if (!d) throw new Error(`Esercizi simili: scheda ${dove} inesistente (${Astro.props.slug})`);
+  const [m, c, n] = dove.split('/');
+  return { es, href: url(`/${m}/${c}/esercizi-svolti/${n}`), titolo: d.titolo, tipo: d.gratis ? 'gratis' as const : 'riservata' as const, materia: m };
+});
+const materia = voci[0]?.materia;
+const solo = voci.length > 0 && !voci.some((v) => v.tipo === 'gratis');
+const etichetta = (es: string) => (/^\d/.test(es) ? `Es. ${es}` : es);
+---
+{voci.length > 0 && (
+  <details class:list={["ps", solo && "ps-solo"]} data-ps data-materia={materia}>
+    <summary><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h6M4 10h4M4 14.5h6"/><path d="m12.5 8 3.5 3-3.5 3"/></svg><span>Rifai esercizi come questi</span><svg class="ps-fr" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 8 4 4 4-4"/></svg></summary>
+    <ul>
+      {voci.map((v, i) => (
+        <li><a href={v.href}><span class="ps-es">{i && voci[i - 1].es === v.es ? '' : etichetta(v.es)}</span><span class="ps-t">{v.titolo}</span>{v.tipo === 'gratis' ? <span class="ps-g">Gratis</span> : v.tipo === 'teoria' ? <span class="ps-k">Teoria</span> : <span class="ps-k ps-chiusa">Solo traccia</span>}</a></li>
+      ))}
+    </ul>
+  </details>
+)}
+<style>
+  .ps { flex: 1 0 100%; margin: 0; font-family: var(--ui); }
+  .ps summary { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; list-style: none; font: 600 0.92rem/1.3 var(--ui); color: var(--inchiostro); padding: 0.1rem 0; }
+  .ps summary::-webkit-details-marker { display: none; }
+  .ps summary svg { width: 1.05rem; height: 1.05rem; color: var(--azione); }
+  .ps .ps-fr { width: 0.9rem; height: 0.9rem; color: var(--inchiostro-2); transition: transform 0.15s; }
+  .ps[open] .ps-fr { transform: rotate(180deg); }
+  .ps ul { list-style: none; margin: 0.45rem 0 0; padding: 0; border: 1px solid var(--riga); border-radius: 10px; background: #fff; overflow: hidden; }
+  .ps li + li { border-top: 1px solid color-mix(in srgb, var(--riga) 60%, transparent); }
+  .ps a { display: grid; grid-template-columns: 4.2rem 1fr auto; gap: 0.5rem; align-items: center; min-height: 2.6rem; padding: 0.35rem 0.75rem; color: var(--inchiostro); text-decoration: none; font: 400 0.93rem/1.3 var(--ui); }
+  .ps-t { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--inchiostro-2) 45%, transparent); text-underline-offset: 0.18em; }
+  .ps a:hover .ps-t { text-decoration-color: currentColor; }
+  .ps-es { color: var(--inchiostro-2); font-size: 0.83rem; }
+  .ps-g { padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--bronzo-fondo); color: var(--bronzo-scuro); font: 600 0.76rem var(--ui); }
+  .ps-k { color: var(--inchiostro-2); font-size: 0.8rem; }
+  .ps.ps-mia .ps-chiusa, .ps.ps-mia .ps-g, .ps-solo:not(.ps-mia) { display: none; }
+  @media (min-width: 58rem) { .ps a { min-height: 2.1rem; grid-template-columns: 3.4rem 1fr auto; } }
+  /* Alternativa B, solo per la prova: con html.prova-b la voce c'è sempre, chiusa. */
+  :global(html:not(.prova-b)) .ps:not(.ps-dopo) { display: none; }
+</style>

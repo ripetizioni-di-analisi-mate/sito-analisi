@@ -13,6 +13,7 @@
 import Base from '../layouts/Base.astro';
 import { CATEGORIE_POST, POST_PDF, POST_IN_ATTESA, PAGINA_POST, PROFILO_INSTAGRAM, copertinaPost, dataPost, linkInstagram, pdfPost } from '../data/post-instagram';
 import { url } from '../lib/url';
+import EserciziSimiliPost from '../components/EserciziSimiliPost.astro';
 import { TESTI_POST } from '../data/post-instagram-lingue';
 
 interface Props { lingua: 'it' | 'en' | 'es' | 'de' }
@@ -96,6 +97,7 @@ const dopo = (slug: string) => encodeURIComponent(`${pref}${PAGINA_POST}#${slug}
           <div class="pp-manca" data-pp-manca hidden></div>
           <a class="pp-scarica solo-ospiti" href={`${pref}/accedi?nuovo=1&dopo=${dopo(p.slug)}`}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg>{t("Scarica il PDF", "Download PDF", "Descargar el PDF", "PDF herunterladen")}</a>
         </div>
+        {lingua === 'it' && <EserciziSimiliPost slug={p.slug} />}
       </li>
     ))}
     {post.map((p, i) => (
@@ -110,6 +112,7 @@ const dopo = (slug: string) => encodeURIComponent(`${pref}${PAGINA_POST}#${slug}
           <div class="pp-manca" data-pp-manca hidden></div>
           <a class="pp-scarica solo-ospiti" href={`${pref}/accedi?nuovo=1&dopo=${dopo(p.slug)}`}><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0-3.6-3.6M10 13l3.6-3.6M4 16.5h12"/></svg>{t("Scarica il PDF", "Download PDF", "Descargar el PDF", "PDF herunterladen")}</a>
         </div>
+        {lingua === 'it' && <EserciziSimiliPost slug={p.slug} />}
       </li>
     ))}
   </ul>
@@ -246,11 +249,23 @@ const dopo = (slug: string) => encodeURIComponent(`${pref}${PAGINA_POST}#${slug}
       dici(t("Collega prima il tuo profilo Instagram: dopo, il PDF parte da solo.", "Connect your Instagram profile first. The download will start automatically.", "Primero vincula tu perfil de Instagram. La descarga comenzará automáticamente.", "Verknüpfe zuerst dein Instagram-Profil. Der Download startet automatisch."), '');
       collega.scrollIntoView({ block: 'center', behavior: 'smooth' });
     };
+    // Scaricato un compito: si aprono gli esercizi dello stesso tipo sul sito.
+    const SCARICATI = 'post-scaricati'; // compiti scaricati in questa visita: tornando sulla pagina la voce c'è ancora
+    const scaricati = () => { try { return JSON.parse(sessionStorage.getItem(SCARICATI) || '[]'); } catch { return []; } };
+    const apriSimili = (voce) => {
+      const d = voce && voce.querySelector('[data-ps]');
+      if (!d) return;
+      d.classList.add('ps-dopo'); d.open = true;
+      try { sessionStorage.setItem(SCARICATI, JSON.stringify([...new Set([...scaricati(), voce.id])])); } catch {}
+    };
+    const mie = (radice.dataset.materie || '').split(/[\s,]+/);
+    document.querySelectorAll('[data-ps]').forEach((d) => d.classList.toggle('ps-mia', mie.includes(d.dataset.materia)));
+    scaricati().forEach((slug) => apriSimili(document.getElementById(slug)));
     async function scarica(voce, tasto) {
       if (tasto) tasto.disabled = true;
       try {
         const r = await chiedi('/api/post-pdf/verifica', { slug: voce.id });
-        if (r.ok) { pannello(voce); location.href = '/pdf/post/' + voce.id + '.pdf?pass=' + encodeURIComponent(r.pass); return; }
+        if (r.ok) { pannello(voce); apriSimili(voce); location.href = '/pdf/post/' + voce.id + '.pdf?pass=' + encodeURIComponent(r.pass); return; }
         if (r.errore === 'accedi') { location.href = pref + '/accedi?nuovo=1&dopo=' + encodeURIComponent(pref + '/post-instagram#' + voce.id); return; }
         if (r.manca && r.manca.includes('collegamento')) { await leggi(); versoCollegamento(voce); return; }
         pannello(voce, r.manca, r.errore);
@@ -259,7 +274,8 @@ const dopo = (slug: string) => encodeURIComponent(`${pref}${PAGINA_POST}#${slug}
     }
     document.querySelector('[data-pp-elenco]').addEventListener('click', (e) => {
       const link = e.target.closest('a.pp-scarica.solo-collegati');
-      if (!link || !radice.classList.contains('pp-instagram')) return;
+      if (!link) return;
+      if (!radice.classList.contains('pp-instagram')) { apriSimili(link.closest('.pp-voce')); return; }
       e.preventDefault();
       scarica(link.closest('.pp-voce'), null);
     });
@@ -361,11 +377,11 @@ const dopo = (slug: string) => encodeURIComponent(`${pref}${PAGINA_POST}#${slug}
 
   .pp-elenco { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; gap: 0; }
   @media (min-width: 58rem) { .pp-elenco { grid-template-columns: 1fr 1fr; column-gap: 2.2rem; } }
-  .pp-voce { display: flex; gap: 0.95rem; padding: 1rem 0; border-bottom: 1px solid var(--riga); scroll-margin-top: 5rem; }
+  .pp-voce { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.75rem 0.95rem; padding: 1rem 0; border-bottom: 1px solid var(--riga); scroll-margin-top: 5rem; }
   .pp-voce[hidden], .pp-voce.pp-in-attesa { display: none; }
   .pp-voce:target { background: color-mix(in srgb, var(--azione) 7%, transparent); box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--azione) 7%, transparent); border-radius: 4px; }
   .pp-copertina { flex: 0 0 auto; width: 6.4rem; height: 8rem; object-fit: cover; border: 1px solid var(--riga); border-radius: 6px; background: #fff; }
-  .pp-testo { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .pp-testo { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
   .pp-cat { margin: 0; font: 600 0.72rem/1.3 var(--ui); letter-spacing: 0.05em; text-transform: uppercase; color: var(--inchiostro-2); }
   .pp-testo h2 { margin: 0.15rem 0 0; font-size: 1.08rem; line-height: 1.3; }
   .pp-descr { margin: 0.25rem 0 0; font-size: 0.92rem; line-height: 1.4; color: var(--inchiostro-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
