@@ -1,0 +1,15 @@
+name: Prova corsie
+on: { push: { branches: ['corsie-prova/3'] } }
+permissions: { contents: read }
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: { sparse-checkout: scripts/corsie }
+      - run: cd scripts/corsie && npm ci --no-audit --no-fund
+      - run: node scripts/corsie/prova-cloudflare.mjs
