@@ -36,17 +36,14 @@ export interface PostInAttesa extends Omit<PostPdf, 'ig'> {
   ora?: string; // ora di uscita in coda, «13:00» o «20:30» (ora italiana): si legge nella dashboard, «Post in attesa»
 }
 export const POST_IN_ATTESA: PostInAttesa[] = [
-  // In coda su Metricool per mercoledì 30/12/2026 alle 20:30 (spostato dal 28/12): la riga resta qui finché il post non è uscito.
   // In coda su Metricool per mercoledì 30/12/2026 alle 13:00: la riga resta qui finché il post non è uscito.
   { slug: 'compito-analisi-2-30-dicembre', data: '2026-12-30', ora: '13:00', dal: '2026-12-30', slide: 17, caption: 'Compito di Analisi 2 svolto: Ingegneria Gestionale, prova del 30 gennaio 2025.', pagine: 17, categoria: 'Analisi 2', titolo: 'Compito di Analisi 2 svolto: Ingegneria Gestionale, 30 gennaio 2025', descrizione: 'Sette quesiti a risposta chiusa, con il motivo per cui le altre risposte sono false, e un flusso calcolato con il teorema della divergenza e con il calcolo diretto.' },
-  // In coda su Metricool per giovedì 31/12/2026 alle 13:00: la riga resta qui finché il post non è uscito.
   // In coda su Metricool per giovedì 31/12/2026 alle 20:30: la riga resta qui finché il post non è uscito.
   { slug: 'compito-matematica-generale-31-dicembre', data: '2026-12-31', ora: '20:30', dal: '2026-12-31', slide: 16, caption: 'Matematica generale, Economia e Management, Urbino: la prova del 26 giugno 2026', pagine: 16, categoria: 'Analisi 1', titolo: 'Compito di Matematica generale svolto: Urbino, 26 giugno 2026', descrizione: 'Studio di funzione, polinomio di Taylor con il grafico, serie con parametro, integrale generalizzato e sistema lineare con parametro.' },
   // In coda su Metricool per venerdì 01/01/2027 alle 13:00: la riga resta qui finché il post non è uscito.
   { slug: 'eserciziario-equazioni-differenziali', data: '2027-01-01', ora: '13:00', dal: '2027-01-01', slide: 11, caption: '200 equazioni differenziali in ordine di difficoltà: variabili separabili, lineari, Bernoulli, secondo ordine, ordine superiore, problemi di Cauchy.', pagine: 46, categoria: 'Analisi 1', titolo: 'Eserciziario sulle equazioni differenziali', descrizione: '200 equazioni differenziali in ordine di difficoltà, dalle variabili separabili alle equazioni di Eulero, tutte svolte e spiegate.' },
   // In coda su Metricool per sabato 02/01/2027 alle 13:00: la riga resta qui finché il post non è uscito.
   { slug: 'nucleo-e-immagine', data: '2027-01-02', ora: '13:00', dal: '2027-01-02', slide: 17, caption: 'Nucleo e immagine di un\'applicazione lineare: dieci esempi svolti con il rango, il disegno e un metodo alternativo.', pagine: 17, categoria: 'Algebra e geometria', titolo: 'Nucleo e immagine di un’applicazione lineare', descrizione: 'Dieci esempi svolti con il calcolo tramite il rango, il disegno quando è possibile e un metodo alternativo: rette e piani, rotazione, prodotto vettoriale, quattro incognite, derivata, trasposta, matrice con parametro.' },
-  // In coda su Metricool per domenica 03/01/2027 alle 12:50: la riga resta qui finché il post non è uscito.
 ];
 
 export const POST_PDF: PostPdf[] = [
