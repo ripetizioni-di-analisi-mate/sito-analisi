@@ -70,3 +70,4 @@ __pycache__/
 /corsie-*
 /.corsie/
 /stato-completo.json.gz
+/sito.tar.zst

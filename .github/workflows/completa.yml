@@ -165,6 +165,18 @@ jobs:
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
+      # Da qui le corsie veloci riprendono un file se Cloudflare lo ha perso.
+      - name: Copia completa del sito
+        if: github.ref == 'refs/heads/main'
+        run: tar -I 'zstd -T0 -6' -cf sito.tar.zst -C dist . && ls -la sito.tar.zst
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sito-completo
+          path: sito.tar.zst
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
       - name: Online il sito completo
         if: github.ref == 'refs/heads/main'
         run: node scripts/corsie/corsie.mjs completa

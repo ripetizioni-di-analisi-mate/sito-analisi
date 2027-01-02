@@ -6,7 +6,7 @@ name: Pubblica il sito
 on:
   push:
     branches: [main]
-  workflow_dispatch:
+  workflow_dispatch: # a mano: rimette online l'ultimo sito conosciuto dopo un ritorno indietro
 permissions:
   contents: write # refs/corsie/stato e refs/corsie/lucchetto
   actions: write  # avvio della ricostruzione completa e lettura del suo elenco
@@ -17,6 +17,7 @@ env:
 
 jobs:
   programma:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Una alla volta; se ne arrivano molte, l'ultima comprende le precedenti. Chi è partito non viene mai fermato.
@@ -45,6 +46,7 @@ jobs:
         run: gh workflow run completa.yml -R "$GITHUB_REPOSITORY" --ref main
 
   pagine:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     concurrency: { group: corsia-pagine, cancel-in-progress: false }
@@ -94,3 +96,13 @@ jobs:
       - name: Avvio della ricostruzione completa
         if: ${{ !cancelled() && (steps.piano.outputs.corsia == 'completa' || steps.online.outputs.resto == 'subito') }}
         run: gh workflow run completa.yml -R "$GITHUB_REPOSITORY" --ref main
+
+  riallinea:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: npm ci --no-audit --no-fund
+        working-directory: scripts/corsie
+      - run: node scripts/corsie/corsie.mjs riallinea
