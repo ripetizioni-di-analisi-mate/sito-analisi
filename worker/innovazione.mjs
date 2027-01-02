@@ -178,6 +178,10 @@ function numeri(o) {
     provenienza: due((p) => o.righe(`SELECT fonte, SUM(n) AS n FROM ingressi WHERE giorno ${p} GROUP BY fonte ORDER BY n DESC LIMIT 15`)),
     sezioniPiuViste: due((p) => o.righe(`SELECT sezione, SUM(n) AS n FROM pagine WHERE giorno ${p} GROUP BY sezione ORDER BY n DESC LIMIT 40`)),
     iscritti: due((p) => o.riga(`SELECT COUNT(*) AS n FROM utenti WHERE substr(creato, 1, 10) ${p}`).n),
+    // Da dove vengono iscritti e acquisti: lingua in cui si usa l'account e Paese dell'intestatario della fattura, solo conteggi.
+    iscrittiPerLingua: due((p) => o.righe(`SELECT COALESCE(NULLIF(lingua, ''), 'nd') AS lingua, COUNT(*) AS n FROM utenti WHERE substr(creato, 1, 10) ${p} GROUP BY 1 ORDER BY n DESC, 1`)),
+    acquistiPerPaese: due((p) => o.righe(`SELECT COALESCE(json_extract(fatturazione, '$.paese'), 'ND') AS paese, COUNT(*) AS ordini, ROUND(SUM(in_centesimi) / 100.0, 2) AS euro
+      FROM ordini_stripe WHERE pagato IS NOT NULL AND substr(pagato, 1, 10) ${p} GROUP BY 1 ORDER BY ordini DESC, 1`)),
     // Acquisti digitali in euro e altre valute separati, senza tassi impliciti.
     acquisti: due((p) => o.righe(`SELECT materia, COUNT(*) AS n, ROUND(SUM(importo), 2) AS euro FROM acquisti WHERE substr(creato, 1, 10) ${p} AND upper(trim(valuta)) = 'EUR' GROUP BY materia ORDER BY euro DESC`)),
     acquistiAltreValute: due((p) => o.righe(`SELECT materia, COALESCE(NULLIF(upper(trim(valuta)), ''), 'ND') AS codice, COUNT(*) AS n, ROUND(SUM(importo), 2) AS importo

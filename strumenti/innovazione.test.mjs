@@ -487,3 +487,19 @@ test('consumi: token dei giri e crediti API separati, misure incomplete ignorate
   assert.equal(k.senzaMisura, 2);
   assert.deepEqual(k.cambio, { usd: 1.25, giorno: oggi });
 });
+
+test('iscritti per lingua e ordini pagati per Paese: solo conteggi', async (t) => {
+  const b = banco(t);
+  const oggi = new Date().toISOString();
+  b.db.exec(`ALTER TABLE utenti ADD COLUMN lingua TEXT; CREATE TABLE ordini_stripe (id TEXT, email TEXT, in_centesimi INTEGER, fatturazione TEXT, pagato TEXT)`);
+  const u = b.db.prepare('INSERT INTO utenti (email, nome, creato, lingua) VALUES (?, ?, ?, ?)');
+  u.run('a@prova.it', 'A', oggi, 'it'); u.run('b@prova.it', 'B', oggi, 'it'); u.run('c@prova.it', 'C', oggi, 'es'); u.run('d@prova.it', 'D', oggi, null);
+  const r = b.db.prepare('INSERT INTO ordini_stripe VALUES (?, ?, ?, ?, ?)');
+  r.run('1', 'a@prova.it', 4900, JSON.stringify({ nome: 'Anna', paese: 'IT' }), oggi);
+  r.run('2', 'c@prova.it', 4410, JSON.stringify({ nome: 'Carla', paese: 'ES' }), oggi);
+  r.run('3', 'b@prova.it', 5500, JSON.stringify({ nome: 'Bruno', paese: 'IT' }), null);
+  const { numeri } = await b.aDO('/inn-stato');
+  assert.deepEqual(numeri.iscrittiPerLingua.ultimi30, [{ lingua: 'it', n: 2 }, { lingua: 'es', n: 1 }, { lingua: 'nd', n: 1 }]);
+  assert.deepEqual(numeri.acquistiPerPaese.ultimi30, [{ paese: 'ES', ordini: 1, euro: 44.1 }, { paese: 'IT', ordini: 1, euro: 49 }]);
+  assert.ok(!/prova\.it|Anna|Carla/.test(JSON.stringify(numeri)));
+});
