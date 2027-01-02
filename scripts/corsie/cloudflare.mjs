@@ -112,11 +112,12 @@ export function cloudflare({ conto = process.env.CLOUDFLARE_ACCOUNT_ID, chiave =
       console.log(`  caricati ${fatti} file in ${((Date.now() - inizio) / 1000).toFixed(1)} s`);
       return { jwt, caricati: fatti };
     },
-    // Mette online il programma (Worker). Con jwt usa i file appena dichiarati, senza jwt tiene quelli già online.
-    async pubblica(modulo, { jwt, messaggio = '' } = {}) {
+    // Mette online il programma (Worker). Con jwt usa i file appena dichiarati, senza jwt tiene quelli già online
+    // con le loro impostazioni (keep_assets). `impostazioni` viene da impostazioniFile() in pacchetto.mjs.
+    async pubblica(modulo, { jwt, impostazioni, messaggio = '' } = {}) {
       const dati = JSON.parse(modulo.get('metadata'));
-      const configurazione = dati.assets?.config ?? {};
-      if (jwt) { dati.assets = { jwt, config: configurazione }; delete dati.keep_assets; }
+      if (impostazioni?.run_worker_first !== true) throw new Error('Mancano le impostazioni di protezione delle pagine: non pubblico');
+      if (jwt) { dati.assets = { jwt, config: impostazioni }; delete dati.keep_assets; }
       else { delete dati.assets; dati.keep_assets = true; }
       // I segreti (password, chiavi) restano quelli già salvati su Cloudflare.
       dati.keep_bindings = [...new Set([...(dati.keep_bindings ?? []), 'secret_text', 'secret_key'])];
