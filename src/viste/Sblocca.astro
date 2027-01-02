@@ -15,6 +15,8 @@ import { courseUrl } from '../data/stem-usa/catalog.mjs';
 import { usContentCounts } from '../lib/stem-usa-banks';
 import { url } from '../lib/url';
 import { STUDIO_GUIDATO } from '../data/studio-guidato.mjs';
+import { ABBINATA } from '../data/abbinamenti.mjs';
+import { riepilogoMaterie, euro } from '../data/pacchetti.mjs';
 interface Props { lingua: Lingua; materia: string; usa?: boolean }
 const { lingua, materia, usa = false } = Astro.props;
 const t = T(lingua);
@@ -93,6 +95,10 @@ if (tabella) {
     completo: es ? 'Sí' : fr ? "Oui" : de ? "Ja" : en ? 'Yes' : 'Sì', uguale: true,
   });
 }
+// «Ti serve anche …?»: la materia che si studia di solito insieme, con il prezzo del pacchetto da due.
+const altra = usa ? undefined : (ABBINATA as Record<string, string>)[materia];
+const mAltra = altra ? materiaL(lingua, altra) : undefined;
+const insieme = mAltra?.attiva && mAltra.prezzo && m.attiva ? riepilogoMaterie([materia, altra!], [m, mAltra]) : undefined;
 const js = testiJs(lingua);
 const pref = prefisso(lingua);
 const hrefMateria = usa ? url(courseUrl(materia)) : link(lingua, '/' + materia);
@@ -172,6 +178,7 @@ const invito = es ? {
   <div class="riquadro-acquisto">
     <p class="prezzo"><strong>{m.prezzo} €</strong> <span>{t.unaVoltaSola}</span></p>
     <p class="nota-invito" id="nota-invito" hidden></p>
+    {insieme && <a class="due-materie" data-altra={altra} data-totale={euro(insieme.totale)} data-solo={es ? `Solo ${m.titolo}: ${m.prezzo} €` : fr ? `« ${m.titolo} » seule : ${m.prezzo} €` : de ? `Nur ${m.titolo}: ${m.prezzo} €` : en ? `${m.titolo} only: €${m.prezzo}` : `Solo ${m.titolo}: ${m.prezzo} €`} data-nomi={`${m.titolo} + ${mAltra!.titolo}`} href={`${pref}/pacchetti?materie=${materia},${altra}`}>{es ? `¿También necesitas ${mAltra!.titolo}?` : fr ? `Tu as aussi besoin de « ${mAltra!.titolo} » ?` : de ? `Brauchst du auch ${mAltra!.titolo}?` : en ? `Need ${mAltra!.titolo} too?` : `Ti serve anche ${mAltra!.titolo}?`} <b>{es ? 'Juntas' : fr ? 'Ensemble' : de ? 'Zusammen' : en ? 'Together' : 'Insieme'} {euro(insieme.totale)}</b></a>}
     <div id="azione"><p class="esito-modulo">{t.unMomento}</p></div>
     <form class="modulo modulo-acquisto" id="modulo-acquisto" novalidate hidden>
       <label>{t.nome}<input type="text" name="nome" autocomplete="given-name" maxlength="40" /></label>
@@ -198,7 +205,23 @@ const invito = es ? {
       let io = rIo && rIo.ok ? await rIo.json() : null;
       const confOk = Boolean(rConf?.ok);
       const attivo = Boolean(confOk && (await rConf.json().catch(() => ({}))).stripe);
-      const paga = () => { location.assign(pref + '/acquisto?' + new URLSearchParams({ tipo: 'materia', slug: materia })); };
+      // «Ti serve anche …?»: un tocco passa dal prezzo di una materia a quello delle due, senza cambiare pagina.
+      let due = document.querySelector('.due-materie'), insieme = false;
+      if (due && (!attivo || (io && (io.materie.includes(materia) || io.materie.includes(due.dataset.altra))))) { due.remove(); due = null; }
+      if (due) {
+        const prezzo = document.querySelector('.riquadro-acquisto .prezzo'), singolo = prezzo.innerHTML, invitoAltra = due.innerHTML;
+        due.setAttribute('role', 'button');
+        due.addEventListener('click', (e) => {
+          e.preventDefault();
+          insieme = !insieme;
+          prezzo.innerHTML = insieme ? `<strong>${due.dataset.totale}</strong> <span class="due-nomi">${due.dataset.nomi}</span>` : singolo;
+          due.innerHTML = insieme ? due.dataset.solo : invitoAltra;
+          document.querySelector('.riquadro-acquisto').classList.toggle('con-due', insieme);
+        });
+        due.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); due.click(); } });
+      }
+      const paga = () => { location.assign(pref + '/acquisto?' + new URLSearchParams(insieme
+        ? { tipo: 'materie', materie: `${materia},${due.dataset.altra}` } : { tipo: 'materia', slug: materia })); };
       // «Invita un amico»: riga sullo sconto (cookie dell'invito per gli ospiti, stato dell'account per gli iscritti).
       const notaInvito = document.getElementById('nota-invito');
       const mostraInvito = (testo) => { notaInvito.textContent = testo; notaInvito.hidden = !testo; };

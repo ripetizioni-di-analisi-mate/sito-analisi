@@ -643,6 +643,10 @@ details.indice-sottogruppo > summary:hover { background: color-mix(in srgb, var(
 .riquadro-acquisto .prezzo span { color: var(--inchiostro-2); }
 .riquadro-acquisto .nota-invito { margin: -0.3rem 0 0.9rem; padding: 0.5rem 0.7rem; border-radius: 8px; background: color-mix(in srgb, var(--azione, var(--accento)) 9%, #fff); color: var(--inchiostro); font: 0.9rem/1.45 var(--ui); }
 .riquadro-acquisto .nota-invito[hidden] { display: none; }
+.riquadro-acquisto .due-materie { display: block; cursor: pointer; text-wrap: balance; width: fit-content; margin: -0.2rem auto 1rem; font-size: 0.95rem; line-height: 1.45; color: var(--inchiostro-2); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+.riquadro-acquisto .due-materie b { color: var(--inchiostro); white-space: nowrap; }
+.riquadro-acquisto .prezzo .due-nomi { display: block; }
+.riquadro-acquisto.con-due .nota-invito { display: none; }
 .riquadro-acquisto button { font: inherit; font-weight: 600; font-size: 1.05rem; background: var(--accento); color: white; border: none; border-radius: 999px; padding: 0.7rem 2rem; cursor: pointer; }
 .riquadro-acquisto button:hover { filter: brightness(1.08); }
 #acquisto-alternativo { margin: 0; color: var(--inchiostro-2); }
