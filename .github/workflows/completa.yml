@@ -1,0 +1,170 @@
+# Ricostruzione completa del sito, in sottofondo: tutte le pagine, mappa del sito, ricerca, test. Spiegazione: scripts/corsie/LEGGIMI.md.
+# Parte da sola quando una modifica tocca tutto il sito e ogni notte; non ferma mai le corsie veloci e tiene le modifiche più recenti.
+# Sui rami `build-pezzi/…` costruisce tutto senza pubblicare (prove).
+name: Ricostruzione completa
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *'
+  push:
+    branches: ['build-pezzi/**']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: completa-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+env:
+  PEZZI: 8
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  serve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      serve: ${{ github.event_name == 'push' && 'si' || steps.s.outputs.serve }}
+      sha: ${{ github.event_name == 'push' && github.sha || steps.s.outputs.sha }}
+    steps:
+      - if: github.event_name != 'push'
+        uses: actions/checkout@v7.0.1
+        with: { sparse-checkout: scripts/corsie }
+      - if: github.event_name != 'push'
+        run: cd scripts/corsie && npm ci --no-audit --no-fund
+      - id: s
+        if: github.event_name != 'push'
+        run: node scripts/corsie/corsie.mjs daFare
+
+  pezzi:
+    needs: serve
+    if: needs.serve.outputs.serve == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: true
+      matrix:
+        pezzo: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.serve.outputs.sha }}
+          persist-credentials: false
+          fetch-depth: 0 # Le date nella sitemap provengono dalla cronologia dei contenuti.
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
+      # Deposito delle collezioni di Astro e delle voci della teoria: si rileggono solo i file cambiati.
+      - uses: actions/cache/restore@v6.1.0
+        with:
+          path: &deposito |
+            node_modules/.astro/data-store
+            node_modules/.astro/impronta-plugin
+            node_modules/.astro/voci-teoria
+          key: astro-deposito-v2-${{ github.run_id }}
+          restore-keys: astro-deposito-v2-
+      - name: Contenuti generati e date delle pagine
+        run: node scripts/analisi-2-condivisi.mjs && node scripts/analisi-3-condivisi.mjs && node scripts/algebra-lineare-condivisi.mjs && node scripts/date-pagine.mjs
+      - name: Pagine del pezzo ${{ matrix.pezzo }}
+        run: npx astro build
+        env:
+          FRAMMENTO: ${{ matrix.pezzo }}/${{ env.PEZZI }}
+          NODE_OPTIONS: --max-old-space-size=12288
+      - name: Archivio del pezzo
+        run: tar -I 'zstd -T0 -3' -cf pezzo.tar.zst -C dist .
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: pezzo-${{ matrix.pezzo }}
+          path: pezzo.tar.zst
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - if: matrix.pezzo == 1
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: date-pagine
+          path: src/data/date-pagine.json
+          retention-days: 1
+      - if: matrix.pezzo == 1
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: *deposito
+          key: astro-deposito-v2-${{ github.run_id }}
+
+  controlli:
+    needs: serve
+    if: needs.serve.outputs.serve == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.serve.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
+      - name: Verifiche dei contenuti (Analisi 3, Matematica finanziaria)
+        run: node scripts/analisi-2-condivisi.mjs && node scripts/analisi-3-condivisi.mjs && node scripts/algebra-lineare-condivisi.mjs && node strumenti/verifica-analisi3.mjs && node strumenti/finanziaria/verifica.mjs
+
+  pubblica:
+    needs: [serve, pezzi, controlli]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.serve.outputs.sha }}
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund && (cd scripts/corsie && npm ci --no-audit --no-fund)
+      - run: node scripts/analisi-2-condivisi.mjs && node scripts/analisi-3-condivisi.mjs && node scripts/algebra-lineare-condivisi.mjs
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: pezzo-*
+          path: pezzi
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: date-pagine
+          path: src/data
+      - name: Unione dei pezzi
+        run: |
+          for d in pezzi/pezzo-*; do tar -I zstd -xf "$d/pezzo.tar.zst" -C "$d" && rm "$d/pezzo.tar.zst"; done
+          node scripts/unisci-pezzi.mjs dist pezzi/pezzo-*
+      - uses: actions/cache/restore@v6.1.0
+        with:
+          path: node_modules/.astro/og
+          key: immagini-og-v1-${{ github.run_id }}
+          restore-keys: immagini-og-v1-
+      - name: Vetrine, lingue, immagini di anteprima, mappa del sito
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+        run: node scripts/vetrine.mjs && node scripts/lingue.mjs && node scripts/immagini-og.mjs && node scripts/sitemap-verificata.mjs
+      - name: Test sul sito costruito
+        run: node --test strumenti/analisi3.test.mjs strumenti/finanziaria.test.mjs strumenti/seo.test.mjs
+      - uses: actions/cache/save@v6.1.0
+        with:
+          path: node_modules/.astro/og
+          key: immagini-og-v1-${{ github.run_id }}
+      - name: Caricamento dei file nuovi (il sito non cambia ancora)
+        if: github.ref == 'refs/heads/main'
+        run: node scripts/corsie/corsie.mjs carica
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: stato-completo
+          path: stato-completo.json.gz
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Online il sito completo
+        if: github.ref == 'refs/heads/main'
+        run: node scripts/corsie/corsie.mjs completa

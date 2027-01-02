@@ -1,0 +1,7 @@
+{
+  "name": "corsie-pubblicazione",
+  "private": true,
+  "type": "module",
+  "description": "Strumenti delle corsie di pubblicazione (scripts/corsie/LEGGIMI.md)",
+  "dependencies": { "blake3-wasm": "2.1.5", "mime": "4.1.0", "wrangler": "4.162.0" }
+}

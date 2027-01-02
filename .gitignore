@@ -65,3 +65,8 @@ strumenti/statistica/__pycache__/
 # valori di controllo delle chiavi dell'Eserciziario (rigenerati da strumenti/eserciziario/genera.py)
 strumenti/eserciziario/campioni/
 __pycache__/
+
+# File di lavoro delle corsie di pubblicazione
+/corsie-*
+/.corsie/
+/stato-completo.json.gz
