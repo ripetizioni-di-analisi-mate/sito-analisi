@@ -9,13 +9,13 @@ permissions:
 env:
   GH_TOKEN: ${{ github.token }}
 jobs:
-  freddo: &costruisci
+  freddo:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
       CASO: freddo
       PIANO_JSON: '{"corsia":"pagine","componenti":[],"gruppi":["/analisi-1/limiti/teoria"],"tutte":false}'
-    steps:
+    steps: &passi
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.1.0
         with: { node-version: '24', cache: npm }
@@ -50,16 +50,18 @@ jobs:
             node_modules/.astro/impronta-plugin
             node_modules/.astro/voci-teoria
           key: astro-prova3-${{ github.run_id }}-${{ github.job }}
-  capitolo:
-    <<: *costruisci
+  caldo:
     needs: freddo
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { caso: capitolo, piano: '{"corsia":"pagine","componenti":[],"gruppi":["/analisi-1/limiti","/analisi-1#"],"tutte":false}' }
+          - { caso: tutte, piano: '{"corsia":"pagine","componenti":[],"gruppi":[],"tutte":true}' }
     env:
-      CASO: capitolo
-      PIANO_JSON: '{"corsia":"pagine","componenti":[],"gruppi":["/analisi-1/limiti","/analisi-1#"],"tutte":false}'
-  tutte:
-    <<: *costruisci
-    needs: freddo
-    env:
-      CASO: tutte
+      CASO: ${{ matrix.caso }}
       CORSIE_MASSIMO_PAGINE: 3000
-      PIANO_JSON: '{"corsia":"pagine","componenti":[],"gruppi":[],"tutte":true}'
+      PIANO_JSON: ${{ matrix.piano }}
+    steps: *passi
