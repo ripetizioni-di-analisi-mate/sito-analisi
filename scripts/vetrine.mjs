@@ -46,6 +46,8 @@ const DATI_EN = {
   ])),
 };
 const BREVE_EN = Object.fromEntries(Object.entries(MATERIE_EN).map(([slug, m]) => [slug, m.breve]));
+// Gli esercizi da fare non hanno una pagina propria: si contano le righe dell'elenco del capitolo (src/viste/DafareLista.astro).
+const contaDaFare = (capitolo) => { const f = join(capitolo, 'esercizi.html'); return existsSync(f) ? (readFileSync(f, 'utf8').match(/<section class="traccia df-voce"/g) || []).length : 0; };
 const contaPagine = (cartella) => (existsSync(cartella) ? readdirSync(cartella).filter((f) => /^\d+\.html$/.test(f)).length : 0);
 // Testo del titolo di un paragrafo: si tiene l'HTML interno dell'<h2> (anche le formule), senza l'eventuale ancora.
 const titoloH2 = (html, da) => html.slice(html.indexOf('>', da) + 1, html.indexOf('</h2>', da)).replace(/<a class="ancora"[\s\S]*?<\/a>/g, '').trim();
@@ -265,7 +267,7 @@ function invitoHtml(materia, cosa, T = L, pagina = '') {
   return `<div class="velo-blocco"><p>${cosa}</p><a class="bottone-sblocca" href="${linkSblocca(materia, T, pagina)}">${T.sblocca}</a>${giaAccount(T, pagina)}</div>`;
 }
 
-let teorie = 0, esercizi = 0, schedeVetrina = 0, voci = 0, eserciziari = 0;
+let teorie = 0, schedeVetrina = 0, voci = 0, eserciziari = 0;
 const problemi = [];
 for (L of LINGUE) for (const materia of [...A_PAGAMENTO, ...MATERIE_CON_ACCOUNT]) {
   if (conAccount(materia) && !L.acc) continue;
@@ -275,7 +277,7 @@ for (L of LINGUE) for (const materia of [...A_PAGAMENTO, ...MATERIE_CON_ACCOUNT]
   // numeri della materia intera, per il riquadro delle schede bloccate
   const argomentiMateria = readdirSync(base).filter((a) => existsSync(join(base, a, 'teoria.html')));
   const totSchede = argomentiMateria.reduce((n, a) => n + contaPagine(join(base, a, 'esercizi-svolti')), 0);
-  const totDaFare = argomentiMateria.reduce((n, a) => n + contaPagine(join(base, a, 'esercizi')), 0);
+  const totDaFare = argomentiMateria.reduce((n, a) => n + contaDaFare(join(base, a)), 0);
   const anteprimaUnica = argomentiMateria.some((a) => schedeLibere(materia, a) === 0);
   const argomentoGratis = anteprimaUnica && argomentiMateria.find((a) => schedeLibere(materia, a) > 0 && existsSync(join(base, a, 'esercizi-svolti', '1.html')));
   const linkSchedaGratis = argomentoGratis
@@ -287,7 +289,7 @@ for (L of LINGUE) for (const materia of [...A_PAGAMENTO, ...MATERIE_CON_ACCOUNT]
     const dest = join(DIST, 'vetrine', T.pref, materia, argomento);
     const cartellaSv = join(cartella, 'esercizi-svolti');
     const libere = schedeLibere(materia, argomento);
-    mkdirSync(join(dest, 'esercizi'), { recursive: true });
+    mkdirSync(dest, { recursive: true });
 
     // --- teoria a metà ---
     let t = readFileSync(join(cartella, 'teoria.html'), 'utf8');
@@ -305,7 +307,7 @@ for (L of LINGUE) for (const materia of [...A_PAGAMENTO, ...MATERIE_CON_ACCOUNT]
       const voci = posizioni.slice(tenute).map((m2) => `<li>${titoloH2(t, m2.index)}</li>`).join('');
       const nSchede = contaPagine(cartellaSv);
       const schede = Math.max(0, nSchede - libere);
-      const daFare = contaPagine(join(cartella, 'esercizi'));
+      const daFare = contaDaFare(cartella);
       const nome = T.breve[materia] || materia;
       const resto = anteprimaUnica ? (schede ? T.restoAnteprimaUnica(schede) : '') : T.resto(schede, daFare);
       const schedeGratis = anteprimaUnica ? linkSchedaGratis
@@ -389,17 +391,6 @@ for (L of LINGUE) for (const materia of [...A_PAGAMENTO, ...MATERIE_CON_ACCOUNT]
       if (vetrina.includes('ez-riservato')) problemi.push(`${T.pref}/${materia}/${argomento}/eserciziario: contenuto riservato non tolto`);
       else { writeFileSync(join(dest, 'eserciziario.html'), vetrina); eserciziari++; }
     }
-
-    // --- esercizi da fare: soluzioni oscurate ---
-    const cartellaEs = join(cartella, 'esercizi');
-    if (existsSync(cartellaEs)) {
-      for (const f of readdirSync(cartellaEs)) {
-        if (!/^\d+\.html$/.test(f)) continue;
-        const e = readFileSync(join(cartellaEs, f), 'utf8');
-        writeFileSync(join(dest, 'esercizi', f), senzaSoluzioni(e, invitoHtml(materia, T.soluzione, T, `${T.pref}/${materia}/${argomento}/esercizi/${parseInt(f, 10)}`)));
-        esercizi++;
-      }
-    }
   }
 }
 // --- formulari (24/11/2026, «porta socchiusa»): agli ospiti le prime sezioni, poi l'invito all'account gratuito ---
@@ -445,5 +436,5 @@ for (const [pref, F] of Object.entries(TESTI_FORMULARIO)) {
     formulari++;
   }
 }
-console.log(`vetrine: ${teorie} teorie, ${voci} voci singole, ${schedeVetrina} schede svolte, ${esercizi} esercizi, ${eserciziari} eserciziari, ${formulari} formulari`);
+console.log(`vetrine: ${teorie} teorie, ${voci} voci singole, ${schedeVetrina} schede svolte, ${eserciziari} eserciziari, ${formulari} formulari`);
 for (const p of problemi) console.warn(`vetrine: ${p}`);

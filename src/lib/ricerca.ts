@@ -7,6 +7,7 @@ import { VIDEOCORSI } from '../data/videocorsi';
 import { MATERIE_GRUPPI } from '../data/gruppi';
 import { MATERIE_LEZIONI } from '../data/lezioni';
 import { nomiAllenamento } from './allenamento.mjs';
+import { numeriMostrati } from './livelli-esercizi';
 
 // Indice della ricerca, generato a tempo di build e letto dal browser nella pagina Cerca.
 // Ogni voce ha una categoria `c`, usata per raggruppare i risultati:
@@ -82,9 +83,12 @@ export async function vociRicerca(l: Exclude<Lingua, LinguaCatalogo>): Promise<V
     const [ms, as] = v.id.split('/');
     voci.push({ t: `${t.scheda} ${numero(v.id)} · ${v.data.titolo}`, s: `${t.sezioni['esercizi-svolti']} · ${argomentoL(l, ms, as).breve}`, m: materiaL(l, ms).breve, h: link(l, `/${ms}/${as}/esercizi-svolti/${numero(v.id)}`), p: `${v.data.parole.join(' ')} esercizi svolti`, c: 'esercizi' });
   }
-  for (const v of await vociL(l, 'dafare')) {
+  const daFare = await vociL(l, 'dafare'), perCapitolo = new Map<string, number[]>();
+  for (const v of daFare) { const c = v.id.slice(0, v.id.lastIndexOf('/')); perCapitolo.set(c, [...(perCapitolo.get(c) ?? []), Number(numero(v.id))]); }
+  const mostrati = new Map([...perCapitolo].map(([c, n]) => { const [ms, as] = c.split('/'); return [c, numeriMostrati(ms, as, n)]; }));
+  for (const v of daFare) {
     const [ms, as] = v.id.split('/');
-    voci.push({ t: `${t.esercizioDaFare} ${numero(v.id)} · ${v.data.titolo}`, s: `${t.sezioni.esercizi} · ${argomentoL(l, ms, as).breve}`, m: materiaL(l, ms).breve, h: link(l, `/${ms}/${as}/esercizi#esercizio-${numero(v.id)}`), p: `${v.data.parole.join(' ')} esercizi da fare tracce soluzione`, c: 'esercizi' });
+    voci.push({ t: `${t.esercizioDaFare} ${mostrati.get(`${ms}/${as}`)![numero(v.id)]} · ${v.data.titolo}`, s: `${t.sezioni.esercizi} · ${argomentoL(l, ms, as).breve}`, m: materiaL(l, ms).breve, h: link(l, `/${ms}/${as}/esercizi#esercizio-${numero(v.id)}`), p: `${v.data.parole.join(' ')} esercizi da fare tracce soluzione`, c: 'esercizi' });
   }
   for (const m of materie) {
     const con = domande[m.slug] ?? [];

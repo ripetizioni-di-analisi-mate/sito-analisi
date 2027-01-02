@@ -1,3 +1,4 @@
+import { numeriMostrati } from './livelli-esercizi';
 import { getCollection } from 'astro:content';
 import { VIDEOCORSI } from '../data/videocorsi';
 import { videocorsoFr } from '../data/videocorsi-fr';
@@ -70,9 +71,11 @@ export async function indiceRicercaCatalogo(lingua: LinguaCatalogo) {
         for (const [lista, sezione, tipo, parole] of [
           [svolti, 'esercizi-svolti', fr ? 'Fiche' : de ? 'Aufgabenblatt' : 'Ficha', fr ? 'exercices corrigés solutions détaillées' : de ? 'gelöste Aufgaben Rechenweg' : 'ejercicios resueltos'], [esercizi, 'esercizi', fr ? 'Exercice' : de ? 'Aufgabe' : 'Ejercicio', fr ? 'exercices à faire solution' : de ? 'Übungsaufgaben Lösung' : 'ejercicios para practicar solución'],
         ] as const) {
-          for (const v of lista.filter((x) => x.id.startsWith(id + '/'))) {
+          const nelCapitolo = lista.filter((x) => x.id.startsWith(id + '/'));
+          const mostrati = sezione === 'esercizi' ? numeriMostrati(corso.slug, a.slug, nelCapitolo.map((x) => x.id.split('/')[2])) : null;
+          for (const v of nelCapitolo) {
             const n = v.id.split('/')[2];
-            aggiungi(`${tipo} ${n} · ${v.data.titolo}`, a.titolo, `/${id}/${sezione}/${n}`, [...(v.data.parole ?? []), parole].join(' '));
+            aggiungi(`${tipo} ${mostrati?.[n] ?? n} · ${v.data.titolo}`, a.titolo, mostrati ? `/${id}/esercizi#esercizio-${n}` : `/${id}/${sezione}/${n}`, [...(v.data.parole ?? []), parole].join(' '));
           }
         }
         if (!argomentiQuiz || argomentiQuiz.has(id)) aggiungi((fr ? 'Quiz chronométré · ' : de ? 'Quiz auf Zeit · ' : 'Preguntas cronometradas · ') + a.titolo, m, '/' + id + '/domande', fr ? 'questions à choix multiple QCM' : de ? 'Multiple-Choice-Fragen' : 'preguntas de opción múltiple');

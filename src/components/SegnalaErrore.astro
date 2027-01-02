@@ -57,6 +57,9 @@ const s = Astro.props.lingua === 'fr' ? {
     const dove = d.querySelector('[data-segnala-dove]');
     // Il titolo (h2) più vicino sopra il centro dello schermo: il paragrafo o l'esercizio che lo studente sta leggendo.
     const puntoInVista = () => {
+      // Nell'elenco degli esercizi da fare conta l'esercizio aperto, non la riga che capita a metà schermo.
+      const aperto = document.querySelector('.df-voce details[open] summary');
+      if (aperto) return `${aperto.querySelector('.df-num').textContent}. ${aperto.querySelector('h2').textContent}`.replace(/\s+/g, ' ').trim().slice(0, 160);
       let migliore = null;
       for (const h of document.querySelectorAll('main h2')) {
         if (h.closest('.segnala-finestra, .ingresso-domande')) continue;

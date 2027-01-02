@@ -47,6 +47,13 @@ export function tacche(l: Livello): string {
   return `<span class="lv-t" data-l="${l}" aria-hidden="true"><i></i><i></i><i></i></span>`;
 }
 
+/** Numero che l'elenco degli esercizi da fare mostra per ogni file: con i livelli conta la posizione, altrimenti il numero del file. */
+export function numeriMostrati(materia: string, argomento: string, numeri: (string | number)[]): Record<string, number> {
+  const livelli = livelliSezione(materia, argomento, 'dafare', numeri);
+  const ordine = [...numeri].sort((a, b) => Number(a) - Number(b));
+  return Object.fromEntries(livelli ? perLivello(ordine, (n) => livelli[String(n)]).map((n, i) => [String(n), i + 1]) : ordine.map((n) => [String(n), Number(n)]));
+}
+
 /** Ordina per livello, lasciando l'ordine di partenza dentro ogni livello. */
 export function perLivello<T>(elementi: T[], livello: (x: T) => Livello): T[] {
   return elementi.map((x, i) => ({ x, i })).sort((a, b) => livello(a.x) - livello(b.x) || a.i - b.i).map(({ x }) => x);

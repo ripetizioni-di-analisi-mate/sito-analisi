@@ -71,6 +71,7 @@ const I = {
   giu: icona('<path d="M5 7.500l5 5 5-5"/>', 1.8),
   lampada: icona('<path d="M7.500 14.500h5M8.300 17h3.400M10 2.800a4.700 4.700 0 0 0-2.800 8.500c.5.4.8 1 .8 1.700h4c0-.7.3-1.300.8-1.700A4.700 4.700 0 0 0 10 2.800z"/>'),
   foglio: icona('<rect x="3" y="3.500" width="14" height="13" rx="2.500"/><path d="M6.500 8h7M6.500 12h4.500"/>'),
+  libro: icona('<path d="M10 5.200C8.300 4 6 3.700 3 4v11.500c3-.3 5.300 0 7 1.200 1.700-1.200 4-1.500 7-1.200V4c-3-.3-5.300 0-7 1.200zM10 5.200v11.500"/>'),
   occhio: icona('<path d="M2.500 10S5.300 5 10 5s7.500 5 7.500 5-2.800 5-7.500 5S2.500 10 2.500 10z"/><circle cx="10" cy="10" r="2.200"/>'),
   spunta: icona('<path d="M4.500 10.500l3.500 3.500 7.500-8"/>', 2),
 };
@@ -106,6 +107,7 @@ const I = {
                   <span class="df-et">{L.aiuti}</span>
                   <button type="button" class="df-aiuto" data-aiuto="indizio"><Fragment set:html={I.lampada} />{L.indizio}</button>
                   {simile && <a class="df-aiuto" href={link(lingua, `${base}/esercizi-svolti/${simile.n}`)}><Fragment set:html={I.foglio} />{L.simile}</a>}
+                  {v.data.teoria.length > 0 && <button type="button" class="df-aiuto" data-aiuto="teoria" aria-expanded="false"><Fragment set:html={I.libro} />{t.teoriaUsata}</button>}
                   <button type="button" class="df-aiuto" data-aiuto="soluzione" aria-expanded="false"><Fragment set:html={I.occhio} />{L.soluzione}</button>
                   <button type="button" class="df-segnala">{L.segnala}</button>
                 </div>
@@ -235,22 +237,27 @@ const I = {
         v.classList.toggle('df-sol', apri);
         if (soluzione) soluzione.open = apri;
         if (simile) simile.hidden = !apri;
-        if (teoria) teoria.hidden = !apri;
         tasto.setAttribute('aria-expanded', String(apri));
         if (apri && soluzione) { segna(n, 'vista'); dispatchEvent(new Event('resize')); }
       });
+      v.querySelector('[data-aiuto="teoria"]')?.addEventListener('click', (e) => { teoria!.hidden = !teoria!.hidden; (e.currentTarget as HTMLElement).setAttribute('aria-expanded', String(!teoria!.hidden)); });
       // «Indizio di Pi» usa il tasto che l'assistente aggiunge a ogni esercizio (nascosto in questa pagina).
       v.querySelector('[data-aiuto="indizio"]')!.addEventListener('click', () => v.querySelector<HTMLElement>('.chiedi-pi')?.click());
       v.querySelector('.df-segnala')!.addEventListener('click', () => document.querySelector<HTMLElement>('[data-apri-segnala]')?.click());
-      v.querySelector('details')!.addEventListener('toggle', (e) => { if ((e.target as HTMLDetailsElement).open) dispatchEvent(new Event('resize')); });
+      // L'indirizzo segue l'esercizio aperto: si può condividere, mettere fra i preferiti e ritrovare dopo un ricaricamento.
+      v.querySelector('details')!.addEventListener('toggle', (e) => {
+        const aperto = (e.target as HTMLDetailsElement).open;
+        if (aperto) dispatchEvent(new Event('resize'));
+        if (aperto ? location.hash !== '#' + v.id : location.hash === '#' + v.id) history.replaceState(history.state, '', location.pathname + location.search + (aperto ? '#' + v.id : ''));
+      });
     }
     addEventListener('load', () => { for (const v of voci) if (!v.querySelector('.chiedi-pi')) v.querySelector<HTMLElement>('[data-aiuto="indizio"]')!.hidden = true; });
     // Un link a #esercizio-N apre quell'esercizio.
     const daIndirizzo = () => {
       const v = /^#esercizio-\d+$/.test(location.hash) ? df.querySelector<HTMLElement>(location.hash) : null;
       const d = v?.querySelector('details');
-      // Se il filtro dei livelli nasconde l'esercizio chiesto, si mostrano tutti.
-      if (v?.hidden) df.querySelector<HTMLElement>('.lvf button[data-livello="0"]')?.click();
+      // Se il livello scelto nasconde l'esercizio chiesto, lo si mostra lo stesso; la scelta del livello non cambia.
+      if (v?.hidden) v.hidden = false;
       if (d && !d.open) { d.open = true; v!.scrollIntoView({ block: 'start' }); }
     };
     daIndirizzo();

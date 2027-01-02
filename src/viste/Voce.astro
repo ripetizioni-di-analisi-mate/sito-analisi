@@ -1,4 +1,5 @@
 ---
+import { numeriMostrati } from '../lib/livelli-esercizi';
 import { originale } from '../lib/canonici';
 // Pagina singola di un teorema, di una definizione o di una proposizione (`/<materia>/<argomento>/teoria/<ancora>`).
 // Enunciato in chiaro per tutti; la dimostrazione resta riservata a chi ha la materia (vetrina generata da
@@ -55,6 +56,7 @@ const svolti = perArgomento(await getCollection(fr ? "svolti_fr" : de ? 'svolti_
 const dafare = perArgomento(await getCollection(fr ? "dafare_fr" : de ? 'dafare_de' : es ? 'dafare_es' : 'dafare'), materia, argomento).filter((e) => e.data.teoria.includes(ancora));
 const titoli = async (c: 'svolti' | 'dafare', e: { id: string }) => (await voceL(lingua, c, e.id)).voce.data.titolo as string;
 const svoltiT = await Promise.all(svolti.map(async (e) => ({ n: numero(e.id), titolo: await titoli('svolti', e) })));
+const mostrati = numeriMostrati(materia, argomento, perArgomento(await getCollection('dafare'), materia, argomento).map((e) => numero(e.id)));
 const dafareT = await Promise.all(dafare.map(async (e) => ({ n: numero(e.id), titolo: await titoli('dafare', e) })));
 
 // titolo e descrizione per i motori di ricerca
@@ -165,7 +167,7 @@ const schema = [{
         <>
           <p class="voce-gruppo">{testi.dafare}</p>
           <ul class="elenco-esercizi">
-            {dafareT.map((e) => <li><a href={link(lingua, `${base}/esercizi#esercizio-${e.n}`)}><span class="numero">{e.n}</span><span>{e.titolo}</span></a></li>)}
+            {dafareT.map((e) => <li><a href={link(lingua, `${base}/esercizi#esercizio-${e.n}`)}><span class="numero">{mostrati[e.n] ?? e.n}</span><span>{e.titolo}</span></a></li>)}
           </ul>
         </>
       )}
